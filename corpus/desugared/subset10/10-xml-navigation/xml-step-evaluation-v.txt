@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (import-package (position unknown) ballerina (position 53:20 53:41) lang (position 53:20 53:41) xml (position 53:20 53:41) (as lang.xml (position 53:20 53:41)))
+  (import-package (position unknown) ballerina (position 85:49 85:55) lang (position 85:49 85:55) xml (position 85:49 85:55) (as lang.xml (position 85:49 85:55)))
   (variable (position 18:1 18:23) receiverCalls (position 18:5 18:18) (type
     (value-type (position 18:1 18:4) int)))
   (variable (position 19:1 19:24) extensionCalls (position 19:5 19:19) (type

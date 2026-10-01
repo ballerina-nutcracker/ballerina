@@ -16,7 +16,29 @@
       (var-def (position 36:5 38:6)
         (variable (position 36:5 38:6) $desugar$1 (position <built-in>)))
       (var-def (position 36:5 38:6)
-        (variable (position 36:5 38:6) $desugar$2 (position <built-in>) (expr
+        (variable (position 36:5 38:6) $desugar$2 (position <built-in>)))
+      (var-def (position 39:5 40:36)
+        (variable (position 39:5 40:36) $desugar$3 (position <built-in>) (expr
+          (lambda (position 39:5 40:36)
+            (function (position 39:5 40:36) $worker:init:$function (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 39:5 40:36)
+                (expression-stmt (position 39:5 40:36)
+                  (invocation (position 39:5 40:36) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 36:5 38:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 39:5 39:32)
+                  (variable (position 39:5 39:32) observed (position 39:9 39:17) (type
+                    (value-type (position 39:5 39:8) int)) (expr
+                    (single-wait-action (position 39:20 39:31)
+                      (simple-var-ref (position 39:25 39:31) $desugar$2 (position <built-in>))))))
+                (expression-stmt (position 40:5 40:36)
+                  (invocation (position 40:5 40:35) io (position 40:5 40:7) println (position 40:8 40:15) (
+                    (binary-expr (position 40:16 40:34) ==
+                      (simple-var-ref (position 40:16 40:24) observed (position 40:16 40:24))
+                      (invocation (position 40:28 40:34) spin (position 40:28 40:32) ())))))))))))
+      (var-def (position 36:5 38:6)
+        (variable (position 36:5 38:6) $desugar$4 (position <built-in>) (expr
           (lambda (position 36:5 38:6)
             (function (position 36:5 38:6) $worker:init:reader (position <built-in>) () (
               (return-type-desc (position 36:27 36:30)
@@ -27,23 +49,20 @@
                     (simple-var-ref (position 36:5 38:6) $desugar$0 (position <built-in>)))))
                 (return (position 37:9 37:28)
                   (simple-var-ref (position 37:16 37:27) moduleValue (position 37:16 37:27)))))))))
-      (assignment (position 36:5 38:6)
+      (assignment (position 39:5 40:36)
         (simple-var-ref (position 36:5 38:6) $desugar$1 (position <built-in>))
+        (start-action (position 39:5 40:36) isolated
+          (invocation (position 39:5 40:36) $desugar$3 (position <built-in>) ())))
+      (assignment (position 36:5 38:6)
+        (simple-var-ref (position 36:5 38:6) $desugar$2 (position <built-in>))
         (start-action (position 36:5 38:6) isolated
-          (invocation (position 36:5 38:6) $desugar$2 (position <built-in>) ())))
+          (invocation (position 36:5 38:6) $desugar$4 (position <built-in>) ())))
       (expression-stmt (position 36:5 38:6)
         (invocation (position 36:5 38:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
           (simple-var-ref (position 36:5 38:6) $desugar$0 (position <built-in>)))))
-      (var-def (position 39:5 39:32)
-        (variable (position 39:5 39:32) observed (position 39:9 39:17) (type
-          (value-type (position 39:5 39:8) int)) (expr
-          (single-wait-action (position 39:20 39:31)
-            (simple-var-ref (position 39:25 39:31) $desugar$1 (position <built-in>))))))
-      (expression-stmt (position 40:5 40:36)
-        (invocation (position 40:5 40:35) io (position 40:5 40:7) println (position 40:8 40:15) (
-          (binary-expr (position 40:16 40:34) ==
-            (simple-var-ref (position 40:16 40:24) observed (position 40:16 40:24))
-            (invocation (position 40:28 40:34) spin (position 40:28 40:32) ())))))))
+      (return (position 41:1 41:2)
+        (single-wait-action (position 41:1 41:2)
+          (simple-var-ref (position 41:1 41:2) $desugar$1 (position <built-in>))))))
   (function (position 19:1 27:2) spin (position 19:19 19:23) () (
     (return-type-desc (position 19:34 19:37)
       (value-type (position 19:34 19:37) int)))

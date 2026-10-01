@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 32:16 32:26) lang (position 32:16 32:26) xml (position 32:16 32:26) (as lang.xml (position 32:16 32:26)))
+  (import-package (position unknown) ballerina (position 42:19 42:28) lang (position 42:19 42:28) xml (position 42:19 42:28) (as lang.xml (position 42:19 42:28)))
   (variable (position 22:1 22:17) counter (position 22:5 22:12) (type
     (value-type (position 22:1 22:4) int)))
   (function (position 22:15 22:16) init (position <built-in>) () ()
