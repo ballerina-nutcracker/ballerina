@@ -1199,8 +1199,7 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		return xmlFilterExpression(ctx, curBB, expr)
 	case *ast.BLangTemplateExpr:
 		return templateExpression(ctx, curBB, expr)
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangArrowFunction,
+	case *ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
 		*ast.BLangConstRef,
@@ -1208,7 +1207,11 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		*ast.BLangInferredTypedescDefault,
 		*ast.BLangNamedArgsExpression,
 		*ast.BLangQueryExpr,
-		*ast.BLangWorkerReceive,
+		*ast.BLangWorkerAsyncSendAction,
+		*ast.BLangWorkerFlushAction,
+		*ast.BLangWorkerMultipleReceiveAction,
+		*ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerSyncSendAction,
 		*ast.BLangXMLStepExpression,
 		*ast.BLangXMLTemplateExpr,
 		*ast.AbstractExpression:
