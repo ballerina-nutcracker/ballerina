@@ -354,7 +354,8 @@ func (c *CompilerContext) HasDiagnostics() bool {
 }
 
 // HasErrors reports whether any error or fatal diagnostic was recorded.
-// It excludes warnings, which are exposed via Warnings.
+// It excludes warnings, which are exposed via Warnings. Type resolution calls it
+// while other goroutines report diagnostics.
 func (c *CompilerContext) HasErrors() bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
