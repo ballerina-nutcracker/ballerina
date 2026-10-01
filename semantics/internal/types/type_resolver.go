@@ -4159,7 +4159,6 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 			result.lax = e.IsLax()
 			return result, true
 		case *ast.BLangAlternateWaitAction,
-			*ast.BLangAlternateWorkerReceive,
 			*ast.BLangAnnotAccessExpr,
 			*ast.BLangArrowFunction,
 			*ast.BLangBadExprOrAction,
@@ -4190,7 +4189,11 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 			*ast.BLangTypedescExpr,
 			*ast.BLangUnaryExpr,
 			*ast.BLangWildCardBindingPattern,
-			*ast.BLangWorkerReceive,
+			*ast.BLangWorkerAsyncSendAction,
+			*ast.BLangWorkerFlushAction,
+			*ast.BLangWorkerMultipleReceiveAction,
+			*ast.BLangWorkerReceiveAction,
+			*ast.BLangWorkerSyncSendAction,
 			*ast.BLangXMLCommentLiteral,
 			*ast.BLangXMLElementLiteral,
 			*ast.BLangXMLFilterExpression,
@@ -4326,11 +4329,9 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 		return resolved(resolveXMLFilterExpr(t, chain, e, expectedType))
 	case *ast.BLangXMLStepExpression:
 		return resolved(resolveXMLStepExpr(t, chain, e, expectedType))
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangArrowFunction,
+	case *ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
-		*ast.BLangWorkerReceive,
 		*ast.AbstractExpression:
 		t.internalError(fmt.Sprintf("unsupported expression type: %T", expr), expr.GetPosition())
 		return expressionResult{}, false

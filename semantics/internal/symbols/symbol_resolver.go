@@ -2731,6 +2731,10 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 			return resolveTypeDesc(r, typeDescriptor)
 		}
 		return true
+	case *ast.BLangWorkerAsyncSendAction, *ast.BLangWorkerSyncSendAction, *ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerMultipleReceiveAction, *ast.BLangWorkerFlushAction:
+		r.GetCtx().Unimplemented("worker message passing is not supported", n.GetPosition())
+		return false
 	case *ast.BLangInferredTypedescDefault, *ast.BLangDefaultArg:
 		return true
 	case *ast.BLangTypeConversionExpr:
@@ -2793,11 +2797,9 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 			ok = resolveOptionalExpr(r, n.Path[i].Expr) && ok
 		}
 		return resolveExprs(r, n.ArgExprs) && ok
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangArrowFunction,
+	case *ast.BLangArrowFunction,
 		*ast.BLangCommitExpr,
 		*ast.BLangWildCardBindingPattern,
-		*ast.BLangWorkerReceive,
 		*ast.AbstractExpression:
 		return reportUnexpectedNode(r, expr)
 	}
