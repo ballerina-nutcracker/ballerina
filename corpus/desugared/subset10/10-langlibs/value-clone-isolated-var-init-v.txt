@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 30:5 30:17) lang (position 30:5 30:17) array (position 30:5 30:17) (as lang.array (position 30:5 30:17)))
+  (import-package (position unknown) ballerina (position 25:16 25:29) lang (position 25:16 25:29) array (position 25:16 25:29) (as lang.array (position 25:16 25:29)))
   (import-package (position unknown) ballerina (position 21:23 21:35) lang (position 21:23 21:35) value (position 21:23 21:35) (as lang.value (position 21:23 21:35)))
   (variable (position 19:1 19:21) base (position 19:7 19:11) (type
     (array-type (position 19:1 19:6)

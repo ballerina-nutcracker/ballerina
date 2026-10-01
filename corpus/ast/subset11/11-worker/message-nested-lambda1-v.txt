@@ -1,0 +1,53 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 36:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 36:2)
+      (named-worker (position 21:5 32:6) a (
+        (return-type-desc (position 21:22 21:25)
+          (value-type (position 21:22 21:25) int)))
+        (block-function-body (position 21:26 32:6)
+          (var-def (position 22:9 22:29)
+            (variable (position 22:9 22:29) x (position 22:13 22:14) (type
+              (value-type (position 22:9 22:12) int)) (expr
+              (worker-receive-action (position 22:17 22:28) function))))
+          (var-def (position 23:9 30:11)
+            (variable (position 23:9 30:11) inner (position 23:13 23:18) (expr
+              (lambda (position 23:21 30:10)
+                (function (position 23:21 30:10) $anonFunc$_0 (position <built-in>) () (
+                  (return-type-desc (position 23:41 23:44)
+                    (value-type (position 23:41 23:44) int)))
+                  (block-function-body (position 23:45 30:10)
+                    (named-worker (position 24:13 27:14) b (
+                      (return-type-desc (position 24:30 24:33)
+                        (value-type (position 24:30 24:33) int)))
+                      (block-function-body (position 24:34 27:14)
+                        (var-def (position 25:17 25:37)
+                          (variable (position 25:17 25:37) y (position 25:21 25:22) (type
+                            (value-type (position 25:17 25:20) int)) (expr
+                            (worker-receive-action (position 25:25 25:36) function))))
+                        (return (position 26:17 26:30)
+                          (binary-expr (position 26:24 26:29) +
+                            (simple-var-ref (position 26:24 26:25) y (position 26:24 26:25))
+                            (literal (position 26:28 26:29) 1)))))
+                    (expression-stmt (position 28:13 28:20)
+                      (worker-async-send-action (position 28:13 28:19) b
+                        (simple-var-ref (position 28:13 28:14) x (position 28:13 28:14))))
+                    (return (position 29:13 29:27)
+                      (single-wait-action (position 29:20 29:26)
+                        (simple-var-ref (position 29:25 29:26) b (position 29:25 29:26))))))))))
+          (return (position 31:9 31:24)
+            (invocation (position 31:16 31:23) inner (position 31:16 31:21) ()))))
+      (expression-stmt (position 33:5 33:13)
+        (worker-async-send-action (position 33:5 33:12) a
+          (literal (position 33:5 33:7) 10)))
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) r (position 34:9 34:10) (type
+          (value-type (position 34:5 34:8) int)) (expr
+          (single-wait-action (position 34:13 34:19)
+            (simple-var-ref (position 34:18 34:19) a (position 34:18 34:19))))))
+      (expression-stmt (position 35:5 35:19)
+        (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:17) r (position 35:16 35:17))))))))

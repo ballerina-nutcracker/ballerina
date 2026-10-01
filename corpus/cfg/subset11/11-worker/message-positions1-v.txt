@@ -1,0 +1,206 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 60:5 60:35)
+      (invocation (position 60:5 60:34) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (checked-expr (position 60:16 60:33)
+          (invocation (position 60:22 60:33) positions (position 60:22 60:31) ())))))
+  )
+)
+(positions
+  (bb0 () (bb1)
+    (named-worker (position 21:5 35:6) a (
+      (return-type-desc (position 21:22 21:28)
+        (union-type (position 21:22 21:28)
+          (error-type (position 21:22 21:27))
+          (value-type (position 21:27 21:28) null))))
+      (block-function-body (position 21:29 35:6)
+        (var-def (position 22:9 22:39)
+          (variable (position 22:9 22:39) value (position 22:13 22:18) (type
+            (value-type (position 22:9 22:12) int)) (expr
+            (checked-expr (position 22:21 22:38)
+              (worker-receive-action (position 22:27 22:38) function)))))
+        (expression-stmt (position 23:9 23:27)
+          (worker-async-send-action (position 23:9 23:26) function
+            (simple-var-ref (position 23:9 23:14) value (position 23:9 23:14))))
+        (var-def (position 24:9 24:46)
+          (variable (position 24:9 24:46) trapped (position 24:19 24:26) (type
+            (union-type (position 24:9 24:18)
+              (value-type (position 24:9 24:12) int)
+              (error-type (position 24:13 24:18)))) (expr
+            (trap-expr (position 24:29 24:45)
+              (worker-receive-action (position 24:34 24:45) function)))))
+        (expression-stmt (position 25:9 25:29)
+          (worker-async-send-action (position 25:9 25:28) function
+            (simple-var-ref (position 25:9 25:16) trapped (position 25:9 25:16))))
+        (var-def (position 26:9 26:40)
+          (variable (position 26:9 26:40) list (position 26:15 26:19) (type
+            (array-type (position 26:9 26:14)
+              (value-type (position 26:9 26:12) int) dimensions: 1 ([]))) (expr
+            (checked-expr (position 26:22 26:39)
+              (worker-receive-action (position 26:28 26:39) function)))))
+        (expression-stmt (position 27:9 27:26)
+          (worker-async-send-action (position 27:9 27:25) function
+            (simple-var-ref (position 27:9 27:13) list (position 27:9 27:13))))
+        (var-def (position 28:9 28:41)
+          (variable (position 28:9 28:41) matched (position 28:13 28:20) (type
+            (value-type (position 28:9 28:12) int)) (expr
+            (checked-expr (position 28:23 28:40)
+              (worker-receive-action (position 28:29 28:40) function)))))
+        (expression-stmt (position 29:9 29:29)
+          (worker-async-send-action (position 29:9 29:28) function
+            (simple-var-ref (position 29:9 29:16) matched (position 29:9 29:16))))
+        (var-def (position 30:9 30:42)
+          (variable (position 30:9 30:42) braced (position 30:13 30:19) (type
+            (value-type (position 30:9 30:12) int)) (expr
+            (checked-expr (position 30:22 30:41)
+              (worker-receive-action (position 30:29 30:40) function)))))
+        (expression-stmt (position 31:9 31:28)
+          (worker-async-send-action (position 31:9 31:27) function
+            (simple-var-ref (position 31:9 31:15) braced (position 31:9 31:15))))
+        (var-def (position 32:9 32:38)
+          (variable (position 32:9 32:38) last (position 32:13 32:17) (type
+            (value-type (position 32:9 32:12) int)) (expr
+            (checked-expr (position 32:20 32:37)
+              (worker-receive-action (position 32:26 32:37) function)))))
+        (expression-stmt (position 33:9 33:26)
+          (worker-async-send-action (position 33:9 33:25) function
+            (simple-var-ref (position 33:9 33:13) last (position 33:9 33:13))))
+        (expression-stmt (position 34:9 34:30)
+          (checked-expr (position 34:9 34:29)
+            (worker-flush-action (position 34:15 34:29) function)))))
+    (expression-stmt (position 36:5 36:12)
+      (worker-async-send-action (position 36:5 36:11) a
+        (literal (position 36:5 36:6) 1)))
+    (var-def (position 37:5 37:28)
+      (variable (position 37:5 37:28) first (position 37:9 37:14) (type
+        (value-type (position 37:5 37:8) int)) (expr
+        (checked-expr (position 37:17 37:27)
+          (worker-receive-action (position 37:23 37:27) a)))))
+    (expression-stmt (position 38:5 38:12)
+      (worker-async-send-action (position 38:5 38:11) a
+        (literal (position 38:5 38:6) 2)))
+    (var-def (position 39:5 39:29)
+      (variable (position 39:5 39:29) second (position 39:9 39:15) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (checked-expr (position 39:18 39:28)
+          (worker-receive-action (position 39:24 39:28) a)))))
+    (expression-stmt (position 40:5 40:17)
+      (worker-async-send-action (position 40:5 40:16) a
+        (list-constructor-expr (position 40:5 40:11)
+          (literal (position 40:6 40:7) 3)
+          (literal (position 40:9 40:10) 4))))
+    (var-def (position 41:5 41:17)
+      (variable (position 41:5 41:17) sum (position 41:9 41:12) (type
+        (value-type (position 41:5 41:8) int)) (expr
+        (literal (position 41:15 41:16) 0))))
+  )
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (checked-expr (position 42:22 42:32)
+      (worker-receive-action (position 42:28 42:32) a))
+    (var-def (position 42:13 42:18)
+      (variable (position 42:13 42:18) v (position 42:17 42:18) (type
+        (value-type (position 42:13 42:16) int))))
+  )
+  (bb2 (bb1) (bb1)
+    (compound-assignment (position 43:9 43:18) +
+      (simple-var-ref (position 43:9 43:12) sum (position 43:9 43:12))
+      (simple-var-ref (position 43:16 43:17) v (position 43:16 43:17)))
+  )
+  (bb3 (bb1) (bb5 bb4)
+    (expression-stmt (position 45:5 45:12)
+      (worker-async-send-action (position 45:5 45:11) a
+        (literal (position 45:5 45:6) 5)))
+    (checked-expr (position 46:11 46:21)
+      (worker-receive-action (position 46:17 46:21) a))
+  )
+  (bb4 (bb5 bb3) ()
+    (expression-stmt (position 51:5 51:12)
+      (worker-async-send-action (position 51:5 51:11) a
+        (literal (position 51:5 51:6) 6)))
+    (var-def (position 52:5 52:31)
+      (variable (position 52:5 52:31) braced (position 52:9 52:15) (type
+        (value-type (position 52:5 52:8) int)) (expr
+        (checked-expr (position 52:18 52:30)
+          (worker-receive-action (position 52:25 52:29) a)))))
+    (expression-stmt (position 53:5 53:59)
+      (invocation (position 53:5 53:58) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:21) first (position 53:16 53:21))
+        (literal (position 53:23 53:26)  )
+        (simple-var-ref (position 53:28 53:34) second (position 53:28 53:34))
+        (literal (position 53:36 53:39)  )
+        (simple-var-ref (position 53:41 53:44) sum (position 53:41 53:44))
+        (literal (position 53:46 53:49)  )
+        (simple-var-ref (position 53:51 53:57) braced (position 53:51 53:57)))))
+    (expression-stmt (position 54:5 54:12)
+      (worker-async-send-action (position 54:5 54:11) a
+        (literal (position 54:5 54:6) 7)))
+    (expression-stmt (position 55:5 55:19)
+      (checked-expr (position 55:5 55:18)
+        (worker-flush-action (position 55:11 55:18) a)))
+    (return (position 56:5 56:17)
+      (worker-receive-action (position 56:12 56:16) a))
+  )
+  (bb5 (bb3) (bb4)
+    (expression-stmt (position 48:13 48:40)
+      (invocation (position 48:13 48:39) io (position 48:13 48:15) println (position 48:16 48:23) (
+        (literal (position 48:24 48:38) matched five))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 22:9 22:39)
+      (variable (position 22:9 22:39) value (position 22:13 22:18) (type
+        (value-type (position 22:9 22:12) int)) (expr
+        (checked-expr (position 22:21 22:38)
+          (worker-receive-action (position 22:27 22:38) function)))))
+    (expression-stmt (position 23:9 23:27)
+      (worker-async-send-action (position 23:9 23:26) function
+        (simple-var-ref (position 23:9 23:14) value (position 23:9 23:14))))
+    (var-def (position 24:9 24:46)
+      (variable (position 24:9 24:46) trapped (position 24:19 24:26) (type
+        (union-type (position 24:9 24:18)
+          (value-type (position 24:9 24:12) int)
+          (error-type (position 24:13 24:18)))) (expr
+        (trap-expr (position 24:29 24:45)
+          (worker-receive-action (position 24:34 24:45) function)))))
+    (expression-stmt (position 25:9 25:29)
+      (worker-async-send-action (position 25:9 25:28) function
+        (simple-var-ref (position 25:9 25:16) trapped (position 25:9 25:16))))
+    (var-def (position 26:9 26:40)
+      (variable (position 26:9 26:40) list (position 26:15 26:19) (type
+        (array-type (position 26:9 26:14)
+          (value-type (position 26:9 26:12) int) dimensions: 1 ([]))) (expr
+        (checked-expr (position 26:22 26:39)
+          (worker-receive-action (position 26:28 26:39) function)))))
+    (expression-stmt (position 27:9 27:26)
+      (worker-async-send-action (position 27:9 27:25) function
+        (simple-var-ref (position 27:9 27:13) list (position 27:9 27:13))))
+    (var-def (position 28:9 28:41)
+      (variable (position 28:9 28:41) matched (position 28:13 28:20) (type
+        (value-type (position 28:9 28:12) int)) (expr
+        (checked-expr (position 28:23 28:40)
+          (worker-receive-action (position 28:29 28:40) function)))))
+    (expression-stmt (position 29:9 29:29)
+      (worker-async-send-action (position 29:9 29:28) function
+        (simple-var-ref (position 29:9 29:16) matched (position 29:9 29:16))))
+    (var-def (position 30:9 30:42)
+      (variable (position 30:9 30:42) braced (position 30:13 30:19) (type
+        (value-type (position 30:9 30:12) int)) (expr
+        (checked-expr (position 30:22 30:41)
+          (worker-receive-action (position 30:29 30:40) function)))))
+    (expression-stmt (position 31:9 31:28)
+      (worker-async-send-action (position 31:9 31:27) function
+        (simple-var-ref (position 31:9 31:15) braced (position 31:9 31:15))))
+    (var-def (position 32:9 32:38)
+      (variable (position 32:9 32:38) last (position 32:13 32:17) (type
+        (value-type (position 32:9 32:12) int)) (expr
+        (checked-expr (position 32:20 32:37)
+          (worker-receive-action (position 32:26 32:37) function)))))
+    (expression-stmt (position 33:9 33:26)
+      (worker-async-send-action (position 33:9 33:25) function
+        (simple-var-ref (position 33:9 33:13) last (position 33:9 33:13))))
+    (expression-stmt (position 34:9 34:30)
+      (checked-expr (position 34:9 34:29)
+        (worker-flush-action (position 34:15 34:29) function)))
+  )
+)

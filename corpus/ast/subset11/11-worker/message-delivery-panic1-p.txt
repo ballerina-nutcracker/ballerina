@@ -1,0 +1,26 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 18:1 20:2) boom (position 18:10 18:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:17 20:2)
+      (panic (position 19:5 19:31)
+        (error-constructor-expr (position 19:11 19:30) (
+          (literal (position 19:17 19:29) b panicked))))))
+  (function (position 24:1 30:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:2)
+      (named-worker (position 25:5 28:6) b (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 25:14 28:6)
+          (expression-stmt (position 26:9 26:16)
+            (invocation (position 26:9 26:15) boom (position 26:9 26:13) ()))
+          (var-def (position 27:9 27:29)
+            (variable (position 27:9 27:29) _ (position 27:13 27:14) (type
+              (value-type (position 27:9 27:12) int)) (expr
+              (worker-receive-action (position 27:17 27:28) function))))))
+      (expression-stmt (position 29:5 29:12)
+        (worker-async-send-action (position 29:5 29:11) b
+          (literal (position 29:5 29:6) 1))))))

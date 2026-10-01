@@ -1,0 +1,73 @@
+(boom
+  (bb0 () ()
+    (panic (position 23:5 23:31)
+      (error-constructor-expr (position 23:11 23:30) (
+        (literal (position 23:17 23:29) b panicked))))
+  )
+)
+(failWith
+  (bb0 () ()
+    (return (position 19:5 19:27)
+      (error-constructor-expr (position 19:12 19:26) (
+        (simple-var-ref (position 19:18 19:25) message (position 19:18 19:25)))))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 28:5 31:6) a (
+      (return-type-desc (position 28:22 28:28)
+        (union-type (position 28:22 28:28)
+          (error-type (position 28:22 28:27))
+          (value-type (position 28:27 28:28) null))))
+      (block-function-body (position 28:29 31:6)
+        (expression-stmt (position 29:9 29:36)
+          (checked-expr (position 29:9 29:35)
+            (invocation (position 29:15 29:35) failWith (position 29:15 29:23) (
+              (literal (position 29:24 29:34) a failed)))))
+        (var-def (position 30:9 30:29)
+          (variable (position 30:9 30:29) _ (position 30:13 30:14) (type
+            (value-type (position 30:9 30:12) int)) (expr
+            (worker-receive-action (position 30:17 30:28) function))))))
+    (named-worker (position 32:5 35:6) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 32:14 35:6)
+        (expression-stmt (position 33:9 33:16)
+          (invocation (position 33:9 33:15) boom (position 33:9 33:13) ()))
+        (var-def (position 34:9 34:29)
+          (variable (position 34:9 34:29) _ (position 34:13 34:14) (type
+            (value-type (position 34:9 34:12) int)) (expr
+            (worker-receive-action (position 34:17 34:28) function))))))
+    (expression-stmt (position 36:5 36:12)
+      (worker-async-send-action (position 36:5 36:11) a
+        (literal (position 36:5 36:6) 1)))
+    (expression-stmt (position 37:5 37:12)
+      (worker-async-send-action (position 37:5 37:11) b
+        (literal (position 37:5 37:6) 2)))
+    (expression-stmt (position 38:5 38:22)
+      (check-panicked-expr (position 38:5 38:21)
+        (worker-flush-action (position 38:16 38:21))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 29:9 29:36)
+      (checked-expr (position 29:9 29:35)
+        (invocation (position 29:15 29:35) failWith (position 29:15 29:23) (
+          (literal (position 29:24 29:34) a failed)))))
+    (var-def (position 30:9 30:29)
+      (variable (position 30:9 30:29) _ (position 30:13 30:14) (type
+        (value-type (position 30:9 30:12) int)) (expr
+        (worker-receive-action (position 30:17 30:28) function))))
+  )
+)
+(worker b
+  (bb0 () ()
+    (expression-stmt (position 33:9 33:16)
+      (invocation (position 33:9 33:15) boom (position 33:9 33:13) ()))
+    (var-def (position 34:9 34:29)
+      (variable (position 34:9 34:29) _ (position 34:13 34:14) (type
+        (value-type (position 34:9 34:12) int)) (expr
+        (worker-receive-action (position 34:17 34:28) function))))
+  )
+)

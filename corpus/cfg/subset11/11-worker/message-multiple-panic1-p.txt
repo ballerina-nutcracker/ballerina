@@ -1,0 +1,55 @@
+(boom
+  (bb0 () ()
+    (panic (position 19:5 19:31)
+      (error-constructor-expr (position 19:11 19:30) (
+        (literal (position 19:17 19:29) b panicked))))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 24:5 26:6) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:14 26:6)
+        (expression-stmt (position 25:9 25:23)
+          (worker-async-send-action (position 25:9 25:22) function
+            (literal (position 25:9 25:10) 1)))))
+    (named-worker (position 27:5 30:6) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:14 30:6)
+        (var-def (position 28:9 28:24)
+          (variable (position 28:9 28:24) x (position 28:13 28:14) (type
+            (value-type (position 28:9 28:12) int)) (expr
+            (invocation (position 28:17 28:23) boom (position 28:17 28:21) ()))))
+        (expression-stmt (position 29:9 29:23)
+          (worker-async-send-action (position 29:9 29:22) function
+            (simple-var-ref (position 29:9 29:10) x (position 29:9 29:10))))))
+    (var-def (position 31:5 31:42)
+      (variable (position 31:5 31:42) _ (position 31:28 31:29) (type
+        (record-type (position 31:5 31:27)
+          (field (position 31:13 31:19) a
+            (value-type (position 31:13 31:16) int))
+          (field (position 31:20 31:26) b
+            (value-type (position 31:20 31:23) int)))) (expr
+        (worker-multiple-receive-action (position 31:32 31:41) a:a b:b))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 25:9 25:23)
+      (worker-async-send-action (position 25:9 25:22) function
+        (literal (position 25:9 25:10) 1)))
+  )
+)
+(worker b
+  (bb0 () ()
+    (var-def (position 28:9 28:24)
+      (variable (position 28:9 28:24) x (position 28:13 28:14) (type
+        (value-type (position 28:9 28:12) int)) (expr
+        (invocation (position 28:17 28:23) boom (position 28:17 28:21) ()))))
+    (expression-stmt (position 29:9 29:23)
+      (worker-async-send-action (position 29:9 29:22) function
+        (simple-var-ref (position 29:9 29:10) x (position 29:9 29:10))))
+  )
+)

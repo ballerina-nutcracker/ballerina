@@ -15,15 +15,15 @@
           (variable (position 27:9 29:10) $desugar$1 (position <built-in>)))
         (var-def (position 27:9 29:10)
           (variable (position 27:9 29:10) $desugar$2 (position <built-in>)))
-        (var-def (position 30:9 30:29)
-          (variable (position 30:9 30:29) $desugar$3 (position <built-in>) (expr
-            (lambda (position 30:9 30:29)
-              (function (position 30:9 30:29) $worker:A.init:$function (position <built-in>) () (
+        (var-def (position 30:9 31:6)
+          (variable (position 30:9 31:6) $desugar$3 (position <built-in>) (expr
+            (lambda (position 30:9 31:6)
+              (function (position 30:9 31:6) $worker:A.init:$function (position <built-in>) () (
                 (return-type-desc (position <built-in>)
                   (value-type (position <built-in>) null)))
-                (block-function-body (position 30:9 30:29)
-                  (expression-stmt (position 30:9 30:29)
-                    (invocation (position 30:9 30:29) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                (block-function-body (position 30:9 31:6)
+                  (expression-stmt (position 30:9 31:6)
+                    (invocation (position 30:9 31:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
                       (simple-var-ref (position 27:9 29:10) $desugar$0 (position <built-in>)))))
                   (assignment (position 30:9 30:29)
                     (index-based-access (position 30:9 30:19)
@@ -43,10 +43,10 @@
                       (simple-var-ref (position 27:9 29:10) $desugar$0 (position <built-in>)))))
                   (return (position 28:13 28:22)
                     (literal (position 28:20 28:21) 1))))))))
-        (assignment (position 30:9 30:29)
+        (assignment (position 30:9 31:6)
           (simple-var-ref (position 27:9 29:10) $desugar$1 (position <built-in>))
-          (start-action (position 30:9 30:29)
-            (invocation (position 30:9 30:29) $desugar$3 (position <built-in>) ())))
+          (start-action (position 30:9 31:6)
+            (invocation (position 30:9 31:6) $desugar$3 (position <built-in>) ())))
         (assignment (position 27:9 29:10)
           (simple-var-ref (position 27:9 29:10) $desugar$2 (position <built-in>))
           (start-action (position 27:9 29:10)
@@ -71,15 +71,15 @@
           (variable (position 38:9 40:10) $desugar$1 (position <built-in>)))
         (var-def (position 38:9 40:10)
           (variable (position 38:9 40:10) $desugar$2 (position <built-in>)))
-        (var-def (position 41:9 41:29)
-          (variable (position 41:9 41:29) $desugar$3 (position <built-in>) (expr
-            (lambda (position 41:9 41:29)
-              (function (position 41:9 41:29) $worker:B.init:$function (position <built-in>) () (
+        (var-def (position 41:9 42:6)
+          (variable (position 41:9 42:6) $desugar$3 (position <built-in>) (expr
+            (lambda (position 41:9 42:6)
+              (function (position 41:9 42:6) $worker:B.init:$function (position <built-in>) () (
                 (return-type-desc (position <built-in>)
                   (value-type (position <built-in>) null)))
-                (block-function-body (position 41:9 41:29)
-                  (expression-stmt (position 41:9 41:29)
-                    (invocation (position 41:9 41:29) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                (block-function-body (position 41:9 42:6)
+                  (expression-stmt (position 41:9 42:6)
+                    (invocation (position 41:9 42:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
                       (simple-var-ref (position 38:9 40:10) $desugar$0 (position <built-in>)))))
                   (assignment (position 41:9 41:29)
                     (index-based-access (position 41:9 41:19)
@@ -99,10 +99,10 @@
                       (simple-var-ref (position 38:9 40:10) $desugar$0 (position <built-in>)))))
                   (return (position 39:13 39:22)
                     (literal (position 39:20 39:21) 2))))))))
-        (assignment (position 41:9 41:29)
+        (assignment (position 41:9 42:6)
           (simple-var-ref (position 38:9 40:10) $desugar$1 (position <built-in>))
-          (start-action (position 41:9 41:29)
-            (invocation (position 41:9 41:29) $desugar$3 (position <built-in>) ())))
+          (start-action (position 41:9 42:6)
+            (invocation (position 41:9 42:6) $desugar$3 (position <built-in>) ())))
         (assignment (position 38:9 40:10)
           (simple-var-ref (position 38:9 40:10) $desugar$2 (position <built-in>))
           (start-action (position 38:9 40:10)
@@ -124,15 +124,15 @@
         (variable (position 46:5 48:6) $desugar$1 (position <built-in>)))
       (var-def (position 46:5 48:6)
         (variable (position 46:5 48:6) $desugar$2 (position <built-in>)))
-      (var-def (position 49:5 49:19)
-        (variable (position 49:5 49:19) $desugar$3 (position <built-in>) (expr
-          (lambda (position 49:5 49:19)
-            (function (position 49:5 49:19) $worker:shadowed:$function (position <built-in>) () (
+      (var-def (position 49:5 50:2)
+        (variable (position 49:5 50:2) $desugar$3 (position <built-in>) (expr
+          (lambda (position 49:5 50:2)
+            (function (position 49:5 50:2) $worker:shadowed:$function (position <built-in>) () (
               (return-type-desc (position 45:29 45:32)
                 (value-type (position 45:29 45:32) int)))
-              (block-function-body (position 49:5 49:19)
-                (expression-stmt (position 49:5 49:19)
-                  (invocation (position 49:5 49:19) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+              (block-function-body (position 49:5 50:2)
+                (expression-stmt (position 49:5 50:2)
+                  (invocation (position 49:5 50:2) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
                     (simple-var-ref (position 46:5 48:6) $desugar$0 (position <built-in>)))))
                 (return (position 49:5 49:19)
                   (single-wait-action (position 49:12 49:18)
@@ -149,10 +149,10 @@
                     (simple-var-ref (position 46:5 48:6) $desugar$0 (position <built-in>)))))
                 (return (position 47:9 47:18)
                   (literal (position 47:16 47:17) 3))))))))
-      (assignment (position 49:5 49:19)
+      (assignment (position 49:5 50:2)
         (simple-var-ref (position 46:5 48:6) $desugar$1 (position <built-in>))
-        (start-action (position 49:5 49:19)
-          (invocation (position 49:5 49:19) $desugar$3 (position <built-in>) ())))
+        (start-action (position 49:5 50:2)
+          (invocation (position 49:5 50:2) $desugar$3 (position <built-in>) ())))
       (assignment (position 46:5 48:6)
         (simple-var-ref (position 46:5 48:6) $desugar$2 (position <built-in>))
         (start-action (position 46:5 48:6)

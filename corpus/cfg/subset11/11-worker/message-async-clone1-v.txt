@@ -1,0 +1,83 @@
+(main
+  (bb0 () ()
+    (named-worker (position 22:5 26:6) a (
+      (return-type-desc (position 22:22 22:27)
+        (array-type (position 22:22 22:27)
+          (value-type (position 22:22 22:25) int) dimensions: 1 ([]))))
+      (block-function-body (position 22:28 26:6)
+        (var-def (position 23:9 23:22)
+          (variable (position 23:9 23:22) _ (position 23:13 23:14) (type
+            (value-type (position 23:9 23:12) int)) (expr
+            (worker-receive-action (position 23:17 23:21) b))))
+        (var-def (position 24:9 24:38)
+          (variable (position 24:9 24:38) received (position 24:15 24:23) (type
+            (array-type (position 24:9 24:14)
+              (value-type (position 24:9 24:12) int) dimensions: 1 ([]))) (expr
+            (worker-receive-action (position 24:26 24:37) function))))
+        (return (position 25:9 25:25)
+          (simple-var-ref (position 25:16 25:24) received (position 25:16 25:24)))))
+    (named-worker (position 27:5 30:6) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:14 30:6)
+        (var-def (position 28:9 28:29)
+          (variable (position 28:9 28:29) _ (position 28:13 28:14) (type
+            (value-type (position 28:9 28:12) int)) (expr
+            (worker-receive-action (position 28:17 28:28) function))))
+        (expression-stmt (position 29:9 29:16)
+          (worker-async-send-action (position 29:9 29:15) a
+            (literal (position 29:9 29:10) 1)))))
+    (var-def (position 31:5 31:27)
+      (variable (position 31:5 31:27) values (position 31:11 31:17) (type
+        (array-type (position 31:5 31:10)
+          (value-type (position 31:5 31:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 31:20 31:26)
+          (literal (position 31:21 31:22) 1)
+          (literal (position 31:24 31:25) 2)))))
+    (expression-stmt (position 32:5 32:17)
+      (worker-async-send-action (position 32:5 32:16) a
+        (simple-var-ref (position 32:5 32:11) values (position 32:5 32:11))))
+    (expression-stmt (position 33:5 33:20)
+      (invocation (position 33:5 33:19) lang.array (position 33:5 33:19) push (position 33:12 33:16) (
+        (simple-var-ref (position 33:5 33:11) values (position 33:5 33:11))
+        (literal (position 33:17 33:18) 3))))
+    (expression-stmt (position 34:5 34:12)
+      (worker-async-send-action (position 34:5 34:11) b
+        (literal (position 34:5 34:6) 0)))
+    (var-def (position 35:5 35:29)
+      (variable (position 35:5 35:29) received (position 35:11 35:19) (type
+        (array-type (position 35:5 35:10)
+          (value-type (position 35:5 35:8) int) dimensions: 1 ([]))) (expr
+        (single-wait-action (position 35:22 35:28)
+          (simple-var-ref (position 35:27 35:28) a (position 35:27 35:28))))))
+    (expression-stmt (position 36:5 36:26)
+      (invocation (position 36:5 36:25) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:24) received (position 36:16 36:24)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 23:9 23:22)
+      (variable (position 23:9 23:22) _ (position 23:13 23:14) (type
+        (value-type (position 23:9 23:12) int)) (expr
+        (worker-receive-action (position 23:17 23:21) b))))
+    (var-def (position 24:9 24:38)
+      (variable (position 24:9 24:38) received (position 24:15 24:23) (type
+        (array-type (position 24:9 24:14)
+          (value-type (position 24:9 24:12) int) dimensions: 1 ([]))) (expr
+        (worker-receive-action (position 24:26 24:37) function))))
+    (return (position 25:9 25:25)
+      (simple-var-ref (position 25:16 25:24) received (position 25:16 25:24)))
+  )
+)
+(worker b
+  (bb0 () ()
+    (var-def (position 28:9 28:29)
+      (variable (position 28:9 28:29) _ (position 28:13 28:14) (type
+        (value-type (position 28:9 28:12) int)) (expr
+        (worker-receive-action (position 28:17 28:28) function))))
+    (expression-stmt (position 29:9 29:16)
+      (worker-async-send-action (position 29:9 29:15) a
+        (literal (position 29:9 29:10) 1)))
+  )
+)

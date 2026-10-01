@@ -1,0 +1,46 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 31:5 31:11)
+      (invocation (position 31:5 31:10) run (position 31:5 31:8) ()))
+  )
+)
+(run
+  (bb0 () ()
+    (named-worker (position 21:5 23:6) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:14 23:6)
+        (expression-stmt (position 22:9 22:16)
+          (worker-async-send-action (position 22:9 22:15) b
+            (literal (position 22:9 22:10) 1)))))
+    (named-worker (position 24:5 27:6) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:14 27:6)
+        (var-def (position 25:9 25:22)
+          (variable (position 25:9 25:22) x (position 25:13 25:14) (type
+            (value-type (position 25:9 25:12) int)) (expr
+            (worker-receive-action (position 25:17 25:21) a))))
+        (expression-stmt (position 26:9 26:23)
+          (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+            (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21)))))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 22:9 22:16)
+      (worker-async-send-action (position 22:9 22:15) b
+        (literal (position 22:9 22:10) 1)))
+  )
+)
+(worker b
+  (bb0 () ()
+    (var-def (position 25:9 25:22)
+      (variable (position 25:9 25:22) x (position 25:13 25:14) (type
+        (value-type (position 25:9 25:12) int)) (expr
+        (worker-receive-action (position 25:17 25:21) a))))
+    (expression-stmt (position 26:9 26:23)
+      (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21)))))
+  )
+)

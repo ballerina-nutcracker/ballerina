@@ -1,0 +1,41 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:18) progress (position 19:5 19:13) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:16 19:17) 0)))
+  (function (position 23:1 35:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 35:2)
+      (named-worker (position 24:5 26:6) a (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 24:14 26:6)
+          (expression-stmt (position 25:9 25:16)
+            (worker-async-send-action (position 25:9 25:15) b
+              (literal (position 25:9 25:10) 1)))))
+      (named-worker (position 27:5 31:6) b (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 27:14 31:6)
+          (var-def (position 28:9 28:29)
+            (variable (position 28:9 28:29) _ (position 28:13 28:14) (type
+              (value-type (position 28:9 28:12) int)) (expr
+              (worker-receive-action (position 28:17 28:28) function))))
+          (assignment (position 29:9 29:22)
+            (simple-var-ref (position 29:9 29:17) progress (position 29:9 29:17))
+            (literal (position 29:20 29:21) 1))
+          (var-def (position 30:9 30:22)
+            (variable (position 30:9 30:22) _ (position 30:13 30:14) (type
+              (value-type (position 30:9 30:12) int)) (expr
+              (worker-receive-action (position 30:17 30:21) a))))))
+      (expression-stmt (position 32:5 32:12)
+        (worker-async-send-action (position 32:5 32:11) b
+          (literal (position 32:5 32:6) 0)))
+      (expression-stmt (position 33:5 33:12)
+        (single-wait-action (position 33:5 33:11)
+          (simple-var-ref (position 33:10 33:11) a (position 33:10 33:11))))
+      (expression-stmt (position 34:5 34:26)
+        (invocation (position 34:5 34:25) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:24) progress (position 34:16 34:24))))))))

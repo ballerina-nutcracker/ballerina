@@ -1,0 +1,31 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 28:2) run (position 20:10 20:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:16 28:2)
+      (named-worker (position 21:5 23:6) a (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 21:14 23:6)
+          (expression-stmt (position 22:9 22:16)
+            (worker-async-send-action (position 22:9 22:15) b
+              (literal (position 22:9 22:10) 1)))))
+      (named-worker (position 24:5 27:6) b (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 24:14 27:6)
+          (var-def (position 25:9 25:22)
+            (variable (position 25:9 25:22) x (position 25:13 25:14) (type
+              (value-type (position 25:9 25:12) int)) (expr
+              (worker-receive-action (position 25:17 25:21) a))))
+          (expression-stmt (position 26:9 26:23)
+            (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+              (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21)))))))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (expression-stmt (position 31:5 31:11)
+        (invocation (position 31:5 31:10) run (position 31:5 31:8) ())))))

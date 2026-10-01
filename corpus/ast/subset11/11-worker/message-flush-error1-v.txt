@@ -1,0 +1,98 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) failWith (position 20:10 20:18) (
+    (variable (position 20:19 20:33) message (position 20:26 20:33) (type
+      (value-type (position 20:19 20:25) string)))) (
+    (return-type-desc (position 20:43 20:49)
+      (union-type (position 20:43 20:49)
+        (error-type (position 20:43 20:48))
+        (value-type (position 20:48 20:49) null))))
+    (block-function-body (position 20:50 22:2)
+      (return (position 21:5 21:27)
+        (error-constructor-expr (position 21:12 21:26) (
+          (simple-var-ref (position 21:18 21:25) message (position 21:18 21:25)))))))
+  (function (position 26:1 43:2) flushAll (position 26:10 26:18) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:21 43:2)
+      (named-worker (position 27:5 30:6) a (
+        (return-type-desc (position 27:22 27:28)
+          (union-type (position 27:22 27:28)
+            (error-type (position 27:22 27:27))
+            (value-type (position 27:27 27:28) null))))
+        (block-function-body (position 27:29 30:6)
+          (expression-stmt (position 28:9 28:36)
+            (checked-expr (position 28:9 28:35)
+              (invocation (position 28:15 28:35) failWith (position 28:15 28:23) (
+                (literal (position 28:24 28:34) a failed)))))
+          (var-def (position 29:9 29:29)
+            (variable (position 29:9 29:29) _ (position 29:13 29:14) (type
+              (value-type (position 29:9 29:12) int)) (expr
+              (worker-receive-action (position 29:17 29:28) function))))))
+      (named-worker (position 31:5 34:6) b (
+        (return-type-desc (position 31:22 31:28)
+          (union-type (position 31:22 31:28)
+            (error-type (position 31:22 31:27))
+            (value-type (position 31:27 31:28) null))))
+        (block-function-body (position 31:29 34:6)
+          (expression-stmt (position 32:9 32:36)
+            (checked-expr (position 32:9 32:35)
+              (invocation (position 32:15 32:35) failWith (position 32:15 32:23) (
+                (literal (position 32:24 32:34) b failed)))))
+          (var-def (position 33:9 33:29)
+            (variable (position 33:9 33:29) _ (position 33:13 33:14) (type
+              (value-type (position 33:9 33:12) int)) (expr
+              (worker-receive-action (position 33:17 33:28) function))))))
+      (named-worker (position 35:5 37:6) c (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 35:14 37:6)
+          (var-def (position 36:9 36:29)
+            (variable (position 36:9 36:29) _ (position 36:13 36:14) (type
+              (value-type (position 36:9 36:12) int)) (expr
+              (worker-receive-action (position 36:17 36:28) function))))))
+      (expression-stmt (position 38:5 38:12)
+        (worker-async-send-action (position 38:5 38:11) b
+          (literal (position 38:5 38:6) 1)))
+      (expression-stmt (position 39:5 39:12)
+        (worker-async-send-action (position 39:5 39:11) a
+          (literal (position 39:5 39:6) 2)))
+      (expression-stmt (position 40:5 40:12)
+        (worker-async-send-action (position 40:5 40:11) c
+          (literal (position 40:5 40:6) 3)))
+      (var-def (position 41:5 41:22)
+        (variable (position 41:5 41:22) r (position 41:12 41:13) (type
+          (union-type (position 41:5 41:11)
+            (error-type (position 41:5 41:10))
+            (value-type (position 41:10 41:11) null))) (expr
+          (worker-flush-action (position 41:16 41:21)))))
+      (expression-stmt (position 42:5 42:54)
+        (invocation (position 42:5 42:53) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (ternary-expr (position 42:16 42:52)
+            (type-test-expr is (position 42:16 42:26)
+              (simple-var-ref (position 42:16 42:17) r (position 42:16 42:17))
+              (error-type (position 42:21 42:26)))
+            (invocation (position 42:29 42:40) message (position 42:31 42:38) expr:
+              (simple-var-ref (position 42:29 42:30) r (position 42:29 42:30)) ())
+            (literal (position 42:43 42:52) flushed)))))))
+  (function (position 45:1 48:2) main (position 45:17 45:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 45:24 48:2)
+      (var-def (position 46:5 46:32)
+        (variable (position 46:5 46:32) r (position 46:12 46:13) (type
+          (union-type (position 46:5 46:11)
+            (error-type (position 46:5 46:10))
+            (value-type (position 46:10 46:11) null))) (expr
+          (trap-expr (position 46:16 46:31)
+            (invocation (position 46:21 46:31) flushAll (position 46:21 46:29) ())))))
+      (expression-stmt (position 47:5 47:57)
+        (invocation (position 47:5 47:56) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (ternary-expr (position 47:16 47:55)
+            (type-test-expr is (position 47:16 47:26)
+              (simple-var-ref (position 47:16 47:17) r (position 47:16 47:17))
+              (error-type (position 47:21 47:26)))
+            (invocation (position 47:29 47:40) message (position 47:31 47:38) expr:
+              (simple-var-ref (position 47:29 47:30) r (position 47:29 47:30)) ())
+            (literal (position 47:43 47:55) terminated))))))))

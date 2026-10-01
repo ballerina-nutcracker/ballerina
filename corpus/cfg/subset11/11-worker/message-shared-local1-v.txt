@@ -1,0 +1,66 @@
+(main
+  (bb0 () ()
+    (var-def (position 23:5 23:19)
+      (variable (position 23:5 23:19) count (position 23:9 23:14) (type
+        (value-type (position 23:5 23:8) int)) (expr
+        (literal (position 23:17 23:18) 0))))
+    (named-worker (position 24:5 29:6) a (
+      (return-type-desc (position 24:22 24:25)
+        (value-type (position 24:22 24:25) int)))
+      (block-function-body (position 24:26 29:6)
+        (var-def (position 25:9 25:29)
+          (variable (position 25:9 25:29) _ (position 25:13 25:14) (type
+            (value-type (position 25:9 25:12) int)) (expr
+            (worker-receive-action (position 25:17 25:28) function))))
+        (compound-assignment (position 26:9 26:21) +
+          (simple-var-ref (position 26:9 26:14) count (position 26:9 26:14))
+          (literal (position 26:18 26:20) 10))
+        (expression-stmt (position 27:9 27:23)
+          (worker-async-send-action (position 27:9 27:22) function
+            (literal (position 27:9 27:10) 1)))
+        (return (position 28:9 28:22)
+          (simple-var-ref (position 28:16 28:21) count (position 28:16 28:21)))))
+    (assignment (position 30:5 30:15)
+      (simple-var-ref (position 30:5 30:10) count (position 30:5 30:10))
+      (literal (position 30:13 30:14) 5))
+    (expression-stmt (position 31:5 31:12)
+      (worker-async-send-action (position 31:5 31:11) a
+        (literal (position 31:5 31:6) 0)))
+    (var-def (position 32:5 32:18)
+      (variable (position 32:5 32:18) _ (position 32:9 32:10) (type
+        (value-type (position 32:5 32:8) int)) (expr
+        (worker-receive-action (position 32:13 32:17) a))))
+    (expression-stmt (position 33:5 33:23)
+      (invocation (position 33:5 33:22) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:21) count (position 33:16 33:21)))))
+    (compound-assignment (position 34:5 34:18) +
+      (simple-var-ref (position 34:5 34:10) count (position 34:5 34:10))
+      (literal (position 34:14 34:17) 100))
+    (var-def (position 35:5 35:20)
+      (variable (position 35:5 35:20) r (position 35:9 35:10) (type
+        (value-type (position 35:5 35:8) int)) (expr
+        (single-wait-action (position 35:13 35:19)
+          (simple-var-ref (position 35:18 35:19) a (position 35:18 35:19))))))
+    (expression-stmt (position 36:5 36:31)
+      (invocation (position 36:5 36:30) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:17) r (position 36:16 36:17))
+        (literal (position 36:19 36:22)  )
+        (simple-var-ref (position 36:24 36:29) count (position 36:24 36:29)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 25:9 25:29)
+      (variable (position 25:9 25:29) _ (position 25:13 25:14) (type
+        (value-type (position 25:9 25:12) int)) (expr
+        (worker-receive-action (position 25:17 25:28) function))))
+    (compound-assignment (position 26:9 26:21) +
+      (simple-var-ref (position 26:9 26:14) count (position 26:9 26:14))
+      (literal (position 26:18 26:20) 10))
+    (expression-stmt (position 27:9 27:23)
+      (worker-async-send-action (position 27:9 27:22) function
+        (literal (position 27:9 27:10) 1)))
+    (return (position 28:9 28:22)
+      (simple-var-ref (position 28:16 28:21) count (position 28:16 28:21)))
+  )
+)

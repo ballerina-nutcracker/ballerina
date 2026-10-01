@@ -1,0 +1,207 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:26) AErr (position 19:6 19:10)
+    (error-type (position 19:20 19:25)))
+  (type-definition (position 21:1 21:26) BErr (position 21:6 21:10)
+    (error-type (position 21:20 21:25)))
+  (function (position 23:1 25:2) failA (position 23:10 23:15) (
+    (variable (position 23:16 23:28) flag (position 23:24 23:28) (type
+      (value-type (position 23:16 23:23) boolean)))) (
+    (return-type-desc (position 23:38 23:43)
+      (union-type (position 23:38 23:43)
+        (user-defined-type (position 23:38 23:42) AErr (position 23:38 23:42))
+        (value-type (position 23:42 23:43) null))))
+    (block-function-body (position 23:44 25:2)
+      (return (position 24:5 24:47)
+        (ternary-expr (position 24:12 24:46)
+          (simple-var-ref (position 24:12 24:16) flag (position 24:12 24:16))
+          (error-constructor-expr (position 24:19 24:41)
+            (user-defined-type (position 24:25 24:29) AErr (position 24:25 24:29)) (
+            (literal (position 24:30 24:40) a failed)))
+          (literal (position 24:44 24:46) <nil>)))))
+  (function (position 27:1 29:2) failB (position 27:10 27:15) (
+    (variable (position 27:16 27:28) flag (position 27:24 27:28) (type
+      (value-type (position 27:16 27:23) boolean)))) (
+    (return-type-desc (position 27:38 27:43)
+      (union-type (position 27:38 27:43)
+        (user-defined-type (position 27:38 27:42) BErr (position 27:38 27:42))
+        (value-type (position 27:42 27:43) null))))
+    (block-function-body (position 27:44 29:2)
+      (return (position 28:5 28:47)
+        (ternary-expr (position 28:12 28:46)
+          (simple-var-ref (position 28:12 28:16) flag (position 28:12 28:16))
+          (error-constructor-expr (position 28:19 28:41)
+            (user-defined-type (position 28:25 28:29) BErr (position 28:25 28:29)) (
+            (literal (position 28:30 28:40) b failed)))
+          (literal (position 28:44 28:46) <nil>)))))
+  (function (position 31:1 43:2) receives (position 31:10 31:18) (
+    (variable (position 31:19 31:34) failing (position 31:27 31:34) (type
+      (value-type (position 31:19 31:26) boolean)))) (
+    (return-type-desc (position 31:44 31:50)
+      (value-type (position 31:44 31:50) string)))
+    (block-function-body (position 31:51 43:2)
+      (named-worker (position 32:5 35:6) a (
+        (return-type-desc (position 32:22 32:27)
+          (union-type (position 32:22 32:27)
+            (user-defined-type (position 32:22 32:26) AErr (position 32:22 32:26))
+            (value-type (position 32:26 32:27) null))))
+        (block-function-body (position 32:28 35:6)
+          (expression-stmt (position 33:9 33:30)
+            (checked-expr (position 33:9 33:29)
+              (invocation (position 33:15 33:29) failA (position 33:15 33:20) (
+                (simple-var-ref (position 33:21 33:28) failing (position 33:21 33:28))))))
+          (expression-stmt (position 34:9 34:23)
+            (worker-async-send-action (position 34:9 34:22) function
+              (literal (position 34:9 34:10) 1)))))
+      (named-worker (position 36:5 39:6) b (
+        (return-type-desc (position 36:22 36:27)
+          (union-type (position 36:22 36:27)
+            (user-defined-type (position 36:22 36:26) BErr (position 36:22 36:26))
+            (value-type (position 36:26 36:27) null))))
+        (block-function-body (position 36:28 39:6)
+          (expression-stmt (position 37:9 37:30)
+            (checked-expr (position 37:9 37:29)
+              (invocation (position 37:15 37:29) failB (position 37:15 37:20) (
+                (simple-var-ref (position 37:21 37:28) failing (position 37:21 37:28))))))
+          (expression-stmt (position 38:9 38:23)
+            (worker-async-send-action (position 38:9 38:22) function
+              (literal (position 38:9 38:10) 2)))))
+      (var-def (position 40:5 40:23)
+        (variable (position 40:5 40:23) x (position 40:14 40:15) (type
+          (union-type (position 40:5 40:13)
+            (value-type (position 40:5 40:8) int)
+            (user-defined-type (position 40:9 40:13) AErr (position 40:9 40:13)))) (expr
+          (worker-receive-action (position 40:18 40:22) a))))
+      (var-def (position 41:5 41:39)
+        (variable (position 41:5 41:39) r (position 41:28 41:29) (type
+          (union-type (position 41:5 41:27)
+            (record-type (position 41:5 41:22)
+              (field (position 41:14 41:20) b
+                (value-type (position 41:14 41:17) int)))
+            (user-defined-type (position 41:23 41:27) BErr (position 41:23 41:27)))) (expr
+          (worker-multiple-receive-action (position 41:32 41:38) b:b))))
+      (return (position 42:5 42:102)
+        (binary-expr (position 42:12 42:101) +
+          (binary-expr (position 42:12 42:58) +
+            (group-expr (position 42:12 42:52)
+              (ternary-expr (position 42:13 42:51)
+                (type-test-expr is (position 42:13 42:22)
+                  (simple-var-ref (position 42:13 42:14) x (position 42:13 42:14))
+                  (user-defined-type (position 42:18 42:22) AErr (position 42:18 42:22)))
+                (invocation (position 42:25 42:36) message (position 42:27 42:34) expr:
+                  (simple-var-ref (position 42:25 42:26) x (position 42:25 42:26)) ())
+                (invocation (position 42:39 42:51) toString (position 42:41 42:49) expr:
+                  (simple-var-ref (position 42:39 42:40) x (position 42:39 42:40)) ())))
+            (literal (position 42:55 42:58)  ))
+          (group-expr (position 42:61 42:101)
+            (ternary-expr (position 42:62 42:100)
+              (type-test-expr is (position 42:62 42:71)
+                (simple-var-ref (position 42:62 42:63) r (position 42:62 42:63))
+                (user-defined-type (position 42:67 42:71) BErr (position 42:67 42:71)))
+              (invocation (position 42:74 42:85) message (position 42:76 42:83) expr:
+                (simple-var-ref (position 42:74 42:75) r (position 42:74 42:75)) ())
+              (invocation (position 42:88 42:100) toString (position 42:90 42:98) expr:
+                (simple-var-ref (position 42:88 42:89) r (position 42:88 42:89)) ())))))))
+  (function (position 45:1 55:2) sends (position 45:10 45:15) () (
+    (return-type-desc (position 45:26 45:33)
+      (value-type (position 45:26 45:33) boolean)))
+    (block-function-body (position 45:34 55:2)
+      (named-worker (position 46:5 50:6) a (
+        (return-type-desc (position 46:22 46:27)
+          (union-type (position 46:22 46:27)
+            (user-defined-type (position 46:22 46:26) AErr (position 46:22 46:26))
+            (value-type (position 46:26 46:27) null))))
+        (block-function-body (position 46:28 50:6)
+          (expression-stmt (position 47:9 47:28)
+            (checked-expr (position 47:9 47:27)
+              (invocation (position 47:15 47:27) failA (position 47:15 47:20) (
+                (literal (position 47:21 47:26) false)))))
+          (var-def (position 48:9 48:29)
+            (variable (position 48:9 48:29) _ (position 48:13 48:14) (type
+              (value-type (position 48:9 48:12) int)) (expr
+              (worker-receive-action (position 48:17 48:28) function))))
+          (var-def (position 49:9 49:29)
+            (variable (position 49:9 49:29) _ (position 49:13 49:14) (type
+              (value-type (position 49:9 49:12) int)) (expr
+              (worker-receive-action (position 49:17 49:28) function))))))
+      (expression-stmt (position 51:5 51:12)
+        (worker-async-send-action (position 51:5 51:11) a
+          (literal (position 51:5 51:6) 1)))
+      (var-def (position 52:5 52:29)
+        (variable (position 52:5 52:29) flushed (position 52:11 52:18) (type
+          (union-type (position 52:5 52:10)
+            (user-defined-type (position 52:5 52:9) AErr (position 52:5 52:9))
+            (value-type (position 52:9 52:10) null))) (expr
+          (worker-flush-action (position 52:21 52:28) a))))
+      (var-def (position 53:5 53:26)
+        (variable (position 53:5 53:26) sent (position 53:11 53:15) (type
+          (union-type (position 53:5 53:10)
+            (user-defined-type (position 53:5 53:9) AErr (position 53:5 53:9))
+            (value-type (position 53:9 53:10) null))) (expr
+          (worker-sync-send-action (position 53:18 53:25) a
+            (literal (position 53:18 53:19) 2)))))
+      (return (position 54:5 54:40)
+        (binary-expr (position 54:12 54:39) &&
+          (type-test-expr is (position 54:12 54:25)
+            (simple-var-ref (position 54:12 54:19) flushed (position 54:12 54:19))
+            (value-type (position 54:23 54:25) null))
+          (type-test-expr is (position 54:29 54:39)
+            (simple-var-ref (position 54:29 54:33) sent (position 54:29 54:33))
+            (value-type (position 54:37 54:39) null))))))
+  (function (position 57:1 65:2) fromDefault (position 57:10 57:21) (
+    (variable (position 57:22 57:37) failing (position 57:30 57:37) (type
+      (value-type (position 57:22 57:29) boolean)))) (
+    (return-type-desc (position 57:47 57:58)
+      (union-type (position 57:47 57:58)
+        (value-type (position 57:47 57:53) string)
+        (user-defined-type (position 57:54 57:58) BErr (position 57:54 57:58)))))
+    (block-function-body (position 57:59 65:2)
+      (named-worker (position 58:5 61:6) a (
+        (return-type-desc (position 58:22 58:28)
+          (value-type (position 58:22 58:28) string)))
+        (block-function-body (position 58:29 61:6)
+          (var-def (position 59:9 59:34)
+            (variable (position 59:9 59:34) r (position 59:18 59:19) (type
+              (union-type (position 59:9 59:17)
+                (value-type (position 59:9 59:12) int)
+                (user-defined-type (position 59:13 59:17) BErr (position 59:13 59:17)))) (expr
+              (worker-receive-action (position 59:22 59:33) function))))
+          (return (position 60:9 60:55)
+            (ternary-expr (position 60:16 60:54)
+              (type-test-expr is (position 60:16 60:25)
+                (simple-var-ref (position 60:16 60:17) r (position 60:16 60:17))
+                (user-defined-type (position 60:21 60:25) BErr (position 60:21 60:25)))
+              (invocation (position 60:28 60:39) message (position 60:30 60:37) expr:
+                (simple-var-ref (position 60:28 60:29) r (position 60:28 60:29)) ())
+              (invocation (position 60:42 60:54) toString (position 60:44 60:52) expr:
+                (simple-var-ref (position 60:42 60:43) r (position 60:42 60:43)) ())))))
+      (expression-stmt (position 62:5 62:26)
+        (checked-expr (position 62:5 62:25)
+          (invocation (position 62:11 62:25) failB (position 62:11 62:16) (
+            (simple-var-ref (position 62:17 62:24) failing (position 62:17 62:24))))))
+      (expression-stmt (position 63:5 63:12)
+        (worker-async-send-action (position 63:5 63:11) a
+          (literal (position 63:5 63:6) 5)))
+      (return (position 64:5 64:19)
+        (single-wait-action (position 64:12 64:18)
+          (simple-var-ref (position 64:17 64:18) a (position 64:17 64:18))))))
+  (function (position 67:1 72:2) main (position 67:17 67:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 67:24 72:2)
+      (expression-stmt (position 68:5 68:33)
+        (invocation (position 68:5 68:32) io (position 68:5 68:7) println (position 68:8 68:15) (
+          (invocation (position 68:16 68:31) receives (position 68:16 68:24) (
+            (literal (position 68:25 68:30) false))))))
+      (expression-stmt (position 69:5 69:32)
+        (invocation (position 69:5 69:31) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (invocation (position 69:16 69:30) receives (position 69:16 69:24) (
+            (literal (position 69:25 69:29) true))))))
+      (expression-stmt (position 70:5 70:25)
+        (invocation (position 70:5 70:24) io (position 70:5 70:7) println (position 70:8 70:15) (
+          (invocation (position 70:16 70:23) sends (position 70:16 70:21) ()))))
+      (expression-stmt (position 71:5 71:36)
+        (invocation (position 71:5 71:35) io (position 71:5 71:7) println (position 71:8 71:15) (
+          (invocation (position 71:16 71:34) fromDefault (position 71:16 71:27) (
+            (literal (position 71:28 71:33) false)))))))))

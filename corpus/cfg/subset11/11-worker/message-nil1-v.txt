@@ -1,0 +1,95 @@
+(main
+  (bb0 () ()
+    (named-worker (position 23:5 28:6) a (
+      (return-type-desc (position 23:22 23:26)
+        (union-type (position 23:22 23:26)
+          (value-type (position 23:22 23:25) int)
+          (value-type (position 23:25 23:26) null))))
+      (block-function-body (position 23:27 28:6)
+        (var-def (position 24:9 24:30)
+          (variable (position 24:9 24:30) x (position 24:14 24:15) (type
+            (union-type (position 24:9 24:13)
+              (value-type (position 24:9 24:12) int)
+              (value-type (position 24:12 24:13) null))) (expr
+            (worker-receive-action (position 24:18 24:29) function))))
+        (var-def (position 25:9 25:30)
+          (variable (position 25:9 25:30) y (position 25:14 25:15) (type
+            (union-type (position 25:9 25:13)
+              (value-type (position 25:9 25:12) int)
+              (value-type (position 25:12 25:13) null))) (expr
+            (worker-receive-action (position 25:18 25:29) function))))
+        (expression-stmt (position 26:9 26:24)
+          (worker-async-send-action (position 26:9 26:23) function
+            (literal (position 26:9 26:11) <nil>)))
+        (return (position 27:9 27:44)
+          (ternary-expr (position 27:16 27:43)
+            (binary-expr (position 27:16 27:34) &&
+              (type-test-expr is (position 27:16 27:23)
+                (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))
+                (value-type (position 27:21 27:23) null))
+              (type-test-expr is (position 27:27 27:34)
+                (simple-var-ref (position 27:27 27:28) y (position 27:27 27:28))
+                (value-type (position 27:32 27:34) null)))
+            (literal (position 27:37 27:39) <nil>)
+            (literal (position 27:42 27:43) 1)))))
+    (expression-stmt (position 29:5 29:13)
+      (worker-async-send-action (position 29:5 29:12) a
+        (literal (position 29:5 29:7) <nil>)))
+    (expression-stmt (position 30:5 30:14)
+      (worker-sync-send-action (position 30:5 30:13) a
+        (literal (position 30:5 30:7) <nil>)))
+    (var-def (position 31:5 31:17)
+      (variable (position 31:5 31:17) z (position 31:8 31:9) (type
+        (value-type (position 31:5 31:7) null)) (expr
+        (worker-receive-action (position 31:12 31:16) a))))
+    (var-def (position 32:5 32:21)
+      (variable (position 32:5 32:21) r (position 32:10 32:11) (type
+        (union-type (position 32:5 32:9)
+          (value-type (position 32:5 32:8) int)
+          (value-type (position 32:8 32:9) null))) (expr
+        (single-wait-action (position 32:14 32:20)
+          (simple-var-ref (position 32:19 32:20) a (position 32:19 32:20))))))
+    (expression-stmt (position 33:5 33:54)
+      (invocation (position 33:5 33:53) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (ternary-expr (position 33:16 33:52)
+          (binary-expr (position 33:16 33:34) &&
+            (type-test-expr is (position 33:16 33:23)
+              (simple-var-ref (position 33:16 33:17) z (position 33:16 33:17))
+              (value-type (position 33:21 33:23) null))
+            (type-test-expr is (position 33:27 33:34)
+              (simple-var-ref (position 33:27 33:28) r (position 33:27 33:28))
+              (value-type (position 33:32 33:34) null)))
+          (literal (position 33:37 33:42) nil)
+          (literal (position 33:45 33:52) other)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 24:9 24:30)
+      (variable (position 24:9 24:30) x (position 24:14 24:15) (type
+        (union-type (position 24:9 24:13)
+          (value-type (position 24:9 24:12) int)
+          (value-type (position 24:12 24:13) null))) (expr
+        (worker-receive-action (position 24:18 24:29) function))))
+    (var-def (position 25:9 25:30)
+      (variable (position 25:9 25:30) y (position 25:14 25:15) (type
+        (union-type (position 25:9 25:13)
+          (value-type (position 25:9 25:12) int)
+          (value-type (position 25:12 25:13) null))) (expr
+        (worker-receive-action (position 25:18 25:29) function))))
+    (expression-stmt (position 26:9 26:24)
+      (worker-async-send-action (position 26:9 26:23) function
+        (literal (position 26:9 26:11) <nil>)))
+    (return (position 27:9 27:44)
+      (ternary-expr (position 27:16 27:43)
+        (binary-expr (position 27:16 27:34) &&
+          (type-test-expr is (position 27:16 27:23)
+            (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))
+            (value-type (position 27:21 27:23) null))
+          (type-test-expr is (position 27:27 27:34)
+            (simple-var-ref (position 27:27 27:28) y (position 27:27 27:28))
+            (value-type (position 27:32 27:34) null)))
+        (literal (position 27:37 27:39) <nil>)
+        (literal (position 27:42 27:43) 1)))
+  )
+)

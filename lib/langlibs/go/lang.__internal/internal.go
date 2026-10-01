@@ -116,6 +116,13 @@ func initInternalModule(rt *runtime.Runtime) {
 	registry := &listenerRegistry{registered: make(map[values.BalValue]struct{})}
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "configurableValue", configurableValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "createWorkerMessage", createWorkerMessage)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "setWorkerMessageValue", setWorkerMessageValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "getWorkerMessageValue", getWorkerMessageValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "getWorkerMessageValues", getWorkerMessageValues)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "waitWorkerMessageReceived", waitWorkerMessageReceived)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "flushWorkerMessages", flushWorkerMessages)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "awaitWorkerMessageDelivery", awaitWorkerMessageDelivery)
 }
 
 // listenerRegistry records every listener object registered with any module

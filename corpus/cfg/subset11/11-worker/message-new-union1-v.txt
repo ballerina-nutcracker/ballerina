@@ -1,0 +1,74 @@
+(IntFn
+  (init
+    (bb0 () ()
+      (assignment (position 24:9 24:34)
+        (field-based-access (position 24:9 24:20) result (position 24:14 24:20)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (invocation (position 24:23 24:33) callback (position 24:23 24:31) ()))
+    )
+  )
+)
+(StringFn
+  (init
+    (bb0 () ()
+      (assignment (position 32:9 32:34)
+        (field-based-access (position 32:9 32:20) result (position 32:14 32:20)
+          (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+        (invocation (position 32:23 32:33) callback (position 32:23 32:31) ()))
+    )
+  )
+)
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 37:5 42:8)
+      (variable (position 37:5 42:8) local (position 37:20 37:25) (type
+        (union-type (position 37:5 37:19)
+          (user-defined-type (position 37:5 37:10) IntFn (position 37:5 37:10))
+          (user-defined-type (position 37:11 37:19) StringFn (position 37:11 37:19)))) (expr
+        (new (position 37:28 42:7) (
+          (lambda (position 37:33 42:6)
+            (function (position 37:33 42:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 37:53 37:56)
+                (value-type (position 37:53 37:56) int)))
+              (block-function-body (position 37:57 42:6)
+                (named-worker (position 38:9 40:10) w (
+                  (return-type-desc (position <built-in>)
+                    (value-type (position <built-in>) null)))
+                  (block-function-body (position 38:18 40:10)
+                    (expression-stmt (position 39:13 39:27)
+                      (worker-async-send-action (position 39:13 39:26) function
+                        (literal (position 39:13 39:14) 2)))))
+                (return (position 41:9 41:21)
+                  (worker-receive-action (position 41:16 41:20) w))))))))))
+    (type-test-expr is (position 43:8 43:22)
+      (simple-var-ref (position 43:8 43:13) local (position 43:8 43:13))
+      (user-defined-type (position 43:17 43:22) IntFn (position 43:17 43:22)))
+  )
+  (bb1 (bb0) (bb2)
+    (expression-stmt (position 44:9 44:34)
+      (invocation (position 44:9 44:33) io (position 44:9 44:11) println (position 44:12 44:19) (
+        (field-based-access (position 44:20 44:32) result (position 44:26 44:32)
+          (simple-var-ref (position 44:20 44:25) local (position 44:20 44:25))))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+($anonFunc$_0
+  (bb0 () ()
+    (named-worker (position 38:9 40:10) w (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 38:18 40:10)
+        (expression-stmt (position 39:13 39:27)
+          (worker-async-send-action (position 39:13 39:26) function
+            (literal (position 39:13 39:14) 2)))))
+    (return (position 41:9 41:21)
+      (worker-receive-action (position 41:16 41:20) w))
+  )
+)
+(worker w
+  (bb0 () ()
+    (expression-stmt (position 39:13 39:27)
+      (worker-async-send-action (position 39:13 39:26) function
+        (literal (position 39:13 39:14) 2)))
+  )
+)
