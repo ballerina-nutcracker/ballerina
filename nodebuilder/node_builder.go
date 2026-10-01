@@ -31,6 +31,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 
 	balCommon "github.com/ballerina-nutcracker/ballerina/common"
+	"github.com/ballerina-nutcracker/ballerina/common/constants"
 )
 
 type nodeBuilder struct {
@@ -357,6 +358,141 @@ func (n *nodeBuilder) transformActionOrExprKind(node cst.Node) (ast.BLangActionO
 	}
 }
 
+// transformValueActionOrExpr transforms an action or expression whose value is
+// used, which an async send doesn't have.
+func (n *nodeBuilder) transformValueActionOrExpr(node cst.Node) ast.BLangActionOrExpression {
+	if node.Kind() == cst.ASYNC_SEND_ACTION {
+		n.cx.SyntaxError("async send action can only be used as a statement", n.getPosition(node))
+		return n.badExprOrAction(node)
+	}
+	return n.transformActionOrExpr(node)
+}
+
+// sendsWorkerMessage reports whether expr is a send, possibly under check.
+func sendsWorkerMessage(expr ast.BLangActionOrExpression) bool {
+	switch expr := expr.(type) {
+	case *ast.BLangWorkerAsyncSendAction, *ast.BLangWorkerSyncSendAction:
+		return true
+	case *ast.BLangCheckedExpr:
+		return sendsWorkerMessage(expr.Expr)
+	case *ast.BLangCheckPanickedExpr:
+		return sendsWorkerMessage(expr.Expr)
+	case *ast.BLangAlternateWaitAction,
+		*ast.BLangAnnotAccessExpr,
+		*ast.BLangArrowFunction,
+		*ast.BLangBadExprOrAction,
+		*ast.BLangBinaryExpr,
+		*ast.BLangClientResourceAccessAction,
+		*ast.BLangCommitExpr,
+		*ast.BLangConfigurableDefaultExpr,
+		*ast.BLangConstRef,
+		*ast.BLangDefaultArg,
+		*ast.BLangErrorConstructorExpr,
+		*ast.BLangFieldBaseAccess,
+		*ast.BLangGroupExpr,
+		*ast.BLangIndexBasedAccess,
+		*ast.BLangInferredTypedescDefault,
+		*ast.BLangInvocation,
+		*ast.BLangLambdaFunction,
+		*ast.BLangListConstructorExpr,
+		*ast.BLangLiteral,
+		*ast.BLangMappingConstructorExpr,
+		*ast.BLangMultipleWaitAction,
+		*ast.BLangNamedArgsExpression,
+		*ast.BLangNewExpression,
+		*ast.BLangNilConditionalExpr,
+		*ast.BLangNumericLiteral,
+		*ast.BLangQueryExpr,
+		*ast.BLangRemoteMethodCallAction,
+		*ast.BLangRequiredDefaultValueExpr,
+		*ast.BLangSingleWaitAction,
+		*ast.BLangStartAction,
+		*ast.BLangTemplateExpr,
+		*ast.BLangTernaryExpr,
+		*ast.BLangTrapExpr,
+		*ast.BLangTypeConversionExpr,
+		*ast.BLangTypeTestExpr,
+		*ast.BLangTypedescExpr,
+		*ast.BLangUnaryExpr,
+		*ast.BLangVarRef,
+		*ast.BLangWildCardBindingPattern,
+		*ast.BLangWorkerFlushAction,
+		*ast.BLangWorkerMultipleReceiveAction,
+		*ast.BLangWorkerReceiveAction,
+		*ast.BLangXMLCommentLiteral,
+		*ast.BLangXMLElementLiteral,
+		*ast.BLangXMLFilterExpression,
+		*ast.BLangXMLPILiteral,
+		*ast.BLangXMLSequenceLiteral,
+		*ast.BLangXMLStepExpression,
+		*ast.BLangXMLTemplateExpr,
+		*ast.BLangXMLTextLiteral,
+		*ast.AbstractExpression:
+		return false
+	}
+	return false
+}
+
+func isWorkerMessageActionNode(node ast.BLangActionOrExpression) bool {
+	switch node.(type) {
+	case *ast.BLangWorkerAsyncSendAction, *ast.BLangWorkerSyncSendAction, *ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerMultipleReceiveAction, *ast.BLangWorkerFlushAction:
+		return true
+	case *ast.BLangAlternateWaitAction,
+		*ast.BLangAnnotAccessExpr,
+		*ast.BLangArrowFunction,
+		*ast.BLangBadExprOrAction,
+		*ast.BLangBinaryExpr,
+		*ast.BLangCheckPanickedExpr,
+		*ast.BLangCheckedExpr,
+		*ast.BLangClientResourceAccessAction,
+		*ast.BLangCommitExpr,
+		*ast.BLangConfigurableDefaultExpr,
+		*ast.BLangConstRef,
+		*ast.BLangDefaultArg,
+		*ast.BLangErrorConstructorExpr,
+		*ast.BLangFieldBaseAccess,
+		*ast.BLangGroupExpr,
+		*ast.BLangIndexBasedAccess,
+		*ast.BLangInferredTypedescDefault,
+		*ast.BLangInvocation,
+		*ast.BLangLambdaFunction,
+		*ast.BLangListConstructorExpr,
+		*ast.BLangLiteral,
+		*ast.BLangMappingConstructorExpr,
+		*ast.BLangMultipleWaitAction,
+		*ast.BLangNamedArgsExpression,
+		*ast.BLangNewExpression,
+		*ast.BLangNilConditionalExpr,
+		*ast.BLangNumericLiteral,
+		*ast.BLangQueryExpr,
+		*ast.BLangRemoteMethodCallAction,
+		*ast.BLangRequiredDefaultValueExpr,
+		*ast.BLangSingleWaitAction,
+		*ast.BLangStartAction,
+		*ast.BLangTemplateExpr,
+		*ast.BLangTernaryExpr,
+		*ast.BLangTrapExpr,
+		*ast.BLangTypeConversionExpr,
+		*ast.BLangTypeTestExpr,
+		*ast.BLangTypedescExpr,
+		*ast.BLangUnaryExpr,
+		*ast.BLangVarRef,
+		*ast.BLangWildCardBindingPattern,
+		*ast.BLangXMLCommentLiteral,
+		*ast.BLangXMLElementLiteral,
+		*ast.BLangXMLFilterExpression,
+		*ast.BLangXMLPILiteral,
+		*ast.BLangXMLSequenceLiteral,
+		*ast.BLangXMLStepExpression,
+		*ast.BLangXMLTemplateExpr,
+		*ast.BLangXMLTextLiteral,
+		*ast.AbstractExpression:
+		return false
+	}
+	return false
+}
+
 func (n *nodeBuilder) transformExpr(node cst.Node) ast.BLangExpression {
 	expr, ok := n.transformExprKind(node)
 	if !ok {
@@ -465,6 +601,9 @@ func (n *nodeBuilder) transformExprKind(node cst.Node) (ast.BLangExpression, boo
 		return n.transformWildcardBindingPattern(node)
 	case cst.TypeBasicLiteralNode:
 		return n.transformBasicLiteral(node)
+	case cst.TypeAsyncSendActionNode, cst.TypeSyncSendActionNode, cst.TypeReceiveActionNode, cst.TypeFlushActionNode:
+		n.unimplemented("worker message send/receive is not supported here", node)
+		return nil, false
 	default:
 		n.rejectNode(node, fmt.Sprintf("transformExprKind: unsupported node kind %s", node.Kind()))
 		return nil, false
@@ -2826,7 +2965,7 @@ func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.N
 	if !n.expectToken(cst.GetAssignmentStatementEqualsToken(n.unit, assignmentStatementNode)) {
 		return nil, false
 	}
-	rhsExpr := n.transformActionOrExpr(cst.GetAssignmentStatementExpression(n.unit, assignmentStatementNode))
+	rhsExpr := n.transformValueActionOrExpr(cst.GetAssignmentStatementExpression(n.unit, assignmentStatementNode))
 	if !n.expectToken(cst.GetAssignmentStatementSemicolonToken(n.unit, assignmentStatementNode)) {
 		return nil, false
 	}
@@ -2843,6 +2982,10 @@ func (n *nodeBuilder) transformCompoundAssignmentStatement(compoundAssignmentStm
 		return nil, false
 	}
 	rhsExpr := n.transformActionOrExpr(cst.GetCompoundAssignmentStatementRhsExpression(n.unit, compoundAssignmentStmtNode))
+	if isWorkerMessageActionNode(rhsExpr) {
+		n.unimplemented("worker message send/receive is not supported here", cst.GetCompoundAssignmentStatementRhsExpression(n.unit, compoundAssignmentStmtNode))
+		return nil, false
+	}
 	if !n.expectToken(cst.GetCompoundAssignmentStatementSemicolonToken(n.unit, compoundAssignmentStmtNode)) {
 		return nil, false
 	}
@@ -2898,7 +3041,7 @@ func (n *nodeBuilder) transformVarDefInitializer(equalsToken cst.Node, initializ
 	if !initializer.IsPresent() {
 		return nil, true
 	}
-	return n.transformActionOrExpr(initializer), true
+	return n.transformValueActionOrExpr(initializer), true
 }
 
 func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBindingPattern cst.Node, equalsToken cst.Node, initializer cst.Node, initializerRequired bool, finalKeyword cst.Node) (*ast.BLangVariableDef, bool) {
@@ -3115,7 +3258,7 @@ func (n *nodeBuilder) transformReturnStatement(returnStatementNode cst.Node) (*a
 	pos := n.getPosition(returnStatementNode)
 	var expr ast.BLangActionOrExpression
 	if cst.GetReturnStatementExpression(n.unit, returnStatementNode).IsPresent() {
-		expr = n.transformActionOrExpr(cst.GetReturnStatementExpression(n.unit, returnStatementNode))
+		expr = n.transformValueActionOrExpr(cst.GetReturnStatementExpression(n.unit, returnStatementNode))
 	} else {
 		expr = ast.NewBLangLiteral(pos, ast.LiteralKindNil, nil, "", false)
 	}
@@ -3171,7 +3314,7 @@ func (n *nodeBuilder) transformForEachStatement(forEachStatementNode cst.Node) (
 	if !ok || !n.expectToken(cst.GetForEachStatementInKeyword(n.unit, forEachStatementNode)) {
 		return nil, false
 	}
-	collection := n.transformActionOrExpr(cst.GetForEachStatementActionOrExpressionNode(n.unit, forEachStatementNode))
+	collection := n.transformValueActionOrExpr(cst.GetForEachStatementActionOrExpressionNode(n.unit, forEachStatementNode))
 	body, ok := n.transformBlockStatement(cst.GetForEachStatementBlockStatement(n.unit, forEachStatementNode))
 	if !ok {
 		return nil, false
@@ -3228,7 +3371,7 @@ func (n *nodeBuilder) transformMatchStatement(matchStatementNode cst.Node) (*ast
 		return nil, false
 	}
 	matchStatement := &ast.BLangMatchStatement{}
-	matchStatement.Expr = n.transformActionOrExpr(cst.GetMatchStatementCondition(n.unit, matchStatementNode))
+	matchStatement.Expr = n.transformValueActionOrExpr(cst.GetMatchStatementCondition(n.unit, matchStatementNode))
 	if !n.expectToken(cst.GetMatchStatementOpenBrace(n.unit, matchStatementNode)) {
 		return nil, false
 	}
@@ -3527,7 +3670,7 @@ func (n *nodeBuilder) transformBracedExpression(bracedExpression cst.Node) (*ast
 
 // transformBracedAction transforms a parenthesized action into the action it encloses.
 func (n *nodeBuilder) transformBracedAction(bracedAction cst.Node) (ast.BLangActionOrExpression, bool) {
-	return transformBraced(n, bracedAction, n.transformActionOrExpr)
+	return transformBraced(n, bracedAction, n.transformValueActionOrExpr)
 }
 
 // transformBracedInnerExpression checks the parentheses of a braced expression and transforms the expression
@@ -3598,7 +3741,7 @@ func (n *nodeBuilder) transformCheckExpression(checkExpression cst.Node) (ast.BL
 	pos := n.getPosition(checkExpression)
 	// we are deviating from the spec here (https://ballerina.io/spec/lang/master/#section_6.33) check is only suppose
 	// to work with expression but jBallerina also allow remote method calls (which is an action)
-	expr := n.transformActionOrExpr(cst.GetCheckExpressionExpression(n.unit, checkExpression))
+	expr := n.transformValueActionOrExpr(cst.GetCheckExpressionExpression(n.unit, checkExpression))
 	if checkKeyword.Kind() == cst.CHECK_KEYWORD {
 		checkedExpr := &ast.BLangCheckedExpr{}
 		checkedExpr.SetPosition(pos)
@@ -3964,9 +4107,16 @@ func (n *nodeBuilder) transformTrapExpression(trapExpression cst.Node) (*ast.BLa
 	if !n.expectNode(trapExpression) || !n.expectToken(cst.GetTrapExpressionTrapKeyword(n.unit, trapExpression)) {
 		return nil, false
 	}
+	expr := n.transformValueActionOrExpr(cst.GetTrapExpressionExpression(n.unit, trapExpression))
+	if sendsWorkerMessage(expr) {
+		// A trapped panic in the value would skip the send while the worker
+		// carries on, which pairing can't account for.
+		n.unimplemented("worker message send/receive is not supported here", cst.GetTrapExpressionExpression(n.unit, trapExpression))
+		return nil, false
+	}
 	trapExpr := &ast.BLangTrapExpr{}
 	trapExpr.SetPosition(n.getPosition(trapExpression))
-	trapExpr.Expr = n.transformActionOrExpr(cst.GetTrapExpressionExpression(n.unit, trapExpression))
+	trapExpr.Expr = expr
 	return trapExpr, true
 }
 
@@ -5727,32 +5877,103 @@ func (n *nodeBuilder) transformFlushAction(flushActionNode cst.Node) (ast.BLangA
 	if !n.expectNode(flushActionNode) {
 		return nil, false
 	}
-	n.unimplemented("worker flush is not supported", flushActionNode)
-	return nil, false
+	action := &ast.BLangWorkerFlushAction{}
+	action.SetPosition(n.getPosition(flushActionNode))
+	if peer := cst.GetFlushActionPeerWorker(n.unit, flushActionNode); peer.IsPresent() {
+		if cst.TypeOf(peer.Kind()) != cst.TypeSimpleNameReferenceNode {
+			n.rejectNode(peer, "flush peer is not a simple name")
+			return nil, false
+		}
+		workerPeer := n.createWorkerPeer(peer)
+		action.Peer = &workerPeer
+	}
+	return action, true
 }
 
 func (n *nodeBuilder) transformAsyncSendAction(asyncSendActionNode cst.Node) (ast.BLangActionOrExpression, bool) {
 	if !n.expectNode(asyncSendActionNode) {
 		return nil, false
 	}
-	n.unimplemented("worker message passing is not supported", asyncSendActionNode)
-	return nil, false
+	action := &ast.BLangWorkerAsyncSendAction{
+		Expr: n.transformExpr(cst.GetAsyncSendActionExpression(n.unit, asyncSendActionNode)),
+		Peer: n.createWorkerPeer(cst.GetAsyncSendActionPeerWorker(n.unit, asyncSendActionNode)),
+	}
+	action.SetPosition(n.getPosition(asyncSendActionNode))
+	return action, true
 }
 
 func (n *nodeBuilder) transformSyncSendAction(syncSendActionNode cst.Node) (ast.BLangActionOrExpression, bool) {
 	if !n.expectNode(syncSendActionNode) {
 		return nil, false
 	}
-	n.unimplemented("worker message passing is not supported", syncSendActionNode)
-	return nil, false
+	action := &ast.BLangWorkerSyncSendAction{
+		Expr: n.transformExpr(cst.GetSyncSendActionExpression(n.unit, syncSendActionNode)),
+		Peer: n.createWorkerPeer(cst.GetSyncSendActionPeerWorker(n.unit, syncSendActionNode)),
+	}
+	action.SetPosition(n.getPosition(syncSendActionNode))
+	return action, true
 }
 
 func (n *nodeBuilder) transformReceiveAction(receiveActionNode cst.Node) (ast.BLangActionOrExpression, bool) {
 	if !n.expectNode(receiveActionNode) {
 		return nil, false
 	}
-	n.unimplemented("worker message passing is not supported", receiveActionNode)
-	return nil, false
+	pos := n.getPosition(receiveActionNode)
+	switch workers := cst.GetReceiveActionReceiveWorkers(n.unit, receiveActionNode); cst.TypeOf(workers.Kind()) {
+	case cst.TypeSimpleNameReferenceNode:
+		action := &ast.BLangWorkerReceiveAction{Peer: n.createWorkerPeer(workers)}
+		action.SetPosition(pos)
+		return action, true
+	case cst.TypeReceiveFieldsNode:
+		action, ok := n.transformReceiveFields(workers)
+		if !ok {
+			return nil, false
+		}
+		action.SetPosition(pos)
+		return action, true
+	case cst.TypeAlternateReceiveNode:
+		n.unimplemented("alternate receive is not supported", receiveActionNode)
+		return nil, false
+	default:
+		n.rejectNode(workers, "unexpected receive workers")
+		return nil, false
+	}
+}
+
+func (n *nodeBuilder) transformReceiveFields(receiveFieldsNode cst.Node) (*ast.BLangWorkerMultipleReceiveAction, bool) {
+	action := &ast.BLangWorkerMultipleReceiveAction{}
+	fields := cst.GetReceiveFieldsReceiveFields(n.unit, receiveFieldsNode)
+	for field := range n.unit.Elements(fields) {
+		switch cst.TypeOf(field.Kind()) {
+		case cst.TypeSimpleNameReferenceNode:
+			peer := n.createWorkerPeer(field)
+			action.Fields = append(action.Fields, ast.BLangWorkerReceiveField{FieldName: peer.SourceName(), Peer: peer})
+		case cst.TypeReceiveFieldNode:
+			fieldName := n.transformIdentifier(cst.GetSimpleNameReferenceName(n.unit, cst.GetReceiveFieldFieldName(n.unit, field)))
+			action.Fields = append(action.Fields, ast.BLangWorkerReceiveField{
+				FieldName: fieldName.GetValue(),
+				Peer:      n.createWorkerPeer(cst.GetReceiveFieldPeerWorker(n.unit, field)),
+			})
+		default:
+			if field.IsToken() {
+				continue
+			}
+			n.rejectNode(field, "unexpected receive field")
+			return nil, false
+		}
+	}
+	return action, true
+}
+
+// createWorkerPeer records the peer of a message action. The `function`
+// keyword names the default worker.
+func (n *nodeBuilder) createWorkerPeer(nameRef cst.Node) ast.BLangWorkerPeer {
+	pos := n.getPosition(nameRef)
+	name := cst.GetSimpleNameReferenceName(n.unit, nameRef)
+	if name.Kind() == cst.FUNCTION_KEYWORD {
+		return ast.BLangWorkerPeer{Name: constants.DefaultWorkerName, Pos: pos}
+	}
+	return ast.BLangWorkerPeer{Name: n.transformIdentifier(name).GetValue(), Pos: pos}
 }
 
 func (n *nodeBuilder) transformCommitAction(commitActionNode cst.Node) (ast.BLangActionOrExpression, bool) {
