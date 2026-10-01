@@ -13921,7 +13921,7 @@ func (b *ballerinaParser) mergeQualifiedNameWithExpr(qualifiedName build.Transie
 			b.builder.AsyncSendActionPeerWorker(exprOrAction))
 	case cst.SYNC_SEND_ACTION:
 		newLhsExpr := b.mergeQualifiedNameWithExpr(qualifiedName, b.builder.SyncSendActionExpression(exprOrAction))
-		return b.builder.CreateAsyncSendActionNode(newLhsExpr, b.builder.SyncSendActionSyncSendToken(exprOrAction), b.builder.SyncSendActionPeerWorker(exprOrAction))
+		return b.builder.CreateSyncSendActionNode(newLhsExpr, b.builder.SyncSendActionSyncSendToken(exprOrAction), b.builder.SyncSendActionPeerWorker(exprOrAction))
 	case cst.FUNCTION_CALL:
 		return b.builder.CreateFunctionCallExpressionNode(qualifiedName, b.builder.FunctionCallExpressionOpenParenToken(exprOrAction),
 			b.builder.FunctionCallExpressionArguments(exprOrAction), b.builder.FunctionCallExpressionCloseParenToken(exprOrAction))
