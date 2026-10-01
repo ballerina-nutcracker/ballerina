@@ -1,7 +1,7 @@
 (package (position unknown)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (import-package (position unknown) ballerina (position 27:16 27:21) lang (position 27:16 27:21) xml (position 27:16 27:21) (as lang.xml (position 27:16 27:21)))
+  (import-package (position unknown) ballerina (position 29:13 29:18) lang (position 29:13 29:18) xml (position 29:13 29:18) (as lang.xml (position 29:13 29:18)))
   (function (position 20:1 33:2) main (position 20:17 20:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
@@ -61,7 +61,7 @@
                         (simple-var-ref (position 29:13 29:14) x (position 29:13 29:14))
                         (literal (position 29:13 29:18) <nil>)))
                       (lambda (position 29:13 29:18)
-                        (function (position 29:13 29:18) $xmlStep$main$1 (position 29:13 29:18) (
+                        (function (position 29:13 29:18) $xmlStep$main$$function$0 (position 29:13 29:18) (
                           (variable (position 29:13 29:18) $xmlStepItem (position 29:13 29:18))) ()
                           (expr-function-body (position 29:13 29:18)
                             (xml-filter-expression (position 29:14 29:18)
