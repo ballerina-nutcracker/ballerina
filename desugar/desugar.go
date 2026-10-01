@@ -108,7 +108,7 @@ func (ctx *packageContext) needsDefaultClosures(owner model.SymbolRef) bool {
 }
 
 func inferredLambda(expr ast.BLangActionOrExpression) *ast.BLangLambdaFunction {
-	switch expr := expr.(type) {
+	switch expr := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangGroupExpr:
 		return inferredLambda(expr.Expression)
 	case *ast.BLangLambdaFunction:

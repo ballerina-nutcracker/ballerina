@@ -1120,7 +1120,7 @@ func snapshotIfNeeded(ctx context, effect expressionEffect, pos bir.Location) ex
 }
 
 func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BLangActionOrExpression) (expressionEffect, bool) {
-	switch expr := expr.(type) {
+	switch expr := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangInvocation:
 		return generateCall(ctx, curBB, expr)
 	case *ast.BLangLiteral:

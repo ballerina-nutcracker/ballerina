@@ -46,7 +46,7 @@ func walkExpression(cx *functionContext, node ast.BLangActionOrExpression) ast.B
 }
 
 func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) desugaredNode[ast.BLangActionOrExpression] {
-	switch expr := node.(type) {
+	switch expr := node.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangBinaryExpr:
 		return walkBinaryExpr(cx, expr)
 	case *ast.BLangTernaryExpr:
