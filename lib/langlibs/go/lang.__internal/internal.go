@@ -157,7 +157,13 @@ func (l *latch) isOpen() bool {
 	}
 }
 
+// createLatch is the first step of starting a worker region, so it reports a
+// region started while holding a lock at the region's position. The default
+// worker's start comes first and sits after the named workers' declarations.
 func createLatch(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	if ctx.HoldsLock() {
+		panic(values.NewErrorWithMessage("attempted strand start while holding a lock"))
+	}
 	return &latch{opened: make(chan struct{})}, nil
 }
 
