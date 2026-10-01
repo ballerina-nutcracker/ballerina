@@ -122,11 +122,9 @@ func validateActionOrExprInner(cx scope.Context, e ast.BLangActionOrExpression, 
 		return validateXMLFilter(cx, e, expected)
 	case *ast.BLangXMLStepExpression:
 		return validateXMLStep(cx, e, expected)
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangArrowFunction,
+	case *ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
-		*ast.BLangWorkerReceive,
 		*ast.AbstractExpression:
 		cx.InternalErr("unexpected expression", e.GetPosition())
 		return scope.NoFacts, false
