@@ -168,12 +168,10 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 		}
 		return walkExpressionInner(cx, expr.LoweredExpression)
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangBadExprOrAction,
+	case *ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
 		*ast.BLangDefaultArg,
 		*ast.BLangInferredTypedescDefault,
-		*ast.BLangWorkerReceive,
 		*ast.AbstractExpression:
 		cx.internalError(fmt.Sprintf("unexpected expression type: %T", node), node.GetPosition())
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: node}
