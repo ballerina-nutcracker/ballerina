@@ -2548,6 +2548,9 @@ func resolveBlockFunctionBody(t typeResolver, chain *binding, body *ast.BLangBlo
 		returnTypes[i] = returnTy
 		startupChain = workerChain
 	}
+	if len(body.Workers) > 0 {
+		t.setSymbolType(body.DefaultWorker, semtypes.FutureContaining(t.typeEnv(), t.expectedReturnType()))
+	}
 	// Workers run concurrently with each other and with the rest of the
 	// default worker, so every worker's captures are in effect in every worker
 	// body and in the trailing statements.
@@ -2607,7 +2610,16 @@ func resolveNamedWorker(
 
 	boundaryChain := &binding{flags: bindingFlagFunctionBoundary, prev: chain}
 	resolveBlockFunctionBody(ft, boundaryChain, worker.Body)
+	mergeImplicitImportsInto(t, ft)
 
+}
+
+// mergeImplicitImportsInto hands the implicit imports a child resolver
+// collected to its parent, which owns the imports of the enclosing function.
+func mergeImplicitImportsInto(parent typeResolver, child *functionTypeResolver) {
+	for name, imp := range child.implicitImports {
+		parent.addImplicitImport(name, imp)
+	}
 }
 
 // waitEventualType returns the type a wait on the given operand yields. A
@@ -2670,6 +2682,7 @@ func resolveLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BLangLambd
 			return semtypes.SemType{}, expressionEffect{}, false
 		}
 	}
+	mergeImplicitImportsInto(t, ft)
 
 	setNodeType(t, e, fnType)
 	return fnType, defaultExpressionEffect(outerChain), true
@@ -2764,6 +2777,7 @@ func resolveInferredLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BL
 	if !ok {
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
+	mergeImplicitImportsInto(t, ft)
 	returnTy := returnResult.ty
 
 	sig.ReturnType = returnTy

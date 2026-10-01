@@ -1,5 +1,6 @@
 (package (position unknown)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (import-package (position unknown) ballerina (position 24:40 24:50) lang (position 24:40 24:50) array (position 24:40 24:50) (as lang.array (position 24:40 24:50)))
   (type-definition (position 19:1 19:39) F (position 19:6 19:7)
     (function-type (position 19:8 19:38) (
       (function-type-param (position 19:17 19:20)

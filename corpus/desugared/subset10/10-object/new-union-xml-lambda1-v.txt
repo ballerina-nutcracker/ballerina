@@ -1,5 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 41:31 41:39) lang (position 41:31 41:39) xml (position 41:31 41:39) (as lang.xml (position 41:31 41:39)))
   (class-definition (position 19:1 25:2) XmlFn (position 19:7 19:12)
     (variable (position 20:5 20:34) f (position 20:32 20:33) (type
       (function-type (position 20:5 20:31) (
