@@ -1,0 +1,55 @@
+(addField
+  (bb0 () ()
+    (assignment (position 20:5 20:16)
+      (index-based-access (position 20:5 20:11)
+        (simple-var-ref (position 20:5 20:6) m (position 20:5 20:6))
+        (literal (position 20:7 20:10) c))
+      (literal (position 20:14 20:15) 3))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 26:5 28:6) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 26:14 28:6)
+        (expression-stmt (position 27:9 27:23)
+          (worker-async-send-action (position 27:9 27:22) function
+            (literal (position 27:9 27:10) 1)))))
+    (named-worker (position 29:5 31:6) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 29:14 31:6)
+        (expression-stmt (position 30:9 30:23)
+          (worker-async-send-action (position 30:9 30:22) function
+            (literal (position 30:9 30:10) 2)))))
+    (var-def (position 32:5 32:44)
+      (variable (position 32:5 32:44) r (position 32:30 32:31) (type
+        (record-type (position 32:5 32:29)
+          (field (position 32:14 32:20) a
+            (value-type (position 32:14 32:17) int))
+          (field (position 32:21 32:27) b
+            (value-type (position 32:21 32:24) int)))) (expr
+        (worker-multiple-receive-action (position 32:34 32:43) a:a b:b))))
+    (expression-stmt (position 33:5 33:19)
+      (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17)))))
+    (expression-stmt (position 34:5 34:17)
+      (invocation (position 34:5 34:16) addField (position 34:5 34:13) (
+        (simple-var-ref (position 34:14 34:15) r (position 34:14 34:15)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 27:9 27:23)
+      (worker-async-send-action (position 27:9 27:22) function
+        (literal (position 27:9 27:10) 1)))
+  )
+)
+(worker b
+  (bb0 () ()
+    (expression-stmt (position 30:9 30:23)
+      (worker-async-send-action (position 30:9 30:22) function
+        (literal (position 30:9 30:10) 2)))
+  )
+)

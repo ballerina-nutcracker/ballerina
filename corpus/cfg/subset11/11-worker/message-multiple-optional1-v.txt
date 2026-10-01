@@ -1,0 +1,33 @@
+(main
+  (bb0 () ()
+    (named-worker (position 23:5 25:6) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:14 25:6)
+        (expression-stmt (position 24:9 24:23)
+          (worker-async-send-action (position 24:9 24:22) function
+            (literal (position 24:9 24:10) 1)))))
+    (var-def (position 26:5 26:42)
+      (variable (position 26:5 26:42) r (position 26:31 26:32) (type
+        (record-type (position 26:5 26:30)
+          (field (position 26:14 26:20) a
+            (value-type (position 26:14 26:17) int))
+          (field (position 26:21 26:28) b optional
+            (value-type (position 26:21 26:24) int)))) (expr
+        (worker-multiple-receive-action (position 26:35 26:41) a:a))))
+    (assignment (position 27:5 27:13)
+      (field-based-access (position 27:5 27:8) b (position 27:7 27:8)
+        (simple-var-ref (position 27:5 27:6) r (position 27:5 27:6)))
+      (literal (position 27:11 27:12) 3))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) r (position 28:16 28:17)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 24:9 24:23)
+      (worker-async-send-action (position 24:9 24:22) function
+        (literal (position 24:9 24:10) 1)))
+  )
+)

@@ -1,0 +1,83 @@
+(main
+  (bb0 () ()
+    (named-worker (position 23:5 27:6) function (
+      (return-type-desc (position 23:30 23:33)
+        (value-type (position 23:30 23:33) int)))
+      (block-function-body (position 23:34 27:6)
+        (var-def (position 24:9 24:29)
+          (variable (position 24:9 24:29) x (position 24:13 24:14) (type
+            (value-type (position 24:9 24:12) int)) (expr
+            (worker-receive-action (position 24:17 24:28) function))))
+        (expression-stmt (position 25:9 25:27)
+          (worker-async-send-action (position 25:9 25:26) function
+            (binary-expr (position 25:9 25:14) +
+              (simple-var-ref (position 25:9 25:10) x (position 25:9 25:10))
+              (literal (position 25:13 25:14) 1))))
+        (return (position 26:9 26:18)
+          (simple-var-ref (position 26:16 26:17) x (position 26:16 26:17)))))
+    (named-worker (position 28:5 31:6) w (
+      (return-type-desc (position 28:22 28:25)
+        (value-type (position 28:22 28:25) int)))
+      (block-function-body (position 28:26 31:6)
+        (var-def (position 29:9 29:51)
+          (variable (position 29:9 29:51) r (position 29:33 29:34) (type
+            (record-type (position 29:9 29:32)
+              (field (position 29:17 29:31) function
+                (value-type (position 29:17 29:20) int)))) (expr
+            (worker-multiple-receive-action (position 29:37 29:50) function:function))))
+        (return (position 30:9 30:28)
+          (field-based-access (position 30:16 30:27) function (position 30:18 30:27)
+            (simple-var-ref (position 30:16 30:17) r (position 30:16 30:17))))))
+    (expression-stmt (position 32:5 32:20)
+      (worker-async-send-action (position 32:5 32:19) function
+        (literal (position 32:5 32:6) 1)))
+    (var-def (position 33:5 33:26)
+      (variable (position 33:5 33:26) y (position 33:9 33:10) (type
+        (value-type (position 33:5 33:8) int)) (expr
+        (worker-receive-action (position 33:13 33:25) function))))
+    (expression-stmt (position 34:5 34:19)
+      (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (simple-var-ref (position 34:16 34:17) y (position 34:16 34:17)))))
+    (expression-stmt (position 35:5 35:17)
+      (worker-async-send-action (position 35:5 35:16) w
+        (binary-expr (position 35:5 35:11) *
+          (simple-var-ref (position 35:5 35:6) y (position 35:5 35:6))
+          (literal (position 35:9 35:11) 10))))
+    (var-def (position 36:5 36:20)
+      (variable (position 36:5 36:20) z (position 36:9 36:10) (type
+        (value-type (position 36:5 36:8) int)) (expr
+        (single-wait-action (position 36:13 36:19)
+          (simple-var-ref (position 36:18 36:19) w (position 36:18 36:19))))))
+    (expression-stmt (position 37:5 37:19)
+      (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:17) z (position 37:16 37:17)))))
+  )
+)
+(worker function
+  (bb0 () ()
+    (var-def (position 24:9 24:29)
+      (variable (position 24:9 24:29) x (position 24:13 24:14) (type
+        (value-type (position 24:9 24:12) int)) (expr
+        (worker-receive-action (position 24:17 24:28) function))))
+    (expression-stmt (position 25:9 25:27)
+      (worker-async-send-action (position 25:9 25:26) function
+        (binary-expr (position 25:9 25:14) +
+          (simple-var-ref (position 25:9 25:10) x (position 25:9 25:10))
+          (literal (position 25:13 25:14) 1))))
+    (return (position 26:9 26:18)
+      (simple-var-ref (position 26:16 26:17) x (position 26:16 26:17)))
+  )
+)
+(worker w
+  (bb0 () ()
+    (var-def (position 29:9 29:51)
+      (variable (position 29:9 29:51) r (position 29:33 29:34) (type
+        (record-type (position 29:9 29:32)
+          (field (position 29:17 29:31) function
+            (value-type (position 29:17 29:20) int)))) (expr
+        (worker-multiple-receive-action (position 29:37 29:50) function:function))))
+    (return (position 30:9 30:28)
+      (field-based-access (position 30:16 30:27) function (position 30:18 30:27)
+        (simple-var-ref (position 30:16 30:17) r (position 30:16 30:17))))
+  )
+)

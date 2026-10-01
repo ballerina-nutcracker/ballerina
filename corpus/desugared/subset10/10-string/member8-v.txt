@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 36:34 36:44) lang (position 36:34 36:44) string (position 36:34 36:44) (as lang.string (position 36:34 36:44)))
+  (import-package (position unknown) ballerina (position 26:16 26:26) lang (position 26:16 26:26) string (position 26:16 26:26) (as lang.string (position 26:16 26:26)))
   (function (position 19:1 21:2) quote (position 19:10 19:15) (
     (variable (position 19:16 19:29) c (position 19:28 19:29) (type
       (user-defined-type (position 19:16 19:27) string (position 19:16 19:22) Char (position 19:23 19:27))))) (

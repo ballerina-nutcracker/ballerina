@@ -1,0 +1,42 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 21:1 30:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 30:2)
+      (var-def (position 22:5 22:44)
+        (variable (position 22:5 22:44) values (position 22:28 22:34) (type
+          (intersection-type (position 22:11 22:27)
+            (array-type (position 22:11 22:16)
+              (value-type (position 22:11 22:14) int) dimensions: 1 ([]))
+            (value-type (position 22:19 22:27) readonly))) (expr
+          (list-constructor-expr (position 22:37 22:43)
+            (literal (position 22:38 22:39) 1)
+            (literal (position 22:41 22:42) 2)))))
+      (named-worker (position 23:5 26:6) a (
+        (return-type-desc (position 23:22 23:29)
+          (value-type (position 23:22 23:29) boolean)))
+        (block-function-body (position 23:30 26:6)
+          (var-def (position 24:9 24:49)
+            (variable (position 24:9 24:49) received (position 24:26 24:34) (type
+              (intersection-type (position 24:9 24:25)
+                (array-type (position 24:9 24:14)
+                  (value-type (position 24:9 24:12) int) dimensions: 1 ([]))
+                (value-type (position 24:17 24:25) readonly))) (expr
+              (worker-receive-action (position 24:37 24:48) function))))
+          (return (position 25:9 25:36)
+            (binary-expr (position 25:16 25:35) ===
+              (simple-var-ref (position 25:16 25:24) received (position 25:16 25:24))
+              (simple-var-ref (position 25:29 25:35) values (position 25:29 25:35))))))
+      (expression-stmt (position 27:5 27:17)
+        (worker-async-send-action (position 27:5 27:16) a
+          (simple-var-ref (position 27:5 27:11) values (position 27:5 27:11))))
+      (var-def (position 28:5 28:27)
+        (variable (position 28:5 28:27) same (position 28:13 28:17) (type
+          (value-type (position 28:5 28:12) boolean)) (expr
+          (single-wait-action (position 28:20 28:26)
+            (simple-var-ref (position 28:25 28:26) a (position 28:25 28:26))))))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:20) same (position 29:16 29:20))))))))

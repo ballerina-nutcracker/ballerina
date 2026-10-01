@@ -1,0 +1,44 @@
+(main
+  (bb0 () ()
+    (named-worker (position 21:5 25:6) a (
+      (return-type-desc (position 21:22 21:25)
+        (value-type (position 21:22 21:25) int)))
+      (block-function-body (position 21:26 25:6)
+        (var-def (position 22:9 22:29)
+          (variable (position 22:9 22:29) x (position 22:13 22:14) (type
+            (value-type (position 22:9 22:12) int)) (expr
+            (worker-receive-action (position 22:17 22:28) function))))
+        (expression-stmt (position 23:9 23:27)
+          (worker-async-send-action (position 23:9 23:26) function
+            (binary-expr (position 23:9 23:14) +
+              (simple-var-ref (position 23:9 23:10) x (position 23:9 23:10))
+              (literal (position 23:13 23:14) 1))))
+        (return (position 24:9 24:18)
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))))
+    (expression-stmt (position 26:5 26:12)
+      (worker-async-send-action (position 26:5 26:11) a
+        (literal (position 26:5 26:6) 1)))
+    (var-def (position 27:5 27:18)
+      (variable (position 27:5 27:18) y (position 27:9 27:10) (type
+        (value-type (position 27:5 27:8) int)) (expr
+        (worker-receive-action (position 27:13 27:17) a))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) y (position 28:16 28:17)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 22:9 22:29)
+      (variable (position 22:9 22:29) x (position 22:13 22:14) (type
+        (value-type (position 22:9 22:12) int)) (expr
+        (worker-receive-action (position 22:17 22:28) function))))
+    (expression-stmt (position 23:9 23:27)
+      (worker-async-send-action (position 23:9 23:26) function
+        (binary-expr (position 23:9 23:14) +
+          (simple-var-ref (position 23:9 23:10) x (position 23:9 23:10))
+          (literal (position 23:13 23:14) 1))))
+    (return (position 24:9 24:18)
+      (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))
+  )
+)

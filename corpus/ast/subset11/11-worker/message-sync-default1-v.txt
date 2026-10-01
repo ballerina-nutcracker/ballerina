@@ -1,0 +1,142 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:18) progress (position 19:5 19:13) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:16 19:17) 0)))
+  (variable (position 21:1 21:30) pending (position 21:17 21:24) (type
+    (union-type (position 21:1 21:16)
+      (constrained-type (position 21:1 21:15)
+        (builtin-ref-type (position 21:1 21:15) future)
+        (value-type (position 21:8 21:14) string))
+      (value-type (position 21:15 21:16) null))) (expr
+    (literal (position 21:27 21:29) <nil>)))
+  (function (position 25:1 34:2) delivered (position 25:10 25:19) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:22 34:2)
+      (named-worker (position 26:5 29:6) a (
+        (return-type-desc (position 26:22 26:28)
+          (value-type (position 26:22 26:28) string)))
+        (block-function-body (position 26:29 29:6)
+          (var-def (position 27:9 27:38)
+            (variable (position 27:9 27:38) sent (position 27:16 27:20) (type
+              (union-type (position 27:9 27:15)
+                (error-type (position 27:9 27:14))
+                (value-type (position 27:14 27:15) null))) (expr
+              (worker-sync-send-action (position 27:23 27:37) function
+                (literal (position 27:23 27:24) 1)))))
+          (return (position 28:9 28:77)
+            (ternary-expr (position 28:16 28:76)
+              (type-test-expr is (position 28:16 28:26)
+                (simple-var-ref (position 28:16 28:20) sent (position 28:16 28:20))
+                (value-type (position 28:24 28:26) null))
+              (binary-expr (position 28:29 28:65) +
+                (literal (position 28:29 28:43) taken after )
+                (invocation (position 28:46 28:65) toString (position 28:55 28:63) expr:
+                  (simple-var-ref (position 28:46 28:54) progress (position 28:46 28:54)) ()))
+              (literal (position 28:68 28:76) failed)))))
+      (assignment (position 30:5 30:18)
+        (simple-var-ref (position 30:5 30:13) progress (position 30:5 30:13))
+        (literal (position 30:16 30:17) 1))
+      (var-def (position 31:5 31:18)
+        (variable (position 31:5 31:18) _ (position 31:9 31:10) (type
+          (value-type (position 31:5 31:8) int)) (expr
+          (worker-receive-action (position 31:13 31:17) a))))
+      (var-def (position 32:5 32:23)
+        (variable (position 32:5 32:23) r (position 32:12 32:13) (type
+          (value-type (position 32:5 32:11) string)) (expr
+          (single-wait-action (position 32:16 32:22)
+            (simple-var-ref (position 32:21 32:22) a (position 32:21 32:22))))))
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17)))))))
+  (function (position 38:1 49:2) failed (position 38:10 38:16) (
+    (variable (position 38:17 38:30) early (position 38:25 38:30) (type
+      (value-type (position 38:17 38:24) boolean)))) (
+    (return-type-desc (position 38:40 38:46)
+      (union-type (position 38:40 38:46)
+        (error-type (position 38:40 38:45))
+        (value-type (position 38:45 38:46) null))))
+    (block-function-body (position 38:47 49:2)
+      (named-worker (position 39:5 42:6) a (
+        (return-type-desc (position 39:22 39:28)
+          (value-type (position 39:22 39:28) string)))
+        (block-function-body (position 39:29 42:6)
+          (var-def (position 40:9 40:38)
+            (variable (position 40:9 40:38) sent (position 40:16 40:20) (type
+              (union-type (position 40:9 40:15)
+                (error-type (position 40:9 40:14))
+                (value-type (position 40:14 40:15) null))) (expr
+              (worker-sync-send-action (position 40:23 40:37) function
+                (literal (position 40:23 40:24) 1)))))
+          (return (position 41:9 41:57)
+            (ternary-expr (position 41:16 41:56)
+              (type-test-expr is (position 41:16 41:29)
+                (simple-var-ref (position 41:16 41:20) sent (position 41:16 41:20))
+                (error-type (position 41:24 41:29)))
+              (invocation (position 41:32 41:46) message (position 41:37 41:44) expr:
+                (simple-var-ref (position 41:32 41:36) sent (position 41:32 41:36)) ())
+              (literal (position 41:49 41:56) taken)))))
+      (assignment (position 43:5 43:17)
+        (simple-var-ref (position 43:5 43:12) pending (position 43:5 43:12))
+        (simple-var-ref (position 43:15 43:16) a (position 43:15 43:16)))
+      (if (position 44:5 47:6)
+        (simple-var-ref (position 44:8 44:13) early (position 44:8 44:13))
+        (block-stmt (position 44:14 46:6)
+          (return (position 45:9 45:40)
+            (error-constructor-expr (position 45:16 45:39) (
+              (literal (position 45:22 45:38) default failed))))) (
+        (block-stmt (position 46:12 47:6))))
+      (var-def (position 48:5 48:18)
+        (variable (position 48:5 48:18) _ (position 48:9 48:10) (type
+          (value-type (position 48:5 48:8) int)) (expr
+          (worker-receive-action (position 48:13 48:17) a))))))
+  (function (position 51:1 60:2) main (position 51:17 51:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 51:24 60:2)
+      (expression-stmt (position 52:5 52:17)
+        (invocation (position 52:5 52:16) delivered (position 52:5 52:14) ()))
+      (var-def (position 53:5 53:29)
+        (variable (position 53:5 53:29) e (position 53:12 53:13) (type
+          (union-type (position 53:5 53:11)
+            (error-type (position 53:5 53:10))
+            (value-type (position 53:10 53:11) null))) (expr
+          (invocation (position 53:16 53:28) failed (position 53:16 53:22) (
+            (literal (position 53:23 53:27) true))))))
+      (expression-stmt (position 54:5 54:51)
+        (invocation (position 54:5 54:50) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (ternary-expr (position 54:16 54:49)
+            (type-test-expr is (position 54:16 54:26)
+              (simple-var-ref (position 54:16 54:17) e (position 54:16 54:17))
+              (error-type (position 54:21 54:26)))
+            (invocation (position 54:29 54:40) message (position 54:31 54:38) expr:
+              (simple-var-ref (position 54:29 54:30) e (position 54:29 54:30)) ())
+            (literal (position 54:43 54:49) done)))))
+      (var-def (position 55:5 55:33)
+        (variable (position 55:5 55:33) f (position 55:21 55:22) (type
+          (union-type (position 55:5 55:20)
+            (constrained-type (position 55:5 55:19)
+              (builtin-ref-type (position 55:5 55:19) future)
+              (value-type (position 55:12 55:18) string))
+            (value-type (position 55:19 55:20) null))) (expr
+          (simple-var-ref (position 55:25 55:32) pending (position 55:25 55:32)))))
+      (if (position 56:5 59:6)
+        (type-test-expr is (position 56:8 56:27)
+          (simple-var-ref (position 56:8 56:9) f (position 56:8 56:9))
+          (constrained-type (position 56:13 56:27)
+            (builtin-ref-type (position 56:13 56:27) future)
+            (value-type (position 56:20 56:26) string)))
+        (block-stmt (position 56:28 59:6)
+          (var-def (position 57:9 57:33)
+            (variable (position 57:9 57:33) r (position 57:22 57:23) (type
+              (union-type (position 57:9 57:21)
+                (value-type (position 57:9 57:15) string)
+                (error-type (position 57:16 57:21)))) (expr
+              (single-wait-action (position 57:26 57:32)
+                (simple-var-ref (position 57:31 57:32) f (position 57:31 57:32))))))
+          (expression-stmt (position 58:9 58:23)
+            (invocation (position 58:9 58:22) io (position 58:9 58:11) println (position 58:12 58:19) (
+              (simple-var-ref (position 58:20 58:21) r (position 58:20 58:21)))))) ())
+      (block-stmt (position 56:5 60:2)))))

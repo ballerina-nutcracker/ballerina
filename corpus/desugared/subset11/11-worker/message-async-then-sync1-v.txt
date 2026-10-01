@@ -1,0 +1,191 @@
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 20:1 38:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 38:2)
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 21:5 25:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$1 (position <built-in>) (expr
+          (invocation (position 21:5 25:6) lang.__internal (position <built-in>) createWorkerMessage (position <built-in>) ()))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$2 (position <built-in>) (expr
+          (invocation (position 21:5 25:6) lang.__internal (position <built-in>) createWorkerMessage (position <built-in>) ()))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$3 (position <built-in>) (expr
+          (invocation (position 21:5 25:6) lang.__internal (position <built-in>) createWorkerMessage (position <built-in>) ()))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$4 (position <built-in>) (expr
+          (invocation (position 21:5 25:6) lang.__internal (position <built-in>) createWorkerMessage (position <built-in>) ()))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$5 (position <built-in>)))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$6 (position <built-in>)))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$7 (position <built-in>)))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$8 (position <built-in>)))
+      (var-def (position 36:5 38:2)
+        (variable (position 36:5 38:2) $desugar$9 (position <built-in>) (expr
+          (lambda (position 36:5 38:2)
+            (function (position 36:5 38:2) $worker:main:$function (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 36:5 38:2)
+                (expression-stmt (position 36:5 38:2)
+                  (invocation (position 36:5 38:2) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 36:5 36:22)
+                  (variable (position 36:5 36:22) r (position 36:11 36:12) (type
+                    (array-type (position 36:5 36:10)
+                      (value-type (position 36:5 36:8) int) dimensions: 1 ([]))) (expr
+                    (single-wait-action (position 36:15 36:21)
+                      (simple-var-ref (position 36:20 36:21) $desugar$7 (position <built-in>))))))
+                (expression-stmt (position 37:5 37:19)
+                  (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+                    (simple-var-ref (position 37:16 37:17) r (position 37:16 37:17)))))))))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$10 (position <built-in>) (expr
+          (lambda (position 21:5 25:6)
+            (function (position 21:5 25:6) $worker:main:a$body (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 21:14 25:6)
+                (expression-stmt (position 22:9 22:16)
+                  (invocation (position 22:9 22:15) lang.__internal (position <built-in>) setWorkerMessageValue (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$1 (position <built-in>))
+                    (literal (position 22:9 22:10) 0))))
+                (expression-stmt (position 23:9 23:16)
+                  (invocation (position 23:9 23:15) lang.__internal (position <built-in>) setWorkerMessageValue (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$2 (position <built-in>))
+                    (literal (position 23:9 23:10) 1))))
+                (expression-stmt (position 24:9 24:16)
+                  (invocation (position 24:9 24:16) lang.__internal (position <built-in>) setWorkerMessageValue (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$3 (position <built-in>))
+                    (literal (position 24:9 24:10) 2))))
+                (expression-stmt (position 24:9 24:17)
+                  (invocation (position 24:9 24:16) lang.__internal (position <built-in>) waitWorkerMessageReceived (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$3 (position <built-in>))
+                    (simple-var-ref (position 21:5 25:6) $desugar$7 (position <built-in>)))))))))))
+      (var-def (position 21:5 25:6)
+        (variable (position 21:5 25:6) $desugar$12 (position <built-in>) (expr
+          (lambda (position 21:5 25:6)
+            (function (position 21:5 25:6) $worker:main:a (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 21:5 25:6)
+                (expression-stmt (position 21:5 25:6)
+                  (invocation (position 21:5 25:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 25:5 25:6)
+                  (variable (position 25:5 25:6) $desugar$11 (position <built-in>) (expr
+                    (invocation (position 25:5 25:6) $desugar$10 (position <built-in>) ()))))
+                (expression-stmt (position 25:5 25:6)
+                  (invocation (position 25:5 25:6) lang.__internal (position <built-in>) awaitWorkerMessageDelivery (position <built-in>) (
+                    (list-constructor-expr (position 25:5 25:6)
+                      (simple-var-ref (position 21:5 25:6) $desugar$1 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$2 (position <built-in>)))
+                    (list-constructor-expr (position 25:5 25:6)
+                      (simple-var-ref (position 21:5 25:6) $desugar$8 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$7 (position <built-in>))))))
+                (return (position 25:5 25:6)
+                  (simple-var-ref (position 25:5 25:6) $desugar$11 (position <built-in>)))))))))
+      (var-def (position 26:5 31:6)
+        (variable (position 26:5 31:6) $desugar$13 (position <built-in>) (expr
+          (lambda (position 26:5 31:6)
+            (function (position 26:5 31:6) $worker:main:b (position <built-in>) () (
+              (return-type-desc (position 26:22 26:27)
+                (array-type (position 26:22 26:27)
+                  (value-type (position 26:22 26:25) int) dimensions: 1 ([]))))
+              (block-function-body (position 26:28 31:6)
+                (expression-stmt (position 26:5 31:6)
+                  (invocation (position 26:5 31:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 27:9 27:22)
+                  (variable (position 27:9 27:22) x (position 27:13 27:14) (type
+                    (value-type (position 27:9 27:12) int)) (expr
+                    (invocation (position 27:17 27:21) lang.__internal (position <built-in>) getWorkerMessageValue (position <built-in>) (
+                      (simple-var-ref (position 21:5 25:6) $desugar$4 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$8 (position <built-in>)))))))
+                (var-def (position 28:9 28:22)
+                  (variable (position 28:9 28:22) y (position 28:13 28:14) (type
+                    (value-type (position 28:9 28:12) int)) (expr
+                    (invocation (position 28:17 28:21) lang.__internal (position <built-in>) getWorkerMessageValue (position <built-in>) (
+                      (simple-var-ref (position 21:5 25:6) $desugar$2 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$6 (position <built-in>)))))))
+                (var-def (position 29:9 29:22)
+                  (variable (position 29:9 29:22) z (position 29:13 29:14) (type
+                    (value-type (position 29:9 29:12) int)) (expr
+                    (invocation (position 29:17 29:21) lang.__internal (position <built-in>) getWorkerMessageValue (position <built-in>) (
+                      (simple-var-ref (position 21:5 25:6) $desugar$3 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$6 (position <built-in>)))))))
+                (return (position 30:9 30:26)
+                  (list-constructor-expr (position 30:16 30:25)
+                    (simple-var-ref (position 30:17 30:18) x (position 30:17 30:18))
+                    (simple-var-ref (position 30:20 30:21) y (position 30:20 30:21))
+                    (simple-var-ref (position 30:23 30:24) z (position 30:23 30:24))))))))))
+      (var-def (position 32:5 35:6)
+        (variable (position 32:5 35:6) $desugar$14 (position <built-in>) (expr
+          (lambda (position 32:5 35:6)
+            (function (position 32:5 35:6) $worker:main:c$body (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 32:14 35:6)
+                (var-def (position 33:9 33:22)
+                  (variable (position 33:9 33:22) k (position 33:13 33:14) (type
+                    (value-type (position 33:9 33:12) int)) (expr
+                    (invocation (position 33:17 33:21) lang.__internal (position <built-in>) getWorkerMessageValue (position <built-in>) (
+                      (simple-var-ref (position 21:5 25:6) $desugar$1 (position <built-in>))
+                      (simple-var-ref (position 21:5 25:6) $desugar$6 (position <built-in>)))))))
+                (expression-stmt (position 34:9 34:21)
+                  (invocation (position 34:9 34:20) lang.__internal (position <built-in>) setWorkerMessageValue (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$4 (position <built-in>))
+                    (binary-expr (position 34:9 34:15) +
+                      (simple-var-ref (position 34:9 34:10) k (position 34:9 34:10))
+                      (literal (position 34:13 34:15) 10)))))))))))
+      (var-def (position 32:5 35:6)
+        (variable (position 32:5 35:6) $desugar$16 (position <built-in>) (expr
+          (lambda (position 32:5 35:6)
+            (function (position 32:5 35:6) $worker:main:c (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 32:5 35:6)
+                (expression-stmt (position 32:5 35:6)
+                  (invocation (position 32:5 35:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 25:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 35:5 35:6)
+                  (variable (position 35:5 35:6) $desugar$15 (position <built-in>) (expr
+                    (invocation (position 35:5 35:6) $desugar$14 (position <built-in>) ()))))
+                (expression-stmt (position 35:5 35:6)
+                  (invocation (position 35:5 35:6) lang.__internal (position <built-in>) awaitWorkerMessageDelivery (position <built-in>) (
+                    (list-constructor-expr (position 35:5 35:6)
+                      (simple-var-ref (position 21:5 25:6) $desugar$4 (position <built-in>)))
+                    (list-constructor-expr (position 35:5 35:6)
+                      (simple-var-ref (position 21:5 25:6) $desugar$7 (position <built-in>))))))
+                (return (position 35:5 35:6)
+                  (simple-var-ref (position 35:5 35:6) $desugar$15 (position <built-in>)))))))))
+      (assignment (position 36:5 38:2)
+        (simple-var-ref (position 21:5 25:6) $desugar$5 (position <built-in>))
+        (start-action (position 36:5 38:2)
+          (invocation (position 36:5 38:2) $desugar$9 (position <built-in>) ())))
+      (assignment (position 21:5 25:6)
+        (simple-var-ref (position 21:5 25:6) $desugar$6 (position <built-in>))
+        (start-action (position 21:5 25:6)
+          (invocation (position 21:5 25:6) $desugar$12 (position <built-in>) ())))
+      (assignment (position 26:5 31:6)
+        (simple-var-ref (position 21:5 25:6) $desugar$7 (position <built-in>))
+        (start-action (position 26:5 31:6)
+          (invocation (position 26:5 31:6) $desugar$13 (position <built-in>) ())))
+      (assignment (position 32:5 35:6)
+        (simple-var-ref (position 21:5 25:6) $desugar$8 (position <built-in>))
+        (start-action (position 32:5 35:6)
+          (invocation (position 32:5 35:6) $desugar$16 (position <built-in>) ())))
+      (expression-stmt (position 21:5 25:6)
+        (invocation (position 21:5 25:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 21:5 25:6) $desugar$0 (position <built-in>)))))
+      (return (position 38:1 38:2)
+        (single-wait-action (position 38:1 38:2)
+          (simple-var-ref (position 38:1 38:2) $desugar$5 (position <built-in>)))))))

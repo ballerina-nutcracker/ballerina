@@ -1,0 +1,45 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 28:2) Calculator (position 19:14 19:24)
+    (resource-function (position 20:5 27:6) get (position 20:23 20:26) name:doubled (position 20:27 20:34)
+      (variable (position 20:35 20:40) n (position 20:39 20:40) (type
+        (value-type (position 20:35 20:38) int)))
+      (return-type-desc (position 20:50 20:53)
+        (value-type (position 20:50 20:53) int))
+      (block-function-body (position 20:54 27:6)
+        (named-worker (position 21:9 24:10) w (
+          (return-type-desc (position 21:26 21:29)
+            (value-type (position 21:26 21:29) int)))
+          (block-function-body (position 21:30 24:10)
+            (var-def (position 22:13 22:33)
+              (variable (position 22:13 22:33) x (position 22:17 22:18) (type
+                (value-type (position 22:13 22:16) int)) (expr
+                (worker-receive-action (position 22:21 22:32) function))))
+            (return (position 23:13 23:26)
+              (binary-expr (position 23:20 23:25) *
+                (simple-var-ref (position 23:20 23:21) x (position 23:20 23:21))
+                (literal (position 23:24 23:25) 2)))))
+        (expression-stmt (position 25:9 25:16)
+          (worker-async-send-action (position 25:9 25:15) w
+            (simple-var-ref (position 25:9 25:10) n (position 25:9 25:10))))
+        (return (position 26:9 26:23)
+          (single-wait-action (position 26:16 26:22)
+            (simple-var-ref (position 26:21 26:22) w (position 26:21 26:22)))))))
+  (function (position 30:1 34:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 34:2)
+      (var-def (position 31:5 31:24)
+        (variable (position 31:5 31:24) c (position 31:16 31:17) (type
+          (user-defined-type (position 31:5 31:15) Calculator (position 31:5 31:15))) (expr
+          (new (position 31:20 31:23) ()))))
+      (var-def (position 32:5 32:29)
+        (variable (position 32:5 32:29) r (position 32:9 32:10) (type
+          (value-type (position 32:5 32:8) int)) (expr
+          (client-resource-access (position 32:13 32:28) get expr:
+            (simple-var-ref (position 32:13 32:14) c (position 32:13 32:14)) name:doubled (position 32:17 32:24)
+            (literal (position 32:25 32:27) 21)))))
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17))))))))

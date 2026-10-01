@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 70:112 70:120) lang (position 70:112 70:120) xml (position 70:112 70:120) (as lang.xml (position 70:112 70:120)))
+  (import-package (position unknown) ballerina (position 59:35 59:40) lang (position 59:35 59:40) xml (position 59:35 59:40) (as lang.xml (position 59:35 59:40)))
   (type-definition (position 19:1 22:4) Elements (position 19:6 19:14)
     (record-type (position 19:15 22:3)
       (field (position 20:5 20:24) v

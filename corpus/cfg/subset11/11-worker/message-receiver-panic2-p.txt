@@ -1,0 +1,36 @@
+(boom
+  (bb0 () ()
+    (panic (position 19:5 19:31)
+      (error-constructor-expr (position 19:11 19:30) (
+        (literal (position 19:17 19:29) a panicked))))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 24:5 27:6) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:14 27:6)
+        (expression-stmt (position 25:9 25:16)
+          (invocation (position 25:9 25:15) boom (position 25:9 25:13) ()))
+        (var-def (position 26:9 26:29)
+          (variable (position 26:9 26:29) _ (position 26:13 26:14) (type
+            (value-type (position 26:9 26:12) int)) (expr
+            (worker-receive-action (position 26:17 26:28) function))))))
+    (expression-stmt (position 28:5 28:12)
+      (worker-async-send-action (position 28:5 28:11) a
+        (literal (position 28:5 28:6) 1)))
+    (expression-stmt (position 29:5 29:13)
+      (worker-flush-action (position 29:5 29:12) a))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 25:9 25:16)
+      (invocation (position 25:9 25:15) boom (position 25:9 25:13) ()))
+    (var-def (position 26:9 26:29)
+      (variable (position 26:9 26:29) _ (position 26:13 26:14) (type
+        (value-type (position 26:9 26:12) int)) (expr
+        (worker-receive-action (position 26:17 26:28) function))))
+  )
+)

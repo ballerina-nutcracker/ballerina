@@ -14,15 +14,15 @@
         (variable (position 22:5 24:6) $desugar$1 (position <built-in>)))
       (var-def (position 22:5 24:6)
         (variable (position 22:5 24:6) $desugar$2 (position <built-in>)))
-      (var-def (position 25:5 25:19)
-        (variable (position 25:5 25:19) $desugar$3 (position <built-in>) (expr
-          (lambda (position 25:5 25:19)
-            (function (position 25:5 25:19) $worker:counted:$function (position <built-in>) () (
+      (var-def (position 25:5 26:2)
+        (variable (position 25:5 26:2) $desugar$3 (position <built-in>) (expr
+          (lambda (position 25:5 26:2)
+            (function (position 25:5 26:2) $worker:counted:$function (position <built-in>) () (
               (return-type-desc (position 21:36 21:39)
                 (value-type (position 21:36 21:39) int)))
-              (block-function-body (position 25:5 25:19)
-                (expression-stmt (position 25:5 25:19)
-                  (invocation (position 25:5 25:19) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+              (block-function-body (position 25:5 26:2)
+                (expression-stmt (position 25:5 26:2)
+                  (invocation (position 25:5 26:2) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
                     (simple-var-ref (position 22:5 24:6) $desugar$0 (position <built-in>)))))
                 (return (position 25:5 25:19)
                   (single-wait-action (position 25:12 25:18)
@@ -41,10 +41,10 @@
                   (binary-expr (position 23:16 23:24) +
                     (simple-var-ref (position 23:16 23:20) seed (position 23:16 23:20))
                     (literal (position 23:23 23:24) 1)))))))))
-      (assignment (position 25:5 25:19)
+      (assignment (position 25:5 26:2)
         (simple-var-ref (position 22:5 24:6) $desugar$1 (position <built-in>))
-        (start-action (position 25:5 25:19)
-          (invocation (position 25:5 25:19) $desugar$3 (position <built-in>) ())))
+        (start-action (position 25:5 26:2)
+          (invocation (position 25:5 26:2) $desugar$3 (position <built-in>) ())))
       (assignment (position 22:5 24:6)
         (simple-var-ref (position 22:5 24:6) $desugar$2 (position <built-in>))
         (start-action (position 22:5 24:6)

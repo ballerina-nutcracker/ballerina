@@ -1,7 +1,7 @@
 (package (position unknown)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (import-package (position unknown) ballerina (position 29:13 29:18) lang (position 29:13 29:18) xml (position 29:13 29:18) (as lang.xml (position 29:13 29:18)))
+  (import-package (position unknown) ballerina (position 22:13 22:18) lang (position 22:13 22:18) xml (position 22:13 22:18) (as lang.xml (position 22:13 22:18)))
   (function (position 20:1 33:2) main (position 20:17 20:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
@@ -43,15 +43,15 @@
         (variable (position 23:5 25:6) $desugar$2 (position <built-in>)))
       (var-def (position 23:5 25:6)
         (variable (position 23:5 25:6) $desugar$3 (position <built-in>)))
-      (var-def (position 29:5 32:31)
-        (variable (position 29:5 32:31) $desugar$4 (position <built-in>) (expr
-          (lambda (position 29:5 32:31)
-            (function (position 29:5 32:31) $worker:main:$function (position <built-in>) () (
+      (var-def (position 29:5 33:2)
+        (variable (position 29:5 33:2) $desugar$4 (position <built-in>) (expr
+          (lambda (position 29:5 33:2)
+            (function (position 29:5 33:2) $worker:main:$function (position <built-in>) () (
               (return-type-desc (position <built-in>)
                 (value-type (position <built-in>) null)))
-              (block-function-body (position 29:5 32:31)
-                (expression-stmt (position 29:5 32:31)
-                  (invocation (position 29:5 32:31) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+              (block-function-body (position 29:5 33:2)
+                (expression-stmt (position 29:5 33:2)
+                  (invocation (position 29:5 33:2) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
                     (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
                 (var-def (position 29:5 29:19)
                   (variable (position 29:5 29:19) e (position 29:9 29:10) (type
@@ -133,10 +133,10 @@
                             (invocation (position 27:16 27:21) lang.xml (position 27:16 27:21) getChildren (position 27:16 27:21) (
                               (simple-var-ref (position 27:16 27:21) $xmlStepItem (position 27:16 27:21))))
                             (xml-name-pattern-identifier c (position 27:19 27:20)))))))))))))))
-      (assignment (position 29:5 32:31)
+      (assignment (position 29:5 33:2)
         (simple-var-ref (position 23:5 25:6) $desugar$1 (position <built-in>))
-        (start-action (position 29:5 32:31)
-          (invocation (position 29:5 32:31) $desugar$4 (position <built-in>) ())))
+        (start-action (position 29:5 33:2)
+          (invocation (position 29:5 33:2) $desugar$4 (position <built-in>) ())))
       (assignment (position 23:5 25:6)
         (simple-var-ref (position 23:5 25:6) $desugar$2 (position <built-in>))
         (start-action (position 23:5 25:6)

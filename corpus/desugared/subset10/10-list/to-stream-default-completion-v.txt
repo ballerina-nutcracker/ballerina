@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 33:32 33:46) lang (position 33:32 33:46) array (position 33:32 33:46) (as lang.array (position 33:32 33:46)))
+  (import-package (position unknown) ballerina (position 20:12 20:29) lang (position 20:12 20:29) array (position 20:12 20:29) (as lang.array (position 20:12 20:29)))
   (function (position 19:1 21:2) makeStream (position 19:10 19:20) (
     (variable (position 19:21 19:33) values (position 19:27 19:33) (type
       (array-type (position 19:21 19:26)

@@ -1,6 +1,6 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (import-package (position unknown) ballerina (position 39:28 39:41) lang (position 39:28 39:41) array (position 39:28 39:41) (as lang.array (position 39:28 39:41)))
+  (import-package (position unknown) ballerina (position 31:28 31:41) lang (position 31:28 31:41) array (position 31:28 31:41) (as lang.array (position 31:28 31:41)))
   (function (position 19:1 27:2) main (position 19:17 19:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

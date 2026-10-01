@@ -1,0 +1,101 @@
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 37:5 37:26)
+      (variable (position 37:5 37:26) e (position 37:12 37:13) (type
+        (union-type (position 37:5 37:11)
+          (error-type (position 37:5 37:10))
+          (value-type (position 37:10 37:11) null))) (expr
+        (invocation (position 37:16 37:25) run (position 37:16 37:19) (
+          (literal (position 37:20 37:24) true))))))
+    (expression-stmt (position 38:5 38:51)
+      (invocation (position 38:5 38:50) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (ternary-expr (position 38:16 38:49)
+          (type-test-expr is (position 38:16 38:26)
+            (simple-var-ref (position 38:16 38:17) e (position 38:16 38:17))
+            (error-type (position 38:21 38:26)))
+          (invocation (position 38:29 38:40) lang.error (position 38:29 38:40) message (position 38:31 38:38) (
+            (simple-var-ref (position 38:29 38:30) e (position 38:29 38:30))))
+          (literal (position 38:43 38:49) done)))))
+    (var-def (position 39:5 39:33)
+      (variable (position 39:5 39:33) f (position 39:21 39:22) (type
+        (union-type (position 39:5 39:20)
+          (constrained-type (position 39:5 39:19)
+            (builtin-ref-type (position 39:5 39:19) future)
+            (value-type (position 39:12 39:18) string))
+          (value-type (position 39:19 39:20) null))) (expr
+        (simple-var-ref (position 39:25 39:32) pending (position 39:25 39:32)))))
+    (type-test-expr is (position 40:8 40:27)
+      (simple-var-ref (position 40:8 40:9) f (position 40:8 40:9))
+      (constrained-type (position 40:13 40:27)
+        (builtin-ref-type (position 40:13 40:27) future)
+        (value-type (position 40:20 40:26) string)))
+  )
+  (bb1 (bb0) (bb2)
+    (var-def (position 41:9 41:33)
+      (variable (position 41:9 41:33) r (position 41:22 41:23) (type
+        (union-type (position 41:9 41:21)
+          (value-type (position 41:9 41:15) string)
+          (error-type (position 41:16 41:21)))) (expr
+        (single-wait-action (position 41:26 41:32)
+          (simple-var-ref (position 41:31 41:32) f (position 41:31 41:32))))))
+    (expression-stmt (position 42:9 42:23)
+      (invocation (position 42:9 42:22) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (simple-var-ref (position 42:20 42:21) r (position 42:20 42:21)))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+(run
+  (bb0 () (bb1 bb3)
+    (named-worker (position 24:5 27:6) a (
+      (return-type-desc (position 24:22 24:28)
+        (value-type (position 24:22 24:28) string)))
+      (block-function-body (position 24:29 27:6)
+        (var-def (position 25:9 25:35)
+          (variable (position 25:9 25:35) r (position 25:19 25:20) (type
+            (union-type (position 25:9 25:18)
+              (value-type (position 25:9 25:12) int)
+              (error-type (position 25:13 25:18)))) (expr
+            (worker-receive-action (position 25:23 25:34) function))))
+        (return (position 26:9 26:54)
+          (ternary-expr (position 26:16 26:53)
+            (type-test-expr is (position 26:16 26:26)
+              (simple-var-ref (position 26:16 26:17) r (position 26:16 26:17))
+              (error-type (position 26:21 26:26)))
+            (invocation (position 26:29 26:40) lang.error (position 26:29 26:40) message (position 26:31 26:38) (
+              (simple-var-ref (position 26:29 26:30) r (position 26:29 26:30))))
+            (literal (position 26:43 26:53) received)))))
+    (assignment (position 28:5 28:17)
+      (simple-var-ref (position 28:5 28:12) pending (position 28:5 28:12))
+      (simple-var-ref (position 28:15 28:16) a (position 28:15 28:16)))
+    (simple-var-ref (position 29:8 29:13) early (position 29:8 29:13))
+  )
+  (bb1 (bb0) ()
+    (return (position 30:9 30:40)
+      (error-constructor-expr (position 30:16 30:39) (
+        (literal (position 30:22 30:38) default failed))))
+  )
+  (bb2 (bb3) ()
+    (expression-stmt (position 33:5 33:12)
+      (worker-async-send-action (position 33:5 33:11) a
+        (literal (position 33:5 33:6) 1)))
+  )
+  (bb3 (bb0) (bb2))
+)
+(worker a
+  (bb0 () ()
+    (var-def (position 25:9 25:35)
+      (variable (position 25:9 25:35) r (position 25:19 25:20) (type
+        (union-type (position 25:9 25:18)
+          (value-type (position 25:9 25:12) int)
+          (error-type (position 25:13 25:18)))) (expr
+        (worker-receive-action (position 25:23 25:34) function))))
+    (return (position 26:9 26:54)
+      (ternary-expr (position 26:16 26:53)
+        (type-test-expr is (position 26:16 26:26)
+          (simple-var-ref (position 26:16 26:17) r (position 26:16 26:17))
+          (error-type (position 26:21 26:26)))
+        (invocation (position 26:29 26:40) lang.error (position 26:29 26:40) message (position 26:31 26:38) (
+          (simple-var-ref (position 26:29 26:30) r (position 26:29 26:30))))
+        (literal (position 26:43 26:53) received)))
+  )
+)

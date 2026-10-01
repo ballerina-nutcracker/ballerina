@@ -1,7 +1,7 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
   (import-package (position unknown) ballerina (position 67:16 67:33) lang (position 67:16 67:33) error (position 67:16 67:33) (as lang.error (position 67:16 67:33)))
-  (import-package (position unknown) ballerina (position 20:28 20:42) lang (position 20:28 20:42) xml (position 20:28 20:42) (as lang.xml (position 20:28 20:42)))
+  (import-package (position unknown) ballerina (position 19:20 19:39) lang (position 19:20 19:39) xml (position 19:20 19:39) (as lang.xml (position 19:20 19:39)))
   (variable (position 18:1 18:54) moduleSource (position 18:5 18:17) (type
     (value-type (position 18:1 18:4) xml)))
   (variable (position 19:1 19:40) moduleResult (position 19:5 19:17) (type

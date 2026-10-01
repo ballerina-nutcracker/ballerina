@@ -1,0 +1,50 @@
+(failWith
+  (bb0 () ()
+    (return (position 21:5 21:27)
+      (error-constructor-expr (position 21:12 21:26) (
+        (simple-var-ref (position 21:18 21:25) message (position 21:18 21:25)))))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 26:5 29:6) a (
+      (return-type-desc (position 26:22 26:28)
+        (union-type (position 26:22 26:28)
+          (error-type (position 26:22 26:27))
+          (value-type (position 26:27 26:28) null))))
+      (block-function-body (position 26:29 29:6)
+        (expression-stmt (position 27:9 27:36)
+          (checked-expr (position 27:9 27:35)
+            (invocation (position 27:15 27:35) failWith (position 27:15 27:23) (
+              (literal (position 27:24 27:34) a failed)))))
+        (expression-stmt (position 28:9 28:23)
+          (worker-async-send-action (position 28:9 28:22) function
+            (literal (position 28:9 28:10) 1)))))
+    (var-def (position 30:5 30:24)
+      (variable (position 30:5 30:24) r (position 30:15 30:16) (type
+        (union-type (position 30:5 30:14)
+          (value-type (position 30:5 30:8) int)
+          (error-type (position 30:9 30:14)))) (expr
+        (worker-receive-action (position 30:19 30:23) a))))
+    (expression-stmt (position 31:5 31:55)
+      (invocation (position 31:5 31:54) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (ternary-expr (position 31:16 31:53)
+          (type-test-expr is (position 31:16 31:26)
+            (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17))
+            (error-type (position 31:21 31:26)))
+          (invocation (position 31:29 31:40) lang.error (position 31:29 31:40) message (position 31:31 31:38) (
+            (simple-var-ref (position 31:29 31:30) r (position 31:29 31:30))))
+          (literal (position 31:43 31:53) received)))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 27:9 27:36)
+      (checked-expr (position 27:9 27:35)
+        (invocation (position 27:15 27:35) failWith (position 27:15 27:23) (
+          (literal (position 27:24 27:34) a failed)))))
+    (expression-stmt (position 28:9 28:23)
+      (worker-async-send-action (position 28:9 28:22) function
+        (literal (position 28:9 28:10) 1)))
+  )
+)
