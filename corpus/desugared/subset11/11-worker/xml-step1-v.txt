@@ -1,0 +1,153 @@
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position 27:16 27:21) lang (position 27:16 27:21) xml (position 27:16 27:21) (as lang.xml (position 27:16 27:21)))
+  (function (position 20:1 33:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 33:2)
+      (var-def (position 21:5 21:59)
+        (variable (position 21:5 21:59) x (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-element-literal (position 21:18 21:57) a
+            (xml-sequence-literal (position 21:18 21:57)
+              (xml-element-literal (position 21:21 21:29) b
+                (xml-text-literal (position 21:24 21:25) 1))
+              (xml-element-literal (position 21:29 21:37) c
+                (xml-text-literal (position 21:32 21:33) 2))
+              (xml-element-literal (position 21:37 21:45) d
+                (xml-text-literal (position 21:40 21:41) 3))
+              (xml-element-literal (position 21:45 21:53) e
+                (xml-text-literal (position 21:48 21:49) 4)))))))
+      (var-def (position 22:5 22:19)
+        (variable (position 22:5 22:19) d (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) xml)) (expr
+          (invocation (position 22:13 22:18) lang.xml (position 22:13 22:18) map (position 22:13 22:18) (
+            (invocation (position 22:13 22:18) lang.xml (position 22:13 22:18) elements (position 22:13 22:18) (
+              (simple-var-ref (position 22:13 22:14) x (position 22:13 22:14))
+              (literal (position 22:13 22:18) <nil>)))
+            (lambda (position 22:13 22:18)
+              (function (position 22:13 22:18) $xmlStep$main$0 (position 22:13 22:18) (
+                (variable (position 22:13 22:18) $xmlStepItem (position 22:13 22:18))) ()
+                (expr-function-body (position 22:13 22:18)
+                  (xml-filter-expression (position 22:14 22:18)
+                    (invocation (position 22:13 22:18) lang.xml (position 22:13 22:18) getChildren (position 22:13 22:18) (
+                      (simple-var-ref (position 22:13 22:18) $xmlStepItem (position 22:13 22:18))))
+                    (xml-name-pattern-identifier d (position 22:16 22:17)))))))))))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 23:5 25:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$1 (position <built-in>)))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$2 (position <built-in>)))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$3 (position <built-in>)))
+      (var-def (position 29:5 32:31)
+        (variable (position 29:5 32:31) $desugar$4 (position <built-in>) (expr
+          (lambda (position 29:5 32:31)
+            (function (position 29:5 32:31) $worker:main:$function (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 29:5 32:31)
+                (expression-stmt (position 29:5 32:31)
+                  (invocation (position 29:5 32:31) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 29:5 29:19)
+                  (variable (position 29:5 29:19) e (position 29:9 29:10) (type
+                    (value-type (position 29:5 29:8) xml)) (expr
+                    (invocation (position 29:13 29:18) lang.xml (position 29:13 29:18) map (position 29:13 29:18) (
+                      (invocation (position 29:13 29:18) lang.xml (position 29:13 29:18) elements (position 29:13 29:18) (
+                        (simple-var-ref (position 29:13 29:14) x (position 29:13 29:14))
+                        (literal (position 29:13 29:18) <nil>)))
+                      (lambda (position 29:13 29:18)
+                        (function (position 29:13 29:18) $xmlStep$main$1 (position 29:13 29:18) (
+                          (variable (position 29:13 29:18) $xmlStepItem (position 29:13 29:18))) ()
+                          (expr-function-body (position 29:13 29:18)
+                            (xml-filter-expression (position 29:14 29:18)
+                              (invocation (position 29:13 29:18) lang.xml (position 29:13 29:18) getChildren (position 29:13 29:18) (
+                                (simple-var-ref (position 29:13 29:18) $xmlStepItem (position 29:13 29:18))))
+                              (xml-name-pattern-identifier e (position 29:16 29:17)))))))))))
+                (var-def (position 30:5 30:21)
+                  (variable (position 30:5 30:21) b (position 30:9 30:10) (type
+                    (value-type (position 30:5 30:8) xml)) (expr
+                    (single-wait-action (position 30:13 30:20)
+                      (simple-var-ref (position 30:18 30:20) $desugar$2 (position <built-in>))))))
+                (var-def (position 31:5 31:21)
+                  (variable (position 31:5 31:21) c (position 31:9 31:10) (type
+                    (value-type (position 31:5 31:8) xml)) (expr
+                    (single-wait-action (position 31:13 31:20)
+                      (simple-var-ref (position 31:18 31:20) $desugar$3 (position <built-in>))))))
+                (expression-stmt (position 32:5 32:31)
+                  (invocation (position 32:5 32:30) io (position 32:5 32:7) println (position 32:8 32:15) (
+                    (binary-expr (position 32:16 32:29) +
+                      (binary-expr (position 32:16 32:25) +
+                        (binary-expr (position 32:16 32:21) +
+                          (simple-var-ref (position 32:16 32:17) b (position 32:16 32:17))
+                          (simple-var-ref (position 32:20 32:21) c (position 32:20 32:21)))
+                        (simple-var-ref (position 32:24 32:25) d (position 32:24 32:25)))
+                      (simple-var-ref (position 32:28 32:29) e (position 32:28 32:29))))))))))))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$5 (position <built-in>) (expr
+          (lambda (position 23:5 25:6)
+            (function (position 23:5 25:6) $worker:main:w1 (position <built-in>) () (
+              (return-type-desc (position 23:23 23:26)
+                (value-type (position 23:23 23:26) xml)))
+              (block-function-body (position 23:27 25:6)
+                (expression-stmt (position 23:5 25:6)
+                  (invocation (position 23:5 25:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+                (return (position 24:9 24:22)
+                  (invocation (position 24:16 24:21) lang.xml (position 24:16 24:21) map (position 24:16 24:21) (
+                    (invocation (position 24:16 24:21) lang.xml (position 24:16 24:21) elements (position 24:16 24:21) (
+                      (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))
+                      (literal (position 24:16 24:21) <nil>)))
+                    (lambda (position 24:16 24:21)
+                      (function (position 24:16 24:21) $xmlStep$main$w1$0 (position 24:16 24:21) (
+                        (variable (position 24:16 24:21) $xmlStepItem (position 24:16 24:21))) ()
+                        (expr-function-body (position 24:16 24:21)
+                          (xml-filter-expression (position 24:17 24:21)
+                            (invocation (position 24:16 24:21) lang.xml (position 24:16 24:21) getChildren (position 24:16 24:21) (
+                              (simple-var-ref (position 24:16 24:21) $xmlStepItem (position 24:16 24:21))))
+                            (xml-name-pattern-identifier b (position 24:19 24:20)))))))))))))))
+      (var-def (position 26:5 28:6)
+        (variable (position 26:5 28:6) $desugar$6 (position <built-in>) (expr
+          (lambda (position 26:5 28:6)
+            (function (position 26:5 28:6) $worker:main:w2 (position <built-in>) () (
+              (return-type-desc (position 26:23 26:26)
+                (value-type (position 26:23 26:26) xml)))
+              (block-function-body (position 26:27 28:6)
+                (expression-stmt (position 26:5 28:6)
+                  (invocation (position 26:5 28:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+                (return (position 27:9 27:22)
+                  (invocation (position 27:16 27:21) lang.xml (position 27:16 27:21) map (position 27:16 27:21) (
+                    (invocation (position 27:16 27:21) lang.xml (position 27:16 27:21) elements (position 27:16 27:21) (
+                      (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))
+                      (literal (position 27:16 27:21) <nil>)))
+                    (lambda (position 27:16 27:21)
+                      (function (position 27:16 27:21) $xmlStep$main$w2$0 (position 27:16 27:21) (
+                        (variable (position 27:16 27:21) $xmlStepItem (position 27:16 27:21))) ()
+                        (expr-function-body (position 27:16 27:21)
+                          (xml-filter-expression (position 27:17 27:21)
+                            (invocation (position 27:16 27:21) lang.xml (position 27:16 27:21) getChildren (position 27:16 27:21) (
+                              (simple-var-ref (position 27:16 27:21) $xmlStepItem (position 27:16 27:21))))
+                            (xml-name-pattern-identifier c (position 27:19 27:20)))))))))))))))
+      (assignment (position 29:5 32:31)
+        (simple-var-ref (position 23:5 25:6) $desugar$1 (position <built-in>))
+        (start-action (position 29:5 32:31)
+          (invocation (position 29:5 32:31) $desugar$4 (position <built-in>) ())))
+      (assignment (position 23:5 25:6)
+        (simple-var-ref (position 23:5 25:6) $desugar$2 (position <built-in>))
+        (start-action (position 23:5 25:6)
+          (invocation (position 23:5 25:6) $desugar$5 (position <built-in>) ())))
+      (assignment (position 26:5 28:6)
+        (simple-var-ref (position 23:5 25:6) $desugar$3 (position <built-in>))
+        (start-action (position 26:5 28:6)
+          (invocation (position 26:5 28:6) $desugar$6 (position <built-in>) ())))
+      (expression-stmt (position 23:5 25:6)
+        (invocation (position 23:5 25:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+      (return (position 33:1 33:2)
+        (single-wait-action (position 33:1 33:2)
+          (simple-var-ref (position 33:1 33:2) $desugar$1 (position <built-in>)))))))
