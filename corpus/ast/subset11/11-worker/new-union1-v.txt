@@ -1,0 +1,112 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (class-definition (position 20:1 26:2) IntFn (position 20:7 20:12)
+    (variable (position 21:5 21:16) result (position 21:9 21:15) (type
+      (value-type (position 21:5 21:8) int)))
+    (function (position 23:5 25:6) init (position 23:14 23:18) (
+      (variable (position 23:19 23:51) callback (position 23:43 23:51) (type
+        (function-type (position 23:19 23:42) () (
+          (value-type (position 23:39 23:42) int)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:53 25:6)
+        (assignment (position 24:9 24:34)
+          (field-based-access (position 24:9 24:20) result (position 24:14 24:20)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+          (invocation (position 24:23 24:33) callback (position 24:23 24:31) ())))))
+  (class-definition (position 28:1 34:2) StringFn (position 28:7 28:15)
+    (variable (position 29:5 29:19) result (position 29:12 29:18) (type
+      (value-type (position 29:5 29:11) string)))
+    (function (position 31:5 33:6) init (position 31:14 31:18) (
+      (variable (position 31:19 31:54) callback (position 31:46 31:54) (type
+        (function-type (position 31:19 31:45) () (
+          (value-type (position 31:39 31:45) string)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 31:56 33:6)
+        (assignment (position 32:9 32:34)
+          (field-based-access (position 32:9 32:20) result (position 32:14 32:20)
+            (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+          (invocation (position 32:23 32:33) callback (position 32:23 32:31) ())))))
+  (variable (position 36:1 42:4) moduleLevel (position 36:16 36:27) (type
+    (union-type (position 36:1 36:15)
+      (user-defined-type (position 36:1 36:6) IntFn (position 36:1 36:6))
+      (user-defined-type (position 36:7 36:15) StringFn (position 36:7 36:15)))) (expr
+    (new (position 36:30 42:3) (
+      (lambda (position 36:35 42:2)
+        (function (position 36:35 42:2) $anonFunc$_0 (position <built-in>) () (
+          (return-type-desc (position 36:55 36:58)
+            (value-type (position 36:55 36:58) int)))
+          (block-function-body (position 36:59 42:2)
+            (named-worker (position 37:5 39:6) w (
+              (return-type-desc (position 37:22 37:25)
+                (value-type (position 37:22 37:25) int)))
+              (block-function-body (position 37:26 39:6)
+                (return (position 38:9 38:18)
+                  (literal (position 38:16 38:17) 2))))
+            (var-def (position 40:5 40:20)
+              (variable (position 40:5 40:20) v (position 40:9 40:10) (type
+                (value-type (position 40:5 40:8) int)) (expr
+                (single-wait-action (position 40:13 40:19)
+                  (simple-var-ref (position 40:18 40:19) w (position 40:18 40:19))))))
+            (return (position 41:5 41:18)
+              (binary-expr (position 41:12 41:17) +
+                (simple-var-ref (position 41:12 41:13) v (position 41:12 41:13))
+                (literal (position 41:16 41:17) 1))))))))))
+  (function (position 44:1 59:2) main (position 44:17 44:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:24 59:2)
+      (var-def (position 45:5 51:8)
+        (variable (position 45:5 51:8) local (position 45:20 45:25) (type
+          (union-type (position 45:5 45:19)
+            (user-defined-type (position 45:5 45:10) IntFn (position 45:5 45:10))
+            (user-defined-type (position 45:11 45:19) StringFn (position 45:11 45:19)))) (expr
+          (new (position 45:28 51:7) (
+            (lambda (position 45:33 51:6)
+              (function (position 45:33 51:6) $anonFunc$_1 (position <built-in>) () (
+                (return-type-desc (position 45:53 45:59)
+                  (value-type (position 45:53 45:59) string)))
+                (block-function-body (position 45:60 51:6)
+                  (named-worker (position 46:9 48:10) w (
+                    (return-type-desc (position 46:26 46:32)
+                      (value-type (position 46:26 46:32) string)))
+                    (block-function-body (position 46:33 48:10)
+                      (return (position 47:13 47:24)
+                        (literal (position 47:20 47:23) a))))
+                  (var-def (position 49:9 49:27)
+                    (variable (position 49:9 49:27) v (position 49:16 49:17) (type
+                      (value-type (position 49:9 49:15) string)) (expr
+                      (single-wait-action (position 49:20 49:26)
+                        (simple-var-ref (position 49:25 49:26) w (position 49:25 49:26))))))
+                  (return (position 50:9 50:24)
+                    (binary-expr (position 50:16 50:23) +
+                      (simple-var-ref (position 50:16 50:17) v (position 50:16 50:17))
+                      (literal (position 50:20 50:23) b)))))))))))
+      (var-def (position 52:5 52:36)
+        (variable (position 52:5 52:36) m (position 52:20 52:21) (type
+          (union-type (position 52:5 52:19)
+            (user-defined-type (position 52:5 52:10) IntFn (position 52:5 52:10))
+            (user-defined-type (position 52:11 52:19) StringFn (position 52:11 52:19)))) (expr
+          (simple-var-ref (position 52:24 52:35) moduleLevel (position 52:24 52:35)))))
+      (if (position 53:5 55:6)
+        (type-test-expr is (position 53:8 53:18)
+          (simple-var-ref (position 53:8 53:9) m (position 53:8 53:9))
+          (user-defined-type (position 53:13 53:18) IntFn (position 53:13 53:18)))
+        (block-stmt (position 53:19 55:6)
+          (expression-stmt (position 54:9 54:30)
+            (invocation (position 54:9 54:29) io (position 54:9 54:11) println (position 54:12 54:19) (
+              (field-based-access (position 54:20 54:28) result (position 54:22 54:28)
+                (simple-var-ref (position 54:20 54:21) m (position 54:20 54:21))))))) ())
+      (block-stmt (position 56:5 59:2)
+        (if (position 56:5 58:6)
+          (type-test-expr is (position 56:8 56:25)
+            (simple-var-ref (position 56:8 56:13) local (position 56:8 56:13))
+            (user-defined-type (position 56:17 56:25) StringFn (position 56:17 56:25)))
+          (block-stmt (position 56:26 58:6)
+            (expression-stmt (position 57:9 57:34)
+              (invocation (position 57:9 57:33) io (position 57:9 57:11) println (position 57:12 57:19) (
+                (field-based-access (position 57:20 57:32) result (position 57:26 57:32)
+                  (simple-var-ref (position 57:20 57:25) local (position 57:20 57:25))))))) ())
+        (block-stmt (position 56:5 59:2))))))
