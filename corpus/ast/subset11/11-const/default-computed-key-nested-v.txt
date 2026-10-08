@@ -17,7 +17,7 @@
       (field inner
         (user-defined-type Inner)
         (mapping-constructor-expr
-          (key-value
+          (computed-key-value
             (simple-var-ref K)
             (literal 9))))))
   (function main () (

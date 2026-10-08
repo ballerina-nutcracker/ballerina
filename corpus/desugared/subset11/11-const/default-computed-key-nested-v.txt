@@ -13,7 +13,7 @@
       (field inner
         (user-defined-type Inner)
         (mapping-constructor-expr
-          (key-value
+          (computed-key-value
             (literal x)
             (literal 9))))))
   (function main () (
@@ -38,6 +38,6 @@
     (block-function-body
       (return
         (mapping-constructor-expr
-          (key-value
+          (computed-key-value
             (literal x)
             (literal 9)))))))
