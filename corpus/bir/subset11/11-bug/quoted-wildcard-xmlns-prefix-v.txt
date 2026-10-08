@@ -1,0 +1,22 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad xmlns:_
+    %2 = ConstantLoad urn:module
+    %3 = newMap {| string... |}{%1=%2}
+    %4 = newXMLElement("_:a", namespace="urn:module", (), (), %3)
+    moduleScoped = %4;
+    %6 = println(moduleScoped) -> bb1;
+  }
+  bb1 {
+    %7 = ConstantLoad xmlns:_
+    %8 = ConstantLoad urn:local
+    %9 = newMap {| string... |}{%7=%8}
+    %10 = newXMLElement("_:b", namespace="urn:local", (), (), %9)
+    localScoped = %10;
+    %12 = println(localScoped) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

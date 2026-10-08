@@ -1,0 +1,38 @@
+(Listener
+  (attach
+    (bb0 () (bb1 bb2)
+      (var-def
+        (variable _ (expr
+          (simple-var-ref svc))))
+      (type-test-expr is
+        (simple-var-ref name)
+        (array-type
+          (value-type string) dimensions: 1 ([])))
+    )
+    (bb1 (bb0) (bb2)
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref name))))
+    )
+    (bb2 (bb1 bb0) ())
+  )
+  (detach
+    (bb0 () ()
+      (var-def
+        (variable _ (expr
+          (simple-var-ref svc))))
+    )
+  )
+  (gracefulStop
+    (bb0 () ())
+  )
+  (immediateStop
+    (bb0 () ())
+  )
+  (start
+    (bb0 () ())
+  )
+)
+(main
+  (bb0 () ())
+)
