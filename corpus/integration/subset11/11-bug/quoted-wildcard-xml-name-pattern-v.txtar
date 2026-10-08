@@ -1,0 +1,5 @@
+-- stdout --
+<_>1</_>
+<_>1</_>
+<p:_ xmlns:p="urn:x"/>
+-- stderr --

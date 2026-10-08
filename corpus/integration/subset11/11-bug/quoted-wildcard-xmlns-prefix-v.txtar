@@ -1,0 +1,4 @@
+-- stdout --
+<_:a xmlns:_="urn:module"/>
+<_:b xmlns:_="urn:local"/>
+-- stderr --

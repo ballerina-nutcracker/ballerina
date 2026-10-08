@@ -1,0 +1,45 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable children (type
+          (value-type xml)) (expr
+          (xml-sequence-literal
+            (xml-element-literal _
+              (xml-text-literal 1))
+            (xml-element-literal b)))))
+      (expression-stmt
+        (invocation io println (
+          (xml-filter-expression
+            (simple-var-ref children)
+            (xml-name-pattern-identifier _)))))
+      (var-def
+        (variable root (type
+          (value-type xml)) (expr
+          (xml-element-literal r
+            (xml-sequence-literal
+              (xml-element-literal _
+                (xml-text-literal 1))
+              (xml-element-literal b))))))
+      (expression-stmt
+        (invocation io println (
+          (xml-step-expression
+            (simple-var-ref root)
+            (xml-step-element-children
+              (xml-name-pattern-identifier _))))))
+      (xmlns
+        (literal urn:x) as p)
+      (var-def
+        (variable prefixed (type
+          (value-type xml)) (expr
+          (xml-sequence-literal
+            (xml-element-literal p:_)
+            (xml-element-literal p:b)))))
+      (expression-stmt
+        (invocation io println (
+          (xml-filter-expression
+            (simple-var-ref prefixed)
+            (xml-name-pattern-qualified-identifier p _))))))))
