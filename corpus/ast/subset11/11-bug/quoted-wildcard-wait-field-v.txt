@@ -1,0 +1,28 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function seven () (
+    (value-type int))
+    (expr-function-body
+      (literal 7)))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable fut (type
+          (constrained-type
+            (builtin-ref-type future)
+            (value-type int))) (expr
+          (start-action
+            (invocation seven ())))))
+      (var-def
+        (variable result (expr
+          (multiple-wait-action _
+            (simple-var-ref fut)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref result))))
+      (expression-stmt
+        (invocation io println (
+          (field-based-access '_
+            (simple-var-ref result))))))))
