@@ -472,8 +472,10 @@ func (e *constantExpressionEvaluator) constantMappingKey(field *ast.BLangMapping
 		e.unsupportedFailure("constant computed mapping key not implemented", key.GetPosition())
 		return "", false
 	}
-	if name, ok := common.StaticMappingKeyName(key); ok {
-		return name, true
+	if lit, ok := key.Expr.(*ast.BLangLiteral); ok {
+		if value, ok := lit.Value.(string); ok {
+			return value, true
+		}
 	}
 	e.resolver.internalError(fmt.Sprintf("unexpected constant mapping key expression %T", key.Expr), key.GetPosition())
 	return "", false
