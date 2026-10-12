@@ -30,6 +30,7 @@
   - Field initializers of an `isolated` class are not required to be isolated expressions
   - Currently the `init` method a class gets when it declares none is not isolated, so a `new` expression in an isolated function, or in any other context that must be isolated, may not construct such a class ([#1076](https://github.com/ballerina-nutcracker/ballerina/issues/1076))
   - Supports [`remote-method-defn`](https://ballerina.io/spec/lang/master/#remote-method-defn) for client classes and `resource-method-defn` for service classes
+  - `self` is implicitly final in methods and service declarations; assigning to it is a compile-time error
 
 ## Statements
 

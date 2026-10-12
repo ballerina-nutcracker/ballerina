@@ -1,0 +1,97 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position 36:30 36:42) lang (position 36:30 36:42) value (position 36:30 36:42) (as lang.value (position 36:30 36:42)))
+  (type-definition (position 19:1 21:3) Named (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (method-decl (position 20:5 20:36) name () (
+        (value-type (position 20:29 20:35) string)))))
+  (class-definition (position 25:1 38:2) Box (position 25:7 25:10)
+    (variable (position 26:5 26:15) n (position 26:9 26:10) (type
+      (value-type (position 26:5 26:8) int)))
+    (function (position 25:1 38:2) init (position <built-in>) () ()
+      (block-function-body (position 25:1 38:2)
+        (assignment (position 26:13 26:14)
+          (index-based-access (position 26:13 26:14)
+            (simple-var-ref (position 26:13 26:14) self (position <built-in>))
+            (literal (position 26:13 26:14) n))
+          (literal (position 26:13 26:14) 1))))
+    (function (position 28:5 37:6) describe (position 28:14 28:22) () (
+      (return-type-desc (position 28:33 28:39)
+        (value-type (position 28:33 28:39) string)))
+      (block-function-body (position 28:40 37:6)
+        (if (position 29:9 31:10)
+          (type-test-expr !is (position 29:12 29:26)
+            (simple-var-ref (position 29:12 29:16) self (position 29:12 29:16))
+            (user-defined-type (position 29:21 29:26) Named (position 29:21 29:26)))
+          (block-stmt (position 29:27 31:10)
+            (return (position 30:13 30:30)
+              (literal (position 30:20 30:29) unnamed))) ())
+        (var-def (position 32:9 34:10)
+          (variable (position 32:9 34:10) $desugar$0 (position <built-in>) (expr
+            (invocation (position 32:9 34:10) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+        (var-def (position 32:9 34:10)
+          (variable (position 32:9 34:10) $desugar$1 (position <built-in>)))
+        (var-def (position 32:9 34:10)
+          (variable (position 32:9 34:10) $desugar$2 (position <built-in>)))
+        (var-def (position 35:9 37:6)
+          (variable (position 35:9 37:6) $desugar$3 (position <built-in>) (expr
+            (lambda (position 35:9 37:6)
+              (function (position 35:9 37:6) $worker:Box.describe:$function (position <built-in>) () (
+                (return-type-desc (position 28:33 28:39)
+                  (value-type (position 28:33 28:39) string)))
+                (block-function-body (position 35:9 37:6)
+                  (expression-stmt (position 35:9 37:6)
+                    (invocation (position 35:9 37:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                      (simple-var-ref (position 32:9 34:10) $desugar$0 (position <built-in>)))))
+                  (var-def (position 35:9 35:24)
+                    (variable (position 35:9 35:24) n (position 35:13 35:14) (type
+                      (value-type (position 35:9 35:12) int)) (expr
+                      (single-wait-action (position 35:17 35:23)
+                        (simple-var-ref (position 35:22 35:23) $desugar$2 (position <built-in>))))))
+                  (return (position 36:9 36:43)
+                    (binary-expr (position 36:16 36:42) +
+                      (invocation (position 36:16 36:27) name (position 36:21 36:25) expr:
+                        (simple-var-ref (position 36:16 36:20) self (position 36:16 36:20)) ())
+                      (invocation (position 36:30 36:42) lang.value (position 36:30 36:42) toString (position 36:32 36:40) (
+                        (simple-var-ref (position 36:30 36:31) n (position 36:30 36:31))))))))))))
+        (var-def (position 32:9 34:10)
+          (variable (position 32:9 34:10) $desugar$4 (position <built-in>) (expr
+            (lambda (position 32:9 34:10)
+              (function (position 32:9 34:10) $worker:Box.describe:w (position <built-in>) () (
+                (return-type-desc (position 32:26 32:29)
+                  (value-type (position 32:26 32:29) int)))
+                (block-function-body (position 32:30 34:10)
+                  (expression-stmt (position 32:9 34:10)
+                    (invocation (position 32:9 34:10) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                      (simple-var-ref (position 32:9 34:10) $desugar$0 (position <built-in>)))))
+                  (return (position 33:13 33:27)
+                    (index-based-access (position 33:20 33:26)
+                      (simple-var-ref (position 33:20 33:24) self (position 33:20 33:24))
+                      (literal (position 33:20 33:26) n)))))))))
+        (assignment (position 35:9 37:6)
+          (simple-var-ref (position 32:9 34:10) $desugar$1 (position <built-in>))
+          (start-action (position 35:9 37:6)
+            (invocation (position 35:9 37:6) $desugar$3 (position <built-in>) ())))
+        (assignment (position 32:9 34:10)
+          (simple-var-ref (position 32:9 34:10) $desugar$2 (position <built-in>))
+          (start-action (position 32:9 34:10)
+            (invocation (position 32:9 34:10) $desugar$4 (position <built-in>) ())))
+        (expression-stmt (position 32:9 34:10)
+          (invocation (position 32:9 34:10) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+            (simple-var-ref (position 32:9 34:10) $desugar$0 (position <built-in>)))))
+        (return (position 37:5 37:6)
+          (single-wait-action (position 37:5 37:6)
+            (simple-var-ref (position 37:5 37:6) $desugar$1 (position <built-in>)))))))
+  (function (position 40:1 43:2) main (position 40:17 40:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:24 43:2)
+      (var-def (position 41:5 41:17)
+        (variable (position 41:5 41:17) b (position 41:9 41:10) (type
+          (user-defined-type (position 41:5 41:8) Box (position 41:5 41:8))) (expr
+          (new (position 41:13 41:16) ()))))
+      (expression-stmt (position 42:5 42:30)
+        (invocation (position 42:5 42:29) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:28) describe (position 42:18 42:26) expr:
+            (simple-var-ref (position 42:16 42:17) b (position 42:16 42:17)) ())))))))

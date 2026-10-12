@@ -1,0 +1,85 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:36:13
+   |
+36 |             self.m = 2; // @error final field
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:37:13
+   |
+37 |             self.m += 2; // @error final field
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:52:13
+   |
+52 |             self.m = 2; // @error final field
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:53:13
+   |
+53 |             self.m += 2; // @error final field
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:69:17
+   |
+69 |                 self.m = 2; // @error final field
+   |                 ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to final field 'm'
+  --> self-narrow-closure1-e.bal:87:13
+   |
+87 |             self.m = 2; // @error final field
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: more than one restricted variable referenced in lock statement
+  --> self-narrow-closure1-e.bal:40:25
+   |
+40 |                 total = self.n; // @error second restricted variable
+   |                         ^^^^^^
+
+error[SEMANTIC_ERROR]: more than one restricted variable referenced in lock statement
+  --> self-narrow-closure1-e.bal:56:25
+   |
+56 |                 total = self.n; // @error second restricted variable
+   |                         ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:38:13
+   |
+38 |             self.n = 3; // @error mutable field outside lock
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:42:20
+   |
+42 |             return self.n; // @error mutable field outside lock
+   |                    ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:54:13
+   |
+54 |             self.n = 3; // @error mutable field outside lock
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:58:20
+   |
+58 |             return self.n; // @error mutable field outside lock
+   |                    ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:70:24
+   |
+70 |                 return self.n; // @error mutable field outside lock
+   |                        ^^^^^^
+
+error[SEMANTIC_ERROR]: mutable field access within isolated object must be inside a lock statement
+  --> self-narrow-closure1-e.bal:72:26
+   |
+72 |             return f() + self.n; // @error mutable field outside lock
+   |                          ^^^^^^

@@ -1,0 +1,47 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Named (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (method-decl (position 20:5 20:36) name () (
+        (value-type (position 20:29 20:35) string)))))
+  (class-definition (position 25:1 35:2) Box (position 25:7 25:10)
+    (function (position 25:1 35:2) init (position <built-in>) () ()
+      (block-function-body (position 25:1 35:2)))
+    (function (position 26:5 34:6) describe (position 26:14 26:22) () (
+      (return-type-desc (position 26:33 26:39)
+        (value-type (position 26:33 26:39) string)))
+      (block-function-body (position 26:40 34:6)
+        (if (position 27:9 32:10)
+          (type-test-expr is (position 27:12 27:25)
+            (simple-var-ref (position 27:12 27:16) self (position 27:12 27:16))
+            (user-defined-type (position 27:20 27:25) Named (position 27:20 27:25)))
+          (block-stmt (position 27:26 32:10)
+            (var-def (position 28:13 30:15)
+              (variable (position 28:13 30:15) f (position 28:40 28:41) (type
+                (function-type (position 28:13 28:39) () (
+                  (value-type (position 28:33 28:39) string)))) (expr
+                (lambda (position 28:44 30:14)
+                  (function (position 28:44 30:14) $anonFunc$_0 (position <built-in>) () (
+                    (return-type-desc (position 28:64 28:70)
+                      (value-type (position 28:64 28:70) string)))
+                    (block-function-body (position 28:71 30:14)
+                      (return (position 29:17 29:36)
+                        (invocation (position 29:24 29:35) name (position 29:29 29:33) expr:
+                          (simple-var-ref (position 29:24 29:28) self (position 29:24 29:28)) ()))))))))
+            (return (position 31:13 31:24)
+              (invocation (position 31:20 31:23) f (position 31:20 31:21) ()))) ())
+        (block-stmt (position 33:9 34:6)
+          (return (position 33:9 33:26)
+            (literal (position 33:16 33:25) unnamed))))))
+  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 40:2)
+      (var-def (position 38:5 38:17)
+        (variable (position 38:5 38:17) b (position 38:9 38:10) (type
+          (user-defined-type (position 38:5 38:8) Box (position 38:5 38:8))) (expr
+          (new (position 38:13 38:16) ()))))
+      (expression-stmt (position 39:5 39:30)
+        (invocation (position 39:5 39:29) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:28) describe (position 39:18 39:26) expr:
+            (simple-var-ref (position 39:16 39:17) b (position 39:16 39:17)) ())))))))
