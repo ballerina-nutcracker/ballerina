@@ -1,0 +1,51 @@
+(main
+  (bb0 () ()
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) x (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 0))))
+    (var-def (position 22:5 22:20)
+      (variable (position 22:5 22:20) s (position 22:12 22:13) (type
+        (value-type (position 22:5 22:11) string)) (expr
+        (literal (position 22:16 22:19) a))))
+    (named-worker (position 24:9 26:10) w (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:18 26:10)
+        (assignment (position 25:13 25:19)
+          (simple-var-ref (position 25:13 25:14) x (position 25:13 25:14))
+          (literal (position 25:17 25:18) 5))))
+    (named-worker (position 27:9 29:10) v (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:18 29:10)
+        (assignment (position 28:13 28:21)
+          (simple-var-ref (position 28:13 28:14) s (position 28:13 28:14))
+          (literal (position 28:17 28:20) b))))
+    (assignment (position 31:5 31:21)
+      (wildcard-binding-pattern (position 31:5 31:6))
+      (multiple-wait-action (position 31:9 31:20) w
+        (simple-var-ref (position 31:15 31:16) w (position 31:15 31:16)) v
+        (simple-var-ref (position 31:18 31:19) v (position 31:18 31:19))))
+    (expression-stmt (position 32:5 32:19)
+      (invocation (position 32:5 32:18) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:17) x (position 32:16 32:17)))))
+    (expression-stmt (position 33:5 33:19)
+      (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:17) s (position 33:16 33:17)))))
+  )
+)
+(worker v
+  (bb0 () ()
+    (assignment (position 28:13 28:21)
+      (simple-var-ref (position 28:13 28:14) s (position 28:13 28:14))
+      (literal (position 28:17 28:20) b))
+  )
+)
+(worker w
+  (bb0 () ()
+    (assignment (position 25:13 25:19)
+      (simple-var-ref (position 25:13 25:14) x (position 25:13 25:14))
+      (literal (position 25:17 25:18) 5))
+  )
+)

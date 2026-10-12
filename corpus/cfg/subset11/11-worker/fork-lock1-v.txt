@@ -1,0 +1,86 @@
+(bump
+  (bb0 () ()
+    (named-worker (position 25:9 31:10) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 25:18 31:10)
+        (foreach (position 26:13 30:14)
+          (var-def (position 26:21 26:26)
+            (variable (position 26:21 26:26) _ (position 26:25 26:26) (type
+              (value-type (position 26:21 26:24) int))))
+          (binary-expr (position 26:30 26:40) ..<
+            (literal (position 26:30 26:31) 0)
+            (literal (position 26:36 26:40) 2000))
+          (block-stmt (position 26:41 30:14)
+            (lock (position 27:17 29:18)
+              (block-stmt (position 27:22 29:18)
+                (compound-assignment (position 28:21 28:34) +
+                  (simple-var-ref (position 28:21 28:28) counter (position 28:21 28:28))
+                  (literal (position 28:32 28:33) 1))))))))
+    (named-worker (position 32:9 38:10) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 32:18 38:10)
+        (foreach (position 33:13 37:14)
+          (var-def (position 33:21 33:26)
+            (variable (position 33:21 33:26) _ (position 33:25 33:26) (type
+              (value-type (position 33:21 33:24) int))))
+          (binary-expr (position 33:30 33:40) ..<
+            (literal (position 33:30 33:31) 0)
+            (literal (position 33:36 33:40) 2000))
+          (block-stmt (position 33:41 37:14)
+            (lock (position 34:17 36:18)
+              (block-stmt (position 34:22 36:18)
+                (compound-assignment (position 35:21 35:34) +
+                  (simple-var-ref (position 35:21 35:28) counter (position 35:21 35:28))
+                  (literal (position 35:32 35:33) 1))))))))
+    (assignment (position 40:5 40:21)
+      (wildcard-binding-pattern (position 40:5 40:6))
+      (multiple-wait-action (position 40:9 40:20) a
+        (simple-var-ref (position 40:15 40:16) a (position 40:15 40:16)) b
+        (simple-var-ref (position 40:18 40:19) b (position 40:18 40:19))))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 44:5 44:12)
+      (invocation (position 44:5 44:11) bump (position 44:5 44:9) ()))
+    (expression-stmt (position 46:9 46:29)
+      (invocation (position 46:9 46:28) io (position 46:9 46:11) println (position 46:12 46:19) (
+        (simple-var-ref (position 46:20 46:27) counter (position 46:20 46:27)))))
+  )
+)
+(worker a
+  (bb0 () (bb1))
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (binary-expr (position 26:30 26:40) ..<
+      (literal (position 26:30 26:31) 0)
+      (literal (position 26:36 26:40) 2000))
+    (var-def (position 26:21 26:26)
+      (variable (position 26:21 26:26) _ (position 26:25 26:26) (type
+        (value-type (position 26:21 26:24) int))))
+  )
+  (bb2 (bb1) (bb1)
+    (compound-assignment (position 28:21 28:34) +
+      (simple-var-ref (position 28:21 28:28) counter (position 28:21 28:28))
+      (literal (position 28:32 28:33) 1))
+  )
+  (bb3 (bb1) ())
+)
+(worker b
+  (bb0 () (bb1))
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (binary-expr (position 33:30 33:40) ..<
+      (literal (position 33:30 33:31) 0)
+      (literal (position 33:36 33:40) 2000))
+    (var-def (position 33:21 33:26)
+      (variable (position 33:21 33:26) _ (position 33:25 33:26) (type
+        (value-type (position 33:21 33:24) int))))
+  )
+  (bb2 (bb1) (bb1)
+    (compound-assignment (position 35:21 35:34) +
+      (simple-var-ref (position 35:21 35:28) counter (position 35:21 35:28))
+      (literal (position 35:32 35:33) 1))
+  )
+  (bb3 (bb1) ())
+)

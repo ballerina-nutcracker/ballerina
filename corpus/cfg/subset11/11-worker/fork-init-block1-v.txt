@@ -1,0 +1,62 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 40:5 40:38)
+      (invocation (position 40:5 40:37) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:36) nestedInitFork (position 40:16 40:30) (
+          (literal (position 40:31 40:35) true))))))
+    (expression-stmt (position 41:5 41:39)
+      (invocation (position 41:5 41:38) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:37) nestedInitFork (position 41:16 41:30) (
+          (literal (position 41:31 41:36) false))))))
+  )
+)
+(nestedInitFork
+  (bb0 () (bb1 bb2)
+    (var-def (position 23:5 23:17)
+      (variable (position 23:5 23:17) sum (position 23:9 23:12) (type
+        (value-type (position 23:5 23:8) int)) (expr
+        (literal (position 23:15 23:16) 0))))
+    (simple-var-ref (position 24:8 24:12) flag (position 24:8 24:12))
+  )
+  (bb1 (bb0) (bb2)
+    (named-worker (position 26:13 28:14) w (
+      (return-type-desc (position 26:30 26:33)
+        (value-type (position 26:30 26:33) int)))
+      (block-function-body (position 26:34 28:14)
+        (return (position 27:17 27:26)
+          (literal (position 27:24 27:25) 1))))
+    (compound-assignment (position 30:9 30:23) +
+      (simple-var-ref (position 30:9 30:12) sum (position 30:9 30:12))
+      (single-wait-action (position 30:16 30:22)
+        (simple-var-ref (position 30:21 30:22) w (position 30:21 30:22))))
+  )
+  (bb2 (bb1 bb0) ()
+    (named-worker (position 32:5 34:6) w (
+      (return-type-desc (position 32:22 32:25)
+        (value-type (position 32:22 32:25) int)))
+      (block-function-body (position 32:26 34:6)
+        (return (position 33:9 33:19)
+          (literal (position 33:16 33:18) 10))))
+    (var-def (position 35:5 35:20)
+      (variable (position 35:5 35:20) r (position 35:9 35:10) (type
+        (value-type (position 35:5 35:8) int)) (expr
+        (single-wait-action (position 35:13 35:19)
+          (simple-var-ref (position 35:18 35:19) w (position 35:18 35:19))))))
+    (return (position 36:5 36:20)
+      (binary-expr (position 36:12 36:19) +
+        (simple-var-ref (position 36:12 36:15) sum (position 36:12 36:15))
+        (simple-var-ref (position 36:18 36:19) r (position 36:18 36:19))))
+  )
+)
+(worker w
+  (bb0 () ()
+    (return (position 27:17 27:26)
+      (literal (position 27:24 27:25) 1))
+  )
+)
+(worker w
+  (bb0 () ()
+    (return (position 33:9 33:19)
+      (literal (position 33:16 33:18) 10))
+  )
+)

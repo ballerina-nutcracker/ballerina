@@ -1,0 +1,94 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 32:2) notCaptured (position 19:10 19:21) (
+    (variable (position 19:22 19:36) arg (position 19:33 19:36) (type
+      (union-type (position 19:22 19:32)
+        (value-type (position 19:22 19:25) int)
+        (value-type (position 19:26 19:32) string))))) (
+    (return-type-desc (position 19:46 19:49)
+      (value-type (position 19:46 19:49) int)))
+    (block-function-body (position 19:50 32:2)
+      (var-def (position 20:5 20:24)
+        (variable (position 20:5 20:24) v (position 20:16 20:17) (type
+          (union-type (position 20:5 20:15)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:9 20:15) string))) (expr
+          (simple-var-ref (position 20:20 20:23) arg (position 20:20 20:23)))))
+      (var-def (position 21:5 21:24)
+        (variable (position 21:5 21:24) u (position 21:16 21:17) (type
+          (union-type (position 21:5 21:15)
+            (value-type (position 21:5 21:8) int)
+            (value-type (position 21:9 21:15) string))) (expr
+          (simple-var-ref (position 21:20 21:23) arg (position 21:20 21:23)))))
+      (fork (position 22:5 26:6)
+        (named-worker (position 23:9 25:10) w (
+          (return-type-desc (position <built-in>)
+            (value-type (position <built-in>) null)))
+          (block-function-body (position 23:18 25:10)
+            (assignment (position 24:13 24:27)
+              (simple-var-ref (position 24:13 24:14) u (position 24:13 24:14))
+              (literal (position 24:17 24:26) changed)))))
+      (expression-stmt (position 27:5 27:12)
+        (single-wait-action (position 27:5 27:11)
+          (simple-var-ref (position 27:10 27:11) w (position 27:10 27:11))))
+      (if (position 28:5 30:6)
+        (type-test-expr is (position 28:8 28:16)
+          (simple-var-ref (position 28:8 28:9) v (position 28:8 28:9))
+          (value-type (position 28:13 28:16) int))
+        (block-stmt (position 28:17 30:6)
+          (return (position 29:9 29:18)
+            (simple-var-ref (position 29:16 29:17) v (position 29:16 29:17)))) ())
+      (block-stmt (position 31:5 32:2)
+        (return (position 31:5 31:14)
+          (literal (position 31:12 31:13) 0)))))
+  (function (position 34:1 46:2) finalCaptured (position 34:10 34:23) (
+    (variable (position 34:24 34:38) arg (position 34:35 34:38) (type
+      (union-type (position 34:24 34:34)
+        (value-type (position 34:24 34:27) int)
+        (value-type (position 34:28 34:34) string))))) (
+    (return-type-desc (position 34:48 34:51)
+      (value-type (position 34:48 34:51) int)))
+    (block-function-body (position 34:52 46:2)
+      (var-def (position 35:5 35:30)
+        (variable (position 35:5 35:30) v (position 35:22 35:23) (type
+          (union-type (position 35:11 35:21)
+            (value-type (position 35:11 35:14) int)
+            (value-type (position 35:15 35:21) string))) (expr
+          (simple-var-ref (position 35:26 35:29) arg (position 35:26 35:29)))))
+      (if (position 36:5 44:6)
+        (type-test-expr is (position 36:8 36:16)
+          (simple-var-ref (position 36:8 36:9) v (position 36:8 36:9))
+          (value-type (position 36:13 36:16) int))
+        (block-stmt (position 36:17 44:6)
+          (fork (position 37:9 41:10)
+            (named-worker (position 38:13 40:14) w (
+              (return-type-desc (position 38:30 38:33)
+                (value-type (position 38:30 38:33) int)))
+              (block-function-body (position 38:34 40:14)
+                (return (position 39:17 39:26)
+                  (simple-var-ref (position 39:24 39:25) v (position 39:24 39:25))))))
+          (var-def (position 42:9 42:24)
+            (variable (position 42:9 42:24) r (position 42:13 42:14) (type
+              (value-type (position 42:9 42:12) int)) (expr
+              (single-wait-action (position 42:17 42:23)
+                (simple-var-ref (position 42:22 42:23) w (position 42:22 42:23))))))
+          (return (position 43:9 43:22)
+            (binary-expr (position 43:16 43:21) +
+              (simple-var-ref (position 43:16 43:17) r (position 43:16 43:17))
+              (simple-var-ref (position 43:20 43:21) v (position 43:20 43:21))))) ())
+      (block-stmt (position 45:5 46:2)
+        (return (position 45:5 45:14)
+          (literal (position 45:12 45:13) 0)))))
+  (function (position 48:1 51:2) main (position 48:17 48:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 48:24 51:2)
+      (expression-stmt (position 49:5 49:32)
+        (invocation (position 49:5 49:31) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:30) notCaptured (position 49:16 49:27) (
+            (literal (position 49:28 49:29) 1))))))
+      (expression-stmt (position 50:5 50:34)
+        (invocation (position 50:5 50:33) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:32) finalCaptured (position 50:16 50:29) (
+            (literal (position 50:30 50:31) 2)))))))))

@@ -1,0 +1,72 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 21:1 34:2) laterForkWorkerWaits (position 21:10 21:30) () (
+    (return-type-desc (position 21:41 21:44)
+      (value-type (position 21:41 21:44) int)))
+    (block-function-body (position 21:45 34:2)
+      (fork (position 22:5 26:6)
+        (named-worker (position 23:9 25:10) a (
+          (return-type-desc (position 23:26 23:29)
+            (value-type (position 23:26 23:29) int)))
+          (block-function-body (position 23:30 25:10)
+            (return (position 24:13 24:22)
+              (literal (position 24:20 24:21) 1)))))
+      (fork (position 27:5 32:6)
+        (named-worker (position 28:9 31:10) b (
+          (return-type-desc (position 28:26 28:29)
+            (value-type (position 28:26 28:29) int)))
+          (block-function-body (position 28:30 31:10)
+            (var-def (position 29:13 29:28)
+              (variable (position 29:13 29:28) x (position 29:17 29:18) (type
+                (value-type (position 29:13 29:16) int)) (expr
+                (single-wait-action (position 29:21 29:27)
+                  (simple-var-ref (position 29:26 29:27) a (position 29:26 29:27))))))
+            (return (position 30:13 30:26)
+              (binary-expr (position 30:20 30:25) +
+                (simple-var-ref (position 30:20 30:21) x (position 30:20 30:21))
+                (literal (position 30:24 30:25) 1))))))
+      (return (position 33:5 33:19)
+        (single-wait-action (position 33:12 33:18)
+          (simple-var-ref (position 33:17 33:18) b (position 33:17 33:18))))))
+  (function (position 36:1 47:2) nestedBlockWaits (position 36:10 36:26) (
+    (variable (position 36:27 36:39) flag (position 36:35 36:39) (type
+      (value-type (position 36:27 36:34) boolean)))) (
+    (return-type-desc (position 36:49 36:52)
+      (value-type (position 36:49 36:52) int)))
+    (block-function-body (position 36:53 47:2)
+      (fork (position 37:5 41:6)
+        (named-worker (position 38:9 40:10) a (
+          (return-type-desc (position 38:26 38:29)
+            (value-type (position 38:26 38:29) int)))
+          (block-function-body (position 38:30 40:10)
+            (return (position 39:13 39:22)
+              (literal (position 39:20 39:21) 3)))))
+      (if (position 42:5 45:6)
+        (simple-var-ref (position 42:8 42:12) flag (position 42:8 42:12))
+        (block-stmt (position 42:13 45:6)
+          (var-def (position 43:9 43:24)
+            (variable (position 43:9 43:24) x (position 43:13 43:14) (type
+              (value-type (position 43:9 43:12) int)) (expr
+              (single-wait-action (position 43:17 43:23)
+                (simple-var-ref (position 43:22 43:23) a (position 43:22 43:23))))))
+          (return (position 44:9 44:18)
+            (simple-var-ref (position 44:16 44:17) x (position 44:16 44:17)))) ())
+      (block-stmt (position 46:5 47:2)
+        (return (position 46:5 46:14)
+          (literal (position 46:12 46:13) 0)))))
+  (function (position 49:1 53:2) main (position 49:17 49:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 49:24 53:2)
+      (expression-stmt (position 50:5 50:40)
+        (invocation (position 50:5 50:39) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:38) laterForkWorkerWaits (position 50:16 50:36) ()))))
+      (expression-stmt (position 51:5 51:40)
+        (invocation (position 51:5 51:39) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:38) nestedBlockWaits (position 51:16 51:32) (
+            (literal (position 51:33 51:37) true))))))
+      (expression-stmt (position 52:5 52:41)
+        (invocation (position 52:5 52:40) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:39) nestedBlockWaits (position 52:16 52:32) (
+            (literal (position 52:33 52:38) false)))))))))
