@@ -27,3 +27,18 @@ func (r *PackageResolution) TopologicallySortedModuleNames() []string {
 	}
 	return names
 }
+
+// SourceCompiledModuleNames returns, as <org>/<module>, the modules (including
+// dependencies) loaded from source rather than from a cache, including those whose
+// compilation was skipped because a dependency failed.
+func (r *PackageResolution) SourceCompiledModuleNames() []string {
+	var names []string
+	for _, modCtx := range r.topologicallySortedModuleList {
+		switch modCtx.getCompilationState() {
+		case moduleCompilationStateLoadedFromSources, moduleCompilationStateCompiled:
+			desc := modCtx.getDescriptor()
+			names = append(names, desc.Org().Value()+"/"+desc.Name().String())
+		}
+	}
+	return names
+}
