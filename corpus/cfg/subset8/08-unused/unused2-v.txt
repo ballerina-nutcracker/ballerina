@@ -1,0 +1,21 @@
+(foo
+  (bb0 () (bb1 bb2)
+    (binary-expr (position 19:8 19:16) ==
+      (simple-var-ref (position 19:8 19:9) x (position 19:8 19:9))
+      (literal (position 19:13 19:16) 100))
+  )
+  (bb1 (bb0) (bb2)
+    (var-def (position 20:9 20:26)
+      (variable (position 20:9 20:26) s (position 20:16 20:17) (type
+        (value-type (position 20:9 20:15) string)) (expr
+        (literal (position 20:20 20:25) 100))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 25:5 25:14)
+      (invocation (position 25:5 25:13) foo (position 25:5 25:8) (
+        (literal (position 25:9 25:12) 100))))
+  )
+)

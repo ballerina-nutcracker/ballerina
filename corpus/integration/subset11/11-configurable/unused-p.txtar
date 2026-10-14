@@ -1,0 +1,10 @@
+-- stdout --
+-- stderr --
+error: configurable variables are not supported yet
+        at init(unused-p.bal:21)
+
+warning[WARNING]: unused variable 'port'
+  --> unused-p.bal:21:1
+   |
+21 | configurable int port = 9090; // @panic // @warn
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

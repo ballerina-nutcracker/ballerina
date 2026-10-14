@@ -15,5 +15,5 @@
 // under the License.
 // @labels local-init-var-decl-stmt
 public function main() {
-    int z = '_; // @error
+    int z = '_; // @error // @warn
 }

@@ -1,0 +1,8 @@
+(main
+  (bb0 () ()
+    (var-def (position 19:5 19:15)
+      (variable (position 19:5 19:15) i (position 19:9 19:10) (type
+        (value-type (position 19:5 19:8) int)) (expr
+        (literal (position 19:13 19:14) 3))))
+  )
+)
