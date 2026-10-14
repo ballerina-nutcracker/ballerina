@@ -21,13 +21,13 @@ error[SEMANTIC_ERROR]: Unknown symbol: '_
 error[SEMANTIC_ERROR]: Unknown symbol: '_
   --> quoted-wildcard-type-e.bal:34:5
    |
-34 |     io:'_ quotedQualifiedValue = 1; // @error
+34 |     io:'_ quotedQualifiedValue = 1; // @error // @warn
    |     ^^^^^
 
 error[SEMANTIC_ERROR]: Unknown symbol: '_
   --> quoted-wildcard-type-e.bal:35:5
    |
-35 |     transaction:'_ quotedTransactionValue = 1; // @error
+35 |     transaction:'_ quotedTransactionValue = 1; // @error // @warn
    |     ^^^^^^^^^^^^^^
 
 error[SEMANTIC_ERROR]: Unknown type: '_
@@ -51,23 +51,23 @@ error[SEMANTIC_ERROR]: Unknown type: '_
 error[SEMANTIC_ERROR]: Unknown type: '_
   --> quoted-wildcard-type-e.bal:33:5
    |
-33 |     '_ quotedValue = 1; // @error
+33 |     '_ quotedValue = 1; // @error // @warn
    |     ^^
 
-error[SEMANTIC_ERROR]: unused variable 'quotedQualifiedValue'
+warning[WARNING]: unused variable 'quotedQualifiedValue'
   --> quoted-wildcard-type-e.bal:34:5
    |
-34 |     io:'_ quotedQualifiedValue = 1; // @error
+34 |     io:'_ quotedQualifiedValue = 1; // @error // @warn
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-error[SEMANTIC_ERROR]: unused variable 'quotedTransactionValue'
+warning[WARNING]: unused variable 'quotedTransactionValue'
   --> quoted-wildcard-type-e.bal:35:5
    |
-35 |     transaction:'_ quotedTransactionValue = 1; // @error
+35 |     transaction:'_ quotedTransactionValue = 1; // @error // @warn
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-error[SEMANTIC_ERROR]: unused variable 'quotedValue'
+warning[WARNING]: unused variable 'quotedValue'
   --> quoted-wildcard-type-e.bal:33:5
    |
-33 |     '_ quotedValue = 1; // @error
+33 |     '_ quotedValue = 1; // @error // @warn
    |     ^^^^^^^^^^^^^^^^^^^
