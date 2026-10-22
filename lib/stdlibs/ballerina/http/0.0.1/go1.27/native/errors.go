@@ -30,6 +30,8 @@ const (
 	noContentError       errorType = "NoContentError"
 	headerNotFoundError  errorType = "HeaderNotFoundError"
 	genericListenerError errorType = "GenericListenerError"
+	// payloadBindingClientError is returned only where jBallerina returns it from a body getter.
+	payloadBindingClientError errorType = "PayloadBindingClientError"
 )
 
 // httpError returns a distinct http error of type t with message and an optional cause.
