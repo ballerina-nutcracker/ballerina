@@ -1,3 +1,9 @@
 -- stdout --
+Idle timeout triggered before initiating inbound response
+16777216
+done
+done
+Error occurred while retrieving the text payload from the response
 true
+ok
 -- stderr --
