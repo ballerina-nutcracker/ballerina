@@ -1,0 +1,44 @@
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 29:5 29:23)
+      (variable (position 29:5 29:23) x (position 29:11 29:12) (type
+        (union-type (position 29:5 29:10)
+          (user-defined-type (position 29:5 29:6) C (position 29:5 29:6))
+          (value-type (position 29:7 29:10) int))) (expr
+        (new (position 29:15 29:22)
+          (user-defined-type (position 29:19 29:20) C (position 29:19 29:20)) ()))))
+    (type-test-expr is (position 30:8 30:14)
+      (simple-var-ref (position 30:8 30:9) x (position 30:8 30:9))
+      (user-defined-type (position 30:13 30:14) C (position 30:13 30:14)))
+  )
+  (bb1 (bb0) (bb2)
+    (assignment (position 31:9 31:17)
+      (field-based-access (position 31:9 31:12) b (position 31:11 31:12)
+        (simple-var-ref (position 31:9 31:10) x (position 31:9 31:10)))
+      (literal (position 31:15 31:16) 2))
+    (expression-stmt (position 32:9 32:18)
+      (invocation (position 32:9 32:17) write (position 32:9 32:14) (
+        (simple-var-ref (position 32:15 32:16) x (position 32:15 32:16)))))
+    (expression-stmt (position 33:9 33:25)
+      (invocation (position 33:9 33:24) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (field-based-access (position 33:20 33:23) b (position 33:22 33:23)
+          (simple-var-ref (position 33:20 33:21) x (position 33:20 33:21))))))
+    (expression-stmt (position 34:9 34:25)
+      (invocation (position 34:9 34:24) io (position 34:9 34:11) println (position 34:12 34:19) (
+        (field-based-access (position 34:20 34:23) a (position 34:22 34:23)
+          (simple-var-ref (position 34:20 34:21) x (position 34:20 34:21))))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+(write
+  (bb0 () ()
+    (assignment (position 24:5 24:13)
+      (field-based-access (position 24:5 24:8) b (position 24:7 24:8)
+        (simple-var-ref (position 24:5 24:6) p (position 24:5 24:6)))
+      (literal (position 24:11 24:12) 4))
+    (compound-assignment (position 25:5 25:14) +
+      (field-based-access (position 25:5 25:8) b (position 25:7 25:8)
+        (simple-var-ref (position 25:5 25:6) p (position 25:5 25:6)))
+      (literal (position 25:12 25:13) 1))
+  )
+)

@@ -23,7 +23,7 @@ class P {
     bb0 {
       %2 = ConstantLoad 3
       %3 = ConstantLoad base
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }

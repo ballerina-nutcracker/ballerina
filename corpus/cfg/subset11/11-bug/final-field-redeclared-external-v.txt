@@ -1,0 +1,40 @@
+(C
+  (init
+    (bb0 () ()
+      (assignment (position 31:9 31:20)
+        (field-based-access (position 31:9 31:15) a (position 31:14 31:15)
+          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+        (literal (position 31:18 31:19) 2))
+    )
+  )
+)
+(P
+  (init
+    (bb0 () ()
+      (assignment (position 22:9 22:20)
+        (field-based-access (position 22:9 22:15) a (position 22:14 22:15)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (literal (position 22:18 22:19) 1))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 36:5 36:15)
+      (variable (position 36:5 36:15) c (position 36:7 36:8) (type
+        (user-defined-type (position 36:5 36:6) C (position 36:5 36:6))) (expr
+        (new (position 36:11 36:14) ()))))
+    (assignment (position 37:5 37:13)
+      (field-based-access (position 37:5 37:8) a (position 37:7 37:8)
+        (simple-var-ref (position 37:5 37:6) c (position 37:5 37:6)))
+      (literal (position 37:11 37:12) 5))
+    (compound-assignment (position 38:5 38:14) +
+      (field-based-access (position 38:5 38:8) a (position 38:7 38:8)
+        (simple-var-ref (position 38:5 38:6) c (position 38:5 38:6)))
+      (literal (position 38:12 38:13) 1))
+    (expression-stmt (position 39:5 39:21)
+      (invocation (position 39:5 39:20) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (field-based-access (position 39:16 39:19) a (position 39:18 39:19)
+          (simple-var-ref (position 39:16 39:17) c (position 39:16 39:17))))))
+  )
+)

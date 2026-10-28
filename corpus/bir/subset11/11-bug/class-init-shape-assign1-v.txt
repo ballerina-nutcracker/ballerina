@@ -15,7 +15,7 @@ class Plain {
     bb0 {
       %2 = ConstantLoad 1
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -49,7 +49,7 @@ class WithArgs {
       %11 = %10;
       %4 = - %9 %11;
       %12 = ConstantLoad x
-      self[%12] = %4;
+      self[%12] = %4 (unsafe);
       return;
     }
   }
@@ -74,7 +74,7 @@ class Fallible {
     bb0 {
       %2 = ConstantLoad 3
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }

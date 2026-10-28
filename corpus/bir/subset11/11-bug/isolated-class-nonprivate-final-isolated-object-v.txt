@@ -6,7 +6,7 @@ class SimpleCounter {
     bb0 {
       %2 = ConstantLoad 0
       %3 = ConstantLoad n
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -23,7 +23,7 @@ class SimpleCounter {
       %3 = ConstantLoad 1
       %4 = %3;
       %5 = + %2 %4;
-      (1, self)[%0] = %5;
+      (1, self)[%0] = %5 (unsafe);
       %7 = ConstantLoad n
       %6 = (1, self)[%7];
       (1, %0) = %6;
@@ -40,8 +40,8 @@ class SimpleCounter {
 }
 class Worker {
   counter isolated object { isolated function next() returns int }
-  other isolated object { private int n; isolated function next() returns int }
   mixed readonly&[int...]|isolated object { isolated function next() returns int }
+  other isolated object { private int n; isolated function next() returns int }
 
   init() -> nil{
     bb0 {
@@ -62,7 +62,7 @@ class Worker {
     }
     bb4 {
       %6 = ConstantLoad counter
-      self[%6] = %4;
+      self[%6] = %4 (unsafe);
       %7 = newObject $anon/.:SimpleCounter
       %8 = %7.init() -> bb5;
     }
@@ -80,13 +80,13 @@ class Worker {
     }
     bb8 {
       %11 = ConstantLoad other
-      self[%11] = %9;
+      self[%11] = %9 (unsafe);
       %12 = ConstantLoad 1
       %13 = ConstantLoad 2
       %14 = ConstantLoad 2
       %15 = newArray [int...][%14]{%12, %13}
       %16 = ConstantLoad mixed
-      self[%16] = %15;
+      self[%16] = %15 (unsafe);
       return;
     }
   }

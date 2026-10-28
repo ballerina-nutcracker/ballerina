@@ -1,23 +1,23 @@
 module $anon.. v 0.0.0;
 class Point {
   coords readonly&[int...]
-  name string
   dim int
+  name string
 
   init() -> nil{
     bb0 {
       %2 = ConstantLoad p
       %3 = ConstantLoad name
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       %4 = ConstantLoad 2
       %5 = ConstantLoad dim
-      self[%5] = %4;
+      self[%5] = %4 (unsafe);
       %6 = ConstantLoad 1
       %7 = ConstantLoad 2
       %8 = ConstantLoad 2
       %9 = newArray [int...][%8]{%6, %7}
       %10 = ConstantLoad coords
-      self[%10] = %9;
+      self[%10] = %9 (unsafe);
       return;
     }
   }

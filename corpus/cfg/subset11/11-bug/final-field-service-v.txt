@@ -1,0 +1,54 @@
+(SimpleListener
+  (attach
+    (bb0 () ()
+      (var-def (position 24:9 24:29)
+        (variable (position 24:9 24:29) _ (position 24:13 24:14) (expr
+          (simple-var-ref (position 24:17 24:28) attachPoint (position 24:17 24:28)))))
+      (expression-stmt (position 25:9 25:32)
+        (invocation (position 25:9 25:31) io (position 25:9 25:11) println (position 25:12 25:19) (
+          (invocation (position 25:20 25:30) bump (position 25:24 25:28) expr:
+            (simple-var-ref (position 25:20 25:23) svc (position 25:20 25:23)) ()))))
+    )
+  )
+  (detach
+    (bb0 () ()
+      (var-def (position 27:58 27:70)
+        (variable (position 27:58 27:70) _ (position 27:62 27:63) (expr
+          (simple-var-ref (position 27:66 27:69) svc (position 27:66 27:69)))))
+    )
+  )
+  (gracefulStop
+    (bb0 () ())
+  )
+  (immediateStop
+    (bb0 () ())
+  )
+  (start
+    (bb0 () ())
+  )
+)
+(bump
+  (bb0 () ()
+    (assignment (position 44:9 44:33)
+      (field-based-access (position 44:9 44:19) count (position 44:14 44:19)
+        (simple-var-ref (position 44:9 44:13) self (position 44:9 44:13)))
+      (binary-expr (position 44:22 44:32) +
+        (field-based-access (position 44:22 44:28) b (position 44:27 44:28)
+          (simple-var-ref (position 44:22 44:26) self (position 44:22 44:26)))
+        (literal (position 44:31 44:32) 1)))
+    (return (position 45:9 45:27)
+      (field-based-access (position 45:16 45:26) count (position 45:21 45:26)
+        (simple-var-ref (position 45:16 45:20) self (position 45:16 45:20))))
+  )
+)
+(init
+  (bb0 () ()
+    (assignment (position 40:9 40:20)
+      (field-based-access (position 40:9 40:15) b (position 40:14 40:15)
+        (simple-var-ref (position 40:9 40:13) self (position 40:9 40:13)))
+      (literal (position 40:18 40:19) 3))
+  )
+)
+(main
+  (bb0 () ())
+)
