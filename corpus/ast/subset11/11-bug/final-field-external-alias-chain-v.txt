@@ -1,0 +1,62 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 20:2) FinalView (position 18:7 18:16)
+    (variable (position 19:5 19:21) a (position 19:15 19:16) (type
+      (value-type (position 19:11 19:14) int)) (expr
+      (literal (position 19:19 19:20) 1))))
+  (class-definition (position 22:1 24:2) Mutable (position 22:7 22:14)
+    (variable (position 23:5 23:15) a (position 23:9 23:10) (type
+      (value-type (position 23:5 23:8) int)) (expr
+      (literal (position 23:13 23:14) 1))))
+  (type-definition (position 26:1 26:22) Alias (position 26:6 26:11)
+    (user-defined-type (position 26:12 26:21) FinalView (position 26:12 26:21)))
+  (type-definition (position 27:1 27:23) AliasChain (position 27:6 27:16)
+    (user-defined-type (position 27:17 27:22) Alias (position 27:17 27:22)))
+  (function (position 29:1 31:2) write (position 29:10 29:15) (
+    (variable (position 29:16 29:32) value (position 29:27 29:32) (type
+      (user-defined-type (position 29:16 29:26) AliasChain (position 29:16 29:26))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:34 31:2)
+      (compound-assignment (position 30:5 30:18) +
+        (field-based-access (position 30:5 30:12) a (position 30:11 30:12)
+          (simple-var-ref (position 30:5 30:10) value (position 30:5 30:10)))
+        (literal (position 30:16 30:17) 2))))
+  (function (position 33:1 41:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 41:2)
+      (var-def (position 34:5 34:25)
+        (variable (position 34:5 34:25) value (position 34:13 34:18) (type
+          (user-defined-type (position 34:5 34:12) Mutable (position 34:5 34:12))) (expr
+          (new (position 34:21 34:24) ()))))
+      (expression-stmt (position 35:5 35:18)
+        (invocation (position 35:5 35:17) write (position 35:5 35:10) (
+          (simple-var-ref (position 35:11 35:16) value (position 35:11 35:16)))))
+      (expression-stmt (position 36:5 36:25)
+        (invocation (position 36:5 36:24) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (field-based-access (position 36:16 36:23) a (position 36:22 36:23)
+            (simple-var-ref (position 36:16 36:21) value (position 36:16 36:21))))))
+      (var-def (position 37:5 37:45)
+        (variable (position 37:5 37:45) finalValue (position 37:16 37:26) (type
+          (user-defined-type (position 37:5 37:15) AliasChain (position 37:5 37:15))) (expr
+          (new (position 37:29 37:44)
+            (user-defined-type (position 37:33 37:42) FinalView (position 37:33 37:42)) ()))))
+      (var-def (position 38:5 38:44)
+        (variable (position 38:5 38:44) result (position 38:12 38:18) (type
+          (union-type (position 38:5 38:11)
+            (error-type (position 38:5 38:10))
+            (value-type (position 38:10 38:11) null))) (expr
+          (trap-expr (position 38:21 38:43)
+            (invocation (position 38:26 38:43) write (position 38:26 38:31) (
+              (simple-var-ref (position 38:32 38:42) finalValue (position 38:32 38:42))))))))
+      (expression-stmt (position 39:5 39:33)
+        (invocation (position 39:5 39:32) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-test-expr is (position 39:16 39:31)
+            (simple-var-ref (position 39:16 39:22) result (position 39:16 39:22))
+            (error-type (position 39:26 39:31))))))
+      (expression-stmt (position 40:5 40:30)
+        (invocation (position 40:5 40:29) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (field-based-access (position 40:16 40:28) a (position 40:27 40:28)
+            (simple-var-ref (position 40:16 40:26) finalValue (position 40:16 40:26)))))))))

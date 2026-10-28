@@ -1,0 +1,30 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (class-definition (position 16:1 19:2) C (position 16:7 16:8)
+    (variable (position 17:5 17:15) a (position 17:9 17:10) (type
+      (value-type (position 17:5 17:8) int)) (expr
+      (literal (position 17:13 17:14) 1)))
+    (variable (position 18:5 18:21) b (position 18:15 18:16) (type
+      (value-type (position 18:11 18:14) int)) (expr
+      (literal (position 18:19 18:20) 2))))
+  (function (position 21:1 28:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 28:2)
+      (var-def (position 22:5 25:19)
+        (variable (position 22:5 25:19) o (position 25:7 25:8) (type
+          (object-type (position 22:5 25:6)
+            (field (position 23:9 23:15) a
+              (value-type (position 23:9 23:12) int))
+            (field (position 24:9 24:15) b
+              (value-type (position 24:9 24:12) int)))) (expr
+          (new (position 25:11 25:18)
+            (user-defined-type (position 25:15 25:16) C (position 25:15 25:16)) ()))))
+      (assignment (position 26:5 26:13)
+        (field-based-access (position 26:5 26:8) a (position 26:7 26:8)
+          (simple-var-ref (position 26:5 26:6) o (position 26:5 26:6)))
+        (literal (position 26:11 26:12) 3))
+      (assignment (position 27:5 27:13)
+        (field-based-access (position 27:5 27:8) b (position 27:7 27:8)
+          (simple-var-ref (position 27:5 27:6) o (position 27:5 27:6)))
+        (literal (position 27:11 27:12) 4)))))

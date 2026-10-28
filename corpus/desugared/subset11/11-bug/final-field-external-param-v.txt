@@ -1,0 +1,82 @@
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 22:1 22:19) moduleVar (position 22:3 22:12) (type
+    (user-defined-type (position 22:1 22:2) C (position 22:1 22:2))))
+  (class-definition (position 18:1 20:2) C (position 18:7 18:8)
+    (variable (position 19:5 19:21) a (position 19:15 19:16) (type
+      (value-type (position 19:11 19:14) int)))
+    (function (position 18:1 20:2) init (position <built-in>) () ()
+      (block-function-body (position 18:1 20:2)
+        (assignment (position 19:19 19:20)
+          (index-based-access (position 19:19 19:20)
+            (simple-var-ref (position 19:19 19:20) self (position <built-in>))
+            (literal (position 19:19 19:20) a))
+          (literal (position 19:19 19:20) 1)))))
+  (function (position 22:15 22:18) init (position <built-in>) () ()
+    (block-function-body (position 22:15 22:18)
+      (assignment (position 22:15 22:18)
+        (simple-var-ref (position 22:15 22:18) moduleVar (position 22:3 22:12))
+        (new (position 22:15 22:18) ()))))
+  (function (position 24:1 26:2) write (position 24:10 24:15) (
+    (variable (position 24:16 24:19) p (position 24:18 24:19) (type
+      (user-defined-type (position 24:16 24:17) C (position 24:16 24:17))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:21 26:2)
+      (assignment (position 25:5 25:13)
+        (index-based-access (position 25:5 25:8)
+          (simple-var-ref (position 25:5 25:6) p (position 25:5 25:6))
+          (literal (position 25:5 25:8) a))
+        (literal (position 25:11 25:12) 2))))
+  (function (position 28:1 30:2) writeModule (position 28:10 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 30:2)
+      (assignment (position 29:5 29:21)
+        (index-based-access (position 29:5 29:16)
+          (simple-var-ref (position 29:5 29:14) moduleVar (position 29:5 29:14))
+          (literal (position 29:5 29:16) a))
+        (literal (position 29:19 29:20) 3))))
+  (function (position 32:1 40:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 40:2)
+      (var-def (position 33:5 33:45)
+        (variable (position 33:5 33:45) moduleWrite (position 33:12 33:23) (type
+          (union-type (position 33:5 33:11)
+            (error-type (position 33:5 33:10))
+            (value-type (position 33:10 33:11) null))) (expr
+          (trap-expr (position 33:26 33:44)
+            (invocation (position 33:31 33:44) writeModule (position 33:31 33:42) ())))))
+      (expression-stmt (position 34:5 34:38)
+        (invocation (position 34:5 34:37) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (type-test-expr is (position 34:16 34:36)
+            (simple-var-ref (position 34:16 34:27) moduleWrite (position 34:16 34:27))
+            (error-type (position 34:31 34:36))))))
+      (expression-stmt (position 35:5 35:29)
+        (invocation (position 35:5 35:28) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (index-based-access (position 35:16 35:27)
+            (simple-var-ref (position 35:16 35:25) moduleVar (position 35:16 35:25))
+            (literal (position 35:16 35:27) a)))))
+      (var-def (position 36:5 36:15)
+        (variable (position 36:5 36:15) c (position 36:7 36:8) (type
+          (user-defined-type (position 36:5 36:6) C (position 36:5 36:6))) (expr
+          (new (position 36:11 36:14) ()))))
+      (var-def (position 37:5 37:43)
+        (variable (position 37:5 37:43) parameterWrite (position 37:12 37:26) (type
+          (union-type (position 37:5 37:11)
+            (error-type (position 37:5 37:10))
+            (value-type (position 37:10 37:11) null))) (expr
+          (trap-expr (position 37:29 37:42)
+            (invocation (position 37:34 37:42) write (position 37:34 37:39) (
+              (simple-var-ref (position 37:40 37:41) c (position 37:40 37:41))))))))
+      (expression-stmt (position 38:5 38:41)
+        (invocation (position 38:5 38:40) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (type-test-expr is (position 38:16 38:39)
+            (simple-var-ref (position 38:16 38:30) parameterWrite (position 38:16 38:30))
+            (error-type (position 38:34 38:39))))))
+      (expression-stmt (position 39:5 39:21)
+        (invocation (position 39:5 39:20) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (index-based-access (position 39:16 39:19)
+            (simple-var-ref (position 39:16 39:17) c (position 39:16 39:17))
+            (literal (position 39:16 39:19) a))))))))

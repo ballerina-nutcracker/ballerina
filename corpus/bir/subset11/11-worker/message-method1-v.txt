@@ -41,7 +41,7 @@ class Counter {
   init(int) -> nil{
     bb0 {
       %3 = ConstantLoad base
-      self[%3] = base;
+      self[%3] = base (unsafe);
       %4 = createLatch() -> bb1;
     }
     bb1 {
@@ -144,7 +144,7 @@ $worker:Counter.add:$function$body() -> int{
   bb2 {
     r = %3;
     %5 = ConstantLoad total
-    (1, self)[%5] = r;
+    (1, self)[%5] = r (unsafe);
     %0 = r;
     return;
   }
@@ -199,7 +199,7 @@ $worker:Counter.init:$function$body() -> nil{
   }
   bb2 {
     %6 = ConstantLoad total
-    (1, self)[%6] = %5;
+    (1, self)[%6] = %5 (unsafe);
     return;
   }
 }

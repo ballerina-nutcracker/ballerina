@@ -6,7 +6,7 @@ class C {
     bb0 {
       %2 = ConstantLoad <nil>
       %3 = ConstantLoad next
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }

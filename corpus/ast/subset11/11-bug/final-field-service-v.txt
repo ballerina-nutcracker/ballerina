@@ -1,0 +1,90 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 20:3) Counter (position 18:6 18:13)
+    (object-type (position 18:14 20:2) service
+      (method-decl (position 19:5 19:33) bump () (
+        (value-type (position 19:29 19:32) int)))))
+  (class-definition (position 22:1 31:2) SimpleListener (position 22:7 22:21)
+    (function (position 23:5 26:6) attach (position 23:21 23:27) (
+      (variable (position 23:28 23:39) svc (position 23:36 23:39) (type
+        (user-defined-type (position 23:28 23:35) Counter (position 23:28 23:35))))
+      (variable (position 23:41 23:60) attachPoint (position 23:44 23:55) (type
+        (value-type (position 23:41 23:43) null)) (expr
+        (literal (position 23:58 23:60) <nil>)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:62 26:6)
+        (var-def (position 24:9 24:29)
+          (variable (position 24:9 24:29) _ (position 24:13 24:14) (expr
+            (simple-var-ref (position 24:17 24:28) attachPoint (position 24:17 24:28)))))
+        (expression-stmt (position 25:9 25:32)
+          (invocation (position 25:9 25:31) io (position 25:9 25:11) println (position 25:12 25:19) (
+            (invocation (position 25:20 25:30) bump (position 25:24 25:28) expr:
+              (simple-var-ref (position 25:20 25:23) svc (position 25:20 25:23)) ()))))))
+    (function (position 27:5 27:72) detach (position 27:21 27:27) (
+      (variable (position 27:28 27:39) svc (position 27:36 27:39) (type
+        (user-defined-type (position 27:28 27:35) Counter (position 27:28 27:35))))) (
+      (return-type-desc (position 27:49 27:55)
+        (union-type (position 27:49 27:55)
+          (error-type (position 27:49 27:54))
+          (value-type (position 27:54 27:55) null))))
+      (block-function-body (position 27:56 27:72)
+        (var-def (position 27:58 27:70)
+          (variable (position 27:58 27:70) _ (position 27:62 27:63) (expr
+            (simple-var-ref (position 27:66 27:69) svc (position 27:66 27:69)))))))
+    (function (position 29:5 29:53) gracefulStop (position 29:21 29:33) () (
+      (return-type-desc (position 29:44 29:50)
+        (union-type (position 29:44 29:50)
+          (error-type (position 29:44 29:49))
+          (value-type (position 29:49 29:50) null))))
+      (block-function-body (position 29:51 29:53)))
+    (function (position 30:5 30:54) immediateStop (position 30:21 30:34) () (
+      (return-type-desc (position 30:45 30:51)
+        (union-type (position 30:45 30:51)
+          (error-type (position 30:45 30:50))
+          (value-type (position 30:50 30:51) null))))
+      (block-function-body (position 30:52 30:54)))
+    (function (position 28:5 28:47) start (position 28:21 28:27) () (
+      (return-type-desc (position 28:38 28:44)
+        (union-type (position 28:38 28:44)
+          (error-type (position 28:38 28:43))
+          (value-type (position 28:43 28:44) null))))
+      (block-function-body (position 28:45 28:47))))
+  (variable (position 33:1 33:45) listenerValue (position 33:25 33:38) (type
+    (user-defined-type (position 33:10 33:24) SimpleListener (position 33:10 33:24))) (expr
+    (new (position 33:41 33:44) ())))
+  (service (position 35:1 47:2)
+    (on
+    (simple-var-ref (position 35:12 35:25) listenerValue (position 35:12 35:25)))
+    (variable (position 36:5 36:17) b (position 36:15 36:16) (type
+      (value-type (position 36:11 36:14) int)))
+    (variable (position 37:5 37:19) count (position 37:9 37:14) (type
+      (value-type (position 37:5 37:8) int)) (expr
+      (literal (position 37:17 37:18) 0)))
+    (function (position 39:5 41:6) init (position 39:14 39:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 39:21 41:6)
+        (assignment (position 40:9 40:20)
+          (field-based-access (position 40:9 40:15) b (position 40:14 40:15)
+            (simple-var-ref (position 40:9 40:13) self (position 40:9 40:13)))
+          (literal (position 40:18 40:19) 3))))
+    (function (position 43:5 46:6) bump (position 43:14 43:18) () (
+      (return-type-desc (position 43:29 43:32)
+        (value-type (position 43:29 43:32) int)))
+      (block-function-body (position 43:33 46:6)
+        (assignment (position 44:9 44:33)
+          (field-based-access (position 44:9 44:19) count (position 44:14 44:19)
+            (simple-var-ref (position 44:9 44:13) self (position 44:9 44:13)))
+          (binary-expr (position 44:22 44:32) +
+            (field-based-access (position 44:22 44:28) b (position 44:27 44:28)
+              (simple-var-ref (position 44:22 44:26) self (position 44:22 44:26)))
+            (literal (position 44:31 44:32) 1)))
+        (return (position 45:9 45:27)
+          (field-based-access (position 45:16 45:26) count (position 45:21 45:26)
+            (simple-var-ref (position 45:16 45:20) self (position 45:16 45:20)))))))
+  (function (position 49:1 50:2) main (position 49:17 49:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 49:24 50:2))))

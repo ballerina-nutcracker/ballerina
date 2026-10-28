@@ -9,7 +9,7 @@ class IntFn {
     }
     bb1 {
       %4 = ConstantLoad result
-      self[%4] = %3;
+      self[%4] = %3 (unsafe);
       return;
     }
   }
@@ -23,7 +23,7 @@ class StringFn {
     }
     bb1 {
       %4 = ConstantLoad result
-      self[%4] = %3;
+      self[%4] = %3 (unsafe);
       return;
     }
   }

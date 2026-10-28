@@ -1,9 +1,9 @@
 module $anon.. v 0.0.0;
 class P {
-  xs readonly&[int...]
-  m readonly&{| int... |}
   hidden readonly&[int...]
+  m readonly&{| int... |}
   name string
+  xs readonly&[int...]
 
   init() -> nil{
     bb0 {
@@ -12,17 +12,17 @@ class P {
       %4 = ConstantLoad 2
       %5 = newArray [int...][%4]{%2, %3}
       %6 = ConstantLoad xs
-      self[%6] = %5;
+      self[%6] = %5 (unsafe);
       %7 = newMap {| int... |}{}
       %8 = ConstantLoad m
-      self[%8] = %7;
+      self[%8] = %7 (unsafe);
       %9 = ConstantLoad 0
       %10 = newArray [int...][%9]{}
       %11 = ConstantLoad hidden
-      self[%11] = %10;
+      self[%11] = %10 (unsafe);
       %12 = ConstantLoad p
       %13 = ConstantLoad name
-      self[%13] = %12;
+      self[%13] = %12 (unsafe);
       return;
     }
   }

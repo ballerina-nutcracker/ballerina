@@ -18,7 +18,7 @@ class RO {
   init(int) -> nil{
     bb0 {
       %3 = ConstantLoad x
-      self[%3] = x;
+      self[%3] = x (unsafe);
       return;
     }
   }
@@ -57,7 +57,7 @@ class A {
   init(int) -> nil{
     bb0 {
       %3 = ConstantLoad x
-      self[%3] = x;
+      self[%3] = x (unsafe);
       return;
     }
   }
@@ -140,7 +140,7 @@ class D {
     bb0 {
       %2 = ConstantLoad 3
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -187,7 +187,7 @@ class I {
     bb0 {
       %2 = ConstantLoad 4
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -199,7 +199,7 @@ class M {
     bb0 {
       %2 = ConstantLoad 8
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }

@@ -7,7 +7,7 @@ class C {
       %4 = ConstantLoad x
       %3 = r[%4];
       %5 = ConstantLoad v
-      self[%5] = %3;
+      self[%5] = %3 (unsafe);
       return;
     }
   }
@@ -18,7 +18,7 @@ class D {
   init(string) -> nil{
     bb0 {
       %3 = ConstantLoad s
-      self[%3] = s;
+      self[%3] = s (unsafe);
       return;
     }
   }

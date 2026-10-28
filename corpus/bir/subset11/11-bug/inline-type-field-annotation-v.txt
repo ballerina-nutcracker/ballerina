@@ -7,7 +7,7 @@ class Point {
     bb0 {
       %2 = ConstantLoad 9
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -21,7 +21,7 @@ class Holder {
       %3 = ConstantLoad 10
       %4 = newMap {| x: int, never... |}{%2=%3}
       %5 = ConstantLoad held
-      self[%5] = %4;
+      self[%5] = %4 (unsafe);
       return;
     }
   }

@@ -231,7 +231,7 @@ $worker:Counter.init:$function() -> nil{
   }
   bb2 {
     %3 = ConstantLoad value
-    (1, self)[%3] = %2;
+    (1, self)[%3] = %2 (unsafe);
     return;
   }
 }

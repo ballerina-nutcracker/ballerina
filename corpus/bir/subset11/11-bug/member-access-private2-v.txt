@@ -52,9 +52,9 @@ class A {
     bb0 {
       %3 = ConstantLoad 10
       %4 = ConstantLoad y
-      self[%4] = %3;
+      self[%4] = %3 (unsafe);
       %5 = ConstantLoad x
-      self[%5] = x;
+      self[%5] = x (unsafe);
       return;
     }
   }
@@ -184,7 +184,7 @@ class R {
     bb0 {
       %2 = ConstantLoad 5
       %3 = ConstantLoad v
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -234,7 +234,7 @@ class M {
     bb0 {
       %2 = ConstantLoad 1
       %3 = ConstantLoad m
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
