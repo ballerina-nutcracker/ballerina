@@ -47,7 +47,7 @@ class L {
   init(string) -> nil{
     bb0 {
       %3 = ConstantLoad n
-      self[%3] = n;
+      self[%3] = n (unsafe);
       return;
     }
   }
