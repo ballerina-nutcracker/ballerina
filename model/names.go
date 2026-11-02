@@ -16,15 +16,17 @@
 
 package model
 
-import "strings"
+import (
+	"strings"
 
-const remoteMethodPrefix = "$remote$"
+	"github.com/ballerina-nutcracker/ballerina/common/constants"
+)
 
 func RemoteMethodName(name string) string {
-	return remoteMethodPrefix + name
+	return constants.RemoteMethodFunctionPrefix + name
 }
 
 //shallow:allow public naming API keeps the remote-method prefix private
 func StripRemotePrefix(name string) string {
-	return strings.TrimPrefix(name, remoteMethodPrefix)
+	return strings.TrimPrefix(name, constants.RemoteMethodFunctionPrefix)
 }
