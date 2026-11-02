@@ -19,37 +19,37 @@ package model
 import (
 	"fmt"
 	"strings"
-)
 
-const remoteMethodPrefix = "$remote$"
+	"github.com/ballerina-nutcracker/ballerina/common/constants"
+)
 
 // ResourceMethodName returns the internal storage key for a resource declaration.
 //
 //shallow:allow shared naming keeps resource declaration and definition keys consistent
 func ResourceMethodName(accessor string, index int) string {
-	return fmt.Sprintf("$resource$%s$%d", accessor, index)
+	return fmt.Sprintf("%s%s$%d", constants.ResourceMethodFunctionPrefix, accessor, index)
 }
 
 // IsResourceMethodName reports whether name is the storage key of a resource declaration.
 //
 //shallow:allow keeps the resource declaration key format private to this file
 func IsResourceMethodName(name string) bool {
-	return strings.HasPrefix(name, "$resource$")
+	return strings.HasPrefix(name, constants.ResourceMethodFunctionPrefix)
 }
 
 // DisplayMemberName removes compiler-generated method naming from diagnostics.
 func DisplayMemberName(name string) string {
 	if IsResourceMethodName(name) {
-		return name[len("$resource$"):strings.LastIndex(name, "$")]
+		return name[len(constants.ResourceMethodFunctionPrefix):strings.LastIndex(name, "$")]
 	}
 	return StripRemotePrefix(name)
 }
 
 func RemoteMethodName(name string) string {
-	return remoteMethodPrefix + name
+	return constants.RemoteMethodFunctionPrefix + name
 }
 
 //shallow:allow public naming API keeps the remote-method prefix private
 func StripRemotePrefix(name string) string {
-	return strings.TrimPrefix(name, remoteMethodPrefix)
+	return strings.TrimPrefix(name, constants.RemoteMethodFunctionPrefix)
 }
