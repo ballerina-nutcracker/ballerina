@@ -55,13 +55,9 @@ func LiteralPathSegment(seg ResourcePathSegmentDef) (string, bool) {
 	return s, ok
 }
 
-func NewObject(typ semtypes.SemType, fieldValues map[string]BalValue, methodKeys map[string]string, rtable map[string][]ResourceEntry, annotations AnnotationValues) *Object {
-	return NewObjectWithReadonly(typ, fieldValues, methodKeys, rtable, annotations, false)
-}
-
-// NewObjectWithReadonly creates an object that, when isReadonly is set, belongs to
-// a readonly class and so may only be stored while being initialized.
-func NewObjectWithReadonly(typ semtypes.SemType, fieldValues map[string]BalValue, methodKeys map[string]string, rtable map[string][]ResourceEntry, annotations AnnotationValues, isReadonly bool) *Object {
+// NewObject creates an object that, when isReadonly is set, belongs to a readonly
+// class and so may only be stored while being initialized.
+func NewObject(typ semtypes.SemType, fieldValues map[string]BalValue, methodKeys map[string]string, rtable map[string][]ResourceEntry, annotations AnnotationValues, isReadonly bool) *Object {
 	if fieldValues == nil {
 		fieldValues = make(map[string]BalValue)
 	}
