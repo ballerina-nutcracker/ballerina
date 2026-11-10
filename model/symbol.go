@@ -1415,7 +1415,9 @@ func (fs *functionSymbol) SetTypedSignature(sig TypedFunctionSignature) {
 
 func NewFunctionSymbol(name string, signature TypedFunctionSignature, isPublic bool, location diagnostics.Location) FunctionSymbol {
 	return &functionSymbol{
-		symbolBase:     symbolBase{name: name, isPublic: isPublic, location: location},
+		name:           name,
+		isPublic:       isPublic,
+		location:       location,
 		typedSignature: signature,
 	}
 }
@@ -1497,8 +1499,10 @@ func NewVariableSymbol(name string, isPublic bool, isConst bool, isParameter boo
 		flags |= valueSymbolFlagParameter
 	}
 	return VariableSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		flags:      flags,
+		name:     name,
+		isPublic: isPublic,
+		location: location,
+		flags:    flags,
 	}
 }
 
@@ -1510,7 +1514,9 @@ func NewConstantValueSymbol(name string, isPublic bool, location diagnostics.Loc
 
 func NewTypeSymbol(name string, isPublic bool, location diagnostics.Location) TypeSymbol {
 	return TypeSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
@@ -1532,7 +1538,9 @@ func NewAnnotationSymbol(name string, isPublic bool, isConst bool, attachPoints 
 		attachPointSet |= bit
 	}
 	return AnnotationSymbol{
-		symbolBase:   symbolBase{name: name, isPublic: isPublic, location: location},
+		name:         name,
+		isPublic:     isPublic,
+		location:     location,
 		isConst:      isConst,
 		attachPoints: attachPointSet,
 	}
@@ -1540,8 +1548,10 @@ func NewAnnotationSymbol(name string, isPublic bool, isConst bool, attachPoints 
 
 func NewXMLNSSymbol(prefix, uri string, location diagnostics.Location) *XMLNSSymbol {
 	return &XMLNSSymbol{
-		symbolBase: symbolBase{name: prefix, isPublic: true, location: location},
-		uri:        uri,
+		name:     prefix,
+		isPublic: true,
+		location: location,
+		uri:      uri,
 	}
 }
 
@@ -1558,7 +1568,8 @@ func (ws *workerSymbol) Copy() Symbol {
 
 func NewWorkerSymbol(name string, location diagnostics.Location) Symbol {
 	return &workerSymbol{
-		symbolBase: symbolBase{name: name, location: location},
+		name:     name,
+		location: location,
 	}
 }
 
@@ -1578,9 +1589,9 @@ func NewNetworkClassSymbol(name string, isPublic bool, location diagnostics.Loca
 
 func newClassSymbolBase(name string, isPublic bool, location diagnostics.Location) classSymbolBase {
 	return classSymbolBase{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
@@ -1594,20 +1605,20 @@ func (c *classSymbolBase) AddResourceMethod(ref SymbolRef) {
 
 func NewResourceMethodSymbol(name, methodName string, isPublic bool, location diagnostics.Location) ResourceMethodSymbol {
 	return &resourceMethodSymbol{
-		functionSymbol: functionSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
-		resourceMethodBase: resourceMethodBase{methodName: methodName},
+		name:       name,
+		isPublic:   isPublic,
+		location:   location,
+		methodName: methodName,
 	}
 }
 
 func NewDependentlyTypedResourceMethodSymbol(name, methodName string, flags FuncSymbolFlags, isPublic bool, location diagnostics.Location) DependentlyTypedResourceMethodSymbol {
 	return &dependentlyTypedResourceMethodSymbol{
-		dependentlyTypedFunctionSymbol: dependentlyTypedFunctionSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-			Flags:      flags,
-		},
-		resourceMethodBase: resourceMethodBase{methodName: methodName},
+		name:       name,
+		isPublic:   isPublic,
+		location:   location,
+		Flags:      flags,
+		methodName: methodName,
 	}
 }
 
@@ -1643,32 +1654,34 @@ func (r *dependentlyTypedResourceMethodSymbol) Copy() Symbol {
 
 func NewRecordSymbol(name string, isPublic bool, location diagnostics.Location) RecordSymbol {
 	return RecordSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewObjectTypeSymbol(name string, isPublic bool, location diagnostics.Location) ObjectTypeSymbol {
 	return ObjectTypeSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewErrorTypeSymbol(name string, isPublic bool, location diagnostics.Location) ErrorTypeSymbol {
 	return ErrorTypeSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewDependentlyTypedFunctionSymbol(name string, flags FuncSymbolFlags, isPublic bool, location diagnostics.Location) DependentlyTypedFunctionSymbol {
 	return &dependentlyTypedFunctionSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		Flags:      flags,
+		name:     name,
+		isPublic: isPublic,
+		location: location,
+		Flags:    flags,
 	}
 }
 
@@ -1724,11 +1737,10 @@ func (s *dependentlyTypedFunctionSymbol) Monomorphize(ctx semtypes.Context, name
 		Flags:         s.Flags,
 	}
 	return &monomorphicFunctionSymbol{
-		functionSymbol: functionSymbol{
-			symbolBase:     symbolBase{name: name, isPublic: s.isPublic},
-			typedSignature: sig,
-		},
-		polymorhpicFn: origRef,
+		name:           name,
+		isPublic:       s.isPublic,
+		typedSignature: sig,
+		polymorhpicFn:  origRef,
 	}
 }
 
