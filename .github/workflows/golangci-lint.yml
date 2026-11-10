@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27.1'
@@ -22,4 +24,6 @@ jobs:
       - name: Test node base visibility checker
         run: go test ./compiler-tools/nodebase
       - name: Run linters
+        env:
+          CORPUS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: make -j4 lint
