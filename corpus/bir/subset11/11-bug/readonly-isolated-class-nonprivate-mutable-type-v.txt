@@ -1,0 +1,61 @@
+module $anon.. v 0.0.0;
+class P {
+  xs readonly&[int...]
+  m readonly&{| int... |}
+  hidden readonly&[int...]
+  name string
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 1
+      %3 = ConstantLoad 2
+      %4 = ConstantLoad 2
+      %5 = newArray [int...][%4]{%2, %3}
+      %6 = ConstantLoad xs
+      self[%6] = %5;
+      %7 = newMap {| int... |}{}
+      %8 = ConstantLoad m
+      self[%8] = %7;
+      %9 = ConstantLoad 0
+      %10 = newArray [int...][%9]{}
+      %11 = ConstantLoad hidden
+      self[%11] = %10;
+      %12 = ConstantLoad p
+      %13 = ConstantLoad name
+      self[%13] = %12;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:P
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    p = %3;
+    %7 = ConstantLoad xs
+    %6 = p[%7];
+    %8 = println(%6) -> bb5;
+  }
+  bb5 {
+    %10 = ConstantLoad m
+    %9 = p[%10];
+    %11 = println(%9) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}

@@ -1,0 +1,37 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (class-definition P
+    (variable xs (type
+      (array-type
+        (value-type int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr
+        (literal 1)
+        (literal 2))))
+    (variable m (type
+      (constrained-type
+        (builtin-ref-type map)
+        (value-type int))) (expr
+      (mapping-constructor-expr)))
+    (variable hidden (type
+      (array-type
+        (value-type int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr)))
+    (variable name (type
+      (value-type string)) (expr
+      (literal p))))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable p (type
+          (user-defined-type P)) (expr
+          (new ()))))
+      (expression-stmt
+        (invocation io println (
+          (field-based-access xs
+            (simple-var-ref p)))))
+      (expression-stmt
+        (invocation io println (
+          (field-based-access m
+            (simple-var-ref p))))))))

@@ -1,0 +1,16 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable p (type
+        (user-defined-type P)) (expr
+        (new ()))))
+    (expression-stmt
+      (invocation io println (
+        (field-based-access xs
+          (simple-var-ref p)))))
+    (expression-stmt
+      (invocation io println (
+        (field-based-access m
+          (simple-var-ref p)))))
+  )
+)
