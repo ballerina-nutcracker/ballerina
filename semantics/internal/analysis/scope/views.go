@@ -247,6 +247,22 @@ func ReadonlyObjectFieldUpdated(cx Context, access *ast.BLangFieldBaseAccess) bo
 	return !ok || !isRef || !fn.isSelf(receiver.Symbol()) || !fn.isClassInit()
 }
 
+// IsolatedObjectFieldTarget reports whether access is `self.f` for a field f,
+// declared or included, of the enclosing isolated class or service, assigned in its init method.
+// Only init needs the isolated-value rule (spec §6.8.1.5); other methods
+// access self in a lock, whose rules already govern the assigned value.
+func IsolatedObjectFieldTarget(cx Context, access *ast.BLangFieldBaseAccess) bool {
+	fn, ok := EnclosingFunction(cx)
+	receiver, isRef := access.Expr.(*ast.BLangVarRef)
+	if !ok || !isRef || !fn.isSelf(receiver.Symbol()) || !fn.class.IsIsolated() || !fn.isClassInit() {
+		return false
+	}
+	name := access.Field.GetValue()
+	return slices.ContainsFunc(fn.class.fieldDescriptors, func(field *model.FieldDescriptor) bool {
+		return field.MemberName() == name
+	})
+}
+
 // TargetIndex is a member of inner.
 func TargetIndex(inner LValue, _ *ast.BLangIndexBasedAccess) LValue {
 	return LValue{root: inner.root}
