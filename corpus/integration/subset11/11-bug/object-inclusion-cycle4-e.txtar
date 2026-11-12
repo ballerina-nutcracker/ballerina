@@ -1,0 +1,11 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid cycle detected for type definition A
+  --> object-inclusion-cycle4-e.bal:16:1
+   |
+16 | class A { // @error
+   | ^^^^^^^^^^^^^^^^^^^
+17 |     *B;
+   |     ^^^
+18 | }
+   | ^
