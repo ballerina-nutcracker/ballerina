@@ -209,6 +209,10 @@ func dispatchObjectMember(cx scope.Context, member ast.ObjectMember) bool {
 	case *ast.BObjectField:
 		return validateObjectField(cx, member)
 	case *ast.BMethodDecl:
+		if member.MemberKind() == ast.ObjectMemberKindResourceMethod &&
+			!validateResourceMethodReturnType(cx, member.Symbol(), member.GetPosition()) {
+			return false
+		}
 		return validateFunctionType(cx, &member.BLangFunctionType)
 	default:
 		cx.InternalErr("unexpected object member", member.(ast.BLangNode).GetPosition())
