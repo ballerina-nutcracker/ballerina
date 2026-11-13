@@ -18,11 +18,14 @@ package projects_test
 
 import (
 	"context"
+	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/ballerina-nutcracker/ballerina/lib/langlibs"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
 )
@@ -299,6 +302,41 @@ func TestPackageResolution_PicksLatestVersion(t *testing.T) {
 		"latest (2.0.0) should be in the cache")
 	if cache.Get("mockorg", "versionedpkg", "1.0.0") != nil {
 		t.Error("older versions should not be loaded when the latest satisfies the import")
+	}
+}
+
+// TestPackageResolution_BundledLangLibAsRoot builds the source of each bundled lang
+// library as the root package. The other bundled libs are compiled ahead of it,
+// so this checks that none of them needs the root, as lang.object needs
+// lang.__internal, before the root is compiled.
+func TestPackageResolution_BundledLangLibAsRoot(t *testing.T) {
+	t.Parallel()
+	libs, err := fs.ReadDir(langlibs.FS, "ballerina")
+	test_util.NewRequire(t).NoError(err)
+	for _, lib := range libs {
+		t.Run(lib.Name(), func(t *testing.T) {
+			t.Parallel()
+			require := test_util.NewRequire(t)
+			// The source of the bundle, without Bala.toml, is a build project.
+			src := path.Join("ballerina", lib.Name(), "0.0.1", "any")
+			dir := t.TempDir()
+			entries, err := fs.ReadDir(langlibs.FS, src)
+			require.NoError(err)
+			for _, e := range entries {
+				if e.IsDir() || e.Name() == "Bala.toml" {
+					continue
+				}
+				content, err := fs.ReadFile(langlibs.FS, path.Join(src, e.Name()))
+				require.NoError(err)
+				require.NoError(os.WriteFile(filepath.Join(dir, e.Name()), content, 0o600))
+			}
+			result, err := loadProject(dir)
+			require.NoError(err)
+			diags := result.Project().CurrentPackage().Compilation().DiagnosticResult()
+			for _, d := range diags.Diagnostics() {
+				t.Errorf("diagnostic: %s", d.Message())
+			}
+		})
 	}
 }
 
