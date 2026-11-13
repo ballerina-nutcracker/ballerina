@@ -118,7 +118,7 @@ func validateSignatureHead(cx scope.Context, fn invokableNode) bool {
 		return false
 	}
 	if rm, ok := fn.(*ast.BLangResourceMethod); ok {
-		if !validateResourceMethodReturnType(cx, rm) {
+		if !validateResourceMethodReturnType(cx, rm.Symbol(), rm.GetPosition()) {
 			return false
 		}
 	}
@@ -211,22 +211,34 @@ func validateParameterDefault(cx scope.Context, closure scope.Context, fn invoka
 	return true
 }
 
-func validateResourceMethodReturnType(cx scope.Context, rm *ast.BLangResourceMethod) bool {
-	if sig, ok := cx.CompilerCtx().FunctionTypedSignature(rm.Symbol()); ok {
+func validateResourceMethodReturnType(cx scope.Context, sym model.SymbolRef, pos ast.Location) bool {
+	if sig, ok := cx.CompilerCtx().FunctionTypedSignature(sym); ok {
 		tyCtx := cx.TyCtx()
 		if !semtypes.IsEmpty(tyCtx, semtypes.Intersect(sig.ReturnType, semtypes.Function)) {
-			cx.SemanticErr("resource method return type must not include a function type", rm.GetPosition())
+			cx.SemanticErr("resource method return type must not include a function type", pos)
 			return false
 		}
 		// A plain object's network qualifier is "client"|"service", so
 		// client-ness is tested directly rather than by intersecting with
-		// `client object {}`.
-		if semtypes.IsClientObject(tyCtx, sig.ReturnType) {
-			cx.SemanticErr("resource method return type must not include a client object type", rm.GetPosition())
+		// `client object {}`, one object alternative at a time so that a
+		// client alternative of a union such as `C|S` is not missed.
+		if hasClientObjectAlternative(tyCtx, sig.ReturnType) {
+			cx.SemanticErr("resource method return type must not include a client object type", pos)
 			return false
 		}
 	}
 	return true
+}
+
+// hasClientObjectAlternative reports whether some object alternative of ty is a
+// client object type.
+func hasClientObjectAlternative(cx semtypes.Context, ty semtypes.SemType) bool {
+	for _, alt := range semtypes.ObjectAlternatives(cx, ty) {
+		if semtypes.IsClientObject(cx, alt.Type()) {
+			return true
+		}
+	}
+	return false
 }
 
 // typeOpRefIndices returns the parameter indices op refers to through unions,

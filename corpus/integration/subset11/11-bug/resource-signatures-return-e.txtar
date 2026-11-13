@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: resource method return type must not include a client object type
+  --> resource-signatures-return-e.bal:24:5
+   |
+24 |     resource function get b() returns C; // @error
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: resource method return type must not include a client object type
+  --> resource-signatures-return-e.bal:28:5
+   |
+28 |     resource function get c() returns C|S; // @error
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: resource method return type must not include a function type
+  --> resource-signatures-return-e.bal:20:5
+   |
+20 |     resource function get a() returns function () returns int; // @error
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
