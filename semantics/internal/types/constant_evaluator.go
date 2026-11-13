@@ -76,6 +76,9 @@ func (q *constantEligibility) expression(expr ast.BLangExpression) (ast.BLangExp
 	case *ast.BLangTypeTestExpr:
 		return q.expression(e.Expr)
 	case *ast.BLangBinaryExpr:
+		if common.IsRangeExpr(e) {
+			return expr, false
+		}
 		if offender, ok := q.expression(e.LhsExpr); !ok {
 			return offender, false
 		}
