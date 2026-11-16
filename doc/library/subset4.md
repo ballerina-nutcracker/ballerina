@@ -58,14 +58,15 @@ Not covered in this subset: users declared in `Config.toml` for the file user st
 
 ## [cache](https://github.com/ballerina-platform/module-ballerina-cache/blob/master/docs/spec/spec.md)
 
-An in-memory key-value cache that evicts the least recently used entries by an eviction factor once it is full, expires entries by a per-entry or default max-age, and optionally removes expired entries with a recurring `ballerina/task` job.
+## [jwt](https://github.com/ballerina-platform/module-ballerina-jwt/blob/master/docs/spec/spec.md)
 
-Types: `cache:Cache` (class), `cache:CacheConfig`, `cache:EvictionPolicy` (`LRU`), `cache:AbstractCache`, `cache:Error`.
+Types: `jwt:ClientSelfSignedJwtAuthProvider` (class), `jwt:IssuerConfig`, `jwt:IssuerSignatureConfig`, `jwt:Header`, `jwt:Payload`, `jwt:SigningAlgorithm`, `jwt:Error`. Constants: `jwt:RS256`, `jwt:RS384`, `jwt:RS512`, `jwt:HS256`, `jwt:HS384`, `jwt:HS512`, `jwt:NONE`.
 
-| Function | Notes |
+| Method | Notes |
 |---|---|
-| `new cache:Cache(capacity?, evictionFactor?, evictionPolicy?, defaultMaxAge?, cleanupInterval?)` | An invalid configuration panics with jBallerina's `Validation failed for '...' constraint(s).` message, at run time rather than compile time |
-| `put(key, value, maxAge?)` | Returns a `cache:Error` for a `()` value or a `maxAge` that is neither -1 nor positive; when a new key is added to a full cache, first evicts `ceil(capacity * evictionFactor)` least recently used entries (at least 1, at most `capacity`), while overwriting an existing key evicts nothing |
-| `get(key)` | Marks the entry most recently used; returns a `cache:Error` for a missing or expired key |
-| `invalidate(key)` / `invalidateAll()` | `invalidate` returns a `cache:Error` for a missing key |
-| `hasKey(key)` / `keys()` / `size()` / `capacity()` | `hasKey` removes an expired entry and returns `false`; `keys` and `size` include an expired entry until `get`, `hasKey`, `invalidate`, `invalidateAll` or the cleanup task removes it, a `put` of the same key replaces it, or it is among the least recently used entries evicted when `put` adds a new key to a full cache; `keys` lists them from least to most recently used |
+| `jwt:issue(issuerConfig)` | Builds the header (`alg`, `typ` `JWT`, and `kid` from `keyId`) and payload (`exp` from `expTime`, default 300 seconds, plus `iat`, `nbf`, `iss`, `sub`, `aud`, `jti` and `customClaims`), Base64 URL encodes each as JSON with members in insertion order, and signs with HMAC for a `string` secret or RSA for a `crypto:KeyStore`, a private key file or a `crypto:PrivateKey`. `NONE`, or no `signatureConfig`, returns the unsigned `header.payload`. A missing key, a key that doesn't match the algorithm, or a key that fails to load returns `jwt:Error` |
+| `jwt:decode(jwt)` | Splits the token at `.` (two or three segments are required, counting empty ones), Base64 URL decodes the header and payload (padded or unpadded) and parses them as JSON objects. JSON integers become `int` and other numbers `decimal`; `exp`, `nbf` and `iat` are read as integers, falling back to `0`, and an `aud` array is converted to `string[]`. An `alg` other than `RS256`–`RS512` or `HS256`–`HS512`, or a malformed segment, returns `jwt:Error` |
+| `new jwt:ClientSelfSignedJwtAuthProvider(issuerConfig)` | Copies the issuer configuration, so later changes to the caller's record have no effect |
+| `ClientSelfSignedJwtAuthProvider.generateToken()` | Issues a token from the configuration; a failure returns `jwt:Error` (`Failed to generate a self-signed JWT.`) with the issuing error as its cause |
+
+Not covered in this subset: `jwt:validate`, `jwt:ListenerJwtAuthProvider` and JWKS-based validation.
