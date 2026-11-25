@@ -241,8 +241,9 @@ func classifyFieldDefault(t typeResolver, chain *binding, name string, field *as
 }
 
 type constantExpressionEvaluator struct {
-	resolver   typeResolver
-	unfoldable *unfoldableConstant
+	resolver        typeResolver
+	requireConstant bool
+	unfoldable      *unfoldableConstant
 }
 
 // unfoldableConstant is why a constant-form expression cannot be folded: it
@@ -270,20 +271,20 @@ func (u *unfoldableConstant) report(t typeResolver) {
 // value with ok is a successful fold of (), which is why failure is signalled
 // by the bool alone.
 func foldConstant(t typeResolver, chain *binding, expr ast.BLangExpression) (values.BalValue, bool) {
-	value, unfoldable, ok := tryFoldConstant(t, chain, expr)
+	value, unfoldable, ok := tryFoldConstant(t, chain, expr, true)
 	if unfoldable != nil {
 		unfoldable.report(t)
 	}
 	return value, ok
 }
 
-// tryFoldConstant is foldConstant for a caller that evaluates expr at runtime
-// when it cannot be folded: that failure is returned as unfoldable rather than
-// reported. A failure of the evaluation itself, which would also fail at
+// tryFoldConstant returns an unfoldable expression to the caller without
+// reporting it. When requireConstant is false, the caller can evaluate it at
+// runtime. A failure of the evaluation itself, which would also fail at
 // runtime, is reported as in foldConstant. Evaluation stops at the first
 // failure, so an evaluation failure after an unfoldable subexpression is left
 // to runtime.
-func tryFoldConstant(t typeResolver, chain *binding, expr ast.BLangExpression) (value values.BalValue,
+func tryFoldConstant(t typeResolver, chain *binding, expr ast.BLangExpression, requireConstant bool) (value values.BalValue,
 	unfoldable *unfoldableConstant, ok bool,
 ) {
 	defer func() {
@@ -292,7 +293,7 @@ func tryFoldConstant(t typeResolver, chain *binding, expr ast.BLangExpression) (
 			value, unfoldable, ok = nil, nil, false
 		}
 	}()
-	evaluator := constantExpressionEvaluator{resolver: t}
+	evaluator := constantExpressionEvaluator{resolver: t, requireConstant: requireConstant}
 	value, ok = evaluator.evaluate(chain, expr)
 	return value, evaluator.unfoldable, ok
 }
@@ -389,13 +390,58 @@ func (e *constantExpressionEvaluator) evaluateMappingConstructor(chain *binding,
 		if !ok {
 			return e.internalFailure(fmt.Sprintf("unexpected constant mapping field %T", field), field.GetPosition())
 		}
-		key, ok := e.constantMappingKey(kv)
+		if kv.Key.Kind == ast.MappingKeyComputed {
+			continue
+		}
+		key, ok := e.specificConstantMappingKey(kv)
 		if !ok {
 			return nil, false
 		}
 		value, ok := e.evaluate(chain, kv.ValueExpr)
 		if !ok {
 			return nil, false
+		}
+		entries = append(entries, values.MapEntry{Key: key, Value: value})
+		supplied[key] = true
+	}
+
+	// Computed fields come after the spread and specific fields, in source
+	// order, and before the defaults of the fields they do not supply. A
+	// computed key that names a field already supplied is a duplicate key, as in
+	// jBallerina. During optional folding, defer that diagnostic until we
+	// know this mapping has no values or omitted defaults that need runtime.
+	var duplicateMessage string
+	var duplicateLocation ast.Location
+	for _, field := range expr.Fields {
+		kv, ok := field.(*ast.BLangMappingKeyValueField)
+		if !ok || kv.Key.Kind != ast.MappingKeyComputed {
+			continue
+		}
+		key, ok := e.computedConstantMappingKey(chain, kv)
+		if !ok {
+			return nil, false
+		}
+		duplicate := supplied[key]
+		if duplicate && duplicateMessage == "" {
+			duplicateMessage = strings.Join([]string{"duplicate key '", key, "' in mapping constructor"}, "")
+			duplicateLocation = kv.Key.Expr.GetPosition()
+			if e.requireConstant {
+				return e.semanticFailure(duplicateMessage, duplicateLocation)
+			}
+		}
+		value, ok := e.evaluate(chain, kv.ValueExpr)
+		if !ok {
+			return nil, false
+		}
+		if duplicate {
+			continue
+		}
+		// The key's static type may admit other fields with different member types.
+		expectedType := expr.SelectedAtomicType.FieldInnerVal(key)
+		valueType := values.SemTypeForValue(value)
+		cx := e.resolver.typeContext()
+		if !semtypes.IsSubtype(cx, valueType, expectedType) {
+			return e.semanticFailure(common.FormatIncompatibleTypeMessage(cx, expectedType, valueType), kv.ValueExpr.GetPosition())
 		}
 		entries = append(entries, values.MapEntry{Key: key, Value: value})
 		supplied[key] = true
@@ -422,6 +468,9 @@ func (e *constantExpressionEvaluator) evaluateMappingConstructor(chain *binding,
 		entries = append(entries, values.MapEntry{Key: fieldDefault.FieldName, Value: value})
 	}
 
+	if duplicateMessage != "" {
+		return e.semanticFailure(duplicateMessage, duplicateLocation)
+	}
 	return e.readonlyMappingValue(entries, expr.GetPosition())
 }
 
@@ -462,14 +511,16 @@ func readonlyMappingShapeType(t typeResolver, entries []values.MapEntry) (semtyp
 	return ty, atomic, nil
 }
 
-func (e *constantExpressionEvaluator) constantMappingKey(field *ast.BLangMappingKeyValueField) (string, bool) {
+// specificConstantMappingKey returns the name of a specific field's key. A computed
+// key is an internal error: computed fields are folded by computedConstantMappingKey.
+func (e *constantExpressionEvaluator) specificConstantMappingKey(field *ast.BLangMappingKeyValueField) (string, bool) {
 	key := field.Key
 	if key == nil || key.Expr == nil {
 		e.resolver.internalError("constant mapping field has no key", field.GetPosition())
 		return "", false
 	}
 	if key.Kind == ast.MappingKeyComputed {
-		e.unsupportedFailure("constant computed mapping key not implemented", key.GetPosition())
+		e.resolver.internalError("computed key passed to specificConstantMappingKey", key.GetPosition())
 		return "", false
 	}
 	if lit, ok := key.Expr.(*ast.BLangLiteral); ok {
@@ -479,6 +530,23 @@ func (e *constantExpressionEvaluator) constantMappingKey(field *ast.BLangMapping
 	}
 	e.resolver.internalError(fmt.Sprintf("unexpected constant mapping key expression %T", key.Expr), key.GetPosition())
 	return "", false
+}
+
+// computedConstantMappingKey folds a computed key to its string value, reporting an
+// incompatible-type error at the key expression when the value is not a string.
+func (e *constantExpressionEvaluator) computedConstantMappingKey(chain *binding, field *ast.BLangMappingKeyValueField) (string, bool) {
+	keyExpr := field.Key.Expr
+	value, ok := e.evaluate(chain, keyExpr)
+	if !ok {
+		return "", false
+	}
+	name, ok := value.(string)
+	if !ok {
+		e.semanticFailure(common.FormatIncompatibleTypeMessage(e.resolver.typeContext(), semtypes.String, keyExpr.Type()),
+			keyExpr.GetPosition())
+		return "", false
+	}
+	return name, true
 }
 
 func (e *constantExpressionEvaluator) evaluateListConstructor(chain *binding, expr *ast.BLangListConstructorExpr) (values.BalValue, bool) {

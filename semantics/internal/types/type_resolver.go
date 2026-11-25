@@ -1702,7 +1702,7 @@ func annotationAttachmentValue(t typeResolver, isConst bool, expr ast.BLangExpre
 		}
 		return nil, true, true
 	}
-	value, unfoldable, folded := tryFoldConstant(t, nil, expr)
+	value, unfoldable, folded := tryFoldConstant(t, nil, expr, isConst)
 	switch {
 	case folded:
 		return value, false, true
