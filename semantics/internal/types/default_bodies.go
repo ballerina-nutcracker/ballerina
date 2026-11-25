@@ -205,7 +205,7 @@ func evaluateConstantDefault(t typeResolver, chain *binding, ref model.SymbolRef
 	}
 	// Folding a default is an optimisation: a default that cannot be folded is
 	// evaluated at runtime, but one whose evaluation fails is an error.
-	value, unfoldable, ok := tryFoldConstant(t, chain, expr)
+	value, unfoldable, ok := tryFoldConstant(t, chain, expr, false)
 	switch {
 	case ok:
 		return constantOutcome{kind: constantValue, value: value}

@@ -1,0 +1,58 @@
+module $anon.. v 0.0.0;
+next() -> int{
+  bb0 {
+    %1 = ConstantLoad 42
+    %0 = %1;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newMap {| inner: {| x: int, y: int, never... |}, never... |}{} defaults{inner=$anon/.:$default$2}
+    value = %1;
+    %4 = ConstantLoad x
+    %6 = ConstantLoad inner
+    %5 = value[%6];
+    %3 = %5[%4];
+    %7 = %3;
+    %8 = println(%7) -> bb1;
+  }
+  bb1 {
+    %10 = ConstantLoad y
+    %12 = ConstantLoad inner
+    %11 = value[%12];
+    %9 = %11[%10];
+    %13 = %9;
+    %14 = println(%13) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}
+$default$0() -> int{
+  bb0 {
+    %1 = ConstantLoad 0
+    %0 = %1;
+    return;
+  }
+}
+$default$1() -> int{
+  bb0 {
+    %1 = next() -> bb1;
+  }
+  bb1 {
+    %0 = %1;
+    return;
+  }
+}
+$default$2() -> {| x: int, y: int, never... |}{
+  bb0 {
+    %1 = ConstantLoad x
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad x
+    %4 = ConstantLoad 2
+    %5 = newMap {| x: int, y: int, never... |}{%1=%2, [%3]=%4} defaults{x=$anon/.:$default$0, y=$anon/.:$default$1}
+    %0 = %5;
+    return;
+  }
+}
