@@ -19,7 +19,10 @@ package native
 
 import (
 	"fmt"
+	"net/url"
+	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 const tspecials = `()<>@,;:\"/[]?=`
@@ -51,12 +54,155 @@ func (e mediaTypeError) Error() string {
 }
 
 func (mt mediaType) param(name string) string {
+	v, _ := mt.lookup(name)
+	return v
+}
+
+func (mt mediaType) lookup(name string) (string, bool) {
 	for _, p := range mt.params {
 		if p.name == name {
-			return p.value
+			return p.value, true
 		}
 	}
-	return ""
+	return "", false
+}
+
+// extendedParam returns the RFC 2231 form of a parameter (`name*`, or the continuations
+// `name*0`, `name*1*`, ...) decoded; ok is false when it is absent or malformed.
+func (mt mediaType) extendedParam(name string) (string, bool) {
+	if v, ok := mt.lookup(name + "*"); ok {
+		charset, raw, ok := decode2231(v, true)
+		if !ok {
+			return "", false
+		}
+		return decode2231Octets(charset, raw)
+	}
+	var b strings.Builder
+	charset := ""
+	for n := 0; ; n++ {
+		key := name + "*" + strconv.Itoa(n)
+		if v, ok := mt.lookup(key); ok {
+			if !isASCII(v) {
+				return "", false
+			}
+			b.WriteString(v)
+			continue
+		}
+		v, ok := mt.lookup(key + "*")
+		if !ok {
+			if n == 0 || mt.hasSegmentAfter(name, n) {
+				return "", false
+			}
+			return decode2231Octets(charset, b.String())
+		}
+		cs, part, ok := decode2231(v, n == 0)
+		if !ok {
+			return "", false
+		}
+		if n == 0 {
+			charset = cs
+		}
+		b.WriteString(part)
+	}
+}
+
+// hasSegmentAfter reports whether a continuation of name is numbered above the missing index n,
+// or with a leading zero, which RFC 2231 forbids.
+func (mt mediaType) hasSegmentAfter(name string, n int) bool {
+	prefix := name + "*"
+	for _, p := range mt.params {
+		index, ok := strings.CutPrefix(p.name, prefix)
+		if !ok {
+			continue
+		}
+		index = strings.TrimSuffix(index, "*")
+		if index == "" || strings.Trim(index, "0123456789") != "" {
+			continue
+		}
+		// Atoi fails on an all-digit index only when it overflows, so it is above n.
+		if m, err := strconv.Atoi(index); err != nil || m > n || strconv.Itoa(m) != index {
+			return true
+		}
+	}
+	return false
+}
+
+// decode2231 percent-decodes an RFC 2231 value of attribute-chars and escapes to its octets, first splitting off the
+// charset of its `charset'language'` prefix when it has one.
+func decode2231(v string, prefixed bool) (charset, octets string, ok bool) {
+	if prefixed {
+		parts := strings.SplitN(v, "'", 3)
+		if len(parts) != 3 || !isAttributeChars(parts[0]) || !isLanguageTag(parts[1]) {
+			return "", "", false
+		}
+		charset, v = parts[0], parts[2]
+	}
+	for i := range len(v) {
+		if c := v[i]; c != '%' && !isAttributeChar(c) {
+			return "", "", false
+		}
+	}
+	octets, err := url.PathUnescape(v)
+	if err != nil {
+		return "", "", false
+	}
+	return charset, octets, true
+}
+
+// decode2231Octets reads RFC 2231 octets in charset, when one is named, accepting only an ASCII result.
+func decode2231Octets(charset, octets string) (string, bool) {
+	if charset != "" {
+		enc, err := lookupCharset(charset)
+		if err != nil {
+			return "", false
+		}
+		if octets, err = enc.NewDecoder().String(octets); err != nil {
+			return "", false
+		}
+	}
+	return octets, isASCII(octets)
+}
+
+func isAttributeChar(c byte) bool {
+	return isTokenChar(c) && c != '*' && c != '\'' && c != '%'
+}
+
+func isAttributeChars(s string) bool {
+	for i := range len(s) {
+		if !isAttributeChar(s[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// isLanguageTag accepts an empty tag, or an alphabetic primary subtag followed by alphanumeric subtags joined by
+// hyphens, as RFC 2231's language field allows.
+func isLanguageTag(s string) bool {
+	if s == "" {
+		return true
+	}
+	for i, sub := range strings.Split(s, "-") {
+		if sub == "" || len(sub) > 8 {
+			return false
+		}
+		for j := range len(sub) {
+			c := sub[j]
+			if (c < 'a' || c > 'z') && (c < 'A' || c > 'Z') && (i == 0 || c < '0' || c > '9') {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func isASCII(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= utf8.RuneSelf {
+			return false
+		}
+	}
+	return true
 }
 
 // parseMediaType follows javax.activation.MimeType, which jBallerina uses: type and
