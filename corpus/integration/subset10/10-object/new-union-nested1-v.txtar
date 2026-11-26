@@ -1,4 +1,6 @@
 -- stdout --
+IntOuter
 true
+StringOuter
 true
 -- stderr --

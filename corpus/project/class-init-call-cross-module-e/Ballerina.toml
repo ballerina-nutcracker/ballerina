@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "classinitcallcrossmodulee"
+version = "0.1.0"

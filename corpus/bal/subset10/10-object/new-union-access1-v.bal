@@ -39,6 +39,10 @@ class IntArgs {
         self.filtered = filtered;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntArgs";
+    }
 }
 
 class StringArgs {
@@ -49,6 +53,10 @@ class StringArgs {
         var _ = filtered;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StringArgs";
+    }
 }
 
 public function main() returns error? {
@@ -57,6 +65,7 @@ public function main() returns error? {
     typedesc<Tagged> td = Tagged;
     xml x = xml `<a>1</a><b>2</b>`;
     IntArgs|StringArgs a = new (check s.next(), check j.a.b, td.@Tag, x.<a>, 1);
+    io:println(a.kind()); // @output IntArgs
     if a is IntArgs {
         io:println(a.next, " ", a.lax, " ", a.ann, " ", a.filtered); // @output {"value":1} 7 {"name":"tagged"} <a>1</a>
     }

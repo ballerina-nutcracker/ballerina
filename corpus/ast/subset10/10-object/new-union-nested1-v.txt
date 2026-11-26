@@ -45,7 +45,12 @@
           (simple-var-ref inner))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntOuter)))))
   (class-definition StringOuter
     (variable inner (type
       (union-type
@@ -66,7 +71,12 @@
           (simple-var-ref inner))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal StringOuter)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -79,6 +89,10 @@
             (new (
               (literal 5)))
             (literal 1))))))
+      (expression-stmt
+        (invocation io println (
+          (invocation kind expr:
+            (simple-var-ref o) ()))))
       (if
         (type-test-expr is
           (simple-var-ref o)
@@ -100,6 +114,10 @@
               (new (
                 (literal five)))
               (literal x))))))
+        (expression-stmt
+          (invocation io println (
+            (invocation kind expr:
+              (simple-var-ref s) ()))))
         (if
           (type-test-expr is
             (simple-var-ref s)

@@ -2,7 +2,7 @@ module $anon.. v 0.0.0;
 class C {
   v int
 
-  init({| i: nil|{| h: isolated object { public isolated function init(...) returns nil; int v }|isolated object { public isolated function init(string) returns nil; string s }, never... |}, x: int, never... |}) -> nil{
+  init({| i: nil|{| h: isolated object { int v }|isolated object { string s }, never... |}, x: int, never... |}) -> nil{
     bb0 {
       %4 = ConstantLoad x
       %3 = r[%4];
@@ -25,12 +25,12 @@ class D {
 }
 main() -> nil{
   bb0 {
-    %1 = newMap {| h: isolated object { public isolated function init({| i: nil|..., x: int, never... |}) returns nil; int v }|isolated object { public isolated function init(string) returns nil; string s }, never... |}{} defaults{h=$anon/.:$default$2}
+    %1 = newMap {| h: isolated object { int v }|isolated object { string s }, never... |}{} defaults{h=$anon/.:$default$2}
     i = %1;
     %4 = ConstantLoad h
     %3 = i[%4];
     h = %3;
-    %6 = h is isolated object { public isolated function init({| i: nil|{| h: ...|isolated object { public isolated function init(string) returns nil; string s }, never... |}, x: int, never... |}) returns nil; int v }
+    %6 = h is isolated object { int v }
     %6 ? bb1 : bb3;
   }
   bb1 {
@@ -50,7 +50,7 @@ main() -> nil{
     return;
   }
 }
-$default$0() -> nil|{| h: isolated object { public isolated function init({| i: nil|..., x: int, never... |}) returns nil; int v }|isolated object { public isolated function init(string) returns nil; string s }, never... |}{
+$default$0() -> nil|{| h: isolated object { int v }|isolated object { string s }, never... |}{
   bb0 {
     %1 = ConstantLoad <nil>
     %0 = %1;
@@ -64,10 +64,10 @@ $default$1() -> int{
     return;
   }
 }
-$default$2() -> isolated object { public isolated function init({| i: nil|{| h: ...|isolated object { public isolated function init(string) returns nil; string s }, never... |}, x: int, never... |}) returns nil; int v }|isolated object { public isolated function init(string) returns nil; string s }{
+$default$2() -> isolated object { int v }|isolated object { string s }{
   bb0 {
     %1 = newObject $anon/.:C
-    %2 = newMap {| i: nil|{| h: isolated object { public isolated function init({| i: nil|..., x: int, never... |}) returns nil; int v }|isolated object { public isolated function init(string) returns nil; string s }, never... |}, x: int, never... |}{} defaults{i=$anon/.:$default$0, x=$anon/.:$default$1}
+    %2 = newMap {| i: nil|{| h: isolated object { int v }|isolated object { string s }, never... |}, x: int, never... |}{} defaults{i=$anon/.:$default$0, x=$anon/.:$default$1}
     %3 = %1.init(%2) -> bb1;
   }
   bb1 {
