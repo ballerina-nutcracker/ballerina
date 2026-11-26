@@ -8,6 +8,14 @@ class IntList {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad IntList
+      %0 = %2;
+      return;
+    }
+  }
 }
 class StringList {
 
@@ -15,6 +23,14 @@ class StringList {
     bb0 {
       _ = values;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad StringList
+      %0 = %2;
       return;
     }
   }
@@ -48,11 +64,12 @@ main() -> nil{
   }
   bb5 {
     l = %11;
-    %14 = l is object { public function init([int...], int) returns nil }
-    %15 = %14;
-    %16 = println(%15) -> bb6;
+    %14 = l.kind() -> bb6;
   }
   bb6 {
+    %15 = println(%14) -> bb7;
+  }
+  bb7 {
     return;
   }
 }

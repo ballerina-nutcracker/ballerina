@@ -15,7 +15,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal DecFn)))))
   (class-definition FloatFn
     (function init (
       (variable callback (type
@@ -30,7 +35,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal FloatFn)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -58,11 +68,9 @@
             (literal y))))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref inferredInt)
-            (user-defined-type FloatFn)))))
+          (invocation kind expr:
+            (simple-var-ref inferredInt) ()))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref inferredFloat)
-            (user-defined-type FloatFn))))))))
+          (invocation kind expr:
+            (simple-var-ref inferredFloat) ())))))))

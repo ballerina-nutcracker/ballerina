@@ -28,6 +28,7 @@
   - Supports `object-field`, `method-defn` and `object-type-inclusion` members
   - A function call, method call, `new` expression or template expression is an [isolated expression](https://ballerina.io/spec/lang/master/#isolated_expressions) only when its static type is a subtype of `readonly` or `isolated object {}`; a call to `clone` is always isolated
   - Field initializers of an `isolated` class are not required to be isolated expressions
+  - Currently the `init` method a class gets when it declares none is not isolated, so a `new` expression in an isolated function, or in any other context that must be isolated, may not construct such a class ([#1076](https://github.com/ballerina-nutcracker/ballerina/issues/1076))
   - Supports [`remote-method-defn`](https://ballerina.io/spec/lang/master/#remote-method-defn) for client classes and `resource-method-defn` for service classes
 
 ## Statements
@@ -144,7 +145,7 @@ These are intentional departures from the [language specification](https://balle
 ## Matching jBallerina
 
 - [Implicit `new` expressions](https://ballerina.io/spec/lang/master/#section_6.8.2) accept an applicable contextually expected type that is a union of object types.
-  - For each member of the union, we check whether that member's `init` method accepts the passed-in arguments.
+  - For each member of the union, we check whether the `init` method of that member's class accepts the passed-in arguments.
   - If exactly one member does, that member is selected as the contextually expected type.
   - The following argument expressions are currently unsupported when the applicable contextually expected type is a union of class types:
     - Calls to dependently-typed functions, including nested calls

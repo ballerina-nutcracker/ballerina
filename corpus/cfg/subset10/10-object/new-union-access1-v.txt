@@ -22,6 +22,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal IntArgs))
+    )
+  )
 )
 (StringArgs
   (init
@@ -41,6 +47,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal StringArgs))
     )
   )
 )
@@ -97,6 +109,10 @@
             (simple-var-ref x)
             (xml-name-pattern-identifier a))
           (literal 1))))))
+    (expression-stmt
+      (invocation io println (
+        (invocation kind expr:
+          (simple-var-ref a) ()))))
     (type-test-expr is
       (simple-var-ref a)
       (user-defined-type IntArgs))

@@ -17,14 +17,22 @@ import ballerina/io;
 
 class First {
     function init(boolean value) { var _ = value; }
+
+    function kind() returns string {
+        return "First";
+    }
 }
 
 class Second {
     function init(string value) { var _ = value; }
+
+    function kind() returns string {
+        return "Second";
+    }
 }
 
 public function main() {
     any v = 1;
     First|Second a = new (v is record {| int a = 1; |});
-    io:println(a is First ? "First" : "Second"); // @output First
+    io:println(a.kind()); // @output First
 }

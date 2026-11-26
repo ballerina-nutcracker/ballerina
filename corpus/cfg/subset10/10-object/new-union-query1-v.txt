@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal IntList))
+    )
+  )
 )
 (StringList
   (init
@@ -19,6 +25,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal StringList))
     )
   )
 )
@@ -51,8 +63,7 @@
           (literal 1))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref l)
-          (user-defined-type IntList)))))
+        (invocation kind expr:
+          (simple-var-ref l) ()))))
   )
 )

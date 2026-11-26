@@ -21,6 +21,10 @@ class IntAdd {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntAdd";
+    }
 }
 
 class StrRepeat {
@@ -28,11 +32,15 @@ class StrRepeat {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StrRepeat";
+    }
 }
 
 public function main() {
     IntAdd|StrRepeat sum = new ((a, b) => a + b, 1);
     IntAdd|StrRepeat repeated = new ((a, b) => a + b.toString(), 1);
-    io:println(sum is IntAdd); // @output true
-    io:println(repeated is StrRepeat); // @output true
+    io:println(sum.kind()); // @output IntAdd
+    io:println(repeated.kind()); // @output StrRepeat
 }

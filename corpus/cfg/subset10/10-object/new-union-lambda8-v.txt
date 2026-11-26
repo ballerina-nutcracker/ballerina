@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal IntAdd))
+    )
+  )
 )
 (StrRepeat
   (init
@@ -19,6 +25,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal StrRepeat))
     )
   )
 )
@@ -57,14 +69,12 @@
           (literal 1))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref sum)
-          (user-defined-type IntAdd)))))
+        (invocation kind expr:
+          (simple-var-ref sum) ()))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref repeated)
-          (user-defined-type StrRepeat)))))
+        (invocation kind expr:
+          (simple-var-ref repeated) ()))))
   )
 )
 ($anonFunc$_0

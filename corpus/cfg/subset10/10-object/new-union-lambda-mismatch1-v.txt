@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal WithFn))
+    )
+  )
 )
 (WithInt
   (init
@@ -19,6 +25,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal WithInt))
     )
   )
 )
@@ -40,9 +52,8 @@
           (literal 1))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref w)
-          (user-defined-type WithFn)))))
+        (invocation kind expr:
+          (simple-var-ref w) ()))))
   )
 )
 ($anonFunc$_0
