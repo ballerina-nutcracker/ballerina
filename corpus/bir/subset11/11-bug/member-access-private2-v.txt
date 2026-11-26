@@ -15,7 +15,7 @@ class A {
     }
   }
 
-  bump(object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> nil{
+  bump(object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> nil{
     bb0 {
       %3 = ConstantLoad x
       %4 = other[%3];
@@ -59,9 +59,9 @@ class A {
     }
   }
 
-  narrowed(int|object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> int{
+  narrowed(int|object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> int{
     bb0 {
-      %3 = v is object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }
+      %3 = v is object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }
       %3 ? bb1 : bb3;
     }
     bb1 {
@@ -93,7 +93,7 @@ class A {
     }
   }
 
-  query([object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query(...) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }...]) -> [int...]{
+  query([object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query(...) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }...]) -> [int...]{
     bb0 {
       $desugar$0 = xs;
       %4 = length($desugar$0) -> bb1;
@@ -137,7 +137,7 @@ class A {
     }
   }
 
-  sumWhile([object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile(...) returns int; private int x; private int y }...]) -> int{
+  sumWhile([object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile(...) returns int; private int x; private int y }...]) -> int{
     bb0 {
       %3 = ConstantLoad 0
       i = %3;
@@ -239,7 +239,7 @@ class M {
     }
   }
 }
-readModuleMember(object { public function init() returns nil; int m }) -> int{
+readModuleMember(object { int m }) -> int{
   bb0 {
     %2 = ConstantLoad m
     %3 = m[%2];
@@ -303,7 +303,7 @@ main() -> nil|error{
   }
   bb11 {
     %17 = ConstantLoad 2
-    %18 = newArray [object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile(...) returns int; private int x; private int y }...][%17]{a, b}
+    %18 = newArray [object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile(...) returns int; private int x; private int y }...][%17]{a, b}
     %19 = a.sumWhile(%18) -> bb12;
   }
   bb12 {
@@ -319,7 +319,7 @@ main() -> nil|error{
   }
   bb15 {
     %25 = ConstantLoad 2
-    %26 = newArray [object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query(...) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }...][%25]{a, b}
+    %26 = newArray [object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query(...) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }...][%25]{a, b}
     %27 = a.query(%26) -> bb16;
   }
   bb16 {
@@ -418,7 +418,7 @@ $anonFunc$_1() -> int{
     return;
   }
 }
-$anonFunc$_2(object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; public function init(int) returns nil; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> int{
+$anonFunc$_2(object { function arrow() returns int; function bump(...) returns nil; private function double() returns int; function narrowed(int|...) returns int; function nested() returns int; function query([......]) returns [int...]; function sumWhile([......]) returns int; private int x; private int y }) -> int{
   bb0 {
     %3 = ConstantLoad x
     %2 = o[%3];

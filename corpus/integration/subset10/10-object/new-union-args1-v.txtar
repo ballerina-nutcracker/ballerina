@@ -1,9 +1,9 @@
 -- stdout --
-true
-true
-true
-true
-true
-true
-true
+Named
+Defaulted
+Configured
+FloatSecond
+OuterB
+Named
+ByID
 -- stderr --

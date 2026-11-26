@@ -22,9 +22,9 @@ class StringBox {
   }
 }
 class IntOuter {
-  inner object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value }
+  inner object { int value }|object { string value }
 
-  init(object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value },int) -> nil{
+  init(object { int value }|object { string value },int) -> nil{
     bb0 {
       %4 = ConstantLoad inner
       self[%4] = inner;
@@ -32,15 +32,31 @@ class IntOuter {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad IntOuter
+      %0 = %2;
+      return;
+    }
+  }
 }
 class StringOuter {
-  inner object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value }
+  inner object { int value }|object { string value }
 
-  init(object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value },string) -> nil{
+  init(object { int value }|object { string value },string) -> nil{
     bb0 {
       %4 = ConstantLoad inner
       self[%4] = inner;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad StringOuter
+      %0 = %2;
       return;
     }
   }
@@ -82,74 +98,86 @@ main() -> nil{
   }
   bb8 {
     o = %9;
-    %12 = o is object { public function init(object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value }, int) returns nil; object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value } inner }
-    %12 ? bb9 : bb11;
+    %12 = o.kind() -> bb9;
   }
   bb9 {
+    %13 = println(%12) -> bb10;
+  }
+  bb10 {
+    %14 = o is object { object { int value }|object { string value } inner; function kind() returns string }
+    %14 ? bb11 : bb13;
+  }
+  bb11 {
     PushScopeFrame 5
     %1 = ConstantLoad inner
     %0 = (1, o)[%1];
-    %2 = %0 is object { public function init(int) returns nil; int value }
+    %2 = %0 is object { int value }
     %3 = %2;
-    %4 = println(%3) -> bb10;
+    %4 = println(%3) -> bb12;
   }
-  bb10 {
+  bb12 {
     PopScopeFrame
-    GOTO bb11;
+    GOTO bb13;
   }
-  bb11 {
-    PushScopeFrame 12
+  bb13 {
+    PushScopeFrame 14
     %0 = newObject $anon/.:StringOuter
     %1 = newObject $anon/.:StringBox
     %2 = ConstantLoad five
-    %3 = %1.init(%2) -> bb12;
-  }
-  bb12 {
-    %5 = %3 is nil
-    %5 ? bb13 : bb14;
-  }
-  bb13 {
-    %4 = %1;
-    GOTO bb15;
+    %3 = %1.init(%2) -> bb14;
   }
   bb14 {
-    %4 = %3;
-    GOTO bb15;
+    %5 = %3 is nil
+    %5 ? bb15 : bb16;
   }
   bb15 {
-    %6 = ConstantLoad x
-    %7 = %0.init(%4,%6) -> bb16;
+    %4 = %1;
+    GOTO bb17;
   }
   bb16 {
-    %9 = %7 is nil
-    %9 ? bb17 : bb18;
+    %4 = %3;
+    GOTO bb17;
   }
   bb17 {
-    %8 = %0;
-    GOTO bb19;
+    %6 = ConstantLoad x
+    %7 = %0.init(%4,%6) -> bb18;
   }
   bb18 {
-    %8 = %7;
-    GOTO bb19;
+    %9 = %7 is nil
+    %9 ? bb19 : bb20;
   }
   bb19 {
-    s = %8;
-    %11 = s is object { public function init(object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value }, string) returns nil; object { public function init(int) returns nil; int value }|object { public function init(string) returns nil; string value } inner }
-    %11 ? bb20 : bb22;
+    %8 = %0;
+    GOTO bb21;
   }
   bb20 {
+    %8 = %7;
+    GOTO bb21;
+  }
+  bb21 {
+    s = %8;
+    %11 = s.kind() -> bb22;
+  }
+  bb22 {
+    %12 = println(%11) -> bb23;
+  }
+  bb23 {
+    %13 = s is object { object { int value }|object { string value } inner; function kind() returns string }
+    %13 ? bb24 : bb26;
+  }
+  bb24 {
     PushScopeFrame 5
     %1 = ConstantLoad inner
     %0 = (1, s)[%1];
-    %2 = %0 is object { public function init(string) returns nil; string value }
+    %2 = %0 is object { string value }
     %3 = %2;
-    %4 = println(%3) -> bb21;
+    %4 = println(%3) -> bb25;
   }
-  bb21 {
+  bb25 {
     PopScopeFrame
-    GOTO bb22;
+    GOTO bb26;
   }
-  bb22 {
+  bb26 {
     PushScopeFrame 0
     PopScopeFrame
     PopScopeFrame
