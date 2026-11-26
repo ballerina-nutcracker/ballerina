@@ -8,6 +8,14 @@ class DecFn {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad DecFn
+      %0 = %2;
+      return;
+    }
+  }
 }
 class FloatFn {
 
@@ -15,6 +23,14 @@ class FloatFn {
     bb0 {
       _ = callback;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad FloatFn
+      %0 = %2;
       return;
     }
   }
@@ -59,16 +75,18 @@ main() -> nil{
   }
   bb8 {
     inferredFloat = %12;
-    %15 = inferredInt is object { public function init(function() returns float, string) returns nil }
-    %16 = %15;
-    %17 = println(%16) -> bb9;
+    %15 = inferredInt.kind() -> bb9;
   }
   bb9 {
-    %18 = inferredFloat is object { public function init(function() returns float, string) returns nil }
-    %19 = %18;
-    %20 = println(%19) -> bb10;
+    %16 = println(%15) -> bb10;
   }
   bb10 {
+    %17 = inferredFloat.kind() -> bb11;
+  }
+  bb11 {
+    %18 = println(%17) -> bb12;
+  }
+  bb12 {
     return;
   }
 }

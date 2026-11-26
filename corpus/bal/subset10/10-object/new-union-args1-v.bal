@@ -21,6 +21,10 @@ class Named {
         var _ = name;
         var _ = count;
     }
+
+    function kind() returns string {
+        return "Named";
+    }
 }
 
 class ByID {
@@ -28,14 +32,26 @@ class ByID {
         var _ = id;
         var _ = label;
     }
+
+    function kind() returns string {
+        return "ByID";
+    }
 }
 
 class Required {
     function init(int value) { var _ = value; }
+
+    function kind() returns string {
+        return "Required";
+    }
 }
 
 class Defaulted {
     function init(string value = "default") { var _ = value; }
+
+    function kind() returns string {
+        return "Defaulted";
+    }
 }
 
 type Config record {|
@@ -45,10 +61,18 @@ type Config record {|
 
 class Configured {
     function init(*Config config) { var _ = config; }
+
+    function kind() returns string {
+        return "Configured";
+    }
 }
 
 class Numeric {
     function init(int id) { var _ = id; }
+
+    function kind() returns string {
+        return "Numeric";
+    }
 }
 
 class DecimalFirst {
@@ -56,12 +80,20 @@ class DecimalFirst {
         var _ = value;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "DecimalFirst";
+    }
 }
 
 class FloatSecond {
     function init(float value, string marker) {
         var _ = value;
         var _ = marker;
+    }
+
+    function kind() returns string {
+        return "FloatSecond";
     }
 }
 
@@ -73,6 +105,10 @@ class OuterA {
         var _ = value;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "OuterA";
+    }
 }
 
 class OuterB {
@@ -80,27 +116,31 @@ class OuterB {
         var _ = value;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "OuterB";
+    }
 }
 
 public function main() {
     Named|ByID named = new (name = "value");
-    io:println(named is Named); // @output true
+    io:println(named.kind()); // @output Named
 
     Required|Defaulted defaulted = new ();
-    io:println(defaulted is Defaulted); // @output true
+    io:println(defaulted.kind()); // @output Defaulted
 
     Configured|Numeric configured = new (path = "/tmp");
-    io:println(configured is Configured); // @output true
+    io:println(configured.kind()); // @output Configured
 
     DecimalFirst|FloatSecond literal = new (1, "float");
-    io:println(literal is FloatSecond); // @output true
+    io:println(literal.kind()); // @output FloatSecond
 
     OuterA|OuterB nested = new (new (), "outer");
-    io:println(nested is OuterB); // @output true
+    io:println(nested.kind()); // @output OuterB
 
     Named|ByID explicit = new Named("name");
-    io:println(explicit is Named); // @output true
+    io:println(explicit.kind()); // @output Named
 
     Named|ByID positional = new (1);
-    io:println(positional is ByID); // @output true
+    io:println(positional.kind()); // @output ByID
 }
