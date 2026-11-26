@@ -310,15 +310,15 @@ func (t *packageTypeResolver) deferDefault(resolve func()) {
 	t.pendingDefaults = append(t.pendingDefaults, resolve)
 }
 
-// drainPendingDefaults runs queued defaults in order until the queue is empty, including defaults queued while
-// draining. It reports an internal error and drops the queue if the type env is not ready.
-func (t *packageTypeResolver) drainPendingDefaults() {
+// drainPendingDefaults runs the defaults queued on t in *queue, in order, until the queue is empty, including
+// defaults queued while draining. It reports an internal error and drops the queue if the type env is not ready.
+func drainPendingDefaults(t typeResolver, queue *[]func()) {
 	if !t.typeEnv().IsReady() {
 		t.internalError("type env not ready when draining default expressions", diagnostics.Location{})
-		t.pendingDefaults = nil
+		*queue = nil
 		return
 	}
-	drainDefaults(&t.pendingDefaults)
+	drainDefaults(queue)
 }
 
 // drainDefaults pops and runs the first closure of *queue until the queue is empty.
@@ -534,12 +534,6 @@ type functionTypeResolver struct {
 
 func (f *functionTypeResolver) deferDefault(resolve func()) {
 	f.pendingDefaults = append(f.pendingDefaults, resolve)
-}
-
-// drainPendingDefaults runs the queued defaults in order until the queue is empty, including defaults queued
-// while draining.
-func (f *functionTypeResolver) drainPendingDefaults() {
-	drainDefaults(&f.pendingDefaults)
 }
 
 func (f *functionTypeResolver) typeContext() semtypes.Context        { return f.tyCtx }
@@ -1005,7 +999,7 @@ func ResolvePrivateNodes(
 				resolveActionOrExpression(ft, nil, field.Expr.(ast.BLangExpression), field.TypeNode().Type())
 			}
 		}
-		ft.drainPendingDefaults()
+		drainPendingDefaults(ft, &ft.pendingDefaults)
 		maps.Copy(allImports, ft.implicitImports)
 	}
 	for _, c := range common.DeclaredNodes(pkg.ClassDefinitions) {
@@ -1286,7 +1280,7 @@ func resolveFunctionBody(p *packageTypeResolver, fn common.FunctionDecl, span co
 	if !isPolymorphicFnSymbol(fnSym) {
 		ft.retTy = fnSym.TypedSignature().ReturnType
 	}
-	defer ft.drainPendingDefaults()
+	defer drainPendingDefaults(ft, &ft.pendingDefaults)
 	body := fn.GetBody()
 	if body == nil {
 		p.internalError("function body is nil at body-resolution stage", fn.GetPosition())
@@ -1370,7 +1364,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 			resolveServiceType(t, svc, 0, attachPointBound)
 		}
 	}
-	t.drainPendingDefaults()
+	drainPendingDefaults(t, &t.pendingDefaults)
 	t.drainDeferredTypeChecks()
 }
 
@@ -2666,7 +2660,7 @@ func resolveNamedWorker(
 
 	boundaryChain := &binding{flags: bindingFlagFunctionBoundary, prev: chain}
 	resolveBlockFunctionBody(ft, boundaryChain, worker.Body)
-	ft.drainPendingDefaults()
+	drainPendingDefaults(ft, &ft.pendingDefaults)
 
 }
 
@@ -2710,7 +2704,7 @@ func resolveLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BLangLambd
 		context:           resolverContextForFunction(fnSym.TypedSignature().Flags&model.FuncSymbolFlagIsolated != 0),
 		ephemeralState:    resolverEphemeralState(t),
 	}
-	defer ft.drainPendingDefaults()
+	defer drainPendingDefaults(ft, &ft.pendingDefaults)
 
 	// Constructing the lambda captures its free variables. The body is checked
 	// behind a function boundary with those captures already in effect.
@@ -2808,7 +2802,7 @@ func resolveInferredLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BL
 		context:           resolverContextForFunction(flags&model.FuncSymbolFlagIsolated != 0),
 		ephemeralState:    resolverEphemeralState(t),
 	}
-	defer ft.drainPendingDefaults()
+	defer drainPendingDefaults(ft, &ft.pendingDefaults)
 	outerChain := addCaptureGroup(chain, e.Function.CaptureGroup())
 	boundaryChain := &binding{flags: bindingFlagFunctionBoundary, prev: outerChain}
 	body := e.Function.Body.(*ast.BLangExprFunctionBody)
@@ -9291,7 +9285,6 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType, depth in
 
 		seen := make(map[string]bool)
 		resolvedFields := make(map[string]bool)
-		resolvedDefaults := make(map[string]bool)
 		var fields []semtypes.Field
 		// TODO: need to think of a way to unify this with objects
 		for name, field := range ty.FieldPtrs() {
@@ -9320,12 +9313,11 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType, depth in
 			}
 			if field.Default != nil {
 				restoreContext := setIsolatedXMLStepContext(t, true)
-				defaultResult, ok := resolveDefaultExpressionNow(t, chain, field, field.Default.Expr, fieldTy)
+				defaultResult, ok := resolveDefaultExpression(t, chain, field, field.Default.Expr, fieldTy)
 				restoreContext()
 				// The field's type does not depend on its default, so the field is kept even if the default fails.
 				if ok {
 					chain = sequentialChain(t, defaultResult.effect)
-					resolvedDefaults[name] = true
 				}
 			}
 			ro := field.IsReadonly()
@@ -9366,7 +9358,7 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType, depth in
 		}
 		semType := d.Define(t.typeEnv(), fields, rest)
 		mat := semtypes.ToMappingAtomicType(t.typeContext(), semType)
-		t.setMappingDefaults(mat, recordFieldDefaults(t, ty, resolvedFields, resolvedDefaults))
+		t.setMappingDefaults(mat, recordFieldDefaults(t, ty, resolvedFields))
 		return semType, chain, true
 	case *ast.BLangFunctionType:
 		if ty.IsAnyFunction() {
@@ -9390,12 +9382,15 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType, depth in
 			if !ty.RequiredParams[i].SymbolRef.IsEmpty() {
 				t.setSymbolType(ty.RequiredParams[i].SymbolRef, paramTy)
 			}
-			if ty.RequiredParams[i].InitExpr != nil {
-				defaultResult, ok := resolveDefaultExpressionNow(t, chain, ty.RequiredParams[i], ty.RequiredParams[i].InitExpr, paramTy)
-				if !ok {
-					return semtypes.SemType{}, chain, false
+			if param := ty.RequiredParams[i]; param.InitExpr != nil {
+				// The function's type does not depend on its defaults, so it is kept even if a default fails.
+				if _, inferred := param.InitExpr.(*ast.BLangInferredTypedescDefault); inferred {
+					// `<>` computes no value: it only checks the parameter's typedesc type, so it resolves now.
+					resolveActionOrExpression(t, chain, param.InitExpr, paramTy)
+					chain = sequentialChain(t, defaultExpressionEffect(addCaptureGroup(chain, param.CaptureGroup())))
+				} else if defaultResult, ok := resolveDefaultExpression(t, chain, param, param.InitExpr, paramTy); ok {
+					chain = sequentialChain(t, defaultResult.effect)
 				}
-				chain = sequentialChain(t, defaultResult.effect)
 			}
 		}
 		restTy := semtypes.Never
@@ -9704,13 +9699,15 @@ func validateOverridesAndMerge(t typeResolver, directMembers []directMember, inc
 	return members, true
 }
 
-func recordFieldDefaults(t typeResolver, recordTy *ast.BLangRecordType, resolvedFields, resolvedDefaults map[string]bool) []model.FieldDefault {
+// recordFieldDefaults returns the defaults of recordTy's fields whose types resolved, followed by the defaults it
+// inherits from its inclusions for fields that have no resolved declaration of their own.
+func recordFieldDefaults(t typeResolver, recordTy *ast.BLangRecordType, resolvedFields map[string]bool) []model.FieldDefault {
 	var defaults []model.FieldDefault
 	for name, field := range recordTy.FieldPtrs() {
 		if !resolvedFields[name] {
 			continue
 		}
-		if field.Default != nil && resolvedDefaults[name] {
+		if field.Default != nil {
 			defaults = append(defaults, model.FieldDefault{FieldName: name, FnRef: field.Default.FnRef})
 		}
 	}
