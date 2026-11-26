@@ -8,6 +8,14 @@ class IntFn {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad IntFn
+      %0 = %2;
+      return;
+    }
+  }
 }
 class StrFn {
 
@@ -15,6 +23,14 @@ class StrFn {
     bb0 {
       _ = callback;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad StrFn
+      %0 = %2;
       return;
     }
   }
@@ -59,16 +75,18 @@ main() -> nil{
   }
   bb8 {
     g = %12;
-    %15 = f is object { public function init(function(int) returns int, int) returns nil }
-    %16 = %15;
-    %17 = println(%16) -> bb9;
+    %15 = f.kind() -> bb9;
   }
   bb9 {
-    %18 = g is object { public function init(function(string) returns string, int) returns nil }
-    %19 = %18;
-    %20 = println(%19) -> bb10;
+    %16 = println(%15) -> bb10;
   }
   bb10 {
+    %17 = g.kind() -> bb11;
+  }
+  bb11 {
+    %18 = println(%17) -> bb12;
+  }
+  bb12 {
     return;
   }
 }

@@ -21,6 +21,10 @@ class WithFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "WithFn";
+    }
 }
 
 class WithInt {
@@ -28,9 +32,13 @@ class WithInt {
         var _ = value;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "WithInt";
+    }
 }
 
 public function main() {
     WithFn|WithInt w = new (v => v + 1, 1);
-    io:println(w is WithFn); // @output true
+    io:println(w.kind()); // @output WithFn
 }

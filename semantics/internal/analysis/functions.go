@@ -234,7 +234,7 @@ func validateResourceMethodReturnType(cx scope.Context, sym model.SymbolRef, pos
 // client object type.
 func hasClientObjectAlternative(cx semtypes.Context, ty semtypes.SemType) bool {
 	for _, alt := range semtypes.ObjectAlternatives(cx, ty) {
-		if semtypes.IsClientObject(cx, alt.Type()) {
+		if semtypes.IsClientObject(cx, alt) {
 			return true
 		}
 	}

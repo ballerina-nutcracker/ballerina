@@ -38,6 +38,10 @@ class IntOuter {
         self.inner = inner;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntOuter";
+    }
 }
 
 class StringOuter {
@@ -47,14 +51,20 @@ class StringOuter {
         self.inner = inner;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StringOuter";
+    }
 }
 
 public function main() {
     IntOuter|StringOuter o = new (new (5), 1);
+    io:println(o.kind()); // @output IntOuter
     if o is IntOuter {
         io:println(o.inner is IntBox); // @output true
     }
     IntOuter|StringOuter s = new (new ("five"), "x");
+    io:println(s.kind()); // @output StringOuter
     if s is StringOuter {
         io:println(s.inner is StringBox); // @output true
     }
