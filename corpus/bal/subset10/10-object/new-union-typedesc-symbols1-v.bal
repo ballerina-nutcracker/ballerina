@@ -20,12 +20,20 @@ class First {
         var _ = value;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "First";
+    }
 }
 
 class Second {
     function init(any value, string marker) {
         var _ = value;
         var _ = marker;
+    }
+
+    function kind() returns string {
+        return "Second";
     }
 }
 
@@ -38,7 +46,7 @@ public function main() {
     First|Second a = new (fn is object { function run(); }, 1);
     First|Second b = new (<function (int a) returns int>fn, 1);
     First|Second c = new (<record {| int a = 1; |}>m, 1);
-    io:println(a is First ? "First" : "Second"); // @output First
-    io:println(b is First ? "First" : "Second"); // @output First
-    io:println(c is First ? "First" : "Second"); // @output First
+    io:println(a.kind()); // @output First
+    io:println(b.kind()); // @output First
+    io:println(c.kind()); // @output First
 }

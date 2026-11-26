@@ -21,6 +21,10 @@ class DecFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "DecFn";
+    }
 }
 
 class FloatFn {
@@ -28,11 +32,15 @@ class FloatFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "FloatFn";
+    }
 }
 
 public function main() {
     DecFn|FloatFn inferredInt = new (() => 1, "x");
     DecFn|FloatFn inferredFloat = new (() => 1.0, "y");
-    io:println(inferredInt is FloatFn); // @output true
-    io:println(inferredFloat is FloatFn); // @output true
+    io:println(inferredInt.kind()); // @output FloatFn
+    io:println(inferredFloat.kind()); // @output FloatFn
 }

@@ -10,6 +10,12 @@
           (simple-var-ref marker)))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal First))
+    )
+  )
 )
 (Second
   (init
@@ -22,6 +28,12 @@
             (simple-var-ref value))
           (invocation lang.string length (
             (simple-var-ref marker)))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Second))
     )
   )
 )
@@ -55,12 +67,8 @@
           (literal 1))))))
     (expression-stmt
       (invocation io println (
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref c)
-            (user-defined-type First))
-          (literal First)
-          (literal Second)))))
+        (invocation kind expr:
+          (simple-var-ref c) ()))))
     (expression-stmt
       (invocation io println (
         (field-based-access a

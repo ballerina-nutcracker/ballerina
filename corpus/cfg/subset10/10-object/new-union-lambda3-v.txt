@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal FloatFn))
+    )
+  )
 )
 (IntFn
   (init
@@ -19,6 +25,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal IntFn))
     )
   )
 )
@@ -33,6 +45,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal OtherOuter))
+    )
+  )
 )
 (Outer
   (init
@@ -43,6 +61,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Outer))
     )
   )
 )
@@ -80,14 +104,12 @@
           (literal 1))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref f)
-          (user-defined-type IntFn)))))
+        (invocation kind expr:
+          (simple-var-ref f) ()))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref o)
-          (user-defined-type Outer)))))
+        (invocation kind expr:
+          (simple-var-ref o) ()))))
   )
 )
 ($anonFunc$_0

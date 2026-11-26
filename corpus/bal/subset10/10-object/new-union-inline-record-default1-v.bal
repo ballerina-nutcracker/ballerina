@@ -21,6 +21,10 @@ class First {
     function init(record {| int a; |} value, int marker) {
         self.a = value.a + marker;
     }
+
+    function kind() returns string {
+        return "First";
+    }
 }
 
 class Second {
@@ -29,12 +33,16 @@ class Second {
     function init(record {| int a; |} value, string marker) {
         self.a = value.a + marker.length();
     }
+
+    function kind() returns string {
+        return "Second";
+    }
 }
 
 public function main() {
     record {| int a; |} value = {a: 2};
     any y = value;
     First|Second c = new (<record {| int a = 1; |}>y, 1);
-    io:println(c is First ? "First" : "Second"); // @output First
+    io:println(c.kind()); // @output First
     io:println(c.a); // @output 3
 }

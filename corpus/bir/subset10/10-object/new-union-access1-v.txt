@@ -19,6 +19,14 @@ class IntArgs {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad IntArgs
+      %0 = %2;
+      return;
+    }
+  }
 }
 class StringArgs {
 
@@ -29,6 +37,14 @@ class StringArgs {
       _ = ann;
       _ = filtered;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad StringArgs
+      %0 = %2;
       return;
     }
   }
@@ -259,10 +275,16 @@ main() -> nil|error{
   }
   bb41 {
     a = %46;
-    %49 = a is object { nil|{| name: string, never... |} ann; xml filtered; public function init(nil|{| value: int, never... |}, json, nil|{| name: string, never... |}, xml, int) returns nil; json lax; nil|{| value: int, never... |} next }
-    %49 ? bb42 : bb44;
+    %49 = a.kind() -> bb42;
   }
   bb42 {
+    %50 = println(%49) -> bb43;
+  }
+  bb43 {
+    %51 = a is object { nil|{| name: string, never... |} ann; xml filtered; function kind() returns string; json lax; nil|{| value: int, never... |} next }
+    %51 ? bb44 : bb46;
+  }
+  bb44 {
     PushScopeFrame 12
     %1 = ConstantLoad next
     %0 = (1, a)[%1];
@@ -275,13 +297,13 @@ main() -> nil|error{
     %8 = ConstantLoad  
     %10 = ConstantLoad filtered
     %9 = (1, a)[%10];
-    %11 = println(%0,%2,%3,%5,%6,%8,%9) -> bb43;
+    %11 = println(%0,%2,%3,%5,%6,%8,%9) -> bb45;
   }
-  bb43 {
+  bb45 {
     PopScopeFrame
-    GOTO bb44;
+    GOTO bb46;
   }
-  bb44 {
+  bb46 {
     PushScopeFrame 0
     PopScopeFrame
     return;
