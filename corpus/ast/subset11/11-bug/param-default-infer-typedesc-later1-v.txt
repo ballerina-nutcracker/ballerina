@@ -1,0 +1,36 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (type-definition B
+    (record-type
+      (field x
+        (value-type string))))
+  (function f (
+    (variable p (type
+      (user-defined-type B)) (expr
+      (mapping-constructor-expr
+        (key-value
+          (literal x)
+          (invocation conv (
+            (literal s)))))))) (
+    (value-type string))
+    (block-function-body
+      (return
+        (field-based-access x
+          (simple-var-ref p)))))
+  (function conv (
+    (variable v (type
+      (value-type string)))
+    (variable t (type
+      (constrained-type
+        (value-type typedesc)
+        (value-type string))) (expr
+      (inferred-typedesc-default)))) (
+    (user-defined-type t))
+    (extern-function-body))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (expression-stmt
+        (invocation io println (
+          (literal compiled)))))))

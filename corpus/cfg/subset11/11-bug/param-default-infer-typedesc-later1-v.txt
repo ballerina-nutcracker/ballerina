@@ -1,0 +1,16 @@
+(conv
+)
+(f
+  (bb0 () ()
+    (return
+      (field-based-access x
+        (simple-var-ref p)))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt
+      (invocation io println (
+        (literal compiled))))
+  )
+)
