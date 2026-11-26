@@ -1,0 +1,33 @@
+module $anon.. v 0.0.0;
+f({| x: string, never... |}) -> string{
+  bb0 {
+    %3 = ConstantLoad x
+    %2 = p[%3];
+    %0 = %2;
+    return;
+  }
+}
+conv(){
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad compiled
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+$default$0() -> {| x: string, never... |}{
+  bb0 {
+    %1 = ConstantLoad x
+    %2 = ConstantLoad s
+    %3 = ConstantLoad typedesc
+    %4 = conv(%2,%3) -> bb1;
+  }
+  bb1 {
+    %5 = newMap {| x: string, never... |}{%1=%4}
+    %0 = %5;
+    return;
+  }
+}
