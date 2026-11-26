@@ -7,12 +7,28 @@ class First {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad First
+      %0 = %2;
+      return;
+    }
+  }
 }
 class Second {
 
   init(string) -> nil{
     bb0 {
       _ = value;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Second
+      %0 = %2;
       return;
     }
   }
@@ -39,23 +55,12 @@ main() -> nil{
   }
   bb4 {
     a = %6;
-    %10 = a is object { public function init(boolean) returns nil }
-    %10 ? bb5 : bb6;
+    %9 = a.kind() -> bb5;
   }
   bb5 {
-    %11 = ConstantLoad First
-    %9 = %11;
-    GOTO bb7;
+    %10 = println(%9) -> bb6;
   }
   bb6 {
-    %12 = ConstantLoad Second
-    %9 = %12;
-    GOTO bb7;
-  }
-  bb7 {
-    %13 = println(%9) -> bb8;
-  }
-  bb8 {
     return;
   }
 }

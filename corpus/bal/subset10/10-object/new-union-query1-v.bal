@@ -20,6 +20,10 @@ class IntList {
         var _ = values;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntList";
+    }
 }
 
 class StringList {
@@ -27,10 +31,14 @@ class StringList {
         var _ = values;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StringList";
+    }
 }
 
 public function main() {
     int[] values = [1, 2, 3];
     IntList|StringList l = new (from int v in values select v * 2, 1);
-    io:println(l is IntList); // @output true
+    io:println(l.kind()); // @output IntList
 }

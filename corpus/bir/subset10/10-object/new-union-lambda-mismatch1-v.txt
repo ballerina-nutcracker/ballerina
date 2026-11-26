@@ -8,6 +8,14 @@ class WithFn {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad WithFn
+      %0 = %2;
+      return;
+    }
+  }
 }
 class WithInt {
 
@@ -15,6 +23,14 @@ class WithInt {
     bb0 {
       _ = value;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad WithInt
+      %0 = %2;
       return;
     }
   }
@@ -40,11 +56,12 @@ main() -> nil{
   }
   bb4 {
     w = %5;
-    %8 = w is object { public function init(function(int) returns int, int) returns nil }
-    %9 = %8;
-    %10 = println(%9) -> bb5;
+    %8 = w.kind() -> bb5;
   }
   bb5 {
+    %9 = println(%8) -> bb6;
+  }
+  bb6 {
     return;
   }
 }

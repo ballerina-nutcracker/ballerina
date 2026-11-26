@@ -40,7 +40,7 @@ class SimpleCounter {
 }
 class Worker {
   counter isolated object { isolated function next() returns int }
-  other isolated object { public function init() returns nil; private int n; isolated function next() returns int }
+  other isolated object { private int n; isolated function next() returns int }
   mixed readonly&[int...]|isolated object { isolated function next() returns int }
 
   init() -> nil{

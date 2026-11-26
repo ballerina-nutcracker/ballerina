@@ -21,6 +21,10 @@ class IntList {
         var _ = values;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntList";
+    }
 }
 
 class StringList {
@@ -28,10 +32,14 @@ class StringList {
         var _ = values;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StringList";
+    }
 }
 
 public function main() {
     int[] arr = [1, 2];
     IntList|StringList l = new (arr.map(v => v + 1), 1);
-    io:println(l is IntList); // @output true
+    io:println(l.kind()); // @output IntList
 }

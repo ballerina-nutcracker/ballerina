@@ -155,7 +155,7 @@ main() -> nil{
   bb15 {
     readonlyPoint = %23;
     readonlyValue = readonlyPoint;
-    %27 = readonlyValue is object { public function init() returns nil; public int x }
+    %27 = readonlyValue is object { public int x }
     %28 = %27;
     %29 = println(%28) -> bb16;
   }

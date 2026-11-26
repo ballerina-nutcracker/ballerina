@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal DecFn))
+    )
+  )
 )
 (FloatFn
   (init
@@ -19,6 +25,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref marker))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal FloatFn))
     )
   )
 )
@@ -48,14 +60,12 @@
           (literal y))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref inferredInt)
-          (user-defined-type FloatFn)))))
+        (invocation kind expr:
+          (simple-var-ref inferredInt) ()))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref inferredFloat)
-          (user-defined-type FloatFn)))))
+        (invocation kind expr:
+          (simple-var-ref inferredFloat) ()))))
   )
 )
 ($anonFunc$_0

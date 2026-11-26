@@ -23,7 +23,7 @@ class RO {
     }
   }
 
-  peer(object { private function dbl() returns int; public function init(int) returns nil; function peer(...) returns int; private int x }) -> int{
+  peer(object { private function dbl() returns int; function peer(...) returns int; private int x }) -> int{
     bb0 {
       %5 = ConstantLoad x
       %4 = o[%5];
@@ -62,7 +62,7 @@ class A {
     }
   }
 
-  mixed(object { private function dbl() returns int; public function init(int) returns nil; function mixed(...|object { public function init() returns nil; int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }|object { public function init() returns nil; int x }) -> int{
+  mixed(object { private function dbl() returns int; function mixed(...|object { int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }|object { int x }) -> int{
     bb0 {
       %4 = ConstantLoad x
       %3 = o[%4];
@@ -71,7 +71,7 @@ class A {
     }
   }
 
-  nil(nil|object { private function dbl() returns int; public function init(int) returns nil; function mixed(...|object { public function init() returns nil; int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
+  nil(nil|object { private function dbl() returns int; function mixed(...|object { int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
     bb0 {
       %3 = o is nil
       %3 ? bb1 : bb2;
@@ -100,7 +100,7 @@ class A {
     }
   }
 
-  ro(readonly&object { private function dbl() returns int; public function init(int) returns nil; function mixed(...|object { public function init() returns nil; int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
+  ro(readonly&object { private function dbl() returns int; function mixed(...|object { int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
     bb0 {
       %5 = ConstantLoad x
       %4 = o[%5];
@@ -115,7 +115,7 @@ class A {
     }
   }
 
-  viaAlias(object { private function dbl() returns int; public function init(int) returns nil; function mixed(...|object { public function init() returns nil; int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
+  viaAlias(object { private function dbl() returns int; function mixed(...|object { int x }) returns int; function nil(nil|...) returns int; function ro(readonly&...) returns int; function viaAlias(...) returns int; private int x }) -> int{
     bb0 {
       %4 = ConstantLoad x
       %3 = o[%4];
@@ -145,7 +145,7 @@ class D {
     }
   }
 
-  peer(object&object { private function get() returns int; public function init() returns nil; function peer(object&...) returns int; private int x }) -> int{
+  peer(object&object { private function get() returns int; function peer(object&...) returns int; private int x }) -> int{
     bb0 {
       %5 = ConstantLoad x
       %4 = o[%5];

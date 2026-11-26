@@ -21,12 +21,20 @@ class IntFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntFn";
+    }
 }
 
 class FloatFn {
     function init(function (float) returns float callback, string marker) {
         var _ = callback;
         var _ = marker;
+    }
+
+    function kind() returns string {
+        return "FloatFn";
     }
 }
 
@@ -35,6 +43,10 @@ class Outer {
         var _ = inner;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "Outer";
+    }
 }
 
 class OtherOuter {
@@ -42,11 +54,15 @@ class OtherOuter {
         var _ = inner;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "OtherOuter";
+    }
 }
 
 public function main() {
     IntFn|FloatFn f = new (v => v + 1, 1);
     Outer|OtherOuter o = new (new (v => v + 1, 1), 1);
-    io:println(f is IntFn); // @output true
-    io:println(o is Outer); // @output true
+    io:println(f.kind()); // @output IntFn
+    io:println(o.kind()); // @output Outer
 }

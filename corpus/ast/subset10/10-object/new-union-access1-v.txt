@@ -69,7 +69,12 @@
           (simple-var-ref filtered))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntArgs)))))
   (class-definition StringArgs
     (function init (
       (variable next (type
@@ -104,7 +109,12 @@
             (simple-var-ref filtered))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal StringArgs)))))
   (function main () (
     (union-type
       (error-type)
@@ -161,6 +171,10 @@
               (simple-var-ref x)
               (xml-name-pattern-identifier a))
             (literal 1))))))
+      (expression-stmt
+        (invocation io println (
+          (invocation kind expr:
+            (simple-var-ref a) ()))))
       (if
         (type-test-expr is
           (simple-var-ref a)

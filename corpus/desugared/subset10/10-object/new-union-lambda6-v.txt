@@ -19,7 +19,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntFn)))))
   (class-definition StrFn
     (function init (
       (variable callback (type
@@ -35,7 +40,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal StrFn)))))
   (function init () ()
     (block-function-body
       (assignment
@@ -54,6 +64,5 @@
     (block-function-body
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref f)
-            (user-defined-type IntFn))))))))
+          (invocation kind expr:
+            (simple-var-ref f) ())))))))
