@@ -1,0 +1,74 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = newMap {| [int...]... |}{}
+    m = %1;
+    %3 = ConstantLoad 1
+    %5 = ConstantLoad k
+    %4 = m[%5] (fill);
+    %6 = ConstantLoad 0
+    %4[%6] = %3;
+    %7 = println(m) -> bb1;
+  }
+  bb1 {
+    %8 = newMap {| xs: [int...], never... |}{}
+    r = %8;
+    %10 = ConstantLoad 2
+    %12 = ConstantLoad xs
+    %11 = r[%12] (fill);
+    %13 = ConstantLoad 0
+    %11[%13] = %10;
+    %14 = println(r) -> bb2;
+  }
+  bb2 {
+    %15 = newMap {| {| xs: [int...], never... |}... |}{}
+    mr = %15;
+    %17 = ConstantLoad 3
+    %19 = ConstantLoad xs
+    %21 = ConstantLoad a
+    %20 = mr[%21] (fill);
+    %18 = %20[%19] (fill);
+    %22 = ConstantLoad 1
+    %18[%22] = %17;
+    %23 = println(mr) -> bb3;
+  }
+  bb3 {
+    %24 = newMap {| [[int...]...]... |}{}
+    mll = %24;
+    %26 = ConstantLoad 4
+    %28 = ConstantLoad 1
+    %30 = ConstantLoad k
+    %29 = mll[%30] (fill);
+    %27 = %29[%28] (fill);
+    %31 = ConstantLoad 0
+    %27[%31] = %26;
+    %32 = println(mll) -> bb4;
+  }
+  bb4 {
+    %33 = newMap {| xss: [[int...]...], never... |}{}
+    q = %33;
+    %35 = ConstantLoad 7
+    %37 = ConstantLoad 0
+    %39 = ConstantLoad xss
+    %38 = q[%39] (fill);
+    %36 = %38[%37] (fill);
+    %40 = ConstantLoad 1
+    %36[%40] = %35;
+    %41 = println(q) -> bb5;
+  }
+  bb5 {
+    %42 = newMap {| {| [int...]... |}... |}{}
+    mml = %42;
+    %44 = ConstantLoad 8
+    %46 = ConstantLoad b
+    %48 = ConstantLoad a
+    %47 = mml[%48] (fill);
+    %45 = %47[%46] (fill);
+    %49 = ConstantLoad 2
+    %45[%49] = %44;
+    %50 = println(mml) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}
