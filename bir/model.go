@@ -307,6 +307,7 @@ const (
 	InstructionKindWaitAll
 	InstructionKindXMLFilter
 	InstructionKindStringLoad
+	InstructionKindMethodValueLoad
 )
 
 func BB(number int) BIRBasicBlock {
