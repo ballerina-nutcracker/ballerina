@@ -1,32 +1,33 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (finite-type
-              (literal true)) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 3))
-        (literal true))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (var-def
-        (variable b (type
-          (array-type
-            (value-type boolean) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref b)
-          (literal 3))
-        (literal true))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:19)
+        (variable (position 20:5 20:19) a (position 20:12 20:13) (type
+          (array-type (position 20:5 20:11)
+            (finite-type (position 20:5 20:9)
+              (literal (position 20:5 20:9) true)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:18)))))
+      (assignment (position 21:5 21:17)
+        (index-based-access (position 21:5 21:9)
+          (simple-var-ref (position 21:5 21:6) a (position 21:5 21:6))
+          (literal (position 21:7 21:8) 3))
+        (literal (position 21:12 21:16) true))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17)))))
+      (var-def (position 24:5 24:22)
+        (variable (position 24:5 24:22) b (position 24:15 24:16) (type
+          (array-type (position 24:5 24:14)
+            (value-type (position 24:5 24:12) boolean) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 24:19 24:21)))))
+      (assignment (position 25:5 25:17)
+        (index-based-access (position 25:5 25:9)
+          (simple-var-ref (position 25:5 25:6) b (position 25:5 25:6))
+          (literal (position 25:7 25:8) 3))
+        (literal (position 25:12 25:16) true))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) b (position 26:16 26:17))))))))

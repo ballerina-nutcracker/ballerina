@@ -1,28 +1,29 @@
 (defaultValue
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal default))))
-    (return
-      (literal 10))
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (literal (position 20:16 20:25) default))))
+    (return (position 21:5 21:15)
+      (literal (position 21:12 21:14) 10))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable key (type
-        (value-type string)) (expr
-        (literal count))))
-    (var-def
-      (variable value (type
-        (user-defined-type Defaulted)) (expr
-        (mapping-constructor-expr
-          (computed-key-value
-            (simple-var-ref key)
-            (literal 20))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access count
-          (simple-var-ref value)))))
+    (var-def (position 29:5 29:26)
+      (variable (position 29:5 29:26) key (position 29:12 29:15) (type
+        (value-type (position 29:5 29:11) string)) (expr
+        (literal (position 29:18 29:25) count))))
+    (var-def (position 30:5 30:35)
+      (variable (position 30:5 30:35) value (position 30:15 30:20) (type
+        (user-defined-type (position 30:5 30:14) Defaulted (position 30:5 30:14))) (expr
+        (mapping-constructor-expr (position 30:23 30:34)
+          (computed-key-value (position 30:24 30:33)
+            (key (position 30:25 30:28)
+              (simple-var-ref (position 30:25 30:28) key (position 30:25 30:28)))
+            (literal (position 30:31 30:33) 20))))))
+    (expression-stmt (position 31:5 31:29)
+      (invocation (position 31:5 31:28) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (field-based-access (position 31:16 31:27) count (position 31:22 31:27)
+          (simple-var-ref (position 31:16 31:21) value (position 31:16 31:21))))))
   )
 )

@@ -1,37 +1,37 @@
 (L
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access n
-          (simple-var-ref self))
-        (simple-var-ref n))
-      (expression-stmt
-        (invocation io println (
-          (literal listener init )
-          (simple-var-ref n))))
+      (assignment (position 22:9 22:20)
+        (field-based-access (position 22:9 22:15) n (position 22:14 22:15)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (simple-var-ref (position 22:18 22:19) n (position 22:18 22:19)))
+      (expression-stmt (position 23:9 23:41)
+        (invocation (position 23:9 23:40) io (position 23:9 23:11) println (position 23:12 23:19) (
+          (literal (position 23:20 23:36) listener init )
+          (simple-var-ref (position 23:38 23:39) n (position 23:38 23:39)))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (return
-        (error-constructor-expr (
-          (binary-expr +
-            (literal attach failed )
-            (field-based-access n
-              (simple-var-ref self))))))
+      (var-def (position 27:9 27:21)
+        (variable (position 27:9 27:21) _ (position 27:13 27:14) (expr
+          (simple-var-ref (position 27:17 27:20) svc (position 27:17 27:20)))))
+      (var-def (position 28:9 28:29)
+        (variable (position 28:9 28:29) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:28) attachPoint (position 28:17 28:28)))))
+      (return (position 29:9 29:49)
+        (error-constructor-expr (position 29:16 29:48) (
+          (binary-expr (position 29:22 29:47) +
+            (literal (position 29:22 29:38) attach failed )
+            (field-based-access (position 29:41 29:47) n (position 29:46 29:47)
+              (simple-var-ref (position 29:41 29:45) self (position 29:41 29:45)))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 33:9 33:21)
+        (variable (position 33:9 33:21) _ (position 33:13 33:14) (expr
+          (simple-var-ref (position 33:17 33:20) svc (position 33:17 33:20)))))
     )
   )
   (gracefulStop

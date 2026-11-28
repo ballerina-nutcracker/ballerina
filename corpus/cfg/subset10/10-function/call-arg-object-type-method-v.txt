@@ -1,25 +1,25 @@
 (Square
   (scale
     (bb0 () ()
-      (return
-        (binary-expr *
-          (field-based-access side
-            (simple-var-ref self))
-          (simple-var-ref factor)))
+      (return (position 27:9 27:35)
+        (binary-expr (position 27:16 27:34) *
+          (field-based-access (position 27:16 27:25) side (position 27:21 27:25)
+            (simple-var-ref (position 27:16 27:20) self (position 27:16 27:20)))
+          (simple-var-ref (position 27:28 27:34) factor (position 27:28 27:34))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (user-defined-type Shape)) (expr
-        (new
-          (user-defined-type Square) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation scale expr:
-          (simple-var-ref s) (
-          (literal 3))))))
+    (var-def (position 32:5 32:28)
+      (variable (position 32:5 32:28) s (position 32:11 32:12) (type
+        (user-defined-type (position 32:5 32:10) Shape (position 32:5 32:10))) (expr
+        (new (position 32:15 32:27)
+          (user-defined-type (position 32:19 32:25) Square (position 32:19 32:25)) ()))))
+    (expression-stmt (position 33:5 33:28)
+      (invocation (position 33:5 33:27) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:26) scale (position 33:18 33:23) expr:
+          (simple-var-ref (position 33:16 33:17) s (position 33:16 33:17)) (
+          (literal (position 33:24 33:25) 3))))))
   )
 )

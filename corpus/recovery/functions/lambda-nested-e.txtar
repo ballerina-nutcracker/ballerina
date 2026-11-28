@@ -35,76 +35,81 @@ function nestedBodies() {
     }
 }
 -- ast --
-(package
-  (function consume (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value)))
-  (function consumeFunction (
-    (variable callable (type
-      (function-type () (
-        (value-type int)))))) (
-    (value-type int))
-    (expr-function-body
-      (invocation callable ())))
-  (function nestedBodies () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable before (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (literal 1))))
-      (var-def
-        (variable after (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (literal 2))))
-      (if
-        (type-test-expr is
-          (simple-var-ref before)
-          (value-type int))
-        (block-stmt
-          (if
-            (type-test-expr is
-              (simple-var-ref after)
-              (value-type int))
-            (block-stmt
-              (var-def
-                (variable enclosing (expr
-                  (lambda
-                    (function $anonFunc$_0 () (
-                      (value-type int))
-                      (block-function-body
-                        (expression-stmt
-                          (invocation consumeFunction (
-                            (lambda
-                              (function $anonFunc$_1 () (
-                                (value-type int))
-                                (expr-function-body
-                                  (binary-expr +
-                                    (simple-var-ref before)
-                                    (simple-var-ref missingNested))))))))
-                        (expression-stmt
-                          (invocation consume (
-                            (simple-var-ref after))))
-                        (return
-                          (literal 1))))))))
-              (expression-stmt
-                (invocation consume (
-                  (invocation enclosing ()))))
-              (expression-stmt
-                (invocation consume (
-                  (simple-var-ref before))))
-              (expression-stmt
-                (invocation consume (
-                  (simple-var-ref after))))) ())
-          (block-stmt)) ())
-      (block-stmt))))
+(package (position unknown)
+  (function (position 1:1 18:1) consume (position 17:10 17:17) (
+    (variable (position 17:18 17:27) value (position 17:22 17:27) (type
+      (value-type (position 17:18 17:22) int)))) (
+    (return-type-desc (position 17:37 17:41)
+      (value-type (position 17:37 17:41) int)))
+    (expr-function-body (position 17:41 18:1)
+      (simple-var-ref (position 17:44 17:49) value (position 17:44 17:49))))
+  (function (position 18:1 19:1) consumeFunction (position 18:10 18:25) (
+    (variable (position 18:26 18:57) callable (position 18:49 18:57) (type
+      (function-type (position 18:26 18:49) () (
+        (value-type (position 18:45 18:49) int)))))) (
+    (return-type-desc (position 18:67 18:71)
+      (value-type (position 18:67 18:71) int)))
+    (expr-function-body (position 18:71 19:1)
+      (invocation (position 18:74 18:84) callable (position 18:74 18:82) ())))
+  (function (position 19:1 36:1) nestedBodies (position 20:10 20:22) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:25 36:1)
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) before (position 21:16 21:23) (type
+          (union-type (position 21:1 21:16)
+            (value-type (position 21:1 21:8) int)
+            (value-type (position 21:9 21:16) string))) (expr
+          (literal (position 21:25 21:26) 1))))
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) after (position 22:16 22:22) (type
+          (union-type (position 22:1 22:16)
+            (value-type (position 22:1 22:8) int)
+            (value-type (position 22:9 22:16) string))) (expr
+          (literal (position 22:24 22:25) 2))))
+      (if (position 23:1 35:1)
+        (type-test-expr is (position 23:8 23:22)
+          (simple-var-ref (position 23:8 23:15) before (position 23:8 23:15))
+          (value-type (position 23:18 23:22) int))
+        (block-stmt (position 23:22 35:1)
+          (if (position 24:1 34:1)
+            (type-test-expr is (position 24:12 24:25)
+              (simple-var-ref (position 24:12 24:18) after (position 24:12 24:18))
+              (value-type (position 24:21 24:25) int))
+            (block-stmt (position 24:25 34:1)
+              (var-def (position 25:1 30:1)
+                (variable (position 25:1 30:1) enclosing (position 25:17 25:27) (expr
+                  (lambda (position 25:29 29:14)
+                    (function (position 25:29 29:14) $anonFunc$_0 (position <built-in>) () (
+                      (return-type-desc (position 25:48 25:52)
+                        (value-type (position 25:48 25:52) int)))
+                      (block-function-body (position 25:52 29:14)
+                        (expression-stmt (position 26:1 27:1)
+                          (invocation (position 26:1 26:82) consumeFunction (position 26:1 26:32) (
+                            (lambda (position 26:33 26:81)
+                              (function (position 26:33 26:81) $anonFunc$_1 (position <built-in>) () (
+                                (return-type-desc (position 26:52 26:56)
+                                  (value-type (position 26:52 26:56) int)))
+                                (expr-function-body (position 26:56 26:81)
+                                  (binary-expr (position 26:59 26:81) +
+                                    (simple-var-ref (position 26:59 26:66) before (position 26:59 26:66))
+                                    (simple-var-ref (position 26:68 26:81) missingNested (position 26:68 26:81)))))))))
+                        (expression-stmt (position 27:1 28:1)
+                          (invocation (position 27:1 27:31) consume (position 27:1 27:24) (
+                            (simple-var-ref (position 27:25 27:30) after (position 27:25 27:30)))))
+                        (return (position 28:1 29:1)
+                          (literal (position 28:24 28:25) 1))))))))
+              (expression-stmt (position 30:1 31:1)
+                (invocation (position 30:1 30:33) consume (position 30:1 30:20) (
+                  (invocation (position 30:21 30:32) enclosing (position 30:21 30:30) ()))))
+              (expression-stmt (position 31:1 32:1)
+                (invocation (position 31:1 31:28) consume (position 31:1 31:20) (
+                  (simple-var-ref (position 31:21 31:27) before (position 31:21 31:27)))))
+              (expression-stmt (position 32:1 33:1)
+                (invocation (position 32:1 32:27) consume (position 32:1 32:20) (
+                  (simple-var-ref (position 32:21 32:26) after (position 32:21 32:26)))))) ())
+          (block-stmt (position 24:1 35:1))) ())
+      (block-stmt (position 23:1 36:1)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missingNested
   --> lambda-nested-e.bal:26:68

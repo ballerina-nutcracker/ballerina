@@ -1,66 +1,67 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable left (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal 1))))
-      (var-def
-        (variable right (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal 2))))
-      (var-def
-        (variable sum (expr
-          (trap-expr
-            (binary-expr +
-              (simple-var-ref left)
-              (simple-var-ref right))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref sum))))
-      (var-def
-        (variable negated (expr
-          (trap-expr
-            (unary-expr -
-              (simple-var-ref left))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref negated))))
-      (var-def
-        (variable nilValue (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (var-def
-        (variable nilSum (expr
-          (trap-expr
-            (binary-expr +
-              (simple-var-ref left)
-              (simple-var-ref nilValue))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref nilSum)
-            (value-type null)))))
-      (var-def
-        (variable zero (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal 0))))
-      (var-def
-        (variable divided (expr
-          (trap-expr
-            (binary-expr /
-              (simple-var-ref left)
-              (simple-var-ref zero))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref divided)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 35:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 35:2)
+      (var-def (position 20:5 20:19)
+        (variable (position 20:5 20:19) left (position 20:10 20:14) (type
+          (union-type (position 20:5 20:9)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:8 20:9) null))) (expr
+          (literal (position 20:17 20:18) 1))))
+      (var-def (position 21:5 21:20)
+        (variable (position 21:5 21:20) right (position 21:10 21:15) (type
+          (union-type (position 21:5 21:9)
+            (value-type (position 21:5 21:8) int)
+            (value-type (position 21:8 21:9) null))) (expr
+          (literal (position 21:18 21:19) 2))))
+      (var-def (position 22:5 22:33)
+        (variable (position 22:5 22:33) sum (position 22:9 22:12) (expr
+          (trap-expr (position 22:15 22:32)
+            (binary-expr (position 22:20 22:32) +
+              (simple-var-ref (position 22:20 22:24) left (position 22:20 22:24))
+              (simple-var-ref (position 22:27 22:32) right (position 22:27 22:32)))))))
+      (expression-stmt (position 23:5 23:21)
+        (invocation (position 23:5 23:20) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:19) sum (position 23:16 23:19)))))
+      (var-def (position 25:5 25:30)
+        (variable (position 25:5 25:30) negated (position 25:9 25:16) (expr
+          (trap-expr (position 25:19 25:29)
+            (unary-expr (position 25:24 25:29) -
+              (simple-var-ref (position 25:25 25:29) left (position 25:25 25:29)))))))
+      (expression-stmt (position 26:5 26:25)
+        (invocation (position 26:5 26:24) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:23) negated (position 26:16 26:23)))))
+      (var-def (position 28:5 28:24)
+        (variable (position 28:5 28:24) nilValue (position 28:10 28:18) (type
+          (union-type (position 28:5 28:9)
+            (value-type (position 28:5 28:8) int)
+            (value-type (position 28:8 28:9) null))) (expr
+          (literal (position 28:21 28:23) <nil>))))
+      (var-def (position 29:5 29:39)
+        (variable (position 29:5 29:39) nilSum (position 29:9 29:15) (expr
+          (trap-expr (position 29:18 29:38)
+            (binary-expr (position 29:23 29:38) +
+              (simple-var-ref (position 29:23 29:27) left (position 29:23 29:27))
+              (simple-var-ref (position 29:30 29:38) nilValue (position 29:30 29:38)))))))
+      (expression-stmt (position 30:5 30:30)
+        (invocation (position 30:5 30:29) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (type-test-expr is (position 30:16 30:28)
+            (simple-var-ref (position 30:16 30:22) nilSum (position 30:16 30:22))
+            (value-type (position 30:26 30:28) null)))))
+      (var-def (position 32:5 32:19)
+        (variable (position 32:5 32:19) zero (position 32:10 32:14) (type
+          (union-type (position 32:5 32:9)
+            (value-type (position 32:5 32:8) int)
+            (value-type (position 32:8 32:9) null))) (expr
+          (literal (position 32:17 32:18) 0))))
+      (var-def (position 33:5 33:36)
+        (variable (position 33:5 33:36) divided (position 33:9 33:16) (expr
+          (trap-expr (position 33:19 33:35)
+            (binary-expr (position 33:24 33:35) /
+              (simple-var-ref (position 33:24 33:28) left (position 33:24 33:28))
+              (simple-var-ref (position 33:31 33:35) zero (position 33:31 33:35)))))))
+      (expression-stmt (position 34:5 34:25)
+        (invocation (position 34:5 34:24) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:23) divided (position 34:16 34:23))))))))

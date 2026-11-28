@@ -1,33 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (expr
-        (binary-expr ..<
-          (literal 1)
-          (literal 3)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref r)
-          (user-defined-type object Iterable)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (group-expr
-            (binary-expr ...
-              (literal 1)
-              (literal 3)))
-          (user-defined-type object Iterable)))))
-    (var-def
-      (variable a (type
-        (value-type any)) (expr
-        (binary-expr ..<
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref a)
-          (user-defined-type object Iterable)))))
+    (var-def (position 22:5 22:21)
+      (variable (position 22:5 22:21) r (position 22:9 22:10) (expr
+        (binary-expr (position 22:13 22:20) ..<
+          (literal (position 22:13 22:14) 1)
+          (literal (position 22:19 22:20) 3)))))
+    (expression-stmt (position 23:5 23:38)
+      (invocation (position 23:5 23:37) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-test-expr is (position 23:16 23:36)
+          (simple-var-ref (position 23:16 23:17) r (position 23:16 23:17))
+          (user-defined-type (position 23:21 23:36) object (position 23:21 23:27) Iterable (position 23:28 23:36))))))
+    (expression-stmt (position 24:5 24:46)
+      (invocation (position 24:5 24:45) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:44)
+          (group-expr (position 24:16 24:25)
+            (binary-expr (position 24:17 24:24) ...
+              (literal (position 24:17 24:18) 1)
+              (literal (position 24:23 24:24) 3)))
+          (user-defined-type (position 24:29 24:44) object (position 24:29 24:35) Iterable (position 24:36 24:44))))))
+    (var-def (position 25:5 25:21)
+      (variable (position 25:5 25:21) a (position 25:9 25:10) (type
+        (value-type (position 25:5 25:8) any)) (expr
+        (binary-expr (position 25:13 25:20) ..<
+          (literal (position 25:13 25:14) 1)
+          (literal (position 25:19 25:20) 2)))))
+    (expression-stmt (position 26:5 26:38)
+      (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:36)
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))
+          (user-defined-type (position 26:21 26:36) object (position 26:21 26:27) Iterable (position 26:28 26:36))))))
   )
 )

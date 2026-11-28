@@ -1,27 +1,27 @@
 (Foo
   (init
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal init called))))
+      (expression-stmt (position 24:9 24:35)
+        (invocation (position 24:9 24:34) io (position 24:9 24:11) println (position 24:12 24:19) (
+          (literal (position 24:20 24:33) init called))))
     )
   )
   (foo
     (bb0 () ()
-      (expression-stmt
-        (invocation init expr:
-          (simple-var-ref self) ()))
+      (expression-stmt (position 28:9 28:21)
+        (invocation (position 28:9 28:20) init (position 28:14 28:18) expr:
+          (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)) ()))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Foo)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation foo expr:
-        (simple-var-ref f) ()))
+    (var-def (position 34:5 34:20)
+      (variable (position 34:5 34:20) f (position 34:9 34:10) (type
+        (user-defined-type (position 34:5 34:8) Foo (position 34:5 34:8))) (expr
+        (new (position 34:13 34:19) ()))))
+    (expression-stmt (position 35:5 35:13)
+      (invocation (position 35:5 35:12) foo (position 35:7 35:10) expr:
+        (simple-var-ref (position 35:5 35:6) f (position 35:5 35:6)) ()))
   )
 )

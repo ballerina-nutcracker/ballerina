@@ -1,34 +1,34 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (literal 1)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !=
-          (literal 1)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (literal 0)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (literal 9.99999999999999999999999999999999E+6143)
-          (literal 9.999999999999999999999999999999990E+6143)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (literal 1E-6143)
-          (literal 1E-6143)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (literal 1E-6143)
-          (literal 1E-6143)))))
+    (expression-stmt (position 20:5 20:26)
+      (invocation (position 20:5 20:25) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:24) ==
+          (literal (position 20:16 20:18) 1)
+          (literal (position 20:22 20:24) 1)))))
+    (expression-stmt (position 21:5 21:26)
+      (invocation (position 21:5 21:25) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:24) !=
+          (literal (position 21:16 21:18) 1)
+          (literal (position 21:22 21:24) 1)))))
+    (expression-stmt (position 22:5 22:26)
+      (invocation (position 22:5 22:25) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:24) ==
+          (literal (position 22:16 22:18) 0)
+          (literal (position 22:22 22:24) 0)))))
+    (expression-stmt (position 23:5 23:104)
+      (invocation (position 23:5 23:103) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:102) ==
+          (literal (position 23:16 23:57) 9.99999999999999999999999999999999E+6143)
+          (literal (position 23:61 23:102) 9.999999999999999999999999999999990E+6143)))))
+    (expression-stmt (position 24:5 24:38)
+      (invocation (position 24:5 24:37) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:36) ==
+          (literal (position 24:16 24:24) 1E-6143)
+          (literal (position 24:28 24:36) 1E-6143)))))
+    (expression-stmt (position 25:5 25:40)
+      (invocation (position 25:5 25:39) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:38) ==
+          (literal (position 25:16 25:26) 1E-6143)
+          (literal (position 25:30 25:38) 1E-6143)))))
   )
 )

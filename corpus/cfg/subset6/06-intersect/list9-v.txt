@@ -1,20 +1,20 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable l (type
-        (intersection-type
-          (user-defined-type L1)
-          (user-defined-type L2))) (expr
-        (list-constructor-expr
-          (literal 5)
-          (literal 6)))))
-    (assignment
-      (index-based-access
-        (simple-var-ref l)
-        (literal 0))
-      (literal 100))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l))))
+    (var-def (position 22:5 22:22)
+      (variable (position 22:5 22:22) l (position 22:11 22:12) (type
+        (intersection-type (position 22:5 22:10)
+          (user-defined-type (position 22:5 22:7) L1 (position 22:5 22:7))
+          (user-defined-type (position 22:8 22:10) L2 (position 22:8 22:10)))) (expr
+        (list-constructor-expr (position 22:15 22:21)
+          (literal (position 22:16 22:17) 5)
+          (literal (position 22:19 22:20) 6)))))
+    (assignment (position 23:5 23:16)
+      (index-based-access (position 23:5 23:9)
+        (simple-var-ref (position 23:5 23:6) l (position 23:5 23:6))
+        (literal (position 23:7 23:8) 0))
+      (literal (position 23:12 23:15) 100))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) l (position 24:16 24:17)))))
   )
 )

@@ -1,27 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable f (type
-        (function-type () (
-          (value-type int)))) (expr
-        (field-based-access f
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f ()))))
+    (var-def (position 34:5 34:14)
+      (variable (position 34:5 34:14) r (position 34:7 34:8) (type
+        (user-defined-type (position 34:5 34:6) R (position 34:5 34:6))) (expr
+        (mapping-constructor-expr (position 34:11 34:13)))))
+    (var-def (position 35:5 35:37)
+      (variable (position 35:5 35:37) f (position 35:29 35:30) (type
+        (function-type (position 35:5 35:28) () (
+          (value-type (position 35:25 35:28) int)))) (expr
+        (field-based-access (position 35:33 35:36) f (position 35:35 35:36)
+          (simple-var-ref (position 35:33 35:34) r (position 35:33 35:34))))))
+    (expression-stmt (position 36:5 36:21)
+      (invocation (position 36:5 36:20) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:19) f (position 36:16 36:17) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (value-type int)) (expr
-        (literal 1))))
-    (return
-      (simple-var-ref v))
+    (var-def (position 21:9 22:19)
+      (variable (position 21:9 22:19) v (position 22:13 22:14) (type
+        (value-type (position 22:9 22:12) int)) (expr
+        (literal (position 22:17 22:18) 1))
+        (annotation-attachment (position 21:9 21:34) Info (position 21:10 21:14)
+          (mapping-constructor-expr (position 21:15 21:34)
+            (key-value (position 21:16 21:33)
+              (key (position 21:16 21:20)
+                (literal (position 21:16 21:20) name))
+              (literal (position 21:22 21:33) inDefault))))))
+    (return (position 23:9 23:18)
+      (simple-var-ref (position 23:16 23:17) v (position 23:16 23:17)))
   )
 )

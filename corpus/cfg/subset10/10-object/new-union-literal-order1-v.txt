@@ -1,152 +1,152 @@
 (Decimal
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
+      (assignment (position 22:9 22:28)
+        (field-based-access (position 22:9 22:19) value (position 22:14 22:19)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (simple-var-ref (position 22:22 22:27) value (position 22:22 22:27)))
     )
   )
 )
 (Float
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 30:9 30:28)
+        (field-based-access (position 30:9 30:19) value (position 30:14 30:19)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (simple-var-ref (position 30:22 30:27) value (position 30:22 30:27)))
+      (var-def (position 31:9 31:24)
+        (variable (position 31:9 31:24) _ (position 31:13 31:14) (expr
+          (simple-var-ref (position 31:17 31:23) marker (position 31:17 31:23)))))
     )
   )
 )
 (HexDecimal
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 48:9 48:28)
+        (field-based-access (position 48:9 48:19) value (position 48:14 48:19)
+          (simple-var-ref (position 48:9 48:13) self (position 48:9 48:13)))
+        (simple-var-ref (position 48:22 48:27) value (position 48:22 48:27)))
+      (var-def (position 49:9 49:24)
+        (variable (position 49:9 49:24) _ (position 49:13 49:14) (expr
+          (simple-var-ref (position 49:17 49:23) marker (position 49:17 49:23)))))
     )
   )
 )
 (HexFloat
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 39:9 39:28)
+        (field-based-access (position 39:9 39:19) value (position 39:14 39:19)
+          (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+        (simple-var-ref (position 39:22 39:27) value (position 39:22 39:27)))
+      (var-def (position 40:9 40:24)
+        (variable (position 40:9 40:24) _ (position 40:13 40:14) (expr
+          (simple-var-ref (position 40:17 40:23) marker (position 40:17 40:23)))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable d (type
-        (union-type
-          (user-defined-type Decimal)
-          (user-defined-type Float))) (expr
-        (new (
-          (literal 1.50))))))
-    (var-def
-      (variable e (type
-        (union-type
-          (user-defined-type Float)
-          (user-defined-type Decimal))) (expr
-        (new (
-          (literal 1.50))))))
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref d)
-        (user-defined-type Decimal))
-      (type-test-expr is
-        (simple-var-ref e)
-        (user-defined-type Decimal)))
+    (var-def (position 54:5 54:34)
+      (variable (position 54:5 54:34) d (position 54:19 54:20) (type
+        (union-type (position 54:5 54:18)
+          (user-defined-type (position 54:5 54:12) Decimal (position 54:5 54:12))
+          (user-defined-type (position 54:13 54:18) Float (position 54:13 54:18)))) (expr
+        (new (position 54:23 54:33) (
+          (literal (position 54:28 54:32) 1.50))))))
+    (var-def (position 55:5 55:34)
+      (variable (position 55:5 55:34) e (position 55:19 55:20) (type
+        (union-type (position 55:5 55:18)
+          (user-defined-type (position 55:5 55:10) Float (position 55:5 55:10))
+          (user-defined-type (position 55:11 55:18) Decimal (position 55:11 55:18)))) (expr
+        (new (position 55:23 55:33) (
+          (literal (position 55:28 55:32) 1.50))))))
+    (binary-expr (position 56:8 56:36) &&
+      (type-test-expr is (position 56:8 56:20)
+        (simple-var-ref (position 56:8 56:9) d (position 56:8 56:9))
+        (user-defined-type (position 56:13 56:20) Decimal (position 56:13 56:20)))
+      (type-test-expr is (position 56:24 56:36)
+        (simple-var-ref (position 56:24 56:25) e (position 56:24 56:25))
+        (user-defined-type (position 56:29 56:36) Decimal (position 56:29 56:36))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref d))
-        (literal  )
-        (field-based-access value
-          (simple-var-ref e)))))
+    (expression-stmt (position 57:9 57:43)
+      (invocation (position 57:9 57:42) io (position 57:9 57:11) println (position 57:12 57:19) (
+        (field-based-access (position 57:20 57:27) value (position 57:22 57:27)
+          (simple-var-ref (position 57:20 57:21) d (position 57:20 57:21)))
+        (literal (position 57:29 57:32)  )
+        (field-based-access (position 57:34 57:41) value (position 57:36 57:41)
+          (simple-var-ref (position 57:34 57:35) e (position 57:34 57:35))))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type Decimal)
-          (user-defined-type Float))) (expr
-        (new (
-          (literal 1.5)
-          (literal 1))))))
-    (var-def
-      (variable g (type
-        (union-type
-          (user-defined-type Float)
-          (user-defined-type Decimal))) (expr
-        (new (
-          (literal 1.5)
-          (literal 1))))))
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref f)
-        (user-defined-type Float))
-      (type-test-expr is
-        (simple-var-ref g)
-        (user-defined-type Float)))
+    (var-def (position 59:5 59:37)
+      (variable (position 59:5 59:37) f (position 59:19 59:20) (type
+        (union-type (position 59:5 59:18)
+          (user-defined-type (position 59:5 59:12) Decimal (position 59:5 59:12))
+          (user-defined-type (position 59:13 59:18) Float (position 59:13 59:18)))) (expr
+        (new (position 59:23 59:36) (
+          (literal (position 59:28 59:32) 1.5)
+          (literal (position 59:34 59:35) 1))))))
+    (var-def (position 60:5 60:37)
+      (variable (position 60:5 60:37) g (position 60:19 60:20) (type
+        (union-type (position 60:5 60:18)
+          (user-defined-type (position 60:5 60:10) Float (position 60:5 60:10))
+          (user-defined-type (position 60:11 60:18) Decimal (position 60:11 60:18)))) (expr
+        (new (position 60:23 60:36) (
+          (literal (position 60:28 60:32) 1.5)
+          (literal (position 60:34 60:35) 1))))))
+    (binary-expr (position 61:8 61:32) &&
+      (type-test-expr is (position 61:8 61:18)
+        (simple-var-ref (position 61:8 61:9) f (position 61:8 61:9))
+        (user-defined-type (position 61:13 61:18) Float (position 61:13 61:18)))
+      (type-test-expr is (position 61:22 61:32)
+        (simple-var-ref (position 61:22 61:23) g (position 61:22 61:23))
+        (user-defined-type (position 61:27 61:32) Float (position 61:27 61:32))))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref f))
-        (literal  )
-        (field-based-access value
-          (simple-var-ref g)))))
+    (expression-stmt (position 62:9 62:43)
+      (invocation (position 62:9 62:42) io (position 62:9 62:11) println (position 62:12 62:19) (
+        (field-based-access (position 62:20 62:27) value (position 62:22 62:27)
+          (simple-var-ref (position 62:20 62:21) f (position 62:20 62:21)))
+        (literal (position 62:29 62:32)  )
+        (field-based-access (position 62:34 62:41) value (position 62:36 62:41)
+          (simple-var-ref (position 62:34 62:35) g (position 62:34 62:35))))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (var-def
-      (variable h (type
-        (union-type
-          (user-defined-type HexFloat)
-          (user-defined-type HexDecimal))) (expr
-        (new (
-          (literal 5)
-          (literal x))))))
-    (var-def
-      (variable i (type
-        (union-type
-          (user-defined-type HexDecimal)
-          (user-defined-type HexFloat))) (expr
-        (new (
-          (literal 5)
-          (literal 1))))))
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref h)
-        (user-defined-type HexFloat))
-      (type-test-expr is
-        (simple-var-ref i)
-        (user-defined-type HexDecimal)))
+    (var-def (position 64:5 64:44)
+      (variable (position 64:5 64:44) h (position 64:25 64:26) (type
+        (union-type (position 64:5 64:24)
+          (user-defined-type (position 64:5 64:13) HexFloat (position 64:5 64:13))
+          (user-defined-type (position 64:14 64:24) HexDecimal (position 64:14 64:24)))) (expr
+        (new (position 64:29 64:43) (
+          (literal (position 64:34 64:37) 5)
+          (literal (position 64:39 64:42) x))))))
+    (var-def (position 65:5 65:42)
+      (variable (position 65:5 65:42) i (position 65:25 65:26) (type
+        (union-type (position 65:5 65:24)
+          (user-defined-type (position 65:5 65:15) HexDecimal (position 65:5 65:15))
+          (user-defined-type (position 65:16 65:24) HexFloat (position 65:16 65:24)))) (expr
+        (new (position 65:29 65:41) (
+          (literal (position 65:34 65:37) 5)
+          (literal (position 65:39 65:40) 1))))))
+    (binary-expr (position 66:8 66:40) &&
+      (type-test-expr is (position 66:8 66:21)
+        (simple-var-ref (position 66:8 66:9) h (position 66:8 66:9))
+        (user-defined-type (position 66:13 66:21) HexFloat (position 66:13 66:21)))
+      (type-test-expr is (position 66:25 66:40)
+        (simple-var-ref (position 66:25 66:26) i (position 66:25 66:26))
+        (user-defined-type (position 66:30 66:40) HexDecimal (position 66:30 66:40))))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref h))
-        (literal  )
-        (field-based-access value
-          (simple-var-ref i)))))
+    (expression-stmt (position 67:9 67:43)
+      (invocation (position 67:9 67:42) io (position 67:9 67:11) println (position 67:12 67:19) (
+        (field-based-access (position 67:20 67:27) value (position 67:22 67:27)
+          (simple-var-ref (position 67:20 67:21) h (position 67:20 67:21)))
+        (literal (position 67:29 67:32)  )
+        (field-based-access (position 67:34 67:41) value (position 67:36 67:41)
+          (simple-var-ref (position 67:34 67:35) i (position 67:34 67:35))))))
   )
   (bb6 (bb5 bb4) ())
 )

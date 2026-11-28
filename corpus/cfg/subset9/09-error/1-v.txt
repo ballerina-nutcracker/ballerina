@@ -1,66 +1,66 @@
 (createDistinctInvalidIntError
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal Invalid int)) (
-        (named-arg value
-          (simple-var-ref value)))))
+    (return (position 52:5 52:48)
+      (error-constructor-expr (position 52:12 52:47) (
+        (literal (position 52:18 52:31) Invalid int)) (
+        (named-arg (position 52:33 52:46) value (position 52:33 52:38)
+          (simple-var-ref (position 52:41 52:46) value (position 52:41 52:46))))))
   )
 )
 (createInvalidI32Error
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal Invalid i32)) (
-        (named-arg value
-          (simple-var-ref value)))))
+    (return (position 56:5 56:48)
+      (error-constructor-expr (position 56:12 56:47) (
+        (literal (position 56:18 56:31) Invalid i32)) (
+        (named-arg (position 56:33 56:46) value (position 56:33 56:38)
+          (simple-var-ref (position 56:41 56:46) value (position 56:41 56:46))))))
   )
 )
 (createInvalidIntError
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal Invalid int)) (
-        (named-arg value
-          (simple-var-ref value)))))
+    (return (position 48:5 48:48)
+      (error-constructor-expr (position 48:12 48:47) (
+        (literal (position 48:18 48:31) Invalid int)) (
+        (named-arg (position 48:33 48:46) value (position 48:33 48:38)
+          (simple-var-ref (position 48:41 48:46) value (position 48:41 48:46))))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type InvalidI32Error)) (expr
-        (invocation createInvalidI32Error (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e1)
-          (user-defined-type InvalidIntError)))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type InvalidIntError)) (expr
-        (invocation createInvalidIntError (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e2)
-          (user-defined-type DistinctIntError)))))
-    (var-def
-      (variable e3 (type
-        (user-defined-type DistinctIntError)) (expr
-        (invocation createDistinctInvalidIntError (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e3)
-          (user-defined-type InvalidIntError)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e3)
-          (user-defined-type AnotherDistinctIntError)))))
+    (var-def (position 36:5 36:51)
+      (variable (position 36:5 36:51) e1 (position 36:21 36:23) (type
+        (user-defined-type (position 36:5 36:20) InvalidI32Error (position 36:5 36:20))) (expr
+        (invocation (position 36:26 36:50) createInvalidI32Error (position 36:26 36:47) (
+          (literal (position 36:48 36:49) 5))))))
+    (expression-stmt (position 37:5 37:39)
+      (invocation (position 37:5 37:38) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (type-test-expr is (position 37:16 37:37)
+          (simple-var-ref (position 37:16 37:18) e1 (position 37:16 37:18))
+          (user-defined-type (position 37:22 37:37) InvalidIntError (position 37:22 37:37))))))
+    (var-def (position 39:5 39:51)
+      (variable (position 39:5 39:51) e2 (position 39:21 39:23) (type
+        (user-defined-type (position 39:5 39:20) InvalidIntError (position 39:5 39:20))) (expr
+        (invocation (position 39:26 39:50) createInvalidIntError (position 39:26 39:47) (
+          (literal (position 39:48 39:49) 5))))))
+    (expression-stmt (position 40:5 40:40)
+      (invocation (position 40:5 40:39) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (type-test-expr is (position 40:16 40:38)
+          (simple-var-ref (position 40:16 40:18) e2 (position 40:16 40:18))
+          (user-defined-type (position 40:22 40:38) DistinctIntError (position 40:22 40:38))))))
+    (var-def (position 42:5 42:60)
+      (variable (position 42:5 42:60) e3 (position 42:22 42:24) (type
+        (user-defined-type (position 42:5 42:21) DistinctIntError (position 42:5 42:21))) (expr
+        (invocation (position 42:27 42:59) createDistinctInvalidIntError (position 42:27 42:56) (
+          (literal (position 42:57 42:58) 5))))))
+    (expression-stmt (position 43:5 43:39)
+      (invocation (position 43:5 43:38) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (type-test-expr is (position 43:16 43:37)
+          (simple-var-ref (position 43:16 43:18) e3 (position 43:16 43:18))
+          (user-defined-type (position 43:22 43:37) InvalidIntError (position 43:22 43:37))))))
+    (expression-stmt (position 44:5 44:47)
+      (invocation (position 44:5 44:46) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (type-test-expr is (position 44:16 44:45)
+          (simple-var-ref (position 44:16 44:18) e3 (position 44:16 44:18))
+          (user-defined-type (position 44:22 44:45) AnotherDistinctIntError (position 44:22 44:45))))))
   )
 )

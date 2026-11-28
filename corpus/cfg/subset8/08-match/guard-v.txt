@@ -1,33 +1,33 @@
 (classify
   (bb0 () (bb2 bb3)
-    (simple-var-ref x)
+    (simple-var-ref (position 27:11 27:12) x (position 27:11 27:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (simple-var-ref allowed)
-    (expression-stmt
-      (invocation io println (
-        (literal small-allowed))))
+    (simple-var-ref (position 28:18 28:25) allowed (position 28:18 28:25))
+    (expression-stmt (position 29:13 29:41)
+      (invocation (position 29:13 29:40) io (position 29:13 29:15) println (position 29:16 29:23) (
+        (literal (position 29:24 29:39) small-allowed))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 32:13 32:33)
+      (invocation (position 32:13 32:32) io (position 32:13 32:15) println (position 32:16 32:23) (
+        (literal (position 32:24 32:31) other))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation classify (
-        (literal 1)
-        (literal true))))
-    (expression-stmt
-      (invocation classify (
-        (literal 1)
-        (literal false))))
-    (expression-stmt
-      (invocation classify (
-        (literal 5)
-        (literal true))))
+    (expression-stmt (position 21:5 21:23)
+      (invocation (position 21:5 21:22) classify (position 21:5 21:13) (
+        (literal (position 21:14 21:15) 1)
+        (literal (position 21:17 21:21) true))))
+    (expression-stmt (position 22:5 22:24)
+      (invocation (position 22:5 22:23) classify (position 22:5 22:13) (
+        (literal (position 22:14 22:15) 1)
+        (literal (position 22:17 22:22) false))))
+    (expression-stmt (position 23:5 23:23)
+      (invocation (position 23:5 23:22) classify (position 23:5 23:13) (
+        (literal (position 23:14 23:15) 5)
+        (literal (position 23:17 23:21) true))))
   )
 )

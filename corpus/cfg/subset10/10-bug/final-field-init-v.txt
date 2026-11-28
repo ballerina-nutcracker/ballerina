@@ -1,74 +1,74 @@
 (Counter
   (init
     (bb0 () (bb1 bb3)
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (simple-var-ref a))
-      (binary-expr >
-        (simple-var-ref a)
-        (literal 0))
+      (assignment (position 25:9 25:20)
+        (field-based-access (position 25:9 25:15) a (position 25:14 25:15)
+          (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+        (simple-var-ref (position 25:18 25:19) a (position 25:18 25:19)))
+      (binary-expr (position 26:12 26:17) >
+        (simple-var-ref (position 26:12 26:13) a (position 26:12 26:13))
+        (literal (position 26:16 26:17) 0))
     )
     (bb1 (bb0) (bb2)
-      (assignment
-        (field-based-access b
-          (simple-var-ref self))
-        (literal 1))
+      (assignment (position 27:13 27:24)
+        (field-based-access (position 27:13 27:19) b (position 27:18 27:19)
+          (simple-var-ref (position 27:13 27:17) self (position 27:13 27:17)))
+        (literal (position 27:22 27:23) 1))
     )
     (bb2 (bb1 bb3) ())
     (bb3 (bb0) (bb2)
-      (assignment
-        (field-based-access b
-          (simple-var-ref self))
-        (literal 2))
+      (assignment (position 29:13 29:24)
+        (field-based-access (position 29:13 29:19) b (position 29:18 29:19)
+          (simple-var-ref (position 29:13 29:17) self (position 29:13 29:17)))
+        (literal (position 29:22 29:23) 2))
     )
   )
   (add
     (bb0 () ()
-      (assignment
-        (index-based-access
-          (field-based-access values
-            (simple-var-ref self))
-          (literal 0))
-        (simple-var-ref v))
-      (expression-stmt
-        (invocation lang.array push (
-          (field-based-access values
-            (simple-var-ref self))
-          (simple-var-ref v))))
-      (compound-assignment +
-        (field-based-access count
-          (simple-var-ref self))
-        (literal 1))
+      (assignment (position 34:9 34:28)
+        (index-based-access (position 34:9 34:23)
+          (field-based-access (position 34:9 34:20) values (position 34:14 34:20)
+            (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13)))
+          (literal (position 34:21 34:22) 0))
+        (simple-var-ref (position 34:26 34:27) v (position 34:26 34:27)))
+      (expression-stmt (position 35:9 35:29)
+        (invocation (position 35:9 35:28) lang.array (position 35:9 35:28) push (position 35:21 35:25) (
+          (field-based-access (position 35:9 35:20) values (position 35:14 35:20)
+            (simple-var-ref (position 35:9 35:13) self (position 35:9 35:13)))
+          (simple-var-ref (position 35:26 35:27) v (position 35:26 35:27)))))
+      (compound-assignment (position 36:9 36:25) +
+        (field-based-access (position 36:9 36:19) count (position 36:14 36:19)
+          (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13)))
+        (literal (position 36:23 36:24) 1))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Counter)) (expr
-        (new (
-          (literal 5))))))
-    (expression-stmt
-      (invocation add expr:
-        (simple-var-ref c) (
-        (literal 7))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access b
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access values
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access count
-          (simple-var-ref c)))))
+    (var-def (position 41:5 41:25)
+      (variable (position 41:5 41:25) c (position 41:13 41:14) (type
+        (user-defined-type (position 41:5 41:12) Counter (position 41:5 41:12))) (expr
+        (new (position 41:17 41:24) (
+          (literal (position 41:22 41:23) 5))))))
+    (expression-stmt (position 42:5 42:14)
+      (invocation (position 42:5 42:13) add (position 42:7 42:10) expr:
+        (simple-var-ref (position 42:5 42:6) c (position 42:5 42:6)) (
+        (literal (position 42:11 42:12) 7))))
+    (expression-stmt (position 43:5 43:21)
+      (invocation (position 43:5 43:20) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (field-based-access (position 43:16 43:19) a (position 43:18 43:19)
+          (simple-var-ref (position 43:16 43:17) c (position 43:16 43:17))))))
+    (expression-stmt (position 44:5 44:21)
+      (invocation (position 44:5 44:20) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (field-based-access (position 44:16 44:19) b (position 44:18 44:19)
+          (simple-var-ref (position 44:16 44:17) c (position 44:16 44:17))))))
+    (expression-stmt (position 45:5 45:26)
+      (invocation (position 45:5 45:25) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (field-based-access (position 45:16 45:24) values (position 45:18 45:24)
+          (simple-var-ref (position 45:16 45:17) c (position 45:16 45:17))))))
+    (expression-stmt (position 46:5 46:25)
+      (invocation (position 46:5 46:24) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (field-based-access (position 46:16 46:23) count (position 46:18 46:23)
+          (simple-var-ref (position 46:16 46:17) c (position 46:16 46:17))))))
   )
 )

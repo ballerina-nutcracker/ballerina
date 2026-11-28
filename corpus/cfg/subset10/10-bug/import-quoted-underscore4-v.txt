@@ -1,7 +1,7 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation _ println (
-        (literal quoted alias preserved))))
+    (expression-stmt (position 21:5 21:42)
+      (invocation (position 21:5 21:41) _ (position 21:5 21:7) println (position 21:8 21:15) (
+        (literal (position 21:16 21:40) quoted alias preserved))))
   )
 )

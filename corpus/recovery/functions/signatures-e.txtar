@@ -32,65 +32,77 @@ function discardedReferences() returns int {
     return later;
 }
 -- ast --
-(package
-  (function (bad-identifier) () (
-    (value-type null))
-    (block-function-body))
-  (function (bad-identifier) (
-    (variable x (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body))
-  (function ordinary (
-    (variable (bad-identifier) (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body))
-  (function missing (
-    (variable (bad-identifier) (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body))
-  (function rest () (
-    (value-type null))
-    (block-function-body))
-  (function defaults (
-    (variable x (type
-      (value-type int)) (expr
-      (simple-var-ref (bad-identifier))))) (
-    (value-type null))
-    (block-function-body))
-  (function returnsBad () (
-    (bad-type qualified-reference (tokens (":" 23:34 23:35))))
-    (block-function-body))
-  (function annotated () (
-    (value-type null))
-    (block-function-body)
-    (annotation-attachment mod (bad-identifier)
-      (literal true)))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function discardedReferences () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable ordinaryResult (type
-          (value-type int)) (expr
-          (invocation ordinary (
-            (literal 1))))))
-      (var-def
-        (variable defaultResult (type
-          (value-type int)) (expr
-          (invocation defaults ()))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (invocation valid ()))))
-      (return
-        (simple-var-ref later))))
-  (bad-top-level function (tokens ("public" 25:1 25:7) ("function" 25:15 25:23) ("(" 25:34 25:35) (")" 25:35 25:36) ("{" 25:37 25:38) ("}" 25:38 25:39))))
+(package (position unknown)
+  (function (position 1:1 18:1) (bad-identifier) (position 17:10 17:11) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:14 18:1)))
+  (function (position 18:1 19:1) (bad-identifier) (position 18:10 18:10) (
+    (variable (position 18:11 18:16) x (position 18:15 18:16) (type
+      (value-type (position 18:11 18:15) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:18 19:1)))
+  (function (position 19:1 20:1) ordinary (position 19:10 19:18) (
+    (variable (position 19:19 19:24) (bad-identifier) (position 19:23 19:24) (type
+      (value-type (position 19:19 19:23) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:26 20:1)))
+  (function (position 20:1 21:1) missing (position 20:10 20:17) (
+    (variable (position 20:18 20:22) (bad-identifier) (position 20:22 20:22) (type
+      (value-type (position 20:18 20:22) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 21:1)))
+  (function (position 21:1 22:1) rest (position 21:10 21:14) (
+    (variable (position 21:15 21:23) (bad-identifier) (position 21:22 21:23) (type
+      (value-type (position 21:15 21:18) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:25 22:1)))
+  (function (position 22:1 23:1) defaults (position 22:10 22:18) (
+    (variable (position 22:19 22:27) x (position 22:23 22:25) (type
+      (value-type (position 22:19 22:23) int)) (expr
+      (simple-var-ref (position 22:27 22:27) (bad-identifier) (position 22:27 22:27))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:29 23:1)))
+  (function (position 23:1 24:1) returnsBad (position 23:10 23:20) () (
+    (return-type-desc (position 23:31 23:37)
+      (bad-type qualified-reference (position 23:31 23:37) (tokens (":" 23:34 23:35)))))
+    (block-function-body (position 23:37 24:1)))
+  (function (position 24:8 25:1) annotated (position 24:17 24:26) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:29 25:1))
+    (annotation-attachment (position 24:1 24:8) mod (position 24:2 24:5) (bad-identifier) (position 24:6 24:8)
+      (literal (position 24:1 24:8) true)))
+  (function (position 26:1 27:1) valid (position 26:10 26:15) () (
+    (return-type-desc (position 26:26 26:30)
+      (value-type (position 26:26 26:30) int)))
+    (expr-function-body (position 26:30 27:1)
+      (literal (position 26:33 26:34) 1)))
+  (function (position 27:1 33:1) discardedReferences (position 27:10 27:29) () (
+    (return-type-desc (position 27:40 27:44)
+      (value-type (position 27:40 27:44) int)))
+    (block-function-body (position 27:44 33:1)
+      (var-def (position 28:1 29:1)
+        (variable (position 28:1 29:1) ordinaryResult (position 28:9 28:24) (type
+          (value-type (position 28:1 28:9) int)) (expr
+          (invocation (position 28:26 28:37) ordinary (position 28:26 28:34) (
+            (literal (position 28:35 28:36) 1))))))
+      (var-def (position 29:1 30:1)
+        (variable (position 29:1 30:1) defaultResult (position 29:9 29:23) (type
+          (value-type (position 29:1 29:9) int)) (expr
+          (invocation (position 29:25 29:35) defaults (position 29:25 29:33) ()))))
+      (var-def (position 30:1 31:1)
+        (variable (position 30:1 31:1) later (position 30:9 30:15) (type
+          (value-type (position 30:1 30:9) int)) (expr
+          (invocation (position 30:17 30:24) valid (position 30:17 30:22) ()))))
+      (return (position 31:1 32:1)
+        (simple-var-ref (position 31:12 31:17) later (position 31:12 31:17)))))
+  (bad-top-level function (position 25:1 26:1) (tokens ("public" 25:1 25:7) ("function" 25:15 25:23) ("(" 25:34 25:35) (")" 25:35 25:36) ("{" 25:37 25:38) ("}" 25:38 25:39))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown annotation: _
   --> signatures-e.bal:24:1

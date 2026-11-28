@@ -1,81 +1,87 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal v)
-            (query-expr
-              (from-clause
-                (var-def
-                  (variable x (type
-                    (value-type int))))
-                (simple-var-ref arr))
-              (select-clause
-                (mapping-constructor-expr
-                  (key-value
-                    (literal id)
-                    (binary-expr *
-                      (simple-var-ref x)
-                      (literal 3)))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref r)
-          (user-defined-type A)))))
-    (var-def
-      (variable o (type
-        (union-type
-          (user-defined-type OuterA)
-          (user-defined-type OuterB))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal inner)
-            (mapping-constructor-expr
-              (key-value
-                (literal xs)
-                (query-expr
-                  (from-clause
-                    (var-def
-                      (variable x (type
-                        (value-type int))))
-                    (simple-var-ref arr))
-                  (select-clause
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (literal 1)))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref o))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref o)
-          (user-defined-type OuterA)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access inner
-            (simple-var-ref o))
-          (user-defined-type InnerA)))))
+    (var-def (position 55:5 55:24)
+      (variable (position 55:5 55:24) arr (position 55:11 55:14) (type
+        (array-type (position 55:5 55:10)
+          (value-type (position 55:5 55:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 55:17 55:23)
+          (literal (position 55:18 55:19) 1)
+          (literal (position 55:21 55:22) 2)))))
+    (var-def (position 56:5 60:7)
+      (variable (position 56:5 60:7) r (position 56:9 56:10) (type
+        (union-type (position 56:5 56:8)
+          (user-defined-type (position 56:5 56:6) A (position 56:5 56:6))
+          (user-defined-type (position 56:7 56:8) B (position 56:7 56:8)))) (expr
+        (mapping-constructor-expr (position 56:13 60:6)
+          (key-value (position 57:9 58:31)
+            (key (position 57:9 57:10)
+              (literal (position 57:9 57:10) v))
+            (query-expr (position 57:12 58:31)
+              (from-clause (position 57:12 57:29)
+                (var-def (position 57:17 57:22)
+                  (variable (position 57:17 57:22) x (position 57:21 57:22) (type
+                    (value-type (position 57:17 57:20) int))))
+                (simple-var-ref (position 57:26 57:29) arr (position 57:26 57:29)))
+              (select-clause (position 58:13 58:31)
+                (mapping-constructor-expr (position 58:20 58:31)
+                  (key-value (position 58:21 58:30)
+                    (key (position 58:21 58:23)
+                      (literal (position 58:21 58:23) id))
+                    (binary-expr (position 58:25 58:30) *
+                      (simple-var-ref (position 58:25 58:26) x (position 58:25 58:26))
+                      (literal (position 58:29 58:30) 3)))))))
+          (key-value (position 59:9 59:13)
+            (key (position 59:9 59:10)
+              (literal (position 59:9 59:10) m))
+            (literal (position 59:12 59:13) 1))))))
+    (expression-stmt (position 61:5 61:19)
+      (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (simple-var-ref (position 61:16 61:17) r (position 61:16 61:17)))))
+    (expression-stmt (position 62:5 62:24)
+      (invocation (position 62:5 62:23) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (type-test-expr is (position 62:16 62:22)
+          (simple-var-ref (position 62:16 62:17) r (position 62:16 62:17))
+          (user-defined-type (position 62:21 62:22) A (position 62:21 62:22))))))
+    (var-def (position 63:5 66:7)
+      (variable (position 63:5 66:7) o (position 63:19 63:20) (type
+        (union-type (position 63:5 63:18)
+          (user-defined-type (position 63:5 63:11) OuterA (position 63:5 63:11))
+          (user-defined-type (position 63:12 63:18) OuterB (position 63:12 63:18)))) (expr
+        (mapping-constructor-expr (position 63:23 66:6)
+          (key-value (position 64:9 64:52)
+            (key (position 64:9 64:14)
+              (literal (position 64:9 64:14) inner))
+            (mapping-constructor-expr (position 64:16 64:52)
+              (key-value (position 64:17 64:51)
+                (key (position 64:17 64:19)
+                  (literal (position 64:17 64:19) xs))
+                (query-expr (position 64:21 64:51)
+                  (from-clause (position 64:21 64:38)
+                    (var-def (position 64:26 64:31)
+                      (variable (position 64:26 64:31) x (position 64:30 64:31) (type
+                        (value-type (position 64:26 64:29) int))))
+                    (simple-var-ref (position 64:35 64:38) arr (position 64:35 64:38)))
+                  (select-clause (position 64:39 64:51)
+                    (binary-expr (position 64:46 64:51) +
+                      (simple-var-ref (position 64:46 64:47) x (position 64:46 64:47))
+                      (literal (position 64:50 64:51) 1)))))))
+          (key-value (position 65:9 65:13)
+            (key (position 65:9 65:10)
+              (literal (position 65:9 65:10) m))
+            (literal (position 65:12 65:13) 1))))))
+    (expression-stmt (position 67:5 67:19)
+      (invocation (position 67:5 67:18) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (simple-var-ref (position 67:16 67:17) o (position 67:16 67:17)))))
+    (expression-stmt (position 68:5 68:29)
+      (invocation (position 68:5 68:28) io (position 68:5 68:7) println (position 68:8 68:15) (
+        (type-test-expr is (position 68:16 68:27)
+          (simple-var-ref (position 68:16 68:17) o (position 68:16 68:17))
+          (user-defined-type (position 68:21 68:27) OuterA (position 68:21 68:27))))))
+    (expression-stmt (position 69:5 69:35)
+      (invocation (position 69:5 69:34) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (type-test-expr is (position 69:16 69:33)
+          (field-based-access (position 69:16 69:23) inner (position 69:18 69:23)
+            (simple-var-ref (position 69:16 69:17) o (position 69:16 69:17)))
+          (user-defined-type (position 69:27 69:33) InnerA (position 69:27 69:33))))))
   )
 )

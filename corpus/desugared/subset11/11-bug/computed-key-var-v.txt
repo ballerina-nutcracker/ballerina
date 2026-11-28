@@ -1,29 +1,31 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable k (type
-          (value-type string)) (expr
-          (literal a))))
-      (var-def
-        (variable c (type
-          (value-type string)) (expr
-          (literal c))))
-      (var-def
-        (variable f (type
-          (function-type () (
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type string))))) (expr
-          (lambda
-            (function $anonFunc$_0 () ()
-              (expr-function-body
-                (mapping-constructor-expr
-                  (computed-key-value
-                    (simple-var-ref c)
-                    (simple-var-ref k)))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:20)
+        (variable (position 20:5 20:20) k (position 20:12 20:13) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (literal (position 20:16 20:19) a))))
+      (var-def (position 21:5 21:20)
+        (variable (position 21:5 21:20) c (position 21:12 21:13) (type
+          (value-type (position 21:5 21:11) string)) (expr
+          (literal (position 21:16 21:19) c))))
+      (var-def (position 22:5 22:56)
+        (variable (position 22:5 22:56) f (position 22:37 22:38) (type
+          (function-type (position 22:5 22:36) () (
+            (constrained-type (position 22:25 22:36)
+              (builtin-ref-type (position 22:25 22:36) map)
+              (value-type (position 22:29 22:35) string))))) (expr
+          (lambda (position 22:41 22:55)
+            (function (position 22:41 22:55) $anonFunc$_0 (position <built-in>) () ()
+              (expr-function-body (position 22:47 22:55)
+                (mapping-constructor-expr (position 22:47 22:55)
+                  (computed-key-value (position 22:48 22:54)
+                    (key (position 22:49 22:50)
+                      (simple-var-ref (position 22:49 22:50) c (position 22:49 22:50)))
+                    (simple-var-ref (position 22:53 22:54) k (position 22:53 22:54))))))))))
+      (expression-stmt (position 23:5 23:21)
+        (invocation (position 23:5 23:20) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:19) f (position 23:16 23:17) ())))))))

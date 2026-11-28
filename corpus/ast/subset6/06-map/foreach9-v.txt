@@ -1,29 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition OpenRecord
-    (record-type
-      (field name
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type OpenRecord)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal John))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (foreach
-        (var-def
-          (variable val (type
-            (value-type any))))
-        (simple-var-ref r)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref val)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) OpenRecord (position 19:6 19:16)
+    (record-type (position 19:17 21:2)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (function (position 23:1 29:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 29:2)
+      (var-def (position 24:5 24:46)
+        (variable (position 24:5 24:46) r (position 24:16 24:17) (type
+          (user-defined-type (position 24:5 24:15) OpenRecord (position 24:5 24:15))) (expr
+          (mapping-constructor-expr (position 24:20 24:45)
+            (key-value (position 24:21 24:33)
+              (key (position 24:21 24:25)
+                (literal (position 24:21 24:25) name))
+              (literal (position 24:27 24:33) John))
+            (key-value (position 24:35 24:44)
+              (key (position 24:35 24:40)
+                (literal (position 24:35 24:40) age))
+              (literal (position 24:42 24:44) 30))))))
+      (foreach (position 25:5 28:6)
+        (var-def (position 25:13 25:20)
+          (variable (position 25:13 25:20) val (position 25:17 25:20) (type
+            (value-type (position 25:13 25:16) any))))
+        (simple-var-ref (position 25:24 25:25) r (position 25:24 25:25))
+        (block-stmt (position 25:26 28:6)
+          (expression-stmt (position 26:9 26:25)
+            (invocation (position 26:9 26:24) io (position 26:9 26:11) println (position 26:12 26:19) (
+              (simple-var-ref (position 26:20 26:23) val (position 26:20 26:23))))))))))

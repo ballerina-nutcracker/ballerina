@@ -1,28 +1,33 @@
-(package
-  (import-package ballerina lang map (as lang.map))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable namesMap (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type any))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal fname)
-              (literal Supun))
-            (key-value
-              (literal lname)
-              (literal Setunga))
-            (key-value
-              (literal sname)
-              (literal Kevin))
-            (key-value
-              (literal tname)
-              (literal Ratnasekera))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.map remove (
-          (simple-var-ref namesMap)
-          (literal fname2)))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 19:9 19:34) lang (position 19:9 19:34) map (position 19:9 19:34) (as lang.map (position 19:9 19:34)))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:98)
+        (variable (position 18:5 18:98) namesMap (position 18:14 18:22) (type
+          (constrained-type (position 18:5 18:13)
+            (builtin-ref-type (position 18:5 18:13) map)
+            (value-type (position 18:9 18:12) any))) (expr
+          (mapping-constructor-expr (position 18:25 18:97)
+            (key-value (position 18:26 18:40)
+              (key (position 18:26 18:31)
+                (literal (position 18:26 18:31) fname))
+              (literal (position 18:33 18:40) Supun))
+            (key-value (position 18:42 18:58)
+              (key (position 18:42 18:47)
+                (literal (position 18:42 18:47) lname))
+              (literal (position 18:49 18:58) Setunga))
+            (key-value (position 18:60 18:74)
+              (key (position 18:60 18:65)
+                (literal (position 18:60 18:65) sname))
+              (literal (position 18:67 18:74) Kevin))
+            (key-value (position 18:76 18:96)
+              (key (position 18:76 18:81)
+                (literal (position 18:76 18:81) tname))
+              (literal (position 18:83 18:96) Ratnasekera))))))
+      (assignment (position 19:5 19:35)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (invocation (position 19:9 19:34) lang.map (position 19:9 19:34) remove (position 19:18 19:24) (
+          (simple-var-ref (position 19:9 19:17) namesMap (position 19:9 19:17))
+          (literal (position 19:25 19:33) fname2)))))))

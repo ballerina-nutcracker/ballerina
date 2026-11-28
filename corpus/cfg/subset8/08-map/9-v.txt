@@ -1,23 +1,26 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type any))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal true))
-          (key-value
-            (literal y)
-            (literal 17))
-          (key-value
-            (literal z)
-            (literal hello))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map length (
-          (simple-var-ref m))))))
+    (var-def (position 21:5 21:47)
+      (variable (position 21:5 21:47) m (position 21:14 21:15) (type
+        (constrained-type (position 21:5 21:13)
+          (builtin-ref-type (position 21:5 21:13) map)
+          (value-type (position 21:9 21:12) any))) (expr
+        (mapping-constructor-expr (position 21:18 21:46)
+          (key-value (position 21:19 21:26)
+            (key (position 21:19 21:20)
+              (literal (position 21:19 21:20) x))
+            (literal (position 21:22 21:26) true))
+          (key-value (position 21:28 21:33)
+            (key (position 21:28 21:29)
+              (literal (position 21:28 21:29) y))
+            (literal (position 21:31 21:33) 17))
+          (key-value (position 21:35 21:45)
+            (key (position 21:35 21:36)
+              (literal (position 21:35 21:36) z))
+            (literal (position 21:38 21:45) hello))))))
+    (expression-stmt (position 22:5 22:28)
+      (invocation (position 22:5 22:27) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:26) lang.map (position 22:16 22:26) length (position 22:18 22:24) (
+          (simple-var-ref (position 22:16 22:17) m (position 22:16 22:17)))))))
   )
 )

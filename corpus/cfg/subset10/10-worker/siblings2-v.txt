@@ -1,48 +1,50 @@
 (main
   (bb0 () ()
-    (named-worker first (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1))))
-    (named-worker second (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable peer (type
-            (value-type int)) (expr
-            (single-wait-action
-              (simple-var-ref first)))))
-        (return
-          (binary-expr +
-            (simple-var-ref peer)
-            (literal 1)))))
-    (var-def
-      (variable result (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref second)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (named-worker (position 21:5 23:6) first (
+      (return-type-desc (position 21:26 21:29)
+        (value-type (position 21:26 21:29) int)))
+      (block-function-body (position 21:30 23:6)
+        (return (position 22:9 22:18)
+          (literal (position 22:16 22:17) 1))))
+    (named-worker (position 24:5 27:6) second (
+      (return-type-desc (position 24:27 24:30)
+        (value-type (position 24:27 24:30) int)))
+      (block-function-body (position 24:31 27:6)
+        (var-def (position 25:9 25:31)
+          (variable (position 25:9 25:31) peer (position 25:13 25:17) (type
+            (value-type (position 25:9 25:12) int)) (expr
+            (single-wait-action (position 25:20 25:30)
+              (simple-var-ref (position 25:25 25:30) first (position 25:25 25:30))))))
+        (return (position 26:9 26:25)
+          (binary-expr (position 26:16 26:24) +
+            (simple-var-ref (position 26:16 26:20) peer (position 26:16 26:20))
+            (literal (position 26:23 26:24) 1)))))
+    (var-def (position 28:5 28:30)
+      (variable (position 28:5 28:30) result (position 28:9 28:15) (type
+        (value-type (position 28:5 28:8) int)) (expr
+        (single-wait-action (position 28:18 28:29)
+          (simple-var-ref (position 28:23 28:29) second (position 28:23 28:29))))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:22) result (position 29:16 29:22)))))
   )
 )
 (worker first
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 22:9 22:18)
+      (literal (position 22:16 22:17) 1))
   )
 )
 (worker second
   (bb0 () ()
-    (var-def
-      (variable peer (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref first)))))
-    (return
-      (binary-expr +
-        (simple-var-ref peer)
-        (literal 1)))
+    (var-def (position 25:9 25:31)
+      (variable (position 25:9 25:31) peer (position 25:13 25:17) (type
+        (value-type (position 25:9 25:12) int)) (expr
+        (single-wait-action (position 25:20 25:30)
+          (simple-var-ref (position 25:25 25:30) first (position 25:25 25:30))))))
+    (return (position 26:9 26:25)
+      (binary-expr (position 26:16 26:24) +
+        (simple-var-ref (position 26:16 26:20) peer (position 26:16 26:20))
+        (literal (position 26:23 26:24) 1)))
   )
 )

@@ -1,29 +1,32 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type int)) (expr
-          (invocation intReturn (
-            (invocation neverReturn ()))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref a))))
-  (function neverReturn () (
-    (value-type never))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal never returns))))))
-  (function intReturn (
-    (variable a (type
-      (value-type never)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type never)) (expr
-          (simple-var-ref a))))
-      (return
-        (literal 1)))))
+(package (position unknown)
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:38)
+        (variable (position 18:5 18:38) a (position 18:9 18:10) (type
+          (value-type (position 18:5 18:8) int)) (expr
+          (invocation (position 18:13 18:37) intReturn (position 18:13 18:22) (
+            (invocation (position 18:23 18:36) neverReturn (position 18:23 18:34) ()))))))
+      (assignment (position 19:5 19:11)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (simple-var-ref (position 19:9 19:10) a (position 19:9 19:10)))))
+  (function (position 22:1 24:2) neverReturn (position 22:10 22:21) () (
+    (return-type-desc (position 22:32 22:37)
+      (value-type (position 22:32 22:37) never)))
+    (block-function-body (position 22:38 24:2)
+      (panic (position 23:5 23:34)
+        (error-constructor-expr (position 23:11 23:33) (
+          (literal (position 23:17 23:32) never returns))))))
+  (function (position 26:1 29:2) intReturn (position 26:10 26:19) (
+    (variable (position 26:20 26:27) a (position 26:26 26:27) (type
+      (value-type (position 26:20 26:25) never)))) (
+    (return-type-desc (position 26:37 26:40)
+      (value-type (position 26:37 26:40) int)))
+    (block-function-body (position 26:41 29:2)
+      (var-def (position 27:5 27:17)
+        (variable (position 27:5 27:17) _ (position 27:11 27:12) (type
+          (value-type (position 27:5 27:10) never)) (expr
+          (simple-var-ref (position 27:15 27:16) a (position 27:15 27:16)))))
+      (return (position 28:5 28:14)
+        (literal (position 28:12 28:13) 1)))))

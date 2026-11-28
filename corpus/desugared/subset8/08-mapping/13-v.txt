@@ -1,46 +1,52 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition BroadType
-    (record-type
-      (field a
-        (value-type int))
-      (field b
-        (value-type float))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (user-defined-type BroadType))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal correct))))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (index-based-access
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (mapping-constructor-expr
-                    (key-value
-                      (literal a)
-                      (literal 2))
-                    (key-value
-                      (literal b)
-                      (literal 3)))))
-              (literal x))
-            (user-defined-type BroadType))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal correct))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) BroadType (position 19:6 19:15)
+    (record-type (position 19:16 22:3)
+      (field (position 20:5 20:11) a
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:13) b
+        (value-type (position 21:5 21:10) float))))
+  (function (position 24:1 31:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 31:2)
+      (if (position 25:5 27:6)
+        (type-test-expr is (position 25:8 25:35)
+          (mapping-constructor-expr (position 25:8 25:22)
+            (key-value (position 25:9 25:13)
+              (key (position 25:9 25:10)
+                (literal (position 25:9 25:10) a))
+              (literal (position 25:12 25:13) 1))
+            (key-value (position 25:15 25:21)
+              (key (position 25:15 25:16)
+                (literal (position 25:15 25:16) b))
+              (literal (position 25:18 25:21) 2)))
+          (user-defined-type (position 25:26 25:35) BroadType (position 25:26 25:35)))
+        (block-stmt (position 25:36 27:6)
+          (expression-stmt (position 26:9 26:31)
+            (invocation (position 26:9 26:30) io (position 26:9 26:11) println (position 26:12 26:19) (
+              (literal (position 26:20 26:29) correct))))) ())
+      (block-stmt (position 28:5 31:2)
+        (if (position 28:5 30:6)
+          (type-test-expr is (position 28:8 28:42)
+            (index-based-access (position 28:8 28:29)
+              (mapping-constructor-expr (position 28:8 28:27)
+                (key-value (position 28:9 28:26)
+                  (key (position 28:9 28:10)
+                    (literal (position 28:9 28:10) x))
+                  (mapping-constructor-expr (position 28:12 28:26)
+                    (key-value (position 28:13 28:17)
+                      (key (position 28:13 28:14)
+                        (literal (position 28:13 28:14) a))
+                      (literal (position 28:16 28:17) 2))
+                    (key-value (position 28:19 28:25)
+                      (key (position 28:19 28:20)
+                        (literal (position 28:19 28:20) b))
+                      (literal (position 28:22 28:25) 3)))))
+              (literal (position 28:8 28:29) x))
+            (user-defined-type (position 28:33 28:42) BroadType (position 28:33 28:42)))
+          (block-stmt (position 28:43 30:6)
+            (expression-stmt (position 29:9 29:31)
+              (invocation (position 29:9 29:30) io (position 29:9 29:11) println (position 29:12 29:19) (
+                (literal (position 29:20 29:29) correct))))) ())
+        (block-stmt (position 28:5 31:2))))))

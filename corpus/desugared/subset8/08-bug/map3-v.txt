@@ -1,42 +1,44 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable m1 (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref m1)
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string)))
-        (block-stmt
-          (var-def
-            (variable x (type
-              (union-type
-                (value-type string)
-                (value-type null))) (expr
-              (index-based-access
-                (simple-var-ref m1)
-                (literal x)))))
-          (if
-            (type-test-expr is
-              (simple-var-ref x)
-              (value-type null))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal nil))))) ())
-          (block-stmt)) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal no))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 31:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 31:2)
+      (var-def (position 20:5 20:26)
+        (variable (position 20:5 20:26) m1 (position 20:14 20:16) (type
+          (constrained-type (position 20:5 20:13)
+            (builtin-ref-type (position 20:5 20:13) map)
+            (value-type (position 20:9 20:12) int))) (expr
+          (mapping-constructor-expr (position 20:19 20:25)
+            (key-value (position 20:20 20:24)
+              (key (position 20:20 20:21)
+                (literal (position 20:20 20:21) x))
+              (literal (position 20:23 20:24) 1))))))
+      (if (position 22:5 30:6)
+        (type-test-expr is (position 22:8 22:25)
+          (simple-var-ref (position 22:8 22:10) m1 (position 22:8 22:10))
+          (constrained-type (position 22:14 22:25)
+            (builtin-ref-type (position 22:14 22:25) map)
+            (value-type (position 22:18 22:24) string)))
+        (block-stmt (position 22:26 27:6)
+          (var-def (position 23:9 23:29)
+            (variable (position 23:9 23:29) x (position 23:17 23:18) (type
+              (union-type (position 23:9 23:16)
+                (value-type (position 23:9 23:15) string)
+                (value-type (position 23:15 23:16) null))) (expr
+              (index-based-access (position 23:21 23:28)
+                (simple-var-ref (position 23:21 23:23) m1 (position 23:21 23:23))
+                (literal (position 23:24 23:27) x)))))
+          (if (position 24:9 26:10)
+            (type-test-expr is (position 24:12 24:19)
+              (simple-var-ref (position 24:12 24:13) x (position 24:12 24:13))
+              (value-type (position 24:17 24:19) null))
+            (block-stmt (position 24:20 26:10)
+              (expression-stmt (position 25:13 25:31)
+                (invocation (position 25:13 25:30) io (position 25:13 25:15) println (position 25:16 25:23) (
+                  (literal (position 25:24 25:29) nil))))) ())
+          (block-stmt (position 24:9 27:6))) (
+        (block-stmt (position 28:10 30:6)
+          (expression-stmt (position 29:9 29:26)
+            (invocation (position 29:9 29:25) io (position 29:9 29:11) println (position 29:12 29:19) (
+              (literal (position 29:20 29:24) no))))))))))

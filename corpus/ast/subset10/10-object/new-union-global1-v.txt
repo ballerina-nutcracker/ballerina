@@ -1,66 +1,69 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition IntBox
-    (variable value (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (value-type int)))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (binary-expr +
-            (simple-var-ref value)
-            (simple-var-ref marker))))))
-  (class-definition StringBox
-    (variable value (type
-      (value-type string)))
-    (function init (
-      (variable value (type
-        (value-type string)))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (simple-var-ref value))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker)))))))
-  (variable box (type
-    (union-type
-      (user-defined-type IntBox)
-      (user-defined-type StringBox))) (expr
-    (new (
-      (type-conversion-expr
-        (group-expr
-          (binary-expr +
-            (simple-var-ref later)
-            (literal 1)))
-        (user-defined-type Count))
-      (literal 1)))))
-  (variable later (type
-    (value-type int)) (expr
-    (literal 4)))
-  (type-definition Count
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref box)
-          (user-defined-type IntBox))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref box)))))) ())
-      (block-stmt))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 24:2) IntBox (position 18:7 18:13)
+    (variable (position 19:5 19:15) value (position 19:9 19:14) (type
+      (value-type (position 19:5 19:8) int)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:28) value (position 21:23 21:28) (type
+        (value-type (position 21:19 21:22) int)))
+      (variable (position 21:30 21:40) marker (position 21:34 21:40) (type
+        (value-type (position 21:30 21:33) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:42 23:6)
+        (assignment (position 22:9 22:37)
+          (field-based-access (position 22:9 22:19) value (position 22:14 22:19)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+          (binary-expr (position 22:22 22:36) +
+            (simple-var-ref (position 22:22 22:27) value (position 22:22 22:27))
+            (simple-var-ref (position 22:30 22:36) marker (position 22:30 22:36)))))))
+  (class-definition (position 26:1 33:2) StringBox (position 26:7 26:16)
+    (variable (position 27:5 27:18) value (position 27:12 27:17) (type
+      (value-type (position 27:5 27:11) string)))
+    (function (position 29:5 32:6) init (position 29:14 29:18) (
+      (variable (position 29:19 29:31) value (position 29:26 29:31) (type
+        (value-type (position 29:19 29:25) string)))
+      (variable (position 29:33 29:43) marker (position 29:37 29:43) (type
+        (value-type (position 29:33 29:36) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 29:45 32:6)
+        (assignment (position 30:9 30:28)
+          (field-based-access (position 30:9 30:19) value (position 30:14 30:19)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+          (simple-var-ref (position 30:22 30:27) value (position 30:22 30:27)))
+        (var-def (position 31:9 31:24)
+          (variable (position 31:9 31:24) _ (position 31:13 31:14) (expr
+            (simple-var-ref (position 31:17 31:23) marker (position 31:17 31:23))))))))
+  (variable (position 35:1 35:52) box (position 35:18 35:21) (type
+    (union-type (position 35:1 35:17)
+      (user-defined-type (position 35:1 35:7) IntBox (position 35:1 35:7))
+      (user-defined-type (position 35:8 35:17) StringBox (position 35:8 35:17)))) (expr
+    (new (position 35:24 35:51) (
+      (type-conversion-expr (position 35:29 35:47)
+        (group-expr (position 35:36 35:47)
+          (binary-expr (position 35:37 35:46) +
+            (simple-var-ref (position 35:37 35:42) later (position 35:37 35:42))
+            (literal (position 35:45 35:46) 1)))
+        (user-defined-type (position 35:30 35:35) Count (position 35:30 35:35)))
+      (literal (position 35:49 35:50) 1)))))
+  (variable (position 37:1 37:15) later (position 37:5 37:10) (type
+    (value-type (position 37:1 37:4) int)) (expr
+    (literal (position 37:13 37:14) 4)))
+  (type-definition (position 39:1 39:16) Count (position 39:6 39:11)
+    (value-type (position 39:12 39:15) int))
+  (function (position 41:1 45:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 45:2)
+      (if (position 42:5 44:6)
+        (type-test-expr is (position 42:8 42:21)
+          (simple-var-ref (position 42:8 42:11) box (position 42:8 42:11))
+          (user-defined-type (position 42:15 42:21) IntBox (position 42:15 42:21)))
+        (block-stmt (position 42:22 44:6)
+          (expression-stmt (position 43:9 43:31)
+            (invocation (position 43:9 43:30) io (position 43:9 43:11) println (position 43:12 43:19) (
+              (field-based-access (position 43:20 43:29) value (position 43:24 43:29)
+                (simple-var-ref (position 43:20 43:23) box (position 43:20 43:23))))))) ())
+      (block-stmt (position 42:5 45:2)))))

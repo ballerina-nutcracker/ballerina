@@ -1,39 +1,39 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printTrue ()))
-    (expression-stmt
-      (invocation printFalse ()))
+    (expression-stmt (position 22:5 22:17)
+      (invocation (position 22:5 22:16) printTrue (position 22:5 22:14) ()))
+    (expression-stmt (position 23:5 23:18)
+      (invocation (position 23:5 23:17) printFalse (position 23:5 23:15) ()))
   )
 )
 (printFalse
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (literal false))))
-    (simple-var-ref b)
+    (var-def (position 33:5 33:23)
+      (variable (position 33:5 33:23) b (position 33:13 33:14) (type
+        (value-type (position 33:5 33:12) boolean)) (expr
+        (literal (position 33:17 33:22) false))))
+    (simple-var-ref (position 34:8 34:9) b (position 34:8 34:9))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 35:9 35:23)
+      (invocation (position 35:9 35:22) io (position 35:9 35:11) println (position 35:12 35:19) (
+        (literal (position 35:20 35:21) 1))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
+    (expression-stmt (position 37:9 37:23)
+      (invocation (position 37:9 37:22) io (position 37:9 37:11) println (position 37:12 37:19) (
+        (literal (position 37:20 37:21) 0))))
   )
 )
 (printTrue
   (bb0 () (bb1)
-    (literal true)
+    (literal (position 27:8 27:12) true)
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 28:9 28:23)
+      (invocation (position 28:9 28:22) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (literal (position 28:20 28:21) 1))))
   )
   (bb2 (bb1) ())
 )

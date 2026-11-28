@@ -1,48 +1,48 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable y (type
-        (union-type
-          (value-type boolean)
-          (value-type float))) (expr
-        (literal true))))
-    (var-def
-      (variable z (type
-        (union-type
-          (value-type int)
-          (value-type float))) (expr
-        (literal 0.2))))
-    (binary-expr &&
-      (binary-expr &&
-        (type-test-expr is
-          (simple-var-ref x)
-          (value-type int))
-        (type-test-expr is
-          (simple-var-ref y)
-          (value-type float)))
-      (type-test-expr is
-        (simple-var-ref z)
-        (value-type int)))
+    (var-def (position 17:5 17:22)
+      (variable (position 17:5 17:22) x (position 17:16 17:17) (type
+        (union-type (position 17:5 17:15)
+          (value-type (position 17:5 17:8) int)
+          (value-type (position 17:9 17:15) string))) (expr
+        (literal (position 17:20 17:21) 1))))
+    (var-def (position 18:5 18:28)
+      (variable (position 18:5 18:28) y (position 18:19 18:20) (type
+        (union-type (position 18:5 18:18)
+          (value-type (position 18:5 18:12) boolean)
+          (value-type (position 18:13 18:18) float))) (expr
+        (literal (position 18:23 18:27) true))))
+    (var-def (position 19:5 19:23)
+      (variable (position 19:5 19:23) z (position 19:15 19:16) (type
+        (union-type (position 19:5 19:14)
+          (value-type (position 19:5 19:8) int)
+          (value-type (position 19:9 19:14) float))) (expr
+        (literal (position 19:19 19:22) 0.2))))
+    (binary-expr (position 20:8 20:42) &&
+      (binary-expr (position 20:8 20:30) &&
+        (type-test-expr is (position 20:8 20:16)
+          (simple-var-ref (position 20:8 20:9) x (position 20:8 20:9))
+          (value-type (position 20:13 20:16) int))
+        (type-test-expr is (position 20:20 20:30)
+          (simple-var-ref (position 20:20 20:21) y (position 20:20 20:21))
+          (value-type (position 20:25 20:30) float)))
+      (type-test-expr is (position 20:34 20:42)
+        (simple-var-ref (position 20:34 20:35) z (position 20:34 20:35))
+        (value-type (position 20:39 20:42) int)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (var-def
-      (variable _ (type
-        (value-type float)) (expr
-        (simple-var-ref y))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref z))))
+    (var-def (position 21:9 21:19)
+      (variable (position 21:9 21:19) _ (position 21:13 21:14) (type
+        (value-type (position 21:9 21:12) int)) (expr
+        (simple-var-ref (position 21:17 21:18) x (position 21:17 21:18)))))
+    (var-def (position 22:9 22:21)
+      (variable (position 22:9 22:21) _ (position 22:15 22:16) (type
+        (value-type (position 22:9 22:14) float)) (expr
+        (simple-var-ref (position 22:19 22:20) y (position 22:19 22:20)))))
+    (var-def (position 23:9 23:19)
+      (variable (position 23:9 23:19) _ (position 23:13 23:14) (type
+        (value-type (position 23:9 23:12) int)) (expr
+        (simple-var-ref (position 23:17 23:18) z (position 23:17 23:18)))))
   )
   (bb2 (bb1 bb0) ())
 )

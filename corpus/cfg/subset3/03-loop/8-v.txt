@@ -1,31 +1,31 @@
 (loop
   (bb0 () (bb1))
   (bb1 (bb0) (bb2 bb3)
-    (binary-expr ..<
-      (literal 5)
-      (literal 10))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 25:22 25:30) ..<
+      (literal (position 25:22 25:23) 5)
+      (literal (position 25:28 25:30) 10))
+    (var-def (position 25:13 25:18)
+      (variable (position 25:13 25:18) i (position 25:17 25:18) (type
+        (value-type (position 25:13 25:16) int))))
   )
   (bb2 (bb1) ()
-    (return
-      (simple-var-ref i))
+    (return (position 26:9 26:18)
+      (simple-var-ref (position 26:16 26:17) i (position 26:16 26:17)))
   )
   (bb3 (bb1) ()
-    (return
-      (unary-expr -
-        (literal 1)))
+    (return (position 28:5 28:15)
+      (unary-expr (position 28:12 28:14) -
+        (literal (position 28:13 28:14) 1)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (invocation loop ()))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (var-def (position 21:5 21:20)
+      (variable (position 21:5 21:20) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (invocation (position 21:13 21:19) loop (position 21:13 21:17) ()))))
+    (expression-stmt (position 22:5 22:19)
+      (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:17) i (position 22:16 22:17)))))
   )
 )

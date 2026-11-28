@@ -1,113 +1,114 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang error (as lang.error))
-  (import-package ballerina lang xml (as lang.xml))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable element (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal original)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable xmlnsNameFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation lang.xml setName (
-              (simple-var-ref element)
-              (literal {http://www.w3.org/2000/xmlns/}bad)))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref xmlnsNameFailure)
-          (error-type))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation lang.error message (
-                (simple-var-ref xmlnsNameFailure))))))) ())
-      (block-stmt
-        (var-def
-          (variable childrenFailure (type
-            (union-type
-              (error-type)
-              (value-type null))) (expr
-            (trap-expr
-              (invocation lang.xml setChildren (
-                (simple-var-ref element)
-                (literal ￾)))))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (simple-var-ref childrenFailure)
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref element))))
-        (var-def
-          (variable concatenated (type
-            (value-type xml)) (expr
-            (binary-expr +
-              (xml-element-literal a)
-              (xml-sequence-literal)))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref concatenated))))
-        (var-def
-          (variable badName (type
-            (union-type
-              (error-type)
-              (user-defined-type xml Element))) (expr
-            (trap-expr
-              (invocation xml createElement (
-                (literal 1bad)
-                (mapping-constructor-expr)
-                (xml-sequence-literal)))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref badName)
-            (error-type))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (invocation lang.error message (
-                  (simple-var-ref badName))))))) ())
-        (block-stmt
-          (var-def
-            (variable duplicatePrefix (type
-              (union-type
-                (value-type xml)
-                (error-type))) (expr
-              (invocation xml fromString (
-                (literal <a xmlns:p="urn:one" xmlns:p="urn:two"/>))))))
-          (if
-            (type-test-expr is
-              (simple-var-ref duplicatePrefix)
-              (error-type))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (invocation lang.error message (
-                    (simple-var-ref duplicatePrefix))))))) ())
-          (block-stmt
-            (var-def
-              (variable duplicateAttribute (type
-                (union-type
-                  (value-type xml)
-                  (error-type))) (expr
-                (invocation xml fromString (
-                  (literal <a x="1" x="2"/>))))))
-            (if
-              (type-test-expr is
-                (simple-var-ref duplicateAttribute)
-                (error-type))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (invocation lang.error message (
-                      (simple-var-ref duplicateAttribute))))))) ())
-            (block-stmt)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 23:20 23:46) lang (position 23:20 23:46) error (position 23:20 23:46) (as lang.error (position 23:20 23:46)))
+  (import-package (position unknown) ballerina (position 21:36 21:89) lang (position 21:36 21:89) xml (position 21:36 21:89) (as lang.xml (position 21:36 21:89)))
+  (function (position 19:1 45:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 45:2)
+      (var-def (position 20:5 20:68)
+        (variable (position 20:5 20:68) element (position 20:17 20:24) (type
+          (user-defined-type (position 20:5 20:16) xml (position 20:5 20:8) Element (position 20:9 20:16))) (expr
+          (invocation (position 20:27 20:67) xml (position 20:27 20:30) createElement (position 20:31 20:44) (
+            (literal (position 20:45 20:55) original)
+            (mapping-constructor-expr (position 20:57 20:59))
+            (xml-sequence-literal (position 20:61 20:66)))))))
+      (var-def (position 21:5 21:90)
+        (variable (position 21:5 21:90) xmlnsNameFailure (position 21:12 21:28) (type
+          (union-type (position 21:5 21:11)
+            (error-type (position 21:5 21:10))
+            (value-type (position 21:10 21:11) null))) (expr
+          (trap-expr (position 21:31 21:89)
+            (invocation (position 21:36 21:89) lang.xml (position 21:36 21:89) setName (position 21:44 21:51) (
+              (simple-var-ref (position 21:36 21:43) element (position 21:36 21:43))
+              (literal (position 21:52 21:88) {http://www.w3.org/2000/xmlns/}bad)))))))
+      (if (position 22:5 24:6)
+        (type-test-expr is (position 22:8 22:33)
+          (simple-var-ref (position 22:8 22:24) xmlnsNameFailure (position 22:8 22:24))
+          (error-type (position 22:28 22:33)))
+        (block-stmt (position 22:34 24:6)
+          (expression-stmt (position 23:9 23:48)
+            (invocation (position 23:9 23:47) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (invocation (position 23:20 23:46) lang.error (position 23:20 23:46) message (position 23:37 23:44) (
+                (simple-var-ref (position 23:20 23:36) xmlnsNameFailure (position 23:20 23:36)))))))) ())
+      (block-stmt (position 25:5 45:2)
+        (var-def (position 25:5 25:67)
+          (variable (position 25:5 25:67) childrenFailure (position 25:12 25:27) (type
+            (union-type (position 25:5 25:11)
+              (error-type (position 25:5 25:10))
+              (value-type (position 25:10 25:11) null))) (expr
+            (trap-expr (position 25:30 25:66)
+              (invocation (position 25:35 25:66) lang.xml (position 25:35 25:66) setChildren (position 25:43 25:54) (
+                (simple-var-ref (position 25:35 25:42) element (position 25:35 25:42))
+                (literal (position 25:55 25:65) ￾)))))))
+        (expression-stmt (position 26:5 26:42)
+          (invocation (position 26:5 26:41) io (position 26:5 26:7) println (position 26:8 26:15) (
+            (type-test-expr is (position 26:16 26:40)
+              (simple-var-ref (position 26:16 26:31) childrenFailure (position 26:16 26:31))
+              (error-type (position 26:35 26:40))))))
+        (expression-stmt (position 27:5 27:25)
+          (invocation (position 27:5 27:24) io (position 27:5 27:7) println (position 27:8 27:15) (
+            (simple-var-ref (position 27:16 27:23) element (position 27:16 27:23)))))
+        (var-def (position 29:5 29:44)
+          (variable (position 29:5 29:44) concatenated (position 29:9 29:21) (type
+            (value-type (position 29:5 29:8) xml)) (expr
+            (binary-expr (position 29:24 29:43) +
+              (xml-element-literal (position 29:29 29:33) a)
+              (xml-sequence-literal (position 29:37 29:43))))))
+        (expression-stmt (position 30:5 30:30)
+          (invocation (position 30:5 30:29) io (position 30:5 30:7) println (position 30:8 30:15) (
+            (simple-var-ref (position 30:16 30:28) concatenated (position 30:16 30:28)))))
+        (var-def (position 32:5 32:75)
+          (variable (position 32:5 32:75) badName (position 32:23 32:30) (type
+            (union-type (position 32:5 32:22)
+              (error-type (position 32:5 32:10))
+              (user-defined-type (position 32:11 32:22) xml (position 32:11 32:14) Element (position 32:15 32:22)))) (expr
+            (trap-expr (position 32:33 32:74)
+              (invocation (position 32:38 32:74) xml (position 32:38 32:41) createElement (position 32:42 32:55) (
+                (literal (position 32:56 32:62) 1bad)
+                (mapping-constructor-expr (position 32:64 32:66))
+                (xml-sequence-literal (position 32:68 32:73))))))))
+        (if (position 33:5 35:6)
+          (type-test-expr is (position 33:8 33:24)
+            (simple-var-ref (position 33:8 33:15) badName (position 33:8 33:15))
+            (error-type (position 33:19 33:24)))
+          (block-stmt (position 33:25 35:6)
+            (expression-stmt (position 34:9 34:39)
+              (invocation (position 34:9 34:38) io (position 34:9 34:11) println (position 34:12 34:19) (
+                (invocation (position 34:20 34:37) lang.error (position 34:20 34:37) message (position 34:28 34:35) (
+                  (simple-var-ref (position 34:20 34:27) badName (position 34:20 34:27)))))))) ())
+        (block-stmt (position 37:5 45:2)
+          (var-def (position 37:5 37:96)
+            (variable (position 37:5 37:96) duplicatePrefix (position 37:15 37:30) (type
+              (union-type (position 37:5 37:14)
+                (value-type (position 37:5 37:8) xml)
+                (error-type (position 37:9 37:14)))) (expr
+              (invocation (position 37:33 37:95) xml (position 37:33 37:36) fromString (position 37:37 37:47) (
+                (literal (position 37:48 37:94) <a xmlns:p="urn:one" xmlns:p="urn:two"/>))))))
+          (if (position 38:5 40:6)
+            (type-test-expr is (position 38:8 38:32)
+              (simple-var-ref (position 38:8 38:23) duplicatePrefix (position 38:8 38:23))
+              (error-type (position 38:27 38:32)))
+            (block-stmt (position 38:33 40:6)
+              (expression-stmt (position 39:9 39:47)
+                (invocation (position 39:9 39:46) io (position 39:9 39:11) println (position 39:12 39:19) (
+                  (invocation (position 39:20 39:45) lang.error (position 39:20 39:45) message (position 39:36 39:43) (
+                    (simple-var-ref (position 39:20 39:35) duplicatePrefix (position 39:20 39:35)))))))) ())
+          (block-stmt (position 41:5 45:2)
+            (var-def (position 41:5 41:75)
+              (variable (position 41:5 41:75) duplicateAttribute (position 41:15 41:33) (type
+                (union-type (position 41:5 41:14)
+                  (value-type (position 41:5 41:8) xml)
+                  (error-type (position 41:9 41:14)))) (expr
+                (invocation (position 41:36 41:74) xml (position 41:36 41:39) fromString (position 41:40 41:50) (
+                  (literal (position 41:51 41:73) <a x="1" x="2"/>))))))
+            (if (position 42:5 44:6)
+              (type-test-expr is (position 42:8 42:35)
+                (simple-var-ref (position 42:8 42:26) duplicateAttribute (position 42:8 42:26))
+                (error-type (position 42:30 42:35)))
+              (block-stmt (position 42:36 44:6)
+                (expression-stmt (position 43:9 43:50)
+                  (invocation (position 43:9 43:49) io (position 43:9 43:11) println (position 43:12 43:19) (
+                    (invocation (position 43:20 43:48) lang.error (position 43:20 43:48) message (position 43:39 43:46) (
+                      (simple-var-ref (position 43:20 43:38) duplicateAttribute (position 43:20 43:38)))))))) ())
+            (block-stmt (position 42:5 45:2))))))))

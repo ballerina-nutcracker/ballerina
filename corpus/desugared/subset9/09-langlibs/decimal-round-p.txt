@@ -1,12 +1,13 @@
-(package
-  (import-package ballerina lang decimal (as lang.decimal))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.decimal round (
-          (group-expr
-            (literal 9.999999999999999999999999999999999E+6144))
-          (unary-expr -
-            (literal 6112))))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 18:9 18:65) lang (position 18:9 18:65) decimal (position 18:9 18:65) (as lang.decimal (position 18:9 18:65)))
+  (function (position 17:1 19:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 19:2)
+      (assignment (position 18:5 18:66)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:65) lang.decimal (position 18:9 18:65) round (position 18:53 18:58) (
+          (group-expr (position 18:9 18:52)
+            (literal (position 18:10 18:51) 9.999999999999999999999999999999999E+6144))
+          (unary-expr (position 18:59 18:64) -
+            (literal (position 18:60 18:64) 6112))))))))

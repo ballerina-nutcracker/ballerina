@@ -1,29 +1,29 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Color)) (expr
-        (simple-var-ref GREEN))))
-    (var-def
-      (variable x (type
-        (union-type
-          (union-type
-            (finite-type
-              (literal RED))
-            (finite-type
-              (literal green)))
-          (finite-type
-            (literal BLUE)))) (expr
-        (simple-var-ref c))))
-    (var-def
-      (variable y (type
-        (value-type string)) (expr
-        (simple-var-ref c))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref y))))
+    (var-def (position 26:5 26:21)
+      (variable (position 26:5 26:21) c (position 26:11 26:12) (type
+        (user-defined-type (position 26:5 26:10) Color (position 26:5 26:10))) (expr
+        (simple-var-ref (position 26:15 26:20) GREEN (position 26:15 26:20)))))
+    (var-def (position 28:5 28:32)
+      (variable (position 28:5 28:32) x (position 28:26 28:27) (type
+        (union-type (position 28:5 28:25)
+          (union-type (position 28:5 28:18)
+            (finite-type (position 28:5 28:10)
+              (literal (position 28:5 28:10) RED))
+            (finite-type (position 28:11 28:18)
+              (literal (position 28:11 28:18) green)))
+          (finite-type (position 28:19 28:25)
+            (literal (position 28:19 28:25) BLUE)))) (expr
+        (simple-var-ref (position 28:30 28:31) c (position 28:30 28:31)))))
+    (var-def (position 29:5 29:18)
+      (variable (position 29:5 29:18) y (position 29:12 29:13) (type
+        (value-type (position 29:5 29:11) string)) (expr
+        (simple-var-ref (position 29:16 29:17) c (position 29:16 29:17)))))
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) x (position 31:16 31:17)))))
+    (expression-stmt (position 32:5 32:19)
+      (invocation (position 32:5 32:18) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:17) y (position 32:16 32:17)))))
   )
 )

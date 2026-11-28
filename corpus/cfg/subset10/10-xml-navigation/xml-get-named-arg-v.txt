@@ -1,27 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type xml)) (expr
-        (xml-sequence-literal
-          (xml-element-literal a
-            (xml-text-literal one))
-          (xml-element-literal b
-            (xml-text-literal two))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.xml get (
-          (simple-var-ref x)
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation xml get (
-          (simple-var-ref x)
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation xml get (
-          (simple-var-ref x)
-          (literal 1))))))
+    (var-def (position 23:5 23:40)
+      (variable (position 23:5 23:40) x (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (xml-sequence-literal (position 23:13 23:39)
+          (xml-element-literal (position 23:18 23:28) a
+            (xml-text-literal (position 23:21 23:24) one))
+          (xml-element-literal (position 23:28 23:38) b
+            (xml-text-literal (position 23:31 23:34) two))))))
+    (expression-stmt (position 24:5 24:30)
+      (invocation (position 24:5 24:29) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:28) lang.xml (position 24:16 24:28) get (position 24:18 24:21) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))
+          (literal (position 24:26 24:27) 1))))))
+    (expression-stmt (position 25:5 25:35)
+      (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:33) xml (position 25:16 25:19) get (position 25:20 25:23) (
+          (simple-var-ref (position 25:24 25:25) x (position 25:24 25:25))
+          (literal (position 25:31 25:32) 0))))))
+    (expression-stmt (position 26:5 26:39)
+      (invocation (position 26:5 26:38) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:37) xml (position 26:16 26:19) get (position 26:20 26:23) (
+          (simple-var-ref (position 26:28 26:29) x (position 26:28 26:29))
+          (literal (position 26:35 26:36) 1))))))
   )
 )

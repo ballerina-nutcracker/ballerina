@@ -1,223 +1,225 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang xml (as lang.xml))
-  (variable counter (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref counter)
-        (literal 0))))
-  (function items () (
-    (constrained-type
-      (builtin-ref-type xml)
-      (user-defined-type xml Element)))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref counter)
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (literal eval))))
-      (return
-        (xml-sequence-literal
-          (xml-element-literal a)
-          (xml-element-literal b)
-          (xml-element-literal c)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-sequence-literal
-            (xml-element-literal a)
-            (xml-element-literal b)
-            (xml-element-literal c)))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (simple-var-ref x))))
-          (var-def
-            (variable $desugar$1 (expr
-              (literal 1))))
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation $default$0 (
-                (simple-var-ref $desugar$0)
-                (simple-var-ref $desugar$1))))))
-          (invocation lang.xml slice (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$2)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$3 (expr
-              (simple-var-ref x))))
-          (var-def
-            (variable $desugar$4 (expr
-              (literal 2))))
-          (var-def
-            (variable $desugar$5 (expr
-              (invocation $default$0 (
-                (simple-var-ref $desugar$3)
-                (simple-var-ref $desugar$4))))))
-          (invocation xml slice (
-            (simple-var-ref $desugar$3)
-            (simple-var-ref $desugar$4)
-            (simple-var-ref $desugar$5)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$6 (expr
-              (simple-var-ref x))))
-          (var-def
-            (variable $desugar$7 (expr
-              (literal 1))))
-          (var-def
-            (variable $desugar$8 (expr
-              (invocation $default$0 (
-                (simple-var-ref $desugar$6)
-                (simple-var-ref $desugar$7))))))
-          (invocation xml slice (
-            (simple-var-ref $desugar$6)
-            (simple-var-ref $desugar$7)
-            (simple-var-ref $desugar$8)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.xml length (
-            (expression-thunk
-            (var-def
-              (variable $desugar$9 (expr
-                (simple-var-ref x))))
-            (var-def
-              (variable $desugar$10 (expr
-                (literal 3))))
-            (var-def
-              (variable $desugar$11 (expr
-                (invocation $default$0 (
-                  (simple-var-ref $desugar$9)
-                  (simple-var-ref $desugar$10))))))
-            (invocation lang.xml slice (
-              (simple-var-ref $desugar$9)
-              (simple-var-ref $desugar$10)
-              (simple-var-ref $desugar$11)))))))))
-      (var-def
-        (variable comments (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Comment))) (expr
-          (xml-sequence-literal
-            (xml-comment-literal p)
-            (xml-comment-literal q)))))
-      (var-def
-        (variable $desugar$12 (expr
-          (simple-var-ref comments))))
-      (var-def
-        (variable $desugar$13 (expr
-          (literal 1))))
-      (var-def
-        (variable $desugar$14 (expr
-          (invocation $default$0 (
-            (simple-var-ref $desugar$12)
-            (simple-var-ref $desugar$13))))))
-      (var-def
-        (variable lastComment (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Comment))) (expr
-          (invocation lang.xml slice (
-            (simple-var-ref $desugar$12)
-            (simple-var-ref $desugar$13)
-            (simple-var-ref $desugar$14))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lastComment))))
-      (var-def
-        (variable empty (type
-          (value-type xml)) (expr
-          (xml-sequence-literal))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.xml length (
-            (expression-thunk
-            (var-def
-              (variable $desugar$15 (expr
-                (simple-var-ref empty))))
-            (var-def
-              (variable $desugar$16 (expr
-                (literal 0))))
-            (var-def
-              (variable $desugar$17 (expr
-                (invocation $default$0 (
-                  (simple-var-ref $desugar$15)
-                  (simple-var-ref $desugar$16))))))
-            (invocation lang.xml slice (
-              (simple-var-ref $desugar$15)
-              (simple-var-ref $desugar$16)
-              (simple-var-ref $desugar$17)))))))))
-      (var-def
-        (variable r (type
-          (value-type xml)) (expr
-          (xml-element-literal r
-            (xml-sequence-literal
-              (xml-element-literal p)
-              (xml-element-literal q))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.xml map (
-            (invocation lang.xml elements (
-              (simple-var-ref r)
-              (literal <nil>)))
-            (lambda
-              (function $xmlStep$main$0 (
-                (variable $xmlStepItem)) ()
-                (expr-function-body
-                  (expression-thunk
-                  (var-def
-                    (variable $desugar$0 (expr
-                      (invocation lang.xml getChildren (
-                        (simple-var-ref $xmlStepItem))))))
-                  (var-def
-                    (variable $desugar$1 (expr
-                      (literal 1))))
-                  (var-def
-                    (variable $desugar$2 (expr
-                      (invocation $default$0 (
-                        (simple-var-ref $desugar$0)
-                        (simple-var-ref $desugar$1))))))
-                  (invocation lang.xml slice (
-                    (simple-var-ref $desugar$0)
-                    (simple-var-ref $desugar$1)
-                    (simple-var-ref $desugar$2))))))))))))
-      (var-def
-        (variable $desugar$18 (expr
-          (invocation items ()))))
-      (var-def
-        (variable $desugar$19 (expr
-          (literal 1))))
-      (var-def
-        (variable $desugar$20 (expr
-          (invocation $default$0 (
-            (simple-var-ref $desugar$18)
-            (simple-var-ref $desugar$19))))))
-      (var-def
-        (variable tail (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Element))) (expr
-          (invocation lang.xml slice (
-            (simple-var-ref $desugar$18)
-            (simple-var-ref $desugar$19)
-            (simple-var-ref $desugar$20))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref tail))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref counter)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 32:16 32:26) lang (position 32:16 32:26) xml (position 32:16 32:26) (as lang.xml (position 32:16 32:26)))
+  (variable (position 22:1 22:17) counter (position 22:5 22:12) (type
+    (value-type (position 22:1 22:4) int)))
+  (function (position 22:15 22:16) init (position <built-in>) () ()
+    (block-function-body (position 22:15 22:16)
+      (assignment (position 22:15 22:16)
+        (simple-var-ref (position 22:15 22:16) counter (position 22:5 22:12))
+        (literal (position 22:15 22:16) 0))))
+  (function (position 24:1 28:2) items (position 24:10 24:15) () (
+    (return-type-desc (position 24:26 24:42)
+      (constrained-type (position 24:26 24:42)
+        (builtin-ref-type (position 24:26 24:42) xml)
+        (user-defined-type (position 24:30 24:41) xml (position 24:30 24:33) Element (position 24:34 24:41)))))
+    (block-function-body (position 24:43 28:2)
+      (compound-assignment (position 25:5 25:18) +
+        (simple-var-ref (position 25:5 25:12) counter (position 25:5 25:12))
+        (literal (position 25:16 25:17) 1))
+      (expression-stmt (position 26:5 26:24)
+        (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (literal (position 26:16 26:22) eval))))
+      (return (position 27:5 27:31)
+        (xml-sequence-literal (position 27:12 27:30)
+          (xml-element-literal (position 27:17 27:21) a)
+          (xml-element-literal (position 27:21 27:25) b)
+          (xml-element-literal (position 27:25 27:29) c)))))
+  (function (position 30:1 48:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 48:2)
+      (var-def (position 31:5 31:32)
+        (variable (position 31:5 31:32) x (position 31:9 31:10) (type
+          (value-type (position 31:5 31:8) xml)) (expr
+          (xml-sequence-literal (position 31:13 31:31)
+            (xml-element-literal (position 31:18 31:22) a)
+            (xml-element-literal (position 31:22 31:26) b)
+            (xml-element-literal (position 31:26 31:30) c)))))
+      (expression-stmt (position 32:5 32:28)
+        (invocation (position 32:5 32:27) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (expression-thunk (position 32:16 32:26)
+          (var-def (position 32:16 32:17)
+            (variable (position 32:16 32:17) $desugar$0 (position <built-in>) (expr
+              (simple-var-ref (position 32:16 32:17) x (position 32:16 32:17)))))
+          (var-def (position 32:24 32:25)
+            (variable (position 32:24 32:25) $desugar$1 (position <built-in>) (expr
+              (literal (position 32:24 32:25) 1))))
+          (var-def (position 32:16 32:26)
+            (variable (position 32:16 32:26) $desugar$2 (position <built-in>) (expr
+              (invocation (position 32:16 32:26) $default$0 (position <built-in>) (
+                (simple-var-ref (position 32:16 32:17) $desugar$0 (position <built-in>))
+                (simple-var-ref (position 32:24 32:25) $desugar$1 (position <built-in>)))))))
+          (invocation (position 32:16 32:26) lang.xml (position 32:16 32:26) slice (position 32:18 32:23) (
+            (simple-var-ref (position 32:16 32:17) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 32:24 32:25) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 32:16 32:26) $desugar$2 (position <built-in>))))))))
+      (expression-stmt (position 33:5 33:33)
+        (invocation (position 33:5 33:32) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (expression-thunk (position 33:16 33:31)
+          (var-def (position 33:26 33:27)
+            (variable (position 33:26 33:27) $desugar$3 (position <built-in>) (expr
+              (simple-var-ref (position 33:26 33:27) x (position 33:26 33:27)))))
+          (var-def (position 33:29 33:30)
+            (variable (position 33:29 33:30) $desugar$4 (position <built-in>) (expr
+              (literal (position 33:29 33:30) 2))))
+          (var-def (position 33:16 33:31)
+            (variable (position 33:16 33:31) $desugar$5 (position <built-in>) (expr
+              (invocation (position 33:16 33:31) $default$0 (position <built-in>) (
+                (simple-var-ref (position 33:26 33:27) $desugar$3 (position <built-in>))
+                (simple-var-ref (position 33:29 33:30) $desugar$4 (position <built-in>)))))))
+          (invocation (position 33:16 33:31) xml (position 33:16 33:19) slice (position 33:20 33:25) (
+            (simple-var-ref (position 33:26 33:27) $desugar$3 (position <built-in>))
+            (simple-var-ref (position 33:29 33:30) $desugar$4 (position <built-in>))
+            (simple-var-ref (position 33:16 33:31) $desugar$5 (position <built-in>))))))))
+      (expression-stmt (position 34:5 34:46)
+        (invocation (position 34:5 34:45) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (expression-thunk (position 34:16 34:44)
+          (var-def (position 34:26 34:27)
+            (variable (position 34:26 34:27) $desugar$6 (position <built-in>) (expr
+              (simple-var-ref (position 34:26 34:27) x (position 34:26 34:27)))))
+          (var-def (position 34:42 34:43)
+            (variable (position 34:42 34:43) $desugar$7 (position <built-in>) (expr
+              (literal (position 34:42 34:43) 1))))
+          (var-def (position 34:16 34:44)
+            (variable (position 34:16 34:44) $desugar$8 (position <built-in>) (expr
+              (invocation (position 34:16 34:44) $default$0 (position <built-in>) (
+                (simple-var-ref (position 34:26 34:27) $desugar$6 (position <built-in>))
+                (simple-var-ref (position 34:42 34:43) $desugar$7 (position <built-in>)))))))
+          (invocation (position 34:16 34:44) xml (position 34:16 34:19) slice (position 34:20 34:25) (
+            (simple-var-ref (position 34:26 34:27) $desugar$6 (position <built-in>))
+            (simple-var-ref (position 34:42 34:43) $desugar$7 (position <built-in>))
+            (simple-var-ref (position 34:16 34:44) $desugar$8 (position <built-in>))))))))
+      (expression-stmt (position 35:5 35:37)
+        (invocation (position 35:5 35:36) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:35) lang.xml (position 35:16 35:35) length (position 35:27 35:33) (
+            (expression-thunk (position 35:16 35:26)
+            (var-def (position 35:16 35:17)
+              (variable (position 35:16 35:17) $desugar$9 (position <built-in>) (expr
+                (simple-var-ref (position 35:16 35:17) x (position 35:16 35:17)))))
+            (var-def (position 35:24 35:25)
+              (variable (position 35:24 35:25) $desugar$10 (position <built-in>) (expr
+                (literal (position 35:24 35:25) 3))))
+            (var-def (position 35:16 35:26)
+              (variable (position 35:16 35:26) $desugar$11 (position <built-in>) (expr
+                (invocation (position 35:16 35:26) $default$0 (position <built-in>) (
+                  (simple-var-ref (position 35:16 35:17) $desugar$9 (position <built-in>))
+                  (simple-var-ref (position 35:24 35:25) $desugar$10 (position <built-in>)))))))
+            (invocation (position 35:16 35:26) lang.xml (position 35:16 35:26) slice (position 35:18 35:23) (
+              (simple-var-ref (position 35:16 35:17) $desugar$9 (position <built-in>))
+              (simple-var-ref (position 35:24 35:25) $desugar$10 (position <built-in>))
+              (simple-var-ref (position 35:16 35:26) $desugar$11 (position <built-in>))))))))))
+      (var-def (position 36:5 36:56)
+        (variable (position 36:5 36:56) comments (position 36:22 36:30) (type
+          (constrained-type (position 36:5 36:21)
+            (builtin-ref-type (position 36:5 36:21) xml)
+            (user-defined-type (position 36:9 36:20) xml (position 36:9 36:12) Comment (position 36:13 36:20)))) (expr
+          (xml-sequence-literal (position 36:33 36:55)
+            (xml-comment-literal (position 36:38 36:46) p)
+            (xml-comment-literal (position 36:46 36:54) q)))))
+      (var-def (position 37:36 37:44)
+        (variable (position 37:36 37:44) $desugar$12 (position <built-in>) (expr
+          (simple-var-ref (position 37:36 37:44) comments (position 37:36 37:44)))))
+      (var-def (position 37:51 37:52)
+        (variable (position 37:51 37:52) $desugar$13 (position <built-in>) (expr
+          (literal (position 37:51 37:52) 1))))
+      (var-def (position 37:36 37:53)
+        (variable (position 37:36 37:53) $desugar$14 (position <built-in>) (expr
+          (invocation (position 37:36 37:53) $default$0 (position <built-in>) (
+            (simple-var-ref (position 37:36 37:44) $desugar$12 (position <built-in>))
+            (simple-var-ref (position 37:51 37:52) $desugar$13 (position <built-in>)))))))
+      (var-def (position 37:5 37:54)
+        (variable (position 37:5 37:54) lastComment (position 37:22 37:33) (type
+          (constrained-type (position 37:5 37:21)
+            (builtin-ref-type (position 37:5 37:21) xml)
+            (user-defined-type (position 37:9 37:20) xml (position 37:9 37:12) Comment (position 37:13 37:20)))) (expr
+          (invocation (position 37:36 37:53) lang.xml (position 37:36 37:53) slice (position 37:45 37:50) (
+            (simple-var-ref (position 37:36 37:44) $desugar$12 (position <built-in>))
+            (simple-var-ref (position 37:51 37:52) $desugar$13 (position <built-in>))
+            (simple-var-ref (position 37:36 37:53) $desugar$14 (position <built-in>)))))))
+      (expression-stmt (position 38:5 38:29)
+        (invocation (position 38:5 38:28) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:27) lastComment (position 38:16 38:27)))))
+      (var-def (position 39:5 39:24)
+        (variable (position 39:5 39:24) empty (position 39:9 39:14) (type
+          (value-type (position 39:5 39:8) xml)) (expr
+          (xml-sequence-literal (position 39:17 39:23)))))
+      (expression-stmt (position 40:5 40:41)
+        (invocation (position 40:5 40:40) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:39) lang.xml (position 40:16 40:39) length (position 40:31 40:37) (
+            (expression-thunk (position 40:16 40:30)
+            (var-def (position 40:16 40:21)
+              (variable (position 40:16 40:21) $desugar$15 (position <built-in>) (expr
+                (simple-var-ref (position 40:16 40:21) empty (position 40:16 40:21)))))
+            (var-def (position 40:28 40:29)
+              (variable (position 40:28 40:29) $desugar$16 (position <built-in>) (expr
+                (literal (position 40:28 40:29) 0))))
+            (var-def (position 40:16 40:30)
+              (variable (position 40:16 40:30) $desugar$17 (position <built-in>) (expr
+                (invocation (position 40:16 40:30) $default$0 (position <built-in>) (
+                  (simple-var-ref (position 40:16 40:21) $desugar$15 (position <built-in>))
+                  (simple-var-ref (position 40:28 40:29) $desugar$16 (position <built-in>)))))))
+            (invocation (position 40:16 40:30) lang.xml (position 40:16 40:30) slice (position 40:22 40:27) (
+              (simple-var-ref (position 40:16 40:21) $desugar$15 (position <built-in>))
+              (simple-var-ref (position 40:28 40:29) $desugar$16 (position <built-in>))
+              (simple-var-ref (position 40:16 40:30) $desugar$17 (position <built-in>))))))))))
+      (var-def (position 41:5 41:35)
+        (variable (position 41:5 41:35) r (position 41:9 41:10) (type
+          (value-type (position 41:5 41:8) xml)) (expr
+          (xml-element-literal (position 41:18 41:33) r
+            (xml-sequence-literal (position 41:18 41:33)
+              (xml-element-literal (position 41:21 41:25) p)
+              (xml-element-literal (position 41:25 41:29) q))))))
+      (expression-stmt (position 42:5 42:30)
+        (invocation (position 42:5 42:29) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:28) lang.xml (position 42:16 42:28) map (position 42:16 42:28) (
+            (invocation (position 42:16 42:28) lang.xml (position 42:16 42:28) elements (position 42:16 42:28) (
+              (simple-var-ref (position 42:16 42:17) r (position 42:16 42:17))
+              (literal (position 42:16 42:28) <nil>)))
+            (lambda (position 42:16 42:28)
+              (function (position 42:16 42:28) $xmlStep$main$0 (position 42:16 42:28) (
+                (variable (position 42:16 42:28) $xmlStepItem (position 42:16 42:28))) ()
+                (expr-function-body (position 42:16 42:28)
+                  (expression-thunk (position 42:19 42:28)
+                  (var-def (position 42:16 42:28)
+                    (variable (position 42:16 42:28) $desugar$0 (position <built-in>) (expr
+                      (invocation (position 42:16 42:28) lang.xml (position 42:16 42:28) getChildren (position 42:16 42:28) (
+                        (simple-var-ref (position 42:16 42:28) $xmlStepItem (position 42:16 42:28)))))))
+                  (var-def (position 42:26 42:27)
+                    (variable (position 42:26 42:27) $desugar$1 (position <built-in>) (expr
+                      (literal (position 42:26 42:27) 1))))
+                  (var-def (position 42:19 42:28)
+                    (variable (position 42:19 42:28) $desugar$2 (position <built-in>) (expr
+                      (invocation (position 42:19 42:28) $default$0 (position <built-in>) (
+                        (simple-var-ref (position 42:16 42:28) $desugar$0 (position <built-in>))
+                        (simple-var-ref (position 42:26 42:27) $desugar$1 (position <built-in>)))))))
+                  (invocation (position 42:19 42:28) lang.xml (position 42:19 42:28) slice (position 42:20 42:25) (
+                    (simple-var-ref (position 42:16 42:28) $desugar$0 (position <built-in>))
+                    (simple-var-ref (position 42:26 42:27) $desugar$1 (position <built-in>))
+                    (simple-var-ref (position 42:19 42:28) $desugar$2 (position <built-in>)))))))))))))
+      (var-def (position 45:29 45:36)
+        (variable (position 45:29 45:36) $desugar$18 (position <built-in>) (expr
+          (invocation (position 45:29 45:36) items (position 45:29 45:34) ()))))
+      (var-def (position 45:43 45:44)
+        (variable (position 45:43 45:44) $desugar$19 (position <built-in>) (expr
+          (literal (position 45:43 45:44) 1))))
+      (var-def (position 45:29 45:45)
+        (variable (position 45:29 45:45) $desugar$20 (position <built-in>) (expr
+          (invocation (position 45:29 45:45) $default$0 (position <built-in>) (
+            (simple-var-ref (position 45:29 45:36) $desugar$18 (position <built-in>))
+            (simple-var-ref (position 45:43 45:44) $desugar$19 (position <built-in>)))))))
+      (var-def (position 45:5 45:46)
+        (variable (position 45:5 45:46) tail (position 45:22 45:26) (type
+          (constrained-type (position 45:5 45:21)
+            (builtin-ref-type (position 45:5 45:21) xml)
+            (user-defined-type (position 45:9 45:20) xml (position 45:9 45:12) Element (position 45:13 45:20)))) (expr
+          (invocation (position 45:29 45:45) lang.xml (position 45:29 45:45) slice (position 45:37 45:42) (
+            (simple-var-ref (position 45:29 45:36) $desugar$18 (position <built-in>))
+            (simple-var-ref (position 45:43 45:44) $desugar$19 (position <built-in>))
+            (simple-var-ref (position 45:29 45:45) $desugar$20 (position <built-in>)))))))
+      (expression-stmt (position 46:5 46:22)
+        (invocation (position 46:5 46:21) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (simple-var-ref (position 46:16 46:20) tail (position 46:16 46:20)))))
+      (expression-stmt (position 47:5 47:25)
+        (invocation (position 47:5 47:24) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:23) counter (position 47:16 47:23))))))))

@@ -1,33 +1,33 @@
 (Base
   (Base.$resource$get$0
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (literal Base get )
-            (simple-var-ref id)))))
+      (expression-stmt (position 22:9 22:38)
+        (invocation (position 22:9 22:37) io (position 22:9 22:11) println (position 22:12 22:19) (
+          (binary-expr (position 22:20 22:36) +
+            (literal (position 22:20 22:31) Base get )
+            (simple-var-ref (position 22:34 22:36) id (position 22:34 22:36))))))
     )
   )
 )
 (Derived
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access tag
-          (simple-var-ref self))
-        (literal 2))
+      (assignment (position 33:9 33:22)
+        (field-based-access (position 33:9 33:17) tag (position 33:14 33:17)
+          (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+        (literal (position 33:20 33:21) 2))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (user-defined-type Derived)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access tag
-          (simple-var-ref d)))))
+    (var-def (position 38:5 38:24)
+      (variable (position 38:5 38:24) d (position 38:13 38:14) (type
+        (user-defined-type (position 38:5 38:12) Derived (position 38:5 38:12))) (expr
+        (new (position 38:17 38:23) ()))))
+    (expression-stmt (position 39:5 39:23)
+      (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (field-based-access (position 39:16 39:21) tag (position 39:18 39:21)
+          (simple-var-ref (position 39:16 39:17) d (position 39:16 39:17))))))
   )
 )

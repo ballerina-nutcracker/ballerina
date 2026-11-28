@@ -1,70 +1,73 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field i
-        (union-type
-          (user-defined-type I)
-          (value-type null))
-        (literal <nil>))
-      (field x
-        (value-type int)
-        (literal 7))))
-  (type-definition I
-    (record-type
-      (field h
-        (union-type
-          (user-defined-type C)
-          (user-defined-type D))
-        (new (
-          (mapping-constructor-expr))))))
-  (class-definition C
-    (variable v (type
-      (value-type int)))
-    (function init (
-      (variable r (type
-        (user-defined-type R)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access v
-            (simple-var-ref self))
-          (field-based-access x
-            (simple-var-ref r))))))
-  (class-definition D
-    (variable s (type
-      (value-type string)))
-    (function init (
-      (variable s (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access s
-            (simple-var-ref self))
-          (simple-var-ref s)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (user-defined-type I)) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable h (type
-          (union-type
-            (user-defined-type C)
-            (user-defined-type D))) (expr
-          (field-based-access h
-            (simple-var-ref i)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref h)
-          (user-defined-type C))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access v
-                (simple-var-ref h)))))) ())
-      (block-stmt))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:4) R (position 18:6 18:7)
+    (record-type (position 18:8 21:3)
+      (field (position 19:5 19:15) i
+        (union-type (position 19:5 19:7)
+          (user-defined-type (position 19:5 19:6) I (position 19:5 19:6))
+          (value-type (position 19:6 19:7) null))
+        (literal (position 19:12 19:14) <nil>))
+      (field (position 20:5 20:15) x
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:14) 7))))
+  (type-definition (position 23:1 25:4) I (position 23:6 23:7)
+    (record-type (position 23:8 25:3)
+      (field (position 24:5 24:21) h
+        (union-type (position 24:5 24:8)
+          (user-defined-type (position 24:5 24:6) C (position 24:5 24:6))
+          (user-defined-type (position 24:7 24:8) D (position 24:7 24:8)))
+        (new (position 24:13 24:20) (
+          (mapping-constructor-expr (position 24:17 24:19)))))))
+  (class-definition (position 27:1 33:2) C (position 27:16 27:17)
+    (variable (position 28:5 28:17) v (position 28:15 28:16) (type
+      (value-type (position 28:11 28:14) int)))
+    (function (position 30:5 32:6) init (position 30:23 30:27) (
+      (variable (position 30:28 30:31) r (position 30:30 30:31) (type
+        (user-defined-type (position 30:28 30:29) R (position 30:28 30:29))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 30:33 32:6)
+        (assignment (position 31:9 31:22)
+          (field-based-access (position 31:9 31:15) v (position 31:14 31:15)
+            (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+          (field-based-access (position 31:18 31:21) x (position 31:20 31:21)
+            (simple-var-ref (position 31:18 31:19) r (position 31:18 31:19)))))))
+  (class-definition (position 35:1 41:2) D (position 35:16 35:17)
+    (variable (position 36:5 36:20) s (position 36:18 36:19) (type
+      (value-type (position 36:11 36:17) string)))
+    (function (position 38:5 40:6) init (position 38:23 38:27) (
+      (variable (position 38:28 38:36) s (position 38:35 38:36) (type
+        (value-type (position 38:28 38:34) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 38:38 40:6)
+        (assignment (position 39:9 39:20)
+          (field-based-access (position 39:9 39:15) s (position 39:14 39:15)
+            (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+          (simple-var-ref (position 39:18 39:19) s (position 39:18 39:19))))))
+  (function (position 43:1 49:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 49:2)
+      (var-def (position 44:5 44:14)
+        (variable (position 44:5 44:14) i (position 44:7 44:8) (type
+          (user-defined-type (position 44:5 44:6) I (position 44:5 44:6))) (expr
+          (mapping-constructor-expr (position 44:11 44:13)))))
+      (var-def (position 45:5 45:17)
+        (variable (position 45:5 45:17) h (position 45:9 45:10) (type
+          (union-type (position 45:5 45:8)
+            (user-defined-type (position 45:5 45:6) C (position 45:5 45:6))
+            (user-defined-type (position 45:7 45:8) D (position 45:7 45:8)))) (expr
+          (field-based-access (position 45:13 45:16) h (position 45:15 45:16)
+            (simple-var-ref (position 45:13 45:14) i (position 45:13 45:14))))))
+      (if (position 46:5 48:6)
+        (type-test-expr is (position 46:8 46:14)
+          (simple-var-ref (position 46:8 46:9) h (position 46:8 46:9))
+          (user-defined-type (position 46:13 46:14) C (position 46:13 46:14)))
+        (block-stmt (position 46:15 48:6)
+          (expression-stmt (position 47:9 47:25)
+            (invocation (position 47:9 47:24) io (position 47:9 47:11) println (position 47:12 47:19) (
+              (field-based-access (position 47:20 47:23) v (position 47:22 47:23)
+                (simple-var-ref (position 47:20 47:21) h (position 47:20 47:21))))))) ())
+      (block-stmt (position 46:5 49:2)))))

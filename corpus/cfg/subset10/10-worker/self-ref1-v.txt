@@ -1,30 +1,31 @@
 (isFuture
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref f)
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type boolean))))
+    (return (position 20:5 20:33)
+      (type-test-expr is (position 20:12 20:32)
+        (simple-var-ref (position 20:12 20:13) f (position 20:12 20:13))
+        (constrained-type (position 20:17 20:32)
+          (builtin-ref-type (position 20:17 20:32) future)
+          (value-type (position 20:24 20:31) boolean))))
   )
 )
 (main
   (bb0 () ()
-    (named-worker w (
-      (value-type boolean))
-      (block-function-body
-        (return
-          (invocation isFuture (
-            (simple-var-ref w))))))
-    (expression-stmt
-      (invocation io println (
-        (literal started))))
+    (named-worker (position 25:5 27:6) w (
+      (return-type-desc (position 25:22 25:29)
+        (value-type (position 25:22 25:29) boolean)))
+      (block-function-body (position 25:30 27:6)
+        (return (position 26:9 26:28)
+          (invocation (position 26:16 26:27) isFuture (position 26:16 26:24) (
+            (simple-var-ref (position 26:25 26:26) w (position 26:25 26:26)))))))
+    (expression-stmt (position 28:5 28:27)
+      (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (literal (position 28:16 28:25) started))))
   )
 )
 (worker w
   (bb0 () ()
-    (return
-      (invocation isFuture (
-        (simple-var-ref w))))
+    (return (position 26:9 26:28)
+      (invocation (position 26:16 26:27) isFuture (position 26:16 26:24) (
+        (simple-var-ref (position 26:25 26:26) w (position 26:25 26:26)))))
   )
 )

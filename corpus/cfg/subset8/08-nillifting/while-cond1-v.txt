@@ -1,29 +1,29 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable current (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) current (position 20:10 20:17) (type
+        (union-type (position 20:5 20:9)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:8 20:9) null))) (expr
+        (literal (position 20:20 20:21) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr !=
-      (binary-expr +
-        (simple-var-ref current)
-        (literal 1))
-      (literal 5))
+    (binary-expr (position 21:11 21:27) !=
+      (binary-expr (position 21:11 21:22) +
+        (simple-var-ref (position 21:11 21:18) current (position 21:11 21:18))
+        (literal (position 21:21 21:22) 1))
+      (literal (position 21:26 21:27) 5))
   )
   (bb2 (bb1) (bb1)
-    (assignment
-      (simple-var-ref current)
-      (binary-expr +
-        (simple-var-ref current)
-        (literal 1)))
+    (assignment (position 22:9 22:31)
+      (simple-var-ref (position 22:9 22:16) current (position 22:9 22:16))
+      (binary-expr (position 22:19 22:30) +
+        (simple-var-ref (position 22:19 22:26) current (position 22:19 22:26))
+        (literal (position 22:29 22:30) 1)))
   )
   (bb3 (bb1) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref current))))
+    (expression-stmt (position 24:5 24:25)
+      (invocation (position 24:5 24:24) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:23) current (position 24:16 24:23)))))
   )
 )

@@ -21,31 +21,34 @@ class C {
 function valid() { C surviving; } // @error duplicate declaration after class recovery
 function independent(int value) returns int => value;
 -- ast --
-(package
-  (class-definition C)
-  (function valid () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (simple-var-ref (bad-identifier)))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 2))))))
-  (function valid () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable surviving (type
-          (user-defined-type C))))))
-  (function independent (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value))))
+(package (position unknown)
+  (class-definition (position 1:1 19:1) C (position 17:7 17:9))
+  (function (position 19:1 20:1) valid (position 19:14 19:19) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:22 20:1)
+      (var-def (position 19:24 19:34)
+        (variable (position 19:24 19:34) x (position 19:28 19:30) (type
+          (value-type (position 19:24 19:28) int)) (expr
+          (simple-var-ref (position 19:32 19:32) (bad-identifier) (position 19:32 19:32)))))
+      (var-def (position 19:34 19:49)
+        (variable (position 19:34 19:49) later (position 19:38 19:44) (type
+          (value-type (position 19:34 19:38) int)) (expr
+          (literal (position 19:46 19:47) 2))))))
+  (function (position 20:1 21:1) valid (position 20:10 20:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:18 21:1)
+      (var-def (position 20:20 20:33)
+        (variable (position 20:20 20:33) surviving (position 20:22 20:31) (type
+          (user-defined-type (position 20:20 20:22) C (position 20:20 20:22)))))))
+  (function (position 21:1 22:1) independent (position 21:10 21:21) (
+    (variable (position 21:22 21:31) value (position 21:26 21:31) (type
+      (value-type (position 21:22 21:26) int)))) (
+    (return-type-desc (position 21:41 21:45)
+      (value-type (position 21:41 21:45) int)))
+    (expr-function-body (position 21:45 22:1)
+      (simple-var-ref (position 21:48 21:53) value (position 21:48 21:53)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> missing-class-brace-e.bal:19:32

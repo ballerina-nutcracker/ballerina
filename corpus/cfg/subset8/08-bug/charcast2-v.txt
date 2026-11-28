@@ -1,40 +1,40 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s1 (type
-        (value-type string)) (expr
-        (literal !))))
-    (var-def
-      (variable t1 (type
-        (value-type string)) (expr
-        (literal ก))))
-    (var-def
-      (variable s2 (type
-        (value-type string)) (expr
-        (literal xy))))
-    (var-def
-      (variable t2 (type
-        (value-type string)) (expr
-        (literal non-immediate string))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref s1)
-          (user-defined-type string Char)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref s2)
-          (user-defined-type string Char)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t1)
-          (user-defined-type string Char)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t2)
-          (user-defined-type string Char)))))
+    (var-def (position 20:5 20:21)
+      (variable (position 20:5 20:21) s1 (position 20:12 20:14) (type
+        (value-type (position 20:5 20:11) string)) (expr
+        (literal (position 20:17 20:20) !))))
+    (var-def (position 21:5 21:28)
+      (variable (position 21:5 21:28) t1 (position 21:12 21:14) (type
+        (value-type (position 21:5 21:11) string)) (expr
+        (literal (position 21:17 21:27) ก))))
+    (var-def (position 22:5 22:22)
+      (variable (position 22:5 22:22) s2 (position 22:12 22:14) (type
+        (value-type (position 22:5 22:11) string)) (expr
+        (literal (position 22:17 22:21) xy))))
+    (var-def (position 23:5 23:40)
+      (variable (position 23:5 23:40) t2 (position 23:12 23:14) (type
+        (value-type (position 23:5 23:11) string)) (expr
+        (literal (position 23:17 23:39) non-immediate string))))
+    (expression-stmt (position 24:5 24:35)
+      (invocation (position 24:5 24:34) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:33)
+          (simple-var-ref (position 24:16 24:18) s1 (position 24:16 24:18))
+          (user-defined-type (position 24:22 24:33) string (position 24:22 24:28) Char (position 24:29 24:33))))))
+    (expression-stmt (position 25:5 25:35)
+      (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:33)
+          (simple-var-ref (position 25:16 25:18) s2 (position 25:16 25:18))
+          (user-defined-type (position 25:22 25:33) string (position 25:22 25:28) Char (position 25:29 25:33))))))
+    (expression-stmt (position 26:5 26:35)
+      (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:33)
+          (simple-var-ref (position 26:16 26:18) t1 (position 26:16 26:18))
+          (user-defined-type (position 26:22 26:33) string (position 26:22 26:28) Char (position 26:29 26:33))))))
+    (expression-stmt (position 27:5 27:35)
+      (invocation (position 27:5 27:34) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-test-expr is (position 27:16 27:33)
+          (simple-var-ref (position 27:16 27:18) t2 (position 27:16 27:18))
+          (user-defined-type (position 27:22 27:33) string (position 27:22 27:28) Char (position 27:29 27:33))))))
   )
 )

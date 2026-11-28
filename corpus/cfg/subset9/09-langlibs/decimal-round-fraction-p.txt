@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.decimal round (
-        (literal 1.23)
-        (literal 2147483649))))
+    (assignment (position 22:5 22:33)
+      (wildcard-binding-pattern (position 22:5 22:6))
+      (invocation (position 22:9 22:32) lang.decimal (position 22:9 22:32) round (position 22:15 22:20) (
+        (literal (position 22:9 22:14) 1.23)
+        (literal (position 22:21 22:31) 2147483649))))
   )
 )

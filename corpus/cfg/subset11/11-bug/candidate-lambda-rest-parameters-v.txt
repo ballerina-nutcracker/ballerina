@@ -1,53 +1,57 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal f)
-            (lambda
-              (function $anonFunc$_0 (
-                (variable n (type
-                  (value-type int)))) (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (binary-expr +
-                      (simple-var-ref n)
-                      (invocation lang.array length (
-                        (simple-var-ref rest)))))))))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref r)
-          (user-defined-type A)))))
-    (type-test-expr is
-      (simple-var-ref r)
-      (user-defined-type A))
+    (var-def (position 21:5 23:8)
+      (variable (position 21:5 23:8) r (position 21:9 21:10) (type
+        (union-type (position 21:5 21:8)
+          (user-defined-type (position 21:5 21:6) A (position 21:5 21:6))
+          (user-defined-type (position 21:7 21:8) B (position 21:7 21:8)))) (expr
+        (mapping-constructor-expr (position 21:13 23:7)
+          (key-value (position 21:14 23:6)
+            (key (position 21:14 21:15)
+              (literal (position 21:14 21:15) f))
+            (lambda (position 21:17 23:6)
+              (function (position 21:17 23:6) $anonFunc$_0 (position <built-in>) (
+                (variable (position 21:26 21:31) n (position 21:30 21:31) (type
+                  (value-type (position 21:26 21:29) int)))
+                (variable (position 21:33 21:47) rest (position 21:43 21:47) (type
+                  (value-type (position 21:33 21:39) string)))) (
+                (return-type-desc (position 21:57 21:60)
+                  (value-type (position 21:57 21:60) int)))
+                (block-function-body (position 21:61 23:6)
+                  (return (position 22:9 22:34)
+                    (binary-expr (position 22:16 22:33) +
+                      (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17))
+                      (invocation (position 22:20 22:33) lang.array (position 22:20 22:33) length (position 22:25 22:31) (
+                        (simple-var-ref (position 22:20 22:24) rest (position 22:20 22:24))))))))))))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:22)
+          (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17))
+          (user-defined-type (position 24:21 24:22) A (position 24:21 24:22))))))
+    (type-test-expr is (position 25:8 25:14)
+      (simple-var-ref (position 25:8 25:9) r (position 25:8 25:9))
+      (user-defined-type (position 25:13 25:14) A (position 25:13 25:14)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable selected (expr
-        (field-based-access f
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation selected (
-          (literal 5)
-          (literal a)
-          (literal b))))))
+    (var-def (position 26:9 26:28)
+      (variable (position 26:9 26:28) selected (position 26:13 26:21) (expr
+        (field-based-access (position 26:24 26:27) f (position 26:26 26:27)
+          (simple-var-ref (position 26:24 26:25) r (position 26:24 26:25))))))
+    (expression-stmt (position 27:9 27:43)
+      (invocation (position 27:9 27:42) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (invocation (position 27:20 27:41) selected (position 27:20 27:28) (
+          (literal (position 27:29 27:30) 5)
+          (literal (position 27:32 27:35) a)
+          (literal (position 27:37 27:40) b))))))
   )
   (bb2 (bb1 bb0) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref n)
-        (invocation lang.array length (
-          (simple-var-ref rest)))))
+    (return (position 22:9 22:34)
+      (binary-expr (position 22:16 22:33) +
+        (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17))
+        (invocation (position 22:20 22:33) lang.array (position 22:20 22:33) length (position 22:25 22:31) (
+          (simple-var-ref (position 22:20 22:24) rest (position 22:20 22:24))))))
   )
 )

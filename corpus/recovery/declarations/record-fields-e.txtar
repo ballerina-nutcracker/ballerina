@@ -77,67 +77,70 @@ type MissingInclusionType record {
 };
 type Valid record {| int a; |};
 -- ast --
-(package
-  (type-definition OpenMissingType
-    (bad-type record (tokens ("record" 17:22 17:28) ("{" 17:29 17:30) (";" 18:6 18:7) ("int" 19:5 19:8) (";" 19:14 19:15) ("}" 20:1 20:2))))
-  (type-definition OpenMissingTypeWithDefault
-    (bad-type record (tokens ("record" 21:33 21:39) ("{" 21:40 21:41) ("=" 22:7 22:8) (";" 22:10 22:11) ("int" 23:5 23:8) (";" 23:14 23:15) ("}" 24:1 24:2))))
-  (type-definition OpenMissingName
-    (bad-type record (tokens ("record" 25:22 25:28) ("{" 25:29 25:30) ("int" 26:5 26:8) (";" 26:8 26:9) ("int" 27:5 27:8) (";" 27:14 27:15) ("}" 28:1 28:2))))
-  (type-definition OpenMissingNameWithDefault
-    (bad-type record (tokens ("record" 29:33 29:39) ("{" 29:40 29:41) ("int" 30:5 30:8) ("=" 30:9 30:10) (";" 30:12 30:13) ("int" 31:5 31:8) (";" 31:14 31:15) ("}" 32:1 32:2))))
-  (type-definition OpenMissingDefault
-    (record-type
-      (field a
-        (value-type int)
-        (simple-var-ref (bad-identifier)))
-      (field valid
-        (value-type int))))
-  (type-definition ClosedMissingType
-    (bad-type record (tokens ("record" 37:24 37:30) ("{|" 37:31 37:33) (";" 38:6 38:7) ("int" 39:5 39:8) (";" 39:14 39:15) ("|}" 40:1 40:3))))
-  (type-definition ClosedMissingTypeWithDefault
-    (bad-type record (tokens ("record" 41:35 41:41) ("{|" 41:42 41:44) ("=" 42:7 42:8) (";" 42:10 42:11) ("int" 43:5 43:8) (";" 43:14 43:15) ("|}" 44:1 44:3))))
-  (type-definition ClosedMissingName
-    (bad-type record (tokens ("record" 45:24 45:30) ("{|" 45:31 45:33) ("int" 46:5 46:8) (";" 46:8 46:9) ("int" 47:5 47:8) (";" 47:14 47:15) ("|}" 48:1 48:3))))
-  (type-definition ClosedMissingNameWithDefault
-    (bad-type record (tokens ("record" 49:35 49:41) ("{|" 49:42 49:44) ("int" 50:5 50:8) ("=" 50:9 50:10) (";" 50:12 50:13) ("int" 51:5 51:8) (";" 51:14 51:15) ("|}" 52:1 52:3))))
-  (type-definition ClosedMissingDefault
-    (record-type
-      (field a
-        (value-type int)
-        (simple-var-ref (bad-identifier)))
-      (field valid
-        (value-type int))))
-  (type-definition OpenMissingSemicolon
-    (record-type
-      (field a
-        (value-type int)
-        (literal 1))
-      (field valid
-        (value-type int))))
-  (type-definition ClosedMissingSemicolon
-    (record-type
-      (field a
-        (value-type int)
-        (literal 1))
-      (field valid
-        (value-type int))))
-  (type-definition OpenInclusionMissingSemicolon
-    (record-type
-      (field valid
-        (value-type int))))
-  (type-definition ClosedInclusionMissingSemicolon
-    (record-type
-      (field valid
-        (value-type int))))
-  (type-definition MissingInclusionType
-    (record-type
-      (field valid
-        (value-type int))))
-  (type-definition Valid
-    (record-type
-      (field a
-        (value-type int)))))
+(package (position unknown)
+  (type-definition (position 1:1 21:1) OpenMissingType (position 17:6 17:22)
+    (bad-type record (position 17:22 20:2) (tokens ("record" 17:22 17:28) ("{" 17:29 17:30) (";" 18:6 18:7) ("int" 19:5 19:8) (";" 19:14 19:15) ("}" 20:1 20:2))))
+  (type-definition (position 21:1 25:1) OpenMissingTypeWithDefault (position 21:6 21:33)
+    (bad-type record (position 21:33 24:2) (tokens ("record" 21:33 21:39) ("{" 21:40 21:41) ("=" 22:7 22:8) (";" 22:10 22:11) ("int" 23:5 23:8) (";" 23:14 23:15) ("}" 24:1 24:2))))
+  (type-definition (position 25:1 29:1) OpenMissingName (position 25:6 25:22)
+    (bad-type record (position 25:22 28:2) (tokens ("record" 25:22 25:28) ("{" 25:29 25:30) ("int" 26:5 26:8) (";" 26:8 26:9) ("int" 27:5 27:8) (";" 27:14 27:15) ("}" 28:1 28:2))))
+  (type-definition (position 29:1 33:1) OpenMissingNameWithDefault (position 29:6 29:33)
+    (bad-type record (position 29:33 32:2) (tokens ("record" 29:33 29:39) ("{" 29:40 29:41) ("int" 30:5 30:8) ("=" 30:9 30:10) (";" 30:12 30:13) ("int" 31:5 31:8) (";" 31:14 31:15) ("}" 32:1 32:2))))
+  (type-definition (position 33:1 37:1) OpenMissingDefault (position 33:6 33:25)
+    (record-type (position 33:25 36:2)
+      (field (position 34:1 35:1) a
+        (value-type (position 34:1 34:9) int)
+        (simple-var-ref (position 34:13 34:13) (bad-identifier) (position 34:13 34:13)))
+      (field (position 35:1 36:1) valid
+        (value-type (position 35:1 35:9) int))))
+  (type-definition (position 37:1 41:1) ClosedMissingType (position 37:6 37:24)
+    (bad-type record (position 37:24 40:3) (tokens ("record" 37:24 37:30) ("{|" 37:31 37:33) (";" 38:6 38:7) ("int" 39:5 39:8) (";" 39:14 39:15) ("|}" 40:1 40:3))))
+  (type-definition (position 41:1 45:1) ClosedMissingTypeWithDefault (position 41:6 41:35)
+    (bad-type record (position 41:35 44:3) (tokens ("record" 41:35 41:41) ("{|" 41:42 41:44) ("=" 42:7 42:8) (";" 42:10 42:11) ("int" 43:5 43:8) (";" 43:14 43:15) ("|}" 44:1 44:3))))
+  (type-definition (position 45:1 49:1) ClosedMissingName (position 45:6 45:24)
+    (bad-type record (position 45:24 48:3) (tokens ("record" 45:24 45:30) ("{|" 45:31 45:33) ("int" 46:5 46:8) (";" 46:8 46:9) ("int" 47:5 47:8) (";" 47:14 47:15) ("|}" 48:1 48:3))))
+  (type-definition (position 49:1 53:1) ClosedMissingNameWithDefault (position 49:6 49:35)
+    (bad-type record (position 49:35 52:3) (tokens ("record" 49:35 49:41) ("{|" 49:42 49:44) ("int" 50:5 50:8) ("=" 50:9 50:10) (";" 50:12 50:13) ("int" 51:5 51:8) (";" 51:14 51:15) ("|}" 52:1 52:3))))
+  (type-definition (position 53:1 57:1) ClosedMissingDefault (position 53:6 53:27)
+    (record-type (position 53:27 56:3)
+      (field (position 54:1 55:1) a
+        (value-type (position 54:1 54:9) int)
+        (simple-var-ref (position 54:13 54:13) (bad-identifier) (position 54:13 54:13)))
+      (field (position 55:1 56:1) valid
+        (value-type (position 55:1 55:9) int))))
+  (type-definition (position 57:1 61:1) OpenMissingSemicolon (position 57:6 57:27)
+    (record-type (position 57:27 60:2)
+      (field (position 58:1 59:1) a
+        (value-type (position 58:1 58:9) int)
+        (literal (position 58:13 59:1) 1))
+      (field (position 59:1 60:1) valid
+        (value-type (position 59:1 59:9) int))))
+  (type-definition (position 61:1 65:1) ClosedMissingSemicolon (position 61:6 61:29)
+    (record-type (position 61:29 64:3)
+      (field (position 62:1 63:1) a
+        (value-type (position 62:1 62:9) int)
+        (literal (position 62:13 63:1) 1))
+      (field (position 63:1 64:1) valid
+        (value-type (position 63:1 63:9) int))))
+  (type-definition (position 65:1 69:1) OpenInclusionMissingSemicolon (position 65:6 65:36)
+    (record-type (position 65:36 68:2)
+      (user-defined-type (position 66:6 67:1) MissingRecordBase (position 66:6 67:1))
+      (field (position 67:1 68:1) valid
+        (value-type (position 67:1 67:9) int))))
+  (type-definition (position 69:1 73:1) ClosedInclusionMissingSemicolon (position 69:6 69:38)
+    (record-type (position 69:38 72:3)
+      (user-defined-type (position 70:6 71:1) MissingRecordBase (position 70:6 71:1))
+      (field (position 71:1 72:1) valid
+        (value-type (position 71:1 71:9) int))))
+  (type-definition (position 73:1 77:1) MissingInclusionType (position 73:6 73:27)
+    (record-type (position 73:27 76:2)
+      (bad-type simple-reference (position 74:6 74:6))
+      (field (position 75:1 76:1) valid
+        (value-type (position 75:1 75:9) int))))
+  (type-definition (position 77:1 78:1) Valid (position 77:6 77:12)
+    (record-type (position 77:12 77:31)
+      (field (position 77:22 77:29) a
+        (value-type (position 77:22 77:26) int)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> record-fields-e.bal:34:13

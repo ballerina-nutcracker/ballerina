@@ -1,41 +1,41 @@
 (P
   (get
     (bb0 () ()
-      (simple-var-ref base)
+      (simple-var-ref (position 25:35 25:39) base (position 25:35 25:39))
     )
   )
   (getField
     (bb0 () ()
-      (field-based-access base
-        (simple-var-ref self))
+      (field-based-access (position 27:40 27:49) base (position 27:45 27:49)
+        (simple-var-ref (position 27:40 27:44) self (position 27:40 27:44)))
     )
   )
   (sum
     (bb0 () ()
-      (binary-expr +
-        (simple-var-ref a)
-        (simple-var-ref b))
+      (binary-expr (position 23:54 23:59) +
+        (simple-var-ref (position 23:54 23:55) a (position 23:54 23:55))
+        (simple-var-ref (position 23:58 23:59) b (position 23:58 23:59)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type P)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sum expr:
-          (simple-var-ref p) (
-          (literal 1) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref p) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation getField expr:
-          (simple-var-ref p) ()))))
+    (var-def (position 31:5 31:15)
+      (variable (position 31:5 31:15) p (position 31:7 31:8) (type
+        (user-defined-type (position 31:5 31:6) P (position 31:5 31:6))) (expr
+        (new (position 31:11 31:14) ()))))
+    (expression-stmt (position 32:5 32:26)
+      (invocation (position 32:5 32:25) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:24) sum (position 32:18 32:21) expr:
+          (simple-var-ref (position 32:16 32:17) p (position 32:16 32:17)) (
+          (literal (position 32:22 32:23) 1) <default> (position 32:16 32:24))))))
+    (expression-stmt (position 33:5 33:25)
+      (invocation (position 33:5 33:24) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:23) get (position 33:18 33:21) expr:
+          (simple-var-ref (position 33:16 33:17) p (position 33:16 33:17)) ()))))
+    (expression-stmt (position 34:5 34:30)
+      (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:28) getField (position 34:18 34:26) expr:
+          (simple-var-ref (position 34:16 34:17) p (position 34:16 34:17)) ()))))
   )
 )

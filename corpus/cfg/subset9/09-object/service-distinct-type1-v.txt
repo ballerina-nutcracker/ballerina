@@ -1,30 +1,30 @@
 (ExplicitListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable broad (type
-          (object-type service)) (expr
-          (simple-var-ref svc))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref broad)
-            (user-defined-type ServiceType)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation value expr:
-            (simple-var-ref svc) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.array length (
-            (simple-var-ref attachPoint))))))
+      (var-def (position 60:9 60:39)
+        (variable (position 60:9 60:39) broad (position 60:27 60:32) (type
+          (object-type (position 60:9 60:26) service)) (expr
+          (simple-var-ref (position 60:35 60:38) svc (position 60:35 60:38)))))
+      (expression-stmt (position 61:9 61:42)
+        (invocation (position 61:9 61:41) io (position 61:9 61:11) println (position 61:12 61:19) (
+          (type-test-expr is (position 61:20 61:40)
+            (simple-var-ref (position 61:20 61:25) broad (position 61:20 61:25))
+            (user-defined-type (position 61:29 61:40) ServiceType (position 61:29 61:40))))))
+      (expression-stmt (position 62:9 62:33)
+        (invocation (position 62:9 62:32) io (position 62:9 62:11) println (position 62:12 62:19) (
+          (invocation (position 62:20 62:31) value (position 62:24 62:29) expr:
+            (simple-var-ref (position 62:20 62:23) svc (position 62:20 62:23)) ()))))
+      (expression-stmt (position 63:9 63:42)
+        (invocation (position 63:9 63:41) io (position 63:9 63:11) println (position 63:12 63:19) (
+          (invocation (position 63:20 63:40) lang.array (position 63:20 63:40) length (position 63:32 63:38) (
+            (simple-var-ref (position 63:20 63:31) attachPoint (position 63:20 63:31)))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 67:9 67:21)
+        (variable (position 67:9 67:21) _ (position 67:13 67:14) (expr
+          (simple-var-ref (position 67:17 67:20) svc (position 67:17 67:20)))))
     )
   )
   (gracefulStop
@@ -40,30 +40,30 @@
 (Listener
   (attach
     (bb0 () ()
-      (var-def
-        (variable broad (type
-          (object-type service)) (expr
-          (simple-var-ref svc))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref broad)
-            (user-defined-type ServiceType)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation value expr:
-            (simple-var-ref svc) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.array length (
-            (simple-var-ref attachPoint))))))
+      (var-def (position 24:9 24:39)
+        (variable (position 24:9 24:39) broad (position 24:27 24:32) (type
+          (object-type (position 24:9 24:26) service)) (expr
+          (simple-var-ref (position 24:35 24:38) svc (position 24:35 24:38)))))
+      (expression-stmt (position 25:9 25:42)
+        (invocation (position 25:9 25:41) io (position 25:9 25:11) println (position 25:12 25:19) (
+          (type-test-expr is (position 25:20 25:40)
+            (simple-var-ref (position 25:20 25:25) broad (position 25:20 25:25))
+            (user-defined-type (position 25:29 25:40) ServiceType (position 25:29 25:40))))))
+      (expression-stmt (position 26:9 26:33)
+        (invocation (position 26:9 26:32) io (position 26:9 26:11) println (position 26:12 26:19) (
+          (invocation (position 26:20 26:31) value (position 26:24 26:29) expr:
+            (simple-var-ref (position 26:20 26:23) svc (position 26:20 26:23)) ()))))
+      (expression-stmt (position 27:9 27:42)
+        (invocation (position 27:9 27:41) io (position 27:9 27:11) println (position 27:12 27:19) (
+          (invocation (position 27:20 27:40) lang.array (position 27:20 27:40) length (position 27:32 27:38) (
+            (simple-var-ref (position 27:20 27:31) attachPoint (position 27:20 27:31)))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 31:9 31:21)
+        (variable (position 31:9 31:21) _ (position 31:13 31:14) (expr
+          (simple-var-ref (position 31:17 31:20) svc (position 31:17 31:20)))))
     )
   )
   (gracefulStop
@@ -78,20 +78,20 @@
 )
 (increment
   (bb0 () ()
-    (return
-      (binary-expr +
-        (field-based-access base
-          (simple-var-ref self))
-        (literal 1)))
+    (return (position 50:9 50:30)
+      (binary-expr (position 50:16 50:29) +
+        (field-based-access (position 50:16 50:25) base (position 50:21 50:25)
+          (simple-var-ref (position 50:16 50:20) self (position 50:16 50:20)))
+        (literal (position 50:28 50:29) 1)))
   )
 )
 (increment
   (bb0 () ()
-    (return
-      (binary-expr +
-        (field-based-access base
-          (simple-var-ref self))
-        (literal 1)))
+    (return (position 86:9 86:30)
+      (binary-expr (position 86:16 86:29) +
+        (field-based-access (position 86:16 86:25) base (position 86:21 86:25)
+          (simple-var-ref (position 86:16 86:20) self (position 86:16 86:20)))
+        (literal (position 86:28 86:29) 1)))
   )
 )
 (main
@@ -99,15 +99,15 @@
 )
 (value
   (bb0 () ()
-    (return
-      (invocation increment expr:
-        (simple-var-ref self) ()))
+    (return (position 54:9 54:33)
+      (invocation (position 54:16 54:32) increment (position 54:21 54:30) expr:
+        (simple-var-ref (position 54:16 54:20) self (position 54:16 54:20)) ()))
   )
 )
 (value
   (bb0 () ()
-    (return
-      (invocation increment expr:
-        (simple-var-ref self) ()))
+    (return (position 90:9 90:33)
+      (invocation (position 90:16 90:32) increment (position 90:21 90:30) expr:
+        (simple-var-ref (position 90:16 90:20) self (position 90:16 90:20)) ()))
   )
 )

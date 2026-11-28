@@ -1,28 +1,28 @@
 (C
   (f
     (bb0 () ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref self))
-          (literal 1)))
+      (return (position 29:9 29:27)
+        (binary-expr (position 29:16 29:26) +
+          (field-based-access (position 29:16 29:22) x (position 29:21 29:22)
+            (simple-var-ref (position 29:16 29:20) self (position 29:16 29:20)))
+          (literal (position 29:25 29:26) 1)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (user-defined-type T)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access x
-          (simple-var-ref t)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f expr:
-          (simple-var-ref t) ()))))
+    (var-def (position 34:5 34:19)
+      (variable (position 34:5 34:19) t (position 34:7 34:8) (type
+        (user-defined-type (position 34:5 34:6) T (position 34:5 34:6))) (expr
+        (new (position 34:11 34:18)
+          (user-defined-type (position 34:15 34:16) C (position 34:15 34:16)) ()))))
+    (expression-stmt (position 35:5 35:21)
+      (invocation (position 35:5 35:20) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (field-based-access (position 35:16 35:19) x (position 35:18 35:19)
+          (simple-var-ref (position 35:16 35:17) t (position 35:16 35:17))))))
+    (expression-stmt (position 36:5 36:23)
+      (invocation (position 36:5 36:22) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:21) f (position 36:18 36:19) expr:
+          (simple-var-ref (position 36:16 36:17) t (position 36:16 36:17)) ()))))
   )
 )

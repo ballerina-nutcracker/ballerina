@@ -1,31 +1,31 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 22:5 22:15)
+      (variable (position 22:5 22:15) i (position 22:9 22:10) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (literal (position 22:13 22:14) 0))))
   )
   (bb1 (bb0 bb5) (bb2 bb3)
-    (binary-expr >=
-      (simple-var-ref i)
-      (literal 0))
+    (binary-expr (position 23:11 23:17) >=
+      (simple-var-ref (position 23:11 23:12) i (position 23:11 23:12))
+      (literal (position 23:16 23:17) 0))
   )
   (bb2 (bb1) (bb4 bb5)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
-    (assignment
-      (simple-var-ref i)
-      (binary-expr +
-        (simple-var-ref i)
-        (literal 1)))
-    (binary-expr ==
-      (simple-var-ref i)
-      (literal 2))
+    (expression-stmt (position 26:9 26:23)
+      (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (simple-var-ref (position 26:20 26:21) i (position 26:20 26:21)))))
+    (assignment (position 27:9 27:19)
+      (simple-var-ref (position 27:9 27:10) i (position 27:9 27:10))
+      (binary-expr (position 27:13 27:18) +
+        (simple-var-ref (position 27:13 27:14) i (position 27:13 27:14))
+        (literal (position 27:17 27:18) 1)))
+    (binary-expr (position 28:12 28:18) ==
+      (simple-var-ref (position 28:12 28:13) i (position 28:12 28:13))
+      (literal (position 28:17 28:18) 2))
   )
   (bb3 (bb1 bb4) ())
   (bb4 (bb2) (bb3)
-    (break)
+    (break (position 29:13 29:19))
   )
   (bb5 (bb2) (bb1))
 )

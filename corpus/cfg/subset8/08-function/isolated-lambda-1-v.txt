@@ -1,160 +1,169 @@
 (capturedParam
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref n))))))))
-    (return
-      (invocation f ()))
+    (var-def (position 21:5 23:7)
+      (variable (position 21:5 23:7) f (position 21:38 21:39) (type
+        (function-type (position 21:5 21:37) () (
+          (value-type (position 21:34 21:37) int)))) (expr
+        (lambda (position 21:42 23:6)
+          (function (position 21:42 23:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 21:71 21:74)
+              (value-type (position 21:71 21:74) int)))
+            (block-function-body (position 21:75 23:6)
+              (return (position 22:9 22:18)
+                (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))))))))
+    (return (position 24:5 24:16)
+      (invocation (position 24:12 24:15) f (position 24:12 24:13) ()))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable noCapture (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_4 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (literal 10))))))))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (literal 20))))
-    (var-def
-      (variable capturedFinal (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_5 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref x))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation noCapture ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation capturedFinal ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation capturedParam (
-          (literal 30))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation nestedLayeredCapture (
-          (literal 40))))))
+    (var-def (position 41:5 43:7)
+      (variable (position 41:5 43:7) noCapture (position 41:38 41:47) (type
+        (function-type (position 41:5 41:37) () (
+          (value-type (position 41:34 41:37) int)))) (expr
+        (lambda (position 41:50 43:6)
+          (function (position 41:50 43:6) $anonFunc$_4 (position <built-in>) () (
+            (return-type-desc (position 41:79 41:82)
+              (value-type (position 41:79 41:82) int)))
+            (block-function-body (position 41:83 43:6)
+              (return (position 42:9 42:19)
+                (literal (position 42:16 42:18) 10))))))))
+    (var-def (position 45:5 45:22)
+      (variable (position 45:5 45:22) x (position 45:15 45:16) (type
+        (value-type (position 45:11 45:14) int)) (expr
+        (literal (position 45:19 45:21) 20))))
+    (var-def (position 46:5 48:7)
+      (variable (position 46:5 48:7) capturedFinal (position 46:38 46:51) (type
+        (function-type (position 46:5 46:37) () (
+          (value-type (position 46:34 46:37) int)))) (expr
+        (lambda (position 46:54 48:6)
+          (function (position 46:54 48:6) $anonFunc$_5 (position <built-in>) () (
+            (return-type-desc (position 46:83 46:86)
+              (value-type (position 46:83 46:86) int)))
+            (block-function-body (position 46:87 48:6)
+              (return (position 47:9 47:18)
+                (simple-var-ref (position 47:16 47:17) x (position 47:16 47:17)))))))))
+    (expression-stmt (position 50:5 50:29)
+      (invocation (position 50:5 50:28) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:27) noCapture (position 50:16 50:25) ()))))
+    (expression-stmt (position 51:5 51:33)
+      (invocation (position 51:5 51:32) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (invocation (position 51:16 51:31) capturedFinal (position 51:16 51:29) ()))))
+    (expression-stmt (position 52:5 52:35)
+      (invocation (position 52:5 52:34) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (invocation (position 52:16 52:33) capturedParam (position 52:16 52:29) (
+          (literal (position 52:30 52:32) 30))))))
+    (expression-stmt (position 53:5 53:42)
+      (invocation (position 53:5 53:41) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (invocation (position 53:16 53:40) nestedLayeredCapture (position 53:16 53:36) (
+          (literal (position 53:37 53:39) 40))))))
   )
 )
 (nestedLayeredCapture
   (bb0 () ()
-    (var-def
-      (variable f1 (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_1 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable f2 (type
-                  (function-type () (
-                    (value-type int)))) (expr
-                  (lambda
-                    (function $anonFunc$_2 () (
-                      (value-type int))
-                      (block-function-body
-                        (var-def
-                          (variable f3 (type
-                            (function-type () (
-                              (value-type int)))) (expr
-                            (lambda
-                              (function $anonFunc$_3 () (
-                                (value-type int))
-                                (block-function-body
-                                  (return
-                                    (simple-var-ref n))))))))
-                        (return
-                          (invocation f3 ()))))))))
-              (return
-                (invocation f2 ()))))))))
-    (return
-      (invocation f1 ()))
+    (var-def (position 28:5 36:7)
+      (variable (position 28:5 36:7) f1 (position 28:29 28:31) (type
+        (function-type (position 28:5 28:28) () (
+          (value-type (position 28:25 28:28) int)))) (expr
+        (lambda (position 28:34 36:6)
+          (function (position 28:34 36:6) $anonFunc$_1 (position <built-in>) () (
+            (return-type-desc (position 28:54 28:57)
+              (value-type (position 28:54 28:57) int)))
+            (block-function-body (position 28:58 36:6)
+              (var-def (position 29:9 34:11)
+                (variable (position 29:9 34:11) f2 (position 29:42 29:44) (type
+                  (function-type (position 29:9 29:41) () (
+                    (value-type (position 29:38 29:41) int)))) (expr
+                  (lambda (position 29:47 34:10)
+                    (function (position 29:47 34:10) $anonFunc$_2 (position <built-in>) () (
+                      (return-type-desc (position 29:76 29:79)
+                        (value-type (position 29:76 29:79) int)))
+                      (block-function-body (position 29:80 34:10)
+                        (var-def (position 30:13 32:15)
+                          (variable (position 30:13 32:15) f3 (position 30:46 30:48) (type
+                            (function-type (position 30:13 30:45) () (
+                              (value-type (position 30:42 30:45) int)))) (expr
+                            (lambda (position 30:51 32:14)
+                              (function (position 30:51 32:14) $anonFunc$_3 (position <built-in>) () (
+                                (return-type-desc (position 30:80 30:83)
+                                  (value-type (position 30:80 30:83) int)))
+                                (block-function-body (position 30:84 32:14)
+                                  (return (position 31:17 31:26)
+                                    (simple-var-ref (position 31:24 31:25) n (position 31:24 31:25)))))))))
+                        (return (position 33:13 33:25)
+                          (invocation (position 33:20 33:24) f3 (position 33:20 33:22) ()))))))))
+              (return (position 35:9 35:21)
+                (invocation (position 35:16 35:20) f2 (position 35:16 35:18) ()))))))))
+    (return (position 37:5 37:17)
+      (invocation (position 37:12 37:16) f1 (position 37:12 37:14) ()))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (simple-var-ref n))
+    (return (position 22:9 22:18)
+      (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (var-def
-      (variable f2 (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_2 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable f3 (type
-                  (function-type () (
-                    (value-type int)))) (expr
-                  (lambda
-                    (function $anonFunc$_3 () (
-                      (value-type int))
-                      (block-function-body
-                        (return
-                          (simple-var-ref n))))))))
-              (return
-                (invocation f3 ()))))))))
-    (return
-      (invocation f2 ()))
+    (var-def (position 29:9 34:11)
+      (variable (position 29:9 34:11) f2 (position 29:42 29:44) (type
+        (function-type (position 29:9 29:41) () (
+          (value-type (position 29:38 29:41) int)))) (expr
+        (lambda (position 29:47 34:10)
+          (function (position 29:47 34:10) $anonFunc$_2 (position <built-in>) () (
+            (return-type-desc (position 29:76 29:79)
+              (value-type (position 29:76 29:79) int)))
+            (block-function-body (position 29:80 34:10)
+              (var-def (position 30:13 32:15)
+                (variable (position 30:13 32:15) f3 (position 30:46 30:48) (type
+                  (function-type (position 30:13 30:45) () (
+                    (value-type (position 30:42 30:45) int)))) (expr
+                  (lambda (position 30:51 32:14)
+                    (function (position 30:51 32:14) $anonFunc$_3 (position <built-in>) () (
+                      (return-type-desc (position 30:80 30:83)
+                        (value-type (position 30:80 30:83) int)))
+                      (block-function-body (position 30:84 32:14)
+                        (return (position 31:17 31:26)
+                          (simple-var-ref (position 31:24 31:25) n (position 31:24 31:25)))))))))
+              (return (position 33:13 33:25)
+                (invocation (position 33:20 33:24) f3 (position 33:20 33:22) ()))))))))
+    (return (position 35:9 35:21)
+      (invocation (position 35:16 35:20) f2 (position 35:16 35:18) ()))
   )
 )
 ($anonFunc$_2
   (bb0 () ()
-    (var-def
-      (variable f3 (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_3 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref n))))))))
-    (return
-      (invocation f3 ()))
+    (var-def (position 30:13 32:15)
+      (variable (position 30:13 32:15) f3 (position 30:46 30:48) (type
+        (function-type (position 30:13 30:45) () (
+          (value-type (position 30:42 30:45) int)))) (expr
+        (lambda (position 30:51 32:14)
+          (function (position 30:51 32:14) $anonFunc$_3 (position <built-in>) () (
+            (return-type-desc (position 30:80 30:83)
+              (value-type (position 30:80 30:83) int)))
+            (block-function-body (position 30:84 32:14)
+              (return (position 31:17 31:26)
+                (simple-var-ref (position 31:24 31:25) n (position 31:24 31:25)))))))))
+    (return (position 33:13 33:25)
+      (invocation (position 33:20 33:24) f3 (position 33:20 33:22) ()))
   )
 )
 ($anonFunc$_3
   (bb0 () ()
-    (return
-      (simple-var-ref n))
+    (return (position 31:17 31:26)
+      (simple-var-ref (position 31:24 31:25) n (position 31:24 31:25)))
   )
 )
 ($anonFunc$_4
   (bb0 () ()
-    (return
-      (literal 10))
+    (return (position 42:9 42:19)
+      (literal (position 42:16 42:18) 10))
   )
 )
 ($anonFunc$_5
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 47:9 47:18)
+      (simple-var-ref (position 47:16 47:17) x (position 47:16 47:17)))
   )
 )

@@ -1,38 +1,39 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v1 (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable v2 (type
-          (array-type
-            (value-type any) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref v2) (
-          (simple-var-ref v1))))
-      (var-def
-        (variable v3 (type
-          (array-type
-            (union-type
-              (value-type any)
-              (error-type)) dimensions: 1 ([]))) (expr
-          (type-conversion-expr
-            (index-based-access
-              (simple-var-ref v2)
-              (literal 0))
-            (array-type
-              (union-type
-                (value-type any)
-                (error-type)) dimensions: 1 ([]))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref v3)
-          (literal 0))
-        (literal true)))))
+  (function (position 17:1 23:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 23:2)
+      (var-def (position 18:5 18:19)
+        (variable (position 18:5 18:19) v1 (position 18:11 18:13) (type
+          (array-type (position 18:5 18:10)
+            (value-type (position 18:5 18:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 18:16 18:18)))))
+      (var-def (position 19:5 19:19)
+        (variable (position 19:5 19:19) v2 (position 19:11 19:13) (type
+          (array-type (position 19:5 19:10)
+            (value-type (position 19:5 19:8) any) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 19:16 19:18)))))
+      (expression-stmt (position 20:5 20:17)
+        (invocation (position 20:5 20:16) push (position 20:8 20:12) expr:
+          (simple-var-ref (position 20:5 20:7) v2 (position 20:5 20:7)) (
+          (simple-var-ref (position 20:13 20:15) v1 (position 20:13 20:15)))))
+      (var-def (position 21:5 21:45)
+        (variable (position 21:5 21:45) v3 (position 21:19 21:21) (type
+          (array-type (position 21:5 21:18)
+            (union-type (position 21:6 21:15)
+              (value-type (position 21:6 21:9) any)
+              (error-type (position 21:10 21:15))) dimensions: 1 ([]))) (expr
+          (type-conversion-expr (position 21:24 21:44)
+            (index-based-access (position 21:39 21:44)
+              (simple-var-ref (position 21:39 21:41) v2 (position 21:39 21:41))
+              (literal (position 21:42 21:43) 0))
+            (array-type (position 21:25 21:38)
+              (union-type (position 21:26 21:35)
+                (value-type (position 21:26 21:29) any)
+                (error-type (position 21:30 21:35))) dimensions: 1 ([]))))))
+      (assignment (position 22:5 22:18)
+        (index-based-access (position 22:5 22:10)
+          (simple-var-ref (position 22:5 22:7) v3 (position 22:5 22:7))
+          (literal (position 22:8 22:9) 0))
+        (literal (position 22:13 22:17) true)))))

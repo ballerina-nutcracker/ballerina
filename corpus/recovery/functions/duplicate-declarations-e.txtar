@@ -19,19 +19,22 @@ function method() returns int; // @error missing body
 function method() returns int; // @error duplicate declaration and missing body
 function surviving(int value) returns int => value;
 -- ast --
-(package
-  (function method () (
-    (value-type int))
-    (extern-function-body))
-  (function method () (
-    (value-type int))
-    (extern-function-body))
-  (function surviving (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value))))
+(package (position unknown)
+  (function (position 1:1 18:1) method (position 17:10 17:16) () (
+    (return-type-desc (position 17:27 17:30)
+      (value-type (position 17:27 17:30) int)))
+    (extern-function-body (position 17:30 18:1)))
+  (function (position 18:1 19:1) method (position 18:10 18:16) () (
+    (return-type-desc (position 18:27 18:30)
+      (value-type (position 18:27 18:30) int)))
+    (extern-function-body (position 18:30 19:1)))
+  (function (position 19:1 20:1) surviving (position 19:10 19:19) (
+    (variable (position 19:20 19:29) value (position 19:24 19:29) (type
+      (value-type (position 19:20 19:24) int)))) (
+    (return-type-desc (position 19:39 19:43)
+      (value-type (position 19:39 19:43) int)))
+    (expr-function-body (position 19:43 20:1)
+      (simple-var-ref (position 19:46 19:51) value (position 19:46 19:51)))))
 -- stderr --
 error[SEMANTIC_ERROR]: redeclared symbol 'method'
   --> duplicate-declarations-e.bal:17:10

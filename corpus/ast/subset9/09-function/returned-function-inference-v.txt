@@ -1,233 +1,248 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition ReturnedFunction
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (type-definition ReturnedAlias
-    (user-defined-type ReturnedFunction))
-  (type-definition DeclaredFunction
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (function getFunction (
-    (variable outerArg (type
-      (value-type int)) (expr
-      (literal 1)))) (
-    (user-defined-type ReturnedAlias))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref outerArg))))
-      (return
-        (lambda
-          (function $anonFunc$_0 (
-            (variable implementationArg (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref implementationArg))))))))
-  (class-definition Factory
-    (function create (
-      (variable methodArg (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (function-type (
-        (value-type int)) (
-        (value-type int))))
-      (block-function-body
-        (var-def
-          (variable _ (type
-            (value-type int)) (expr
-            (simple-var-ref methodArg))))
-        (return
-          (lambda
-            (function $anonFunc$_1 (
-              (variable implementationArg (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (simple-var-ref implementationArg)))))))))
-  (class-definition RemoteFactory
-    (function $remote$create (
-      (variable remoteOuterArg (type
-        (value-type int)) (expr
-        (literal 5)))) (
-      (function-type (
-        (value-type int)) (
-        (value-type int))))
-      (block-function-body
-        (var-def
-          (variable _ (type
-            (value-type int)) (expr
-            (simple-var-ref remoteOuterArg))))
-        (return
-          (lambda
-            (function $anonFunc$_2 (
-              (variable implementationArg (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (simple-var-ref implementationArg)))))))))
-  (variable moduleFunction (expr
-    (invocation getFunction ())))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable inferred (expr
-          (invocation getFunction ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation inferred ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation inferred (
-            (named-arg returnedArg
-              (literal 11)))))))
-      (var-def
-        (variable grouped (expr
-          (group-expr
-            (invocation getFunction ())))))
-      (expression-stmt
-        (invocation io println (
-          (invocation grouped (
-            (named-arg returnedArg
-              (literal 12)))))))
-      (var-def
-        (variable inferredAgain (expr
-          (invocation getFunction (
-            (named-arg outerArg
-              (literal 3)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation inferredAgain (
-            (named-arg returnedArg
-              (literal 13)))))))
-      (var-def
-        (variable inferredDefaultOuter (expr
-          (invocation getFunction ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation inferredDefaultOuter (
-            (named-arg returnedArg
-              (literal 14)))))))
-      (var-def
-        (variable factory (type
-          (user-defined-type Factory)) (expr
-          (new ()))))
-      (var-def
-        (variable fromMethod (expr
-          (invocation create expr:
-            (simple-var-ref factory) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromMethod ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromMethod (
-            (named-arg methodReturnedArg
-              (literal 31)))))))
-      (var-def
-        (variable fromMethodAgain (expr
-          (invocation create expr:
-            (simple-var-ref factory) (
-            (named-arg methodArg
-              (literal 4)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromMethodAgain (
-            (named-arg methodReturnedArg
-              (literal 32)))))))
-      (var-def
-        (variable remoteFactory (type
-          (user-defined-type RemoteFactory)) (expr
-          (new ()))))
-      (var-def
-        (variable fromRemoteMethod (expr
-          (remote-method-call create expr:
-            (simple-var-ref remoteFactory) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromRemoteMethod ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromRemoteMethod (
-            (named-arg remoteReturnedArg
-              (literal 51)))))))
-      (var-def
-        (variable fromRemoteMethodAgain (expr
-          (remote-method-call create expr:
-            (simple-var-ref remoteFactory) (
-            (named-arg remoteOuterArg
-              (literal 6)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromRemoteMethodAgain (
-            (named-arg remoteReturnedArg
-              (literal 52)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation moduleFunction ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation moduleFunction (
-            (named-arg returnedArg
-              (literal 15)))))))
-      (var-def
-        (variable explicitlyTyped (type
-          (user-defined-type DeclaredFunction)) (expr
-          (invocation getFunction ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation explicitlyTyped ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation explicitlyTyped (
-            (named-arg declaredArg
-              (literal 21)))))))
-      (var-def
-        (variable positiveNarrowed (type
-          (union-type
-            (user-defined-type ReturnedAlias)
-            (value-type string))) (expr
-          (invocation getFunction ()))))
-      (if
-        (type-test-expr is
-          (simple-var-ref positiveNarrowed)
-          (user-defined-type ReturnedAlias))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation positiveNarrowed (
-                (named-arg returnedArg
-                  (literal 16)))))))) ())
-      (block-stmt
-        (var-def
-          (variable negatedNarrowed (type
-            (union-type
-              (user-defined-type ReturnedAlias)
-              (value-type string))) (expr
-            (invocation getFunction ()))))
-        (if
-          (type-test-expr !is
-            (simple-var-ref negatedNarrowed)
-            (user-defined-type ReturnedAlias))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal unexpected))))) (
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (invocation negatedNarrowed ()))))
-            (expression-stmt
-              (invocation io println (
-                (invocation negatedNarrowed (
-                  (named-arg returnedArg
-                    (literal 17))))))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:67) ReturnedFunction (position 19:6 19:22)
+    (function-type (position 19:23 19:66) (
+      (function-type-param (position 19:33 19:53) returnedArg (position 19:37 19:48)
+        (value-type (position 19:33 19:36) int)
+        (literal (position 19:51 19:53) 10))) (
+      (value-type (position 19:63 19:66) int))))
+  (type-definition (position 20:1 20:37) ReturnedAlias (position 20:6 20:19)
+    (user-defined-type (position 20:20 20:36) ReturnedFunction (position 20:20 20:36)))
+  (type-definition (position 21:1 21:67) DeclaredFunction (position 21:6 21:22)
+    (function-type (position 21:23 21:66) (
+      (function-type-param (position 21:33 21:53) declaredArg (position 21:37 21:48)
+        (value-type (position 21:33 21:36) int)
+        (literal (position 21:51 21:53) 20))) (
+      (value-type (position 21:63 21:66) int))))
+  (function (position 23:1 28:2) getFunction (position 23:10 23:21) (
+    (variable (position 23:22 23:38) outerArg (position 23:26 23:34) (type
+      (value-type (position 23:22 23:25) int)) (expr
+      (literal (position 23:37 23:38) 1)))) (
+    (return-type-desc (position 23:48 23:61)
+      (user-defined-type (position 23:48 23:61) ReturnedAlias (position 23:48 23:61))))
+    (block-function-body (position 23:62 28:2)
+      (var-def (position 24:5 24:22)
+        (variable (position 24:5 24:22) _ (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (simple-var-ref (position 24:13 24:21) outerArg (position 24:13 24:21)))))
+      (return (position 25:5 27:7)
+        (lambda (position 25:12 27:6)
+          (function (position 25:12 27:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 25:22 25:43) implementationArg (position 25:26 25:43) (type
+              (value-type (position 25:22 25:25) int)))) (
+            (return-type-desc (position 25:53 25:56)
+              (value-type (position 25:53 25:56) int)))
+            (block-function-body (position 25:57 27:6)
+              (return (position 26:9 26:34)
+                (simple-var-ref (position 26:16 26:33) implementationArg (position 26:16 26:33)))))))))
+  (class-definition (position 30:1 37:2) Factory (position 30:7 30:14)
+    (function (position 31:5 36:6) create (position 31:14 31:20) (
+      (variable (position 31:21 31:38) methodArg (position 31:25 31:34) (type
+        (value-type (position 31:21 31:24) int)) (expr
+        (literal (position 31:37 31:38) 2)))) (
+      (return-type-desc (position 31:48 31:97)
+        (function-type (position 31:48 31:97) (
+          (function-type-param (position 31:58 31:84) methodReturnedArg (position 31:62 31:79)
+            (value-type (position 31:58 31:61) int)
+            (literal (position 31:82 31:84) 30))) (
+          (value-type (position 31:94 31:97) int)))))
+      (block-function-body (position 31:98 36:6)
+        (var-def (position 32:9 32:27)
+          (variable (position 32:9 32:27) _ (position 32:13 32:14) (type
+            (value-type (position 32:9 32:12) int)) (expr
+            (simple-var-ref (position 32:17 32:26) methodArg (position 32:17 32:26)))))
+        (return (position 33:9 35:11)
+          (lambda (position 33:16 35:10)
+            (function (position 33:16 35:10) $anonFunc$_1 (position <built-in>) (
+              (variable (position 33:26 33:47) implementationArg (position 33:30 33:47) (type
+                (value-type (position 33:26 33:29) int)))) (
+              (return-type-desc (position 33:57 33:60)
+                (value-type (position 33:57 33:60) int)))
+              (block-function-body (position 33:61 35:10)
+                (return (position 34:13 34:38)
+                  (simple-var-ref (position 34:20 34:37) implementationArg (position 34:20 34:37))))))))))
+  (class-definition (position 39:1 46:2) RemoteFactory (position 39:14 39:27)
+    (function (position 40:5 45:6) $remote$create (position 40:21 40:27) (
+      (variable (position 40:28 40:50) remoteOuterArg (position 40:32 40:46) (type
+        (value-type (position 40:28 40:31) int)) (expr
+        (literal (position 40:49 40:50) 5)))) (
+      (return-type-desc (position 40:60 40:109)
+        (function-type (position 40:60 40:109) (
+          (function-type-param (position 40:70 40:96) remoteReturnedArg (position 40:74 40:91)
+            (value-type (position 40:70 40:73) int)
+            (literal (position 40:94 40:96) 50))) (
+          (value-type (position 40:106 40:109) int)))))
+      (block-function-body (position 40:110 45:6)
+        (var-def (position 41:9 41:32)
+          (variable (position 41:9 41:32) _ (position 41:13 41:14) (type
+            (value-type (position 41:9 41:12) int)) (expr
+            (simple-var-ref (position 41:17 41:31) remoteOuterArg (position 41:17 41:31)))))
+        (return (position 42:9 44:11)
+          (lambda (position 42:16 44:10)
+            (function (position 42:16 44:10) $anonFunc$_2 (position <built-in>) (
+              (variable (position 42:26 42:47) implementationArg (position 42:30 42:47) (type
+                (value-type (position 42:26 42:29) int)))) (
+              (return-type-desc (position 42:57 42:60)
+                (value-type (position 42:57 42:60) int)))
+              (block-function-body (position 42:61 44:10)
+                (return (position 43:13 43:38)
+                  (simple-var-ref (position 43:20 43:37) implementationArg (position 43:20 43:37))))))))))
+  (variable (position 48:1 48:36) moduleFunction (position 48:5 48:19) (expr
+    (invocation (position 48:22 48:35) getFunction (position 48:22 48:33) ())))
+  (function (position 50:1 96:2) main (position 50:17 50:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 50:24 96:2)
+      (var-def (position 51:5 51:34)
+        (variable (position 51:5 51:34) inferred (position 51:9 51:17) (expr
+          (invocation (position 51:20 51:33) getFunction (position 51:20 51:31) ()))))
+      (expression-stmt (position 52:5 52:28)
+        (invocation (position 52:5 52:27) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:26) inferred (position 52:16 52:24) ()))))
+      (expression-stmt (position 53:5 53:44)
+        (invocation (position 53:5 53:43) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (invocation (position 53:16 53:42) inferred (position 53:16 53:24) (
+            (named-arg (position 53:25 53:41) returnedArg (position 53:25 53:36)
+              (literal (position 53:39 53:41) 11)))))))
+      (var-def (position 55:5 55:35)
+        (variable (position 55:5 55:35) grouped (position 55:9 55:16) (expr
+          (group-expr (position 55:19 55:34)
+            (invocation (position 55:20 55:33) getFunction (position 55:20 55:31) ())))))
+      (expression-stmt (position 56:5 56:43)
+        (invocation (position 56:5 56:42) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:41) grouped (position 56:16 56:23) (
+            (named-arg (position 56:24 56:40) returnedArg (position 56:24 56:35)
+              (literal (position 56:38 56:40) 12)))))))
+      (var-def (position 58:5 58:51)
+        (variable (position 58:5 58:51) inferredAgain (position 58:9 58:22) (expr
+          (invocation (position 58:25 58:50) getFunction (position 58:25 58:36) (
+            (named-arg (position 58:37 58:49) outerArg (position 58:37 58:45)
+              (literal (position 58:48 58:49) 3)))))))
+      (expression-stmt (position 59:5 59:49)
+        (invocation (position 59:5 59:48) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (invocation (position 59:16 59:47) inferredAgain (position 59:16 59:29) (
+            (named-arg (position 59:30 59:46) returnedArg (position 59:30 59:41)
+              (literal (position 59:44 59:46) 13)))))))
+      (var-def (position 60:5 60:46)
+        (variable (position 60:5 60:46) inferredDefaultOuter (position 60:9 60:29) (expr
+          (invocation (position 60:32 60:45) getFunction (position 60:32 60:43) ()))))
+      (expression-stmt (position 61:5 61:56)
+        (invocation (position 61:5 61:55) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (invocation (position 61:16 61:54) inferredDefaultOuter (position 61:16 61:36) (
+            (named-arg (position 61:37 61:53) returnedArg (position 61:37 61:48)
+              (literal (position 61:51 61:53) 14)))))))
+      (var-def (position 63:5 63:27)
+        (variable (position 63:5 63:27) factory (position 63:13 63:20) (type
+          (user-defined-type (position 63:5 63:12) Factory (position 63:5 63:12))) (expr
+          (new (position 63:23 63:26) ()))))
+      (var-def (position 64:5 64:39)
+        (variable (position 64:5 64:39) fromMethod (position 64:9 64:19) (expr
+          (invocation (position 64:22 64:38) create (position 64:30 64:36) expr:
+            (simple-var-ref (position 64:22 64:29) factory (position 64:22 64:29)) ()))))
+      (expression-stmt (position 65:5 65:30)
+        (invocation (position 65:5 65:29) io (position 65:5 65:7) println (position 65:8 65:15) (
+          (invocation (position 65:16 65:28) fromMethod (position 65:16 65:26) ()))))
+      (expression-stmt (position 66:5 66:52)
+        (invocation (position 66:5 66:51) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (invocation (position 66:16 66:50) fromMethod (position 66:16 66:26) (
+            (named-arg (position 66:27 66:49) methodReturnedArg (position 66:27 66:44)
+              (literal (position 66:47 66:49) 31)))))))
+      (var-def (position 67:5 67:57)
+        (variable (position 67:5 67:57) fromMethodAgain (position 67:9 67:24) (expr
+          (invocation (position 67:27 67:56) create (position 67:35 67:41) expr:
+            (simple-var-ref (position 67:27 67:34) factory (position 67:27 67:34)) (
+            (named-arg (position 67:42 67:55) methodArg (position 67:42 67:51)
+              (literal (position 67:54 67:55) 4)))))))
+      (expression-stmt (position 68:5 68:57)
+        (invocation (position 68:5 68:56) io (position 68:5 68:7) println (position 68:8 68:15) (
+          (invocation (position 68:16 68:55) fromMethodAgain (position 68:16 68:31) (
+            (named-arg (position 68:32 68:54) methodReturnedArg (position 68:32 68:49)
+              (literal (position 68:52 68:54) 32)))))))
+      (var-def (position 70:5 70:39)
+        (variable (position 70:5 70:39) remoteFactory (position 70:19 70:32) (type
+          (user-defined-type (position 70:5 70:18) RemoteFactory (position 70:5 70:18))) (expr
+          (new (position 70:35 70:38) ()))))
+      (var-def (position 71:5 71:52)
+        (variable (position 71:5 71:52) fromRemoteMethod (position 71:9 71:25) (expr
+          (remote-method-call (position 71:28 71:51) create (position 71:43 71:49) expr:
+            (simple-var-ref (position 71:28 71:41) remoteFactory (position 71:28 71:41)) ()))))
+      (expression-stmt (position 72:5 72:36)
+        (invocation (position 72:5 72:35) io (position 72:5 72:7) println (position 72:8 72:15) (
+          (invocation (position 72:16 72:34) fromRemoteMethod (position 72:16 72:32) ()))))
+      (expression-stmt (position 73:5 73:58)
+        (invocation (position 73:5 73:57) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (invocation (position 73:16 73:56) fromRemoteMethod (position 73:16 73:32) (
+            (named-arg (position 73:33 73:55) remoteReturnedArg (position 73:33 73:50)
+              (literal (position 73:53 73:55) 51)))))))
+      (var-def (position 74:5 74:75)
+        (variable (position 74:5 74:75) fromRemoteMethodAgain (position 74:9 74:30) (expr
+          (remote-method-call (position 74:33 74:74) create (position 74:48 74:54) expr:
+            (simple-var-ref (position 74:33 74:46) remoteFactory (position 74:33 74:46)) (
+            (named-arg (position 74:55 74:73) remoteOuterArg (position 74:55 74:69)
+              (literal (position 74:72 74:73) 6)))))))
+      (expression-stmt (position 75:5 75:63)
+        (invocation (position 75:5 75:62) io (position 75:5 75:7) println (position 75:8 75:15) (
+          (invocation (position 75:16 75:61) fromRemoteMethodAgain (position 75:16 75:37) (
+            (named-arg (position 75:38 75:60) remoteReturnedArg (position 75:38 75:55)
+              (literal (position 75:58 75:60) 52)))))))
+      (expression-stmt (position 77:5 77:34)
+        (invocation (position 77:5 77:33) io (position 77:5 77:7) println (position 77:8 77:15) (
+          (invocation (position 77:16 77:32) moduleFunction (position 77:16 77:30) ()))))
+      (expression-stmt (position 78:5 78:50)
+        (invocation (position 78:5 78:49) io (position 78:5 78:7) println (position 78:8 78:15) (
+          (invocation (position 78:16 78:48) moduleFunction (position 78:16 78:30) (
+            (named-arg (position 78:31 78:47) returnedArg (position 78:31 78:42)
+              (literal (position 78:45 78:47) 15)))))))
+      (var-def (position 80:5 80:54)
+        (variable (position 80:5 80:54) explicitlyTyped (position 80:22 80:37) (type
+          (user-defined-type (position 80:5 80:21) DeclaredFunction (position 80:5 80:21))) (expr
+          (invocation (position 80:40 80:53) getFunction (position 80:40 80:51) ()))))
+      (expression-stmt (position 81:5 81:35)
+        (invocation (position 81:5 81:34) io (position 81:5 81:7) println (position 81:8 81:15) (
+          (invocation (position 81:16 81:33) explicitlyTyped (position 81:16 81:31) ()))))
+      (expression-stmt (position 82:5 82:51)
+        (invocation (position 82:5 82:50) io (position 82:5 82:7) println (position 82:8 82:15) (
+          (invocation (position 82:16 82:49) explicitlyTyped (position 82:16 82:31) (
+            (named-arg (position 82:32 82:48) declaredArg (position 82:32 82:43)
+              (literal (position 82:46 82:48) 21)))))))
+      (var-def (position 84:5 84:59)
+        (variable (position 84:5 84:59) positiveNarrowed (position 84:26 84:42) (type
+          (union-type (position 84:5 84:25)
+            (user-defined-type (position 84:5 84:18) ReturnedAlias (position 84:5 84:18))
+            (value-type (position 84:19 84:25) string))) (expr
+          (invocation (position 84:45 84:58) getFunction (position 84:45 84:56) ()))))
+      (if (position 85:5 87:6)
+        (type-test-expr is (position 85:8 85:41)
+          (simple-var-ref (position 85:8 85:24) positiveNarrowed (position 85:8 85:24))
+          (user-defined-type (position 85:28 85:41) ReturnedAlias (position 85:28 85:41)))
+        (block-stmt (position 85:42 87:6)
+          (expression-stmt (position 86:9 86:56)
+            (invocation (position 86:9 86:55) io (position 86:9 86:11) println (position 86:12 86:19) (
+              (invocation (position 86:20 86:54) positiveNarrowed (position 86:20 86:36) (
+                (named-arg (position 86:37 86:53) returnedArg (position 86:37 86:48)
+                  (literal (position 86:51 86:53) 16)))))))) ())
+      (block-stmt (position 89:5 96:2)
+        (var-def (position 89:5 89:58)
+          (variable (position 89:5 89:58) negatedNarrowed (position 89:26 89:41) (type
+            (union-type (position 89:5 89:25)
+              (user-defined-type (position 89:5 89:18) ReturnedAlias (position 89:5 89:18))
+              (value-type (position 89:19 89:25) string))) (expr
+            (invocation (position 89:44 89:57) getFunction (position 89:44 89:55) ()))))
+        (if (position 90:5 95:6)
+          (type-test-expr !is (position 90:8 90:41)
+            (simple-var-ref (position 90:8 90:23) negatedNarrowed (position 90:8 90:23))
+            (user-defined-type (position 90:28 90:41) ReturnedAlias (position 90:28 90:41)))
+          (block-stmt (position 90:42 92:6)
+            (expression-stmt (position 91:9 91:34)
+              (invocation (position 91:9 91:33) io (position 91:9 91:11) println (position 91:12 91:19) (
+                (literal (position 91:20 91:32) unexpected))))) (
+          (block-stmt (position 92:12 95:6)
+            (expression-stmt (position 93:9 93:39)
+              (invocation (position 93:9 93:38) io (position 93:9 93:11) println (position 93:12 93:19) (
+                (invocation (position 93:20 93:37) negatedNarrowed (position 93:20 93:35) ()))))
+            (expression-stmt (position 94:9 94:55)
+              (invocation (position 94:9 94:54) io (position 94:9 94:11) println (position 94:12 94:19) (
+                (invocation (position 94:20 94:53) negatedNarrowed (position 94:20 94:35) (
+                  (named-arg (position 94:36 94:52) returnedArg (position 94:36 94:47)
+                    (literal (position 94:50 94:52) 17))))))))))))))

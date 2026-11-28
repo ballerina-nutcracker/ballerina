@@ -33,47 +33,50 @@ function unknownCallable() returns int {
 
 function probe(int value) returns int => value;
 -- ast --
-(package
-  (function inferredCallable () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable unavailable (expr
-          (simple-var-ref missing))))
-      (expression-stmt
-        (invocation unavailable ()))
-      (expression-stmt
-        (invocation probe (
-          (literal later))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 1))))
-      (return
-        (simple-var-ref later))))
-  (function unknownCallable () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable unavailable (type
-          (user-defined-type Unknown))))
-      (expression-stmt
-        (invocation unavailable ()))
-      (expression-stmt
-        (invocation probe (
-          (literal later))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 2))))
-      (return
-        (simple-var-ref later))))
-  (function probe (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value))))
+(package (position unknown)
+  (function (position 1:1 24:1) inferredCallable (position 17:10 17:26) () (
+    (return-type-desc (position 17:37 17:41)
+      (value-type (position 17:37 17:41) int)))
+    (block-function-body (position 17:41 24:1)
+      (var-def (position 18:1 19:1)
+        (variable (position 18:1 19:1) unavailable (position 18:9 18:21) (expr
+          (simple-var-ref (position 18:23 18:30) missing (position 18:23 18:30)))))
+      (expression-stmt (position 19:1 20:1)
+        (invocation (position 19:1 19:18) unavailable (position 19:1 19:16) ()))
+      (expression-stmt (position 20:1 21:1)
+        (invocation (position 20:1 20:19) probe (position 20:1 20:10) (
+          (literal (position 20:11 20:18) later))))
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) later (position 21:9 21:15) (type
+          (value-type (position 21:1 21:9) int)) (expr
+          (literal (position 21:17 21:18) 1))))
+      (return (position 22:1 23:1)
+        (simple-var-ref (position 22:12 22:17) later (position 22:12 22:17)))))
+  (function (position 24:1 32:1) unknownCallable (position 25:10 25:25) () (
+    (return-type-desc (position 25:36 25:40)
+      (value-type (position 25:36 25:40) int)))
+    (block-function-body (position 25:40 32:1)
+      (var-def (position 26:1 27:1)
+        (variable (position 26:1 27:1) unavailable (position 26:13 26:24) (type
+          (user-defined-type (position 26:1 26:13) Unknown (position 26:1 26:13)))))
+      (expression-stmt (position 27:1 28:1)
+        (invocation (position 27:1 27:18) unavailable (position 27:1 27:16) ()))
+      (expression-stmt (position 28:1 29:1)
+        (invocation (position 28:1 28:19) probe (position 28:1 28:10) (
+          (literal (position 28:11 28:18) later))))
+      (var-def (position 29:1 30:1)
+        (variable (position 29:1 30:1) later (position 29:9 29:15) (type
+          (value-type (position 29:1 29:9) int)) (expr
+          (literal (position 29:17 29:18) 2))))
+      (return (position 30:1 31:1)
+        (simple-var-ref (position 30:12 30:17) later (position 30:12 30:17)))))
+  (function (position 32:1 34:1) probe (position 33:10 33:15) (
+    (variable (position 33:16 33:25) value (position 33:20 33:25) (type
+      (value-type (position 33:16 33:20) int)))) (
+    (return-type-desc (position 33:35 33:39)
+      (value-type (position 33:35 33:39) int)))
+    (expr-function-body (position 33:39 34:1)
+      (simple-var-ref (position 33:42 33:47) value (position 33:42 33:47)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missing
   --> unavailable-callable-e.bal:18:23

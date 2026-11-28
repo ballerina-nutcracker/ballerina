@@ -3,10 +3,10 @@
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation f ()))
-    (expression-stmt
-      (invocation io println (
-        (literal ok))))
+    (expression-stmt (position 34:5 34:9)
+      (invocation (position 34:5 34:8) f (position 34:5 34:6) ()))
+    (expression-stmt (position 35:5 35:22)
+      (invocation (position 35:5 35:21) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (literal (position 35:16 35:20) ok))))
   )
 )

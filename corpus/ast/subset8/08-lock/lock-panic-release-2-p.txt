@@ -1,30 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable counter (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function bump () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (binary-expr /
-            (literal 1)
-            (simple-var-ref x)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref counter)
-            (binary-expr +
-              (simple-var-ref counter)
-              (literal 1)))
-          (expression-stmt
-            (invocation bump ())))))))
+  (variable (position 21:1 21:26) counter (position 21:14 21:21) (type
+    (value-type (position 21:10 21:13) int)) (expr
+    (literal (position 21:24 21:25) 0)))
+  (function (position 23:1 26:2) bump (position 23:19 23:23) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:26 26:2)
+      (var-def (position 24:5 24:15)
+        (variable (position 24:5 24:15) x (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (literal (position 24:13 24:14) 0))))
+      (var-def (position 25:5 25:19)
+        (variable (position 25:5 25:19) _ (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (binary-expr (position 25:13 25:18) /
+            (literal (position 25:13 25:14) 1)
+            (simple-var-ref (position 25:17 25:18) x (position 25:17 25:18))))))))
+  (function (position 28:1 33:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 33:2)
+      (lock (position 29:5 32:6)
+        (block-stmt (position 29:10 32:6)
+          (assignment (position 30:9 30:31)
+            (simple-var-ref (position 30:9 30:16) counter (position 30:9 30:16))
+            (binary-expr (position 30:19 30:30) +
+              (simple-var-ref (position 30:19 30:26) counter (position 30:19 30:26))
+              (literal (position 30:29 30:30) 1)))
+          (expression-stmt (position 31:9 31:16)
+            (invocation (position 31:9 31:15) bump (position 31:9 31:13) ())))))))

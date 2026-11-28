@@ -1,33 +1,33 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable value (type
-        (union-type
-          (user-defined-type Operations)
-          (value-type null))) (expr
-        (annot-access-expr operations
-          (simple-var-ref Target)))))
-    (type-test-expr is
-      (simple-var-ref value)
-      (user-defined-type Operations))
+    (var-def (position 145:5 145:44)
+      (variable (position 145:5 145:44) value (position 145:17 145:22) (type
+        (union-type (position 145:5 145:16)
+          (user-defined-type (position 145:5 145:15) Operations (position 145:5 145:15))
+          (value-type (position 145:15 145:16) null))) (expr
+        (annot-access-expr (position 145:25 145:43) operations (position 145:33 145:43)
+          (simple-var-ref (position 145:25 145:31) Target (position 145:25 145:31))))))
+    (type-test-expr is (position 146:8 146:27)
+      (simple-var-ref (position 146:8 146:13) value (position 146:8 146:13))
+      (user-defined-type (position 146:17 146:27) Operations (position 146:17 146:27)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access addInt
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access mulDecimal
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access unsignedRightShift
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access floatToDecimal
-          (simple-var-ref value)))))
+    (expression-stmt (position 147:9 147:34)
+      (invocation (position 147:9 147:33) io (position 147:9 147:11) println (position 147:12 147:19) (
+        (field-based-access (position 147:20 147:32) addInt (position 147:26 147:32)
+          (simple-var-ref (position 147:20 147:25) value (position 147:20 147:25))))))
+    (expression-stmt (position 148:9 148:38)
+      (invocation (position 148:9 148:37) io (position 148:9 148:11) println (position 148:12 148:19) (
+        (field-based-access (position 148:20 148:36) mulDecimal (position 148:26 148:36)
+          (simple-var-ref (position 148:20 148:25) value (position 148:20 148:25))))))
+    (expression-stmt (position 149:9 149:46)
+      (invocation (position 149:9 149:45) io (position 149:9 149:11) println (position 149:12 149:19) (
+        (field-based-access (position 149:20 149:44) unsignedRightShift (position 149:26 149:44)
+          (simple-var-ref (position 149:20 149:25) value (position 149:20 149:25))))))
+    (expression-stmt (position 150:9 150:42)
+      (invocation (position 150:9 150:41) io (position 150:9 150:11) println (position 150:12 150:19) (
+        (field-based-access (position 150:20 150:40) floatToDecimal (position 150:26 150:40)
+          (simple-var-ref (position 150:20 150:25) value (position 150:20 150:25))))))
   )
   (bb2 (bb1 bb0) ())
 )

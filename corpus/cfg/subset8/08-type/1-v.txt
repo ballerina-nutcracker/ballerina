@@ -1,27 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (user-defined-type List)) (expr
-        (list-constructor-expr))))
-    (assignment
-      (index-based-access
-        (simple-var-ref v)
-        (literal 0))
-      (literal 1))
-    (assignment
-      (index-based-access
-        (simple-var-ref v)
-        (literal 1))
-      (list-constructor-expr))
-    (assignment
-      (index-based-access
-        (simple-var-ref v)
-        (literal 2))
-      (error-constructor-expr (
-        (literal whoops))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
+    (var-def (position 23:5 23:17)
+      (variable (position 23:5 23:17) v (position 23:10 23:11) (type
+        (user-defined-type (position 23:5 23:9) List (position 23:5 23:9))) (expr
+        (list-constructor-expr (position 23:14 23:16)))))
+    (assignment (position 24:5 24:14)
+      (index-based-access (position 24:5 24:9)
+        (simple-var-ref (position 24:5 24:6) v (position 24:5 24:6))
+        (literal (position 24:7 24:8) 0))
+      (literal (position 24:12 24:13) 1))
+    (assignment (position 25:5 25:15)
+      (index-based-access (position 25:5 25:9)
+        (simple-var-ref (position 25:5 25:6) v (position 25:5 25:6))
+        (literal (position 25:7 25:8) 1))
+      (list-constructor-expr (position 25:12 25:14)))
+    (assignment (position 26:5 26:28)
+      (index-based-access (position 26:5 26:9)
+        (simple-var-ref (position 26:5 26:6) v (position 26:5 26:6))
+        (literal (position 26:7 26:8) 2))
+      (error-constructor-expr (position 26:12 26:27) (
+        (literal (position 26:18 26:26) whoops))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) v (position 27:16 27:17)))))
   )
 )

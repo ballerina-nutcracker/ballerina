@@ -1,58 +1,61 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang value (as lang.value))
-  (variable data (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref data)
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-  (function replace (
-    (variable xs (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref data)
-            (invocation lang.value clone (
-              (simple-var-ref xs))))))))
-  (function snapshot () (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (lock
-        (block-stmt
-          (return
-            (invocation lang.value clone (
-              (simple-var-ref data))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 5)
-            (literal 6)))))
-      (expression-stmt
-        (invocation replace (
-          (simple-var-ref xs))))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref xs)
-          (literal 7))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref xs))))
-      (expression-stmt
-        (invocation io println (
-          (invocation snapshot ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 36:5 36:15) lang (position 36:5 36:15) array (position 36:5 36:15) (as lang.array (position 36:5 36:15)))
+  (import-package (position unknown) ballerina (position 29:16 29:28) lang (position 29:16 29:28) value (position 29:16 29:28) (as lang.value (position 29:16 29:28)))
+  (variable (position 19:1 19:30) data (position 19:16 19:20) (type
+    (array-type (position 19:10 19:15)
+      (value-type (position 19:10 19:13) int) dimensions: 1 ([]))))
+  (function (position 19:23 19:29) init (position <built-in>) () ()
+    (block-function-body (position 19:23 19:29)
+      (assignment (position 19:23 19:29)
+        (simple-var-ref (position 19:23 19:29) data (position 19:16 19:20))
+        (list-constructor-expr (position 19:23 19:29)
+          (literal (position 19:24 19:25) 1)
+          (literal (position 19:27 19:28) 2)))))
+  (function (position 21:1 25:2) replace (position 21:19 21:26) (
+    (variable (position 21:27 21:35) xs (position 21:33 21:35) (type
+      (array-type (position 21:27 21:32)
+        (value-type (position 21:27 21:30) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:37 25:2)
+      (lock (position 22:5 24:6)
+        (block-stmt (position 22:10 24:6)
+          (assignment (position 23:9 23:27)
+            (simple-var-ref (position 23:9 23:13) data (position 23:9 23:13))
+            (invocation (position 23:16 23:26) lang.value (position 23:16 23:26) clone (position 23:19 23:24) (
+              (simple-var-ref (position 23:16 23:18) xs (position 23:16 23:18)))))))))
+  (function (position 27:1 31:2) snapshot (position 27:19 27:27) () (
+    (return-type-desc (position 27:38 27:43)
+      (array-type (position 27:38 27:43)
+        (value-type (position 27:38 27:41) int) dimensions: 1 ([]))))
+    (block-function-body (position 27:44 31:2)
+      (lock (position 28:5 30:6)
+        (block-stmt (position 28:10 30:6)
+          (return (position 29:9 29:29)
+            (invocation (position 29:16 29:28) lang.value (position 29:16 29:28) clone (position 29:21 29:26) (
+              (simple-var-ref (position 29:16 29:20) data (position 29:16 29:20)))))))))
+  (function (position 33:1 39:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 39:2)
+      (var-def (position 34:5 34:23)
+        (variable (position 34:5 34:23) xs (position 34:11 34:13) (type
+          (array-type (position 34:5 34:10)
+            (value-type (position 34:5 34:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 34:16 34:22)
+            (literal (position 34:17 34:18) 5)
+            (literal (position 34:20 34:21) 6)))))
+      (expression-stmt (position 35:5 35:17)
+        (invocation (position 35:5 35:16) replace (position 35:5 35:12) (
+          (simple-var-ref (position 35:13 35:15) xs (position 35:13 35:15)))))
+      (expression-stmt (position 36:5 36:16)
+        (invocation (position 36:5 36:15) lang.array (position 36:5 36:15) push (position 36:8 36:12) (
+          (simple-var-ref (position 36:5 36:7) xs (position 36:5 36:7))
+          (literal (position 36:13 36:14) 7))))
+      (expression-stmt (position 37:5 37:20)
+        (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:18) xs (position 37:16 37:18)))))
+      (expression-stmt (position 38:5 38:28)
+        (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:26) snapshot (position 38:16 38:24) ())))))))

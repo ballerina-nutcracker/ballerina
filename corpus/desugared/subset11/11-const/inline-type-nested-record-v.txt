@@ -1,38 +1,40 @@
-(package
-  (import-package ballerina io (as io))
-  (function isReadonly (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (expr-function-body
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type readonly))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal [{"y":2}]))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"a":{"y":2}}))))
-      (expression-stmt
-        (invocation io println (
-          (literal [{"y":2},{"y":3}]))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"y":2}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"r":[{"q":{"z":3}}]}))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (index-based-access
-              (index-based-access
-                (index-based-access
-                  (literal {"r":[{"q":{"z":3}}]})
-                  (literal r))
-                (literal 0))
-              (literal q))))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 24:1 24:61) isReadonly (position 24:10 24:20) (
+    (variable (position 24:21 24:26) v (position 24:25 24:26) (type
+      (value-type (position 24:21 24:24) any)))) (
+    (return-type-desc (position 24:36 24:43)
+      (value-type (position 24:36 24:43) boolean)))
+    (expr-function-body (position 24:44 24:61)
+      (type-test-expr is (position 24:47 24:60)
+        (simple-var-ref (position 24:47 24:48) v (position 24:47 24:48))
+        (value-type (position 24:52 24:60) readonly))))
+  (function (position 26:1 33:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 33:2)
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (literal (position 27:16 27:17) [{"y":2}]))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (literal (position 28:16 28:17) {"a":{"y":2}}))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (literal (position 29:16 29:17) [{"y":2},{"y":3}]))))
+      (expression-stmt (position 30:5 30:19)
+        (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (literal (position 30:16 30:17) {"y":2}))))
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (literal (position 31:16 31:17) {"r":[{"q":{"z":3}}]}))))
+      (expression-stmt (position 32:5 32:38)
+        (invocation (position 32:5 32:37) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:36) isReadonly (position 32:16 32:26) (
+            (index-based-access (position 32:27 32:35)
+              (index-based-access (position 32:27 32:33)
+                (index-based-access (position 32:27 32:30)
+                  (literal (position 32:27 32:28) {"r":[{"q":{"z":3}}]})
+                  (literal (position 32:27 32:30) r))
+                (literal (position 32:31 32:32) 0))
+              (literal (position 32:27 32:35) q))))))))))

@@ -19,19 +19,19 @@ type MissingOpenBar record { int a; |}; // @error
 type MissingCloseBar record {| int a; }; // @error
 type Valid record {| int a; |};
 -- ast --
-(package
-  (type-definition MissingOpenBar
-    (record-type
-      (field a
-        (value-type int))))
-  (type-definition MissingCloseBar
-    (record-type
-      (field a
-        (value-type int))))
-  (type-definition Valid
-    (record-type
-      (field a
-        (value-type int)))))
+(package (position unknown)
+  (type-definition (position 1:1 18:1) MissingOpenBar (position 17:6 17:21)
+    (record-type (position 17:21 17:39)
+      (field (position 17:30 17:37) a
+        (value-type (position 17:30 17:34) int))))
+  (type-definition (position 18:1 19:1) MissingCloseBar (position 18:6 18:22)
+    (record-type (position 18:22 18:40)
+      (field (position 18:32 18:39) a
+        (value-type (position 18:32 18:36) int))))
+  (type-definition (position 19:1 20:1) Valid (position 19:6 19:12)
+    (record-type (position 19:12 19:31)
+      (field (position 19:22 19:29) a
+        (value-type (position 19:22 19:26) int)))))
 -- stderr --
 error[SYNTAX_ERROR]: invalid token
   --> record-delimiters-e.bal:17:37

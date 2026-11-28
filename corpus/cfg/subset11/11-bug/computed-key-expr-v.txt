@@ -1,27 +1,28 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable q (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
-          (computed-key-value
-            (index-based-access
-              (group-expr
-                (query-expr
-                  (from-clause
-                    (var-def
-                      (variable x (type
-                        (value-type string))))
-                    (list-constructor-expr
-                      (literal q)))
-                  (select-clause
-                    (simple-var-ref x))))
-              (literal 0))
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref q))))
+    (var-def (position 20:5 20:62)
+      (variable (position 20:5 20:62) q (position 20:14 20:15) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int))) (expr
+        (mapping-constructor-expr (position 20:18 20:61)
+          (computed-key-value (position 20:19 20:60)
+            (key (position 20:20 20:56)
+              (index-based-access (position 20:20 20:56)
+                (group-expr (position 20:20 20:53)
+                  (query-expr (position 20:21 20:52)
+                    (from-clause (position 20:21 20:43)
+                      (var-def (position 20:26 20:34)
+                        (variable (position 20:26 20:34) x (position 20:33 20:34) (type
+                          (value-type (position 20:26 20:32) string))))
+                      (list-constructor-expr (position 20:38 20:43)
+                        (literal (position 20:39 20:42) q)))
+                    (select-clause (position 20:44 20:52)
+                      (simple-var-ref (position 20:51 20:52) x (position 20:51 20:52)))))
+                (literal (position 20:54 20:55) 0)))
+            (literal (position 20:59 20:60) 1))))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) q (position 21:16 21:17)))))
   )
 )

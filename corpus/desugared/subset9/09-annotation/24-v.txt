@@ -1,56 +1,74 @@
-(package
-  (import-package ballerina io (as io))
-  (variable $annotation$0)
-  (annotation parameterMeta
-    (user-defined-type Meta)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 34:41 34:65) $annotation$0 (position 34:41 34:65))
+  (annotation (position 23:1 23:44) parameterMeta (position 23:17 23:30)
+    (user-defined-type (position 23:12 23:16) Meta (position 23:12 23:16))
     (attach-point parameter))
-  (annotation returnMeta
-    (user-defined-type Meta)
+  (annotation (position 24:1 24:38) returnMeta (position 24:17 24:27)
+    (user-defined-type (position 24:12 24:16) Meta (position 24:12 24:16))
     (attach-point return))
-  (type-definition Meta
-    (record-type
-      (field name
-        (value-type string))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref $annotation$0)
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (invocation annotationName ()))))))
-  (function identity (
-    (variable value (type
-      (value-type int)))) (
-    (annotation-attachment returnMeta
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal result))))
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref value))))
-  (function annotationName () (
-    (value-type string))
-    (block-function-body
-      (return
-        (literal runtime-value))))
-  (function runtimeIdentity (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref value))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation identity (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation runtimeIdentity (
-            (literal 84)))))))))
+  (type-definition (position 19:1 21:4) Meta (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (function (position 34:41 34:65) init (position <built-in>) () ()
+    (block-function-body (position 34:41 34:65)
+      (assignment (position 34:41 34:65)
+        (simple-var-ref (position 34:41 34:65) $annotation$0 (position 34:41 34:65))
+        (mapping-constructor-expr (position 34:41 34:65)
+          (key-value (position 34:42 34:64)
+            (key (position 34:42 34:46)
+              (literal (position 34:42 34:46) name))
+            (invocation (position 34:48 34:64) annotationName (position 34:48 34:62) ()))))))
+  (function (position 26:1 28:2) identity (position 26:10 26:18) (
+    (variable (position 26:19 26:59) value (position 26:54 26:59) (type
+      (value-type (position 26:50 26:53) int))
+      (annotation-attachment (position 26:19 26:49) parameterMeta (position 26:20 26:33)
+        (mapping-constructor-expr (position 26:34 26:49)
+          (key-value (position 26:35 26:48)
+            (key (position 26:35 26:39)
+              (literal (position 26:35 26:39) name))
+            (literal (position 26:41 26:48) value)))))) (
+    (return-type-desc (position 26:98 26:101)
+      (annotation-attachment (position 26:69 26:97) returnMeta (position 26:70 26:80)
+        (mapping-constructor-expr (position 26:81 26:97)
+          (key-value (position 26:82 26:96)
+            (key (position 26:82 26:86)
+              (literal (position 26:82 26:86) name))
+            (literal (position 26:88 26:96) result))))
+      (value-type (position 26:98 26:101) int)))
+    (block-function-body (position 26:102 28:2)
+      (return (position 27:5 27:18)
+        (simple-var-ref (position 27:12 27:17) value (position 27:12 27:17)))))
+  (function (position 30:1 32:2) annotationName (position 30:10 30:24) () (
+    (return-type-desc (position 30:35 30:41)
+      (value-type (position 30:35 30:41) string)))
+    (block-function-body (position 30:42 32:2)
+      (return (position 31:5 31:28)
+        (literal (position 31:12 31:27) runtime-value))))
+  (function (position 34:1 36:2) runtimeIdentity (position 34:10 34:25) (
+    (variable (position 34:26 34:75) value (position 34:70 34:75) (type
+      (value-type (position 34:66 34:69) int))
+      (annotation-attachment (position 34:26 34:65) parameterMeta (position 34:27 34:40)
+        (mapping-constructor-expr (position 34:41 34:65)
+          (key-value (position 34:42 34:64)
+            (key (position 34:42 34:46)
+              (literal (position 34:42 34:46) name))
+            (invocation (position 34:48 34:64) annotationName (position 34:48 34:62) ())))))) (
+    (return-type-desc (position 34:85 34:88)
+      (value-type (position 34:85 34:88) int)))
+    (block-function-body (position 34:89 36:2)
+      (return (position 35:5 35:18)
+        (simple-var-ref (position 35:12 35:17) value (position 35:12 35:17)))))
+  (function (position 38:1 41:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 41:2)
+      (expression-stmt (position 39:5 39:30)
+        (invocation (position 39:5 39:29) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:28) identity (position 39:16 39:24) (
+            (literal (position 39:25 39:27) 42))))))
+      (expression-stmt (position 40:5 40:37)
+        (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:35) runtimeIdentity (position 40:16 40:31) (
+            (literal (position 40:32 40:34) 84)))))))))

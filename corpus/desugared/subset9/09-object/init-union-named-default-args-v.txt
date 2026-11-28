@@ -1,137 +1,140 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition Counter
-    (variable label (type
-      (value-type string)))
-    (variable count (type
-      (value-type int)))
-    (function init (
-      (variable label (type
-        (value-type string)) (expr
-        (literal default)))
-      (variable count (type
-        (value-type int)) (expr
-        (literal 5)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal label))
-          (literal ))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal count))
-          (literal 0))
-        (if
-          (binary-expr <
-            (simple-var-ref count)
-            (literal 0))
-          (block-stmt
-            (return
-              (error-constructor-expr (
-                (literal negative count))))) ())
-        (block-stmt
-          (assignment
-            (index-based-access
-              (simple-var-ref self)
-              (literal label))
-            (simple-var-ref label))
-          (assignment
-            (index-based-access
-              (simple-var-ref self)
-              (literal count))
-            (simple-var-ref count)))))
-    (function describe () (
-      (value-type string))
-      (block-function-body
-        (return
-          (string-template-literal
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 34:2) Counter (position 19:7 19:14)
+    (variable (position 20:5 20:31) label (position 20:20 20:25) (type
+      (value-type (position 20:13 20:19) string)))
+    (variable (position 21:5 21:27) count (position 21:17 21:22) (type
+      (value-type (position 21:13 21:16) int)))
+    (function (position 23:5 29:6) init (position 23:14 23:18) (
+      (variable (position 23:19 23:43) label (position 23:26 23:31) (type
+        (value-type (position 23:19 23:25) string)) (expr
+        (literal (position 23:34 23:43) default)))
+      (variable (position 23:45 23:58) count (position 23:49 23:54) (type
+        (value-type (position 23:45 23:48) int)) (expr
+        (literal (position 23:57 23:58) 5)))) (
+      (return-type-desc (position 23:68 23:74)
+        (union-type (position 23:68 23:74)
+          (error-type (position 23:68 23:73))
+          (value-type (position 23:73 23:74) null))))
+      (block-function-body (position 23:75 29:6)
+        (assignment (position 20:28 20:30)
+          (index-based-access (position 20:28 20:30)
+            (simple-var-ref (position 20:28 20:30) self (position <built-in>))
+            (literal (position 20:28 20:30) label))
+          (literal (position 20:28 20:30) ))
+        (assignment (position 21:25 21:26)
+          (index-based-access (position 21:25 21:26)
+            (simple-var-ref (position 21:25 21:26) self (position <built-in>))
+            (literal (position 21:25 21:26) count))
+          (literal (position 21:25 21:26) 0))
+        (if (position 24:9 26:10)
+          (binary-expr (position 24:12 24:21) <
+            (simple-var-ref (position 24:12 24:17) count (position 24:12 24:17))
+            (literal (position 24:20 24:21) 0))
+          (block-stmt (position 24:22 26:10)
+            (return (position 25:13 25:44)
+              (error-constructor-expr (position 25:20 25:43) (
+                (literal (position 25:26 25:42) negative count))))) ())
+        (block-stmt (position 27:9 29:6)
+          (assignment (position 27:9 27:28)
+            (index-based-access (position 27:9 27:19)
+              (simple-var-ref (position 27:9 27:13) self (position 27:9 27:13))
+              (literal (position 27:9 27:19) label))
+            (simple-var-ref (position 27:22 27:27) label (position 27:22 27:27)))
+          (assignment (position 28:9 28:28)
+            (index-based-access (position 28:9 28:19)
+              (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13))
+              (literal (position 28:9 28:19) count))
+            (simple-var-ref (position 28:22 28:27) count (position 28:22 28:27))))))
+    (function (position 31:5 33:6) describe (position 31:14 31:22) () (
+      (return-type-desc (position 31:33 31:39)
+        (value-type (position 31:33 31:39) string)))
+      (block-function-body (position 31:40 33:6)
+        (return (position 32:9 32:53)
+          (string-template-literal (position 32:16 32:52)
             (template-string "")
-            (index-based-access
-              (simple-var-ref self)
-              (literal label))
+            (index-based-access (position 32:26 32:36)
+              (simple-var-ref (position 32:26 32:30) self (position 32:26 32:30))
+              (literal (position 32:26 32:36) label))
             (template-string ":")
-            (index-based-access
-              (simple-var-ref self)
-              (literal count))
+            (index-based-access (position 32:40 32:50)
+              (simple-var-ref (position 32:40 32:44) self (position 32:40 32:44))
+              (literal (position 32:40 32:50) count))
             (template-string ""))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation $default$0 ()))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation $default$1 (
-            (simple-var-ref $desugar$0))))))
-      (var-def
-        (variable defaulted (type
-          (union-type
-            (user-defined-type Counter)
-            (error-type))) (expr
-          (new (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref defaulted)
-          (user-defined-type Counter))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation describe expr:
-                (simple-var-ref defaulted) ()))))) ())
-      (block-stmt
-        (var-def
-          (variable named (type
-            (union-type
-              (user-defined-type Counter)
-              (error-type))) (expr
-            (new (
-              (literal named)
-              (literal 7))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref named)
-            (user-defined-type Counter))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (invocation describe expr:
-                  (simple-var-ref named) ()))))) ())
-        (block-stmt
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation $default$0 ()))))
-          (var-def
-            (variable $desugar$3 (expr
-              (unary-expr -
-                (literal 1)))))
-          (var-def
-            (variable failed (type
-              (union-type
-                (user-defined-type Counter)
-                (error-type))) (expr
-              (new (
-                (simple-var-ref $desugar$2)
-                (simple-var-ref $desugar$3))))))
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref failed)
-                (error-type)))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal default))))
-  (function $default$1 (
-    (variable label (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (literal 5)))))
+  (function (position 36:1 49:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 49:2)
+      (var-def (position 37:31 37:37)
+        (variable (position 37:31 37:37) $desugar$0 (position <built-in>) (expr
+          (invocation (position 37:31 37:37) $default$0 (position <built-in>) ()))))
+      (var-def (position 37:31 37:37)
+        (variable (position 37:31 37:37) $desugar$1 (position <built-in>) (expr
+          (invocation (position 37:31 37:37) $default$1 (position <built-in>) (
+            (simple-var-ref (position 37:31 37:37) $desugar$0 (position <built-in>)))))))
+      (var-def (position 37:5 37:38)
+        (variable (position 37:5 37:38) defaulted (position 37:19 37:28) (type
+          (union-type (position 37:5 37:18)
+            (user-defined-type (position 37:5 37:12) Counter (position 37:5 37:12))
+            (error-type (position 37:13 37:18)))) (expr
+          (new (position 37:31 37:37) (
+            (simple-var-ref (position 37:31 37:37) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 37:31 37:37) $desugar$1 (position <built-in>)))))))
+      (if (position 38:5 40:6)
+        (type-test-expr is (position 38:8 38:28)
+          (simple-var-ref (position 38:8 38:17) defaulted (position 38:8 38:17))
+          (user-defined-type (position 38:21 38:28) Counter (position 38:21 38:28)))
+        (block-stmt (position 38:29 40:6)
+          (expression-stmt (position 39:9 39:42)
+            (invocation (position 39:9 39:41) io (position 39:9 39:11) println (position 39:12 39:19) (
+              (invocation (position 39:20 39:40) describe (position 39:30 39:38) expr:
+                (simple-var-ref (position 39:20 39:29) defaulted (position 39:20 39:29)) ()))))) ())
+      (block-stmt (position 42:5 49:2)
+        (var-def (position 42:5 42:60)
+          (variable (position 42:5 42:60) named (position 42:19 42:24) (type
+            (union-type (position 42:5 42:18)
+              (user-defined-type (position 42:5 42:12) Counter (position 42:5 42:12))
+              (error-type (position 42:13 42:18)))) (expr
+            (new (position 42:27 42:59) (
+              (literal (position 42:40 42:47) named)
+              (literal (position 42:57 42:58) 7))))))
+        (if (position 43:5 45:6)
+          (type-test-expr is (position 43:8 43:24)
+            (simple-var-ref (position 43:8 43:13) named (position 43:8 43:13))
+            (user-defined-type (position 43:17 43:24) Counter (position 43:17 43:24)))
+          (block-stmt (position 43:25 45:6)
+            (expression-stmt (position 44:9 44:38)
+              (invocation (position 44:9 44:37) io (position 44:9 44:11) println (position 44:12 44:19) (
+                (invocation (position 44:20 44:36) describe (position 44:26 44:34) expr:
+                  (simple-var-ref (position 44:20 44:25) named (position 44:20 44:25)) ()))))) ())
+        (block-stmt (position 47:5 49:2)
+          (var-def (position 47:28 47:44)
+            (variable (position 47:28 47:44) $desugar$2 (position <built-in>) (expr
+              (invocation (position 47:28 47:44) $default$0 (position <built-in>) ()))))
+          (var-def (position 47:41 47:43)
+            (variable (position 47:41 47:43) $desugar$3 (position <built-in>) (expr
+              (unary-expr (position 47:41 47:43) -
+                (literal (position 47:42 47:43) 1)))))
+          (var-def (position 47:5 47:45)
+            (variable (position 47:5 47:45) failed (position 47:19 47:25) (type
+              (union-type (position 47:5 47:18)
+                (user-defined-type (position 47:5 47:12) Counter (position 47:5 47:12))
+                (error-type (position 47:13 47:18)))) (expr
+              (new (position 47:28 47:44) (
+                (simple-var-ref (position 47:28 47:44) $desugar$2 (position <built-in>))
+                (simple-var-ref (position 47:41 47:43) $desugar$3 (position <built-in>)))))))
+          (expression-stmt (position 48:5 48:33)
+            (invocation (position 48:5 48:32) io (position 48:5 48:7) println (position 48:8 48:15) (
+              (type-test-expr is (position 48:16 48:31)
+                (simple-var-ref (position 48:16 48:22) failed (position 48:16 48:22))
+                (error-type (position 48:26 48:31))))))))))
+  (function (position 23:34 23:43) $default$0 (position 23:34 23:43) () ()
+    (block-function-body (position 23:34 23:43)
+      (return (position 23:34 23:43)
+        (literal (position 23:34 23:43) default))))
+  (function (position 23:57 23:58) $default$1 (position 23:57 23:58) (
+    (variable (position unknown) label (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 23:57 23:58)
+      (return (position 23:57 23:58)
+        (literal (position 23:57 23:58) 5)))))

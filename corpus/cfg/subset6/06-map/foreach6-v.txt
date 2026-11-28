@@ -1,42 +1,44 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (array-type
-            (value-type int) dimensions: 1 ([])))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))
-          (key-value
-            (literal b)
-            (list-constructor-expr
-              (literal 3)
-              (literal 4)))))))
+    (var-def (position 20:5 20:43)
+      (variable (position 20:5 20:43) m (position 20:16 20:17) (type
+        (constrained-type (position 20:5 20:15)
+          (builtin-ref-type (position 20:5 20:15) map)
+          (array-type (position 20:9 20:14)
+            (value-type (position 20:9 20:12) int) dimensions: 1 ([])))) (expr
+        (mapping-constructor-expr (position 20:20 20:42)
+          (key-value (position 20:21 20:30)
+            (key (position 20:21 20:22)
+              (literal (position 20:21 20:22) a))
+            (list-constructor-expr (position 20:24 20:30)
+              (literal (position 20:25 20:26) 1)
+              (literal (position 20:28 20:29) 2)))
+          (key-value (position 20:32 20:41)
+            (key (position 20:32 20:33)
+              (literal (position 20:32 20:33) b))
+            (list-constructor-expr (position 20:35 20:41)
+              (literal (position 20:36 20:37) 3)
+              (literal (position 20:39 20:40) 4)))))))
   )
   (bb1 (bb0 bb6) (bb2 bb3)
-    (simple-var-ref m)
-    (var-def
-      (variable val (type
-        (array-type
-          (value-type int) dimensions: 1 ([])))))
+    (simple-var-ref (position 21:26 21:27) m (position 21:26 21:27))
+    (var-def (position 21:13 21:22)
+      (variable (position 21:13 21:22) val (position 21:19 21:22) (type
+        (array-type (position 21:13 21:18)
+          (value-type (position 21:13 21:16) int) dimensions: 1 ([])))))
   )
   (bb2 (bb1) (bb4))
   (bb3 (bb1) ())
   (bb4 (bb2 bb5) (bb5 bb6)
-    (simple-var-ref val)
-    (var-def
-      (variable v (type
-        (value-type int))))
+    (simple-var-ref (position 22:26 22:29) val (position 22:26 22:29))
+    (var-def (position 22:17 22:22)
+      (variable (position 22:17 22:22) v (position 22:21 22:22) (type
+        (value-type (position 22:17 22:20) int))))
   )
   (bb5 (bb4) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
+    (expression-stmt (position 23:13 23:27)
+      (invocation (position 23:13 23:26) io (position 23:13 23:15) println (position 23:16 23:23) (
+        (simple-var-ref (position 23:24 23:25) v (position 23:24 23:25)))))
   )
   (bb6 (bb4) (bb1))
 )

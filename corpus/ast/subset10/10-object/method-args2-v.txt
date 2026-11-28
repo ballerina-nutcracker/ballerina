@@ -1,104 +1,111 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Value
-    (object-type
-      (method-decl get public (
-        (param value
-          (value-type int))
-        (param increment
-          (value-type int))) (
-        (value-type int)))))
-  (class-definition ReadonlyValue
-    (function get (
-      (variable value (type
-        (value-type int)))
-      (variable increment (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr +
-            (simple-var-ref value)
-            (simple-var-ref increment))))))
-  (type-definition Caller
-    (object-type client
-      (method-decl $remote$add (
-        (param value
-          (value-type int))
-        (param increment
-          (value-type int))) (
-        (value-type int)))))
-  (class-definition CallerImpl
-    (function $remote$add (
-      (variable value (type
-        (value-type int)))
-      (variable increment (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr +
-            (simple-var-ref value)
-            (simple-var-ref increment))))))
-  (function useReadonly (
-    (variable value (type
-      (intersection-type
-        (value-type readonly)
-        (user-defined-type Value))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (invocation get expr:
-          (simple-var-ref value) (
-          (named-arg value
-            (literal 3)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (user-defined-type Value)) (expr
-          (new
-            (user-defined-type ReadonlyValue) ()))))
-      (var-def
-        (variable narrowed (type
-          (union-type
-            (object-type)
-            (value-type int))) (expr
-          (simple-var-ref value))))
-      (if
-        (type-test-expr is
-          (simple-var-ref narrowed)
-          (object-type
-            (method-decl get public (
-              (param value
-                (value-type int))
-              (param increment
-                (value-type int))) (
-              (value-type int)))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation get expr:
-                (simple-var-ref narrowed) (
-                (literal 5)
-                (literal 4))))))) ())
-      (block-stmt
-        (var-def
-          (variable caller (type
-            (user-defined-type Caller)) (expr
-            (new
-              (user-defined-type CallerImpl) ()))))
-        (var-def
-          (variable result (type
-            (value-type int)) (expr
-            (remote-method-call add expr:
-              (simple-var-ref caller) (
-              (named-arg value
-                (literal 6)))))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref result))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Value (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (method-decl (position 20:5 20:67) get public (
+        (param (position 20:25 20:34) value (position 20:29 20:34)
+          (value-type (position 20:25 20:28) int))
+        (param (position 20:36 20:53) increment (position 20:40 20:49)
+          (value-type (position 20:36 20:39) int)
+          (literal (position 20:52 20:53) 2))) (
+        (value-type (position 20:63 20:66) int)))))
+  (class-definition (position 23:1 27:2) ReadonlyValue (position 23:16 23:29)
+    (function (position 24:5 26:6) get (position 24:21 24:24) (
+      (variable (position 24:25 24:34) value (position 24:29 24:34) (type
+        (value-type (position 24:25 24:28) int)))
+      (variable (position 24:36 24:53) increment (position 24:40 24:49) (type
+        (value-type (position 24:36 24:39) int)) (expr
+        (literal (position 24:52 24:53) 2)))) (
+      (return-type-desc (position 24:63 24:66)
+        (value-type (position 24:63 24:66) int)))
+      (block-function-body (position 24:67 26:6)
+        (return (position 25:9 25:34)
+          (binary-expr (position 25:16 25:33) +
+            (simple-var-ref (position 25:16 25:21) value (position 25:16 25:21))
+            (simple-var-ref (position 25:24 25:33) increment (position 25:24 25:33)))))))
+  (type-definition (position 29:1 31:3) Caller (position 29:6 29:12)
+    (object-type (position 29:13 31:2) client
+      (method-decl (position 30:5 30:67) $remote$add (
+        (param (position 30:25 30:34) value (position 30:29 30:34)
+          (value-type (position 30:25 30:28) int))
+        (param (position 30:36 30:53) increment (position 30:40 30:49)
+          (value-type (position 30:36 30:39) int)
+          (literal (position 30:52 30:53) 2))) (
+        (value-type (position 30:63 30:66) int)))))
+  (class-definition (position 33:1 37:2) CallerImpl (position 33:14 33:24)
+    (function (position 34:5 36:6) $remote$add (position 34:21 34:24) (
+      (variable (position 34:25 34:34) value (position 34:29 34:34) (type
+        (value-type (position 34:25 34:28) int)))
+      (variable (position 34:36 34:53) increment (position 34:40 34:49) (type
+        (value-type (position 34:36 34:39) int)) (expr
+        (literal (position 34:52 34:53) 2)))) (
+      (return-type-desc (position 34:63 34:66)
+        (value-type (position 34:63 34:66) int)))
+      (block-function-body (position 34:67 36:6)
+        (return (position 35:9 35:34)
+          (binary-expr (position 35:16 35:33) +
+            (simple-var-ref (position 35:16 35:21) value (position 35:16 35:21))
+            (simple-var-ref (position 35:24 35:33) increment (position 35:24 35:33)))))))
+  (function (position 39:1 41:2) useReadonly (position 39:10 39:21) (
+    (variable (position 39:22 39:44) value (position 39:39 39:44) (type
+      (intersection-type (position 39:22 39:38)
+        (value-type (position 39:22 39:30) readonly)
+        (user-defined-type (position 39:33 39:38) Value (position 39:33 39:38)))))) (
+    (return-type-desc (position 39:54 39:57)
+      (value-type (position 39:54 39:57) int)))
+    (block-function-body (position 39:58 41:2)
+      (return (position 40:3 40:31)
+        (invocation (position 40:10 40:30) get (position 40:16 40:19) expr:
+          (simple-var-ref (position 40:10 40:15) value (position 40:10 40:15)) (
+          (named-arg (position 40:20 40:29) value (position 40:20 40:25)
+            (literal (position 40:28 40:29) 3)))))))
+  (function (position 43:1 56:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 56:2)
+      (var-def (position 44:2 44:36)
+        (variable (position 44:2 44:36) value (position 44:8 44:13) (type
+          (user-defined-type (position 44:2 44:7) Value (position 44:2 44:7))) (expr
+          (new (position 44:16 44:35)
+            (user-defined-type (position 44:20 44:33) ReadonlyValue (position 44:20 44:33)) ()))))
+      (var-def (position 46:2 46:33)
+        (variable (position 46:2 46:33) narrowed (position 46:16 46:24) (type
+          (union-type (position 46:2 46:15)
+            (object-type (position 46:2 46:11))
+            (value-type (position 46:12 46:15) int))) (expr
+          (simple-var-ref (position 46:27 46:32) value (position 46:27 46:32)))))
+      (if (position 47:5 51:6)
+        (type-test-expr is (position 47:8 49:6)
+          (simple-var-ref (position 47:8 47:16) narrowed (position 47:8 47:16))
+          (object-type (position 47:20 49:6)
+            (method-decl (position 48:9 48:71) get public (
+              (param (position 48:29 48:38) value (position 48:33 48:38)
+                (value-type (position 48:29 48:32) int))
+              (param (position 48:40 48:57) increment (position 48:44 48:53)
+                (value-type (position 48:40 48:43) int)
+                (literal (position 48:56 48:57) 2))) (
+              (value-type (position 48:67 48:70) int)))))
+        (block-stmt (position 49:7 51:6)
+          (expression-stmt (position 50:9 50:40)
+            (invocation (position 50:9 50:39) io (position 50:9 50:11) println (position 50:12 50:19) (
+              (invocation (position 50:20 50:38) get (position 50:29 50:32) expr:
+                (simple-var-ref (position 50:20 50:28) narrowed (position 50:20 50:28)) (
+                (literal (position 50:33 50:34) 5)
+                (literal (position 50:36 50:37) 4))))))) ())
+      (block-stmt (position 53:5 56:2)
+        (var-def (position 53:5 53:38)
+          (variable (position 53:5 53:38) caller (position 53:12 53:18) (type
+            (user-defined-type (position 53:5 53:11) Caller (position 53:5 53:11))) (expr
+            (new (position 53:21 53:37)
+              (user-defined-type (position 53:25 53:35) CallerImpl (position 53:25 53:35)) ()))))
+        (var-def (position 54:2 54:38)
+          (variable (position 54:2 54:38) result (position 54:6 54:12) (type
+            (value-type (position 54:2 54:5) int)) (expr
+            (remote-method-call (position 54:15 54:37) add (position 54:23 54:26) expr:
+              (simple-var-ref (position 54:15 54:21) caller (position 54:15 54:21)) (
+              (named-arg (position 54:27 54:36) value (position 54:27 54:32)
+                (literal (position 54:35 54:36) 6)))))))
+        (expression-stmt (position 55:2 55:21)
+          (invocation (position 55:2 55:20) io (position 55:2 55:4) println (position 55:5 55:12) (
+            (simple-var-ref (position 55:13 55:19) result (position 55:13 55:19)))))))))

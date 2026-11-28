@@ -1,265 +1,278 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (type-definition Person
-    (record-type
-      (field id
-        (value-type int))
-      (field name
-        (value-type string))))
-  (type-definition Department
-    (record-type
-      (field id
-        (value-type int))
-      (field name
-        (value-type string))))
-  (function deptIdOrMissing (
-    (variable dept (type
-      (union-type
-        (user-defined-type Department)
-        (value-type null))))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref dept)
-          (user-defined-type Department))
-        (block-stmt
-          (return
-            (index-based-access
-              (simple-var-ref dept)
-              (literal id)))) ())
-      (block-stmt
-        (return
-          (unary-expr -
-            (literal 1))))))
-  (function deptNameOrNil (
-    (variable dept (type
-      (union-type
-        (user-defined-type Department)
-        (value-type null))))) (
-    (union-type
-      (value-type string)
-      (value-type null)))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref dept)
-          (user-defined-type Department))
-        (block-stmt
-          (return
-            (index-based-access
-              (simple-var-ref dept)
-              (literal name)))) ())
-      (block-stmt
-        (return
-          (literal <nil>)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable people (type
-          (array-type
-            (user-defined-type Person) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (mapping-constructor-expr
-              (key-value
-                (literal id)
-                (literal 1))
-              (key-value
-                (literal name)
-                (literal Alex)))
-            (mapping-constructor-expr
-              (key-value
-                (literal id)
-                (literal 3))
-              (key-value
-                (literal name)
-                (literal Casey)))))))
-      (var-def
-        (variable departments (type
-          (array-type
-            (user-defined-type Department) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (mapping-constructor-expr
-              (key-value
-                (literal id)
-                (literal 1))
-              (key-value
-                (literal name)
-                (literal HR)))))))
-      (var-def
-        (variable $desugar$0 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$1 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable person))
-      (var-def
-        (variable $desugar$2 (expr
-          (simple-var-ref people))))
-      (var-def
-        (variable $desugar$3 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$2))))))
-      (var-def
-        (variable $desugar$4 (expr
-          (numeric-literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$4)
-          (simple-var-ref $desugar$3))
-        (block-stmt
-          (assignment
-            (simple-var-ref person)
-            (index-based-access
-              (simple-var-ref $desugar$2)
-              (simple-var-ref $desugar$4)))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$1)
-              (list-constructor-expr
-                (simple-var-ref person)))))
-          (assignment
-            (simple-var-ref $desugar$4)
-            (binary-expr +
-              (simple-var-ref $desugar$4)
-              (numeric-literal 1)))))
-      (var-def
-        (variable dept))
-      (var-def
-        (variable $desugar$5 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$6 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$1))))))
-      (var-def
-        (variable $desugar$7 (expr
-          (numeric-literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$7)
-          (simple-var-ref $desugar$6))
-        (block-stmt
-          (var-def
-            (variable $desugar$8 (expr
-              (index-based-access
-                (simple-var-ref $desugar$1)
-                (simple-var-ref $desugar$7)))))
-          (assignment
-            (simple-var-ref person)
-            (index-based-access
-              (simple-var-ref $desugar$8)
-              (numeric-literal 0)))
-          (var-def
-            (variable $desugar$9 (expr
-              (index-based-access
-                (simple-var-ref person)
-                (literal id)))))
-          (var-def
-            (variable $desugar$10 (expr
-              (literal false))))
-          (var-def
-            (variable $desugar$11 (expr
-              (simple-var-ref departments))))
-          (var-def
-            (variable $desugar$12 (expr
-              (invocation lang.array length (
-                (simple-var-ref $desugar$11))))))
-          (var-def
-            (variable $desugar$13 (expr
-              (numeric-literal 0))))
-          (while
-            (binary-expr <
-              (simple-var-ref $desugar$13)
-              (simple-var-ref $desugar$12))
-            (block-stmt
-              (assignment
-                (simple-var-ref dept)
-                (index-based-access
-                  (simple-var-ref $desugar$11)
-                  (simple-var-ref $desugar$13)))
-              (if
-                (binary-expr ==
-                  (simple-var-ref $desugar$9)
-                  (invocation deptIdOrMissing (
-                    (simple-var-ref dept))))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$10)
-                    (literal true))
-                  (expression-stmt
-                    (invocation lang.array push (
-                      (simple-var-ref $desugar$5)
-                      (list-constructor-expr
-                        (simple-var-ref person)
-                        (simple-var-ref dept)))))) ())
-              (assignment
-                (simple-var-ref $desugar$13)
-                (binary-expr +
-                  (simple-var-ref $desugar$13)
-                  (numeric-literal 1)))))
-          (if
-            (unary-expr !
-              (simple-var-ref $desugar$10))
-            (block-stmt
-              (expression-stmt
-                (invocation lang.array push (
-                  (simple-var-ref $desugar$5)
-                  (list-constructor-expr
-                    (simple-var-ref person)
-                    (literal <nil>)))))) ())
-          (assignment
-            (simple-var-ref $desugar$7)
-            (binary-expr +
-              (simple-var-ref $desugar$7)
-              (numeric-literal 1)))))
-      (var-def
-        (variable $desugar$14 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$5))))))
-      (var-def
-        (variable $desugar$15 (expr
-          (numeric-literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$15)
-          (simple-var-ref $desugar$14))
-        (block-stmt
-          (var-def
-            (variable $desugar$16 (expr
-              (index-based-access
-                (simple-var-ref $desugar$5)
-                (simple-var-ref $desugar$15)))))
-          (assignment
-            (simple-var-ref person)
-            (index-based-access
-              (simple-var-ref $desugar$16)
-              (numeric-literal 0)))
-          (assignment
-            (simple-var-ref dept)
-            (index-based-access
-              (simple-var-ref $desugar$16)
-              (numeric-literal 1)))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$0)
-              (invocation deptNameOrNil (
-                (simple-var-ref dept))))))
-          (assignment
-            (simple-var-ref $desugar$15)
-            (binary-expr +
-              (simple-var-ref $desugar$15)
-              (numeric-literal 1)))))
-      (var-def
-        (variable joined (type
-          (array-type
-            (union-type
-              (value-type string)
-              (value-type null)) dimensions: 1 ([]))) (expr
-          (simple-var-ref $desugar$0))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref joined)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:12) id
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))))
+  (type-definition (position 24:1 27:4) Department (position 24:6 24:16)
+    (record-type (position 24:17 27:3)
+      (field (position 25:5 25:12) id
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:17) name
+        (value-type (position 26:5 26:11) string))))
+  (function (position 29:1 34:2) deptIdOrMissing (position 29:10 29:25) (
+    (variable (position 29:26 29:42) dept (position 29:38 29:42) (type
+      (union-type (position 29:26 29:37)
+        (user-defined-type (position 29:26 29:36) Department (position 29:26 29:36))
+        (value-type (position 29:36 29:37) null))))) (
+    (return-type-desc (position 29:52 29:55)
+      (value-type (position 29:52 29:55) int)))
+    (block-function-body (position 29:56 34:2)
+      (if (position 30:5 32:6)
+        (type-test-expr is (position 30:8 30:26)
+          (simple-var-ref (position 30:8 30:12) dept (position 30:8 30:12))
+          (user-defined-type (position 30:16 30:26) Department (position 30:16 30:26)))
+        (block-stmt (position 30:27 32:6)
+          (return (position 31:9 31:24)
+            (index-based-access (position 31:16 31:23)
+              (simple-var-ref (position 31:16 31:20) dept (position 31:16 31:20))
+              (literal (position 31:16 31:23) id)))) ())
+      (block-stmt (position 33:5 34:2)
+        (return (position 33:5 33:15)
+          (unary-expr (position 33:12 33:14) -
+            (literal (position 33:13 33:14) 1))))))
+  (function (position 36:1 41:2) deptNameOrNil (position 36:10 36:23) (
+    (variable (position 36:24 36:40) dept (position 36:36 36:40) (type
+      (union-type (position 36:24 36:35)
+        (user-defined-type (position 36:24 36:34) Department (position 36:24 36:34))
+        (value-type (position 36:34 36:35) null))))) (
+    (return-type-desc (position 36:50 36:57)
+      (union-type (position 36:50 36:57)
+        (value-type (position 36:50 36:56) string)
+        (value-type (position 36:56 36:57) null))))
+    (block-function-body (position 36:58 41:2)
+      (if (position 37:5 39:6)
+        (type-test-expr is (position 37:8 37:26)
+          (simple-var-ref (position 37:8 37:12) dept (position 37:8 37:12))
+          (user-defined-type (position 37:16 37:26) Department (position 37:16 37:26)))
+        (block-stmt (position 37:27 39:6)
+          (return (position 38:9 38:26)
+            (index-based-access (position 38:16 38:25)
+              (simple-var-ref (position 38:16 38:20) dept (position 38:16 38:20))
+              (literal (position 38:16 38:25) name)))) ())
+      (block-stmt (position 40:5 41:2)
+        (return (position 40:5 40:15)
+          (literal (position 40:12 40:14) <nil>)))))
+  (function (position 43:1 58:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 58:2)
+      (var-def (position 44:5 47:7)
+        (variable (position 44:5 47:7) people (position 44:14 44:20) (type
+          (array-type (position 44:5 44:13)
+            (user-defined-type (position 44:5 44:11) Person (position 44:5 44:11)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 44:23 47:6)
+            (mapping-constructor-expr (position 45:9 45:30)
+              (key-value (position 45:10 45:15)
+                (key (position 45:10 45:12)
+                  (literal (position 45:10 45:12) id))
+                (literal (position 45:14 45:15) 1))
+              (key-value (position 45:17 45:29)
+                (key (position 45:17 45:21)
+                  (literal (position 45:17 45:21) name))
+                (literal (position 45:23 45:29) Alex)))
+            (mapping-constructor-expr (position 46:9 46:31)
+              (key-value (position 46:10 46:15)
+                (key (position 46:10 46:12)
+                  (literal (position 46:10 46:12) id))
+                (literal (position 46:14 46:15) 3))
+              (key-value (position 46:17 46:30)
+                (key (position 46:17 46:21)
+                  (literal (position 46:17 46:21) name))
+                (literal (position 46:23 46:30) Casey)))))))
+      (var-def (position 48:5 50:7)
+        (variable (position 48:5 50:7) departments (position 48:18 48:29) (type
+          (array-type (position 48:5 48:17)
+            (user-defined-type (position 48:5 48:15) Department (position 48:5 48:15)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 48:32 50:6)
+            (mapping-constructor-expr (position 49:9 49:28)
+              (key-value (position 49:10 49:15)
+                (key (position 49:10 49:12)
+                  (literal (position 49:10 49:12) id))
+                (literal (position 49:14 49:15) 1))
+              (key-value (position 49:17 49:27)
+                (key (position 49:17 49:21)
+                  (literal (position 49:17 49:21) name))
+                (literal (position 49:23 49:27) HR)))))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$0 (position <built-in>) (expr
+          (list-constructor-expr (position 52:24 55:35)))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$1 (position <built-in>) (expr
+          (list-constructor-expr (position 52:24 55:35)))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) person (position 52:33 52:39)))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$2 (position <built-in>) (expr
+          (simple-var-ref (position 52:43 52:49) people (position 52:43 52:49)))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$3 (position <built-in>) (expr
+          (invocation (position 52:24 55:35) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 52:24 55:35) $desugar$2 (position <built-in>)))))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$4 (position <built-in>) (expr
+          (numeric-literal (position 52:24 55:35) 0))))
+      (while (position 52:24 55:35)
+        (binary-expr (position 52:24 55:35) <
+          (simple-var-ref (position 52:24 55:35) $desugar$4 (position <built-in>))
+          (simple-var-ref (position 52:24 55:35) $desugar$3 (position <built-in>)))
+        (block-stmt (position 52:24 55:35)
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))
+            (index-based-access (position 52:24 55:35)
+              (simple-var-ref (position 52:24 55:35) $desugar$2 (position <built-in>))
+              (simple-var-ref (position 52:24 55:35) $desugar$4 (position <built-in>))))
+          (expression-stmt (position 52:24 55:35)
+            (invocation (position 52:24 55:35) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 52:24 55:35) $desugar$1 (position <built-in>))
+              (list-constructor-expr (position 52:24 55:35)
+                (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))))))
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) $desugar$4 (position <built-in>))
+            (binary-expr (position 52:24 55:35) +
+              (simple-var-ref (position 52:24 55:35) $desugar$4 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 1))))
+        (on-fail (position 52:24 55:35)))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) dept (position 53:24 53:28)))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$5 (position <built-in>) (expr
+          (list-constructor-expr (position 52:24 55:35)))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$6 (position <built-in>) (expr
+          (invocation (position 52:24 55:35) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 52:24 55:35) $desugar$1 (position <built-in>)))))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$7 (position <built-in>) (expr
+          (numeric-literal (position 52:24 55:35) 0))))
+      (while (position 52:24 55:35)
+        (binary-expr (position 52:24 55:35) <
+          (simple-var-ref (position 52:24 55:35) $desugar$7 (position <built-in>))
+          (simple-var-ref (position 52:24 55:35) $desugar$6 (position <built-in>)))
+        (block-stmt (position 52:24 55:35)
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$8 (position <built-in>) (expr
+              (index-based-access (position 52:24 55:35)
+                (simple-var-ref (position 52:24 55:35) $desugar$1 (position <built-in>))
+                (simple-var-ref (position 52:24 55:35) $desugar$7 (position <built-in>))))))
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))
+            (index-based-access (position 52:24 55:35)
+              (simple-var-ref (position 52:24 55:35) $desugar$8 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 0)))
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$9 (position <built-in>) (expr
+              (index-based-access (position 54:12 54:21)
+                (simple-var-ref (position 54:12 54:18) person (position 54:12 54:18))
+                (literal (position 54:12 54:21) id)))))
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$10 (position <built-in>) (expr
+              (literal (position 52:24 55:35) false))))
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$11 (position <built-in>) (expr
+              (simple-var-ref (position 53:32 53:43) departments (position 53:32 53:43)))))
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$12 (position <built-in>) (expr
+              (invocation (position 52:24 55:35) lang.array (position <built-in>) length (position <built-in>) (
+                (simple-var-ref (position 52:24 55:35) $desugar$11 (position <built-in>)))))))
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$13 (position <built-in>) (expr
+              (numeric-literal (position 52:24 55:35) 0))))
+          (while (position 52:24 55:35)
+            (binary-expr (position 52:24 55:35) <
+              (simple-var-ref (position 52:24 55:35) $desugar$13 (position <built-in>))
+              (simple-var-ref (position 52:24 55:35) $desugar$12 (position <built-in>)))
+            (block-stmt (position 52:24 55:35)
+              (assignment (position 52:24 55:35)
+                (simple-var-ref (position 52:24 55:35) dept (position 53:24 53:28))
+                (index-based-access (position 52:24 55:35)
+                  (simple-var-ref (position 52:24 55:35) $desugar$11 (position <built-in>))
+                  (simple-var-ref (position 52:24 55:35) $desugar$13 (position <built-in>))))
+              (if (position 52:24 55:35)
+                (binary-expr (position 52:24 55:35) ==
+                  (simple-var-ref (position 52:24 55:35) $desugar$9 (position <built-in>))
+                  (invocation (position 54:29 54:50) deptIdOrMissing (position 54:29 54:44) (
+                    (simple-var-ref (position 54:45 54:49) dept (position 54:45 54:49)))))
+                (block-stmt (position 52:24 55:35)
+                  (assignment (position 52:24 55:35)
+                    (simple-var-ref (position 52:24 55:35) $desugar$10 (position <built-in>))
+                    (literal (position 52:24 55:35) true))
+                  (expression-stmt (position 52:24 55:35)
+                    (invocation (position 52:24 55:35) lang.array (position <built-in>) push (position <built-in>) (
+                      (simple-var-ref (position 52:24 55:35) $desugar$5 (position <built-in>))
+                      (list-constructor-expr (position 52:24 55:35)
+                        (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))
+                        (simple-var-ref (position 52:24 55:35) dept (position 53:24 53:28))))))) ())
+              (assignment (position 52:24 55:35)
+                (simple-var-ref (position 52:24 55:35) $desugar$13 (position <built-in>))
+                (binary-expr (position 52:24 55:35) +
+                  (simple-var-ref (position 52:24 55:35) $desugar$13 (position <built-in>))
+                  (numeric-literal (position 52:24 55:35) 1))))
+            (on-fail (position 52:24 55:35)))
+          (if (position 52:24 55:35)
+            (unary-expr (position 52:24 55:35) !
+              (simple-var-ref (position 52:24 55:35) $desugar$10 (position <built-in>)))
+            (block-stmt (position 52:24 55:35)
+              (expression-stmt (position 52:24 55:35)
+                (invocation (position 52:24 55:35) lang.array (position <built-in>) push (position <built-in>) (
+                  (simple-var-ref (position 52:24 55:35) $desugar$5 (position <built-in>))
+                  (list-constructor-expr (position 52:24 55:35)
+                    (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))
+                    (literal (position 52:24 55:35) <nil>)))))) ())
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) $desugar$7 (position <built-in>))
+            (binary-expr (position 52:24 55:35) +
+              (simple-var-ref (position 52:24 55:35) $desugar$7 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 1))))
+        (on-fail (position 52:24 55:35)))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$14 (position <built-in>) (expr
+          (invocation (position 52:24 55:35) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 52:24 55:35) $desugar$5 (position <built-in>)))))))
+      (var-def (position 52:24 55:35)
+        (variable (position 52:24 55:35) $desugar$15 (position <built-in>) (expr
+          (numeric-literal (position 52:24 55:35) 0))))
+      (while (position 52:24 55:35)
+        (binary-expr (position 52:24 55:35) <
+          (simple-var-ref (position 52:24 55:35) $desugar$15 (position <built-in>))
+          (simple-var-ref (position 52:24 55:35) $desugar$14 (position <built-in>)))
+        (block-stmt (position 52:24 55:35)
+          (var-def (position 52:24 55:35)
+            (variable (position 52:24 55:35) $desugar$16 (position <built-in>) (expr
+              (index-based-access (position 52:24 55:35)
+                (simple-var-ref (position 52:24 55:35) $desugar$5 (position <built-in>))
+                (simple-var-ref (position 52:24 55:35) $desugar$15 (position <built-in>))))))
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) person (position 52:33 52:39))
+            (index-based-access (position 52:24 55:35)
+              (simple-var-ref (position 52:24 55:35) $desugar$16 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 0)))
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) dept (position 53:24 53:28))
+            (index-based-access (position 52:24 55:35)
+              (simple-var-ref (position 52:24 55:35) $desugar$16 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 1)))
+          (expression-stmt (position 52:24 55:35)
+            (invocation (position 55:16 55:35) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 52:24 55:35) $desugar$0 (position <built-in>))
+              (invocation (position 55:16 55:35) deptNameOrNil (position 55:16 55:29) (
+                (simple-var-ref (position 55:30 55:34) dept (position 55:30 55:34)))))))
+          (assignment (position 52:24 55:35)
+            (simple-var-ref (position 52:24 55:35) $desugar$15 (position <built-in>))
+            (binary-expr (position 52:24 55:35) +
+              (simple-var-ref (position 52:24 55:35) $desugar$15 (position <built-in>))
+              (numeric-literal (position 52:24 55:35) 1))))
+        (on-fail (position 52:24 55:35)))
+      (var-def (position 52:5 55:36)
+        (variable (position 52:5 55:36) joined (position 52:15 52:21) (type
+          (array-type (position 52:5 52:14)
+            (union-type (position 52:5 52:12)
+              (value-type (position 52:5 52:11) string)
+              (value-type (position 52:11 52:12) null)) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 52:24 55:35) $desugar$0 (position <built-in>)))))
+      (expression-stmt (position 57:5 57:24)
+        (invocation (position 57:5 57:23) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (simple-var-ref (position 57:16 57:22) joined (position 57:16 57:22))))))))

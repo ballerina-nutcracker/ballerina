@@ -1,38 +1,38 @@
 (Holder
   (init
     (bb0 () (bb1 bb2)
-      (binary-expr <
-        (simple-var-ref v)
-        (literal 0))
+      (binary-expr (position 24:12 24:17) <
+        (simple-var-ref (position 24:12 24:13) v (position 24:12 24:13))
+        (literal (position 24:16 24:17) 0))
     )
     (bb1 (bb0) ()
-      (var-def
-        (variable e (type
-          (error-type)) (expr
-          (error-constructor-expr (
-            (literal negative))))))
-      (expression-stmt
-        (check-panicked-expr
-          (simple-var-ref e)))
+      (var-def (position 25:13 25:41)
+        (variable (position 25:13 25:41) e (position 25:19 25:20) (type
+          (error-type (position 25:13 25:18))) (expr
+          (error-constructor-expr (position 25:23 25:40) (
+            (literal (position 25:29 25:39) negative))))))
+      (expression-stmt (position 26:13 26:26)
+        (check-panicked-expr (position 26:13 26:25)
+          (simple-var-ref (position 26:24 26:25) e (position 26:24 26:25))))
     )
     (bb2 (bb0) ()
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (simple-var-ref v))
+      (assignment (position 28:9 28:20)
+        (field-based-access (position 28:9 28:15) x (position 28:14 28:15)
+          (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)))
+        (simple-var-ref (position 28:18 28:19) v (position 28:18 28:19)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access x
-          (simple-var-ref h)))))
+    (var-def (position 33:5 33:24)
+      (variable (position 33:5 33:24) h (position 33:12 33:13) (type
+        (user-defined-type (position 33:5 33:11) Holder (position 33:5 33:11))) (expr
+        (new (position 33:16 33:23) (
+          (literal (position 33:21 33:22) 3))))))
+    (expression-stmt (position 34:5 34:21)
+      (invocation (position 34:5 34:20) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (field-based-access (position 34:16 34:19) x (position 34:18 34:19)
+          (simple-var-ref (position 34:16 34:17) h (position 34:16 34:17))))))
   )
 )

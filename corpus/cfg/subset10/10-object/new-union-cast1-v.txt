@@ -1,89 +1,89 @@
 (Fixed
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access values
-          (simple-var-ref self))
-        (simple-var-ref values))
-      (assignment
-        (field-based-access length
-          (simple-var-ref self))
-        (simple-var-ref length))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref pushed))))
+      (assignment (position 23:9 23:30)
+        (field-based-access (position 23:9 23:20) values (position 23:14 23:20)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:23 23:29) values (position 23:23 23:29)))
+      (assignment (position 24:9 24:30)
+        (field-based-access (position 24:9 24:20) length (position 24:14 24:20)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (simple-var-ref (position 24:23 24:29) length (position 24:23 24:29)))
+      (var-def (position 25:9 25:24)
+        (variable (position 25:9 25:24) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:23) pushed (position 25:17 25:23)))))
     )
   )
 )
 (Text
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access values
-          (simple-var-ref self))
-        (simple-var-ref values))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref length))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref pushed))))
+      (assignment (position 33:9 33:30)
+        (field-based-access (position 33:9 33:20) values (position 33:14 33:20)
+          (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+        (simple-var-ref (position 33:23 33:29) values (position 33:23 33:29)))
+      (var-def (position 34:9 34:24)
+        (variable (position 34:9 34:24) _ (position 34:13 34:14) (expr
+          (simple-var-ref (position 34:17 34:23) length (position 34:17 34:23)))))
+      (var-def (position 35:9 35:24)
+        (variable (position 35:9 35:24) _ (position 35:13 35:14) (expr
+          (simple-var-ref (position 35:17 35:23) pushed (position 35:17 35:23)))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable fixed (type
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 2)]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable x (type
-        (value-type anydata)) (expr
-        (simple-var-ref fixed))))
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal abc))))
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type Fixed)
-          (user-defined-type Text))) (expr
-        (new (
-          (type-conversion-expr
-            (simple-var-ref x)
-            (array-type
-              (value-type int) dimensions: 1 ([
-              (literal 2)])))
-          (invocation lang.string length (
-            (simple-var-ref s)))
-          (invocation lang.array push (
-            (simple-var-ref arr)
-            (literal 3))))))))
-    (type-test-expr is
-      (simple-var-ref f)
-      (user-defined-type Fixed))
+    (var-def (position 40:5 40:27)
+      (variable (position 40:5 40:27) fixed (position 40:12 40:17) (type
+        (array-type (position 40:5 40:11)
+          (value-type (position 40:5 40:8) int) dimensions: 1 ([
+          (literal (position 40:9 40:10) 2)]))) (expr
+        (list-constructor-expr (position 40:20 40:26)
+          (literal (position 40:21 40:22) 1)
+          (literal (position 40:24 40:25) 2)))))
+    (var-def (position 41:5 41:23)
+      (variable (position 41:5 41:23) x (position 41:13 41:14) (type
+        (value-type (position 41:5 41:12) anydata)) (expr
+        (simple-var-ref (position 41:17 41:22) fixed (position 41:17 41:22)))))
+    (var-def (position 42:5 42:22)
+      (variable (position 42:5 42:22) s (position 42:12 42:13) (type
+        (value-type (position 42:5 42:11) string)) (expr
+        (literal (position 42:16 42:21) abc))))
+    (var-def (position 43:5 43:20)
+      (variable (position 43:5 43:20) arr (position 43:11 43:14) (type
+        (array-type (position 43:5 43:10)
+          (value-type (position 43:5 43:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 43:17 43:19)))))
+    (var-def (position 44:5 44:61)
+      (variable (position 44:5 44:61) f (position 44:16 44:17) (type
+        (union-type (position 44:5 44:15)
+          (user-defined-type (position 44:5 44:10) Fixed (position 44:5 44:10))
+          (user-defined-type (position 44:11 44:15) Text (position 44:11 44:15)))) (expr
+        (new (position 44:20 44:60) (
+          (type-conversion-expr (position 44:25 44:34)
+            (simple-var-ref (position 44:33 44:34) x (position 44:33 44:34))
+            (array-type (position 44:26 44:32)
+              (value-type (position 44:26 44:29) int) dimensions: 1 ([
+              (literal (position 44:30 44:31) 2)])))
+          (invocation (position 44:36 44:46) lang.string (position 44:36 44:46) length (position 44:38 44:44) (
+            (simple-var-ref (position 44:36 44:37) s (position 44:36 44:37))))
+          (invocation (position 44:48 44:59) lang.array (position 44:48 44:59) push (position 44:52 44:56) (
+            (simple-var-ref (position 44:48 44:51) arr (position 44:48 44:51))
+            (literal (position 44:57 44:58) 3))))))))
+    (type-test-expr is (position 45:8 45:18)
+      (simple-var-ref (position 45:8 45:9) f (position 45:8 45:9))
+      (user-defined-type (position 45:13 45:18) Fixed (position 45:13 45:18)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access values
-          (simple-var-ref f))
-        (literal  )
-        (field-based-access length
-          (simple-var-ref f))
-        (literal  )
-        (simple-var-ref arr))))
+    (expression-stmt (position 46:9 46:55)
+      (invocation (position 46:9 46:54) io (position 46:9 46:11) println (position 46:12 46:19) (
+        (field-based-access (position 46:20 46:28) values (position 46:22 46:28)
+          (simple-var-ref (position 46:20 46:21) f (position 46:20 46:21)))
+        (literal (position 46:30 46:33)  )
+        (field-based-access (position 46:35 46:43) length (position 46:37 46:43)
+          (simple-var-ref (position 46:35 46:36) f (position 46:35 46:36)))
+        (literal (position 46:45 46:48)  )
+        (simple-var-ref (position 46:50 46:53) arr (position 46:50 46:53)))))
   )
   (bb2 (bb1 bb0) ())
 )

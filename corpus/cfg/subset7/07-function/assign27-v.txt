@@ -1,71 +1,71 @@
 (bar
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref i)
-        (literal 1)))
+    (return (position 43:5 43:18)
+      (binary-expr (position 43:12 43:17) +
+        (simple-var-ref (position 43:12 43:13) i (position 43:12 43:13))
+        (literal (position 43:16 43:17) 1)))
   )
 )
 (foo
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (expression-stmt (position 39:5 39:19)
+      (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:17) i (position 39:16 39:17)))))
   )
 )
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable f (type
-        (user-defined-type F)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable i (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation f (
-          (literal 10))))))
-    (group-expr
-      (type-test-expr is
-        (simple-var-ref i)
-        (value-type null)))
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) f (position 20:7 20:8) (type
+        (user-defined-type (position 20:5 20:6) F (position 20:5 20:6))) (expr
+        (simple-var-ref (position 20:11 20:14) foo (position 20:11 20:14)))))
+    (var-def (position 21:5 21:20)
+      (variable (position 21:5 21:20) i (position 21:10 21:11) (type
+        (union-type (position 21:5 21:9)
+          (value-type (position 21:5 21:8) int)
+          (value-type (position 21:8 21:9) null))) (expr
+        (invocation (position 21:14 21:19) f (position 21:14 21:15) (
+          (literal (position 21:16 21:18) 10))))))
+    (group-expr (position 22:8 22:17)
+      (type-test-expr is (position 22:9 22:16)
+        (simple-var-ref (position 22:9 22:10) i (position 22:9 22:10))
+        (value-type (position 22:14 22:16) null)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal working))))
+    (expression-stmt (position 23:9 23:31)
+      (invocation (position 23:9 23:30) io (position 23:9 23:11) println (position 23:12 23:19) (
+        (literal (position 23:20 23:29) working))))
   )
   (bb2 (bb1 bb3) (bb4 bb6)
-    (assignment
-      (simple-var-ref f)
-      (simple-var-ref bar))
-    (var-def
-      (variable j (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation f (
-          (literal 10))))))
-    (group-expr
-      (type-test-expr is
-        (simple-var-ref j)
-        (value-type int)))
+    (assignment (position 28:5 28:13)
+      (simple-var-ref (position 28:5 28:6) f (position 28:5 28:6))
+      (simple-var-ref (position 28:9 28:12) bar (position 28:9 28:12)))
+    (var-def (position 29:5 29:20)
+      (variable (position 29:5 29:20) j (position 29:10 29:11) (type
+        (union-type (position 29:5 29:9)
+          (value-type (position 29:5 29:8) int)
+          (value-type (position 29:8 29:9) null))) (expr
+        (invocation (position 29:14 29:19) f (position 29:14 29:15) (
+          (literal (position 29:16 29:18) 10))))))
+    (group-expr (position 30:8 30:18)
+      (type-test-expr is (position 30:9 30:17)
+        (simple-var-ref (position 30:9 30:10) j (position 30:9 30:10))
+        (value-type (position 30:14 30:17) int)))
   )
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal unexpected))))
+    (expression-stmt (position 26:9 26:34)
+      (invocation (position 26:9 26:33) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (literal (position 26:20 26:32) unexpected))))
   )
   (bb4 (bb2) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref j))))
+    (expression-stmt (position 31:9 31:23)
+      (invocation (position 31:9 31:22) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (simple-var-ref (position 31:20 31:21) j (position 31:20 31:21)))))
   )
   (bb5 (bb4 bb6) ())
   (bb6 (bb2) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal unexpected))))
+    (expression-stmt (position 34:9 34:34)
+      (invocation (position 34:9 34:33) io (position 34:9 34:11) println (position 34:12 34:19) (
+        (literal (position 34:20 34:32) unexpected))))
   )
 )

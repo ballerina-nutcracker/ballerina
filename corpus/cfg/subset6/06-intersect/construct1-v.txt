@@ -1,16 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (intersection-type
-          (user-defined-type R1)
-          (user-defined-type R2))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref r))
+    (var-def (position 22:5 22:24)
+      (variable (position 22:5 22:24) r (position 22:11 22:12) (type
+        (intersection-type (position 22:5 22:10)
+          (user-defined-type (position 22:5 22:7) R1 (position 22:5 22:7))
+          (user-defined-type (position 22:8 22:10) R2 (position 22:8 22:10)))) (expr
+        (mapping-constructor-expr (position 22:15 22:23)
+          (key-value (position 22:17 22:21)
+            (key (position 22:17 22:18)
+              (literal (position 22:17 22:18) x))
+            (literal (position 22:20 22:21) 1))))))
+    (assignment (position 23:5 23:11)
+      (wildcard-binding-pattern (position 23:5 23:6))
+      (simple-var-ref (position 23:9 23:10) r (position 23:9 23:10)))
   )
 )

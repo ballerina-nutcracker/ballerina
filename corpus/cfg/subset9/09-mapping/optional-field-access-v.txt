@@ -1,337 +1,351 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable r (type
-        (user-defined-type RequiredX)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-    (var-def
-      (variable rX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref rX))))
-    (var-def
-      (variable bracedRX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref bracedRX))))
-    (var-def
-      (variable o (type
-        (user-defined-type OptionalX)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 11))))))
-    (var-def
-      (variable oXWithValue (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref o)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref oXWithValue))))
-    (assignment
-      (field-based-access x
-        (simple-var-ref o))
-      (literal <nil>))
-    (var-def
-      (variable oX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref o)))))
-    (type-test-expr is
-      (simple-var-ref oX)
-      (value-type null))
+    (var-def (position 64:5 64:26)
+      (variable (position 64:5 64:26) r (position 64:15 64:16) (type
+        (user-defined-type (position 64:5 64:14) RequiredX (position 64:5 64:14))) (expr
+        (mapping-constructor-expr (position 64:19 64:25)
+          (key-value (position 64:20 64:24)
+            (key (position 64:20 64:21)
+              (literal (position 64:20 64:21) x))
+            (literal (position 64:23 64:24) 1))))))
+    (var-def (position 65:5 65:19)
+      (variable (position 65:5 65:19) rX (position 65:9 65:11) (type
+        (value-type (position 65:5 65:8) int)) (expr
+        (optional-field-based-access (position 65:14 65:18) x (position 65:17 65:18)
+          (simple-var-ref (position 65:14 65:15) r (position 65:14 65:15))))))
+    (expression-stmt (position 66:5 66:20)
+      (invocation (position 66:5 66:19) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (simple-var-ref (position 66:16 66:18) rX (position 66:16 66:18)))))
+    (var-def (position 68:5 68:27)
+      (variable (position 68:5 68:27) bracedRX (position 68:9 68:17) (type
+        (value-type (position 68:5 68:8) int)) (expr
+        (optional-field-based-access (position 68:20 68:26) x (position 68:25 68:26)
+          (simple-var-ref (position 68:21 68:22) r (position 68:21 68:22))))))
+    (expression-stmt (position 69:5 69:26)
+      (invocation (position 69:5 69:25) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (simple-var-ref (position 69:16 69:24) bracedRX (position 69:16 69:24)))))
+    (var-def (position 71:5 71:27)
+      (variable (position 71:5 71:27) o (position 71:15 71:16) (type
+        (user-defined-type (position 71:5 71:14) OptionalX (position 71:5 71:14))) (expr
+        (mapping-constructor-expr (position 71:19 71:26)
+          (key-value (position 71:20 71:25)
+            (key (position 71:20 71:21)
+              (literal (position 71:20 71:21) x))
+            (literal (position 71:23 71:25) 11))))))
+    (var-def (position 72:5 72:29)
+      (variable (position 72:5 72:29) oXWithValue (position 72:10 72:21) (type
+        (union-type (position 72:5 72:9)
+          (value-type (position 72:5 72:8) int)
+          (value-type (position 72:8 72:9) null))) (expr
+        (optional-field-based-access (position 72:24 72:28) x (position 72:27 72:28)
+          (simple-var-ref (position 72:24 72:25) o (position 72:24 72:25))))))
+    (expression-stmt (position 73:5 73:29)
+      (invocation (position 73:5 73:28) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (simple-var-ref (position 73:16 73:27) oXWithValue (position 73:16 73:27)))))
+    (assignment (position 74:5 74:14)
+      (field-based-access (position 74:5 74:8) x (position 74:7 74:8)
+        (simple-var-ref (position 74:5 74:6) o (position 74:5 74:6)))
+      (literal (position 74:11 74:13) <nil>))
+    (var-def (position 75:5 75:20)
+      (variable (position 75:5 75:20) oX (position 75:10 75:12) (type
+        (union-type (position 75:5 75:9)
+          (value-type (position 75:5 75:8) int)
+          (value-type (position 75:8 75:9) null))) (expr
+        (optional-field-based-access (position 75:15 75:19) x (position 75:18 75:19)
+          (simple-var-ref (position 75:15 75:16) o (position 75:15 75:16))))))
+    (type-test-expr is (position 76:8 76:16)
+      (simple-var-ref (position 76:8 76:10) oX (position 76:8 76:10))
+      (value-type (position 76:14 76:16) null))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal single optional nil))))
+    (expression-stmt (position 77:9 77:43)
+      (invocation (position 77:9 77:42) io (position 77:9 77:11) println (position 77:12 77:19) (
+        (literal (position 77:20 77:41) single optional nil))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable oneRequired (type
-        (union-type
-          (user-defined-type RequiredX)
-          (user-defined-type RequiredY))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal 2))))))
-    (var-def
-      (variable oneRequiredX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref oneRequired)))))
-    (type-test-expr is
-      (simple-var-ref oneRequiredX)
-      (value-type null))
+    (var-def (position 80:5 80:46)
+      (variable (position 80:5 80:46) oneRequired (position 80:25 80:36) (type
+        (union-type (position 80:5 80:24)
+          (user-defined-type (position 80:5 80:14) RequiredX (position 80:5 80:14))
+          (user-defined-type (position 80:15 80:24) RequiredY (position 80:15 80:24)))) (expr
+        (mapping-constructor-expr (position 80:39 80:45)
+          (key-value (position 80:40 80:44)
+            (key (position 80:40 80:41)
+              (literal (position 80:40 80:41) y))
+            (literal (position 80:43 80:44) 2))))))
+    (var-def (position 81:5 81:40)
+      (variable (position 81:5 81:40) oneRequiredX (position 81:10 81:22) (type
+        (union-type (position 81:5 81:9)
+          (value-type (position 81:5 81:8) int)
+          (value-type (position 81:8 81:9) null))) (expr
+        (optional-field-based-access (position 81:25 81:39) x (position 81:38 81:39)
+          (simple-var-ref (position 81:25 81:36) oneRequired (position 81:25 81:36))))))
+    (type-test-expr is (position 82:8 82:26)
+      (simple-var-ref (position 82:8 82:20) oneRequiredX (position 82:8 82:20))
+      (value-type (position 82:24 82:26) null))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal union one required nil))))
+    (expression-stmt (position 83:9 83:46)
+      (invocation (position 83:9 83:45) io (position 83:9 83:11) println (position 83:12 83:19) (
+        (literal (position 83:20 83:44) union one required nil))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (var-def
-      (variable oneOptional (type
-        (union-type
-          (user-defined-type OptionalX)
-          (user-defined-type RequiredY))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 3))))))
-    (var-def
-      (variable oneOptionalX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref oneOptional)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref oneOptionalX))))
-    (var-def
-      (variable allRequiredValue (type
-        (user-defined-type RequiredX2)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 4))
-          (key-value
-            (literal y)
-            (literal 5))))))
-    (var-def
-      (variable allRequired (type
-        (union-type
-          (user-defined-type RequiredX)
-          (user-defined-type RequiredX2))) (expr
-        (simple-var-ref allRequiredValue))))
-    (var-def
-      (variable allRequiredX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (simple-var-ref allRequired)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref allRequiredX))))
-    (var-def
-      (variable allOptional (type
-        (union-type
-          (user-defined-type RequiredX)
-          (user-defined-type OptionalX))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable allOptionalX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref allOptional)))))
-    (type-test-expr is
-      (simple-var-ref allOptionalX)
-      (value-type null))
+    (var-def (position 86:5 86:46)
+      (variable (position 86:5 86:46) oneOptional (position 86:25 86:36) (type
+        (union-type (position 86:5 86:24)
+          (user-defined-type (position 86:5 86:14) OptionalX (position 86:5 86:14))
+          (user-defined-type (position 86:15 86:24) RequiredY (position 86:15 86:24)))) (expr
+        (mapping-constructor-expr (position 86:39 86:45)
+          (key-value (position 86:40 86:44)
+            (key (position 86:40 86:41)
+              (literal (position 86:40 86:41) x))
+            (literal (position 86:43 86:44) 3))))))
+    (var-def (position 87:5 87:40)
+      (variable (position 87:5 87:40) oneOptionalX (position 87:10 87:22) (type
+        (union-type (position 87:5 87:9)
+          (value-type (position 87:5 87:8) int)
+          (value-type (position 87:8 87:9) null))) (expr
+        (optional-field-based-access (position 87:25 87:39) x (position 87:38 87:39)
+          (simple-var-ref (position 87:25 87:36) oneOptional (position 87:25 87:36))))))
+    (expression-stmt (position 88:5 88:30)
+      (invocation (position 88:5 88:29) io (position 88:5 88:7) println (position 88:8 88:15) (
+        (simple-var-ref (position 88:16 88:28) oneOptionalX (position 88:16 88:28)))))
+    (var-def (position 90:5 90:48)
+      (variable (position 90:5 90:48) allRequiredValue (position 90:16 90:32) (type
+        (user-defined-type (position 90:5 90:15) RequiredX2 (position 90:5 90:15))) (expr
+        (mapping-constructor-expr (position 90:35 90:47)
+          (key-value (position 90:36 90:40)
+            (key (position 90:36 90:37)
+              (literal (position 90:36 90:37) x))
+            (literal (position 90:39 90:40) 4))
+          (key-value (position 90:42 90:46)
+            (key (position 90:42 90:43)
+              (literal (position 90:42 90:43) y))
+            (literal (position 90:45 90:46) 5))))))
+    (var-def (position 91:5 91:57)
+      (variable (position 91:5 91:57) allRequired (position 91:26 91:37) (type
+        (union-type (position 91:5 91:25)
+          (user-defined-type (position 91:5 91:14) RequiredX (position 91:5 91:14))
+          (user-defined-type (position 91:15 91:25) RequiredX2 (position 91:15 91:25)))) (expr
+        (simple-var-ref (position 91:40 91:56) allRequiredValue (position 91:40 91:56)))))
+    (var-def (position 92:5 92:39)
+      (variable (position 92:5 92:39) allRequiredX (position 92:9 92:21) (type
+        (value-type (position 92:5 92:8) int)) (expr
+        (optional-field-based-access (position 92:24 92:38) x (position 92:37 92:38)
+          (simple-var-ref (position 92:24 92:35) allRequired (position 92:24 92:35))))))
+    (expression-stmt (position 93:5 93:30)
+      (invocation (position 93:5 93:29) io (position 93:5 93:7) println (position 93:8 93:15) (
+        (simple-var-ref (position 93:16 93:28) allRequiredX (position 93:16 93:28)))))
+    (var-def (position 95:5 95:42)
+      (variable (position 95:5 95:42) allOptional (position 95:25 95:36) (type
+        (union-type (position 95:5 95:24)
+          (user-defined-type (position 95:5 95:14) RequiredX (position 95:5 95:14))
+          (user-defined-type (position 95:15 95:24) OptionalX (position 95:15 95:24)))) (expr
+        (mapping-constructor-expr (position 95:39 95:41)))))
+    (var-def (position 96:5 96:40)
+      (variable (position 96:5 96:40) allOptionalX (position 96:10 96:22) (type
+        (union-type (position 96:5 96:9)
+          (value-type (position 96:5 96:8) int)
+          (value-type (position 96:8 96:9) null))) (expr
+        (optional-field-based-access (position 96:25 96:39) x (position 96:38 96:39)
+          (simple-var-ref (position 96:25 96:36) allOptional (position 96:25 96:36))))))
+    (type-test-expr is (position 97:8 97:26)
+      (simple-var-ref (position 97:8 97:20) allOptionalX (position 97:8 97:20))
+      (value-type (position 97:24 97:26) null))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal union required optional nil))))
+    (expression-stmt (position 98:9 98:51)
+      (invocation (position 98:9 98:50) io (position 98:9 98:11) println (position 98:12 98:19) (
+        (literal (position 98:20 98:49) union required optional nil))))
   )
   (bb6 (bb5 bb4) (bb7 bb8)
-    (var-def
-      (variable allOptionalValue (type
-        (user-defined-type OptionalX2)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal 10))))))
-    (var-def
-      (variable allOptionalFields (type
-        (union-type
-          (user-defined-type OptionalX)
-          (user-defined-type OptionalX2))) (expr
-        (simple-var-ref allOptionalValue))))
-    (var-def
-      (variable allOptionalFieldsX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (simple-var-ref allOptionalFields)))))
-    (type-test-expr is
-      (simple-var-ref allOptionalFieldsX)
-      (value-type null))
+    (var-def (position 101:5 101:43)
+      (variable (position 101:5 101:43) allOptionalValue (position 101:16 101:32) (type
+        (user-defined-type (position 101:5 101:15) OptionalX2 (position 101:5 101:15))) (expr
+        (mapping-constructor-expr (position 101:35 101:42)
+          (key-value (position 101:36 101:41)
+            (key (position 101:36 101:37)
+              (literal (position 101:36 101:37) y))
+            (literal (position 101:39 101:41) 10))))))
+    (var-def (position 102:5 102:63)
+      (variable (position 102:5 102:63) allOptionalFields (position 102:26 102:43) (type
+        (union-type (position 102:5 102:25)
+          (user-defined-type (position 102:5 102:14) OptionalX (position 102:5 102:14))
+          (user-defined-type (position 102:15 102:25) OptionalX2 (position 102:15 102:25)))) (expr
+        (simple-var-ref (position 102:46 102:62) allOptionalValue (position 102:46 102:62)))))
+    (var-def (position 103:5 103:52)
+      (variable (position 103:5 103:52) allOptionalFieldsX (position 103:10 103:28) (type
+        (union-type (position 103:5 103:9)
+          (value-type (position 103:5 103:8) int)
+          (value-type (position 103:8 103:9) null))) (expr
+        (optional-field-based-access (position 103:31 103:51) x (position 103:50 103:51)
+          (simple-var-ref (position 103:31 103:48) allOptionalFields (position 103:31 103:48))))))
+    (type-test-expr is (position 104:8 104:32)
+      (simple-var-ref (position 104:8 104:26) allOptionalFieldsX (position 104:8 104:26))
+      (value-type (position 104:30 104:32) null))
   )
   (bb7 (bb6) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (literal union all optional nil))))
+    (expression-stmt (position 105:9 105:46)
+      (invocation (position 105:9 105:45) io (position 105:9 105:11) println (position 105:12 105:19) (
+        (literal (position 105:20 105:44) union all optional nil))))
   )
   (bb8 (bb7 bb6) (bb9 bb10)
-    (var-def
-      (variable ro (type
-        (user-defined-type ReadonlyRequiredX)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 6))))))
-    (var-def
-      (variable roX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (simple-var-ref ro)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref roX))))
-    (var-def
-      (variable ix (type
-        (user-defined-type IntersectX)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 7))))))
-    (var-def
-      (variable ixX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (simple-var-ref ix)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref ixX))))
-    (var-def
-      (variable nested (type
-        (user-defined-type Outer)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal inner)
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 9))))))))
-    (var-def
-      (variable nestedX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (field-based-access inner
-            (simple-var-ref nested))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nestedX))))
-    (var-def
-      (variable nestedOptionalX (type
-        (value-type int)) (expr
-        (optional-field-based-access x
-          (optional-field-based-access inner
-            (simple-var-ref nested))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nestedOptionalX))))
-    (var-def
-      (variable maybeNested (type
-        (union-type
-          (user-defined-type Outer)
-          (value-type null))) (expr
-        (simple-var-ref nested))))
-    (var-def
-      (variable maybeNestedX (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (optional-field-based-access x
-          (optional-field-based-access inner
-            (simple-var-ref maybeNested))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref maybeNestedX))))
-    (var-def
-      (variable errorField (type
-        (user-defined-type ErrorField)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal e)
-            (error-constructor-expr (
-              (literal boom))))))))
-    (var-def
-      (variable maybeError (type
-        (union-type
-          (error-type)
-          (value-type null))) (expr
-        (optional-field-based-access e
-          (simple-var-ref errorField)))))
-    (type-test-expr is
-      (simple-var-ref maybeError)
-      (error-type))
+    (var-def (position 108:5 108:35)
+      (variable (position 108:5 108:35) ro (position 108:23 108:25) (type
+        (user-defined-type (position 108:5 108:22) ReadonlyRequiredX (position 108:5 108:22))) (expr
+        (mapping-constructor-expr (position 108:28 108:34)
+          (key-value (position 108:29 108:33)
+            (key (position 108:29 108:30)
+              (literal (position 108:29 108:30) x))
+            (literal (position 108:32 108:33) 6))))))
+    (var-def (position 109:5 109:21)
+      (variable (position 109:5 109:21) roX (position 109:9 109:12) (type
+        (value-type (position 109:5 109:8) int)) (expr
+        (optional-field-based-access (position 109:15 109:20) x (position 109:19 109:20)
+          (simple-var-ref (position 109:15 109:17) ro (position 109:15 109:17))))))
+    (expression-stmt (position 110:5 110:21)
+      (invocation (position 110:5 110:20) io (position 110:5 110:7) println (position 110:8 110:15) (
+        (simple-var-ref (position 110:16 110:19) roX (position 110:16 110:19)))))
+    (var-def (position 112:5 112:28)
+      (variable (position 112:5 112:28) ix (position 112:16 112:18) (type
+        (user-defined-type (position 112:5 112:15) IntersectX (position 112:5 112:15))) (expr
+        (mapping-constructor-expr (position 112:21 112:27)
+          (key-value (position 112:22 112:26)
+            (key (position 112:22 112:23)
+              (literal (position 112:22 112:23) x))
+            (literal (position 112:25 112:26) 7))))))
+    (var-def (position 113:5 113:21)
+      (variable (position 113:5 113:21) ixX (position 113:9 113:12) (type
+        (value-type (position 113:5 113:8) int)) (expr
+        (optional-field-based-access (position 113:15 113:20) x (position 113:19 113:20)
+          (simple-var-ref (position 113:15 113:17) ix (position 113:15 113:17))))))
+    (expression-stmt (position 114:5 114:21)
+      (invocation (position 114:5 114:20) io (position 114:5 114:7) println (position 114:8 114:15) (
+        (simple-var-ref (position 114:16 114:19) ixX (position 114:16 114:19)))))
+    (var-def (position 116:5 116:36)
+      (variable (position 116:5 116:36) nested (position 116:11 116:17) (type
+        (user-defined-type (position 116:5 116:10) Outer (position 116:5 116:10))) (expr
+        (mapping-constructor-expr (position 116:20 116:35)
+          (key-value (position 116:21 116:34)
+            (key (position 116:21 116:26)
+              (literal (position 116:21 116:26) inner))
+            (mapping-constructor-expr (position 116:28 116:34)
+              (key-value (position 116:29 116:33)
+                (key (position 116:29 116:30)
+                  (literal (position 116:29 116:30) x))
+                (literal (position 116:32 116:33) 9))))))))
+    (var-def (position 117:5 117:35)
+      (variable (position 117:5 117:35) nestedX (position 117:9 117:16) (type
+        (value-type (position 117:5 117:8) int)) (expr
+        (optional-field-based-access (position 117:19 117:34) x (position 117:33 117:34)
+          (field-based-access (position 117:19 117:31) inner (position 117:26 117:31)
+            (simple-var-ref (position 117:19 117:25) nested (position 117:19 117:25)))))))
+    (expression-stmt (position 118:5 118:25)
+      (invocation (position 118:5 118:24) io (position 118:5 118:7) println (position 118:8 118:15) (
+        (simple-var-ref (position 118:16 118:23) nestedX (position 118:16 118:23)))))
+    (var-def (position 120:5 120:44)
+      (variable (position 120:5 120:44) nestedOptionalX (position 120:9 120:24) (type
+        (value-type (position 120:5 120:8) int)) (expr
+        (optional-field-based-access (position 120:27 120:43) x (position 120:42 120:43)
+          (optional-field-based-access (position 120:27 120:40) inner (position 120:35 120:40)
+            (simple-var-ref (position 120:27 120:33) nested (position 120:27 120:33)))))))
+    (expression-stmt (position 121:5 121:33)
+      (invocation (position 121:5 121:32) io (position 121:5 121:7) println (position 121:8 121:15) (
+        (simple-var-ref (position 121:16 121:31) nestedOptionalX (position 121:16 121:31)))))
+    (var-def (position 123:5 123:33)
+      (variable (position 123:5 123:33) maybeNested (position 123:12 123:23) (type
+        (union-type (position 123:5 123:11)
+          (user-defined-type (position 123:5 123:10) Outer (position 123:5 123:10))
+          (value-type (position 123:10 123:11) null))) (expr
+        (simple-var-ref (position 123:26 123:32) nested (position 123:26 123:32)))))
+    (var-def (position 124:5 124:47)
+      (variable (position 124:5 124:47) maybeNestedX (position 124:10 124:22) (type
+        (union-type (position 124:5 124:9)
+          (value-type (position 124:5 124:8) int)
+          (value-type (position 124:8 124:9) null))) (expr
+        (optional-field-based-access (position 124:25 124:46) x (position 124:45 124:46)
+          (optional-field-based-access (position 124:25 124:43) inner (position 124:38 124:43)
+            (simple-var-ref (position 124:25 124:36) maybeNested (position 124:25 124:36)))))))
+    (expression-stmt (position 125:5 125:30)
+      (invocation (position 125:5 125:29) io (position 125:5 125:7) println (position 125:8 125:15) (
+        (simple-var-ref (position 125:16 125:28) maybeNestedX (position 125:16 125:28)))))
+    (var-def (position 127:5 127:48)
+      (variable (position 127:5 127:48) errorField (position 127:16 127:26) (type
+        (user-defined-type (position 127:5 127:15) ErrorField (position 127:5 127:15))) (expr
+        (mapping-constructor-expr (position 127:29 127:47)
+          (key-value (position 127:30 127:46)
+            (key (position 127:30 127:31)
+              (literal (position 127:30 127:31) e))
+            (error-constructor-expr (position 127:33 127:46) (
+              (literal (position 127:39 127:45) boom))))))))
+    (var-def (position 128:5 128:39)
+      (variable (position 128:5 128:39) maybeError (position 128:12 128:22) (type
+        (union-type (position 128:5 128:11)
+          (error-type (position 128:5 128:10))
+          (value-type (position 128:10 128:11) null))) (expr
+        (optional-field-based-access (position 128:25 128:38) e (position 128:37 128:38)
+          (simple-var-ref (position 128:25 128:35) errorField (position 128:25 128:35))))))
+    (type-test-expr is (position 129:8 129:27)
+      (simple-var-ref (position 129:8 129:18) maybeError (position 129:8 129:18))
+      (error-type (position 129:22 129:27)))
   )
   (bb9 (bb8) (bb10)
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.error message (
-          (simple-var-ref maybeError))))))
+    (expression-stmt (position 130:9 130:42)
+      (invocation (position 130:9 130:41) io (position 130:9 130:11) println (position 130:12 130:19) (
+        (invocation (position 130:20 130:40) lang.error (position 130:20 130:40) message (position 130:31 130:38) (
+          (simple-var-ref (position 130:20 130:30) maybeError (position 130:20 130:30)))))))
   )
   (bb10 (bb9 bb8) (bb11 bb12)
-    (var-def
-      (variable laxMap (type
-        (constrained-type
-          (builtin-ref-type map)
-          (builtin-ref-type json))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 10))
-          (key-value
-            (literal nilValue)
-            (literal <nil>))))))
-    (var-def
-      (variable laxMapX (type
-        (builtin-ref-type json)) (expr
-        (optional-field-based-access x
-          (simple-var-ref laxMap)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref laxMapX))))
-    (var-def
-      (variable laxMapMissing (type
-        (builtin-ref-type json)) (expr
-        (optional-field-based-access missing
-          (simple-var-ref laxMap)))))
-    (type-test-expr is
-      (simple-var-ref laxMapMissing)
-      (value-type null))
+    (var-def (position 133:5 133:46)
+      (variable (position 133:5 133:46) laxMap (position 133:15 133:21) (type
+        (constrained-type (position 133:5 133:14)
+          (builtin-ref-type (position 133:5 133:14) map)
+          (builtin-ref-type (position 133:9 133:13) json))) (expr
+        (mapping-constructor-expr (position 133:24 133:45)
+          (key-value (position 133:25 133:30)
+            (key (position 133:25 133:26)
+              (literal (position 133:25 133:26) x))
+            (literal (position 133:28 133:30) 10))
+          (key-value (position 133:32 133:44)
+            (key (position 133:32 133:40)
+              (literal (position 133:32 133:40) nilValue))
+            (literal (position 133:42 133:44) <nil>))))))
+    (var-def (position 134:5 134:30)
+      (variable (position 134:5 134:30) laxMapX (position 134:10 134:17) (type
+        (builtin-ref-type (position 134:5 134:9) json)) (expr
+        (optional-field-based-access (position 134:20 134:29) x (position 134:28 134:29)
+          (simple-var-ref (position 134:20 134:26) laxMap (position 134:20 134:26))))))
+    (expression-stmt (position 135:5 135:25)
+      (invocation (position 135:5 135:24) io (position 135:5 135:7) println (position 135:8 135:15) (
+        (simple-var-ref (position 135:16 135:23) laxMapX (position 135:16 135:23)))))
+    (var-def (position 136:5 136:42)
+      (variable (position 136:5 136:42) laxMapMissing (position 136:10 136:23) (type
+        (builtin-ref-type (position 136:5 136:9) json)) (expr
+        (optional-field-based-access (position 136:26 136:41) missing (position 136:34 136:41)
+          (simple-var-ref (position 136:26 136:32) laxMap (position 136:26 136:32))))))
+    (type-test-expr is (position 137:8 137:27)
+      (simple-var-ref (position 137:8 137:21) laxMapMissing (position 137:8 137:21))
+      (value-type (position 137:25 137:27) null))
   )
   (bb11 (bb10) (bb12)
-    (expression-stmt
-      (invocation io println (
-        (literal lax map missing))))
+    (expression-stmt (position 138:9 138:39)
+      (invocation (position 138:9 138:38) io (position 138:9 138:11) println (position 138:12 138:19) (
+        (literal (position 138:20 138:37) lax map missing))))
   )
   (bb12 (bb11 bb10) (bb13 bb14)
-    (var-def
-      (variable laxMapNil (type
-        (builtin-ref-type json)) (expr
-        (optional-field-based-access nilValue
-          (simple-var-ref laxMap)))))
-    (type-test-expr is
-      (simple-var-ref laxMapNil)
-      (value-type null))
+    (var-def (position 140:5 140:39)
+      (variable (position 140:5 140:39) laxMapNil (position 140:10 140:19) (type
+        (builtin-ref-type (position 140:5 140:9) json)) (expr
+        (optional-field-based-access (position 140:22 140:38) nilValue (position 140:30 140:38)
+          (simple-var-ref (position 140:22 140:28) laxMap (position 140:22 140:28))))))
+    (type-test-expr is (position 141:8 141:23)
+      (simple-var-ref (position 141:8 141:17) laxMapNil (position 141:8 141:17))
+      (value-type (position 141:21 141:23) null))
   )
   (bb13 (bb12) (bb14)
-    (expression-stmt
-      (invocation io println (
-        (literal lax map nil))))
+    (expression-stmt (position 142:9 142:35)
+      (invocation (position 142:9 142:34) io (position 142:9 142:11) println (position 142:12 142:19) (
+        (literal (position 142:20 142:33) lax map nil))))
   )
   (bb14 (bb13 bb12) ())
 )

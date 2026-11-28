@@ -1,40 +1,40 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal hello))))
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal  world))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref s))))
-    (var-def
-      (variable n (type
-        (value-type string)) (expr
-        (literal  nballerina))))
-    (compound-assignment +
-      (simple-var-ref s)
-      (simple-var-ref n))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref s))))
-    (var-def
-      (variable x (type
-        (value-type string)) (expr
-        (literal x))))
-    (var-def
-      (variable y (type
-        (value-type string)) (expr
-        (literal y))))
-    (compound-assignment +
-      (simple-var-ref x)
-      (binary-expr +
-        (simple-var-ref y)
-        (literal z)))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) s (position 21:12 21:13) (type
+        (value-type (position 21:5 21:11) string)) (expr
+        (literal (position 21:16 21:23) hello))))
+    (compound-assignment (position 22:5 22:19) +
+      (simple-var-ref (position 22:5 22:6) s (position 22:5 22:6))
+      (literal (position 22:10 22:18)  world))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) s (position 23:16 23:17)))))
+    (var-def (position 24:5 24:30)
+      (variable (position 24:5 24:30) n (position 24:12 24:13) (type
+        (value-type (position 24:5 24:11) string)) (expr
+        (literal (position 24:16 24:29)  nballerina))))
+    (compound-assignment (position 25:5 25:12) +
+      (simple-var-ref (position 25:5 25:6) s (position 25:5 25:6))
+      (simple-var-ref (position 25:10 25:11) n (position 25:10 25:11)))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) s (position 26:16 26:17)))))
+    (var-def (position 27:5 27:20)
+      (variable (position 27:5 27:20) x (position 27:12 27:13) (type
+        (value-type (position 27:5 27:11) string)) (expr
+        (literal (position 27:16 27:19) x))))
+    (var-def (position 28:5 28:20)
+      (variable (position 28:5 28:20) y (position 28:12 28:13) (type
+        (value-type (position 28:5 28:11) string)) (expr
+        (literal (position 28:16 28:19) y))))
+    (compound-assignment (position 29:5 29:18) +
+      (simple-var-ref (position 29:5 29:6) x (position 29:5 29:6))
+      (binary-expr (position 29:10 29:17) +
+        (simple-var-ref (position 29:10 29:11) y (position 29:10 29:11))
+        (literal (position 29:14 29:17) z)))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) x (position 30:16 30:17)))))
   )
 )

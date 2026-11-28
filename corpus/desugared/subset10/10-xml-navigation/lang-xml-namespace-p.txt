@@ -1,19 +1,21 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable attributes (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}p)
-              (literal ))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation xml createElement (
-          (literal root)
-          (simple-var-ref attributes)
-          (xml-sequence-literal)))))))
+(package (position unknown)
+  (function (position 16:1 19:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 19:2)
+      (var-def (position 17:5 17:71)
+        (variable (position 17:5 17:71) attributes (position 17:17 17:27) (type
+          (constrained-type (position 17:5 17:16)
+            (builtin-ref-type (position 17:5 17:16) map)
+            (value-type (position 17:9 17:15) string))) (expr
+          (mapping-constructor-expr (position 17:30 17:70)
+            (key-value (position 17:31 17:69)
+              (key (position 17:31 17:65)
+                (literal (position 17:31 17:65) {http://www.w3.org/2000/xmlns/}p))
+              (literal (position 17:67 17:69) ))))))
+      (assignment (position 18:5 18:54)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:53) xml (position 18:9 18:12) createElement (position 18:13 18:26) (
+          (literal (position 18:27 18:33) root)
+          (simple-var-ref (position 18:35 18:45) attributes (position 18:35 18:45))
+          (xml-sequence-literal (position 18:47 18:52))))))))

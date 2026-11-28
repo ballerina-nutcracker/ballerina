@@ -1,46 +1,50 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable name (type
-        (value-type string)) (expr
-        (literal Ada))))
-    (var-def
-      (variable age (type
-        (value-type int)) (expr
-        (literal 36))))
-    (var-def
-      (variable default (type
-        (value-type string)) (expr
-        (literal d))))
-    (var-def
-      (variable person (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (simple-var-ref name))
-          (key-value
-            (literal age)
-            (simple-var-ref age))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref person))))
-    (var-def
-      (variable c (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal GREETING)
-            (simple-var-ref GREETING))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
-    (var-def
-      (variable q (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal default)
-            (simple-var-ref default))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref q))))
+    (var-def (position 23:5 23:25)
+      (variable (position 23:5 23:25) name (position 23:12 23:16) (type
+        (value-type (position 23:5 23:11) string)) (expr
+        (literal (position 23:19 23:24) Ada))))
+    (var-def (position 24:5 24:18)
+      (variable (position 24:5 24:18) age (position 24:9 24:12) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (literal (position 24:15 24:17) 36))))
+    (var-def (position 25:5 25:27)
+      (variable (position 25:5 25:27) default (position 25:12 25:20) (type
+        (value-type (position 25:5 25:11) string)) (expr
+        (literal (position 25:23 25:26) d))))
+    (var-def (position 26:5 26:30)
+      (variable (position 26:5 26:30) person (position 26:9 26:15) (expr
+        (mapping-constructor-expr (position 26:18 26:29)
+          (key-value (position 26:19 26:23)
+            (key (position 26:19 26:23)
+              (literal (position 26:19 26:23) name))
+            (simple-var-ref (position 26:19 26:23) name (position 26:19 26:23)))
+          (key-value (position 26:25 26:28)
+            (key (position 26:25 26:28)
+              (literal (position 26:25 26:28) age))
+            (simple-var-ref (position 26:25 26:28) age (position 26:25 26:28)))))))
+    (expression-stmt (position 27:5 27:24)
+      (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:22) person (position 27:16 27:22)))))
+    (var-def (position 28:5 28:24)
+      (variable (position 28:5 28:24) c (position 28:9 28:10) (expr
+        (mapping-constructor-expr (position 28:13 28:23)
+          (key-value (position 28:14 28:22)
+            (key (position 28:14 28:22)
+              (literal (position 28:14 28:22) GREETING))
+            (simple-var-ref (position 28:14 28:22) GREETING (position 28:14 28:22)))))))
+    (expression-stmt (position 29:5 29:19)
+      (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:17) c (position 29:16 29:17)))))
+    (var-def (position 30:5 30:24)
+      (variable (position 30:5 30:24) q (position 30:9 30:10) (expr
+        (mapping-constructor-expr (position 30:13 30:23)
+          (key-value (position 30:14 30:22)
+            (key (position 30:14 30:22)
+              (literal (position 30:14 30:22) default))
+            (simple-var-ref (position 30:14 30:22) default (position 30:14 30:22)))))))
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) q (position 31:16 31:17)))))
   )
 )

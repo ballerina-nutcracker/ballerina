@@ -1,35 +1,37 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (literal 1))))
-      (expression-stmt
-        (invocation foo (
-          (unary-expr -
-            (simple-var-ref n)))))))
-  (function foo (
-    (variable v (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal miss))))))
-        (match-clause
-          (const-pattern
-            (unary-expr -
-              (literal 1)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal hit))))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:15)
+        (variable (position 21:5 21:15) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (literal (position 21:13 21:14) 1))))
+      (expression-stmt (position 22:5 22:13)
+        (invocation (position 22:5 22:12) foo (position 22:5 22:8) (
+          (unary-expr (position 22:9 22:11) -
+            (simple-var-ref (position 22:10 22:11) n (position 22:10 22:11))))))))
+  (function (position 25:1 34:2) foo (position 25:10 25:13) (
+    (variable (position 25:14 25:19) v (position 25:18 25:19) (type
+      (value-type (position 25:14 25:17) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:21 34:2)
+      (match (position 26:5 33:6)
+        (simple-var-ref (position 26:11 26:12) v (position 26:11 26:12))
+        (match-clause (position 27:9 29:10)
+          (const-pattern (position 27:9 27:10)
+            (literal (position 27:9 27:10) 1))
+          (block-stmt (position 27:14 29:10)
+            (expression-stmt (position 28:13 28:32)
+              (invocation (position 28:13 28:31) io (position 28:13 28:15) println (position 28:16 28:23) (
+                (literal (position 28:24 28:30) miss))))))
+        (match-clause (position 30:9 32:10)
+          (const-pattern (position 30:9 30:11)
+            (unary-expr (position 30:9 30:11) -
+              (literal (position 30:10 30:11) 1)))
+          (block-stmt (position 30:15 32:10)
+            (expression-stmt (position 31:13 31:31)
+              (invocation (position 31:13 31:30) io (position 31:13 31:15) println (position 31:16 31:23) (
+                (literal (position 31:24 31:29) hit))))))))))

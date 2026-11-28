@@ -1,35 +1,39 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (field-based-access x
-            (invocation origin ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))))
-  (function origin () (
-    (user-defined-type Point))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 0))
-            (key-value
-              (literal y)
-              (literal 0))))))
-      (return
-        (simple-var-ref p)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))))
+  (function (position 24:1 27:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 27:2)
+      (var-def (position 25:5 25:24)
+        (variable (position 25:5 25:24) x (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (field-based-access (position 25:13 25:23) x (position 25:22 25:23)
+            (invocation (position 25:13 25:21) origin (position 25:13 25:19) ())))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) x (position 26:16 26:17)))))))
+  (function (position 29:1 32:2) origin (position 29:10 29:16) () (
+    (return-type-desc (position 29:27 29:32)
+      (user-defined-type (position 29:27 29:32) Point (position 29:27 29:32))))
+    (block-function-body (position 29:33 32:2)
+      (var-def (position 30:5 30:28)
+        (variable (position 30:5 30:28) p (position 30:11 30:12) (type
+          (user-defined-type (position 30:5 30:10) Point (position 30:5 30:10))) (expr
+          (mapping-constructor-expr (position 30:15 30:27)
+            (key-value (position 30:16 30:20)
+              (key (position 30:16 30:17)
+                (literal (position 30:16 30:17) x))
+              (literal (position 30:19 30:20) 0))
+            (key-value (position 30:22 30:26)
+              (key (position 30:22 30:23)
+                (literal (position 30:22 30:23) y))
+              (literal (position 30:25 30:26) 0))))))
+      (return (position 31:5 31:14)
+        (simple-var-ref (position 31:12 31:13) p (position 31:12 31:13))))))

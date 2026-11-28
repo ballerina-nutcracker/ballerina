@@ -1,158 +1,168 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition T1
-    (union-type
-      (union-type
-        (finite-type
-          (literal 1))
-        (finite-type
-          (literal 2)))
-      (finite-type
-        (literal 3))))
-  (type-definition T2
-    (union-type
-      (value-type string)
-      (finite-type
-        (literal true))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (tuple-type
-            (user-defined-type T1))) (expr
-          (list-constructor-expr
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref p))))
-      (var-def
-        (variable t1 (type
-          (tuple-type
-            (value-type int))) (expr
-          (list-constructor-expr
-            (literal 21)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t1))))
-      (var-def
-        (variable t2 (type
-          (tuple-type (rest
-              (user-defined-type T2)))) (expr
-          (list-constructor-expr
-            (literal true)
-            (literal test)
-            (literal true)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t2))))
-      (var-def
-        (variable t3 (type
-          (tuple-type
-            (union-type
-              (value-type int)
-              (value-type float)))) (expr
-          (list-constructor-expr
-            (literal 2.5)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t3))))
-      (var-def
-        (variable t4 (type
-          (tuple-type (rest
-              (union-type
-                (value-type int)
-                (value-type float))))) (expr
-          (list-constructor-expr
-            (literal 4.5)
-            (literal 2)
-            (literal 4)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t4))))
-      (var-def
-        (variable t5 (type
-          (tuple-type
-            (union-type
-              (user-defined-type T1)
-              (value-type float)))) (expr
-          (list-constructor-expr
-            (literal 2.5)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t5))))
-      (var-def
-        (variable t6 (type
-          (tuple-type (rest
-              (union-type
-                (user-defined-type T1)
-                (value-type float))))) (expr
-          (list-constructor-expr
-            (literal 4.5)
-            (literal 2)
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t6))))
-      (var-def
-        (variable t7 (type
-          (tuple-type
-            (union-type
-              (user-defined-type T1)
-              (value-type float)))) (expr
-          (list-constructor-expr
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t7))))
-      (var-def
-        (variable t8 (type
-          (tuple-type
-            (union-type
-              (user-defined-type T1)
-              (value-type float))
-            (value-type string))) (expr
-          (list-constructor-expr
-            (literal 2)
-            (literal test)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t8))))
-      (var-def
-        (variable t9 (type
-          (tuple-type
-            (union-type
-              (user-defined-type T1)
-              (value-type float)) (rest
-              (value-type string)))) (expr
-          (list-constructor-expr
-            (literal 2)
-            (literal test1)
-            (literal test2)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t9))))
-      (var-def
-        (variable t10 (type
-          (tuple-type
-            (union-type
-              (user-defined-type T1)
-              (user-defined-type T2)))) (expr
-          (list-constructor-expr
-            (literal test)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t10))))
-      (var-def
-        (variable t11 (type
-          (tuple-type (rest
-              (union-type
-                (user-defined-type T1)
-                (user-defined-type T2))))) (expr
-          (list-constructor-expr
-            (literal test)
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t11)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:15) T1 (position 19:6 19:8)
+    (union-type (position 19:9 19:14)
+      (union-type (position 19:9 19:12)
+        (finite-type (position 19:9 19:10)
+          (literal (position 19:9 19:10) 1))
+        (finite-type (position 19:11 19:12)
+          (literal (position 19:11 19:12) 2)))
+      (finite-type (position 19:13 19:14)
+        (literal (position 19:13 19:14) 3))))
+  (type-definition (position 21:1 21:21) T2 (position 21:6 21:8)
+    (union-type (position 21:9 21:20)
+      (value-type (position 21:9 21:15) string)
+      (finite-type (position 21:16 21:20)
+        (literal (position 21:16 21:20) true))))
+  (function (position 23:1 48:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 48:2)
+      (var-def (position 24:5 24:18)
+        (variable (position 24:5 24:18) p (position 24:10 24:11) (type
+          (tuple-type (position 24:5 24:9)
+            (member (position 24:6 24:8)
+              (user-defined-type (position 24:6 24:8) T1 (position 24:6 24:8))))) (expr
+          (list-constructor-expr (position 24:14 24:17)
+            (literal (position 24:15 24:16) 1)))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) p (position 25:16 25:17)))))
+      (var-def (position 26:5 26:21)
+        (variable (position 26:5 26:21) t1 (position 26:11 26:13) (type
+          (tuple-type (position 26:5 26:10)
+            (member (position 26:6 26:9)
+              (value-type (position 26:6 26:9) int)))) (expr
+          (list-constructor-expr (position 26:16 26:20)
+            (literal (position 26:17 26:19) 21)))))
+      (expression-stmt (position 27:5 27:20)
+        (invocation (position 27:5 27:19) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:18) t1 (position 27:16 27:18)))))
+      (var-def (position 28:5 28:39)
+        (variable (position 28:5 28:39) t2 (position 28:13 28:15) (type
+          (tuple-type (position 28:5 28:12) (rest
+              (user-defined-type (position 28:6 28:8) T2 (position 28:6 28:8))))) (expr
+          (list-constructor-expr (position 28:18 28:38)
+            (literal (position 28:19 28:23) true)
+            (literal (position 28:25 28:31) test)
+            (literal (position 28:33 28:37) true)))))
+      (expression-stmt (position 29:5 29:20)
+        (invocation (position 29:5 29:19) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:18) t2 (position 29:16 29:18)))))
+      (var-def (position 30:5 30:30)
+        (variable (position 30:5 30:30) t3 (position 30:19 30:21) (type
+          (tuple-type (position 30:5 30:18)
+            (member (position 30:6 30:17)
+              (union-type (position 30:7 30:16)
+                (value-type (position 30:7 30:10) int)
+                (value-type (position 30:11 30:16) float))))) (expr
+          (list-constructor-expr (position 30:24 30:29)
+            (literal (position 30:25 30:28) 2.5)))))
+      (expression-stmt (position 31:5 31:20)
+        (invocation (position 31:5 31:19) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:18) t3 (position 31:16 31:18)))))
+      (var-def (position 32:5 32:39)
+        (variable (position 32:5 32:39) t4 (position 32:22 32:24) (type
+          (tuple-type (position 32:5 32:21) (rest
+              (union-type (position 32:7 32:16)
+                (value-type (position 32:7 32:10) int)
+                (value-type (position 32:11 32:16) float))))) (expr
+          (list-constructor-expr (position 32:27 32:38)
+            (literal (position 32:28 32:31) 4.5)
+            (literal (position 32:33 32:34) 2)
+            (literal (position 32:36 32:37) 4)))))
+      (expression-stmt (position 33:5 33:20)
+        (invocation (position 33:5 33:19) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:18) t4 (position 33:16 33:18)))))
+      (var-def (position 34:5 34:29)
+        (variable (position 34:5 34:29) t5 (position 34:18 34:20) (type
+          (tuple-type (position 34:5 34:17)
+            (member (position 34:6 34:16)
+              (union-type (position 34:7 34:15)
+                (user-defined-type (position 34:7 34:9) T1 (position 34:7 34:9))
+                (value-type (position 34:10 34:15) float))))) (expr
+          (list-constructor-expr (position 34:23 34:28)
+            (literal (position 34:24 34:27) 2.5)))))
+      (expression-stmt (position 35:5 35:20)
+        (invocation (position 35:5 35:19) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:18) t5 (position 35:16 35:18)))))
+      (var-def (position 36:5 36:38)
+        (variable (position 36:5 36:38) t6 (position 36:21 36:23) (type
+          (tuple-type (position 36:5 36:20) (rest
+              (union-type (position 36:7 36:15)
+                (user-defined-type (position 36:7 36:9) T1 (position 36:7 36:9))
+                (value-type (position 36:10 36:15) float))))) (expr
+          (list-constructor-expr (position 36:26 36:37)
+            (literal (position 36:27 36:30) 4.5)
+            (literal (position 36:32 36:33) 2)
+            (literal (position 36:35 36:36) 1)))))
+      (expression-stmt (position 37:5 37:20)
+        (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:18) t6 (position 37:16 37:18)))))
+      (var-def (position 38:5 38:27)
+        (variable (position 38:5 38:27) t7 (position 38:18 38:20) (type
+          (tuple-type (position 38:5 38:17)
+            (member (position 38:6 38:16)
+              (union-type (position 38:7 38:15)
+                (user-defined-type (position 38:7 38:9) T1 (position 38:7 38:9))
+                (value-type (position 38:10 38:15) float))))) (expr
+          (list-constructor-expr (position 38:23 38:26)
+            (literal (position 38:24 38:25) 2)))))
+      (expression-stmt (position 39:5 39:20)
+        (invocation (position 39:5 39:19) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:18) t7 (position 39:16 39:18)))))
+      (var-def (position 40:5 40:43)
+        (variable (position 40:5 40:43) t8 (position 40:26 40:28) (type
+          (tuple-type (position 40:5 40:25)
+            (member (position 40:6 40:16)
+              (union-type (position 40:7 40:15)
+                (user-defined-type (position 40:7 40:9) T1 (position 40:7 40:9))
+                (value-type (position 40:10 40:15) float)))
+            (member (position 40:18 40:24)
+              (value-type (position 40:18 40:24) string)))) (expr
+          (list-constructor-expr (position 40:31 40:42)
+            (literal (position 40:32 40:33) 2)
+            (literal (position 40:35 40:41) test)))))
+      (expression-stmt (position 41:5 41:20)
+        (invocation (position 41:5 41:19) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:18) t8 (position 41:16 41:18)))))
+      (var-def (position 42:5 42:56)
+        (variable (position 42:5 42:56) t9 (position 42:29 42:31) (type
+          (tuple-type (position 42:5 42:28)
+            (member (position 42:6 42:16)
+              (union-type (position 42:7 42:15)
+                (user-defined-type (position 42:7 42:9) T1 (position 42:7 42:9))
+                (value-type (position 42:10 42:15) float))) (rest
+              (value-type (position 42:18 42:24) string)))) (expr
+          (list-constructor-expr (position 42:34 42:55)
+            (literal (position 42:35 42:36) 2)
+            (literal (position 42:38 42:45) test1)
+            (literal (position 42:47 42:54) test2)))))
+      (expression-stmt (position 43:5 43:20)
+        (invocation (position 43:5 43:19) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:18) t9 (position 43:16 43:18)))))
+      (var-def (position 44:5 44:30)
+        (variable (position 44:5 44:30) t10 (position 44:15 44:18) (type
+          (tuple-type (position 44:5 44:14)
+            (member (position 44:6 44:13)
+              (union-type (position 44:7 44:12)
+                (user-defined-type (position 44:7 44:9) T1 (position 44:7 44:9))
+                (user-defined-type (position 44:10 44:12) T2 (position 44:10 44:12)))))) (expr
+          (list-constructor-expr (position 44:21 44:29)
+            (literal (position 44:22 44:28) test)))))
+      (expression-stmt (position 45:5 45:21)
+        (invocation (position 45:5 45:20) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (simple-var-ref (position 45:16 45:19) t10 (position 45:16 45:19)))))
+      (var-def (position 46:5 46:36)
+        (variable (position 46:5 46:36) t11 (position 46:18 46:21) (type
+          (tuple-type (position 46:5 46:17) (rest
+              (union-type (position 46:7 46:12)
+                (user-defined-type (position 46:7 46:9) T1 (position 46:7 46:9))
+                (user-defined-type (position 46:10 46:12) T2 (position 46:10 46:12)))))) (expr
+          (list-constructor-expr (position 46:24 46:35)
+            (literal (position 46:25 46:31) test)
+            (literal (position 46:33 46:34) 2)))))
+      (expression-stmt (position 47:5 47:21)
+        (invocation (position 47:5 47:20) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:19) t11 (position 47:16 47:19))))))))

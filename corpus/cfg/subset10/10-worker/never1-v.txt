@@ -1,26 +1,27 @@
 (alwaysPanics
   (bb0 () ()
-    (named-worker w (
-      (value-type never))
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal always))))))
+    (named-worker (position 21:5 23:6) w (
+      (return-type-desc (position 21:22 21:27)
+        (value-type (position 21:22 21:27) never)))
+      (block-function-body (position 21:28 23:6)
+        (panic (position 22:9 22:31)
+          (error-constructor-expr (position 22:15 22:30) (
+            (literal (position 22:21 22:29) always))))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation alwaysPanics ()))
-    (expression-stmt
-      (invocation io println (
-        (literal worker never observed))))
+    (expression-stmt (position 27:5 27:20)
+      (invocation (position 27:5 27:19) alwaysPanics (position 27:5 27:17) ()))
+    (expression-stmt (position 28:5 28:41)
+      (invocation (position 28:5 28:40) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (literal (position 28:16 28:39) worker never observed))))
   )
 )
 (worker w
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal always))))
+    (panic (position 22:9 22:31)
+      (error-constructor-expr (position 22:15 22:30) (
+        (literal (position 22:21 22:29) always))))
   )
 )

@@ -1,54 +1,54 @@
 (Foo
   (init
     (bb0 () (bb1 bb2)
-      (binary-expr <
-        (simple-var-ref v)
-        (literal 0))
+      (binary-expr (position 23:12 23:17) <
+        (simple-var-ref (position 23:12 23:13) v (position 23:12 23:13))
+        (literal (position 23:16 23:17) 0))
     )
     (bb1 (bb0) ()
-      (return
-        (error-constructor-expr (
-          (literal negative value))))
+      (return (position 24:13 24:44)
+        (error-constructor-expr (position 24:20 24:43) (
+          (literal (position 24:26 24:42) negative value))))
     )
     (bb2 (bb0) ()
-      (assignment
-        (field-based-access val
-          (simple-var-ref self))
-        (simple-var-ref v))
+      (assignment (position 26:9 26:22)
+        (field-based-access (position 26:9 26:17) val (position 26:14 26:17)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (simple-var-ref (position 26:20 26:21) v (position 26:20 26:21)))
     )
   )
   (getVal
     (bb0 () ()
-      (return
-        (field-based-access val
-          (simple-var-ref self)))
+      (return (position 30:9 30:25)
+        (field-based-access (position 30:16 30:24) val (position 30:21 30:24)
+          (simple-var-ref (position 30:16 30:20) self (position 30:16 30:20))))
     )
   )
 )
 (createFoo
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Foo)) (expr
-        (checked-expr
-          (new
-            (user-defined-type Foo) (
-            (simple-var-ref v)))))))
-    (return
-      (invocation getVal expr:
-        (simple-var-ref f) ()))
+    (var-def (position 35:5 35:30)
+      (variable (position 35:5 35:30) f (position 35:9 35:10) (type
+        (user-defined-type (position 35:5 35:8) Foo (position 35:5 35:8))) (expr
+        (checked-expr (position 35:13 35:29)
+          (new (position 35:19 35:29)
+            (user-defined-type (position 35:23 35:26) Foo (position 35:23 35:26)) (
+            (simple-var-ref (position 35:27 35:28) v (position 35:27 35:28))))))))
+    (return (position 36:5 36:23)
+      (invocation (position 36:12 36:22) getVal (position 36:14 36:20) expr:
+        (simple-var-ref (position 36:12 36:13) f (position 36:12 36:13)) ()))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation createFoo (
-          (literal 10))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation createFoo (
-          (unary-expr -
-            (literal 1)))))))
+    (expression-stmt (position 40:5 40:31)
+      (invocation (position 40:5 40:30) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:29) createFoo (position 40:16 40:25) (
+          (literal (position 40:26 40:28) 10))))))
+    (expression-stmt (position 41:5 41:31)
+      (invocation (position 41:5 41:30) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:29) createFoo (position 41:16 41:25) (
+          (unary-expr (position 41:26 41:28) -
+            (literal (position 41:27 41:28) 1)))))))
   )
 )

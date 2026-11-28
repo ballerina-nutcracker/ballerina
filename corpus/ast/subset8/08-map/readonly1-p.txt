@@ -1,26 +1,27 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (type-definition RoMap
-    (intersection-type
-      (value-type readonly)
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mr (type
-          (user-defined-type RoMap)) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (simple-var-ref mr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal x))
-        (literal 1)))))
+  (type-definition (position 18:1 18:32) RoMap (position 18:6 18:11)
+    (intersection-type (position 18:12 18:31)
+      (value-type (position 18:12 18:20) readonly)
+      (constrained-type (position 18:23 18:31)
+        (builtin-ref-type (position 18:23 18:31) map)
+        (value-type (position 18:27 18:30) int))))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (var-def (position 21:5 21:19)
+        (variable (position 21:5 21:19) mr (position 21:11 21:13) (type
+          (user-defined-type (position 21:5 21:10) RoMap (position 21:5 21:10))) (expr
+          (mapping-constructor-expr (position 21:16 21:18)))))
+      (var-def (position 22:5 22:21)
+        (variable (position 22:5 22:21) m (position 22:14 22:15) (type
+          (constrained-type (position 22:5 22:13)
+            (builtin-ref-type (position 22:5 22:13) map)
+            (value-type (position 22:9 22:12) int))) (expr
+          (simple-var-ref (position 22:18 22:20) mr (position 22:18 22:20)))))
+      (assignment (position 23:5 23:16)
+        (index-based-access (position 23:5 23:11)
+          (simple-var-ref (position 23:5 23:6) m (position 23:5 23:6))
+          (literal (position 23:7 23:10) x))
+        (literal (position 23:14 23:15) 1)))))

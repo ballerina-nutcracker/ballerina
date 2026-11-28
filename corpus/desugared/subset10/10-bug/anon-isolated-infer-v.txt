@@ -1,70 +1,73 @@
-(package
-  (import-package ballerina io (as io))
-  (function apply (
-    (variable f (type
-      (function-type (
-        (value-type int)) (
-        (value-type int)))))
-    (variable v (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation f (
-        (simple-var-ref v)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable k (type
-          (value-type int)) (expr
-          (literal 10))))
-      (var-def
-        (variable f (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 () ()
-              (expr-function-body
-                (simple-var-ref k)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation apply (
-            (lambda
-              (function $anonFunc$_1 (
-                (variable x)) ()
-                (expr-function-body
-                  (binary-expr +
-                    (simple-var-ref x)
-                    (simple-var-ref k)))))
-            (literal 1))))))
-      (var-def
-        (variable a (type
-          (value-type any)) (expr
-          (simple-var-ref f))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (function-type () (
-              (value-type int)))))))
-      (var-def
-        (variable h (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_2 () ()
-              (expr-function-body
-                (simple-var-ref k)))))))
-      (var-def
-        (variable b (type
-          (value-type any)) (expr
-          (simple-var-ref h))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref b)
-            (function-type () (
-              (value-type int))))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 18:91) apply (position 18:19 18:24) (
+    (variable (position 18:25 18:62) f (position 18:61 18:62) (type
+      (function-type (position 18:25 18:60) (
+        (function-type-param (position 18:44 18:47)
+          (value-type (position 18:44 18:47) int))) (
+        (value-type (position 18:57 18:60) int)))))
+    (variable (position 18:64 18:69) v (position 18:68 18:69) (type
+      (value-type (position 18:64 18:67) int)))) (
+    (return-type-desc (position 18:79 18:82)
+      (value-type (position 18:79 18:82) int)))
+    (expr-function-body (position 18:83 18:91)
+      (invocation (position 18:86 18:90) f (position 18:86 18:87) (
+        (simple-var-ref (position 18:88 18:89) v (position 18:88 18:89))))))
+  (function (position 20:1 30:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 30:2)
+      (var-def (position 21:5 21:22)
+        (variable (position 21:5 21:22) k (position 21:15 21:16) (type
+          (value-type (position 21:11 21:14) int)) (expr
+          (literal (position 21:19 21:21) 10))))
+      (var-def (position 22:5 22:50)
+        (variable (position 22:5 22:50) f (position 22:38 22:39) (type
+          (function-type (position 22:5 22:37) () (
+            (value-type (position 22:34 22:37) int)))) (expr
+          (lambda (position 22:42 22:49)
+            (function (position 22:42 22:49) $anonFunc$_0 (position <built-in>) () ()
+              (expr-function-body (position 22:48 22:49)
+                (simple-var-ref (position 22:48 22:49) k (position 22:48 22:49))))))))
+      (expression-stmt (position 23:5 23:21)
+        (invocation (position 23:5 23:20) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:19) f (position 23:16 23:17) ()))))
+      (expression-stmt (position 24:5 24:38)
+        (invocation (position 24:5 24:37) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:36) apply (position 24:16 24:21) (
+            (lambda (position 24:22 24:32)
+              (function (position 24:22 24:32) $anonFunc$_1 (position <built-in>) (
+                (variable (position 24:22 24:23) x (position 24:22 24:23))) ()
+                (expr-function-body (position 24:27 24:32)
+                  (binary-expr (position 24:27 24:32) +
+                    (simple-var-ref (position 24:27 24:28) x (position 24:27 24:28))
+                    (simple-var-ref (position 24:31 24:32) k (position 24:31 24:32))))))
+            (literal (position 24:34 24:35) 1))))))
+      (var-def (position 25:5 25:15)
+        (variable (position 25:5 25:15) a (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) any)) (expr
+          (simple-var-ref (position 25:13 25:14) f (position 25:13 25:14)))))
+      (expression-stmt (position 26:5 26:55)
+        (invocation (position 26:5 26:54) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:53)
+            (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))
+            (function-type (position 26:21 26:53) () (
+              (value-type (position 26:50 26:53) int)))))))
+      (var-def (position 27:5 27:41)
+        (variable (position 27:5 27:41) h (position 27:29 27:30) (type
+          (function-type (position 27:5 27:28) () (
+            (value-type (position 27:25 27:28) int)))) (expr
+          (lambda (position 27:33 27:40)
+            (function (position 27:33 27:40) $anonFunc$_2 (position <built-in>) () ()
+              (expr-function-body (position 27:39 27:40)
+                (simple-var-ref (position 27:39 27:40) k (position 27:39 27:40))))))))
+      (var-def (position 28:5 28:15)
+        (variable (position 28:5 28:15) b (position 28:9 28:10) (type
+          (value-type (position 28:5 28:8) any)) (expr
+          (simple-var-ref (position 28:13 28:14) h (position 28:13 28:14)))))
+      (expression-stmt (position 29:5 29:55)
+        (invocation (position 29:5 29:54) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:53)
+            (simple-var-ref (position 29:16 29:17) b (position 29:16 29:17))
+            (function-type (position 29:21 29:53) () (
+              (value-type (position 29:50 29:53) int))))))))))

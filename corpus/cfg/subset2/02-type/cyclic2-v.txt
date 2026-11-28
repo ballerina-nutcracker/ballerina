@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (user-defined-type A)) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref a))))
+    (var-def (position 22:5 22:14)
+      (variable (position 22:5 22:14) a (position 22:7 22:8) (type
+        (user-defined-type (position 22:5 22:6) A (position 22:5 22:6))) (expr
+        (list-constructor-expr (position 22:11 22:13)))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17)))))
   )
 )

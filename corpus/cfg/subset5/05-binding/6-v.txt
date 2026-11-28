@@ -1,17 +1,17 @@
 (main
   (bb0 () (bb1))
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (literal 3))
-    (var-def
-      (variable _ (type
-        (value-type int))))
+    (binary-expr (position 20:22 20:29) ..<
+      (literal (position 20:22 20:23) 0)
+      (literal (position 20:28 20:29) 3))
+    (var-def (position 20:13 20:18)
+      (variable (position 20:13 20:18) _ (position 20:17 20:18) (type
+        (value-type (position 20:13 20:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal hello))))
+    (expression-stmt (position 21:9 21:29)
+      (invocation (position 21:9 21:28) io (position 21:9 21:11) println (position 21:12 21:19) (
+        (literal (position 21:20 21:27) hello))))
   )
   (bb3 (bb1) ())
 )

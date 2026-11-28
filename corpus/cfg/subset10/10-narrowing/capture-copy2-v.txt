@@ -1,57 +1,58 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable setter (type
-        (function-type () (
-          (value-type null)))) (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type null))
-            (block-function-body
-              (assignment
-                (simple-var-ref x)
-                (literal changed))))))))
-    (var-def
-      (variable copy (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (simple-var-ref x))))
-    (type-test-expr is
-      (simple-var-ref copy)
-      (value-type int))
+    (var-def (position 23:5 23:22)
+      (variable (position 23:5 23:22) x (position 23:16 23:17) (type
+        (union-type (position 23:5 23:15)
+          (value-type (position 23:5 23:8) int)
+          (value-type (position 23:9 23:15) string))) (expr
+        (literal (position 23:20 23:21) 1))))
+    (var-def (position 24:5 26:7)
+      (variable (position 24:5 26:7) setter (position 24:17 24:23) (type
+        (function-type (position 24:5 24:16) () (
+          (value-type (position <built-in>) null)))) (expr
+        (lambda (position 24:26 26:6)
+          (function (position 24:26 26:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position <built-in>)
+              (value-type (position <built-in>) null)))
+            (block-function-body (position 24:38 26:6)
+              (assignment (position 25:9 25:23)
+                (simple-var-ref (position 25:9 25:10) x (position 25:9 25:10))
+                (literal (position 25:13 25:22) changed))))))))
+    (var-def (position 27:5 27:25)
+      (variable (position 27:5 27:25) copy (position 27:16 27:20) (type
+        (union-type (position 27:5 27:15)
+          (value-type (position 27:5 27:8) int)
+          (value-type (position 27:9 27:15) string))) (expr
+        (simple-var-ref (position 27:23 27:24) x (position 27:23 27:24)))))
+    (type-test-expr is (position 28:8 28:19)
+      (simple-var-ref (position 28:8 28:12) copy (position 28:8 28:12))
+      (value-type (position 28:16 28:19) int))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation setter ()))
-    (var-def
-      (variable y (type
-        (value-type int)) (expr
-        (binary-expr +
-          (simple-var-ref copy)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref y))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref copy))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 29:9 29:18)
+      (invocation (position 29:9 29:17) setter (position 29:9 29:15) ()))
+    (var-def (position 30:9 30:26)
+      (variable (position 30:9 30:26) y (position 30:13 30:14) (type
+        (value-type (position 30:9 30:12) int)) (expr
+        (binary-expr (position 30:17 30:25) +
+          (simple-var-ref (position 30:17 30:21) copy (position 30:17 30:21))
+          (literal (position 30:24 30:25) 1)))))
+    (expression-stmt (position 31:9 31:23)
+      (invocation (position 31:9 31:22) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (simple-var-ref (position 31:20 31:21) y (position 31:20 31:21)))))
+    (expression-stmt (position 32:9 32:26)
+      (invocation (position 32:9 32:25) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (simple-var-ref (position 32:20 32:24) copy (position 32:20 32:24)))))
+    (expression-stmt (position 33:9 33:23)
+      (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (simple-var-ref (position 33:20 33:21) x (position 33:20 33:21)))))
   )
   (bb2 (bb1 bb0) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (assignment
-      (simple-var-ref x)
-      (literal changed))
+    (assignment (position 25:9 25:23)
+      (simple-var-ref (position 25:9 25:10) x (position 25:9 25:10))
+      (literal (position 25:13 25:22) changed))
   )
 )

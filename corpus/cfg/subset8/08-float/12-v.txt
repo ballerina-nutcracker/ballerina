@@ -1,150 +1,150 @@
 (exactEq
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable eq (type
-        (value-type boolean)) (expr
-        (binary-expr ===
-          (simple-var-ref f1)
-          (simple-var-ref f2)))))
-    (var-def
-      (variable neEq (type
-        (value-type boolean)) (expr
-        (binary-expr !==
-          (simple-var-ref f1)
-          (simple-var-ref f2)))))
-    (binary-expr ==
-      (simple-var-ref eq)
-      (simple-var-ref neEq))
+    (var-def (position 49:5 49:28)
+      (variable (position 49:5 49:28) eq (position 49:13 49:15) (type
+        (value-type (position 49:5 49:12) boolean)) (expr
+        (binary-expr (position 49:18 49:27) ===
+          (simple-var-ref (position 49:18 49:20) f1 (position 49:18 49:20))
+          (simple-var-ref (position 49:25 49:27) f2 (position 49:25 49:27))))))
+    (var-def (position 50:5 50:30)
+      (variable (position 50:5 50:30) neEq (position 50:13 50:17) (type
+        (value-type (position 50:5 50:12) boolean)) (expr
+        (binary-expr (position 50:20 50:29) !==
+          (simple-var-ref (position 50:20 50:22) f1 (position 50:20 50:22))
+          (simple-var-ref (position 50:27 50:29) f2 (position 50:27 50:29))))))
+    (binary-expr (position 51:8 51:18) ==
+      (simple-var-ref (position 51:8 51:10) eq (position 51:8 51:10))
+      (simple-var-ref (position 51:14 51:18) neEq (position 51:14 51:18)))
   )
   (bb1 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 52:9 52:19)
+      (literal (position 52:16 52:18) <nil>))
   )
   (bb2 (bb0) ()
-    (return
-      (simple-var-ref eq))
+    (return (position 54:5 54:15)
+      (simple-var-ref (position 54:12 54:14) eq (position 54:12 54:14)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable nan0 (type
-        (value-type float)) (expr
-        (binary-expr /
-          (literal 0)
-          (literal 0)))))
-    (var-def
-      (variable nan1 (type
-        (value-type float)) (expr
-        (binary-expr /
-          (unary-expr -
-            (literal 0))
-          (literal 0)))))
-    (var-def
-      (variable pInf (type
-        (value-type float)) (expr
-        (binary-expr /
-          (literal 1)
-          (literal 0)))))
-    (var-def
-      (variable nInf (type
-        (value-type float)) (expr
-        (binary-expr /
-          (unary-expr -
-            (literal 1))
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (literal 42)
-          (literal 42))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (literal 1)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (literal 0)
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (literal 0)
-          (unary-expr -
-            (literal 0)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref nan0)
-          (simple-var-ref nan1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref nan0)
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref nan0)
-          (simple-var-ref nInf))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref pInf)
-          (simple-var-ref nInf))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref nInf)
-          (simple-var-ref pInf))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref pInf)
-          (simple-var-ref pInf))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exactEq (
-          (simple-var-ref nInf)
-          (simple-var-ref nInf))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 100)
-          (literal 100)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0)
-          (unary-expr -
-            (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (literal 0)
-          (unary-expr -
-            (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (simple-var-ref nan0)
-          (simple-var-ref nan1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (simple-var-ref nan0)
-          (simple-var-ref nan1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (simple-var-ref pInf)
-          (simple-var-ref nInf)))))
+    (var-def (position 22:5 22:28)
+      (variable (position 22:5 22:28) nan0 (position 22:11 22:15) (type
+        (value-type (position 22:5 22:10) float)) (expr
+        (binary-expr (position 22:18 22:27) /
+          (literal (position 22:18 22:21) 0)
+          (literal (position 22:24 22:27) 0)))))
+    (var-def (position 23:5 23:29)
+      (variable (position 23:5 23:29) nan1 (position 23:11 23:15) (type
+        (value-type (position 23:5 23:10) float)) (expr
+        (binary-expr (position 23:18 23:28) /
+          (unary-expr (position 23:18 23:22) -
+            (literal (position 23:19 23:22) 0))
+          (literal (position 23:25 23:28) 0)))))
+    (var-def (position 24:5 24:28)
+      (variable (position 24:5 24:28) pInf (position 24:11 24:15) (type
+        (value-type (position 24:5 24:10) float)) (expr
+        (binary-expr (position 24:18 24:27) /
+          (literal (position 24:18 24:21) 1)
+          (literal (position 24:24 24:27) 0)))))
+    (var-def (position 25:5 25:29)
+      (variable (position 25:5 25:29) nInf (position 25:11 25:15) (type
+        (value-type (position 25:5 25:10) float)) (expr
+        (binary-expr (position 25:18 25:28) /
+          (unary-expr (position 25:18 25:22) -
+            (literal (position 25:19 25:22) 1))
+          (literal (position 25:25 25:28) 0)))))
+    (expression-stmt (position 27:5 27:37)
+      (invocation (position 27:5 27:36) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:35) exactEq (position 27:16 27:23) (
+          (literal (position 27:24 27:28) 42)
+          (literal (position 27:30 27:34) 42))))))
+    (expression-stmt (position 28:5 28:35)
+      (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:33) exactEq (position 28:16 28:23) (
+          (literal (position 28:24 28:27) 1)
+          (literal (position 28:29 28:32) 2))))))
+    (expression-stmt (position 29:5 29:35)
+      (invocation (position 29:5 29:34) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:33) exactEq (position 29:16 29:23) (
+          (literal (position 29:24 29:27) 0)
+          (literal (position 29:29 29:32) 0))))))
+    (expression-stmt (position 30:5 30:36)
+      (invocation (position 30:5 30:35) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:34) exactEq (position 30:16 30:23) (
+          (literal (position 30:24 30:27) 0)
+          (unary-expr (position 30:29 30:33) -
+            (literal (position 30:30 30:33) 0)))))))
+    (expression-stmt (position 31:5 31:37)
+      (invocation (position 31:5 31:36) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:35) exactEq (position 31:16 31:23) (
+          (simple-var-ref (position 31:24 31:28) nan0 (position 31:24 31:28))
+          (simple-var-ref (position 31:30 31:34) nan1 (position 31:30 31:34)))))))
+    (expression-stmt (position 32:5 32:36)
+      (invocation (position 32:5 32:35) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:34) exactEq (position 32:16 32:23) (
+          (simple-var-ref (position 32:24 32:28) nan0 (position 32:24 32:28))
+          (literal (position 32:30 32:33) 1))))))
+    (expression-stmt (position 33:5 33:37)
+      (invocation (position 33:5 33:36) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:35) exactEq (position 33:16 33:23) (
+          (simple-var-ref (position 33:24 33:28) nan0 (position 33:24 33:28))
+          (simple-var-ref (position 33:30 33:34) nInf (position 33:30 33:34)))))))
+    (expression-stmt (position 34:5 34:37)
+      (invocation (position 34:5 34:36) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:35) exactEq (position 34:16 34:23) (
+          (simple-var-ref (position 34:24 34:28) pInf (position 34:24 34:28))
+          (simple-var-ref (position 34:30 34:34) nInf (position 34:30 34:34)))))))
+    (expression-stmt (position 35:5 35:37)
+      (invocation (position 35:5 35:36) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:35) exactEq (position 35:16 35:23) (
+          (simple-var-ref (position 35:24 35:28) nInf (position 35:24 35:28))
+          (simple-var-ref (position 35:30 35:34) pInf (position 35:30 35:34)))))))
+    (expression-stmt (position 36:5 36:37)
+      (invocation (position 36:5 36:36) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:35) exactEq (position 36:16 36:23) (
+          (simple-var-ref (position 36:24 36:28) pInf (position 36:24 36:28))
+          (simple-var-ref (position 36:30 36:34) pInf (position 36:30 36:34)))))))
+    (expression-stmt (position 37:5 37:37)
+      (invocation (position 37:5 37:36) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:35) exactEq (position 37:16 37:23) (
+          (simple-var-ref (position 37:24 37:28) nInf (position 37:24 37:28))
+          (simple-var-ref (position 37:30 37:34) nInf (position 37:30 37:34)))))))
+    (expression-stmt (position 39:5 39:32)
+      (invocation (position 39:5 39:31) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (binary-expr (position 39:16 39:30) ===
+          (literal (position 39:16 39:21) 100)
+          (literal (position 39:26 39:30) 100)))))
+    (expression-stmt (position 40:5 40:29)
+      (invocation (position 40:5 40:28) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (binary-expr (position 40:16 40:27) ===
+          (literal (position 40:16 40:19) 0)
+          (literal (position 40:24 40:27) 0)))))
+    (expression-stmt (position 41:5 41:30)
+      (invocation (position 41:5 41:29) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (binary-expr (position 41:16 41:28) ===
+          (literal (position 41:16 41:19) 0)
+          (unary-expr (position 41:24 41:28) -
+            (literal (position 41:25 41:28) 0))))))
+    (expression-stmt (position 42:5 42:30)
+      (invocation (position 42:5 42:29) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (binary-expr (position 42:16 42:28) !==
+          (literal (position 42:16 42:19) 0)
+          (unary-expr (position 42:24 42:28) -
+            (literal (position 42:25 42:28) 0))))))
+    (expression-stmt (position 43:5 43:31)
+      (invocation (position 43:5 43:30) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (binary-expr (position 43:16 43:29) ===
+          (simple-var-ref (position 43:16 43:20) nan0 (position 43:16 43:20))
+          (simple-var-ref (position 43:25 43:29) nan1 (position 43:25 43:29))))))
+    (expression-stmt (position 44:5 44:31)
+      (invocation (position 44:5 44:30) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (binary-expr (position 44:16 44:29) !==
+          (simple-var-ref (position 44:16 44:20) nan0 (position 44:16 44:20))
+          (simple-var-ref (position 44:25 44:29) nan1 (position 44:25 44:29))))))
+    (expression-stmt (position 45:5 45:31)
+      (invocation (position 45:5 45:30) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (binary-expr (position 45:16 45:29) !==
+          (simple-var-ref (position 45:16 45:20) pInf (position 45:16 45:20))
+          (simple-var-ref (position 45:25 45:29) nInf (position 45:25 45:29))))))
   )
 )

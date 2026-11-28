@@ -1,105 +1,105 @@
 (Counter
   (add
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (simple-var-ref increment)))
+      (return (position 35:9 35:34)
+        (binary-expr (position 35:16 35:33) +
+          (simple-var-ref (position 35:16 35:21) value (position 35:16 35:21))
+          (simple-var-ref (position 35:24 35:33) increment (position 35:24 35:33))))
     )
   )
 )
 (checkedInt
   (bb0 () ()
-    (return
-      (simple-var-ref value))
+    (return (position 18:5 18:18)
+      (simple-var-ref (position 18:12 18:17) value (position 18:12 18:17)))
   )
 )
 (checkedValues
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (literal 1)
-        (literal 2)))
+    (return (position 22:5 22:19)
+      (list-constructor-expr (position 22:12 22:18)
+        (literal (position 22:13 22:14) 1)
+        (literal (position 22:16 22:17) 2)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable defaulted (type
-        (value-type int)) (expr
-        (invocation withDefault (
-          (checked-expr
-            (invocation checkedInt (
-              (literal 8)))) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref defaulted))))
-    (var-def
-      (variable namedResult (type
-        (value-type int)) (expr
-        (invocation named (
-          (checked-expr
-            (invocation checkedInt (
-              (literal 6)))) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref namedResult))))
-    (var-def
-      (variable counter (type
-        (user-defined-type Counter)) (expr
-        (new ()))))
-    (var-def
-      (variable methodResult (type
-        (value-type int)) (expr
-        (invocation add expr:
-          (simple-var-ref counter) (
-          (checked-expr
-            (invocation checkedInt (
-              (literal 5)))) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref methodResult))))
-    (var-def
-      (variable values (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 0)
-          (checked-expr
-            (invocation checkedValues ()))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref values))))
-    (var-def
-      (variable queried (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (checked-expr
-              (invocation checkedValues ())))
-          (select-clause
-            (simple-var-ref value))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref queried))))
+    (var-def (position 40:5 40:54)
+      (variable (position 40:5 40:54) defaulted (position 40:9 40:18) (type
+        (value-type (position 40:5 40:8) int)) (expr
+        (invocation (position 40:21 40:53) withDefault (position 40:21 40:32) (
+          (checked-expr (position 40:33 40:52)
+            (invocation (position 40:39 40:52) checkedInt (position 40:39 40:49) (
+              (literal (position 40:50 40:51) 8)))) <default> (position 40:21 40:53))))))
+    (expression-stmt (position 41:5 41:27)
+      (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:25) defaulted (position 41:16 41:25)))))
+    (var-def (position 43:5 43:58)
+      (variable (position 43:5 43:58) namedResult (position 43:9 43:20) (type
+        (value-type (position 43:5 43:8) int)) (expr
+        (invocation (position 43:23 43:57) named (position 43:23 43:28) (
+          (checked-expr (position 43:37 43:56)
+            (invocation (position 43:43 43:56) checkedInt (position 43:43 43:53) (
+              (literal (position 43:54 43:55) 6)))) <default> (position 43:23 43:57))))))
+    (expression-stmt (position 44:5 44:29)
+      (invocation (position 44:5 44:28) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (simple-var-ref (position 44:16 44:27) namedResult (position 44:16 44:27)))))
+    (var-def (position 46:5 46:27)
+      (variable (position 46:5 46:27) counter (position 46:13 46:20) (type
+        (user-defined-type (position 46:5 46:12) Counter (position 46:5 46:12))) (expr
+        (new (position 46:23 46:26) ()))))
+    (var-def (position 47:5 47:57)
+      (variable (position 47:5 47:57) methodResult (position 47:9 47:21) (type
+        (value-type (position 47:5 47:8) int)) (expr
+        (invocation (position 47:24 47:56) add (position 47:32 47:35) expr:
+          (simple-var-ref (position 47:24 47:31) counter (position 47:24 47:31)) (
+          (checked-expr (position 47:36 47:55)
+            (invocation (position 47:42 47:55) checkedInt (position 47:42 47:52) (
+              (literal (position 47:53 47:54) 5)))) <default> (position 47:24 47:56))))))
+    (expression-stmt (position 48:5 48:30)
+      (invocation (position 48:5 48:29) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (simple-var-ref (position 48:16 48:28) methodResult (position 48:16 48:28)))))
+    (var-def (position 50:5 50:50)
+      (variable (position 50:5 50:50) values (position 50:11 50:17) (type
+        (array-type (position 50:5 50:10)
+          (value-type (position 50:5 50:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 50:20 50:49)
+          (literal (position 50:21 50:22) 0)
+          (checked-expr (position 50:27 50:48)
+            (invocation (position 50:33 50:48) checkedValues (position 50:33 50:46) ()))))))
+    (expression-stmt (position 51:5 51:24)
+      (invocation (position 51:5 51:23) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (simple-var-ref (position 51:16 51:22) values (position 51:16 51:22)))))
+    (var-def (position 53:5 54:22)
+      (variable (position 53:5 54:22) queried (position 53:11 53:18) (type
+        (array-type (position 53:5 53:10)
+          (value-type (position 53:5 53:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 53:21 54:21)
+          (from-clause (position 53:21 53:60)
+            (var-def (position 53:26 53:35)
+              (variable (position 53:26 53:35) value (position 53:30 53:35)))
+            (checked-expr (position 53:39 53:60)
+              (invocation (position 53:45 53:60) checkedValues (position 53:45 53:58) ())))
+          (select-clause (position 54:9 54:21)
+            (simple-var-ref (position 54:16 54:21) value (position 54:16 54:21)))))))
+    (expression-stmt (position 55:5 55:25)
+      (invocation (position 55:5 55:24) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (simple-var-ref (position 55:16 55:23) queried (position 55:16 55:23)))))
   )
 )
 (named
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref value)
-        (simple-var-ref increment)))
+    (return (position 30:5 30:30)
+      (binary-expr (position 30:12 30:29) +
+        (simple-var-ref (position 30:12 30:17) value (position 30:12 30:17))
+        (simple-var-ref (position 30:20 30:29) increment (position 30:20 30:29))))
   )
 )
 (withDefault
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref value)
-        (simple-var-ref increment)))
+    (return (position 26:5 26:30)
+      (binary-expr (position 26:12 26:29) +
+        (simple-var-ref (position 26:12 26:17) value (position 26:12 26:17))
+        (simple-var-ref (position 26:20 26:29) increment (position 26:20 26:29))))
   )
 )

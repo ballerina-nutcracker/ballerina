@@ -1,33 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (user-defined-type Sign)) (expr
-        (literal 1))))
-    (var-def
-      (variable v (type
-        (value-type any)) (expr
-        (simple-var-ref s))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type Sign)))))
-    (assignment
-      (simple-var-ref v)
-      (literal 0))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type Sign)))))
-    (assignment
-      (simple-var-ref v)
-      (literal hello))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type Sign)))))
+    (var-def (position 22:5 22:16)
+      (variable (position 22:5 22:16) s (position 22:10 22:11) (type
+        (user-defined-type (position 22:5 22:9) Sign (position 22:5 22:9))) (expr
+        (literal (position 22:14 22:15) 1))))
+    (var-def (position 23:5 23:15)
+      (variable (position 23:5 23:15) v (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) any)) (expr
+        (simple-var-ref (position 23:13 23:14) s (position 23:13 23:14)))))
+    (expression-stmt (position 24:5 24:27)
+      (invocation (position 24:5 24:26) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:25)
+          (simple-var-ref (position 24:16 24:17) v (position 24:16 24:17))
+          (user-defined-type (position 24:21 24:25) Sign (position 24:21 24:25))))))
+    (assignment (position 25:5 25:11)
+      (simple-var-ref (position 25:5 25:6) v (position 25:5 25:6))
+      (literal (position 25:9 25:10) 0))
+    (expression-stmt (position 26:5 26:27)
+      (invocation (position 26:5 26:26) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:25)
+          (simple-var-ref (position 26:16 26:17) v (position 26:16 26:17))
+          (user-defined-type (position 26:21 26:25) Sign (position 26:21 26:25))))))
+    (assignment (position 27:5 27:17)
+      (simple-var-ref (position 27:5 27:6) v (position 27:5 27:6))
+      (literal (position 27:9 27:16) hello))
+    (expression-stmt (position 28:5 28:27)
+      (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (type-test-expr is (position 28:16 28:25)
+          (simple-var-ref (position 28:16 28:17) v (position 28:16 28:17))
+          (user-defined-type (position 28:21 28:25) Sign (position 28:21 28:25))))))
   )
 )

@@ -1,23 +1,28 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (union-type
-          (tuple-type
-            (value-type int)
-            (value-type int))
-          (tuple-type
-            (value-type float)
-            (value-type float)
-            (value-type float)))) (expr
-        (list-constructor-expr
-          (literal 6)
-          (literal 7)
-          (literal 8)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref t)
-          (literal 1)))))
+    (var-def (position 20:5 20:52)
+      (variable (position 20:5 20:52) t (position 20:38 20:39) (type
+        (union-type (position 20:5 20:37)
+          (tuple-type (position 20:5 20:15)
+            (member (position 20:6 20:9)
+              (value-type (position 20:6 20:9) int))
+            (member (position 20:11 20:14)
+              (value-type (position 20:11 20:14) int)))
+          (tuple-type (position 20:16 20:37)
+            (member (position 20:17 20:22)
+              (value-type (position 20:17 20:22) float))
+            (member (position 20:24 20:29)
+              (value-type (position 20:24 20:29) float))
+            (member (position 20:31 20:36)
+              (value-type (position 20:31 20:36) float))))) (expr
+        (list-constructor-expr (position 20:42 20:51)
+          (literal (position 20:43 20:44) 6)
+          (literal (position 20:46 20:47) 7)
+          (literal (position 20:49 20:50) 8)))))
+    (expression-stmt (position 21:5 21:22)
+      (invocation (position 21:5 21:21) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (index-based-access (position 21:16 21:20)
+          (simple-var-ref (position 21:16 21:17) t (position 21:16 21:17))
+          (literal (position 21:18 21:19) 1)))))
   )
 )

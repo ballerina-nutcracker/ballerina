@@ -1,270 +1,270 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable replaced (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 10)
-          (literal 20)))))
-    (var-def
-      (variable replacedStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref replaced))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref replacedStream))))
-    (assignment
-      (index-based-access
-        (simple-var-ref replaced)
-        (literal 0))
-      (literal 11))
-    (assignment
-      (index-based-access
-        (simple-var-ref replaced)
-        (literal 1))
-      (literal 21))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref replaced)
-        (literal 30))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref replacedStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref replacedStream))))
-    (var-def
-      (variable beforeAppend (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)))))
-    (var-def
-      (variable beforeAppendStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref beforeAppend))))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref beforeAppend)
-        (literal 2))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeAppendStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeAppendStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeAppendStream))))
-    (var-def
-      (variable afterAppend (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 3)))))
-    (var-def
-      (variable afterAppendStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref afterAppend))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref afterAppendStream))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref afterAppend)
-        (literal 4))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref afterAppendStream))))
-    (var-def
-      (variable beforeGrowth (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 5)))))
-    (var-def
-      (variable beforeGrowthStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref beforeGrowth))))))
-    (assignment
-      (index-based-access
-        (simple-var-ref beforeGrowth)
-        (literal 3))
-      (literal 8))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeGrowthStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeGrowthStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeGrowthStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeGrowthStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref beforeGrowthStream))))
-    (var-def
-      (variable afterGrowth (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 9)))))
-    (var-def
-      (variable afterGrowthStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref afterGrowth))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref afterGrowthStream))))
-    (assignment
-      (index-based-access
-        (simple-var-ref afterGrowth)
-        (literal 3))
-      (literal 12))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref afterGrowthStream))))
-    (var-def
-      (variable empty (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (var-def
-      (variable emptyStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref empty))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref emptyStream))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref empty)
-        (literal 13))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref emptyStream))))
-    (var-def
-      (variable exhausted (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 14)))))
-    (var-def
-      (variable exhaustedStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref exhausted))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref exhaustedStream))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref exhaustedStream))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref exhausted)
-        (literal 15))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref exhaustedStream))))
-    (var-def
-      (variable closed (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 16)
-          (literal 17)))))
-    (var-def
-      (variable closedStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref closed))))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref closedStream))))
-    (var-def
-      (variable firstClose (type
-        (value-type null)) (expr
-        (invocation close expr:
-          (simple-var-ref closedStream) ()))))
-    (var-def
-      (variable secondClose (type
-        (value-type null)) (expr
-        (invocation close expr:
-          (simple-var-ref closedStream) ()))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref firstClose)
-          (value-type null))
-        (type-test-expr is
-          (simple-var-ref secondClose)
-          (value-type null)))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref closedStream))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref closed)
-        (literal 18))))
-    (expression-stmt
-      (invocation printNext (
-        (simple-var-ref closedStream))))
+    (var-def (position 29:5 29:31)
+      (variable (position 29:5 29:31) replaced (position 29:11 29:19) (type
+        (array-type (position 29:5 29:10)
+          (value-type (position 29:5 29:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 29:22 29:30)
+          (literal (position 29:23 29:25) 10)
+          (literal (position 29:27 29:29) 20)))))
+    (var-def (position 30:5 30:58)
+      (variable (position 30:5 30:58) replacedStream (position 30:21 30:35) (type
+        (stream-type (position 30:5 30:20)
+          (value-type (position 30:12 30:15) int)
+          (value-type (position 30:17 30:19) null))) (expr
+        (invocation (position 30:38 30:57) lang.array (position 30:38 30:57) toStream (position 30:47 30:55) (
+          (simple-var-ref (position 30:38 30:46) replaced (position 30:38 30:46)))))))
+    (expression-stmt (position 31:5 31:31)
+      (invocation (position 31:5 31:30) printNext (position 31:5 31:14) (
+        (simple-var-ref (position 31:15 31:29) replacedStream (position 31:15 31:29)))))
+    (assignment (position 32:5 32:22)
+      (index-based-access (position 32:5 32:16)
+        (simple-var-ref (position 32:5 32:13) replaced (position 32:5 32:13))
+        (literal (position 32:14 32:15) 0))
+      (literal (position 32:19 32:21) 11))
+    (assignment (position 33:5 33:22)
+      (index-based-access (position 33:5 33:16)
+        (simple-var-ref (position 33:5 33:13) replaced (position 33:5 33:13))
+        (literal (position 33:14 33:15) 1))
+      (literal (position 33:19 33:21) 21))
+    (expression-stmt (position 34:5 34:23)
+      (invocation (position 34:5 34:22) lang.array (position 34:5 34:22) push (position 34:14 34:18) (
+        (simple-var-ref (position 34:5 34:13) replaced (position 34:5 34:13))
+        (literal (position 34:19 34:21) 30))))
+    (expression-stmt (position 35:5 35:31)
+      (invocation (position 35:5 35:30) printNext (position 35:5 35:14) (
+        (simple-var-ref (position 35:15 35:29) replacedStream (position 35:15 35:29)))))
+    (expression-stmt (position 36:5 36:31)
+      (invocation (position 36:5 36:30) printNext (position 36:5 36:14) (
+        (simple-var-ref (position 36:15 36:29) replacedStream (position 36:15 36:29)))))
+    (var-def (position 38:5 38:30)
+      (variable (position 38:5 38:30) beforeAppend (position 38:11 38:23) (type
+        (array-type (position 38:5 38:10)
+          (value-type (position 38:5 38:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 38:26 38:29)
+          (literal (position 38:27 38:28) 1)))))
+    (var-def (position 39:5 39:66)
+      (variable (position 39:5 39:66) beforeAppendStream (position 39:21 39:39) (type
+        (stream-type (position 39:5 39:20)
+          (value-type (position 39:12 39:15) int)
+          (value-type (position 39:17 39:19) null))) (expr
+        (invocation (position 39:42 39:65) lang.array (position 39:42 39:65) toStream (position 39:55 39:63) (
+          (simple-var-ref (position 39:42 39:54) beforeAppend (position 39:42 39:54)))))))
+    (expression-stmt (position 40:5 40:26)
+      (invocation (position 40:5 40:25) lang.array (position 40:5 40:25) push (position 40:18 40:22) (
+        (simple-var-ref (position 40:5 40:17) beforeAppend (position 40:5 40:17))
+        (literal (position 40:23 40:24) 2))))
+    (expression-stmt (position 41:5 41:35)
+      (invocation (position 41:5 41:34) printNext (position 41:5 41:14) (
+        (simple-var-ref (position 41:15 41:33) beforeAppendStream (position 41:15 41:33)))))
+    (expression-stmt (position 42:5 42:35)
+      (invocation (position 42:5 42:34) printNext (position 42:5 42:14) (
+        (simple-var-ref (position 42:15 42:33) beforeAppendStream (position 42:15 42:33)))))
+    (expression-stmt (position 43:5 43:35)
+      (invocation (position 43:5 43:34) printNext (position 43:5 43:14) (
+        (simple-var-ref (position 43:15 43:33) beforeAppendStream (position 43:15 43:33)))))
+    (var-def (position 45:5 45:29)
+      (variable (position 45:5 45:29) afterAppend (position 45:11 45:22) (type
+        (array-type (position 45:5 45:10)
+          (value-type (position 45:5 45:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 45:25 45:28)
+          (literal (position 45:26 45:27) 3)))))
+    (var-def (position 46:5 46:64)
+      (variable (position 46:5 46:64) afterAppendStream (position 46:21 46:38) (type
+        (stream-type (position 46:5 46:20)
+          (value-type (position 46:12 46:15) int)
+          (value-type (position 46:17 46:19) null))) (expr
+        (invocation (position 46:41 46:63) lang.array (position 46:41 46:63) toStream (position 46:53 46:61) (
+          (simple-var-ref (position 46:41 46:52) afterAppend (position 46:41 46:52)))))))
+    (expression-stmt (position 47:5 47:34)
+      (invocation (position 47:5 47:33) printNext (position 47:5 47:14) (
+        (simple-var-ref (position 47:15 47:32) afterAppendStream (position 47:15 47:32)))))
+    (expression-stmt (position 48:5 48:25)
+      (invocation (position 48:5 48:24) lang.array (position 48:5 48:24) push (position 48:17 48:21) (
+        (simple-var-ref (position 48:5 48:16) afterAppend (position 48:5 48:16))
+        (literal (position 48:22 48:23) 4))))
+    (expression-stmt (position 49:5 49:34)
+      (invocation (position 49:5 49:33) printNext (position 49:5 49:14) (
+        (simple-var-ref (position 49:15 49:32) afterAppendStream (position 49:15 49:32)))))
+    (var-def (position 51:5 51:30)
+      (variable (position 51:5 51:30) beforeGrowth (position 51:11 51:23) (type
+        (array-type (position 51:5 51:10)
+          (value-type (position 51:5 51:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 51:26 51:29)
+          (literal (position 51:27 51:28) 5)))))
+    (var-def (position 52:5 52:66)
+      (variable (position 52:5 52:66) beforeGrowthStream (position 52:21 52:39) (type
+        (stream-type (position 52:5 52:20)
+          (value-type (position 52:12 52:15) int)
+          (value-type (position 52:17 52:19) null))) (expr
+        (invocation (position 52:42 52:65) lang.array (position 52:42 52:65) toStream (position 52:55 52:63) (
+          (simple-var-ref (position 52:42 52:54) beforeGrowth (position 52:42 52:54)))))))
+    (assignment (position 53:5 53:25)
+      (index-based-access (position 53:5 53:20)
+        (simple-var-ref (position 53:5 53:17) beforeGrowth (position 53:5 53:17))
+        (literal (position 53:18 53:19) 3))
+      (literal (position 53:23 53:24) 8))
+    (expression-stmt (position 54:5 54:35)
+      (invocation (position 54:5 54:34) printNext (position 54:5 54:14) (
+        (simple-var-ref (position 54:15 54:33) beforeGrowthStream (position 54:15 54:33)))))
+    (expression-stmt (position 55:5 55:35)
+      (invocation (position 55:5 55:34) printNext (position 55:5 55:14) (
+        (simple-var-ref (position 55:15 55:33) beforeGrowthStream (position 55:15 55:33)))))
+    (expression-stmt (position 56:5 56:35)
+      (invocation (position 56:5 56:34) printNext (position 56:5 56:14) (
+        (simple-var-ref (position 56:15 56:33) beforeGrowthStream (position 56:15 56:33)))))
+    (expression-stmt (position 57:5 57:35)
+      (invocation (position 57:5 57:34) printNext (position 57:5 57:14) (
+        (simple-var-ref (position 57:15 57:33) beforeGrowthStream (position 57:15 57:33)))))
+    (expression-stmt (position 58:5 58:35)
+      (invocation (position 58:5 58:34) printNext (position 58:5 58:14) (
+        (simple-var-ref (position 58:15 58:33) beforeGrowthStream (position 58:15 58:33)))))
+    (var-def (position 60:5 60:29)
+      (variable (position 60:5 60:29) afterGrowth (position 60:11 60:22) (type
+        (array-type (position 60:5 60:10)
+          (value-type (position 60:5 60:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 60:25 60:28)
+          (literal (position 60:26 60:27) 9)))))
+    (var-def (position 61:5 61:64)
+      (variable (position 61:5 61:64) afterGrowthStream (position 61:21 61:38) (type
+        (stream-type (position 61:5 61:20)
+          (value-type (position 61:12 61:15) int)
+          (value-type (position 61:17 61:19) null))) (expr
+        (invocation (position 61:41 61:63) lang.array (position 61:41 61:63) toStream (position 61:53 61:61) (
+          (simple-var-ref (position 61:41 61:52) afterGrowth (position 61:41 61:52)))))))
+    (expression-stmt (position 62:5 62:34)
+      (invocation (position 62:5 62:33) printNext (position 62:5 62:14) (
+        (simple-var-ref (position 62:15 62:32) afterGrowthStream (position 62:15 62:32)))))
+    (assignment (position 63:5 63:25)
+      (index-based-access (position 63:5 63:19)
+        (simple-var-ref (position 63:5 63:16) afterGrowth (position 63:5 63:16))
+        (literal (position 63:17 63:18) 3))
+      (literal (position 63:22 63:24) 12))
+    (expression-stmt (position 64:5 64:34)
+      (invocation (position 64:5 64:33) printNext (position 64:5 64:14) (
+        (simple-var-ref (position 64:15 64:32) afterGrowthStream (position 64:15 64:32)))))
+    (var-def (position 66:5 66:22)
+      (variable (position 66:5 66:22) empty (position 66:11 66:16) (type
+        (array-type (position 66:5 66:10)
+          (value-type (position 66:5 66:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 66:19 66:21)))))
+    (var-def (position 67:5 67:52)
+      (variable (position 67:5 67:52) emptyStream (position 67:21 67:32) (type
+        (stream-type (position 67:5 67:20)
+          (value-type (position 67:12 67:15) int)
+          (value-type (position 67:17 67:19) null))) (expr
+        (invocation (position 67:35 67:51) lang.array (position 67:35 67:51) toStream (position 67:41 67:49) (
+          (simple-var-ref (position 67:35 67:40) empty (position 67:35 67:40)))))))
+    (expression-stmt (position 68:5 68:28)
+      (invocation (position 68:5 68:27) printNext (position 68:5 68:14) (
+        (simple-var-ref (position 68:15 68:26) emptyStream (position 68:15 68:26)))))
+    (expression-stmt (position 69:5 69:20)
+      (invocation (position 69:5 69:19) lang.array (position 69:5 69:19) push (position 69:11 69:15) (
+        (simple-var-ref (position 69:5 69:10) empty (position 69:5 69:10))
+        (literal (position 69:16 69:18) 13))))
+    (expression-stmt (position 70:5 70:28)
+      (invocation (position 70:5 70:27) printNext (position 70:5 70:14) (
+        (simple-var-ref (position 70:15 70:26) emptyStream (position 70:15 70:26)))))
+    (var-def (position 72:5 72:28)
+      (variable (position 72:5 72:28) exhausted (position 72:11 72:20) (type
+        (array-type (position 72:5 72:10)
+          (value-type (position 72:5 72:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 72:23 72:27)
+          (literal (position 72:24 72:26) 14)))))
+    (var-def (position 73:5 73:60)
+      (variable (position 73:5 73:60) exhaustedStream (position 73:21 73:36) (type
+        (stream-type (position 73:5 73:20)
+          (value-type (position 73:12 73:15) int)
+          (value-type (position 73:17 73:19) null))) (expr
+        (invocation (position 73:39 73:59) lang.array (position 73:39 73:59) toStream (position 73:49 73:57) (
+          (simple-var-ref (position 73:39 73:48) exhausted (position 73:39 73:48)))))))
+    (expression-stmt (position 74:5 74:32)
+      (invocation (position 74:5 74:31) printNext (position 74:5 74:14) (
+        (simple-var-ref (position 74:15 74:30) exhaustedStream (position 74:15 74:30)))))
+    (expression-stmt (position 75:5 75:32)
+      (invocation (position 75:5 75:31) printNext (position 75:5 75:14) (
+        (simple-var-ref (position 75:15 75:30) exhaustedStream (position 75:15 75:30)))))
+    (expression-stmt (position 76:5 76:24)
+      (invocation (position 76:5 76:23) lang.array (position 76:5 76:23) push (position 76:15 76:19) (
+        (simple-var-ref (position 76:5 76:14) exhausted (position 76:5 76:14))
+        (literal (position 76:20 76:22) 15))))
+    (expression-stmt (position 77:5 77:32)
+      (invocation (position 77:5 77:31) printNext (position 77:5 77:14) (
+        (simple-var-ref (position 77:15 77:30) exhaustedStream (position 77:15 77:30)))))
+    (var-def (position 79:5 79:29)
+      (variable (position 79:5 79:29) closed (position 79:11 79:17) (type
+        (array-type (position 79:5 79:10)
+          (value-type (position 79:5 79:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 79:20 79:28)
+          (literal (position 79:21 79:23) 16)
+          (literal (position 79:25 79:27) 17)))))
+    (var-def (position 80:5 80:54)
+      (variable (position 80:5 80:54) closedStream (position 80:21 80:33) (type
+        (stream-type (position 80:5 80:20)
+          (value-type (position 80:12 80:15) int)
+          (value-type (position 80:17 80:19) null))) (expr
+        (invocation (position 80:36 80:53) lang.array (position 80:36 80:53) toStream (position 80:43 80:51) (
+          (simple-var-ref (position 80:36 80:42) closed (position 80:36 80:42)))))))
+    (expression-stmt (position 81:5 81:29)
+      (invocation (position 81:5 81:28) printNext (position 81:5 81:14) (
+        (simple-var-ref (position 81:15 81:27) closedStream (position 81:15 81:27)))))
+    (var-def (position 82:5 82:42)
+      (variable (position 82:5 82:42) firstClose (position 82:8 82:18) (type
+        (value-type (position 82:5 82:7) null)) (expr
+        (invocation (position 82:21 82:41) close (position 82:34 82:39) expr:
+          (simple-var-ref (position 82:21 82:33) closedStream (position 82:21 82:33)) ()))))
+    (var-def (position 83:5 83:43)
+      (variable (position 83:5 83:43) secondClose (position 83:8 83:19) (type
+        (value-type (position 83:5 83:7) null)) (expr
+        (invocation (position 83:22 83:42) close (position 83:35 83:40) expr:
+          (simple-var-ref (position 83:22 83:34) closedStream (position 83:22 83:34)) ()))))
+    (expression-stmt (position 84:5 84:53)
+      (invocation (position 84:5 84:52) io (position 84:5 84:7) println (position 84:8 84:15) (
+        (type-test-expr is (position 84:16 84:32)
+          (simple-var-ref (position 84:16 84:26) firstClose (position 84:16 84:26))
+          (value-type (position 84:30 84:32) null))
+        (type-test-expr is (position 84:34 84:51)
+          (simple-var-ref (position 84:34 84:45) secondClose (position 84:34 84:45))
+          (value-type (position 84:49 84:51) null)))))
+    (expression-stmt (position 85:5 85:29)
+      (invocation (position 85:5 85:28) printNext (position 85:5 85:14) (
+        (simple-var-ref (position 85:15 85:27) closedStream (position 85:15 85:27)))))
+    (expression-stmt (position 86:5 86:21)
+      (invocation (position 86:5 86:20) lang.array (position 86:5 86:20) push (position 86:12 86:16) (
+        (simple-var-ref (position 86:5 86:11) closed (position 86:5 86:11))
+        (literal (position 86:17 86:19) 18))))
+    (expression-stmt (position 87:5 87:29)
+      (invocation (position 87:5 87:28) printNext (position 87:5 87:14) (
+        (simple-var-ref (position 87:15 87:27) closedStream (position 87:15 87:27)))))
   )
 )
 (printNext
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable next (type
-        (union-type
-          (record-type
-            (field value
-              (value-type int)))
-          (value-type null))) (expr
-        (invocation next expr:
-          (simple-var-ref values) ()))))
-    (type-test-expr is
-      (simple-var-ref next)
-      (record-type
-        (field value
-          (value-type int))))
+    (var-def (position 20:5 20:53)
+      (variable (position 20:5 20:53) next (position 20:32 20:36) (type
+        (union-type (position 20:5 20:31)
+          (record-type (position 20:5 20:28)
+            (field (position 20:15 20:25) value
+              (value-type (position 20:15 20:18) int)))
+          (value-type (position 20:29 20:31) null))) (expr
+        (invocation (position 20:39 20:52) next (position 20:46 20:50) expr:
+          (simple-var-ref (position 20:39 20:45) values (position 20:39 20:45)) ()))))
+    (type-test-expr is (position 21:8 21:39)
+      (simple-var-ref (position 21:8 21:12) next (position 21:8 21:12))
+      (record-type (position 21:16 21:39)
+        (field (position 21:26 21:36) value
+          (value-type (position 21:26 21:29) int))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref next)))))
+    (expression-stmt (position 22:9 22:32)
+      (invocation (position 22:9 22:31) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (field-based-access (position 22:20 22:30) value (position 22:25 22:30)
+          (simple-var-ref (position 22:20 22:24) next (position 22:20 22:24))))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal done))))
+    (expression-stmt (position 24:9 24:28)
+      (invocation (position 24:9 24:27) io (position 24:9 24:11) println (position 24:12 24:19) (
+        (literal (position 24:20 24:26) done))))
   )
 )

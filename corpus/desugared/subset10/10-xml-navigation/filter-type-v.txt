@@ -1,33 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-sequence-literal
-            (xml-element-literal root)
-            (xml-element-literal other)))))
-      (var-def
-        (variable roots (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Element))) (expr
-          (xml-filter-expression
-            (simple-var-ref x)
-            (xml-name-pattern-identifier root)))))
-      (var-def
-        (variable elements (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Element))) (expr
-          (xml-filter-expression
-            (simple-var-ref x)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:35)
+        (variable (position 20:5 20:35) x (position 20:9 20:10) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (xml-sequence-literal (position 20:13 20:34)
+            (xml-element-literal (position 20:18 20:25) root)
+            (xml-element-literal (position 20:25 20:33) other)))))
+      (var-def (position 21:5 21:39)
+        (variable (position 21:5 21:39) roots (position 21:22 21:27) (type
+          (constrained-type (position 21:5 21:21)
+            (builtin-ref-type (position 21:5 21:21) xml)
+            (user-defined-type (position 21:9 21:20) xml (position 21:9 21:12) Element (position 21:13 21:20)))) (expr
+          (xml-filter-expression (position 21:30 21:38)
+            (simple-var-ref (position 21:30 21:31) x (position 21:30 21:31))
+            (xml-name-pattern-identifier root (position 21:33 21:37))))))
+      (var-def (position 22:5 22:39)
+        (variable (position 22:5 22:39) elements (position 22:22 22:30) (type
+          (constrained-type (position 22:5 22:21)
+            (builtin-ref-type (position 22:5 22:21) xml)
+            (user-defined-type (position 22:9 22:20) xml (position 22:9 22:12) Element (position 22:13 22:20)))) (expr
+          (xml-filter-expression (position 22:33 22:38)
+            (simple-var-ref (position 22:33 22:34) x (position 22:33 22:34))
             (xml-name-pattern-wildcard)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref roots))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref elements)))))))
+      (expression-stmt (position 23:5 23:23)
+        (invocation (position 23:5 23:22) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:21) roots (position 23:16 23:21)))))
+      (expression-stmt (position 24:5 24:26)
+        (invocation (position 24:5 24:25) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:24) elements (position 24:16 24:24))))))))

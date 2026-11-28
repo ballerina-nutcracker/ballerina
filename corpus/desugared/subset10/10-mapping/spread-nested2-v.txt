@@ -1,79 +1,86 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Leaf
-    (record-type
-      (field value
-        (value-type float))))
-  (type-definition Middle
-    (record-type
-      (field leaf
-        (user-defined-type Leaf))
-      (field weight
-        (value-type decimal))))
-  (type-definition Outer
-    (record-type
-      (field middle
-        (user-defined-type Middle))))
-  (type-definition Pair
-    (record-type
-      (field a
-        (value-type int))
-      (field b
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable nested (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal middle)
-              (mapping-constructor-expr
-                (key-value
-                  (literal leaf)
-                  (mapping-constructor-expr
-                    (key-value
-                      (literal value)
-                      (literal 1))))
-                (key-value
-                  (literal weight)
-                  (literal 2))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nested))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (index-based-access
-                (index-based-access
-                  (simple-var-ref nested)
-                  (literal middle))
-                (literal leaf))
-              (literal value))
-            (value-type float)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (index-based-access
-                (simple-var-ref nested)
-                (literal middle))
-              (literal weight))
-            (value-type decimal)))))
-      (var-def
-        (variable p (type
-          (user-defined-type Pair)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (mapping-constructor-expr
-                (key-value
-                  (literal a)
-                  (literal 1))
-                (key-value
-                  (literal b)
-                  (literal 2))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref p)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Leaf (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:17) value
+        (value-type (position 20:5 20:10) float))))
+  (type-definition (position 23:1 26:4) Middle (position 23:6 23:12)
+    (record-type (position 23:13 26:3)
+      (field (position 24:5 24:15) leaf
+        (user-defined-type (position 24:5 24:9) Leaf (position 24:5 24:9)))
+      (field (position 25:5 25:20) weight
+        (value-type (position 25:5 25:12) decimal))))
+  (type-definition (position 28:1 30:4) Outer (position 28:6 28:11)
+    (record-type (position 28:12 30:3)
+      (field (position 29:5 29:19) middle
+        (user-defined-type (position 29:5 29:11) Middle (position 29:5 29:11)))))
+  (type-definition (position 32:1 35:4) Pair (position 32:6 32:10)
+    (record-type (position 32:11 35:3)
+      (field (position 33:5 33:11) a
+        (value-type (position 33:5 33:8) int))
+      (field (position 34:5 34:11) b
+        (value-type (position 34:5 34:8) int))))
+  (function (position 37:1 47:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 47:2)
+      (var-def (position 39:5 39:60)
+        (variable (position 39:5 39:60) nested (position 39:11 39:17) (type
+          (user-defined-type (position 39:5 39:10) Outer (position 39:5 39:10))) (expr
+          (mapping-constructor-expr (position 39:20 39:59)
+            (key-value (position 39:21 39:58)
+              (key (position 39:21 39:27)
+                (literal (position 39:21 39:27) middle))
+              (mapping-constructor-expr (position 39:29 39:58)
+                (key-value (position 39:30 39:46)
+                  (key (position 39:30 39:34)
+                    (literal (position 39:30 39:34) leaf))
+                  (mapping-constructor-expr (position 39:36 39:46)
+                    (key-value (position 39:37 39:45)
+                      (key (position 39:37 39:42)
+                        (literal (position 39:37 39:42) value))
+                      (literal (position 39:44 39:45) 1))))
+                (key-value (position 39:48 39:57)
+                  (key (position 39:48 39:54)
+                    (literal (position 39:48 39:54) weight))
+                  (literal (position 39:56 39:57) 2))))))))
+      (expression-stmt (position 40:5 40:24)
+        (invocation (position 40:5 40:23) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:22) nested (position 40:16 40:22)))))
+      (expression-stmt (position 41:5 41:51)
+        (invocation (position 41:5 41:50) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:49)
+            (index-based-access (position 41:16 41:40)
+              (index-based-access (position 41:16 41:34)
+                (index-based-access (position 41:16 41:29)
+                  (simple-var-ref (position 41:16 41:22) nested (position 41:16 41:22))
+                  (literal (position 41:16 41:29) middle))
+                (literal (position 41:16 41:34) leaf))
+              (literal (position 41:16 41:40) value))
+            (value-type (position 41:44 41:49) float)))))
+      (expression-stmt (position 42:5 42:49)
+        (invocation (position 42:5 42:48) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:47)
+            (index-based-access (position 42:16 42:36)
+              (index-based-access (position 42:16 42:29)
+                (simple-var-ref (position 42:16 42:22) nested (position 42:16 42:22))
+                (literal (position 42:16 42:29) middle))
+              (literal (position 42:16 42:36) weight))
+            (value-type (position 42:40 42:47) decimal)))))
+      (var-def (position 45:5 45:32)
+        (variable (position 45:5 45:32) p (position 45:10 45:11) (type
+          (user-defined-type (position 45:5 45:9) Pair (position 45:5 45:9))) (expr
+          (mapping-constructor-expr (position 45:14 45:31)
+            (mapping-spread-field (position 45:15 45:30)
+              (mapping-constructor-expr (position 45:18 45:30)
+                (key-value (position 45:19 45:23)
+                  (key (position 45:19 45:20)
+                    (literal (position 45:19 45:20) a))
+                  (literal (position 45:22 45:23) 1))
+                (key-value (position 45:25 45:29)
+                  (key (position 45:25 45:26)
+                    (literal (position 45:25 45:26) b))
+                  (literal (position 45:28 45:29) 2))))))))
+      (expression-stmt (position 46:5 46:19)
+        (invocation (position 46:5 46:18) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (simple-var-ref (position 46:16 46:17) p (position 46:16 46:17))))))))

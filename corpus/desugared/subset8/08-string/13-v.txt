@@ -1,10 +1,11 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string length (
-            (literal 😀)))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (import-package (position unknown) ballerina (position 21:16 21:36) lang (position 21:16 21:36) string (position 21:16 21:36) (as lang.string (position 21:16 21:36)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:38)
+        (invocation (position 21:5 21:37) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:36) lang.string (position 21:16 21:36) length (position 21:28 21:34) (
+            (literal (position 21:16 21:27) 😀)))))))))

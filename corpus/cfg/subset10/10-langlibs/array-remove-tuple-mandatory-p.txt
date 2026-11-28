@@ -1,16 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (tuple-type
-          (value-type int) (rest
-            (value-type int)))) (expr
-        (list-constructor-expr
-          (literal 1)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.array remove (
-        (simple-var-ref t)
-        (literal 0))))
+    (var-def (position 18:5 18:27)
+      (variable (position 18:5 18:27) t (position 18:19 18:20) (type
+        (tuple-type (position 18:5 18:18)
+          (member (position 18:6 18:9)
+            (value-type (position 18:6 18:9) int)) (rest
+            (value-type (position 18:11 18:14) int)))) (expr
+        (list-constructor-expr (position 18:23 18:26)
+          (literal (position 18:24 18:25) 1)))))
+    (assignment (position 19:5 19:21)
+      (wildcard-binding-pattern (position 19:5 19:6))
+      (invocation (position 19:9 19:20) lang.array (position 19:9 19:20) remove (position 19:11 19:17) (
+        (simple-var-ref (position 19:9 19:10) t (position 19:9 19:10))
+        (literal (position 19:18 19:19) 0))))
   )
 )

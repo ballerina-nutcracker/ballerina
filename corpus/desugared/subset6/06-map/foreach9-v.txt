@@ -1,56 +1,60 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition OpenRecord
-    (record-type
-      (field name
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type OpenRecord)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal John))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (var-def
-        (variable $desugar$0 (expr
-          (simple-var-ref r))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation lang.map keys (
-            (simple-var-ref $desugar$0))))))
-      (var-def
-        (variable $desugar$2 (expr
-          (numeric-literal 0))))
-      (var-def
-        (variable $desugar$3 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$1))))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$2)
-          (simple-var-ref $desugar$3))
-        (block-stmt
-          (var-def
-            (variable val (type
-              (value-type any)) (expr
-              (index-based-access
-                (simple-var-ref $desugar$0)
-                (index-based-access
-                  (simple-var-ref $desugar$1)
-                  (simple-var-ref $desugar$2))))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref val))))
-          (assignment
-            (simple-var-ref $desugar$2)
-            (binary-expr +
-              (simple-var-ref $desugar$2)
-              (numeric-literal 1))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) map (position unknown) (as lang.map (position <built-in>)))
+  (type-definition (position 19:1 21:3) OpenRecord (position 19:6 19:16)
+    (record-type (position 19:17 21:2)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (function (position 23:1 29:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 29:2)
+      (var-def (position 24:5 24:46)
+        (variable (position 24:5 24:46) r (position 24:16 24:17) (type
+          (user-defined-type (position 24:5 24:15) OpenRecord (position 24:5 24:15))) (expr
+          (mapping-constructor-expr (position 24:20 24:45)
+            (key-value (position 24:21 24:33)
+              (key (position 24:21 24:25)
+                (literal (position 24:21 24:25) name))
+              (literal (position 24:27 24:33) John))
+            (key-value (position 24:35 24:44)
+              (key (position 24:35 24:40)
+                (literal (position 24:35 24:40) age))
+              (literal (position 24:42 24:44) 30))))))
+      (var-def (position 25:24 25:25)
+        (variable (position 25:24 25:25) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 25:24 25:25) r (position 25:24 25:25)))))
+      (var-def (position 25:24 25:25)
+        (variable (position 25:24 25:25) $desugar$1 (position <built-in>) (expr
+          (invocation (position 25:24 25:25) lang.map (position <built-in>) keys (position <built-in>) (
+            (simple-var-ref (position 25:24 25:25) $desugar$0 (position <built-in>)))))))
+      (var-def (position 25:24 25:25)
+        (variable (position 25:24 25:25) $desugar$2 (position <built-in>) (expr
+          (numeric-literal (position 25:24 25:25) 0))))
+      (var-def (position 25:24 25:25)
+        (variable (position 25:24 25:25) $desugar$3 (position <built-in>) (expr
+          (invocation (position 25:24 25:25) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 25:24 25:25) $desugar$1 (position <built-in>)))))))
+      (while (position 25:24 25:25)
+        (binary-expr (position 25:24 25:25) <
+          (simple-var-ref (position 25:24 25:25) $desugar$2 (position <built-in>))
+          (simple-var-ref (position 25:24 25:25) $desugar$3 (position <built-in>)))
+        (block-stmt (position 25:26 28:6)
+          (var-def (position 25:13 25:20)
+            (variable (position 25:13 25:20) val (position 25:17 25:20) (type
+              (value-type (position 25:13 25:16) any)) (expr
+              (index-based-access (position 25:24 25:25)
+                (simple-var-ref (position 25:24 25:25) $desugar$0 (position <built-in>))
+                (index-based-access (position 25:24 25:25)
+                  (simple-var-ref (position 25:24 25:25) $desugar$1 (position <built-in>))
+                  (simple-var-ref (position 25:24 25:25) $desugar$2 (position <built-in>)))))))
+          (expression-stmt (position 26:9 26:25)
+            (invocation (position 26:9 26:24) io (position 26:9 26:11) println (position 26:12 26:19) (
+              (simple-var-ref (position 26:20 26:23) val (position 26:20 26:23)))))
+          (assignment (position 25:24 25:25)
+            (simple-var-ref (position 25:24 25:25) $desugar$2 (position <built-in>))
+            (binary-expr (position 25:24 25:25) +
+              (simple-var-ref (position 25:24 25:25) $desugar$2 (position <built-in>))
+              (numeric-literal (position 25:24 25:25) 1))))
+        (on-fail (position 25:24 25:25))))))

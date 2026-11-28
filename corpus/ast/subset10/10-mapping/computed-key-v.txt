@@ -1,126 +1,140 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Rec
-    (record-type
-      (field id
-        (value-type int))))
-  (type-definition Strings
-    (record-type
-      (field id
-        (value-type int))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Rec (position 19:6 19:9)
+    (record-type (position 19:10 21:2)
+      (field (position 20:5 20:12) id
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 26:4) Strings (position 23:6 23:13)
+    (record-type (position 23:14 26:3)
+      (field (position 24:5 24:12) id
+        (value-type (position 24:5 24:8) int))
       (rest
-        (value-type string))))
-  (variable moduleKey (type
-    (value-type string)) (expr
-    (literal a)))
-  (variable calls (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function nextKey () (
-    (value-type string))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (binary-expr +
-          (literal k)
-          (invocation toString expr:
-            (simple-var-ref calls) ())))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable localKey (type
-          (value-type string)) (expr
-          (literal b))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
-            (computed-key-value
-              (simple-var-ref moduleKey)
-              (literal 1))
-            (computed-key-value
-              (simple-var-ref localKey)
-              (literal 2))
-            (computed-key-value
-              (binary-expr +
-                (literal c)
-                (literal d))
-              (literal 3))
-            (key-value
-              (literal e)
-              (literal 4))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref m))))
-      (var-def
-        (variable inferred (expr
-          (mapping-constructor-expr
-            (computed-key-value
-              (simple-var-ref localKey)
-              (literal 5))
-            (key-value
-              (literal name)
-              (literal x))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inferred))))
-      (var-def
-        (variable b (type
-          (union-type
-            (value-type int)
-            (union-type
-              (value-type string)
-              (value-type null)))) (expr
-          (index-based-access
-            (simple-var-ref inferred)
-            (simple-var-ref localKey)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable r (type
-          (user-defined-type Rec)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 1))
-            (computed-key-value
-              (simple-var-ref localKey)
-              (literal rest))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (var-def
-        (variable s (type
-          (user-defined-type Strings)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 2))
-            (computed-key-value
-              (simple-var-ref moduleKey)
-              (literal s))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s))))
-      (var-def
-        (variable ordered (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
-            (computed-key-value
-              (invocation nextKey ())
-              (literal 1))
-            (computed-key-value
-              (invocation nextKey ())
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ordered)))))))
+        (value-type (position 25:5 25:11) string))))
+  (variable (position 28:1 28:24) moduleKey (position 28:8 28:17) (type
+    (value-type (position 28:1 28:7) string)) (expr
+    (literal (position 28:20 28:23) a)))
+  (variable (position 29:1 29:15) calls (position 29:5 29:10) (type
+    (value-type (position 29:1 29:4) int)) (expr
+    (literal (position 29:13 29:14) 0)))
+  (function (position 31:1 34:2) nextKey (position 31:10 31:17) () (
+    (return-type-desc (position 31:28 31:34)
+      (value-type (position 31:28 31:34) string)))
+    (block-function-body (position 31:35 34:2)
+      (compound-assignment (position 32:5 32:16) +
+        (simple-var-ref (position 32:5 32:10) calls (position 32:5 32:10))
+        (literal (position 32:14 32:15) 1))
+      (return (position 33:5 33:35)
+        (binary-expr (position 33:12 33:34) +
+          (literal (position 33:12 33:15) k)
+          (invocation (position 33:18 33:34) toString (position 33:24 33:32) expr:
+            (simple-var-ref (position 33:18 33:23) calls (position 33:18 33:23)) ())))))
+  (function (position 36:1 54:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 54:2)
+      (var-def (position 37:5 37:27)
+        (variable (position 37:5 37:27) localKey (position 37:12 37:20) (type
+          (value-type (position 37:5 37:11) string)) (expr
+          (literal (position 37:23 37:26) b))))
+      (var-def (position 38:5 38:72)
+        (variable (position 38:5 38:72) m (position 38:14 38:15) (type
+          (constrained-type (position 38:5 38:13)
+            (builtin-ref-type (position 38:5 38:13) map)
+            (value-type (position 38:9 38:12) int))) (expr
+          (mapping-constructor-expr (position 38:18 38:71)
+            (computed-key-value (position 38:19 38:33)
+              (key (position 38:20 38:29)
+                (simple-var-ref (position 38:20 38:29) moduleKey (position 38:20 38:29)))
+              (literal (position 38:32 38:33) 1))
+            (computed-key-value (position 38:35 38:48)
+              (key (position 38:36 38:44)
+                (simple-var-ref (position 38:36 38:44) localKey (position 38:36 38:44)))
+              (literal (position 38:47 38:48) 2))
+            (computed-key-value (position 38:50 38:64)
+              (key (position 38:51 38:60)
+                (binary-expr (position 38:51 38:60) +
+                  (literal (position 38:51 38:54) c)
+                  (literal (position 38:57 38:60) d)))
+              (literal (position 38:63 38:64) 3))
+            (key-value (position 38:66 38:70)
+              (key (position 38:66 38:67)
+                (literal (position 38:66 38:67) e))
+              (literal (position 38:69 38:70) 4))))))
+      (expression-stmt (position 39:5 39:19)
+        (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:17) m (position 39:16 39:17)))))
+      (var-def (position 41:5 41:47)
+        (variable (position 41:5 41:47) inferred (position 41:9 41:17) (expr
+          (mapping-constructor-expr (position 41:20 41:46)
+            (computed-key-value (position 41:21 41:34)
+              (key (position 41:22 41:30)
+                (simple-var-ref (position 41:22 41:30) localKey (position 41:22 41:30)))
+              (literal (position 41:33 41:34) 5))
+            (key-value (position 41:36 41:45)
+              (key (position 41:36 41:40)
+                (literal (position 41:36 41:40) name))
+              (literal (position 41:42 41:45) x))))))
+      (expression-stmt (position 42:5 42:26)
+        (invocation (position 42:5 42:25) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:24) inferred (position 42:16 42:24)))))
+      (var-def (position 43:5 43:40)
+        (variable (position 43:5 43:40) b (position 43:17 43:18) (type
+          (union-type (position 43:5 43:16)
+            (value-type (position 43:5 43:8) int)
+            (union-type (position 43:9 43:16)
+              (value-type (position 43:9 43:15) string)
+              (value-type (position 43:15 43:16) null)))) (expr
+          (index-based-access (position 43:21 43:39)
+            (simple-var-ref (position 43:21 43:29) inferred (position 43:21 43:29))
+            (simple-var-ref (position 43:30 43:38) localKey (position 43:30 43:38))))))
+      (expression-stmt (position 44:5 44:19)
+        (invocation (position 44:5 44:18) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:17) b (position 44:16 44:17)))))
+      (var-def (position 46:5 46:41)
+        (variable (position 46:5 46:41) r (position 46:9 46:10) (type
+          (user-defined-type (position 46:5 46:8) Rec (position 46:5 46:8))) (expr
+          (mapping-constructor-expr (position 46:13 46:40)
+            (key-value (position 46:14 46:19)
+              (key (position 46:14 46:16)
+                (literal (position 46:14 46:16) id))
+              (literal (position 46:18 46:19) 1))
+            (computed-key-value (position 46:21 46:39)
+              (key (position 46:22 46:30)
+                (simple-var-ref (position 46:22 46:30) localKey (position 46:22 46:30)))
+              (literal (position 46:33 46:39) rest))))))
+      (expression-stmt (position 47:5 47:19)
+        (invocation (position 47:5 47:18) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:17) r (position 47:16 47:17)))))
+      (var-def (position 49:5 49:43)
+        (variable (position 49:5 49:43) s (position 49:13 49:14) (type
+          (user-defined-type (position 49:5 49:12) Strings (position 49:5 49:12))) (expr
+          (mapping-constructor-expr (position 49:17 49:42)
+            (key-value (position 49:18 49:23)
+              (key (position 49:18 49:20)
+                (literal (position 49:18 49:20) id))
+              (literal (position 49:22 49:23) 2))
+            (computed-key-value (position 49:25 49:41)
+              (key (position 49:26 49:35)
+                (simple-var-ref (position 49:26 49:35) moduleKey (position 49:26 49:35)))
+              (literal (position 49:38 49:41) s))))))
+      (expression-stmt (position 50:5 50:19)
+        (invocation (position 50:5 50:18) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:17) s (position 50:16 50:17)))))
+      (var-def (position 52:5 52:57)
+        (variable (position 52:5 52:57) ordered (position 52:14 52:21) (type
+          (constrained-type (position 52:5 52:13)
+            (builtin-ref-type (position 52:5 52:13) map)
+            (value-type (position 52:9 52:12) int))) (expr
+          (mapping-constructor-expr (position 52:24 52:56)
+            (computed-key-value (position 52:25 52:39)
+              (key (position 52:26 52:35)
+                (invocation (position 52:26 52:35) nextKey (position 52:26 52:33) ()))
+              (literal (position 52:38 52:39) 1))
+            (computed-key-value (position 52:41 52:55)
+              (key (position 52:42 52:51)
+                (invocation (position 52:42 52:51) nextKey (position 52:42 52:49) ()))
+              (literal (position 52:54 52:55) 2))))))
+      (expression-stmt (position 53:5 53:25)
+        (invocation (position 53:5 53:24) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (simple-var-ref (position 53:16 53:23) ordered (position 53:16 53:23))))))))

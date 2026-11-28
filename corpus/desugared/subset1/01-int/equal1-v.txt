@@ -1,177 +1,179 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable big (type
-          (value-type int)) (expr
-          (literal 9223372036854775806))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref big)
-            (literal 9223372036854775806)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref big)
-            (literal 1)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref big)
-            (literal 0)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref big)
-            (unary-expr -
-              (literal 1))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref big)
-            (unary-expr -
-              (literal 9223372036854775806))))))
-      (var-def
-        (variable one (type
-          (value-type int)) (expr
-          (literal 1))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref one)
-            (literal 9223372036854775806)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref one)
-            (literal 1)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref one)
-            (literal 0)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref one)
-            (unary-expr -
-              (literal 1))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref one)
-            (unary-expr -
-              (literal 9223372036854775806))))))
-      (var-def
-        (variable zero (type
-          (value-type int)) (expr
-          (literal 0))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref zero)
-            (literal 9223372036854775806)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref zero)
-            (literal 1)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref zero)
-            (literal 0)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref zero)
-            (unary-expr -
-              (literal 1))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (simple-var-ref zero)
-            (unary-expr -
-              (literal 9223372036854775806))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref one))
-            (literal 9223372036854775806)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref one))
-            (literal 1)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref one))
-            (literal 0)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref one))
-            (unary-expr -
-              (literal 1))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref one))
-            (unary-expr -
-              (literal 9223372036854775806))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref big))
-            (literal 9223372036854775806)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref big))
-            (literal 1)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref big))
-            (literal 0)))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref big))
-            (unary-expr -
-              (literal 1))))))
-      (expression-stmt
-        (invocation printBoolean (
-          (binary-expr ==
-            (unary-expr -
-              (simple-var-ref big))
-            (unary-expr -
-              (literal 9223372036854775806))))))))
-  (function printBoolean (
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (simple-var-ref b)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 1))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 0))))))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 56:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 56:2)
+      (var-def (position 24:5 24:35)
+        (variable (position 24:5 24:35) big (position 24:9 24:12) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (literal (position 24:15 24:34) 9223372036854775806))))
+      (expression-stmt (position 25:5 25:46)
+        (invocation (position 25:5 25:45) printBoolean (position 25:5 25:17) (
+          (binary-expr (position 25:18 25:44) ==
+            (simple-var-ref (position 25:18 25:21) big (position 25:18 25:21))
+            (literal (position 25:25 25:44) 9223372036854775806)))))
+      (expression-stmt (position 26:5 26:28)
+        (invocation (position 26:5 26:27) printBoolean (position 26:5 26:17) (
+          (binary-expr (position 26:18 26:26) ==
+            (simple-var-ref (position 26:18 26:21) big (position 26:18 26:21))
+            (literal (position 26:25 26:26) 1)))))
+      (expression-stmt (position 27:5 27:28)
+        (invocation (position 27:5 27:27) printBoolean (position 27:5 27:17) (
+          (binary-expr (position 27:18 27:26) ==
+            (simple-var-ref (position 27:18 27:21) big (position 27:18 27:21))
+            (literal (position 27:25 27:26) 0)))))
+      (expression-stmt (position 28:5 28:29)
+        (invocation (position 28:5 28:28) printBoolean (position 28:5 28:17) (
+          (binary-expr (position 28:18 28:27) ==
+            (simple-var-ref (position 28:18 28:21) big (position 28:18 28:21))
+            (unary-expr (position 28:25 28:27) -
+              (literal (position 28:26 28:27) 1))))))
+      (expression-stmt (position 29:5 29:47)
+        (invocation (position 29:5 29:46) printBoolean (position 29:5 29:17) (
+          (binary-expr (position 29:18 29:45) ==
+            (simple-var-ref (position 29:18 29:21) big (position 29:18 29:21))
+            (unary-expr (position 29:25 29:45) -
+              (literal (position 29:26 29:45) 9223372036854775806))))))
+      (var-def (position 31:5 31:17)
+        (variable (position 31:5 31:17) one (position 31:9 31:12) (type
+          (value-type (position 31:5 31:8) int)) (expr
+          (literal (position 31:15 31:16) 1))))
+      (expression-stmt (position 32:5 32:46)
+        (invocation (position 32:5 32:45) printBoolean (position 32:5 32:17) (
+          (binary-expr (position 32:18 32:44) ==
+            (simple-var-ref (position 32:18 32:21) one (position 32:18 32:21))
+            (literal (position 32:25 32:44) 9223372036854775806)))))
+      (expression-stmt (position 33:5 33:28)
+        (invocation (position 33:5 33:27) printBoolean (position 33:5 33:17) (
+          (binary-expr (position 33:18 33:26) ==
+            (simple-var-ref (position 33:18 33:21) one (position 33:18 33:21))
+            (literal (position 33:25 33:26) 1)))))
+      (expression-stmt (position 34:5 34:28)
+        (invocation (position 34:5 34:27) printBoolean (position 34:5 34:17) (
+          (binary-expr (position 34:18 34:26) ==
+            (simple-var-ref (position 34:18 34:21) one (position 34:18 34:21))
+            (literal (position 34:25 34:26) 0)))))
+      (expression-stmt (position 35:5 35:29)
+        (invocation (position 35:5 35:28) printBoolean (position 35:5 35:17) (
+          (binary-expr (position 35:18 35:27) ==
+            (simple-var-ref (position 35:18 35:21) one (position 35:18 35:21))
+            (unary-expr (position 35:25 35:27) -
+              (literal (position 35:26 35:27) 1))))))
+      (expression-stmt (position 36:5 36:47)
+        (invocation (position 36:5 36:46) printBoolean (position 36:5 36:17) (
+          (binary-expr (position 36:18 36:45) ==
+            (simple-var-ref (position 36:18 36:21) one (position 36:18 36:21))
+            (unary-expr (position 36:25 36:45) -
+              (literal (position 36:26 36:45) 9223372036854775806))))))
+      (var-def (position 38:5 38:18)
+        (variable (position 38:5 38:18) zero (position 38:9 38:13) (type
+          (value-type (position 38:5 38:8) int)) (expr
+          (literal (position 38:16 38:17) 0))))
+      (expression-stmt (position 39:5 39:47)
+        (invocation (position 39:5 39:46) printBoolean (position 39:5 39:17) (
+          (binary-expr (position 39:18 39:45) ==
+            (simple-var-ref (position 39:18 39:22) zero (position 39:18 39:22))
+            (literal (position 39:26 39:45) 9223372036854775806)))))
+      (expression-stmt (position 40:5 40:29)
+        (invocation (position 40:5 40:28) printBoolean (position 40:5 40:17) (
+          (binary-expr (position 40:18 40:27) ==
+            (simple-var-ref (position 40:18 40:22) zero (position 40:18 40:22))
+            (literal (position 40:26 40:27) 1)))))
+      (expression-stmt (position 41:5 41:29)
+        (invocation (position 41:5 41:28) printBoolean (position 41:5 41:17) (
+          (binary-expr (position 41:18 41:27) ==
+            (simple-var-ref (position 41:18 41:22) zero (position 41:18 41:22))
+            (literal (position 41:26 41:27) 0)))))
+      (expression-stmt (position 42:5 42:30)
+        (invocation (position 42:5 42:29) printBoolean (position 42:5 42:17) (
+          (binary-expr (position 42:18 42:28) ==
+            (simple-var-ref (position 42:18 42:22) zero (position 42:18 42:22))
+            (unary-expr (position 42:26 42:28) -
+              (literal (position 42:27 42:28) 1))))))
+      (expression-stmt (position 43:5 43:48)
+        (invocation (position 43:5 43:47) printBoolean (position 43:5 43:17) (
+          (binary-expr (position 43:18 43:46) ==
+            (simple-var-ref (position 43:18 43:22) zero (position 43:18 43:22))
+            (unary-expr (position 43:26 43:46) -
+              (literal (position 43:27 43:46) 9223372036854775806))))))
+      (expression-stmt (position 45:5 45:47)
+        (invocation (position 45:5 45:46) printBoolean (position 45:5 45:17) (
+          (binary-expr (position 45:18 45:45) ==
+            (unary-expr (position 45:18 45:22) -
+              (simple-var-ref (position 45:19 45:22) one (position 45:19 45:22)))
+            (literal (position 45:26 45:45) 9223372036854775806)))))
+      (expression-stmt (position 46:5 46:29)
+        (invocation (position 46:5 46:28) printBoolean (position 46:5 46:17) (
+          (binary-expr (position 46:18 46:27) ==
+            (unary-expr (position 46:18 46:22) -
+              (simple-var-ref (position 46:19 46:22) one (position 46:19 46:22)))
+            (literal (position 46:26 46:27) 1)))))
+      (expression-stmt (position 47:5 47:29)
+        (invocation (position 47:5 47:28) printBoolean (position 47:5 47:17) (
+          (binary-expr (position 47:18 47:27) ==
+            (unary-expr (position 47:18 47:22) -
+              (simple-var-ref (position 47:19 47:22) one (position 47:19 47:22)))
+            (literal (position 47:26 47:27) 0)))))
+      (expression-stmt (position 48:5 48:30)
+        (invocation (position 48:5 48:29) printBoolean (position 48:5 48:17) (
+          (binary-expr (position 48:18 48:28) ==
+            (unary-expr (position 48:18 48:22) -
+              (simple-var-ref (position 48:19 48:22) one (position 48:19 48:22)))
+            (unary-expr (position 48:26 48:28) -
+              (literal (position 48:27 48:28) 1))))))
+      (expression-stmt (position 49:5 49:48)
+        (invocation (position 49:5 49:47) printBoolean (position 49:5 49:17) (
+          (binary-expr (position 49:18 49:46) ==
+            (unary-expr (position 49:18 49:22) -
+              (simple-var-ref (position 49:19 49:22) one (position 49:19 49:22)))
+            (unary-expr (position 49:26 49:46) -
+              (literal (position 49:27 49:46) 9223372036854775806))))))
+      (expression-stmt (position 51:5 51:47)
+        (invocation (position 51:5 51:46) printBoolean (position 51:5 51:17) (
+          (binary-expr (position 51:18 51:45) ==
+            (unary-expr (position 51:18 51:22) -
+              (simple-var-ref (position 51:19 51:22) big (position 51:19 51:22)))
+            (literal (position 51:26 51:45) 9223372036854775806)))))
+      (expression-stmt (position 52:5 52:29)
+        (invocation (position 52:5 52:28) printBoolean (position 52:5 52:17) (
+          (binary-expr (position 52:18 52:27) ==
+            (unary-expr (position 52:18 52:22) -
+              (simple-var-ref (position 52:19 52:22) big (position 52:19 52:22)))
+            (literal (position 52:26 52:27) 1)))))
+      (expression-stmt (position 53:5 53:29)
+        (invocation (position 53:5 53:28) printBoolean (position 53:5 53:17) (
+          (binary-expr (position 53:18 53:27) ==
+            (unary-expr (position 53:18 53:22) -
+              (simple-var-ref (position 53:19 53:22) big (position 53:19 53:22)))
+            (literal (position 53:26 53:27) 0)))))
+      (expression-stmt (position 54:5 54:30)
+        (invocation (position 54:5 54:29) printBoolean (position 54:5 54:17) (
+          (binary-expr (position 54:18 54:28) ==
+            (unary-expr (position 54:18 54:22) -
+              (simple-var-ref (position 54:19 54:22) big (position 54:19 54:22)))
+            (unary-expr (position 54:26 54:28) -
+              (literal (position 54:27 54:28) 1))))))
+      (expression-stmt (position 55:5 55:48)
+        (invocation (position 55:5 55:47) printBoolean (position 55:5 55:17) (
+          (binary-expr (position 55:18 55:46) ==
+            (unary-expr (position 55:18 55:22) -
+              (simple-var-ref (position 55:19 55:22) big (position 55:19 55:22)))
+            (unary-expr (position 55:26 55:46) -
+              (literal (position 55:27 55:46) 9223372036854775806))))))))
+  (function (position 58:1 65:2) printBoolean (position 58:10 58:22) (
+    (variable (position 58:23 58:32) b (position 58:31 58:32) (type
+      (value-type (position 58:23 58:30) boolean)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 58:34 65:2)
+      (if (position 59:5 64:6)
+        (simple-var-ref (position 59:8 59:9) b (position 59:8 59:9))
+        (block-stmt (position 59:10 61:6)
+          (expression-stmt (position 60:9 60:23)
+            (invocation (position 60:9 60:22) io (position 60:9 60:11) println (position 60:12 60:19) (
+              (literal (position 60:20 60:21) 1))))) (
+        (block-stmt (position 62:10 64:6)
+          (expression-stmt (position 63:9 63:23)
+            (invocation (position 63:9 63:22) io (position 63:9 63:11) println (position 63:12 63:19) (
+              (literal (position 63:20 63:21) 0))))))))))

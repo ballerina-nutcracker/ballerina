@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable i (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (literal <nil>))))
-    (var-def
-      (variable ufo (type
-        (finite-type
-          (literal <nil>))) (expr
-        (type-conversion-expr
-          (simple-var-ref i)
-          (finite-type
-            (literal <nil>))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref ufo)
-          (finite-type
-            (literal <nil>))))))
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) i (position 20:10 20:11) (type
+        (union-type (position 20:5 20:9)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:8 20:9) null))) (expr
+        (literal (position 20:14 20:18) <nil>))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) ufo (position 21:10 21:13) (type
+        (finite-type (position 21:5 21:9)
+          (literal (position 21:5 21:9) <nil>))) (expr
+        (type-conversion-expr (position 21:16 21:23)
+          (simple-var-ref (position 21:22 21:23) i (position 21:22 21:23))
+          (finite-type (position 21:17 21:21)
+            (literal (position 21:17 21:21) <nil>))))))
+    (expression-stmt (position 22:5 22:29)
+      (invocation (position 22:5 22:28) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:27)
+          (simple-var-ref (position 22:16 22:19) ufo (position 22:16 22:19))
+          (finite-type (position 22:23 22:27)
+            (literal (position 22:23 22:27) <nil>))))))
   )
 )

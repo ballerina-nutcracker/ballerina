@@ -1,40 +1,41 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type R)
-          (user-defined-type S))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal f)
-            (lambda
-              (function $anonFunc$_0 (
-                (variable p)) ()
-                (expr-function-body
-                  (binary-expr *
-                    (simple-var-ref p)
-                    (literal 2))))))))))
-    (type-test-expr is
-      (simple-var-ref r)
-      (user-defined-type R))
+    (var-def (position 24:5 24:31)
+      (variable (position 24:5 24:31) r (position 24:9 24:10) (type
+        (union-type (position 24:5 24:8)
+          (user-defined-type (position 24:5 24:6) R (position 24:5 24:6))
+          (user-defined-type (position 24:7 24:8) S (position 24:7 24:8)))) (expr
+        (mapping-constructor-expr (position 24:13 24:30)
+          (key-value (position 24:14 24:29)
+            (key (position 24:14 24:15)
+              (literal (position 24:14 24:15) f))
+            (lambda (position 24:17 24:29)
+              (function (position 24:17 24:29) $anonFunc$_0 (position <built-in>) (
+                (variable (position 24:18 24:19) p (position 24:18 24:19))) ()
+                (expr-function-body (position 24:24 24:29)
+                  (binary-expr (position 24:24 24:29) *
+                    (simple-var-ref (position 24:24 24:25) p (position 24:24 24:25))
+                    (literal (position 24:28 24:29) 2))))))))))
+    (type-test-expr is (position 25:8 25:14)
+      (simple-var-ref (position 25:8 25:9) r (position 25:8 25:9))
+      (user-defined-type (position 25:13 25:14) R (position 25:13 25:14)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable f (expr
-        (field-based-access f
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal 3))))))
+    (var-def (position 26:9 26:21)
+      (variable (position 26:9 26:21) f (position 26:13 26:14) (expr
+        (field-based-access (position 26:17 26:20) f (position 26:19 26:20)
+          (simple-var-ref (position 26:17 26:18) r (position 26:17 26:18))))))
+    (expression-stmt (position 27:9 27:26)
+      (invocation (position 27:9 27:25) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (invocation (position 27:20 27:24) f (position 27:20 27:21) (
+          (literal (position 27:22 27:23) 3))))))
   )
   (bb2 (bb1 bb0) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (binary-expr *
-      (simple-var-ref p)
-      (literal 2))
+    (binary-expr (position 24:24 24:29) *
+      (simple-var-ref (position 24:24 24:25) p (position 24:24 24:25))
+      (literal (position 24:28 24:29) 2))
   )
 )

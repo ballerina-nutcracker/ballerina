@@ -1,110 +1,117 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Base
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field n
-        (union-type
-          (value-type int)
-          (value-type null))
-        (literal <nil>))
-      (field runtime
-        (value-type int)
-        (invocation next ()))))
-  (type-definition Middle
-    (record-type
-      (field s
-        (value-type string)
-        (literal m))))
-  (type-definition Leafy
-    (record-type
-      (field b
-        (value-type boolean)
-        (literal true))))
-  (type-definition OverrideToConstant
-    (record-type
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (type-definition OverrideToRuntime
-    (record-type
-      (field x
-        (value-type int)
-        (invocation next ()))
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (type-definition DropDefault
-    (record-type
-      (field x
-        (value-type int))
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 42))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"runtime":3,"b":true,"s":"m","x":1,"n":null}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"runtime":7,"x":1,"n":null}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":5,"runtime":7,"n":null}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":5,"runtime":7,"n":null}))))
-      (var-def
-        (variable runtimeValue (type
-          (user-defined-type Leafy)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref runtimeValue)
-            (literal runtime)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (invocation next ()))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (literal m))))
-  (function $default$4 () ()
-    (block-function-body
-      (return
-        (literal true))))
-  (function $default$5 () ()
-    (block-function-body
-      (return
-        (literal 7))))
-  (function $default$6 () ()
-    (block-function-body
-      (return
-        (invocation next ()))))
-  (function $default$7 () ()
-    (block-function-body
-      (return
-        (literal 7))))
-  (function $default$8 () ()
-    (block-function-body
-      (return
-        (literal 7)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 22:1 26:4) Base (position 22:6 22:10)
+    (record-type (position 22:11 26:3)
+      (field (position 23:5 23:15) x
+        (value-type (position 23:5 23:8) int)
+        (literal (position 23:13 23:14) 1))
+      (field (position 24:5 24:17) n
+        (union-type (position 24:5 24:9)
+          (value-type (position 24:5 24:8) int)
+          (value-type (position 24:8 24:9) null))
+        (literal (position 24:14 24:16) <nil>))
+      (field (position 25:5 25:26) runtime
+        (value-type (position 25:5 25:8) int)
+        (invocation (position 25:19 25:25) next (position 25:19 25:23) ()))))
+  (type-definition (position 28:1 31:4) Middle (position 28:6 28:12)
+    (record-type (position 28:13 31:3)
+      (user-defined-type (position 29:6 29:10) Base (position 29:6 29:10))
+      (field (position 30:5 30:20) s
+        (value-type (position 30:5 30:11) string)
+        (literal (position 30:16 30:19) m))))
+  (type-definition (position 33:1 36:4) Leafy (position 33:6 33:11)
+    (record-type (position 33:12 36:3)
+      (user-defined-type (position 34:6 34:12) Middle (position 34:6 34:12))
+      (field (position 35:5 35:22) b
+        (value-type (position 35:5 35:12) boolean)
+        (literal (position 35:17 35:21) true))))
+  (type-definition (position 38:1 41:4) OverrideToConstant (position 38:6 38:24)
+    (record-type (position 38:25 41:3)
+      (user-defined-type (position 39:6 39:10) Base (position 39:6 39:10))
+      (field (position 40:5 40:21) runtime
+        (value-type (position 40:5 40:8) int)
+        (literal (position 40:19 40:20) 7))))
+  (type-definition (position 43:1 47:4) OverrideToRuntime (position 43:6 43:23)
+    (record-type (position 43:24 47:3)
+      (user-defined-type (position 44:6 44:10) Base (position 44:6 44:10))
+      (field (position 45:5 45:20) x
+        (value-type (position 45:5 45:8) int)
+        (invocation (position 45:13 45:19) next (position 45:13 45:17) ()))
+      (field (position 46:5 46:21) runtime
+        (value-type (position 46:5 46:8) int)
+        (literal (position 46:19 46:20) 7))))
+  (type-definition (position 49:1 53:4) DropDefault (position 49:6 49:17)
+    (record-type (position 49:18 53:3)
+      (user-defined-type (position 50:6 50:10) Base (position 50:6 50:10))
+      (field (position 51:5 51:11) x
+        (value-type (position 51:5 51:8) int))
+      (field (position 52:5 52:21) runtime
+        (value-type (position 52:5 52:8) int)
+        (literal (position 52:19 52:20) 7))))
+  (function (position 18:1 20:2) next (position 18:19 18:23) () (
+    (return-type-desc (position 18:34 18:37)
+      (value-type (position 18:34 18:37) int)))
+    (block-function-body (position 18:38 20:2)
+      (return (position 19:5 19:15)
+        (literal (position 19:12 19:14) 42))))
+  (function (position 60:1 67:2) main (position 60:17 60:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 60:24 67:2)
+      (expression-stmt (position 61:5 61:19)
+        (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (literal (position 61:16 61:17) {"runtime":3,"b":true,"s":"m","x":1,"n":null}))))
+      (expression-stmt (position 62:5 62:19)
+        (invocation (position 62:5 62:18) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (literal (position 62:16 62:17) {"runtime":7,"x":1,"n":null}))))
+      (expression-stmt (position 63:5 63:19)
+        (invocation (position 63:5 63:18) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (literal (position 63:16 63:17) {"x":5,"runtime":7,"n":null}))))
+      (expression-stmt (position 64:5 64:19)
+        (invocation (position 64:5 64:18) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (literal (position 64:16 64:17) {"x":5,"runtime":7,"n":null}))))
+      (var-def (position 65:5 65:29)
+        (variable (position 65:5 65:29) runtimeValue (position 65:11 65:23) (type
+          (user-defined-type (position 65:5 65:10) Leafy (position 65:5 65:10))) (expr
+          (mapping-constructor-expr (position 65:26 65:28)))))
+      (expression-stmt (position 66:5 66:38)
+        (invocation (position 66:5 66:37) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (index-based-access (position 66:16 66:36)
+            (simple-var-ref (position 66:16 66:28) runtimeValue (position 66:16 66:28))
+            (literal (position 66:16 66:36) runtime)))))))
+  (function (position 23:13 23:14) $default$0 (position 23:13 23:14) () ()
+    (block-function-body (position 23:13 23:14)
+      (return (position 23:13 23:14)
+        (literal (position 23:13 23:14) 1))))
+  (function (position 24:14 24:16) $default$1 (position 24:14 24:16) () ()
+    (block-function-body (position 24:14 24:16)
+      (return (position 24:14 24:16)
+        (literal (position 24:14 24:16) <nil>))))
+  (function (position 25:19 25:25) $default$2 (position 25:19 25:25) () ()
+    (block-function-body (position 25:19 25:25)
+      (return (position 25:19 25:25)
+        (invocation (position 25:19 25:25) next (position 25:19 25:23) ()))))
+  (function (position 30:16 30:19) $default$3 (position 30:16 30:19) () ()
+    (block-function-body (position 30:16 30:19)
+      (return (position 30:16 30:19)
+        (literal (position 30:16 30:19) m))))
+  (function (position 35:17 35:21) $default$4 (position 35:17 35:21) () ()
+    (block-function-body (position 35:17 35:21)
+      (return (position 35:17 35:21)
+        (literal (position 35:17 35:21) true))))
+  (function (position 40:19 40:20) $default$5 (position 40:19 40:20) () ()
+    (block-function-body (position 40:19 40:20)
+      (return (position 40:19 40:20)
+        (literal (position 40:19 40:20) 7))))
+  (function (position 45:13 45:19) $default$6 (position 45:13 45:19) () ()
+    (block-function-body (position 45:13 45:19)
+      (return (position 45:13 45:19)
+        (invocation (position 45:13 45:19) next (position 45:13 45:17) ()))))
+  (function (position 46:19 46:20) $default$7 (position 46:19 46:20) () ()
+    (block-function-body (position 46:19 46:20)
+      (return (position 46:19 46:20)
+        (literal (position 46:19 46:20) 7))))
+  (function (position 52:19 52:20) $default$8 (position 52:19 52:20) () ()
+    (block-function-body (position 52:19 52:20)
+      (return (position 52:19 52:20)
+        (literal (position 52:19 52:20) 7)))))
