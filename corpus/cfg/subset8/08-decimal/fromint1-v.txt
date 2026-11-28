@@ -1,63 +1,63 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 1)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 0)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (unary-expr -
-            (literal 1))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 2147483647)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 2147483646)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 2147483648)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (unary-expr -
-            (literal 2147483648))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (unary-expr -
-            (literal 2147483647))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (unary-expr -
-            (literal 2147483649))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 9223372036854775807)
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal -9223372036854775808)
-          (value-type decimal)))))
+    (expression-stmt (position 20:5 20:28)
+      (invocation (position 20:5 20:27) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (type-conversion-expr (position 20:16 20:26)
+          (literal (position 20:25 20:26) 1)
+          (value-type (position 20:17 20:24) decimal)))))
+    (expression-stmt (position 21:5 21:28)
+      (invocation (position 21:5 21:27) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-conversion-expr (position 21:16 21:26)
+          (literal (position 21:25 21:26) 0)
+          (value-type (position 21:17 21:24) decimal)))))
+    (expression-stmt (position 22:5 22:29)
+      (invocation (position 22:5 22:28) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-conversion-expr (position 22:16 22:27)
+          (unary-expr (position 22:25 22:27) -
+            (literal (position 22:26 22:27) 1))
+          (value-type (position 22:17 22:24) decimal)))))
+    (expression-stmt (position 23:5 23:37)
+      (invocation (position 23:5 23:36) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-conversion-expr (position 23:16 23:35)
+          (literal (position 23:25 23:35) 2147483647)
+          (value-type (position 23:17 23:24) decimal)))))
+    (expression-stmt (position 24:5 24:37)
+      (invocation (position 24:5 24:36) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-conversion-expr (position 24:16 24:35)
+          (literal (position 24:25 24:35) 2147483646)
+          (value-type (position 24:17 24:24) decimal)))))
+    (expression-stmt (position 25:5 25:37)
+      (invocation (position 25:5 25:36) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-conversion-expr (position 25:16 25:35)
+          (literal (position 25:25 25:35) 2147483648)
+          (value-type (position 25:17 25:24) decimal)))))
+    (expression-stmt (position 26:5 26:38)
+      (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-conversion-expr (position 26:16 26:36)
+          (unary-expr (position 26:25 26:36) -
+            (literal (position 26:26 26:36) 2147483648))
+          (value-type (position 26:17 26:24) decimal)))))
+    (expression-stmt (position 27:5 27:38)
+      (invocation (position 27:5 27:37) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-conversion-expr (position 27:16 27:36)
+          (unary-expr (position 27:25 27:36) -
+            (literal (position 27:26 27:36) 2147483647))
+          (value-type (position 27:17 27:24) decimal)))))
+    (expression-stmt (position 28:5 28:38)
+      (invocation (position 28:5 28:37) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (type-conversion-expr (position 28:16 28:36)
+          (unary-expr (position 28:25 28:36) -
+            (literal (position 28:26 28:36) 2147483649))
+          (value-type (position 28:17 28:24) decimal)))))
+    (expression-stmt (position 29:5 29:46)
+      (invocation (position 29:5 29:45) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (type-conversion-expr (position 29:16 29:44)
+          (literal (position 29:25 29:44) 9223372036854775807)
+          (value-type (position 29:17 29:24) decimal)))))
+    (expression-stmt (position 30:5 30:47)
+      (invocation (position 30:5 30:46) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (type-conversion-expr (position 30:16 30:45)
+          (literal (position 30:25 30:45) -9223372036854775808)
+          (value-type (position 30:17 30:24) decimal)))))
   )
 )

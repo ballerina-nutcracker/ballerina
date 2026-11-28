@@ -1,338 +1,338 @@
 (Client
   ($remote$scale
     (bb0 () ()
-      (return
-        (binary-expr *
-          (simple-var-ref i)
-          (literal 2)))
+      (return (position 20:9 20:22)
+        (binary-expr (position 20:16 20:21) *
+          (simple-var-ref (position 20:16 20:17) i (position 20:16 20:17))
+          (literal (position 20:20 20:21) 2)))
     )
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable futures (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3)))
-          (select-clause
-            (start-action
-              (invocation times (
-                (simple-var-ref i)))))))))
-    (var-def
-      (variable results (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
+    (var-def (position 29:5 29:75)
+      (variable (position 29:5 29:75) futures (position 29:19 29:26) (type
+        (array-type (position 29:5 29:18)
+          (constrained-type (position 29:5 29:16)
+            (builtin-ref-type (position 29:5 29:16) future)
+            (value-type (position 29:12 29:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 29:29 29:74)
+          (from-clause (position 29:29 29:52)
+            (var-def (position 29:34 29:39)
+              (variable (position 29:34 29:39) i (position 29:38 29:39) (type
+                (value-type (position 29:34 29:37) int))))
+            (list-constructor-expr (position 29:43 29:52)
+              (literal (position 29:44 29:45) 1)
+              (literal (position 29:47 29:48) 2)
+              (literal (position 29:50 29:51) 3)))
+          (select-clause (position 29:53 29:74)
+            (start-action (position 29:60 29:74)
+              (invocation (position 29:66 29:74) times (position 29:66 29:71) (
+                (simple-var-ref (position 29:72 29:73) i (position 29:72 29:73))))))))))
+    (var-def (position 30:5 30:24)
+      (variable (position 30:5 30:24) results (position 30:11 30:18) (type
+        (array-type (position 30:5 30:10)
+          (value-type (position 30:5 30:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 30:21 30:23)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref futures)
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int)))))
+    (simple-var-ref (position 31:30 31:37) futures (position 31:30 31:37))
+    (var-def (position 31:13 31:26)
+      (variable (position 31:13 31:26) f (position 31:25 31:26) (type
+        (constrained-type (position 31:13 31:24)
+          (builtin-ref-type (position 31:13 31:24) future)
+          (value-type (position 31:20 31:23) int)))))
   )
   (bb2 (bb1) (bb1)
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (check-panicked-expr
-          (single-wait-action
-            (simple-var-ref f))))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref results)
-        (simple-var-ref value))))
+    (var-def (position 32:9 32:39)
+      (variable (position 32:9 32:39) value (position 32:13 32:18) (type
+        (value-type (position 32:9 32:12) int)) (expr
+        (check-panicked-expr (position 32:21 32:38)
+          (single-wait-action (position 32:32 32:38)
+            (simple-var-ref (position 32:37 32:38) f (position 32:37 32:38)))))))
+    (expression-stmt (position 33:9 33:29)
+      (invocation (position 33:9 33:28) lang.array (position 33:9 33:28) push (position 33:17 33:21) (
+        (simple-var-ref (position 33:9 33:16) results (position 33:9 33:16))
+        (simple-var-ref (position 33:22 33:27) value (position 33:22 33:27)))))
   )
   (bb3 (bb1) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref results))))
-    (var-def
-      (variable filtered (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3)
-              (literal 4)))
-          (where-clause
-            (binary-expr ==
-              (binary-expr %
-                (simple-var-ref i)
-                (literal 2))
-              (literal 0)))
-          (let-clause
-            (var-def
-              (variable j (type
-                (value-type int)) (expr
-                (binary-expr +
-                  (simple-var-ref i)
-                  (literal 1))))))
-          (select-clause
-            (start-action
-              (invocation times (
-                (simple-var-ref j)))))))))
+    (expression-stmt (position 35:5 35:25)
+      (invocation (position 35:5 35:24) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:23) results (position 35:16 35:23)))))
+    (var-def (position 37:5 40:31)
+      (variable (position 37:5 40:31) filtered (position 37:19 37:27) (type
+        (array-type (position 37:5 37:18)
+          (constrained-type (position 37:5 37:16)
+            (builtin-ref-type (position 37:5 37:16) future)
+            (value-type (position 37:12 37:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 37:30 40:30)
+          (from-clause (position 37:30 37:56)
+            (var-def (position 37:35 37:40)
+              (variable (position 37:35 37:40) i (position 37:39 37:40) (type
+                (value-type (position 37:35 37:38) int))))
+            (list-constructor-expr (position 37:44 37:56)
+              (literal (position 37:45 37:46) 1)
+              (literal (position 37:48 37:49) 2)
+              (literal (position 37:51 37:52) 3)
+              (literal (position 37:54 37:55) 4)))
+          (where-clause (position 38:9 38:25)
+            (binary-expr (position 38:15 38:25) ==
+              (binary-expr (position 38:15 38:20) %
+                (simple-var-ref (position 38:15 38:16) i (position 38:15 38:16))
+                (literal (position 38:19 38:20) 2))
+              (literal (position 38:24 38:25) 0)))
+          (let-clause (position 39:9 39:26)
+            (var-def (position 39:13 39:26)
+              (variable (position 39:13 39:26) j (position 39:17 39:18) (type
+                (value-type (position 39:13 39:16) int)) (expr
+                (binary-expr (position 39:21 39:26) +
+                  (simple-var-ref (position 39:21 39:22) i (position 39:21 39:22))
+                  (literal (position 39:25 39:26) 1))))))
+          (select-clause (position 40:9 40:30)
+            (start-action (position 40:16 40:30)
+              (invocation (position 40:22 40:30) times (position 40:22 40:27) (
+                (simple-var-ref (position 40:28 40:29) j (position 40:28 40:29))))))))))
   )
   (bb4 (bb3 bb5) (bb5 bb6)
-    (simple-var-ref filtered)
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int)))))
+    (simple-var-ref (position 41:30 41:38) filtered (position 41:30 41:38))
+    (var-def (position 41:13 41:26)
+      (variable (position 41:13 41:26) f (position 41:25 41:26) (type
+        (constrained-type (position 41:13 41:24)
+          (builtin-ref-type (position 41:13 41:24) future)
+          (value-type (position 41:20 41:23) int)))))
   )
   (bb5 (bb4) (bb4)
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (check-panicked-expr
-          (single-wait-action
-            (simple-var-ref f))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (var-def (position 42:9 42:39)
+      (variable (position 42:9 42:39) value (position 42:13 42:18) (type
+        (value-type (position 42:9 42:12) int)) (expr
+        (check-panicked-expr (position 42:21 42:38)
+          (single-wait-action (position 42:32 42:38)
+            (simple-var-ref (position 42:37 42:38) f (position 42:37 42:38)))))))
+    (expression-stmt (position 43:9 43:27)
+      (invocation (position 43:9 43:26) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (simple-var-ref (position 43:20 43:25) value (position 43:20 43:25)))))
   )
   (bb6 (bb4) (bb7)
-    (var-def
-      (variable casted (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 7)))
-          (select-clause
-            (type-conversion-expr
-              (start-action
-                (invocation times (
-                  (simple-var-ref i))))
-              (constrained-type
-                (builtin-ref-type future)
-                (value-type int))))))))
-    (var-def
-      (variable castedValue (type
-        (value-type int)) (expr
-        (check-panicked-expr
-          (single-wait-action
-            (index-based-access
-              (simple-var-ref casted)
-              (literal 0)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref castedValue))))
-    (var-def
-      (variable pending (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))
-          (select-clause
-            (start-action
-              (invocation times (
-                (simple-var-ref i)))))))))
-    (var-def
-      (variable waited (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable f (type
-                (constrained-type
-                  (builtin-ref-type future)
-                  (value-type int)))))
-            (simple-var-ref pending))
-          (select-clause
-            (type-conversion-expr
-              (check-panicked-expr
-                (single-wait-action
-                  (simple-var-ref f)))
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref waited))))
-    (var-def
-      (variable ordered (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 3)
-              (literal 1)
-              (literal 2)))
-          (order-by-clause
-            (order-key descending
-              (simple-var-ref i)))
-          (limit-clause
-            (literal 2))
-          (select-clause
-            (type-conversion-expr
-              (start-action
-                (invocation times (
-                  (simple-var-ref i))))
-              (constrained-type
-                (builtin-ref-type future)
-                (value-type int))))))))
+    (var-def (position 47:5 47:83)
+      (variable (position 47:5 47:83) casted (position 47:19 47:25) (type
+        (array-type (position 47:5 47:18)
+          (constrained-type (position 47:5 47:16)
+            (builtin-ref-type (position 47:5 47:16) future)
+            (value-type (position 47:12 47:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 47:28 47:82)
+          (from-clause (position 47:28 47:45)
+            (var-def (position 47:33 47:38)
+              (variable (position 47:33 47:38) i (position 47:37 47:38) (type
+                (value-type (position 47:33 47:36) int))))
+            (list-constructor-expr (position 47:42 47:45)
+              (literal (position 47:43 47:44) 7)))
+          (select-clause (position 47:46 47:82)
+            (type-conversion-expr (position 47:53 47:82)
+              (start-action (position 47:67 47:81)
+                (invocation (position 47:73 47:81) times (position 47:73 47:78) (
+                  (simple-var-ref (position 47:79 47:80) i (position 47:79 47:80)))))
+              (constrained-type (position 47:54 47:65)
+                (builtin-ref-type (position 47:54 47:65) future)
+                (value-type (position 47:61 47:64) int))))))))
+    (var-def (position 48:5 48:49)
+      (variable (position 48:5 48:49) castedValue (position 48:9 48:20) (type
+        (value-type (position 48:5 48:8) int)) (expr
+        (check-panicked-expr (position 48:23 48:48)
+          (single-wait-action (position 48:34 48:48)
+            (index-based-access (position 48:39 48:48)
+              (simple-var-ref (position 48:39 48:45) casted (position 48:39 48:45))
+              (literal (position 48:46 48:47) 0)))))))
+    (expression-stmt (position 49:5 49:29)
+      (invocation (position 49:5 49:28) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:27) castedValue (position 49:16 49:27)))))
+    (var-def (position 51:5 51:72)
+      (variable (position 51:5 51:72) pending (position 51:19 51:26) (type
+        (array-type (position 51:5 51:18)
+          (constrained-type (position 51:5 51:16)
+            (builtin-ref-type (position 51:5 51:16) future)
+            (value-type (position 51:12 51:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 51:29 51:71)
+          (from-clause (position 51:29 51:49)
+            (var-def (position 51:34 51:39)
+              (variable (position 51:34 51:39) i (position 51:38 51:39) (type
+                (value-type (position 51:34 51:37) int))))
+            (list-constructor-expr (position 51:43 51:49)
+              (literal (position 51:44 51:45) 1)
+              (literal (position 51:47 51:48) 2)))
+          (select-clause (position 51:50 51:71)
+            (start-action (position 51:57 51:71)
+              (invocation (position 51:63 51:71) times (position 51:63 51:68) (
+                (simple-var-ref (position 51:69 51:70) i (position 51:69 51:70))))))))))
+    (var-def (position 52:5 52:81)
+      (variable (position 52:5 52:81) waited (position 52:11 52:17) (type
+        (array-type (position 52:5 52:10)
+          (value-type (position 52:5 52:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 52:20 52:80)
+          (from-clause (position 52:20 52:49)
+            (var-def (position 52:25 52:38)
+              (variable (position 52:25 52:38) f (position 52:37 52:38) (type
+                (constrained-type (position 52:25 52:36)
+                  (builtin-ref-type (position 52:25 52:36) future)
+                  (value-type (position 52:32 52:35) int)))))
+            (simple-var-ref (position 52:42 52:49) pending (position 52:42 52:49)))
+          (select-clause (position 52:50 52:80)
+            (type-conversion-expr (position 52:57 52:80)
+              (check-panicked-expr (position 52:63 52:80)
+                (single-wait-action (position 52:74 52:80)
+                  (simple-var-ref (position 52:79 52:80) f (position 52:79 52:80))))
+              (value-type (position 52:58 52:61) int)))))))
+    (expression-stmt (position 53:5 53:24)
+      (invocation (position 53:5 53:23) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:22) waited (position 53:16 53:22)))))
+    (var-def (position 55:5 58:45)
+      (variable (position 55:5 58:45) ordered (position 55:19 55:26) (type
+        (array-type (position 55:5 55:18)
+          (constrained-type (position 55:5 55:16)
+            (builtin-ref-type (position 55:5 55:16) future)
+            (value-type (position 55:12 55:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 55:29 58:44)
+          (from-clause (position 55:29 55:52)
+            (var-def (position 55:34 55:39)
+              (variable (position 55:34 55:39) i (position 55:38 55:39) (type
+                (value-type (position 55:34 55:37) int))))
+            (list-constructor-expr (position 55:43 55:52)
+              (literal (position 55:44 55:45) 3)
+              (literal (position 55:47 55:48) 1)
+              (literal (position 55:50 55:51) 2)))
+          (order-by-clause (position 56:9 56:30)
+            (order-key (position 56:18 56:30) descending
+              (simple-var-ref (position 56:18 56:19) i (position 56:18 56:19))))
+          (limit-clause (position 57:9 57:16)
+            (literal (position 57:15 57:16) 2))
+          (select-clause (position 58:9 58:44)
+            (type-conversion-expr (position 58:16 58:44)
+              (start-action (position 58:30 58:44)
+                (invocation (position 58:36 58:44) times (position 58:36 58:41) (
+                  (simple-var-ref (position 58:42 58:43) i (position 58:42 58:43)))))
+              (constrained-type (position 58:17 58:28)
+                (builtin-ref-type (position 58:17 58:28) future)
+                (value-type (position 58:24 58:27) int))))))))
   )
   (bb7 (bb6 bb8) (bb8 bb9)
-    (simple-var-ref ordered)
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int)))))
+    (simple-var-ref (position 59:30 59:37) ordered (position 59:30 59:37))
+    (var-def (position 59:13 59:26)
+      (variable (position 59:13 59:26) f (position 59:25 59:26) (type
+        (constrained-type (position 59:13 59:24)
+          (builtin-ref-type (position 59:13 59:24) future)
+          (value-type (position 59:20 59:23) int)))))
   )
   (bb8 (bb7) (bb7)
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (check-panicked-expr
-          (single-wait-action
-            (simple-var-ref f))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (var-def (position 60:9 60:39)
+      (variable (position 60:9 60:39) value (position 60:13 60:18) (type
+        (value-type (position 60:9 60:12) int)) (expr
+        (check-panicked-expr (position 60:21 60:38)
+          (single-wait-action (position 60:32 60:38)
+            (simple-var-ref (position 60:37 60:38) f (position 60:37 60:38)))))))
+    (expression-stmt (position 61:9 61:27)
+      (invocation (position 61:9 61:26) io (position 61:9 61:11) println (position 61:12 61:19) (
+        (simple-var-ref (position 61:20 61:25) value (position 61:20 61:25)))))
   )
   (bb9 (bb7) (bb10)
-    (var-def
-      (variable grouped (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3)))
-          (group-by-clause
-            (grouping-key
-              (var-def
-                (variable k (type
-                  (value-type int)) (expr
-                  (binary-expr %
-                    (simple-var-ref i)
-                    (literal 2)))))))
-          (select-clause
-            (start-action
-              (invocation times (
-                (simple-var-ref k)))))))))
+    (var-def (position 65:5 67:31)
+      (variable (position 65:5 67:31) grouped (position 65:19 65:26) (type
+        (array-type (position 65:5 65:18)
+          (constrained-type (position 65:5 65:16)
+            (builtin-ref-type (position 65:5 65:16) future)
+            (value-type (position 65:12 65:15) int)) dimensions: 1 ([]))) (expr
+        (query-expr (position 65:29 67:30)
+          (from-clause (position 65:29 65:52)
+            (var-def (position 65:34 65:39)
+              (variable (position 65:34 65:39) i (position 65:38 65:39) (type
+                (value-type (position 65:34 65:37) int))))
+            (list-constructor-expr (position 65:43 65:52)
+              (literal (position 65:44 65:45) 1)
+              (literal (position 65:47 65:48) 2)
+              (literal (position 65:50 65:51) 3)))
+          (group-by-clause (position 66:9 66:31)
+            (grouping-key (position 66:18 66:31)
+              (var-def (position 66:18 66:31)
+                (variable (position 66:18 66:31) k (position 66:22 66:23) (type
+                  (value-type (position 66:18 66:21) int)) (expr
+                  (binary-expr (position 66:26 66:31) %
+                    (simple-var-ref (position 66:26 66:27) i (position 66:26 66:27))
+                    (literal (position 66:30 66:31) 2)))))))
+          (select-clause (position 67:9 67:30)
+            (start-action (position 67:16 67:30)
+              (invocation (position 67:22 67:30) times (position 67:22 67:27) (
+                (simple-var-ref (position 67:28 67:29) k (position 67:28 67:29))))))))))
   )
   (bb10 (bb9 bb11) (bb11 bb12)
-    (simple-var-ref grouped)
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int)))))
+    (simple-var-ref (position 68:30 68:37) grouped (position 68:30 68:37))
+    (var-def (position 68:13 68:26)
+      (variable (position 68:13 68:26) f (position 68:25 68:26) (type
+        (constrained-type (position 68:13 68:24)
+          (builtin-ref-type (position 68:13 68:24) future)
+          (value-type (position 68:20 68:23) int)))))
   )
   (bb11 (bb10) (bb10)
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (check-panicked-expr
-          (single-wait-action
-            (simple-var-ref f))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (var-def (position 69:9 69:39)
+      (variable (position 69:9 69:39) value (position 69:13 69:18) (type
+        (value-type (position 69:9 69:12) int)) (expr
+        (check-panicked-expr (position 69:21 69:38)
+          (single-wait-action (position 69:32 69:38)
+            (simple-var-ref (position 69:37 69:38) f (position 69:37 69:38)))))))
+    (expression-stmt (position 70:9 70:27)
+      (invocation (position 70:9 70:26) io (position 70:9 70:11) println (position 70:12 70:19) (
+        (simple-var-ref (position 70:20 70:25) value (position 70:20 70:25)))))
   )
   (bb12 (bb10) ()
-    (var-def
-      (variable cl (type
-        (user-defined-type Client)) (expr
-        (new ()))))
-    (var-def
-      (variable scaled (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))
-          (select-clause
-            (remote-method-call scale expr:
-              (simple-var-ref cl) (
-              (simple-var-ref i))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref scaled))))
-    (var-def
-      (variable single (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation times (
-            (literal 8)))))))
-    (var-def
-      (variable waitedAny (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (type-conversion-expr
-          (single-wait-action
-            (simple-var-ref single))
-          (union-type
-            (value-type int)
-            (error-type))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref waitedAny))))
+    (var-def (position 74:5 74:21)
+      (variable (position 74:5 74:21) cl (position 74:12 74:14) (type
+        (user-defined-type (position 74:5 74:11) Client (position 74:5 74:11))) (expr
+        (new (position 74:17 74:20) ()))))
+    (var-def (position 75:5 75:61)
+      (variable (position 75:5 75:61) scaled (position 75:11 75:17) (type
+        (array-type (position 75:5 75:10)
+          (value-type (position 75:5 75:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 75:20 75:60)
+          (from-clause (position 75:20 75:40)
+            (var-def (position 75:25 75:30)
+              (variable (position 75:25 75:30) i (position 75:29 75:30) (type
+                (value-type (position 75:25 75:28) int))))
+            (list-constructor-expr (position 75:34 75:40)
+              (literal (position 75:35 75:36) 1)
+              (literal (position 75:38 75:39) 2)))
+          (select-clause (position 75:41 75:60)
+            (remote-method-call (position 75:48 75:60) scale (position 75:52 75:57) expr:
+              (simple-var-ref (position 75:48 75:50) cl (position 75:48 75:50)) (
+              (simple-var-ref (position 75:58 75:59) i (position 75:58 75:59)))))))))
+    (expression-stmt (position 76:5 76:24)
+      (invocation (position 76:5 76:23) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (simple-var-ref (position 76:16 76:22) scaled (position 76:16 76:22)))))
+    (var-def (position 78:5 78:41)
+      (variable (position 78:5 78:41) single (position 78:17 78:23) (type
+        (constrained-type (position 78:5 78:16)
+          (builtin-ref-type (position 78:5 78:16) future)
+          (value-type (position 78:12 78:15) int))) (expr
+        (start-action (position 78:26 78:40)
+          (invocation (position 78:32 78:40) times (position 78:32 78:37) (
+            (literal (position 78:38 78:39) 8)))))))
+    (var-def (position 79:5 79:51)
+      (variable (position 79:5 79:51) waitedAny (position 79:15 79:24) (type
+        (union-type (position 79:5 79:14)
+          (value-type (position 79:5 79:8) int)
+          (error-type (position 79:9 79:14)))) (expr
+        (type-conversion-expr (position 79:27 79:50)
+          (single-wait-action (position 79:39 79:50)
+            (simple-var-ref (position 79:44 79:50) single (position 79:44 79:50)))
+          (union-type (position 79:28 79:37)
+            (value-type (position 79:28 79:31) int)
+            (error-type (position 79:32 79:37)))))))
+    (expression-stmt (position 80:5 80:27)
+      (invocation (position 80:5 80:26) io (position 80:5 80:7) println (position 80:8 80:15) (
+        (simple-var-ref (position 80:16 80:25) waitedAny (position 80:16 80:25)))))
   )
 )
 (times
   (bb0 () ()
-    (return
-      (binary-expr *
-        (simple-var-ref i)
-        (literal 10)))
+    (return (position 25:5 25:19)
+      (binary-expr (position 25:12 25:18) *
+        (simple-var-ref (position 25:12 25:13) i (position 25:12 25:13))
+        (literal (position 25:16 25:18) 10)))
   )
 )

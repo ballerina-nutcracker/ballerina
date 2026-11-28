@@ -1,32 +1,32 @@
 (abort
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (error-type)) (expr
-        (error-constructor-expr (
-          (simple-var-ref msg))))))
-    (expression-stmt
-      (check-panicked-expr
-        (simple-var-ref e)))
+    (var-def (position 22:5 22:26)
+      (variable (position 22:5 22:26) e (position 22:11 22:12) (type
+        (error-type (position 22:5 22:10))) (expr
+        (error-constructor-expr (position 22:15 22:25) (
+          (simple-var-ref (position 22:21 22:24) msg (position 22:21 22:24)))))))
+    (expression-stmt (position 23:5 23:18)
+      (check-panicked-expr (position 23:5 23:17)
+        (simple-var-ref (position 23:16 23:17) e (position 23:16 23:17))))
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable ok (type
-        (value-type boolean)) (expr
-        (literal true))))
-    (unary-expr !
-      (simple-var-ref ok))
+    (var-def (position 27:5 27:23)
+      (variable (position 27:5 27:23) ok (position 27:13 27:15) (type
+        (value-type (position 27:5 27:12) boolean)) (expr
+        (literal (position 27:18 27:22) true))))
+    (unary-expr (position 28:8 28:11) !
+      (simple-var-ref (position 28:9 28:11) ok (position 28:9 28:11)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation abort (
-        (literal unreachable))))
+    (expression-stmt (position 29:9 29:30)
+      (invocation (position 29:9 29:29) abort (position 29:9 29:14) (
+        (literal (position 29:15 29:28) unreachable))))
   )
   (bb2 (bb1 bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal done))))
+    (expression-stmt (position 31:5 31:24)
+      (invocation (position 31:5 31:23) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (literal (position 31:16 31:22) done))))
   )
 )

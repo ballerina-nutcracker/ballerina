@@ -1,98 +1,98 @@
 (bar
   (bb0 () ()
-    (return
-      (error-constructor-expr
-        (user-defined-type ErrorWithDetail) (
-        (literal bar)) (
-        (named-arg message
-          (literal bar message))
-        (named-arg id
-          (literal 1)))))
+    (return (position 31:5 31:74)
+      (error-constructor-expr (position 31:12 31:73)
+        (user-defined-type (position 31:18 31:33) ErrorWithDetail (position 31:18 31:33)) (
+        (literal (position 31:34 31:39) bar)) (
+        (named-arg (position 31:41 31:64) message (position 31:41 31:48)
+          (literal (position 31:51 31:64) bar message))
+        (named-arg (position 31:66 31:72) id (position 31:66 31:68)
+          (literal (position 31:71 31:72) 1)))))
   )
 )
 (baz
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (error-type)) (expr
-        (error-constructor-expr
-          (user-defined-type ErrorWithDetail) (
-          (literal bar)) (
-          (named-arg message
-            (literal bar message))
-          (named-arg id
-            (literal 2)))))))
-    (return
-      (error-constructor-expr
-        (user-defined-type ErrorWithDetail) (
-        (literal baz)
-        (simple-var-ref e)) (
-        (named-arg message
-          (literal baz message))
-        (named-arg id
-          (literal 3)))))
+    (var-def (position 35:5 35:77)
+      (variable (position 35:5 35:77) e (position 35:11 35:12) (type
+        (error-type (position 35:5 35:10))) (expr
+        (error-constructor-expr (position 35:15 35:76)
+          (user-defined-type (position 35:21 35:36) ErrorWithDetail (position 35:21 35:36)) (
+          (literal (position 35:37 35:42) bar)) (
+          (named-arg (position 35:44 35:67) message (position 35:44 35:51)
+            (literal (position 35:54 35:67) bar message))
+          (named-arg (position 35:69 35:75) id (position 35:69 35:71)
+            (literal (position 35:74 35:75) 2)))))))
+    (return (position 36:5 36:77)
+      (error-constructor-expr (position 36:12 36:76)
+        (user-defined-type (position 36:18 36:33) ErrorWithDetail (position 36:18 36:33)) (
+        (literal (position 36:34 36:39) baz)
+        (simple-var-ref (position 36:41 36:42) e (position 36:41 36:42))) (
+        (named-arg (position 36:44 36:67) message (position 36:44 36:51)
+          (literal (position 36:54 36:67) baz message))
+        (named-arg (position 36:69 36:75) id (position 36:69 36:71)
+          (literal (position 36:74 36:75) 3)))))
   )
 )
 (foo
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal foo)) (
-        (named-arg ff
-          (literal foo)))))
+    (return (position 27:5 27:37)
+      (error-constructor-expr (position 27:12 27:36) (
+        (literal (position 27:18 27:23) foo)) (
+        (named-arg (position 27:25 27:35) ff (position 27:25 27:27)
+          (literal (position 27:30 27:35) foo)))))
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable fooResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation foo ()))))
-    (group-expr
-      (type-test-expr is
-        (simple-var-ref fooResult)
-        (error-type)))
+    (var-def (position 40:5 40:33)
+      (variable (position 40:5 40:33) fooResult (position 40:15 40:24) (type
+        (union-type (position 40:5 40:14)
+          (value-type (position 40:5 40:8) int)
+          (error-type (position 40:9 40:14)))) (expr
+        (invocation (position 40:27 40:32) foo (position 40:27 40:30) ()))))
+    (group-expr (position 41:8 41:28)
+      (type-test-expr is (position 41:9 41:27)
+        (simple-var-ref (position 41:9 41:18) fooResult (position 41:9 41:18))
+        (error-type (position 41:22 41:27))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref fooResult))))
+    (expression-stmt (position 42:9 42:31)
+      (invocation (position 42:9 42:30) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (simple-var-ref (position 42:20 42:29) fooResult (position 42:20 42:29)))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable barResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation bar ()))))
-    (group-expr
-      (type-test-expr is
-        (simple-var-ref barResult)
-        (error-type)))
+    (var-def (position 45:5 45:33)
+      (variable (position 45:5 45:33) barResult (position 45:15 45:24) (type
+        (union-type (position 45:5 45:14)
+          (value-type (position 45:5 45:8) int)
+          (error-type (position 45:9 45:14)))) (expr
+        (invocation (position 45:27 45:32) bar (position 45:27 45:30) ()))))
+    (group-expr (position 46:8 46:28)
+      (type-test-expr is (position 46:9 46:27)
+        (simple-var-ref (position 46:9 46:18) barResult (position 46:9 46:18))
+        (error-type (position 46:22 46:27))))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref barResult))))
+    (expression-stmt (position 47:9 47:31)
+      (invocation (position 47:9 47:30) io (position 47:9 47:11) println (position 47:12 47:19) (
+        (simple-var-ref (position 47:20 47:29) barResult (position 47:20 47:29)))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (var-def
-      (variable bazResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation baz ()))))
-    (group-expr
-      (type-test-expr is
-        (simple-var-ref bazResult)
-        (error-type)))
+    (var-def (position 50:5 50:33)
+      (variable (position 50:5 50:33) bazResult (position 50:15 50:24) (type
+        (union-type (position 50:5 50:14)
+          (value-type (position 50:5 50:8) int)
+          (error-type (position 50:9 50:14)))) (expr
+        (invocation (position 50:27 50:32) baz (position 50:27 50:30) ()))))
+    (group-expr (position 51:8 51:28)
+      (type-test-expr is (position 51:9 51:27)
+        (simple-var-ref (position 51:9 51:18) bazResult (position 51:9 51:18))
+        (error-type (position 51:22 51:27))))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref bazResult))))
+    (expression-stmt (position 52:9 52:31)
+      (invocation (position 52:9 52:30) io (position 52:9 52:11) println (position 52:12 52:19) (
+        (simple-var-ref (position 52:20 52:29) bazResult (position 52:20 52:29)))))
   )
   (bb6 (bb5 bb4) ())
 )

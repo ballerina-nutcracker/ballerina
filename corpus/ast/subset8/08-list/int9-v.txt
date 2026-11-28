@@ -1,57 +1,58 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition ISA
-    (array-type
-      (union-type
-        (value-type int)
-        (value-type string)) dimensions: 1 ([])))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable iv (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (if
-        (type-test-expr is
-          (simple-var-ref iv)
-          (array-type
-            (value-type any) dimensions: 1 ([])))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal any[]))))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (simple-var-ref iv)
-            (array-type
-              (value-type string) dimensions: 1 ([])))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal string[]))))) ())
-        (block-stmt
-          (if
-            (type-test-expr is
-              (simple-var-ref iv)
-              (array-type
-                (union-type
-                  (value-type int)
-                  (value-type null)) dimensions: 1 ([])))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal int?[]))))) ())
-          (block-stmt
-            (if
-              (type-test-expr is
-                (simple-var-ref iv)
-                (user-defined-type ISA))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (literal ISA))))) ())
-            (block-stmt)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 20:1 20:25) ISA (position 20:6 20:9)
+    (array-type (position 20:10 20:24)
+      (union-type (position 20:11 20:21)
+        (value-type (position 20:11 20:14) int)
+        (value-type (position 20:15 20:21) string)) dimensions: 1 ([])))
+  (function (position 22:1 36:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 36:2)
+      (var-def (position 23:5 23:19)
+        (variable (position 23:5 23:19) iv (position 23:11 23:13) (type
+          (array-type (position 23:5 23:10)
+            (value-type (position 23:5 23:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 23:16 23:18)))))
+      (if (position 24:5 26:6)
+        (type-test-expr is (position 24:8 24:19)
+          (simple-var-ref (position 24:8 24:10) iv (position 24:8 24:10))
+          (array-type (position 24:14 24:19)
+            (value-type (position 24:14 24:17) any) dimensions: 1 ([])))
+        (block-stmt (position 24:20 26:6)
+          (expression-stmt (position 25:9 25:29)
+            (invocation (position 25:9 25:28) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (literal (position 25:20 25:27) any[]))))) ())
+      (block-stmt (position 27:5 36:2)
+        (if (position 27:5 29:6)
+          (type-test-expr is (position 27:8 27:22)
+            (simple-var-ref (position 27:8 27:10) iv (position 27:8 27:10))
+            (array-type (position 27:14 27:22)
+              (value-type (position 27:14 27:20) string) dimensions: 1 ([])))
+          (block-stmt (position 27:23 29:6)
+            (expression-stmt (position 28:9 28:32)
+              (invocation (position 28:9 28:31) io (position 28:9 28:11) println (position 28:12 28:19) (
+                (literal (position 28:20 28:30) string[]))))) ())
+        (block-stmt (position 30:5 36:2)
+          (if (position 30:5 32:6)
+            (type-test-expr is (position 30:8 30:20)
+              (simple-var-ref (position 30:8 30:10) iv (position 30:8 30:10))
+              (array-type (position 30:14 30:20)
+                (union-type (position 30:14 30:18)
+                  (value-type (position 30:14 30:17) int)
+                  (value-type (position 30:17 30:18) null)) dimensions: 1 ([])))
+            (block-stmt (position 30:21 32:6)
+              (expression-stmt (position 31:9 31:30)
+                (invocation (position 31:9 31:29) io (position 31:9 31:11) println (position 31:12 31:19) (
+                  (literal (position 31:20 31:28) int?[]))))) ())
+          (block-stmt (position 33:5 36:2)
+            (if (position 33:5 35:6)
+              (type-test-expr is (position 33:8 33:17)
+                (simple-var-ref (position 33:8 33:10) iv (position 33:8 33:10))
+                (user-defined-type (position 33:14 33:17) ISA (position 33:14 33:17)))
+              (block-stmt (position 33:18 35:6)
+                (expression-stmt (position 34:9 34:27)
+                  (invocation (position 34:9 34:26) io (position 34:9 34:11) println (position 34:12 34:19) (
+                    (literal (position 34:20 34:25) ISA))))) ())
+            (block-stmt (position 33:5 36:2))))))))

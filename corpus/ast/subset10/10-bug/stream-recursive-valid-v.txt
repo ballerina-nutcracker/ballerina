@@ -1,41 +1,44 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition B
-    (stream-type
-      (union-type
-        (user-defined-type B)
-        (value-type int))))
-  (type-definition Rec
-    (record-type
-      (field s
-        (union-type
-          (stream-type
-            (union-type
-              (user-defined-type Rec)
-              (value-type int)))
-          (value-type null)))))
-  (function isNil (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref v)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type Rec)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal s)
-              (literal <nil>))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isNil (
-            (field-based-access s
-              (simple-var-ref r))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:22) B (position 19:6 19:7)
+    (stream-type (position 19:8 19:21)
+      (union-type (position 19:15 19:20)
+        (user-defined-type (position 19:15 19:16) B (position 19:15 19:16))
+        (value-type (position 19:17 19:20) int))))
+  (type-definition (position 21:1 21:43) Rec (position 21:6 21:9)
+    (record-type (position 21:10 21:42)
+      (field (position 21:20 21:39) s
+        (union-type (position 21:20 21:36)
+          (stream-type (position 21:20 21:35)
+            (union-type (position 21:27 21:34)
+              (user-defined-type (position 21:27 21:30) Rec (position 21:27 21:30))
+              (value-type (position 21:31 21:34) int)))
+          (value-type (position 21:35 21:36) null)))))
+  (function (position 23:1 25:2) isNil (position 23:10 23:15) (
+    (variable (position 23:16 23:21) v (position 23:20 23:21) (type
+      (value-type (position 23:16 23:19) any)))) (
+    (return-type-desc (position 23:31 23:38)
+      (value-type (position 23:31 23:38) boolean)))
+    (block-function-body (position 23:39 25:2)
+      (return (position 24:5 24:20)
+        (type-test-expr is (position 24:12 24:19)
+          (simple-var-ref (position 24:12 24:13) v (position 24:12 24:13))
+          (value-type (position 24:17 24:19) null)))))
+  (function (position 27:1 30:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 30:2)
+      (var-def (position 28:5 28:21)
+        (variable (position 28:5 28:21) r (position 28:9 28:10) (type
+          (user-defined-type (position 28:5 28:8) Rec (position 28:5 28:8))) (expr
+          (mapping-constructor-expr (position 28:13 28:20)
+            (key-value (position 28:14 28:19)
+              (key (position 28:14 28:15)
+                (literal (position 28:14 28:15) s))
+              (literal (position 28:17 28:19) <nil>))))))
+      (expression-stmt (position 29:5 29:28)
+        (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:26) isNil (position 29:16 29:21) (
+            (field-based-access (position 29:22 29:25) s (position 29:24 29:25)
+              (simple-var-ref (position 29:22 29:23) r (position 29:22 29:23)))))))))))

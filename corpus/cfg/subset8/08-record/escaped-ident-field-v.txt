@@ -1,42 +1,45 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (user-defined-type Doc)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal public)
-            (literal pub-id))
-          (key-value
-            (literal system)
-            (literal sys-id))
-          (key-value
-            (literal type)
-            (literal 7))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access public
-          (simple-var-ref d)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access system
-          (simple-var-ref d)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access type
-          (simple-var-ref d)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref d)
-          (literal public)))))
-    (assignment
-      (field-based-access public
-        (simple-var-ref d))
-      (literal updated))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access public
-          (simple-var-ref d)))))
+    (var-def (position 26:5 26:61)
+      (variable (position 26:5 26:61) d (position 26:9 26:10) (type
+        (user-defined-type (position 26:5 26:8) Doc (position 26:5 26:8))) (expr
+        (mapping-constructor-expr (position 26:13 26:60)
+          (key-value (position 26:14 26:31)
+            (key (position 26:14 26:21)
+              (literal (position 26:14 26:21) public))
+            (literal (position 26:23 26:31) pub-id))
+          (key-value (position 26:33 26:49)
+            (key (position 26:33 26:39)
+              (literal (position 26:33 26:39) system))
+            (literal (position 26:41 26:49) sys-id))
+          (key-value (position 26:51 26:59)
+            (key (position 26:51 26:56)
+              (literal (position 26:51 26:56) type))
+            (literal (position 26:58 26:59) 7))))))
+    (expression-stmt (position 27:5 27:27)
+      (invocation (position 27:5 27:26) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (field-based-access (position 27:16 27:25) public (position 27:18 27:25)
+          (simple-var-ref (position 27:16 27:17) d (position 27:16 27:17))))))
+    (expression-stmt (position 28:5 28:26)
+      (invocation (position 28:5 28:25) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (field-based-access (position 28:16 28:24) system (position 28:18 28:24)
+          (simple-var-ref (position 28:16 28:17) d (position 28:16 28:17))))))
+    (expression-stmt (position 29:5 29:25)
+      (invocation (position 29:5 29:24) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (field-based-access (position 29:16 29:23) type (position 29:18 29:23)
+          (simple-var-ref (position 29:16 29:17) d (position 29:16 29:17))))))
+    (expression-stmt (position 30:5 30:29)
+      (invocation (position 30:5 30:28) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (index-based-access (position 30:16 30:27)
+          (simple-var-ref (position 30:16 30:17) d (position 30:16 30:17))
+          (literal (position 30:18 30:26) public)))))
+    (assignment (position 31:5 31:27)
+      (field-based-access (position 31:5 31:14) public (position 31:7 31:14)
+        (simple-var-ref (position 31:5 31:6) d (position 31:5 31:6)))
+      (literal (position 31:17 31:26) updated))
+    (expression-stmt (position 32:5 32:27)
+      (invocation (position 32:5 32:26) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (field-based-access (position 32:16 32:25) public (position 32:18 32:25)
+          (simple-var-ref (position 32:16 32:17) d (position 32:16 32:17))))))
   )
 )

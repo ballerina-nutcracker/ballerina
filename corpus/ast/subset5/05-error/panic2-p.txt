@@ -1,16 +1,18 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation p (
-          (literal help))))))
-  (function p (
-    (variable s (type
-      (value-type string)))) (
-    (value-type null))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (simple-var-ref s)))))))
+  (function (position 18:1 20:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 20:2)
+      (expression-stmt (position 19:5 19:15)
+        (invocation (position 19:5 19:14) p (position 19:5 19:6) (
+          (literal (position 19:7 19:13) help))))))
+  (function (position 22:1 24:2) p (position 22:10 22:11) (
+    (variable (position 22:12 22:20) s (position 22:19 22:20) (type
+      (value-type (position 22:12 22:18) string)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:22 24:2)
+      (panic (position 23:5 23:20)
+        (error-constructor-expr (position 23:11 23:19) (
+          (simple-var-ref (position 23:17 23:18) s (position 23:17 23:18))))))))

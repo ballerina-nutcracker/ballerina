@@ -1,98 +1,101 @@
 (isReadonly
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type readonly)))
+    (return (position 39:5 39:26)
+      (type-test-expr is (position 39:12 39:25)
+        (simple-var-ref (position 39:12 39:13) v (position 39:12 39:13))
+        (value-type (position 39:17 39:25) readonly)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable element (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type xml))) (expr
-        (mapping-constructor-expr
+    (var-def (position 20:5 20:49)
+      (variable (position 20:5 20:49) element (position 20:14 20:21) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) xml))) (expr
+        (mapping-constructor-expr (position 20:24 20:48)
           (readonly-fields d)
-          (key-value
-            (literal d)
-            (xml-element-literal a))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref element))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (index-based-access
-            (simple-var-ref element)
-            (literal d)))))))
-    (var-def
-      (variable sequence (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type xml))) (expr
-        (mapping-constructor-expr
+          (key-value (position 20:25 20:47)
+            (key (position 20:34 20:35)
+              (literal (position 20:34 20:35) d))
+            (xml-element-literal (position 20:42 20:46) a))))))
+    (expression-stmt (position 21:5 21:25)
+      (invocation (position 21:5 21:24) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:23) element (position 21:16 21:23)))))
+    (expression-stmt (position 22:5 22:42)
+      (invocation (position 22:5 22:41) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:40) isReadonly (position 22:16 22:26) (
+          (index-based-access (position 22:27 22:39)
+            (simple-var-ref (position 22:27 22:34) element (position 22:27 22:34))
+            (literal (position 22:35 22:38) d)))))))
+    (var-def (position 24:5 24:54)
+      (variable (position 24:5 24:54) sequence (position 24:14 24:22) (type
+        (constrained-type (position 24:5 24:13)
+          (builtin-ref-type (position 24:5 24:13) map)
+          (value-type (position 24:9 24:12) xml))) (expr
+        (mapping-constructor-expr (position 24:25 24:53)
           (readonly-fields d)
-          (key-value
-            (literal d)
-            (xml-sequence-literal
-              (xml-element-literal a)
-              (xml-element-literal b)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sequence))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (index-based-access
-            (simple-var-ref sequence)
-            (literal d)))))))
-    (var-def
-      (variable nested (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type xml))) (expr
-        (mapping-constructor-expr
+          (key-value (position 24:26 24:52)
+            (key (position 24:35 24:36)
+              (literal (position 24:35 24:36) d))
+            (xml-sequence-literal (position 24:38 24:52)
+              (xml-element-literal (position 24:43 24:47) a)
+              (xml-element-literal (position 24:47 24:51) b)))))))
+    (expression-stmt (position 25:5 25:26)
+      (invocation (position 25:5 25:25) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:24) sequence (position 25:16 25:24)))))
+    (expression-stmt (position 26:5 26:43)
+      (invocation (position 26:5 26:42) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:41) isReadonly (position 26:16 26:26) (
+          (index-based-access (position 26:27 26:40)
+            (simple-var-ref (position 26:27 26:35) sequence (position 26:27 26:35))
+            (literal (position 26:36 26:39) d)))))))
+    (var-def (position 28:5 28:55)
+      (variable (position 28:5 28:55) nested (position 28:14 28:20) (type
+        (constrained-type (position 28:5 28:13)
+          (builtin-ref-type (position 28:5 28:13) map)
+          (value-type (position 28:9 28:12) xml))) (expr
+        (mapping-constructor-expr (position 28:23 28:54)
           (readonly-fields d)
-          (key-value
-            (literal d)
-            (xml-element-literal a
-              (xml-element-literal b)))))))
-    (var-def
-      (variable parent (type
-        (user-defined-type xml Element)) (expr
-        (type-conversion-expr
-          (index-based-access
-            (simple-var-ref nested)
-            (literal d))
-          (user-defined-type xml Element)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (simple-var-ref parent))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (invocation lang.xml getChildren (
-            (simple-var-ref parent))))))))
-    (var-def
-      (variable topLevel (type
-        (intersection-type
-          (value-type xml)
-          (value-type readonly))) (expr
-        (xml-element-literal a
-          (xml-element-literal b)))))
-    (var-def
-      (variable topParent (type
-        (user-defined-type xml Element)) (expr
-        (type-conversion-expr
-          (simple-var-ref topLevel)
-          (user-defined-type xml Element)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (invocation lang.xml getChildren (
-            (simple-var-ref topParent))))))))
+          (key-value (position 28:24 28:53)
+            (key (position 28:33 28:34)
+              (literal (position 28:33 28:34) d))
+            (xml-element-literal (position 28:41 28:52) a
+              (xml-element-literal (position 28:44 28:48) b)))))))
+    (var-def (position 29:5 29:51)
+      (variable (position 29:5 29:51) parent (position 29:17 29:23) (type
+        (user-defined-type (position 29:5 29:16) xml (position 29:5 29:8) Element (position 29:9 29:16))) (expr
+        (type-conversion-expr (position 29:26 29:50)
+          (index-based-access (position 29:39 29:50)
+            (simple-var-ref (position 29:39 29:45) nested (position 29:39 29:45))
+            (literal (position 29:46 29:49) d))
+          (user-defined-type (position 29:27 29:38) xml (position 29:27 29:30) Element (position 29:31 29:38))))))
+    (expression-stmt (position 30:5 30:36)
+      (invocation (position 30:5 30:35) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:34) isReadonly (position 30:16 30:26) (
+          (simple-var-ref (position 30:27 30:33) parent (position 30:27 30:33)))))))
+    (expression-stmt (position 31:5 31:50)
+      (invocation (position 31:5 31:49) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:48) isReadonly (position 31:16 31:26) (
+          (invocation (position 31:27 31:47) lang.xml (position 31:27 31:47) getChildren (position 31:34 31:45) (
+            (simple-var-ref (position 31:27 31:33) parent (position 31:27 31:33)))))))))
+    (var-def (position 33:5 33:49)
+      (variable (position 33:5 33:49) topLevel (position 33:20 33:28) (type
+        (intersection-type (position 33:5 33:19)
+          (value-type (position 33:5 33:8) xml)
+          (value-type (position 33:11 33:19) readonly))) (expr
+        (xml-element-literal (position 33:36 33:47) a
+          (xml-element-literal (position 33:39 33:43) b)))))
+    (var-def (position 34:5 34:51)
+      (variable (position 34:5 34:51) topParent (position 34:17 34:26) (type
+        (user-defined-type (position 34:5 34:16) xml (position 34:5 34:8) Element (position 34:9 34:16))) (expr
+        (type-conversion-expr (position 34:29 34:50)
+          (simple-var-ref (position 34:42 34:50) topLevel (position 34:42 34:50))
+          (user-defined-type (position 34:30 34:41) xml (position 34:30 34:33) Element (position 34:34 34:41))))))
+    (expression-stmt (position 35:5 35:53)
+      (invocation (position 35:5 35:52) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:51) isReadonly (position 35:16 35:26) (
+          (invocation (position 35:27 35:50) lang.xml (position 35:27 35:50) getChildren (position 35:37 35:48) (
+            (simple-var-ref (position 35:27 35:36) topParent (position 35:27 35:36)))))))))
   )
 )

@@ -1,18 +1,21 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition IntPair
-    (tuple-type
-      (value-type int)
-      (value-type int)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type IntPair)) (expr
-          (list-constructor-expr
-            (literal 17)
-            (literal 42)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref p)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:25) IntPair (position 19:6 19:13)
+    (tuple-type (position 19:14 19:24)
+      (member (position 19:15 19:18)
+        (value-type (position 19:15 19:18) int))
+      (member (position 19:20 19:23)
+        (value-type (position 19:20 19:23) int))))
+  (function (position 21:1 24:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 24:2)
+      (var-def (position 22:5 22:26)
+        (variable (position 22:5 22:26) p (position 22:13 22:14) (type
+          (user-defined-type (position 22:5 22:12) IntPair (position 22:5 22:12))) (expr
+          (list-constructor-expr (position 22:17 22:25)
+            (literal (position 22:18 22:20) 17)
+            (literal (position 22:22 22:24) 42)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) p (position 23:16 23:17))))))))

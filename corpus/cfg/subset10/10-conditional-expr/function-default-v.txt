@@ -1,77 +1,88 @@
 (acceptInt
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref value))
-    (return
-      (literal int))
+    (assignment (position 19:48 19:58)
+      (wildcard-binding-pattern (position 19:48 19:49))
+      (simple-var-ref (position 19:52 19:57) value (position 19:52 19:57)))
+    (return (position 19:59 19:72)
+      (literal (position 19:66 19:71) int))
   )
 )
 (acceptString
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref value))
-    (return
-      (literal string))
+    (assignment (position 20:54 20:64)
+      (wildcard-binding-pattern (position 20:54 20:55))
+      (simple-var-ref (position 20:58 20:63) value (position 20:58 20:63)))
+    (return (position 20:65 20:81)
+      (literal (position 20:72 20:80) string))
   )
 )
 (classify
   (bb0 () ()
-    (return
-      (simple-var-ref result))
+    (return (position 24:5 24:19)
+      (simple-var-ref (position 24:12 24:18) result (position 24:12 24:18)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal 1) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal one) <default>)))))
-    (var-def
-      (variable fn (type
-        (function-type (
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type string)) (
-          (value-type string)))) (expr
-        (lambda
-          (function $anonFunc$_0 (
-            (variable actual (type
-              (union-type
-                (value-type int)
-                (value-type string))))
-            (variable supplied (type
-              (value-type string)) (expr
-              (literal unused)))) (
-            (value-type string))
-            (block-function-body
-              (assignment
-                (wildcard-binding-pattern)
-                (simple-var-ref actual))
-              (return
-                (simple-var-ref supplied))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fn (
-          (literal 2) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fn (
-          (literal two) <default>)))))
+    (expression-stmt (position 28:5 28:29)
+      (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:27) classify (position 28:16 28:24) (
+          (literal (position 28:25 28:26) 1) <default> (position 28:16 28:27))))))
+    (expression-stmt (position 29:5 29:33)
+      (invocation (position 29:5 29:32) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:31) classify (position 29:16 29:24) (
+          (literal (position 29:25 29:30) one) <default> (position 29:16 29:31))))))
+    (var-def (position 31:5 33:113)
+      (variable (position 31:5 33:113) fn (position 32:95 32:97) (type
+        (function-type (position 31:5 32:94) (
+          (function-type-param (position 31:14 31:30) value (position 31:25 31:30)
+            (union-type (position 31:14 31:24)
+              (value-type (position 31:14 31:17) int)
+              (value-type (position 31:18 31:24) string)))
+          (function-type-param (position 32:9 32:78) result (position 32:16 32:22)
+            (value-type (position 32:9 32:15) string)
+            (ternary-expr (position 32:25 32:78)
+              (type-test-expr is (position 32:25 32:37)
+                (simple-var-ref (position 32:25 32:30) value (position 32:25 32:30))
+                (value-type (position 32:34 32:37) int))
+              (invocation (position 32:40 32:56) acceptInt (position 32:40 32:49) (
+                (simple-var-ref (position 32:50 32:55) value (position 32:50 32:55))))
+              (invocation (position 32:59 32:78) acceptString (position 32:59 32:71) (
+                (simple-var-ref (position 32:72 32:77) value (position 32:72 32:77))))))) (
+          (value-type (position 32:88 32:94) string)))) (expr
+        (lambda (position 33:9 33:112)
+          (function (position 33:9 33:112) $anonFunc$_0 (position <built-in>) (
+            (variable (position 33:18 33:35) actual (position 33:29 33:35) (type
+              (union-type (position 33:18 33:28)
+                (value-type (position 33:18 33:21) int)
+                (value-type (position 33:22 33:28) string))))
+            (variable (position 33:37 33:63) supplied (position 33:44 33:52) (type
+              (value-type (position 33:37 33:43) string)) (expr
+              (literal (position 33:55 33:63) unused)))) (
+            (return-type-desc (position 33:73 33:79)
+              (value-type (position 33:73 33:79) string)))
+            (block-function-body (position 33:80 33:112)
+              (assignment (position 33:82 33:93)
+                (wildcard-binding-pattern (position 33:82 33:83))
+                (simple-var-ref (position 33:86 33:92) actual (position 33:86 33:92)))
+              (return (position 33:94 33:110)
+                (simple-var-ref (position 33:101 33:109) supplied (position 33:101 33:109)))))))))
+    (expression-stmt (position 34:5 34:23)
+      (invocation (position 34:5 34:22) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:21) fn (position 34:16 34:18) (
+          (literal (position 34:19 34:20) 2) <default> (position 34:16 34:21))))))
+    (expression-stmt (position 35:5 35:27)
+      (invocation (position 35:5 35:26) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:25) fn (position 35:16 35:18) (
+          (literal (position 35:19 35:24) two) <default> (position 35:16 35:25))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref actual))
-    (return
-      (simple-var-ref supplied))
+    (assignment (position 33:82 33:93)
+      (wildcard-binding-pattern (position 33:82 33:83))
+      (simple-var-ref (position 33:86 33:92) actual (position 33:86 33:92)))
+    (return (position 33:94 33:110)
+      (simple-var-ref (position 33:101 33:109) supplied (position 33:101 33:109)))
   )
 )

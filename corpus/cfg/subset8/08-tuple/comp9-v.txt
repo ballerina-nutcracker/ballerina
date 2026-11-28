@@ -1,37 +1,37 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr1 (type
-        (user-defined-type A)) (expr
-        (list-constructor-expr
-          (literal 0)
-          (literal 1)
-          (literal 2)
-          (literal 3)
-          (literal 4)
-          (literal 5)
-          (literal 6)
-          (literal 7)
-          (literal 8)
-          (literal 9)))))
-    (var-def
-      (variable arr2 (type
-        (user-defined-type A)) (expr
-        (list-constructor-expr
-          (literal 0)
-          (literal 1)
-          (literal 2)
-          (literal 3)
-          (literal 4)
-          (literal 5)
-          (literal 6)
-          (literal 7)
-          (literal 15)
-          (literal 9)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <
-          (simple-var-ref arr1)
-          (simple-var-ref arr2)))))
+    (var-def (position 22:5 22:45)
+      (variable (position 22:5 22:45) arr1 (position 22:7 22:11) (type
+        (user-defined-type (position 22:5 22:6) A (position 22:5 22:6))) (expr
+        (list-constructor-expr (position 22:14 22:44)
+          (literal (position 22:15 22:16) 0)
+          (literal (position 22:18 22:19) 1)
+          (literal (position 22:21 22:22) 2)
+          (literal (position 22:24 22:25) 3)
+          (literal (position 22:27 22:28) 4)
+          (literal (position 22:30 22:31) 5)
+          (literal (position 22:33 22:34) 6)
+          (literal (position 22:36 22:37) 7)
+          (literal (position 22:39 22:40) 8)
+          (literal (position 22:42 22:43) 9)))))
+    (var-def (position 23:5 23:46)
+      (variable (position 23:5 23:46) arr2 (position 23:7 23:11) (type
+        (user-defined-type (position 23:5 23:6) A (position 23:5 23:6))) (expr
+        (list-constructor-expr (position 23:14 23:45)
+          (literal (position 23:15 23:16) 0)
+          (literal (position 23:18 23:19) 1)
+          (literal (position 23:21 23:22) 2)
+          (literal (position 23:24 23:25) 3)
+          (literal (position 23:27 23:28) 4)
+          (literal (position 23:30 23:31) 5)
+          (literal (position 23:33 23:34) 6)
+          (literal (position 23:36 23:37) 7)
+          (literal (position 23:39 23:41) 15)
+          (literal (position 23:43 23:44) 9)))))
+    (expression-stmt (position 24:5 24:29)
+      (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:27) <
+          (simple-var-ref (position 24:16 24:20) arr1 (position 24:16 24:20))
+          (simple-var-ref (position 24:23 24:27) arr2 (position 24:23 24:27))))))
   )
 )

@@ -1,9 +1,10 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation xml createProcessingInstruction (
-          (literal XmL)
-          (literal content)))))))
+(package (position unknown)
+  (function (position 16:1 19:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 19:2)
+      (assignment (position 18:5 18:59)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:58) xml (position 18:9 18:12) createProcessingInstruction (position 18:13 18:40) (
+          (literal (position 18:41 18:46) XmL)
+          (literal (position 18:48 18:57) content)))))))

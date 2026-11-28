@@ -1,42 +1,42 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m1 (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable m2 (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type any))) (expr
-        (mapping-constructor-expr))))
-    (assignment
-      (index-based-access
-        (simple-var-ref m2)
-        (literal x))
-      (simple-var-ref m1))
-    (var-def
-      (variable m3 (type
-        (constrained-type
-          (builtin-ref-type map)
-          (union-type
-            (value-type any)
-            (error-type)))) (expr
-        (type-conversion-expr
-          (index-based-access
-            (simple-var-ref m2)
-            (literal x))
-          (constrained-type
-            (builtin-ref-type map)
-            (union-type
-              (value-type any)
-              (error-type)))))))
-    (assignment
-      (index-based-access
-        (simple-var-ref m3)
-        (literal y))
-      (literal true))
+    (var-def (position 18:5 18:22)
+      (variable (position 18:5 18:22) m1 (position 18:14 18:16) (type
+        (constrained-type (position 18:5 18:13)
+          (builtin-ref-type (position 18:5 18:13) map)
+          (value-type (position 18:9 18:12) int))) (expr
+        (mapping-constructor-expr (position 18:19 18:21)))))
+    (var-def (position 19:5 19:22)
+      (variable (position 19:5 19:22) m2 (position 19:14 19:16) (type
+        (constrained-type (position 19:5 19:13)
+          (builtin-ref-type (position 19:5 19:13) map)
+          (value-type (position 19:9 19:12) any))) (expr
+        (mapping-constructor-expr (position 19:19 19:21)))))
+    (assignment (position 20:5 20:18)
+      (index-based-access (position 20:5 20:12)
+        (simple-var-ref (position 20:5 20:7) m2 (position 20:5 20:7))
+        (literal (position 20:8 20:11) x))
+      (simple-var-ref (position 20:15 20:17) m1 (position 20:15 20:17)))
+    (var-def (position 21:5 21:49)
+      (variable (position 21:5 21:49) m3 (position 21:20 21:22) (type
+        (constrained-type (position 21:5 21:19)
+          (builtin-ref-type (position 21:5 21:19) map)
+          (union-type (position 21:9 21:18)
+            (value-type (position 21:9 21:12) any)
+            (error-type (position 21:13 21:18))))) (expr
+        (type-conversion-expr (position 21:25 21:48)
+          (index-based-access (position 21:41 21:48)
+            (simple-var-ref (position 21:41 21:43) m2 (position 21:41 21:43))
+            (literal (position 21:44 21:47) x))
+          (constrained-type (position 21:26 21:40)
+            (builtin-ref-type (position 21:26 21:40) map)
+            (union-type (position 21:30 21:39)
+              (value-type (position 21:30 21:33) any)
+              (error-type (position 21:34 21:39))))))))
+    (assignment (position 22:5 22:20)
+      (index-based-access (position 22:5 22:12)
+        (simple-var-ref (position 22:5 22:7) m3 (position 22:5 22:7))
+        (literal (position 22:8 22:11) y))
+      (literal (position 22:15 22:19) true))
   )
 )

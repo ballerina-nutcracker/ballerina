@@ -34,87 +34,93 @@ function explicitBodies() {
     }
 }
 -- ast --
-(package
-  (function consume (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value)))
-  (function consumeFunction (
-    (variable callable (type
-      (function-type () (
-        (value-type int)))))) (
-    (value-type int))
-    (expr-function-body
-      (invocation callable ())))
-  (function explicitBodies () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable captured (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (literal 1))))
-      (if
-        (type-test-expr is
-          (simple-var-ref captured)
-          (value-type int))
-        (block-stmt
-          (var-def
-            (variable broken (expr
-              (lambda
-                (function $anonFunc$_0 (
-                  (variable x (type
-                    (value-type int)))) (
-                  (value-type int))
-                  (expr-function-body
-                    (binary-expr +
-                      (binary-expr +
-                        (simple-var-ref captured)
-                        (simple-var-ref x))
-                      (simple-var-ref missing))))))))
-          (expression-stmt
-            (invocation consume (
-              (invocation broken (
-                (literal 2))))))
-          (expression-stmt
-            (invocation consume (
-              (simple-var-ref captured))))
-          (var-def
-            (variable block (expr
-              (lambda
-                (function $anonFunc$_1 (
-                  (variable x (type
-                    (value-type int)))) (
-                  (value-type int))
-                  (block-function-body
-                    (expression-stmt
-                      (invocation consume (
-                        (simple-var-ref missingBlock))))
-                    (return
-                      (simple-var-ref x))))))))
-          (expression-stmt
-            (invocation consume (
-              (invocation block (
-                (literal 3))))))
-          (var-def
-            (variable complete (expr
-              (lambda
-                (function $anonFunc$_2 (
-                  (variable x (type
-                    (value-type int)))) (
-                  (value-type int))
-                  (expr-function-body
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (literal 1))))))))
-          (expression-stmt
-            (invocation consume (
-              (invocation complete (
-                (literal 4))))))) ())
-      (block-stmt))))
+(package (position unknown)
+  (function (position 1:1 18:1) consume (position 17:10 17:17) (
+    (variable (position 17:18 17:27) value (position 17:22 17:27) (type
+      (value-type (position 17:18 17:22) int)))) (
+    (return-type-desc (position 17:37 17:41)
+      (value-type (position 17:37 17:41) int)))
+    (expr-function-body (position 17:41 18:1)
+      (simple-var-ref (position 17:44 17:49) value (position 17:44 17:49))))
+  (function (position 18:1 19:1) consumeFunction (position 18:10 18:25) (
+    (variable (position 18:26 18:57) callable (position 18:49 18:57) (type
+      (function-type (position 18:26 18:49) () (
+        (value-type (position 18:45 18:49) int)))))) (
+    (return-type-desc (position 18:67 18:71)
+      (value-type (position 18:67 18:71) int)))
+    (expr-function-body (position 18:71 19:1)
+      (invocation (position 18:74 18:84) callable (position 18:74 18:82) ())))
+  (function (position 19:1 35:1) explicitBodies (position 20:10 20:24) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:27 35:1)
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) captured (position 21:16 21:25) (type
+          (union-type (position 21:1 21:16)
+            (value-type (position 21:1 21:8) int)
+            (value-type (position 21:9 21:16) string))) (expr
+          (literal (position 21:27 21:28) 1))))
+      (if (position 22:1 34:1)
+        (type-test-expr is (position 22:8 22:24)
+          (simple-var-ref (position 22:8 22:17) captured (position 22:8 22:17))
+          (value-type (position 22:20 22:24) int))
+        (block-stmt (position 22:24 34:1)
+          (var-def (position 23:1 24:1)
+            (variable (position 23:1 24:1) broken (position 23:13 23:20) (expr
+              (lambda (position 23:22 23:75)
+                (function (position 23:22 23:75) $anonFunc$_0 (position <built-in>) (
+                  (variable (position 23:31 23:36) x (position 23:35 23:36) (type
+                    (value-type (position 23:31 23:35) int)))) (
+                  (return-type-desc (position 23:46 23:50)
+                    (value-type (position 23:46 23:50) int)))
+                  (expr-function-body (position 23:50 23:75)
+                    (binary-expr (position 23:53 23:75) +
+                      (binary-expr (position 23:53 23:66) +
+                        (simple-var-ref (position 23:53 23:62) captured (position 23:53 23:62))
+                        (simple-var-ref (position 23:64 23:66) x (position 23:64 23:66)))
+                      (simple-var-ref (position 23:68 23:75) missing (position 23:68 23:75)))))))))
+          (expression-stmt (position 24:1 25:1)
+            (invocation (position 24:1 24:27) consume (position 24:1 24:16) (
+              (invocation (position 24:17 24:26) broken (position 24:17 24:23) (
+                (literal (position 24:24 24:25) 2))))))
+          (expression-stmt (position 25:1 26:1)
+            (invocation (position 25:1 25:26) consume (position 25:1 25:16) (
+              (simple-var-ref (position 25:17 25:25) captured (position 25:17 25:25)))))
+          (var-def (position 26:1 30:1)
+            (variable (position 26:1 30:1) block (position 26:13 26:19) (expr
+              (lambda (position 26:21 29:10)
+                (function (position 26:21 29:10) $anonFunc$_1 (position <built-in>) (
+                  (variable (position 26:30 26:35) x (position 26:34 26:35) (type
+                    (value-type (position 26:30 26:34) int)))) (
+                  (return-type-desc (position 26:45 26:49)
+                    (value-type (position 26:45 26:49) int)))
+                  (block-function-body (position 26:49 29:10)
+                    (expression-stmt (position 27:1 28:1)
+                      (invocation (position 27:1 27:34) consume (position 27:1 27:20) (
+                        (simple-var-ref (position 27:21 27:33) missingBlock (position 27:21 27:33)))))
+                    (return (position 28:1 29:1)
+                      (simple-var-ref (position 28:20 28:21) x (position 28:20 28:21)))))))))
+          (expression-stmt (position 30:1 31:1)
+            (invocation (position 30:1 30:26) consume (position 30:1 30:16) (
+              (invocation (position 30:17 30:25) block (position 30:17 30:22) (
+                (literal (position 30:23 30:24) 3))))))
+          (var-def (position 31:1 32:1)
+            (variable (position 31:1 32:1) complete (position 31:13 31:22) (expr
+              (lambda (position 31:24 31:60)
+                (function (position 31:24 31:60) $anonFunc$_2 (position <built-in>) (
+                  (variable (position 31:33 31:38) x (position 31:37 31:38) (type
+                    (value-type (position 31:33 31:37) int)))) (
+                  (return-type-desc (position 31:48 31:52)
+                    (value-type (position 31:48 31:52) int)))
+                  (expr-function-body (position 31:52 31:60)
+                    (binary-expr (position 31:55 31:60) +
+                      (simple-var-ref (position 31:55 31:57) x (position 31:55 31:57))
+                      (literal (position 31:59 31:60) 1))))))))
+          (expression-stmt (position 32:1 33:1)
+            (invocation (position 32:1 32:29) consume (position 32:1 32:16) (
+              (invocation (position 32:17 32:28) complete (position 32:17 32:25) (
+                (literal (position 32:26 32:27) 4))))))) ())
+      (block-stmt (position 22:1 35:1)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missing
   --> lambda-explicit-e.bal:23:68

@@ -1,35 +1,35 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (literal true))))
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (binary-expr ||
-      (type-test-expr is
-        (simple-var-ref x)
-        (value-type string))
-      (simple-var-ref b))
+    (var-def (position 18:5 18:22)
+      (variable (position 18:5 18:22) b (position 18:13 18:14) (type
+        (value-type (position 18:5 18:12) boolean)) (expr
+        (literal (position 18:17 18:21) true))))
+    (var-def (position 19:5 19:22)
+      (variable (position 19:5 19:22) x (position 19:16 19:17) (type
+        (union-type (position 19:5 19:15)
+          (value-type (position 19:5 19:8) int)
+          (value-type (position 19:9 19:15) string))) (expr
+        (literal (position 19:20 19:21) 1))))
+    (binary-expr (position 20:8 20:24) ||
+      (type-test-expr is (position 20:8 20:19)
+        (simple-var-ref (position 20:8 20:9) x (position 20:8 20:9))
+        (value-type (position 20:13 20:19) string))
+      (simple-var-ref (position 20:23 20:24) b (position 20:23 20:24)))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (simple-var-ref x))))
-    (return
-      (literal <nil>))
+    (var-def (position 21:9 21:26)
+      (variable (position 21:9 21:26) _ (position 21:20 21:21) (type
+        (union-type (position 21:9 21:19)
+          (value-type (position 21:9 21:12) int)
+          (value-type (position 21:13 21:19) string))) (expr
+        (simple-var-ref (position 21:24 21:25) x (position 21:24 21:25)))))
+    (return (position 22:9 22:16)
+      (literal (position 22:9 22:16) <nil>))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
+    (var-def (position 24:5 24:15)
+      (variable (position 24:5 24:15) _ (position 24:9 24:10) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14)))))
   )
 )

@@ -1,21 +1,23 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (value-type float)) (expr
-          (type-conversion-expr
-            (invocation g ())
-            (value-type float)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))))
-  (function g () (
-    (union-type
-      (value-type float)
-      (value-type boolean)))
-    (block-function-body
-      (return
-        (literal false)))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:26)
+        (variable (position 21:5 21:26) f (position 21:11 21:12) (type
+          (value-type (position 21:5 21:10) float)) (expr
+          (type-conversion-expr (position 21:15 21:25)
+            (invocation (position 21:22 21:25) g (position 21:22 21:23) ())
+            (value-type (position 21:16 21:21) float)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) f (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) g (position 25:17 25:18) () (
+    (return-type-desc (position 25:29 25:42)
+      (union-type (position 25:29 25:42)
+        (value-type (position 25:29 25:34) float)
+        (value-type (position 25:35 25:42) boolean))))
+    (block-function-body (position 25:43 27:2)
+      (return (position 26:5 26:18)
+        (literal (position 26:12 26:17) false)))))

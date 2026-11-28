@@ -1,25 +1,25 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable value (type
-        (union-type
-          (user-defined-type meta)
-          (value-type null))) (expr
-        (annot-access-expr meta
-          (simple-var-ref Target)))))
-    (type-test-expr is
-      (simple-var-ref value)
-      (user-defined-type meta))
+    (var-def (position 35:5 35:32)
+      (variable (position 35:5 35:32) value (position 35:11 35:16) (type
+        (union-type (position 35:5 35:10)
+          (user-defined-type (position 35:5 35:9) meta (position 35:5 35:9))
+          (value-type (position 35:9 35:10) null))) (expr
+        (annot-access-expr (position 35:19 35:31) meta (position 35:27 35:31)
+          (simple-var-ref (position 35:19 35:25) Target (position 35:19 35:25))))))
+    (type-test-expr is (position 36:8 36:21)
+      (simple-var-ref (position 36:8 36:13) value (position 36:8 36:13))
+      (user-defined-type (position 36:17 36:21) meta (position 36:17 36:21)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access label
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access code
-          (simple-var-ref value)))))
+    (expression-stmt (position 37:9 37:33)
+      (invocation (position 37:9 37:32) io (position 37:9 37:11) println (position 37:12 37:19) (
+        (field-based-access (position 37:20 37:31) label (position 37:26 37:31)
+          (simple-var-ref (position 37:20 37:25) value (position 37:20 37:25))))))
+    (expression-stmt (position 38:9 38:32)
+      (invocation (position 38:9 38:31) io (position 38:9 38:11) println (position 38:12 38:19) (
+        (field-based-access (position 38:20 38:30) code (position 38:26 38:30)
+          (simple-var-ref (position 38:20 38:25) value (position 38:20 38:25))))))
   )
   (bb2 (bb1 bb0) ())
 )

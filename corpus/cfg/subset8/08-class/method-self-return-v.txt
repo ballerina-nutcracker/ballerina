@@ -1,27 +1,27 @@
 (Box
   (dup
     (bb0 () ()
-      (return
-        (simple-var-ref self))
+      (return (position 21:9 21:21)
+        (simple-var-ref (position 21:16 21:20) self (position 21:16 21:20)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type Box)) (expr
-        (new ()))))
-    (var-def
-      (variable b2 (type
-        (user-defined-type Box)) (expr
-        (invocation dup expr:
-          (simple-var-ref b) ()))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref b2))
-    (expression-stmt
-      (invocation io println (
-        (literal ok))))
+    (var-def (position 26:5 26:17)
+      (variable (position 26:5 26:17) b (position 26:9 26:10) (type
+        (user-defined-type (position 26:5 26:8) Box (position 26:5 26:8))) (expr
+        (new (position 26:13 26:16) ()))))
+    (var-def (position 27:5 27:22)
+      (variable (position 27:5 27:22) b2 (position 27:9 27:11) (type
+        (user-defined-type (position 27:5 27:8) Box (position 27:5 27:8))) (expr
+        (invocation (position 27:14 27:21) dup (position 27:16 27:19) expr:
+          (simple-var-ref (position 27:14 27:15) b (position 27:14 27:15)) ()))))
+    (assignment (position 28:5 28:12)
+      (wildcard-binding-pattern (position 28:5 28:6))
+      (simple-var-ref (position 28:9 28:11) b2 (position 28:9 28:11)))
+    (expression-stmt (position 29:5 29:22)
+      (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (literal (position 29:16 29:20) ok))))
   )
 )

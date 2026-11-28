@@ -1,26 +1,29 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition A
-    (union-type
-      (record-type
-        (field x
-          (value-type int))
-        (field a
-          (user-defined-type A)))
-      (value-type null)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 10))
-            (key-value
-              (literal a)
-              (literal <nil>))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:7) A (position 19:6 19:7)
+    (union-type (position 19:8 22:6)
+      (record-type (position 19:8 22:3)
+        (field (position 20:5 20:11) x
+          (value-type (position 20:5 20:8) int))
+        (field (position 21:5 21:9) a
+          (user-defined-type (position 21:5 21:6) A (position 21:5 21:6))))
+      (value-type (position 22:4 22:6) null)))
+  (function (position 24:1 27:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 27:2)
+      (var-def (position 25:5 25:26)
+        (variable (position 25:5 25:26) a (position 25:7 25:8) (type
+          (user-defined-type (position 25:5 25:6) A (position 25:5 25:6))) (expr
+          (mapping-constructor-expr (position 25:11 25:25)
+            (key-value (position 25:12 25:17)
+              (key (position 25:12 25:13)
+                (literal (position 25:12 25:13) x))
+              (literal (position 25:15 25:17) 10))
+            (key-value (position 25:19 25:24)
+              (key (position 25:19 25:20)
+                (literal (position 25:19 25:20) a))
+              (literal (position 25:22 25:24) <nil>))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))))))))

@@ -1,45 +1,46 @@
 (Holder
   (init
     (bb0 () ()
-      (named-worker w (
-        (value-type null))
-        (block-function-body
-          (lock
-            (block-stmt
-              (assignment
-                (field-based-access value
-                  (simple-var-ref self))
-                (literal 1))))))
-      (expression-stmt
-        (single-wait-action
-          (simple-var-ref w)))
+      (named-worker (position 25:9 29:10) w (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 25:18 29:10)
+          (lock (position 26:13 28:14)
+            (block-stmt (position 26:18 28:14)
+              (assignment (position 27:17 27:32)
+                (field-based-access (position 27:17 27:27) value (position 27:22 27:27)
+                  (simple-var-ref (position 27:17 27:21) self (position 27:17 27:21)))
+                (literal (position 27:30 27:31) 1))))))
+      (expression-stmt (position 30:9 30:16)
+        (single-wait-action (position 30:9 30:15)
+          (simple-var-ref (position 30:14 30:15) w (position 30:14 30:15))))
     )
   )
   (get
     (bb0 () ()
-      (return
-        (field-based-access value
-          (simple-var-ref self)))
+      (return (position 35:13 35:31)
+        (field-based-access (position 35:20 35:30) value (position 35:25 35:30)
+          (simple-var-ref (position 35:20 35:24) self (position 35:20 35:24))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref h) ()))))
+    (var-def (position 41:5 41:20)
+      (variable (position 41:5 41:20) h (position 41:12 41:13) (type
+        (user-defined-type (position 41:5 41:11) Holder (position 41:5 41:11))) (expr
+        (new (position 41:16 41:19) ()))))
+    (expression-stmt (position 42:5 42:25)
+      (invocation (position 42:5 42:24) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:23) get (position 42:18 42:21) expr:
+          (simple-var-ref (position 42:16 42:17) h (position 42:16 42:17)) ()))))
   )
 )
 (worker w
   (bb0 () ()
-    (assignment
-      (field-based-access value
-        (simple-var-ref self))
-      (literal 1))
+    (assignment (position 27:17 27:32)
+      (field-based-access (position 27:17 27:27) value (position 27:22 27:27)
+        (simple-var-ref (position 27:17 27:21) self (position 27:17 27:21)))
+      (literal (position 27:30 27:31) 1))
   )
 )

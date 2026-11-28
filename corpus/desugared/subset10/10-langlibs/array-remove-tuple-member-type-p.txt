@@ -1,20 +1,23 @@
-(package
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (tuple-type
-            (value-type int)
-            (value-type string) (rest
-              (value-type int)))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal a)
-            (literal 2)))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.array remove (
-          (simple-var-ref t)
-          (literal 0)))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 19:9 19:20) lang (position 19:9 19:20) array (position 19:9 19:20) (as lang.array (position 19:9 19:20)))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:43)
+        (variable (position 18:5 18:43) t (position 18:27 18:28) (type
+          (tuple-type (position 18:5 18:26)
+            (member (position 18:6 18:9)
+              (value-type (position 18:6 18:9) int))
+            (member (position 18:11 18:17)
+              (value-type (position 18:11 18:17) string)) (rest
+              (value-type (position 18:19 18:22) int)))) (expr
+          (list-constructor-expr (position 18:31 18:42)
+            (literal (position 18:32 18:33) 1)
+            (literal (position 18:35 18:38) a)
+            (literal (position 18:40 18:41) 2)))))
+      (assignment (position 19:5 19:21)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (invocation (position 19:9 19:20) lang.array (position 19:9 19:20) remove (position 19:11 19:17) (
+          (simple-var-ref (position 19:9 19:10) t (position 19:9 19:10))
+          (literal (position 19:18 19:19) 0)))))))

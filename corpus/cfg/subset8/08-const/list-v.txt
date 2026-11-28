@@ -1,19 +1,19 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref C))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref D))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref E))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) A (position 26:16 26:17)))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) B (position 27:16 27:17)))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) C (position 28:16 28:17)))))
+    (expression-stmt (position 29:5 29:19)
+      (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:17) D (position 29:16 29:17)))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) E (position 30:16 30:17)))))
   )
 )

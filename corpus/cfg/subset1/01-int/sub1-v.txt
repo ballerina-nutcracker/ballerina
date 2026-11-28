@@ -1,30 +1,30 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable sub1 (type
-        (value-type int)) (expr
-        (invocation sub (
-          (literal 5)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sub1))))
-    (var-def
-      (variable sub2 (type
-        (value-type int)) (expr
-        (invocation sub (
-          (literal 0)
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sub2))))
+    (var-def (position 21:3 21:24)
+      (variable (position 21:3 21:24) sub1 (position 21:7 21:11) (type
+        (value-type (position 21:3 21:6) int)) (expr
+        (invocation (position 21:14 21:23) sub (position 21:14 21:17) (
+          (literal (position 21:18 21:19) 5)
+          (literal (position 21:21 21:22) 2))))))
+    (expression-stmt (position 22:3 22:20)
+      (invocation (position 22:3 22:19) io (position 22:3 22:5) println (position 22:6 22:13) (
+        (simple-var-ref (position 22:14 22:18) sub1 (position 22:14 22:18)))))
+    (var-def (position 23:3 23:24)
+      (variable (position 23:3 23:24) sub2 (position 23:7 23:11) (type
+        (value-type (position 23:3 23:6) int)) (expr
+        (invocation (position 23:14 23:23) sub (position 23:14 23:17) (
+          (literal (position 23:18 23:19) 0)
+          (literal (position 23:21 23:22) 1))))))
+    (expression-stmt (position 24:3 24:20)
+      (invocation (position 24:3 24:19) io (position 24:3 24:5) println (position 24:6 24:13) (
+        (simple-var-ref (position 24:14 24:18) sub2 (position 24:14 24:18)))))
   )
 )
 (sub
   (bb0 () ()
-    (return
-      (binary-expr -
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 28:5 28:18)
+      (binary-expr (position 28:12 28:17) -
+        (simple-var-ref (position 28:12 28:13) x (position 28:12 28:13))
+        (simple-var-ref (position 28:16 28:17) y (position 28:16 28:17))))
   )
 )

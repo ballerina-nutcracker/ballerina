@@ -1,30 +1,31 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang value (as lang.value))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type anydata)) (expr
-          (literal 42))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.value toString (
-            (simple-var-ref n))))))
-      (var-def
-        (variable s (type
-          (value-type anydata)) (expr
-          (literal hello))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.value toString (
-            (simple-var-ref s))))))
-      (var-def
-        (variable b (type
-          (value-type anydata)) (expr
-          (literal true))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.value toString (
-            (simple-var-ref b)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 21:16 21:28) lang (position 21:16 21:28) value (position 21:16 21:28) (as lang.value (position 21:16 21:28)))
+  (function (position 19:1 28:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 28:2)
+      (var-def (position 20:5 20:20)
+        (variable (position 20:5 20:20) n (position 20:13 20:14) (type
+          (value-type (position 20:5 20:12) anydata)) (expr
+          (literal (position 20:17 20:19) 42))))
+      (expression-stmt (position 21:5 21:30)
+        (invocation (position 21:5 21:29) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:28) lang.value (position 21:16 21:28) toString (position 21:18 21:26) (
+            (simple-var-ref (position 21:16 21:17) n (position 21:16 21:17)))))))
+      (var-def (position 23:5 23:25)
+        (variable (position 23:5 23:25) s (position 23:13 23:14) (type
+          (value-type (position 23:5 23:12) anydata)) (expr
+          (literal (position 23:17 23:24) hello))))
+      (expression-stmt (position 24:5 24:30)
+        (invocation (position 24:5 24:29) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:28) lang.value (position 24:16 24:28) toString (position 24:18 24:26) (
+            (simple-var-ref (position 24:16 24:17) s (position 24:16 24:17)))))))
+      (var-def (position 26:5 26:22)
+        (variable (position 26:5 26:22) b (position 26:13 26:14) (type
+          (value-type (position 26:5 26:12) anydata)) (expr
+          (literal (position 26:17 26:21) true))))
+      (expression-stmt (position 27:5 27:30)
+        (invocation (position 27:5 27:29) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:28) lang.value (position 27:16 27:28) toString (position 27:18 27:26) (
+            (simple-var-ref (position 27:16 27:17) b (position 27:16 27:17))))))))))

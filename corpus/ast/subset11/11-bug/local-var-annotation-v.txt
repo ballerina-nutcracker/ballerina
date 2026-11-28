@@ -1,121 +1,170 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Meta
-    (record-type
-      (field name
-        (value-type string))))
-  (const NAME () (
-    (literal fromConst)))
-  (annotation Marker const
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Meta (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (const (position 23:1 23:26) NAME (position 23:7 23:11) () (
+    (literal (position 23:14 23:25) fromConst)))
+  (annotation (position 25:1 25:39) Marker (position 25:18 25:24) const
     (attach-point source var))
-  (annotation Info const
-    (user-defined-type Meta)
+  (annotation (position 27:1 27:42) Info (position 27:23 27:27) const
+    (user-defined-type (position 27:18 27:22) Meta (position 27:18 27:22))
     (attach-point source var))
-  (annotation Infos const
-    (array-type
-      (user-defined-type Meta) dimensions: 1 ([]))
+  (annotation (position 29:1 29:45) Infos (position 29:25 29:30) const
+    (array-type (position 29:18 29:24)
+      (user-defined-type (position 29:18 29:22) Meta (position 29:18 29:22)) dimensions: 1 ([]))
     (attach-point source var))
-  (class-definition Counter
-    (function next () (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable n (type
-            (value-type int)) (expr
-            (literal 7))))
-        (return
-          (simple-var-ref n)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable w (type
-          (value-type int)) (expr
-          (literal 2))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref w))))
-      (var-def
-        (variable noInit (type
-          (value-type int))))
-      (assignment
-        (simple-var-ref noInit)
-        (literal 3))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref noInit))))
-      (var-def
-        (variable f (type
-          (value-type int)) (expr
-          (literal 4))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))
-      (var-def
-        (variable inferred (expr
-          (literal 5))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inferred))))
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal a))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s))))
-      (var-def
-        (variable c (type
-          (value-type string)) (expr
-          (literal b))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c))))
-      (var-def
-        (variable r (type
-          (value-type string)) (expr
-          (literal c))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (var-def
-        (variable m (type
-          (value-type string)) (expr
-          (literal d))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref m))))
-      (if
-        (binary-expr ==
-          (simple-var-ref w)
-          (literal 2))
-        (block-stmt
-          (var-def
-            (variable nested (type
-              (value-type int)) (expr
-              (literal 6))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref nested))))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (invocation next expr:
-              (new
-                (user-defined-type Counter) ()) ()))))
-        (var-def
-          (variable fn (expr
-            (lambda
-              (function $anonFunc$_0 () (
-                (value-type int))
-                (block-function-body
-                  (var-def
-                    (variable inLambda (type
-                      (value-type int)) (expr
-                      (literal 8))))
-                  (return
-                    (simple-var-ref inLambda))))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation fn ()))))))))
+  (class-definition (position 31:1 37:2) Counter (position 31:7 31:14)
+    (function (position 32:5 36:6) next (position 32:14 32:18) () (
+      (return-type-desc (position 32:29 32:32)
+        (value-type (position 32:29 32:32) int)))
+      (block-function-body (position 32:33 36:6)
+        (var-def (position 33:9 34:19)
+          (variable (position 33:9 34:19) n (position 34:13 34:14) (type
+            (value-type (position 34:9 34:12) int)) (expr
+            (literal (position 34:17 34:18) 7))
+            (annotation-attachment (position 33:9 33:16) Marker (position 33:10 33:16)
+              (literal (position 33:9 33:16) true))))
+        (return (position 35:9 35:18)
+          (simple-var-ref (position 35:16 35:17) n (position 35:16 35:17))))))
+  (function (position 39:1 89:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 89:2)
+      (var-def (position 40:5 41:15)
+        (variable (position 40:5 41:15) w (position 41:9 41:10) (type
+          (value-type (position 41:5 41:8) int)) (expr
+          (literal (position 41:13 41:14) 2))
+          (annotation-attachment (position 40:5 40:12) Marker (position 40:6 40:12)
+            (literal (position 40:5 40:12) true))))
+      (expression-stmt (position 42:5 42:19)
+        (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:17) w (position 42:16 42:17)))))
+      (var-def (position 44:5 45:16)
+        (variable (position 44:5 45:16) noInit (position 45:9 45:15) (type
+          (value-type (position 45:5 45:8) int))
+          (annotation-attachment (position 44:5 44:12) Marker (position 44:6 44:12)
+            (literal (position 44:5 44:12) true))))
+      (assignment (position 46:5 46:16)
+        (simple-var-ref (position 46:5 46:11) noInit (position 46:5 46:11))
+        (literal (position 46:14 46:15) 3))
+      (expression-stmt (position 47:5 47:24)
+        (invocation (position 47:5 47:23) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:22) noInit (position 47:16 47:22)))))
+      (var-def (position 49:5 50:21)
+        (variable (position 49:5 50:21) f (position 50:15 50:16) (type
+          (value-type (position 50:11 50:14) int)) (expr
+          (literal (position 50:19 50:20) 4))
+          (annotation-attachment (position 49:5 49:12) Marker (position 49:6 49:12)
+            (literal (position 49:5 49:12) true))))
+      (expression-stmt (position 51:5 51:19)
+        (invocation (position 51:5 51:18) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (simple-var-ref (position 51:16 51:17) f (position 51:16 51:17)))))
+      (var-def (position 53:5 54:22)
+        (variable (position 53:5 54:22) inferred (position 54:9 54:17) (expr
+          (literal (position 54:20 54:21) 5))
+          (annotation-attachment (position 53:5 53:12) Marker (position 53:6 53:12)
+            (literal (position 53:5 53:12) true))))
+      (expression-stmt (position 55:5 55:26)
+        (invocation (position 55:5 55:25) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (simple-var-ref (position 55:16 55:24) inferred (position 55:16 55:24)))))
+      (var-def (position 57:5 58:20)
+        (variable (position 57:5 58:20) s (position 58:12 58:13) (type
+          (value-type (position 58:5 58:11) string)) (expr
+          (literal (position 58:16 58:19) a))
+          (annotation-attachment (position 57:5 57:28) Info (position 57:6 57:10)
+            (mapping-constructor-expr (position 57:11 57:28)
+              (key-value (position 57:12 57:27)
+                (key (position 57:12 57:16)
+                  (literal (position 57:12 57:16) name))
+                (literal (position 57:18 57:27) literal))))))
+      (expression-stmt (position 59:5 59:19)
+        (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (simple-var-ref (position 59:16 59:17) s (position 59:16 59:17)))))
+      (var-def (position 61:5 62:20)
+        (variable (position 61:5 62:20) c (position 62:12 62:13) (type
+          (value-type (position 62:5 62:11) string)) (expr
+          (literal (position 62:16 62:19) b))
+          (annotation-attachment (position 61:5 61:23) Info (position 61:6 61:10)
+            (mapping-constructor-expr (position 61:11 61:23)
+              (key-value (position 61:12 61:22)
+                (key (position 61:12 61:16)
+                  (literal (position 61:12 61:16) name))
+                (simple-var-ref (position 61:18 61:22) NAME (position 61:18 61:22)))))))
+      (expression-stmt (position 63:5 63:19)
+        (invocation (position 63:5 63:18) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (simple-var-ref (position 63:16 63:17) c (position 63:16 63:17)))))
+      (var-def (position 65:5 67:20)
+        (variable (position 65:5 67:20) r (position 67:12 67:13) (type
+          (value-type (position 67:5 67:11) string)) (expr
+          (literal (position 67:16 67:19) c))
+          (annotation-attachment (position 65:5 65:27) Infos (position 65:6 65:11)
+            (mapping-constructor-expr (position 65:12 65:27)
+              (key-value (position 65:13 65:26)
+                (key (position 65:13 65:17)
+                  (literal (position 65:13 65:17) name))
+                (literal (position 65:19 65:26) first))))
+          (annotation-attachment (position 66:5 66:28) Infos (position 66:6 66:11)
+            (mapping-constructor-expr (position 66:12 66:28)
+              (key-value (position 66:13 66:27)
+                (key (position 66:13 66:17)
+                  (literal (position 66:13 66:17) name))
+                (literal (position 66:19 66:27) second))))))
+      (expression-stmt (position 68:5 68:19)
+        (invocation (position 68:5 68:18) io (position 68:5 68:7) println (position 68:8 68:15) (
+          (simple-var-ref (position 68:16 68:17) r (position 68:16 68:17)))))
+      (var-def (position 70:5 72:20)
+        (variable (position 70:5 72:20) m (position 72:12 72:13) (type
+          (value-type (position 72:5 72:11) string)) (expr
+          (literal (position 72:16 72:19) d))
+          (annotation-attachment (position 70:5 70:12) Marker (position 70:6 70:12)
+            (literal (position 70:5 70:12) true))
+          (annotation-attachment (position 71:5 71:25) Info (position 71:6 71:10)
+            (mapping-constructor-expr (position 71:11 71:25)
+              (key-value (position 71:12 71:24)
+                (key (position 71:12 71:16)
+                  (literal (position 71:12 71:16) name))
+                (literal (position 71:18 71:24) both))))))
+      (expression-stmt (position 73:5 73:19)
+        (invocation (position 73:5 73:18) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (simple-var-ref (position 73:16 73:17) m (position 73:16 73:17)))))
+      (if (position 75:5 79:6)
+        (binary-expr (position 75:8 75:14) ==
+          (simple-var-ref (position 75:8 75:9) w (position 75:8 75:9))
+          (literal (position 75:13 75:14) 2))
+        (block-stmt (position 75:15 79:6)
+          (var-def (position 76:9 77:24)
+            (variable (position 76:9 77:24) nested (position 77:13 77:19) (type
+              (value-type (position 77:9 77:12) int)) (expr
+              (literal (position 77:22 77:23) 6))
+              (annotation-attachment (position 76:9 76:16) Marker (position 76:10 76:16)
+                (literal (position 76:9 76:16) true))))
+          (expression-stmt (position 78:9 78:28)
+            (invocation (position 78:9 78:27) io (position 78:9 78:11) println (position 78:12 78:19) (
+              (simple-var-ref (position 78:20 78:26) nested (position 78:20 78:26)))))) ())
+      (block-stmt (position 81:5 89:2)
+        (expression-stmt (position 81:5 81:38)
+          (invocation (position 81:5 81:37) io (position 81:5 81:7) println (position 81:8 81:15) (
+            (invocation (position 81:16 81:36) next (position 81:30 81:34) expr:
+              (new (position 81:16 81:29)
+                (user-defined-type (position 81:20 81:27) Counter (position 81:20 81:27)) ()) ()))))
+        (var-def (position 83:5 87:7)
+          (variable (position 83:5 87:7) fn (position 83:9 83:11) (expr
+            (lambda (position 83:14 87:6)
+              (function (position 83:14 87:6) $anonFunc$_0 (position <built-in>) () (
+                (return-type-desc (position 83:33 83:36)
+                  (value-type (position 83:33 83:36) int)))
+                (block-function-body (position 83:37 87:6)
+                  (var-def (position 84:9 85:26)
+                    (variable (position 84:9 85:26) inLambda (position 85:13 85:21) (type
+                      (value-type (position 85:9 85:12) int)) (expr
+                      (literal (position 85:24 85:25) 8))
+                      (annotation-attachment (position 84:9 84:16) Marker (position 84:10 84:16)
+                        (literal (position 84:9 84:16) true))))
+                  (return (position 86:9 86:25)
+                    (simple-var-ref (position 86:16 86:24) inLambda (position 86:16 86:24)))))))))
+        (expression-stmt (position 88:5 88:22)
+          (invocation (position 88:5 88:21) io (position 88:5 88:7) println (position 88:8 88:15) (
+            (invocation (position 88:16 88:20) fn (position 88:16 88:18) ()))))))))

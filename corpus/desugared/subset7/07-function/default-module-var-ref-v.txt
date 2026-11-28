@@ -1,91 +1,95 @@
-(package
-  (import-package ballerina io (as io))
-  (variable base (type
-    (value-type int)))
-  (variable doubled (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref base)
-        (literal 5))
-      (assignment
-        (simple-var-ref doubled)
-        (invocation twice (
-          (simple-var-ref base))))))
-  (function twice (
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr *
-        (simple-var-ref x)
-        (literal 2))))
-  (function bare (
-    (variable n (type
-      (value-type int)) (expr
-      (simple-var-ref base)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref n)))
-  (function fromPreceding (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)) (expr
-      (binary-expr +
-        (simple-var-ref x)
-        (literal 1))))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$0 ()))))
-          (invocation bare (
-            (simple-var-ref $desugar$0)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation bare (
-            (literal 9))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref doubled))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$1 (expr
-              (literal 1))))
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation $default$1 (
-                (simple-var-ref $desugar$1))))))
-          (invocation fromPreceding (
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromPreceding (
-            (literal 1)
-            (literal 5))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (simple-var-ref base))))
-  (function $default$1 (
-    (variable x (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (literal 1))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 25:1 25:20) base (position 25:11 25:15) (type
+    (value-type (position 25:7 25:10) int)))
+  (variable (position 34:1 34:33) doubled (position 34:11 34:18) (type
+    (value-type (position 34:7 34:10) int)))
+  (function (position 25:18 25:19) init (position <built-in>) () ()
+    (block-function-body (position 25:18 25:19)
+      (assignment (position 25:18 25:19)
+        (simple-var-ref (position 25:18 25:19) base (position 25:11 25:15))
+        (literal (position 25:18 25:19) 5))
+      (assignment (position 34:21 34:32)
+        (simple-var-ref (position 34:21 34:32) doubled (position 34:11 34:18))
+        (invocation (position 34:21 34:32) twice (position 34:21 34:26) (
+          (simple-var-ref (position 34:27 34:31) base (position 34:27 34:31)))))))
+  (function (position 27:1 27:53) twice (position 27:19 27:24) (
+    (variable (position 27:25 27:30) x (position 27:29 27:30) (type
+      (value-type (position 27:25 27:28) int)))) (
+    (return-type-desc (position 27:40 27:43)
+      (value-type (position 27:40 27:43) int)))
+    (expr-function-body (position 27:44 27:53)
+      (binary-expr (position 27:47 27:52) *
+        (simple-var-ref (position 27:47 27:48) x (position 27:47 27:48))
+        (literal (position 27:51 27:52) 2))))
+  (function (position 30:1 30:46) bare (position 30:10 30:14) (
+    (variable (position 30:15 30:27) n (position 30:19 30:20) (type
+      (value-type (position 30:15 30:18) int)) (expr
+      (simple-var-ref (position 30:23 30:27) base (position 30:23 30:27))))) (
+    (return-type-desc (position 30:37 30:40)
+      (value-type (position 30:37 30:40) int)))
+    (expr-function-body (position 30:41 30:46)
+      (simple-var-ref (position 30:44 30:45) n (position 30:44 30:45))))
+  (function (position 37:1 37:67) fromPreceding (position 37:10 37:23) (
+    (variable (position 37:24 37:29) x (position 37:28 37:29) (type
+      (value-type (position 37:24 37:27) int)))
+    (variable (position 37:31 37:44) y (position 37:35 37:36) (type
+      (value-type (position 37:31 37:34) int)) (expr
+      (binary-expr (position 37:39 37:44) +
+        (simple-var-ref (position 37:39 37:40) x (position 37:39 37:40))
+        (literal (position 37:43 37:44) 1))))) (
+    (return-type-desc (position 37:54 37:57)
+      (value-type (position 37:54 37:57) int)))
+    (expr-function-body (position 37:58 37:67)
+      (binary-expr (position 37:61 37:66) +
+        (simple-var-ref (position 37:61 37:62) x (position 37:61 37:62))
+        (simple-var-ref (position 37:65 37:66) y (position 37:65 37:66)))))
+  (function (position 39:1 45:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 45:2)
+      (expression-stmt (position 40:5 40:24)
+        (invocation (position 40:5 40:23) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (expression-thunk (position 40:16 40:22)
+          (var-def (position 40:16 40:22)
+            (variable (position 40:16 40:22) $desugar$0 (position <built-in>) (expr
+              (invocation (position 40:16 40:22) $default$0 (position <built-in>) ()))))
+          (invocation (position 40:16 40:22) bare (position 40:16 40:20) (
+            (simple-var-ref (position 40:16 40:22) $desugar$0 (position <built-in>))))))))
+      (expression-stmt (position 41:5 41:25)
+        (invocation (position 41:5 41:24) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:23) bare (position 41:16 41:20) (
+            (literal (position 41:21 41:22) 9))))))
+      (expression-stmt (position 42:5 42:25)
+        (invocation (position 42:5 42:24) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:23) doubled (position 42:16 42:23)))))
+      (expression-stmt (position 43:5 43:34)
+        (invocation (position 43:5 43:33) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (expression-thunk (position 43:16 43:32)
+          (var-def (position 43:30 43:31)
+            (variable (position 43:30 43:31) $desugar$1 (position <built-in>) (expr
+              (literal (position 43:30 43:31) 1))))
+          (var-def (position 43:16 43:32)
+            (variable (position 43:16 43:32) $desugar$2 (position <built-in>) (expr
+              (invocation (position 43:16 43:32) $default$1 (position <built-in>) (
+                (simple-var-ref (position 43:30 43:31) $desugar$1 (position <built-in>)))))))
+          (invocation (position 43:16 43:32) fromPreceding (position 43:16 43:29) (
+            (simple-var-ref (position 43:30 43:31) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 43:16 43:32) $desugar$2 (position <built-in>))))))))
+      (expression-stmt (position 44:5 44:37)
+        (invocation (position 44:5 44:36) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (invocation (position 44:16 44:35) fromPreceding (position 44:16 44:29) (
+            (literal (position 44:30 44:31) 1)
+            (literal (position 44:33 44:34) 5))))))))
+  (function (position 30:23 30:27) $default$0 (position 30:23 30:27) () ()
+    (block-function-body (position 30:23 30:27)
+      (return (position 30:23 30:27)
+        (simple-var-ref (position 30:23 30:27) base (position 30:23 30:27)))))
+  (function (position 37:39 37:44) $default$1 (position 37:39 37:44) (
+    (variable (position unknown) x (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 37:39 37:44)
+      (return (position 37:39 37:44)
+        (binary-expr (position 37:39 37:44) +
+          (simple-var-ref (position 37:39 37:40) x (position 37:39 37:40))
+          (literal (position 37:43 37:44) 1))))))

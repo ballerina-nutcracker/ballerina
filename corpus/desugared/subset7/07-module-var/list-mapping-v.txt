@@ -1,35 +1,38 @@
-(package
-  (import-package ballerina io (as io))
-  (variable numbers (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))))
-  (variable names (type
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type string))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref numbers)
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))
-      (assignment
-        (simple-var-ref names)
-        (mapping-constructor-expr
-          (key-value
-            (literal first)
-            (literal Alice))
-          (key-value
-            (literal last)
-            (literal Bob))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref numbers))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref names)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:27) numbers (position 19:7 19:14) (type
+    (array-type (position 19:1 19:6)
+      (value-type (position 19:1 19:4) int) dimensions: 1 ([]))))
+  (variable (position 20:1 20:55) names (position 20:13 20:18) (type
+    (constrained-type (position 20:1 20:12)
+      (builtin-ref-type (position 20:1 20:12) map)
+      (value-type (position 20:5 20:11) string))))
+  (function (position 19:17 19:26) init (position <built-in>) () ()
+    (block-function-body (position 19:17 19:26)
+      (assignment (position 19:17 19:26)
+        (simple-var-ref (position 19:17 19:26) numbers (position 19:7 19:14))
+        (list-constructor-expr (position 19:17 19:26)
+          (literal (position 19:18 19:19) 1)
+          (literal (position 19:21 19:22) 2)
+          (literal (position 19:24 19:25) 3)))
+      (assignment (position 20:21 20:54)
+        (simple-var-ref (position 20:21 20:54) names (position 20:13 20:18))
+        (mapping-constructor-expr (position 20:21 20:54)
+          (key-value (position 20:22 20:38)
+            (key (position 20:22 20:29)
+              (literal (position 20:22 20:29) first))
+            (literal (position 20:31 20:38) Alice))
+          (key-value (position 20:40 20:53)
+            (key (position 20:40 20:46)
+              (literal (position 20:40 20:46) last))
+            (literal (position 20:48 20:53) Bob))))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (expression-stmt (position 23:5 23:25)
+        (invocation (position 23:5 23:24) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:23) numbers (position 23:16 23:23)))))
+      (expression-stmt (position 24:5 24:23)
+        (invocation (position 24:5 24:22) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:21) names (position 24:16 24:21))))))))

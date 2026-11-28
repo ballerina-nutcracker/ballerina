@@ -1,225 +1,231 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable words (type
-        (array-type
-          (value-type string) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal a)
-          (literal b)
-          (literal a)))))
-    (var-def
-      (variable groupedByString (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable word))
-            (simple-var-ref words))
-          (let-clause
-            (var-def
-              (variable original (type
-                (value-type string)) (expr
-                (simple-var-ref word)))))
-          (group-by-clause
-            (grouping-key
-              (simple-var-ref word)))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref word)
-              (simple-var-ref original)))))))
-    (var-def
-      (variable nan (type
-        (value-type float)) (expr
-        (binary-expr /
-          (literal 0)
-          (literal 0)))))
-    (var-def
-      (variable floats (type
-        (array-type
-          (value-type float) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (unary-expr -
-            (literal 0))
-          (literal 0)
-          (simple-var-ref nan)
-          (binary-expr /
-            (literal 0)
-            (literal 0))
-          (literal 1)))))
-    (var-def
-      (variable groupedByFloat (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (simple-var-ref floats))
-          (let-clause
-            (var-def
-              (variable original (type
-                (value-type float)) (expr
-                (simple-var-ref value)))))
-          (group-by-clause
-            (grouping-key
-              (simple-var-ref value)))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref value)
-              (simple-var-ref original)))))))
-    (var-def
-      (variable optionalNumbers (type
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type null)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal <nil>)
-          (literal <nil>)
-          (literal 2)))))
-    (var-def
-      (variable groupedByNil (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (simple-var-ref optionalNumbers))
-          (let-clause
-            (var-def
-              (variable original (type
-                (union-type
-                  (value-type int)
-                  (value-type null))) (expr
-                (simple-var-ref value)))))
-          (group-by-clause
-            (grouping-key
-              (simple-var-ref value)))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref value)
-              (simple-var-ref original)))))))
-    (var-def
-      (variable decimals (type
-        (array-type
-          (value-type decimal) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1.0)
-          (literal 1.00)
-          (literal 2.0)))))
-    (var-def
-      (variable groupedByDecimal (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (simple-var-ref decimals))
-          (let-clause
-            (var-def
-              (variable original (type
-                (value-type decimal)) (expr
-                (simple-var-ref value)))))
-          (group-by-clause
-            (grouping-key
-              (simple-var-ref value)))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref value)
-              (simple-var-ref original)))))))
-    (var-def
-      (variable numbers (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 1)))))
-    (var-def
-      (variable groupedByMultipleKeys (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (simple-var-ref numbers))
-          (group-by-clause
-            (grouping-key
-              (var-def
-                (variable listKey (expr
-                  (list-constructor-expr
-                    (simple-var-ref value))))))
-            (grouping-key
-              (var-def
-                (variable even (expr
-                  (binary-expr ==
-                    (binary-expr %
-                      (simple-var-ref value)
-                      (literal 2))
-                    (literal 0)))))))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref listKey)
-              (simple-var-ref even)
-              (simple-var-ref value)))))))
-    (var-def
-      (variable mappings (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal b)
-              (literal 2))
-            (key-value
-              (literal a)
-              (literal 1)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 3)))))))
-    (var-def
-      (variable groupedByMap (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable mapping))
-            (simple-var-ref mappings))
-          (group-by-clause
-            (grouping-key
-              (var-def
-                (variable key (expr
-                  (simple-var-ref mapping))))))
-          (select-clause
-            (list-constructor-expr
-              (simple-var-ref key)
-              (simple-var-ref mapping)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByString))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByFloat))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByNil))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByDecimal))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByMultipleKeys))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref groupedByMap))))
+    (var-def (position 20:5 20:38)
+      (variable (position 20:5 20:38) words (position 20:14 20:19) (type
+        (array-type (position 20:5 20:13)
+          (value-type (position 20:5 20:11) string) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:22 20:37)
+          (literal (position 20:23 20:26) a)
+          (literal (position 20:28 20:31) b)
+          (literal (position 20:33 20:36) a)))))
+    (var-def (position 21:5 24:33)
+      (variable (position 21:5 24:33) groupedByString (position 21:9 21:24) (expr
+        (query-expr (position 21:27 24:32)
+          (from-clause (position 21:27 21:49)
+            (var-def (position 21:32 21:40)
+              (variable (position 21:32 21:40) word (position 21:36 21:40)))
+            (simple-var-ref (position 21:44 21:49) words (position 21:44 21:49)))
+          (let-clause (position 22:9 22:35)
+            (var-def (position 22:13 22:35)
+              (variable (position 22:13 22:35) original (position 22:20 22:28) (type
+                (value-type (position 22:13 22:19) string)) (expr
+                (simple-var-ref (position 22:31 22:35) word (position 22:31 22:35))))))
+          (group-by-clause (position 23:9 23:22)
+            (grouping-key (position 23:18 23:22)
+              (simple-var-ref (position 23:18 23:22) word (position 23:18 23:22))))
+          (select-clause (position 24:9 24:32)
+            (list-constructor-expr (position 24:16 24:32)
+              (simple-var-ref (position 24:17 24:21) word (position 24:17 24:21))
+              (simple-var-ref (position 24:23 24:31) original (position 24:23 24:31))))))))
+    (var-def (position 26:5 26:27)
+      (variable (position 26:5 26:27) nan (position 26:11 26:14) (type
+        (value-type (position 26:5 26:10) float)) (expr
+        (binary-expr (position 26:17 26:26) /
+          (literal (position 26:17 26:20) 0)
+          (literal (position 26:23 26:26) 0)))))
+    (var-def (position 27:5 27:60)
+      (variable (position 27:5 27:60) floats (position 27:13 27:19) (type
+        (array-type (position 27:5 27:12)
+          (value-type (position 27:5 27:10) float) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 27:22 27:59)
+          (literal (position 27:23 27:26) 1)
+          (unary-expr (position 27:28 27:32) -
+            (literal (position 27:29 27:32) 0))
+          (literal (position 27:34 27:37) 0)
+          (simple-var-ref (position 27:39 27:42) nan (position 27:39 27:42))
+          (binary-expr (position 27:44 27:53) /
+            (literal (position 27:44 27:47) 0)
+            (literal (position 27:50 27:53) 0))
+          (literal (position 27:55 27:58) 1)))))
+    (var-def (position 28:5 31:34)
+      (variable (position 28:5 31:34) groupedByFloat (position 28:9 28:23) (expr
+        (query-expr (position 28:26 31:33)
+          (from-clause (position 28:26 28:50)
+            (var-def (position 28:31 28:40)
+              (variable (position 28:31 28:40) value (position 28:35 28:40)))
+            (simple-var-ref (position 28:44 28:50) floats (position 28:44 28:50)))
+          (let-clause (position 29:9 29:35)
+            (var-def (position 29:13 29:35)
+              (variable (position 29:13 29:35) original (position 29:19 29:27) (type
+                (value-type (position 29:13 29:18) float)) (expr
+                (simple-var-ref (position 29:30 29:35) value (position 29:30 29:35))))))
+          (group-by-clause (position 30:9 30:23)
+            (grouping-key (position 30:18 30:23)
+              (simple-var-ref (position 30:18 30:23) value (position 30:18 30:23))))
+          (select-clause (position 31:9 31:33)
+            (list-constructor-expr (position 31:16 31:33)
+              (simple-var-ref (position 31:17 31:22) value (position 31:17 31:22))
+              (simple-var-ref (position 31:24 31:32) original (position 31:24 31:32))))))))
+    (var-def (position 33:5 33:45)
+      (variable (position 33:5 33:45) optionalNumbers (position 33:12 33:27) (type
+        (array-type (position 33:5 33:11)
+          (union-type (position 33:5 33:9)
+            (value-type (position 33:5 33:8) int)
+            (value-type (position 33:8 33:9) null)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 33:30 33:44)
+          (literal (position 33:31 33:32) 1)
+          (literal (position 33:34 33:36) <nil>)
+          (literal (position 33:38 33:40) <nil>)
+          (literal (position 33:42 33:43) 2)))))
+    (var-def (position 34:5 37:34)
+      (variable (position 34:5 37:34) groupedByNil (position 34:9 34:21) (expr
+        (query-expr (position 34:24 37:33)
+          (from-clause (position 34:24 34:57)
+            (var-def (position 34:29 34:38)
+              (variable (position 34:29 34:38) value (position 34:33 34:38)))
+            (simple-var-ref (position 34:42 34:57) optionalNumbers (position 34:42 34:57)))
+          (let-clause (position 35:9 35:34)
+            (var-def (position 35:13 35:34)
+              (variable (position 35:13 35:34) original (position 35:18 35:26) (type
+                (union-type (position 35:13 35:17)
+                  (value-type (position 35:13 35:16) int)
+                  (value-type (position 35:16 35:17) null))) (expr
+                (simple-var-ref (position 35:29 35:34) value (position 35:29 35:34))))))
+          (group-by-clause (position 36:9 36:23)
+            (grouping-key (position 36:18 36:23)
+              (simple-var-ref (position 36:18 36:23) value (position 36:18 36:23))))
+          (select-clause (position 37:9 37:33)
+            (list-constructor-expr (position 37:16 37:33)
+              (simple-var-ref (position 37:17 37:22) value (position 37:17 37:22))
+              (simple-var-ref (position 37:24 37:32) original (position 37:24 37:32))))))))
+    (var-def (position 39:5 39:46)
+      (variable (position 39:5 39:46) decimals (position 39:15 39:23) (type
+        (array-type (position 39:5 39:14)
+          (value-type (position 39:5 39:12) decimal) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 39:26 39:45)
+          (literal (position 39:27 39:31) 1.0)
+          (literal (position 39:33 39:38) 1.00)
+          (literal (position 39:40 39:44) 2.0)))))
+    (var-def (position 40:5 43:34)
+      (variable (position 40:5 43:34) groupedByDecimal (position 40:9 40:25) (expr
+        (query-expr (position 40:28 43:33)
+          (from-clause (position 40:28 40:54)
+            (var-def (position 40:33 40:42)
+              (variable (position 40:33 40:42) value (position 40:37 40:42)))
+            (simple-var-ref (position 40:46 40:54) decimals (position 40:46 40:54)))
+          (let-clause (position 41:9 41:37)
+            (var-def (position 41:13 41:37)
+              (variable (position 41:13 41:37) original (position 41:21 41:29) (type
+                (value-type (position 41:13 41:20) decimal)) (expr
+                (simple-var-ref (position 41:32 41:37) value (position 41:32 41:37))))))
+          (group-by-clause (position 42:9 42:23)
+            (grouping-key (position 42:18 42:23)
+              (simple-var-ref (position 42:18 42:23) value (position 42:18 42:23))))
+          (select-clause (position 43:9 43:33)
+            (list-constructor-expr (position 43:16 43:33)
+              (simple-var-ref (position 43:17 43:22) value (position 43:17 43:22))
+              (simple-var-ref (position 43:24 43:32) original (position 43:24 43:32))))))))
+    (var-def (position 45:5 45:31)
+      (variable (position 45:5 45:31) numbers (position 45:11 45:18) (type
+        (array-type (position 45:5 45:10)
+          (value-type (position 45:5 45:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 45:21 45:30)
+          (literal (position 45:22 45:23) 1)
+          (literal (position 45:25 45:26) 2)
+          (literal (position 45:28 45:29) 1)))))
+    (var-def (position 46:5 48:39)
+      (variable (position 46:5 48:39) groupedByMultipleKeys (position 46:9 46:30) (expr
+        (query-expr (position 46:33 48:38)
+          (from-clause (position 46:33 46:58)
+            (var-def (position 46:38 46:47)
+              (variable (position 46:38 46:47) value (position 46:42 46:47)))
+            (simple-var-ref (position 46:51 46:58) numbers (position 46:51 46:58)))
+          (group-by-clause (position 47:9 47:66)
+            (grouping-key (position 47:18 47:39)
+              (var-def (position 47:18 47:39)
+                (variable (position 47:18 47:39) listKey (position 47:22 47:29) (expr
+                  (list-constructor-expr (position 47:32 47:39)
+                    (simple-var-ref (position 47:33 47:38) value (position 47:33 47:38)))))))
+            (grouping-key (position 47:41 47:66)
+              (var-def (position 47:41 47:66)
+                (variable (position 47:41 47:66) even (position 47:45 47:49) (expr
+                  (binary-expr (position 47:52 47:66) ==
+                    (binary-expr (position 47:52 47:61) %
+                      (simple-var-ref (position 47:52 47:57) value (position 47:52 47:57))
+                      (literal (position 47:60 47:61) 2))
+                    (literal (position 47:65 47:66) 0)))))))
+          (select-clause (position 48:9 48:38)
+            (list-constructor-expr (position 48:16 48:38)
+              (simple-var-ref (position 48:17 48:24) listKey (position 48:17 48:24))
+              (simple-var-ref (position 48:26 48:30) even (position 48:26 48:30))
+              (simple-var-ref (position 48:32 48:37) value (position 48:32 48:37))))))))
+    (var-def (position 50:5 50:70)
+      (variable (position 50:5 50:70) mappings (position 50:16 50:24) (type
+        (array-type (position 50:5 50:15)
+          (constrained-type (position 50:5 50:13)
+            (builtin-ref-type (position 50:5 50:13) map)
+            (value-type (position 50:9 50:12) int)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 50:27 50:69)
+          (mapping-constructor-expr (position 50:28 50:40)
+            (key-value (position 50:29 50:33)
+              (key (position 50:29 50:30)
+                (literal (position 50:29 50:30) a))
+              (literal (position 50:32 50:33) 1))
+            (key-value (position 50:35 50:39)
+              (key (position 50:35 50:36)
+                (literal (position 50:35 50:36) b))
+              (literal (position 50:38 50:39) 2)))
+          (mapping-constructor-expr (position 50:42 50:54)
+            (key-value (position 50:43 50:47)
+              (key (position 50:43 50:44)
+                (literal (position 50:43 50:44) b))
+              (literal (position 50:46 50:47) 2))
+            (key-value (position 50:49 50:53)
+              (key (position 50:49 50:50)
+                (literal (position 50:49 50:50) a))
+              (literal (position 50:52 50:53) 1)))
+          (mapping-constructor-expr (position 50:56 50:68)
+            (key-value (position 50:57 50:61)
+              (key (position 50:57 50:58)
+                (literal (position 50:57 50:58) a))
+              (literal (position 50:60 50:61) 1))
+            (key-value (position 50:63 50:67)
+              (key (position 50:63 50:64)
+                (literal (position 50:63 50:64) b))
+              (literal (position 50:66 50:67) 3)))))))
+    (var-def (position 51:5 53:31)
+      (variable (position 51:5 53:31) groupedByMap (position 51:9 51:21) (expr
+        (query-expr (position 51:24 53:30)
+          (from-clause (position 51:24 51:52)
+            (var-def (position 51:29 51:40)
+              (variable (position 51:29 51:40) mapping (position 51:33 51:40)))
+            (simple-var-ref (position 51:44 51:52) mappings (position 51:44 51:52)))
+          (group-by-clause (position 52:9 52:35)
+            (grouping-key (position 52:18 52:35)
+              (var-def (position 52:18 52:35)
+                (variable (position 52:18 52:35) key (position 52:22 52:25) (expr
+                  (simple-var-ref (position 52:28 52:35) mapping (position 52:28 52:35)))))))
+          (select-clause (position 53:9 53:30)
+            (list-constructor-expr (position 53:16 53:30)
+              (simple-var-ref (position 53:17 53:20) key (position 53:17 53:20))
+              (simple-var-ref (position 53:22 53:29) mapping (position 53:22 53:29))))))))
+    (expression-stmt (position 55:5 55:33)
+      (invocation (position 55:5 55:32) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (simple-var-ref (position 55:16 55:31) groupedByString (position 55:16 55:31)))))
+    (expression-stmt (position 56:5 56:32)
+      (invocation (position 56:5 56:31) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (simple-var-ref (position 56:16 56:30) groupedByFloat (position 56:16 56:30)))))
+    (expression-stmt (position 57:5 57:30)
+      (invocation (position 57:5 57:29) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (simple-var-ref (position 57:16 57:28) groupedByNil (position 57:16 57:28)))))
+    (expression-stmt (position 58:5 58:34)
+      (invocation (position 58:5 58:33) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (simple-var-ref (position 58:16 58:32) groupedByDecimal (position 58:16 58:32)))))
+    (expression-stmt (position 59:5 59:39)
+      (invocation (position 59:5 59:38) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (simple-var-ref (position 59:16 59:37) groupedByMultipleKeys (position 59:16 59:37)))))
+    (expression-stmt (position 60:5 60:30)
+      (invocation (position 60:5 60:29) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (simple-var-ref (position 60:16 60:28) groupedByMap (position 60:16 60:28)))))
   )
 )

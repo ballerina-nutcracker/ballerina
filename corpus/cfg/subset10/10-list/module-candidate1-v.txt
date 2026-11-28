@@ -1,20 +1,22 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref g))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref h)
-          (tuple-type
-            (value-type string))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref nested)
-          (array-type
-            (tuple-type
-              (value-type string)) dimensions: 1 ([]))))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) g (position 26:16 26:17)))))
+    (expression-stmt (position 27:5 27:31)
+      (invocation (position 27:5 27:30) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-test-expr is (position 27:16 27:29)
+          (simple-var-ref (position 27:16 27:17) h (position 27:16 27:17))
+          (tuple-type (position 27:21 27:29)
+            (member (position 27:22 27:28)
+              (value-type (position 27:22 27:28) string)))))))
+    (expression-stmt (position 28:5 28:38)
+      (invocation (position 28:5 28:37) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (type-test-expr is (position 28:16 28:36)
+          (simple-var-ref (position 28:16 28:22) nested (position 28:16 28:22))
+          (array-type (position 28:26 28:36)
+            (tuple-type (position 28:26 28:34)
+              (member (position 28:27 28:33)
+                (value-type (position 28:27 28:33) string))) dimensions: 1 ([]))))))
   )
 )

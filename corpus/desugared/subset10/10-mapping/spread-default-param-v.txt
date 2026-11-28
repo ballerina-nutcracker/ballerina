@@ -1,402 +1,437 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as lang.map))
-  (variable defaultEvaluations (type
-    (value-type int)))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition P3
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
-      (field z
-        (value-type int))))
-  (class-definition Box
-    (variable value (type
-      (user-defined-type P3)))
-    (function init (
-      (variable p (type
-        (user-defined-type Point)))
-      (variable q (type
-        (user-defined-type P3)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))
-          (key-value
-            (literal z)
-            (literal 40)))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref q)))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref defaultEvaluations)
-        (literal 0))))
-  (function nextTag () (
-    (value-type int))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref defaultEvaluations)
-        (literal 1))
-      (return
-        (simple-var-ref defaultEvaluations))))
-  (function basePoint () (
-    (user-defined-type Point))
-    (expr-function-body
-      (mapping-constructor-expr
-        (key-value
-          (literal x)
-          (literal 1))
-        (key-value
-          (literal y)
-          (literal 2)))))
-  (function fromPrevious (
-    (variable p (type
-      (user-defined-type Point)))
-    (variable q (type
-      (user-defined-type P3)) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (simple-var-ref p))
-        (key-value
-          (literal z)
-          (literal 10)))))) (
-    (user-defined-type P3))
-    (expr-function-body
-      (simple-var-ref q)))
-  (function chained (
-    (variable p (type
-      (user-defined-type Point)))
-    (variable q (type
-      (user-defined-type P3)) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (simple-var-ref p))
-        (key-value
-          (literal z)
-          (literal 20)))))
-    (variable r (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int))) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (simple-var-ref q))
-        (key-value
-          (literal w)
-          (literal 30)))))) (
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type int)))
-    (expr-function-body
-      (simple-var-ref r)))
-  (function fromCall (
-    (variable p (type
-      (user-defined-type P3)) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (invocation basePoint ()))
-        (key-value
-          (literal z)
-          (invocation nextTag ())))))) (
-    (user-defined-type P3))
-    (expr-function-body
-      (simple-var-ref p)))
-  (function fresh (
-    (variable p (type
-      (user-defined-type Point)))
-    (variable m (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int))) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (simple-var-ref p)))))) (
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type int)))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal size))
-        (invocation lang.map length (
-          (simple-var-ref m))))
-      (return
-        (simple-var-ref m))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$1 (expr
-              (invocation $default$0 (
-                (simple-var-ref $desugar$0))))))
-          (invocation fromPrevious (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromPrevious (
-            (simple-var-ref p)
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 3))
-              (key-value
-                (literal y)
-                (literal 4))
-              (key-value
-                (literal z)
-                (literal 5))))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$2 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$3 (expr
-              (invocation $default$1 (
-                (simple-var-ref $desugar$2))))))
-          (var-def
-            (variable $desugar$4 (expr
-              (invocation $default$2 (
-                (simple-var-ref $desugar$2)
-                (simple-var-ref $desugar$3))))))
-          (invocation chained (
-            (simple-var-ref $desugar$2)
-            (simple-var-ref $desugar$3)
-            (simple-var-ref $desugar$4)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$5 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$6 (expr
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 6))
-                (key-value
-                  (literal y)
-                  (literal 7))
-                (key-value
-                  (literal z)
-                  (literal 8))))))
-          (var-def
-            (variable $desugar$7 (expr
-              (invocation $default$2 (
-                (simple-var-ref $desugar$5)
-                (simple-var-ref $desugar$6))))))
-          (invocation chained (
-            (simple-var-ref $desugar$5)
-            (simple-var-ref $desugar$6)
-            (simple-var-ref $desugar$7)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$8 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$9 (expr
-              (invocation $default$1 (
-                (simple-var-ref $desugar$8))))))
-          (var-def
-            (variable $desugar$10 (expr
-              (mapping-constructor-expr
-                (key-value
-                  (literal a)
-                  (literal 9))))))
-          (invocation chained (
-            (simple-var-ref $desugar$8)
-            (simple-var-ref $desugar$9)
-            (simple-var-ref $desugar$10)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$11 (expr
-              (invocation $default$3 ()))))
-          (invocation fromCall (
-            (simple-var-ref $desugar$11)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$12 (expr
-              (invocation $default$3 ()))))
-          (invocation fromCall (
-            (simple-var-ref $desugar$12)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation fromCall (
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 0))
-              (key-value
-                (literal y)
-                (literal 0))
-              (key-value
-                (literal z)
-                (literal 0))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref defaultEvaluations))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$13 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$14 (expr
-              (invocation $default$4 (
-                (simple-var-ref $desugar$13))))))
-          (invocation fresh (
-            (simple-var-ref $desugar$13)
-            (simple-var-ref $desugar$14)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$15 (expr
-              (simple-var-ref p))))
-          (var-def
-            (variable $desugar$16 (expr
-              (invocation $default$4 (
-                (simple-var-ref $desugar$15))))))
-          (invocation fresh (
-            (simple-var-ref $desugar$15)
-            (simple-var-ref $desugar$16)))))))
-      (var-def
-        (variable $desugar$17 (expr
-          (simple-var-ref p))))
-      (var-def
-        (variable $desugar$18 (expr
-          (invocation $default$5 (
-            (simple-var-ref $desugar$17))))))
-      (var-def
-        (variable defaulted (type
-          (user-defined-type Box)) (expr
-          (new (
-            (simple-var-ref $desugar$17)
-            (simple-var-ref $desugar$18))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref defaulted)
-            (literal value)))))
-      (var-def
-        (variable supplied (type
-          (user-defined-type Box)) (expr
-          (new (
-            (simple-var-ref p)
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 11))
-              (key-value
-                (literal y)
-                (literal 12))
-              (key-value
-                (literal z)
-                (literal 13))))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref supplied)
-            (literal value)))))))
-  (function $default$0 (
-    (variable p (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))
-          (key-value
-            (literal z)
-            (literal 10))))))
-  (function $default$1 (
-    (variable p (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))
-          (key-value
-            (literal z)
-            (literal 20))))))
-  (function $default$2 (
-    (variable p (type
-      (value-type )))
-    (variable q (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref q))
-          (key-value
-            (literal w)
-            (literal 30))))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (invocation basePoint ()))
-          (key-value
-            (literal z)
-            (invocation nextTag ()))))))
-  (function $default$4 (
-    (variable p (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))))))
-  (function $default$5 (
-    (variable p (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))
-          (key-value
-            (literal z)
-            (literal 40)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 50:17 50:27) lang (position 50:17 50:27) map (position 50:17 50:27) (as lang.map (position 50:17 50:27)))
+  (variable (position 30:1 30:28) defaultEvaluations (position 30:5 30:23) (type
+    (value-type (position 30:1 30:4) int)))
+  (type-definition (position 19:1 22:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 28:4) P3 (position 24:6 24:8)
+    (record-type (position 24:9 28:3)
+      (field (position 25:5 25:11) x
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:11) y
+        (value-type (position 26:5 26:8) int))
+      (field (position 27:5 27:11) z
+        (value-type (position 27:5 27:8) int))))
+  (class-definition (position 55:1 61:2) Box (position 55:7 55:10)
+    (variable (position 56:5 56:14) value (position 56:8 56:13) (type
+      (user-defined-type (position 56:5 56:7) P3 (position 56:5 56:7))))
+    (function (position 58:5 60:6) init (position 58:14 58:18) (
+      (variable (position 58:19 58:26) p (position 58:25 58:26) (type
+        (user-defined-type (position 58:19 58:24) Point (position 58:19 58:24))))
+      (variable (position 58:28 58:48) q (position 58:31 58:32) (type
+        (user-defined-type (position 58:28 58:30) P3 (position 58:28 58:30))) (expr
+        (mapping-constructor-expr (position 58:35 58:48)
+          (mapping-spread-field (position 58:36 58:40)
+            (simple-var-ref (position 58:39 58:40) p (position 58:39 58:40)))
+          (key-value (position 58:42 58:47)
+            (key (position 58:42 58:43)
+              (literal (position 58:42 58:43) z))
+            (literal (position 58:45 58:47) 40)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 58:50 60:6)
+        (assignment (position 59:9 59:24)
+          (index-based-access (position 59:9 59:19)
+            (simple-var-ref (position 59:9 59:13) self (position 59:9 59:13))
+            (literal (position 59:9 59:19) value))
+          (simple-var-ref (position 59:22 59:23) q (position 59:22 59:23))))))
+  (function (position 30:26 30:27) init (position <built-in>) () ()
+    (block-function-body (position 30:26 30:27)
+      (assignment (position 30:26 30:27)
+        (simple-var-ref (position 30:26 30:27) defaultEvaluations (position 30:5 30:23))
+        (literal (position 30:26 30:27) 0))))
+  (function (position 32:1 35:2) nextTag (position 32:10 32:17) () (
+    (return-type-desc (position 32:28 32:31)
+      (value-type (position 32:28 32:31) int)))
+    (block-function-body (position 32:32 35:2)
+      (compound-assignment (position 33:5 33:29) +
+        (simple-var-ref (position 33:5 33:23) defaultEvaluations (position 33:5 33:23))
+        (literal (position 33:27 33:28) 1))
+      (return (position 34:5 34:31)
+        (simple-var-ref (position 34:12 34:30) defaultEvaluations (position 34:12 34:30)))))
+  (function (position 37:1 37:61) basePoint (position 37:19 37:28) () (
+    (return-type-desc (position 37:39 37:44)
+      (user-defined-type (position 37:39 37:44) Point (position 37:39 37:44))))
+    (expr-function-body (position 37:45 37:61)
+      (mapping-constructor-expr (position 37:48 37:60)
+        (key-value (position 37:49 37:53)
+          (key (position 37:49 37:50)
+            (literal (position 37:49 37:50) x))
+          (literal (position 37:52 37:53) 1))
+        (key-value (position 37:55 37:59)
+          (key (position 37:55 37:56)
+            (literal (position 37:55 37:56) y))
+          (literal (position 37:58 37:59) 2)))))
+  (function (position 40:1 40:70) fromPrevious (position 40:10 40:22) (
+    (variable (position 40:23 40:30) p (position 40:29 40:30) (type
+      (user-defined-type (position 40:23 40:28) Point (position 40:23 40:28))))
+    (variable (position 40:32 40:52) q (position 40:35 40:36) (type
+      (user-defined-type (position 40:32 40:34) P3 (position 40:32 40:34))) (expr
+      (mapping-constructor-expr (position 40:39 40:52)
+        (mapping-spread-field (position 40:40 40:44)
+          (simple-var-ref (position 40:43 40:44) p (position 40:43 40:44)))
+        (key-value (position 40:46 40:51)
+          (key (position 40:46 40:47)
+            (literal (position 40:46 40:47) z))
+          (literal (position 40:49 40:51) 10)))))) (
+    (return-type-desc (position 40:62 40:64)
+      (user-defined-type (position 40:62 40:64) P3 (position 40:62 40:64))))
+    (expr-function-body (position 40:65 40:70)
+      (simple-var-ref (position 40:68 40:69) q (position 40:68 40:69))))
+  (function (position 43:1 43:99) chained (position 43:10 43:17) (
+    (variable (position 43:18 43:25) p (position 43:24 43:25) (type
+      (user-defined-type (position 43:18 43:23) Point (position 43:18 43:23))))
+    (variable (position 43:27 43:47) q (position 43:30 43:31) (type
+      (user-defined-type (position 43:27 43:29) P3 (position 43:27 43:29))) (expr
+      (mapping-constructor-expr (position 43:34 43:47)
+        (mapping-spread-field (position 43:35 43:39)
+          (simple-var-ref (position 43:38 43:39) p (position 43:38 43:39)))
+        (key-value (position 43:41 43:46)
+          (key (position 43:41 43:42)
+            (literal (position 43:41 43:42) z))
+          (literal (position 43:44 43:46) 20)))))
+    (variable (position 43:49 43:75) r (position 43:58 43:59) (type
+      (constrained-type (position 43:49 43:57)
+        (builtin-ref-type (position 43:49 43:57) map)
+        (value-type (position 43:53 43:56) int))) (expr
+      (mapping-constructor-expr (position 43:62 43:75)
+        (mapping-spread-field (position 43:63 43:67)
+          (simple-var-ref (position 43:66 43:67) q (position 43:66 43:67)))
+        (key-value (position 43:69 43:74)
+          (key (position 43:69 43:70)
+            (literal (position 43:69 43:70) w))
+          (literal (position 43:72 43:74) 30)))))) (
+    (return-type-desc (position 43:85 43:93)
+      (constrained-type (position 43:85 43:93)
+        (builtin-ref-type (position 43:85 43:93) map)
+        (value-type (position 43:89 43:92) int))))
+    (expr-function-body (position 43:94 43:99)
+      (simple-var-ref (position 43:97 43:98) r (position 43:97 43:98))))
+  (function (position 46:1 46:74) fromCall (position 46:10 46:18) (
+    (variable (position 46:19 46:56) p (position 46:22 46:23) (type
+      (user-defined-type (position 46:19 46:21) P3 (position 46:19 46:21))) (expr
+      (mapping-constructor-expr (position 46:26 46:56)
+        (mapping-spread-field (position 46:27 46:41)
+          (invocation (position 46:30 46:41) basePoint (position 46:30 46:39) ()))
+        (key-value (position 46:43 46:55)
+          (key (position 46:43 46:44)
+            (literal (position 46:43 46:44) z))
+          (invocation (position 46:46 46:55) nextTag (position 46:46 46:53) ())))))) (
+    (return-type-desc (position 46:66 46:68)
+      (user-defined-type (position 46:66 46:68) P3 (position 46:66 46:68))))
+    (expr-function-body (position 46:69 46:74)
+      (simple-var-ref (position 46:72 46:73) p (position 46:72 46:73))))
+  (function (position 49:1 52:2) fresh (position 49:10 49:15) (
+    (variable (position 49:16 49:23) p (position 49:22 49:23) (type
+      (user-defined-type (position 49:16 49:21) Point (position 49:16 49:21))))
+    (variable (position 49:25 49:44) m (position 49:34 49:35) (type
+      (constrained-type (position 49:25 49:33)
+        (builtin-ref-type (position 49:25 49:33) map)
+        (value-type (position 49:29 49:32) int))) (expr
+      (mapping-constructor-expr (position 49:38 49:44)
+        (mapping-spread-field (position 49:39 49:43)
+          (simple-var-ref (position 49:42 49:43) p (position 49:42 49:43))))))) (
+    (return-type-desc (position 49:54 49:62)
+      (constrained-type (position 49:54 49:62)
+        (builtin-ref-type (position 49:54 49:62) map)
+        (value-type (position 49:58 49:61) int))))
+    (block-function-body (position 49:63 52:2)
+      (assignment (position 50:5 50:28)
+        (index-based-access (position 50:5 50:14)
+          (simple-var-ref (position 50:5 50:6) m (position 50:5 50:6))
+          (literal (position 50:7 50:13) size))
+        (invocation (position 50:17 50:27) lang.map (position 50:17 50:27) length (position 50:19 50:25) (
+          (simple-var-ref (position 50:17 50:18) m (position 50:17 50:18)))))
+      (return (position 51:5 51:14)
+        (simple-var-ref (position 51:12 51:13) m (position 51:12 51:13)))))
+  (function (position 63:1 86:2) main (position 63:17 63:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 63:24 86:2)
+      (var-def (position 64:5 64:28)
+        (variable (position 64:5 64:28) p (position 64:11 64:12) (type
+          (user-defined-type (position 64:5 64:10) Point (position 64:5 64:10))) (expr
+          (mapping-constructor-expr (position 64:15 64:27)
+            (key-value (position 64:16 64:20)
+              (key (position 64:16 64:17)
+                (literal (position 64:16 64:17) x))
+              (literal (position 64:19 64:20) 1))
+            (key-value (position 64:22 64:26)
+              (key (position 64:22 64:23)
+                (literal (position 64:22 64:23) y))
+              (literal (position 64:25 64:26) 2))))))
+      (expression-stmt (position 66:5 66:33)
+        (invocation (position 66:5 66:32) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (expression-thunk (position 66:16 66:31)
+          (var-def (position 66:29 66:30)
+            (variable (position 66:29 66:30) $desugar$0 (position <built-in>) (expr
+              (simple-var-ref (position 66:29 66:30) p (position 66:29 66:30)))))
+          (var-def (position 66:16 66:31)
+            (variable (position 66:16 66:31) $desugar$1 (position <built-in>) (expr
+              (invocation (position 66:16 66:31) $default$0 (position <built-in>) (
+                (simple-var-ref (position 66:29 66:30) $desugar$0 (position <built-in>)))))))
+          (invocation (position 66:16 66:31) fromPrevious (position 66:16 66:28) (
+            (simple-var-ref (position 66:29 66:30) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 66:16 66:31) $desugar$1 (position <built-in>))))))))
+      (expression-stmt (position 67:5 67:53)
+        (invocation (position 67:5 67:52) io (position 67:5 67:7) println (position 67:8 67:15) (
+          (invocation (position 67:16 67:51) fromPrevious (position 67:16 67:28) (
+            (simple-var-ref (position 67:29 67:30) p (position 67:29 67:30))
+            (mapping-constructor-expr (position 67:32 67:50)
+              (key-value (position 67:33 67:37)
+                (key (position 67:33 67:34)
+                  (literal (position 67:33 67:34) x))
+                (literal (position 67:36 67:37) 3))
+              (key-value (position 67:39 67:43)
+                (key (position 67:39 67:40)
+                  (literal (position 67:39 67:40) y))
+                (literal (position 67:42 67:43) 4))
+              (key-value (position 67:45 67:49)
+                (key (position 67:45 67:46)
+                  (literal (position 67:45 67:46) z))
+                (literal (position 67:48 67:49) 5))))))))
+      (expression-stmt (position 69:5 69:28)
+        (invocation (position 69:5 69:27) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (expression-thunk (position 69:16 69:26)
+          (var-def (position 69:24 69:25)
+            (variable (position 69:24 69:25) $desugar$2 (position <built-in>) (expr
+              (simple-var-ref (position 69:24 69:25) p (position 69:24 69:25)))))
+          (var-def (position 69:16 69:26)
+            (variable (position 69:16 69:26) $desugar$3 (position <built-in>) (expr
+              (invocation (position 69:16 69:26) $default$1 (position <built-in>) (
+                (simple-var-ref (position 69:24 69:25) $desugar$2 (position <built-in>)))))))
+          (var-def (position 69:16 69:26)
+            (variable (position 69:16 69:26) $desugar$4 (position <built-in>) (expr
+              (invocation (position 69:16 69:26) $default$2 (position <built-in>) (
+                (simple-var-ref (position 69:24 69:25) $desugar$2 (position <built-in>))
+                (simple-var-ref (position 69:16 69:26) $desugar$3 (position <built-in>)))))))
+          (invocation (position 69:16 69:26) chained (position 69:16 69:23) (
+            (simple-var-ref (position 69:24 69:25) $desugar$2 (position <built-in>))
+            (simple-var-ref (position 69:16 69:26) $desugar$3 (position <built-in>))
+            (simple-var-ref (position 69:16 69:26) $desugar$4 (position <built-in>))))))))
+      (expression-stmt (position 70:5 70:48)
+        (invocation (position 70:5 70:47) io (position 70:5 70:7) println (position 70:8 70:15) (
+          (expression-thunk (position 70:16 70:46)
+          (var-def (position 70:24 70:25)
+            (variable (position 70:24 70:25) $desugar$5 (position <built-in>) (expr
+              (simple-var-ref (position 70:24 70:25) p (position 70:24 70:25)))))
+          (var-def (position 70:27 70:45)
+            (variable (position 70:27 70:45) $desugar$6 (position <built-in>) (expr
+              (mapping-constructor-expr (position 70:27 70:45)
+                (key-value (position 70:28 70:32)
+                  (key (position 70:28 70:29)
+                    (literal (position 70:28 70:29) x))
+                  (literal (position 70:31 70:32) 6))
+                (key-value (position 70:34 70:38)
+                  (key (position 70:34 70:35)
+                    (literal (position 70:34 70:35) y))
+                  (literal (position 70:37 70:38) 7))
+                (key-value (position 70:40 70:44)
+                  (key (position 70:40 70:41)
+                    (literal (position 70:40 70:41) z))
+                  (literal (position 70:43 70:44) 8))))))
+          (var-def (position 70:16 70:46)
+            (variable (position 70:16 70:46) $desugar$7 (position <built-in>) (expr
+              (invocation (position 70:16 70:46) $default$2 (position <built-in>) (
+                (simple-var-ref (position 70:24 70:25) $desugar$5 (position <built-in>))
+                (simple-var-ref (position 70:27 70:45) $desugar$6 (position <built-in>)))))))
+          (invocation (position 70:16 70:46) chained (position 70:16 70:23) (
+            (simple-var-ref (position 70:24 70:25) $desugar$5 (position <built-in>))
+            (simple-var-ref (position 70:27 70:45) $desugar$6 (position <built-in>))
+            (simple-var-ref (position 70:16 70:46) $desugar$7 (position <built-in>))))))))
+      (expression-stmt (position 71:5 71:40)
+        (invocation (position 71:5 71:39) io (position 71:5 71:7) println (position 71:8 71:15) (
+          (expression-thunk (position 71:16 71:38)
+          (var-def (position 71:24 71:25)
+            (variable (position 71:24 71:25) $desugar$8 (position <built-in>) (expr
+              (simple-var-ref (position 71:24 71:25) p (position 71:24 71:25)))))
+          (var-def (position 71:16 71:38)
+            (variable (position 71:16 71:38) $desugar$9 (position <built-in>) (expr
+              (invocation (position 71:16 71:38) $default$1 (position <built-in>) (
+                (simple-var-ref (position 71:24 71:25) $desugar$8 (position <built-in>)))))))
+          (var-def (position 71:31 71:37)
+            (variable (position 71:31 71:37) $desugar$10 (position <built-in>) (expr
+              (mapping-constructor-expr (position 71:31 71:37)
+                (key-value (position 71:32 71:36)
+                  (key (position 71:32 71:33)
+                    (literal (position 71:32 71:33) a))
+                  (literal (position 71:35 71:36) 9))))))
+          (invocation (position 71:16 71:38) chained (position 71:16 71:23) (
+            (simple-var-ref (position 71:24 71:25) $desugar$8 (position <built-in>))
+            (simple-var-ref (position 71:16 71:38) $desugar$9 (position <built-in>))
+            (simple-var-ref (position 71:31 71:37) $desugar$10 (position <built-in>))))))))
+      (expression-stmt (position 73:5 73:28)
+        (invocation (position 73:5 73:27) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (expression-thunk (position 73:16 73:26)
+          (var-def (position 73:16 73:26)
+            (variable (position 73:16 73:26) $desugar$11 (position <built-in>) (expr
+              (invocation (position 73:16 73:26) $default$3 (position <built-in>) ()))))
+          (invocation (position 73:16 73:26) fromCall (position 73:16 73:24) (
+            (simple-var-ref (position 73:16 73:26) $desugar$11 (position <built-in>))))))))
+      (expression-stmt (position 74:5 74:28)
+        (invocation (position 74:5 74:27) io (position 74:5 74:7) println (position 74:8 74:15) (
+          (expression-thunk (position 74:16 74:26)
+          (var-def (position 74:16 74:26)
+            (variable (position 74:16 74:26) $desugar$12 (position <built-in>) (expr
+              (invocation (position 74:16 74:26) $default$3 (position <built-in>) ()))))
+          (invocation (position 74:16 74:26) fromCall (position 74:16 74:24) (
+            (simple-var-ref (position 74:16 74:26) $desugar$12 (position <built-in>))))))))
+      (expression-stmt (position 75:5 75:46)
+        (invocation (position 75:5 75:45) io (position 75:5 75:7) println (position 75:8 75:15) (
+          (invocation (position 75:16 75:44) fromCall (position 75:16 75:24) (
+            (mapping-constructor-expr (position 75:25 75:43)
+              (key-value (position 75:26 75:30)
+                (key (position 75:26 75:27)
+                  (literal (position 75:26 75:27) x))
+                (literal (position 75:29 75:30) 0))
+              (key-value (position 75:32 75:36)
+                (key (position 75:32 75:33)
+                  (literal (position 75:32 75:33) y))
+                (literal (position 75:35 75:36) 0))
+              (key-value (position 75:38 75:42)
+                (key (position 75:38 75:39)
+                  (literal (position 75:38 75:39) z))
+                (literal (position 75:41 75:42) 0))))))))
+      (expression-stmt (position 76:5 76:36)
+        (invocation (position 76:5 76:35) io (position 76:5 76:7) println (position 76:8 76:15) (
+          (simple-var-ref (position 76:16 76:34) defaultEvaluations (position 76:16 76:34)))))
+      (expression-stmt (position 78:5 78:26)
+        (invocation (position 78:5 78:25) io (position 78:5 78:7) println (position 78:8 78:15) (
+          (expression-thunk (position 78:16 78:24)
+          (var-def (position 78:22 78:23)
+            (variable (position 78:22 78:23) $desugar$13 (position <built-in>) (expr
+              (simple-var-ref (position 78:22 78:23) p (position 78:22 78:23)))))
+          (var-def (position 78:16 78:24)
+            (variable (position 78:16 78:24) $desugar$14 (position <built-in>) (expr
+              (invocation (position 78:16 78:24) $default$4 (position <built-in>) (
+                (simple-var-ref (position 78:22 78:23) $desugar$13 (position <built-in>)))))))
+          (invocation (position 78:16 78:24) fresh (position 78:16 78:21) (
+            (simple-var-ref (position 78:22 78:23) $desugar$13 (position <built-in>))
+            (simple-var-ref (position 78:16 78:24) $desugar$14 (position <built-in>))))))))
+      (expression-stmt (position 79:5 79:26)
+        (invocation (position 79:5 79:25) io (position 79:5 79:7) println (position 79:8 79:15) (
+          (expression-thunk (position 79:16 79:24)
+          (var-def (position 79:22 79:23)
+            (variable (position 79:22 79:23) $desugar$15 (position <built-in>) (expr
+              (simple-var-ref (position 79:22 79:23) p (position 79:22 79:23)))))
+          (var-def (position 79:16 79:24)
+            (variable (position 79:16 79:24) $desugar$16 (position <built-in>) (expr
+              (invocation (position 79:16 79:24) $default$4 (position <built-in>) (
+                (simple-var-ref (position 79:22 79:23) $desugar$15 (position <built-in>)))))))
+          (invocation (position 79:16 79:24) fresh (position 79:16 79:21) (
+            (simple-var-ref (position 79:22 79:23) $desugar$15 (position <built-in>))
+            (simple-var-ref (position 79:16 79:24) $desugar$16 (position <built-in>))))))))
+      (var-def (position 81:26 81:27)
+        (variable (position 81:26 81:27) $desugar$17 (position <built-in>) (expr
+          (simple-var-ref (position 81:26 81:27) p (position 81:26 81:27)))))
+      (var-def (position 81:21 81:28)
+        (variable (position 81:21 81:28) $desugar$18 (position <built-in>) (expr
+          (invocation (position 81:21 81:28) $default$5 (position <built-in>) (
+            (simple-var-ref (position 81:26 81:27) $desugar$17 (position <built-in>)))))))
+      (var-def (position 81:5 81:29)
+        (variable (position 81:5 81:29) defaulted (position 81:9 81:18) (type
+          (user-defined-type (position 81:5 81:8) Box (position 81:5 81:8))) (expr
+          (new (position 81:21 81:28) (
+            (simple-var-ref (position 81:26 81:27) $desugar$17 (position <built-in>))
+            (simple-var-ref (position 81:21 81:28) $desugar$18 (position <built-in>)))))))
+      (expression-stmt (position 82:5 82:33)
+        (invocation (position 82:5 82:32) io (position 82:5 82:7) println (position 82:8 82:15) (
+          (index-based-access (position 82:16 82:31)
+            (simple-var-ref (position 82:16 82:25) defaulted (position 82:16 82:25))
+            (literal (position 82:16 82:31) value)))))
+      (var-def (position 84:5 84:51)
+        (variable (position 84:5 84:51) supplied (position 84:9 84:17) (type
+          (user-defined-type (position 84:5 84:8) Box (position 84:5 84:8))) (expr
+          (new (position 84:20 84:50) (
+            (simple-var-ref (position 84:25 84:26) p (position 84:25 84:26))
+            (mapping-constructor-expr (position 84:28 84:49)
+              (key-value (position 84:29 84:34)
+                (key (position 84:29 84:30)
+                  (literal (position 84:29 84:30) x))
+                (literal (position 84:32 84:34) 11))
+              (key-value (position 84:36 84:41)
+                (key (position 84:36 84:37)
+                  (literal (position 84:36 84:37) y))
+                (literal (position 84:39 84:41) 12))
+              (key-value (position 84:43 84:48)
+                (key (position 84:43 84:44)
+                  (literal (position 84:43 84:44) z))
+                (literal (position 84:46 84:48) 13))))))))
+      (expression-stmt (position 85:5 85:32)
+        (invocation (position 85:5 85:31) io (position 85:5 85:7) println (position 85:8 85:15) (
+          (index-based-access (position 85:16 85:30)
+            (simple-var-ref (position 85:16 85:24) supplied (position 85:16 85:24))
+            (literal (position 85:16 85:30) value)))))))
+  (function (position 40:39 40:52) $default$0 (position 40:39 40:52) (
+    (variable (position unknown) p (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 40:39 40:52)
+      (return (position 40:39 40:52)
+        (mapping-constructor-expr (position 40:39 40:52)
+          (mapping-spread-field (position 40:40 40:44)
+            (simple-var-ref (position 40:43 40:44) p (position 40:43 40:44)))
+          (key-value (position 40:46 40:51)
+            (key (position 40:46 40:47)
+              (literal (position 40:46 40:47) z))
+            (literal (position 40:49 40:51) 10))))))
+  (function (position 43:34 43:47) $default$1 (position 43:34 43:47) (
+    (variable (position unknown) p (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 43:34 43:47)
+      (return (position 43:34 43:47)
+        (mapping-constructor-expr (position 43:34 43:47)
+          (mapping-spread-field (position 43:35 43:39)
+            (simple-var-ref (position 43:38 43:39) p (position 43:38 43:39)))
+          (key-value (position 43:41 43:46)
+            (key (position 43:41 43:42)
+              (literal (position 43:41 43:42) z))
+            (literal (position 43:44 43:46) 20))))))
+  (function (position 43:62 43:75) $default$2 (position 43:62 43:75) (
+    (variable (position unknown) p (position <built-in>) (type
+      (value-type (position unknown) )))
+    (variable (position unknown) q (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 43:62 43:75)
+      (return (position 43:62 43:75)
+        (mapping-constructor-expr (position 43:62 43:75)
+          (mapping-spread-field (position 43:63 43:67)
+            (simple-var-ref (position 43:66 43:67) q (position 43:66 43:67)))
+          (key-value (position 43:69 43:74)
+            (key (position 43:69 43:70)
+              (literal (position 43:69 43:70) w))
+            (literal (position 43:72 43:74) 30))))))
+  (function (position 46:26 46:56) $default$3 (position 46:26 46:56) () ()
+    (block-function-body (position 46:26 46:56)
+      (return (position 46:26 46:56)
+        (mapping-constructor-expr (position 46:26 46:56)
+          (mapping-spread-field (position 46:27 46:41)
+            (invocation (position 46:30 46:41) basePoint (position 46:30 46:39) ()))
+          (key-value (position 46:43 46:55)
+            (key (position 46:43 46:44)
+              (literal (position 46:43 46:44) z))
+            (invocation (position 46:46 46:55) nextTag (position 46:46 46:53) ()))))))
+  (function (position 49:38 49:44) $default$4 (position 49:38 49:44) (
+    (variable (position unknown) p (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 49:38 49:44)
+      (return (position 49:38 49:44)
+        (mapping-constructor-expr (position 49:38 49:44)
+          (mapping-spread-field (position 49:39 49:43)
+            (simple-var-ref (position 49:42 49:43) p (position 49:42 49:43)))))))
+  (function (position 58:35 58:48) $default$5 (position 58:35 58:48) (
+    (variable (position unknown) p (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 58:35 58:48)
+      (return (position 58:35 58:48)
+        (mapping-constructor-expr (position 58:35 58:48)
+          (mapping-spread-field (position 58:36 58:40)
+            (simple-var-ref (position 58:39 58:40) p (position 58:39 58:40)))
+          (key-value (position 58:42 58:47)
+            (key (position 58:42 58:43)
+              (literal (position 58:42 58:43) z))
+            (literal (position 58:45 58:47) 40)))))))

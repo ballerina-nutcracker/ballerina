@@ -1,74 +1,75 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toLowerAscii (
-            (literal HÉLLO))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toUpperAscii (
-            (literal héllo))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toUpperAscii (
-            (literal ß))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toLowerAscii (
-            (literal ΣΟΦΟΣ))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toUpperAscii (
-            (literal 日本語))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toUpperAscii (
-            (literal aÉb))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal HÉLLO)
-            (literal héllo))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal HELLO)
-            (literal hello))))))
-      (var-def
-        (variable ctl (type
-          (value-type string)) (expr
-          (literal abc))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string length (
-            (simple-var-ref ctl))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string length (
-            (invocation lang.string trim (
-              (simple-var-ref ctl))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string trim (
-            (literal 	
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 52:16 52:47) lang (position 52:16 52:47) array (position 52:16 52:47) (as lang.array (position 52:16 52:47)))
+  (import-package (position unknown) ballerina (position 30:16 30:39) lang (position 30:16 30:39) string (position 30:16 30:39) (as lang.string (position 30:16 30:39)))
+  (function (position 28:1 53:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 53:2)
+      (expression-stmt (position 30:5 30:41)
+        (invocation (position 30:5 30:40) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:39) lang.string (position 30:16 30:39) toLowerAscii (position 30:25 30:37) (
+            (literal (position 30:16 30:24) HÉLLO))))))
+      (expression-stmt (position 31:5 31:41)
+        (invocation (position 31:5 31:40) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:39) lang.string (position 31:16 31:39) toUpperAscii (position 31:25 31:37) (
+            (literal (position 31:16 31:24) héllo))))))
+      (expression-stmt (position 32:5 32:37)
+        (invocation (position 32:5 32:36) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:35) lang.string (position 32:16 32:35) toUpperAscii (position 32:21 32:33) (
+            (literal (position 32:16 32:20) ß))))))
+      (expression-stmt (position 33:5 33:45)
+        (invocation (position 33:5 33:44) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:43) lang.string (position 33:16 33:43) toLowerAscii (position 33:29 33:41) (
+            (literal (position 33:16 33:28) ΣΟΦΟΣ))))))
+      (expression-stmt (position 34:5 34:44)
+        (invocation (position 34:5 34:43) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:42) lang.string (position 34:16 34:42) toUpperAscii (position 34:28 34:40) (
+            (literal (position 34:16 34:27) 日本語))))))
+      (expression-stmt (position 37:5 37:39)
+        (invocation (position 37:5 37:38) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:37) lang.string (position 37:16 37:37) toUpperAscii (position 37:23 37:35) (
+            (literal (position 37:16 37:22) aÉb))))))
+      (expression-stmt (position 40:5 40:58)
+        (invocation (position 40:5 40:57) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:56) lang.string (position 40:16 40:56) equalsIgnoreCaseAscii (position 40:25 40:46) (
+            (literal (position 40:16 40:24) HÉLLO)
+            (literal (position 40:47 40:55) héllo))))))
+      (expression-stmt (position 41:5 41:56)
+        (invocation (position 41:5 41:55) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:54) lang.string (position 41:16 41:54) equalsIgnoreCaseAscii (position 41:24 41:45) (
+            (literal (position 41:16 41:23) HELLO)
+            (literal (position 41:46 41:53) hello))))))
+      (var-def (position 44:5 44:40)
+        (variable (position 44:5 44:40) ctl (position 44:12 44:15) (type
+          (value-type (position 44:5 44:11) string)) (expr
+          (literal (position 44:18 44:39) abc))))
+      (expression-stmt (position 45:5 45:30)
+        (invocation (position 45:5 45:29) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (invocation (position 45:16 45:28) lang.string (position 45:16 45:28) length (position 45:20 45:26) (
+            (simple-var-ref (position 45:16 45:19) ctl (position 45:16 45:19)))))))
+      (expression-stmt (position 46:5 46:37)
+        (invocation (position 46:5 46:36) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (invocation (position 46:16 46:35) lang.string (position 46:16 46:35) length (position 46:27 46:33) (
+            (invocation (position 46:16 46:26) lang.string (position 46:16 46:26) trim (position 46:20 46:24) (
+              (simple-var-ref (position 46:16 46:19) ctl (position 46:16 46:19)))))))))
+      (expression-stmt (position 47:5 47:56)
+        (invocation (position 47:5 47:55) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:54) lang.string (position 47:16 47:54) trim (position 47:48 47:52) (
+            (literal (position 47:16 47:47) 	
  abc ))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string length (
-            (literal a😀b))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string substring (
-            (literal a😀b)
-            (literal 1)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.array length (
-            (invocation lang.string toBytes (
-              (literal héllo😀)))))))))))
+      (expression-stmt (position 50:5 50:35)
+        (invocation (position 50:5 50:34) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:33) lang.string (position 50:16 50:33) length (position 50:25 50:31) (
+            (literal (position 50:16 50:24) a😀b))))))
+      (expression-stmt (position 51:5 51:42)
+        (invocation (position 51:5 51:41) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:40) lang.string (position 51:16 51:40) substring (position 51:25 51:34) (
+            (literal (position 51:16 51:24) a😀b)
+            (literal (position 51:35 51:36) 1)
+            (literal (position 51:38 51:39) 2))))))
+      (expression-stmt (position 52:5 52:49)
+        (invocation (position 52:5 52:48) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:47) lang.array (position 52:16 52:47) length (position 52:39 52:45) (
+            (invocation (position 52:16 52:38) lang.string (position 52:16 52:38) toBytes (position 52:29 52:36) (
+              (literal (position 52:16 52:28) héllo😀)))))))))))

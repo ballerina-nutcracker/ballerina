@@ -1,52 +1,55 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition IntValue
-    (function init (
-      (variable value (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref value)))))))
-  (class-definition StringValue
-    (function init (
-      (variable value (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref value)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable fromConst (type
-          (union-type
-            (user-defined-type IntValue)
-            (user-defined-type StringValue))) (expr
-          (new (
-            (simple-var-ref laterConst))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref fromConst)
-            (user-defined-type IntValue)))))
-      (var-def
-        (variable fromGlobal (type
-          (union-type
-            (user-defined-type IntValue)
-            (user-defined-type StringValue))) (expr
-          (new (
-            (simple-var-ref laterGlobal))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref fromGlobal)
-            (user-defined-type StringValue)))))))
-  (const laterConst () (
-    (literal 1)))
-  (variable laterGlobal (expr
-    (literal s))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 19:63) IntValue (position 19:7 19:15)
+    (function (position 19:18 19:61) init (position 19:27 19:31) (
+      (variable (position 19:32 19:41) value (position 19:36 19:41) (type
+        (value-type (position 19:32 19:35) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 19:43 19:61)
+        (var-def (position 19:45 19:59)
+          (variable (position 19:45 19:59) _ (position 19:49 19:50) (expr
+            (simple-var-ref (position 19:53 19:58) value (position 19:53 19:58))))))))
+  (class-definition (position 20:1 20:69) StringValue (position 20:7 20:18)
+    (function (position 20:21 20:67) init (position 20:30 20:34) (
+      (variable (position 20:35 20:47) value (position 20:42 20:47) (type
+        (value-type (position 20:35 20:41) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:49 20:67)
+        (var-def (position 20:51 20:65)
+          (variable (position 20:51 20:65) _ (position 20:55 20:56) (expr
+            (simple-var-ref (position 20:59 20:64) value (position 20:59 20:64))))))))
+  (function (position 22:1 28:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 28:2)
+      (var-def (position 23:5 23:55)
+        (variable (position 23:5 23:55) fromConst (position 23:26 23:35) (type
+          (union-type (position 23:5 23:25)
+            (user-defined-type (position 23:5 23:13) IntValue (position 23:5 23:13))
+            (user-defined-type (position 23:14 23:25) StringValue (position 23:14 23:25)))) (expr
+          (new (position 23:38 23:54) (
+            (simple-var-ref (position 23:43 23:53) laterConst (position 23:43 23:53)))))))
+      (expression-stmt (position 24:5 24:39)
+        (invocation (position 24:5 24:38) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:37)
+            (simple-var-ref (position 24:16 24:25) fromConst (position 24:16 24:25))
+            (user-defined-type (position 24:29 24:37) IntValue (position 24:29 24:37))))))
+      (var-def (position 26:5 26:57)
+        (variable (position 26:5 26:57) fromGlobal (position 26:26 26:36) (type
+          (union-type (position 26:5 26:25)
+            (user-defined-type (position 26:5 26:13) IntValue (position 26:5 26:13))
+            (user-defined-type (position 26:14 26:25) StringValue (position 26:14 26:25)))) (expr
+          (new (position 26:39 26:56) (
+            (simple-var-ref (position 26:44 26:55) laterGlobal (position 26:44 26:55)))))))
+      (expression-stmt (position 27:5 27:43)
+        (invocation (position 27:5 27:42) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:41)
+            (simple-var-ref (position 27:16 27:26) fromGlobal (position 27:16 27:26))
+            (user-defined-type (position 27:30 27:41) StringValue (position 27:30 27:41))))))))
+  (const (position 30:1 30:22) laterConst (position 30:7 30:17) () (
+    (literal (position 30:20 30:21) 1)))
+  (variable (position 32:1 32:23) laterGlobal (position 32:5 32:16) (expr
+    (literal (position 32:19 32:22) s))))

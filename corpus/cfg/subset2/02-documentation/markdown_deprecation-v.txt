@@ -1,9 +1,9 @@
 (add
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 24:5 24:18)
+      (binary-expr (position 24:12 24:17) +
+        (simple-var-ref (position 24:12 24:13) x (position 24:12 24:13))
+        (simple-var-ref (position 24:16 24:17) y (position 24:16 24:17))))
   )
 )
 (main
@@ -11,13 +11,13 @@
 )
 (process
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref y))))
+    (var-def (position 34:5 34:15)
+      (variable (position 34:5 34:15) _ (position 34:9 34:10) (type
+        (value-type (position 34:5 34:8) int)) (expr
+        (simple-var-ref (position 34:13 34:14) x (position 34:13 34:14)))))
+    (var-def (position 35:5 35:15)
+      (variable (position 35:5 35:15) _ (position 35:9 35:10) (type
+        (value-type (position 35:5 35:8) int)) (expr
+        (simple-var-ref (position 35:13 35:14) y (position 35:13 35:14)))))
   )
 )

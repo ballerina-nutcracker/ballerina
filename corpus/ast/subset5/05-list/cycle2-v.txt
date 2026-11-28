@@ -1,19 +1,21 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition T
-    (union-type
-      (tuple-type
-        (user-defined-type T))
-      (value-type int)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (user-defined-type T)) (expr
-          (list-constructor-expr
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:16) T (position 19:6 19:7)
+    (union-type (position 19:8 19:15)
+      (tuple-type (position 19:8 19:11)
+        (member (position 19:9 19:10)
+          (user-defined-type (position 19:9 19:10) T (position 19:9 19:10))))
+      (value-type (position 19:12 19:15) int)))
+  (function (position 21:1 24:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 24:2)
+      (var-def (position 22:5 22:15)
+        (variable (position 22:5 22:15) t (position 22:7 22:8) (type
+          (user-defined-type (position 22:5 22:6) T (position 22:5 22:6))) (expr
+          (list-constructor-expr (position 22:11 22:14)
+            (literal (position 22:12 22:13) 1)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) t (position 23:16 23:17))))))))

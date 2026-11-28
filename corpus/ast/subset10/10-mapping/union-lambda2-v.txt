@@ -1,140 +1,155 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Inner1
-    (record-type
-      (field v
-        (array-type
-          (value-type int) dimensions: 1 ([])))
-      (field m
-        (value-type int))))
-  (type-definition Inner2
-    (record-type
-      (field v
-        (array-type
-          (value-type string) dimensions: 1 ([])))
-      (field m
-        (value-type string))))
-  (type-definition Outer1
-    (record-type
-      (field inner
-        (union-type
-          (user-defined-type Inner1)
-          (user-defined-type Inner2)))
-      (field tag
-        (value-type int))))
-  (type-definition Outer2
-    (record-type
-      (field inner
-        (union-type
-          (user-defined-type Inner1)
-          (user-defined-type Inner2)))
-      (field tag
-        (value-type string))))
-  (type-definition Pair1
-    (record-type
-      (field pair
-        (union-type
-          (tuple-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (value-type int))
-          (tuple-type
-            (array-type
-              (value-type string) dimensions: 1 ([]))
-            (value-type string))))
-      (field tag
-        (value-type int))))
-  (type-definition Pair2
-    (record-type
-      (field pair
-        (union-type
-          (tuple-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (value-type int))
-          (tuple-type
-            (array-type
-              (value-type string) dimensions: 1 ([]))
-            (value-type string))))
-      (field tag
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable arr (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable o (type
-          (union-type
-            (user-defined-type Outer1)
-            (user-defined-type Outer2))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal inner)
-              (mapping-constructor-expr
-                (key-value
-                  (literal v)
-                  (invocation map expr:
-                    (simple-var-ref arr) (
-                    (lambda
-                      (function $anonFunc$_0 (
-                        (variable x)) ()
-                        (expr-function-body
-                          (binary-expr +
-                            (simple-var-ref x)
-                            (literal 1))))))))
-                (key-value
-                  (literal m)
-                  (literal 1))))
-            (key-value
-              (literal tag)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref o))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref o)
-            (user-defined-type Outer1))
-          (literal  )
-          (type-test-expr is
-            (field-based-access inner
-              (simple-var-ref o))
-            (user-defined-type Inner1)))))
-      (var-def
-        (variable p (type
-          (union-type
-            (user-defined-type Pair1)
-            (user-defined-type Pair2))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal pair)
-              (list-constructor-expr
-                (invocation map expr:
-                  (simple-var-ref arr) (
-                  (lambda
-                    (function $anonFunc$_1 (
-                      (variable x)) ()
-                      (expr-function-body
-                        (binary-expr *
-                          (simple-var-ref x)
-                          (literal 10)))))))
-                (literal 1)))
-            (key-value
-              (literal tag)
-              (literal t))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref p))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref p)
-            (user-defined-type Pair2))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:42) Inner1 (position 19:6 19:12)
+    (record-type (position 19:13 19:41)
+      (field (position 19:23 19:31) v
+        (array-type (position 19:23 19:28)
+          (value-type (position 19:23 19:26) int) dimensions: 1 ([])))
+      (field (position 19:32 19:38) m
+        (value-type (position 19:32 19:35) int))))
+  (type-definition (position 21:1 21:48) Inner2 (position 21:6 21:12)
+    (record-type (position 21:13 21:47)
+      (field (position 21:23 21:34) v
+        (array-type (position 21:23 21:31)
+          (value-type (position 21:23 21:29) string) dimensions: 1 ([])))
+      (field (position 21:35 21:44) m
+        (value-type (position 21:35 21:41) string))))
+  (type-definition (position 23:1 23:56) Outer1 (position 23:6 23:12)
+    (record-type (position 23:13 23:55)
+      (field (position 23:23 23:43) inner
+        (union-type (position 23:23 23:36)
+          (user-defined-type (position 23:23 23:29) Inner1 (position 23:23 23:29))
+          (user-defined-type (position 23:30 23:36) Inner2 (position 23:30 23:36))))
+      (field (position 23:44 23:52) tag
+        (value-type (position 23:44 23:47) int))))
+  (type-definition (position 25:1 25:59) Outer2 (position 25:6 25:12)
+    (record-type (position 25:13 25:58)
+      (field (position 25:23 25:43) inner
+        (union-type (position 25:23 25:36)
+          (user-defined-type (position 25:23 25:29) Inner1 (position 25:23 25:29))
+          (user-defined-type (position 25:30 25:36) Inner2 (position 25:30 25:36))))
+      (field (position 25:44 25:55) tag
+        (value-type (position 25:44 25:50) string))))
+  (type-definition (position 27:1 27:72) Pair1 (position 27:6 27:11)
+    (record-type (position 27:12 27:71)
+      (field (position 27:22 27:59) pair
+        (union-type (position 27:22 27:53)
+          (tuple-type (position 27:22 27:34)
+            (member (position 27:23 27:28)
+              (array-type (position 27:23 27:28)
+                (value-type (position 27:23 27:26) int) dimensions: 1 ([])))
+            (member (position 27:30 27:33)
+              (value-type (position 27:30 27:33) int)))
+          (tuple-type (position 27:35 27:53)
+            (member (position 27:36 27:44)
+              (array-type (position 27:36 27:44)
+                (value-type (position 27:36 27:42) string) dimensions: 1 ([])))
+            (member (position 27:46 27:52)
+              (value-type (position 27:46 27:52) string)))))
+      (field (position 27:60 27:68) tag
+        (value-type (position 27:60 27:63) int))))
+  (type-definition (position 29:1 29:75) Pair2 (position 29:6 29:11)
+    (record-type (position 29:12 29:74)
+      (field (position 29:22 29:59) pair
+        (union-type (position 29:22 29:53)
+          (tuple-type (position 29:22 29:34)
+            (member (position 29:23 29:28)
+              (array-type (position 29:23 29:28)
+                (value-type (position 29:23 29:26) int) dimensions: 1 ([])))
+            (member (position 29:30 29:33)
+              (value-type (position 29:30 29:33) int)))
+          (tuple-type (position 29:35 29:53)
+            (member (position 29:36 29:44)
+              (array-type (position 29:36 29:44)
+                (value-type (position 29:36 29:42) string) dimensions: 1 ([])))
+            (member (position 29:46 29:52)
+              (value-type (position 29:46 29:52) string)))))
+      (field (position 29:60 29:71) tag
+        (value-type (position 29:60 29:66) string))))
+  (function (position 31:1 39:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 39:2)
+      (var-def (position 32:5 32:24)
+        (variable (position 32:5 32:24) arr (position 32:11 32:14) (type
+          (array-type (position 32:5 32:10)
+            (value-type (position 32:5 32:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 32:17 32:23)
+            (literal (position 32:18 32:19) 1)
+            (literal (position 32:21 32:22) 2)))))
+      (var-def (position 33:5 33:71)
+        (variable (position 33:5 33:71) o (position 33:19 33:20) (type
+          (union-type (position 33:5 33:18)
+            (user-defined-type (position 33:5 33:11) Outer1 (position 33:5 33:11))
+            (user-defined-type (position 33:12 33:18) Outer2 (position 33:12 33:18)))) (expr
+          (mapping-constructor-expr (position 33:23 33:70)
+            (key-value (position 33:24 33:61)
+              (key (position 33:24 33:29)
+                (literal (position 33:24 33:29) inner))
+              (mapping-constructor-expr (position 33:31 33:61)
+                (key-value (position 33:32 33:54)
+                  (key (position 33:32 33:33)
+                    (literal (position 33:32 33:33) v))
+                  (invocation (position 33:35 33:54) map (position 33:39 33:42) expr:
+                    (simple-var-ref (position 33:35 33:38) arr (position 33:35 33:38)) (
+                    (lambda (position 33:43 33:53)
+                      (function (position 33:43 33:53) $anonFunc$_0 (position <built-in>) (
+                        (variable (position 33:43 33:44) x (position 33:43 33:44))) ()
+                        (expr-function-body (position 33:48 33:53)
+                          (binary-expr (position 33:48 33:53) +
+                            (simple-var-ref (position 33:48 33:49) x (position 33:48 33:49))
+                            (literal (position 33:52 33:53) 1))))))))
+                (key-value (position 33:56 33:60)
+                  (key (position 33:56 33:57)
+                    (literal (position 33:56 33:57) m))
+                  (literal (position 33:59 33:60) 1))))
+            (key-value (position 33:63 33:69)
+              (key (position 33:63 33:66)
+                (literal (position 33:63 33:66) tag))
+              (literal (position 33:68 33:69) 1))))))
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:17) o (position 34:16 34:17)))))
+      (expression-stmt (position 35:5 35:53)
+        (invocation (position 35:5 35:52) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:27)
+            (simple-var-ref (position 35:16 35:17) o (position 35:16 35:17))
+            (user-defined-type (position 35:21 35:27) Outer1 (position 35:21 35:27)))
+          (literal (position 35:29 35:32)  )
+          (type-test-expr is (position 35:34 35:51)
+            (field-based-access (position 35:34 35:41) inner (position 35:36 35:41)
+              (simple-var-ref (position 35:34 35:35) o (position 35:34 35:35)))
+            (user-defined-type (position 35:45 35:51) Inner1 (position 35:45 35:51))))))
+      (var-def (position 36:5 36:65)
+        (variable (position 36:5 36:65) p (position 36:17 36:18) (type
+          (union-type (position 36:5 36:16)
+            (user-defined-type (position 36:5 36:10) Pair1 (position 36:5 36:10))
+            (user-defined-type (position 36:11 36:16) Pair2 (position 36:11 36:16)))) (expr
+          (mapping-constructor-expr (position 36:21 36:64)
+            (key-value (position 36:22 36:53)
+              (key (position 36:22 36:26)
+                (literal (position 36:22 36:26) pair))
+              (list-constructor-expr (position 36:28 36:53)
+                (invocation (position 36:29 36:49) map (position 36:33 36:36) expr:
+                  (simple-var-ref (position 36:29 36:32) arr (position 36:29 36:32)) (
+                  (lambda (position 36:37 36:48)
+                    (function (position 36:37 36:48) $anonFunc$_1 (position <built-in>) (
+                      (variable (position 36:37 36:38) x (position 36:37 36:38))) ()
+                      (expr-function-body (position 36:42 36:48)
+                        (binary-expr (position 36:42 36:48) *
+                          (simple-var-ref (position 36:42 36:43) x (position 36:42 36:43))
+                          (literal (position 36:46 36:48) 10)))))))
+                (literal (position 36:51 36:52) 1)))
+            (key-value (position 36:55 36:63)
+              (key (position 36:55 36:58)
+                (literal (position 36:55 36:58) tag))
+              (literal (position 36:60 36:63) t))))))
+      (expression-stmt (position 37:5 37:19)
+        (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:17) p (position 37:16 37:17)))))
+      (expression-stmt (position 38:5 38:28)
+        (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (type-test-expr is (position 38:16 38:26)
+            (simple-var-ref (position 38:16 38:17) p (position 38:16 38:17))
+            (user-defined-type (position 38:21 38:26) Pair2 (position 38:21 38:26)))))))))

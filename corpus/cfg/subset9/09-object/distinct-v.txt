@@ -1,94 +1,94 @@
 (DistinctPerson
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 31:9 31:26)
+        (field-based-access (position 31:9 31:18) name (position 31:14 31:18)
+          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+        (simple-var-ref (position 31:21 31:25) name (position 31:21 31:25)))
     )
   )
 )
 (EvenMoreDistinctPerson
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 55:9 55:26)
+        (field-based-access (position 55:9 55:18) name (position 55:14 55:18)
+          (simple-var-ref (position 55:9 55:13) self (position 55:9 55:13)))
+        (simple-var-ref (position 55:21 55:25) name (position 55:21 55:25)))
     )
   )
 )
 (Person
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 22:9 22:26)
+        (field-based-access (position 22:9 22:18) name (position 22:14 22:18)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (simple-var-ref (position 22:21 22:25) name (position 22:21 22:25)))
     )
   )
 )
 (SomeWhatDistinctPerson
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 43:9 43:26)
+        (field-based-access (position 43:9 43:18) name (position 43:14 43:18)
+          (simple-var-ref (position 43:9 43:13) self (position 43:9 43:13)))
+        (simple-var-ref (position 43:21 43:25) name (position 43:21 43:25)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable person (type
-        (user-defined-type Person)) (expr
-        (new (
-          (literal John Smith))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref person)
-          (user-defined-type DistinctPerson)))))
-    (var-def
-      (variable distinctPerson (type
-        (user-defined-type DistinctPerson)) (expr
-        (new (
-          (literal Alice Johnson))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref distinctPerson)
-          (user-defined-type Person)))))
-    (var-def
-      (variable someWhatDistinctPerson (type
-        (user-defined-type SomeWhatDistinctPerson)) (expr
-        (new (
-          (literal Michael Brown))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref someWhatDistinctPerson)
-          (user-defined-type DistinctPerson)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref distinctPerson)
-          (user-defined-type SomeWhatDistinctPerson)))))
-    (var-def
-      (variable evenMoreDistinctPerson (type
-        (user-defined-type EvenMoreDistinctPerson)) (expr
-        (new (
-          (literal Sarah Wilson))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref evenMoreDistinctPerson)
-          (user-defined-type DistinctPerson)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref distinctPerson)
-          (user-defined-type EvenMoreDistinctPerson)))))
+    (var-def (position 60:5 60:40)
+      (variable (position 60:5 60:40) person (position 60:12 60:18) (type
+        (user-defined-type (position 60:5 60:11) Person (position 60:5 60:11))) (expr
+        (new (position 60:21 60:39) (
+          (literal (position 60:26 60:38) John Smith))))))
+    (expression-stmt (position 61:5 61:42)
+      (invocation (position 61:5 61:41) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (type-test-expr is (position 61:16 61:40)
+          (simple-var-ref (position 61:16 61:22) person (position 61:16 61:22))
+          (user-defined-type (position 61:26 61:40) DistinctPerson (position 61:26 61:40))))))
+    (var-def (position 63:5 63:59)
+      (variable (position 63:5 63:59) distinctPerson (position 63:20 63:34) (type
+        (user-defined-type (position 63:5 63:19) DistinctPerson (position 63:5 63:19))) (expr
+        (new (position 63:37 63:58) (
+          (literal (position 63:42 63:57) Alice Johnson))))))
+    (expression-stmt (position 64:5 64:42)
+      (invocation (position 64:5 64:41) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (type-test-expr is (position 64:16 64:40)
+          (simple-var-ref (position 64:16 64:30) distinctPerson (position 64:16 64:30))
+          (user-defined-type (position 64:34 64:40) Person (position 64:34 64:40))))))
+    (var-def (position 66:5 66:75)
+      (variable (position 66:5 66:75) someWhatDistinctPerson (position 66:28 66:50) (type
+        (user-defined-type (position 66:5 66:27) SomeWhatDistinctPerson (position 66:5 66:27))) (expr
+        (new (position 66:53 66:74) (
+          (literal (position 66:58 66:73) Michael Brown))))))
+    (expression-stmt (position 67:5 67:58)
+      (invocation (position 67:5 67:57) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (type-test-expr is (position 67:16 67:56)
+          (simple-var-ref (position 67:16 67:38) someWhatDistinctPerson (position 67:16 67:38))
+          (user-defined-type (position 67:42 67:56) DistinctPerson (position 67:42 67:56))))))
+    (expression-stmt (position 68:5 68:58)
+      (invocation (position 68:5 68:57) io (position 68:5 68:7) println (position 68:8 68:15) (
+        (type-test-expr is (position 68:16 68:56)
+          (simple-var-ref (position 68:16 68:30) distinctPerson (position 68:16 68:30))
+          (user-defined-type (position 68:34 68:56) SomeWhatDistinctPerson (position 68:34 68:56))))))
+    (var-def (position 70:5 70:74)
+      (variable (position 70:5 70:74) evenMoreDistinctPerson (position 70:28 70:50) (type
+        (user-defined-type (position 70:5 70:27) EvenMoreDistinctPerson (position 70:5 70:27))) (expr
+        (new (position 70:53 70:73) (
+          (literal (position 70:58 70:72) Sarah Wilson))))))
+    (expression-stmt (position 71:5 71:58)
+      (invocation (position 71:5 71:57) io (position 71:5 71:7) println (position 71:8 71:15) (
+        (type-test-expr is (position 71:16 71:56)
+          (simple-var-ref (position 71:16 71:38) evenMoreDistinctPerson (position 71:16 71:38))
+          (user-defined-type (position 71:42 71:56) DistinctPerson (position 71:42 71:56))))))
+    (expression-stmt (position 72:5 72:58)
+      (invocation (position 72:5 72:57) io (position 72:5 72:7) println (position 72:8 72:15) (
+        (type-test-expr is (position 72:16 72:56)
+          (simple-var-ref (position 72:16 72:30) distinctPerson (position 72:16 72:30))
+          (user-defined-type (position 72:34 72:56) EvenMoreDistinctPerson (position 72:34 72:56))))))
   )
 )

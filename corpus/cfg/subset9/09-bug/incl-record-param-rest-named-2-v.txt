@@ -1,39 +1,42 @@
 (foo
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref config)
-          (literal name)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref age))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref config)
-          (literal city)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref config)
-          (literal country)))))
+    (expression-stmt (position 24:5 24:32)
+      (invocation (position 24:5 24:31) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (index-based-access (position 24:16 24:30)
+          (simple-var-ref (position 24:16 24:22) config (position 24:16 24:22))
+          (literal (position 24:23 24:29) name)))))
+    (expression-stmt (position 25:5 25:21)
+      (invocation (position 25:5 25:20) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:19) age (position 25:16 25:19)))))
+    (expression-stmt (position 26:5 26:32)
+      (invocation (position 26:5 26:31) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (index-based-access (position 26:16 26:30)
+          (simple-var-ref (position 26:16 26:22) config (position 26:16 26:22))
+          (literal (position 26:23 26:29) city)))))
+    (expression-stmt (position 27:5 27:35)
+      (invocation (position 27:5 27:34) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (index-based-access (position 27:16 27:33)
+          (simple-var-ref (position 27:16 27:22) config (position 27:16 27:22))
+          (literal (position 27:23 27:32) country)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo (
-        (literal 30)
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Alice))
-          (key-value
-            (literal city)
-            (literal New York))
-          (key-value
-            (literal country)
-            (literal USA))))))
+    (expression-stmt (position 31:5 31:71)
+      (invocation (position 31:5 31:70) foo (position 31:5 31:8) (
+        (literal (position 31:31 31:33) 30)
+        (mapping-constructor-expr (position 31:5 31:70)
+          (key-value (position 31:9 31:23)
+            (key (position 31:9 31:23)
+              (literal (position 31:9 31:23) name))
+            (literal (position 31:16 31:23) Alice))
+          (key-value (position 31:35 31:52)
+            (key (position 31:35 31:52)
+              (literal (position 31:35 31:52) city))
+            (literal (position 31:42 31:52) New York))
+          (key-value (position 31:54 31:69)
+            (key (position 31:54 31:69)
+              (literal (position 31:54 31:69) country))
+            (literal (position 31:64 31:69) USA))))))
   )
 )

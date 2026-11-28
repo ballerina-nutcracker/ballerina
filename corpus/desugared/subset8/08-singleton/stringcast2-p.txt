@@ -1,24 +1,25 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Color
-    (union-type
-      (union-type
-        (user-defined-type R)
-        (user-defined-type G))
-      (user-defined-type B)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal gren))))
-      (var-def
-        (variable c (type
-          (user-defined-type Color)) (expr
-          (type-conversion-expr
-            (simple-var-ref s)
-            (user-defined-type Color)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:18) Color (position 19:6 19:11)
+    (union-type (position 19:12 19:17)
+      (union-type (position 19:12 19:15)
+        (user-defined-type (position 19:12 19:13) R (position 19:12 19:13))
+        (user-defined-type (position 19:14 19:15) G (position 19:14 19:15)))
+      (user-defined-type (position 19:16 19:17) B (position 19:16 19:17))))
+  (function (position 25:1 29:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 29:2)
+      (var-def (position 26:5 26:23)
+        (variable (position 26:5 26:23) s (position 26:12 26:13) (type
+          (value-type (position 26:5 26:11) string)) (expr
+          (literal (position 26:16 26:22) gren))))
+      (var-def (position 27:5 27:24)
+        (variable (position 27:5 27:24) c (position 27:11 27:12) (type
+          (user-defined-type (position 27:5 27:10) Color (position 27:5 27:10))) (expr
+          (type-conversion-expr (position 27:15 27:23)
+            (simple-var-ref (position 27:22 27:23) s (position 27:22 27:23))
+            (user-defined-type (position 27:16 27:21) Color (position 27:16 27:21))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) c (position 28:16 28:17))))))))

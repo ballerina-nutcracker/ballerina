@@ -1,36 +1,37 @@
-(package
-  (import-package ballerina io (as io))
-  (variable A (type
-    (value-type int)))
-  (variable B (type
-    (value-type int)))
-  (variable C (type
-    (value-type int)))
-  (variable D (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref D)
-        (literal 5))
-      (assignment
-        (simple-var-ref C)
-        (binary-expr +
-          (simple-var-ref D)
-          (literal 1)))
-      (assignment
-        (simple-var-ref B)
-        (binary-expr *
-          (simple-var-ref C)
-          (literal 2)))
-      (assignment
-        (simple-var-ref A)
-        (binary-expr +
-          (simple-var-ref B)
-          (literal 1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A)))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (variable (position 20:1 20:15) A (position 20:5 20:6) (type
+    (value-type (position 20:1 20:4) int)))
+  (variable (position 21:1 21:15) B (position 21:5 21:6) (type
+    (value-type (position 21:1 21:4) int)))
+  (variable (position 22:1 22:15) C (position 22:5 22:6) (type
+    (value-type (position 22:1 22:4) int)))
+  (variable (position 23:1 23:11) D (position 23:5 23:6) (type
+    (value-type (position 23:1 23:4) int)))
+  (function (position 20:9 20:14) init (position <built-in>) () ()
+    (block-function-body (position 20:9 20:14)
+      (assignment (position 23:9 23:10)
+        (simple-var-ref (position 23:9 23:10) D (position 23:5 23:6))
+        (literal (position 23:9 23:10) 5))
+      (assignment (position 22:9 22:14)
+        (simple-var-ref (position 22:9 22:14) C (position 22:5 22:6))
+        (binary-expr (position 22:9 22:14) +
+          (simple-var-ref (position 22:9 22:10) D (position 22:9 22:10))
+          (literal (position 22:13 22:14) 1)))
+      (assignment (position 21:9 21:14)
+        (simple-var-ref (position 21:9 21:14) B (position 21:5 21:6))
+        (binary-expr (position 21:9 21:14) *
+          (simple-var-ref (position 21:9 21:10) C (position 21:9 21:10))
+          (literal (position 21:13 21:14) 2)))
+      (assignment (position 20:9 20:14)
+        (simple-var-ref (position 20:9 20:14) A (position 20:5 20:6))
+        (binary-expr (position 20:9 20:14) +
+          (simple-var-ref (position 20:9 20:10) B (position 20:9 20:10))
+          (literal (position 20:13 20:14) 1)))))
+  (function (position 25:1 27:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 27:2)
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) A (position 26:16 26:17))))))))

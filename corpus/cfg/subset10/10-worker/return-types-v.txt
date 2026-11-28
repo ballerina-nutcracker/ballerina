@@ -1,102 +1,110 @@
 (main
   (bb0 () ()
-    (named-worker nilWorker (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal nil))))))
-    (named-worker scalarWorker (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 42))))
-    (named-worker structuredWorker (
-      (user-defined-type Pair))
-      (block-function-body
-        (return
-          (mapping-constructor-expr
-            (key-value
-              (literal first)
-              (literal 1))
-            (key-value
-              (literal second)
-              (literal two))))))
-    (named-worker errorWorker (
-      (error-type))
-      (block-function-body
-        (return
-          (error-constructor-expr (
-            (literal normal error value))))))
-    (var-def
-      (variable nilResult (type
-        (value-type null)) (expr
-        (single-wait-action
-          (simple-var-ref nilWorker)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nilResult))))
-    (var-def
-      (variable scalar (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref scalarWorker)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref scalar))))
-    (var-def
-      (variable pair (type
-        (user-defined-type Pair)) (expr
-        (single-wait-action
-          (simple-var-ref structuredWorker)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access first
-          (simple-var-ref pair)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access second
-          (simple-var-ref pair)))))
-    (var-def
-      (variable e (type
-        (error-type)) (expr
-        (single-wait-action
-          (simple-var-ref errorWorker)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.error message (
-          (simple-var-ref e))))))
+    (named-worker (position 25:5 27:6) nilWorker (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 25:22 27:6)
+        (expression-stmt (position 26:9 26:27)
+          (invocation (position 26:9 26:26) io (position 26:9 26:11) println (position 26:12 26:19) (
+            (literal (position 26:20 26:25) nil))))))
+    (named-worker (position 28:5 30:6) scalarWorker (
+      (return-type-desc (position 28:33 28:36)
+        (value-type (position 28:33 28:36) int)))
+      (block-function-body (position 28:37 30:6)
+        (return (position 29:9 29:19)
+          (literal (position 29:16 29:18) 42))))
+    (named-worker (position 31:5 33:6) structuredWorker (
+      (return-type-desc (position 31:37 31:41)
+        (user-defined-type (position 31:37 31:41) Pair (position 31:37 31:41))))
+      (block-function-body (position 31:42 33:6)
+        (return (position 32:9 32:42)
+          (mapping-constructor-expr (position 32:16 32:41)
+            (key-value (position 32:17 32:25)
+              (key (position 32:17 32:22)
+                (literal (position 32:17 32:22) first))
+              (literal (position 32:24 32:25) 1))
+            (key-value (position 32:27 32:40)
+              (key (position 32:27 32:33)
+                (literal (position 32:27 32:33) second))
+              (literal (position 32:35 32:40) two))))))
+    (named-worker (position 34:5 36:6) errorWorker (
+      (return-type-desc (position 34:32 34:37)
+        (error-type (position 34:32 34:37))))
+      (block-function-body (position 34:38 36:6)
+        (return (position 35:9 35:44)
+          (error-constructor-expr (position 35:16 35:43) (
+            (literal (position 35:22 35:42) normal error value))))))
+    (var-def (position 38:5 38:35)
+      (variable (position 38:5 38:35) nilResult (position 38:8 38:17) (type
+        (value-type (position 38:5 38:7) null)) (expr
+        (single-wait-action (position 38:20 38:34)
+          (simple-var-ref (position 38:25 38:34) nilWorker (position 38:25 38:34))))))
+    (expression-stmt (position 39:5 39:27)
+      (invocation (position 39:5 39:26) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:25) nilResult (position 39:16 39:25)))))
+    (var-def (position 40:5 40:36)
+      (variable (position 40:5 40:36) scalar (position 40:9 40:15) (type
+        (value-type (position 40:5 40:8) int)) (expr
+        (single-wait-action (position 40:18 40:35)
+          (simple-var-ref (position 40:23 40:35) scalarWorker (position 40:23 40:35))))))
+    (expression-stmt (position 41:5 41:24)
+      (invocation (position 41:5 41:23) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:22) scalar (position 41:16 41:22)))))
+    (var-def (position 42:5 42:39)
+      (variable (position 42:5 42:39) pair (position 42:10 42:14) (type
+        (user-defined-type (position 42:5 42:9) Pair (position 42:5 42:9))) (expr
+        (single-wait-action (position 42:17 42:38)
+          (simple-var-ref (position 42:22 42:38) structuredWorker (position 42:22 42:38))))))
+    (expression-stmt (position 43:5 43:28)
+      (invocation (position 43:5 43:27) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (field-based-access (position 43:16 43:26) first (position 43:21 43:26)
+          (simple-var-ref (position 43:16 43:20) pair (position 43:16 43:20))))))
+    (expression-stmt (position 44:5 44:29)
+      (invocation (position 44:5 44:28) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (field-based-access (position 44:16 44:27) second (position 44:21 44:27)
+          (simple-var-ref (position 44:16 44:20) pair (position 44:16 44:20))))))
+    (var-def (position 45:5 45:32)
+      (variable (position 45:5 45:32) e (position 45:11 45:12) (type
+        (error-type (position 45:5 45:10))) (expr
+        (single-wait-action (position 45:15 45:31)
+          (simple-var-ref (position 45:20 45:31) errorWorker (position 45:20 45:31))))))
+    (expression-stmt (position 46:5 46:29)
+      (invocation (position 46:5 46:28) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (invocation (position 46:16 46:27) lang.error (position 46:16 46:27) message (position 46:18 46:25) (
+          (simple-var-ref (position 46:16 46:17) e (position 46:16 46:17)))))))
   )
 )
 (worker errorWorker
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal normal error value))))
+    (return (position 35:9 35:44)
+      (error-constructor-expr (position 35:16 35:43) (
+        (literal (position 35:22 35:42) normal error value))))
   )
 )
 (worker nilWorker
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal nil))))
+    (expression-stmt (position 26:9 26:27)
+      (invocation (position 26:9 26:26) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (literal (position 26:20 26:25) nil))))
   )
 )
 (worker scalarWorker
   (bb0 () ()
-    (return
-      (literal 42))
+    (return (position 29:9 29:19)
+      (literal (position 29:16 29:18) 42))
   )
 )
 (worker structuredWorker
   (bb0 () ()
-    (return
-      (mapping-constructor-expr
-        (key-value
-          (literal first)
-          (literal 1))
-        (key-value
-          (literal second)
-          (literal two))))
+    (return (position 32:9 32:42)
+      (mapping-constructor-expr (position 32:16 32:41)
+        (key-value (position 32:17 32:25)
+          (key (position 32:17 32:22)
+            (literal (position 32:17 32:22) first))
+          (literal (position 32:24 32:25) 1))
+        (key-value (position 32:27 32:40)
+          (key (position 32:27 32:33)
+            (literal (position 32:27 32:33) second))
+          (literal (position 32:35 32:40) two))))
   )
 )

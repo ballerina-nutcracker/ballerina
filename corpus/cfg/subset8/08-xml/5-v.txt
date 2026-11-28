@@ -1,43 +1,43 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type xml Element)) (expr
-        (xml-element-literal e
-          (xml-text-literal tt)))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type xml Element)) (expr
-        (xml-element-literal e2
-          (xml-sequence-literal
-            (xml-element-literal ee
-              (xml-text-literal tt))
-            (xml-element-literal xx
-              (xml-text-literal xx)))))))
-    (var-def
-      (variable e3 (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (binary-expr +
-          (simple-var-ref e1)
-          (simple-var-ref e2)))))
-    (var-def
-      (variable pe (type
-        (user-defined-type xml ProcessingInstruction)) (expr
-        (xml-pi-literal pe ))))
-    (var-def
-      (variable e4 (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (union-type
-            (user-defined-type xml Element)
-            (user-defined-type xml ProcessingInstruction)))) (expr
-        (binary-expr +
-          (simple-var-ref e3)
-          (simple-var-ref pe)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e4))))
+    (var-def (position 19:5 19:38)
+      (variable (position 19:5 19:38) e1 (position 19:17 19:19) (type
+        (user-defined-type (position 19:5 19:16) xml (position 19:5 19:8) Element (position 19:9 19:16))) (expr
+        (xml-element-literal (position 19:27 19:36) e
+          (xml-text-literal (position 19:30 19:32) tt)))))
+    (var-def (position 20:5 20:60)
+      (variable (position 20:5 20:60) e2 (position 20:17 20:19) (type
+        (user-defined-type (position 20:5 20:16) xml (position 20:5 20:8) Element (position 20:9 20:16))) (expr
+        (xml-element-literal (position 20:27 20:58) e2
+          (xml-sequence-literal (position 20:27 20:58)
+            (xml-element-literal (position 20:31 20:42) ee
+              (xml-text-literal (position 20:35 20:37) tt))
+            (xml-element-literal (position 20:42 20:53) xx
+              (xml-text-literal (position 20:46 20:48) xx)))))))
+    (var-def (position 21:5 21:35)
+      (variable (position 21:5 21:35) e3 (position 21:22 21:24) (type
+        (constrained-type (position 21:5 21:21)
+          (builtin-ref-type (position 21:5 21:21) xml)
+          (user-defined-type (position 21:9 21:20) xml (position 21:9 21:12) Element (position 21:13 21:20)))) (expr
+        (binary-expr (position 21:27 21:34) +
+          (simple-var-ref (position 21:27 21:29) e1 (position 21:27 21:29))
+          (simple-var-ref (position 21:32 21:34) e2 (position 21:32 21:34))))))
+    (var-def (position 22:5 22:49)
+      (variable (position 22:5 22:49) pe (position 22:31 22:33) (type
+        (user-defined-type (position 22:5 22:30) xml (position 22:5 22:8) ProcessingInstruction (position 22:9 22:30))) (expr
+        (xml-pi-literal (position 22:41 22:47) pe ))))
+    (var-def (position 23:5 23:61)
+      (variable (position 23:5 23:61) e4 (position 23:48 23:50) (type
+        (constrained-type (position 23:5 23:47)
+          (builtin-ref-type (position 23:5 23:47) xml)
+          (union-type (position 23:9 23:46)
+            (user-defined-type (position 23:9 23:20) xml (position 23:9 23:12) Element (position 23:13 23:20))
+            (user-defined-type (position 23:21 23:46) xml (position 23:21 23:24) ProcessingInstruction (position 23:25 23:46))))) (expr
+        (binary-expr (position 23:53 23:60) +
+          (simple-var-ref (position 23:53 23:55) e3 (position 23:53 23:55))
+          (simple-var-ref (position 23:58 23:60) pe (position 23:58 23:60))))))
+    (expression-stmt (position 24:5 24:20)
+      (invocation (position 24:5 24:19) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:18) e4 (position 24:16 24:18)))))
   )
 )

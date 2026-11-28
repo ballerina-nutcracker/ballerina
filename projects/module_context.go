@@ -413,7 +413,7 @@ func desugarModule(moduleCtx *moduleContext) {
 
 	compilationOptions := moduleCtx.project.BuildOptions().CompilationOptions()
 	if compilationOptions.DumpDesugaredAST() {
-		prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback}
+		prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback, DiagnosticEnv: compilerCtx.DiagnosticEnv()}
 		// Single write so concurrently compiled modules do not interleave.
 		fmt.Fprintf(os.Stderr, "\n==================BEGIN DESUGARED AST==================\n%s\n===================END DESUGARED AST===================\n",
 			strings.TrimSpace(prettyPrinter.Print(moduleCtx.bLangPkg)))
@@ -525,13 +525,7 @@ func parseDocumentsParallel(
 func buildCompilationUnits(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTrees []*st.SyntaxTree, compilationOptions CompilationOptions) []*ast.BLangCompilationUnit {
 	dumpRecoveredAST := compilationOptions.DumpRecoveredAST()
 	dumpAST := compilationOptions.DumpAST() || dumpRecoveredAST
-	var prettyPrinter ast.PrettyPrinter
-	if dumpAST {
-		prettyPrinter = ast.PrettyPrinter{
-			ShowNodeLocations: dumpRecoveredAST,
-			DiagnosticEnv:     cx.DiagnosticEnv(),
-		}
-	}
+	prettyPrinter := ast.PrettyPrinter{DiagnosticEnv: cx.DiagnosticEnv()}
 
 	compilationUnits := make([]*ast.BLangCompilationUnit, 0, len(syntaxTrees))
 	for _, st := range syntaxTrees {

@@ -17,17 +17,17 @@
 
 enum Palette RED, BLUE } // @error
 -- ast --
-(package
-  (const RED enum-member (
-    (value-type string)) (
-    (literal RED)))
-  (const BLUE enum-member (
-    (value-type string)) (
-    (literal BLUE)))
-  (type-definition Palette enum
-    (union-type
-      (user-defined-type RED)
-      (user-defined-type BLUE))))
+(package (position unknown)
+  (const (position 17:14 17:17) RED (position 17:14 17:17) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:14 17:17) RED)))
+  (const (position 17:19 17:24) BLUE (position 17:19 17:24) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:19 17:24) BLUE)))
+  (type-definition (position 1:1 18:1) Palette (position 17:6 17:14) enum
+    (union-type (position 1:1 18:1)
+      (user-defined-type (position 17:14 17:17) RED (position 17:14 17:17))
+      (user-defined-type (position 17:19 17:24) BLUE (position 17:19 17:24)))))
 -- stderr --
 error[SYNTAX_ERROR]: missing open brace token
   --> enum-missing-open-e.bal:17:14

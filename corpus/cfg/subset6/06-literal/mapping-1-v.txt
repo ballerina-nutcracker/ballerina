@@ -1,89 +1,102 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable fr (type
-        (user-defined-type FloatRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal y)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref fr))))
-    (var-def
-      (variable dr (type
-        (user-defined-type DecimalRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal amount)
-            (literal 100))
-          (key-value
-            (literal tax)
-            (literal 15))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref dr))))
-    (var-def
-      (variable mr (type
-        (user-defined-type MixedRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal count)
-            (literal 10))
-          (key-value
-            (literal ratio)
-            (literal 2))
-          (key-value
-            (literal price)
-            (literal 50))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref mr))))
-    (var-def
-      (variable dr2 (type
-        (user-defined-type DecimalRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal amount)
-            (literal 1.5))
-          (key-value
-            (literal tax)
-            (literal 0.5))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref dr2))))
-    (var-def
-      (variable mf (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type float))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref mf))))
-    (var-def
-      (variable md (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type decimal))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref md))))
+    (var-def (position 37:5 37:35)
+      (variable (position 37:5 37:35) fr (position 37:17 37:19) (type
+        (user-defined-type (position 37:5 37:16) FloatRecord (position 37:5 37:16))) (expr
+        (mapping-constructor-expr (position 37:22 37:34)
+          (key-value (position 37:23 37:27)
+            (key (position 37:23 37:24)
+              (literal (position 37:23 37:24) x))
+            (literal (position 37:26 37:27) 1))
+          (key-value (position 37:29 37:33)
+            (key (position 37:29 37:30)
+              (literal (position 37:29 37:30) y))
+            (literal (position 37:32 37:33) 2))))))
+    (expression-stmt (position 38:5 38:20)
+      (invocation (position 38:5 38:19) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:18) fr (position 38:16 38:18)))))
+    (var-def (position 41:5 41:47)
+      (variable (position 41:5 41:47) dr (position 41:19 41:21) (type
+        (user-defined-type (position 41:5 41:18) DecimalRecord (position 41:5 41:18))) (expr
+        (mapping-constructor-expr (position 41:24 41:46)
+          (key-value (position 41:25 41:36)
+            (key (position 41:25 41:31)
+              (literal (position 41:25 41:31) amount))
+            (literal (position 41:33 41:36) 100))
+          (key-value (position 41:38 41:45)
+            (key (position 41:38 41:41)
+              (literal (position 41:38 41:41) tax))
+            (literal (position 41:43 41:45) 15))))))
+    (expression-stmt (position 42:5 42:20)
+      (invocation (position 42:5 42:19) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:18) dr (position 42:16 42:18)))))
+    (var-def (position 45:5 45:55)
+      (variable (position 45:5 45:55) mr (position 45:17 45:19) (type
+        (user-defined-type (position 45:5 45:16) MixedRecord (position 45:5 45:16))) (expr
+        (mapping-constructor-expr (position 45:22 45:54)
+          (key-value (position 45:23 45:32)
+            (key (position 45:23 45:28)
+              (literal (position 45:23 45:28) count))
+            (literal (position 45:30 45:32) 10))
+          (key-value (position 45:34 45:42)
+            (key (position 45:34 45:39)
+              (literal (position 45:34 45:39) ratio))
+            (literal (position 45:41 45:42) 2))
+          (key-value (position 45:44 45:53)
+            (key (position 45:44 45:49)
+              (literal (position 45:44 45:49) price))
+            (literal (position 45:51 45:53) 50))))))
+    (expression-stmt (position 46:5 46:20)
+      (invocation (position 46:5 46:19) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (simple-var-ref (position 46:16 46:18) mr (position 46:16 46:18)))))
+    (var-def (position 49:5 49:49)
+      (variable (position 49:5 49:49) dr2 (position 49:19 49:22) (type
+        (user-defined-type (position 49:5 49:18) DecimalRecord (position 49:5 49:18))) (expr
+        (mapping-constructor-expr (position 49:25 49:48)
+          (key-value (position 49:26 49:37)
+            (key (position 49:26 49:32)
+              (literal (position 49:26 49:32) amount))
+            (literal (position 49:34 49:37) 1.5))
+          (key-value (position 49:39 49:47)
+            (key (position 49:39 49:42)
+              (literal (position 49:39 49:42) tax))
+            (literal (position 49:44 49:47) 0.5))))))
+    (expression-stmt (position 50:5 50:21)
+      (invocation (position 50:5 50:20) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (simple-var-ref (position 50:16 50:19) dr2 (position 50:16 50:19)))))
+    (var-def (position 53:5 53:34)
+      (variable (position 53:5 53:34) mf (position 53:16 53:18) (type
+        (constrained-type (position 53:5 53:15)
+          (builtin-ref-type (position 53:5 53:15) map)
+          (value-type (position 53:9 53:14) float))) (expr
+        (mapping-constructor-expr (position 53:21 53:33)
+          (key-value (position 53:22 53:26)
+            (key (position 53:22 53:23)
+              (literal (position 53:22 53:23) a))
+            (literal (position 53:25 53:26) 1))
+          (key-value (position 53:28 53:32)
+            (key (position 53:28 53:29)
+              (literal (position 53:28 53:29) b))
+            (literal (position 53:31 53:32) 2))))))
+    (expression-stmt (position 54:5 54:20)
+      (invocation (position 54:5 54:19) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:18) mf (position 54:16 54:18)))))
+    (var-def (position 57:5 57:36)
+      (variable (position 57:5 57:36) md (position 57:18 57:20) (type
+        (constrained-type (position 57:5 57:17)
+          (builtin-ref-type (position 57:5 57:17) map)
+          (value-type (position 57:9 57:16) decimal))) (expr
+        (mapping-constructor-expr (position 57:23 57:35)
+          (key-value (position 57:24 57:28)
+            (key (position 57:24 57:25)
+              (literal (position 57:24 57:25) a))
+            (literal (position 57:27 57:28) 1))
+          (key-value (position 57:30 57:34)
+            (key (position 57:30 57:31)
+              (literal (position 57:30 57:31) b))
+            (literal (position 57:33 57:34) 2))))))
+    (expression-stmt (position 58:5 58:20)
+      (invocation (position 58:5 58:19) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (simple-var-ref (position 58:16 58:18) md (position 58:16 58:18)))))
   )
 )

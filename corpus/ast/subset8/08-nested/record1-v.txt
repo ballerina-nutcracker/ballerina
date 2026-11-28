@@ -1,39 +1,44 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Person
-    (record-type
-      (field name
-        (user-defined-type Name))
-      (field age
-        (value-type int))))
-  (type-definition Name
-    (record-type
-      (field first
-        (value-type string))
-      (field last
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Person)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (mapping-constructor-expr
-                (key-value
-                  (literal first)
-                  (literal John))
-                (key-value
-                  (literal last)
-                  (literal Smith))))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref p)
-            (literal name))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:15) name
+        (user-defined-type (position 20:5 20:9) Name (position 20:5 20:9)))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) Name (position 24:6 24:10)
+    (record-type (position 24:11 27:3)
+      (field (position 25:5 25:18) first
+        (value-type (position 25:5 25:11) string))
+      (field (position 26:5 26:17) last
+        (value-type (position 26:5 26:11) string))))
+  (function (position 29:1 35:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 35:2)
+      (var-def (position 30:5 33:7)
+        (variable (position 30:5 33:7) p (position 30:12 30:13) (type
+          (user-defined-type (position 30:5 30:11) Person (position 30:5 30:11))) (expr
+          (mapping-constructor-expr (position 30:16 33:6)
+            (key-value (position 31:9 31:45)
+              (key (position 31:9 31:13)
+                (literal (position 31:9 31:13) name))
+              (mapping-constructor-expr (position 31:15 31:45)
+                (key-value (position 31:16 31:29)
+                  (key (position 31:16 31:21)
+                    (literal (position 31:16 31:21) first))
+                  (literal (position 31:23 31:29) John))
+                (key-value (position 31:31 31:44)
+                  (key (position 31:31 31:35)
+                    (literal (position 31:31 31:35) last))
+                  (literal (position 31:37 31:44) Smith))))
+            (key-value (position 32:9 32:16)
+              (key (position 32:9 32:12)
+                (literal (position 32:9 32:12) age))
+              (literal (position 32:14 32:16) 30))))))
+      (expression-stmt (position 34:5 34:27)
+        (invocation (position 34:5 34:26) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (index-based-access (position 34:16 34:25)
+            (simple-var-ref (position 34:16 34:17) p (position 34:16 34:17))
+            (literal (position 34:18 34:24) name))))))))

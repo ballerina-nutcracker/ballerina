@@ -1,27 +1,28 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (literal 3))))
-      (var-def
-        (variable inner (type
-          (value-type xml)) (expr
-          (xml-element-literal i))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-template-literal
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:15)
+        (variable (position 20:5 20:15) n (position 20:9 20:10) (type
+          (value-type (position 20:5 20:8) int)) (expr
+          (literal (position 20:13 20:14) 3))))
+      (var-def (position 21:5 21:28)
+        (variable (position 21:5 21:28) inner (position 21:9 21:14) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-element-literal (position 21:22 21:26) i))))
+      (var-def (position 22:5 22:55)
+        (variable (position 22:5 22:55) x (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) xml)) (expr
+          (xml-template-literal (position 22:13 22:54)
             (template-string "<root>n=")
-            (invocation lang.__internal escapeXMLContent (
-              (simple-var-ref n)))
+            (invocation (position 22:28 22:29) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 22:28 22:29) n (position 22:28 22:29))))
             (template-string ", inner=")
-            (simple-var-ref inner)
+            (simple-var-ref (position 22:40 22:45) inner (position 22:40 22:45))
             (template-string "</root>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17))))))))

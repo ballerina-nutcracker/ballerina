@@ -50,71 +50,80 @@ function readObject(MixedObject value) returns int => value.inheritedValue;
 function readRecord(MixedRecord value) returns int => value.inheritedValue;
 function readConsumer(ObjectConsumer value) returns int => value.read();
 -- ast --
-(package
-  (type-definition ObjectBase
-    (object-type
-      (field inheritedValue
-        (value-type int))))
-  (type-definition RecordBase
-    (record-type
-      (field inheritedValue
-        (value-type int))))
-  (type-definition NotStructured
-    (value-type int))
-  (type-definition MixedObject
-    (object-type
-      (field localValue
-        (value-type int))))
-  (type-definition MixedRecord
-    (record-type
-      (field localValue
-        (value-type int))))
-  (class-definition MixedClass
-    (function read () (
-      (value-type int))
-      (expr-function-body
-        (binary-expr +
-          (field-based-access inheritedValue
-            (simple-var-ref self))
-          (field-based-access missingClassReadValue
-            (simple-var-ref self))))))
-  (class-definition ObjectConsumer
-    (function read () (
-      (value-type int))
-      (expr-function-body
-        (binary-expr +
-          (field-based-access inheritedValue
-            (simple-var-ref self))
-          (field-based-access localValue
-            (simple-var-ref self))))))
-  (function readClass (
-    (variable value (type
-      (user-defined-type MixedClass)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation read expr:
-        (simple-var-ref value) ())))
-  (function readObject (
-    (variable value (type
-      (user-defined-type MixedObject)))) (
-    (value-type int))
-    (expr-function-body
-      (field-based-access inheritedValue
-        (simple-var-ref value))))
-  (function readRecord (
-    (variable value (type
-      (user-defined-type MixedRecord)))) (
-    (value-type int))
-    (expr-function-body
-      (field-based-access inheritedValue
-        (simple-var-ref value))))
-  (function readConsumer (
-    (variable value (type
-      (user-defined-type ObjectConsumer)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation read expr:
-        (simple-var-ref value) ()))))
+(package (position unknown)
+  (type-definition (position 1:1 20:1) ObjectBase (position 17:6 17:17)
+    (object-type (position 17:17 19:2)
+      (field (position 18:1 19:1) inheritedValue
+        (value-type (position 18:1 18:9) int))))
+  (type-definition (position 20:1 23:1) RecordBase (position 20:6 20:17)
+    (record-type (position 20:17 22:2)
+      (field (position 21:1 22:1) inheritedValue
+        (value-type (position 21:1 21:9) int))))
+  (type-definition (position 23:1 24:1) NotStructured (position 23:6 23:20)
+    (value-type (position 23:20 23:23) int))
+  (type-definition (position 31:1 37:1) MixedObject (position 31:6 31:18)
+    (object-type (position 31:18 36:2)
+      (field (position 35:1 36:1) localValue
+        (value-type (position 35:1 35:9) int))))
+  (type-definition (position 41:1 47:1) MixedRecord (position 41:6 41:18)
+    (record-type (position 41:18 46:2)
+      (user-defined-type (position 42:6 42:23) MissingRecordBase (position 42:6 42:23))
+      (user-defined-type (position 43:6 43:19) NotStructured (position 43:6 43:19))
+      (user-defined-type (position 44:6 44:16) RecordBase (position 44:6 44:16))
+      (field (position 45:1 46:1) localValue
+        (value-type (position 45:1 45:9) int))))
+  (class-definition (position 24:1 31:1) MixedClass (position 25:7 25:18)
+    (function (position 29:1 30:1) read (position 29:14 29:18) () (
+      (return-type-desc (position 29:29 29:33)
+        (value-type (position 29:29 29:33) int)))
+      (expr-function-body (position 29:33 30:1)
+        (binary-expr (position 29:36 29:84) +
+          (field-based-access (position 29:36 29:56) inheritedValue (position 29:41 29:56)
+            (simple-var-ref (position 29:36 29:40) self (position 29:36 29:40)))
+          (field-based-access (position 29:58 29:84) missingClassReadValue (position 29:63 29:84)
+            (simple-var-ref (position 29:58 29:62) self (position 29:58 29:62)))))))
+  (class-definition (position 37:1 41:1) ObjectConsumer (position 37:7 37:22)
+    (function (position 39:1 40:1) read (position 39:14 39:18) () (
+      (return-type-desc (position 39:29 39:33)
+        (value-type (position 39:29 39:33) int)))
+      (expr-function-body (position 39:33 40:1)
+        (binary-expr (position 39:36 39:73) +
+          (field-based-access (position 39:36 39:56) inheritedValue (position 39:41 39:56)
+            (simple-var-ref (position 39:36 39:40) self (position 39:36 39:40)))
+          (field-based-access (position 39:58 39:73) localValue (position 39:63 39:73)
+            (simple-var-ref (position 39:58 39:62) self (position 39:58 39:62)))))))
+  (function (position 47:1 48:1) readClass (position 47:10 47:19) (
+    (variable (position 47:20 47:36) value (position 47:31 47:36) (type
+      (user-defined-type (position 47:20 47:31) MixedClass (position 47:20 47:31))))) (
+    (return-type-desc (position 47:46 47:50)
+      (value-type (position 47:46 47:50) int)))
+    (expr-function-body (position 47:50 48:1)
+      (invocation (position 47:53 47:65) read (position 47:59 47:63) expr:
+        (simple-var-ref (position 47:53 47:58) value (position 47:53 47:58)) ())))
+  (function (position 48:1 49:1) readObject (position 48:10 48:20) (
+    (variable (position 48:21 48:38) value (position 48:33 48:38) (type
+      (user-defined-type (position 48:21 48:33) MixedObject (position 48:21 48:33))))) (
+    (return-type-desc (position 48:48 48:52)
+      (value-type (position 48:48 48:52) int)))
+    (expr-function-body (position 48:52 49:1)
+      (field-based-access (position 48:55 48:75) inheritedValue (position 48:61 48:75)
+        (simple-var-ref (position 48:55 48:60) value (position 48:55 48:60)))))
+  (function (position 49:1 50:1) readRecord (position 49:10 49:20) (
+    (variable (position 49:21 49:38) value (position 49:33 49:38) (type
+      (user-defined-type (position 49:21 49:33) MixedRecord (position 49:21 49:33))))) (
+    (return-type-desc (position 49:48 49:52)
+      (value-type (position 49:48 49:52) int)))
+    (expr-function-body (position 49:52 50:1)
+      (field-based-access (position 49:55 49:75) inheritedValue (position 49:61 49:75)
+        (simple-var-ref (position 49:55 49:60) value (position 49:55 49:60)))))
+  (function (position 50:1 51:1) readConsumer (position 50:10 50:22) (
+    (variable (position 50:23 50:43) value (position 50:38 50:43) (type
+      (user-defined-type (position 50:23 50:38) ObjectConsumer (position 50:23 50:38))))) (
+    (return-type-desc (position 50:53 50:57)
+      (value-type (position 50:53 50:57) int)))
+    (expr-function-body (position 50:57 51:1)
+      (invocation (position 50:60 50:72) read (position 50:66 50:70) expr:
+        (simple-var-ref (position 50:60 50:65) value (position 50:60 50:65)) ()))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown type: MissingClassBase
   --> inclusions-e.bal:26:6

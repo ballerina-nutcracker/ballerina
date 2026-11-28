@@ -1,91 +1,99 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function unionRet (
-    (variable val (type
-      (value-type int)))
-    (variable T (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type anydata))) (expr
-      (inferred-typedesc-default)))) (
-    (union-type
-      (user-defined-type T)
-      (error-type)))
-    (extern-function-body))
-  (function arrayRet (
-    (variable T (type
-      (value-type typedesc)) (expr
-      (inferred-typedesc-default)))) (
-    (array-type
-      (user-defined-type T) dimensions: 1 ([])))
-    (extern-function-body))
-  (function fixedArrayRet (
-    (variable T (type
-      (value-type typedesc)) (expr
-      (inferred-typedesc-default)))) (
-    (array-type
-      (user-defined-type T) dimensions: 1 ([
-      (literal 2)])))
-    (extern-function-body))
-  (function arrayInUnionRet (
-    (variable T (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type anydata))) (expr
-      (inferred-typedesc-default)))) (
-    (array-type
-      (union-type
-        (user-defined-type T)
-        (error-type)) dimensions: 1 ([])))
-    (extern-function-body))
-  (function nilUnionRet (
-    (variable T (type
-      (constrained-type
-        (value-type typedesc)
-        (union-type
-          (value-type int)
-          (value-type string)))) (expr
-      (inferred-typedesc-default)))) (
-    (union-type
-      (user-defined-type T)
-      (value-type null)))
-    (extern-function-body))
-  (function intersectionRet (
-    (variable T (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type anydata))) (expr
-      (inferred-typedesc-default)))) (
-    (union-type
-      (intersection-type
-        (user-defined-type T)
-        (value-type readonly))
-      (error-type)))
-    (extern-function-body))
-  (annotation Marker
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:81) unionRet (position 19:10 19:18) (
+    (variable (position 19:19 19:26) val (position 19:23 19:26) (type
+      (value-type (position 19:19 19:22) int)))
+    (variable (position 19:28 19:52) T (position 19:46 19:47) (type
+      (constrained-type (position 19:28 19:45)
+        (value-type (position 19:28 19:45) typedesc)
+        (value-type (position 19:37 19:44) anydata))) (expr
+      (inferred-typedesc-default (position 19:50 19:52))))) (
+    (return-type-desc (position 19:62 19:69)
+      (union-type (position 19:62 19:69)
+        (user-defined-type (position 19:62 19:63) T (position 19:62 19:63))
+        (error-type (position 19:64 19:69)))))
+    (extern-function-body (position 19:70 19:81)))
+  (function (position 21:1 21:59) arrayRet (position 21:10 21:18) (
+    (variable (position 21:19 21:34) T (position 21:28 21:29) (type
+      (value-type (position 21:19 21:27) typedesc)) (expr
+      (inferred-typedesc-default (position 21:32 21:34))))) (
+    (return-type-desc (position 21:44 21:47)
+      (array-type (position 21:44 21:47)
+        (user-defined-type (position 21:44 21:45) T (position 21:44 21:45)) dimensions: 1 ([]))))
+    (extern-function-body (position 21:48 21:59)))
+  (function (position 23:1 23:65) fixedArrayRet (position 23:10 23:23) (
+    (variable (position 23:24 23:39) T (position 23:33 23:34) (type
+      (value-type (position 23:24 23:32) typedesc)) (expr
+      (inferred-typedesc-default (position 23:37 23:39))))) (
+    (return-type-desc (position 23:49 23:53)
+      (array-type (position 23:49 23:53)
+        (user-defined-type (position 23:49 23:50) T (position 23:49 23:50)) dimensions: 1 ([
+        (literal (position 23:51 23:52) 2)]))))
+    (extern-function-body (position 23:54 23:65)))
+  (function (position 25:1 25:83) arrayInUnionRet (position 25:10 25:25) (
+    (variable (position 25:26 25:50) T (position 25:44 25:45) (type
+      (constrained-type (position 25:26 25:43)
+        (value-type (position 25:26 25:43) typedesc)
+        (value-type (position 25:35 25:42) anydata))) (expr
+      (inferred-typedesc-default (position 25:48 25:50))))) (
+    (return-type-desc (position 25:60 25:71)
+      (array-type (position 25:60 25:71)
+        (union-type (position 25:61 25:68)
+          (user-defined-type (position 25:61 25:62) T (position 25:61 25:62))
+          (error-type (position 25:63 25:68))) dimensions: 1 ([]))))
+    (extern-function-body (position 25:72 25:83)))
+  (function (position 27:1 27:73) nilUnionRet (position 27:10 27:21) (
+    (variable (position 27:22 27:49) T (position 27:43 27:44) (type
+      (constrained-type (position 27:22 27:42)
+        (value-type (position 27:22 27:42) typedesc)
+        (union-type (position 27:31 27:41)
+          (value-type (position 27:31 27:34) int)
+          (value-type (position 27:35 27:41) string)))) (expr
+      (inferred-typedesc-default (position 27:47 27:49))))) (
+    (return-type-desc (position 27:59 27:61)
+      (union-type (position 27:59 27:61)
+        (user-defined-type (position 27:59 27:60) T (position 27:59 27:60))
+        (value-type (position 27:60 27:61) null))))
+    (extern-function-body (position 27:62 27:73)))
+  (function (position 29:1 29:92) intersectionRet (position 29:10 29:25) (
+    (variable (position 29:26 29:50) T (position 29:44 29:45) (type
+      (constrained-type (position 29:26 29:43)
+        (value-type (position 29:26 29:43) typedesc)
+        (value-type (position 29:35 29:42) anydata))) (expr
+      (inferred-typedesc-default (position 29:48 29:50))))) (
+    (return-type-desc (position 29:60 29:80)
+      (union-type (position 29:60 29:80)
+        (intersection-type (position 29:61 29:73)
+          (user-defined-type (position 29:61 29:62) T (position 29:61 29:62))
+          (value-type (position 29:65 29:73) readonly))
+        (error-type (position 29:75 29:80)))))
+    (extern-function-body (position 29:81 29:92)))
+  (annotation (position 31:1 31:31) Marker (position 31:12 31:18)
     (attach-point function))
-  (annotation ReturnMarker
+  (annotation (position 33:1 33:35) ReturnMarker (position 33:12 33:24)
     (attach-point return))
-  (function annotatedRet (
-    (variable a (type
-      (value-type string)))
-    (variable T (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type anydata))) (expr
-      (inferred-typedesc-default)))) (
-    (annotation-attachment ReturnMarker
-      (literal true))
-    (union-type
-      (user-defined-type T)
-      (error-type)))
-    (extern-function-body)
-    (annotation-attachment Marker
-      (literal true)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal declared)))))))
+  (function (position 36:1 36:100) annotatedRet (position 36:10 36:22) (
+    (variable (position 36:23 36:31) a (position 36:30 36:31) (type
+      (value-type (position 36:23 36:29) string)))
+    (variable (position 36:33 36:57) T (position 36:51 36:52) (type
+      (constrained-type (position 36:33 36:50)
+        (value-type (position 36:33 36:50) typedesc)
+        (value-type (position 36:42 36:49) anydata))) (expr
+      (inferred-typedesc-default (position 36:55 36:57))))) (
+    (return-type-desc (position 36:81 36:88)
+      (annotation-attachment (position 36:67 36:80) ReturnMarker (position 36:68 36:80)
+        (literal (position 36:67 36:80) true))
+      (union-type (position 36:81 36:88)
+        (user-defined-type (position 36:81 36:82) T (position 36:81 36:82))
+        (error-type (position 36:83 36:88)))))
+    (extern-function-body (position 36:89 36:100))
+    (annotation-attachment (position 35:1 35:8) Marker (position 35:2 35:8)
+      (literal (position 35:1 35:8) true)))
+  (function (position 38:1 40:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 40:2)
+      (expression-stmt (position 39:5 39:28)
+        (invocation (position 39:5 39:27) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (literal (position 39:16 39:26) declared)))))))

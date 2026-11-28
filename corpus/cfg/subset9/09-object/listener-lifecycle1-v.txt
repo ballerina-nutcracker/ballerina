@@ -1,33 +1,33 @@
 (LifecycleListener
   (init
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener init))))
+      (expression-stmt (position 21:9 21:37)
+        (invocation (position 21:9 21:36) io (position 21:9 21:11) println (position 21:12 21:19) (
+          (literal (position 21:20 21:35) listener init))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (var-def (position 25:9 25:21)
+        (variable (position 25:9 25:21) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:20) svc (position 25:17 25:20)))))
+      (var-def (position 26:9 26:29)
+        (variable (position 26:9 26:29) _ (position 26:13 26:14) (expr
+          (simple-var-ref (position 26:17 26:28) attachPoint (position 26:17 26:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 30:9 30:21)
+        (variable (position 30:9 30:21) _ (position 30:13 30:14) (expr
+          (simple-var-ref (position 30:17 30:20) svc (position 30:17 30:20)))))
     )
   )
   (gracefulStop
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener graceful stop))))
+      (expression-stmt (position 38:9 38:46)
+        (invocation (position 38:9 38:45) io (position 38:9 38:11) println (position 38:12 38:19) (
+          (literal (position 38:20 38:44) listener graceful stop))))
     )
   )
   (immediateStop
@@ -35,23 +35,23 @@
   )
   (start
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener start))))
+      (expression-stmt (position 34:9 34:38)
+        (invocation (position 34:9 34:37) io (position 34:9 34:11) println (position 34:12 34:19) (
+          (literal (position 34:20 34:36) listener start))))
     )
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal main))))
+    (expression-stmt (position 48:5 48:24)
+      (invocation (position 48:5 48:23) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (literal (position 48:16 48:22) main))))
   )
 )
 (testMain
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal testMain))))
+    (expression-stmt (position 59:5 59:28)
+      (invocation (position 59:5 59:27) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (literal (position 59:16 59:26) testMain))))
   )
 )

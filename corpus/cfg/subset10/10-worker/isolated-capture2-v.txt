@@ -1,37 +1,38 @@
 (Counter
   (get
     (bb0 () ()
-      (return
-        (field-based-access n
-          (simple-var-ref self)))
+      (return (position 24:13 24:27)
+        (field-based-access (position 24:20 24:26) n (position 24:25 24:26)
+          (simple-var-ref (position 24:20 24:24) self (position 24:20 24:24))))
     )
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation read (
-          (new ()))))))
+    (expression-stmt (position 39:5 39:27)
+      (invocation (position 39:5 39:26) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (invocation (position 39:16 39:25) read (position 39:16 39:20) (
+          (new (position 39:21 39:24) ()))))))
   )
 )
 (read
   (bb0 () ()
-    (named-worker w (
-      (value-type int))
-      (block-function-body
-        (return
-          (invocation get expr:
-            (simple-var-ref c) ()))))
-    (return
-      (single-wait-action
-        (simple-var-ref w)))
+    (named-worker (position 32:5 34:6) w (
+      (return-type-desc (position 32:22 32:25)
+        (value-type (position 32:22 32:25) int)))
+      (block-function-body (position 32:26 34:6)
+        (return (position 33:9 33:24)
+          (invocation (position 33:16 33:23) get (position 33:18 33:21) expr:
+            (simple-var-ref (position 33:16 33:17) c (position 33:16 33:17)) ()))))
+    (return (position 35:5 35:19)
+      (single-wait-action (position 35:12 35:18)
+        (simple-var-ref (position 35:17 35:18) w (position 35:17 35:18))))
   )
 )
 (worker w
   (bb0 () ()
-    (return
-      (invocation get expr:
-        (simple-var-ref c) ()))
+    (return (position 33:9 33:24)
+      (invocation (position 33:16 33:23) get (position 33:18 33:21) expr:
+        (simple-var-ref (position 33:16 33:17) c (position 33:16 33:17)) ()))
   )
 )

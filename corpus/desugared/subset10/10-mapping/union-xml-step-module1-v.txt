@@ -1,72 +1,76 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang xml (as lang.xml))
-  (variable x (type
-    (value-type xml)))
-  (variable m (type
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))))
-  (type-definition A
-    (record-type
-      (field v
-        (value-type xml))
-      (field m
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field v
-        (value-type xml))
-      (field m
-        (value-type string))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref x)
-        (xml-element-literal root
-          (xml-element-literal a
-            (xml-text-literal 1))))
-      (assignment
-        (simple-var-ref m)
-        (mapping-constructor-expr
-          (key-value
-            (literal v)
-            (invocation lang.xml map (
-              (invocation lang.xml elements (
-                (simple-var-ref x)
-                (literal <nil>)))
-              (lambda
-                (function $xmlStep$$module$0 (
-                  (variable $xmlStepItem)) ()
-                  (expr-function-body
-                    (xml-filter-expression
-                      (invocation lang.xml getChildren (
-                        (simple-var-ref $xmlStepItem)))
-                      (xml-name-pattern-identifier a))))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-  (function show (
-    (variable v (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type A)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type B)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation show (
-          (simple-var-ref m))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref m)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 30:13 30:18) lang (position 30:13 30:18) xml (position 30:13 30:18) (as lang.xml (position 30:13 30:18)))
+  (variable (position 29:1 29:37) x (position 29:5 29:6) (type
+    (value-type (position 29:1 29:4) xml)))
+  (variable (position 30:1 30:26) m (position 30:5 30:6) (type
+    (union-type (position 30:1 30:4)
+      (user-defined-type (position 30:1 30:2) A (position 30:1 30:2))
+      (user-defined-type (position 30:3 30:4) B (position 30:3 30:4)))))
+  (type-definition (position 19:1 22:4) A (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:11) v
+        (value-type (position 20:5 20:8) xml))
+      (field (position 21:5 21:11) m
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) B (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:11) v
+        (value-type (position 25:5 25:8) xml))
+      (field (position 26:5 26:14) m
+        (value-type (position 26:5 26:11) string))))
+  (function (position 29:14 29:35) init (position <built-in>) () ()
+    (block-function-body (position 29:14 29:35)
+      (assignment (position 29:14 29:35)
+        (simple-var-ref (position 29:14 29:35) x (position 29:5 29:6))
+        (xml-element-literal (position 29:14 29:35) root
+          (xml-element-literal (position 29:20 29:28) a
+            (xml-text-literal (position 29:23 29:24) 1))))
+      (assignment (position 30:9 30:25)
+        (simple-var-ref (position 30:9 30:25) m (position 30:5 30:6))
+        (mapping-constructor-expr (position 30:9 30:25)
+          (key-value (position 30:10 30:18)
+            (key (position 30:10 30:11)
+              (literal (position 30:10 30:11) v))
+            (invocation (position 30:13 30:18) lang.xml (position 30:13 30:18) map (position 30:13 30:18) (
+              (invocation (position 30:13 30:18) lang.xml (position 30:13 30:18) elements (position 30:13 30:18) (
+                (simple-var-ref (position 30:13 30:14) x (position 30:13 30:14))
+                (literal (position 30:13 30:18) <nil>)))
+              (lambda (position 30:13 30:18)
+                (function (position 30:13 30:18) $xmlStep$$module$0 (position 30:13 30:18) (
+                  (variable (position 30:13 30:18) $xmlStepItem (position 30:13 30:18))) ()
+                  (expr-function-body (position 30:13 30:18)
+                    (xml-filter-expression (position 30:14 30:18)
+                      (invocation (position 30:13 30:18) lang.xml (position 30:13 30:18) getChildren (position 30:13 30:18) (
+                        (simple-var-ref (position 30:13 30:18) $xmlStepItem (position 30:13 30:18))))
+                      (xml-name-pattern-identifier a (position 30:16 30:17)))))))))
+          (key-value (position 30:20 30:24)
+            (key (position 30:20 30:21)
+              (literal (position 30:20 30:21) m))
+            (literal (position 30:23 30:24) 1))))))
+  (function (position 32:1 35:2) show (position 32:10 32:14) (
+    (variable (position 32:15 32:20) v (position 32:19 32:20) (type
+      (value-type (position 32:15 32:18) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:22 35:2)
+      (expression-stmt (position 33:5 33:24)
+        (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (type-test-expr is (position 33:16 33:22)
+            (simple-var-ref (position 33:16 33:17) v (position 33:16 33:17))
+            (user-defined-type (position 33:21 33:22) A (position 33:21 33:22))))))
+      (expression-stmt (position 34:5 34:24)
+        (invocation (position 34:5 34:23) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (type-test-expr is (position 34:16 34:22)
+            (simple-var-ref (position 34:16 34:17) v (position 34:16 34:17))
+            (user-defined-type (position 34:21 34:22) B (position 34:21 34:22))))))))
+  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 40:2)
+      (expression-stmt (position 38:5 38:13)
+        (invocation (position 38:5 38:12) show (position 38:5 38:9) (
+          (simple-var-ref (position 38:10 38:11) m (position 38:10 38:11)))))
+      (expression-stmt (position 39:5 39:19)
+        (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:17) m (position 39:16 39:17))))))))

@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation show (
-        (simple-var-ref m))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref m))))
+    (expression-stmt (position 38:5 38:13)
+      (invocation (position 38:5 38:12) show (position 38:5 38:9) (
+        (simple-var-ref (position 38:10 38:11) m (position 38:10 38:11)))))
+    (expression-stmt (position 39:5 39:19)
+      (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:17) m (position 39:16 39:17)))))
   )
 )
 (show
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type A)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type B)))))
+    (expression-stmt (position 33:5 33:24)
+      (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (type-test-expr is (position 33:16 33:22)
+          (simple-var-ref (position 33:16 33:17) v (position 33:16 33:17))
+          (user-defined-type (position 33:21 33:22) A (position 33:21 33:22))))))
+    (expression-stmt (position 34:5 34:24)
+      (invocation (position 34:5 34:23) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (type-test-expr is (position 34:16 34:22)
+          (simple-var-ref (position 34:16 34:17) v (position 34:16 34:17))
+          (user-defined-type (position 34:21 34:22) B (position 34:21 34:22))))))
   )
 )

@@ -1,34 +1,34 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable runtimeValue (type
-        (union-type
-          (user-defined-type Info)
-          (value-type null))) (expr
-        (annot-access-expr runtimeInfo
-          (simple-var-ref Person)))))
-    (type-test-expr is
-      (simple-var-ref runtimeValue)
-      (user-defined-type Info))
+    (var-def (position 33:5 33:46)
+      (variable (position 33:5 33:46) runtimeValue (position 33:11 33:23) (type
+        (union-type (position 33:5 33:10)
+          (user-defined-type (position 33:5 33:9) Info (position 33:5 33:9))
+          (value-type (position 33:9 33:10) null))) (expr
+        (annot-access-expr (position 33:26 33:45) runtimeInfo (position 33:34 33:45)
+          (simple-var-ref (position 33:26 33:32) Person (position 33:26 33:32))))))
+    (type-test-expr is (position 34:8 34:28)
+      (simple-var-ref (position 34:8 34:20) runtimeValue (position 34:8 34:20))
+      (user-defined-type (position 34:24 34:28) Info (position 34:24 34:28)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access label
-          (simple-var-ref runtimeValue)))))
+    (expression-stmt (position 35:9 35:40)
+      (invocation (position 35:9 35:39) io (position 35:9 35:11) println (position 35:12 35:19) (
+        (field-based-access (position 35:20 35:38) label (position 35:33 35:38)
+          (simple-var-ref (position 35:20 35:32) runtimeValue (position 35:20 35:32))))))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable sourceValue (type
-        (union-type
-          (user-defined-type Info)
-          (value-type null))) (expr
-        (annot-access-expr sourceInfo
-          (simple-var-ref Person)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref sourceValue)
-          (value-type null)))))
+    (var-def (position 38:5 38:44)
+      (variable (position 38:5 38:44) sourceValue (position 38:11 38:22) (type
+        (union-type (position 38:5 38:10)
+          (user-defined-type (position 38:5 38:9) Info (position 38:5 38:9))
+          (value-type (position 38:9 38:10) null))) (expr
+        (annot-access-expr (position 38:25 38:43) sourceInfo (position 38:33 38:43)
+          (simple-var-ref (position 38:25 38:31) Person (position 38:25 38:31))))))
+    (expression-stmt (position 39:5 39:35)
+      (invocation (position 39:5 39:34) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (type-test-expr is (position 39:16 39:33)
+          (simple-var-ref (position 39:16 39:27) sourceValue (position 39:16 39:27))
+          (value-type (position 39:31 39:33) null)))))
   )
 )

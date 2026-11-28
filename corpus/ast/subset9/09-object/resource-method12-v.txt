@@ -1,36 +1,39 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Base
-    (variable tag (type
-      (value-type int)) (expr
-      (literal 1)))
-    (resource-function get name:items
-      (param id
-        (value-type string))
-      (value-type null)
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (binary-expr +
-              (literal Base get )
-              (simple-var-ref id))))))))
-  (class-definition Derived
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access tag
-            (simple-var-ref self))
-          (literal 2)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable d (type
-          (user-defined-type Derived)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access tag
-            (simple-var-ref d))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 24:2) Base (position 18:14 18:18)
+    (variable (position 19:5 19:17) tag (position 19:9 19:12) (type
+      (value-type (position 19:5 19:8) int)) (expr
+      (literal (position 19:15 19:16) 1)))
+    (resource-function (position 21:5 23:6) get (position 21:23 21:26) name:items (position 21:27 21:32)
+      (param (position 21:33 21:44) id
+        (value-type (position 21:34 21:40) string))
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null))
+      (block-function-body (position 21:47 23:6)
+        (expression-stmt (position 22:9 22:38)
+          (invocation (position 22:9 22:37) io (position 22:9 22:11) println (position 22:12 22:19) (
+            (binary-expr (position 22:20 22:36) +
+              (literal (position 22:20 22:31) Base get )
+              (simple-var-ref (position 22:34 22:36) id (position 22:34 22:36)))))))))
+  (class-definition (position 29:1 35:2) Derived (position 29:14 29:21)
+    (function (position 32:5 34:6) init (position 32:14 32:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 32:21 34:6)
+        (assignment (position 33:9 33:22)
+          (field-based-access (position 33:9 33:17) tag (position 33:14 33:17)
+            (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+          (literal (position 33:20 33:21) 2)))))
+  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 40:2)
+      (var-def (position 38:5 38:24)
+        (variable (position 38:5 38:24) d (position 38:13 38:14) (type
+          (user-defined-type (position 38:5 38:12) Derived (position 38:5 38:12))) (expr
+          (new (position 38:17 38:23) ()))))
+      (expression-stmt (position 39:5 39:23)
+        (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (field-based-access (position 39:16 39:21) tag (position 39:18 39:21)
+            (simple-var-ref (position 39:16 39:17) d (position 39:16 39:17)))))))))

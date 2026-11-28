@@ -1,73 +1,80 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition Foo
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable x (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (simple-var-ref x))))
-    (function getX () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))))))
-  (class-definition Bar
-    (variable y (type
-      (value-type int)))
-    (function init (
-      (variable y (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal y))
-          (simple-var-ref y))))
-    (function $remote$getY () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal y))))))
-  (function callMethod () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Foo)) (expr
-          (new (
-            (literal 10))))))
-      (return
-        (invocation getX expr:
-          (simple-var-ref f) ()))))
-  (function callRemoteMethod () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (user-defined-type Bar)) (expr
-          (new (
-            (literal 20))))))
-      (return
-        (remote-method-call getY expr:
-          (simple-var-ref b) ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation callMethod ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation callRemoteMethod ())))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (class-definition (position 20:1 30:2) Foo (position 20:7 20:10)
+    (variable (position 21:5 21:19) x (position 21:17 21:18) (type
+      (value-type (position 21:13 21:16) int)))
+    (function (position 23:5 25:6) init (position 23:23 23:27) (
+      (variable (position 23:28 23:33) x (position 23:32 23:33) (type
+        (value-type (position 23:28 23:31) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:35 25:6)
+        (assignment (position 24:9 24:20)
+          (index-based-access (position 24:9 24:15)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13))
+            (literal (position 24:9 24:15) x))
+          (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19)))))
+    (function (position 27:5 29:6) getX (position 27:23 27:27) () (
+      (return-type-desc (position 27:38 27:41)
+        (value-type (position 27:38 27:41) int)))
+      (block-function-body (position 27:42 29:6)
+        (return (position 28:9 28:23)
+          (index-based-access (position 28:16 28:22)
+            (simple-var-ref (position 28:16 28:20) self (position 28:16 28:20))
+            (literal (position 28:16 28:22) x))))))
+  (class-definition (position 32:1 42:2) Bar (position 32:14 32:17)
+    (variable (position 33:5 33:19) y (position 33:17 33:18) (type
+      (value-type (position 33:13 33:16) int)))
+    (function (position 35:5 37:6) init (position 35:23 35:27) (
+      (variable (position 35:28 35:33) y (position 35:32 35:33) (type
+        (value-type (position 35:28 35:31) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 35:35 37:6)
+        (assignment (position 36:9 36:20)
+          (index-based-access (position 36:9 36:15)
+            (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13))
+            (literal (position 36:9 36:15) y))
+          (simple-var-ref (position 36:18 36:19) y (position 36:18 36:19)))))
+    (function (position 39:5 41:6) $remote$getY (position 39:30 39:34) () (
+      (return-type-desc (position 39:45 39:48)
+        (value-type (position 39:45 39:48) int)))
+      (block-function-body (position 39:49 41:6)
+        (return (position 40:9 40:23)
+          (index-based-access (position 40:16 40:22)
+            (simple-var-ref (position 40:16 40:20) self (position 40:16 40:20))
+            (literal (position 40:16 40:22) y))))))
+  (function (position 44:1 47:2) callMethod (position 44:19 44:29) () (
+    (return-type-desc (position 44:40 44:43)
+      (value-type (position 44:40 44:43) int)))
+    (block-function-body (position 44:44 47:2)
+      (var-def (position 45:5 45:21)
+        (variable (position 45:5 45:21) f (position 45:9 45:10) (type
+          (user-defined-type (position 45:5 45:8) Foo (position 45:5 45:8))) (expr
+          (new (position 45:13 45:20) (
+            (literal (position 45:17 45:19) 10))))))
+      (return (position 46:5 46:21)
+        (invocation (position 46:12 46:20) getX (position 46:14 46:18) expr:
+          (simple-var-ref (position 46:12 46:13) f (position 46:12 46:13)) ()))))
+  (function (position 49:1 52:2) callRemoteMethod (position 49:19 49:35) () (
+    (return-type-desc (position 49:46 49:49)
+      (value-type (position 49:46 49:49) int)))
+    (block-function-body (position 49:50 52:2)
+      (var-def (position 50:5 50:21)
+        (variable (position 50:5 50:21) b (position 50:9 50:10) (type
+          (user-defined-type (position 50:5 50:8) Bar (position 50:5 50:8))) (expr
+          (new (position 50:13 50:20) (
+            (literal (position 50:17 50:19) 20))))))
+      (return (position 51:5 51:22)
+        (remote-method-call (position 51:12 51:21) getY (position 51:15 51:19) expr:
+          (simple-var-ref (position 51:12 51:13) b (position 51:12 51:13)) ()))))
+  (function (position 54:1 57:2) main (position 54:17 54:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 54:24 57:2)
+      (expression-stmt (position 55:5 55:30)
+        (invocation (position 55:5 55:29) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (invocation (position 55:16 55:28) callMethod (position 55:16 55:26) ()))))
+      (expression-stmt (position 56:5 56:36)
+        (invocation (position 56:5 56:35) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:34) callRemoteMethod (position 56:16 56:32) ())))))))

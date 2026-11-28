@@ -1,116 +1,119 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina lang array (as array))
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref a) (
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref a) (
-            (literal 2)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref a) (
-            (named-arg val
-              (literal 2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref a) (
-            (literal 2)
-            (named-arg startIndex
-              (literal 2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref a) (
-            (named-arg val
-              (literal 2))
-            (named-arg startIndex
-              (literal 2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array indexOf (
-            (simple-var-ref a)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array indexOf (
-            (simple-var-ref a)
-            (literal 2)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array indexOf (
-            (simple-var-ref a)
-            (named-arg val
-              (literal 2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array indexOf (
-            (simple-var-ref a)
-            (literal 2)
-            (named-arg startIndex
-              (literal 2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array indexOf (
-            (named-arg arr
-              (simple-var-ref a))
-            (named-arg val
-              (literal 2))
-            (named-arg startIndex
-              (literal 2)))))))
-      (var-def
-        (variable b (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 10)
-            (literal 20)
-            (literal 30)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation remove expr:
-            (simple-var-ref b) (
-            (named-arg index
-              (literal 0)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation remove expr:
-            (simple-var-ref m) (
-            (named-arg k
-              (literal a))))))))))
+  (import-package (position 17:1 17:29) ballerina (position 17:8 17:18) lang (position 17:18 17:22) array (position 17:23 17:28) (as array (position 17:23 17:28)))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 24:1 44:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 44:2)
+      (var-def (position 25:5 25:28)
+        (variable (position 25:5 25:28) a (position 25:11 25:12) (type
+          (array-type (position 25:5 25:10)
+            (value-type (position 25:5 25:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 25:15 25:27)
+            (literal (position 25:16 25:17) 1)
+            (literal (position 25:19 25:20) 2)
+            (literal (position 25:22 25:23) 3)
+            (literal (position 25:25 25:26) 2)))))
+      (expression-stmt (position 26:5 26:30)
+        (invocation (position 26:5 26:29) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:28) indexOf (position 26:18 26:25) expr:
+            (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17)) (
+            (literal (position 26:26 26:27) 2))))))
+      (expression-stmt (position 27:5 27:33)
+        (invocation (position 27:5 27:32) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:31) indexOf (position 27:18 27:25) expr:
+            (simple-var-ref (position 27:16 27:17) a (position 27:16 27:17)) (
+            (literal (position 27:26 27:27) 2)
+            (literal (position 27:29 27:30) 2))))))
+      (expression-stmt (position 28:5 28:36)
+        (invocation (position 28:5 28:35) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:34) indexOf (position 28:18 28:25) expr:
+            (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17)) (
+            (named-arg (position 28:26 28:33) val (position 28:26 28:29)
+              (literal (position 28:32 28:33) 2)))))))
+      (expression-stmt (position 29:5 29:46)
+        (invocation (position 29:5 29:45) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:44) indexOf (position 29:18 29:25) expr:
+            (simple-var-ref (position 29:16 29:17) a (position 29:16 29:17)) (
+            (literal (position 29:26 29:27) 2)
+            (named-arg (position 29:29 29:43) startIndex (position 29:29 29:39)
+              (literal (position 29:42 29:43) 2)))))))
+      (expression-stmt (position 30:5 30:52)
+        (invocation (position 30:5 30:51) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:50) indexOf (position 30:18 30:25) expr:
+            (simple-var-ref (position 30:16 30:17) a (position 30:16 30:17)) (
+            (named-arg (position 30:26 30:33) val (position 30:26 30:29)
+              (literal (position 30:32 30:33) 2))
+            (named-arg (position 30:35 30:49) startIndex (position 30:35 30:45)
+              (literal (position 30:48 30:49) 2)))))))
+      (expression-stmt (position 32:5 32:37)
+        (invocation (position 32:5 32:36) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:35) array (position 32:16 32:21) indexOf (position 32:22 32:29) (
+            (simple-var-ref (position 32:30 32:31) a (position 32:30 32:31))
+            (literal (position 32:33 32:34) 2))))))
+      (expression-stmt (position 33:5 33:40)
+        (invocation (position 33:5 33:39) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:38) array (position 33:16 33:21) indexOf (position 33:22 33:29) (
+            (simple-var-ref (position 33:30 33:31) a (position 33:30 33:31))
+            (literal (position 33:33 33:34) 2)
+            (literal (position 33:36 33:37) 2))))))
+      (expression-stmt (position 34:5 34:43)
+        (invocation (position 34:5 34:42) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:41) array (position 34:16 34:21) indexOf (position 34:22 34:29) (
+            (simple-var-ref (position 34:30 34:31) a (position 34:30 34:31))
+            (named-arg (position 34:33 34:40) val (position 34:33 34:36)
+              (literal (position 34:39 34:40) 2)))))))
+      (expression-stmt (position 35:5 35:53)
+        (invocation (position 35:5 35:52) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:51) array (position 35:16 35:21) indexOf (position 35:22 35:29) (
+            (simple-var-ref (position 35:30 35:31) a (position 35:30 35:31))
+            (literal (position 35:33 35:34) 2)
+            (named-arg (position 35:36 35:50) startIndex (position 35:36 35:46)
+              (literal (position 35:49 35:50) 2)))))))
+      (expression-stmt (position 36:5 36:65)
+        (invocation (position 36:5 36:64) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (invocation (position 36:16 36:63) array (position 36:16 36:21) indexOf (position 36:22 36:29) (
+            (named-arg (position 36:30 36:37) arr (position 36:30 36:33)
+              (simple-var-ref (position 36:36 36:37) a (position 36:36 36:37)))
+            (named-arg (position 36:39 36:46) val (position 36:39 36:42)
+              (literal (position 36:45 36:46) 2))
+            (named-arg (position 36:48 36:62) startIndex (position 36:48 36:58)
+              (literal (position 36:61 36:62) 2)))))))
+      (var-def (position 38:5 38:28)
+        (variable (position 38:5 38:28) b (position 38:11 38:12) (type
+          (array-type (position 38:5 38:10)
+            (value-type (position 38:5 38:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 38:15 38:27)
+            (literal (position 38:16 38:18) 10)
+            (literal (position 38:20 38:22) 20)
+            (literal (position 38:24 38:26) 30)))))
+      (expression-stmt (position 39:5 39:37)
+        (invocation (position 39:5 39:36) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:35) remove (position 39:18 39:24) expr:
+            (simple-var-ref (position 39:16 39:17) b (position 39:16 39:17)) (
+            (named-arg (position 39:25 39:34) index (position 39:25 39:30)
+              (literal (position 39:33 39:34) 0)))))))
+      (expression-stmt (position 40:5 40:19)
+        (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:17) b (position 40:16 40:17)))))
+      (var-def (position 42:5 42:35)
+        (variable (position 42:5 42:35) m (position 42:14 42:15) (type
+          (constrained-type (position 42:5 42:13)
+            (builtin-ref-type (position 42:5 42:13) map)
+            (value-type (position 42:9 42:12) int))) (expr
+          (mapping-constructor-expr (position 42:18 42:34)
+            (key-value (position 42:19 42:25)
+              (key (position 42:19 42:22)
+                (literal (position 42:19 42:22) a))
+              (literal (position 42:24 42:25) 1))
+            (key-value (position 42:27 42:33)
+              (key (position 42:27 42:30)
+                (literal (position 42:27 42:30) b))
+              (literal (position 42:32 42:33) 2))))))
+      (expression-stmt (position 43:5 43:35)
+        (invocation (position 43:5 43:34) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:33) remove (position 43:18 43:24) expr:
+            (simple-var-ref (position 43:16 43:17) m (position 43:16 43:17)) (
+            (named-arg (position 43:25 43:32) k (position 43:25 43:26)
+              (literal (position 43:29 43:32) a))))))))))

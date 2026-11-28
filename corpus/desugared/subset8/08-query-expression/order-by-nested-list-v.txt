@@ -1,196 +1,201 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 3)
-            (literal 1)
-            (literal 2)
-            (literal 1)))))
-      (var-def
-        (variable $desugar$9 (expr
-          (group-expr
-            (expression-thunk
-            (var-def
-              (variable $desugar$0 (expr
-                (simple-var-ref xs))))
-            (var-def
-              (variable $desugar$1 (expr
-                (invocation lang.array length (
-                  (simple-var-ref $desugar$0))))))
-            (var-def
-              (variable $desugar$2 (expr
-                (list-constructor-expr))))
-            (var-def
-              (variable y))
-            (var-def
-              (variable $desugar$3 (expr
-                (list-constructor-expr))))
-            (var-def
-              (variable $desugar$4 (expr
-                (list-constructor-expr))))
-            (var-def
-              (variable $desugar$5 (expr
-                (list-constructor-expr))))
-            (var-def
-              (variable $desugar$6 (expr
-                (numeric-literal 0))))
-            (while
-              (binary-expr <
-                (simple-var-ref $desugar$6)
-                (simple-var-ref $desugar$1))
-              (block-stmt
-                (assignment
-                  (simple-var-ref y)
-                  (index-based-access
-                    (simple-var-ref $desugar$0)
-                    (simple-var-ref $desugar$6)))
-                (expression-stmt
-                  (invocation lang.array push (
-                    (simple-var-ref $desugar$3)
-                    (list-constructor-expr
-                      (simple-var-ref y)))))
-                (expression-stmt
-                  (invocation lang.array push (
-                    (simple-var-ref $desugar$4)
-                    (simple-var-ref $desugar$6))))
-                (assignment
-                  (simple-var-ref $desugar$6)
-                  (binary-expr +
-                    (simple-var-ref $desugar$6)
-                    (numeric-literal 1)))))
-            (expression-stmt
-              (invocation lang.__internal querySort (
-                (simple-var-ref $desugar$3)
-                (list-constructor-expr
-                  (literal true))
-                (simple-var-ref $desugar$4)
-                (simple-var-ref $desugar$5))))
-            (var-def
-              (variable $desugar$7 (expr
-                (invocation lang.array length (
-                  (simple-var-ref $desugar$4))))))
-            (var-def
-              (variable $desugar$8 (expr
-                (numeric-literal 0))))
-            (while
-              (binary-expr <
-                (simple-var-ref $desugar$8)
-                (simple-var-ref $desugar$7))
-              (block-stmt
-                (assignment
-                  (simple-var-ref y)
-                  (index-based-access
-                    (simple-var-ref $desugar$0)
-                    (index-based-access
-                      (simple-var-ref $desugar$4)
-                      (simple-var-ref $desugar$8))))
-                (expression-stmt
-                  (invocation lang.array push (
-                    (simple-var-ref $desugar$2)
-                    (binary-expr *
-                      (simple-var-ref y)
-                      (literal 10)))))
-                (assignment
-                  (simple-var-ref $desugar$8)
-                  (binary-expr +
-                    (simple-var-ref $desugar$8)
-                    (numeric-literal 1)))))
-            (simple-var-ref $desugar$2))))))
-      (var-def
-        (variable $desugar$10 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$9))))))
-      (var-def
-        (variable $desugar$11 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable x))
-      (var-def
-        (variable $desugar$12 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$13 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$14 (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$15 (expr
-          (numeric-literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$15)
-          (simple-var-ref $desugar$10))
-        (block-stmt
-          (assignment
-            (simple-var-ref x)
-            (index-based-access
-              (simple-var-ref $desugar$9)
-              (simple-var-ref $desugar$15)))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$12)
-              (list-constructor-expr
-                (simple-var-ref x)))))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$13)
-              (simple-var-ref $desugar$15))))
-          (assignment
-            (simple-var-ref $desugar$15)
-            (binary-expr +
-              (simple-var-ref $desugar$15)
-              (numeric-literal 1)))))
-      (expression-stmt
-        (invocation lang.__internal querySort (
-          (simple-var-ref $desugar$12)
-          (list-constructor-expr
-            (literal false))
-          (simple-var-ref $desugar$13)
-          (simple-var-ref $desugar$14))))
-      (var-def
-        (variable $desugar$16 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$13))))))
-      (var-def
-        (variable $desugar$17 (expr
-          (numeric-literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$17)
-          (simple-var-ref $desugar$16))
-        (block-stmt
-          (assignment
-            (simple-var-ref x)
-            (index-based-access
-              (simple-var-ref $desugar$9)
-              (index-based-access
-                (simple-var-ref $desugar$13)
-                (simple-var-ref $desugar$17))))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$11)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal 1)))))
-          (assignment
-            (simple-var-ref $desugar$17)
-            (binary-expr +
-              (simple-var-ref $desugar$17)
-              (numeric-literal 1)))))
-      (var-def
-        (variable out (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (simple-var-ref $desugar$11))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref out)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:29)
+        (variable (position 20:5 20:29) xs (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:28)
+            (literal (position 20:17 20:18) 3)
+            (literal (position 20:20 20:21) 1)
+            (literal (position 20:23 20:24) 2)
+            (literal (position 20:26 20:27) 1)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$9 (position <built-in>) (expr
+          (group-expr (position 21:31 23:27)
+            (expression-thunk (position 21:32 23:26)
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$0 (position <built-in>) (expr
+                (simple-var-ref (position 21:46 21:48) xs (position 21:46 21:48)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$1 (position <built-in>) (expr
+                (invocation (position 21:32 23:26) lang.array (position <built-in>) length (position <built-in>) (
+                  (simple-var-ref (position 21:32 23:26) $desugar$0 (position <built-in>)))))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$2 (position <built-in>) (expr
+                (list-constructor-expr (position 21:32 23:26)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) y (position 21:41 21:42)))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$3 (position <built-in>) (expr
+                (list-constructor-expr (position 21:32 23:26)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$4 (position <built-in>) (expr
+                (list-constructor-expr (position 21:32 23:26)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$5 (position <built-in>) (expr
+                (list-constructor-expr (position 21:32 23:26)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$6 (position <built-in>) (expr
+                (numeric-literal (position 21:32 23:26) 0))))
+            (while (position 21:32 23:26)
+              (binary-expr (position 21:32 23:26) <
+                (simple-var-ref (position 21:32 23:26) $desugar$6 (position <built-in>))
+                (simple-var-ref (position 21:32 23:26) $desugar$1 (position <built-in>)))
+              (block-stmt (position 21:32 23:26)
+                (assignment (position 21:32 23:26)
+                  (simple-var-ref (position 21:32 23:26) y (position 21:41 21:42))
+                  (index-based-access (position 21:32 23:26)
+                    (simple-var-ref (position 21:32 23:26) $desugar$0 (position <built-in>))
+                    (simple-var-ref (position 21:32 23:26) $desugar$6 (position <built-in>))))
+                (expression-stmt (position 21:32 23:26)
+                  (invocation (position 21:32 23:26) lang.array (position <built-in>) push (position <built-in>) (
+                    (simple-var-ref (position 21:32 23:26) $desugar$3 (position <built-in>))
+                    (list-constructor-expr (position 21:32 23:26)
+                      (simple-var-ref (position 22:22 22:23) y (position 22:22 22:23))))))
+                (expression-stmt (position 21:32 23:26)
+                  (invocation (position 21:32 23:26) lang.array (position <built-in>) push (position <built-in>) (
+                    (simple-var-ref (position 21:32 23:26) $desugar$4 (position <built-in>))
+                    (simple-var-ref (position 21:32 23:26) $desugar$6 (position <built-in>)))))
+                (assignment (position 21:32 23:26)
+                  (simple-var-ref (position 21:32 23:26) $desugar$6 (position <built-in>))
+                  (binary-expr (position 21:32 23:26) +
+                    (simple-var-ref (position 21:32 23:26) $desugar$6 (position <built-in>))
+                    (numeric-literal (position 21:32 23:26) 1))))
+              (on-fail (position 21:32 23:26)))
+            (expression-stmt (position 21:32 23:26)
+              (invocation (position 21:32 23:26) lang.__internal (position <built-in>) querySort (position <built-in>) (
+                (simple-var-ref (position 21:32 23:26) $desugar$3 (position <built-in>))
+                (list-constructor-expr (position 21:32 23:26)
+                  (literal (position 21:32 23:26) true))
+                (simple-var-ref (position 21:32 23:26) $desugar$4 (position <built-in>))
+                (simple-var-ref (position 21:32 23:26) $desugar$5 (position <built-in>)))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$7 (position <built-in>) (expr
+                (invocation (position 21:32 23:26) lang.array (position <built-in>) length (position <built-in>) (
+                  (simple-var-ref (position 21:32 23:26) $desugar$4 (position <built-in>)))))))
+            (var-def (position 21:32 23:26)
+              (variable (position 21:32 23:26) $desugar$8 (position <built-in>) (expr
+                (numeric-literal (position 21:32 23:26) 0))))
+            (while (position 21:32 23:26)
+              (binary-expr (position 21:32 23:26) <
+                (simple-var-ref (position 21:32 23:26) $desugar$8 (position <built-in>))
+                (simple-var-ref (position 21:32 23:26) $desugar$7 (position <built-in>)))
+              (block-stmt (position 21:32 23:26)
+                (assignment (position 21:32 23:26)
+                  (simple-var-ref (position 21:32 23:26) y (position 21:41 21:42))
+                  (index-based-access (position 21:32 23:26)
+                    (simple-var-ref (position 21:32 23:26) $desugar$0 (position <built-in>))
+                    (index-based-access (position 21:32 23:26)
+                      (simple-var-ref (position 21:32 23:26) $desugar$4 (position <built-in>))
+                      (simple-var-ref (position 21:32 23:26) $desugar$8 (position <built-in>)))))
+                (expression-stmt (position 21:32 23:26)
+                  (invocation (position 23:20 23:26) lang.array (position <built-in>) push (position <built-in>) (
+                    (simple-var-ref (position 21:32 23:26) $desugar$2 (position <built-in>))
+                    (binary-expr (position 23:20 23:26) *
+                      (simple-var-ref (position 23:20 23:21) y (position 23:20 23:21))
+                      (literal (position 23:24 23:26) 10)))))
+                (assignment (position 21:32 23:26)
+                  (simple-var-ref (position 21:32 23:26) $desugar$8 (position <built-in>))
+                  (binary-expr (position 21:32 23:26) +
+                    (simple-var-ref (position 21:32 23:26) $desugar$8 (position <built-in>))
+                    (numeric-literal (position 21:32 23:26) 1))))
+              (on-fail (position 21:32 23:26)))
+            (simple-var-ref (position 21:32 23:26) $desugar$2 (position <built-in>)))))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$10 (position <built-in>) (expr
+          (invocation (position 21:17 25:21) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 21:17 25:21) $desugar$9 (position <built-in>)))))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$11 (position <built-in>) (expr
+          (list-constructor-expr (position 21:17 25:21)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) x (position 21:26 21:27)))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$12 (position <built-in>) (expr
+          (list-constructor-expr (position 21:17 25:21)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$13 (position <built-in>) (expr
+          (list-constructor-expr (position 21:17 25:21)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$14 (position <built-in>) (expr
+          (list-constructor-expr (position 21:17 25:21)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$15 (position <built-in>) (expr
+          (numeric-literal (position 21:17 25:21) 0))))
+      (while (position 21:17 25:21)
+        (binary-expr (position 21:17 25:21) <
+          (simple-var-ref (position 21:17 25:21) $desugar$15 (position <built-in>))
+          (simple-var-ref (position 21:17 25:21) $desugar$10 (position <built-in>)))
+        (block-stmt (position 21:17 25:21)
+          (assignment (position 21:17 25:21)
+            (simple-var-ref (position 21:17 25:21) x (position 21:26 21:27))
+            (index-based-access (position 21:17 25:21)
+              (simple-var-ref (position 21:17 25:21) $desugar$9 (position <built-in>))
+              (simple-var-ref (position 21:17 25:21) $desugar$15 (position <built-in>))))
+          (expression-stmt (position 21:17 25:21)
+            (invocation (position 21:17 25:21) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 21:17 25:21) $desugar$12 (position <built-in>))
+              (list-constructor-expr (position 21:17 25:21)
+                (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19))))))
+          (expression-stmt (position 21:17 25:21)
+            (invocation (position 21:17 25:21) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 21:17 25:21) $desugar$13 (position <built-in>))
+              (simple-var-ref (position 21:17 25:21) $desugar$15 (position <built-in>)))))
+          (assignment (position 21:17 25:21)
+            (simple-var-ref (position 21:17 25:21) $desugar$15 (position <built-in>))
+            (binary-expr (position 21:17 25:21) +
+              (simple-var-ref (position 21:17 25:21) $desugar$15 (position <built-in>))
+              (numeric-literal (position 21:17 25:21) 1))))
+        (on-fail (position 21:17 25:21)))
+      (expression-stmt (position 21:17 25:21)
+        (invocation (position 21:17 25:21) lang.__internal (position <built-in>) querySort (position <built-in>) (
+          (simple-var-ref (position 21:17 25:21) $desugar$12 (position <built-in>))
+          (list-constructor-expr (position 21:17 25:21)
+            (literal (position 21:17 25:21) false))
+          (simple-var-ref (position 21:17 25:21) $desugar$13 (position <built-in>))
+          (simple-var-ref (position 21:17 25:21) $desugar$14 (position <built-in>)))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$16 (position <built-in>) (expr
+          (invocation (position 21:17 25:21) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 21:17 25:21) $desugar$13 (position <built-in>)))))))
+      (var-def (position 21:17 25:21)
+        (variable (position 21:17 25:21) $desugar$17 (position <built-in>) (expr
+          (numeric-literal (position 21:17 25:21) 0))))
+      (while (position 21:17 25:21)
+        (binary-expr (position 21:17 25:21) <
+          (simple-var-ref (position 21:17 25:21) $desugar$17 (position <built-in>))
+          (simple-var-ref (position 21:17 25:21) $desugar$16 (position <built-in>)))
+        (block-stmt (position 21:17 25:21)
+          (assignment (position 21:17 25:21)
+            (simple-var-ref (position 21:17 25:21) x (position 21:26 21:27))
+            (index-based-access (position 21:17 25:21)
+              (simple-var-ref (position 21:17 25:21) $desugar$9 (position <built-in>))
+              (index-based-access (position 21:17 25:21)
+                (simple-var-ref (position 21:17 25:21) $desugar$13 (position <built-in>))
+                (simple-var-ref (position 21:17 25:21) $desugar$17 (position <built-in>)))))
+          (expression-stmt (position 21:17 25:21)
+            (invocation (position 25:16 25:21) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 21:17 25:21) $desugar$11 (position <built-in>))
+              (binary-expr (position 25:16 25:21) +
+                (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17))
+                (literal (position 25:20 25:21) 1)))))
+          (assignment (position 21:17 25:21)
+            (simple-var-ref (position 21:17 25:21) $desugar$17 (position <built-in>))
+            (binary-expr (position 21:17 25:21) +
+              (simple-var-ref (position 21:17 25:21) $desugar$17 (position <built-in>))
+              (numeric-literal (position 21:17 25:21) 1))))
+        (on-fail (position 21:17 25:21)))
+      (var-def (position 21:5 25:22)
+        (variable (position 21:5 25:22) out (position 21:11 21:14) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 21:17 25:21) $desugar$11 (position <built-in>)))))
+      (expression-stmt (position 26:5 26:21)
+        (invocation (position 26:5 26:20) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:19) out (position 26:16 26:19))))))))

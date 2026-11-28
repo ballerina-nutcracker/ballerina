@@ -1,25 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable mr (type
-        (user-defined-type MR)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 5))
-          (key-value
-            (literal otherValue)
-            (literal 5))))))
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (simple-var-ref mr))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.map remove (
-        (simple-var-ref m)
-        (literal value))))
+    (var-def (position 23:5 23:39)
+      (variable (position 23:5 23:39) mr (position 23:8 23:10) (type
+        (user-defined-type (position 23:5 23:7) MR (position 23:5 23:7))) (expr
+        (mapping-constructor-expr (position 23:13 23:38)
+          (key-value (position 23:14 23:22)
+            (key (position 23:14 23:19)
+              (literal (position 23:14 23:19) value))
+            (literal (position 23:21 23:22) 5))
+          (key-value (position 23:24 23:37)
+            (key (position 23:24 23:34)
+              (literal (position 23:24 23:34) otherValue))
+            (literal (position 23:36 23:37) 5))))))
+    (var-def (position 24:5 24:21)
+      (variable (position 24:5 24:21) m (position 24:14 24:15) (type
+        (constrained-type (position 24:5 24:13)
+          (builtin-ref-type (position 24:5 24:13) map)
+          (value-type (position 24:9 24:12) int))) (expr
+        (simple-var-ref (position 24:18 24:20) mr (position 24:18 24:20)))))
+    (assignment (position 25:5 25:27)
+      (wildcard-binding-pattern (position 25:5 25:6))
+      (invocation (position 25:9 25:26) lang.map (position 25:9 25:26) remove (position 25:11 25:17) (
+        (simple-var-ref (position 25:9 25:10) m (position 25:9 25:10))
+        (literal (position 25:18 25:25) value))))
   )
 )

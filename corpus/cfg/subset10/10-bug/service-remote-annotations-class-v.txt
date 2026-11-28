@@ -5,14 +5,14 @@
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable svc (type
-        (user-defined-type Svc)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref svc)
-          (object-type service)))))
+    (var-def (position 42:5 42:19)
+      (variable (position 42:5 42:19) svc (position 42:9 42:12) (type
+        (user-defined-type (position 42:5 42:8) Svc (position 42:5 42:8))) (expr
+        (new (position 42:15 42:18) ()))))
+    (expression-stmt (position 43:5 43:42)
+      (invocation (position 43:5 43:41) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (type-test-expr is (position 43:16 43:40)
+          (simple-var-ref (position 43:16 43:19) svc (position 43:16 43:19))
+          (object-type (position 43:23 43:40) service)))))
   )
 )

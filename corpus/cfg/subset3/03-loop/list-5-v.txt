@@ -1,45 +1,45 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable values (type
-        (array-type
-          (value-type int) dimensions: 2 ([][]))) (expr
-        (list-constructor-expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3))
-          (list-constructor-expr
-            (literal 4)
-            (literal 5))
-          (list-constructor-expr
-            (literal 6)
-            (literal 7)
-            (literal 8)
-            (literal 9))))))
+    (var-def (position 20:5 20:56)
+      (variable (position 20:5 20:56) values (position 20:13 20:19) (type
+        (array-type (position 20:5 20:12)
+          (value-type (position 20:5 20:8) int) dimensions: 2 ([][]))) (expr
+        (list-constructor-expr (position 20:22 20:55)
+          (list-constructor-expr (position 20:23 20:32)
+            (literal (position 20:24 20:25) 1)
+            (literal (position 20:27 20:28) 2)
+            (literal (position 20:30 20:31) 3))
+          (list-constructor-expr (position 20:34 20:40)
+            (literal (position 20:35 20:36) 4)
+            (literal (position 20:38 20:39) 5))
+          (list-constructor-expr (position 20:42 20:54)
+            (literal (position 20:43 20:44) 6)
+            (literal (position 20:46 20:47) 7)
+            (literal (position 20:49 20:50) 8)
+            (literal (position 20:52 20:53) 9))))))
   )
   (bb1 (bb0 bb6) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (literal 3))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 21:22 21:29) ..<
+      (literal (position 21:22 21:23) 0)
+      (literal (position 21:28 21:29) 3))
+    (var-def (position 21:13 21:18)
+      (variable (position 21:13 21:18) i (position 21:17 21:18) (type
+        (value-type (position 21:13 21:16) int))))
   )
   (bb2 (bb1) (bb4))
   (bb3 (bb1) ())
   (bb4 (bb2 bb5) (bb5 bb6)
-    (index-based-access
-      (simple-var-ref values)
-      (simple-var-ref i))
-    (var-def
-      (variable value (type
-        (value-type int))))
+    (index-based-access (position 22:30 22:39)
+      (simple-var-ref (position 22:30 22:36) values (position 22:30 22:36))
+      (simple-var-ref (position 22:37 22:38) i (position 22:37 22:38)))
+    (var-def (position 22:17 22:26)
+      (variable (position 22:17 22:26) value (position 22:21 22:26) (type
+        (value-type (position 22:17 22:20) int))))
   )
   (bb5 (bb4) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (expression-stmt (position 23:13 23:31)
+      (invocation (position 23:13 23:30) io (position 23:13 23:15) println (position 23:16 23:23) (
+        (simple-var-ref (position 23:24 23:29) value (position 23:24 23:29)))))
   )
   (bb6 (bb4) (bb1))
 )

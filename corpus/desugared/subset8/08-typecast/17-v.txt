@@ -1,34 +1,36 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (invocation g (
-              (literal true)))
-            (value-type float)))))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (invocation g (
-              (literal false)))
-            (value-type float)))))))
-  (function g (
-    (variable isInt (type
-      (value-type boolean)))) (
-    (union-type
-      (union-type
-        (value-type int)
-        (value-type float))
-      (value-type boolean)))
-    (block-function-body
-      (if
-        (simple-var-ref isInt)
-        (block-stmt
-          (return
-            (literal 8))) (
-        (block-stmt
-          (return
-            (literal 5.5))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (expression-stmt (position 21:5 21:32)
+        (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (type-conversion-expr (position 21:16 21:30)
+            (invocation (position 21:23 21:30) g (position 21:23 21:24) (
+              (literal (position 21:25 21:29) true)))
+            (value-type (position 21:17 21:22) float)))))
+      (expression-stmt (position 22:5 22:33)
+        (invocation (position 22:5 22:32) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (type-conversion-expr (position 22:16 22:31)
+            (invocation (position 22:23 22:31) g (position 22:23 22:24) (
+              (literal (position 22:25 22:30) false)))
+            (value-type (position 22:17 22:22) float)))))))
+  (function (position 25:1 32:2) g (position 25:10 25:11) (
+    (variable (position 25:12 25:25) isInt (position 25:20 25:25) (type
+      (value-type (position 25:12 25:19) boolean)))) (
+    (return-type-desc (position 25:35 25:52)
+      (union-type (position 25:35 25:52)
+        (union-type (position 25:35 25:44)
+          (value-type (position 25:35 25:38) int)
+          (value-type (position 25:39 25:44) float))
+        (value-type (position 25:45 25:52) boolean))))
+    (block-function-body (position 25:53 32:2)
+      (if (position 26:5 31:6)
+        (simple-var-ref (position 26:8 26:13) isInt (position 26:8 26:13))
+        (block-stmt (position 26:14 28:6)
+          (return (position 27:9 27:18)
+            (literal (position 27:16 27:17) 8))) (
+        (block-stmt (position 29:10 31:6)
+          (return (position 30:9 30:20)
+            (literal (position 30:16 30:19) 5.5))))))))

@@ -1,20 +1,21 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const ONEi () (
-    (type-conversion-expr
-      (literal 1.2)
-      (value-type int))))
-  (const ONEf () (
-    (type-conversion-expr
-      (literal 1)
-      (value-type float))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ONEi))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ONEf)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (const (position 20:1 20:23) ONEi (position 20:7 20:11) () (
+    (type-conversion-expr (position 20:14 20:22)
+      (literal (position 20:19 20:22) 1.2)
+      (value-type (position 20:15 20:18) int))))
+  (const (position 21:1 21:23) ONEf (position 21:7 21:11) () (
+    (type-conversion-expr (position 21:14 21:22)
+      (literal (position 21:21 21:22) 1)
+      (value-type (position 21:15 21:20) float))))
+  (function (position 23:1 26:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 26:2)
+      (expression-stmt (position 24:5 24:22)
+        (invocation (position 24:5 24:21) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:20) ONEi (position 24:16 24:20)))))
+      (expression-stmt (position 25:5 25:22)
+        (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:20) ONEf (position 25:16 25:20))))))))

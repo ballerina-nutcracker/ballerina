@@ -1,35 +1,35 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io fprint (
-        (simple-var-ref io stdout)
-        (literal hello))))
-    (expression-stmt
-      (invocation io fprint (
-        (simple-var-ref io stdout)
-        (literal  world))))
-    (expression-stmt
-      (invocation io fprintln (
-        (simple-var-ref io stdout))))
-    (expression-stmt
-      (invocation io fprint (
-        (simple-var-ref io stdout)
-        (literal a)
-        (literal b)
-        (literal c))))
-    (expression-stmt
-      (invocation io fprintln (
-        (simple-var-ref io stdout))))
-    (expression-stmt
-      (invocation io fprint (
-        (simple-var-ref io stdout)
-        (literal 1))))
-    (expression-stmt
-      (invocation io fprint (
-        (simple-var-ref io stdout)
-        (literal 2))))
-    (expression-stmt
-      (invocation io fprintln (
-        (simple-var-ref io stdout))))
+    (expression-stmt (position 22:5 22:35)
+      (invocation (position 22:5 22:34) io (position 22:5 22:7) fprint (position 22:8 22:14) (
+        (simple-var-ref (position 22:15 22:24) io (position 22:15 22:17) stdout (position 22:18 22:24))
+        (literal (position 22:26 22:33) hello))))
+    (expression-stmt (position 23:5 23:36)
+      (invocation (position 23:5 23:35) io (position 23:5 23:7) fprint (position 23:8 23:14) (
+        (simple-var-ref (position 23:15 23:24) io (position 23:15 23:17) stdout (position 23:18 23:24))
+        (literal (position 23:26 23:34)  world))))
+    (expression-stmt (position 24:5 24:28)
+      (invocation (position 24:5 24:27) io (position 24:5 24:7) fprintln (position 24:8 24:16) (
+        (simple-var-ref (position 24:17 24:26) io (position 24:17 24:19) stdout (position 24:20 24:26)))))
+    (expression-stmt (position 27:5 27:41)
+      (invocation (position 27:5 27:40) io (position 27:5 27:7) fprint (position 27:8 27:14) (
+        (simple-var-ref (position 27:15 27:24) io (position 27:15 27:17) stdout (position 27:18 27:24))
+        (literal (position 27:26 27:29) a)
+        (literal (position 27:31 27:34) b)
+        (literal (position 27:36 27:39) c))))
+    (expression-stmt (position 28:5 28:28)
+      (invocation (position 28:5 28:27) io (position 28:5 28:7) fprintln (position 28:8 28:16) (
+        (simple-var-ref (position 28:17 28:26) io (position 28:17 28:19) stdout (position 28:20 28:26)))))
+    (expression-stmt (position 31:5 31:29)
+      (invocation (position 31:5 31:28) io (position 31:5 31:7) fprint (position 31:8 31:14) (
+        (simple-var-ref (position 31:15 31:24) io (position 31:15 31:17) stdout (position 31:18 31:24))
+        (literal (position 31:26 31:27) 1))))
+    (expression-stmt (position 32:5 32:29)
+      (invocation (position 32:5 32:28) io (position 32:5 32:7) fprint (position 32:8 32:14) (
+        (simple-var-ref (position 32:15 32:24) io (position 32:15 32:17) stdout (position 32:18 32:24))
+        (literal (position 32:26 32:27) 2))))
+    (expression-stmt (position 33:5 33:28)
+      (invocation (position 33:5 33:27) io (position 33:5 33:7) fprintln (position 33:8 33:16) (
+        (simple-var-ref (position 33:17 33:26) io (position 33:17 33:19) stdout (position 33:20 33:26)))))
   )
 )

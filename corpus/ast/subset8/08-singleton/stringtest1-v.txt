@@ -1,36 +1,37 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Color
-    (union-type
-      (union-type
-        (finite-type
-          (literal red))
-        (finite-type
-          (literal green)))
-      (finite-type
-        (literal blue))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (user-defined-type Color)) (expr
-          (literal red))))
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (simple-var-ref c))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref s)
-            (user-defined-type Color)))))
-      (assignment
-        (simple-var-ref s)
-        (literal yummy))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref s)
-            (user-defined-type Color))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:33) Color (position 19:6 19:11)
+    (union-type (position 19:12 19:32)
+      (union-type (position 19:12 19:25)
+        (finite-type (position 19:12 19:17)
+          (literal (position 19:12 19:17) red))
+        (finite-type (position 19:18 19:25)
+          (literal (position 19:18 19:25) green)))
+      (finite-type (position 19:26 19:32)
+        (literal (position 19:26 19:32) blue))))
+  (function (position 21:1 27:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 27:2)
+      (var-def (position 22:5 22:21)
+        (variable (position 22:5 22:21) c (position 22:11 22:12) (type
+          (user-defined-type (position 22:5 22:10) Color (position 22:5 22:10))) (expr
+          (literal (position 22:15 22:20) red))))
+      (var-def (position 23:5 23:18)
+        (variable (position 23:5 23:18) s (position 23:12 23:13) (type
+          (value-type (position 23:5 23:11) string)) (expr
+          (simple-var-ref (position 23:16 23:17) c (position 23:16 23:17)))))
+      (expression-stmt (position 24:5 24:28)
+        (invocation (position 24:5 24:27) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:26)
+            (simple-var-ref (position 24:16 24:17) s (position 24:16 24:17))
+            (user-defined-type (position 24:21 24:26) Color (position 24:21 24:26))))))
+      (assignment (position 25:5 25:17)
+        (simple-var-ref (position 25:5 25:6) s (position 25:5 25:6))
+        (literal (position 25:9 25:16) yummy))
+      (expression-stmt (position 26:5 26:28)
+        (invocation (position 26:5 26:27) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:26)
+            (simple-var-ref (position 26:16 26:17) s (position 26:16 26:17))
+            (user-defined-type (position 26:21 26:26) Color (position 26:21 26:26)))))))))

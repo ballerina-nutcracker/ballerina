@@ -101,7 +101,7 @@ func TestRecovery(t *testing.T) {
 					t.Errorf("recovery pipeline reported an internal error: %s", diagnostic.String())
 				}
 			}
-			printer := ast.PrettyPrinter{Fallback: printRecoveryFallback, ShowNodeLocations: astOnly, DiagnosticEnv: cx.DiagnosticEnv()}
+			printer := ast.PrettyPrinter{Fallback: printRecoveryFallback, DiagnosticEnv: cx.DiagnosticEnv()}
 			actualStderr := printRecoveryDiagnostics(cx, sourcePath, content)
 			compareRecoveryGolden(t, inputPath, archive, printRecoveryResult(printer, env, result, completed), actualStderr)
 			finalPhaseReached := recoveryPhaseLimit >= finalPhase

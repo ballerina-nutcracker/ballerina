@@ -1,27 +1,28 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type any)) (expr
-          (literal 1))))
-      (if
-        (type-test-expr is
-          (simple-var-ref x)
-          (value-type int))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal int))))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type string))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal string))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 28:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 28:2)
+      (var-def (position 21:5 21:15)
+        (variable (position 21:5 21:15) x (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) any)) (expr
+          (literal (position 21:13 21:14) 1))))
+      (if (position 22:5 24:6)
+        (type-test-expr is (position 22:8 22:16)
+          (simple-var-ref (position 22:8 22:9) x (position 22:8 22:9))
+          (value-type (position 22:13 22:16) int))
+        (block-stmt (position 22:17 24:6)
+          (expression-stmt (position 23:9 23:27)
+            (invocation (position 23:9 23:26) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (literal (position 23:20 23:25) int))))) ())
+      (block-stmt (position 25:5 28:2)
+        (if (position 25:5 27:6)
+          (type-test-expr is (position 25:8 25:19)
+            (simple-var-ref (position 25:8 25:9) x (position 25:8 25:9))
+            (value-type (position 25:13 25:19) string))
+          (block-stmt (position 25:20 27:6)
+            (expression-stmt (position 26:9 26:30)
+              (invocation (position 26:9 26:29) io (position 26:9 26:11) println (position 26:12 26:19) (
+                (literal (position 26:20 26:28) string))))) ())
+        (block-stmt (position 25:5 28:2))))))

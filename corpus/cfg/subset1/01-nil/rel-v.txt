@@ -1,27 +1,27 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation toNil (
-        (binary-expr <
-          (invocation toNil (
-            (literal true)))
-          (invocation toNil (
-            (literal false)))))))
-    (expression-stmt
-      (invocation toNil (
-        (binary-expr <=
-          (invocation toNil (
-            (literal false)))
-          (invocation toNil (
-            (literal true)))))))
+    (expression-stmt (position 21:5 21:39)
+      (invocation (position 21:5 21:38) toNil (position 21:5 21:10) (
+        (binary-expr (position 21:11 21:37) <
+          (invocation (position 21:11 21:22) toNil (position 21:11 21:16) (
+            (literal (position 21:17 21:21) true)))
+          (invocation (position 21:25 21:37) toNil (position 21:25 21:30) (
+            (literal (position 21:31 21:36) false)))))))
+    (expression-stmt (position 25:5 25:40)
+      (invocation (position 25:5 25:39) toNil (position 25:5 25:10) (
+        (binary-expr (position 25:11 25:38) <=
+          (invocation (position 25:11 25:23) toNil (position 25:11 25:16) (
+            (literal (position 25:17 25:22) false)))
+          (invocation (position 25:27 25:38) toNil (position 25:27 25:32) (
+            (literal (position 25:33 25:37) true)))))))
   )
 )
 (toNil
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref b))))
-    (return
-      (literal <nil>))
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) b (position 31:16 31:17)))))
+    (return (position 32:5 32:12)
+      (literal (position 32:5 32:12) <nil>))
   )
 )

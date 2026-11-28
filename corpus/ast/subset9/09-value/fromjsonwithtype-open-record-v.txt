@@ -1,132 +1,142 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Cat
-    (record-type
-      (field name
-        (value-type string))
-      (field lives
-        (value-type int))))
-  (type-definition Dog
-    (record-type
-      (field name
-        (value-type string))
-      (field breed
-        (value-type string))))
-  (type-definition Animal
-    (union-type
-      (user-defined-type Cat)
-      (user-defined-type Dog)))
-  (type-definition StrMap
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type string)))
-  (type-definition IntMap
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type int)))
-  (type-definition StrOrInt
-    (union-type
-      (user-defined-type StrMap)
-      (user-defined-type IntMap)))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable catJson (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Whiskers))
-            (key-value
-              (literal lives)
-              (literal 9))))))
-      (var-def
-        (variable cat (type
-          (user-defined-type Animal)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref catJson) (
-              (simple-var-ref Animal)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref cat))))
-      (var-def
-        (variable dogJson (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Rex))
-            (key-value
-              (literal breed)
-              (literal Labrador))))))
-      (var-def
-        (variable dog (type
-          (user-defined-type Animal)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref dogJson) (
-              (simple-var-ref Animal)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref dog))))
-      (var-def
-        (variable strMapJson (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal hello))
-            (key-value
-              (literal b)
-              (literal world))))))
-      (var-def
-        (variable strMap (type
-          (user-defined-type StrOrInt)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref strMapJson) (
-              (simple-var-ref StrOrInt)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref strMap))))
-      (var-def
-        (variable intMapJson (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (var-def
-        (variable intMap (type
-          (user-defined-type StrOrInt)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref intMapJson) (
-              (simple-var-ref StrOrInt)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref intMap))))
-      (var-def
-        (variable neither (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Whiskers))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation fromJsonWithType expr:
-              (simple-var-ref neither) (
-              (simple-var-ref Animal)))
-            (error-type)))))
-      (return
-        (literal <nil>)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 20:1 23:3) Cat (position 20:6 20:9)
+    (record-type (position 20:10 23:2)
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))
+      (field (position 22:5 22:15) lives
+        (value-type (position 22:5 22:8) int))))
+  (type-definition (position 25:1 28:3) Dog (position 25:6 25:9)
+    (record-type (position 25:10 28:2)
+      (field (position 26:5 26:17) name
+        (value-type (position 26:5 26:11) string))
+      (field (position 27:5 27:18) breed
+        (value-type (position 27:5 27:11) string))))
+  (type-definition (position 30:1 30:21) Animal (position 30:6 30:12)
+    (union-type (position 30:13 30:20)
+      (user-defined-type (position 30:13 30:16) Cat (position 30:13 30:16))
+      (user-defined-type (position 30:17 30:20) Dog (position 30:17 30:20))))
+  (type-definition (position 33:1 33:25) StrMap (position 33:6 33:12)
+    (constrained-type (position 33:13 33:24)
+      (builtin-ref-type (position 33:13 33:24) map)
+      (value-type (position 33:17 33:23) string)))
+  (type-definition (position 34:1 34:22) IntMap (position 34:6 34:12)
+    (constrained-type (position 34:13 34:21)
+      (builtin-ref-type (position 34:13 34:21) map)
+      (value-type (position 34:17 34:20) int)))
+  (type-definition (position 35:1 35:29) StrOrInt (position 35:6 35:14)
+    (union-type (position 35:15 35:28)
+      (user-defined-type (position 35:15 35:21) StrMap (position 35:15 35:21))
+      (user-defined-type (position 35:22 35:28) IntMap (position 35:22 35:28))))
+  (function (position 37:1 60:2) main (position 37:17 37:21) () (
+    (return-type-desc (position 37:32 37:38)
+      (union-type (position 37:32 37:38)
+        (error-type (position 37:32 37:37))
+        (value-type (position 37:37 37:38) null))))
+    (block-function-body (position 37:39 60:2)
+      (var-def (position 38:5 38:53)
+        (variable (position 38:5 38:53) catJson (position 38:10 38:17) (type
+          (builtin-ref-type (position 38:5 38:9) json)) (expr
+          (mapping-constructor-expr (position 38:20 38:52)
+            (key-value (position 38:21 38:39)
+              (key (position 38:21 38:27)
+                (literal (position 38:21 38:27) name))
+              (literal (position 38:29 38:39) Whiskers))
+            (key-value (position 38:41 38:51)
+              (key (position 38:41 38:48)
+                (literal (position 38:41 38:48) lives))
+              (literal (position 38:50 38:51) 9))))))
+      (var-def (position 39:5 39:57)
+        (variable (position 39:5 39:57) cat (position 39:12 39:15) (type
+          (user-defined-type (position 39:5 39:11) Animal (position 39:5 39:11))) (expr
+          (checked-expr (position 39:18 39:56)
+            (invocation (position 39:24 39:56) fromJsonWithType (position 39:32 39:48) expr:
+              (simple-var-ref (position 39:24 39:31) catJson (position 39:24 39:31)) (
+              (simple-var-ref (position 39:49 39:55) Animal (position 39:49 39:55))))))))
+      (expression-stmt (position 40:5 40:21)
+        (invocation (position 40:5 40:20) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:19) cat (position 40:16 40:19)))))
+      (var-def (position 42:5 42:57)
+        (variable (position 42:5 42:57) dogJson (position 42:10 42:17) (type
+          (builtin-ref-type (position 42:5 42:9) json)) (expr
+          (mapping-constructor-expr (position 42:20 42:56)
+            (key-value (position 42:21 42:34)
+              (key (position 42:21 42:27)
+                (literal (position 42:21 42:27) name))
+              (literal (position 42:29 42:34) Rex))
+            (key-value (position 42:36 42:55)
+              (key (position 42:36 42:43)
+                (literal (position 42:36 42:43) breed))
+              (literal (position 42:45 42:55) Labrador))))))
+      (var-def (position 43:5 43:57)
+        (variable (position 43:5 43:57) dog (position 43:12 43:15) (type
+          (user-defined-type (position 43:5 43:11) Animal (position 43:5 43:11))) (expr
+          (checked-expr (position 43:18 43:56)
+            (invocation (position 43:24 43:56) fromJsonWithType (position 43:32 43:48) expr:
+              (simple-var-ref (position 43:24 43:31) dogJson (position 43:24 43:31)) (
+              (simple-var-ref (position 43:49 43:55) Animal (position 43:49 43:55))))))))
+      (expression-stmt (position 44:5 44:21)
+        (invocation (position 44:5 44:20) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:19) dog (position 44:16 44:19)))))
+      (var-def (position 47:5 47:52)
+        (variable (position 47:5 47:52) strMapJson (position 47:10 47:20) (type
+          (builtin-ref-type (position 47:5 47:9) json)) (expr
+          (mapping-constructor-expr (position 47:23 47:51)
+            (key-value (position 47:24 47:36)
+              (key (position 47:24 47:27)
+                (literal (position 47:24 47:27) a))
+              (literal (position 47:29 47:36) hello))
+            (key-value (position 47:38 47:50)
+              (key (position 47:38 47:41)
+                (literal (position 47:38 47:41) b))
+              (literal (position 47:43 47:50) world))))))
+      (var-def (position 48:5 48:67)
+        (variable (position 48:5 48:67) strMap (position 48:14 48:20) (type
+          (user-defined-type (position 48:5 48:13) StrOrInt (position 48:5 48:13))) (expr
+          (checked-expr (position 48:23 48:66)
+            (invocation (position 48:29 48:66) fromJsonWithType (position 48:40 48:56) expr:
+              (simple-var-ref (position 48:29 48:39) strMapJson (position 48:29 48:39)) (
+              (simple-var-ref (position 48:57 48:65) StrOrInt (position 48:57 48:65))))))))
+      (expression-stmt (position 49:5 49:24)
+        (invocation (position 49:5 49:23) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (simple-var-ref (position 49:16 49:22) strMap (position 49:16 49:22)))))
+      (var-def (position 52:5 52:40)
+        (variable (position 52:5 52:40) intMapJson (position 52:10 52:20) (type
+          (builtin-ref-type (position 52:5 52:9) json)) (expr
+          (mapping-constructor-expr (position 52:23 52:39)
+            (key-value (position 52:24 52:30)
+              (key (position 52:24 52:27)
+                (literal (position 52:24 52:27) x))
+              (literal (position 52:29 52:30) 1))
+            (key-value (position 52:32 52:38)
+              (key (position 52:32 52:35)
+                (literal (position 52:32 52:35) y))
+              (literal (position 52:37 52:38) 2))))))
+      (var-def (position 53:5 53:67)
+        (variable (position 53:5 53:67) intMap (position 53:14 53:20) (type
+          (user-defined-type (position 53:5 53:13) StrOrInt (position 53:5 53:13))) (expr
+          (checked-expr (position 53:23 53:66)
+            (invocation (position 53:29 53:66) fromJsonWithType (position 53:40 53:56) expr:
+              (simple-var-ref (position 53:29 53:39) intMapJson (position 53:29 53:39)) (
+              (simple-var-ref (position 53:57 53:65) StrOrInt (position 53:57 53:65))))))))
+      (expression-stmt (position 54:5 54:24)
+        (invocation (position 54:5 54:23) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (simple-var-ref (position 54:16 54:22) intMap (position 54:16 54:22)))))
+      (var-def (position 57:5 57:41)
+        (variable (position 57:5 57:41) neither (position 57:10 57:17) (type
+          (builtin-ref-type (position 57:5 57:9) json)) (expr
+          (mapping-constructor-expr (position 57:20 57:40)
+            (key-value (position 57:21 57:39)
+              (key (position 57:21 57:27)
+                (literal (position 57:21 57:27) name))
+              (literal (position 57:29 57:39) Whiskers))))))
+      (expression-stmt (position 58:5 58:59)
+        (invocation (position 58:5 58:58) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (type-test-expr is (position 58:16 58:57)
+            (invocation (position 58:16 58:48) fromJsonWithType (position 58:24 58:40) expr:
+              (simple-var-ref (position 58:16 58:23) neither (position 58:16 58:23)) (
+              (simple-var-ref (position 58:41 58:47) Animal (position 58:41 58:47))))
+            (error-type (position 58:52 58:57))))))
+      (return (position 59:5 59:12)
+        (literal (position 59:5 59:12) <nil>)))))

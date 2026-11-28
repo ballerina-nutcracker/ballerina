@@ -1,124 +1,128 @@
 (chain
   (bb0 () ()
-    (named-worker a (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable fromB (type
-            (value-type int)) (expr
-            (single-wait-action
-              (simple-var-ref b)))))
-        (return
-          (binary-expr +
-            (simple-var-ref fromB)
-            (literal 1)))))
-    (named-worker b (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable fromC (type
-            (value-type int)) (expr
-            (single-wait-action
-              (simple-var-ref c)))))
-        (return
-          (binary-expr +
-            (simple-var-ref fromC)
-            (literal 1)))))
-    (named-worker c (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable fromD (type
-            (value-type int)) (expr
-            (single-wait-action
-              (simple-var-ref d)))))
-        (return
-          (binary-expr +
-            (simple-var-ref fromD)
-            (literal 1)))))
-    (named-worker d (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref seed))))
-    (return
-      (single-wait-action
-        (simple-var-ref a)))
+    (named-worker (position 23:5 26:6) a (
+      (return-type-desc (position 23:22 23:25)
+        (value-type (position 23:22 23:25) int)))
+      (block-function-body (position 23:26 26:6)
+        (var-def (position 24:9 24:28)
+          (variable (position 24:9 24:28) fromB (position 24:13 24:18) (type
+            (value-type (position 24:9 24:12) int)) (expr
+            (single-wait-action (position 24:21 24:27)
+              (simple-var-ref (position 24:26 24:27) b (position 24:26 24:27))))))
+        (return (position 25:9 25:26)
+          (binary-expr (position 25:16 25:25) +
+            (simple-var-ref (position 25:16 25:21) fromB (position 25:16 25:21))
+            (literal (position 25:24 25:25) 1)))))
+    (named-worker (position 27:5 30:6) b (
+      (return-type-desc (position 27:22 27:25)
+        (value-type (position 27:22 27:25) int)))
+      (block-function-body (position 27:26 30:6)
+        (var-def (position 28:9 28:28)
+          (variable (position 28:9 28:28) fromC (position 28:13 28:18) (type
+            (value-type (position 28:9 28:12) int)) (expr
+            (single-wait-action (position 28:21 28:27)
+              (simple-var-ref (position 28:26 28:27) c (position 28:26 28:27))))))
+        (return (position 29:9 29:26)
+          (binary-expr (position 29:16 29:25) +
+            (simple-var-ref (position 29:16 29:21) fromC (position 29:16 29:21))
+            (literal (position 29:24 29:25) 1)))))
+    (named-worker (position 31:5 34:6) c (
+      (return-type-desc (position 31:22 31:25)
+        (value-type (position 31:22 31:25) int)))
+      (block-function-body (position 31:26 34:6)
+        (var-def (position 32:9 32:28)
+          (variable (position 32:9 32:28) fromD (position 32:13 32:18) (type
+            (value-type (position 32:9 32:12) int)) (expr
+            (single-wait-action (position 32:21 32:27)
+              (simple-var-ref (position 32:26 32:27) d (position 32:26 32:27))))))
+        (return (position 33:9 33:26)
+          (binary-expr (position 33:16 33:25) +
+            (simple-var-ref (position 33:16 33:21) fromD (position 33:16 33:21))
+            (literal (position 33:24 33:25) 1)))))
+    (named-worker (position 35:5 37:6) d (
+      (return-type-desc (position 35:22 35:25)
+        (value-type (position 35:22 35:25) int)))
+      (block-function-body (position 35:26 37:6)
+        (return (position 36:9 36:21)
+          (simple-var-ref (position 36:16 36:20) seed (position 36:16 36:20)))))
+    (return (position 38:5 38:19)
+      (single-wait-action (position 38:12 38:18)
+        (simple-var-ref (position 38:17 38:18) a (position 38:17 38:18))))
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 42:5 42:19)
+      (variable (position 42:5 42:19) total (position 42:9 42:14) (type
+        (value-type (position 42:5 42:8) int)) (expr
+        (literal (position 42:17 42:18) 0))))
+    (var-def (position 43:5 43:15)
+      (variable (position 43:5 43:15) i (position 43:9 43:10) (type
+        (value-type (position 43:5 43:8) int)) (expr
+        (literal (position 43:13 43:14) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr <
-      (simple-var-ref i)
-      (literal 200))
+    (binary-expr (position 44:11 44:18) <
+      (simple-var-ref (position 44:11 44:12) i (position 44:11 44:12))
+      (literal (position 44:15 44:18) 200))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref total)
-      (invocation chain (
-        (simple-var-ref i))))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (compound-assignment (position 45:9 45:27) +
+      (simple-var-ref (position 45:9 45:14) total (position 45:9 45:14))
+      (invocation (position 45:18 45:26) chain (position 45:18 45:23) (
+        (simple-var-ref (position 45:24 45:25) i (position 45:24 45:25)))))
+    (compound-assignment (position 46:9 46:16) +
+      (simple-var-ref (position 46:9 46:10) i (position 46:9 46:10))
+      (literal (position 46:14 46:15) 1))
   )
   (bb3 (bb1) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref total))))
+    (expression-stmt (position 48:5 48:23)
+      (invocation (position 48:5 48:22) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (simple-var-ref (position 48:16 48:21) total (position 48:16 48:21)))))
   )
 )
 (worker a
   (bb0 () ()
-    (var-def
-      (variable fromB (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref b)))))
-    (return
-      (binary-expr +
-        (simple-var-ref fromB)
-        (literal 1)))
+    (var-def (position 24:9 24:28)
+      (variable (position 24:9 24:28) fromB (position 24:13 24:18) (type
+        (value-type (position 24:9 24:12) int)) (expr
+        (single-wait-action (position 24:21 24:27)
+          (simple-var-ref (position 24:26 24:27) b (position 24:26 24:27))))))
+    (return (position 25:9 25:26)
+      (binary-expr (position 25:16 25:25) +
+        (simple-var-ref (position 25:16 25:21) fromB (position 25:16 25:21))
+        (literal (position 25:24 25:25) 1)))
   )
 )
 (worker b
   (bb0 () ()
-    (var-def
-      (variable fromC (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref c)))))
-    (return
-      (binary-expr +
-        (simple-var-ref fromC)
-        (literal 1)))
+    (var-def (position 28:9 28:28)
+      (variable (position 28:9 28:28) fromC (position 28:13 28:18) (type
+        (value-type (position 28:9 28:12) int)) (expr
+        (single-wait-action (position 28:21 28:27)
+          (simple-var-ref (position 28:26 28:27) c (position 28:26 28:27))))))
+    (return (position 29:9 29:26)
+      (binary-expr (position 29:16 29:25) +
+        (simple-var-ref (position 29:16 29:21) fromC (position 29:16 29:21))
+        (literal (position 29:24 29:25) 1)))
   )
 )
 (worker c
   (bb0 () ()
-    (var-def
-      (variable fromD (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref d)))))
-    (return
-      (binary-expr +
-        (simple-var-ref fromD)
-        (literal 1)))
+    (var-def (position 32:9 32:28)
+      (variable (position 32:9 32:28) fromD (position 32:13 32:18) (type
+        (value-type (position 32:9 32:12) int)) (expr
+        (single-wait-action (position 32:21 32:27)
+          (simple-var-ref (position 32:26 32:27) d (position 32:26 32:27))))))
+    (return (position 33:9 33:26)
+      (binary-expr (position 33:16 33:25) +
+        (simple-var-ref (position 33:16 33:21) fromD (position 33:16 33:21))
+        (literal (position 33:24 33:25) 1)))
   )
 )
 (worker d
   (bb0 () ()
-    (return
-      (simple-var-ref seed))
+    (return (position 36:9 36:21)
+      (simple-var-ref (position 36:16 36:20) seed (position 36:16 36:20)))
   )
 )

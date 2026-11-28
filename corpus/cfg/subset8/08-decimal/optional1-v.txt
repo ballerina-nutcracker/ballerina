@@ -1,26 +1,26 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable d1 (type
-        (union-type
-          (value-type decimal)
-          (value-type null))) (expr
-        (literal <nil>))))
-    (type-test-expr is
-      (simple-var-ref d1)
-      (value-type null))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) d1 (position 20:14 20:16) (type
+        (union-type (position 20:5 20:13)
+          (value-type (position 20:5 20:12) decimal)
+          (value-type (position 20:12 20:13) null))) (expr
+        (literal (position 20:19 20:21) <nil>))))
+    (type-test-expr is (position 21:8 21:16)
+      (simple-var-ref (position 21:8 21:10) d1 (position 21:8 21:10))
+      (value-type (position 21:14 21:16) null))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal nil))))
+    (expression-stmt (position 22:9 22:27)
+      (invocation (position 22:9 22:26) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (literal (position 22:20 22:25) nil))))
   )
   (bb2 (bb1 bb0) ()
-    (assignment
-      (simple-var-ref d1)
-      (literal 2.3))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d1))))
+    (assignment (position 24:5 24:15)
+      (simple-var-ref (position 24:5 24:7) d1 (position 24:5 24:7))
+      (literal (position 24:10 24:14) 2.3))
+    (expression-stmt (position 25:5 25:20)
+      (invocation (position 25:5 25:19) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:18) d1 (position 25:16 25:18)))))
   )
 )

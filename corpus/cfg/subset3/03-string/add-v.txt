@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (value-type string)) (expr
-        (literal hello))))
-    (var-def
-      (variable b (type
-        (value-type string)) (expr
-        (literal world))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (binary-expr +
-            (simple-var-ref a)
-            (literal  ))
-          (simple-var-ref b)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (literal )
-          (literal x)))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) a (position 21:12 21:13) (type
+        (value-type (position 21:5 21:11) string)) (expr
+        (literal (position 21:16 21:23) hello))))
+    (var-def (position 22:5 22:24)
+      (variable (position 22:5 22:24) b (position 22:12 22:13) (type
+        (value-type (position 22:5 22:11) string)) (expr
+        (literal (position 22:16 22:23) world))))
+    (expression-stmt (position 23:5 23:29)
+      (invocation (position 23:5 23:28) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:27) +
+          (binary-expr (position 23:16 23:23) +
+            (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17))
+            (literal (position 23:20 23:23)  ))
+          (simple-var-ref (position 23:26 23:27) b (position 23:26 23:27))))))
+    (expression-stmt (position 24:5 24:26)
+      (invocation (position 24:5 24:25) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:24) +
+          (literal (position 24:16 24:18) )
+          (literal (position 24:21 24:24) x)))))
   )
 )

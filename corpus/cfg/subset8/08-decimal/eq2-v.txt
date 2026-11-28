@@ -1,84 +1,84 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d1 (type
-        (value-type decimal)) (expr
-        (literal 1))))
-    (var-def
-      (variable d2 (type
-        (value-type decimal)) (expr
-        (literal 1))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (unary-expr -
-        (literal 1)))
-    (assignment
-      (simple-var-ref d2)
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !=
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (literal 0))
-    (assignment
-      (simple-var-ref d2)
-      (literal 0))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (literal 9.999999999999999999999999999999999E+6144))
-    (assignment
-      (simple-var-ref d2)
-      (literal 1E+6111))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !=
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (literal 9.99999999999999999999999999999999E+6143))
-    (assignment
-      (simple-var-ref d2)
-      (literal 9.999999999999999999999999999999990E+6143))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (literal 0))
-    (assignment
-      (simple-var-ref d2)
-      (literal 1E-6143))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
-    (assignment
-      (simple-var-ref d1)
-      (literal 1E-6143))
-    (assignment
-      (simple-var-ref d2)
-      (literal 1E-6143))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref d1)
-          (simple-var-ref d2)))))
+    (var-def (position 20:5 20:21)
+      (variable (position 20:5 20:21) d1 (position 20:13 20:15) (type
+        (value-type (position 20:5 20:12) decimal)) (expr
+        (literal (position 20:18 20:20) 1))))
+    (var-def (position 21:5 21:21)
+      (variable (position 21:5 21:21) d2 (position 21:13 21:15) (type
+        (value-type (position 21:5 21:12) decimal)) (expr
+        (literal (position 21:18 21:20) 1))))
+    (expression-stmt (position 22:5 22:26)
+      (invocation (position 22:5 22:25) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:24) ==
+          (simple-var-ref (position 22:16 22:18) d1 (position 22:16 22:18))
+          (simple-var-ref (position 22:22 22:24) d2 (position 22:22 22:24))))))
+    (assignment (position 23:5 23:14)
+      (simple-var-ref (position 23:5 23:7) d1 (position 23:5 23:7))
+      (unary-expr (position 23:10 23:13) -
+        (literal (position 23:11 23:13) 1)))
+    (assignment (position 24:5 24:13)
+      (simple-var-ref (position 24:5 24:7) d2 (position 24:5 24:7))
+      (literal (position 24:10 24:12) 1))
+    (expression-stmt (position 25:5 25:26)
+      (invocation (position 25:5 25:25) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:24) !=
+          (simple-var-ref (position 25:16 25:18) d1 (position 25:16 25:18))
+          (simple-var-ref (position 25:22 25:24) d2 (position 25:22 25:24))))))
+    (assignment (position 26:5 26:13)
+      (simple-var-ref (position 26:5 26:7) d1 (position 26:5 26:7))
+      (literal (position 26:10 26:12) 0))
+    (assignment (position 27:5 27:13)
+      (simple-var-ref (position 27:5 27:7) d2 (position 27:5 27:7))
+      (literal (position 27:10 27:12) 0))
+    (expression-stmt (position 28:5 28:26)
+      (invocation (position 28:5 28:25) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:24) ==
+          (simple-var-ref (position 28:16 28:18) d1 (position 28:16 28:18))
+          (simple-var-ref (position 28:22 28:24) d2 (position 28:22 28:24))))))
+    (assignment (position 29:5 29:52)
+      (simple-var-ref (position 29:5 29:7) d1 (position 29:5 29:7))
+      (literal (position 29:10 29:51) 9.999999999999999999999999999999999E+6144))
+    (assignment (position 30:5 30:52)
+      (simple-var-ref (position 30:5 30:7) d2 (position 30:5 30:7))
+      (literal (position 30:10 30:51) 1E+6111))
+    (expression-stmt (position 31:5 31:26)
+      (invocation (position 31:5 31:25) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (binary-expr (position 31:16 31:24) !=
+          (simple-var-ref (position 31:16 31:18) d1 (position 31:16 31:18))
+          (simple-var-ref (position 31:22 31:24) d2 (position 31:22 31:24))))))
+    (assignment (position 32:5 32:52)
+      (simple-var-ref (position 32:5 32:7) d1 (position 32:5 32:7))
+      (literal (position 32:10 32:51) 9.99999999999999999999999999999999E+6143))
+    (assignment (position 33:5 33:52)
+      (simple-var-ref (position 33:5 33:7) d2 (position 33:5 33:7))
+      (literal (position 33:10 33:51) 9.999999999999999999999999999999990E+6143))
+    (expression-stmt (position 34:5 34:26)
+      (invocation (position 34:5 34:25) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (binary-expr (position 34:16 34:24) ==
+          (simple-var-ref (position 34:16 34:18) d1 (position 34:16 34:18))
+          (simple-var-ref (position 34:22 34:24) d2 (position 34:22 34:24))))))
+    (assignment (position 35:5 35:13)
+      (simple-var-ref (position 35:5 35:7) d1 (position 35:5 35:7))
+      (literal (position 35:10 35:12) 0))
+    (assignment (position 36:5 36:19)
+      (simple-var-ref (position 36:5 36:7) d2 (position 36:5 36:7))
+      (literal (position 36:10 36:18) 1E-6143))
+    (expression-stmt (position 37:5 37:26)
+      (invocation (position 37:5 37:25) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (binary-expr (position 37:16 37:24) ==
+          (simple-var-ref (position 37:16 37:18) d1 (position 37:16 37:18))
+          (simple-var-ref (position 37:22 37:24) d2 (position 37:22 37:24))))))
+    (assignment (position 38:5 38:21)
+      (simple-var-ref (position 38:5 38:7) d1 (position 38:5 38:7))
+      (literal (position 38:10 38:20) 1E-6143))
+    (assignment (position 39:5 39:19)
+      (simple-var-ref (position 39:5 39:7) d2 (position 39:5 39:7))
+      (literal (position 39:10 39:18) 1E-6143))
+    (expression-stmt (position 40:5 40:26)
+      (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (binary-expr (position 40:16 40:24) ==
+          (simple-var-ref (position 40:16 40:18) d1 (position 40:16 40:18))
+          (simple-var-ref (position 40:22 40:24) d2 (position 40:22 40:24))))))
   )
 )

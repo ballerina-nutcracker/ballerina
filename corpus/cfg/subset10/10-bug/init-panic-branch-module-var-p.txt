@@ -1,17 +1,17 @@
 (init
   (bb0 () (bb1 bb3)
-    (simple-var-ref flag)
+    (simple-var-ref (position 22:8 22:12) flag (position 22:8 22:12))
   )
   (bb1 (bb0) (bb2)
-    (assignment
-      (simple-var-ref value)
-      (literal 1))
+    (assignment (position 23:9 23:19)
+      (simple-var-ref (position 23:9 23:14) value (position 23:9 23:14))
+      (literal (position 23:17 23:18) 1))
   )
   (bb2 (bb1) ())
   (bb3 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal cannot initialize))))
+    (panic (position 25:9 25:42)
+      (error-constructor-expr (position 25:15 25:41) (
+        (literal (position 25:21 25:40) cannot initialize))))
   )
 )
 (main
