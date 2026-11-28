@@ -7620,6 +7620,15 @@ func resolveFieldBaseAccessOn(t typeResolver, chain *binding, expr *ast.BLangFie
 		if !checkObjectMemberVisible(t, containerExprTy, key, expr.GetPosition()) {
 			return expressionResult{}, false
 		}
+		// Only a field can be assigned; the member must be a field in every object the container may hold.
+		memberKind := semtypes.ObjectMemberKind(tyCtx, semtypes.StringConst(key), containerExprTy)
+		if mode.isLvexpr() && !semtypes.IsSubtype(tyCtx, memberKind, semtypes.StringConst("field")) {
+			t.semanticError(fmt.Sprintf("cannot assign to method '%s'", key), expr.GetPosition())
+			return expressionResult{}, false
+		}
+		if !semtypes.IsEmpty(tyCtx, semtypes.Intersect(memberKind, semtypes.StringConst("method"))) {
+			memberTy = semtypes.MethodValueType(tyCtx, containerExprTy, key)
+		}
 	case semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.Union(semtypes.Mapping, semtypes.Nil)):
 		containerNilable := !semtypes.IsSubtype(t.typeContext(), containerExprTy, semtypes.Mapping)
 		if containerNilable && mode.isLvexpr() {

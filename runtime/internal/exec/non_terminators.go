@@ -249,6 +249,24 @@ func execFPLoad(ctx *extern.Context, fpLoad *bir.FPLoad, frame *Frame) {
 	setOperandValue(ctx, fpLoad.LhsOp, frame, fn)
 }
 
+func execMethodValueLoad(ctx *extern.Context, load *bir.MethodValueLoad, frame *Frame) {
+	obj := getOperandValue(ctx, load.ReceiverOp, frame).(*values.Object)
+	lookupKey, isMethod := obj.MethodLookupKey(load.Name)
+	if !isMethod {
+		// The receiver's static type is a union of objects in which the member
+		// is a method of some and a field of others; this object has the field.
+		value, _ := obj.Get(load.Name)
+		setOperandValue(ctx, load.LhsOp, frame, value)
+		return
+	}
+	fn := &values.Function{
+		Type:      semtypes.MethodValueType(ctx.TypeCtx(), obj.Type, load.Name),
+		LookupKey: lookupKey,
+		Receiver:  obj,
+	}
+	setOperandValue(ctx, load.LhsOp, frame, fn)
+}
+
 func execTypeTest(ctx *extern.Context, typeTest *bir.TypeTest, frame *Frame) {
 	sourceValue := getOperandValue(ctx, typeTest.RhsOp, frame)
 	valueType := values.SemTypeForValue(sourceValue)
