@@ -1,28 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (record-type
-            (field aVeryLongFieldName
-              (value-type int))
-            (field anotherVeryLongFieldName
-              (value-type string)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal anotherVeryLongFieldName)
-              (literal some string))
-            (key-value
-              (literal aVeryLongFieldName)
-              (literal 0))
-            (key-value
-              (literal newFieldName)
-              (literal some other string))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r)
-            (literal newFieldName))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 29:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 29:2)
+      (var-def (position 20:5 27:7)
+        (variable (position 20:5 27:7) r (position 23:7 23:8) (type
+          (record-type (position 20:5 23:6)
+            (field (position 21:9 21:32) aVeryLongFieldName
+              (value-type (position 21:9 21:12) int))
+            (field (position 22:9 22:41) anotherVeryLongFieldName
+              (value-type (position 22:9 22:15) string)))) (expr
+          (mapping-constructor-expr (position 23:11 27:6)
+            (key-value (position 24:9 24:48)
+              (key (position 24:9 24:33)
+                (literal (position 24:9 24:33) anotherVeryLongFieldName))
+              (literal (position 24:35 24:48) some string))
+            (key-value (position 25:9 25:30)
+              (key (position 25:9 25:27)
+                (literal (position 25:9 25:27) aVeryLongFieldName))
+              (literal (position 25:29 25:30) 0))
+            (key-value (position 26:9 26:44)
+              (key (position 26:9 26:23)
+                (literal (position 26:9 26:23) newFieldName))
+              (literal (position 26:25 26:44) some other string))))))
+      (expression-stmt (position 28:5 28:35)
+        (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (index-based-access (position 28:16 28:33)
+            (simple-var-ref (position 28:16 28:17) r (position 28:16 28:17))
+            (literal (position 28:18 28:32) newFieldName))))))))

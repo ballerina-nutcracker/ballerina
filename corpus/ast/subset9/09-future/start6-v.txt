@@ -1,76 +1,80 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable count (type
-    (value-type int)) (expr
-    (literal 0)))
-  (class-definition Client
-    (resource-function get
-      (param first
-        (value-type int))
-      (param second
-        (value-type int))
-      (variable third (type
-        (value-type int)))
-      (value-type int)
-      (block-function-body
-        (return
-          (binary-expr +
-            (binary-expr +
-              (binary-expr *
-                (simple-var-ref first)
-                (literal 100))
-              (binary-expr *
-                (simple-var-ref second)
-                (literal 10)))
-            (simple-var-ref third))))))
-  (function receiver (
-    (variable value (type
-      (user-defined-type Client)))) (
-    (user-defined-type Client))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal 0))))
-      (return
-        (simple-var-ref value))))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref count)
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref count))))
-      (return
-        (simple-var-ref count))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable endpoint (type
-          (user-defined-type Client)) (expr
-          (new ()))))
-      (var-def
-        (variable result (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (client-resource-access get expr:
-              (invocation receiver (
-                (simple-var-ref endpoint))) computed:
-              (invocation next ()) computed:
-              (invocation next ())
-              (invocation next ()))))))
-      (var-def
-        (variable value (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref result)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref value)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 18:1 18:15) count (position 18:5 18:10) (type
+    (value-type (position 18:1 18:4) int)) (expr
+    (literal (position 18:13 18:14) 0)))
+  (class-definition (position 20:1 24:2) Client (position 20:14 20:20)
+    (resource-function (position 21:5 23:6) get (position 21:23 21:26)
+      (param (position 21:27 21:38) first
+        (value-type (position 21:28 21:31) int))
+      (param (position 21:39 21:51) second
+        (value-type (position 21:40 21:43) int))
+      (variable (position 21:52 21:61) third (position 21:56 21:61) (type
+        (value-type (position 21:52 21:55) int)))
+      (return-type-desc (position 21:71 21:74)
+        (value-type (position 21:71 21:74) int))
+      (block-function-body (position 21:75 23:6)
+        (return (position 22:9 22:50)
+          (binary-expr (position 22:16 22:49) +
+            (binary-expr (position 22:16 22:41) +
+              (binary-expr (position 22:16 22:27) *
+                (simple-var-ref (position 22:16 22:21) first (position 22:16 22:21))
+                (literal (position 22:24 22:27) 100))
+              (binary-expr (position 22:30 22:41) *
+                (simple-var-ref (position 22:30 22:36) second (position 22:30 22:36))
+                (literal (position 22:39 22:41) 10)))
+            (simple-var-ref (position 22:44 22:49) third (position 22:44 22:49)))))))
+  (function (position 26:1 29:2) receiver (position 26:10 26:18) (
+    (variable (position 26:19 26:31) value (position 26:26 26:31) (type
+      (user-defined-type (position 26:19 26:25) Client (position 26:19 26:25))))) (
+    (return-type-desc (position 26:41 26:47)
+      (user-defined-type (position 26:41 26:47) Client (position 26:41 26:47))))
+    (block-function-body (position 26:48 29:2)
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (literal (position 27:16 27:17) 0))))
+      (return (position 28:5 28:18)
+        (simple-var-ref (position 28:12 28:17) value (position 28:12 28:17)))))
+  (function (position 31:1 38:2) next (position 31:10 31:14) () (
+    (return-type-desc (position 31:25 31:28)
+      (value-type (position 31:25 31:28) int)))
+    (block-function-body (position 31:29 38:2)
+      (compound-assignment (position 32:5 32:16) +
+        (simple-var-ref (position 32:5 32:10) count (position 32:5 32:10))
+        (literal (position 32:14 32:15) 1))
+      (expression-stmt (position 36:5 36:23)
+        (invocation (position 36:5 36:22) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:21) count (position 36:16 36:21)))))
+      (return (position 37:5 37:18)
+        (simple-var-ref (position 37:12 37:17) count (position 37:12 37:17)))))
+  (function (position 40:1 45:2) main (position 40:17 40:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:24 45:2)
+      (var-def (position 41:5 41:27)
+        (variable (position 41:5 41:27) endpoint (position 41:12 41:20) (type
+          (user-defined-type (position 41:5 41:11) Client (position 41:5 41:11))) (expr
+          (new (position 41:23 41:26) ()))))
+      (var-def (position 42:5 42:79)
+        (variable (position 42:5 42:79) result (position 42:17 42:23) (type
+          (constrained-type (position 42:5 42:16)
+            (builtin-ref-type (position 42:5 42:16) future)
+            (value-type (position 42:12 42:15) int))) (expr
+          (start-action (position 42:26 42:78)
+            (client-resource-access (position 42:32 42:78) get expr:
+              (invocation (position 42:32 42:50) receiver (position 42:32 42:40) (
+                (simple-var-ref (position 42:41 42:49) endpoint (position 42:41 42:49)))) computed: (position 42:53 42:61)
+              (invocation (position 42:54 42:60) next (position 42:54 42:58) ()) computed: (position 42:62 42:70)
+              (invocation (position 42:63 42:69) next (position 42:63 42:67) ())
+              (invocation (position 42:71 42:77) next (position 42:71 42:75) ()))))))
+      (var-def (position 43:5 43:35)
+        (variable (position 43:5 43:35) value (position 43:15 43:20) (type
+          (union-type (position 43:5 43:14)
+            (value-type (position 43:5 43:8) int)
+            (error-type (position 43:9 43:14)))) (expr
+          (single-wait-action (position 43:23 43:34)
+            (simple-var-ref (position 43:28 43:34) result (position 43:28 43:34))))))
+      (expression-stmt (position 44:5 44:23)
+        (invocation (position 44:5 44:22) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:21) value (position 44:16 44:21))))))))

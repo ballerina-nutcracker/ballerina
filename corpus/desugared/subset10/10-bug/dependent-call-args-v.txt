@@ -1,42 +1,46 @@
-(package
-  (import-package ballerina io (as io))
-  (function depend (
-    (variable b (type
-      (array-type
-        (value-type byte) dimensions: 1 ([]))))
-    (variable t (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type anydata))) (expr
-      (inferred-typedesc-default)))) (
-    (union-type
-      (user-defined-type t)
-      (error-type)))
-    (extern-function-body))
-  (function inferredUnion () (
-    (union-type
-      (builtin-ref-type json)
-      (error-type)))
-    (block-function-body
-      (return
-        (invocation depend (
-          (list-constructor-expr
-            (literal 65))
-          (typedesc-expr))))))
-  (function namedUnion () (
-    (union-type
-      (builtin-ref-type json)
-      (error-type)))
-    (block-function-body
-      (return
-        (invocation depend (
-          (list-constructor-expr
-            (literal 65))
-          (typedesc-expr
-            (builtin-ref-type json)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal declared)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:80) depend (position 19:10 19:16) (
+    (variable (position 19:17 19:25) b (position 19:24 19:25) (type
+      (array-type (position 19:17 19:23)
+        (value-type (position 19:17 19:21) byte) dimensions: 1 ([]))))
+    (variable (position 19:27 19:51) t (position 19:45 19:46) (type
+      (constrained-type (position 19:27 19:44)
+        (value-type (position 19:27 19:44) typedesc)
+        (value-type (position 19:36 19:43) anydata))) (expr
+      (inferred-typedesc-default (position 19:49 19:51))))) (
+    (return-type-desc (position 19:61 19:68)
+      (union-type (position 19:61 19:68)
+        (user-defined-type (position 19:61 19:62) t (position 19:61 19:62))
+        (error-type (position 19:63 19:68)))))
+    (extern-function-body (position 19:69 19:80)))
+  (function (position 21:1 23:2) inferredUnion (position 21:10 21:23) () (
+    (return-type-desc (position 21:34 21:44)
+      (union-type (position 21:34 21:44)
+        (builtin-ref-type (position 21:34 21:38) json)
+        (error-type (position 21:39 21:44)))))
+    (block-function-body (position 21:45 23:2)
+      (return (position 22:5 22:25)
+        (invocation (position 22:12 22:24) depend (position 22:12 22:18) (
+          (list-constructor-expr (position 22:19 22:23)
+            (literal (position 22:20 22:22) 65))
+          (typedesc-expr (position 22:12 22:24)))))))
+  (function (position 25:1 27:2) namedUnion (position 25:10 25:20) () (
+    (return-type-desc (position 25:31 25:41)
+      (union-type (position 25:31 25:41)
+        (builtin-ref-type (position 25:31 25:35) json)
+        (error-type (position 25:36 25:41)))))
+    (block-function-body (position 25:42 27:2)
+      (return (position 26:5 26:39)
+        (invocation (position 26:12 26:38) depend (position 26:12 26:18) (
+          (list-constructor-expr (position 26:33 26:37)
+            (literal (position 26:34 26:36) 65))
+          (typedesc-expr (position 26:23 26:27)
+            (builtin-ref-type (position 26:23 26:27) json)))))))
+  (function (position 29:1 31:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 31:2)
+      (expression-stmt (position 30:5 30:28)
+        (invocation (position 30:5 30:27) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (literal (position 30:16 30:26) declared)))))))

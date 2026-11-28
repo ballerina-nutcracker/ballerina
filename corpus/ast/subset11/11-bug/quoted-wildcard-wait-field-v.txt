@@ -1,28 +1,30 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function seven () (
-    (value-type int))
-    (expr-function-body
-      (literal 7)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable fut (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation seven ())))))
-      (var-def
-        (variable result (expr
-          (multiple-wait-action _
-            (simple-var-ref fut)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access '_
-            (simple-var-ref result))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 18:35) seven (position 18:10 18:15) () (
+    (return-type-desc (position 18:26 18:29)
+      (value-type (position 18:26 18:29) int)))
+    (expr-function-body (position 18:30 18:35)
+      (literal (position 18:33 18:34) 7)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (var-def (position 21:5 21:37)
+        (variable (position 21:5 21:37) fut (position 21:17 21:20) (type
+          (constrained-type (position 21:5 21:16)
+            (builtin-ref-type (position 21:5 21:16) future)
+            (value-type (position 21:12 21:15) int))) (expr
+          (start-action (position 21:23 21:36)
+            (invocation (position 21:29 21:36) seven (position 21:29 21:34) ())))))
+      (var-def (position 22:5 22:33)
+        (variable (position 22:5 22:33) result (position 22:9 22:15) (expr
+          (multiple-wait-action (position 22:18 22:32) _
+            (simple-var-ref (position 22:28 22:31) fut (position 22:28 22:31))))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:22) result (position 23:16 23:22)))))
+      (expression-stmt (position 24:5 24:27)
+        (invocation (position 24:5 24:26) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (field-based-access (position 24:16 24:25) '_ (position 24:23 24:25)
+            (simple-var-ref (position 24:16 24:22) result (position 24:16 24:22)))))))))

@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal !))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (simple-var-ref s)
-          (user-defined-type string Char)))))
+    (var-def (position 20:5 20:20)
+      (variable (position 20:5 20:20) s (position 20:12 20:13) (type
+        (value-type (position 20:5 20:11) string)) (expr
+        (literal (position 20:16 20:19) !))))
+    (expression-stmt (position 21:5 21:32)
+      (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-conversion-expr (position 21:16 21:30)
+          (simple-var-ref (position 21:29 21:30) s (position 21:29 21:30))
+          (user-defined-type (position 21:17 21:28) string (position 21:17 21:23) Char (position 21:24 21:28))))))
   )
 )

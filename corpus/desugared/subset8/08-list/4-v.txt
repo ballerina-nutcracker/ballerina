@@ -1,24 +1,25 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3))
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (list-constructor-expr
-                (list-constructor-expr
-                  (literal 1)
-                  (literal 2))
-                (literal 3))
-              (literal 0))
-            (literal 1))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (expression-stmt (position 20:5 20:30)
+        (invocation (position 20:5 20:29) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (index-based-access (position 20:16 20:28)
+            (list-constructor-expr (position 20:16 20:25)
+              (literal (position 20:17 20:18) 1)
+              (literal (position 20:20 20:21) 2)
+              (literal (position 20:23 20:24) 3))
+            (literal (position 20:26 20:27) 2)))))
+      (expression-stmt (position 21:5 21:35)
+        (invocation (position 21:5 21:34) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (index-based-access (position 21:16 21:33)
+            (index-based-access (position 21:16 21:30)
+              (list-constructor-expr (position 21:16 21:27)
+                (list-constructor-expr (position 21:17 21:23)
+                  (literal (position 21:18 21:19) 1)
+                  (literal (position 21:21 21:22) 2))
+                (literal (position 21:25 21:26) 3))
+              (literal (position 21:28 21:29) 0))
+            (literal (position 21:31 21:32) 1))))))))

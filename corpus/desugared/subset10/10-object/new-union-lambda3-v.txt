@@ -1,127 +1,138 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition IntFn
-    (function init (
-      (variable callback (type
-        (function-type (
-          (value-type int)) (
-          (value-type int)))))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref callback))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal IntFn)))))
-  (class-definition FloatFn
-    (function init (
-      (variable callback (type
-        (function-type (
-          (value-type float)) (
-          (value-type float)))))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref callback))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal FloatFn)))))
-  (class-definition Outer
-    (function init (
-      (variable inner (type
-        (union-type
-          (user-defined-type IntFn)
-          (user-defined-type FloatFn))))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref inner))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal Outer)))))
-  (class-definition OtherOuter
-    (function init (
-      (variable inner (type
-        (union-type
-          (user-defined-type IntFn)
-          (user-defined-type FloatFn))))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref inner))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal OtherOuter)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (union-type
-            (user-defined-type IntFn)
-            (user-defined-type FloatFn))) (expr
-          (new (
-            (lambda
-              (function $anonFunc$_0 (
-                (variable v)) ()
-                (expr-function-body
-                  (binary-expr +
-                    (simple-var-ref v)
-                    (literal 1)))))
-            (literal 1))))))
-      (var-def
-        (variable o (type
-          (union-type
-            (user-defined-type Outer)
-            (user-defined-type OtherOuter))) (expr
-          (new (
-            (new (
-              (lambda
-                (function $anonFunc$_1 (
-                  (variable v)) ()
-                  (expr-function-body
-                    (binary-expr +
-                      (simple-var-ref v)
-                      (literal 1)))))
-              (literal 1)))
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref f) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref o) ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 28:2) IntFn (position 19:7 19:12)
+    (function (position 20:5 23:6) init (position 20:14 20:18) (
+      (variable (position 20:19 20:54) callback (position 20:46 20:54) (type
+        (function-type (position 20:19 20:45) (
+          (function-type-param (position 20:29 20:32)
+            (value-type (position 20:29 20:32) int))) (
+          (value-type (position 20:42 20:45) int)))))
+      (variable (position 20:56 20:66) marker (position 20:60 20:66) (type
+        (value-type (position 20:56 20:59) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:68 23:6)
+        (var-def (position 21:9 21:26)
+          (variable (position 21:9 21:26) _ (position 21:13 21:14) (expr
+            (simple-var-ref (position 21:17 21:25) callback (position 21:17 21:25)))))
+        (var-def (position 22:9 22:24)
+          (variable (position 22:9 22:24) _ (position 22:13 22:14) (expr
+            (simple-var-ref (position 22:17 22:23) marker (position 22:17 22:23)))))))
+    (function (position 25:5 27:6) kind (position 25:14 25:18) () (
+      (return-type-desc (position 25:29 25:35)
+        (value-type (position 25:29 25:35) string)))
+      (block-function-body (position 25:36 27:6)
+        (return (position 26:9 26:24)
+          (literal (position 26:16 26:23) IntFn)))))
+  (class-definition (position 30:1 39:2) FloatFn (position 30:7 30:14)
+    (function (position 31:5 34:6) init (position 31:14 31:18) (
+      (variable (position 31:19 31:58) callback (position 31:50 31:58) (type
+        (function-type (position 31:19 31:49) (
+          (function-type-param (position 31:29 31:34)
+            (value-type (position 31:29 31:34) float))) (
+          (value-type (position 31:44 31:49) float)))))
+      (variable (position 31:60 31:73) marker (position 31:67 31:73) (type
+        (value-type (position 31:60 31:66) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 31:75 34:6)
+        (var-def (position 32:9 32:26)
+          (variable (position 32:9 32:26) _ (position 32:13 32:14) (expr
+            (simple-var-ref (position 32:17 32:25) callback (position 32:17 32:25)))))
+        (var-def (position 33:9 33:24)
+          (variable (position 33:9 33:24) _ (position 33:13 33:14) (expr
+            (simple-var-ref (position 33:17 33:23) marker (position 33:17 33:23)))))))
+    (function (position 36:5 38:6) kind (position 36:14 36:18) () (
+      (return-type-desc (position 36:29 36:35)
+        (value-type (position 36:29 36:35) string)))
+      (block-function-body (position 36:36 38:6)
+        (return (position 37:9 37:26)
+          (literal (position 37:16 37:25) FloatFn)))))
+  (class-definition (position 41:1 50:2) Outer (position 41:7 41:12)
+    (function (position 42:5 45:6) init (position 42:14 42:18) (
+      (variable (position 42:19 42:38) inner (position 42:33 42:38) (type
+        (union-type (position 42:19 42:32)
+          (user-defined-type (position 42:19 42:24) IntFn (position 42:19 42:24))
+          (user-defined-type (position 42:25 42:32) FloatFn (position 42:25 42:32)))))
+      (variable (position 42:40 42:50) marker (position 42:44 42:50) (type
+        (value-type (position 42:40 42:43) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 42:52 45:6)
+        (var-def (position 43:9 43:23)
+          (variable (position 43:9 43:23) _ (position 43:13 43:14) (expr
+            (simple-var-ref (position 43:17 43:22) inner (position 43:17 43:22)))))
+        (var-def (position 44:9 44:24)
+          (variable (position 44:9 44:24) _ (position 44:13 44:14) (expr
+            (simple-var-ref (position 44:17 44:23) marker (position 44:17 44:23)))))))
+    (function (position 47:5 49:6) kind (position 47:14 47:18) () (
+      (return-type-desc (position 47:29 47:35)
+        (value-type (position 47:29 47:35) string)))
+      (block-function-body (position 47:36 49:6)
+        (return (position 48:9 48:24)
+          (literal (position 48:16 48:23) Outer)))))
+  (class-definition (position 52:1 61:2) OtherOuter (position 52:7 52:17)
+    (function (position 53:5 56:6) init (position 53:14 53:18) (
+      (variable (position 53:19 53:38) inner (position 53:33 53:38) (type
+        (union-type (position 53:19 53:32)
+          (user-defined-type (position 53:19 53:24) IntFn (position 53:19 53:24))
+          (user-defined-type (position 53:25 53:32) FloatFn (position 53:25 53:32)))))
+      (variable (position 53:40 53:53) marker (position 53:47 53:53) (type
+        (value-type (position 53:40 53:46) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 53:55 56:6)
+        (var-def (position 54:9 54:23)
+          (variable (position 54:9 54:23) _ (position 54:13 54:14) (expr
+            (simple-var-ref (position 54:17 54:22) inner (position 54:17 54:22)))))
+        (var-def (position 55:9 55:24)
+          (variable (position 55:9 55:24) _ (position 55:13 55:14) (expr
+            (simple-var-ref (position 55:17 55:23) marker (position 55:17 55:23)))))))
+    (function (position 58:5 60:6) kind (position 58:14 58:18) () (
+      (return-type-desc (position 58:29 58:35)
+        (value-type (position 58:29 58:35) string)))
+      (block-function-body (position 58:36 60:6)
+        (return (position 59:9 59:29)
+          (literal (position 59:16 59:28) OtherOuter)))))
+  (function (position 63:1 68:2) main (position 63:17 63:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 63:24 68:2)
+      (var-def (position 64:5 64:43)
+        (variable (position 64:5 64:43) f (position 64:19 64:20) (type
+          (union-type (position 64:5 64:18)
+            (user-defined-type (position 64:5 64:10) IntFn (position 64:5 64:10))
+            (user-defined-type (position 64:11 64:18) FloatFn (position 64:11 64:18)))) (expr
+          (new (position 64:23 64:42) (
+            (lambda (position 64:28 64:38)
+              (function (position 64:28 64:38) $anonFunc$_0 (position <built-in>) (
+                (variable (position 64:28 64:29) v (position 64:28 64:29))) ()
+                (expr-function-body (position 64:33 64:38)
+                  (binary-expr (position 64:33 64:38) +
+                    (simple-var-ref (position 64:33 64:34) v (position 64:33 64:34))
+                    (literal (position 64:37 64:38) 1)))))
+            (literal (position 64:40 64:41) 1))))))
+      (var-def (position 65:5 65:55)
+        (variable (position 65:5 65:55) o (position 65:22 65:23) (type
+          (union-type (position 65:5 65:21)
+            (user-defined-type (position 65:5 65:10) Outer (position 65:5 65:10))
+            (user-defined-type (position 65:11 65:21) OtherOuter (position 65:11 65:21)))) (expr
+          (new (position 65:26 65:54) (
+            (new (position 65:31 65:50) (
+              (lambda (position 65:36 65:46)
+                (function (position 65:36 65:46) $anonFunc$_1 (position <built-in>) (
+                  (variable (position 65:36 65:37) v (position 65:36 65:37))) ()
+                  (expr-function-body (position 65:41 65:46)
+                    (binary-expr (position 65:41 65:46) +
+                      (simple-var-ref (position 65:41 65:42) v (position 65:41 65:42))
+                      (literal (position 65:45 65:46) 1)))))
+              (literal (position 65:48 65:49) 1)))
+            (literal (position 65:52 65:53) 1))))))
+      (expression-stmt (position 66:5 66:26)
+        (invocation (position 66:5 66:25) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (invocation (position 66:16 66:24) kind (position 66:18 66:22) expr:
+            (simple-var-ref (position 66:16 66:17) f (position 66:16 66:17)) ()))))
+      (expression-stmt (position 67:5 67:26)
+        (invocation (position 67:5 67:25) io (position 67:5 67:7) println (position 67:8 67:15) (
+          (invocation (position 67:16 67:24) kind (position 67:18 67:22) expr:
+            (simple-var-ref (position 67:16 67:17) o (position 67:16 67:17)) ())))))))

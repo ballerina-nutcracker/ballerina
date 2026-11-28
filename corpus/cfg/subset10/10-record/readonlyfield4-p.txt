@@ -1,24 +1,26 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable mr (type
-        (user-defined-type MR)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 5))
-          (key-value
-            (literal otherValue)
-            (literal 5))))))
-    (var-def
-      (variable u (type
-        (union-type
-          (user-defined-type MR)
-          (user-defined-type M))) (expr
-        (simple-var-ref mr))))
-    (assignment
-      (field-based-access value
-        (simple-var-ref u))
-      (literal 3))
+    (var-def (position 28:5 28:39)
+      (variable (position 28:5 28:39) mr (position 28:8 28:10) (type
+        (user-defined-type (position 28:5 28:7) MR (position 28:5 28:7))) (expr
+        (mapping-constructor-expr (position 28:13 28:38)
+          (key-value (position 28:14 28:22)
+            (key (position 28:14 28:19)
+              (literal (position 28:14 28:19) value))
+            (literal (position 28:21 28:22) 5))
+          (key-value (position 28:24 28:37)
+            (key (position 28:24 28:34)
+              (literal (position 28:24 28:34) otherValue))
+            (literal (position 28:36 28:37) 5))))))
+    (var-def (position 29:5 29:17)
+      (variable (position 29:5 29:17) u (position 29:10 29:11) (type
+        (union-type (position 29:5 29:9)
+          (user-defined-type (position 29:5 29:7) MR (position 29:5 29:7))
+          (user-defined-type (position 29:8 29:9) M (position 29:8 29:9)))) (expr
+        (simple-var-ref (position 29:14 29:16) mr (position 29:14 29:16)))))
+    (assignment (position 30:5 30:17)
+      (field-based-access (position 30:5 30:12) value (position 30:7 30:12)
+        (simple-var-ref (position 30:5 30:6) u (position 30:5 30:6)))
+      (literal (position 30:15 30:16) 3))
   )
 )

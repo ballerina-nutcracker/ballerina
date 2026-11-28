@@ -1,46 +1,46 @@
 (FloatHolder
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref v))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 20:61 20:71)
+        (variable (position 20:61 20:71) _ (position 20:65 20:66) (expr
+          (simple-var-ref (position 20:69 20:70) v (position 20:69 20:70)))))
+      (var-def (position 20:72 20:87)
+        (variable (position 20:72 20:87) _ (position 20:76 20:77) (expr
+          (simple-var-ref (position 20:80 20:86) marker (position 20:80 20:86)))))
     )
   )
 )
 (IntHolder
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref v))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 19:54 19:64)
+        (variable (position 19:54 19:64) _ (position 19:58 19:59) (expr
+          (simple-var-ref (position 19:62 19:63) v (position 19:62 19:63)))))
+      (var-def (position 19:65 19:80)
+        (variable (position 19:65 19:80) _ (position 19:69 19:70) (expr
+          (simple-var-ref (position 19:73 19:79) marker (position 19:73 19:79)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal ab))))
-    (var-def
-      (variable h (type
-        (union-type
-          (user-defined-type IntHolder)
-          (user-defined-type FloatHolder))) (expr
-        (new (
-          (invocation lang.string length (
-            (simple-var-ref s)))
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref h)
-          (user-defined-type IntHolder)))))
+    (var-def (position 23:5 23:21)
+      (variable (position 23:5 23:21) s (position 23:12 23:13) (type
+        (value-type (position 23:5 23:11) string)) (expr
+        (literal (position 23:16 23:20) ab))))
+    (var-def (position 24:5 24:51)
+      (variable (position 24:5 24:51) h (position 24:27 24:28) (type
+        (union-type (position 24:5 24:26)
+          (user-defined-type (position 24:5 24:14) IntHolder (position 24:5 24:14))
+          (user-defined-type (position 24:15 24:26) FloatHolder (position 24:15 24:26)))) (expr
+        (new (position 24:31 24:50) (
+          (invocation (position 24:36 24:46) lang.string (position 24:36 24:46) length (position 24:38 24:44) (
+            (simple-var-ref (position 24:36 24:37) s (position 24:36 24:37))))
+          (literal (position 24:48 24:49) 0))))))
+    (expression-stmt (position 25:5 25:32)
+      (invocation (position 25:5 25:31) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:30)
+          (simple-var-ref (position 25:16 25:17) h (position 25:16 25:17))
+          (user-defined-type (position 25:21 25:30) IntHolder (position 25:21 25:30))))))
   )
 )

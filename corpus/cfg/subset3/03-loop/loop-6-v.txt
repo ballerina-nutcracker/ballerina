@@ -1,27 +1,27 @@
 (foo
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal called foo))))
-    (return
-      (list-constructor-expr
-        (literal 1)
-        (literal 2)
-        (literal 3)))
+    (expression-stmt (position 27:5 27:30)
+      (invocation (position 27:5 27:29) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (literal (position 27:16 27:28) called foo))))
+    (return (position 28:5 28:22)
+      (list-constructor-expr (position 28:12 28:21)
+        (literal (position 28:13 28:14) 1)
+        (literal (position 28:16 28:17) 2)
+        (literal (position 28:19 28:20) 3)))
   )
 )
 (main
   (bb0 () (bb1))
   (bb1 (bb0 bb2) (bb2 bb3)
-    (invocation foo ())
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (invocation (position 19:22 19:27) foo (position 19:22 19:25) ())
+    (var-def (position 19:13 19:18)
+      (variable (position 19:13 19:18) i (position 19:17 19:18) (type
+        (value-type (position 19:13 19:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (expression-stmt (position 20:9 20:23)
+      (invocation (position 20:9 20:22) io (position 20:9 20:11) println (position 20:12 20:19) (
+        (simple-var-ref (position 20:20 20:21) i (position 20:20 20:21)))))
   )
   (bb3 (bb1) ())
 )

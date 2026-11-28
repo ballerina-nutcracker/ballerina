@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable o (type
-        (user-defined-type O)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access '_
-          (simple-var-ref o)))))
+    (var-def (position 27:5 27:19)
+      (variable (position 27:5 27:19) o (position 27:7 27:8) (type
+        (user-defined-type (position 27:5 27:6) O (position 27:5 27:6))) (expr
+        (new (position 27:11 27:18)
+          (user-defined-type (position 27:15 27:16) C (position 27:15 27:16)) ()))))
+    (expression-stmt (position 28:5 28:22)
+      (invocation (position 28:5 28:21) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (field-based-access (position 28:16 28:20) '_ (position 28:18 28:20)
+          (simple-var-ref (position 28:16 28:17) o (position 28:16 28:17))))))
   )
 )

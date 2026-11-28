@@ -1,22 +1,22 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable inner (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (field-based-access m
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inner))))
-    (assignment
-      (index-based-access
-        (simple-var-ref inner)
-        (literal a))
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inner))))
+    (var-def (position 25:5 25:26)
+      (variable (position 25:5 25:26) inner (position 25:14 25:19) (type
+        (constrained-type (position 25:5 25:13)
+          (builtin-ref-type (position 25:5 25:13) map)
+          (value-type (position 25:9 25:12) int))) (expr
+        (field-based-access (position 25:22 25:25) m (position 25:24 25:25)
+          (simple-var-ref (position 25:22 25:23) A (position 25:22 25:23))))))
+    (expression-stmt (position 26:5 26:23)
+      (invocation (position 26:5 26:22) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:21) inner (position 26:16 26:21)))))
+    (assignment (position 27:5 27:20)
+      (index-based-access (position 27:5 27:15)
+        (simple-var-ref (position 27:5 27:10) inner (position 27:5 27:10))
+        (literal (position 27:11 27:14) a))
+      (literal (position 27:18 27:19) 1))
+    (expression-stmt (position 28:5 28:23)
+      (invocation (position 28:5 28:22) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:21) inner (position 28:16 28:21)))))
   )
 )

@@ -19,18 +19,21 @@ function noBody() returns int
 function next() returns int => 1; // @error missing body of noBody is reported at the next declaration
 function valid() returns int => next();
 -- ast --
-(package
-  (function noBody () (
-    (value-type int))
-    (block-function-body))
-  (function next () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (invocation next ()))))
+(package (position unknown)
+  (function (position 1:1 18:1) noBody (position 17:10 17:16) () (
+    (return-type-desc (position 17:27 18:1)
+      (value-type (position 17:27 18:1) int)))
+    (block-function-body (position 18:1 18:1)))
+  (function (position 18:1 19:1) next (position 18:10 18:14) () (
+    (return-type-desc (position 18:25 18:29)
+      (value-type (position 18:25 18:29) int)))
+    (expr-function-body (position 18:29 19:1)
+      (literal (position 18:32 18:33) 1)))
+  (function (position 19:1 20:1) valid (position 19:10 19:15) () (
+    (return-type-desc (position 19:26 19:30)
+      (value-type (position 19:26 19:30) int)))
+    (expr-function-body (position 19:30 20:1)
+      (invocation (position 19:33 19:39) next (position 19:33 19:37) ()))))
 -- stderr --
 error[SYNTAX_ERROR]: missing close brace token
   --> missing-body-e.bal:18:1

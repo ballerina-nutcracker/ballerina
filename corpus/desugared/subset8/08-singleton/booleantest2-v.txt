@@ -1,48 +1,49 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition T
-    (finite-type
-      (literal true)))
-  (type-definition F
-    (finite-type
-      (literal false)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v (type
-          (value-type boolean)) (expr
-          (literal true))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type T)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type F)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (value-type boolean)))))
-      (assignment
-        (simple-var-ref v)
-        (literal false))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type T)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type F)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (value-type boolean))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:13) T (position 19:6 19:7)
+    (finite-type (position 19:8 19:12)
+      (literal (position 19:8 19:12) true)))
+  (type-definition (position 21:1 21:14) F (position 21:6 21:7)
+    (finite-type (position 21:8 21:13)
+      (literal (position 21:8 21:13) false)))
+  (function (position 23:1 33:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 33:2)
+      (var-def (position 24:5 24:22)
+        (variable (position 24:5 24:22) v (position 24:13 24:14) (type
+          (value-type (position 24:5 24:12) boolean)) (expr
+          (literal (position 24:17 24:21) true))))
+      (expression-stmt (position 25:5 25:24)
+        (invocation (position 25:5 25:23) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:22)
+            (simple-var-ref (position 25:16 25:17) v (position 25:16 25:17))
+            (user-defined-type (position 25:21 25:22) T (position 25:21 25:22))))))
+      (expression-stmt (position 26:5 26:24)
+        (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:22)
+            (simple-var-ref (position 26:16 26:17) v (position 26:16 26:17))
+            (user-defined-type (position 26:21 26:22) F (position 26:21 26:22))))))
+      (expression-stmt (position 27:5 27:30)
+        (invocation (position 27:5 27:29) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:28)
+            (simple-var-ref (position 27:16 27:17) v (position 27:16 27:17))
+            (value-type (position 27:21 27:28) boolean)))))
+      (assignment (position 29:5 29:15)
+        (simple-var-ref (position 29:5 29:6) v (position 29:5 29:6))
+        (literal (position 29:9 29:14) false))
+      (expression-stmt (position 30:5 30:24)
+        (invocation (position 30:5 30:23) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (type-test-expr is (position 30:16 30:22)
+            (simple-var-ref (position 30:16 30:17) v (position 30:16 30:17))
+            (user-defined-type (position 30:21 30:22) T (position 30:21 30:22))))))
+      (expression-stmt (position 31:5 31:24)
+        (invocation (position 31:5 31:23) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (type-test-expr is (position 31:16 31:22)
+            (simple-var-ref (position 31:16 31:17) v (position 31:16 31:17))
+            (user-defined-type (position 31:21 31:22) F (position 31:21 31:22))))))
+      (expression-stmt (position 32:5 32:30)
+        (invocation (position 32:5 32:29) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:28)
+            (simple-var-ref (position 32:16 32:17) v (position 32:16 32:17))
+            (value-type (position 32:21 32:28) boolean))))))))

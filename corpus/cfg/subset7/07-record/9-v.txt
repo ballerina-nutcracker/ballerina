@@ -1,44 +1,44 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable rs (type
-        (array-type
-          (user-defined-type R) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
+    (var-def (position 24:5 24:17)
+      (variable (position 24:5 24:17) rs (position 24:9 24:11) (type
+        (array-type (position 24:5 24:8)
+          (user-defined-type (position 24:5 24:6) R (position 24:5 24:6)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:14 24:16)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ...
-      (literal 0)
-      (literal 9))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 25:22 25:29) ...
+      (literal (position 25:22 25:23) 0)
+      (literal (position 25:28 25:29) 9))
+    (var-def (position 25:13 25:18)
+      (variable (position 25:13 25:18) i (position 25:17 25:18) (type
+        (value-type (position 25:13 25:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (var-def
-      (variable f (type
-        (record-type
-          (field value
-            (value-type int)
-            (simple-var-ref i)))) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref rs)
-        (simple-var-ref f))))
+    (var-def (position 26:9 26:42)
+      (variable (position 26:9 26:42) f (position 26:35 26:36) (type
+        (record-type (position 26:9 26:34)
+          (field (position 26:18 26:32) value
+            (value-type (position 26:18 26:21) int)
+            (simple-var-ref (position 26:30 26:31) i (position 26:30 26:31))))) (expr
+        (mapping-constructor-expr (position 26:39 26:41)))))
+    (expression-stmt (position 27:9 27:20)
+      (invocation (position 27:9 27:19) lang.array (position 27:9 27:19) push (position 27:12 27:16) (
+        (simple-var-ref (position 27:9 27:11) rs (position 27:9 27:11))
+        (simple-var-ref (position 27:17 27:18) f (position 27:17 27:18)))))
   )
   (bb3 (bb1) (bb4))
   (bb4 (bb3 bb5) (bb5 bb6)
-    (simple-var-ref rs)
-    (var-def
-      (variable r (type
-        (user-defined-type R))))
+    (simple-var-ref (position 29:20 29:22) rs (position 29:20 29:22))
+    (var-def (position 29:13 29:16)
+      (variable (position 29:13 29:16) r (position 29:15 29:16) (type
+        (user-defined-type (position 29:13 29:14) R (position 29:13 29:14)))))
   )
   (bb5 (bb4) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref r)))))
+    (expression-stmt (position 30:9 30:29)
+      (invocation (position 30:9 30:28) io (position 30:9 30:11) println (position 30:12 30:19) (
+        (field-based-access (position 30:20 30:27) value (position 30:22 30:27)
+          (simple-var-ref (position 30:20 30:21) r (position 30:20 30:21))))))
   )
   (bb6 (bb4) ())
 )

@@ -1,31 +1,34 @@
-(package
-  (type-definition C
-    (record-type
-      (field i
-        (value-type int))
-      (field j
-        (union-type
-          (value-type int)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (user-defined-type C)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal i)
-              (literal 0))
-            (key-value
-              (literal j)
-              (literal <nil>))))))
-      (var-def
-        (variable m (type
-          (value-type string)) (expr
-          (literal i))))
-      (assignment
-        (index-based-access
-          (simple-var-ref c)
-          (simple-var-ref m))
-        (literal <nil>)))))
+(package (position unknown)
+  (type-definition (position 17:1 20:4) C (position 17:6 17:7)
+    (record-type (position 17:8 20:3)
+      (field (position 18:5 18:11) i
+        (value-type (position 18:5 18:8) int))
+      (field (position 19:5 19:12) j
+        (union-type (position 19:5 19:9)
+          (value-type (position 19:5 19:8) int)
+          (value-type (position 19:8 19:9) null)))))
+  (function (position 22:1 26:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 26:2)
+      (var-def (position 23:5 23:25)
+        (variable (position 23:5 23:25) c (position 23:7 23:8) (type
+          (user-defined-type (position 23:5 23:6) C (position 23:5 23:6))) (expr
+          (mapping-constructor-expr (position 23:11 23:24)
+            (key-value (position 23:12 23:16)
+              (key (position 23:12 23:13)
+                (literal (position 23:12 23:13) i))
+              (literal (position 23:15 23:16) 0))
+            (key-value (position 23:18 23:23)
+              (key (position 23:18 23:19)
+                (literal (position 23:18 23:19) j))
+              (literal (position 23:21 23:23) <nil>))))))
+      (var-def (position 24:5 24:20)
+        (variable (position 24:5 24:20) m (position 24:12 24:13) (type
+          (value-type (position 24:5 24:11) string)) (expr
+          (literal (position 24:16 24:19) i))))
+      (assignment (position 25:5 25:15)
+        (index-based-access (position 25:5 25:9)
+          (simple-var-ref (position 25:5 25:6) c (position 25:5 25:6))
+          (simple-var-ref (position 25:7 25:8) m (position 25:7 25:8)))
+        (literal (position 25:12 25:14) <nil>)))))

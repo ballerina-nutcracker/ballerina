@@ -1,31 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (user-defined-type Entry)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal id)
-            (literal 1))
-          (key-value
-            (literal count)
-            (literal 0))))))
-    (var-def
-      (variable widened (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type anydata))) (expr
-        (invocation lang.value clone (
-          (simple-var-ref e))))))
-    (assignment
-      (index-based-access
-        (simple-var-ref widened)
-        (literal count))
-      (literal 1))
-    (assignment
-      (index-based-access
-        (simple-var-ref widened)
-        (literal id))
-      (literal 2))
+    (var-def (position 23:5 23:33)
+      (variable (position 23:5 23:33) e (position 23:11 23:12) (type
+        (user-defined-type (position 23:5 23:10) Entry (position 23:5 23:10))) (expr
+        (mapping-constructor-expr (position 23:15 23:32)
+          (key-value (position 23:16 23:21)
+            (key (position 23:16 23:18)
+              (literal (position 23:16 23:18) id))
+            (literal (position 23:20 23:21) 1))
+          (key-value (position 23:23 23:31)
+            (key (position 23:23 23:28)
+              (literal (position 23:23 23:28) count))
+            (literal (position 23:30 23:31) 0))))))
+    (var-def (position 24:5 24:38)
+      (variable (position 24:5 24:38) widened (position 24:18 24:25) (type
+        (constrained-type (position 24:5 24:17)
+          (builtin-ref-type (position 24:5 24:17) map)
+          (value-type (position 24:9 24:16) anydata))) (expr
+        (invocation (position 24:28 24:37) lang.value (position 24:28 24:37) clone (position 24:30 24:35) (
+          (simple-var-ref (position 24:28 24:29) e (position 24:28 24:29)))))))
+    (assignment (position 25:5 25:26)
+      (index-based-access (position 25:5 25:21)
+        (simple-var-ref (position 25:5 25:12) widened (position 25:5 25:12))
+        (literal (position 25:13 25:20) count))
+      (literal (position 25:24 25:25) 1))
+    (assignment (position 26:5 26:23)
+      (index-based-access (position 26:5 26:18)
+        (simple-var-ref (position 26:5 26:12) widened (position 26:5 26:12))
+        (literal (position 26:13 26:17) id))
+      (literal (position 26:21 26:22) 2))
   )
 )

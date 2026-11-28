@@ -1,39 +1,39 @@
 (decrease
   (bb0 () ()
-    (return
-      (binary-expr -
-        (simple-var-ref x)
-        (literal 1)))
+    (return (position 39:5 39:18)
+      (binary-expr (position 39:12 39:17) -
+        (simple-var-ref (position 39:12 39:13) x (position 39:12 39:13))
+        (literal (position 39:16 39:17) 1)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printInts (
-        (literal 5))))
+    (expression-stmt (position 22:5 22:18)
+      (invocation (position 22:5 22:17) printInts (position 22:5 22:14) (
+        (literal (position 22:15 22:16) 5))))
   )
 )
 (printInts
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (simple-var-ref maxExclusive))))
+    (var-def (position 31:5 31:26)
+      (variable (position 31:5 31:26) i (position 31:9 31:10) (type
+        (value-type (position 31:5 31:8) int)) (expr
+        (simple-var-ref (position 31:13 31:25) maxExclusive (position 31:13 31:25)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr <=
-      (literal 0)
-      (invocation decrease (
-        (simple-var-ref i))))
+    (binary-expr (position 32:11 32:27) <=
+      (literal (position 32:11 32:12) 0)
+      (invocation (position 32:16 32:27) decrease (position 32:16 32:24) (
+        (simple-var-ref (position 32:25 32:26) i (position 32:25 32:26)))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
-    (assignment
-      (simple-var-ref i)
-      (invocation decrease (
-        (simple-var-ref i))))
+    (expression-stmt (position 33:9 33:23)
+      (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (simple-var-ref (position 33:20 33:21) i (position 33:20 33:21)))))
+    (assignment (position 34:9 34:25)
+      (simple-var-ref (position 34:9 34:10) i (position 34:9 34:10))
+      (invocation (position 34:13 34:24) decrease (position 34:13 34:21) (
+        (simple-var-ref (position 34:22 34:23) i (position 34:22 34:23)))))
   )
   (bb3 (bb1) ())
 )

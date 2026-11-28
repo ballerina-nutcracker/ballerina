@@ -1,91 +1,95 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition InvalidIntDetail
-    (record-type
-      (field value
-        (value-type int))))
-  (type-definition InvalidI32Detail
-    (record-type
-      (field value
-        (user-defined-type int Signed32))))
-  (type-definition InvalidIntError
-    (error-type
-      (user-defined-type InvalidIntDetail)))
-  (type-definition InvalidI32Error
-    (error-type
-      (user-defined-type InvalidI32Detail)))
-  (type-definition DistinctIntError
-    (error-type
-      (user-defined-type InvalidIntDetail)))
-  (type-definition AnotherDistinctIntError
-    (error-type
-      (user-defined-type InvalidIntDetail)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable e1 (type
-          (user-defined-type InvalidI32Error)) (expr
-          (invocation createInvalidI32Error (
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e1)
-            (user-defined-type InvalidIntError)))))
-      (var-def
-        (variable e2 (type
-          (user-defined-type InvalidIntError)) (expr
-          (invocation createInvalidIntError (
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e2)
-            (user-defined-type DistinctIntError)))))
-      (var-def
-        (variable e3 (type
-          (user-defined-type DistinctIntError)) (expr
-          (invocation createDistinctInvalidIntError (
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e3)
-            (user-defined-type InvalidIntError)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e3)
-            (user-defined-type AnotherDistinctIntError)))))))
-  (function createInvalidIntError (
-    (variable value (type
-      (value-type int)))) (
-    (user-defined-type InvalidIntError))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal Invalid int)) (
-          (named-arg value
-            (simple-var-ref value)))))))
-  (function createDistinctInvalidIntError (
-    (variable value (type
-      (value-type int)))) (
-    (user-defined-type DistinctIntError))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal Invalid int)) (
-          (named-arg value
-            (simple-var-ref value)))))))
-  (function createInvalidI32Error (
-    (variable value (type
-      (user-defined-type int Signed32)))) (
-    (user-defined-type InvalidI32Error))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal Invalid i32)) (
-          (named-arg value
-            (simple-var-ref value))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) InvalidIntDetail (position 19:6 19:22)
+    (record-type (position 19:23 21:3)
+      (field (position 20:5 20:15) value
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:4) InvalidI32Detail (position 23:6 23:22)
+    (record-type (position 23:23 25:3)
+      (field (position 24:5 24:24) value
+        (user-defined-type (position 24:5 24:17) int (position 24:5 24:8) Signed32 (position 24:9 24:17)))))
+  (type-definition (position 27:1 27:46) InvalidIntError (position 27:6 27:21)
+    (error-type (position 27:22 27:45)
+      (user-defined-type (position 27:28 27:44) InvalidIntDetail (position 27:28 27:44))))
+  (type-definition (position 29:1 29:46) InvalidI32Error (position 29:6 29:21)
+    (error-type (position 29:22 29:45)
+      (user-defined-type (position 29:28 29:44) InvalidI32Detail (position 29:28 29:44))))
+  (type-definition (position 31:1 31:56) DistinctIntError (position 31:6 31:22)
+    (error-type (position 31:32 31:55)
+      (user-defined-type (position 31:38 31:54) InvalidIntDetail (position 31:38 31:54))))
+  (type-definition (position 33:1 33:63) AnotherDistinctIntError (position 33:6 33:29)
+    (error-type (position 33:39 33:62)
+      (user-defined-type (position 33:45 33:61) InvalidIntDetail (position 33:45 33:61))))
+  (function (position 35:1 45:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 45:2)
+      (var-def (position 36:5 36:51)
+        (variable (position 36:5 36:51) e1 (position 36:21 36:23) (type
+          (user-defined-type (position 36:5 36:20) InvalidI32Error (position 36:5 36:20))) (expr
+          (invocation (position 36:26 36:50) createInvalidI32Error (position 36:26 36:47) (
+            (literal (position 36:48 36:49) 5))))))
+      (expression-stmt (position 37:5 37:39)
+        (invocation (position 37:5 37:38) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (type-test-expr is (position 37:16 37:37)
+            (simple-var-ref (position 37:16 37:18) e1 (position 37:16 37:18))
+            (user-defined-type (position 37:22 37:37) InvalidIntError (position 37:22 37:37))))))
+      (var-def (position 39:5 39:51)
+        (variable (position 39:5 39:51) e2 (position 39:21 39:23) (type
+          (user-defined-type (position 39:5 39:20) InvalidIntError (position 39:5 39:20))) (expr
+          (invocation (position 39:26 39:50) createInvalidIntError (position 39:26 39:47) (
+            (literal (position 39:48 39:49) 5))))))
+      (expression-stmt (position 40:5 40:40)
+        (invocation (position 40:5 40:39) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (type-test-expr is (position 40:16 40:38)
+            (simple-var-ref (position 40:16 40:18) e2 (position 40:16 40:18))
+            (user-defined-type (position 40:22 40:38) DistinctIntError (position 40:22 40:38))))))
+      (var-def (position 42:5 42:60)
+        (variable (position 42:5 42:60) e3 (position 42:22 42:24) (type
+          (user-defined-type (position 42:5 42:21) DistinctIntError (position 42:5 42:21))) (expr
+          (invocation (position 42:27 42:59) createDistinctInvalidIntError (position 42:27 42:56) (
+            (literal (position 42:57 42:58) 5))))))
+      (expression-stmt (position 43:5 43:39)
+        (invocation (position 43:5 43:38) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (type-test-expr is (position 43:16 43:37)
+            (simple-var-ref (position 43:16 43:18) e3 (position 43:16 43:18))
+            (user-defined-type (position 43:22 43:37) InvalidIntError (position 43:22 43:37))))))
+      (expression-stmt (position 44:5 44:47)
+        (invocation (position 44:5 44:46) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (type-test-expr is (position 44:16 44:45)
+            (simple-var-ref (position 44:16 44:18) e3 (position 44:16 44:18))
+            (user-defined-type (position 44:22 44:45) AnotherDistinctIntError (position 44:22 44:45))))))))
+  (function (position 47:1 49:2) createInvalidIntError (position 47:10 47:31) (
+    (variable (position 47:32 47:41) value (position 47:36 47:41) (type
+      (value-type (position 47:32 47:35) int)))) (
+    (return-type-desc (position 47:51 47:66)
+      (user-defined-type (position 47:51 47:66) InvalidIntError (position 47:51 47:66))))
+    (block-function-body (position 47:67 49:2)
+      (return (position 48:5 48:48)
+        (error-constructor-expr (position 48:12 48:47) (
+          (literal (position 48:18 48:31) Invalid int)) (
+          (named-arg (position 48:33 48:46) value (position 48:33 48:38)
+            (simple-var-ref (position 48:41 48:46) value (position 48:41 48:46))))))))
+  (function (position 51:1 53:2) createDistinctInvalidIntError (position 51:10 51:39) (
+    (variable (position 51:40 51:49) value (position 51:44 51:49) (type
+      (value-type (position 51:40 51:43) int)))) (
+    (return-type-desc (position 51:59 51:75)
+      (user-defined-type (position 51:59 51:75) DistinctIntError (position 51:59 51:75))))
+    (block-function-body (position 51:76 53:2)
+      (return (position 52:5 52:48)
+        (error-constructor-expr (position 52:12 52:47) (
+          (literal (position 52:18 52:31) Invalid int)) (
+          (named-arg (position 52:33 52:46) value (position 52:33 52:38)
+            (simple-var-ref (position 52:41 52:46) value (position 52:41 52:46))))))))
+  (function (position 55:1 57:2) createInvalidI32Error (position 55:10 55:31) (
+    (variable (position 55:32 55:50) value (position 55:45 55:50) (type
+      (user-defined-type (position 55:32 55:44) int (position 55:32 55:35) Signed32 (position 55:36 55:44))))) (
+    (return-type-desc (position 55:60 55:75)
+      (user-defined-type (position 55:60 55:75) InvalidI32Error (position 55:60 55:75))))
+    (block-function-body (position 55:76 57:2)
+      (return (position 56:5 56:48)
+        (error-constructor-expr (position 56:12 56:47) (
+          (literal (position 56:18 56:31) Invalid i32)) (
+          (named-arg (position 56:33 56:46) value (position 56:33 56:38)
+            (simple-var-ref (position 56:41 56:46) value (position 56:41 56:46)))))))))

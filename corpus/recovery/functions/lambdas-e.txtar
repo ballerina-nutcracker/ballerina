@@ -30,95 +30,109 @@ function lambdas() {
 }
 function valid() {}
 -- ast --
-(package
-  (function lambdas () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (expr
-          (lambda
-            (function $anonFunc$_0 (
-              (variable (bad-identifier) (type
-                (value-type int)))) (
-              (value-type int))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable b (expr
-          (lambda
-            (function $anonFunc$_1 () (
-              (value-type int))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable c (expr
-          (lambda
-            (function $anonFunc$_2 (
-              (variable x (type
-                (value-type int)) (expr
-                (simple-var-ref (bad-identifier))))) (
-              (value-type int))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable d (expr
-          (lambda
-            (function $anonFunc$_3 () (
-              (bad-type qualified-reference (tokens (":" 21:35 21:36))))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable e (expr
-          (lambda
-            (function $anonFunc$_4 (
-              (variable (bad-identifier))) ()
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable f (expr
-          (bad-expr-or-action explicit-anonymous-function (tokens ("isolated" 23:13 23:21) ("function" 23:31 23:39) ("(" 23:39 23:40) (")" 23:40 23:41) ("returns" 23:42 23:49) ("int" 23:50 23:53) ("=>" 23:54 23:56))))))
-      (var-def
-        (variable g (expr
-          (lambda
-            (function $anonFunc$_5 (
-              (variable x (type
-                (value-type int)))) (
-              (value-type int))
-              (expr-function-body
-                (simple-var-ref x)))))))
-      (var-def
-        (variable h (expr
-          (lambda
-            (function $anonFunc$_6 () (
-              (annotation-attachment mod (bad-identifier)
-                (literal true))
-              (value-type int))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable validParameterSibling (expr
-          (lambda
-            (function $anonFunc$_7 (
-              (variable x (type
-                (value-type int)))) (
-              (value-type int))
-              (expr-function-body
-                (simple-var-ref x)))))))
-      (var-def
-        (variable validReturnSibling (expr
-          (lambda
-            (function $anonFunc$_8 () (
-              (value-type int))
-              (expr-function-body
-                (literal 1)))))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (invocation validParameterSibling (
-            (invocation validReturnSibling ()))))))))
-  (function valid () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (function (position 1:1 30:1) lambdas (position 17:10 17:17) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:20 30:1)
+      (var-def (position 18:1 19:1)
+        (variable (position 18:1 19:1) a (position 18:9 18:11) (expr
+          (lambda (position 18:13 18:45)
+            (function (position 18:13 18:45) $anonFunc$_0 (position <built-in>) (
+              (variable (position 18:22 18:27) (bad-identifier) (position 18:26 18:27) (type
+                (value-type (position 18:22 18:26) int)))) (
+              (return-type-desc (position 18:37 18:41)
+                (value-type (position 18:37 18:41) int)))
+              (expr-function-body (position 18:41 18:45)
+                (literal (position 18:44 18:45) 1)))))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) b (position 19:9 19:11) (expr
+          (lambda (position 19:13 19:48)
+            (function (position 19:13 19:48) $anonFunc$_1 (position <built-in>) (
+              (variable (position 19:22 19:30) (bad-identifier) (position 19:29 19:30) (type
+                (value-type (position 19:22 19:25) int)))) (
+              (return-type-desc (position 19:40 19:44)
+                (value-type (position 19:40 19:44) int)))
+              (expr-function-body (position 19:44 19:48)
+                (literal (position 19:47 19:48) 1)))))))
+      (var-def (position 20:1 21:1)
+        (variable (position 20:1 21:1) c (position 20:9 20:11) (expr
+          (lambda (position 20:13 20:48)
+            (function (position 20:13 20:48) $anonFunc$_2 (position <built-in>) (
+              (variable (position 20:22 20:30) x (position 20:26 20:28) (type
+                (value-type (position 20:22 20:26) int)) (expr
+                (simple-var-ref (position 20:30 20:30) (bad-identifier) (position 20:30 20:30))))) (
+              (return-type-desc (position 20:40 20:44)
+                (value-type (position 20:40 20:44) int)))
+              (expr-function-body (position 20:44 20:48)
+                (literal (position 20:47 20:48) 1)))))))
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) d (position 21:9 21:11) (expr
+          (lambda (position 21:13 21:42)
+            (function (position 21:13 21:42) $anonFunc$_3 (position <built-in>) () (
+              (return-type-desc (position 21:32 21:38)
+                (bad-type qualified-reference (position 21:32 21:38) (tokens (":" 21:35 21:36)))))
+              (expr-function-body (position 21:38 21:42)
+                (literal (position 21:41 21:42) 1)))))))
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) e (position 22:9 22:11) (expr
+          (lambda (position 22:13 22:19)
+            (function (position 22:13 22:19) $anonFunc$_4 (position <built-in>) (
+              (variable (position 22:14 22:15) (bad-identifier) (position 22:14 22:15))) ()
+              (expr-function-body (position 22:18 22:19)
+                (literal (position 22:18 22:19) 1)))))))
+      (var-def (position 23:1 24:1)
+        (variable (position 23:1 24:1) f (position 23:9 23:11) (expr
+          (bad-expr-or-action explicit-anonymous-function (position 23:13 23:58) (tokens ("isolated" 23:13 23:21) ("function" 23:31 23:39) ("(" 23:39 23:40) (")" 23:40 23:41) ("returns" 23:42 23:49) ("int" 23:50 23:53) ("=>" 23:54 23:56))))))
+      (var-def (position 24:1 25:1)
+        (variable (position 24:1 25:1) g (position 24:9 24:11) (expr
+          (lambda (position 24:13 24:52)
+            (function (position 24:13 24:52) $anonFunc$_5 (position <built-in>) (
+              (variable (position 24:22 24:34) x (position 24:33 24:34) (type
+                (value-type (position 24:29 24:33) int))
+                (annotation-attachment (position 24:22 24:29) mod (position 24:23 24:26) (bad-identifier) (position 24:27 24:29)
+                  (literal (position 24:22 24:29) true)))) (
+              (return-type-desc (position 24:44 24:48)
+                (value-type (position 24:44 24:48) int)))
+              (expr-function-body (position 24:48 24:52)
+                (simple-var-ref (position 24:51 24:52) x (position 24:51 24:52))))))))
+      (var-def (position 25:1 26:1)
+        (variable (position 25:1 26:1) h (position 25:9 25:11) (expr
+          (lambda (position 25:13 25:47)
+            (function (position 25:13 25:47) $anonFunc$_6 (position <built-in>) () (
+              (return-type-desc (position 25:39 25:43)
+                (annotation-attachment (position 25:32 25:39) mod (position 25:33 25:36) (bad-identifier) (position 25:37 25:39)
+                  (literal (position 25:32 25:39) true))
+                (value-type (position 25:39 25:43) int)))
+              (expr-function-body (position 25:43 25:47)
+                (literal (position 25:46 25:47) 1)))))))
+      (var-def (position 26:1 27:1)
+        (variable (position 26:1 27:1) validParameterSibling (position 26:9 26:31) (expr
+          (lambda (position 26:33 26:65)
+            (function (position 26:33 26:65) $anonFunc$_7 (position <built-in>) (
+              (variable (position 26:42 26:47) x (position 26:46 26:47) (type
+                (value-type (position 26:42 26:46) int)))) (
+              (return-type-desc (position 26:57 26:61)
+                (value-type (position 26:57 26:61) int)))
+              (expr-function-body (position 26:61 26:65)
+                (simple-var-ref (position 26:64 26:65) x (position 26:64 26:65))))))))
+      (var-def (position 27:1 28:1)
+        (variable (position 27:1 28:1) validReturnSibling (position 27:9 27:28) (expr
+          (lambda (position 27:30 27:57)
+            (function (position 27:30 27:57) $anonFunc$_8 (position <built-in>) () (
+              (return-type-desc (position 27:49 27:53)
+                (value-type (position 27:49 27:53) int)))
+              (expr-function-body (position 27:53 27:57)
+                (literal (position 27:56 27:57) 1)))))))
+      (var-def (position 28:1 29:1)
+        (variable (position 28:1 29:1) later (position 28:9 28:15) (type
+          (value-type (position 28:1 28:9) int)) (expr
+          (invocation (position 28:17 28:60) validParameterSibling (position 28:17 28:38) (
+            (invocation (position 28:39 28:59) validReturnSibling (position 28:39 28:57) ()))))))))
+  (function (position 30:1 31:1) valid (position 30:10 30:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:18 31:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown annotation: _
   --> lambdas-e.bal:24:22

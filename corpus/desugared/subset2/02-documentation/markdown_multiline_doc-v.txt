@@ -1,41 +1,42 @@
-(package
-  (function test
-    (md-doc
+(package (position unknown)
+  (function (position 40:1 44:2) test (position 40:10 40:14)
+    (md-doc (position 17:1 39:28)
       (doc-lines
-        (md-doc-line "description line 1")
-        (md-doc-line "description line 2")
-        (md-doc-line "description line 3"))
+        (md-doc-line (position 17:1 17:21) "description line 1")
+        (md-doc-line (position 19:1 19:21) "description line 2")
+        (md-doc-line (position 21:1 21:21) "description line 3"))
       (params
-        (md-param-doc (param-name param1)
+        (md-param-doc (position 23:5 23:11) (param-name param1 (position unknown))
           (doc-lines
             "param1 description line 1"
             "param1 description line 2"
             "param1 description line 3"))
-        (md-param-doc (param-name param2)
+        (md-param-doc (position 29:5 29:11) (param-name param2 (position unknown))
           (doc-lines
             "param2 description line 1"
             "param2 description line 2"
             "param2 description line 3")))
       (return-param
-        (md-return-param-doc
+        (md-return-param-doc (position 35:1 35:39)
           (doc-lines
             "return description line 1"
             "return description line 2"
             "return description line 3"))
       )) (
-    (variable param1 (type
-      (value-type string)))
-    (variable param2 (type
-      (value-type string)))) (
-    (value-type string))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref param1))))
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref param2))))
-      (return
-        (literal )))))
+    (variable (position 40:15 40:28) param1 (position 40:22 40:28) (type
+      (value-type (position 40:15 40:21) string)))
+    (variable (position 40:30 40:43) param2 (position 40:37 40:43) (type
+      (value-type (position 40:30 40:36) string)))) (
+    (return-type-desc (position 40:53 40:59)
+      (value-type (position 40:53 40:59) string)))
+    (block-function-body (position 40:60 44:2)
+      (var-def (position 41:5 41:23)
+        (variable (position 41:5 41:23) _ (position 41:12 41:13) (type
+          (value-type (position 41:5 41:11) string)) (expr
+          (simple-var-ref (position 41:16 41:22) param1 (position 41:16 41:22)))))
+      (var-def (position 42:5 42:23)
+        (variable (position 42:5 42:23) _ (position 42:12 42:13) (type
+          (value-type (position 42:5 42:11) string)) (expr
+          (simple-var-ref (position 42:16 42:22) param2 (position 42:16 42:22)))))
+      (return (position 43:5 43:15)
+        (literal (position 43:12 43:14) )))))

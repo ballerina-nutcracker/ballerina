@@ -1,206 +1,213 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Outer
-    (record-type
-      (field isFn
-        (value-type boolean)
-        (type-test-expr is
-          (invocation mk ())
-          (function-type () (
-            (record-type
-              (field b
-                (value-type int)
-                (literal 2)))))))
-      (field nested
-        (function-type () (
-          (value-type int)))
-        (lambda
-          (function $anonFunc$_1 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable $desugar$0 (expr
-                  (lambda
-                    (function $default$4 () ()
-                      (block-function-body
-                        (return
-                          (literal 2))))))))
-              (var-def
-                (variable r (type
-                  (record-type
-                    (field b
-                      (value-type int)
-                      (literal 2)))) (expr
-                  (mapping-constructor-expr))))
-              (return
-                (index-based-access
-                  (simple-var-ref r)
-                  (literal b)))))))))
-  (function mk () (
-    (value-type any))
-    (block-function-body
-      (return
-        (lambda
-          (function $anonFunc$_0 () (
-            (record-type
-              (field b
-                (value-type int)
-                (literal 2))))
-            (block-function-body
-              (return
-                (mapping-constructor-expr))))))))
-  (function localOuter () (
-    (value-type boolean))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (lambda
-            (function $default$5 () ()
-              (block-function-body
-                (var-def
-                  (variable $desugar$0 (expr
-                    (lambda
-                      (function $default$6 () ()
-                        (block-function-body
-                          (return
-                            (literal 2))))))))
-                (return
-                  (type-test-expr is
-                    (invocation mk ())
-                    (function-type () (
-                      (record-type
-                        (field b
-                          (value-type int)
-                          (literal 2)))))))))))))
-      (var-def
-        (variable o (type
-          (record-type
-            (field isFn
-              (value-type boolean)
-              (type-test-expr is
-                (invocation mk ())
-                (function-type () (
-                  (record-type
-                    (field b
-                      (value-type int)
-                      (literal 2))))))))) (expr
-          (mapping-constructor-expr))))
-      (return
-        (index-based-access
-          (simple-var-ref o)
-          (literal isFn)))))
-  (function paramOuter (
-    (variable p (type
-      (record-type
-        (field isFn
-          (value-type boolean)
-          (type-test-expr is
-            (invocation mk ())
-            (function-type () (
-              (record-type
-                (field b
-                  (value-type int)
-                  (literal 2))))))))) (expr
-      (mapping-constructor-expr)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (index-based-access
-          (simple-var-ref p)
-          (literal isFn)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable o (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref o)
-            (literal isFn)))))
-      (var-def
-        (variable nested (type
-          (function-type () (
-            (value-type int)))) (expr
-          (index-based-access
-            (simple-var-ref o)
-            (literal nested)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation nested ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation localOuter ()))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$9 ()))))
-          (invocation paramOuter (
-            (simple-var-ref $desugar$0)))))))))
-  (function $default$1 () ()
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (lambda
-            (function $default$3 () ()
-              (block-function-body
-                (return
-                  (literal 2))))))))
-      (return
-        (type-test-expr is
-          (invocation mk ())
-          (function-type () (
-            (record-type
-              (field b
-                (value-type int)
-                (literal 2)))))))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (lambda
-          (function $anonFunc$_1 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable $desugar$0 (expr
-                  (lambda
-                    (function $default$4 () ()
-                      (block-function-body
-                        (return
-                          (literal 2))))))))
-              (var-def
-                (variable r (type
-                  (record-type
-                    (field b
-                      (value-type int)
-                      (literal 2)))) (expr
-                  (mapping-constructor-expr))))
-              (return
-                (index-based-access
-                  (simple-var-ref r)
-                  (literal b)))))))))
-  (function $default$7 () ()
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (lambda
-            (function $default$8 () ()
-              (block-function-body
-                (return
-                  (literal 2))))))))
-      (return
-        (type-test-expr is
-          (invocation mk ())
-          (function-type () (
-            (record-type
-              (field b
-                (value-type int)
-                (literal 2)))))))))
-  (function $default$9 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 27:1 33:4) Outer (position 27:6 27:11)
+    (record-type (position 27:12 33:3)
+      (field (position 28:5 28:72) isFn
+        (value-type (position 28:5 28:12) boolean)
+        (type-test-expr is (position 28:20 28:71)
+          (invocation (position 28:20 28:24) mk (position 28:20 28:22) ())
+          (function-type (position 28:28 28:71) () (
+            (record-type (position 28:48 28:71)
+              (field (position 28:58 28:68) b
+                (value-type (position 28:58 28:61) int)
+                (literal (position 28:66 28:67) 2)))))))
+      (field (position 29:5 32:7) nested
+        (function-type (position 29:5 29:28) () (
+          (value-type (position 29:25 29:28) int)))
+        (lambda (position 29:38 32:6)
+          (function (position 29:38 32:6) $anonFunc$_1 (position <built-in>) () (
+            (return-type-desc (position 29:58 29:61)
+              (value-type (position 29:58 29:61) int)))
+            (block-function-body (position 29:62 32:6)
+              (var-def (position 30:27 30:28)
+                (variable (position 30:27 30:28) $desugar$0 (position <built-in>) (expr
+                  (lambda (position 30:27 30:28)
+                    (function (position 30:27 30:28) $default$4 (position 30:27 30:28) () ()
+                      (block-function-body (position 30:27 30:28)
+                        (return (position 30:27 30:28)
+                          (literal (position 30:27 30:28) 2))))))))
+              (var-def (position 30:9 30:40)
+                (variable (position 30:9 30:40) r (position 30:33 30:34) (type
+                  (record-type (position 30:9 30:32)
+                    (field (position 30:19 30:29) b
+                      (value-type (position 30:19 30:22) int)
+                      (literal (position 30:27 30:28) 2)))) (expr
+                  (mapping-constructor-expr (position 30:37 30:39)))))
+              (return (position 31:9 31:20)
+                (index-based-access (position 31:16 31:19)
+                  (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17))
+                  (literal (position 31:16 31:19) b)))))))))
+  (function (position 19:1 21:2) mk (position 19:19 19:21) () (
+    (return-type-desc (position 19:32 19:35)
+      (value-type (position 19:32 19:35) any)))
+    (block-function-body (position 19:36 21:2)
+      (return (position 20:5 20:71)
+        (lambda (position 20:12 20:70)
+          (function (position 20:12 20:70) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 20:32 20:55)
+              (record-type (position 20:32 20:55)
+                (field (position 20:42 20:52) b
+                  (value-type (position 20:42 20:45) int)
+                  (literal (position 20:50 20:51) 2)))))
+            (block-function-body (position 20:56 20:70)
+              (return (position 20:58 20:68)
+                (mapping-constructor-expr (position 20:65 20:67)))))))))
+  (function (position 35:1 40:2) localOuter (position 35:10 35:20) () (
+    (return-type-desc (position 35:31 35:38)
+      (value-type (position 35:31 35:38) boolean)))
+    (block-function-body (position 35:39 40:2)
+      (var-def (position 37:24 37:75)
+        (variable (position 37:24 37:75) $desugar$0 (position <built-in>) (expr
+          (lambda (position 37:24 37:75)
+            (function (position 37:24 37:75) $default$5 (position 37:24 37:75) () ()
+              (block-function-body (position 37:24 37:75)
+                (var-def (position 37:70 37:71)
+                  (variable (position 37:70 37:71) $desugar$0 (position <built-in>) (expr
+                    (lambda (position 37:70 37:71)
+                      (function (position 37:70 37:71) $default$6 (position 37:70 37:71) () ()
+                        (block-function-body (position 37:70 37:71)
+                          (return (position 37:70 37:71)
+                            (literal (position 37:70 37:71) 2))))))))
+                (return (position 37:24 37:75)
+                  (type-test-expr is (position 37:24 37:75)
+                    (invocation (position 37:24 37:28) mk (position 37:24 37:26) ())
+                    (function-type (position 37:32 37:75) () (
+                      (record-type (position 37:52 37:75)
+                        (field (position 37:62 37:72) b
+                          (value-type (position 37:62 37:65) int)
+                          (literal (position 37:70 37:71) 2)))))))))))))
+      (var-def (position 36:5 38:15)
+        (variable (position 36:5 38:15) o (position 38:8 38:9) (type
+          (record-type (position 36:5 38:7)
+            (field (position 37:9 37:76) isFn
+              (value-type (position 37:9 37:16) boolean)
+              (type-test-expr is (position 37:24 37:75)
+                (invocation (position 37:24 37:28) mk (position 37:24 37:26) ())
+                (function-type (position 37:32 37:75) () (
+                  (record-type (position 37:52 37:75)
+                    (field (position 37:62 37:72) b
+                      (value-type (position 37:62 37:65) int)
+                      (literal (position 37:70 37:71) 2))))))))) (expr
+          (mapping-constructor-expr (position 38:12 38:14)))))
+      (return (position 39:5 39:19)
+        (index-based-access (position 39:12 39:18)
+          (simple-var-ref (position 39:12 39:13) o (position 39:12 39:13))
+          (literal (position 39:12 39:18) isFn)))))
+  (function (position 42:1 44:2) paramOuter (position 42:10 42:20) (
+    (variable (position 42:21 42:108) p (position 42:102 42:103) (type
+      (record-type (position 42:21 42:101)
+        (field (position 42:31 42:98) isFn
+          (value-type (position 42:31 42:38) boolean)
+          (type-test-expr is (position 42:46 42:97)
+            (invocation (position 42:46 42:50) mk (position 42:46 42:48) ())
+            (function-type (position 42:54 42:97) () (
+              (record-type (position 42:74 42:97)
+                (field (position 42:84 42:94) b
+                  (value-type (position 42:84 42:87) int)
+                  (literal (position 42:92 42:93) 2))))))))) (expr
+      (mapping-constructor-expr (position 42:106 42:108))))) (
+    (return-type-desc (position 42:118 42:125)
+      (value-type (position 42:118 42:125) boolean)))
+    (block-function-body (position 42:126 44:2)
+      (return (position 43:5 43:19)
+        (index-based-access (position 43:12 43:18)
+          (simple-var-ref (position 43:12 43:13) p (position 43:12 43:13))
+          (literal (position 43:12 43:18) isFn)))))
+  (function (position 46:1 53:2) main (position 46:17 46:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 46:24 53:2)
+      (var-def (position 47:5 47:18)
+        (variable (position 47:5 47:18) o (position 47:11 47:12) (type
+          (user-defined-type (position 47:5 47:10) Outer (position 47:5 47:10))) (expr
+          (mapping-constructor-expr (position 47:15 47:17)))))
+      (expression-stmt (position 48:5 48:24)
+        (invocation (position 48:5 48:23) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (index-based-access (position 48:16 48:22)
+            (simple-var-ref (position 48:16 48:17) o (position 48:16 48:17))
+            (literal (position 48:16 48:22) isFn)))))
+      (var-def (position 49:5 49:47)
+        (variable (position 49:5 49:47) nested (position 49:29 49:35) (type
+          (function-type (position 49:5 49:28) () (
+            (value-type (position 49:25 49:28) int)))) (expr
+          (index-based-access (position 49:38 49:46)
+            (simple-var-ref (position 49:38 49:39) o (position 49:38 49:39))
+            (literal (position 49:38 49:46) nested)))))
+      (expression-stmt (position 50:5 50:26)
+        (invocation (position 50:5 50:25) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:24) nested (position 50:16 50:22) ()))))
+      (expression-stmt (position 51:5 51:30)
+        (invocation (position 51:5 51:29) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:28) localOuter (position 51:16 51:26) ()))))
+      (expression-stmt (position 52:5 52:30)
+        (invocation (position 52:5 52:29) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (expression-thunk (position 52:16 52:28)
+          (var-def (position 52:16 52:28)
+            (variable (position 52:16 52:28) $desugar$0 (position <built-in>) (expr
+              (invocation (position 52:16 52:28) $default$9 (position <built-in>) ()))))
+          (invocation (position 52:16 52:28) paramOuter (position 52:16 52:26) (
+            (simple-var-ref (position 52:16 52:28) $desugar$0 (position <built-in>))))))))))
+  (function (position 28:20 28:71) $default$1 (position 28:20 28:71) () ()
+    (block-function-body (position 28:20 28:71)
+      (var-def (position 28:66 28:67)
+        (variable (position 28:66 28:67) $desugar$0 (position <built-in>) (expr
+          (lambda (position 28:66 28:67)
+            (function (position 28:66 28:67) $default$3 (position 28:66 28:67) () ()
+              (block-function-body (position 28:66 28:67)
+                (return (position 28:66 28:67)
+                  (literal (position 28:66 28:67) 2))))))))
+      (return (position 28:20 28:71)
+        (type-test-expr is (position 28:20 28:71)
+          (invocation (position 28:20 28:24) mk (position 28:20 28:22) ())
+          (function-type (position 28:28 28:71) () (
+            (record-type (position 28:48 28:71)
+              (field (position 28:58 28:68) b
+                (value-type (position 28:58 28:61) int)
+                (literal (position 28:66 28:67) 2)))))))))
+  (function (position 29:38 32:6) $default$2 (position 29:38 32:6) () ()
+    (block-function-body (position 29:38 32:6)
+      (return (position 29:38 32:6)
+        (lambda (position 29:38 32:6)
+          (function (position 29:38 32:6) $anonFunc$_1 (position <built-in>) () (
+            (return-type-desc (position 29:58 29:61)
+              (value-type (position 29:58 29:61) int)))
+            (block-function-body (position 29:62 32:6)
+              (var-def (position 30:27 30:28)
+                (variable (position 30:27 30:28) $desugar$0 (position <built-in>) (expr
+                  (lambda (position 30:27 30:28)
+                    (function (position 30:27 30:28) $default$4 (position 30:27 30:28) () ()
+                      (block-function-body (position 30:27 30:28)
+                        (return (position 30:27 30:28)
+                          (literal (position 30:27 30:28) 2))))))))
+              (var-def (position 30:9 30:40)
+                (variable (position 30:9 30:40) r (position 30:33 30:34) (type
+                  (record-type (position 30:9 30:32)
+                    (field (position 30:19 30:29) b
+                      (value-type (position 30:19 30:22) int)
+                      (literal (position 30:27 30:28) 2)))) (expr
+                  (mapping-constructor-expr (position 30:37 30:39)))))
+              (return (position 31:9 31:20)
+                (index-based-access (position 31:16 31:19)
+                  (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17))
+                  (literal (position 31:16 31:19) b)))))))))
+  (function (position 42:46 42:97) $default$7 (position 42:46 42:97) () ()
+    (block-function-body (position 42:46 42:97)
+      (var-def (position 42:92 42:93)
+        (variable (position 42:92 42:93) $desugar$0 (position <built-in>) (expr
+          (lambda (position 42:92 42:93)
+            (function (position 42:92 42:93) $default$8 (position 42:92 42:93) () ()
+              (block-function-body (position 42:92 42:93)
+                (return (position 42:92 42:93)
+                  (literal (position 42:92 42:93) 2))))))))
+      (return (position 42:46 42:97)
+        (type-test-expr is (position 42:46 42:97)
+          (invocation (position 42:46 42:50) mk (position 42:46 42:48) ())
+          (function-type (position 42:54 42:97) () (
+            (record-type (position 42:74 42:97)
+              (field (position 42:84 42:94) b
+                (value-type (position 42:84 42:87) int)
+                (literal (position 42:92 42:93) 2)))))))))
+  (function (position 42:106 42:108) $default$9 (position 42:106 42:108) () ()
+    (block-function-body (position 42:106 42:108)
+      (return (position 42:106 42:108)
+        (mapping-constructor-expr (position 42:106 42:108))))))

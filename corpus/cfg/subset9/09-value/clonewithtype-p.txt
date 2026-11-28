@@ -1,26 +1,26 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type anydata))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable cyclic (type
-        (value-type anydata)) (expr
-        (simple-var-ref m))))
-    (assignment
-      (index-based-access
-        (simple-var-ref m)
-        (literal self))
-      (simple-var-ref cyclic))
-    (var-def
-      (variable _ (type
-        (value-type anydata)) (expr
-        (check-panicked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref cyclic)
-            (typedesc-expr)))))))
+    (var-def (position 18:5 18:25)
+      (variable (position 18:5 18:25) m (position 18:18 18:19) (type
+        (constrained-type (position 18:5 18:17)
+          (builtin-ref-type (position 18:5 18:17) map)
+          (value-type (position 18:9 18:16) anydata))) (expr
+        (mapping-constructor-expr (position 18:22 18:24)))))
+    (var-def (position 19:5 19:24)
+      (variable (position 19:5 19:24) cyclic (position 19:13 19:19) (type
+        (value-type (position 19:5 19:12) anydata)) (expr
+        (simple-var-ref (position 19:22 19:23) m (position 19:22 19:23)))))
+    (assignment (position 20:5 20:24)
+      (index-based-access (position 20:5 20:14)
+        (simple-var-ref (position 20:5 20:6) m (position 20:5 20:6))
+        (literal (position 20:7 20:13) self))
+      (simple-var-ref (position 20:17 20:23) cyclic (position 20:17 20:23)))
+    (var-def (position 21:5 21:51)
+      (variable (position 21:5 21:51) _ (position 21:13 21:14) (type
+        (value-type (position 21:5 21:12) anydata)) (expr
+        (check-panicked-expr (position 21:17 21:50)
+          (invocation (position 21:28 21:50) lang.value (position 21:28 21:50) cloneWithType (position 21:35 21:48) (
+            (simple-var-ref (position 21:28 21:34) cyclic (position 21:28 21:34))
+            (typedesc-expr (position 21:28 21:50))))))))
   )
 )

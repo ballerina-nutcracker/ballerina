@@ -24,41 +24,45 @@ service class MemberTypes {
     resource function get second() returns xml<int> {} // @error independently resolved resource signature
 }
 -- ast --
-(package
-  (class-definition MemberTypes
-    (variable firstField (type
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int))))
-    (variable secondField (type
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int))))
-    (function init (
-      (variable value (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (value-type int))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (wildcard-binding-pattern)
-          (simple-var-ref value))))
-    (function method () (
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int)))
-      (block-function-body))
-    (resource-function get name:first
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int))
-      (block-function-body))
-    (resource-function get name:second
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int))
-      (block-function-body))))
+(package (position unknown)
+  (class-definition (position 1:1 25:1) MemberTypes (position 17:15 17:27)
+    (variable (position 18:1 19:1) firstField (position 18:14 18:24) (type
+      (constrained-type (position 18:1 18:14)
+        (builtin-ref-type (position 18:1 18:14) xml)
+        (value-type (position 18:9 18:12) int))))
+    (variable (position 19:1 20:1) secondField (position 19:14 19:25) (type
+      (constrained-type (position 19:1 19:14)
+        (builtin-ref-type (position 19:1 19:14) xml)
+        (value-type (position 19:9 19:12) int))))
+    (function (position 20:1 21:1) init (position 20:14 20:18) (
+      (variable (position 20:19 20:33) value (position 20:28 20:33) (type
+        (constrained-type (position 20:19 20:28)
+          (builtin-ref-type (position 20:19 20:28) xml)
+          (value-type (position 20:23 20:26) int))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:35 21:1)
+        (assignment (position 20:37 20:48)
+          (wildcard-binding-pattern (position 20:37 20:39))
+          (simple-var-ref (position 20:41 20:46) value (position 20:41 20:46)))))
+    (function (position 21:1 22:1) method (position 21:14 21:20) () (
+      (return-type-desc (position 21:31 21:40)
+        (constrained-type (position 21:31 21:40)
+          (builtin-ref-type (position 21:31 21:40) xml)
+          (value-type (position 21:35 21:38) int))))
+      (block-function-body (position 21:40 22:1)))
+    (resource-function (position 22:1 23:1) get (position 22:23 22:27) name:first (position 22:27 22:32)
+      (return-type-desc (position 22:43 22:52)
+        (constrained-type (position 22:43 22:52)
+          (builtin-ref-type (position 22:43 22:52) xml)
+          (value-type (position 22:47 22:50) int)))
+      (block-function-body (position 22:52 23:1)))
+    (resource-function (position 23:1 24:1) get (position 23:23 23:27) name:second (position 23:27 23:33)
+      (return-type-desc (position 23:44 23:53)
+        (constrained-type (position 23:44 23:53)
+          (builtin-ref-type (position 23:44 23:53) xml)
+          (value-type (position 23:48 23:51) int)))
+      (block-function-body (position 23:53 24:1)))))
 -- stderr --
 error[SEMANTIC_ERROR]: xml type constraint must be a subtype of xml
   --> member-types-e.bal:18:1

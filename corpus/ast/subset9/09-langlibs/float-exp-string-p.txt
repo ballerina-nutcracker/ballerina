@@ -1,12 +1,13 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation toExpString expr:
-          (group-expr
-            (literal 12.456)) (
-          (unary-expr -
-            (literal 1))))))))
+  (function (position 17:1 19:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 19:2)
+      (assignment (position 18:5 18:34)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:33) toExpString (position 18:18 18:29) expr:
+          (group-expr (position 18:9 18:17)
+            (literal (position 18:10 18:16) 12.456)) (
+          (unary-expr (position 18:30 18:32) -
+            (literal (position 18:31 18:32) 1))))))))

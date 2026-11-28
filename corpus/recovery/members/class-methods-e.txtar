@@ -34,101 +34,120 @@ class C {
 }
 function valid() returns int => 1;
 -- ast --
-(package
-  (class-definition C
-    (function (bad-identifier) (
-      (variable a (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function blockMissingType () (
-      (bad-type simple-reference))
-      (block-function-body))
-    (function exprMissingType () (
-      (bad-type simple-reference))
-      (expr-function-body
-        (literal 1)))
-    (function leadingComma (
-      (variable a (type
-        (bad-type builtin (tokens ("int" 23:29 23:32)))))) (
-      (value-type null))
-      (block-function-body))
-    (function missingBody () (
-      (value-type int))
-      (block-function-body))
-    (function missingComma (
-      (variable a (type
-        (value-type int)))
-      (variable b (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function missingDefault (
-      (variable x (type
-        (value-type int)) (expr
-        (simple-var-ref (bad-identifier))))) (
-      (value-type null))
-      (block-function-body))
-    (function missingFirstType (
-      (variable (bad-identifier) (type
-        (user-defined-type a)))
-      (variable b (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function missingName (
-      (variable (bad-identifier) (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function missingSecondType (
-      (variable a (type
-        (value-type int)))
-      (variable (bad-identifier) (type
-        (user-defined-type b)))) (
-      (value-type null))
-      (block-function-body))
-    (function mixed (
-      (variable a (type
-        (value-type int)))
-      (variable b (type
-        (value-type string)) (expr
-        (simple-var-ref (bad-identifier))))
-      (variable c (type
-        (value-type int)) (expr
-        (literal 1)))) (
-      (value-type null))
-      (block-function-body))
-    (function next () (
-      (value-type int))
-      (expr-function-body
-        (literal 1)))
-    (function trailingComma (
-      (variable a (type
-        (value-type int)))
-      (variable (bad-identifier) (type
-        (bad-type simple-reference)))) (
-      (value-type null))
-      (block-function-body))
-    (function valid (
-      (variable a (type
-        (value-type int)))
-      (variable b (type
-        (value-type int)) (expr
-        (literal 1)))) (
-      (value-type int))
-      (expr-function-body
-        (binary-expr +
-          (binary-expr +
-            (simple-var-ref a)
-            (simple-var-ref b))
-          (invocation length expr:
-            (simple-var-ref rest) ()))))
-    (bad-top-level function (tokens ("function" 29:5 29:13) ("(" 29:33 29:34) (")" 29:34 29:35) ("{" 29:40 29:41) ("}" 29:41 29:42))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 1))))
+(package (position unknown)
+  (class-definition (position 1:1 34:1) C (position 17:7 17:9)
+    (function (position 18:1 19:1) (bad-identifier) (position 18:14 18:14) (
+      (variable (position 18:15 18:20) a (position 18:19 18:20) (type
+        (value-type (position 18:15 18:19) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 18:22 19:1)))
+    (function (position 27:1 28:1) blockMissingType (position 27:14 27:30) () (
+      (return-type-desc (position 27:41 27:41)
+        (bad-type simple-reference (position 27:41 27:41))))
+      (block-function-body (position 27:41 28:1)))
+    (function (position 28:1 29:1) exprMissingType (position 28:14 28:29) () (
+      (return-type-desc (position 28:40 28:40)
+        (bad-type simple-reference (position 28:40 28:40))))
+      (expr-function-body (position 28:40 29:1)
+        (literal (position 28:43 28:44) 1)))
+    (function (position 23:1 24:1) leadingComma (position 23:14 23:26) (
+      (variable (position 23:27 23:34) a (position 23:33 23:34) (type
+        (bad-type builtin (position 23:27 23:33) (tokens ("int" 23:29 23:32)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:36 24:1)))
+    (function (position 30:1 31:1) missingBody (position 30:14 30:25) () (
+      (return-type-desc (position 30:36 31:1)
+        (value-type (position 30:36 31:1) int)))
+      (block-function-body (position 31:1 31:1)))
+    (function (position 19:1 20:1) missingComma (position 19:14 19:26) (
+      (variable (position 19:27 19:33) a (position 19:31 19:33) (type
+        (value-type (position 19:27 19:31) int)))
+      (variable (position 19:33 19:38) b (position 19:37 19:38) (type
+        (value-type (position 19:33 19:37) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 19:40 20:1)))
+    (function (position 25:1 26:1) missingDefault (position 25:14 25:28) (
+      (variable (position 25:29 25:37) x (position 25:33 25:35) (type
+        (value-type (position 25:29 25:33) int)) (expr
+        (simple-var-ref (position 25:37 25:37) (bad-identifier) (position 25:37 25:37))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 25:39 26:1)))
+    (function (position 21:1 22:1) missingFirstType (position 21:14 21:30) (
+      (variable (position 21:31 21:32) (bad-identifier) (position 21:32 21:32) (type
+        (user-defined-type (position 21:31 21:32) a (position 21:31 21:32))))
+      (variable (position 21:34 21:39) b (position 21:38 21:39) (type
+        (value-type (position 21:34 21:38) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:41 22:1)))
+    (function (position 20:1 21:1) missingName (position 20:14 20:25) (
+      (variable (position 20:26 20:30) (bad-identifier) (position 20:30 20:30) (type
+        (value-type (position 20:26 20:30) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:32 21:1)))
+    (function (position 22:1 23:1) missingSecondType (position 22:14 22:31) (
+      (variable (position 22:32 22:37) a (position 22:36 22:37) (type
+        (value-type (position 22:32 22:36) int)))
+      (variable (position 22:39 22:40) (bad-identifier) (position 22:40 22:40) (type
+        (user-defined-type (position 22:39 22:40) b (position 22:39 22:40))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:42 23:1)))
+    (function (position 26:1 27:1) mixed (position 26:14 26:19) (
+      (variable (position 26:20 26:25) a (position 26:24 26:25) (type
+        (value-type (position 26:20 26:24) int)))
+      (variable (position 26:27 26:38) b (position 26:34 26:36) (type
+        (value-type (position 26:27 26:34) string)) (expr
+        (simple-var-ref (position 26:38 26:38) (bad-identifier) (position 26:38 26:38))))
+      (variable (position 26:40 26:49) c (position 26:44 26:46) (type
+        (value-type (position 26:40 26:44) int)) (expr
+        (literal (position 26:48 26:49) 1)))
+      (variable (position 26:51 26:61) (bad-identifier) (position 26:52 26:61) (type
+        (user-defined-type (position 26:51 26:52) d (position 26:51 26:52))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 26:63 27:1)))
+    (function (position 31:1 32:1) next (position 31:14 31:18) () (
+      (return-type-desc (position 31:29 31:33)
+        (value-type (position 31:29 31:33) int)))
+      (expr-function-body (position 31:33 32:1)
+        (literal (position 31:36 31:37) 1)))
+    (function (position 24:1 25:1) trailingComma (position 24:14 24:27) (
+      (variable (position 24:28 24:33) a (position 24:32 24:33) (type
+        (value-type (position 24:28 24:32) int)))
+      (variable (position 24:35 24:35) (bad-identifier) (position 24:35 24:35) (type
+        (bad-type simple-reference (position 24:35 24:35))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:37 25:1)))
+    (function (position 32:1 33:1) valid (position 32:14 32:19) (
+      (variable (position 32:20 32:25) a (position 32:24 32:25) (type
+        (value-type (position 32:20 32:24) int)))
+      (variable (position 32:27 32:36) b (position 32:31 32:33) (type
+        (value-type (position 32:27 32:31) int)) (expr
+        (literal (position 32:35 32:36) 1)))
+      (variable (position 32:38 32:49) rest (position 32:45 32:49) (type
+        (value-type (position 32:38 32:41) int)))) (
+      (return-type-desc (position 32:59 32:63)
+        (value-type (position 32:59 32:63) int)))
+      (expr-function-body (position 32:63 33:1)
+        (binary-expr (position 32:66 32:87) +
+          (binary-expr (position 32:66 32:72) +
+            (simple-var-ref (position 32:66 32:68) a (position 32:66 32:68))
+            (simple-var-ref (position 32:70 32:72) b (position 32:70 32:72)))
+          (invocation (position 32:74 32:87) length (position 32:79 32:85) expr:
+            (simple-var-ref (position 32:74 32:78) rest (position 32:74 32:78)) ()))))
+    (bad-top-level function (position 29:1 30:1) (tokens ("function" 29:5 29:13) ("(" 29:33 29:34) (")" 29:34 29:35) ("{" 29:40 29:41) ("}" 29:41 29:42))))
+  (function (position 34:1 35:1) valid (position 34:10 34:15) () (
+    (return-type-desc (position 34:26 34:30)
+      (value-type (position 34:26 34:30) int)))
+    (expr-function-body (position 34:30 35:1)
+      (literal (position 34:33 34:34) 1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> class-methods-e.bal:25:37

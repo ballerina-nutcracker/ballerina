@@ -1,17 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (user-defined-type Mixed))) (expr
-        (mapping-constructor-expr))))
-    (assignment
-      (index-based-access
-        (index-based-access
-          (simple-var-ref m)
-          (literal k))
-        (literal a))
-      (literal 1))
+    (var-def (position 23:5 23:23)
+      (variable (position 23:5 23:23) m (position 23:16 23:17) (type
+        (constrained-type (position 23:5 23:15)
+          (builtin-ref-type (position 23:5 23:15) map)
+          (user-defined-type (position 23:9 23:14) Mixed (position 23:9 23:14)))) (expr
+        (mapping-constructor-expr (position 23:20 23:22)))))
+    (assignment (position 24:5 24:21)
+      (index-based-access (position 24:5 24:16)
+        (index-based-access (position 24:5 24:11)
+          (simple-var-ref (position 24:5 24:6) m (position 24:5 24:6))
+          (literal (position 24:7 24:10) k))
+        (literal (position 24:12 24:15) a))
+      (literal (position 24:19 24:20) 1))
   )
 )

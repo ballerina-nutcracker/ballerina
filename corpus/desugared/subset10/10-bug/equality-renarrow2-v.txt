@@ -1,107 +1,110 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Size
-    (union-type
-      (union-type
-        (union-type
-          (finite-type
-            (literal small))
-          (finite-type
-            (literal medium)))
-        (finite-type
-          (literal large)))
-      (finite-type
-        (literal xlarge))))
-  (function size (
-    (variable s (type
-      (value-type string)))) (
-    (union-type
-      (user-defined-type Size)
-      (error-type)))
-    (block-function-body
-      (if
-        (binary-expr ||
-          (binary-expr ==
-            (simple-var-ref s)
-            (literal xl))
-          (binary-expr ==
-            (simple-var-ref s)
-            (literal xlarge)))
-        (block-stmt
-          (return
-            (literal xlarge))) ())
-      (block-stmt
-        (if
-          (binary-expr ||
-            (binary-expr ||
-              (binary-expr ==
-                (simple-var-ref s)
-                (literal small))
-              (binary-expr ==
-                (simple-var-ref s)
-                (literal medium)))
-            (binary-expr ==
-              (simple-var-ref s)
-              (literal large)))
-          (block-stmt
-            (return
-              (simple-var-ref s))) ())
-        (block-stmt
-          (return
-            (error-constructor-expr (
-              (literal unknown))))))))
-  (function sizeNotEqual (
-    (variable s (type
-      (value-type string)))) (
-    (union-type
-      (user-defined-type Size)
-      (error-type)))
-    (block-function-body
-      (if
-        (binary-expr &&
-          (binary-expr !=
-            (simple-var-ref s)
-            (literal xl))
-          (binary-expr !=
-            (simple-var-ref s)
-            (literal xlarge)))
-        (block-stmt
-          (if
-            (binary-expr &&
-              (binary-expr &&
-                (binary-expr !=
-                  (simple-var-ref s)
-                  (literal small))
-                (binary-expr !=
-                  (simple-var-ref s)
-                  (literal medium)))
-              (binary-expr !=
-                (simple-var-ref s)
-                (literal large)))
-            (block-stmt
-              (return
-                (error-constructor-expr (
-                  (literal unknown))))) ())
-          (block-stmt
-            (return
-              (simple-var-ref s)))) ())
-      (block-stmt
-        (return
-          (literal xlarge)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation size (
-            (literal medium)))
-          (literal  )
-          (invocation size (
-            (literal xl))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sizeNotEqual (
-            (literal large)))
-          (literal  )
-          (invocation sizeNotEqual (
-            (literal xlarge)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:45) Size (position 19:6 19:10)
+    (union-type (position 19:11 19:44)
+      (union-type (position 19:11 19:35)
+        (union-type (position 19:11 19:27)
+          (finite-type (position 19:11 19:18)
+            (literal (position 19:11 19:18) small))
+          (finite-type (position 19:19 19:27)
+            (literal (position 19:19 19:27) medium)))
+        (finite-type (position 19:28 19:35)
+          (literal (position 19:28 19:35) large)))
+      (finite-type (position 19:36 19:44)
+        (literal (position 19:36 19:44) xlarge))))
+  (function (position 21:1 29:2) size (position 21:10 21:14) (
+    (variable (position 21:15 21:23) s (position 21:22 21:23) (type
+      (value-type (position 21:15 21:21) string)))) (
+    (return-type-desc (position 21:33 21:43)
+      (union-type (position 21:33 21:43)
+        (user-defined-type (position 21:33 21:37) Size (position 21:33 21:37))
+        (error-type (position 21:38 21:43)))))
+    (block-function-body (position 21:44 29:2)
+      (if (position 22:5 24:6)
+        (binary-expr (position 22:8 22:34) ||
+          (binary-expr (position 22:8 22:17) ==
+            (simple-var-ref (position 22:8 22:9) s (position 22:8 22:9))
+            (literal (position 22:13 22:17) xl))
+          (binary-expr (position 22:21 22:34) ==
+            (simple-var-ref (position 22:21 22:22) s (position 22:21 22:22))
+            (literal (position 22:26 22:34) xlarge)))
+        (block-stmt (position 22:35 24:6)
+          (return (position 23:9 23:25)
+            (literal (position 23:16 23:24) xlarge))) ())
+      (block-stmt (position 25:5 29:2)
+        (if (position 25:5 27:6)
+          (binary-expr (position 25:8 25:53) ||
+            (binary-expr (position 25:8 25:37) ||
+              (binary-expr (position 25:8 25:20) ==
+                (simple-var-ref (position 25:8 25:9) s (position 25:8 25:9))
+                (literal (position 25:13 25:20) small))
+              (binary-expr (position 25:24 25:37) ==
+                (simple-var-ref (position 25:24 25:25) s (position 25:24 25:25))
+                (literal (position 25:29 25:37) medium)))
+            (binary-expr (position 25:41 25:53) ==
+              (simple-var-ref (position 25:41 25:42) s (position 25:41 25:42))
+              (literal (position 25:46 25:53) large)))
+          (block-stmt (position 25:54 27:6)
+            (return (position 26:9 26:18)
+              (simple-var-ref (position 26:16 26:17) s (position 26:16 26:17)))) ())
+        (block-stmt (position 28:5 29:2)
+          (return (position 28:5 28:29)
+            (error-constructor-expr (position 28:12 28:28) (
+              (literal (position 28:18 28:27) unknown))))))))
+  (function (position 31:1 39:2) sizeNotEqual (position 31:10 31:22) (
+    (variable (position 31:23 31:31) s (position 31:30 31:31) (type
+      (value-type (position 31:23 31:29) string)))) (
+    (return-type-desc (position 31:41 31:51)
+      (union-type (position 31:41 31:51)
+        (user-defined-type (position 31:41 31:45) Size (position 31:41 31:45))
+        (error-type (position 31:46 31:51)))))
+    (block-function-body (position 31:52 39:2)
+      (if (position 32:5 37:6)
+        (binary-expr (position 32:8 32:34) &&
+          (binary-expr (position 32:8 32:17) !=
+            (simple-var-ref (position 32:8 32:9) s (position 32:8 32:9))
+            (literal (position 32:13 32:17) xl))
+          (binary-expr (position 32:21 32:34) !=
+            (simple-var-ref (position 32:21 32:22) s (position 32:21 32:22))
+            (literal (position 32:26 32:34) xlarge)))
+        (block-stmt (position 32:35 37:6)
+          (if (position 33:9 35:10)
+            (binary-expr (position 33:12 33:57) &&
+              (binary-expr (position 33:12 33:41) &&
+                (binary-expr (position 33:12 33:24) !=
+                  (simple-var-ref (position 33:12 33:13) s (position 33:12 33:13))
+                  (literal (position 33:17 33:24) small))
+                (binary-expr (position 33:28 33:41) !=
+                  (simple-var-ref (position 33:28 33:29) s (position 33:28 33:29))
+                  (literal (position 33:33 33:41) medium)))
+              (binary-expr (position 33:45 33:57) !=
+                (simple-var-ref (position 33:45 33:46) s (position 33:45 33:46))
+                (literal (position 33:50 33:57) large)))
+            (block-stmt (position 33:58 35:10)
+              (return (position 34:13 34:37)
+                (error-constructor-expr (position 34:20 34:36) (
+                  (literal (position 34:26 34:35) unknown))))) ())
+          (block-stmt (position 36:9 37:6)
+            (return (position 36:9 36:18)
+              (simple-var-ref (position 36:16 36:17) s (position 36:16 36:17))))) ())
+      (block-stmt (position 38:5 39:2)
+        (return (position 38:5 38:21)
+          (literal (position 38:12 38:20) xlarge)))))
+  (function (position 41:1 44:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 44:2)
+      (expression-stmt (position 42:5 42:49)
+        (invocation (position 42:5 42:48) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:30) size (position 42:16 42:20) (
+            (literal (position 42:21 42:29) medium)))
+          (literal (position 42:32 42:35)  )
+          (invocation (position 42:37 42:47) size (position 42:37 42:41) (
+            (literal (position 42:42 42:46) xl))))))
+      (expression-stmt (position 43:5 43:68)
+        (invocation (position 43:5 43:67) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:37) sizeNotEqual (position 43:16 43:28) (
+            (literal (position 43:29 43:36) large)))
+          (literal (position 43:39 43:42)  )
+          (invocation (position 43:44 43:66) sizeNotEqual (position 43:44 43:56) (
+            (literal (position 43:57 43:65) xlarge)))))))))

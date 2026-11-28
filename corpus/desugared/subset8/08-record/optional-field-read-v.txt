@@ -1,68 +1,70 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field foo optional
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 7))))))
-      (var-def
-        (variable before (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (index-based-access
-            (simple-var-ref r)
-            (literal foo)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref before))))
-      (if
-        (type-test-expr is
-          (simple-var-ref before)
-          (value-type null))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal before missing))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (binary-expr +
-                (simple-var-ref before)
-                (literal 1))))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref r)
-          (literal foo))
-        (literal <nil>))
-      (var-def
-        (variable after (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (index-based-access
-            (simple-var-ref r)
-            (literal foo)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref after)
-          (value-type null))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal after missing))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (binary-expr +
-                (simple-var-ref after)
-                (literal 1)))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) R (position 19:6 19:7)
+    (record-type (position 19:8 21:2)
+      (field (position 20:5 20:14) foo optional
+        (value-type (position 20:5 20:8) int))))
+  (function (position 23:1 39:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 39:2)
+      (var-def (position 24:5 24:20)
+        (variable (position 24:5 24:20) r (position 24:7 24:8) (type
+          (user-defined-type (position 24:5 24:6) R (position 24:5 24:6))) (expr
+          (mapping-constructor-expr (position 24:11 24:19)
+            (key-value (position 24:12 24:18)
+              (key (position 24:12 24:15)
+                (literal (position 24:12 24:15) foo))
+              (literal (position 24:17 24:18) 7))))))
+      (var-def (position 25:5 25:25)
+        (variable (position 25:5 25:25) before (position 25:10 25:16) (type
+          (union-type (position 25:5 25:9)
+            (value-type (position 25:5 25:8) int)
+            (value-type (position 25:8 25:9) null))) (expr
+          (index-based-access (position 25:19 25:24)
+            (simple-var-ref (position 25:19 25:20) r (position 25:19 25:20))
+            (literal (position 25:19 25:24) foo)))))
+      (expression-stmt (position 26:5 26:24)
+        (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:22) before (position 26:16 26:22)))))
+      (if (position 27:5 31:6)
+        (type-test-expr is (position 27:8 27:20)
+          (simple-var-ref (position 27:8 27:14) before (position 27:8 27:14))
+          (value-type (position 27:18 27:20) null))
+        (block-stmt (position 27:21 29:6)
+          (expression-stmt (position 28:9 28:38)
+            (invocation (position 28:9 28:37) io (position 28:9 28:11) println (position 28:12 28:19) (
+              (literal (position 28:20 28:36) before missing))))) (
+        (block-stmt (position 29:12 31:6)
+          (expression-stmt (position 30:9 30:32)
+            (invocation (position 30:9 30:31) io (position 30:9 30:11) println (position 30:12 30:19) (
+              (binary-expr (position 30:20 30:30) +
+                (simple-var-ref (position 30:20 30:26) before (position 30:20 30:26))
+                (literal (position 30:29 30:30) 1))))))))
+      (assignment (position 32:5 32:16)
+        (index-based-access (position 32:5 32:10)
+          (simple-var-ref (position 32:5 32:6) r (position 32:5 32:6))
+          (literal (position 32:5 32:10) foo))
+        (literal (position 32:13 32:15) <nil>))
+      (var-def (position 33:5 33:24)
+        (variable (position 33:5 33:24) after (position 33:10 33:15) (type
+          (union-type (position 33:5 33:9)
+            (value-type (position 33:5 33:8) int)
+            (value-type (position 33:8 33:9) null))) (expr
+          (index-based-access (position 33:18 33:23)
+            (simple-var-ref (position 33:18 33:19) r (position 33:18 33:19))
+            (literal (position 33:18 33:23) foo)))))
+      (if (position 34:5 38:6)
+        (type-test-expr is (position 34:8 34:19)
+          (simple-var-ref (position 34:8 34:13) after (position 34:8 34:13))
+          (value-type (position 34:17 34:19) null))
+        (block-stmt (position 34:20 36:6)
+          (expression-stmt (position 35:9 35:37)
+            (invocation (position 35:9 35:36) io (position 35:9 35:11) println (position 35:12 35:19) (
+              (literal (position 35:20 35:35) after missing))))) (
+        (block-stmt (position 36:12 38:6)
+          (expression-stmt (position 37:9 37:31)
+            (invocation (position 37:9 37:30) io (position 37:9 37:11) println (position 37:12 37:19) (
+              (binary-expr (position 37:20 37:29) +
+                (simple-var-ref (position 37:20 37:25) after (position 37:20 37:25))
+                (literal (position 37:28 37:29) 1)))))))))))

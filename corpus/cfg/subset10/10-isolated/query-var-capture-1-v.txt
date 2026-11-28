@@ -1,81 +1,83 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation q1 (
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation q2 (
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))))
+    (expression-stmt (position 35:5 35:28)
+      (invocation (position 35:5 35:27) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:26) q1 (position 35:16 35:18) (
+          (list-constructor-expr (position 35:19 35:25)
+            (literal (position 35:20 35:21) 1)
+            (literal (position 35:23 35:24) 2)))))))
+    (expression-stmt (position 36:5 36:28)
+      (invocation (position 36:5 36:27) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:26) q2 (position 36:16 36:18) (
+          (list-constructor-expr (position 36:19 36:25)
+            (literal (position 36:20 36:21) 1)
+            (literal (position 36:23 36:24) 2)))))))
   )
 )
 (q1
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (let-clause
-          (var-def
-            (variable f (type
-              (user-defined-type F)) (expr
-              (lambda
-                (function $anonFunc$_0 () (
-                  (value-type int))
-                  (block-function-body
-                    (return
-                      (simple-var-ref x)))))))))
-        (select-clause
-          (invocation f ()))))
+    (return (position 22:5 24:20)
+      (query-expr (position 22:12 24:19)
+        (from-clause (position 22:12 22:28)
+          (var-def (position 22:17 22:22)
+            (variable (position 22:17 22:22) x (position 22:21 22:22) (type
+              (value-type (position 22:17 22:20) int))))
+          (simple-var-ref (position 22:26 22:28) xs (position 22:26 22:28)))
+        (let-clause (position 23:9 23:65)
+          (var-def (position 23:13 23:65)
+            (variable (position 23:13 23:65) f (position 23:15 23:16) (type
+              (user-defined-type (position 23:13 23:14) F (position 23:13 23:14))) (expr
+              (lambda (position 23:19 23:65)
+                (function (position 23:19 23:65) $anonFunc$_0 (position <built-in>) () (
+                  (return-type-desc (position 23:48 23:51)
+                    (value-type (position 23:48 23:51) int)))
+                  (block-function-body (position 23:52 23:65)
+                    (return (position 23:54 23:63)
+                      (simple-var-ref (position 23:61 23:62) x (position 23:61 23:62))))))))))
+        (select-clause (position 24:9 24:19)
+          (invocation (position 24:16 24:19) f (position 24:16 24:17) ()))))
   )
 )
 (q2
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (let-clause
-          (var-def
-            (variable y (type
-              (value-type int)) (expr
-              (binary-expr +
-                (simple-var-ref x)
-                (literal 1))))))
-        (let-clause
-          (var-def
-            (variable f (type
-              (user-defined-type F)) (expr
-              (lambda
-                (function $anonFunc$_1 () (
-                  (value-type int))
-                  (block-function-body
-                    (return
-                      (simple-var-ref y)))))))))
-        (select-clause
-          (invocation f ()))))
+    (return (position 28:5 31:20)
+      (query-expr (position 28:12 31:19)
+        (from-clause (position 28:12 28:28)
+          (var-def (position 28:17 28:22)
+            (variable (position 28:17 28:22) x (position 28:21 28:22) (type
+              (value-type (position 28:17 28:20) int))))
+          (simple-var-ref (position 28:26 28:28) xs (position 28:26 28:28)))
+        (let-clause (position 29:9 29:26)
+          (var-def (position 29:13 29:26)
+            (variable (position 29:13 29:26) y (position 29:17 29:18) (type
+              (value-type (position 29:13 29:16) int)) (expr
+              (binary-expr (position 29:21 29:26) +
+                (simple-var-ref (position 29:21 29:22) x (position 29:21 29:22))
+                (literal (position 29:25 29:26) 1))))))
+        (let-clause (position 30:9 30:65)
+          (var-def (position 30:13 30:65)
+            (variable (position 30:13 30:65) f (position 30:15 30:16) (type
+              (user-defined-type (position 30:13 30:14) F (position 30:13 30:14))) (expr
+              (lambda (position 30:19 30:65)
+                (function (position 30:19 30:65) $anonFunc$_1 (position <built-in>) () (
+                  (return-type-desc (position 30:48 30:51)
+                    (value-type (position 30:48 30:51) int)))
+                  (block-function-body (position 30:52 30:65)
+                    (return (position 30:54 30:63)
+                      (simple-var-ref (position 30:61 30:62) y (position 30:61 30:62))))))))))
+        (select-clause (position 31:9 31:19)
+          (invocation (position 31:16 31:19) f (position 31:16 31:17) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 23:54 23:63)
+      (simple-var-ref (position 23:61 23:62) x (position 23:61 23:62)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (return
-      (simple-var-ref y))
+    (return (position 30:54 30:63)
+      (simple-var-ref (position 30:61 30:62) y (position 30:61 30:62)))
   )
 )

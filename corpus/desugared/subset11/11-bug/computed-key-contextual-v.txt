@@ -1,33 +1,36 @@
-(package
-  (import-package ballerina io (as io))
-  (function isFloat (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref v)
-          (value-type float)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable k (type
-          (value-type string)) (expr
-          (literal a))))
-      (var-def
-        (variable f (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type float))) (expr
-          (mapping-constructor-expr
-            (computed-key-value
-              (simple-var-ref k)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isFloat (
-            (index-based-access
-              (simple-var-ref f)
-              (simple-var-ref k))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 21:2) isFloat (position 19:10 19:17) (
+    (variable (position 19:18 19:23) v (position 19:22 19:23) (type
+      (value-type (position 19:18 19:21) any)))) (
+    (return-type-desc (position 19:33 19:40)
+      (value-type (position 19:33 19:40) boolean)))
+    (block-function-body (position 19:41 21:2)
+      (return (position 20:5 20:23)
+        (type-test-expr is (position 20:12 20:22)
+          (simple-var-ref (position 20:12 20:13) v (position 20:12 20:13))
+          (value-type (position 20:17 20:22) float)))))
+  (function (position 23:1 27:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 27:2)
+      (var-def (position 24:5 24:20)
+        (variable (position 24:5 24:20) k (position 24:12 24:13) (type
+          (value-type (position 24:5 24:11) string)) (expr
+          (literal (position 24:16 24:19) a))))
+      (var-def (position 25:5 25:29)
+        (variable (position 25:5 25:29) f (position 25:16 25:17) (type
+          (constrained-type (position 25:5 25:15)
+            (builtin-ref-type (position 25:5 25:15) map)
+            (value-type (position 25:9 25:14) float))) (expr
+          (mapping-constructor-expr (position 25:20 25:28)
+            (computed-key-value (position 25:21 25:27)
+              (key (position 25:22 25:23)
+                (simple-var-ref (position 25:22 25:23) k (position 25:22 25:23)))
+              (literal (position 25:26 25:27) 1))))))
+      (expression-stmt (position 26:5 26:31)
+        (invocation (position 26:5 26:30) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:29) isFloat (position 26:16 26:23) (
+            (index-based-access (position 26:24 26:28)
+              (simple-var-ref (position 26:24 26:25) f (position 26:24 26:25))
+              (simple-var-ref (position 26:26 26:27) k (position 26:26 26:27)))))))))))

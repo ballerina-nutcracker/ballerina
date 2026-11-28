@@ -1,71 +1,72 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang xml (as xml))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable element (type
-          (user-defined-type xml Element)) (expr
-          (xml-element-literal p
-            (xml-attribute id
-              (literal 1))
-            (xml-element-literal q
-              (xml-text-literal inner))))))
-      (var-def
-        (variable elementClone (type
-          (user-defined-type xml Element)) (expr
-          (invocation clone expr:
-            (simple-var-ref element) ()))))
-      (expression-stmt
-        (invocation setName expr:
-          (simple-var-ref elementClone) (
-          (literal r))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getName expr:
-            (simple-var-ref element) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getName expr:
-            (simple-var-ref elementClone) ()))))
-      (var-def
-        (variable attrs (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (invocation getAttributes expr:
-            (simple-var-ref elementClone) ()))))
-      (assignment
-        (index-based-access
-          (simple-var-ref attrs)
-          (literal id))
-        (literal 2))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref element))))
-      (foreach
-        (var-def
-          (variable child (type
-            (user-defined-type xml Element))))
-        (invocation elementChildren expr:
-          (simple-var-ref elementClone) ())
-        (block-stmt
-          (expression-stmt
-            (invocation setName expr:
-              (simple-var-ref child) (
-              (literal s))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref element))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref elementClone))))
-      (expression-stmt
-        (invocation setChildren expr:
-          (simple-var-ref elementClone) (
-          (xml-element-literal t))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref element)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:28) ballerina (position 18:8 18:18) lang (position 18:18 18:22) xml (position 18:23 18:27) (as xml (position 18:23 18:27)))
+  (function (position 20:1 39:63) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 39:63)
+      (var-def (position 21:5 21:58)
+        (variable (position 21:5 21:58) element (position 21:17 21:24) (type
+          (user-defined-type (position 21:5 21:16) xml (position 21:5 21:8) Element (position 21:9 21:16))) (expr
+          (xml-element-literal (position 21:32 21:56) p
+            (xml-attribute (position 21:35 21:39) id
+              (literal (position 21:38 21:39) 1))
+            (xml-element-literal (position 21:40 21:52) q
+              (xml-text-literal (position 21:43 21:48) inner))))))
+      (var-def (position 22:3 22:46)
+        (variable (position 22:3 22:46) elementClone (position 22:15 22:27) (type
+          (user-defined-type (position 22:3 22:14) xml (position 22:3 22:6) Element (position 22:7 22:14))) (expr
+          (invocation (position 22:30 22:45) clone (position 22:38 22:43) expr:
+            (simple-var-ref (position 22:30 22:37) element (position 22:30 22:37)) ()))))
+      (expression-stmt (position 24:3 24:29)
+        (invocation (position 24:3 24:28) setName (position 24:16 24:23) expr:
+          (simple-var-ref (position 24:3 24:15) elementClone (position 24:3 24:15)) (
+          (literal (position 24:24 24:27) r))))
+      (expression-stmt (position 25:3 25:33)
+        (invocation (position 25:3 25:32) io (position 25:3 25:5) println (position 25:6 25:13) (
+          (invocation (position 25:14 25:31) getName (position 25:22 25:29) expr:
+            (simple-var-ref (position 25:14 25:21) element (position 25:14 25:21)) ()))))
+      (expression-stmt (position 26:3 26:38)
+        (invocation (position 26:3 26:37) io (position 26:3 26:5) println (position 26:6 26:13) (
+          (invocation (position 26:14 26:36) getName (position 26:27 26:34) expr:
+            (simple-var-ref (position 26:14 26:26) elementClone (position 26:14 26:26)) ()))))
+      (var-def (position 28:3 28:52)
+        (variable (position 28:3 28:52) attrs (position 28:15 28:20) (type
+          (constrained-type (position 28:3 28:14)
+            (builtin-ref-type (position 28:3 28:14) map)
+            (value-type (position 28:7 28:13) string))) (expr
+          (invocation (position 28:23 28:51) getAttributes (position 28:36 28:49) expr:
+            (simple-var-ref (position 28:23 28:35) elementClone (position 28:23 28:35)) ()))))
+      (assignment (position 29:3 29:21)
+        (index-based-access (position 29:3 29:14)
+          (simple-var-ref (position 29:3 29:8) attrs (position 29:3 29:8))
+          (literal (position 29:9 29:13) id))
+        (literal (position 29:17 29:20) 2))
+      (expression-stmt (position 30:3 30:23)
+        (invocation (position 30:3 30:22) io (position 30:3 30:5) println (position 30:6 30:13) (
+          (simple-var-ref (position 30:14 30:21) element (position 30:14 30:21)))))
+      (foreach (position 32:3 34:4)
+        (var-def (position 32:11 32:28)
+          (variable (position 32:11 32:28) child (position 32:23 32:28) (type
+            (user-defined-type (position 32:11 32:22) xml (position 32:11 32:14) Element (position 32:15 32:22)))))
+        (invocation (position 32:32 32:62) elementChildren (position 32:45 32:60) expr:
+          (simple-var-ref (position 32:32 32:44) elementClone (position 32:32 32:44)) ())
+        (block-stmt (position 32:63 34:4)
+          (expression-stmt (position 33:7 33:26)
+            (invocation (position 33:7 33:25) setName (position 33:13 33:20) expr:
+              (simple-var-ref (position 33:7 33:12) child (position 33:7 33:12)) (
+              (literal (position 33:21 33:24) s))))))
+      (expression-stmt (position 35:3 35:23)
+        (invocation (position 35:3 35:22) io (position 35:3 35:5) println (position 35:6 35:13) (
+          (simple-var-ref (position 35:14 35:21) element (position 35:14 35:21)))))
+      (expression-stmt (position 36:3 36:28)
+        (invocation (position 36:3 36:27) io (position 36:3 36:5) println (position 36:6 36:13) (
+          (simple-var-ref (position 36:14 36:26) elementClone (position 36:14 36:26)))))
+      (expression-stmt (position 38:3 38:40)
+        (invocation (position 38:3 38:39) setChildren (position 38:16 38:27) expr:
+          (simple-var-ref (position 38:3 38:15) elementClone (position 38:3 38:15)) (
+          (xml-element-literal (position 38:33 38:37) t))))
+      (expression-stmt (position 39:3 39:23)
+        (invocation (position 39:3 39:22) io (position 39:3 39:5) println (position 39:6 39:13) (
+          (simple-var-ref (position 39:14 39:21) element (position 39:14 39:21))))))))

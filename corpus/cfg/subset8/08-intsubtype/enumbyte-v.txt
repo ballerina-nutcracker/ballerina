@@ -1,20 +1,20 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (value-type byte)) (expr
-        (literal 1))))
-    (var-def
-      (variable b1 (type
-        (user-defined-type Byte)) (expr
-        (simple-var-ref b))))
-    (assignment
-      (simple-var-ref b)
-      (simple-var-ref b1))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref b1)
-          (simple-var-ref b)))))
+    (var-def (position 278:5 278:16)
+      (variable (position 278:5 278:16) b (position 278:10 278:11) (type
+        (value-type (position 278:5 278:9) byte)) (expr
+        (literal (position 278:14 278:15) 1))))
+    (var-def (position 279:5 279:17)
+      (variable (position 279:5 279:17) b1 (position 279:10 279:12) (type
+        (user-defined-type (position 279:5 279:9) Byte (position 279:5 279:9))) (expr
+        (simple-var-ref (position 279:15 279:16) b (position 279:15 279:16)))))
+    (assignment (position 280:5 280:12)
+      (simple-var-ref (position 280:5 280:6) b (position 280:5 280:6))
+      (simple-var-ref (position 280:9 280:11) b1 (position 280:9 280:11)))
+    (expression-stmt (position 281:5 281:25)
+      (invocation (position 281:5 281:24) io (position 281:5 281:7) println (position 281:8 281:15) (
+        (binary-expr (position 281:16 281:23) ==
+          (simple-var-ref (position 281:16 281:18) b1 (position 281:16 281:18))
+          (simple-var-ref (position 281:22 281:23) b (position 281:22 281:23))))))
   )
 )

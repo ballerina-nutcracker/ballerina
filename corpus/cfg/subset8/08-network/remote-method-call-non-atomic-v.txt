@@ -1,50 +1,50 @@
 (Client
   ($remote$get
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref path)
-          (literal get)))
+      (return (position 35:9 35:29)
+        (binary-expr (position 35:16 35:28) +
+          (simple-var-ref (position 35:16 35:20) path (position 35:16 35:20))
+          (literal (position 35:23 35:28) get)))
     )
   )
 )
 (Client1
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access base
-          (simple-var-ref self))
-        (simple-var-ref base))
+      (assignment (position 23:9 23:26)
+        (field-based-access (position 23:9 23:18) base (position 23:14 23:18)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:21 23:25) base (position 23:21 23:25)))
     )
   )
   ($remote$get
     (bb0 () ()
-      (return
-        (binary-expr +
-          (binary-expr +
-            (field-based-access base
-              (simple-var-ref self))
-            (simple-var-ref path))
-          (literal get)))
+      (return (position 28:9 28:41)
+        (binary-expr (position 28:16 28:40) +
+          (binary-expr (position 28:16 28:32) +
+            (field-based-access (position 28:16 28:25) base (position 28:21 28:25)
+              (simple-var-ref (position 28:16 28:20) self (position 28:16 28:20)))
+            (simple-var-ref (position 28:28 28:32) path (position 28:28 28:32)))
+          (literal (position 28:35 28:40) get)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (union-type
-          (user-defined-type Client)
-          (user-defined-type Client1))) (expr
-        (new ()))))
-    (var-def
-      (variable res (type
-        (value-type string)) (expr
-        (remote-method-call get expr:
-          (simple-var-ref c) (
-          (literal foo))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref res))))
+    (var-def (position 41:5 41:31)
+      (variable (position 41:5 41:31) c (position 41:20 41:21) (type
+        (union-type (position 41:5 41:19)
+          (user-defined-type (position 41:5 41:11) Client (position 41:5 41:11))
+          (user-defined-type (position 41:12 41:19) Client1 (position 41:12 41:19)))) (expr
+        (new (position 41:24 41:30) ()))))
+    (var-def (position 42:5 42:32)
+      (variable (position 42:5 42:32) res (position 42:12 42:15) (type
+        (value-type (position 42:5 42:11) string)) (expr
+        (remote-method-call (position 42:18 42:31) get (position 42:21 42:24) expr:
+          (simple-var-ref (position 42:18 42:19) c (position 42:18 42:19)) (
+          (literal (position 42:25 42:30) foo))))))
+    (expression-stmt (position 43:5 43:21)
+      (invocation (position 43:5 43:20) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:19) res (position 43:16 43:19)))))
   )
 )

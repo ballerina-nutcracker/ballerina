@@ -30,49 +30,50 @@ function actions() {
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 1:1 29:1) actions () (
-    (value-type (position <built-in>) null))
+  (function (position 1:1 29:1) actions (position 17:10 17:17) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
     (block-function-body (position 17:20 29:1)
       (var-def (position 18:1 19:1)
-        (variable (position 18:1 19:1) a (type
+        (variable (position 18:1 19:1) a (position 18:9 18:11) (type
           (value-type (position 18:1 18:9) any)) (expr
           (start-action (position 18:13 18:23)
-            (invocation (position 18:19 18:23) foo ())))))
+            (invocation (position 18:19 18:23) foo (position 18:19 18:22) ())))))
       (var-def (position 19:1 20:1)
-        (variable (position 19:1 20:1) b (type
+        (variable (position 19:1 20:1) b (position 19:9 19:11) (type
           (value-type (position 19:1 19:9) any)) (expr
           (multiple-wait-action (position 19:13 19:33) one
-            (simple-var-ref (position 19:24 19:26) f) two
-            (simple-var-ref (position 19:31 19:32) g)))))
+            (simple-var-ref (position 19:24 19:26) f (position 19:24 19:26)) two
+            (simple-var-ref (position 19:31 19:32) g (position 19:31 19:32))))))
       (var-def (position 20:1 21:1)
-        (variable (position 20:1 21:1) c (type
+        (variable (position 20:1 21:1) c (position 20:9 20:11) (type
           (value-type (position 20:1 20:9) any)) (expr
           (bad-expr-or-action receive-action (position 20:13 20:23) (tokens ("<-" 20:13 20:15))))))
       (var-def (position 21:1 22:1)
-        (variable (position 21:1 22:1) d (type
+        (variable (position 21:1 22:1) d (position 21:9 21:11) (type
           (value-type (position 21:1 21:9) any)) (expr
           (bad-expr-or-action flush-action (position 21:13 21:26) (tokens ("flush" 21:13 21:18))))))
       (var-def (position 22:1 23:1)
-        (variable (position 22:1 23:1) e (type
+        (variable (position 22:1 23:1) e (position 22:9 22:11) (type
           (value-type (position 22:1 22:9) any)) (expr
           (bad-expr-or-action commit-action (position 22:13 22:19) (tokens ("commit" 22:13 22:19))))))
       (expression-stmt (position 23:1 24:1)
         (bad-expr-or-action async-send-action (position 23:1 23:21) (tokens ("->" 23:11 23:13))))
       (var-def (position 24:1 25:1)
-        (variable (position 24:1 25:1) f (type
+        (variable (position 24:1 25:1) f (position 24:9 24:11) (type
           (value-type (position 24:1 24:9) any)) (expr
-          (remote-method-call (position 24:13 24:25) get expr:
-            (simple-var-ref (position 24:13 24:19) (bad-identifier)) ()))))
+          (remote-method-call (position 24:13 24:25) get (position 24:21 24:24) expr:
+            (simple-var-ref (position 24:13 24:19) (bad-identifier) (position 24:13 24:19)) ()))))
       (var-def (position 25:1 26:1)
-        (variable (position 25:1 26:1) g (type
+        (variable (position 25:1 26:1) g (position 25:9 25:11) (type
           (value-type (position 25:1 25:9) any)) (expr
           (client-resource-access (position 25:13 25:31) get expr:
-            (simple-var-ref (position 25:13 25:19) (bad-identifier)) name:path))))
+            (simple-var-ref (position 25:13 25:19) (bad-identifier) (position 25:13 25:19)) name:path (position 25:22 25:26)))))
       (var-def (position 26:1 27:1)
-        (variable (position 26:1 27:1) h (type
+        (variable (position 26:1 27:1) h (position 26:9 26:11) (type
           (value-type (position 26:1 26:9) any)) (expr
           (start-action (position 26:14 26:25)
-            (invocation (position 26:20 26:25) foo ())))))
+            (invocation (position 26:20 26:25) foo (position 26:20 26:23) ())))))
       (expression-stmt (position 27:1 28:1)
         (bad-expr-or-action query-action (position 27:1 27:28) (tokens ("from" 27:5 27:9) ("int" 27:10 27:13) ("in" 27:16 27:18) ("[" 27:19 27:20) ("]" 27:21 27:22) ("do" 27:23 27:25) ("{" 27:26 27:27) ("}" 27:27 27:28)))))))
 -- stderr --

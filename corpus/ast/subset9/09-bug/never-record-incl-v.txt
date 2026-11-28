@@ -1,38 +1,40 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Config
-    (record-type
-      (field name optional
-        (value-type never))
-      (field age
-        (value-type string))
-      (field city
-        (value-type string))
-      (field country
-        (value-type string))))
-  (function foo (
-    (variable name (type
-      (value-type string)))
-    (variable config (type
-      (user-defined-type Config)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref name))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref config))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal Alice)
-          (named-arg age
-            (literal 30))
-          (named-arg city
-            (literal New York))
-          (named-arg country
-            (literal USA))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 23:4) Config (position 18:6 18:12)
+    (record-type (position 18:13 23:3)
+      (field (position 19:5 19:17) name optional
+        (value-type (position 19:5 19:10) never))
+      (field (position 20:5 20:16) age
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:17) city
+        (value-type (position 21:5 21:11) string))
+      (field (position 22:5 22:20) country
+        (value-type (position 22:5 22:11) string))))
+  (function (position 25:1 28:2) foo (position 25:10 25:13) (
+    (variable (position 25:14 25:25) name (position 25:21 25:25) (type
+      (value-type (position 25:14 25:20) string)))
+    (variable (position 25:27 25:41) config (position 25:35 25:41) (type
+      (user-defined-type (position 25:28 25:34) Config (position 25:28 25:34))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:43 28:2)
+      (expression-stmt (position 26:5 26:22)
+        (invocation (position 26:5 26:21) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:20) name (position 26:16 26:20)))))
+      (expression-stmt (position 27:5 27:24)
+        (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:22) config (position 27:16 27:22)))))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (expression-stmt (position 31:5 31:66)
+        (invocation (position 31:5 31:65) foo (position 31:5 31:8) (
+          (literal (position 31:9 31:16) Alice)
+          (named-arg (position 31:18 31:28) age (position 31:18 31:21)
+            (literal (position 31:24 31:28) 30))
+          (named-arg (position 31:30 31:47) city (position 31:30 31:34)
+            (literal (position 31:37 31:47) New York))
+          (named-arg (position 31:49 31:64) country (position 31:49 31:56)
+            (literal (position 31:59 31:64) USA))))))))

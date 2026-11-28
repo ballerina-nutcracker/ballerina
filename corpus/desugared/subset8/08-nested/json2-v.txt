@@ -1,63 +1,64 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition J
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (union-type
-                (value-type null)
-                (value-type boolean))
-              (value-type int))
-            (value-type float))
-          (value-type string))
-        (array-type
-          (user-defined-type J) dimensions: 1 ([])))
-      (constrained-type
-        (builtin-ref-type map)
-        (user-defined-type J))))
-  (type-definition IntJ
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (value-type null)
-              (value-type boolean))
-            (value-type int))
-          (value-type string))
-        (array-type
-          (user-defined-type IntJ) dimensions: 1 ([])))
-      (constrained-type
-        (builtin-ref-type map)
-        (user-defined-type IntJ))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable iv (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 17)))))
-      (var-def
-        (variable ij (type
-          (user-defined-type IntJ)) (expr
-          (simple-var-ref iv))))
-      (var-def
-        (variable j (type
-          (user-defined-type J)) (expr
-          (simple-var-ref ij))))
-      (if
-        (type-test-expr is
-          (simple-var-ref j)
-          (array-type
-            (user-defined-type IntJ) dimensions: 1 ([])))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref j)
-                (literal 0)))))) ())
-      (block-stmt))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:47) J (position 19:6 19:7)
+    (union-type (position 19:8 19:46)
+      (union-type (position 19:8 19:39)
+        (union-type (position 19:8 19:35)
+          (union-type (position 19:8 19:28)
+            (union-type (position 19:8 19:22)
+              (union-type (position 19:8 19:18)
+                (value-type (position 19:8 19:10) null)
+                (value-type (position 19:11 19:18) boolean))
+              (value-type (position 19:19 19:22) int))
+            (value-type (position 19:23 19:28) float))
+          (value-type (position 19:29 19:35) string))
+        (array-type (position 19:36 19:39)
+          (user-defined-type (position 19:36 19:37) J (position 19:36 19:37)) dimensions: 1 ([])))
+      (constrained-type (position 19:40 19:46)
+        (builtin-ref-type (position 19:40 19:46) map)
+        (user-defined-type (position 19:44 19:45) J (position 19:44 19:45)))))
+  (type-definition (position 21:1 21:50) IntJ (position 21:6 21:10)
+    (union-type (position 21:11 21:49)
+      (union-type (position 21:11 21:39)
+        (union-type (position 21:11 21:32)
+          (union-type (position 21:11 21:25)
+            (union-type (position 21:11 21:21)
+              (value-type (position 21:11 21:13) null)
+              (value-type (position 21:14 21:21) boolean))
+            (value-type (position 21:22 21:25) int))
+          (value-type (position 21:26 21:32) string))
+        (array-type (position 21:33 21:39)
+          (user-defined-type (position 21:33 21:37) IntJ (position 21:33 21:37)) dimensions: 1 ([])))
+      (constrained-type (position 21:40 21:49)
+        (builtin-ref-type (position 21:40 21:49) map)
+        (user-defined-type (position 21:44 21:48) IntJ (position 21:44 21:48)))))
+  (function (position 23:1 30:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 30:2)
+      (var-def (position 24:5 24:21)
+        (variable (position 24:5 24:21) iv (position 24:11 24:13) (type
+          (array-type (position 24:5 24:10)
+            (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 24:16 24:20)
+            (literal (position 24:17 24:19) 17)))))
+      (var-def (position 25:5 25:18)
+        (variable (position 25:5 25:18) ij (position 25:10 25:12) (type
+          (user-defined-type (position 25:5 25:9) IntJ (position 25:5 25:9))) (expr
+          (simple-var-ref (position 25:15 25:17) iv (position 25:15 25:17)))))
+      (var-def (position 26:5 26:14)
+        (variable (position 26:5 26:14) j (position 26:7 26:8) (type
+          (user-defined-type (position 26:5 26:6) J (position 26:5 26:6))) (expr
+          (simple-var-ref (position 26:11 26:13) ij (position 26:11 26:13)))))
+      (if (position 27:5 29:6)
+        (type-test-expr is (position 27:8 27:19)
+          (simple-var-ref (position 27:8 27:9) j (position 27:8 27:9))
+          (array-type (position 27:13 27:19)
+            (user-defined-type (position 27:13 27:17) IntJ (position 27:13 27:17)) dimensions: 1 ([])))
+        (block-stmt (position 27:20 29:6)
+          (expression-stmt (position 28:9 28:26)
+            (invocation (position 28:9 28:25) io (position 28:9 28:11) println (position 28:12 28:19) (
+              (index-based-access (position 28:20 28:24)
+                (simple-var-ref (position 28:20 28:21) j (position 28:20 28:21))
+                (literal (position 28:22 28:23) 0)))))) ())
+      (block-stmt (position 27:5 30:2)))))

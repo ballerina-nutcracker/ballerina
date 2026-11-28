@@ -1,25 +1,26 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal hello))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type any))) (expr
-          (mapping-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (simple-var-ref s))
-        (literal 42))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref m)
-            (simple-var-ref s))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (var-def (position 21:5 21:24)
+        (variable (position 21:5 21:24) s (position 21:12 21:13) (type
+          (value-type (position 21:5 21:11) string)) (expr
+          (literal (position 21:16 21:23) hello))))
+      (var-def (position 22:5 22:21)
+        (variable (position 22:5 22:21) m (position 22:14 22:15) (type
+          (constrained-type (position 22:5 22:13)
+            (builtin-ref-type (position 22:5 22:13) map)
+            (value-type (position 22:9 22:12) any))) (expr
+          (mapping-constructor-expr (position 22:18 22:20)))))
+      (assignment (position 23:5 23:15)
+        (index-based-access (position 23:5 23:9)
+          (simple-var-ref (position 23:5 23:6) m (position 23:5 23:6))
+          (simple-var-ref (position 23:7 23:8) s (position 23:7 23:8)))
+        (literal (position 23:12 23:14) 42))
+      (expression-stmt (position 24:5 24:22)
+        (invocation (position 24:5 24:21) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (index-based-access (position 24:16 24:20)
+            (simple-var-ref (position 24:16 24:17) m (position 24:16 24:17))
+            (simple-var-ref (position 24:18 24:19) s (position 24:18 24:19)))))))))

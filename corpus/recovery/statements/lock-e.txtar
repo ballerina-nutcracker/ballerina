@@ -37,63 +37,64 @@ isolated class LockRecovery {
     }
 }
 -- ast --
-(package
-  (variable outside (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr
-      (literal 0))))
-  (class-definition LockRecovery
-    (variable state (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))) (expr
-      (list-constructor-expr)))
-    (function update () (
-      (value-type null))
-      (block-function-body
-        (lock
-          (block-stmt
-            (assignment
-              (field-based-access state
-                (simple-var-ref self))
-              (list-constructor-expr))
-            (assignment
-              (field-based-access missing
-                (simple-var-ref self))
-              (literal 1))
-            (compound-assignment +
-              (field-based-access missing
-                (simple-var-ref self))
-              (literal 1))
-            (if
-              (simple-var-ref missingCondition)
-              (block-stmt
-                (assignment
-                  (field-based-access anotherMissing
-                    (simple-var-ref self))
-                  (literal 1))
-                (assignment
-                  (index-based-access
-                    (simple-var-ref outside)
-                    (literal 0))
-                  (literal 2))) ())
-            (block-stmt
-              (var-def
-                (variable local (type
-                  (value-type int)) (expr
-                  (literal 0))))
-              (assignment
-                (simple-var-ref local)
-                (literal 1))
-              (assignment
-                (index-based-access
-                  (simple-var-ref outside)
-                  (literal 0))
-                (literal 1)))))
-        (var-def
-          (variable later (type
-            (value-type int)) (expr
-            (literal wrong))))))))
+(package (position unknown)
+  (variable (position 1:1 18:1) outside (position 17:7 17:15) (type
+    (array-type (position 1:1 17:7)
+      (value-type (position 1:1 17:4) int) dimensions: 1 ([]))) (expr
+    (list-constructor-expr (position 17:17 17:20)
+      (literal (position 17:18 17:19) 0))))
+  (class-definition (position 18:1 38:1) LockRecovery (position 19:16 19:29)
+    (variable (position 20:1 21:1) state (position 20:11 20:17) (type
+      (array-type (position 20:1 20:11)
+        (value-type (position 20:1 20:8) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 20:19 20:21))))
+    (function (position 21:1 37:1) update (position 22:14 22:20) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:23 37:1)
+        (lock (position 23:1 35:1)
+          (block-stmt (position 23:14 35:1)
+            (assignment (position 24:1 25:1)
+              (field-based-access (position 24:1 24:24) state (position 24:18 24:24)
+                (simple-var-ref (position 24:1 24:17) self (position 24:1 24:17)))
+              (list-constructor-expr (position 24:26 24:28)))
+            (assignment (position 25:1 26:1)
+              (field-based-access (position 25:1 25:26) missing (position 25:18 25:26)
+                (simple-var-ref (position 25:1 25:17) self (position 25:1 25:17)))
+              (literal (position 25:28 25:29) 1))
+            (compound-assignment (position 26:1 27:1) +
+              (field-based-access (position 26:1 26:26) missing (position 26:18 26:26)
+                (simple-var-ref (position 26:1 26:17) self (position 26:1 26:17)))
+              (literal (position 26:29 26:30) 1))
+            (if (position 27:1 31:1)
+              (simple-var-ref (position 27:16 27:33) missingCondition (position 27:16 27:33))
+              (block-stmt (position 27:33 31:1)
+                (assignment (position 28:1 29:1)
+                  (field-based-access (position 28:1 28:37) anotherMissing (position 28:22 28:37)
+                    (simple-var-ref (position 28:1 28:21) self (position 28:1 28:21)))
+                  (literal (position 28:39 28:40) 1))
+                (assignment (position 29:1 30:1)
+                  (index-based-access (position 29:1 29:28)
+                    (simple-var-ref (position 29:1 29:24) outside (position 29:1 29:24))
+                    (literal (position 29:25 29:26) 0))
+                  (literal (position 29:30 29:31) 2))) ())
+            (block-stmt (position 31:1 35:1)
+              (var-def (position 31:1 32:1)
+                (variable (position 31:1 32:1) local (position 31:17 31:23) (type
+                  (value-type (position 31:1 31:17) int)) (expr
+                  (literal (position 31:25 31:26) 0))))
+              (assignment (position 32:1 33:1)
+                (simple-var-ref (position 32:1 32:19) local (position 32:1 32:19))
+                (literal (position 32:21 32:22) 1))
+              (assignment (position 33:1 34:1)
+                (index-based-access (position 33:1 33:24)
+                  (simple-var-ref (position 33:1 33:20) outside (position 33:1 33:20))
+                  (literal (position 33:21 33:22) 0))
+                (literal (position 33:26 33:27) 1)))))
+        (var-def (position 35:1 36:1)
+          (variable (position 35:1 36:1) later (position 35:13 35:19) (type
+            (value-type (position 35:1 35:13) int)) (expr
+            (literal (position 35:21 35:28) wrong))))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missingCondition
   --> lock-e.bal:27:16

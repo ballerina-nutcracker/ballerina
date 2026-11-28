@@ -1,19 +1,19 @@
 (L
   (attach
     (bb0 () ()
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref svc))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref attachPoint))
+      (assignment (position 20:9 20:17)
+        (wildcard-binding-pattern (position 20:9 20:10))
+        (simple-var-ref (position 20:13 20:16) svc (position 20:13 20:16)))
+      (assignment (position 21:9 21:25)
+        (wildcard-binding-pattern (position 21:9 21:10))
+        (simple-var-ref (position 21:13 21:24) attachPoint (position 21:13 21:24)))
     )
   )
   (detach
     (bb0 () ()
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref svc))
+      (assignment (position 25:9 25:17)
+        (wildcard-binding-pattern (position 25:9 25:10))
+        (simple-var-ref (position 25:13 25:16) svc (position 25:13 25:16)))
     )
   )
   (gracefulStop

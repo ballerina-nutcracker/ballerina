@@ -1,31 +1,32 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (array-type
-            (value-type int) dimensions: 2 ([][]))) (expr
-          (list-constructor-expr
-            (list-constructor-expr)))))
-      (var-def
-        (variable w (type
-          (array-type
-            (union-type
-              (value-type int)
-              (value-type null)) dimensions: 2 ([][]))) (expr
-          (simple-var-ref r))))
-      (var-def
-        (variable w0 (type
-          (array-type
-            (union-type
-              (value-type int)
-              (value-type null)) dimensions: 1 ([]))) (expr
-          (index-based-access
-            (simple-var-ref w)
-            (literal 0)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref w0)
-          (literal 0))
-        (literal <nil>)))))
+(package (position unknown)
+  (function (position 17:1 22:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 22:2)
+      (var-def (position 18:5 18:22)
+        (variable (position 18:5 18:22) r (position 18:13 18:14) (type
+          (array-type (position 18:5 18:12)
+            (value-type (position 18:5 18:8) int) dimensions: 2 ([][]))) (expr
+          (list-constructor-expr (position 18:17 18:21)
+            (list-constructor-expr (position 18:18 18:20))))))
+      (var-def (position 19:5 19:20)
+        (variable (position 19:5 19:20) w (position 19:14 19:15) (type
+          (array-type (position 19:5 19:13)
+            (union-type (position 19:5 19:9)
+              (value-type (position 19:5 19:8) int)
+              (value-type (position 19:8 19:9) null)) dimensions: 2 ([][]))) (expr
+          (simple-var-ref (position 19:18 19:19) r (position 19:18 19:19)))))
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) w0 (position 20:12 20:14) (type
+          (array-type (position 20:5 20:11)
+            (union-type (position 20:5 20:9)
+              (value-type (position 20:5 20:8) int)
+              (value-type (position 20:8 20:9) null)) dimensions: 1 ([]))) (expr
+          (index-based-access (position 20:17 20:21)
+            (simple-var-ref (position 20:17 20:18) w (position 20:17 20:18))
+            (literal (position 20:19 20:20) 0)))))
+      (assignment (position 21:5 21:16)
+        (index-based-access (position 21:5 21:10)
+          (simple-var-ref (position 21:5 21:7) w0 (position 21:5 21:7))
+          (literal (position 21:8 21:9) 0))
+        (literal (position 21:13 21:15) <nil>)))))

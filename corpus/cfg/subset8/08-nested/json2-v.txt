@@ -1,30 +1,30 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable iv (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 17)))))
-    (var-def
-      (variable ij (type
-        (user-defined-type IntJ)) (expr
-        (simple-var-ref iv))))
-    (var-def
-      (variable j (type
-        (user-defined-type J)) (expr
-        (simple-var-ref ij))))
-    (type-test-expr is
-      (simple-var-ref j)
-      (array-type
-        (user-defined-type IntJ) dimensions: 1 ([])))
+    (var-def (position 24:5 24:21)
+      (variable (position 24:5 24:21) iv (position 24:11 24:13) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:16 24:20)
+          (literal (position 24:17 24:19) 17)))))
+    (var-def (position 25:5 25:18)
+      (variable (position 25:5 25:18) ij (position 25:10 25:12) (type
+        (user-defined-type (position 25:5 25:9) IntJ (position 25:5 25:9))) (expr
+        (simple-var-ref (position 25:15 25:17) iv (position 25:15 25:17)))))
+    (var-def (position 26:5 26:14)
+      (variable (position 26:5 26:14) j (position 26:7 26:8) (type
+        (user-defined-type (position 26:5 26:6) J (position 26:5 26:6))) (expr
+        (simple-var-ref (position 26:11 26:13) ij (position 26:11 26:13)))))
+    (type-test-expr is (position 27:8 27:19)
+      (simple-var-ref (position 27:8 27:9) j (position 27:8 27:9))
+      (array-type (position 27:13 27:19)
+        (user-defined-type (position 27:13 27:17) IntJ (position 27:13 27:17)) dimensions: 1 ([])))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref j)
-          (literal 0)))))
+    (expression-stmt (position 28:9 28:26)
+      (invocation (position 28:9 28:25) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (index-based-access (position 28:20 28:24)
+          (simple-var-ref (position 28:20 28:21) j (position 28:20 28:21))
+          (literal (position 28:22 28:23) 0)))))
   )
   (bb2 (bb1 bb0) ())
 )

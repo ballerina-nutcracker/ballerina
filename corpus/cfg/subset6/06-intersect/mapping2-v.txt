@@ -1,22 +1,23 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable r (type
-        (intersection-type
-          (user-defined-type R1)
-          (user-defined-type R2))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal l1)
-            (literal 1))))))
-    (type-test-expr is
-      (simple-var-ref r)
-      (user-defined-type R3))
+    (var-def (position 33:5 33:25)
+      (variable (position 33:5 33:25) r (position 33:13 33:14) (type
+        (intersection-type (position 33:5 33:12)
+          (user-defined-type (position 33:5 33:7) R1 (position 33:5 33:7))
+          (user-defined-type (position 33:10 33:12) R2 (position 33:10 33:12)))) (expr
+        (mapping-constructor-expr (position 33:17 33:24)
+          (key-value (position 33:18 33:23)
+            (key (position 33:18 33:20)
+              (literal (position 33:18 33:20) l1))
+            (literal (position 33:22 33:23) 1))))))
+    (type-test-expr is (position 34:8 34:15)
+      (simple-var-ref (position 34:8 34:9) r (position 34:8 34:9))
+      (user-defined-type (position 34:13 34:15) R3 (position 34:13 34:15)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal r is R3))))
+    (expression-stmt (position 35:9 35:31)
+      (invocation (position 35:9 35:30) io (position 35:9 35:11) println (position 35:12 35:19) (
+        (literal (position 35:20 35:29) r is R3))))
   )
   (bb2 (bb1) ())
 )

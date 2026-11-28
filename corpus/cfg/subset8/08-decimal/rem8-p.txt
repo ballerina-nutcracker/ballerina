@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr %
-          (literal 9.05E-6142)
-          (literal 1E-6143)))))
+    (expression-stmt (position 20:5 20:42)
+      (invocation (position 20:5 20:41) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:40) %
+          (literal (position 20:16 20:27) 9.05E-6142)
+          (literal (position 20:30 20:40) 1E-6143)))))
   )
 )

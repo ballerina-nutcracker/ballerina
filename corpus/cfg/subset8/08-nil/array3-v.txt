@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.array length (
-          (invocation pairOfNothings ()))))))
+    (expression-stmt (position 22:5 22:43)
+      (invocation (position 22:5 22:42) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:41) lang.array (position 22:16 22:41) length (position 22:33 22:39) (
+          (invocation (position 22:16 22:32) pairOfNothings (position 22:16 22:30) ()))))))
   )
 )
 (pairOfNothings
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (literal <nil>)
-        (literal <nil>)))
+    (return (position 26:5 26:23)
+      (list-constructor-expr (position 26:12 26:22)
+        (literal (position 26:13 26:15) <nil>)
+        (literal (position 26:17 26:21) <nil>)))
   )
 )

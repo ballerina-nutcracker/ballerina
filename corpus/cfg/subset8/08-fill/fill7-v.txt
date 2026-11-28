@@ -1,27 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (array-type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (assignment
-      (index-based-access
-        (index-based-access
-          (index-based-access
-            (simple-var-ref m)
-            (literal 0))
-          (literal bar))
-        (literal baz))
-      (literal 42))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref m)
-          (literal 0)))))
+    (var-def (position 20:5 20:28)
+      (variable (position 20:5 20:28) m (position 20:21 20:22) (type
+        (array-type (position 20:5 20:20)
+          (constrained-type (position 20:5 20:18)
+            (builtin-ref-type (position 20:5 20:18) map)
+            (constrained-type (position 20:9 20:17)
+              (builtin-ref-type (position 20:9 20:17) map)
+              (value-type (position 20:13 20:16) int))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:25 20:27)))))
+    (assignment (position 21:5 21:29)
+      (index-based-access (position 21:5 21:23)
+        (index-based-access (position 21:5 21:16)
+          (index-based-access (position 21:5 21:9)
+            (simple-var-ref (position 21:5 21:6) m (position 21:5 21:6))
+            (literal (position 21:7 21:8) 0))
+          (literal (position 21:10 21:15) bar))
+        (literal (position 21:17 21:22) baz))
+      (literal (position 21:26 21:28) 42))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (index-based-access (position 22:16 22:20)
+          (simple-var-ref (position 22:16 22:17) m (position 22:16 22:17))
+          (literal (position 22:18 22:19) 0)))))
   )
 )

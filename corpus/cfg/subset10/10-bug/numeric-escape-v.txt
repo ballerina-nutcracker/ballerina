@@ -1,22 +1,22 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.string length (
-          (literal ퟿))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.string length (
-          (literal ))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.string length (
-          (literal 􏿿))))))
-    (expression-stmt
-      (invocation io println (
-        (literal A))))
-    (expression-stmt
-      (invocation io println (
-        (literal \u{D800}))))
+    (expression-stmt (position 20:5 20:37)
+      (invocation (position 20:5 20:36) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:35) lang.string (position 20:16 20:35) length (position 20:27 20:33) (
+          (literal (position 20:16 20:26) ퟿))))))
+    (expression-stmt (position 21:5 21:37)
+      (invocation (position 21:5 21:36) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:35) lang.string (position 21:16 21:35) length (position 21:27 21:33) (
+          (literal (position 21:16 21:26) ))))))
+    (expression-stmt (position 22:5 22:39)
+      (invocation (position 22:5 22:38) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:37) lang.string (position 22:16 22:37) length (position 22:29 22:35) (
+          (literal (position 22:16 22:28) 􏿿))))))
+    (expression-stmt (position 23:5 23:32)
+      (invocation (position 23:5 23:31) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (literal (position 23:16 23:30) A))))
+    (expression-stmt (position 24:5 24:29)
+      (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (literal (position 24:16 24:27) \u{D800}))))
   )
 )

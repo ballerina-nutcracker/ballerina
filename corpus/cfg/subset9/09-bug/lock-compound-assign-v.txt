@@ -1,52 +1,52 @@
 (Counter
   ($remote$next
     (bb0 () ()
-      (return
-        (literal 5))
+      (return (position 21:9 21:18)
+        (literal (position 21:16 21:17) 5))
     )
   )
 )
 (increment
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref lockGuard)
-      (literal 0))
-    (compound-assignment +
-      (simple-var-ref count)
-      (simple-var-ref amount))
+    (compound-assignment (position 30:9 30:24) +
+      (simple-var-ref (position 30:9 30:18) lockGuard (position 30:9 30:18))
+      (literal (position 30:22 30:23) 0))
+    (compound-assignment (position 31:9 31:25) +
+      (simple-var-ref (position 31:9 31:14) count (position 31:9 31:14))
+      (simple-var-ref (position 31:18 31:24) amount (position 31:18 31:24)))
   )
 )
 (main
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref lockGuard)
-      (literal 0))
-    (compound-assignment +
-      (simple-var-ref count)
-      (literal 1))
-    (expression-stmt
-      (invocation increment (
-        (literal 2))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref count))))
-    (var-def
-      (variable c (type
-        (user-defined-type Counter)) (expr
-        (new ()))))
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (literal 10))))
-    (compound-assignment +
-      (simple-var-ref lockGuard)
-      (literal 0))
-    (compound-assignment +
-      (simple-var-ref value)
-      (remote-method-call next expr:
-        (simple-var-ref c) ()))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (compound-assignment (position 37:9 37:24) +
+      (simple-var-ref (position 37:9 37:18) lockGuard (position 37:9 37:18))
+      (literal (position 37:22 37:23) 0))
+    (compound-assignment (position 38:9 38:20) +
+      (simple-var-ref (position 38:9 38:14) count (position 38:9 38:14))
+      (literal (position 38:18 38:19) 1))
+    (expression-stmt (position 40:5 40:18)
+      (invocation (position 40:5 40:17) increment (position 40:5 40:14) (
+        (literal (position 40:15 40:16) 2))))
+    (expression-stmt (position 41:5 41:23)
+      (invocation (position 41:5 41:22) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:21) count (position 41:16 41:21)))))
+    (var-def (position 43:5 43:24)
+      (variable (position 43:5 43:24) c (position 43:13 43:14) (type
+        (user-defined-type (position 43:5 43:12) Counter (position 43:5 43:12))) (expr
+        (new (position 43:17 43:23) ()))))
+    (var-def (position 44:5 44:20)
+      (variable (position 44:5 44:20) value (position 44:9 44:14) (type
+        (value-type (position 44:5 44:8) int)) (expr
+        (literal (position 44:17 44:19) 10))))
+    (compound-assignment (position 46:9 46:24) +
+      (simple-var-ref (position 46:9 46:18) lockGuard (position 46:9 46:18))
+      (literal (position 46:22 46:23) 0))
+    (compound-assignment (position 47:9 47:28) +
+      (simple-var-ref (position 47:9 47:14) value (position 47:9 47:14))
+      (remote-method-call (position 47:18 47:27) next (position 47:21 47:25) expr:
+        (simple-var-ref (position 47:18 47:19) c (position 47:18 47:19)) ()))
+    (expression-stmt (position 49:5 49:23)
+      (invocation (position 49:5 49:22) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:21) value (position 49:16 49:21)))))
   )
 )

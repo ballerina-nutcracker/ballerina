@@ -1,28 +1,30 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable value (type
-    (value-type int)))
-  (variable flag (type
-    (value-type boolean)) (expr
-    (literal true)))
-  (function init () (
-    (value-type null))
-    (block-function-body
-      (if
-        (unary-expr !
-          (simple-var-ref flag))
-        (block-stmt
-          (panic
-            (error-constructor-expr (
-              (literal cannot initialize))))) ())
-      (block-stmt
-        (assignment
-          (simple-var-ref value)
-          (literal 2)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref value)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 20:1 20:11) value (position 20:5 20:10) (type
+    (value-type (position 20:1 20:4) int)))
+  (variable (position 21:1 21:21) flag (position 21:9 21:13) (type
+    (value-type (position 21:1 21:8) boolean)) (expr
+    (literal (position 21:16 21:20) true)))
+  (function (position 23:1 28:2) init (position 23:10 23:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:17 28:2)
+      (if (position 24:5 26:6)
+        (unary-expr (position 24:8 24:13) !
+          (simple-var-ref (position 24:9 24:13) flag (position 24:9 24:13)))
+        (block-stmt (position 24:14 26:6)
+          (panic (position 25:9 25:42)
+            (error-constructor-expr (position 25:15 25:41) (
+              (literal (position 25:21 25:40) cannot initialize))))) ())
+      (block-stmt (position 27:5 28:2)
+        (assignment (position 27:5 27:15)
+          (simple-var-ref (position 27:5 27:10) value (position 27:5 27:10))
+          (literal (position 27:13 27:14) 2)))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (expression-stmt (position 31:5 31:23)
+        (invocation (position 31:5 31:22) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:21) value (position 31:16 31:21))))))))

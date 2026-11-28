@@ -1,37 +1,38 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (literal 1))))
-      (var-def
-        (variable y (type
-          (union-type
-            (value-type boolean)
-            (value-type float))) (expr
-          (literal true))))
-      (if
-        (binary-expr ||
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type int))
-          (type-test-expr is
-            (simple-var-ref y)
-            (value-type float)))
-        (block-stmt
-          (return
-            (literal <nil>))) ())
-      (block-stmt
-        (var-def
-          (variable _ (type
-            (value-type string)) (expr
-            (simple-var-ref x))))
-        (var-def
-          (variable _ (type
-            (value-type boolean)) (expr
-            (simple-var-ref y))))))))
+  (function (position 16:1 24:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 24:2)
+      (var-def (position 17:5 17:22)
+        (variable (position 17:5 17:22) x (position 17:16 17:17) (type
+          (union-type (position 17:5 17:15)
+            (value-type (position 17:5 17:8) int)
+            (value-type (position 17:9 17:15) string))) (expr
+          (literal (position 17:20 17:21) 1))))
+      (var-def (position 18:5 18:28)
+        (variable (position 18:5 18:28) y (position 18:19 18:20) (type
+          (union-type (position 18:5 18:18)
+            (value-type (position 18:5 18:12) boolean)
+            (value-type (position 18:13 18:18) float))) (expr
+          (literal (position 18:23 18:27) true))))
+      (if (position 19:5 21:6)
+        (binary-expr (position 19:8 19:30) ||
+          (type-test-expr is (position 19:8 19:16)
+            (simple-var-ref (position 19:8 19:9) x (position 19:8 19:9))
+            (value-type (position 19:13 19:16) int))
+          (type-test-expr is (position 19:20 19:30)
+            (simple-var-ref (position 19:20 19:21) y (position 19:20 19:21))
+            (value-type (position 19:25 19:30) float)))
+        (block-stmt (position 19:31 21:6)
+          (return (position 20:9 20:16)
+            (literal (position 20:9 20:16) <nil>))) ())
+      (block-stmt (position 22:5 24:2)
+        (var-def (position 22:5 22:19)
+          (variable (position 22:5 22:19) _ (position 22:12 22:13) (type
+            (value-type (position 22:5 22:11) string)) (expr
+            (simple-var-ref (position 22:17 22:18) x (position 22:17 22:18)))))
+        (var-def (position 23:5 23:20)
+          (variable (position 23:5 23:20) _ (position 23:13 23:14) (type
+            (value-type (position 23:5 23:12) boolean)) (expr
+            (simple-var-ref (position 23:18 23:19) y (position 23:18 23:19)))))))))

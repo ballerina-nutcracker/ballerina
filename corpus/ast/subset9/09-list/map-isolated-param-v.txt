@@ -1,432 +1,452 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as array))
-  (variable lockGuard (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function increment (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (literal 1)))))
-  (function isolatedIncrement (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (literal 1)))))
-  (function mapInIsolatedFunction (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (var-def
-        (variable explicitResult (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (invocation map expr:
-            (simple-var-ref values) (
-            (simple-var-ref isolatedIncrement))))))
-      (return
-        (invocation map expr:
-          (simple-var-ref explicitResult) (
-          (lambda
-            (function $anonFunc$_0 (
-              (variable value)) ()
-              (expr-function-body
-                (binary-expr +
-                  (simple-var-ref value)
-                  (literal 1))))))))))
-  (function mapInsideLock (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (value-type int))
-    (block-function-body
-      (lock
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref lockGuard)
-            (literal 0))
-          (var-def
-            (variable explicitLength (type
-              (value-type int)) (expr
-              (invocation length expr:
-                (invocation map expr:
-                  (simple-var-ref values) (
-                  (simple-var-ref isolatedIncrement))) ()))))
-          (var-def
-            (variable inferredLength (type
-              (value-type int)) (expr
-              (invocation length expr:
-                (invocation map expr:
-                  (simple-var-ref values) (
-                  (lambda
-                    (function $anonFunc$_1 (
-                      (variable value)) ()
-                      (expr-function-body
-                        (binary-expr +
-                          (simple-var-ref value)
-                          (literal 1))))))) ()))))
-          (return
-            (binary-expr +
-              (simple-var-ref explicitLength)
-              (simple-var-ref inferredLength)))))))
-  (type-definition MappedRecord
-    (record-type
-      (field values
-        (array-type
-          (value-type int) dimensions: 1 ([]))
-        (invocation map expr:
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)) (
-          (simple-var-ref isolatedIncrement))))))
-  (type-definition MapResult
-    (record-type
-      (field value
-        (value-type int))))
-  (type-definition ValueRecord
-    (record-type
-      (field value
-        (value-type int))))
-  (class-definition NonIsolatedInit
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (type
-            (value-type int)) (expr
-            (invocation increment (
-              (literal 0)))))))))
-  (function mapRecordFields (
-    (variable values (type
-      (array-type
-        (user-defined-type ValueRecord) dimensions: 1 ([]))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (return
-        (invocation map expr:
-          (simple-var-ref values) (
-          (lambda
-            (function $anonFunc$_2 (
-              (variable value)) ()
-              (expr-function-body
-                (field-based-access value
-                  (simple-var-ref value))))))))))
-  (function mapWithFunctionReference (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (return
-        (invocation map expr:
-          (simple-var-ref values) (
-          (lambda
-            (function $anonFunc$_3 (
-              (variable value)) ()
-              (expr-function-body
-                (index-based-access
-                  (invocation map expr:
-                    (list-constructor-expr
-                      (simple-var-ref value)) (
-                    (simple-var-ref isolatedIncrement)))
-                  (literal 0))))))))))
-  (function createFactory () (
-    (function-type () (
-      (user-defined-type NonIsolatedInit))))
-    (block-function-body
-      (var-def
-        (variable factory (type
-          (function-type () (
-            (user-defined-type NonIsolatedInit)))) (expr
-          (lambda
-            (function $anonFunc$_4 () ()
-              (expr-function-body
-                (new ())))))))
-      (return
-        (simple-var-ref factory))))
-  (function withMappedDefault (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))) (expr
-      (invocation map expr:
-        (list-constructor-expr
-          (literal 2)) (
-        (lambda
-          (function $anonFunc$_5 (
-            (variable value)) ()
-            (expr-function-body
-              (binary-expr +
-                (simple-var-ref value)
-                (literal 1)))))))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (index-based-access
-          (simple-var-ref values)
-          (literal 0)))))
-  (function mapWithCapture (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))
-    (variable offset (type
-      (value-type int)))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (return
-        (invocation map expr:
-          (simple-var-ref values) (
-          (lambda
-            (function $anonFunc$_6 (
-              (variable value (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (simple-var-ref value)
-                    (simple-var-ref offset)))))))))))
-  (function mapWithInferredCapture (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (var-def
-        (variable state (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 20)))))
-      (return
-        (invocation map expr:
-          (simple-var-ref values) (
-          (lambda
-            (function $anonFunc$_7 (
-              (variable value)) ()
-              (expr-function-body
-                (binary-expr +
-                  (simple-var-ref value)
-                  (index-based-access
-                    (simple-var-ref state)
-                    (literal 0)))))))))))
-  (function mapAcrossIsolationContexts (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (lock
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref lockGuard)
-            (literal 0))
-          (var-def
-            (variable _ (type
-              (value-type int)) (expr
-              (invocation length expr:
-                (invocation map expr:
-                  (group-expr
-                    (type-conversion-expr
-                      (list-constructor-expr
-                        (literal 1))
-                      (array-type
-                        (value-type int) dimensions: 1 ([])))) (
-                  (simple-var-ref isolatedIncrement))) ()))))))
-      (return
-        (invocation map expr:
-          (simple-var-ref values) (
-          (simple-var-ref increment))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable values (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (simple-var-ref values) (
-            (simple-var-ref increment))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (simple-var-ref values) (
-            (lambda
-              (function $anonFunc$_8 (
-                (variable value (type
-                  (value-type int)))) (
-                (value-type boolean))
-                (block-function-body
-                  (return
-                    (binary-expr >
-                      (simple-var-ref value)
-                      (literal 1)))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (simple-var-ref values) (
-            (lambda
-              (function $anonFunc$_9 (
-                (variable value)) ()
-                (expr-function-body
-                  (binary-expr +
-                    (simple-var-ref value)
-                    (literal 2))))))))))
-      (var-def
-        (variable mutableResult (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (invocation map expr:
-            (simple-var-ref values) (
-            (simple-var-ref increment))))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref mutableResult) (
-          (literal 10))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mutableResult))))
-      (expression-stmt
-        (invocation io println (
-          (invocation array map (
-            (named-arg arr
-              (simple-var-ref values))
-            (named-arg func
-              (simple-var-ref isolatedIncrement)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (simple-var-ref values) (
-            (named-arg func
-              (simple-var-ref isolatedIncrement)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapInIsolatedFunction (
-            (simple-var-ref values))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapInsideLock (
-            (simple-var-ref values))))))
-      (var-def
-        (variable recordValue (type
-          (user-defined-type MappedRecord)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access values
-            (simple-var-ref recordValue)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation withMappedDefault ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapWithCapture (
-            (simple-var-ref values)
-            (literal 10))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapWithInferredCapture (
-            (simple-var-ref values))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapRecordFields (
-            (list-constructor-expr
-              (mapping-constructor-expr
-                (key-value
-                  (literal value)
-                  (literal 4)))
-              (mapping-constructor-expr
-                (key-value
-                  (literal value)
-                  (literal 5)))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation mapWithFunctionReference (
-            (simple-var-ref values))))))
-      (var-def
-        (variable _ (type
-          (function-type () (
-            (user-defined-type NonIsolatedInit)))) (expr
-          (invocation createFactory ()))))
-      (expression-stmt
-        (invocation io println (
-          (literal created))))
-      (var-def
-        (variable recordResults (type
-          (array-type
-            (user-defined-type MapResult) dimensions: 1 ([]))) (expr
-          (invocation map expr:
-            (simple-var-ref values) (
-            (lambda
-              (function $anonFunc$_10 (
-                (variable value)) ()
-                (expr-function-body
-                  (mapping-constructor-expr
-                    (key-value
-                      (literal value)
-                      (simple-var-ref value)))))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref recordResults))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (group-expr
-              (type-conversion-expr
-                (list-constructor-expr)
-                (array-type
-                  (value-type int) dimensions: 1 ([])))) (
-            (simple-var-ref increment))))))
-      (var-def
-        (variable mappedEmpty (expr
-          (invocation map expr:
-            (list-constructor-expr) (
-            (simple-var-ref increment))))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref mappedEmpty) (
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mappedEmpty))))
-      (var-def
-        (variable tupleValue (type
-          (tuple-type
-            (value-type int)
-            (value-type string))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal one)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation map expr:
-            (simple-var-ref tupleValue) (
-            (lambda
-              (function $anonFunc$_11 (
-                (variable value)) ()
-                (expr-function-body
-                  (type-test-expr is
-                    (simple-var-ref value)
-                    (value-type int)))))))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position 17:1 17:29) ballerina (position 17:8 17:18) lang (position 17:18 17:22) array (position 17:23 17:28) (as array (position 17:23 17:28)))
+  (variable (position 19:1 19:28) lockGuard (position 19:14 19:23) (type
+    (value-type (position 19:10 19:13) int)) (expr
+    (literal (position 19:26 19:27) 0)))
+  (function (position 21:1 23:2) increment (position 21:10 21:19) (
+    (variable (position 21:20 21:29) value (position 21:24 21:29) (type
+      (value-type (position 21:20 21:23) int)))) (
+    (return-type-desc (position 21:39 21:42)
+      (value-type (position 21:39 21:42) int)))
+    (block-function-body (position 21:43 23:2)
+      (return (position 22:5 22:22)
+        (binary-expr (position 22:12 22:21) +
+          (simple-var-ref (position 22:12 22:17) value (position 22:12 22:17))
+          (literal (position 22:20 22:21) 1)))))
+  (function (position 25:1 27:2) isolatedIncrement (position 25:19 25:36) (
+    (variable (position 25:37 25:46) value (position 25:41 25:46) (type
+      (value-type (position 25:37 25:40) int)))) (
+    (return-type-desc (position 25:56 25:59)
+      (value-type (position 25:56 25:59) int)))
+    (block-function-body (position 25:60 27:2)
+      (return (position 26:5 26:22)
+        (binary-expr (position 26:12 26:21) +
+          (simple-var-ref (position 26:12 26:17) value (position 26:12 26:17))
+          (literal (position 26:20 26:21) 1)))))
+  (function (position 29:1 32:2) mapInIsolatedFunction (position 29:19 29:40) (
+    (variable (position 29:41 29:53) values (position 29:47 29:53) (type
+      (array-type (position 29:41 29:46)
+        (value-type (position 29:41 29:44) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 29:63 29:68)
+      (array-type (position 29:63 29:68)
+        (value-type (position 29:63 29:66) int) dimensions: 1 ([]))))
+    (block-function-body (position 29:69 32:2)
+      (var-def (position 30:5 30:58)
+        (variable (position 30:5 30:58) explicitResult (position 30:11 30:25) (type
+          (array-type (position 30:5 30:10)
+            (value-type (position 30:5 30:8) int) dimensions: 1 ([]))) (expr
+          (invocation (position 30:28 30:57) map (position 30:35 30:38) expr:
+            (simple-var-ref (position 30:28 30:34) values (position 30:28 30:34)) (
+            (simple-var-ref (position 30:39 30:56) isolatedIncrement (position 30:39 30:56)))))))
+      (return (position 31:5 31:53)
+        (invocation (position 31:12 31:52) map (position 31:27 31:30) expr:
+          (simple-var-ref (position 31:12 31:26) explicitResult (position 31:12 31:26)) (
+          (lambda (position 31:31 31:51)
+            (function (position 31:31 31:51) $anonFunc$_0 (position <built-in>) (
+              (variable (position 31:32 31:37) value (position 31:32 31:37))) ()
+              (expr-function-body (position 31:42 31:51)
+                (binary-expr (position 31:42 31:51) +
+                  (simple-var-ref (position 31:42 31:47) value (position 31:42 31:47))
+                  (literal (position 31:50 31:51) 1))))))))))
+  (function (position 34:1 41:2) mapInsideLock (position 34:10 34:23) (
+    (variable (position 34:24 34:36) values (position 34:30 34:36) (type
+      (array-type (position 34:24 34:29)
+        (value-type (position 34:24 34:27) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 34:46 34:49)
+      (value-type (position 34:46 34:49) int)))
+    (block-function-body (position 34:50 41:2)
+      (lock (position 35:5 40:6)
+        (block-stmt (position 35:10 40:6)
+          (compound-assignment (position 36:9 36:24) +
+            (simple-var-ref (position 36:9 36:18) lockGuard (position 36:9 36:18))
+            (literal (position 36:22 36:23) 0))
+          (var-def (position 37:9 37:69)
+            (variable (position 37:9 37:69) explicitLength (position 37:13 37:27) (type
+              (value-type (position 37:9 37:12) int)) (expr
+              (invocation (position 37:30 37:68) length (position 37:60 37:66) expr:
+                (invocation (position 37:30 37:59) map (position 37:37 37:40) expr:
+                  (simple-var-ref (position 37:30 37:36) values (position 37:30 37:36)) (
+                  (simple-var-ref (position 37:41 37:58) isolatedIncrement (position 37:41 37:58)))) ()))))
+          (var-def (position 38:9 38:72)
+            (variable (position 38:9 38:72) inferredLength (position 38:13 38:27) (type
+              (value-type (position 38:9 38:12) int)) (expr
+              (invocation (position 38:30 38:71) length (position 38:63 38:69) expr:
+                (invocation (position 38:30 38:62) map (position 38:37 38:40) expr:
+                  (simple-var-ref (position 38:30 38:36) values (position 38:30 38:36)) (
+                  (lambda (position 38:41 38:61)
+                    (function (position 38:41 38:61) $anonFunc$_1 (position <built-in>) (
+                      (variable (position 38:42 38:47) value (position 38:42 38:47))) ()
+                      (expr-function-body (position 38:52 38:61)
+                        (binary-expr (position 38:52 38:61) +
+                          (simple-var-ref (position 38:52 38:57) value (position 38:52 38:57))
+                          (literal (position 38:60 38:61) 1))))))) ()))))
+          (return (position 39:9 39:48)
+            (binary-expr (position 39:16 39:47) +
+              (simple-var-ref (position 39:16 39:30) explicitLength (position 39:16 39:30))
+              (simple-var-ref (position 39:33 39:47) inferredLength (position 39:33 39:47))))))))
+  (type-definition (position 43:1 45:4) MappedRecord (position 43:6 43:18)
+    (record-type (position 43:19 45:3)
+      (field (position 44:5 44:50) values
+        (array-type (position 44:5 44:10)
+          (value-type (position 44:5 44:8) int) dimensions: 1 ([]))
+        (invocation (position 44:20 44:49) map (position 44:27 44:30) expr:
+          (list-constructor-expr (position 44:20 44:26)
+            (literal (position 44:21 44:22) 1)
+            (literal (position 44:24 44:25) 2)) (
+          (simple-var-ref (position 44:31 44:48) isolatedIncrement (position 44:31 44:48)))))))
+  (type-definition (position 47:1 49:4) MapResult (position 47:6 47:15)
+    (record-type (position 47:16 49:3)
+      (field (position 48:5 48:15) value
+        (value-type (position 48:5 48:8) int))))
+  (type-definition (position 51:1 53:4) ValueRecord (position 51:6 51:17)
+    (record-type (position 51:18 53:3)
+      (field (position 52:5 52:15) value
+        (value-type (position 52:5 52:8) int))))
+  (class-definition (position 55:1 59:2) NonIsolatedInit (position 55:7 55:22)
+    (function (position 56:5 58:6) init (position 56:14 56:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 56:21 58:6)
+        (var-def (position 57:9 57:30)
+          (variable (position 57:9 57:30) _ (position 57:13 57:14) (type
+            (value-type (position 57:9 57:12) int)) (expr
+            (invocation (position 57:17 57:29) increment (position 57:17 57:26) (
+              (literal (position 57:27 57:28) 0)))))))))
+  (function (position 61:1 63:2) mapRecordFields (position 61:19 61:34) (
+    (variable (position 61:35 61:55) values (position 61:49 61:55) (type
+      (array-type (position 61:35 61:48)
+        (user-defined-type (position 61:35 61:46) ValueRecord (position 61:35 61:46)) dimensions: 1 ([]))))) (
+    (return-type-desc (position 61:65 61:70)
+      (array-type (position 61:65 61:70)
+        (value-type (position 61:65 61:68) int) dimensions: 1 ([]))))
+    (block-function-body (position 61:71 63:2)
+      (return (position 62:5 62:45)
+        (invocation (position 62:12 62:44) map (position 62:19 62:22) expr:
+          (simple-var-ref (position 62:12 62:18) values (position 62:12 62:18)) (
+          (lambda (position 62:23 62:43)
+            (function (position 62:23 62:43) $anonFunc$_2 (position <built-in>) (
+              (variable (position 62:23 62:28) value (position 62:23 62:28))) ()
+              (expr-function-body (position 62:32 62:43)
+                (field-based-access (position 62:32 62:43) value (position 62:38 62:43)
+                  (simple-var-ref (position 62:32 62:37) value (position 62:32 62:37)))))))))))
+  (function (position 65:1 67:2) mapWithFunctionReference (position 65:19 65:43) (
+    (variable (position 65:44 65:56) values (position 65:50 65:56) (type
+      (array-type (position 65:44 65:49)
+        (value-type (position 65:44 65:47) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 65:66 65:71)
+      (array-type (position 65:66 65:71)
+        (value-type (position 65:66 65:69) int) dimensions: 1 ([]))))
+    (block-function-body (position 65:72 67:2)
+      (return (position 66:5 66:67)
+        (invocation (position 66:12 66:66) map (position 66:19 66:22) expr:
+          (simple-var-ref (position 66:12 66:18) values (position 66:12 66:18)) (
+          (lambda (position 66:23 66:65)
+            (function (position 66:23 66:65) $anonFunc$_3 (position <built-in>) (
+              (variable (position 66:23 66:28) value (position 66:23 66:28))) ()
+              (expr-function-body (position 66:32 66:65)
+                (index-based-access (position 66:32 66:65)
+                  (invocation (position 66:32 66:62) map (position 66:40 66:43) expr:
+                    (list-constructor-expr (position 66:32 66:39)
+                      (simple-var-ref (position 66:33 66:38) value (position 66:33 66:38))) (
+                    (simple-var-ref (position 66:44 66:61) isolatedIncrement (position 66:44 66:61))))
+                  (literal (position 66:63 66:64) 0))))))))))
+  (function (position 69:1 72:2) createFactory (position 69:10 69:23) () (
+    (return-type-desc (position 69:34 69:69)
+      (function-type (position 69:34 69:69) () (
+        (user-defined-type (position 69:54 69:69) NonIsolatedInit (position 69:54 69:69))))))
+    (block-function-body (position 69:70 72:2)
+      (var-def (position 70:5 70:61)
+        (variable (position 70:5 70:61) factory (position 70:41 70:48) (type
+          (function-type (position 70:5 70:40) () (
+            (user-defined-type (position 70:25 70:40) NonIsolatedInit (position 70:25 70:40))))) (expr
+          (lambda (position 70:51 70:60)
+            (function (position 70:51 70:60) $anonFunc$_4 (position <built-in>) () ()
+              (expr-function-body (position 70:57 70:60)
+                (new (position 70:57 70:60) ())))))))
+      (return (position 71:5 71:20)
+        (simple-var-ref (position 71:12 71:19) factory (position 71:12 71:19)))))
+  (function (position 74:1 76:2) withMappedDefault (position 74:19 74:36) (
+    (variable (position 74:37 74:81) values (position 74:43 74:49) (type
+      (array-type (position 74:37 74:42)
+        (value-type (position 74:37 74:40) int) dimensions: 1 ([]))) (expr
+      (invocation (position 74:52 74:81) map (position 74:56 74:59) expr:
+        (list-constructor-expr (position 74:52 74:55)
+          (literal (position 74:53 74:54) 2)) (
+        (lambda (position 74:60 74:80)
+          (function (position 74:60 74:80) $anonFunc$_5 (position <built-in>) (
+            (variable (position 74:61 74:66) value (position 74:61 74:66))) ()
+            (expr-function-body (position 74:71 74:80)
+              (binary-expr (position 74:71 74:80) +
+                (simple-var-ref (position 74:71 74:76) value (position 74:71 74:76))
+                (literal (position 74:79 74:80) 1)))))))))) (
+    (return-type-desc (position 74:91 74:94)
+      (value-type (position 74:91 74:94) int)))
+    (block-function-body (position 74:95 76:2)
+      (return (position 75:5 75:22)
+        (index-based-access (position 75:12 75:21)
+          (simple-var-ref (position 75:12 75:18) values (position 75:12 75:18))
+          (literal (position 75:19 75:20) 0)))))
+  (function (position 78:1 82:2) mapWithCapture (position 78:10 78:24) (
+    (variable (position 78:25 78:37) values (position 78:31 78:37) (type
+      (array-type (position 78:25 78:30)
+        (value-type (position 78:25 78:28) int) dimensions: 1 ([]))))
+    (variable (position 78:39 78:49) offset (position 78:43 78:49) (type
+      (value-type (position 78:39 78:42) int)))) (
+    (return-type-desc (position 78:59 78:64)
+      (array-type (position 78:59 78:64)
+        (value-type (position 78:59 78:62) int) dimensions: 1 ([]))))
+    (block-function-body (position 78:65 82:2)
+      (return (position 79:5 81:8)
+        (invocation (position 79:12 81:7) map (position 79:19 79:22) expr:
+          (simple-var-ref (position 79:12 79:18) values (position 79:12 79:18)) (
+          (lambda (position 79:23 81:6)
+            (function (position 79:23 81:6) $anonFunc$_6 (position <built-in>) (
+              (variable (position 79:32 79:41) value (position 79:36 79:41) (type
+                (value-type (position 79:32 79:35) int)))) (
+              (return-type-desc (position 79:51 79:54)
+                (value-type (position 79:51 79:54) int)))
+              (block-function-body (position 79:55 81:6)
+                (return (position 80:9 80:31)
+                  (binary-expr (position 80:16 80:30) +
+                    (simple-var-ref (position 80:16 80:21) value (position 80:16 80:21))
+                    (simple-var-ref (position 80:24 80:30) offset (position 80:24 80:30))))))))))))
+  (function (position 84:1 87:2) mapWithInferredCapture (position 84:10 84:32) (
+    (variable (position 84:33 84:45) values (position 84:39 84:45) (type
+      (array-type (position 84:33 84:38)
+        (value-type (position 84:33 84:36) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 84:55 84:60)
+      (array-type (position 84:55 84:60)
+        (value-type (position 84:55 84:58) int) dimensions: 1 ([]))))
+    (block-function-body (position 84:61 87:2)
+      (var-def (position 85:5 85:24)
+        (variable (position 85:5 85:24) state (position 85:11 85:16) (type
+          (array-type (position 85:5 85:10)
+            (value-type (position 85:5 85:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 85:19 85:23)
+            (literal (position 85:20 85:22) 20)))))
+      (return (position 86:5 86:52)
+        (invocation (position 86:12 86:51) map (position 86:19 86:22) expr:
+          (simple-var-ref (position 86:12 86:18) values (position 86:12 86:18)) (
+          (lambda (position 86:23 86:50)
+            (function (position 86:23 86:50) $anonFunc$_7 (position <built-in>) (
+              (variable (position 86:24 86:29) value (position 86:24 86:29))) ()
+              (expr-function-body (position 86:34 86:50)
+                (binary-expr (position 86:34 86:50) +
+                  (simple-var-ref (position 86:34 86:39) value (position 86:34 86:39))
+                  (index-based-access (position 86:42 86:50)
+                    (simple-var-ref (position 86:42 86:47) state (position 86:42 86:47))
+                    (literal (position 86:48 86:49) 0)))))))))))
+  (function (position 89:1 95:2) mapAcrossIsolationContexts (position 89:10 89:36) (
+    (variable (position 89:37 89:49) values (position 89:43 89:49) (type
+      (array-type (position 89:37 89:42)
+        (value-type (position 89:37 89:40) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 89:59 89:64)
+      (array-type (position 89:59 89:64)
+        (value-type (position 89:59 89:62) int) dimensions: 1 ([]))))
+    (block-function-body (position 89:65 95:2)
+      (lock (position 90:5 93:6)
+        (block-stmt (position 90:10 93:6)
+          (compound-assignment (position 91:9 91:24) +
+            (simple-var-ref (position 91:9 91:18) lockGuard (position 91:9 91:18))
+            (literal (position 91:22 91:23) 0))
+          (var-def (position 92:9 92:62)
+            (variable (position 92:9 92:62) _ (position 92:13 92:14) (type
+              (value-type (position 92:9 92:12) int)) (expr
+              (invocation (position 92:17 92:61) length (position 92:53 92:59) expr:
+                (invocation (position 92:17 92:52) map (position 92:30 92:33) expr:
+                  (group-expr (position 92:17 92:29)
+                    (type-conversion-expr (position 92:18 92:28)
+                      (list-constructor-expr (position 92:25 92:28)
+                        (literal (position 92:26 92:27) 1))
+                      (array-type (position 92:19 92:24)
+                        (value-type (position 92:19 92:22) int) dimensions: 1 ([])))) (
+                  (simple-var-ref (position 92:34 92:51) isolatedIncrement (position 92:34 92:51)))) ()))))))
+      (return (position 94:5 94:34)
+        (invocation (position 94:12 94:33) map (position 94:19 94:22) expr:
+          (simple-var-ref (position 94:12 94:18) values (position 94:12 94:18)) (
+          (simple-var-ref (position 94:23 94:32) increment (position 94:23 94:32)))))))
+  (function (position 97:1 128:2) main (position 97:17 97:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 97:24 128:2)
+      (var-def (position 98:5 98:27)
+        (variable (position 98:5 98:27) values (position 98:11 98:17) (type
+          (array-type (position 98:5 98:10)
+            (value-type (position 98:5 98:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 98:20 98:26)
+            (literal (position 98:21 98:22) 1)
+            (literal (position 98:24 98:25) 2)))))
+      (expression-stmt (position 99:5 99:39)
+        (invocation (position 99:5 99:38) io (position 99:5 99:7) println (position 99:8 99:15) (
+          (invocation (position 99:16 99:37) map (position 99:23 99:26) expr:
+            (simple-var-ref (position 99:16 99:22) values (position 99:16 99:22)) (
+            (simple-var-ref (position 99:27 99:36) increment (position 99:27 99:36)))))))
+      (expression-stmt (position 100:5 102:9)
+        (invocation (position 100:5 102:8) io (position 100:5 100:7) println (position 100:8 100:15) (
+          (invocation (position 100:16 102:7) map (position 100:23 100:26) expr:
+            (simple-var-ref (position 100:16 100:22) values (position 100:16 100:22)) (
+            (lambda (position 100:27 102:6)
+              (function (position 100:27 102:6) $anonFunc$_8 (position <built-in>) (
+                (variable (position 100:36 100:45) value (position 100:40 100:45) (type
+                  (value-type (position 100:36 100:39) int)))) (
+                (return-type-desc (position 100:55 100:62)
+                  (value-type (position 100:55 100:62) boolean)))
+                (block-function-body (position 100:63 102:6)
+                  (return (position 101:9 101:26)
+                    (binary-expr (position 101:16 101:25) >
+                      (simple-var-ref (position 101:16 101:21) value (position 101:16 101:21))
+                      (literal (position 101:24 101:25) 1)))))))))))
+      (expression-stmt (position 103:5 103:50)
+        (invocation (position 103:5 103:49) io (position 103:5 103:7) println (position 103:8 103:15) (
+          (invocation (position 103:16 103:48) map (position 103:23 103:26) expr:
+            (simple-var-ref (position 103:16 103:22) values (position 103:16 103:22)) (
+            (lambda (position 103:27 103:47)
+              (function (position 103:27 103:47) $anonFunc$_9 (position <built-in>) (
+                (variable (position 103:28 103:33) value (position 103:28 103:33))) ()
+                (expr-function-body (position 103:38 103:47)
+                  (binary-expr (position 103:38 103:47) +
+                    (simple-var-ref (position 103:38 103:43) value (position 103:38 103:43))
+                    (literal (position 103:46 103:47) 2))))))))))
+      (var-def (position 104:5 104:49)
+        (variable (position 104:5 104:49) mutableResult (position 104:11 104:24) (type
+          (array-type (position 104:5 104:10)
+            (value-type (position 104:5 104:8) int) dimensions: 1 ([]))) (expr
+          (invocation (position 104:27 104:48) map (position 104:34 104:37) expr:
+            (simple-var-ref (position 104:27 104:33) values (position 104:27 104:33)) (
+            (simple-var-ref (position 104:38 104:47) increment (position 104:38 104:47)))))))
+      (expression-stmt (position 105:5 105:28)
+        (invocation (position 105:5 105:27) push (position 105:19 105:23) expr:
+          (simple-var-ref (position 105:5 105:18) mutableResult (position 105:5 105:18)) (
+          (literal (position 105:24 105:26) 10))))
+      (expression-stmt (position 106:5 106:31)
+        (invocation (position 106:5 106:30) io (position 106:5 106:7) println (position 106:8 106:15) (
+          (simple-var-ref (position 106:16 106:29) mutableResult (position 106:16 106:29)))))
+      (expression-stmt (position 107:5 107:67)
+        (invocation (position 107:5 107:66) io (position 107:5 107:7) println (position 107:8 107:15) (
+          (invocation (position 107:16 107:65) array (position 107:16 107:21) map (position 107:22 107:25) (
+            (named-arg (position 107:26 107:38) arr (position 107:26 107:29)
+              (simple-var-ref (position 107:32 107:38) values (position 107:32 107:38)))
+            (named-arg (position 107:40 107:64) func (position 107:40 107:44)
+              (simple-var-ref (position 107:47 107:64) isolatedIncrement (position 107:47 107:64))))))))
+      (expression-stmt (position 108:5 108:54)
+        (invocation (position 108:5 108:53) io (position 108:5 108:7) println (position 108:8 108:15) (
+          (invocation (position 108:16 108:52) map (position 108:23 108:26) expr:
+            (simple-var-ref (position 108:16 108:22) values (position 108:16 108:22)) (
+            (named-arg (position 108:27 108:51) func (position 108:27 108:31)
+              (simple-var-ref (position 108:34 108:51) isolatedIncrement (position 108:34 108:51))))))))
+      (expression-stmt (position 109:5 109:47)
+        (invocation (position 109:5 109:46) io (position 109:5 109:7) println (position 109:8 109:15) (
+          (invocation (position 109:16 109:45) mapInIsolatedFunction (position 109:16 109:37) (
+            (simple-var-ref (position 109:38 109:44) values (position 109:38 109:44)))))))
+      (expression-stmt (position 110:5 110:39)
+        (invocation (position 110:5 110:38) io (position 110:5 110:7) println (position 110:8 110:15) (
+          (invocation (position 110:16 110:37) mapInsideLock (position 110:16 110:29) (
+            (simple-var-ref (position 110:30 110:36) values (position 110:30 110:36)))))))
+      (var-def (position 111:5 111:35)
+        (variable (position 111:5 111:35) recordValue (position 111:18 111:29) (type
+          (user-defined-type (position 111:5 111:17) MappedRecord (position 111:5 111:17))) (expr
+          (mapping-constructor-expr (position 111:32 111:34)))))
+      (expression-stmt (position 112:5 112:36)
+        (invocation (position 112:5 112:35) io (position 112:5 112:7) println (position 112:8 112:15) (
+          (field-based-access (position 112:16 112:34) values (position 112:28 112:34)
+            (simple-var-ref (position 112:16 112:27) recordValue (position 112:16 112:27))))))
+      (expression-stmt (position 113:5 113:37)
+        (invocation (position 113:5 113:36) io (position 113:5 113:7) println (position 113:8 113:15) (
+          (invocation (position 113:16 113:35) withMappedDefault (position 113:16 113:33) ()))))
+      (expression-stmt (position 114:5 114:44)
+        (invocation (position 114:5 114:43) io (position 114:5 114:7) println (position 114:8 114:15) (
+          (invocation (position 114:16 114:42) mapWithCapture (position 114:16 114:30) (
+            (simple-var-ref (position 114:31 114:37) values (position 114:31 114:37))
+            (literal (position 114:39 114:41) 10))))))
+      (expression-stmt (position 115:5 115:48)
+        (invocation (position 115:5 115:47) io (position 115:5 115:7) println (position 115:8 115:15) (
+          (invocation (position 115:16 115:46) mapWithInferredCapture (position 115:16 115:38) (
+            (simple-var-ref (position 115:39 115:45) values (position 115:39 115:45)))))))
+      (expression-stmt (position 116:5 116:59)
+        (invocation (position 116:5 116:58) io (position 116:5 116:7) println (position 116:8 116:15) (
+          (invocation (position 116:16 116:57) mapRecordFields (position 116:16 116:31) (
+            (list-constructor-expr (position 116:32 116:56)
+              (mapping-constructor-expr (position 116:33 116:43)
+                (key-value (position 116:34 116:42)
+                  (key (position 116:34 116:39)
+                    (literal (position 116:34 116:39) value))
+                  (literal (position 116:41 116:42) 4)))
+              (mapping-constructor-expr (position 116:45 116:55)
+                (key-value (position 116:46 116:54)
+                  (key (position 116:46 116:51)
+                    (literal (position 116:46 116:51) value))
+                  (literal (position 116:53 116:54) 5)))))))))
+      (expression-stmt (position 117:5 117:50)
+        (invocation (position 117:5 117:49) io (position 117:5 117:7) println (position 117:8 117:15) (
+          (invocation (position 117:16 117:48) mapWithFunctionReference (position 117:16 117:40) (
+            (simple-var-ref (position 117:41 117:47) values (position 117:41 117:47)))))))
+      (var-def (position 118:5 118:61)
+        (variable (position 118:5 118:61) _ (position 118:41 118:42) (type
+          (function-type (position 118:5 118:40) () (
+            (user-defined-type (position 118:25 118:40) NonIsolatedInit (position 118:25 118:40))))) (expr
+          (invocation (position 118:45 118:60) createFactory (position 118:45 118:58) ()))))
+      (expression-stmt (position 119:5 119:27)
+        (invocation (position 119:5 119:26) io (position 119:5 119:7) println (position 119:8 119:15) (
+          (literal (position 119:16 119:25) created))))
+      (var-def (position 120:5 120:71)
+        (variable (position 120:5 120:71) recordResults (position 120:17 120:30) (type
+          (array-type (position 120:5 120:16)
+            (user-defined-type (position 120:5 120:14) MapResult (position 120:5 120:14)) dimensions: 1 ([]))) (expr
+          (invocation (position 120:33 120:70) map (position 120:40 120:43) expr:
+            (simple-var-ref (position 120:33 120:39) values (position 120:33 120:39)) (
+            (lambda (position 120:44 120:69)
+              (function (position 120:44 120:69) $anonFunc$_10 (position <built-in>) (
+                (variable (position 120:45 120:50) value (position 120:45 120:50))) ()
+                (expr-function-body (position 120:55 120:69)
+                  (mapping-constructor-expr (position 120:55 120:69)
+                    (key-value (position 120:56 120:68)
+                      (key (position 120:56 120:61)
+                        (literal (position 120:56 120:61) value))
+                      (simple-var-ref (position 120:63 120:68) value (position 120:63 120:68))))))))))))
+      (expression-stmt (position 121:5 121:31)
+        (invocation (position 121:5 121:30) io (position 121:5 121:7) println (position 121:8 121:15) (
+          (simple-var-ref (position 121:16 121:29) recordResults (position 121:16 121:29)))))
+      (expression-stmt (position 122:5 122:44)
+        (invocation (position 122:5 122:43) io (position 122:5 122:7) println (position 122:8 122:15) (
+          (invocation (position 122:16 122:42) map (position 122:28 122:31) expr:
+            (group-expr (position 122:16 122:27)
+              (type-conversion-expr (position 122:17 122:26)
+                (list-constructor-expr (position 122:24 122:26))
+                (array-type (position 122:18 122:23)
+                  (value-type (position 122:18 122:21) int) dimensions: 1 ([])))) (
+            (simple-var-ref (position 122:32 122:41) increment (position 122:32 122:41)))))))
+      (var-def (position 123:5 123:41)
+        (variable (position 123:5 123:41) mappedEmpty (position 123:9 123:20) (expr
+          (invocation (position 123:23 123:40) map (position 123:26 123:29) expr:
+            (list-constructor-expr (position 123:23 123:25)) (
+            (simple-var-ref (position 123:30 123:39) increment (position 123:30 123:39)))))))
+      (expression-stmt (position 124:5 124:25)
+        (invocation (position 124:5 124:24) push (position 124:17 124:21) expr:
+          (simple-var-ref (position 124:5 124:16) mappedEmpty (position 124:5 124:16)) (
+          (literal (position 124:22 124:23) 1))))
+      (expression-stmt (position 125:5 125:29)
+        (invocation (position 125:5 125:28) io (position 125:5 125:7) println (position 125:8 125:15) (
+          (simple-var-ref (position 125:16 125:27) mappedEmpty (position 125:16 125:27)))))
+      (var-def (position 126:5 126:43)
+        (variable (position 126:5 126:43) tupleValue (position 126:19 126:29) (type
+          (tuple-type (position 126:5 126:18)
+            (member (position 126:6 126:9)
+              (value-type (position 126:6 126:9) int))
+            (member (position 126:11 126:17)
+              (value-type (position 126:11 126:17) string)))) (expr
+          (list-constructor-expr (position 126:32 126:42)
+            (literal (position 126:33 126:34) 1)
+            (literal (position 126:36 126:41) one)))))
+      (expression-stmt (position 127:5 127:57)
+        (invocation (position 127:5 127:56) io (position 127:5 127:7) println (position 127:8 127:15) (
+          (invocation (position 127:16 127:55) map (position 127:27 127:30) expr:
+            (simple-var-ref (position 127:16 127:26) tupleValue (position 127:16 127:26)) (
+            (lambda (position 127:31 127:54)
+              (function (position 127:31 127:54) $anonFunc$_11 (position <built-in>) (
+                (variable (position 127:32 127:37) value (position 127:32 127:37))) ()
+                (expr-function-body (position 127:42 127:54)
+                  (type-test-expr is (position 127:42 127:54)
+                    (simple-var-ref (position 127:42 127:47) value (position 127:42 127:47))
+                    (value-type (position 127:51 127:54) int)))))))))))))

@@ -1,30 +1,33 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation bar ()))))))
-  (function foo () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal foo))))))
-  (function bar () (
-    (error-type))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type int)) (expr
-          (checked-expr
-            (invocation foo ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (panic
-        (error-constructor-expr (
-          (literal unexpected)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 20:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 20:2)
+      (expression-stmt (position 19:5 19:23)
+        (invocation (position 19:5 19:22) io (position 19:5 19:7) println (position 19:8 19:15) (
+          (invocation (position 19:16 19:21) bar (position 19:16 19:19) ()))))))
+  (function (position 22:1 24:2) foo (position 22:10 22:13) () (
+    (return-type-desc (position 22:24 22:33)
+      (union-type (position 22:24 22:33)
+        (value-type (position 22:24 22:27) int)
+        (error-type (position 22:28 22:33)))))
+    (block-function-body (position 22:34 24:2)
+      (return (position 23:5 23:25)
+        (error-constructor-expr (position 23:12 23:24) (
+          (literal (position 23:18 23:23) foo))))))
+  (function (position 26:1 30:2) bar (position 26:10 26:13) () (
+    (return-type-desc (position 26:24 26:29)
+      (error-type (position 26:24 26:29))))
+    (block-function-body (position 26:30 30:2)
+      (var-def (position 27:5 27:25)
+        (variable (position 27:5 27:25) a (position 27:9 27:10) (type
+          (value-type (position 27:5 27:8) int)) (expr
+          (checked-expr (position 27:13 27:24)
+            (invocation (position 27:19 27:24) foo (position 27:19 27:22) ())))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17)))))
+      (panic (position 29:5 29:31)
+        (error-constructor-expr (position 29:11 29:30) (
+          (literal (position 29:17 29:29) unexpected)))))))

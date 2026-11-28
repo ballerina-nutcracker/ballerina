@@ -65,109 +65,115 @@ type MissingSemicolon object {
 };
 function valid() returns int => 1;
 -- ast --
-(package
-  (type-definition FunctionTypeFieldMissingName
-    (object-type
-      (method-decl valid () (
-        (value-type int)))
-      (bad-top-level field (tokens ("function" 18:5 18:13) ("(" 18:14 18:15) ("int" 18:15 18:18) (")" 18:20 18:21) ("returns" 18:22 18:29) ("int" 18:30 18:33) (";" 18:33 18:34)))))
-  (type-definition MissingComma
-    (object-type
-      (method-decl m (
-        (param a
-          (value-type int))
-        (param b
-          (value-type int))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingParamName
-    (object-type
-      (method-decl m (
-        (param (bad-identifier)
-          (value-type int))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingFirstType
-    (object-type
-      (method-decl m (
-        (param (bad-identifier)
-          (user-defined-type a))
-        (param b
-          (value-type int))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingSecondType
-    (object-type
-      (method-decl m (
-        (param a
-          (value-type int))
-        (param (bad-identifier)
-          (user-defined-type b))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition LeadingComma
-    (object-type
-      (method-decl m (
-        (param a
-          (bad-type builtin (tokens ("int" 38:18 38:21))))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition TrailingComma
-    (object-type
-      (method-decl m (
-        (param a
-          (value-type int))
-        (param (bad-identifier)
-          (bad-type simple-reference))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingDefault
-    (object-type
-      (method-decl m (
-        (param x
-          (value-type int))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition Mixed
-    (object-type
-      (method-decl m (
-        (param a
-          (value-type int))
-        (param b
-          (value-type string))
-        (param c
-          (value-type int))) (
-        (value-type null)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingReturnType
-    (object-type
-      (method-decl m () (
-        (bad-type simple-reference)))
-      (method-decl valid () (
-        (value-type int)))))
-  (type-definition MissingReturnsKeyword
-    (object-type
-      (method-decl valid () (
-        (value-type int)))
-      (bad-top-level function (tokens ("function" 58:5 58:13) ("(" 58:15 58:16) (")" 58:16 58:17) (";" 58:21 58:22)))))
-  (type-definition MissingSemicolon
-    (object-type
-      (method-decl m () (
-        (value-type int)))
-      (method-decl valid () (
-        (value-type int)))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 1))))
+(package (position unknown)
+  (type-definition (position 1:1 21:1) FunctionTypeFieldMissingName (position 17:6 17:35)
+    (object-type (position 17:35 20:2)
+      (method-decl (position 19:1 20:1) valid () (
+        (value-type (position 19:30 19:33) int)))
+      (bad-top-level field (position 18:1 19:1) (tokens ("function" 18:5 18:13) ("(" 18:14 18:15) ("int" 18:15 18:18) (")" 18:20 18:21) ("returns" 18:22 18:29) ("int" 18:30 18:33) (";" 18:33 18:34)))))
+  (type-definition (position 21:1 25:1) MissingComma (position 21:6 21:19)
+    (object-type (position 21:19 24:2)
+      (method-decl (position 22:1 23:1) m (
+        (param (position 22:16 22:22) a (position 22:20 22:22)
+          (value-type (position 22:16 22:20) int))
+        (param (position 22:22 22:27) b (position 22:26 22:27)
+          (value-type (position 22:22 22:26) int))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 23:1 24:1) valid () (
+        (value-type (position 23:30 23:33) int)))))
+  (type-definition (position 25:1 29:1) MissingParamName (position 25:6 25:23)
+    (object-type (position 25:23 28:2)
+      (method-decl (position 26:1 27:1) m (
+        (param (position 26:16 26:20) (bad-identifier) (position 26:20 26:20)
+          (value-type (position 26:16 26:20) int))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 27:1 28:1) valid () (
+        (value-type (position 27:30 27:33) int)))))
+  (type-definition (position 29:1 33:1) MissingFirstType (position 29:6 29:23)
+    (object-type (position 29:23 32:2)
+      (method-decl (position 30:1 31:1) m (
+        (param (position 30:16 30:17) (bad-identifier) (position 30:17 30:17)
+          (user-defined-type (position 30:16 30:17) a (position 30:16 30:17)))
+        (param (position 30:19 30:24) b (position 30:23 30:24)
+          (value-type (position 30:19 30:23) int))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 31:1 32:1) valid () (
+        (value-type (position 31:30 31:33) int)))))
+  (type-definition (position 33:1 37:1) MissingSecondType (position 33:6 33:24)
+    (object-type (position 33:24 36:2)
+      (method-decl (position 34:1 35:1) m (
+        (param (position 34:16 34:21) a (position 34:20 34:21)
+          (value-type (position 34:16 34:20) int))
+        (param (position 34:23 34:24) (bad-identifier) (position 34:24 34:24)
+          (user-defined-type (position 34:23 34:24) b (position 34:23 34:24)))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 35:1 36:1) valid () (
+        (value-type (position 35:30 35:33) int)))))
+  (type-definition (position 37:1 41:1) LeadingComma (position 37:6 37:19)
+    (object-type (position 37:19 40:2)
+      (method-decl (position 38:1 39:1) m (
+        (param (position 38:16 38:23) a (position 38:22 38:23)
+          (bad-type builtin (position 38:16 38:22) (tokens ("int" 38:18 38:21))))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 39:1 40:1) valid () (
+        (value-type (position 39:30 39:33) int)))))
+  (type-definition (position 41:1 45:1) TrailingComma (position 41:6 41:20)
+    (object-type (position 41:20 44:2)
+      (method-decl (position 42:1 43:1) m (
+        (param (position 42:16 42:21) a (position 42:20 42:21)
+          (value-type (position 42:16 42:20) int))
+        (param (position 42:23 42:23) (bad-identifier) (position 42:23 42:23)
+          (bad-type simple-reference (position 42:23 42:23)))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 43:1 44:1) valid () (
+        (value-type (position 43:30 43:33) int)))))
+  (type-definition (position 45:1 49:1) MissingDefault (position 45:6 45:21)
+    (object-type (position 45:21 48:2)
+      (method-decl (position 46:1 47:1) m (
+        (param (position 46:16 46:24) x (position 46:20 46:22)
+          (value-type (position 46:16 46:20) int)
+          (simple-var-ref (position 46:24 46:24) (bad-identifier) (position 46:24 46:24)))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 47:1 48:1) valid () (
+        (value-type (position 47:30 47:33) int)))))
+  (type-definition (position 49:1 53:1) Mixed (position 49:6 49:12)
+    (object-type (position 49:12 52:2)
+      (method-decl (position 50:1 51:1) m (
+        (param (position 50:16 50:21) a (position 50:20 50:21)
+          (value-type (position 50:16 50:20) int))
+        (param (position 50:23 50:34) b (position 50:30 50:32)
+          (value-type (position 50:23 50:30) string)
+          (simple-var-ref (position 50:34 50:34) (bad-identifier) (position 50:34 50:34)))
+        (param (position 50:36 50:45) c (position 50:40 50:42)
+          (value-type (position 50:36 50:40) int)
+          (literal (position 50:44 50:45) 1))
+        (function-type-param (position 50:47 50:57) (bad-identifier) (position 50:48 50:57)
+          (user-defined-type (position 50:47 50:48) d (position 50:47 50:48)))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 51:1 52:1) valid () (
+        (value-type (position 51:30 51:33) int)))))
+  (type-definition (position 53:1 57:1) MissingReturnType (position 53:6 53:24)
+    (object-type (position 53:24 56:2)
+      (method-decl (position 54:1 55:1) m () (
+        (bad-type simple-reference (position 54:25 54:25))))
+      (method-decl (position 55:1 56:1) valid () (
+        (value-type (position 55:30 55:33) int)))))
+  (type-definition (position 57:1 61:1) MissingReturnsKeyword (position 57:6 57:28)
+    (object-type (position 57:28 60:2)
+      (method-decl (position 59:1 60:1) valid () (
+        (value-type (position 59:30 59:33) int)))
+      (bad-top-level function (position 58:1 59:1) (tokens ("function" 58:5 58:13) ("(" 58:15 58:16) (")" 58:16 58:17) (";" 58:21 58:22)))))
+  (type-definition (position 61:1 65:1) MissingSemicolon (position 61:6 61:23)
+    (object-type (position 61:23 64:2)
+      (method-decl (position 62:1 63:1) m () (
+        (value-type (position 62:26 63:1) int)))
+      (method-decl (position 63:1 64:1) valid () (
+        (value-type (position 63:30 63:33) int)))))
+  (function (position 65:1 66:1) valid (position 65:10 65:15) () (
+    (return-type-desc (position 65:26 65:30)
+      (value-type (position 65:26 65:30) int)))
+    (expr-function-body (position 65:30 66:1)
+      (literal (position 65:33 65:34) 1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> object-type-methods-e.bal:46:24

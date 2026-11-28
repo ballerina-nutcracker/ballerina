@@ -1,133 +1,135 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable returnVal (type
-        (finite-type
-          (literal b))) (expr
-        (literal b))))
-    (var-def
-      (variable fx (type
-        (user-defined-type Fx)) (expr
-        (lambda
-          (function $anonFunc$_0 (
-            (variable a (type
-              (union-type
-                (union-type
-                  (finite-type
-                    (literal 1))
-                  (finite-type
-                    (literal 2)))
-                (finite-type
-                  (literal 3)))))) (
-            (finite-type
-              (literal b)))
-            (block-function-body
-              (var-def
-                (variable _ (type
-                  (union-type
-                    (union-type
-                      (finite-type
-                        (literal 1))
-                      (finite-type
-                        (literal 2)))
-                    (finite-type
-                      (literal 3)))) (expr
-                  (simple-var-ref a))))
-              (return
-                (simple-var-ref returnVal))))))))
-    (var-def
-      (variable f1 (type
-        (user-defined-type F1)) (expr
-        (type-conversion-expr
-          (simple-var-ref fx)
-          (user-defined-type F1)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f1 (
-          (literal 1))))))
-    (var-def
-      (variable f2 (type
-        (user-defined-type F2)) (expr
-        (type-conversion-expr
-          (simple-var-ref fx)
-          (user-defined-type F2)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f2 (
-          (literal 3))))))
-    (var-def
-      (variable f11 (type
-        (user-defined-type F1)) (expr
-        (lambda
-          (function $anonFunc$_1 (
-            (variable a (type
-              (union-type
-                (union-type
-                  (finite-type
-                    (literal 1))
-                  (finite-type
-                    (literal 2)))
-                (finite-type
-                  (literal 3)))))) (
-            (finite-type
-              (literal b)))
-            (block-function-body
-              (var-def
-                (variable _ (type
-                  (union-type
-                    (union-type
-                      (finite-type
-                        (literal 1))
-                      (finite-type
-                        (literal 2)))
-                    (finite-type
-                      (literal 3)))) (expr
-                  (simple-var-ref a))))
-              (return
-                (simple-var-ref returnVal))))))))
-    (var-def
-      (variable fxx (type
-        (user-defined-type Fx)) (expr
-        (type-conversion-expr
-          (simple-var-ref f11)
-          (user-defined-type Fx)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fxx (
-          (literal 3))))))
+    (var-def (position 25:5 25:31)
+      (variable (position 25:5 25:31) returnVal (position 25:15 25:24) (type
+        (finite-type (position 25:11 25:14)
+          (literal (position 25:11 25:14) b))) (expr
+        (literal (position 25:27 25:30) b))))
+    (var-def (position 26:5 29:7)
+      (variable (position 26:5 29:7) fx (position 26:8 26:10) (type
+        (user-defined-type (position 26:5 26:7) Fx (position 26:5 26:7))) (expr
+        (lambda (position 26:13 29:6)
+          (function (position 26:13 29:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 26:22 26:29) a (position 26:28 26:29) (type
+              (union-type (position 26:22 26:27)
+                (union-type (position 26:22 26:25)
+                  (finite-type (position 26:22 26:23)
+                    (literal (position 26:22 26:23) 1))
+                  (finite-type (position 26:24 26:25)
+                    (literal (position 26:24 26:25) 2)))
+                (finite-type (position 26:26 26:27)
+                  (literal (position 26:26 26:27) 3)))))) (
+            (return-type-desc (position 26:39 26:42)
+              (finite-type (position 26:39 26:42)
+                (literal (position 26:39 26:42) b))))
+            (block-function-body (position 26:43 29:6)
+              (var-def (position 27:9 27:21)
+                (variable (position 27:9 27:21) _ (position 27:15 27:16) (type
+                  (union-type (position 27:9 27:14)
+                    (union-type (position 27:9 27:12)
+                      (finite-type (position 27:9 27:10)
+                        (literal (position 27:9 27:10) 1))
+                      (finite-type (position 27:11 27:12)
+                        (literal (position 27:11 27:12) 2)))
+                    (finite-type (position 27:13 27:14)
+                      (literal (position 27:13 27:14) 3)))) (expr
+                  (simple-var-ref (position 27:19 27:20) a (position 27:19 27:20)))))
+              (return (position 28:9 28:26)
+                (simple-var-ref (position 28:16 28:25) returnVal (position 28:16 28:25)))))))))
+    (var-def (position 30:5 30:20)
+      (variable (position 30:5 30:20) f1 (position 30:8 30:10) (type
+        (user-defined-type (position 30:5 30:7) F1 (position 30:5 30:7))) (expr
+        (type-conversion-expr (position 30:13 30:19)
+          (simple-var-ref (position 30:17 30:19) fx (position 30:17 30:19))
+          (user-defined-type (position 30:14 30:16) F1 (position 30:14 30:16))))))
+    (expression-stmt (position 31:5 31:23)
+      (invocation (position 31:5 31:22) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:21) f1 (position 31:16 31:18) (
+          (literal (position 31:19 31:20) 1))))))
+    (var-def (position 33:5 33:20)
+      (variable (position 33:5 33:20) f2 (position 33:8 33:10) (type
+        (user-defined-type (position 33:5 33:7) F2 (position 33:5 33:7))) (expr
+        (type-conversion-expr (position 33:13 33:19)
+          (simple-var-ref (position 33:17 33:19) fx (position 33:17 33:19))
+          (user-defined-type (position 33:14 33:16) F2 (position 33:14 33:16))))))
+    (expression-stmt (position 34:5 34:23)
+      (invocation (position 34:5 34:22) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:21) f2 (position 34:16 34:18) (
+          (literal (position 34:19 34:20) 3))))))
+    (var-def (position 36:5 39:7)
+      (variable (position 36:5 39:7) f11 (position 36:8 36:11) (type
+        (user-defined-type (position 36:5 36:7) F1 (position 36:5 36:7))) (expr
+        (lambda (position 36:14 39:6)
+          (function (position 36:14 39:6) $anonFunc$_1 (position <built-in>) (
+            (variable (position 36:23 36:30) a (position 36:29 36:30) (type
+              (union-type (position 36:23 36:28)
+                (union-type (position 36:23 36:26)
+                  (finite-type (position 36:23 36:24)
+                    (literal (position 36:23 36:24) 1))
+                  (finite-type (position 36:25 36:26)
+                    (literal (position 36:25 36:26) 2)))
+                (finite-type (position 36:27 36:28)
+                  (literal (position 36:27 36:28) 3)))))) (
+            (return-type-desc (position 36:40 36:43)
+              (finite-type (position 36:40 36:43)
+                (literal (position 36:40 36:43) b))))
+            (block-function-body (position 36:44 39:6)
+              (var-def (position 37:9 37:21)
+                (variable (position 37:9 37:21) _ (position 37:15 37:16) (type
+                  (union-type (position 37:9 37:14)
+                    (union-type (position 37:9 37:12)
+                      (finite-type (position 37:9 37:10)
+                        (literal (position 37:9 37:10) 1))
+                      (finite-type (position 37:11 37:12)
+                        (literal (position 37:11 37:12) 2)))
+                    (finite-type (position 37:13 37:14)
+                      (literal (position 37:13 37:14) 3)))) (expr
+                  (simple-var-ref (position 37:19 37:20) a (position 37:19 37:20)))))
+              (return (position 38:9 38:26)
+                (simple-var-ref (position 38:16 38:25) returnVal (position 38:16 38:25)))))))))
+    (var-def (position 40:5 40:22)
+      (variable (position 40:5 40:22) fxx (position 40:8 40:11) (type
+        (user-defined-type (position 40:5 40:7) Fx (position 40:5 40:7))) (expr
+        (type-conversion-expr (position 40:14 40:21)
+          (simple-var-ref (position 40:18 40:21) f11 (position 40:18 40:21))
+          (user-defined-type (position 40:15 40:17) Fx (position 40:15 40:17))))))
+    (expression-stmt (position 41:5 41:24)
+      (invocation (position 41:5 41:23) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:22) fxx (position 41:16 41:19) (
+          (literal (position 41:20 41:21) 3))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (union-type
-            (finite-type
-              (literal 1))
-            (finite-type
-              (literal 2)))
-          (finite-type
-            (literal 3)))) (expr
-        (simple-var-ref a))))
-    (return
-      (simple-var-ref returnVal))
+    (var-def (position 27:9 27:21)
+      (variable (position 27:9 27:21) _ (position 27:15 27:16) (type
+        (union-type (position 27:9 27:14)
+          (union-type (position 27:9 27:12)
+            (finite-type (position 27:9 27:10)
+              (literal (position 27:9 27:10) 1))
+            (finite-type (position 27:11 27:12)
+              (literal (position 27:11 27:12) 2)))
+          (finite-type (position 27:13 27:14)
+            (literal (position 27:13 27:14) 3)))) (expr
+        (simple-var-ref (position 27:19 27:20) a (position 27:19 27:20)))))
+    (return (position 28:9 28:26)
+      (simple-var-ref (position 28:16 28:25) returnVal (position 28:16 28:25)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (union-type
-            (finite-type
-              (literal 1))
-            (finite-type
-              (literal 2)))
-          (finite-type
-            (literal 3)))) (expr
-        (simple-var-ref a))))
-    (return
-      (simple-var-ref returnVal))
+    (var-def (position 37:9 37:21)
+      (variable (position 37:9 37:21) _ (position 37:15 37:16) (type
+        (union-type (position 37:9 37:14)
+          (union-type (position 37:9 37:12)
+            (finite-type (position 37:9 37:10)
+              (literal (position 37:9 37:10) 1))
+            (finite-type (position 37:11 37:12)
+              (literal (position 37:11 37:12) 2)))
+          (finite-type (position 37:13 37:14)
+            (literal (position 37:13 37:14) 3)))) (expr
+        (simple-var-ref (position 37:19 37:20) a (position 37:19 37:20)))))
+    (return (position 38:9 38:26)
+      (simple-var-ref (position 38:16 38:25) returnVal (position 38:16 38:25)))
   )
 )

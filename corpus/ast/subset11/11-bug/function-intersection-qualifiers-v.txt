@@ -1,82 +1,87 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F1
-    (function-type () (
-      (union-type
-        (value-type int)
-        (value-type null)))))
-  (type-definition F2
-    (function-type () (
-      (value-type int))))
-  (type-definition O1
-    (object-type
-      (method-decl next () (
-        (union-type
-          (value-type int)
-          (value-type null))))))
-  (type-definition O2
-    (object-type
-      (method-decl next () (
-        (value-type int)))))
-  (class-definition C
-    (function next () (
-      (value-type int))
-      (expr-function-body
-        (literal 2))))
-  (function one () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function callFn (
-    (variable f (type
-      (intersection-type
-        (user-defined-type F1)
-        (user-defined-type F2))))) (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (return
-        (invocation f ()))))
-  (function callNext (
-    (variable o (type
-      (intersection-type
-        (user-defined-type O1)
-        (user-defined-type O2))))) (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (return
-        (invocation next expr:
-          (simple-var-ref o) ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (intersection-type
-            (user-defined-type F1)
-            (user-defined-type F2))) (expr
-          (simple-var-ref one))))
-      (expression-stmt
-        (invocation io println (
-          (invocation callFn (
-            (simple-var-ref f))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref f)
-            (function-type () ())))))
-      (var-def
-        (variable o (type
-          (intersection-type
-            (user-defined-type O1)
-            (user-defined-type O2))) (expr
-          (new
-            (user-defined-type C) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation callNext (
-            (simple-var-ref o)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:34) F1 (position 19:6 19:8)
+    (function-type (position 19:9 19:33) () (
+      (union-type (position 19:29 19:33)
+        (value-type (position 19:29 19:32) int)
+        (value-type (position 19:32 19:33) null)))))
+  (type-definition (position 20:1 20:42) F2 (position 20:6 20:8)
+    (function-type (position 20:9 20:41) () (
+      (value-type (position 20:38 20:41) int))))
+  (type-definition (position 22:1 24:3) O1 (position 22:6 22:8)
+    (object-type (position 22:9 24:2)
+      (method-decl (position 23:5 23:34) next () (
+        (union-type (position 23:29 23:33)
+          (value-type (position 23:29 23:32) int)
+          (value-type (position 23:32 23:33) null))))))
+  (type-definition (position 26:1 28:3) O2 (position 26:6 26:8)
+    (object-type (position 26:9 28:2)
+      (method-decl (position 27:5 27:42) next () (
+        (value-type (position 27:38 27:41) int)))))
+  (class-definition (position 30:1 32:2) C (position 30:7 30:8)
+    (function (position 31:5 31:47) next (position 31:23 31:27) () (
+      (return-type-desc (position 31:38 31:41)
+        (value-type (position 31:38 31:41) int)))
+      (expr-function-body (position 31:42 31:47)
+        (literal (position 31:45 31:46) 2))))
+  (function (position 34:1 34:42) one (position 34:19 34:22) () (
+    (return-type-desc (position 34:33 34:36)
+      (value-type (position 34:33 34:36) int)))
+    (expr-function-body (position 34:37 34:42)
+      (literal (position 34:40 34:41) 1)))
+  (function (position 36:1 38:2) callFn (position 36:19 36:25) (
+    (variable (position 36:26 36:35) f (position 36:34 36:35) (type
+      (intersection-type (position 36:26 36:33)
+        (user-defined-type (position 36:26 36:28) F1 (position 36:26 36:28))
+        (user-defined-type (position 36:31 36:33) F2 (position 36:31 36:33)))))) (
+    (return-type-desc (position 36:45 36:49)
+      (union-type (position 36:45 36:49)
+        (value-type (position 36:45 36:48) int)
+        (value-type (position 36:48 36:49) null))))
+    (block-function-body (position 36:50 38:2)
+      (return (position 37:5 37:16)
+        (invocation (position 37:12 37:15) f (position 37:12 37:13) ()))))
+  (function (position 40:1 42:2) callNext (position 40:19 40:27) (
+    (variable (position 40:28 40:37) o (position 40:36 40:37) (type
+      (intersection-type (position 40:28 40:35)
+        (user-defined-type (position 40:28 40:30) O1 (position 40:28 40:30))
+        (user-defined-type (position 40:33 40:35) O2 (position 40:33 40:35)))))) (
+    (return-type-desc (position 40:47 40:51)
+      (union-type (position 40:47 40:51)
+        (value-type (position 40:47 40:50) int)
+        (value-type (position 40:50 40:51) null))))
+    (block-function-body (position 40:52 42:2)
+      (return (position 41:5 41:21)
+        (invocation (position 41:12 41:20) next (position 41:14 41:18) expr:
+          (simple-var-ref (position 41:12 41:13) o (position 41:12 41:13)) ()))))
+  (function (position 47:1 53:2) main (position 47:17 47:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 47:24 53:2)
+      (var-def (position 48:5 48:21)
+        (variable (position 48:5 48:21) f (position 48:13 48:14) (type
+          (intersection-type (position 48:5 48:12)
+            (user-defined-type (position 48:5 48:7) F1 (position 48:5 48:7))
+            (user-defined-type (position 48:10 48:12) F2 (position 48:10 48:12)))) (expr
+          (simple-var-ref (position 48:17 48:20) one (position 48:17 48:20)))))
+      (expression-stmt (position 49:5 49:27)
+        (invocation (position 49:5 49:26) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:25) callFn (position 49:16 49:22) (
+            (simple-var-ref (position 49:23 49:24) f (position 49:23 49:24)))))))
+      (expression-stmt (position 50:5 50:40)
+        (invocation (position 50:5 50:39) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (type-test-expr is (position 50:16 50:38)
+            (simple-var-ref (position 50:16 50:17) f (position 50:16 50:17))
+            (function-type (position 50:21 50:38) () ())))))
+      (var-def (position 51:5 51:25)
+        (variable (position 51:5 51:25) o (position 51:13 51:14) (type
+          (intersection-type (position 51:5 51:12)
+            (user-defined-type (position 51:5 51:7) O1 (position 51:5 51:7))
+            (user-defined-type (position 51:10 51:12) O2 (position 51:10 51:12)))) (expr
+          (new (position 51:17 51:24)
+            (user-defined-type (position 51:21 51:22) C (position 51:21 51:22)) ()))))
+      (expression-stmt (position 52:5 52:29)
+        (invocation (position 52:5 52:28) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:27) callNext (position 52:16 52:24) (
+            (simple-var-ref (position 52:25 52:26) o (position 52:25 52:26))))))))))

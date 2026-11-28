@@ -1,43 +1,43 @@
 (Counter
   (init
     (bb0 () (bb1 bb2)
-      (binary-expr <
-        (simple-var-ref v)
-        (literal 0))
+      (binary-expr (position 23:12 23:17) <
+        (simple-var-ref (position 23:12 23:13) v (position 23:12 23:13))
+        (literal (position 23:16 23:17) 0))
     )
     (bb1 (bb0) ()
-      (return
-        (error-constructor-expr (
-          (literal negative value))))
+      (return (position 24:13 24:44)
+        (error-constructor-expr (position 24:20 24:43) (
+          (literal (position 24:26 24:42) negative value))))
     )
     (bb2 (bb0) ()
-      (assignment
-        (field-based-access count
-          (simple-var-ref self))
-        (simple-var-ref v))
+      (assignment (position 26:9 26:24)
+        (field-based-access (position 26:9 26:19) count (position 26:14 26:19)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (simple-var-ref (position 26:22 26:23) v (position 26:22 26:23)))
     )
   )
   (get
     (bb0 () ()
-      (return
-        (field-based-access count
-          (simple-var-ref self)))
+      (return (position 30:9 30:27)
+        (field-based-access (position 30:16 30:26) count (position 30:21 30:26)
+          (simple-var-ref (position 30:16 30:20) self (position 30:16 30:20))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Counter)) (expr
-        (checked-expr
-          (new (
-            (literal 5)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref c) ()))))
-    (return
-      (literal <nil>))
+    (var-def (position 35:5 35:31)
+      (variable (position 35:5 35:31) c (position 35:13 35:14) (type
+        (user-defined-type (position 35:5 35:12) Counter (position 35:5 35:12))) (expr
+        (checked-expr (position 35:17 35:30)
+          (new (position 35:23 35:30) (
+            (literal (position 35:28 35:29) 5)))))))
+    (expression-stmt (position 36:5 36:25)
+      (invocation (position 36:5 36:24) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:23) get (position 36:18 36:21) expr:
+          (simple-var-ref (position 36:16 36:17) c (position 36:16 36:17)) ()))))
+    (return (position 37:5 37:12)
+      (literal (position 37:5 37:12) <nil>))
   )
 )

@@ -1,17 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal gren))))
-    (var-def
-      (variable c (type
-        (user-defined-type Color)) (expr
-        (type-conversion-expr
-          (simple-var-ref s)
-          (user-defined-type Color)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
+    (var-def (position 26:5 26:23)
+      (variable (position 26:5 26:23) s (position 26:12 26:13) (type
+        (value-type (position 26:5 26:11) string)) (expr
+        (literal (position 26:16 26:22) gren))))
+    (var-def (position 27:5 27:24)
+      (variable (position 27:5 27:24) c (position 27:11 27:12) (type
+        (user-defined-type (position 27:5 27:10) Color (position 27:5 27:10))) (expr
+        (type-conversion-expr (position 27:15 27:23)
+          (simple-var-ref (position 27:22 27:23) s (position 27:22 27:23))
+          (user-defined-type (position 27:16 27:21) Color (position 27:16 27:21))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) c (position 28:16 28:17)))))
   )
 )

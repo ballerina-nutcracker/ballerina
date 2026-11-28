@@ -1,44 +1,44 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable name (type
-        (value-type string)) (expr
-        (literal world))))
-    (var-def
-      (variable x (type
-        (value-type xml)) (expr
-        (xml-template-literal
+    (var-def (position 22:5 22:27)
+      (variable (position 22:5 22:27) name (position 22:12 22:16) (type
+        (value-type (position 22:5 22:11) string)) (expr
+        (literal (position 22:19 22:26) world))))
+    (var-def (position 23:5 23:56)
+      (variable (position 23:5 23:56) x (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (xml-template-literal (position 23:13 23:55)
           (template-string "<greeting>Hello, ")
           (xml-template-content-insertion
-            (simple-var-ref name))
+            (simple-var-ref (position 23:37 23:41) name (position 23:37 23:41)))
           (template-string "!</greeting>")))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
-    (var-def
-      (variable markup (type
-        (value-type string)) (expr
-        (literal <child/>))))
-    (var-def
-      (variable amp (type
-        (value-type string)) (expr
-        (literal a&b))))
-    (var-def
-      (variable escaped (type
-        (value-type xml)) (expr
-        (xml-template-literal
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))))
+    (var-def (position 26:5 26:32)
+      (variable (position 26:5 26:32) markup (position 26:12 26:18) (type
+        (value-type (position 26:5 26:11) string)) (expr
+        (literal (position 26:21 26:31) <child/>))))
+    (var-def (position 27:5 27:24)
+      (variable (position 27:5 27:24) amp (position 27:12 27:15) (type
+        (value-type (position 27:5 27:11) string)) (expr
+        (literal (position 27:18 27:23) a&b))))
+    (var-def (position 28:5 28:55)
+      (variable (position 28:5 28:55) escaped (position 28:9 28:16) (type
+        (value-type (position 28:5 28:8) xml)) (expr
+        (xml-template-literal (position 28:19 28:54)
           (template-string "<root>")
           (xml-template-content-insertion
-            (simple-var-ref markup))
+            (simple-var-ref (position 28:32 28:38) markup (position 28:32 28:38)))
           (template-string "|")
           (xml-template-content-insertion
-            (simple-var-ref amp))
+            (simple-var-ref (position 28:42 28:45) amp (position 28:42 28:45)))
           (template-string "</root>")))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref escaped))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref XML_VALUE))))
+    (expression-stmt (position 29:5 29:25)
+      (invocation (position 29:5 29:24) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:23) escaped (position 29:16 29:23)))))
+    (expression-stmt (position 30:5 30:27)
+      (invocation (position 30:5 30:26) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:25) XML_VALUE (position 30:16 30:25)))))
   )
 )

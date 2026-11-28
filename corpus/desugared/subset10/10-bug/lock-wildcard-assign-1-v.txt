@@ -1,85 +1,88 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (variable m (type
-    (value-type int)))
-  (variable iv (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))))
-  (class-definition Holder
-    (variable f (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal f))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-    (function discard () (
-      (value-type null))
-      (block-function-body
-        (lock
-          (block-stmt
-            (assignment
-              (wildcard-binding-pattern)
-              (index-based-access
-                (simple-var-ref self)
-                (literal f))))))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref m)
-        (literal 1))
-      (assignment
-        (simple-var-ref iv)
-        (list-constructor-expr))))
-  (function discardLength () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (wildcard-binding-pattern)
-            (invocation lang.array length (
-              (simple-var-ref iv))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (wildcard-binding-pattern)
-            (literal 1))
-          (assignment
-            (wildcard-binding-pattern)
-            (simple-var-ref m))
-          (assignment
-            (wildcard-binding-pattern)
-            (simple-var-ref iv))
-          (var-def
-            (variable x (type
-              (value-type int)) (expr
-              (literal 1))))
-          (assignment
-            (wildcard-binding-pattern)
-            (simple-var-ref x))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref iv)
-              (simple-var-ref x))))))
-      (expression-stmt
-        (invocation discardLength ()))
-      (expression-stmt
-        (invocation discard expr:
-          (new
-            (user-defined-type Holder) ()) ()))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation lang.array length (
-                (simple-var-ref iv)))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 45:9 45:19) lang (position 45:9 45:19) array (position 45:9 45:19) (as lang.array (position 45:9 45:19)))
+  (variable (position 19:1 19:11) m (position 19:5 19:6) (type
+    (value-type (position 19:1 19:4) int)))
+  (variable (position 20:1 20:24) iv (position 20:16 20:18) (type
+    (array-type (position 20:10 20:15)
+      (value-type (position 20:10 20:13) int) dimensions: 1 ([]))))
+  (class-definition (position 22:1 30:2) Holder (position 22:16 22:22)
+    (variable (position 23:5 23:30) f (position 23:19 23:20) (type
+      (array-type (position 23:13 23:18)
+        (value-type (position 23:13 23:16) int) dimensions: 1 ([]))))
+    (function (position 22:1 30:2) init (position <built-in>) () ()
+      (block-function-body (position 22:1 30:2)
+        (assignment (position 23:23 23:29)
+          (index-based-access (position 23:23 23:29)
+            (simple-var-ref (position 23:23 23:29) self (position <built-in>))
+            (literal (position 23:23 23:29) f))
+          (list-constructor-expr (position 23:23 23:29)
+            (literal (position 23:24 23:25) 1)
+            (literal (position 23:27 23:28) 2)))))
+    (function (position 25:5 29:6) discard (position 25:14 25:21) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 25:24 29:6)
+        (lock (position 26:9 28:10)
+          (block-stmt (position 26:14 28:10)
+            (assignment (position 27:13 27:24)
+              (wildcard-binding-pattern (position 27:13 27:14))
+              (index-based-access (position 27:17 27:23)
+                (simple-var-ref (position 27:17 27:21) self (position 27:17 27:21))
+                (literal (position 27:17 27:23) f))))))))
+  (function (position 19:9 19:10) init (position <built-in>) () ()
+    (block-function-body (position 19:9 19:10)
+      (assignment (position 19:9 19:10)
+        (simple-var-ref (position 19:9 19:10) m (position 19:5 19:6))
+        (literal (position 19:9 19:10) 1))
+      (assignment (position 20:21 20:23)
+        (simple-var-ref (position 20:21 20:23) iv (position 20:16 20:18))
+        (list-constructor-expr (position 20:21 20:23)))))
+  (function (position 32:1 36:2) discardLength (position 32:19 32:32) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:35 36:2)
+      (lock (position 33:5 35:6)
+        (block-stmt (position 33:10 35:6)
+          (assignment (position 34:9 34:25)
+            (wildcard-binding-pattern (position 34:9 34:10))
+            (invocation (position 34:13 34:24) lang.array (position 34:13 34:24) length (position 34:16 34:22) (
+              (simple-var-ref (position 34:13 34:15) iv (position 34:13 34:15)))))))))
+  (function (position 38:1 52:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 52:2)
+      (lock (position 39:5 46:6)
+        (block-stmt (position 39:10 46:6)
+          (assignment (position 40:9 40:15)
+            (wildcard-binding-pattern (position 40:9 40:10))
+            (literal (position 40:13 40:14) 1))
+          (assignment (position 41:9 41:15)
+            (wildcard-binding-pattern (position 41:9 41:10))
+            (simple-var-ref (position 41:13 41:14) m (position 41:13 41:14)))
+          (assignment (position 42:9 42:16)
+            (wildcard-binding-pattern (position 42:9 42:10))
+            (simple-var-ref (position 42:13 42:15) iv (position 42:13 42:15)))
+          (var-def (position 43:9 43:19)
+            (variable (position 43:9 43:19) x (position 43:13 43:14) (type
+              (value-type (position 43:9 43:12) int)) (expr
+              (literal (position 43:17 43:18) 1))))
+          (assignment (position 44:9 44:15)
+            (wildcard-binding-pattern (position 44:9 44:10))
+            (simple-var-ref (position 44:13 44:14) x (position 44:13 44:14)))
+          (expression-stmt (position 45:9 45:20)
+            (invocation (position 45:9 45:19) lang.array (position 45:9 45:19) push (position 45:12 45:16) (
+              (simple-var-ref (position 45:9 45:11) iv (position 45:9 45:11))
+              (simple-var-ref (position 45:17 45:18) x (position 45:17 45:18)))))))
+      (expression-stmt (position 47:5 47:21)
+        (invocation (position 47:5 47:20) discardLength (position 47:5 47:18) ()))
+      (expression-stmt (position 48:5 48:28)
+        (invocation (position 48:5 48:27) discard (position 48:18 48:25) expr:
+          (new (position 48:5 48:17)
+            (user-defined-type (position 48:9 48:15) Holder (position 48:9 48:15)) ()) ()))
+      (lock (position 49:5 51:6)
+        (block-stmt (position 49:10 51:6)
+          (expression-stmt (position 50:9 50:33)
+            (invocation (position 50:9 50:32) io (position 50:9 50:11) println (position 50:12 50:19) (
+              (invocation (position 50:20 50:31) lang.array (position 50:20 50:31) length (position 50:23 50:29) (
+                (simple-var-ref (position 50:20 50:22) iv (position 50:20 50:22))))))))))))

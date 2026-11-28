@@ -1,45 +1,49 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Quoted
-    (record-type
-      (field default
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable q (type
-          (user-defined-type Quoted)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal default)
-              (literal d))))))
-      (var-def
-        (variable a (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref q))
-            (key-value
-              (literal other)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal )
-              (literal 1))))))
-      (var-def
-        (variable b (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref m))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Quoted (position 19:6 19:12)
+    (record-type (position 19:13 21:3)
+      (field (position 20:5 20:21) default
+        (value-type (position 20:5 20:11) string))))
+  (function (position 23:1 31:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 31:2)
+      (var-def (position 24:5 24:32)
+        (variable (position 24:5 24:32) q (position 24:12 24:13) (type
+          (user-defined-type (position 24:5 24:11) Quoted (position 24:5 24:11))) (expr
+          (mapping-constructor-expr (position 24:16 24:31)
+            (key-value (position 24:17 24:30)
+              (key (position 24:17 24:25)
+                (literal (position 24:17 24:25) default))
+              (literal (position 24:27 24:30) d))))))
+      (var-def (position 25:5 25:30)
+        (variable (position 25:5 25:30) a (position 25:9 25:10) (expr
+          (mapping-constructor-expr (position 25:13 25:29)
+            (mapping-spread-field (position 25:14 25:18)
+              (simple-var-ref (position 25:17 25:18) q (position 25:17 25:18)))
+            (key-value (position 25:20 25:28)
+              (key (position 25:20 25:25)
+                (literal (position 25:20 25:25) other))
+              (literal (position 25:27 25:28) 1))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17)))))
+      (var-def (position 28:5 28:26)
+        (variable (position 28:5 28:26) m (position 28:14 28:15) (type
+          (constrained-type (position 28:5 28:13)
+            (builtin-ref-type (position 28:5 28:13) map)
+            (value-type (position 28:9 28:12) int))) (expr
+          (mapping-constructor-expr (position 28:18 28:25)
+            (key-value (position 28:19 28:24)
+              (key (position 28:19 28:21)
+                (literal (position 28:19 28:21) ))
+              (literal (position 28:23 28:24) 1))))))
+      (var-def (position 29:5 29:20)
+        (variable (position 29:5 29:20) b (position 29:9 29:10) (expr
+          (mapping-constructor-expr (position 29:13 29:19)
+            (mapping-spread-field (position 29:14 29:18)
+              (simple-var-ref (position 29:17 29:18) m (position 29:17 29:18)))))))
+      (expression-stmt (position 30:5 30:19)
+        (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:17) b (position 30:16 30:17))))))))

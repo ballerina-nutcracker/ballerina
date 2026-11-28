@@ -1,45 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation classify (
-          (literal 1)
-          (literal true))))
-      (expression-stmt
-        (invocation classify (
-          (literal 1)
-          (literal false))))
-      (expression-stmt
-        (invocation classify (
-          (literal 5)
-          (literal true))))))
-  (function classify (
-    (variable x (type
-      (value-type int)))
-    (variable allowed (type
-      (value-type boolean)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref x)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (const-pattern
-            (literal 2))
-          (const-pattern
-            (literal 3))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (expression-stmt (position 21:5 21:23)
+        (invocation (position 21:5 21:22) classify (position 21:5 21:13) (
+          (literal (position 21:14 21:15) 1)
+          (literal (position 21:17 21:21) true))))
+      (expression-stmt (position 22:5 22:24)
+        (invocation (position 22:5 22:23) classify (position 22:5 22:13) (
+          (literal (position 22:14 22:15) 1)
+          (literal (position 22:17 22:22) false))))
+      (expression-stmt (position 23:5 23:23)
+        (invocation (position 23:5 23:22) classify (position 23:5 23:13) (
+          (literal (position 23:14 23:15) 5)
+          (literal (position 23:17 23:21) true))))))
+  (function (position 26:1 35:2) classify (position 26:17 26:25) (
+    (variable (position 26:26 26:31) x (position 26:30 26:31) (type
+      (value-type (position 26:26 26:29) int)))
+    (variable (position 26:33 26:48) allowed (position 26:41 26:48) (type
+      (value-type (position 26:33 26:40) boolean)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:50 35:2)
+      (match (position 27:5 34:6)
+        (simple-var-ref (position 27:11 27:12) x (position 27:11 27:12))
+        (match-clause (position 28:9 30:10)
+          (const-pattern (position 28:9 28:10)
+            (literal (position 28:9 28:10) 1))
+          (const-pattern (position 28:11 28:12)
+            (literal (position 28:11 28:12) 2))
+          (const-pattern (position 28:13 28:14)
+            (literal (position 28:13 28:14) 3))
           (match-guard
-            (simple-var-ref allowed))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal small-allowed))))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal other))))))))))
+            (simple-var-ref (position 28:18 28:25) allowed (position 28:18 28:25)))
+          (block-stmt (position 28:29 30:10)
+            (expression-stmt (position 29:13 29:41)
+              (invocation (position 29:13 29:40) io (position 29:13 29:15) println (position 29:16 29:23) (
+                (literal (position 29:24 29:39) small-allowed))))))
+        (match-clause (position 31:9 33:10)
+          (wildcard-match-pattern (position 31:9 31:10))
+          (block-stmt (position 31:14 33:10)
+            (expression-stmt (position 32:13 32:33)
+              (invocation (position 32:13 32:32) io (position 32:13 32:15) println (position 32:16 32:23) (
+                (literal (position 32:24 32:31) other))))))))))

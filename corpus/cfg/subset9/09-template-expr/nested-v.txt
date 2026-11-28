@@ -1,23 +1,23 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable name (type
-        (value-type string)) (expr
-        (literal world))))
-    (var-def
-      (variable n (type
-        (value-type int)) (expr
-        (literal 7))))
-    (expression-stmt
-      (invocation io println (
-        (string-template-literal
+    (var-def (position 20:5 20:27)
+      (variable (position 20:5 20:27) name (position 20:12 20:16) (type
+        (value-type (position 20:5 20:11) string)) (expr
+        (literal (position 20:19 20:26) world))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) n (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 7))))
+    (expression-stmt (position 22:5 22:64)
+      (invocation (position 22:5 22:63) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (string-template-literal (position 22:16 22:62)
           (template-string "outer[")
-          (string-template-literal
+          (string-template-literal (position 22:32 22:54)
             (template-string "inner=")
-            (simple-var-ref name)
+            (simple-var-ref (position 22:48 22:52) name (position 22:48 22:52))
             (template-string ""))
           (template-string "/")
-          (simple-var-ref n)
+          (simple-var-ref (position 22:58 22:59) n (position 22:58 22:59))
           (template-string "]")))))
   )
 )

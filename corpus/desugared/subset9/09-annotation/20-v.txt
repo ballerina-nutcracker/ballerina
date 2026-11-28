@@ -1,76 +1,81 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (annotation tags
-    (array-type
-      (user-defined-type Tag) dimensions: 1 ([]))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (annotation (position 24:1 24:31) tags (position 24:18 24:22)
+    (array-type (position 24:12 24:17)
+      (user-defined-type (position 24:12 24:15) Tag (position 24:12 24:15)) dimensions: 1 ([]))
     (attach-point type))
-  (type-definition Tag
-    (record-type
-      (field value
-        (value-type string))))
-  (type-definition Tagged
-    (annotation-attachment tags
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (literal first))))
-    (annotation-attachment tags
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (literal second))))
-    (annotation-attachment tags
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (literal third))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable tagValues (type
-          (union-type
-            (array-type
-              (user-defined-type Tag) dimensions: 1 ([]))
-            (value-type null))) (expr
-          (annot-access-expr tags
-            (simple-var-ref Tagged)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref tagValues)
-          (array-type
-            (user-defined-type Tag) dimensions: 1 ([])))
-        (block-stmt
-          (var-def
-            (variable $desugar$0 (expr
-              (simple-var-ref tagValues))))
-          (var-def
-            (variable $desugar$1 (expr
-              (numeric-literal 0))))
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation lang.array length (
-                (simple-var-ref $desugar$0))))))
-          (while
-            (binary-expr <
-              (simple-var-ref $desugar$1)
-              (simple-var-ref $desugar$2))
-            (block-stmt
-              (var-def
-                (variable t (expr
-                  (index-based-access
-                    (simple-var-ref $desugar$0)
-                    (simple-var-ref $desugar$1)))))
-              (expression-stmt
-                (invocation io println (
-                  (index-based-access
-                    (simple-var-ref t)
-                    (literal value)))))
-              (assignment
-                (simple-var-ref $desugar$1)
-                (binary-expr +
-                  (simple-var-ref $desugar$1)
-                  (numeric-literal 1)))))) ())
-      (block-stmt))))
+  (type-definition (position 19:1 21:4) Tag (position 19:6 19:9)
+    (record-type (position 19:10 21:3)
+      (field (position 20:5 20:18) value
+        (value-type (position 20:5 20:11) string))))
+  (type-definition (position 26:1 29:17) Tagged (position 29:6 29:12)
+    (annotation-attachment (position 26:1 26:23) tags (position 26:2 26:6)
+      (mapping-constructor-expr (position 26:7 26:23)
+        (key-value (position 26:8 26:22)
+          (key (position 26:8 26:13)
+            (literal (position 26:8 26:13) value))
+          (literal (position 26:15 26:22) first))))
+    (annotation-attachment (position 27:1 27:24) tags (position 27:2 27:6)
+      (mapping-constructor-expr (position 27:7 27:24)
+        (key-value (position 27:8 27:23)
+          (key (position 27:8 27:13)
+            (literal (position 27:8 27:13) value))
+          (literal (position 27:15 27:23) second))))
+    (annotation-attachment (position 28:1 28:23) tags (position 28:2 28:6)
+      (mapping-constructor-expr (position 28:7 28:23)
+        (key-value (position 28:8 28:22)
+          (key (position 28:8 28:13)
+            (literal (position 28:8 28:13) value))
+          (literal (position 28:15 28:22) third))))
+    (value-type (position 29:13 29:16) int))
+  (function (position 31:1 40:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 40:2)
+      (var-def (position 32:5 32:37)
+        (variable (position 32:5 32:37) tagValues (position 32:12 32:21) (type
+          (union-type (position 32:5 32:11)
+            (array-type (position 32:5 32:10)
+              (user-defined-type (position 32:5 32:8) Tag (position 32:5 32:8)) dimensions: 1 ([]))
+            (value-type (position 32:10 32:11) null))) (expr
+          (annot-access-expr (position 32:24 32:36) tags (position 32:32 32:36)
+            (simple-var-ref (position 32:24 32:30) Tagged (position 32:24 32:30))))))
+      (if (position 33:5 39:6)
+        (type-test-expr is (position 33:8 33:26)
+          (simple-var-ref (position 33:8 33:17) tagValues (position 33:8 33:17))
+          (array-type (position 33:21 33:26)
+            (user-defined-type (position 33:21 33:24) Tag (position 33:21 33:24)) dimensions: 1 ([])))
+        (block-stmt (position 33:27 39:6)
+          (var-def (position 34:26 34:35)
+            (variable (position 34:26 34:35) $desugar$0 (position <built-in>) (expr
+              (simple-var-ref (position 34:26 34:35) tagValues (position 34:26 34:35)))))
+          (var-def (position 34:26 34:35)
+            (variable (position 34:26 34:35) $desugar$1 (position <built-in>) (expr
+              (numeric-literal (position 34:26 34:35) 0))))
+          (var-def (position 34:26 34:35)
+            (variable (position 34:26 34:35) $desugar$2 (position <built-in>) (expr
+              (invocation (position 34:26 34:35) lang.array (position <built-in>) length (position <built-in>) (
+                (simple-var-ref (position 34:26 34:35) $desugar$0 (position <built-in>)))))))
+          (while (position 34:26 34:35)
+            (binary-expr (position 34:26 34:35) <
+              (simple-var-ref (position 34:26 34:35) $desugar$1 (position <built-in>))
+              (simple-var-ref (position 34:26 34:35) $desugar$2 (position <built-in>)))
+            (block-stmt (position 34:36 38:10)
+              (var-def (position 34:17 34:22)
+                (variable (position 34:17 34:22) t (position 34:21 34:22) (expr
+                  (index-based-access (position 34:26 34:35)
+                    (simple-var-ref (position 34:26 34:35) $desugar$0 (position <built-in>))
+                    (simple-var-ref (position 34:26 34:35) $desugar$1 (position <built-in>))))))
+              (expression-stmt (position 35:13 35:33)
+                (invocation (position 35:13 35:32) io (position 35:13 35:15) println (position 35:16 35:23) (
+                  (index-based-access (position 35:24 35:31)
+                    (simple-var-ref (position 35:24 35:25) t (position 35:24 35:25))
+                    (literal (position 35:24 35:31) value)))))
+              (assignment (position 34:26 34:35)
+                (simple-var-ref (position 34:26 34:35) $desugar$1 (position <built-in>))
+                (binary-expr (position 34:26 34:35) +
+                  (simple-var-ref (position 34:26 34:35) $desugar$1 (position <built-in>))
+                  (numeric-literal (position 34:26 34:35) 1))))
+            (on-fail (position 34:26 34:35)))) ())
+      (block-stmt (position 33:5 40:2)))))

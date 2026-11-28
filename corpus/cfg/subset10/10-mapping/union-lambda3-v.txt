@@ -1,66 +1,68 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal v)
-            (invocation lang.array map (
-              (simple-var-ref arr)
-              (lambda
-                (function $anonFunc$_0 (
-                  (variable x)) ()
-                  (expr-function-body
-                    (invocation lang.array map (
-                      (simple-var-ref arr)
-                      (lambda
-                        (function $anonFunc$_1 (
-                          (variable y)) ()
-                          (expr-function-body
-                            (binary-expr +
-                              (binary-expr *
-                                (simple-var-ref x)
-                                (literal 10))
-                              (simple-var-ref y)))))))))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
+    (var-def (position 24:5 24:24)
+      (variable (position 24:5 24:24) arr (position 24:11 24:14) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:17 24:23)
+          (literal (position 24:18 24:19) 1)
+          (literal (position 24:21 24:22) 2)))))
+    (var-def (position 25:5 25:63)
+      (variable (position 25:5 25:63) r (position 25:9 25:10) (type
+        (union-type (position 25:5 25:8)
+          (user-defined-type (position 25:5 25:6) A (position 25:5 25:6))
+          (user-defined-type (position 25:7 25:8) B (position 25:7 25:8)))) (expr
+        (mapping-constructor-expr (position 25:13 25:62)
+          (key-value (position 25:14 25:55)
+            (key (position 25:14 25:15)
+              (literal (position 25:14 25:15) v))
+            (invocation (position 25:17 25:55) lang.array (position 25:17 25:55) map (position 25:21 25:24) (
+              (simple-var-ref (position 25:17 25:20) arr (position 25:17 25:20))
+              (lambda (position 25:25 25:54)
+                (function (position 25:25 25:54) $anonFunc$_0 (position <built-in>) (
+                  (variable (position 25:25 25:26) x (position 25:25 25:26))) ()
+                  (expr-function-body (position 25:30 25:54)
+                    (invocation (position 25:30 25:54) lang.array (position 25:30 25:54) map (position 25:34 25:37) (
+                      (simple-var-ref (position 25:30 25:33) arr (position 25:30 25:33))
+                      (lambda (position 25:38 25:53)
+                        (function (position 25:38 25:53) $anonFunc$_1 (position <built-in>) (
+                          (variable (position 25:38 25:39) y (position 25:38 25:39))) ()
+                          (expr-function-body (position 25:43 25:53)
+                            (binary-expr (position 25:43 25:53) +
+                              (binary-expr (position 25:43 25:49) *
+                                (simple-var-ref (position 25:43 25:44) x (position 25:43 25:44))
+                                (literal (position 25:47 25:49) 10))
+                              (simple-var-ref (position 25:52 25:53) y (position 25:52 25:53))))))))))))))
+          (key-value (position 25:57 25:61)
+            (key (position 25:57 25:58)
+              (literal (position 25:57 25:58) m))
+            (literal (position 25:60 25:61) 1))))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) r (position 26:16 26:17)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (invocation lang.array map (
-      (simple-var-ref arr)
-      (lambda
-        (function $anonFunc$_1 (
-          (variable y)) ()
-          (expr-function-body
-            (binary-expr +
-              (binary-expr *
-                (simple-var-ref x)
-                (literal 10))
-              (simple-var-ref y)))))))
+    (invocation (position 25:30 25:54) lang.array (position 25:30 25:54) map (position 25:34 25:37) (
+      (simple-var-ref (position 25:30 25:33) arr (position 25:30 25:33))
+      (lambda (position 25:38 25:53)
+        (function (position 25:38 25:53) $anonFunc$_1 (position <built-in>) (
+          (variable (position 25:38 25:39) y (position 25:38 25:39))) ()
+          (expr-function-body (position 25:43 25:53)
+            (binary-expr (position 25:43 25:53) +
+              (binary-expr (position 25:43 25:49) *
+                (simple-var-ref (position 25:43 25:44) x (position 25:43 25:44))
+                (literal (position 25:47 25:49) 10))
+              (simple-var-ref (position 25:52 25:53) y (position 25:52 25:53))))))))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (binary-expr +
-      (binary-expr *
-        (simple-var-ref x)
-        (literal 10))
-      (simple-var-ref y))
+    (binary-expr (position 25:43 25:53) +
+      (binary-expr (position 25:43 25:49) *
+        (simple-var-ref (position 25:43 25:44) x (position 25:43 25:44))
+        (literal (position 25:47 25:49) 10))
+      (simple-var-ref (position 25:52 25:53) y (position 25:52 25:53)))
   )
 )

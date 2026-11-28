@@ -1,52 +1,52 @@
 (foo
   (bb0 () (bb1 bb3)
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (type-test-expr is (position 29:8 29:16)
+      (simple-var-ref (position 29:8 29:9) x (position 29:8 29:9))
+      (value-type (position 29:13 29:16) int))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation intFoo (
-        (simple-var-ref x))))
+    (expression-stmt (position 30:9 30:19)
+      (invocation (position 30:9 30:18) intFoo (position 30:9 30:15) (
+        (simple-var-ref (position 30:16 30:17) x (position 30:16 30:17)))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation stringFoo (
-        (simple-var-ref x))))
+    (var-def (position 33:9 33:22)
+      (variable (position 33:9 33:22) _ (position 33:16 33:17) (type
+        (value-type (position 33:9 33:15) string)) (expr
+        (simple-var-ref (position 33:20 33:21) x (position 33:20 33:21)))))
+    (expression-stmt (position 34:9 34:22)
+      (invocation (position 34:9 34:21) stringFoo (position 34:9 34:18) (
+        (simple-var-ref (position 34:19 34:20) x (position 34:19 34:20)))))
   )
 )
 (intFoo
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref i))))
-    (expression-stmt
-      (invocation io println (
-        (literal This is integer))))
+    (var-def (position 24:5 24:15)
+      (variable (position 24:5 24:15) _ (position 24:9 24:10) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (simple-var-ref (position 24:13 24:14) i (position 24:13 24:14)))))
+    (expression-stmt (position 25:5 25:35)
+      (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (literal (position 25:16 25:33) This is integer))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo (
-        (literal 2))))
-    (expression-stmt
-      (invocation foo (
-        (literal test str))))
+    (expression-stmt (position 39:5 39:12)
+      (invocation (position 39:5 39:11) foo (position 39:5 39:8) (
+        (literal (position 39:9 39:10) 2))))
+    (expression-stmt (position 40:5 40:21)
+      (invocation (position 40:5 40:20) foo (position 40:5 40:8) (
+        (literal (position 40:9 40:19) test str))))
   )
 )
 (stringFoo
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (literal This is )
-          (simple-var-ref s)))))
+    (expression-stmt (position 20:5 20:32)
+      (invocation (position 20:5 20:31) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:30) +
+          (literal (position 20:16 20:26) This is )
+          (simple-var-ref (position 20:29 20:30) s (position 20:29 20:30))))))
   )
 )

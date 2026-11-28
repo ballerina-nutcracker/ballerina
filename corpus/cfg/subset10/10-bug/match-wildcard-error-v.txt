@@ -1,211 +1,211 @@
 (anyMulti
   (bb0 () (bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 83:11 83:12) v (position 83:11 83:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal any multi))
+    (return (position 85:13 85:32)
+      (literal (position 85:20 85:31) any multi))
   )
 )
 (anyOrError
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal any))))
+    (expression-stmt (position 77:13 77:31)
+      (invocation (position 77:13 77:30) io (position 77:13 77:15) println (position 77:16 77:23) (
+        (literal (position 77:24 77:29) any))))
   )
 )
 (constGuarded
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 57:11 57:12) v (position 57:11 57:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (invocation side (
-      (literal const)))
-    (expression-stmt
-      (invocation io println (
-        (literal const body))))
+    (invocation (position 58:14 58:27) side (position 58:14 58:18) (
+      (literal (position 58:19 58:26) const)))
+    (expression-stmt (position 59:13 59:38)
+      (invocation (position 59:13 59:37) io (position 59:13 59:15) println (position 59:16 59:23) (
+        (literal (position 59:24 59:36) const body))))
   )
 )
 (guarded
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 49:11 49:12) v (position 49:11 49:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (invocation side (
-      (literal wildcard)))
-    (expression-stmt
-      (invocation io println (
-        (literal guarded body))))
+    (invocation (position 50:14 50:30) side (position 50:14 50:18) (
+      (literal (position 50:19 50:29) wildcard)))
+    (expression-stmt (position 51:13 51:40)
+      (invocation (position 51:13 51:39) io (position 51:13 51:15) println (position 51:16 51:23) (
+        (literal (position 51:24 51:38) guarded body))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation wildcard (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation wildcard (
-          (error-constructor-expr (
-            (literal e))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation multiPattern (
-          (literal 1)))
-        (invocation multiPattern (
-          (literal 2)))
-        (invocation multiPattern (
-          (literal 3)))
-        (invocation multiPattern (
-          (error-constructor-expr (
-            (literal e))))))))
-    (expression-stmt
-      (invocation guarded (
-        (literal 1))))
-    (expression-stmt
-      (invocation guarded (
-        (error-constructor-expr (
-          (literal e))))))
-    (expression-stmt
-      (invocation constGuarded (
-        (literal 3))))
-    (expression-stmt
-      (invocation constGuarded (
-        (literal 2))))
-    (expression-stmt
-      (invocation io println (
-        (invocation narrowed (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation narrowed (
-          (error-constructor-expr (
-            (literal e))))))))
-    (expression-stmt
-      (invocation anyOrError (
-        (literal s))))
-    (expression-stmt
-      (invocation anyOrError (
-        (error-constructor-expr (
-          (literal e))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation anyMulti (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation readonlyTarget (
-          (literal 1)))
-        (literal  )
-        (invocation readonlyTarget (
-          (error-constructor-expr (
-            (literal e))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation nilOrError (
-          (literal <nil>)))
-        (literal  )
-        (invocation nilOrError (
-          (error-constructor-expr (
-            (literal e))))))))
-    (expression-stmt
-      (invocation io println (
-        (literal done))))
+    (expression-stmt (position 109:5 109:29)
+      (invocation (position 109:5 109:28) io (position 109:5 109:7) println (position 109:8 109:15) (
+        (invocation (position 109:16 109:27) wildcard (position 109:16 109:24) (
+          (literal (position 109:25 109:26) 1))))))
+    (expression-stmt (position 110:5 110:38)
+      (invocation (position 110:5 110:37) io (position 110:5 110:7) println (position 110:8 110:15) (
+        (invocation (position 110:16 110:36) wildcard (position 110:16 110:24) (
+          (error-constructor-expr (position 110:25 110:35) (
+            (literal (position 110:31 110:34) e))))))))
+    (expression-stmt (position 111:5 111:93)
+      (invocation (position 111:5 111:92) io (position 111:5 111:7) println (position 111:8 111:15) (
+        (invocation (position 111:16 111:31) multiPattern (position 111:16 111:28) (
+          (literal (position 111:29 111:30) 1)))
+        (invocation (position 111:33 111:48) multiPattern (position 111:33 111:45) (
+          (literal (position 111:46 111:47) 2)))
+        (invocation (position 111:50 111:65) multiPattern (position 111:50 111:62) (
+          (literal (position 111:63 111:64) 3)))
+        (invocation (position 111:67 111:91) multiPattern (position 111:67 111:79) (
+          (error-constructor-expr (position 111:80 111:90) (
+            (literal (position 111:86 111:89) e))))))))
+    (expression-stmt (position 112:5 112:16)
+      (invocation (position 112:5 112:15) guarded (position 112:5 112:12) (
+        (literal (position 112:13 112:14) 1))))
+    (expression-stmt (position 114:5 114:25)
+      (invocation (position 114:5 114:24) guarded (position 114:5 114:12) (
+        (error-constructor-expr (position 114:13 114:23) (
+          (literal (position 114:19 114:22) e))))))
+    (expression-stmt (position 115:5 115:21)
+      (invocation (position 115:5 115:20) constGuarded (position 115:5 115:17) (
+        (literal (position 115:18 115:19) 3))))
+    (expression-stmt (position 116:5 116:21)
+      (invocation (position 116:5 116:20) constGuarded (position 116:5 116:17) (
+        (literal (position 116:18 116:19) 2))))
+    (expression-stmt (position 118:5 118:29)
+      (invocation (position 118:5 118:28) io (position 118:5 118:7) println (position 118:8 118:15) (
+        (invocation (position 118:16 118:27) narrowed (position 118:16 118:24) (
+          (literal (position 118:25 118:26) 5))))))
+    (expression-stmt (position 119:5 119:38)
+      (invocation (position 119:5 119:37) io (position 119:5 119:7) println (position 119:8 119:15) (
+        (invocation (position 119:16 119:36) narrowed (position 119:16 119:24) (
+          (error-constructor-expr (position 119:25 119:35) (
+            (literal (position 119:31 119:34) e))))))))
+    (expression-stmt (position 120:5 120:21)
+      (invocation (position 120:5 120:20) anyOrError (position 120:5 120:15) (
+        (literal (position 120:16 120:19) s))))
+    (expression-stmt (position 121:5 121:28)
+      (invocation (position 121:5 121:27) anyOrError (position 121:5 121:15) (
+        (error-constructor-expr (position 121:16 121:26) (
+          (literal (position 121:22 121:25) e))))))
+    (expression-stmt (position 122:5 122:29)
+      (invocation (position 122:5 122:28) io (position 122:5 122:7) println (position 122:8 122:15) (
+        (invocation (position 122:16 122:27) anyMulti (position 122:16 122:24) (
+          (literal (position 122:25 122:26) 3))))))
+    (expression-stmt (position 123:5 123:68)
+      (invocation (position 123:5 123:67) io (position 123:5 123:7) println (position 123:8 123:15) (
+        (invocation (position 123:16 123:33) readonlyTarget (position 123:16 123:30) (
+          (literal (position 123:31 123:32) 1)))
+        (literal (position 123:35 123:38)  )
+        (invocation (position 123:40 123:66) readonlyTarget (position 123:40 123:54) (
+          (error-constructor-expr (position 123:55 123:65) (
+            (literal (position 123:61 123:64) e))))))))
+    (expression-stmt (position 124:5 124:61)
+      (invocation (position 124:5 124:60) io (position 124:5 124:7) println (position 124:8 124:15) (
+        (invocation (position 124:16 124:30) nilOrError (position 124:16 124:26) (
+          (literal (position 124:27 124:29) <nil>)))
+        (literal (position 124:32 124:35)  )
+        (invocation (position 124:37 124:59) nilOrError (position 124:37 124:47) (
+          (error-constructor-expr (position 124:48 124:58) (
+            (literal (position 124:54 124:57) e))))))))
+    (expression-stmt (position 125:5 125:24)
+      (invocation (position 125:5 125:23) io (position 125:5 125:7) println (position 125:8 125:15) (
+        (literal (position 125:16 125:22) done))))
   )
 )
 (multiPattern
   (bb0 () (bb2 bb3 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 37:11 37:12) v (position 37:11 37:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal none))
+    (return (position 45:5 45:19)
+      (literal (position 45:12 45:18) none))
   )
   (bb2 (bb0) ()
-    (return
-      (literal one))
+    (return (position 39:13 39:26)
+      (literal (position 39:20 39:25) one))
   )
   (bb3 (bb0) ()
-    (return
-      (literal multi))
+    (return (position 42:13 42:28)
+      (literal (position 42:20 42:27) multi))
   )
 )
 (narrowed
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 65:11 65:12) v (position 65:11 65:12))
   )
   (bb1 (bb0) ()
-    (return
-      (unary-expr -
-        (literal 1)))
+    (return (position 71:5 71:15)
+      (unary-expr (position 71:12 71:14) -
+        (literal (position 71:13 71:14) 1)))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (simple-var-ref v))))
-    (return
-      (simple-var-ref i))
+    (var-def (position 67:13 67:23)
+      (variable (position 67:13 67:23) i (position 67:17 67:18) (type
+        (value-type (position 67:13 67:16) int)) (expr
+        (simple-var-ref (position 67:21 67:22) v (position 67:21 67:22)))))
+    (return (position 68:13 68:22)
+      (simple-var-ref (position 68:20 68:21) i (position 68:20 68:21)))
   )
 )
 (nilOrError
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 100:11 100:12) v (position 100:11 100:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal not matched))
+    (return (position 105:5 105:26)
+      (literal (position 105:12 105:25) not matched))
   )
   (bb2 (bb0) ()
-    (return
-      (literal matched))
+    (return (position 102:13 102:30)
+      (literal (position 102:20 102:29) matched))
   )
 )
 (readonlyTarget
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 91:11 91:12) v (position 91:11 91:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal not matched))
+    (return (position 96:5 96:26)
+      (literal (position 96:12 96:25) not matched))
   )
   (bb2 (bb0) ()
-    (return
-      (literal matched))
+    (return (position 93:13 93:30)
+      (literal (position 93:20 93:29) matched))
   )
 )
 (side
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (literal guard )
-          (simple-var-ref s)))))
-    (return
-      (literal true))
+    (expression-stmt (position 20:5 20:30)
+      (invocation (position 20:5 20:29) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:28) +
+          (literal (position 20:16 20:24) guard )
+          (simple-var-ref (position 20:27 20:28) s (position 20:27 20:28))))))
+    (return (position 21:5 21:17)
+      (literal (position 21:12 21:16) true))
   )
 )
 (wildcard
   (bb0 () (bb2 bb3 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 25:11 25:12) v (position 25:11 25:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal fell through))
+    (return (position 33:5 33:27)
+      (literal (position 33:12 33:26) fell through))
   )
   (bb2 (bb0) ()
-    (return
-      (literal two))
+    (return (position 27:13 27:26)
+      (literal (position 27:20 27:25) two))
   )
   (bb3 (bb0) ()
-    (return
-      (literal wildcard))
+    (return (position 30:13 30:31)
+      (literal (position 30:20 30:30) wildcard))
   )
 )

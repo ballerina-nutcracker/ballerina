@@ -1,22 +1,24 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field m
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))
-        (mapping-constructor-expr
-          (computed-key-value
-            (literal a)
-            (literal 1))))))
-  (const C (
-    (user-defined-type R)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) R (position 19:6 19:7)
+    (record-type (position 19:8 21:2)
+      (field (position 20:5 20:29) m
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int))
+        (mapping-constructor-expr (position 20:18 20:28)
+          (computed-key-value (position 20:19 20:27)
+            (key (position 20:20 20:23)
+              (literal (position 20:20 20:23) a))
+            (literal (position 20:26 20:27) 1))))))
+  (const (position 24:1 24:16) C (position 24:9 24:10) (
+    (user-defined-type (position 24:7 24:8) R (position 24:7 24:8))) (
+    (mapping-constructor-expr (position 24:13 24:15))))
+  (function (position 26:1 28:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 28:2)
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) C (position 27:16 27:17))))))))

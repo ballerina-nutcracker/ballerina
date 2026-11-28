@@ -1,48 +1,48 @@
 (SimpleListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (assignment
-        (field-based-access s
-          (simple-var-ref self))
-        (simple-var-ref svc))
+      (var-def (position 28:9 28:21)
+        (variable (position 28:9 28:21) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:20) svc (position 28:17 28:20)))))
+      (var-def (position 29:9 29:29)
+        (variable (position 29:9 29:29) _ (position 29:13 29:14) (expr
+          (simple-var-ref (position 29:17 29:28) attachPoint (position 29:17 29:28)))))
+      (assignment (position 30:9 30:22)
+        (field-based-access (position 30:9 30:15) s (position 30:14 30:15)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (simple-var-ref (position 30:18 30:21) svc (position 30:18 30:21)))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (assignment
-        (field-based-access s
-          (simple-var-ref self))
-        (literal <nil>))
+      (var-def (position 34:9 34:21)
+        (variable (position 34:9 34:21) _ (position 34:13 34:14) (expr
+          (simple-var-ref (position 34:17 34:20) svc (position 34:17 34:20)))))
+      (assignment (position 35:9 35:21)
+        (field-based-access (position 35:9 35:15) s (position 35:14 35:15)
+          (simple-var-ref (position 35:9 35:13) self (position 35:9 35:13)))
+        (literal (position 35:18 35:20) <nil>))
     )
   )
   (get
     (bb0 () (bb1 bb2)
-      (var-def
-        (variable svc (expr
-          (field-based-access s
-            (simple-var-ref self)))))
-      (binary-expr ==
-        (simple-var-ref svc)
-        (literal <nil>))
+      (var-def (position 56:9 56:26)
+        (variable (position 56:9 56:26) svc (position 56:13 56:16) (expr
+          (field-based-access (position 56:19 56:25) s (position 56:24 56:25)
+            (simple-var-ref (position 56:19 56:23) self (position 56:19 56:23))))))
+      (binary-expr (position 57:12 57:21) ==
+        (simple-var-ref (position 57:12 57:15) svc (position 57:12 57:15))
+        (literal (position 57:19 57:21) <nil>))
     )
     (bb1 (bb0) ()
-      (panic
-        (error-constructor-expr (
-          (literal no service))))
+      (panic (position 58:13 58:39)
+        (error-constructor-expr (position 58:19 58:38) (
+          (literal (position 58:25 58:37) no service))))
     )
     (bb2 (bb0) ()
-      (return
-        (invocation get expr:
-          (simple-var-ref svc) ()))
+      (return (position 60:9 60:26)
+        (invocation (position 60:16 60:25) get (position 60:20 60:23) expr:
+          (simple-var-ref (position 60:16 60:19) svc (position 60:16 60:19)) ()))
     )
   )
   (gracefulStop
@@ -53,23 +53,23 @@
   )
   (inc
     (bb0 () (bb1 bb2)
-      (var-def
-        (variable svc (expr
-          (field-based-access s
-            (simple-var-ref self)))))
-      (binary-expr ==
-        (simple-var-ref svc)
-        (literal <nil>))
+      (var-def (position 48:9 48:26)
+        (variable (position 48:9 48:26) svc (position 48:13 48:16) (expr
+          (field-based-access (position 48:19 48:25) s (position 48:24 48:25)
+            (simple-var-ref (position 48:19 48:23) self (position 48:19 48:23))))))
+      (binary-expr (position 49:12 49:21) ==
+        (simple-var-ref (position 49:12 49:15) svc (position 49:12 49:15))
+        (literal (position 49:19 49:21) <nil>))
     )
     (bb1 (bb0) ()
-      (panic
-        (error-constructor-expr (
-          (literal no service))))
+      (panic (position 50:13 50:39)
+        (error-constructor-expr (position 50:19 50:38) (
+          (literal (position 50:25 50:37) no service))))
     )
     (bb2 (bb0) ()
-      (expression-stmt
-        (invocation inc expr:
-          (simple-var-ref svc) ()))
+      (expression-stmt (position 52:9 52:19)
+        (invocation (position 52:9 52:18) inc (position 52:13 52:16) expr:
+          (simple-var-ref (position 52:9 52:12) svc (position 52:9 52:12)) ()))
     )
   )
   (start
@@ -78,36 +78,36 @@
 )
 (get
   (bb0 () ()
-    (return
-      (field-based-access count
-        (simple-var-ref self)))
+    (return (position 77:13 77:31)
+      (field-based-access (position 77:20 77:30) count (position 77:25 77:30)
+        (simple-var-ref (position 77:20 77:24) self (position 77:20 77:24))))
   )
 )
 (inc
   (bb0 () ()
-    (assignment
-      (field-based-access count
-        (simple-var-ref self))
-      (binary-expr +
-        (field-based-access count
-          (simple-var-ref self))
-        (literal 1)))
+    (assignment (position 71:13 71:41)
+      (field-based-access (position 71:13 71:23) count (position 71:18 71:23)
+        (simple-var-ref (position 71:13 71:17) self (position 71:13 71:17)))
+      (binary-expr (position 71:26 71:40) +
+        (field-based-access (position 71:26 71:36) count (position 71:31 71:36)
+          (simple-var-ref (position 71:26 71:30) self (position 71:26 71:30)))
+        (literal (position 71:39 71:40) 1)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation inc expr:
-        (simple-var-ref l) ()))
-    (expression-stmt
-      (invocation inc expr:
-        (simple-var-ref l) ()))
-    (expression-stmt
-      (invocation inc expr:
-        (simple-var-ref l) ()))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref l) ()))))
+    (expression-stmt (position 83:5 83:13)
+      (invocation (position 83:5 83:12) inc (position 83:7 83:10) expr:
+        (simple-var-ref (position 83:5 83:6) l (position 83:5 83:6)) ()))
+    (expression-stmt (position 84:5 84:13)
+      (invocation (position 84:5 84:12) inc (position 84:7 84:10) expr:
+        (simple-var-ref (position 84:5 84:6) l (position 84:5 84:6)) ()))
+    (expression-stmt (position 85:5 85:13)
+      (invocation (position 85:5 85:12) inc (position 85:7 85:10) expr:
+        (simple-var-ref (position 85:5 85:6) l (position 85:5 85:6)) ()))
+    (expression-stmt (position 86:5 86:25)
+      (invocation (position 86:5 86:24) io (position 86:5 86:7) println (position 86:8 86:15) (
+        (invocation (position 86:16 86:23) get (position 86:18 86:21) expr:
+          (simple-var-ref (position 86:16 86:17) l (position 86:16 86:17)) ()))))
   )
 )

@@ -1,45 +1,47 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition V
-    (record-type
-      (field b
-        (value-type int))))
-  (type-definition W
-    (record-type
-      (field c
-        (value-type string)
-        (literal w))
-      (field x
-        (user-defined-type X)
-        (mapping-constructor-expr))))
-  (type-definition X
-    (record-type
-      (field a
-        (value-type int)
-        (literal 1))
-      (field f
-        (union-type
-          (user-defined-type W)
-          (user-defined-type V))
-        (mapping-constructor-expr
-          (key-value
-            (literal b)
-            (literal 1))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (user-defined-type X)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))
-      (var-def
-        (variable w (type
-          (user-defined-type W)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref w)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 20:1 22:4) V (position 20:6 20:7)
+    (record-type (position 20:8 22:3)
+      (field (position 21:5 21:11) b
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) W (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:20) c
+        (value-type (position 25:5 25:11) string)
+        (literal (position 25:16 25:19) w))
+      (field (position 26:5 26:14) x
+        (user-defined-type (position 26:5 26:6) X (position 26:5 26:6))
+        (mapping-constructor-expr (position 26:11 26:13)))))
+  (type-definition (position 29:1 32:4) X (position 29:6 29:7)
+    (record-type (position 29:8 32:3)
+      (field (position 30:5 30:15) a
+        (value-type (position 30:5 30:8) int)
+        (literal (position 30:13 30:14) 1))
+      (field (position 31:5 31:20) f
+        (union-type (position 31:5 31:8)
+          (user-defined-type (position 31:5 31:6) W (position 31:5 31:6))
+          (user-defined-type (position 31:7 31:8) V (position 31:7 31:8)))
+        (mapping-constructor-expr (position 31:13 31:19)
+          (key-value (position 31:14 31:18)
+            (key (position 31:14 31:15)
+              (literal (position 31:14 31:15) b))
+            (literal (position 31:17 31:18) 1))))))
+  (function (position 34:1 39:2) main (position 34:17 34:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:24 39:2)
+      (var-def (position 35:5 35:14)
+        (variable (position 35:5 35:14) x (position 35:7 35:8) (type
+          (user-defined-type (position 35:5 35:6) X (position 35:5 35:6))) (expr
+          (mapping-constructor-expr (position 35:11 35:13)))))
+      (expression-stmt (position 36:5 36:19)
+        (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:17) x (position 36:16 36:17)))))
+      (var-def (position 37:5 37:14)
+        (variable (position 37:5 37:14) w (position 37:7 37:8) (type
+          (user-defined-type (position 37:5 37:6) W (position 37:5 37:6))) (expr
+          (mapping-constructor-expr (position 37:11 37:13)))))
+      (expression-stmt (position 38:5 38:19)
+        (invocation (position 38:5 38:18) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:17) w (position 38:16 38:17))))))))

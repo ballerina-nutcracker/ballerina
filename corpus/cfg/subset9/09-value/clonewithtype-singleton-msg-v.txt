@@ -1,46 +1,46 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (value-type anydata)) (expr
-        (literal 3))))
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type F)
-          (error-type))) (expr
-        (invocation lang.value cloneWithType (
-          (simple-var-ref a)
-          (simple-var-ref F))))))
-    (expression-stmt
-      (invocation io println (
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref f)
-            (error-type))
-          (invocation lang.error message (
-            (simple-var-ref f)))
-          (literal ok)))))
-    (var-def
-      (variable b (type
-        (value-type anydata)) (expr
-        (literal 3.5))))
-    (var-def
-      (variable d (type
-        (union-type
-          (user-defined-type D)
-          (error-type))) (expr
-        (invocation lang.value cloneWithType (
-          (simple-var-ref b)
-          (simple-var-ref D))))))
-    (expression-stmt
-      (invocation io println (
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref d)
-            (error-type))
-          (invocation lang.error message (
-            (simple-var-ref d)))
-          (literal ok)))))
+    (var-def (position 23:5 23:21)
+      (variable (position 23:5 23:21) a (position 23:13 23:14) (type
+        (value-type (position 23:5 23:12) anydata)) (expr
+        (literal (position 23:17 23:20) 3))))
+    (var-def (position 24:5 24:36)
+      (variable (position 24:5 24:36) f (position 24:13 24:14) (type
+        (union-type (position 24:5 24:12)
+          (user-defined-type (position 24:5 24:6) F (position 24:5 24:6))
+          (error-type (position 24:7 24:12)))) (expr
+        (invocation (position 24:17 24:35) lang.value (position 24:17 24:35) cloneWithType (position 24:19 24:32) (
+          (simple-var-ref (position 24:17 24:18) a (position 24:17 24:18))
+          (simple-var-ref (position 24:33 24:34) F (position 24:33 24:34)))))))
+    (expression-stmt (position 25:5 25:49)
+      (invocation (position 25:5 25:48) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (ternary-expr (position 25:16 25:47)
+          (type-test-expr is (position 25:16 25:26)
+            (simple-var-ref (position 25:16 25:17) f (position 25:16 25:17))
+            (error-type (position 25:21 25:26)))
+          (invocation (position 25:29 25:40) lang.error (position 25:29 25:40) message (position 25:31 25:38) (
+            (simple-var-ref (position 25:29 25:30) f (position 25:29 25:30))))
+          (literal (position 25:43 25:47) ok)))))
+    (var-def (position 26:5 26:22)
+      (variable (position 26:5 26:22) b (position 26:13 26:14) (type
+        (value-type (position 26:5 26:12) anydata)) (expr
+        (literal (position 26:17 26:21) 3.5))))
+    (var-def (position 27:5 27:36)
+      (variable (position 27:5 27:36) d (position 27:13 27:14) (type
+        (union-type (position 27:5 27:12)
+          (user-defined-type (position 27:5 27:6) D (position 27:5 27:6))
+          (error-type (position 27:7 27:12)))) (expr
+        (invocation (position 27:17 27:35) lang.value (position 27:17 27:35) cloneWithType (position 27:19 27:32) (
+          (simple-var-ref (position 27:17 27:18) b (position 27:17 27:18))
+          (simple-var-ref (position 27:33 27:34) D (position 27:33 27:34)))))))
+    (expression-stmt (position 28:5 28:49)
+      (invocation (position 28:5 28:48) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (ternary-expr (position 28:16 28:47)
+          (type-test-expr is (position 28:16 28:26)
+            (simple-var-ref (position 28:16 28:17) d (position 28:16 28:17))
+            (error-type (position 28:21 28:26)))
+          (invocation (position 28:29 28:40) lang.error (position 28:29 28:40) message (position 28:31 28:38) (
+            (simple-var-ref (position 28:29 28:30) d (position 28:29 28:30))))
+          (literal (position 28:43 28:47) ok)))))
   )
 )

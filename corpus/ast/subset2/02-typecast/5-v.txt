@@ -1,23 +1,25 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (type-conversion-expr
-            (invocation foo (
-              (literal 1017)))
-            (value-type int)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))))
-  (function foo (
-    (variable n (type
-      (value-type int)))) (
-    (value-type any))
-    (block-function-body
-      (return
-        (simple-var-ref n)))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:28)
+        (variable (position 21:5 21:28) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (type-conversion-expr (position 21:13 21:27)
+            (invocation (position 21:18 21:27) foo (position 21:18 21:21) (
+              (literal (position 21:22 21:26) 1017)))
+            (value-type (position 21:14 21:17) int)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) foo (position 25:10 25:13) (
+    (variable (position 25:14 25:19) n (position 25:18 25:19) (type
+      (value-type (position 25:14 25:17) int)))) (
+    (return-type-desc (position 25:29 25:32)
+      (value-type (position 25:29 25:32) any)))
+    (block-function-body (position 25:33 27:2)
+      (return (position 26:5 26:14)
+        (simple-var-ref (position 26:12 26:13) n (position 26:12 26:13))))))

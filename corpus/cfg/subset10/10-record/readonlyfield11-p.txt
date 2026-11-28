@@ -1,31 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable o (type
-        (user-defined-type Opt)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 1))
-          (key-value
-            (literal otherValue)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (optional-field-based-access value
-          (simple-var-ref o)))))
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (union-type
-            (value-type int)
-            (value-type null)))) (expr
-        (simple-var-ref o))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.map remove (
-        (simple-var-ref m)
-        (literal value))))
+    (var-def (position 25:5 25:39)
+      (variable (position 25:5 25:39) o (position 25:9 25:10) (type
+        (user-defined-type (position 25:5 25:8) Opt (position 25:5 25:8))) (expr
+        (mapping-constructor-expr (position 25:13 25:38)
+          (key-value (position 25:14 25:22)
+            (key (position 25:14 25:19)
+              (literal (position 25:14 25:19) value))
+            (literal (position 25:21 25:22) 1))
+          (key-value (position 25:24 25:37)
+            (key (position 25:24 25:34)
+              (literal (position 25:24 25:34) otherValue))
+            (literal (position 25:36 25:37) 2))))))
+    (expression-stmt (position 26:5 26:26)
+      (invocation (position 26:5 26:25) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (optional-field-based-access (position 26:16 26:24) value (position 26:19 26:24)
+          (simple-var-ref (position 26:16 26:17) o (position 26:16 26:17))))))
+    (var-def (position 27:5 27:21)
+      (variable (position 27:5 27:21) m (position 27:15 27:16) (type
+        (constrained-type (position 27:5 27:14)
+          (builtin-ref-type (position 27:5 27:14) map)
+          (union-type (position 27:9 27:13)
+            (value-type (position 27:9 27:12) int)
+            (value-type (position 27:12 27:13) null)))) (expr
+        (simple-var-ref (position 27:19 27:20) o (position 27:19 27:20)))))
+    (assignment (position 28:5 28:27)
+      (wildcard-binding-pattern (position 28:5 28:6))
+      (invocation (position 28:9 28:26) lang.map (position 28:9 28:26) remove (position 28:11 28:17) (
+        (simple-var-ref (position 28:9 28:10) m (position 28:9 28:10))
+        (literal (position 28:18 28:25) value))))
   )
 )

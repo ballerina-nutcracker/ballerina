@@ -2,27 +2,27 @@
 )
 (inferredUnion
   (bb0 () ()
-    (return
-      (invocation depend (
-        (list-constructor-expr
-          (literal 65))
-        (typedesc-expr))))
+    (return (position 22:5 22:25)
+      (invocation (position 22:12 22:24) depend (position 22:12 22:18) (
+        (list-constructor-expr (position 22:19 22:23)
+          (literal (position 22:20 22:22) 65))
+        (typedesc-expr (position 22:12 22:24)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal declared))))
+    (expression-stmt (position 30:5 30:28)
+      (invocation (position 30:5 30:27) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (literal (position 30:16 30:26) declared))))
   )
 )
 (namedUnion
   (bb0 () ()
-    (return
-      (invocation depend (
-        (list-constructor-expr
-          (literal 65))
-        (typedesc-expr
-          (builtin-ref-type json)))))
+    (return (position 26:5 26:39)
+      (invocation (position 26:12 26:38) depend (position 26:12 26:18) (
+        (list-constructor-expr (position 26:33 26:37)
+          (literal (position 26:34 26:36) 65))
+        (typedesc-expr (position 26:23 26:27)
+          (builtin-ref-type (position 26:23 26:27) json)))))
   )
 )

@@ -1,33 +1,35 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable l (type
-        (intersection-type
-          (user-defined-type L1)
-          (user-defined-type L2))) (expr
-        (list-constructor-expr
-          (literal 5)
-          (literal 6)))))
-    (type-test-expr is
-      (simple-var-ref l)
-      (tuple-type
-        (value-type int)
-        (value-type int)))
+    (var-def (position 22:5 22:22)
+      (variable (position 22:5 22:22) l (position 22:11 22:12) (type
+        (intersection-type (position 22:5 22:10)
+          (user-defined-type (position 22:5 22:7) L1 (position 22:5 22:7))
+          (user-defined-type (position 22:8 22:10) L2 (position 22:8 22:10)))) (expr
+        (list-constructor-expr (position 22:15 22:21)
+          (literal (position 22:16 22:17) 5)
+          (literal (position 22:19 22:20) 6)))))
+    (type-test-expr is (position 23:8 23:23)
+      (simple-var-ref (position 23:8 23:9) l (position 23:8 23:9))
+      (tuple-type (position 23:13 23:23)
+        (member (position 23:14 23:17)
+          (value-type (position 23:14 23:17) int))
+        (member (position 23:19 23:22)
+          (value-type (position 23:19 23:22) int))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal int, int))))
+    (expression-stmt (position 24:9 24:32)
+      (invocation (position 24:9 24:31) io (position 24:9 24:11) println (position 24:12 24:19) (
+        (literal (position 24:20 24:30) int, int))))
   )
   (bb2 (bb1) (bb3)
-    (type-test-expr is
-      (simple-var-ref l)
-      (user-defined-type L1))
+    (type-test-expr is (position 26:8 26:15)
+      (simple-var-ref (position 26:8 26:9) l (position 26:8 26:9))
+      (user-defined-type (position 26:13 26:15) L1 (position 26:13 26:15)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal int, int))))
+    (expression-stmt (position 27:9 27:32)
+      (invocation (position 27:9 27:31) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (literal (position 27:20 27:30) int, int))))
   )
   (bb4 (bb3) ())
 )

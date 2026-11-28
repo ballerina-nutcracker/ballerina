@@ -21,25 +21,28 @@ class MemberTypes {
 }
 function independent(int value) returns int => value;
 -- ast --
-(package
-  (class-definition MemberTypes
-    (function surviving (
-      (variable value (type
-        (value-type int)))) (
-      (value-type int))
-      (expr-function-body
-        (simple-var-ref value)))
-    (resource-function get name:second
-      (constrained-type
-        (builtin-ref-type xml)
-        (value-type int))
-      (block-function-body)))
-  (function independent (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value))))
+(package (position unknown)
+  (class-definition (position 1:1 21:1) MemberTypes (position 17:7 17:19)
+    (function (position 19:1 20:1) surviving (position 19:14 19:23) (
+      (variable (position 19:24 19:33) value (position 19:28 19:33) (type
+        (value-type (position 19:24 19:28) int)))) (
+      (return-type-desc (position 19:43 19:47)
+        (value-type (position 19:43 19:47) int)))
+      (expr-function-body (position 19:47 20:1)
+        (simple-var-ref (position 19:50 19:55) value (position 19:50 19:55))))
+    (resource-function (position 18:1 19:1) get (position 18:23 18:27) name:second (position 18:27 18:33)
+      (return-type-desc (position 18:44 18:53)
+        (constrained-type (position 18:44 18:53)
+          (builtin-ref-type (position 18:44 18:53) xml)
+          (value-type (position 18:48 18:51) int)))
+      (block-function-body (position 18:53 19:1))))
+  (function (position 21:1 22:1) independent (position 21:10 21:21) (
+    (variable (position 21:22 21:31) value (position 21:26 21:31) (type
+      (value-type (position 21:22 21:26) int)))) (
+    (return-type-desc (position 21:41 21:45)
+      (value-type (position 21:41 21:45) int)))
+    (expr-function-body (position 21:45 22:1)
+      (simple-var-ref (position 21:48 21:53) value (position 21:48 21:53)))))
 -- stderr --
 error[SEMANTIC_ERROR]: resource methods are only allowed in client or service classes
   --> ordinary-class-resource-e.bal:18:1

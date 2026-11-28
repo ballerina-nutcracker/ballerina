@@ -1,93 +1,98 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition WordIterator
-    (variable data (type
-      (array-type
-        (value-type string) dimensions: 1 ([]))))
-    (variable idx (type
-      (value-type int)) (expr
-      (literal 0)))
-    (variable len (type
-      (value-type int)))
-    (function init (
-      (variable data (type
-        (array-type
-          (value-type string) dimensions: 1 ([]))))
-      (variable len (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access data
-            (simple-var-ref self))
-          (simple-var-ref data))
-        (assignment
-          (field-based-access len
-            (simple-var-ref self))
-          (simple-var-ref len))))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type string)))
-        (value-type null)))
-      (block-function-body
-        (if
-          (binary-expr >=
-            (field-based-access idx
-              (simple-var-ref self))
-            (field-based-access len
-              (simple-var-ref self)))
-          (block-stmt
-            (return
-              (literal <nil>))) ())
-        (block-stmt
-          (var-def
-            (variable val (type
-              (value-type string)) (expr
-              (index-based-access
-                (field-based-access data
-                  (simple-var-ref self))
-                (field-based-access idx
-                  (simple-var-ref self))))))
-          (compound-assignment +
-            (field-based-access idx
-              (simple-var-ref self))
-            (literal 1))
-          (return
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (simple-var-ref val))))))))
-  (class-definition Words
-    (variable data (type
-      (array-type
-        (value-type string) dimensions: 1 ([]))) (expr
-      (list-constructor-expr
-        (literal hello)
-        (literal world))))
-    (function iterator () (
-      (user-defined-type WordIterator))
-      (block-function-body
-        (return
-          (new (
-            (field-based-access data
-              (simple-var-ref self))
-            (literal 2)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable w (type
-          (user-defined-type Words)) (expr
-          (new ()))))
-      (foreach
-        (var-def
-          (variable word (type
-            (value-type string))))
-        (simple-var-ref w)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref word)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 37:2) WordIterator (position 19:7 19:19)
+    (variable (position 20:5 20:19) data (position 20:14 20:18) (type
+      (array-type (position 20:5 20:13)
+        (value-type (position 20:5 20:11) string) dimensions: 1 ([]))))
+    (variable (position 21:5 21:17) idx (position 21:9 21:12) (type
+      (value-type (position 21:5 21:8) int)) (expr
+      (literal (position 21:15 21:16) 0)))
+    (variable (position 22:5 22:13) len (position 22:9 22:12) (type
+      (value-type (position 22:5 22:8) int)))
+    (function (position 24:5 27:6) init (position 24:14 24:18) (
+      (variable (position 24:19 24:32) data (position 24:28 24:32) (type
+        (array-type (position 24:19 24:27)
+          (value-type (position 24:19 24:25) string) dimensions: 1 ([]))))
+      (variable (position 24:34 24:41) len (position 24:38 24:41) (type
+        (value-type (position 24:34 24:37) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:43 27:6)
+        (assignment (position 25:9 25:26)
+          (field-based-access (position 25:9 25:18) data (position 25:14 25:18)
+            (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+          (simple-var-ref (position 25:21 25:25) data (position 25:21 25:25)))
+        (assignment (position 26:9 26:24)
+          (field-based-access (position 26:9 26:17) len (position 26:14 26:17)
+            (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+          (simple-var-ref (position 26:20 26:23) len (position 26:20 26:23)))))
+    (function (position 29:5 36:6) next (position 29:21 29:25) () (
+      (return-type-desc (position 29:36 29:61)
+        (union-type (position 29:36 29:61)
+          (record-type (position 29:36 29:60)
+            (field (position 29:45 29:58) value
+              (value-type (position 29:45 29:51) string)))
+          (value-type (position 29:60 29:61) null))))
+      (block-function-body (position 29:62 36:6)
+        (if (position 30:9 32:10)
+          (binary-expr (position 30:12 30:32) >=
+            (field-based-access (position 30:12 30:20) idx (position 30:17 30:20)
+              (simple-var-ref (position 30:12 30:16) self (position 30:12 30:16)))
+            (field-based-access (position 30:24 30:32) len (position 30:29 30:32)
+              (simple-var-ref (position 30:24 30:28) self (position 30:24 30:28))))
+          (block-stmt (position 30:33 32:10)
+            (return (position 31:13 31:23)
+              (literal (position 31:20 31:22) <nil>))) ())
+        (block-stmt (position 33:9 36:6)
+          (var-def (position 33:9 33:42)
+            (variable (position 33:9 33:42) val (position 33:16 33:19) (type
+              (value-type (position 33:9 33:15) string)) (expr
+              (index-based-access (position 33:22 33:41)
+                (field-based-access (position 33:22 33:31) data (position 33:27 33:31)
+                  (simple-var-ref (position 33:22 33:26) self (position 33:22 33:26)))
+                (field-based-access (position 33:32 33:40) idx (position 33:37 33:40)
+                  (simple-var-ref (position 33:32 33:36) self (position 33:32 33:36)))))))
+          (compound-assignment (position 34:9 34:23) +
+            (field-based-access (position 34:9 34:17) idx (position 34:14 34:17)
+              (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13)))
+            (literal (position 34:21 34:22) 1))
+          (return (position 35:9 35:29)
+            (mapping-constructor-expr (position 35:16 35:28)
+              (key-value (position 35:17 35:27)
+                (key (position 35:17 35:22)
+                  (literal (position 35:17 35:22) value))
+                (simple-var-ref (position 35:24 35:27) val (position 35:24 35:27)))))))))
+  (class-definition (position 39:1 47:2) Words (position 39:7 39:12)
+    (variable (position 42:5 42:40) data (position 42:14 42:18) (type
+      (array-type (position 42:5 42:13)
+        (value-type (position 42:5 42:11) string) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 42:21 42:39)
+        (literal (position 42:22 42:29) hello)
+        (literal (position 42:31 42:38) world))))
+    (function (position 44:5 46:6) iterator (position 44:21 44:29) () (
+      (return-type-desc (position 44:40 44:52)
+        (user-defined-type (position 44:40 44:52) WordIterator (position 44:40 44:52))))
+      (block-function-body (position 44:53 46:6)
+        (return (position 45:9 45:35)
+          (new (position 45:16 45:34) (
+            (field-based-access (position 45:21 45:30) data (position 45:26 45:30)
+              (simple-var-ref (position 45:21 45:25) self (position 45:21 45:25)))
+            (literal (position 45:32 45:33) 2)))))))
+  (function (position 49:1 55:2) main (position 49:17 49:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 49:24 55:2)
+      (var-def (position 50:5 50:19)
+        (variable (position 50:5 50:19) w (position 50:11 50:12) (type
+          (user-defined-type (position 50:5 50:10) Words (position 50:5 50:10))) (expr
+          (new (position 50:15 50:18) ()))))
+      (foreach (position 51:5 54:6)
+        (var-def (position 51:13 51:24)
+          (variable (position 51:13 51:24) word (position 51:20 51:24) (type
+            (value-type (position 51:13 51:19) string))))
+        (simple-var-ref (position 51:28 51:29) w (position 51:28 51:29))
+        (block-stmt (position 51:30 54:6)
+          (expression-stmt (position 52:9 52:26)
+            (invocation (position 52:9 52:25) io (position 52:9 52:11) println (position 52:12 52:19) (
+              (simple-var-ref (position 52:20 52:24) word (position 52:20 52:24))))))))))

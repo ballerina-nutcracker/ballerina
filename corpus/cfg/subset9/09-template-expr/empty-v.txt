@@ -1,12 +1,12 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (string-template-literal
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (string-template-literal (position 20:16 20:25)
           (template-string "")))))
-    (expression-stmt
-      (invocation io println (
-        (string-template-literal
+    (expression-stmt (position 21:5 21:40)
+      (invocation (position 21:5 21:39) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (string-template-literal (position 21:16 21:38)
           (template-string "plain literal")))))
   )
 )

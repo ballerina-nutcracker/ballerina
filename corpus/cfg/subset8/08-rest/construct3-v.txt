@@ -1,44 +1,47 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 28))
-          (key-value
-            (literal y)
-            (literal true))
-          (key-value
-            (literal x-stuff)
-            (literal whatever))))))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (field-based-access x
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
-    (var-def
-      (variable y (type
-        (value-type boolean)) (expr
-        (field-based-access y
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref y))))
-    (var-def
-      (variable stuff (type
-        (union-type
-          (value-type string)
-          (value-type null))) (expr
-        (index-based-access
-          (simple-var-ref r)
-          (literal x-stuff)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref stuff))))
+    (var-def (position 26:5 26:51)
+      (variable (position 26:5 26:51) r (position 26:7 26:8) (type
+        (user-defined-type (position 26:5 26:6) R (position 26:5 26:6))) (expr
+        (mapping-constructor-expr (position 26:11 26:50)
+          (key-value (position 26:12 26:17)
+            (key (position 26:12 26:13)
+              (literal (position 26:12 26:13) x))
+            (literal (position 26:15 26:17) 28))
+          (key-value (position 26:19 26:26)
+            (key (position 26:19 26:20)
+              (literal (position 26:19 26:20) y))
+            (literal (position 26:22 26:26) true))
+          (key-value (position 26:28 26:49)
+            (key (position 26:28 26:37)
+              (literal (position 26:28 26:37) x-stuff))
+            (literal (position 26:39 26:49) whatever))))))
+    (var-def (position 27:5 27:17)
+      (variable (position 27:5 27:17) x (position 27:9 27:10) (type
+        (value-type (position 27:5 27:8) int)) (expr
+        (field-based-access (position 27:13 27:16) x (position 27:15 27:16)
+          (simple-var-ref (position 27:13 27:14) r (position 27:13 27:14))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) x (position 28:16 28:17)))))
+    (var-def (position 29:5 29:21)
+      (variable (position 29:5 29:21) y (position 29:13 29:14) (type
+        (value-type (position 29:5 29:12) boolean)) (expr
+        (field-based-access (position 29:17 29:20) y (position 29:19 29:20)
+          (simple-var-ref (position 29:17 29:18) r (position 29:17 29:18))))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) y (position 30:16 30:17)))))
+    (var-def (position 31:5 31:34)
+      (variable (position 31:5 31:34) stuff (position 31:13 31:18) (type
+        (union-type (position 31:5 31:12)
+          (value-type (position 31:5 31:11) string)
+          (value-type (position 31:11 31:12) null))) (expr
+        (index-based-access (position 31:21 31:33)
+          (simple-var-ref (position 31:21 31:22) r (position 31:21 31:22))
+          (literal (position 31:23 31:32) x-stuff)))))
+    (expression-stmt (position 32:5 32:23)
+      (invocation (position 32:5 32:22) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:21) stuff (position 32:16 32:21)))))
   )
 )

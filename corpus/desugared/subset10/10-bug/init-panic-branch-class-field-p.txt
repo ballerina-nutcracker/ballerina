@@ -1,29 +1,31 @@
-(package
-  (class-definition Holder
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable flag (type
-        (value-type boolean)))) (
-      (value-type null))
-      (block-function-body
-        (if
-          (simple-var-ref flag)
-          (block-stmt
-            (assignment
-              (index-based-access
-                (simple-var-ref self)
-                (literal x))
-              (literal 1))) (
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal cannot initialize))))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (user-defined-type Holder)) (expr
-          (new (
-            (literal false)))))))))
+(package (position unknown)
+  (class-definition (position 18:1 28:2) Holder (position 18:7 18:13)
+    (variable (position 19:5 19:17) x (position 19:15 19:16) (type
+      (value-type (position 19:11 19:14) int)))
+    (function (position 21:5 27:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:31) flag (position 21:27 21:31) (type
+        (value-type (position 21:19 21:26) boolean)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:33 27:6)
+        (if (position 22:9 26:10)
+          (simple-var-ref (position 22:12 22:16) flag (position 22:12 22:16))
+          (block-stmt (position 22:17 24:10)
+            (assignment (position 23:13 23:24)
+              (index-based-access (position 23:13 23:19)
+                (simple-var-ref (position 23:13 23:17) self (position 23:13 23:17))
+                (literal (position 23:13 23:19) x))
+              (literal (position 23:22 23:23) 1))) (
+          (block-stmt (position 24:16 26:10)
+            (panic (position 25:13 25:46)
+              (error-constructor-expr (position 25:19 25:45) (
+                (literal (position 25:25 25:44) cannot initialize))))))))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (var-def (position 31:5 31:28)
+        (variable (position 31:5 31:28) _ (position 31:12 31:13) (type
+          (user-defined-type (position 31:5 31:11) Holder (position 31:5 31:11))) (expr
+          (new (position 31:16 31:27) (
+            (literal (position 31:21 31:26) false)))))))))

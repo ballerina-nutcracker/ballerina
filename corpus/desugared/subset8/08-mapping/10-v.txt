@@ -1,36 +1,41 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (match
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2)))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal working)))))))
-      (match
-        (index-based-access
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (literal b))
-        (match-clause
-          (const-pattern
-            (literal 2))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal working))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 30:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 30:2)
+      (match (position 20:5 24:6)
+        (mapping-constructor-expr (position 20:11 20:23)
+          (key-value (position 20:12 20:16)
+            (key (position 20:12 20:13)
+              (literal (position 20:12 20:13) a))
+            (literal (position 20:15 20:16) 1))
+          (key-value (position 20:18 20:22)
+            (key (position 20:18 20:19)
+              (literal (position 20:18 20:19) b))
+            (literal (position 20:21 20:22) 2)))
+        (match-clause (position 21:9 23:10)
+          (wildcard-match-pattern (position 21:9 21:10))
+          (block-stmt (position 21:14 23:10)
+            (expression-stmt (position 22:13 22:35)
+              (invocation (position 22:13 22:34) io (position 22:13 22:15) println (position 22:16 22:23) (
+                (literal (position 22:24 22:33) working)))))))
+      (match (position 25:5 29:6)
+        (index-based-access (position 25:11 25:25)
+          (mapping-constructor-expr (position 25:11 25:23)
+            (key-value (position 25:12 25:16)
+              (key (position 25:12 25:13)
+                (literal (position 25:12 25:13) a))
+              (literal (position 25:15 25:16) 1))
+            (key-value (position 25:18 25:22)
+              (key (position 25:18 25:19)
+                (literal (position 25:18 25:19) b))
+              (literal (position 25:21 25:22) 2)))
+          (literal (position 25:11 25:25) b))
+        (match-clause (position 26:9 28:10)
+          (const-pattern (position 26:9 26:10)
+            (literal (position 26:9 26:10) 2))
+          (block-stmt (position 26:14 28:10)
+            (expression-stmt (position 27:13 27:35)
+              (invocation (position 27:13 27:34) io (position 27:13 27:15) println (position 27:16 27:23) (
+                (literal (position 27:24 27:33) working))))))))))

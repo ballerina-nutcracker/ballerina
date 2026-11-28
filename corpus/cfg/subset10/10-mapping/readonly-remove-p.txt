@@ -1,32 +1,34 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
+    (var-def (position 22:5 22:40)
+      (variable (position 22:5 22:40) m (position 22:14 22:15) (type
+        (constrained-type (position 22:5 22:13)
+          (builtin-ref-type (position 22:5 22:13) map)
+          (value-type (position 22:9 22:12) int))) (expr
+        (mapping-constructor-expr (position 22:18 22:39)
           (readonly-fields a)
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))))))
-    (var-def
-      (variable removed (type
-        (value-type int)) (expr
-        (invocation lang.map remove (
-          (simple-var-ref m)
-          (literal b))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref removed))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (invocation lang.map remove (
-          (simple-var-ref m)
-          (literal a))))))
+          (key-value (position 22:19 22:32)
+            (key (position 22:28 22:29)
+              (literal (position 22:28 22:29) a))
+            (literal (position 22:31 22:32) 1))
+          (key-value (position 22:34 22:38)
+            (key (position 22:34 22:35)
+              (literal (position 22:34 22:35) b))
+            (literal (position 22:37 22:38) 2))))))
+    (var-def (position 23:5 23:33)
+      (variable (position 23:5 23:33) removed (position 23:9 23:16) (type
+        (value-type (position 23:5 23:8) int)) (expr
+        (invocation (position 23:19 23:32) lang.map (position 23:19 23:32) remove (position 23:21 23:27) (
+          (simple-var-ref (position 23:19 23:20) m (position 23:19 23:20))
+          (literal (position 23:28 23:31) b))))))
+    (expression-stmt (position 24:5 24:25)
+      (invocation (position 24:5 24:24) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:23) removed (position 24:16 24:23)))))
+    (var-def (position 25:5 25:27)
+      (variable (position 25:5 25:27) _ (position 25:9 25:10) (type
+        (value-type (position 25:5 25:8) int)) (expr
+        (invocation (position 25:13 25:26) lang.map (position 25:13 25:26) remove (position 25:15 25:21) (
+          (simple-var-ref (position 25:13 25:14) m (position 25:13 25:14))
+          (literal (position 25:22 25:25) a))))))
   )
 )

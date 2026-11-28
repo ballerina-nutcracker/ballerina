@@ -1,25 +1,27 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation loop (
-          (literal 8))))))
-  (function loop (
-    (variable to (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (binary-expr ..<
-          (literal 2)
-          (simple-var-ref to))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i)))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:13)
+        (invocation (position 21:5 21:12) loop (position 21:5 21:9) (
+          (literal (position 21:10 21:11) 8))))))
+  (function (position 23:1 32:2) loop (position 23:17 23:21) (
+    (variable (position 23:22 23:28) to (position 23:26 23:28) (type
+      (value-type (position 23:22 23:25) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:30 32:2)
+      (foreach (position 24:5 31:6)
+        (var-def (position 24:13 24:18)
+          (variable (position 24:13 24:18) i (position 24:17 24:18) (type
+            (value-type (position 24:13 24:16) int))))
+        (binary-expr (position 24:22 24:30) ..<
+          (literal (position 24:22 24:23) 2)
+          (simple-var-ref (position 24:28 24:30) to (position 24:28 24:30)))
+        (block-stmt (position 24:31 31:6)
+          (expression-stmt (position 25:9 25:23)
+            (invocation (position 25:9 25:22) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (simple-var-ref (position 25:20 25:21) i (position 25:20 25:21))))))))))

@@ -1,57 +1,59 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation foo (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation foo (
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation foo (
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation foo (
-            (literal 4))))))))
-  (function foo (
-    (variable x (type
-      (value-type int)))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref x)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (const-pattern
-            (literal 2))
-          (const-pattern
-            (literal 3))
-          (block-stmt
-            (match
-              (binary-expr +
-                (simple-var-ref x)
-                (simple-var-ref x))
-              (match-clause
-                (const-pattern
-                  (literal 2))
-                (block-stmt
-                  (return
-                    (literal 1 + 1))))
-              (match-clause
-                (const-pattern
-                  (literal 4))
-                (block-stmt
-                  (return
-                    (literal 2 + 2)))))
-            (return
-              (literal 3)))))
-      (return
-        (literal miss)))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (expression-stmt (position 21:5 21:24)
+        (invocation (position 21:5 21:23) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:22) foo (position 21:16 21:19) (
+            (literal (position 21:20 21:21) 1))))))
+      (expression-stmt (position 22:5 22:24)
+        (invocation (position 22:5 22:23) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:22) foo (position 22:16 22:19) (
+            (literal (position 22:20 22:21) 2))))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:22) foo (position 23:16 23:19) (
+            (literal (position 23:20 23:21) 3))))))
+      (expression-stmt (position 24:5 24:24)
+        (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:22) foo (position 24:16 24:19) (
+            (literal (position 24:20 24:21) 4))))))))
+  (function (position 27:1 42:2) foo (position 27:17 27:20) (
+    (variable (position 27:21 27:26) x (position 27:25 27:26) (type
+      (value-type (position 27:21 27:24) int)))) (
+    (return-type-desc (position 27:36 27:42)
+      (value-type (position 27:36 27:42) string)))
+    (block-function-body (position 27:43 42:2)
+      (match (position 28:5 40:6)
+        (simple-var-ref (position 28:11 28:12) x (position 28:11 28:12))
+        (match-clause (position 29:9 39:10)
+          (const-pattern (position 29:9 29:10)
+            (literal (position 29:9 29:10) 1))
+          (const-pattern (position 29:11 29:12)
+            (literal (position 29:11 29:12) 2))
+          (const-pattern (position 29:13 29:14)
+            (literal (position 29:13 29:14) 3))
+          (block-stmt (position 29:18 39:10)
+            (match (position 30:13 37:14)
+              (binary-expr (position 30:19 30:24) +
+                (simple-var-ref (position 30:19 30:20) x (position 30:19 30:20))
+                (simple-var-ref (position 30:23 30:24) x (position 30:23 30:24)))
+              (match-clause (position 31:17 33:18)
+                (const-pattern (position 31:17 31:18)
+                  (literal (position 31:17 31:18) 2))
+                (block-stmt (position 31:22 33:18)
+                  (return (position 32:21 32:36)
+                    (literal (position 32:28 32:35) 1 + 1))))
+              (match-clause (position 34:17 36:18)
+                (const-pattern (position 34:17 34:18)
+                  (literal (position 34:17 34:18) 4))
+                (block-stmt (position 34:22 36:18)
+                  (return (position 35:21 35:36)
+                    (literal (position 35:28 35:35) 2 + 2)))))
+            (return (position 38:13 38:24)
+              (literal (position 38:20 38:23) 3)))))
+      (return (position 41:5 41:19)
+        (literal (position 41:12 41:18) miss)))))

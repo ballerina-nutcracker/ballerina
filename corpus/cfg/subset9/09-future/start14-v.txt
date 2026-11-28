@@ -1,35 +1,36 @@
 (Client
   ($remote$value
     (bb0 () ()
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal answer)
-            (literal 42))))
+      (return (position 20:9 20:29)
+        (mapping-constructor-expr (position 20:16 20:28)
+          (key-value (position 20:17 20:27)
+            (key (position 20:17 20:23)
+              (literal (position 20:17 20:23) answer))
+            (literal (position 20:25 20:27) 42))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable result (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (checked-expr
-          (invocation valueFromLock ())))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref result)
-          (literal answer)))))
+    (var-def (position 33:5 33:45)
+      (variable (position 33:5 33:45) result (position 33:14 33:20) (type
+        (constrained-type (position 33:5 33:13)
+          (builtin-ref-type (position 33:5 33:13) map)
+          (value-type (position 33:9 33:12) int))) (expr
+        (checked-expr (position 33:23 33:44)
+          (invocation (position 33:29 33:44) valueFromLock (position 33:29 33:42) ())))))
+    (expression-stmt (position 34:5 34:34)
+      (invocation (position 34:5 34:33) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (index-based-access (position 34:16 34:32)
+          (simple-var-ref (position 34:16 34:22) result (position 34:16 34:22))
+          (literal (position 34:23 34:31) answer)))))
   )
 )
 (valueFromLock
   (bb0 () ()
-    (return
-      (trap-expr
-        (remote-method-call value expr:
-          (simple-var-ref c) ())))
+    (return (position 28:9 28:32)
+      (trap-expr (position 28:16 28:31)
+        (remote-method-call (position 28:21 28:31) value (position 28:24 28:29) expr:
+          (simple-var-ref (position 28:21 28:22) c (position 28:21 28:22)) ())))
   )
 )

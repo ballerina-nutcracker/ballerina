@@ -1,73 +1,78 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition IntList
-    (function init (
-      (variable values (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref values))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal IntList)))))
-  (class-definition StringList
-    (function init (
-      (variable values (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref values))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal StringList)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable arr (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable l (type
-          (union-type
-            (user-defined-type IntList)
-            (user-defined-type StringList))) (expr
-          (new (
-            (invocation map expr:
-              (simple-var-ref arr) (
-              (lambda
-                (function $anonFunc$_0 (
-                  (variable v)) ()
-                  (expr-function-body
-                    (binary-expr +
-                      (simple-var-ref v)
-                      (literal 1)))))))
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref l) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 28:2) IntList (position 19:7 19:14)
+    (function (position 20:5 23:6) init (position 20:14 20:18) (
+      (variable (position 20:19 20:31) values (position 20:25 20:31) (type
+        (array-type (position 20:19 20:24)
+          (value-type (position 20:19 20:22) int) dimensions: 1 ([]))))
+      (variable (position 20:33 20:43) marker (position 20:37 20:43) (type
+        (value-type (position 20:33 20:36) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:45 23:6)
+        (var-def (position 21:9 21:24)
+          (variable (position 21:9 21:24) _ (position 21:13 21:14) (expr
+            (simple-var-ref (position 21:17 21:23) values (position 21:17 21:23)))))
+        (var-def (position 22:9 22:24)
+          (variable (position 22:9 22:24) _ (position 22:13 22:14) (expr
+            (simple-var-ref (position 22:17 22:23) marker (position 22:17 22:23)))))))
+    (function (position 25:5 27:6) kind (position 25:14 25:18) () (
+      (return-type-desc (position 25:29 25:35)
+        (value-type (position 25:29 25:35) string)))
+      (block-function-body (position 25:36 27:6)
+        (return (position 26:9 26:26)
+          (literal (position 26:16 26:25) IntList)))))
+  (class-definition (position 30:1 39:2) StringList (position 30:7 30:17)
+    (function (position 31:5 34:6) init (position 31:14 31:18) (
+      (variable (position 31:19 31:31) values (position 31:25 31:31) (type
+        (array-type (position 31:19 31:24)
+          (value-type (position 31:19 31:22) int) dimensions: 1 ([]))))
+      (variable (position 31:33 31:46) marker (position 31:40 31:46) (type
+        (value-type (position 31:33 31:39) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 31:48 34:6)
+        (var-def (position 32:9 32:24)
+          (variable (position 32:9 32:24) _ (position 32:13 32:14) (expr
+            (simple-var-ref (position 32:17 32:23) values (position 32:17 32:23)))))
+        (var-def (position 33:9 33:24)
+          (variable (position 33:9 33:24) _ (position 33:13 33:14) (expr
+            (simple-var-ref (position 33:17 33:23) marker (position 33:17 33:23)))))))
+    (function (position 36:5 38:6) kind (position 36:14 36:18) () (
+      (return-type-desc (position 36:29 36:35)
+        (value-type (position 36:29 36:35) string)))
+      (block-function-body (position 36:36 38:6)
+        (return (position 37:9 37:29)
+          (literal (position 37:16 37:28) StringList)))))
+  (function (position 41:1 45:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 45:2)
+      (var-def (position 42:5 42:24)
+        (variable (position 42:5 42:24) arr (position 42:11 42:14) (type
+          (array-type (position 42:5 42:10)
+            (value-type (position 42:5 42:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 42:17 42:23)
+            (literal (position 42:18 42:19) 1)
+            (literal (position 42:21 42:22) 2)))))
+      (var-def (position 43:5 43:57)
+        (variable (position 43:5 43:57) l (position 43:24 43:25) (type
+          (union-type (position 43:5 43:23)
+            (user-defined-type (position 43:5 43:12) IntList (position 43:5 43:12))
+            (user-defined-type (position 43:13 43:23) StringList (position 43:13 43:23)))) (expr
+          (new (position 43:28 43:56) (
+            (invocation (position 43:33 43:52) map (position 43:37 43:40) expr:
+              (simple-var-ref (position 43:33 43:36) arr (position 43:33 43:36)) (
+              (lambda (position 43:41 43:51)
+                (function (position 43:41 43:51) $anonFunc$_0 (position <built-in>) (
+                  (variable (position 43:41 43:42) v (position 43:41 43:42))) ()
+                  (expr-function-body (position 43:46 43:51)
+                    (binary-expr (position 43:46 43:51) +
+                      (simple-var-ref (position 43:46 43:47) v (position 43:46 43:47))
+                      (literal (position 43:50 43:51) 1)))))))
+            (literal (position 43:54 43:55) 1))))))
+      (expression-stmt (position 44:5 44:26)
+        (invocation (position 44:5 44:25) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (invocation (position 44:16 44:24) kind (position 44:18 44:22) expr:
+            (simple-var-ref (position 44:16 44:17) l (position 44:16 44:17)) ())))))))

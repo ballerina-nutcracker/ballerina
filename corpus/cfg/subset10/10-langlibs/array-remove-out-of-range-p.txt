@@ -1,17 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.array remove (
-        (simple-var-ref arr)
-        (literal 9))))
+    (var-def (position 18:5 18:27)
+      (variable (position 18:5 18:27) arr (position 18:11 18:14) (type
+        (array-type (position 18:5 18:10)
+          (value-type (position 18:5 18:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 18:17 18:26)
+          (literal (position 18:18 18:19) 1)
+          (literal (position 18:21 18:22) 2)
+          (literal (position 18:24 18:25) 3)))))
+    (assignment (position 19:5 19:23)
+      (wildcard-binding-pattern (position 19:5 19:6))
+      (invocation (position 19:9 19:22) lang.array (position 19:9 19:22) remove (position 19:13 19:19) (
+        (simple-var-ref (position 19:9 19:12) arr (position 19:9 19:12))
+        (literal (position 19:20 19:21) 9))))
   )
 )

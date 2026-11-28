@@ -1,194 +1,213 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo1 (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo2 (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo2 (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo3 (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))
-      (expression-stmt
-        (invocation foo3 (
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 3))))))))
-  (function foo (
-    (variable a (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref a)
-          (record-type
-            (field a
-              (value-type int))
-            (field b
-              (value-type int))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal unexpected))))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (literal any)))))))
-  (function foo1 (
-    (variable c (type
-      (record-type
-        (field a
-          (value-type any)))))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref c)
-          (record-type
-            (field a
-              (value-type int))
-            (field b
-              (value-type int))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal unexpected))))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (simple-var-ref c)
-            (record-type
-              (field a
-                (finite-type
-                  (literal 2)))
-              (field b
-                (finite-type
-                  (literal 3)))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal unexpected))))) ())
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal { any a; }))))))))
-  (function foo2 (
-    (variable c (type
-      (record-type
-        (field a
-          (value-type any))
-        (field b
-          (value-type any)))))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref c)
-          (record-type
-            (field a
-              (value-type int))
-            (field b
-              (value-type int))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal unexpected))))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (simple-var-ref c)
-            (record-type
-              (field a
-                (finite-type
-                  (literal 2)))
-              (field b
-                (finite-type
-                  (literal 3)))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal unexpected))))) ())
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal {| any a; any b; |}))))))))
-  (function foo3 (
-    (variable c (type
-      (record-type
-        (field a
-          (value-type int))
-        (field b
-          (value-type int)))))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref c)
-          (record-type
-            (field a
-              (finite-type
-                (literal 2)))
-            (field b
-              (finite-type
-                (literal 3)))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal unexpected))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal {| int a; int b; |}))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (expression-stmt (position 20:5 20:23)
+        (invocation (position 20:5 20:22) foo (position 20:5 20:8) (
+          (mapping-constructor-expr (position 20:9 20:21)
+            (key-value (position 20:10 20:14)
+              (key (position 20:10 20:11)
+                (literal (position 20:10 20:11) a))
+              (literal (position 20:13 20:14) 2))
+            (key-value (position 20:16 20:20)
+              (key (position 20:16 20:17)
+                (literal (position 20:16 20:17) b))
+              (literal (position 20:19 20:20) 3))))))
+      (expression-stmt (position 21:5 21:25)
+        (invocation (position 21:5 21:24) foo (position 21:5 21:8) (
+          (mapping-constructor-expr (position 21:9 21:23)
+            (key-value (position 21:10 21:14)
+              (key (position 21:10 21:11)
+                (literal (position 21:10 21:11) a))
+              (literal (position 21:13 21:14) 2))
+            (key-value (position 21:16 21:22)
+              (key (position 21:16 21:19)
+                (literal (position 21:16 21:19) b))
+              (literal (position 21:21 21:22) 3))))))
+      (expression-stmt (position 22:5 22:26)
+        (invocation (position 22:5 22:25) foo1 (position 22:5 22:9) (
+          (mapping-constructor-expr (position 22:10 22:24)
+            (key-value (position 22:11 22:15)
+              (key (position 22:11 22:12)
+                (literal (position 22:11 22:12) a))
+              (literal (position 22:14 22:15) 2))
+            (key-value (position 22:17 22:23)
+              (key (position 22:17 22:20)
+                (literal (position 22:17 22:20) b))
+              (literal (position 22:22 22:23) 3))))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) foo2 (position 23:5 23:9) (
+          (mapping-constructor-expr (position 23:10 23:22)
+            (key-value (position 23:11 23:15)
+              (key (position 23:11 23:12)
+                (literal (position 23:11 23:12) a))
+              (literal (position 23:14 23:15) 2))
+            (key-value (position 23:17 23:21)
+              (key (position 23:17 23:18)
+                (literal (position 23:17 23:18) b))
+              (literal (position 23:20 23:21) 3))))))
+      (expression-stmt (position 24:5 24:26)
+        (invocation (position 24:5 24:25) foo2 (position 24:5 24:9) (
+          (mapping-constructor-expr (position 24:10 24:24)
+            (key-value (position 24:11 24:15)
+              (key (position 24:11 24:12)
+                (literal (position 24:11 24:12) a))
+              (literal (position 24:14 24:15) 2))
+            (key-value (position 24:17 24:23)
+              (key (position 24:17 24:20)
+                (literal (position 24:17 24:20) b))
+              (literal (position 24:22 24:23) 3))))))
+      (expression-stmt (position 25:5 25:24)
+        (invocation (position 25:5 25:23) foo3 (position 25:5 25:9) (
+          (mapping-constructor-expr (position 25:10 25:22)
+            (key-value (position 25:11 25:15)
+              (key (position 25:11 25:12)
+                (literal (position 25:11 25:12) a))
+              (literal (position 25:14 25:15) 2))
+            (key-value (position 25:17 25:21)
+              (key (position 25:17 25:18)
+                (literal (position 25:17 25:18) b))
+              (literal (position 25:20 25:21) 3))))))
+      (expression-stmt (position 26:5 26:26)
+        (invocation (position 26:5 26:25) foo3 (position 26:5 26:9) (
+          (mapping-constructor-expr (position 26:10 26:24)
+            (key-value (position 26:11 26:15)
+              (key (position 26:11 26:12)
+                (literal (position 26:11 26:12) a))
+              (literal (position 26:14 26:15) 2))
+            (key-value (position 26:17 26:23)
+              (key (position 26:17 26:20)
+                (literal (position 26:17 26:20) b))
+              (literal (position 26:22 26:23) 3))))))))
+  (function (position 30:1 35:2) foo (position 30:10 30:13) (
+    (variable (position 30:14 30:19) a (position 30:18 30:19) (type
+      (value-type (position 30:14 30:17) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:21 35:2)
+      (if (position 31:5 33:6)
+        (type-test-expr is (position 31:8 31:37)
+          (simple-var-ref (position 31:8 31:9) a (position 31:8 31:9))
+          (record-type (position 31:13 31:37)
+            (field (position 31:22 31:28) a
+              (value-type (position 31:22 31:25) int))
+            (field (position 31:29 31:35) b
+              (value-type (position 31:29 31:32) int))))
+        (block-stmt (position 31:38 33:6)
+          (expression-stmt (position 32:9 32:34)
+            (invocation (position 32:9 32:33) io (position 32:9 32:11) println (position 32:12 32:19) (
+              (literal (position 32:20 32:32) unexpected))))) ())
+      (block-stmt (position 34:5 35:2)
+        (expression-stmt (position 34:5 34:23)
+          (invocation (position 34:5 34:22) io (position 34:5 34:7) println (position 34:8 34:15) (
+            (literal (position 34:16 34:21) any)))))))
+  (function (position 37:1 45:2) foo1 (position 37:10 37:14) (
+    (variable (position 37:15 37:32) c (position 37:31 37:32) (type
+      (record-type (position 37:15 37:30)
+        (field (position 37:23 37:29) a
+          (value-type (position 37:23 37:26) any)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:34 45:2)
+      (if (position 38:5 40:6)
+        (type-test-expr is (position 38:8 38:37)
+          (simple-var-ref (position 38:8 38:9) c (position 38:8 38:9))
+          (record-type (position 38:13 38:37)
+            (field (position 38:22 38:28) a
+              (value-type (position 38:22 38:25) int))
+            (field (position 38:29 38:35) b
+              (value-type (position 38:29 38:32) int))))
+        (block-stmt (position 38:38 40:6)
+          (expression-stmt (position 39:9 39:34)
+            (invocation (position 39:9 39:33) io (position 39:9 39:11) println (position 39:12 39:19) (
+              (literal (position 39:20 39:32) unexpected))))) ())
+      (block-stmt (position 41:5 45:2)
+        (if (position 41:5 43:6)
+          (type-test-expr is (position 41:8 41:33)
+            (simple-var-ref (position 41:8 41:9) c (position 41:8 41:9))
+            (record-type (position 41:13 41:33)
+              (field (position 41:22 41:26) a
+                (finite-type (position 41:22 41:23)
+                  (literal (position 41:22 41:23) 2)))
+              (field (position 41:27 41:31) b
+                (finite-type (position 41:27 41:28)
+                  (literal (position 41:27 41:28) 3)))))
+          (block-stmt (position 41:34 43:6)
+            (expression-stmt (position 42:9 42:34)
+              (invocation (position 42:9 42:33) io (position 42:9 42:11) println (position 42:12 42:19) (
+                (literal (position 42:20 42:32) unexpected))))) ())
+        (block-stmt (position 44:5 45:2)
+          (expression-stmt (position 44:5 44:30)
+            (invocation (position 44:5 44:29) io (position 44:5 44:7) println (position 44:8 44:15) (
+              (literal (position 44:16 44:28) { any a; }))))))))
+  (function (position 47:1 55:2) foo2 (position 47:10 47:14) (
+    (variable (position 47:15 47:41) c (position 47:40 47:41) (type
+      (record-type (position 47:15 47:39)
+        (field (position 47:24 47:30) a
+          (value-type (position 47:24 47:27) any))
+        (field (position 47:31 47:37) b
+          (value-type (position 47:31 47:34) any)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 47:43 55:2)
+      (if (position 48:5 50:6)
+        (type-test-expr is (position 48:8 48:37)
+          (simple-var-ref (position 48:8 48:9) c (position 48:8 48:9))
+          (record-type (position 48:13 48:37)
+            (field (position 48:22 48:28) a
+              (value-type (position 48:22 48:25) int))
+            (field (position 48:29 48:35) b
+              (value-type (position 48:29 48:32) int))))
+        (block-stmt (position 48:38 50:6)
+          (expression-stmt (position 49:9 49:34)
+            (invocation (position 49:9 49:33) io (position 49:9 49:11) println (position 49:12 49:19) (
+              (literal (position 49:20 49:32) unexpected))))) ())
+      (block-stmt (position 51:5 55:2)
+        (if (position 51:5 53:6)
+          (type-test-expr is (position 51:8 51:33)
+            (simple-var-ref (position 51:8 51:9) c (position 51:8 51:9))
+            (record-type (position 51:13 51:33)
+              (field (position 51:22 51:26) a
+                (finite-type (position 51:22 51:23)
+                  (literal (position 51:22 51:23) 2)))
+              (field (position 51:27 51:31) b
+                (finite-type (position 51:27 51:28)
+                  (literal (position 51:27 51:28) 3)))))
+          (block-stmt (position 51:34 53:6)
+            (expression-stmt (position 52:9 52:34)
+              (invocation (position 52:9 52:33) io (position 52:9 52:11) println (position 52:12 52:19) (
+                (literal (position 52:20 52:32) unexpected))))) ())
+        (block-stmt (position 54:5 55:2)
+          (expression-stmt (position 54:5 54:39)
+            (invocation (position 54:5 54:38) io (position 54:5 54:7) println (position 54:8 54:15) (
+              (literal (position 54:16 54:37) {| any a; any b; |}))))))))
+  (function (position 57:1 64:2) foo3 (position 57:10 57:14) (
+    (variable (position 57:15 57:41) c (position 57:40 57:41) (type
+      (record-type (position 57:15 57:39)
+        (field (position 57:24 57:30) a
+          (value-type (position 57:24 57:27) int))
+        (field (position 57:31 57:37) b
+          (value-type (position 57:31 57:34) int)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 57:43 64:2)
+      (if (position 58:5 63:6)
+        (type-test-expr is (position 58:8 58:33)
+          (simple-var-ref (position 58:8 58:9) c (position 58:8 58:9))
+          (record-type (position 58:13 58:33)
+            (field (position 58:22 58:26) a
+              (finite-type (position 58:22 58:23)
+                (literal (position 58:22 58:23) 2)))
+            (field (position 58:27 58:31) b
+              (finite-type (position 58:27 58:28)
+                (literal (position 58:27 58:28) 3)))))
+        (block-stmt (position 58:34 60:6)
+          (expression-stmt (position 59:9 59:34)
+            (invocation (position 59:9 59:33) io (position 59:9 59:11) println (position 59:12 59:19) (
+              (literal (position 59:20 59:32) unexpected))))) (
+        (block-stmt (position 61:10 63:6)
+          (expression-stmt (position 62:9 62:43)
+            (invocation (position 62:9 62:42) io (position 62:9 62:11) println (position 62:12 62:19) (
+              (literal (position 62:20 62:41) {| int a; int b; |}))))))))))

@@ -1,103 +1,110 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Plain
-    (variable x (type
-      (value-type int)) (expr
-      (literal 1)))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (return
-          (field-based-access x
-            (simple-var-ref self))))))
-  (class-definition WithArgs
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable x (type
-        (value-type int)))
-      (variable label (type
-        (value-type string)) (expr
-        (literal l)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access x
-            (simple-var-ref self))
-          (binary-expr -
-            (binary-expr +
-              (simple-var-ref x)
-              (invocation length expr:
-                (simple-var-ref label) ()))
-            (literal 1)))))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr *
-            (field-based-access x
-              (simple-var-ref self))
-            (literal 10))))))
-  (class-definition Fallible
-    (variable x (type
-      (value-type int)))
-    (function init () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (assignment
-          (field-based-access x
-            (simple-var-ref self))
-          (literal 3))))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr *
-            (field-based-access x
-              (simple-var-ref self))
-            (literal 100))))))
-  (function total (
-    (variable p (type
-      (user-defined-type Plain)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (invocation get expr:
-          (simple-var-ref p) ()))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Plain)) (expr
-          (new
-            (user-defined-type WithArgs) (
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation get expr:
-            (simple-var-ref p) ()))))
-      (var-def
-        (variable w (type
-          (user-defined-type WithArgs)) (expr
-          (new
-            (user-defined-type Plain) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation get expr:
-            (simple-var-ref w) ()))))
-      (var-def
-        (variable f (type
-          (user-defined-type Fallible)) (expr
-          (checked-expr
-            (new
-              (user-defined-type Fallible) ())))))
-      (expression-stmt
-        (invocation io println (
-          (invocation total (
-            (simple-var-ref f)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 25:2) Plain (position 19:7 19:12)
+    (variable (position 20:5 20:15) x (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)) (expr
+      (literal (position 20:13 20:14) 1)))
+    (function (position 22:5 24:6) get (position 22:14 22:17) () (
+      (return-type-desc (position 22:28 22:31)
+        (value-type (position 22:28 22:31) int)))
+      (block-function-body (position 22:32 24:6)
+        (return (position 23:9 23:23)
+          (field-based-access (position 23:16 23:22) x (position 23:21 23:22)
+            (simple-var-ref (position 23:16 23:20) self (position 23:16 23:20)))))))
+  (class-definition (position 27:1 37:2) WithArgs (position 27:7 27:15)
+    (variable (position 28:5 28:11) x (position 28:9 28:10) (type
+      (value-type (position 28:5 28:8) int)))
+    (function (position 30:5 32:6) init (position 30:14 30:18) (
+      (variable (position 30:19 30:24) x (position 30:23 30:24) (type
+        (value-type (position 30:19 30:22) int)))
+      (variable (position 30:26 30:44) label (position 30:33 30:38) (type
+        (value-type (position 30:26 30:32) string)) (expr
+        (literal (position 30:41 30:44) l)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 30:46 32:6)
+        (assignment (position 31:9 31:41)
+          (field-based-access (position 31:9 31:15) x (position 31:14 31:15)
+            (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+          (binary-expr (position 31:18 31:40) -
+            (binary-expr (position 31:18 31:36) +
+              (simple-var-ref (position 31:18 31:19) x (position 31:18 31:19))
+              (invocation (position 31:22 31:36) length (position 31:28 31:34) expr:
+                (simple-var-ref (position 31:22 31:27) label (position 31:22 31:27)) ()))
+            (literal (position 31:39 31:40) 1)))))
+    (function (position 34:5 36:6) get (position 34:14 34:17) () (
+      (return-type-desc (position 34:28 34:31)
+        (value-type (position 34:28 34:31) int)))
+      (block-function-body (position 34:32 36:6)
+        (return (position 35:9 35:28)
+          (binary-expr (position 35:16 35:27) *
+            (field-based-access (position 35:16 35:22) x (position 35:21 35:22)
+              (simple-var-ref (position 35:16 35:20) self (position 35:16 35:20)))
+            (literal (position 35:25 35:27) 10))))))
+  (class-definition (position 39:1 49:2) Fallible (position 39:7 39:15)
+    (variable (position 40:5 40:11) x (position 40:9 40:10) (type
+      (value-type (position 40:5 40:8) int)))
+    (function (position 42:5 44:6) init (position 42:14 42:18) () (
+      (return-type-desc (position 42:29 42:35)
+        (union-type (position 42:29 42:35)
+          (error-type (position 42:29 42:34))
+          (value-type (position 42:34 42:35) null))))
+      (block-function-body (position 42:36 44:6)
+        (assignment (position 43:9 43:20)
+          (field-based-access (position 43:9 43:15) x (position 43:14 43:15)
+            (simple-var-ref (position 43:9 43:13) self (position 43:9 43:13)))
+          (literal (position 43:18 43:19) 3))))
+    (function (position 46:5 48:6) get (position 46:14 46:17) () (
+      (return-type-desc (position 46:28 46:31)
+        (value-type (position 46:28 46:31) int)))
+      (block-function-body (position 46:32 48:6)
+        (return (position 47:9 47:29)
+          (binary-expr (position 47:16 47:28) *
+            (field-based-access (position 47:16 47:22) x (position 47:21 47:22)
+              (simple-var-ref (position 47:16 47:20) self (position 47:16 47:20)))
+            (literal (position 47:25 47:28) 100))))))
+  (function (position 51:1 53:2) total (position 51:10 51:15) (
+    (variable (position 51:16 51:23) p (position 51:22 51:23) (type
+      (user-defined-type (position 51:16 51:21) Plain (position 51:16 51:21))))) (
+    (return-type-desc (position 51:33 51:36)
+      (value-type (position 51:33 51:36) int)))
+    (block-function-body (position 51:37 53:2)
+      (return (position 52:5 52:20)
+        (invocation (position 52:12 52:19) get (position 52:14 52:17) expr:
+          (simple-var-ref (position 52:12 52:13) p (position 52:12 52:13)) ()))))
+  (function (position 55:1 62:2) main (position 55:17 55:21) () (
+    (return-type-desc (position 55:32 55:38)
+      (union-type (position 55:32 55:38)
+        (error-type (position 55:32 55:37))
+        (value-type (position 55:37 55:38) null))))
+    (block-function-body (position 55:39 62:2)
+      (var-def (position 56:5 56:31)
+        (variable (position 56:5 56:31) p (position 56:11 56:12) (type
+          (user-defined-type (position 56:5 56:10) Plain (position 56:5 56:10))) (expr
+          (new (position 56:15 56:30)
+            (user-defined-type (position 56:19 56:27) WithArgs (position 56:19 56:27)) (
+            (literal (position 56:28 56:29) 2))))))
+      (expression-stmt (position 57:5 57:25)
+        (invocation (position 57:5 57:24) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (invocation (position 57:16 57:23) get (position 57:18 57:21) expr:
+            (simple-var-ref (position 57:16 57:17) p (position 57:16 57:17)) ()))))
+      (var-def (position 58:5 58:30)
+        (variable (position 58:5 58:30) w (position 58:14 58:15) (type
+          (user-defined-type (position 58:5 58:13) WithArgs (position 58:5 58:13))) (expr
+          (new (position 58:18 58:29)
+            (user-defined-type (position 58:22 58:27) Plain (position 58:22 58:27)) ()))))
+      (expression-stmt (position 59:5 59:25)
+        (invocation (position 59:5 59:24) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (invocation (position 59:16 59:23) get (position 59:18 59:21) expr:
+            (simple-var-ref (position 59:16 59:17) w (position 59:16 59:17)) ()))))
+      (var-def (position 60:5 60:39)
+        (variable (position 60:5 60:39) f (position 60:14 60:15) (type
+          (user-defined-type (position 60:5 60:13) Fallible (position 60:5 60:13))) (expr
+          (checked-expr (position 60:18 60:38)
+            (new (position 60:24 60:38)
+              (user-defined-type (position 60:28 60:36) Fallible (position 60:28 60:36)) ())))))
+      (expression-stmt (position 61:5 61:26)
+        (invocation (position 61:5 61:25) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (invocation (position 61:16 61:24) total (position 61:16 61:21) (
+            (simple-var-ref (position 61:22 61:23) f (position 61:22 61:23))))))))))

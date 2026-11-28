@@ -1,22 +1,22 @@
 (bumpBy
   (bb0 () ()
-    (assignment
-      (simple-var-ref counter)
-      (binary-expr +
-        (simple-var-ref counter)
-        (simple-var-ref amount)))
+    (assignment (position 23:9 23:36)
+      (simple-var-ref (position 23:9 23:16) counter (position 23:9 23:16))
+      (binary-expr (position 23:19 23:35) +
+        (simple-var-ref (position 23:19 23:26) counter (position 23:19 23:26))
+        (simple-var-ref (position 23:29 23:35) amount (position 23:29 23:35))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation bumpBy (
-        (literal 5))))
-    (expression-stmt
-      (invocation bumpBy (
-        (literal 7))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref counter))))
+    (expression-stmt (position 28:5 28:15)
+      (invocation (position 28:5 28:14) bumpBy (position 28:5 28:11) (
+        (literal (position 28:12 28:13) 5))))
+    (expression-stmt (position 29:5 29:15)
+      (invocation (position 29:5 29:14) bumpBy (position 29:5 29:11) (
+        (literal (position 29:12 29:13) 7))))
+    (expression-stmt (position 31:9 31:29)
+      (invocation (position 31:9 31:28) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (simple-var-ref (position 31:20 31:27) counter (position 31:20 31:27)))))
   )
 )

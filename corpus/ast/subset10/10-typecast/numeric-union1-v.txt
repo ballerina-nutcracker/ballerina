@@ -1,182 +1,183 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const C (
-    (union-type
-      (value-type int)
-      (value-type null))) (
-    (type-conversion-expr
-      (literal 2.7)
-      (union-type
-        (value-type int)
-        (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (value-type float)) (expr
-          (literal 2.7))))
-      (var-def
-        (variable n (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (type-conversion-expr
-            (simple-var-ref f)
-            (union-type
-              (value-type int)
-              (value-type null))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))
-      (var-def
-        (variable a (type
-          (value-type anydata)) (expr
-          (literal 2.7))))
-      (var-def
-        (variable s (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (type-conversion-expr
-            (simple-var-ref a)
-            (union-type
-              (value-type int)
-              (value-type string))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s))))
-      (var-def
-        (variable b (type
-          (value-type any)) (expr
-          (literal 200.0))))
-      (var-def
-        (variable bs (type
-          (union-type
-            (value-type byte)
-            (value-type string))) (expr
-          (type-conversion-expr
-            (simple-var-ref b)
-            (union-type
-              (value-type byte)
-              (value-type string))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref bs))))
-      (var-def
-        (variable d (type
-          (value-type decimal)) (expr
-          (literal 3.5d))))
-      (var-def
-        (variable fl (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (type-conversion-expr
-            (simple-var-ref d)
-            (union-type
-              (value-type float)
-              (value-type null))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref fl))))
-      (var-def
-        (variable i (type
-          (value-type any)) (expr
-          (literal 7))))
-      (var-def
-        (variable db (type
-          (union-type
-            (value-type decimal)
-            (value-type boolean))) (expr
-          (type-conversion-expr
-            (simple-var-ref i)
-            (union-type
-              (value-type decimal)
-              (value-type boolean))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref db))))
-      (var-def
-        (variable c (type
-          (value-type any)) (expr
-          (literal 5))))
-      (var-def
-        (variable fs (type
-          (union-type
-            (value-type float)
-            (value-type string))) (expr
-          (type-conversion-expr
-            (simple-var-ref c)
-            (union-type
-              (value-type float)
-              (value-type string))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref fs))))
-      (var-def
-        (variable af (type
-          (value-type any)) (expr
-          (literal 2.7))))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref af)
-            (union-type
-              (union-type
-                (union-type
-                  (value-type int)
-                  (value-type float))
-                (value-type boolean))
-              (value-type null))))))
-      (var-def
-        (variable ai (type
-          (value-type any)) (expr
-          (literal 5))))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref ai)
-            (union-type
-              (union-type
-                (union-type
-                  (value-type int)
-                  (value-type float))
-                (value-type boolean))
-              (value-type null))))))
-      (var-def
-        (variable ab (type
-          (value-type any)) (expr
-          (literal true))))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref ab)
-            (union-type
-              (union-type
-                (union-type
-                  (value-type int)
-                  (value-type float))
-                (value-type boolean))
-              (value-type null))))))
-      (var-def
-        (variable an (type
-          (value-type any)) (expr
-          (literal <nil>))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (type-conversion-expr
-              (simple-var-ref an)
-              (union-type
-                (union-type
-                  (union-type
-                    (value-type int)
-                    (value-type float))
-                  (value-type boolean))
-                (value-type null)))
-            (value-type null)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (const (position 20:1 20:26) C (position 20:12 20:13) (
+    (union-type (position 20:7 20:11)
+      (value-type (position 20:7 20:10) int)
+      (value-type (position 20:10 20:11) null))) (
+    (type-conversion-expr (position 20:16 20:25)
+      (literal (position 20:22 20:25) 2.7)
+      (union-type (position 20:17 20:21)
+        (value-type (position 20:17 20:20) int)
+        (value-type (position 20:20 20:21) null)))))
+  (function (position 22:1 60:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 60:2)
+      (var-def (position 23:5 23:19)
+        (variable (position 23:5 23:19) f (position 23:11 23:12) (type
+          (value-type (position 23:5 23:10) float)) (expr
+          (literal (position 23:15 23:18) 2.7))))
+      (var-def (position 24:5 24:22)
+        (variable (position 24:5 24:22) n (position 24:10 24:11) (type
+          (union-type (position 24:5 24:9)
+            (value-type (position 24:5 24:8) int)
+            (value-type (position 24:8 24:9) null))) (expr
+          (type-conversion-expr (position 24:14 24:21)
+            (simple-var-ref (position 24:20 24:21) f (position 24:20 24:21))
+            (union-type (position 24:15 24:19)
+              (value-type (position 24:15 24:18) int)
+              (value-type (position 24:18 24:19) null))))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) n (position 25:16 25:17)))))
+      (var-def (position 27:5 27:21)
+        (variable (position 27:5 27:21) a (position 27:13 27:14) (type
+          (value-type (position 27:5 27:12) anydata)) (expr
+          (literal (position 27:17 27:20) 2.7))))
+      (var-def (position 28:5 28:34)
+        (variable (position 28:5 28:34) s (position 28:16 28:17) (type
+          (union-type (position 28:5 28:15)
+            (value-type (position 28:5 28:8) int)
+            (value-type (position 28:9 28:15) string))) (expr
+          (type-conversion-expr (position 28:20 28:33)
+            (simple-var-ref (position 28:32 28:33) a (position 28:32 28:33))
+            (union-type (position 28:21 28:31)
+              (value-type (position 28:21 28:24) int)
+              (value-type (position 28:25 28:31) string))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) s (position 29:16 29:17)))))
+      (var-def (position 31:5 31:19)
+        (variable (position 31:5 31:19) b (position 31:9 31:10) (type
+          (value-type (position 31:5 31:8) any)) (expr
+          (literal (position 31:13 31:18) 200.0))))
+      (var-def (position 32:5 32:37)
+        (variable (position 32:5 32:37) bs (position 32:17 32:19) (type
+          (union-type (position 32:5 32:16)
+            (value-type (position 32:5 32:9) byte)
+            (value-type (position 32:10 32:16) string))) (expr
+          (type-conversion-expr (position 32:22 32:36)
+            (simple-var-ref (position 32:35 32:36) b (position 32:35 32:36))
+            (union-type (position 32:23 32:34)
+              (value-type (position 32:23 32:27) byte)
+              (value-type (position 32:28 32:34) string))))))
+      (expression-stmt (position 33:5 33:20)
+        (invocation (position 33:5 33:19) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:18) bs (position 33:16 33:18)))))
+      (var-def (position 35:5 35:22)
+        (variable (position 35:5 35:22) d (position 35:13 35:14) (type
+          (value-type (position 35:5 35:12) decimal)) (expr
+          (literal (position 35:17 35:21) 3.5d))))
+      (var-def (position 36:5 36:27)
+        (variable (position 36:5 36:27) fl (position 36:12 36:14) (type
+          (union-type (position 36:5 36:11)
+            (value-type (position 36:5 36:10) float)
+            (value-type (position 36:10 36:11) null))) (expr
+          (type-conversion-expr (position 36:17 36:26)
+            (simple-var-ref (position 36:25 36:26) d (position 36:25 36:26))
+            (union-type (position 36:18 36:24)
+              (value-type (position 36:18 36:23) float)
+              (value-type (position 36:23 36:24) null))))))
+      (expression-stmt (position 37:5 37:20)
+        (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:18) fl (position 37:16 37:18)))))
+      (var-def (position 39:5 39:15)
+        (variable (position 39:5 39:15) i (position 39:9 39:10) (type
+          (value-type (position 39:5 39:8) any)) (expr
+          (literal (position 39:13 39:14) 7))))
+      (var-def (position 40:5 40:45)
+        (variable (position 40:5 40:45) db (position 40:21 40:23) (type
+          (union-type (position 40:5 40:20)
+            (value-type (position 40:5 40:12) decimal)
+            (value-type (position 40:13 40:20) boolean))) (expr
+          (type-conversion-expr (position 40:26 40:44)
+            (simple-var-ref (position 40:43 40:44) i (position 40:43 40:44))
+            (union-type (position 40:27 40:42)
+              (value-type (position 40:27 40:34) decimal)
+              (value-type (position 40:35 40:42) boolean))))))
+      (expression-stmt (position 41:5 41:20)
+        (invocation (position 41:5 41:19) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:18) db (position 41:16 41:18)))))
+      (var-def (position 43:5 43:15)
+        (variable (position 43:5 43:15) c (position 43:9 43:10) (type
+          (value-type (position 43:5 43:8) any)) (expr
+          (literal (position 43:13 43:14) 5))))
+      (var-def (position 44:5 44:39)
+        (variable (position 44:5 44:39) fs (position 44:18 44:20) (type
+          (union-type (position 44:5 44:17)
+            (value-type (position 44:5 44:10) float)
+            (value-type (position 44:11 44:17) string))) (expr
+          (type-conversion-expr (position 44:23 44:38)
+            (simple-var-ref (position 44:37 44:38) c (position 44:37 44:38))
+            (union-type (position 44:24 44:36)
+              (value-type (position 44:24 44:29) float)
+              (value-type (position 44:30 44:36) string))))))
+      (expression-stmt (position 45:5 45:20)
+        (invocation (position 45:5 45:19) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (simple-var-ref (position 45:16 45:18) fs (position 45:16 45:18)))))
+      (var-def (position 47:5 47:18)
+        (variable (position 47:5 47:18) af (position 47:9 47:11) (type
+          (value-type (position 47:5 47:8) any)) (expr
+          (literal (position 47:14 47:17) 2.7))))
+      (expression-stmt (position 48:5 48:42)
+        (invocation (position 48:5 48:41) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (type-conversion-expr (position 48:16 48:40)
+            (simple-var-ref (position 48:38 48:40) af (position 48:38 48:40))
+            (union-type (position 48:17 48:37)
+              (union-type (position 48:17 48:34)
+                (union-type (position 48:17 48:26)
+                  (value-type (position 48:17 48:20) int)
+                  (value-type (position 48:21 48:26) float))
+                (value-type (position 48:27 48:34) boolean))
+              (value-type (position 48:35 48:37) null))))))
+      (var-def (position 50:5 50:16)
+        (variable (position 50:5 50:16) ai (position 50:9 50:11) (type
+          (value-type (position 50:5 50:8) any)) (expr
+          (literal (position 50:14 50:15) 5))))
+      (expression-stmt (position 51:5 51:42)
+        (invocation (position 51:5 51:41) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (type-conversion-expr (position 51:16 51:40)
+            (simple-var-ref (position 51:38 51:40) ai (position 51:38 51:40))
+            (union-type (position 51:17 51:37)
+              (union-type (position 51:17 51:34)
+                (union-type (position 51:17 51:26)
+                  (value-type (position 51:17 51:20) int)
+                  (value-type (position 51:21 51:26) float))
+                (value-type (position 51:27 51:34) boolean))
+              (value-type (position 51:35 51:37) null))))))
+      (var-def (position 53:5 53:19)
+        (variable (position 53:5 53:19) ab (position 53:9 53:11) (type
+          (value-type (position 53:5 53:8) any)) (expr
+          (literal (position 53:14 53:18) true))))
+      (expression-stmt (position 54:5 54:42)
+        (invocation (position 54:5 54:41) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (type-conversion-expr (position 54:16 54:40)
+            (simple-var-ref (position 54:38 54:40) ab (position 54:38 54:40))
+            (union-type (position 54:17 54:37)
+              (union-type (position 54:17 54:34)
+                (union-type (position 54:17 54:26)
+                  (value-type (position 54:17 54:20) int)
+                  (value-type (position 54:21 54:26) float))
+                (value-type (position 54:27 54:34) boolean))
+              (value-type (position 54:35 54:37) null))))))
+      (var-def (position 56:5 56:17)
+        (variable (position 56:5 56:17) an (position 56:9 56:11) (type
+          (value-type (position 56:5 56:8) any)) (expr
+          (literal (position 56:14 56:16) <nil>))))
+      (expression-stmt (position 57:5 57:48)
+        (invocation (position 57:5 57:47) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (type-test-expr is (position 57:16 57:46)
+            (type-conversion-expr (position 57:16 57:40)
+              (simple-var-ref (position 57:38 57:40) an (position 57:38 57:40))
+              (union-type (position 57:17 57:37)
+                (union-type (position 57:17 57:34)
+                  (union-type (position 57:17 57:26)
+                    (value-type (position 57:17 57:20) int)
+                    (value-type (position 57:21 57:26) float))
+                  (value-type (position 57:27 57:34) boolean))
+                (value-type (position 57:35 57:37) null)))
+            (value-type (position 57:44 57:46) null)))))
+      (expression-stmt (position 59:5 59:19)
+        (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (simple-var-ref (position 59:16 59:17) C (position 59:16 59:17))))))))

@@ -1,28 +1,28 @@
 (foo
   (bb0 () (bb2 bb3 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 30:11 30:12) v (position 30:11 30:12))
   )
   (bb1 (bb2 bb3 bb0) ())
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal zero))))
+    (expression-stmt (position 32:13 32:32)
+      (invocation (position 32:13 32:31) io (position 32:13 32:15) println (position 32:16 32:23) (
+        (literal (position 32:24 32:30) zero))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal nil))))
+    (expression-stmt (position 35:13 35:31)
+      (invocation (position 35:13 35:30) io (position 35:13 35:15) println (position 35:16 35:23) (
+        (literal (position 35:24 35:29) nil))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal <nil>))))))
+    (expression-stmt (position 23:5 23:24)
+      (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:22) foo (position 23:16 23:19) (
+          (literal (position 23:20 23:21) 0))))))
+    (expression-stmt (position 25:5 25:25)
+      (invocation (position 25:5 25:24) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:23) foo (position 25:16 25:19) (
+          (literal (position 25:20 25:22) <nil>))))))
   )
 )

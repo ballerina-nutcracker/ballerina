@@ -1,69 +1,69 @@
 (addOffset
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref value)
-        (literal 10)))
+    (return (position 40:5 40:23)
+      (binary-expr (position 40:12 40:22) +
+        (simple-var-ref (position 40:12 40:17) value (position 40:12 40:17))
+        (literal (position 40:20 40:22) 10)))
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable loopCount (type
-        (value-type int)) (expr
-        (literal 1000000))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:29)
+      (variable (position 20:5 20:29) loopCount (position 20:9 20:18) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:21 20:28) 1000000))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 0))))
+    (var-def (position 22:5 22:19)
+      (variable (position 22:5 22:19) total (position 22:9 22:14) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (literal (position 22:17 22:18) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (group-expr
-      (binary-expr <
-        (simple-var-ref i)
-        (simple-var-ref loopCount)))
+    (group-expr (position 24:11 24:26)
+      (binary-expr (position 24:12 24:25) <
+        (simple-var-ref (position 24:12 24:13) i (position 24:12 24:13))
+        (simple-var-ref (position 24:16 24:25) loopCount (position 24:16 24:25))))
   )
   (bb2 (bb1) (bb1)
-    (var-def
-      (variable a (type
-        (value-type int)) (expr
-        (invocation sum (
-          (simple-var-ref i)
-          (binary-expr +
-            (simple-var-ref i)
-            (literal 1)))))))
-    (var-def
-      (variable b (type
-        (value-type int)) (expr
-        (invocation addOffset (
-          (simple-var-ref a))))))
-    (compound-assignment +
-      (simple-var-ref total)
-      (simple-var-ref b))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (var-def (position 25:9 25:31)
+      (variable (position 25:9 25:31) a (position 25:13 25:14) (type
+        (value-type (position 25:9 25:12) int)) (expr
+        (invocation (position 25:17 25:30) sum (position 25:17 25:20) (
+          (simple-var-ref (position 25:21 25:22) i (position 25:21 25:22))
+          (binary-expr (position 25:24 25:29) +
+            (simple-var-ref (position 25:24 25:25) i (position 25:24 25:25))
+            (literal (position 25:28 25:29) 1)))))))
+    (var-def (position 26:9 26:30)
+      (variable (position 26:9 26:30) b (position 26:13 26:14) (type
+        (value-type (position 26:9 26:12) int)) (expr
+        (invocation (position 26:17 26:29) addOffset (position 26:17 26:26) (
+          (simple-var-ref (position 26:27 26:28) a (position 26:27 26:28)))))))
+    (compound-assignment (position 27:9 27:20) +
+      (simple-var-ref (position 27:9 27:14) total (position 27:9 27:14))
+      (simple-var-ref (position 27:18 27:19) b (position 27:18 27:19)))
+    (compound-assignment (position 28:9 28:16) +
+      (simple-var-ref (position 28:9 28:10) i (position 28:9 28:10))
+      (literal (position 28:14 28:15) 1))
   )
   (bb3 (bb1) ()
-    (expression-stmt
-      (invocation io println (
-        (literal Loop count: )
-        (simple-var-ref loopCount))))
-    (expression-stmt
-      (invocation io println (
-        (literal Final total: )
-        (simple-var-ref total))))
+    (expression-stmt (position 31:5 31:43)
+      (invocation (position 31:5 31:42) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (literal (position 31:16 31:30) Loop count: )
+        (simple-var-ref (position 31:32 31:41) loopCount (position 31:32 31:41)))))
+    (expression-stmt (position 32:5 32:40)
+      (invocation (position 32:5 32:39) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (literal (position 32:16 32:31) Final total: )
+        (simple-var-ref (position 32:33 32:38) total (position 32:33 32:38)))))
   )
 )
 (sum
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 36:5 36:18)
+      (binary-expr (position 36:12 36:17) +
+        (simple-var-ref (position 36:12 36:13) x (position 36:12 36:13))
+        (simple-var-ref (position 36:16 36:17) y (position 36:16 36:17))))
   )
 )

@@ -1,33 +1,35 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (expr
-        (mapping-constructor-expr
+    (var-def (position 22:5 22:35)
+      (variable (position 22:5 22:35) x (position 22:9 22:10) (expr
+        (mapping-constructor-expr (position 22:13 22:34)
           (readonly-fields a)
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))))))
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (simple-var-ref x))))
-    (assignment
-      (index-based-access
-        (simple-var-ref m)
-        (literal b))
-      (literal 20))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref m))))
-    (assignment
-      (index-based-access
-        (simple-var-ref m)
-        (literal a))
-      (literal 1))
+          (key-value (position 22:14 22:27)
+            (key (position 22:23 22:24)
+              (literal (position 22:23 22:24) a))
+            (literal (position 22:26 22:27) 1))
+          (key-value (position 22:29 22:33)
+            (key (position 22:29 22:30)
+              (literal (position 22:29 22:30) b))
+            (literal (position 22:32 22:33) 2))))))
+    (var-def (position 23:5 23:20)
+      (variable (position 23:5 23:20) m (position 23:14 23:15) (type
+        (constrained-type (position 23:5 23:13)
+          (builtin-ref-type (position 23:5 23:13) map)
+          (value-type (position 23:9 23:12) int))) (expr
+        (simple-var-ref (position 23:18 23:19) x (position 23:18 23:19)))))
+    (assignment (position 24:5 24:17)
+      (index-based-access (position 24:5 24:11)
+        (simple-var-ref (position 24:5 24:6) m (position 24:5 24:6))
+        (literal (position 24:7 24:10) b))
+      (literal (position 24:14 24:16) 20))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) m (position 25:16 25:17)))))
+    (assignment (position 26:5 26:16)
+      (index-based-access (position 26:5 26:11)
+        (simple-var-ref (position 26:5 26:6) m (position 26:5 26:6))
+        (literal (position 26:7 26:10) a))
+      (literal (position 26:14 26:15) 1))
   )
 )

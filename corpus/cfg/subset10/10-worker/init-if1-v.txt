@@ -1,43 +1,44 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (literal 1))))
-    (binary-expr >
-      (simple-var-ref x)
-      (literal 0))
+    (var-def (position 22:5 22:15)
+      (variable (position 22:5 22:15) x (position 22:9 22:10) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (literal (position 22:13 22:14) 1))))
+    (binary-expr (position 23:8 23:13) >
+      (simple-var-ref (position 23:8 23:9) x (position 23:8 23:9))
+      (literal (position 23:12 23:13) 0))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal positive))))
+    (expression-stmt (position 24:9 24:32)
+      (invocation (position 24:9 24:31) io (position 24:9 24:11) println (position 24:12 24:19) (
+        (literal (position 24:20 24:30) positive))))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable y (type
-        (value-type int)) (expr
-        (literal 2))))
-    (named-worker w (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref y))))
-    (var-def
-      (variable r (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref w)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref r)
-          (simple-var-ref y)))))
+    (var-def (position 26:5 26:15)
+      (variable (position 26:5 26:15) y (position 26:9 26:10) (type
+        (value-type (position 26:5 26:8) int)) (expr
+        (literal (position 26:13 26:14) 2))))
+    (named-worker (position 27:5 29:6) w (
+      (return-type-desc (position 27:22 27:25)
+        (value-type (position 27:22 27:25) int)))
+      (block-function-body (position 27:26 29:6)
+        (return (position 28:9 28:18)
+          (simple-var-ref (position 28:16 28:17) y (position 28:16 28:17)))))
+    (var-def (position 30:5 30:20)
+      (variable (position 30:5 30:20) r (position 30:9 30:10) (type
+        (value-type (position 30:5 30:8) int)) (expr
+        (single-wait-action (position 30:13 30:19)
+          (simple-var-ref (position 30:18 30:19) w (position 30:18 30:19))))))
+    (expression-stmt (position 31:5 31:23)
+      (invocation (position 31:5 31:22) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (binary-expr (position 31:16 31:21) +
+          (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17))
+          (simple-var-ref (position 31:20 31:21) y (position 31:20 31:21))))))
   )
 )
 (worker w
   (bb0 () ()
-    (return
-      (simple-var-ref y))
+    (return (position 28:9 28:18)
+      (simple-var-ref (position 28:16 28:17) y (position 28:16 28:17)))
   )
 )

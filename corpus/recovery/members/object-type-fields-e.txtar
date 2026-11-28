@@ -36,35 +36,36 @@ type MissingCloseBrace object {
 ; // @error
 function valid() returns int => 1;
 -- ast --
-(package
-  (type-definition MissingType
-    (object-type
-      (field valid
-        (value-type int))
-      (bad-top-level field (tokens (";" 18:6 18:7)))))
-  (type-definition MissingName
-    (object-type
-      (field valid
-        (value-type int))
-      (bad-top-level field (tokens ("int" 22:5 22:8) (";" 22:8 22:9)))))
-  (type-definition MissingSemicolon
-    (object-type
-      (field missingSemicolon
-        (value-type int))
-      (field valid
-        (value-type int))))
-  (type-definition InclusionMissingSemicolon
-    (object-type
-      (field valid
-        (value-type int))))
-  (type-definition MissingCloseBrace
-    (object-type
-      (field a
-        (value-type int))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 1))))
+(package (position unknown)
+  (type-definition (position 1:1 21:1) MissingType (position 17:6 17:18)
+    (object-type (position 17:18 20:2)
+      (field (position 19:1 20:1) valid
+        (value-type (position 19:1 19:9) int))
+      (bad-top-level field (position 18:1 19:1) (tokens (";" 18:6 18:7)))))
+  (type-definition (position 21:1 25:1) MissingName (position 21:6 21:18)
+    (object-type (position 21:18 24:2)
+      (field (position 23:1 24:1) valid
+        (value-type (position 23:1 23:9) int))
+      (bad-top-level field (position 22:1 23:1) (tokens ("int" 22:5 22:8) (";" 22:8 22:9)))))
+  (type-definition (position 25:1 29:1) MissingSemicolon (position 25:6 25:23)
+    (object-type (position 25:23 28:2)
+      (field (position 26:1 27:1) missingSemicolon
+        (value-type (position 26:1 26:9) int))
+      (field (position 27:1 28:1) valid
+        (value-type (position 27:1 27:9) int))))
+  (type-definition (position 29:1 33:1) InclusionMissingSemicolon (position 29:6 29:32)
+    (object-type (position 29:32 32:2)
+      (field (position 31:1 32:1) valid
+        (value-type (position 31:1 31:9) int))))
+  (type-definition (position 33:1 36:1) MissingCloseBrace (position 33:6 33:24)
+    (object-type (position 33:24 35:1)
+      (field (position 34:1 35:1) a
+        (value-type (position 34:1 34:9) int))))
+  (function (position 36:1 37:1) valid (position 36:10 36:15) () (
+    (return-type-desc (position 36:26 36:30)
+      (value-type (position 36:26 36:30) int)))
+    (expr-function-body (position 36:30 37:1)
+      (literal (position 36:33 36:34) 1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown type: MissingObjectBase
   --> object-type-fields-e.bal:30:6

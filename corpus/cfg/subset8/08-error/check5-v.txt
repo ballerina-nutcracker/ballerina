@@ -1,21 +1,21 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal before))))
-    (expression-stmt
-      (checked-expr
-        (checked-expr
-          (invocation noOp ()))))
-    (expression-stmt
-      (invocation io println (
-        (literal after))))
+    (expression-stmt (position 20:5 20:26)
+      (invocation (position 20:5 20:25) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (literal (position 20:16 20:24) before))))
+    (expression-stmt (position 21:5 21:24)
+      (checked-expr (position 21:5 21:23)
+        (checked-expr (position 21:11 21:23)
+          (invocation (position 21:17 21:23) noOp (position 21:17 21:21) ()))))
+    (expression-stmt (position 22:5 22:25)
+      (invocation (position 22:5 22:24) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (literal (position 22:16 22:23) after))))
   )
 )
 (noOp
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal inside))))
+    (expression-stmt (position 26:5 26:26)
+      (invocation (position 26:5 26:25) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (literal (position 26:16 26:24) inside))))
   )
 )

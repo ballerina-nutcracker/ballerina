@@ -1,34 +1,34 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 23:9 23:19)
+      (variable (position 23:9 23:19) i (position 23:13 23:14) (type
+        (value-type (position 23:9 23:12) int)) (expr
+        (literal (position 23:17 23:18) 0))))
   )
   (bb1 (bb0 bb5) (bb2 bb3)
-    (binary-expr <
-      (simple-var-ref i)
-      (literal 10))
+    (binary-expr (position 24:15 24:21) <
+      (simple-var-ref (position 24:15 24:16) i (position 24:15 24:16))
+      (literal (position 24:19 24:21) 10))
   )
   (bb2 (bb1) (bb4 bb5)
-    (compound-assignment +
-      (simple-var-ref counter)
-      (literal 1))
-    (binary-expr ==
-      (simple-var-ref i)
-      (literal 2))
+    (compound-assignment (position 25:13 25:26) +
+      (simple-var-ref (position 25:13 25:20) counter (position 25:13 25:20))
+      (literal (position 25:24 25:25) 1))
+    (binary-expr (position 26:16 26:22) ==
+      (simple-var-ref (position 26:16 26:17) i (position 26:16 26:17))
+      (literal (position 26:21 26:22) 2))
   )
   (bb3 (bb1 bb4) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref counter))))
+    (expression-stmt (position 33:9 33:29)
+      (invocation (position 33:9 33:28) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (simple-var-ref (position 33:20 33:27) counter (position 33:20 33:27)))))
   )
   (bb4 (bb2) (bb3)
-    (break)
+    (break (position 27:17 27:23))
   )
   (bb5 (bb2) (bb1)
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (compound-assignment (position 29:13 29:20) +
+      (simple-var-ref (position 29:13 29:14) i (position 29:13 29:14))
+      (literal (position 29:18 29:19) 1))
   )
 )

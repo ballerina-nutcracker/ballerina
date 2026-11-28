@@ -1,251 +1,262 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function side (
-    (variable s (type
-      (value-type string)))) (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (literal guard )
-            (simple-var-ref s)))))
-      (return
-        (literal true))))
-  (function wildcard (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 2))
-          (block-stmt
-            (return
-              (literal two))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal wildcard)))))
-      (return
-        (literal fell through))))
-  (function multiPattern (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (block-stmt
-            (return
-              (literal one))))
-        (match-clause
-          (const-pattern
-            (literal 2))
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal multi)))))
-      (return
-        (literal none))))
-  (function guarded (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) side (position 19:10 19:14) (
+    (variable (position 19:15 19:23) s (position 19:22 19:23) (type
+      (value-type (position 19:15 19:21) string)))) (
+    (return-type-desc (position 19:33 19:40)
+      (value-type (position 19:33 19:40) boolean)))
+    (block-function-body (position 19:41 22:2)
+      (expression-stmt (position 20:5 20:30)
+        (invocation (position 20:5 20:29) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (binary-expr (position 20:16 20:28) +
+            (literal (position 20:16 20:24) guard )
+            (simple-var-ref (position 20:27 20:28) s (position 20:27 20:28))))))
+      (return (position 21:5 21:17)
+        (literal (position 21:12 21:16) true))))
+  (function (position 24:1 34:2) wildcard (position 24:10 24:18) (
+    (variable (position 24:19 24:30) v (position 24:29 24:30) (type
+      (union-type (position 24:19 24:28)
+        (value-type (position 24:19 24:22) int)
+        (error-type (position 24:23 24:28)))))) (
+    (return-type-desc (position 24:40 24:46)
+      (value-type (position 24:40 24:46) string)))
+    (block-function-body (position 24:47 34:2)
+      (match (position 25:5 32:6)
+        (simple-var-ref (position 25:11 25:12) v (position 25:11 25:12))
+        (match-clause (position 26:9 28:10)
+          (const-pattern (position 26:9 26:10)
+            (literal (position 26:9 26:10) 2))
+          (block-stmt (position 26:14 28:10)
+            (return (position 27:13 27:26)
+              (literal (position 27:20 27:25) two))))
+        (match-clause (position 29:9 31:10)
+          (wildcard-match-pattern (position 29:9 29:10))
+          (block-stmt (position 29:14 31:10)
+            (return (position 30:13 30:31)
+              (literal (position 30:20 30:30) wildcard)))))
+      (return (position 33:5 33:27)
+        (literal (position 33:12 33:26) fell through))))
+  (function (position 36:1 46:2) multiPattern (position 36:10 36:22) (
+    (variable (position 36:23 36:34) v (position 36:33 36:34) (type
+      (union-type (position 36:23 36:32)
+        (value-type (position 36:23 36:26) int)
+        (error-type (position 36:27 36:32)))))) (
+    (return-type-desc (position 36:44 36:50)
+      (value-type (position 36:44 36:50) string)))
+    (block-function-body (position 36:51 46:2)
+      (match (position 37:5 44:6)
+        (simple-var-ref (position 37:11 37:12) v (position 37:11 37:12))
+        (match-clause (position 38:9 40:10)
+          (const-pattern (position 38:9 38:10)
+            (literal (position 38:9 38:10) 1))
+          (block-stmt (position 38:14 40:10)
+            (return (position 39:13 39:26)
+              (literal (position 39:20 39:25) one))))
+        (match-clause (position 41:9 43:10)
+          (const-pattern (position 41:9 41:10)
+            (literal (position 41:9 41:10) 2))
+          (wildcard-match-pattern (position 41:11 41:12))
+          (block-stmt (position 41:16 43:10)
+            (return (position 42:13 42:28)
+              (literal (position 42:20 42:27) multi)))))
+      (return (position 45:5 45:19)
+        (literal (position 45:12 45:18) none))))
+  (function (position 48:1 54:2) guarded (position 48:10 48:17) (
+    (variable (position 48:18 48:29) v (position 48:28 48:29) (type
+      (union-type (position 48:18 48:27)
+        (value-type (position 48:18 48:21) int)
+        (error-type (position 48:22 48:27)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 48:31 54:2)
+      (match (position 49:5 53:6)
+        (simple-var-ref (position 49:11 49:12) v (position 49:11 49:12))
+        (match-clause (position 50:9 52:10)
+          (wildcard-match-pattern (position 50:9 50:10))
           (match-guard
-            (invocation side (
-              (literal wildcard))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal guarded body)))))))))
-  (function constGuarded (
-    (variable v (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 2))
+            (invocation (position 50:14 50:30) side (position 50:14 50:18) (
+              (literal (position 50:19 50:29) wildcard))))
+          (block-stmt (position 50:34 52:10)
+            (expression-stmt (position 51:13 51:40)
+              (invocation (position 51:13 51:39) io (position 51:13 51:15) println (position 51:16 51:23) (
+                (literal (position 51:24 51:38) guarded body)))))))))
+  (function (position 56:1 62:2) constGuarded (position 56:10 56:22) (
+    (variable (position 56:23 56:28) v (position 56:27 56:28) (type
+      (value-type (position 56:23 56:26) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 56:30 62:2)
+      (match (position 57:5 61:6)
+        (simple-var-ref (position 57:11 57:12) v (position 57:11 57:12))
+        (match-clause (position 58:9 60:10)
+          (const-pattern (position 58:9 58:10)
+            (literal (position 58:9 58:10) 2))
           (match-guard
-            (invocation side (
-              (literal const))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal const body)))))))))
-  (function narrowed (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type int))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (var-def
-              (variable i (type
-                (value-type int)) (expr
-                (simple-var-ref v))))
-            (return
-              (simple-var-ref i)))))
-      (return
-        (unary-expr -
-          (literal 1)))))
-  (function anyOrError (
-    (variable v (type
-      (union-type
-        (value-type any)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal any)))))))))
-  (function anyMulti (
-    (variable v (type
-      (value-type any)))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal any multi)))))))
-  (function readonlyTarget (
-    (variable v (type
-      (value-type readonly)))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal matched)))))
-      (return
-        (literal not matched))))
-  (function nilOrError (
-    (variable v (type
-      (union-type
-        (error-type)
-        (value-type null))))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal matched)))))
-      (return
-        (literal not matched))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation wildcard (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation wildcard (
-            (error-constructor-expr (
-              (literal e))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation multiPattern (
-            (literal 1)))
-          (invocation multiPattern (
-            (literal 2)))
-          (invocation multiPattern (
-            (literal 3)))
-          (invocation multiPattern (
-            (error-constructor-expr (
-              (literal e))))))))
-      (expression-stmt
-        (invocation guarded (
-          (literal 1))))
-      (expression-stmt
-        (invocation guarded (
-          (error-constructor-expr (
-            (literal e))))))
-      (expression-stmt
-        (invocation constGuarded (
-          (literal 3))))
-      (expression-stmt
-        (invocation constGuarded (
-          (literal 2))))
-      (expression-stmt
-        (invocation io println (
-          (invocation narrowed (
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation narrowed (
-            (error-constructor-expr (
-              (literal e))))))))
-      (expression-stmt
-        (invocation anyOrError (
-          (literal s))))
-      (expression-stmt
-        (invocation anyOrError (
-          (error-constructor-expr (
-            (literal e))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation anyMulti (
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation readonlyTarget (
-            (literal 1)))
-          (literal  )
-          (invocation readonlyTarget (
-            (error-constructor-expr (
-              (literal e))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation nilOrError (
-            (literal <nil>)))
-          (literal  )
-          (invocation nilOrError (
-            (error-constructor-expr (
-              (literal e))))))))
-      (expression-stmt
-        (invocation io println (
-          (literal done)))))))
+            (invocation (position 58:14 58:27) side (position 58:14 58:18) (
+              (literal (position 58:19 58:26) const))))
+          (block-stmt (position 58:31 60:10)
+            (expression-stmt (position 59:13 59:38)
+              (invocation (position 59:13 59:37) io (position 59:13 59:15) println (position 59:16 59:23) (
+                (literal (position 59:24 59:36) const body)))))))))
+  (function (position 64:1 72:2) narrowed (position 64:10 64:18) (
+    (variable (position 64:19 64:30) v (position 64:29 64:30) (type
+      (union-type (position 64:19 64:28)
+        (value-type (position 64:19 64:22) int)
+        (error-type (position 64:23 64:28)))))) (
+    (return-type-desc (position 64:40 64:43)
+      (value-type (position 64:40 64:43) int)))
+    (block-function-body (position 64:44 72:2)
+      (match (position 65:5 70:6)
+        (simple-var-ref (position 65:11 65:12) v (position 65:11 65:12))
+        (match-clause (position 66:9 69:10)
+          (wildcard-match-pattern (position 66:9 66:10))
+          (block-stmt (position 66:14 69:10)
+            (var-def (position 67:13 67:23)
+              (variable (position 67:13 67:23) i (position 67:17 67:18) (type
+                (value-type (position 67:13 67:16) int)) (expr
+                (simple-var-ref (position 67:21 67:22) v (position 67:21 67:22)))))
+            (return (position 68:13 68:22)
+              (simple-var-ref (position 68:20 68:21) i (position 68:20 68:21))))))
+      (return (position 71:5 71:15)
+        (unary-expr (position 71:12 71:14) -
+          (literal (position 71:13 71:14) 1)))))
+  (function (position 74:1 80:2) anyOrError (position 74:10 74:20) (
+    (variable (position 74:21 74:32) v (position 74:31 74:32) (type
+      (union-type (position 74:21 74:30)
+        (value-type (position 74:21 74:24) any)
+        (error-type (position 74:25 74:30)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 74:34 80:2)
+      (match (position 75:5 79:6)
+        (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
+        (match-clause (position 76:9 78:10)
+          (wildcard-match-pattern (position 76:9 76:10))
+          (block-stmt (position 76:14 78:10)
+            (expression-stmt (position 77:13 77:31)
+              (invocation (position 77:13 77:30) io (position 77:13 77:15) println (position 77:16 77:23) (
+                (literal (position 77:24 77:29) any)))))))))
+  (function (position 82:1 88:2) anyMulti (position 82:10 82:18) (
+    (variable (position 82:19 82:24) v (position 82:23 82:24) (type
+      (value-type (position 82:19 82:22) any)))) (
+    (return-type-desc (position 82:34 82:40)
+      (value-type (position 82:34 82:40) string)))
+    (block-function-body (position 82:41 88:2)
+      (match (position 83:5 87:6)
+        (simple-var-ref (position 83:11 83:12) v (position 83:11 83:12))
+        (match-clause (position 84:9 86:10)
+          (const-pattern (position 84:9 84:10)
+            (literal (position 84:9 84:10) 1))
+          (wildcard-match-pattern (position 84:11 84:12))
+          (block-stmt (position 84:16 86:10)
+            (return (position 85:13 85:32)
+              (literal (position 85:20 85:31) any multi)))))))
+  (function (position 90:1 97:2) readonlyTarget (position 90:10 90:24) (
+    (variable (position 90:25 90:35) v (position 90:34 90:35) (type
+      (value-type (position 90:25 90:33) readonly)))) (
+    (return-type-desc (position 90:45 90:51)
+      (value-type (position 90:45 90:51) string)))
+    (block-function-body (position 90:52 97:2)
+      (match (position 91:5 95:6)
+        (simple-var-ref (position 91:11 91:12) v (position 91:11 91:12))
+        (match-clause (position 92:9 94:10)
+          (wildcard-match-pattern (position 92:9 92:10))
+          (block-stmt (position 92:14 94:10)
+            (return (position 93:13 93:30)
+              (literal (position 93:20 93:29) matched)))))
+      (return (position 96:5 96:26)
+        (literal (position 96:12 96:25) not matched))))
+  (function (position 99:1 106:2) nilOrError (position 99:10 99:20) (
+    (variable (position 99:21 99:29) v (position 99:28 99:29) (type
+      (union-type (position 99:21 99:27)
+        (error-type (position 99:21 99:26))
+        (value-type (position 99:26 99:27) null))))) (
+    (return-type-desc (position 99:39 99:45)
+      (value-type (position 99:39 99:45) string)))
+    (block-function-body (position 99:46 106:2)
+      (match (position 100:5 104:6)
+        (simple-var-ref (position 100:11 100:12) v (position 100:11 100:12))
+        (match-clause (position 101:9 103:10)
+          (wildcard-match-pattern (position 101:9 101:10))
+          (block-stmt (position 101:14 103:10)
+            (return (position 102:13 102:30)
+              (literal (position 102:20 102:29) matched)))))
+      (return (position 105:5 105:26)
+        (literal (position 105:12 105:25) not matched))))
+  (function (position 108:1 126:2) main (position 108:17 108:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 108:24 126:2)
+      (expression-stmt (position 109:5 109:29)
+        (invocation (position 109:5 109:28) io (position 109:5 109:7) println (position 109:8 109:15) (
+          (invocation (position 109:16 109:27) wildcard (position 109:16 109:24) (
+            (literal (position 109:25 109:26) 1))))))
+      (expression-stmt (position 110:5 110:38)
+        (invocation (position 110:5 110:37) io (position 110:5 110:7) println (position 110:8 110:15) (
+          (invocation (position 110:16 110:36) wildcard (position 110:16 110:24) (
+            (error-constructor-expr (position 110:25 110:35) (
+              (literal (position 110:31 110:34) e))))))))
+      (expression-stmt (position 111:5 111:93)
+        (invocation (position 111:5 111:92) io (position 111:5 111:7) println (position 111:8 111:15) (
+          (invocation (position 111:16 111:31) multiPattern (position 111:16 111:28) (
+            (literal (position 111:29 111:30) 1)))
+          (invocation (position 111:33 111:48) multiPattern (position 111:33 111:45) (
+            (literal (position 111:46 111:47) 2)))
+          (invocation (position 111:50 111:65) multiPattern (position 111:50 111:62) (
+            (literal (position 111:63 111:64) 3)))
+          (invocation (position 111:67 111:91) multiPattern (position 111:67 111:79) (
+            (error-constructor-expr (position 111:80 111:90) (
+              (literal (position 111:86 111:89) e))))))))
+      (expression-stmt (position 112:5 112:16)
+        (invocation (position 112:5 112:15) guarded (position 112:5 112:12) (
+          (literal (position 112:13 112:14) 1))))
+      (expression-stmt (position 114:5 114:25)
+        (invocation (position 114:5 114:24) guarded (position 114:5 114:12) (
+          (error-constructor-expr (position 114:13 114:23) (
+            (literal (position 114:19 114:22) e))))))
+      (expression-stmt (position 115:5 115:21)
+        (invocation (position 115:5 115:20) constGuarded (position 115:5 115:17) (
+          (literal (position 115:18 115:19) 3))))
+      (expression-stmt (position 116:5 116:21)
+        (invocation (position 116:5 116:20) constGuarded (position 116:5 116:17) (
+          (literal (position 116:18 116:19) 2))))
+      (expression-stmt (position 118:5 118:29)
+        (invocation (position 118:5 118:28) io (position 118:5 118:7) println (position 118:8 118:15) (
+          (invocation (position 118:16 118:27) narrowed (position 118:16 118:24) (
+            (literal (position 118:25 118:26) 5))))))
+      (expression-stmt (position 119:5 119:38)
+        (invocation (position 119:5 119:37) io (position 119:5 119:7) println (position 119:8 119:15) (
+          (invocation (position 119:16 119:36) narrowed (position 119:16 119:24) (
+            (error-constructor-expr (position 119:25 119:35) (
+              (literal (position 119:31 119:34) e))))))))
+      (expression-stmt (position 120:5 120:21)
+        (invocation (position 120:5 120:20) anyOrError (position 120:5 120:15) (
+          (literal (position 120:16 120:19) s))))
+      (expression-stmt (position 121:5 121:28)
+        (invocation (position 121:5 121:27) anyOrError (position 121:5 121:15) (
+          (error-constructor-expr (position 121:16 121:26) (
+            (literal (position 121:22 121:25) e))))))
+      (expression-stmt (position 122:5 122:29)
+        (invocation (position 122:5 122:28) io (position 122:5 122:7) println (position 122:8 122:15) (
+          (invocation (position 122:16 122:27) anyMulti (position 122:16 122:24) (
+            (literal (position 122:25 122:26) 3))))))
+      (expression-stmt (position 123:5 123:68)
+        (invocation (position 123:5 123:67) io (position 123:5 123:7) println (position 123:8 123:15) (
+          (invocation (position 123:16 123:33) readonlyTarget (position 123:16 123:30) (
+            (literal (position 123:31 123:32) 1)))
+          (literal (position 123:35 123:38)  )
+          (invocation (position 123:40 123:66) readonlyTarget (position 123:40 123:54) (
+            (error-constructor-expr (position 123:55 123:65) (
+              (literal (position 123:61 123:64) e))))))))
+      (expression-stmt (position 124:5 124:61)
+        (invocation (position 124:5 124:60) io (position 124:5 124:7) println (position 124:8 124:15) (
+          (invocation (position 124:16 124:30) nilOrError (position 124:16 124:26) (
+            (literal (position 124:27 124:29) <nil>)))
+          (literal (position 124:32 124:35)  )
+          (invocation (position 124:37 124:59) nilOrError (position 124:37 124:47) (
+            (error-constructor-expr (position 124:48 124:58) (
+              (literal (position 124:54 124:57) e))))))))
+      (expression-stmt (position 125:5 125:24)
+        (invocation (position 125:5 125:23) io (position 125:5 125:7) println (position 125:8 125:15) (
+          (literal (position 125:16 125:22) done)))))))

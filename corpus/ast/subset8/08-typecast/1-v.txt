@@ -1,25 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (array-type
-            (value-type any) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 42)))))
-      (var-def
-        (variable y (type
-          (value-type any)) (expr
-          (simple-var-ref x))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (group-expr
-              (type-conversion-expr
-                (simple-var-ref y)
-                (array-type
-                  (value-type any) dimensions: 1 ([]))))
-            (literal 0))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (var-def (position 21:5 21:20)
+        (variable (position 21:5 21:20) x (position 21:11 21:12) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) any) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 21:15 21:19)
+            (literal (position 21:16 21:18) 42)))))
+      (var-def (position 22:5 22:15)
+        (variable (position 22:5 22:15) y (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) any)) (expr
+          (simple-var-ref (position 22:13 22:14) x (position 22:13 22:14)))))
+      (expression-stmt (position 23:5 23:31)
+        (invocation (position 23:5 23:30) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (index-based-access (position 23:16 23:29)
+            (group-expr (position 23:16 23:26)
+              (type-conversion-expr (position 23:17 23:25)
+                (simple-var-ref (position 23:24 23:25) y (position 23:24 23:25))
+                (array-type (position 23:18 23:23)
+                  (value-type (position 23:18 23:21) any) dimensions: 1 ([]))))
+            (literal (position 23:27 23:28) 0))))))))

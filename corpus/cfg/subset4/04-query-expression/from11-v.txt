@@ -1,79 +1,82 @@
 (keyFor
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (simple-var-ref x)
-      (literal 1))
+    (binary-expr (position 20:8 20:14) ==
+      (simple-var-ref (position 20:8 20:9) x (position 20:8 20:9))
+      (literal (position 20:13 20:14) 1))
   )
   (bb1 (bb0) ()
-    (return
-      (literal a))
+    (return (position 21:9 21:20)
+      (literal (position 21:16 21:19) a))
   )
   (bb2 (bb0) (bb3 bb4)
-    (binary-expr ==
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 23:8 23:14) ==
+      (simple-var-ref (position 23:8 23:9) x (position 23:8 23:9))
+      (literal (position 23:13 23:14) 2))
   )
   (bb3 (bb2) ()
-    (return
-      (literal b))
+    (return (position 24:9 24:20)
+      (literal (position 24:16 24:19) b))
   )
   (bb4 (bb2) ()
-    (return
-      (literal c))
+    (return (position 26:5 26:16)
+      (literal (position 26:12 26:15) c))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (record-type
-          (field k1
-            (value-type int))
-          (field k2
-            (value-type int))
-          (field k3
-            (value-type int)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal k1)
-            (literal 1))
-          (key-value
-            (literal k2)
-            (literal 2))
-          (key-value
-            (literal k3)
-            (literal 3))))))
-    (var-def
-      (variable out (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable x))
-            (simple-var-ref xs))
-          (select-clause
-            (list-constructor-expr
-              (invocation keyFor (
-                (simple-var-ref x)))
-              (binary-expr *
-                (simple-var-ref x)
-                (literal 10))))))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref out)
-          (literal a)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref out)
-          (literal b)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref out)
-          (literal c)))))
+    (var-def (position 30:5 30:69)
+      (variable (position 30:5 30:69) xs (position 30:42 30:44) (type
+        (record-type (position 30:5 30:41)
+          (field (position 30:15 30:22) k1
+            (value-type (position 30:15 30:18) int))
+          (field (position 30:23 30:30) k2
+            (value-type (position 30:23 30:26) int))
+          (field (position 30:31 30:38) k3
+            (value-type (position 30:31 30:34) int)))) (expr
+        (mapping-constructor-expr (position 30:47 30:68)
+          (key-value (position 30:48 30:53)
+            (key (position 30:48 30:50)
+              (literal (position 30:48 30:50) k1))
+            (literal (position 30:52 30:53) 1))
+          (key-value (position 30:55 30:60)
+            (key (position 30:55 30:57)
+              (literal (position 30:55 30:57) k2))
+            (literal (position 30:59 30:60) 2))
+          (key-value (position 30:62 30:67)
+            (key (position 30:62 30:64)
+              (literal (position 30:62 30:64) k3))
+            (literal (position 30:66 30:67) 3))))))
+    (var-def (position 31:5 31:68)
+      (variable (position 31:5 31:68) out (position 31:14 31:17) (type
+        (constrained-type (position 31:5 31:13)
+          (builtin-ref-type (position 31:5 31:13) map)
+          (value-type (position 31:9 31:12) int))) (expr
+        (query-expr (position 31:20 31:67)
+          (from-clause (position 31:24 31:40)
+            (var-def (position 31:29 31:34)
+              (variable (position 31:29 31:34) x (position 31:33 31:34)))
+            (simple-var-ref (position 31:38 31:40) xs (position 31:38 31:40)))
+          (select-clause (position 31:41 31:67)
+            (list-constructor-expr (position 31:48 31:67)
+              (invocation (position 31:49 31:58) keyFor (position 31:49 31:55) (
+                (simple-var-ref (position 31:56 31:57) x (position 31:56 31:57))))
+              (binary-expr (position 31:60 31:66) *
+                (simple-var-ref (position 31:60 31:61) x (position 31:60 31:61))
+                (literal (position 31:64 31:66) 10))))))))
+    (expression-stmt (position 32:5 32:26)
+      (invocation (position 32:5 32:25) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (index-based-access (position 32:16 32:24)
+          (simple-var-ref (position 32:16 32:19) out (position 32:16 32:19))
+          (literal (position 32:20 32:23) a)))))
+    (expression-stmt (position 33:5 33:26)
+      (invocation (position 33:5 33:25) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (index-based-access (position 33:16 33:24)
+          (simple-var-ref (position 33:16 33:19) out (position 33:16 33:19))
+          (literal (position 33:20 33:23) b)))))
+    (expression-stmt (position 34:5 34:26)
+      (invocation (position 34:5 34:25) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (index-based-access (position 34:16 34:24)
+          (simple-var-ref (position 34:16 34:19) out (position 34:16 34:19))
+          (literal (position 34:20 34:23) c)))))
   )
 )

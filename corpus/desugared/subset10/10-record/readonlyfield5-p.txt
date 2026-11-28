@@ -1,30 +1,34 @@
-(package
-  (type-definition MR
-    (record-type
-      (field value readonly
-        (value-type int))
-      (field otherValue
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mr (type
-          (user-defined-type MR)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 5))
-            (key-value
-              (literal otherValue)
-              (literal 5))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref mr)
-          (invocation readonlyKey ()))
-        (literal 10))))
-  (function readonlyKey () (
-    (value-type string))
-    (block-function-body
-      (return
-        (literal value)))))
+(package (position unknown)
+  (type-definition (position 17:1 20:4) MR (position 17:6 17:8)
+    (record-type (position 17:9 20:3)
+      (field (position 18:5 18:24) value readonly
+        (value-type (position 18:14 18:17) int))
+      (field (position 19:5 19:20) otherValue
+        (value-type (position 19:5 19:8) int))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (var-def (position 23:5 23:39)
+        (variable (position 23:5 23:39) mr (position 23:8 23:10) (type
+          (user-defined-type (position 23:5 23:7) MR (position 23:5 23:7))) (expr
+          (mapping-constructor-expr (position 23:13 23:38)
+            (key-value (position 23:14 23:22)
+              (key (position 23:14 23:19)
+                (literal (position 23:14 23:19) value))
+              (literal (position 23:21 23:22) 5))
+            (key-value (position 23:24 23:37)
+              (key (position 23:24 23:34)
+                (literal (position 23:24 23:34) otherValue))
+              (literal (position 23:36 23:37) 5))))))
+      (assignment (position 24:5 24:28)
+        (index-based-access (position 24:5 24:22)
+          (simple-var-ref (position 24:5 24:7) mr (position 24:5 24:7))
+          (invocation (position 24:8 24:21) readonlyKey (position 24:8 24:19) ()))
+        (literal (position 24:25 24:27) 10))))
+  (function (position 27:1 29:2) readonlyKey (position 27:10 27:21) () (
+    (return-type-desc (position 27:32 27:38)
+      (value-type (position 27:32 27:38) string)))
+    (block-function-body (position 27:39 29:2)
+      (return (position 28:5 28:20)
+        (literal (position 28:12 28:19) value)))))

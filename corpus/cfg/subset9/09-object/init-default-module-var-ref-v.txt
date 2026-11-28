@@ -1,38 +1,38 @@
 (Holder
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access n
-          (simple-var-ref self))
-        (simple-var-ref n))
+      (assignment (position 32:9 32:20)
+        (field-based-access (position 32:9 32:15) n (position 32:14 32:15)
+          (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+        (simple-var-ref (position 32:18 32:19) n (position 32:18 32:19)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (simple-var-ref h)))))
-    (var-def
-      (variable j (type
-        (user-defined-type Holder)) (expr
-        (new (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (simple-var-ref j)))))
+    (var-def (position 37:5 37:20)
+      (variable (position 37:5 37:20) h (position 37:12 37:13) (type
+        (user-defined-type (position 37:5 37:11) Holder (position 37:5 37:11))) (expr
+        (new (position 37:16 37:19) ( <default> (position 37:16 37:19))))))
+    (expression-stmt (position 38:5 38:21)
+      (invocation (position 38:5 38:20) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (field-based-access (position 38:16 38:19) n (position 38:18 38:19)
+          (simple-var-ref (position 38:16 38:17) h (position 38:16 38:17))))))
+    (var-def (position 40:5 40:24)
+      (variable (position 40:5 40:24) j (position 40:12 40:13) (type
+        (user-defined-type (position 40:5 40:11) Holder (position 40:5 40:11))) (expr
+        (new (position 40:16 40:23) (
+          (literal (position 40:21 40:22) 3))))))
+    (expression-stmt (position 41:5 41:21)
+      (invocation (position 41:5 41:20) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (field-based-access (position 41:16 41:19) n (position 41:18 41:19)
+          (simple-var-ref (position 41:16 41:17) j (position 41:16 41:17))))))
   )
 )
 (twice
   (bb0 () ()
-    (binary-expr *
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 26:47 26:52) *
+      (simple-var-ref (position 26:47 26:48) x (position 26:47 26:48))
+      (literal (position 26:51 26:52) 2))
   )
 )

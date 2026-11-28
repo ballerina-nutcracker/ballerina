@@ -1,112 +1,116 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition IntStream
-    (stream-type
-      (value-type int)))
-  (type-definition Holder
-    (record-type
-      (field s
-        (stream-type
-          (value-type int)))))
-  (class-definition Counter
-    (variable n (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal n))
-          (literal 0))))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable current (type
-            (value-type int)) (expr
-            (index-based-access
-              (simple-var-ref self)
-              (literal n)))))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal n))
-          (binary-expr +
-            (simple-var-ref current)
-            (literal 1)))
-        (return
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (simple-var-ref current)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (stream-type
-            (value-type int))) (expr
-          (new
-            (stream-type
-              (value-type int)) (
-            (new
-              (user-defined-type Counter) ()))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation next expr:
-            (simple-var-ref a) ()))))
-      (var-def
-        (variable b (type
-          (user-defined-type IntStream)) (expr
-          (new (
-            (new
-              (user-defined-type Counter) ()))))))
-      (var-def
-        (variable h (type
-          (user-defined-type Holder)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal s)
-              (simple-var-ref b))))))
-      (var-def
-        (variable r (type
-          (union-type
-            (record-type
-              (field value
-                (value-type int)))
-            (value-type null))) (expr
-          (invocation next expr:
-            (index-based-access
-              (simple-var-ref h)
-              (literal s)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (var-def
-        (variable x (type
-          (value-type any)) (expr
-          (simple-var-ref a))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref x)
-            (stream-type
-              (value-type int))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref x)
-            (stream-type
-              (value-type int)
-              (value-type null))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref x)
-            (stream-type
-              (value-type int)
-              (error-type)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 29:1 29:28) IntStream (position 29:6 29:15)
+    (stream-type (position 29:16 29:27)
+      (value-type (position 29:23 29:26) int)))
+  (type-definition (position 31:1 33:4) Holder (position 31:6 31:12)
+    (record-type (position 31:13 33:3)
+      (field (position 32:5 32:19) s
+        (stream-type (position 32:5 32:16)
+          (value-type (position 32:12 32:15) int)))))
+  (class-definition (position 19:1 27:2) Counter (position 19:7 19:14)
+    (variable (position 20:5 20:15) n (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)))
+    (function (position 19:1 27:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 27:2)
+        (assignment (position 20:13 20:14)
+          (index-based-access (position 20:13 20:14)
+            (simple-var-ref (position 20:13 20:14) self (position <built-in>))
+            (literal (position 20:13 20:14) n))
+          (literal (position 20:13 20:14) 0))))
+    (function (position 22:5 26:6) next (position 22:30 22:34) () (
+      (return-type-desc (position 22:45 22:67)
+        (union-type (position 22:45 22:67)
+          (record-type (position 22:45 22:66)
+            (field (position 22:54 22:64) value
+              (value-type (position 22:54 22:57) int)))
+          (value-type (position 22:66 22:67) null))))
+      (block-function-body (position 22:68 26:6)
+        (var-def (position 23:9 23:30)
+          (variable (position 23:9 23:30) current (position 23:13 23:20) (type
+            (value-type (position 23:9 23:12) int)) (expr
+            (index-based-access (position 23:23 23:29)
+              (simple-var-ref (position 23:23 23:27) self (position 23:23 23:27))
+              (literal (position 23:23 23:29) n)))))
+        (assignment (position 24:9 24:30)
+          (index-based-access (position 24:9 24:15)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13))
+            (literal (position 24:9 24:15) n))
+          (binary-expr (position 24:18 24:29) +
+            (simple-var-ref (position 24:18 24:25) current (position 24:18 24:25))
+            (literal (position 24:28 24:29) 1)))
+        (return (position 25:9 25:33)
+          (mapping-constructor-expr (position 25:16 25:32)
+            (key-value (position 25:17 25:31)
+              (key (position 25:17 25:22)
+                (literal (position 25:17 25:22) value))
+              (simple-var-ref (position 25:24 25:31) current (position 25:24 25:31))))))))
+  (function (position 35:1 48:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 48:2)
+      (var-def (position 36:5 36:52)
+        (variable (position 36:5 36:52) a (position 36:17 36:18) (type
+          (stream-type (position 36:5 36:16)
+            (value-type (position 36:12 36:15) int))) (expr
+          (new (position 36:21 36:51)
+            (stream-type (position 36:25 36:36)
+              (value-type (position 36:32 36:35) int)) (
+            (new (position 36:37 36:50)
+              (user-defined-type (position 36:41 36:48) Counter (position 36:41 36:48)) ()))))))
+      (expression-stmt (position 37:5 37:26)
+        (invocation (position 37:5 37:25) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:24) next (position 37:18 37:22) expr:
+            (simple-var-ref (position 37:16 37:17) a (position 37:16 37:17)) ()))))
+      (var-def (position 39:5 39:39)
+        (variable (position 39:5 39:39) b (position 39:15 39:16) (type
+          (user-defined-type (position 39:5 39:14) IntStream (position 39:5 39:14))) (expr
+          (new (position 39:19 39:38) (
+            (new (position 39:24 39:37)
+              (user-defined-type (position 39:28 39:35) Counter (position 39:28 39:35)) ()))))))
+      (var-def (position 40:5 40:23)
+        (variable (position 40:5 40:23) h (position 40:12 40:13) (type
+          (user-defined-type (position 40:5 40:11) Holder (position 40:5 40:11))) (expr
+          (mapping-constructor-expr (position 40:16 40:22)
+            (key-value (position 40:17 40:21)
+              (key (position 40:17 40:18)
+                (literal (position 40:17 40:18) s))
+              (simple-var-ref (position 40:20 40:21) b (position 40:20 40:21)))))))
+      (var-def (position 41:5 41:43)
+        (variable (position 41:5 41:43) r (position 41:28 41:29) (type
+          (union-type (position 41:5 41:27)
+            (record-type (position 41:5 41:26)
+              (field (position 41:14 41:24) value
+                (value-type (position 41:14 41:17) int)))
+            (value-type (position 41:26 41:27) null))) (expr
+          (invocation (position 41:32 41:42) next (position 41:36 41:40) expr:
+            (index-based-access (position 41:32 41:35)
+              (simple-var-ref (position 41:32 41:33) h (position 41:32 41:33))
+              (literal (position 41:32 41:35) s)) ()))))
+      (expression-stmt (position 42:5 42:19)
+        (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:17) r (position 42:16 42:17)))))
+      (var-def (position 44:5 44:15)
+        (variable (position 44:5 44:15) x (position 44:9 44:10) (type
+          (value-type (position 44:5 44:8) any)) (expr
+          (simple-var-ref (position 44:13 44:14) a (position 44:13 44:14)))))
+      (expression-stmt (position 45:5 45:34)
+        (invocation (position 45:5 45:33) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (type-test-expr is (position 45:16 45:32)
+            (simple-var-ref (position 45:16 45:17) x (position 45:16 45:17))
+            (stream-type (position 45:21 45:32)
+              (value-type (position 45:28 45:31) int))))))
+      (expression-stmt (position 46:5 46:38)
+        (invocation (position 46:5 46:37) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:36)
+            (simple-var-ref (position 46:16 46:17) x (position 46:16 46:17))
+            (stream-type (position 46:21 46:36)
+              (value-type (position 46:28 46:31) int)
+              (value-type (position 46:33 46:35) null))))))
+      (expression-stmt (position 47:5 47:41)
+        (invocation (position 47:5 47:40) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (type-test-expr is (position 47:16 47:39)
+            (simple-var-ref (position 47:16 47:17) x (position 47:16 47:17))
+            (stream-type (position 47:21 47:39)
+              (value-type (position 47:28 47:31) int)
+              (error-type (position 47:33 47:38))))))))))

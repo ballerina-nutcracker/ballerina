@@ -1,34 +1,34 @@
 (Counter
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access count
-          (simple-var-ref self))
-        (simple-var-ref initial))
-      (assignment
-        (field-based-access initial
-          (simple-var-ref self))
-        (simple-var-ref initial))
+      (assignment (position 25:9 25:30)
+        (field-based-access (position 25:9 25:19) count (position 25:14 25:19)
+          (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+        (simple-var-ref (position 25:22 25:29) initial (position 25:22 25:29)))
+      (assignment (position 26:9 26:32)
+        (field-based-access (position 26:9 26:21) initial (position 26:14 26:21)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (simple-var-ref (position 26:24 26:31) initial (position 26:24 26:31)))
     )
   )
   (getInitial
     (bb0 () ()
-      (return
-        (field-based-access initial
-          (simple-var-ref self)))
+      (return (position 30:9 30:29)
+        (field-based-access (position 30:16 30:28) initial (position 30:21 30:28)
+          (simple-var-ref (position 30:16 30:20) self (position 30:16 30:20))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Counter)) (expr
-        (new (
-          (literal 42))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation getInitial expr:
-          (simple-var-ref c) ()))))
+    (var-def (position 35:5 35:25)
+      (variable (position 35:5 35:25) c (position 35:13 35:14) (type
+        (user-defined-type (position 35:5 35:12) Counter (position 35:5 35:12))) (expr
+        (new (position 35:17 35:24) (
+          (literal (position 35:21 35:23) 42))))))
+    (expression-stmt (position 36:5 36:32)
+      (invocation (position 36:5 36:31) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:30) getInitial (position 36:18 36:28) expr:
+          (simple-var-ref (position 36:16 36:17) c (position 36:16 36:17)) ()))))
   )
 )

@@ -1,72 +1,76 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const A (
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type int))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal a)
-        (literal 1)))))
-  (const B (
-    (constrained-type
-      (builtin-ref-type map)
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int)))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal 2)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type any)) (expr
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (record-type
-              (field a
-                (value-type int)))))))
-      (var-def
-        (variable r (type
-          (intersection-type
-            (value-type readonly)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))) (expr
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref B)
-            (value-type readonly)))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type any))) (expr
-          (simple-var-ref B))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref m)
-              (literal x))
-            (value-type readonly))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (const (position 19:1 19:29) A (position 19:16 19:17) (
+    (constrained-type (position 19:7 19:15)
+      (builtin-ref-type (position 19:7 19:15) map)
+      (value-type (position 19:11 19:14) int))) (
+    (mapping-constructor-expr (position 19:20 19:28)
+      (key-value (position 19:21 19:27)
+        (key (position 19:21 19:24)
+          (literal (position 19:21 19:24) a))
+        (literal (position 19:26 19:27) 1)))))
+  (const (position 20:1 20:41) B (position 20:21 20:22) (
+    (constrained-type (position 20:7 20:20)
+      (builtin-ref-type (position 20:7 20:20) map)
+      (constrained-type (position 20:11 20:19)
+        (builtin-ref-type (position 20:11 20:19) map)
+        (value-type (position 20:15 20:18) int)))) (
+    (mapping-constructor-expr (position 20:25 20:40)
+      (key-value (position 20:26 20:39)
+        (key (position 20:26 20:29)
+          (literal (position 20:26 20:29) x))
+        (mapping-constructor-expr (position 20:31 20:39)
+          (key-value (position 20:32 20:38)
+            (key (position 20:32 20:35)
+              (literal (position 20:32 20:35) y))
+            (literal (position 20:37 20:38) 2)))))))
+  (function (position 22:1 31:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 31:2)
+      (var-def (position 23:5 23:15)
+        (variable (position 23:5 23:15) a (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) any)) (expr
+          (simple-var-ref (position 23:13 23:14) A (position 23:13 23:14)))))
+      (expression-stmt (position 24:5 24:31)
+        (invocation (position 24:5 24:30) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:29)
+            (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17))
+            (value-type (position 24:21 24:29) readonly)))))
+      (expression-stmt (position 25:5 25:42)
+        (invocation (position 25:5 25:41) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:40)
+            (simple-var-ref (position 25:16 25:17) a (position 25:16 25:17))
+            (record-type (position 25:21 25:40)
+              (field (position 25:31 25:37) a
+                (value-type (position 25:31 25:34) int)))))))
+      (var-def (position 26:5 26:31)
+        (variable (position 26:5 26:31) r (position 26:25 26:26) (type
+          (intersection-type (position 26:5 26:24)
+            (value-type (position 26:5 26:13) readonly)
+            (constrained-type (position 26:16 26:24)
+              (builtin-ref-type (position 26:16 26:24) map)
+              (value-type (position 26:20 26:23) int)))) (expr
+          (simple-var-ref (position 26:29 26:30) A (position 26:29 26:30)))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17)))))
+      (expression-stmt (position 28:5 28:31)
+        (invocation (position 28:5 28:30) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:29)
+            (simple-var-ref (position 28:16 28:17) B (position 28:16 28:17))
+            (value-type (position 28:21 28:29) readonly)))))
+      (var-def (position 29:5 29:20)
+        (variable (position 29:5 29:20) m (position 29:14 29:15) (type
+          (constrained-type (position 29:5 29:13)
+            (builtin-ref-type (position 29:5 29:13) map)
+            (value-type (position 29:9 29:12) any))) (expr
+          (simple-var-ref (position 29:18 29:19) B (position 29:18 29:19)))))
+      (expression-stmt (position 30:5 30:36)
+        (invocation (position 30:5 30:35) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (type-test-expr is (position 30:16 30:34)
+            (index-based-access (position 30:16 30:22)
+              (simple-var-ref (position 30:16 30:17) m (position 30:16 30:17))
+              (literal (position 30:18 30:21) x))
+            (value-type (position 30:26 30:34) readonly))))))))

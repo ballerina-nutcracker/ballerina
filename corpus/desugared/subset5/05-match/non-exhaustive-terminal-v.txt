@@ -1,26 +1,27 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type int)) (expr
-          (literal 3))))
-      (match
-        (simple-var-ref a)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (block-stmt
-            (return
-              (literal <nil>))))
-        (match-clause
-          (const-pattern
-            (literal 2))
-          (block-stmt
-            (return
-              (literal <nil>)))))
-      (expression-stmt
-        (invocation io println (
-          (literal reachable)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 29:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 29:2)
+      (var-def (position 19:5 19:15)
+        (variable (position 19:5 19:15) a (position 19:9 19:10) (type
+          (value-type (position 19:5 19:8) int)) (expr
+          (literal (position 19:13 19:14) 3))))
+      (match (position 20:5 27:6)
+        (simple-var-ref (position 20:11 20:12) a (position 20:11 20:12))
+        (match-clause (position 21:9 23:10)
+          (const-pattern (position 21:9 21:10)
+            (literal (position 21:9 21:10) 1))
+          (block-stmt (position 21:14 23:10)
+            (return (position 22:13 22:20)
+              (literal (position 22:13 22:20) <nil>))))
+        (match-clause (position 24:9 26:10)
+          (const-pattern (position 24:9 24:10)
+            (literal (position 24:9 24:10) 2))
+          (block-stmt (position 24:14 26:10)
+            (return (position 25:13 25:20)
+              (literal (position 25:13 25:20) <nil>)))))
+      (expression-stmt (position 28:5 28:29)
+        (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (literal (position 28:16 28:27) reachable)))))))

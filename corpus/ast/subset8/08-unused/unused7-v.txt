@@ -1,33 +1,36 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function foo (
-    (variable i (type
-      (value-type int)))
-    (variable s (type
-      (value-type string)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref i))))
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref s))))))
-  (function bar (
-    (variable i (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr *
-          (simple-var-ref i)
-          (literal 2)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal 6)
-          (literal str)))))))
+  (function (position 18:1 21:2) foo (position 18:10 18:13) (
+    (variable (position 18:14 18:19) i (position 18:18 18:19) (type
+      (value-type (position 18:14 18:17) int)))
+    (variable (position 18:21 18:29) s (position 18:28 18:29) (type
+      (value-type (position 18:21 18:27) string)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:31 21:2)
+      (var-def (position 19:5 19:15)
+        (variable (position 19:5 19:15) _ (position 19:9 19:10) (type
+          (value-type (position 19:5 19:8) int)) (expr
+          (simple-var-ref (position 19:13 19:14) i (position 19:13 19:14)))))
+      (var-def (position 20:5 20:18)
+        (variable (position 20:5 20:18) _ (position 20:12 20:13) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (simple-var-ref (position 20:16 20:17) s (position 20:16 20:17)))))))
+  (function (position 23:1 25:2) bar (position 23:10 23:13) (
+    (variable (position 23:14 23:19) i (position 23:18 23:19) (type
+      (value-type (position 23:14 23:17) int)))) (
+    (return-type-desc (position 23:29 23:32)
+      (value-type (position 23:29 23:32) int)))
+    (block-function-body (position 23:33 25:2)
+      (return (position 24:5 24:18)
+        (binary-expr (position 24:12 24:17) *
+          (simple-var-ref (position 24:12 24:13) i (position 24:12 24:13))
+          (literal (position 24:16 24:17) 2)))))
+  (function (position 27:1 29:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 29:2)
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) foo (position 28:5 28:8) (
+          (literal (position 28:9 28:10) 6)
+          (literal (position 28:12 28:17) str)))))))

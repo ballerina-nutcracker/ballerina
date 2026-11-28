@@ -1,26 +1,26 @@
 (FirstListener
   (attach
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref svc)
-            (user-defined-type FirstService)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref svc)
-            (user-defined-type SecondService)))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (expression-stmt (position 27:9 27:41)
+        (invocation (position 27:9 27:40) io (position 27:9 27:11) println (position 27:12 27:19) (
+          (type-test-expr is (position 27:20 27:39)
+            (simple-var-ref (position 27:20 27:23) svc (position 27:20 27:23))
+            (user-defined-type (position 27:27 27:39) FirstService (position 27:27 27:39))))))
+      (expression-stmt (position 28:9 28:42)
+        (invocation (position 28:9 28:41) io (position 28:9 28:11) println (position 28:12 28:19) (
+          (type-test-expr is (position 28:20 28:40)
+            (simple-var-ref (position 28:20 28:23) svc (position 28:20 28:23))
+            (user-defined-type (position 28:27 28:40) SecondService (position 28:27 28:40))))))
+      (var-def (position 29:9 29:29)
+        (variable (position 29:9 29:29) _ (position 29:13 29:14) (expr
+          (simple-var-ref (position 29:17 29:28) attachPoint (position 29:17 29:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 33:9 33:21)
+        (variable (position 33:9 33:21) _ (position 33:13 33:14) (expr
+          (simple-var-ref (position 33:17 33:20) svc (position 33:17 33:20)))))
     )
   )
   (gracefulStop
@@ -36,26 +36,26 @@
 (SecondListener
   (attach
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref svc)
-            (user-defined-type FirstService)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref svc)
-            (user-defined-type SecondService)))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (expression-stmt (position 43:9 43:41)
+        (invocation (position 43:9 43:40) io (position 43:9 43:11) println (position 43:12 43:19) (
+          (type-test-expr is (position 43:20 43:39)
+            (simple-var-ref (position 43:20 43:23) svc (position 43:20 43:23))
+            (user-defined-type (position 43:27 43:39) FirstService (position 43:27 43:39))))))
+      (expression-stmt (position 44:9 44:42)
+        (invocation (position 44:9 44:41) io (position 44:9 44:11) println (position 44:12 44:19) (
+          (type-test-expr is (position 44:20 44:40)
+            (simple-var-ref (position 44:20 44:23) svc (position 44:20 44:23))
+            (user-defined-type (position 44:27 44:40) SecondService (position 44:27 44:40))))))
+      (var-def (position 45:9 45:29)
+        (variable (position 45:9 45:29) _ (position 45:13 45:14) (expr
+          (simple-var-ref (position 45:17 45:28) attachPoint (position 45:17 45:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 49:9 49:21)
+        (variable (position 49:9 49:21) _ (position 49:13 49:14) (expr
+          (simple-var-ref (position 49:17 49:20) svc (position 49:17 49:20)))))
     )
   )
   (gracefulStop

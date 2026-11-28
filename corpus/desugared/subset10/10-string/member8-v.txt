@@ -1,86 +1,89 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang string (as lang.string))
-  (function quote (
-    (variable c (type
-      (user-defined-type string Char)))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (binary-expr +
-          (binary-expr +
-            (literal ')
-            (simple-var-ref c))
-          (literal ')))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal ab😀))))
-      (var-def
-        (variable c (type
-          (user-defined-type string Char)) (expr
-          (index-based-access
-            (simple-var-ref s)
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string length (
-            (simple-var-ref c))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref s)
-              (literal 0))
-            (index-based-access
-              (simple-var-ref s)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation quote (
-            (index-based-access
-              (simple-var-ref s)
-              (literal 1)))))))
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (index-based-access
-              (simple-var-ref s)
-              (binary-expr +
-                (simple-var-ref i)
-                (literal 1)))
-            (literal 😀)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isOutOfRange (
-            (literal ))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isOutOfRange (
-            (literal é😀))))))))
-  (function isOutOfRange (
-    (variable s (type
-      (value-type string)))) (
-    (value-type boolean))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (union-type
-            (user-defined-type string Char)
-            (error-type))) (expr
-          (trap-expr
-            (index-based-access
-              (simple-var-ref s)
-              (invocation lang.string length (
-                (simple-var-ref s))))))))
-      (return
-        (type-test-expr is
-          (simple-var-ref r)
-          (error-type))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 36:34 36:44) lang (position 36:34 36:44) string (position 36:34 36:44) (as lang.string (position 36:34 36:44)))
+  (function (position 19:1 21:2) quote (position 19:10 19:15) (
+    (variable (position 19:16 19:29) c (position 19:28 19:29) (type
+      (user-defined-type (position 19:16 19:27) string (position 19:16 19:22) Char (position 19:23 19:27))))) (
+    (return-type-desc (position 19:39 19:45)
+      (value-type (position 19:39 19:45) string)))
+    (block-function-body (position 19:46 21:2)
+      (return (position 20:5 20:26)
+        (binary-expr (position 20:12 20:25) +
+          (binary-expr (position 20:12 20:19) +
+            (literal (position 20:12 20:15) ')
+            (simple-var-ref (position 20:18 20:19) c (position 20:18 20:19)))
+          (literal (position 20:22 20:25) ')))))
+  (function (position 23:1 33:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 33:2)
+      (var-def (position 24:5 24:25)
+        (variable (position 24:5 24:25) s (position 24:12 24:13) (type
+          (value-type (position 24:5 24:11) string)) (expr
+          (literal (position 24:16 24:24) ab😀))))
+      (var-def (position 25:5 25:26)
+        (variable (position 25:5 25:26) c (position 25:17 25:18) (type
+          (user-defined-type (position 25:5 25:16) string (position 25:5 25:11) Char (position 25:12 25:16))) (expr
+          (index-based-access (position 25:21 25:25)
+            (simple-var-ref (position 25:21 25:22) s (position 25:21 25:22))
+            (literal (position 25:23 25:24) 2)))))
+      (expression-stmt (position 26:5 26:28)
+        (invocation (position 26:5 26:27) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:26) lang.string (position 26:16 26:26) length (position 26:18 26:24) (
+            (simple-var-ref (position 26:16 26:17) c (position 26:16 26:17)))))))
+      (expression-stmt (position 27:5 27:29)
+        (invocation (position 27:5 27:28) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (binary-expr (position 27:16 27:27) +
+            (index-based-access (position 27:16 27:20)
+              (simple-var-ref (position 27:16 27:17) s (position 27:16 27:17))
+              (literal (position 27:18 27:19) 0))
+            (index-based-access (position 27:23 27:27)
+              (simple-var-ref (position 27:23 27:24) s (position 27:23 27:24))
+              (literal (position 27:25 27:26) 1))))))
+      (expression-stmt (position 28:5 28:29)
+        (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:27) quote (position 28:16 28:21) (
+            (index-based-access (position 28:22 28:26)
+              (simple-var-ref (position 28:22 28:23) s (position 28:22 28:23))
+              (literal (position 28:24 28:25) 1)))))))
+      (var-def (position 29:5 29:15)
+        (variable (position 29:5 29:15) i (position 29:9 29:10) (type
+          (value-type (position 29:5 29:8) int)) (expr
+          (literal (position 29:13 29:14) 1))))
+      (expression-stmt (position 30:5 30:36)
+        (invocation (position 30:5 30:35) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (binary-expr (position 30:16 30:34) ==
+            (index-based-access (position 30:16 30:24)
+              (simple-var-ref (position 30:16 30:17) s (position 30:16 30:17))
+              (binary-expr (position 30:18 30:23) +
+                (simple-var-ref (position 30:18 30:19) i (position 30:18 30:19))
+                (literal (position 30:22 30:23) 1)))
+            (literal (position 30:28 30:34) 😀)))))
+      (expression-stmt (position 31:5 31:34)
+        (invocation (position 31:5 31:33) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:32) isOutOfRange (position 31:16 31:28) (
+            (literal (position 31:29 31:31) ))))))
+      (expression-stmt (position 32:5 32:40)
+        (invocation (position 32:5 32:39) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:38) isOutOfRange (position 32:16 32:28) (
+            (literal (position 32:29 32:37) é😀))))))))
+  (function (position 35:1 38:2) isOutOfRange (position 35:10 35:22) (
+    (variable (position 35:23 35:31) s (position 35:30 35:31) (type
+      (value-type (position 35:23 35:29) string)))) (
+    (return-type-desc (position 35:41 35:48)
+      (value-type (position 35:41 35:48) boolean)))
+    (block-function-body (position 35:49 38:2)
+      (var-def (position 36:5 36:46)
+        (variable (position 36:5 36:46) r (position 36:23 36:24) (type
+          (union-type (position 36:5 36:22)
+            (user-defined-type (position 36:5 36:16) string (position 36:5 36:11) Char (position 36:12 36:16))
+            (error-type (position 36:17 36:22)))) (expr
+          (trap-expr (position 36:27 36:45)
+            (index-based-access (position 36:32 36:45)
+              (simple-var-ref (position 36:32 36:33) s (position 36:32 36:33))
+              (invocation (position 36:34 36:44) lang.string (position 36:34 36:44) length (position 36:36 36:42) (
+                (simple-var-ref (position 36:34 36:35) s (position 36:34 36:35)))))))))
+      (return (position 37:5 37:23)
+        (type-test-expr is (position 37:12 37:22)
+          (simple-var-ref (position 37:12 37:13) r (position 37:12 37:13))
+          (error-type (position 37:17 37:22)))))))

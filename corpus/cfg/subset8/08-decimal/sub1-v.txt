@@ -1,59 +1,59 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 2)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 1000)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 1000)
-          (unary-expr -
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 1234567890123456789012345678901234)
-          (literal 1234567890123456789012345678901231)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 1234567890123456789012345678901234)
-          (unary-expr -
-            (literal 1234567890123456789012345678901231))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (unary-expr -
-            (literal 1234567890123456789012345678901234))
-          (literal 1234567890123456789012345678901231)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 9.999999999999999999999999999999998E+6144)
-          (unary-expr -
-            (literal 1E+6111))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (unary-expr -
-            (literal 9.999999999999999999999999999999998E+6144))
-          (literal 1E+6111)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr -
-          (literal 2E-6143)
-          (literal 1E-6143)))))
+    (expression-stmt (position 20:5 20:25)
+      (invocation (position 20:5 20:24) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:23) -
+          (literal (position 20:16 20:18) 2)
+          (literal (position 20:21 20:23) 1)))))
+    (expression-stmt (position 21:5 21:25)
+      (invocation (position 21:5 21:24) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:23) -
+          (literal (position 21:16 21:18) 1)
+          (literal (position 21:21 21:23) 2)))))
+    (expression-stmt (position 22:5 22:28)
+      (invocation (position 22:5 22:27) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:26) -
+          (literal (position 22:16 22:21) 1000)
+          (literal (position 22:24 22:26) 1)))))
+    (expression-stmt (position 23:5 23:29)
+      (invocation (position 23:5 23:28) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:27) -
+          (literal (position 23:16 23:21) 1000)
+          (unary-expr (position 23:24 23:27) -
+            (literal (position 23:25 23:27) 1))))))
+    (expression-stmt (position 24:5 24:91)
+      (invocation (position 24:5 24:90) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:89) -
+          (literal (position 24:16 24:51) 1234567890123456789012345678901234)
+          (literal (position 24:54 24:89) 1234567890123456789012345678901231)))))
+    (expression-stmt (position 25:5 25:92)
+      (invocation (position 25:5 25:91) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:90) -
+          (literal (position 25:16 25:51) 1234567890123456789012345678901234)
+          (unary-expr (position 25:54 25:90) -
+            (literal (position 25:55 25:90) 1234567890123456789012345678901231))))))
+    (expression-stmt (position 26:5 26:92)
+      (invocation (position 26:5 26:91) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:90) -
+          (unary-expr (position 26:16 26:52) -
+            (literal (position 26:17 26:52) 1234567890123456789012345678901234))
+          (literal (position 26:55 26:90) 1234567890123456789012345678901231)))))
+    (expression-stmt (position 27:5 27:104)
+      (invocation (position 27:5 27:103) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:102) -
+          (literal (position 27:16 27:57) 9.999999999999999999999999999999998E+6144)
+          (unary-expr (position 27:60 27:102) -
+            (literal (position 27:61 27:102) 1E+6111))))))
+    (expression-stmt (position 28:5 28:104)
+      (invocation (position 28:5 28:103) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:102) -
+          (unary-expr (position 28:16 28:58) -
+            (literal (position 28:17 28:58) 9.999999999999999999999999999999998E+6144))
+          (literal (position 28:61 28:102) 1E+6111)))))
+    (expression-stmt (position 29:5 29:37)
+      (invocation (position 29:5 29:36) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (binary-expr (position 29:16 29:35) -
+          (literal (position 29:16 29:24) 2E-6143)
+          (literal (position 29:27 29:35) 1E-6143)))))
   )
 )

@@ -1,49 +1,49 @@
 (head
   (bb0 () ()
-    (return
-      (invocation lang.string substring (
-        (simple-var-ref text)
-        (literal 0)
-        (simple-var-ref n))))
+    (return (position 39:5 39:33)
+      (invocation (position 39:12 39:32) lang.string (position 39:12 39:32) substring (position 39:17 39:26) (
+        (simple-var-ref (position 39:12 39:16) text (position 39:12 39:16))
+        (literal (position 39:27 39:28) 0)
+        (simple-var-ref (position 39:30 39:31) n (position 39:30 39:31)))))
   )
 )
 (initial
   (bb0 () ()
-    (return
-      (simple-var-ref s))
+    (return (position 33:5 33:14)
+      (simple-var-ref (position 33:12 33:13) s (position 33:12 33:13)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation padded ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sized ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation head (
-          (literal abc) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation head (
-          (literal abcdef)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation initial ( <default>)))))
+    (expression-stmt (position 47:5 47:26)
+      (invocation (position 47:5 47:25) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (invocation (position 47:16 47:24) padded (position 47:16 47:22) ( <default> (position 47:16 47:24))))))
+    (expression-stmt (position 48:5 48:25)
+      (invocation (position 48:5 48:24) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (invocation (position 48:16 48:23) sized (position 48:16 48:21) ( <default> (position 48:16 48:23))))))
+    (expression-stmt (position 49:5 49:29)
+      (invocation (position 49:5 49:28) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:27) head (position 49:16 49:20) (
+          (literal (position 49:21 49:26) abc) <default> (position 49:16 49:27))))))
+    (expression-stmt (position 50:5 50:35)
+      (invocation (position 50:5 50:34) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:33) head (position 50:16 50:20) (
+          (literal (position 50:21 50:29) abcdef)
+          (literal (position 50:31 50:32) 2))))))
+    (expression-stmt (position 51:5 51:27)
+      (invocation (position 51:5 51:26) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (invocation (position 51:16 51:25) initial (position 51:16 51:23) ( <default> (position 51:16 51:25))))))
   )
 )
 (padded
   (bb0 () ()
-    (return
-      (simple-var-ref s))
+    (return (position 23:5 23:14)
+      (simple-var-ref (position 23:12 23:13) s (position 23:12 23:13)))
   )
 )
 (sized
   (bb0 () ()
-    (return
-      (simple-var-ref n))
+    (return (position 27:5 27:14)
+      (simple-var-ref (position 27:12 27:13) n (position 27:12 27:13)))
   )
 )

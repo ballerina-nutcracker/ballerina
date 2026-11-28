@@ -1,148 +1,182 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition UnnamedDefaultBeforeNamed
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition UnnamedBeforeUnnamedDefault
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition AllUnnamedDefaults
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition UnnamedWithRest
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (function-type-param r
-      (value-type int))) (
-      (value-type int))))
-  (type-definition UnnamedInMiddle
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition DefaultUsesNamedAfterUnnamed
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition TwoUnnamedBeforeDefault
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (function add (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y))))
-  (function digits (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))
-    (variable z (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (binary-expr +
-          (binary-expr *
-            (simple-var-ref x)
-            (literal 100))
-          (binary-expr *
-            (simple-var-ref y)
-            (literal 10)))
-        (simple-var-ref z))))
-  (function addRest (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y))
-        (invocation length expr:
-          (simple-var-ref r) ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f1 (type
-          (user-defined-type UnnamedDefaultBeforeNamed)) (expr
-          (simple-var-ref add))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f1 ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f1 (
-            (literal 1))))))
-      (var-def
-        (variable f2 (type
-          (user-defined-type UnnamedBeforeUnnamedDefault)) (expr
-          (simple-var-ref add))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f2 (
-            (literal 1))))))
-      (var-def
-        (variable f3 (type
-          (user-defined-type AllUnnamedDefaults)) (expr
-          (simple-var-ref add))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f3 ()))))
-      (var-def
-        (variable f4 (type
-          (user-defined-type UnnamedWithRest)) (expr
-          (simple-var-ref addRest))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f4 (
-            (literal 1))))))
-      (var-def
-        (variable f5 (type
-          (user-defined-type UnnamedInMiddle)) (expr
-          (simple-var-ref digits))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f5 (
-            (literal 1)
-            (literal 2))))))
-      (var-def
-        (variable f6 (type
-          (user-defined-type DefaultUsesNamedAfterUnnamed)) (expr
-          (simple-var-ref digits))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f6 (
-            (literal 1)
-            (literal 2))))))
-      (var-def
-        (variable f7 (type
-          (user-defined-type TwoUnnamedBeforeDefault)) (expr
-          (simple-var-ref digits))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f7 (
-            (literal 1)
-            (literal 2)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:74) UnnamedDefaultBeforeNamed (position 19:6 19:31)
+    (function-type (position 19:32 19:73) (
+      (function-type-param (position 19:42 19:49)
+        (value-type (position 19:42 19:45) int)
+        (literal (position 19:48 19:49) 3))
+      (function-type-param (position 19:51 19:60) b (position 19:55 19:56)
+        (value-type (position 19:51 19:54) int)
+        (literal (position 19:59 19:60) 4))) (
+      (value-type (position 19:70 19:73) int))))
+  (type-definition (position 21:1 21:70) UnnamedBeforeUnnamedDefault (position 21:6 21:33)
+    (function-type (position 21:34 21:69) (
+      (function-type-param (position 21:44 21:47)
+        (value-type (position 21:44 21:47) int))
+      (function-type-param (position 21:49 21:56)
+        (value-type (position 21:49 21:52) int)
+        (literal (position 21:55 21:56) 3))) (
+      (value-type (position 21:66 21:69) int))))
+  (type-definition (position 23:1 23:65) AllUnnamedDefaults (position 23:6 23:24)
+    (function-type (position 23:25 23:64) (
+      (function-type-param (position 23:35 23:42)
+        (value-type (position 23:35 23:38) int)
+        (literal (position 23:41 23:42) 3))
+      (function-type-param (position 23:44 23:51)
+        (value-type (position 23:44 23:47) int)
+        (literal (position 23:50 23:51) 4))) (
+      (value-type (position 23:61 23:64) int))))
+  (type-definition (position 25:1 25:70) UnnamedWithRest (position 25:6 25:21)
+    (function-type (position 25:22 25:69) (
+      (function-type-param (position 25:32 25:35)
+        (value-type (position 25:32 25:35) int))
+      (function-type-param (position 25:37 25:46) b (position 25:41 25:42)
+        (value-type (position 25:37 25:40) int)
+        (literal (position 25:45 25:46) 3))
+      (function-type-param (position 25:48 25:56) r (position 25:55 25:56)
+        (value-type (position 25:48 25:51) int))) (
+      (value-type (position 25:66 25:69) int))))
+  (type-definition (position 27:1 27:67) UnnamedInMiddle (position 27:6 27:21)
+    (function-type (position 27:22 27:66) (
+      (function-type-param (position 27:32 27:37) a (position 27:36 27:37)
+        (value-type (position 27:32 27:35) int))
+      (function-type-param (position 27:39 27:42)
+        (value-type (position 27:39 27:42) int))
+      (function-type-param (position 27:44 27:53) c (position 27:48 27:49)
+        (value-type (position 27:44 27:47) int)
+        (literal (position 27:52 27:53) 3))) (
+      (value-type (position 27:63 27:66) int))))
+  (type-definition (position 29:1 29:84) DefaultUsesNamedAfterUnnamed (position 29:6 29:34)
+    (function-type (position 29:35 29:83) (
+      (function-type-param (position 29:45 29:48)
+        (value-type (position 29:45 29:48) int))
+      (function-type-param (position 29:50 29:55) a (position 29:54 29:55)
+        (value-type (position 29:50 29:53) int))
+      (function-type-param (position 29:57 29:70) b (position 29:61 29:62)
+        (value-type (position 29:57 29:60) int)
+        (binary-expr (position 29:65 29:70) +
+          (simple-var-ref (position 29:65 29:66) a (position 29:65 29:66))
+          (literal (position 29:69 29:70) 1)))) (
+      (value-type (position 29:80 29:83) int))))
+  (type-definition (position 31:1 31:73) TwoUnnamedBeforeDefault (position 31:6 31:29)
+    (function-type (position 31:30 31:72) (
+      (function-type-param (position 31:40 31:43)
+        (value-type (position 31:40 31:43) int))
+      (function-type-param (position 31:45 31:48)
+        (value-type (position 31:45 31:48) int))
+      (function-type-param (position 31:50 31:59) c (position 31:54 31:55)
+        (value-type (position 31:50 31:53) int)
+        (literal (position 31:58 31:59) 5))) (
+      (value-type (position 31:69 31:72) int))))
+  (function (position 33:1 33:49) add (position 33:10 33:13) (
+    (variable (position 33:14 33:19) x (position 33:18 33:19) (type
+      (value-type (position 33:14 33:17) int)))
+    (variable (position 33:21 33:26) y (position 33:25 33:26) (type
+      (value-type (position 33:21 33:24) int)))) (
+    (return-type-desc (position 33:36 33:39)
+      (value-type (position 33:36 33:39) int)))
+    (expr-function-body (position 33:40 33:49)
+      (binary-expr (position 33:43 33:48) +
+        (simple-var-ref (position 33:43 33:44) x (position 33:43 33:44))
+        (simple-var-ref (position 33:47 33:48) y (position 33:47 33:48)))))
+  (function (position 35:1 35:74) digits (position 35:10 35:16) (
+    (variable (position 35:17 35:22) x (position 35:21 35:22) (type
+      (value-type (position 35:17 35:20) int)))
+    (variable (position 35:24 35:29) y (position 35:28 35:29) (type
+      (value-type (position 35:24 35:27) int)))
+    (variable (position 35:31 35:36) z (position 35:35 35:36) (type
+      (value-type (position 35:31 35:34) int)))) (
+    (return-type-desc (position 35:46 35:49)
+      (value-type (position 35:46 35:49) int)))
+    (expr-function-body (position 35:50 35:74)
+      (binary-expr (position 35:53 35:73) +
+        (binary-expr (position 35:53 35:69) +
+          (binary-expr (position 35:53 35:60) *
+            (simple-var-ref (position 35:53 35:54) x (position 35:53 35:54))
+            (literal (position 35:57 35:60) 100))
+          (binary-expr (position 35:63 35:69) *
+            (simple-var-ref (position 35:63 35:64) y (position 35:63 35:64))
+            (literal (position 35:67 35:69) 10)))
+        (simple-var-ref (position 35:72 35:73) z (position 35:72 35:73)))))
+  (function (position 37:1 37:76) addRest (position 37:10 37:17) (
+    (variable (position 37:18 37:23) x (position 37:22 37:23) (type
+      (value-type (position 37:18 37:21) int)))
+    (variable (position 37:25 37:30) y (position 37:29 37:30) (type
+      (value-type (position 37:25 37:28) int)))
+    (variable (position 37:32 37:40) r (position 37:39 37:40) (type
+      (value-type (position 37:32 37:35) int)))) (
+    (return-type-desc (position 37:50 37:53)
+      (value-type (position 37:50 37:53) int)))
+    (expr-function-body (position 37:54 37:76)
+      (binary-expr (position 37:57 37:75) +
+        (binary-expr (position 37:57 37:62) +
+          (simple-var-ref (position 37:57 37:58) x (position 37:57 37:58))
+          (simple-var-ref (position 37:61 37:62) y (position 37:61 37:62)))
+        (invocation (position 37:65 37:75) length (position 37:67 37:73) expr:
+          (simple-var-ref (position 37:65 37:66) r (position 37:65 37:66)) ()))))
+  (function (position 39:1 61:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 61:2)
+      (var-def (position 40:5 40:40)
+        (variable (position 40:5 40:40) f1 (position 40:31 40:33) (type
+          (user-defined-type (position 40:5 40:30) UnnamedDefaultBeforeNamed (position 40:5 40:30))) (expr
+          (simple-var-ref (position 40:36 40:39) add (position 40:36 40:39)))))
+      (expression-stmt (position 41:5 41:22)
+        (invocation (position 41:5 41:21) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:20) f1 (position 41:16 41:18) ()))))
+      (expression-stmt (position 42:5 42:23)
+        (invocation (position 42:5 42:22) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:21) f1 (position 42:16 42:18) (
+            (literal (position 42:19 42:20) 1))))))
+      (var-def (position 44:5 44:42)
+        (variable (position 44:5 44:42) f2 (position 44:33 44:35) (type
+          (user-defined-type (position 44:5 44:32) UnnamedBeforeUnnamedDefault (position 44:5 44:32))) (expr
+          (simple-var-ref (position 44:38 44:41) add (position 44:38 44:41)))))
+      (expression-stmt (position 45:5 45:23)
+        (invocation (position 45:5 45:22) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (invocation (position 45:16 45:21) f2 (position 45:16 45:18) (
+            (literal (position 45:19 45:20) 1))))))
+      (var-def (position 47:5 47:33)
+        (variable (position 47:5 47:33) f3 (position 47:24 47:26) (type
+          (user-defined-type (position 47:5 47:23) AllUnnamedDefaults (position 47:5 47:23))) (expr
+          (simple-var-ref (position 47:29 47:32) add (position 47:29 47:32)))))
+      (expression-stmt (position 48:5 48:22)
+        (invocation (position 48:5 48:21) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (invocation (position 48:16 48:20) f3 (position 48:16 48:18) ()))))
+      (var-def (position 50:5 50:34)
+        (variable (position 50:5 50:34) f4 (position 50:21 50:23) (type
+          (user-defined-type (position 50:5 50:20) UnnamedWithRest (position 50:5 50:20))) (expr
+          (simple-var-ref (position 50:26 50:33) addRest (position 50:26 50:33)))))
+      (expression-stmt (position 51:5 51:23)
+        (invocation (position 51:5 51:22) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:21) f4 (position 51:16 51:18) (
+            (literal (position 51:19 51:20) 1))))))
+      (var-def (position 53:5 53:33)
+        (variable (position 53:5 53:33) f5 (position 53:21 53:23) (type
+          (user-defined-type (position 53:5 53:20) UnnamedInMiddle (position 53:5 53:20))) (expr
+          (simple-var-ref (position 53:26 53:32) digits (position 53:26 53:32)))))
+      (expression-stmt (position 54:5 54:26)
+        (invocation (position 54:5 54:25) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (invocation (position 54:16 54:24) f5 (position 54:16 54:18) (
+            (literal (position 54:19 54:20) 1)
+            (literal (position 54:22 54:23) 2))))))
+      (var-def (position 56:5 56:46)
+        (variable (position 56:5 56:46) f6 (position 56:34 56:36) (type
+          (user-defined-type (position 56:5 56:33) DefaultUsesNamedAfterUnnamed (position 56:5 56:33))) (expr
+          (simple-var-ref (position 56:39 56:45) digits (position 56:39 56:45)))))
+      (expression-stmt (position 57:5 57:26)
+        (invocation (position 57:5 57:25) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (invocation (position 57:16 57:24) f6 (position 57:16 57:18) (
+            (literal (position 57:19 57:20) 1)
+            (literal (position 57:22 57:23) 2))))))
+      (var-def (position 59:5 59:41)
+        (variable (position 59:5 59:41) f7 (position 59:29 59:31) (type
+          (user-defined-type (position 59:5 59:28) TwoUnnamedBeforeDefault (position 59:5 59:28))) (expr
+          (simple-var-ref (position 59:34 59:40) digits (position 59:34 59:40)))))
+      (expression-stmt (position 60:5 60:26)
+        (invocation (position 60:5 60:25) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (invocation (position 60:16 60:24) f7 (position 60:16 60:18) (
+            (literal (position 60:19 60:20) 1)
+            (literal (position 60:22 60:23) 2)))))))))

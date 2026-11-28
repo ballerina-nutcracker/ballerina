@@ -1,114 +1,123 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition FrozenField
-    (record-type
-      (field id readonly
-        (value-type int))))
-  (function update (
-    (variable value (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int))))) (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref value)
-          (literal id))
-        (literal 99))))
-  (function isReadonly (
-    (variable value (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref value)
-          (value-type readonly)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable key (type
-          (value-type string)) (expr
-          (literal id))))
-      (var-def
-        (variable explicitField (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (mapping-constructor-expr
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) FrozenField (position 19:6 19:17)
+    (record-type (position 19:18 21:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))))
+  (function (position 23:1 25:2) update (position 23:10 23:16) (
+    (variable (position 23:17 23:31) value (position 23:26 23:31) (type
+      (constrained-type (position 23:17 23:25)
+        (builtin-ref-type (position 23:17 23:25) map)
+        (value-type (position 23:21 23:24) int))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:33 25:2)
+      (assignment (position 24:5 24:22)
+        (index-based-access (position 24:5 24:16)
+          (simple-var-ref (position 24:5 24:10) value (position 24:5 24:10))
+          (literal (position 24:11 24:15) id))
+        (literal (position 24:19 24:21) 99))))
+  (function (position 27:1 29:2) isReadonly (position 27:10 27:20) (
+    (variable (position 27:21 27:30) value (position 27:25 27:30) (type
+      (value-type (position 27:21 27:24) any)))) (
+    (return-type-desc (position 27:40 27:47)
+      (value-type (position 27:40 27:47) boolean)))
+    (block-function-body (position 27:48 29:2)
+      (return (position 28:5 28:30)
+        (type-test-expr is (position 28:12 28:29)
+          (simple-var-ref (position 28:12 28:17) value (position 28:12 28:17))
+          (value-type (position 28:21 28:29) readonly)))))
+  (function (position 31:1 45:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 45:2)
+      (var-def (position 32:5 32:23)
+        (variable (position 32:5 32:23) key (position 32:12 32:15) (type
+          (value-type (position 32:5 32:11) string)) (expr
+          (literal (position 32:18 32:22) id))))
+      (var-def (position 33:5 33:57)
+        (variable (position 33:5 33:57) explicitField (position 33:14 33:27) (type
+          (constrained-type (position 33:5 33:13)
+            (builtin-ref-type (position 33:5 33:13) map)
+            (value-type (position 33:9 33:12) int))) (expr
+          (mapping-constructor-expr (position 33:30 33:56)
             (readonly-fields id)
-            (key-value
-              (literal id)
-              (literal 1))
-            (computed-key-value
-              (simple-var-ref key)
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref explicitField)
-            (literal id)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (group-expr
-              (trap-expr
-                (invocation update (
-                  (simple-var-ref explicitField)))))
-            (error-type)))))
-      (var-def
-        (variable inherentField (type
-          (user-defined-type FrozenField)) (expr
-          (mapping-constructor-expr
-            (computed-key-value
-              (simple-var-ref key)
-              (literal 4))
-            (key-value
-              (literal id)
-              (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access id
-            (simple-var-ref inherentField)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (group-expr
-              (trap-expr
-                (invocation update (
-                  (simple-var-ref inherentField)))))
-            (error-type)))))
-      (var-def
-        (variable wholeMap (type
-          (intersection-type
-            (value-type readonly)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 5))
-            (computed-key-value
-              (simple-var-ref key)
-              (literal 6))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref wholeMap)
-            (literal id)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (simple-var-ref wholeMap))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (group-expr
-              (trap-expr
-                (invocation update (
-                  (simple-var-ref wholeMap)))))
-            (error-type))))))))
+            (key-value (position 33:31 33:45)
+              (key (position 33:40 33:42)
+                (literal (position 33:40 33:42) id))
+              (literal (position 33:44 33:45) 1))
+            (computed-key-value (position 33:47 33:55)
+              (key (position 33:48 33:51)
+                (simple-var-ref (position 33:48 33:51) key (position 33:48 33:51)))
+              (literal (position 33:54 33:55) 2))))))
+      (expression-stmt (position 34:5 34:37)
+        (invocation (position 34:5 34:36) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (index-based-access (position 34:16 34:35)
+            (simple-var-ref (position 34:16 34:29) explicitField (position 34:16 34:29))
+            (literal (position 34:30 34:34) id)))))
+      (expression-stmt (position 35:5 35:55)
+        (invocation (position 35:5 35:54) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:53)
+            (group-expr (position 35:16 35:44)
+              (trap-expr (position 35:17 35:43)
+                (invocation (position 35:22 35:43) update (position 35:22 35:28) (
+                  (simple-var-ref (position 35:29 35:42) explicitField (position 35:29 35:42))))))
+            (error-type (position 35:48 35:53))))))
+      (var-def (position 37:5 37:51)
+        (variable (position 37:5 37:51) inherentField (position 37:17 37:30) (type
+          (user-defined-type (position 37:5 37:16) FrozenField (position 37:5 37:16))) (expr
+          (mapping-constructor-expr (position 37:33 37:50)
+            (computed-key-value (position 37:34 37:42)
+              (key (position 37:35 37:38)
+                (simple-var-ref (position 37:35 37:38) key (position 37:35 37:38)))
+              (literal (position 37:41 37:42) 4))
+            (key-value (position 37:44 37:49)
+              (key (position 37:44 37:46)
+                (literal (position 37:44 37:46) id))
+              (literal (position 37:48 37:49) 3))))))
+      (expression-stmt (position 38:5 38:34)
+        (invocation (position 38:5 38:33) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (field-based-access (position 38:16 38:32) id (position 38:30 38:32)
+            (simple-var-ref (position 38:16 38:29) inherentField (position 38:16 38:29))))))
+      (expression-stmt (position 39:5 39:55)
+        (invocation (position 39:5 39:54) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-test-expr is (position 39:16 39:53)
+            (group-expr (position 39:16 39:44)
+              (trap-expr (position 39:17 39:43)
+                (invocation (position 39:22 39:43) update (position 39:22 39:28) (
+                  (simple-var-ref (position 39:29 39:42) inherentField (position 39:29 39:42))))))
+            (error-type (position 39:48 39:53))))))
+      (var-def (position 41:5 41:54)
+        (variable (position 41:5 41:54) wholeMap (position 41:25 41:33) (type
+          (intersection-type (position 41:5 41:24)
+            (value-type (position 41:5 41:13) readonly)
+            (constrained-type (position 41:16 41:24)
+              (builtin-ref-type (position 41:16 41:24) map)
+              (value-type (position 41:20 41:23) int)))) (expr
+          (mapping-constructor-expr (position 41:36 41:53)
+            (key-value (position 41:37 41:42)
+              (key (position 41:37 41:39)
+                (literal (position 41:37 41:39) id))
+              (literal (position 41:41 41:42) 5))
+            (computed-key-value (position 41:44 41:52)
+              (key (position 41:45 41:48)
+                (simple-var-ref (position 41:45 41:48) key (position 41:45 41:48)))
+              (literal (position 41:51 41:52) 6))))))
+      (expression-stmt (position 42:5 42:32)
+        (invocation (position 42:5 42:31) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (index-based-access (position 42:16 42:30)
+            (simple-var-ref (position 42:16 42:24) wholeMap (position 42:16 42:24))
+            (literal (position 42:25 42:29) id)))))
+      (expression-stmt (position 43:5 43:38)
+        (invocation (position 43:5 43:37) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:36) isReadonly (position 43:16 43:26) (
+            (simple-var-ref (position 43:27 43:35) wholeMap (position 43:27 43:35)))))))
+      (expression-stmt (position 44:5 44:50)
+        (invocation (position 44:5 44:49) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (type-test-expr is (position 44:16 44:48)
+            (group-expr (position 44:16 44:39)
+              (trap-expr (position 44:17 44:38)
+                (invocation (position 44:22 44:38) update (position 44:22 44:28) (
+                  (simple-var-ref (position 44:29 44:37) wholeMap (position 44:29 44:37))))))
+            (error-type (position 44:43 44:48)))))))))

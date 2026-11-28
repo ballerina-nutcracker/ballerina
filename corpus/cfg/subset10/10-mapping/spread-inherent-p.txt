@@ -1,39 +1,42 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Point)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal y)
-            (literal 2))))))
-    (var-def
-      (variable inferred (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref p))
-          (key-value
-            (literal z)
-            (literal 3))))))
-    (var-def
-      (variable widened (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (simple-var-ref inferred))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref widened))))
-    (assignment
-      (index-based-access
-        (simple-var-ref widened)
-        (literal w))
-      (literal 4))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref widened))))
+    (var-def (position 25:5 25:28)
+      (variable (position 25:5 25:28) p (position 25:11 25:12) (type
+        (user-defined-type (position 25:5 25:10) Point (position 25:5 25:10))) (expr
+        (mapping-constructor-expr (position 25:15 25:27)
+          (key-value (position 25:16 25:20)
+            (key (position 25:16 25:17)
+              (literal (position 25:16 25:17) x))
+            (literal (position 25:19 25:20) 1))
+          (key-value (position 25:22 25:26)
+            (key (position 25:22 25:23)
+              (literal (position 25:22 25:23) y))
+            (literal (position 25:25 25:26) 2))))))
+    (var-def (position 26:5 26:33)
+      (variable (position 26:5 26:33) inferred (position 26:9 26:17) (expr
+        (mapping-constructor-expr (position 26:20 26:32)
+          (mapping-spread-field (position 26:21 26:25)
+            (simple-var-ref (position 26:24 26:25) p (position 26:24 26:25)))
+          (key-value (position 26:27 26:31)
+            (key (position 26:27 26:28)
+              (literal (position 26:27 26:28) z))
+            (literal (position 26:30 26:31) 3))))))
+    (var-def (position 27:5 27:33)
+      (variable (position 27:5 27:33) widened (position 27:14 27:21) (type
+        (constrained-type (position 27:5 27:13)
+          (builtin-ref-type (position 27:5 27:13) map)
+          (value-type (position 27:9 27:12) int))) (expr
+        (simple-var-ref (position 27:24 27:32) inferred (position 27:24 27:32)))))
+    (expression-stmt (position 28:5 28:25)
+      (invocation (position 28:5 28:24) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:23) widened (position 28:16 28:23)))))
+    (assignment (position 29:5 29:22)
+      (index-based-access (position 29:5 29:17)
+        (simple-var-ref (position 29:5 29:12) widened (position 29:5 29:12))
+        (literal (position 29:13 29:16) w))
+      (literal (position 29:20 29:21) 4))
+    (expression-stmt (position 30:5 30:25)
+      (invocation (position 30:5 30:24) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:23) widened (position 30:16 30:23)))))
   )
 )

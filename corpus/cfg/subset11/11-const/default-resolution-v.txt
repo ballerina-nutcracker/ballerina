@@ -1,20 +1,20 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access y
-          (field-based-access nested
-            (simple-var-ref C))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref A)
-          (simple-var-ref B)))))
+    (expression-stmt (position 36:5 36:19)
+      (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:17) A (position 36:16 36:17)))))
+    (expression-stmt (position 37:5 37:19)
+      (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:17) B (position 37:16 37:17)))))
+    (expression-stmt (position 38:5 38:28)
+      (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (field-based-access (position 38:16 38:26) y (position 38:25 38:26)
+          (field-based-access (position 38:16 38:24) nested (position 38:18 38:24)
+            (simple-var-ref (position 38:16 38:17) C (position 38:16 38:17)))))))
+    (expression-stmt (position 39:5 39:24)
+      (invocation (position 39:5 39:23) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (binary-expr (position 39:16 39:22) ==
+          (simple-var-ref (position 39:16 39:17) A (position 39:16 39:17))
+          (simple-var-ref (position 39:21 39:22) B (position 39:21 39:22))))))
   )
 )

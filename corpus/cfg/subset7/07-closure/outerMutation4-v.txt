@@ -1,90 +1,92 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable v1 (type
-        (value-type float)) (expr
-        (literal 10))))
-    (var-def
-      (variable v2 (type
-        (value-type float)) (expr
-        (literal 20))))
-    (var-def
-      (variable res (type
-        (value-type float)) (expr
-        (binary-expr +
-          (binary-expr +
-            (binary-expr +
-              (binary-expr +
-                (simple-var-ref v1)
-                (invocation runner (
-                  (lambda
-                    (function $anonFunc$_0 (
-                      (variable a (type
-                        (value-type float)))) (
-                      (value-type float))
-                      (block-function-body
-                        (compound-assignment +
-                          (simple-var-ref v1)
-                          (simple-var-ref a))
-                        (return
-                          (literal 5)))))
-                  (literal 2))))
-              (simple-var-ref v1))
-            (simple-var-ref v2))
-          (invocation runner (
-            (lambda
-              (function $anonFunc$_1 (
-                (variable b (type
-                  (value-type float)))) (
-                (value-type float))
-                (block-function-body
-                  (var-def
-                    (variable _ (type
-                      (value-type float)) (expr
-                      (simple-var-ref b))))
-                  (compound-assignment +
-                    (simple-var-ref v2)
-                    (simple-var-ref v1))
-                  (return
-                    (literal 0)))))
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref res))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v1))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v2))))
+    (var-def (position 26:5 26:21)
+      (variable (position 26:5 26:21) v1 (position 26:11 26:13) (type
+        (value-type (position 26:5 26:10) float)) (expr
+        (literal (position 26:16 26:20) 10))))
+    (var-def (position 27:5 27:21)
+      (variable (position 27:5 27:21) v2 (position 27:11 27:13) (type
+        (value-type (position 27:5 27:10) float)) (expr
+        (literal (position 27:16 27:20) 20))))
+    (var-def (position 28:5 35:21)
+      (variable (position 28:5 35:21) res (position 28:11 28:14) (type
+        (value-type (position 28:5 28:10) float)) (expr
+        (binary-expr (position 28:17 35:20) +
+          (binary-expr (position 28:17 31:30) +
+            (binary-expr (position 28:17 31:25) +
+              (binary-expr (position 28:17 31:20) +
+                (simple-var-ref (position 28:17 28:19) v1 (position 28:17 28:19))
+                (invocation (position 28:22 31:20) runner (position 28:22 28:28) (
+                  (lambda (position 28:29 31:14)
+                    (function (position 28:29 31:14) $anonFunc$_0 (position <built-in>) (
+                      (variable (position 28:38 28:45) a (position 28:44 28:45) (type
+                        (value-type (position 28:38 28:43) float)))) (
+                      (return-type-desc (position 28:55 28:60)
+                        (value-type (position 28:55 28:60) float)))
+                      (block-function-body (position 28:61 31:14)
+                        (compound-assignment (position 29:17 29:25) +
+                          (simple-var-ref (position 29:17 29:19) v1 (position 29:17 29:19))
+                          (simple-var-ref (position 29:23 29:24) a (position 29:23 29:24)))
+                        (return (position 30:17 30:26)
+                          (literal (position 30:24 30:25) 5)))))
+                  (literal (position 31:16 31:19) 2))))
+              (simple-var-ref (position 31:23 31:25) v1 (position 31:23 31:25)))
+            (simple-var-ref (position 31:28 31:30) v2 (position 31:28 31:30)))
+          (invocation (position 31:33 35:20) runner (position 31:33 31:39) (
+            (lambda (position 31:40 35:14)
+              (function (position 31:40 35:14) $anonFunc$_1 (position <built-in>) (
+                (variable (position 31:49 31:56) b (position 31:55 31:56) (type
+                  (value-type (position 31:49 31:54) float)))) (
+                (return-type-desc (position 31:66 31:71)
+                  (value-type (position 31:66 31:71) float)))
+                (block-function-body (position 31:72 35:14)
+                  (var-def (position 32:17 32:29)
+                    (variable (position 32:17 32:29) _ (position 32:23 32:24) (type
+                      (value-type (position 32:17 32:22) float)) (expr
+                      (simple-var-ref (position 32:27 32:28) b (position 32:27 32:28)))))
+                  (compound-assignment (position 33:17 33:26) +
+                    (simple-var-ref (position 33:17 33:19) v2 (position 33:17 33:19))
+                    (simple-var-ref (position 33:23 33:25) v1 (position 33:23 33:25)))
+                  (return (position 34:17 34:26)
+                    (literal (position 34:24 34:25) 0)))))
+            (literal (position 35:16 35:19) 2)))))))
+    (expression-stmt (position 36:5 36:21)
+      (invocation (position 36:5 36:20) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:19) res (position 36:16 36:19)))))
+    (expression-stmt (position 37:5 37:20)
+      (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:18) v1 (position 37:16 37:18)))))
+    (expression-stmt (position 38:5 38:20)
+      (invocation (position 38:5 38:19) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:18) v2 (position 38:16 38:18)))))
   )
 )
 (runner
   (bb0 () ()
-    (return
-      (invocation f (
-        (simple-var-ref val))))
+    (return (position 22:5 22:19)
+      (invocation (position 22:12 22:18) f (position 22:12 22:13) (
+        (simple-var-ref (position 22:14 22:17) val (position 22:14 22:17)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref v1)
-      (simple-var-ref a))
-    (return
-      (literal 5))
+    (compound-assignment (position 29:17 29:25) +
+      (simple-var-ref (position 29:17 29:19) v1 (position 29:17 29:19))
+      (simple-var-ref (position 29:23 29:24) a (position 29:23 29:24)))
+    (return (position 30:17 30:26)
+      (literal (position 30:24 30:25) 5))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (value-type float)) (expr
-        (simple-var-ref b))))
-    (compound-assignment +
-      (simple-var-ref v2)
-      (simple-var-ref v1))
-    (return
-      (literal 0))
+    (var-def (position 32:17 32:29)
+      (variable (position 32:17 32:29) _ (position 32:23 32:24) (type
+        (value-type (position 32:17 32:22) float)) (expr
+        (simple-var-ref (position 32:27 32:28) b (position 32:27 32:28)))))
+    (compound-assignment (position 33:17 33:26) +
+      (simple-var-ref (position 33:17 33:19) v2 (position 33:17 33:19))
+      (simple-var-ref (position 33:23 33:25) v1 (position 33:23 33:25)))
+    (return (position 34:17 34:26)
+      (literal (position 34:24 34:25) 0))
   )
 )

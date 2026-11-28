@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref port))))
+    (expression-stmt (position 31:5 31:22)
+      (invocation (position 31:5 31:21) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:20) port (position 31:16 31:20)))))
   )
 )
 (nextPort
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref base)
-        (literal 1)))
+    (return (position 25:5 25:21)
+      (binary-expr (position 25:12 25:20) +
+        (simple-var-ref (position 25:12 25:16) base (position 25:12 25:16))
+        (literal (position 25:19 25:20) 1)))
   )
 )

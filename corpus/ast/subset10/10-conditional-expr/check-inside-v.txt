@@ -1,115 +1,123 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function number () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (literal 1))))
-  (function boolValue () (
-    (union-type
-      (value-type boolean)
-      (error-type)))
-    (block-function-body
-      (return
-        (literal true))))
-  (function failure () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal failure))))))
-  (function checkedOperands () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type int)) (expr
-          (ternary-expr
-            (checked-expr
-              (invocation boolValue ()))
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable b (type
-          (value-type int)) (expr
-          (ternary-expr
-            (literal true)
-            (checked-expr
-              (invocation number ()))
-            (literal 2)))))
-      (var-def
-        (variable c (type
-          (value-type int)) (expr
-          (ternary-expr
-            (literal false)
-            (checked-expr
-              (invocation failure ()))
-            (checked-expr
-              (invocation number ()))))))
-      (return
-        (binary-expr +
-          (binary-expr +
-            (simple-var-ref a)
-            (simple-var-ref b))
-          (simple-var-ref c)))))
-  (function selectedFailure () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (ternary-expr
-          (literal true)
-          (checked-expr
-            (invocation failure ()))
-          (literal 2)))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable fn (type
-          (function-type () (
-            (union-type
-              (value-type int)
-              (error-type))))) (expr
-          (ternary-expr
-            (literal true)
-            (lambda
-              (function $anonFunc$_0 () (
-                (union-type
-                  (value-type int)
-                  (error-type)))
-                (block-function-body
-                  (return
-                    (checked-expr
-                      (invocation number ()))))))
-            (lambda
-              (function $anonFunc$_1 () (
-                (union-type
-                  (value-type int)
-                  (error-type)))
-                (block-function-body
-                  (return
-                    (literal 0)))))))))
-      (expression-stmt
-        (invocation io println (
-          (checked-expr
-            (invocation checkedOperands ())))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation selectedFailure ())
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (checked-expr
-            (invocation fn ()))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:50) number (position 19:10 19:16) () (
+    (return-type-desc (position 19:27 19:36)
+      (union-type (position 19:27 19:36)
+        (value-type (position 19:27 19:30) int)
+        (error-type (position 19:31 19:36)))))
+    (block-function-body (position 19:37 19:50)
+      (return (position 19:39 19:48)
+        (literal (position 19:46 19:47) 1))))
+  (function (position 20:1 20:60) boolValue (position 20:10 20:19) () (
+    (return-type-desc (position 20:30 20:43)
+      (union-type (position 20:30 20:43)
+        (value-type (position 20:30 20:37) boolean)
+        (error-type (position 20:38 20:43)))))
+    (block-function-body (position 20:44 20:60)
+      (return (position 20:46 20:58)
+        (literal (position 20:53 20:57) true))))
+  (function (position 21:1 21:66) failure (position 21:10 21:17) () (
+    (return-type-desc (position 21:28 21:37)
+      (union-type (position 21:28 21:37)
+        (value-type (position 21:28 21:31) int)
+        (error-type (position 21:32 21:37)))))
+    (block-function-body (position 21:38 21:66)
+      (return (position 21:40 21:64)
+        (error-constructor-expr (position 21:47 21:63) (
+          (literal (position 21:53 21:62) failure))))))
+  (function (position 23:1 28:2) checkedOperands (position 23:10 23:25) () (
+    (return-type-desc (position 23:36 23:45)
+      (union-type (position 23:36 23:45)
+        (value-type (position 23:36 23:39) int)
+        (error-type (position 23:40 23:45)))))
+    (block-function-body (position 23:46 28:2)
+      (var-def (position 24:5 24:39)
+        (variable (position 24:5 24:39) a (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (ternary-expr (position 24:13 24:38)
+            (checked-expr (position 24:13 24:30)
+              (invocation (position 24:19 24:30) boolValue (position 24:19 24:28) ()))
+            (literal (position 24:33 24:34) 1)
+            (literal (position 24:37 24:38) 2)))))
+      (var-def (position 25:5 25:39)
+        (variable (position 25:5 25:39) b (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (ternary-expr (position 25:13 25:38)
+            (literal (position 25:13 25:17) true)
+            (checked-expr (position 25:20 25:34)
+              (invocation (position 25:26 25:34) number (position 25:26 25:32) ()))
+            (literal (position 25:37 25:38) 2)))))
+      (var-def (position 26:5 26:54)
+        (variable (position 26:5 26:54) c (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (ternary-expr (position 26:13 26:53)
+            (literal (position 26:13 26:18) false)
+            (checked-expr (position 26:21 26:36)
+              (invocation (position 26:27 26:36) failure (position 26:27 26:34) ()))
+            (checked-expr (position 26:39 26:53)
+              (invocation (position 26:45 26:53) number (position 26:45 26:51) ()))))))
+      (return (position 27:5 27:22)
+        (binary-expr (position 27:12 27:21) +
+          (binary-expr (position 27:12 27:17) +
+            (simple-var-ref (position 27:12 27:13) a (position 27:12 27:13))
+            (simple-var-ref (position 27:16 27:17) b (position 27:16 27:17)))
+          (simple-var-ref (position 27:20 27:21) c (position 27:20 27:21))))))
+  (function (position 30:1 32:2) selectedFailure (position 30:10 30:25) () (
+    (return-type-desc (position 30:36 30:45)
+      (union-type (position 30:36 30:45)
+        (value-type (position 30:36 30:39) int)
+        (error-type (position 30:40 30:45)))))
+    (block-function-body (position 30:46 32:2)
+      (return (position 31:5 31:39)
+        (ternary-expr (position 31:12 31:38)
+          (literal (position 31:12 31:16) true)
+          (checked-expr (position 31:19 31:34)
+            (invocation (position 31:25 31:34) failure (position 31:25 31:32) ()))
+          (literal (position 31:37 31:38) 2)))))
+  (function (position 34:1 41:2) main (position 34:17 34:21) () (
+    (return-type-desc (position 34:32 34:38)
+      (union-type (position 34:32 34:38)
+        (error-type (position 34:32 34:37))
+        (value-type (position 34:37 34:38) null))))
+    (block-function-body (position 34:39 41:2)
+      (var-def (position 35:5 37:52)
+        (variable (position 35:5 37:52) fn (position 35:34 35:36) (type
+          (function-type (position 35:5 35:33) () (
+            (union-type (position 35:24 35:33)
+              (value-type (position 35:24 35:27) int)
+              (error-type (position 35:28 35:33)))))) (expr
+          (ternary-expr (position 35:39 37:51)
+            (literal (position 35:39 35:43) true)
+            (lambda (position 35:46 37:6)
+              (function (position 35:46 37:6) $anonFunc$_0 (position <built-in>) () (
+                (return-type-desc (position 35:65 35:74)
+                  (union-type (position 35:65 35:74)
+                    (value-type (position 35:65 35:68) int)
+                    (error-type (position 35:69 35:74)))))
+                (block-function-body (position 35:75 37:6)
+                  (return (position 36:9 36:31)
+                    (checked-expr (position 36:16 36:30)
+                      (invocation (position 36:22 36:30) number (position 36:22 36:28) ()))))))
+            (lambda (position 37:9 37:51)
+              (function (position 37:9 37:51) $anonFunc$_1 (position <built-in>) () (
+                (return-type-desc (position 37:28 37:37)
+                  (union-type (position 37:28 37:37)
+                    (value-type (position 37:28 37:31) int)
+                    (error-type (position 37:32 37:37)))))
+                (block-function-body (position 37:38 37:51)
+                  (return (position 37:40 37:49)
+                    (literal (position 37:47 37:48) 0)))))))))
+      (expression-stmt (position 38:5 38:41)
+        (invocation (position 38:5 38:40) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (checked-expr (position 38:16 38:39)
+            (invocation (position 38:22 38:39) checkedOperands (position 38:22 38:37) ())))))
+      (expression-stmt (position 39:5 39:44)
+        (invocation (position 39:5 39:43) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-test-expr is (position 39:16 39:42)
+            (invocation (position 39:16 39:33) selectedFailure (position 39:16 39:31) ())
+            (error-type (position 39:37 39:42))))))
+      (expression-stmt (position 40:5 40:28)
+        (invocation (position 40:5 40:27) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (checked-expr (position 40:16 40:26)
+            (invocation (position 40:22 40:26) fn (position 40:22 40:24) ()))))))))

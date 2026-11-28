@@ -1,112 +1,127 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable narrowedWithLambdaArg (type
-        (union-type
-          (function-type (
-            (function-type (
-              (value-type int)) (
-              (value-type int)))
-            (value-type int)) (
-            (value-type int)))
-          (value-type int))) (expr
-        (lambda
-          (function $anonFunc$_0 (
-            (variable callback (type
-              (function-type (
-                (value-type int)) (
-                (value-type int)))))
-            (variable result (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (assignment
-                (wildcard-binding-pattern)
-                (simple-var-ref callback))
-              (return
-                (simple-var-ref result))))))))
-    (type-test-expr is
-      (simple-var-ref narrowedWithLambdaArg)
-      (function-type (
-        (function-type (
-          (value-type int)) (
-          (value-type int)))
-        (value-type int)) (
-        (value-type int))))
+    (var-def (position 20:5 24:11)
+      (variable (position 20:5 24:11) narrowedWithLambdaArg (position 20:86 20:107) (type
+        (union-type (position 20:5 20:85)
+          (function-type (position 20:6 20:80) (
+            (function-type-param (position 20:15 20:55) callback (position 20:47 20:55)
+              (function-type (position 20:15 20:46) (
+                (function-type-param (position 20:24 20:33) value (position 20:28 20:33)
+                  (value-type (position 20:24 20:27) int))) (
+                (value-type (position 20:43 20:46) int))))
+            (function-type-param (position 20:57 20:67) result (position 20:61 20:67)
+              (value-type (position 20:57 20:60) int))) (
+            (value-type (position 20:77 20:80) int)))
+          (value-type (position 20:82 20:85) int))) (expr
+        (lambda (position 21:9 24:10)
+          (function (position 21:9 24:10) $anonFunc$_0 (position <built-in>) (
+            (variable (position 21:18 21:58) callback (position 21:50 21:58) (type
+              (function-type (position 21:18 21:49) (
+                (function-type-param (position 21:27 21:36) value (position 21:31 21:36)
+                  (value-type (position 21:27 21:30) int))) (
+                (value-type (position 21:46 21:49) int)))))
+            (variable (position 21:60 21:70) result (position 21:64 21:70) (type
+              (value-type (position 21:60 21:63) int)))) (
+            (return-type-desc (position 21:80 21:83)
+              (value-type (position 21:80 21:83) int)))
+            (block-function-body (position 21:84 24:10)
+              (assignment (position 22:13 22:26)
+                (wildcard-binding-pattern (position 22:13 22:14))
+                (simple-var-ref (position 22:17 22:25) callback (position 22:17 22:25)))
+              (return (position 23:13 23:27)
+                (simple-var-ref (position 23:20 23:26) result (position 23:20 23:26)))))))))
+    (type-test-expr is (position 25:8 25:121)
+      (simple-var-ref (position 25:8 25:29) narrowedWithLambdaArg (position 25:8 25:29))
+      (function-type (position 25:33 25:121) (
+        (function-type-param (position 25:42 25:83) callback (position 25:75 25:83)
+          (function-type (position 25:42 25:74) (
+            (function-type-param (position 25:51 25:61) x (position 25:55 25:56)
+              (value-type (position 25:51 25:54) int)
+              (literal (position 25:59 25:61) 10))) (
+            (value-type (position 25:71 25:74) int))))
+        (function-type-param (position 25:85 25:108) result (position 25:89 25:95)
+          (value-type (position 25:85 25:88) int)
+          (invocation (position 25:98 25:108) callback (position 25:98 25:106) ( <default> (position 25:98 25:108))))) (
+        (value-type (position 25:118 25:121) int))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation narrowedWithLambdaArg (
-          (lambda
-            (function $anonFunc$_1 (
-              (variable actual (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (simple-var-ref actual)
-                    (literal 1)))))) <default>)))))
+    (expression-stmt (position 26:9 28:13)
+      (invocation (position 26:9 28:12) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (invocation (position 26:20 28:11) narrowedWithLambdaArg (position 26:20 26:41) (
+          (lambda (position 26:42 28:10)
+            (function (position 26:42 28:10) $anonFunc$_1 (position <built-in>) (
+              (variable (position 26:51 26:61) actual (position 26:55 26:61) (type
+                (value-type (position 26:51 26:54) int)))) (
+              (return-type-desc (position 26:71 26:74)
+                (value-type (position 26:71 26:74) int)))
+              (block-function-body (position 26:75 28:10)
+                (return (position 27:13 27:31)
+                  (binary-expr (position 27:20 27:30) +
+                    (simple-var-ref (position 27:20 27:26) actual (position 27:20 27:26))
+                    (literal (position 27:29 27:30) 1)))))) <default> (position 26:20 28:11))))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable narrowedWithInlineRecord (type
-        (union-type
-          (function-type (
-            (record-type
-              (field value
-                (value-type int)))) (
-            (value-type int)))
-          (value-type int))) (expr
-        (lambda
-          (function $anonFunc$_2 (
-            (variable input (type
-              (record-type
-                (field value
-                  (value-type int)))))) (
-            (value-type int))
-            (block-function-body
-              (return
-                (field-based-access value
-                  (simple-var-ref input)))))))))
-    (type-test-expr is
-      (simple-var-ref narrowedWithInlineRecord)
-      (function-type (
-        (record-type
-          (field value
-            (value-type int)
-            (literal 12)))) (
-        (value-type int))))
+    (var-def (position 31:5 34:11)
+      (variable (position 31:5 34:11) narrowedWithInlineRecord (position 31:63 31:87) (type
+        (union-type (position 31:5 31:62)
+          (function-type (position 31:6 31:57) (
+            (function-type-param (position 31:15 31:44) input (position 31:39 31:44)
+              (record-type (position 31:15 31:38)
+                (field (position 31:25 31:35) value
+                  (value-type (position 31:25 31:28) int))))) (
+            (value-type (position 31:54 31:57) int)))
+          (value-type (position 31:59 31:62) int))) (expr
+        (lambda (position 32:9 34:10)
+          (function (position 32:9 34:10) $anonFunc$_2 (position <built-in>) (
+            (variable (position 32:18 32:47) input (position 32:42 32:47) (type
+              (record-type (position 32:18 32:41)
+                (field (position 32:28 32:38) value
+                  (value-type (position 32:28 32:31) int)))))) (
+            (return-type-desc (position 32:57 32:60)
+              (value-type (position 32:57 32:60) int)))
+            (block-function-body (position 32:61 34:10)
+              (return (position 33:13 33:32)
+                (field-based-access (position 33:20 33:31) value (position 33:26 33:31)
+                  (simple-var-ref (position 33:20 33:25) input (position 33:20 33:25))))))))))
+    (type-test-expr is (position 35:8 35:97)
+      (simple-var-ref (position 35:8 35:32) narrowedWithInlineRecord (position 35:8 35:32))
+      (function-type (position 35:36 35:97) (
+        (function-type-param (position 35:45 35:84) input (position 35:74 35:79)
+          (record-type (position 35:45 35:73)
+            (field (position 35:55 35:70) value
+              (value-type (position 35:55 35:58) int)
+              (literal (position 35:67 35:69) 12)))
+          (mapping-constructor-expr (position 35:82 35:84)))) (
+        (value-type (position 35:94 35:97) int))))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (invocation narrowedWithInlineRecord ( <default>)))))
+    (expression-stmt (position 36:9 36:48)
+      (invocation (position 36:9 36:47) io (position 36:9 36:11) println (position 36:12 36:19) (
+        (invocation (position 36:20 36:46) narrowedWithInlineRecord (position 36:20 36:44) ( <default> (position 36:20 36:46))))))
   )
   (bb4 (bb3 bb2) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref callback))
-    (return
-      (simple-var-ref result))
+    (assignment (position 22:13 22:26)
+      (wildcard-binding-pattern (position 22:13 22:14))
+      (simple-var-ref (position 22:17 22:25) callback (position 22:17 22:25)))
+    (return (position 23:13 23:27)
+      (simple-var-ref (position 23:20 23:26) result (position 23:20 23:26)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref actual)
-        (literal 1)))
+    (return (position 27:13 27:31)
+      (binary-expr (position 27:20 27:30) +
+        (simple-var-ref (position 27:20 27:26) actual (position 27:20 27:26))
+        (literal (position 27:29 27:30) 1)))
   )
 )
 ($anonFunc$_2
   (bb0 () ()
-    (return
-      (field-based-access value
-        (simple-var-ref input)))
+    (return (position 33:13 33:32)
+      (field-based-access (position 33:20 33:31) value (position 33:26 33:31)
+        (simple-var-ref (position 33:20 33:25) input (position 33:20 33:25))))
   )
 )

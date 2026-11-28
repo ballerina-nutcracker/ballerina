@@ -1,54 +1,57 @@
 (isReadonly
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type readonly)))
+    (return (position 25:5 25:26)
+      (type-test-expr is (position 25:12 25:25)
+        (simple-var-ref (position 25:12 25:13) v (position 25:12 25:13))
+        (value-type (position 25:17 25:25) readonly)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable k (type
-        (value-type string)) (expr
-        (literal a))))
-    (var-def
-      (variable ra (type
-        (intersection-type
-          (value-type readonly)
-          (constrained-type
-            (builtin-ref-type map)
-            (array-type
-              (value-type int) dimensions: 1 ([]))))) (expr
-        (mapping-constructor-expr
-          (computed-key-value
-            (simple-var-ref k)
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (index-based-access
-            (simple-var-ref ra)
-            (simple-var-ref k)))))))
-    (var-def
-      (variable r (type
-        (intersection-type
-          (value-type readonly)
-          (user-defined-type R))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (computed-key-value
-            (simple-var-ref k)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref r))
-        (invocation isReadonly (
-          (simple-var-ref r))))))
+    (var-def (position 29:5 29:20)
+      (variable (position 29:5 29:20) k (position 29:12 29:13) (type
+        (value-type (position 29:5 29:11) string)) (expr
+        (literal (position 29:16 29:19) a))))
+    (var-def (position 30:5 30:46)
+      (variable (position 30:5 30:46) ra (position 30:27 30:29) (type
+        (intersection-type (position 30:5 30:26)
+          (value-type (position 30:5 30:13) readonly)
+          (constrained-type (position 30:16 30:26)
+            (builtin-ref-type (position 30:16 30:26) map)
+            (array-type (position 30:20 30:25)
+              (value-type (position 30:20 30:23) int) dimensions: 1 ([]))))) (expr
+        (mapping-constructor-expr (position 30:32 30:45)
+          (computed-key-value (position 30:33 30:44)
+            (key (position 30:34 30:35)
+              (simple-var-ref (position 30:34 30:35) k (position 30:34 30:35)))
+            (list-constructor-expr (position 30:38 30:44)
+              (literal (position 30:39 30:40) 1)
+              (literal (position 30:42 30:43) 2)))))))
+    (expression-stmt (position 31:5 31:35)
+      (invocation (position 31:5 31:34) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:33) isReadonly (position 31:16 31:26) (
+          (index-based-access (position 31:27 31:32)
+            (simple-var-ref (position 31:27 31:29) ra (position 31:27 31:29))
+            (simple-var-ref (position 31:30 31:31) k (position 31:30 31:31))))))))
+    (var-def (position 32:5 32:37)
+      (variable (position 32:5 32:37) r (position 32:18 32:19) (type
+        (intersection-type (position 32:5 32:17)
+          (value-type (position 32:5 32:13) readonly)
+          (user-defined-type (position 32:16 32:17) R (position 32:16 32:17)))) (expr
+        (mapping-constructor-expr (position 32:22 32:36)
+          (key-value (position 32:23 32:27)
+            (key (position 32:23 32:24)
+              (literal (position 32:23 32:24) a))
+            (literal (position 32:26 32:27) 1))
+          (computed-key-value (position 32:29 32:35)
+            (key (position 32:30 32:31)
+              (simple-var-ref (position 32:30 32:31) k (position 32:30 32:31)))
+            (literal (position 32:34 32:35) 2))))))
+    (expression-stmt (position 33:5 33:36)
+      (invocation (position 33:5 33:35) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (field-based-access (position 33:16 33:19) a (position 33:18 33:19)
+          (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17)))
+        (invocation (position 33:21 33:34) isReadonly (position 33:21 33:31) (
+          (simple-var-ref (position 33:32 33:33) r (position 33:32 33:33)))))))
   )
 )

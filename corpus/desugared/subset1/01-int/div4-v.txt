@@ -1,87 +1,89 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (literal 60)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (literal 120)
-              (literal 3)))
-            (literal 4))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (literal 120)
-              (literal 3)))
-            (invocation div (
-              (literal 16)
-              (literal 4))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (literal 120)
-              (literal 3)))
-            (invocation div (
-              (literal 16)
-              (literal 4))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (invocation div (
-                (literal 120)
-                (literal 3)))
-              (invocation div (
-                (literal 16)
-                (literal 4)))))
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (invocation div (
-                (literal 120)
-                (literal 3)))
-              (invocation div (
-                (literal 16)
-                (literal 4)))))
-            (invocation div (
-              (literal 10)
-              (literal 5))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation div (
-            (invocation div (
-              (invocation div (
-                (literal 120)
-                (literal 3)))
-              (invocation div (
-                (literal 16)
-                (literal 4)))))
-            (invocation div (
-              (invocation div (
-                (literal 400)
-                (literal 20)))
-              (invocation div (
-                (literal 100)
-                (literal 10))))))))))))
-  (function div (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr /
-          (simple-var-ref x)
-          (simple-var-ref y))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 29:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 29:2)
+      (expression-stmt (position 22:5 22:28)
+        (invocation (position 22:5 22:27) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:26) div (position 22:16 22:19) (
+            (literal (position 22:20 22:22) 60)
+            (literal (position 22:24 22:25) 2))))))
+      (expression-stmt (position 23:5 23:37)
+        (invocation (position 23:5 23:36) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:35) div (position 23:16 23:19) (
+            (invocation (position 23:20 23:31) div (position 23:20 23:23) (
+              (literal (position 23:24 23:27) 120)
+              (literal (position 23:29 23:30) 3)))
+            (literal (position 23:33 23:34) 4))))))
+      (expression-stmt (position 24:5 24:46)
+        (invocation (position 24:5 24:45) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:44) div (position 24:16 24:19) (
+            (invocation (position 24:20 24:31) div (position 24:20 24:23) (
+              (literal (position 24:24 24:27) 120)
+              (literal (position 24:29 24:30) 3)))
+            (invocation (position 24:33 24:43) div (position 24:33 24:36) (
+              (literal (position 24:37 24:39) 16)
+              (literal (position 24:41 24:42) 4))))))))
+      (expression-stmt (position 25:5 25:46)
+        (invocation (position 25:5 25:45) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:44) div (position 25:16 25:19) (
+            (invocation (position 25:20 25:31) div (position 25:20 25:23) (
+              (literal (position 25:24 25:27) 120)
+              (literal (position 25:29 25:30) 3)))
+            (invocation (position 25:33 25:43) div (position 25:33 25:36) (
+              (literal (position 25:37 25:39) 16)
+              (literal (position 25:41 25:42) 4))))))))
+      (expression-stmt (position 26:5 26:54)
+        (invocation (position 26:5 26:53) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:52) div (position 26:16 26:19) (
+            (invocation (position 26:20 26:48) div (position 26:20 26:23) (
+              (invocation (position 26:24 26:35) div (position 26:24 26:27) (
+                (literal (position 26:28 26:31) 120)
+                (literal (position 26:33 26:34) 3)))
+              (invocation (position 26:37 26:47) div (position 26:37 26:40) (
+                (literal (position 26:41 26:43) 16)
+                (literal (position 26:45 26:46) 4)))))
+            (literal (position 26:50 26:51) 2))))))
+      (expression-stmt (position 27:5 27:63)
+        (invocation (position 27:5 27:62) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:61) div (position 27:16 27:19) (
+            (invocation (position 27:20 27:48) div (position 27:20 27:23) (
+              (invocation (position 27:24 27:35) div (position 27:24 27:27) (
+                (literal (position 27:28 27:31) 120)
+                (literal (position 27:33 27:34) 3)))
+              (invocation (position 27:37 27:47) div (position 27:37 27:40) (
+                (literal (position 27:41 27:43) 16)
+                (literal (position 27:45 27:46) 4)))))
+            (invocation (position 27:50 27:60) div (position 27:50 27:53) (
+              (literal (position 27:54 27:56) 10)
+              (literal (position 27:58 27:59) 5))))))))
+      (expression-stmt (position 28:5 28:84)
+        (invocation (position 28:5 28:83) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:82) div (position 28:16 28:19) (
+            (invocation (position 28:20 28:48) div (position 28:20 28:23) (
+              (invocation (position 28:24 28:35) div (position 28:24 28:27) (
+                (literal (position 28:28 28:31) 120)
+                (literal (position 28:33 28:34) 3)))
+              (invocation (position 28:37 28:47) div (position 28:37 28:40) (
+                (literal (position 28:41 28:43) 16)
+                (literal (position 28:45 28:46) 4)))))
+            (invocation (position 28:50 28:81) div (position 28:50 28:53) (
+              (invocation (position 28:54 28:66) div (position 28:54 28:57) (
+                (literal (position 28:58 28:61) 400)
+                (literal (position 28:63 28:65) 20)))
+              (invocation (position 28:68 28:80) div (position 28:68 28:71) (
+                (literal (position 28:72 28:75) 100)
+                (literal (position 28:77 28:79) 10))))))))))))
+  (function (position 31:1 33:2) div (position 31:10 31:13) (
+    (variable (position 31:14 31:19) x (position 31:18 31:19) (type
+      (value-type (position 31:14 31:17) int)))
+    (variable (position 31:21 31:26) y (position 31:25 31:26) (type
+      (value-type (position 31:21 31:24) int)))) (
+    (return-type-desc (position 31:36 31:39)
+      (value-type (position 31:36 31:39) int)))
+    (block-function-body (position 31:40 33:2)
+      (return (position 32:5 32:18)
+        (binary-expr (position 32:12 32:17) /
+          (simple-var-ref (position 32:12 32:13) x (position 32:12 32:13))
+          (simple-var-ref (position 32:16 32:17) y (position 32:16 32:17)))))))

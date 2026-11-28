@@ -1,15 +1,16 @@
-(package
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal hello))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.string substring (
-          (simple-var-ref s)
-          (literal 2)
-          (literal 10)))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 19:9 19:27) lang (position 19:9 19:27) string (position 19:9 19:27) (as lang.string (position 19:9 19:27)))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:24)
+        (variable (position 18:5 18:24) s (position 18:12 18:13) (type
+          (value-type (position 18:5 18:11) string)) (expr
+          (literal (position 18:16 18:23) hello))))
+      (assignment (position 19:5 19:28)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (invocation (position 19:9 19:27) lang.string (position 19:9 19:27) substring (position 19:11 19:20) (
+          (simple-var-ref (position 19:9 19:10) s (position 19:9 19:10))
+          (literal (position 19:21 19:22) 2)
+          (literal (position 19:24 19:26) 10)))))))

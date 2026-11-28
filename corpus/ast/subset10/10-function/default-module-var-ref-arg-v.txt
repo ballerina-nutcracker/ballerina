@@ -1,67 +1,71 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function tag (
-    (variable s (type
-      (value-type string)))
-    (variable p (type
-      (value-type string)) (expr
-      (simple-var-ref prefix)))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref p)
-          (simple-var-ref s)))))
-  (function shift (
-    (variable n (type
-      (value-type int)))
-    (variable amount (type
-      (value-type int)) (expr
-      (binary-expr +
-        (simple-var-ref offset)
-        (literal 1))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref n)
-          (simple-var-ref amount)))))
-  (function bare (
-    (variable n (type
-      (value-type int)) (expr
-      (simple-var-ref offset)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref n))))
-  (variable prefix (type
-    (value-type string)) (expr
-    (literal id-)))
-  (variable offset (type
-    (value-type int)) (expr
-    (literal 10)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation tag (
-            (literal a))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation tag (
-            (literal a)
-            (literal x-))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation shift (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation shift (
-            (literal 1)
-            (literal 0))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation bare ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 24:2) tag (position 22:10 22:13) (
+    (variable (position 22:14 22:22) s (position 22:21 22:22) (type
+      (value-type (position 22:14 22:20) string)))
+    (variable (position 22:24 22:41) p (position 22:31 22:32) (type
+      (value-type (position 22:24 22:30) string)) (expr
+      (simple-var-ref (position 22:35 22:41) prefix (position 22:35 22:41))))) (
+    (return-type-desc (position 22:51 22:57)
+      (value-type (position 22:51 22:57) string)))
+    (block-function-body (position 22:58 24:2)
+      (return (position 23:5 23:18)
+        (binary-expr (position 23:12 23:17) +
+          (simple-var-ref (position 23:12 23:13) p (position 23:12 23:13))
+          (simple-var-ref (position 23:16 23:17) s (position 23:16 23:17))))))
+  (function (position 26:1 28:2) shift (position 26:10 26:15) (
+    (variable (position 26:16 26:21) n (position 26:20 26:21) (type
+      (value-type (position 26:16 26:19) int)))
+    (variable (position 26:23 26:46) amount (position 26:27 26:33) (type
+      (value-type (position 26:23 26:26) int)) (expr
+      (binary-expr (position 26:36 26:46) +
+        (simple-var-ref (position 26:36 26:42) offset (position 26:36 26:42))
+        (literal (position 26:45 26:46) 1))))) (
+    (return-type-desc (position 26:56 26:59)
+      (value-type (position 26:56 26:59) int)))
+    (block-function-body (position 26:60 28:2)
+      (return (position 27:5 27:23)
+        (binary-expr (position 27:12 27:22) +
+          (simple-var-ref (position 27:12 27:13) n (position 27:12 27:13))
+          (simple-var-ref (position 27:16 27:22) amount (position 27:16 27:22))))))
+  (function (position 30:1 32:2) bare (position 30:10 30:14) (
+    (variable (position 30:15 30:29) n (position 30:19 30:20) (type
+      (value-type (position 30:15 30:18) int)) (expr
+      (simple-var-ref (position 30:23 30:29) offset (position 30:23 30:29))))) (
+    (return-type-desc (position 30:39 30:42)
+      (value-type (position 30:39 30:42) int)))
+    (block-function-body (position 30:43 32:2)
+      (return (position 31:5 31:14)
+        (simple-var-ref (position 31:12 31:13) n (position 31:12 31:13)))))
+  (variable (position 34:1 34:23) prefix (position 34:8 34:14) (type
+    (value-type (position 34:1 34:7) string)) (expr
+    (literal (position 34:17 34:22) id-)))
+  (variable (position 35:1 35:17) offset (position 35:5 35:11) (type
+    (value-type (position 35:1 35:4) int)) (expr
+    (literal (position 35:14 35:16) 10)))
+  (function (position 37:1 43:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 43:2)
+      (expression-stmt (position 38:5 38:26)
+        (invocation (position 38:5 38:25) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:24) tag (position 38:16 38:19) (
+            (literal (position 38:20 38:23) a))))))
+      (expression-stmt (position 39:5 39:32)
+        (invocation (position 39:5 39:31) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:30) tag (position 39:16 39:19) (
+            (literal (position 39:20 39:23) a)
+            (literal (position 39:25 39:29) x-))))))
+      (expression-stmt (position 40:5 40:26)
+        (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:24) shift (position 40:16 40:21) (
+            (literal (position 40:22 40:23) 1))))))
+      (expression-stmt (position 41:5 41:29)
+        (invocation (position 41:5 41:28) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:27) shift (position 41:16 41:21) (
+            (literal (position 41:22 41:23) 1)
+            (literal (position 41:25 41:26) 0))))))
+      (expression-stmt (position 42:5 42:24)
+        (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:22) bare (position 42:16 42:20) ())))))))

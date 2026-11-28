@@ -1,49 +1,49 @@
 (foo
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 40:5 40:14)
+      (simple-var-ref (position 40:12 40:13) x (position 40:12 40:13)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation test1 ()))
-    (expression-stmt
-      (invocation test2 ()))
+    (expression-stmt (position 23:5 23:13)
+      (invocation (position 23:5 23:12) test1 (position 23:5 23:10) ()))
+    (expression-stmt (position 24:5 24:13)
+      (invocation (position 24:5 24:12) test2 (position 24:5 24:10) ()))
   )
 )
 (test1
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation lang.array push (
-        (group-expr
-          (invocation foo (
-            (simple-var-ref x))))
-        (literal 1))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 28:5 28:18)
+      (variable (position 28:5 28:18) x (position 28:11 28:12) (type
+        (array-type (position 28:5 28:10)
+          (value-type (position 28:5 28:8) any) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 28:15 28:17)))))
+    (expression-stmt (position 29:5 29:22)
+      (invocation (position 29:5 29:21) lang.array (position 29:5 29:21) push (position 29:14 29:18) (
+        (group-expr (position 29:5 29:13)
+          (invocation (position 29:6 29:12) foo (position 29:6 29:9) (
+            (simple-var-ref (position 29:10 29:11) x (position 29:10 29:11)))))
+        (literal (position 29:19 29:20) 1))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) x (position 30:16 30:17)))))
   )
 )
 (test2
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation lang.array push (
-        (invocation foo (
-          (simple-var-ref x)))
-        (literal 2))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 34:5 34:18)
+      (variable (position 34:5 34:18) x (position 34:11 34:12) (type
+        (array-type (position 34:5 34:10)
+          (value-type (position 34:5 34:8) any) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 34:15 34:17)))))
+    (expression-stmt (position 35:5 35:20)
+      (invocation (position 35:5 35:19) lang.array (position 35:5 35:19) push (position 35:12 35:16) (
+        (invocation (position 35:5 35:11) foo (position 35:5 35:8) (
+          (simple-var-ref (position 35:9 35:10) x (position 35:9 35:10))))
+        (literal (position 35:17 35:18) 2))))
+    (expression-stmt (position 36:5 36:19)
+      (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:17) x (position 36:16 36:17)))))
   )
 )

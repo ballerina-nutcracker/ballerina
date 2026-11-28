@@ -1,128 +1,128 @@
 (FloatFn
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref callback))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 32:9 32:26)
+        (variable (position 32:9 32:26) _ (position 32:13 32:14) (expr
+          (simple-var-ref (position 32:17 32:25) callback (position 32:17 32:25)))))
+      (var-def (position 33:9 33:24)
+        (variable (position 33:9 33:24) _ (position 33:13 33:14) (expr
+          (simple-var-ref (position 33:17 33:23) marker (position 33:17 33:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal FloatFn))
+      (return (position 37:9 37:26)
+        (literal (position 37:16 37:25) FloatFn))
     )
   )
 )
 (IntFn
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref callback))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 21:9 21:26)
+        (variable (position 21:9 21:26) _ (position 21:13 21:14) (expr
+          (simple-var-ref (position 21:17 21:25) callback (position 21:17 21:25)))))
+      (var-def (position 22:9 22:24)
+        (variable (position 22:9 22:24) _ (position 22:13 22:14) (expr
+          (simple-var-ref (position 22:17 22:23) marker (position 22:17 22:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal IntFn))
+      (return (position 26:9 26:24)
+        (literal (position 26:16 26:23) IntFn))
     )
   )
 )
 (OtherOuter
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref inner))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 54:9 54:23)
+        (variable (position 54:9 54:23) _ (position 54:13 54:14) (expr
+          (simple-var-ref (position 54:17 54:22) inner (position 54:17 54:22)))))
+      (var-def (position 55:9 55:24)
+        (variable (position 55:9 55:24) _ (position 55:13 55:14) (expr
+          (simple-var-ref (position 55:17 55:23) marker (position 55:17 55:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal OtherOuter))
+      (return (position 59:9 59:29)
+        (literal (position 59:16 59:28) OtherOuter))
     )
   )
 )
 (Outer
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref inner))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (var-def (position 43:9 43:23)
+        (variable (position 43:9 43:23) _ (position 43:13 43:14) (expr
+          (simple-var-ref (position 43:17 43:22) inner (position 43:17 43:22)))))
+      (var-def (position 44:9 44:24)
+        (variable (position 44:9 44:24) _ (position 44:13 44:14) (expr
+          (simple-var-ref (position 44:17 44:23) marker (position 44:17 44:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal Outer))
+      (return (position 48:9 48:24)
+        (literal (position 48:16 48:23) Outer))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type IntFn)
-          (user-defined-type FloatFn))) (expr
-        (new (
-          (lambda
-            (function $anonFunc$_0 (
-              (variable v)) ()
-              (expr-function-body
-                (binary-expr +
-                  (simple-var-ref v)
-                  (literal 1)))))
-          (literal 1))))))
-    (var-def
-      (variable o (type
-        (union-type
-          (user-defined-type Outer)
-          (user-defined-type OtherOuter))) (expr
-        (new (
-          (new (
-            (lambda
-              (function $anonFunc$_1 (
-                (variable v)) ()
-                (expr-function-body
-                  (binary-expr +
-                    (simple-var-ref v)
-                    (literal 1)))))
-            (literal 1)))
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref f) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref o) ()))))
+    (var-def (position 64:5 64:43)
+      (variable (position 64:5 64:43) f (position 64:19 64:20) (type
+        (union-type (position 64:5 64:18)
+          (user-defined-type (position 64:5 64:10) IntFn (position 64:5 64:10))
+          (user-defined-type (position 64:11 64:18) FloatFn (position 64:11 64:18)))) (expr
+        (new (position 64:23 64:42) (
+          (lambda (position 64:28 64:38)
+            (function (position 64:28 64:38) $anonFunc$_0 (position <built-in>) (
+              (variable (position 64:28 64:29) v (position 64:28 64:29))) ()
+              (expr-function-body (position 64:33 64:38)
+                (binary-expr (position 64:33 64:38) +
+                  (simple-var-ref (position 64:33 64:34) v (position 64:33 64:34))
+                  (literal (position 64:37 64:38) 1)))))
+          (literal (position 64:40 64:41) 1))))))
+    (var-def (position 65:5 65:55)
+      (variable (position 65:5 65:55) o (position 65:22 65:23) (type
+        (union-type (position 65:5 65:21)
+          (user-defined-type (position 65:5 65:10) Outer (position 65:5 65:10))
+          (user-defined-type (position 65:11 65:21) OtherOuter (position 65:11 65:21)))) (expr
+        (new (position 65:26 65:54) (
+          (new (position 65:31 65:50) (
+            (lambda (position 65:36 65:46)
+              (function (position 65:36 65:46) $anonFunc$_1 (position <built-in>) (
+                (variable (position 65:36 65:37) v (position 65:36 65:37))) ()
+                (expr-function-body (position 65:41 65:46)
+                  (binary-expr (position 65:41 65:46) +
+                    (simple-var-ref (position 65:41 65:42) v (position 65:41 65:42))
+                    (literal (position 65:45 65:46) 1)))))
+            (literal (position 65:48 65:49) 1)))
+          (literal (position 65:52 65:53) 1))))))
+    (expression-stmt (position 66:5 66:26)
+      (invocation (position 66:5 66:25) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (invocation (position 66:16 66:24) kind (position 66:18 66:22) expr:
+          (simple-var-ref (position 66:16 66:17) f (position 66:16 66:17)) ()))))
+    (expression-stmt (position 67:5 67:26)
+      (invocation (position 67:5 67:25) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (invocation (position 67:16 67:24) kind (position 67:18 67:22) expr:
+          (simple-var-ref (position 67:16 67:17) o (position 67:16 67:17)) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref v)
-      (literal 1))
+    (binary-expr (position 64:33 64:38) +
+      (simple-var-ref (position 64:33 64:34) v (position 64:33 64:34))
+      (literal (position 64:37 64:38) 1))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref v)
-      (literal 1))
+    (binary-expr (position 65:41 65:46) +
+      (simple-var-ref (position 65:41 65:42) v (position 65:41 65:42))
+      (literal (position 65:45 65:46) 1))
   )
 )

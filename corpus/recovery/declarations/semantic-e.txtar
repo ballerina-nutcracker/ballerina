@@ -34,38 +34,42 @@ type DuplicateObject object {
 };
 function valid(DuplicateMembers value) returns int => value.surviving();
 -- ast --
-(package
-  (variable missingInitializer)
-  (type-definition Invalid
-    (value-type never))
-  (type-definition NestedInvalid
-    (value-type never))
-  (type-definition DuplicateObject
-    (object-type
-      (method-decl method () (
-        (value-type int)))
-      (field value
-        (value-type int))))
-  (class-definition DuplicateMembers
-    (function init () (
-      (value-type null))
-      (block-function-body))
-    (function method () (
-      (value-type int))
-      (expr-function-body
-        (literal 1)))
-    (function surviving () (
-      (value-type int))
-      (expr-function-body
-        (invocation method expr:
-          (simple-var-ref self) ()))))
-  (function valid (
-    (variable value (type
-      (user-defined-type DuplicateMembers)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation surviving expr:
-        (simple-var-ref value) ()))))
+(package (position unknown)
+  (variable (position 19:1 20:1) missingInitializer (position 19:5 19:23))
+  (type-definition (position 1:1 18:1) Invalid (position 17:6 17:14)
+    (value-type (position 17:14 17:26) never))
+  (type-definition (position 18:1 19:1) NestedInvalid (position 18:6 18:20)
+    (value-type (position 18:20 18:50) never))
+  (type-definition (position 28:1 34:1) DuplicateObject (position 28:6 28:22)
+    (object-type (position 28:22 33:2)
+      (method-decl (position 31:1 32:1) method () (
+        (value-type (position 31:31 31:34) int)))
+      (field (position 29:1 30:1) value
+        (value-type (position 29:1 29:9) int))))
+  (class-definition (position 20:1 28:1) DuplicateMembers (position 21:7 21:24)
+    (function (position 22:1 23:1) init (position 22:14 22:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:21 23:1)))
+    (function (position 24:1 25:1) method (position 24:14 24:20) () (
+      (return-type-desc (position 24:31 24:35)
+        (value-type (position 24:31 24:35) int)))
+      (expr-function-body (position 24:35 25:1)
+        (literal (position 24:38 24:39) 1)))
+    (function (position 26:1 27:1) surviving (position 26:14 26:23) () (
+      (return-type-desc (position 26:34 26:38)
+        (value-type (position 26:34 26:38) int)))
+      (expr-function-body (position 26:38 27:1)
+        (invocation (position 26:41 26:54) method (position 26:46 26:52) expr:
+          (simple-var-ref (position 26:41 26:45) self (position 26:41 26:45)) ()))))
+  (function (position 34:1 35:1) valid (position 34:10 34:15) (
+    (variable (position 34:16 34:38) value (position 34:33 34:38) (type
+      (user-defined-type (position 34:16 34:33) DuplicateMembers (position 34:16 34:33))))) (
+    (return-type-desc (position 34:48 34:52)
+      (value-type (position 34:48 34:52) int)))
+    (expr-function-body (position 34:52 35:1)
+      (invocation (position 34:55 34:72) surviving (position 34:61 34:70) expr:
+        (simple-var-ref (position 34:55 34:60) value (position 34:55 34:60)) ()))))
 -- stderr --
 error[SEMANTIC_ERROR]: unused variable 'missingInitializer'
   --> semantic-e.bal:19:1

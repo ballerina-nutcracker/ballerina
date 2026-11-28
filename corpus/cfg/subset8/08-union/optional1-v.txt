@@ -1,27 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (union-type
-          (array-type
-            (value-type int) dimensions: 1 ([]))
-          (value-type null))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-    (var-def
-      (variable y (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (type-conversion-expr
-          (simple-var-ref x)
-          (array-type
-            (value-type int) dimensions: 1 ([]))))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref y)
-          (literal 1)))))
+    (var-def (position 20:5 20:26)
+      (variable (position 20:5 20:26) x (position 20:12 20:13) (type
+        (union-type (position 20:5 20:11)
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))
+          (value-type (position 20:10 20:11) null))) (expr
+        (list-constructor-expr (position 20:16 20:25)
+          (literal (position 20:17 20:18) 1)
+          (literal (position 20:20 20:21) 2)
+          (literal (position 20:23 20:24) 3)))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) y (position 21:11 21:12) (type
+        (array-type (position 21:5 21:10)
+          (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+        (type-conversion-expr (position 21:15 21:23)
+          (simple-var-ref (position 21:22 21:23) x (position 21:22 21:23))
+          (array-type (position 21:16 21:21)
+            (value-type (position 21:16 21:19) int) dimensions: 1 ([]))))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (index-based-access (position 22:16 22:20)
+          (simple-var-ref (position 22:16 22:17) y (position 22:16 22:17))
+          (literal (position 22:18 22:19) 1)))))
   )
 )

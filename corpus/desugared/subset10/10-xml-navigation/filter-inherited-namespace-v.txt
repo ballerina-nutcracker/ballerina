@@ -1,33 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang xml (as lang.xml))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (xmlns
-        (literal urn:items) as p)
-      (xmlns
-        (literal urn:items) as q)
-      (var-def
-        (variable root (type
-          (value-type xml)) (expr
-          (xml-element-literal root
-            (xml-element-literal p:item)))))
-      (var-def
-        (variable children (type
-          (value-type xml)) (expr
-          (invocation lang.xml map (
-            (invocation lang.xml elements (
-              (simple-var-ref root)
-              (literal <nil>)))
-            (lambda
-              (function $xmlStep$main$0 (
-                (variable $xmlStepItem)) ()
-                (expr-function-body
-                  (invocation lang.xml getChildren (
-                    (simple-var-ref $xmlStepItem)))))))))))
-      (expression-stmt
-        (invocation io println (
-          (xml-filter-expression
-            (simple-var-ref children)
-            (xml-name-pattern-qualified-identifier q item))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 23:18 23:24) lang (position 23:18 23:24) xml (position 23:18 23:24) (as lang.xml (position 23:18 23:24)))
+  (function (position 19:1 24:72) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:72)
+      (xmlns (position 20:5 20:28)
+        (literal (position 20:11 20:22) urn:items) as p (position 20:26 20:27))
+      (xmlns (position 21:5 21:28)
+        (literal (position 21:11 21:22) urn:items) as q (position 21:26 21:27))
+      (var-def (position 22:5 22:63)
+        (variable (position 22:5 22:63) root (position 22:9 22:13) (type
+          (value-type (position 22:5 22:8) xml)) (expr
+          (xml-element-literal (position 22:21 22:61) root
+            (xml-element-literal (position 22:45 22:54) p:item)))))
+      (var-def (position 23:3 23:25)
+        (variable (position 23:3 23:25) children (position 23:7 23:15) (type
+          (value-type (position 23:3 23:6) xml)) (expr
+          (invocation (position 23:18 23:24) lang.xml (position 23:18 23:24) map (position 23:18 23:24) (
+            (invocation (position 23:18 23:24) lang.xml (position 23:18 23:24) elements (position 23:18 23:24) (
+              (simple-var-ref (position 23:18 23:22) root (position 23:18 23:22))
+              (literal (position 23:18 23:24) <nil>)))
+            (lambda (position 23:18 23:24)
+              (function (position 23:18 23:24) $xmlStep$main$0 (position 23:18 23:24) (
+                (variable (position 23:18 23:24) $xmlStepItem (position 23:18 23:24))) ()
+                (expr-function-body (position 23:18 23:24)
+                  (invocation (position 23:18 23:24) lang.xml (position 23:18 23:24) getChildren (position 23:18 23:24) (
+                    (simple-var-ref (position 23:18 23:24) $xmlStepItem (position 23:18 23:24))))))))))))
+      (expression-stmt (position 24:3 24:33)
+        (invocation (position 24:3 24:32) io (position 24:3 24:5) println (position 24:6 24:13) (
+          (xml-filter-expression (position 24:14 24:31)
+            (simple-var-ref (position 24:14 24:22) children (position 24:14 24:22))
+            (xml-name-pattern-qualified-identifier q (position 24:24 24:25) item (position 24:26 24:30)))))))))

@@ -1,36 +1,40 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))))
-  (function f (
-    (variable p (type
-      (user-defined-type B)) (expr
-      (mapping-constructor-expr
-        (key-value
-          (literal x)
-          (invocation conv (
-            (literal s)))))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (field-based-access x
-          (simple-var-ref p)))))
-  (function conv (
-    (variable v (type
-      (value-type string)))
-    (variable t (type
-      (constrained-type
-        (value-type typedesc)
-        (value-type string))) (expr
-      (inferred-typedesc-default)))) (
-    (user-defined-type t))
-    (extern-function-body))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal compiled)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:31) B (position 19:6 19:7)
+    (record-type (position 19:8 19:30)
+      (field (position 19:18 19:27) x
+        (value-type (position 19:18 19:24) string))))
+  (function (position 22:1 24:2) f (position 22:10 22:11) (
+    (variable (position 22:12 22:32) p (position 22:14 22:15) (type
+      (user-defined-type (position 22:12 22:13) B (position 22:12 22:13))) (expr
+      (mapping-constructor-expr (position 22:18 22:32)
+        (key-value (position 22:19 22:31)
+          (key (position 22:19 22:20)
+            (literal (position 22:19 22:20) x))
+          (invocation (position 22:22 22:31) conv (position 22:22 22:26) (
+            (literal (position 22:27 22:30) s)))))))) (
+    (return-type-desc (position 22:42 22:48)
+      (value-type (position 22:42 22:48) string)))
+    (block-function-body (position 22:49 24:2)
+      (return (position 23:5 23:16)
+        (field-based-access (position 23:12 23:15) x (position 23:14 23:15)
+          (simple-var-ref (position 23:12 23:13) p (position 23:12 23:13))))))
+  (function (position 26:1 26:71) conv (position 26:10 26:14) (
+    (variable (position 26:15 26:23) v (position 26:22 26:23) (type
+      (value-type (position 26:15 26:21) string)))
+    (variable (position 26:25 26:48) t (position 26:42 26:43) (type
+      (constrained-type (position 26:25 26:41)
+        (value-type (position 26:25 26:41) typedesc)
+        (value-type (position 26:34 26:40) string))) (expr
+      (inferred-typedesc-default (position 26:46 26:48))))) (
+    (return-type-desc (position 26:58 26:59)
+      (user-defined-type (position 26:58 26:59) t (position 26:58 26:59))))
+    (extern-function-body (position 26:60 26:71)))
+  (function (position 28:1 30:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 30:2)
+      (expression-stmt (position 29:5 29:28)
+        (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (literal (position 29:16 29:26) compiled)))))))

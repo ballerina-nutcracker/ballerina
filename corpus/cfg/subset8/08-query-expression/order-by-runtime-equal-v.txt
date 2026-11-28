@@ -1,62 +1,62 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable withNils (type
-        (array-type
-          (union-type
-            (value-type float)
-            (value-type null)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal <nil>)
-          (literal <nil>)
-          (literal 1)))))
-    (var-def
-      (variable sortedNils (type
-        (array-type
-          (union-type
-            (value-type float)
-            (value-type null)) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable value))
-            (simple-var-ref withNils))
-          (order-by-clause
-            (order-key ascending
-              (simple-var-ref value)))
-          (select-clause
-            (simple-var-ref value))))))
-    (var-def
-      (variable dupRows (type
-        (array-type
-          (value-type int) dimensions: 2 ([][]))) (expr
-        (list-constructor-expr
-          (list-constructor-expr
-            (literal 1))
-          (list-constructor-expr
-            (literal 1))
-          (list-constructor-expr
-            (literal 1)
-            (literal 0))))))
-    (var-def
-      (variable sortedRows (type
-        (array-type
-          (value-type int) dimensions: 2 ([][]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable row))
-            (simple-var-ref dupRows))
-          (order-by-clause
-            (order-key ascending
-              (simple-var-ref row)))
-          (select-clause
-            (simple-var-ref row))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sortedNils))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sortedRows))))
+    (var-def (position 20:5 20:39)
+      (variable (position 20:5 20:39) withNils (position 20:14 20:22) (type
+        (array-type (position 20:5 20:13)
+          (union-type (position 20:5 20:11)
+            (value-type (position 20:5 20:10) float)
+            (value-type (position 20:10 20:11) null)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:25 20:38)
+          (literal (position 20:26 20:28) <nil>)
+          (literal (position 20:30 20:32) <nil>)
+          (literal (position 20:34 20:37) 1)))))
+    (var-def (position 21:5 23:22)
+      (variable (position 21:5 23:22) sortedNils (position 21:14 21:24) (type
+        (array-type (position 21:5 21:13)
+          (union-type (position 21:5 21:11)
+            (value-type (position 21:5 21:10) float)
+            (value-type (position 21:10 21:11) null)) dimensions: 1 ([]))) (expr
+        (query-expr (position 21:27 23:21)
+          (from-clause (position 21:27 21:53)
+            (var-def (position 21:32 21:41)
+              (variable (position 21:32 21:41) value (position 21:36 21:41)))
+            (simple-var-ref (position 21:45 21:53) withNils (position 21:45 21:53)))
+          (order-by-clause (position 22:9 22:33)
+            (order-key (position 22:18 22:33) ascending
+              (simple-var-ref (position 22:18 22:23) value (position 22:18 22:23))))
+          (select-clause (position 23:9 23:21)
+            (simple-var-ref (position 23:16 23:21) value (position 23:16 23:21)))))))
+    (var-def (position 25:5 25:42)
+      (variable (position 25:5 25:42) dupRows (position 25:13 25:20) (type
+        (array-type (position 25:5 25:12)
+          (value-type (position 25:5 25:8) int) dimensions: 2 ([][]))) (expr
+        (list-constructor-expr (position 25:23 25:41)
+          (list-constructor-expr (position 25:24 25:27)
+            (literal (position 25:25 25:26) 1))
+          (list-constructor-expr (position 25:29 25:32)
+            (literal (position 25:30 25:31) 1))
+          (list-constructor-expr (position 25:34 25:40)
+            (literal (position 25:35 25:36) 1)
+            (literal (position 25:38 25:39) 0))))))
+    (var-def (position 26:5 28:20)
+      (variable (position 26:5 28:20) sortedRows (position 26:13 26:23) (type
+        (array-type (position 26:5 26:12)
+          (value-type (position 26:5 26:8) int) dimensions: 2 ([][]))) (expr
+        (query-expr (position 26:26 28:19)
+          (from-clause (position 26:26 26:49)
+            (var-def (position 26:31 26:38)
+              (variable (position 26:31 26:38) row (position 26:35 26:38)))
+            (simple-var-ref (position 26:42 26:49) dupRows (position 26:42 26:49)))
+          (order-by-clause (position 27:9 27:31)
+            (order-key (position 27:18 27:31) ascending
+              (simple-var-ref (position 27:18 27:21) row (position 27:18 27:21))))
+          (select-clause (position 28:9 28:19)
+            (simple-var-ref (position 28:16 28:19) row (position 28:16 28:19)))))))
+    (expression-stmt (position 30:5 30:28)
+      (invocation (position 30:5 30:27) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:26) sortedNils (position 30:16 30:26)))))
+    (expression-stmt (position 31:5 31:28)
+      (invocation (position 31:5 31:27) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:26) sortedRows (position 31:16 31:26)))))
   )
 )

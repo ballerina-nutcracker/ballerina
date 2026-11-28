@@ -1,46 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable count (type
-          (union-type
-            (value-type int)
-            (value-type boolean))) (expr
-          (literal 3))))
-      (while
-        (type-test-expr is
-          (simple-var-ref count)
-          (value-type int))
-        (block-stmt
-          (var-def
-            (variable i (type
-              (value-type int)) (expr
-              (simple-var-ref count))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))
-          (if
-            (binary-expr >
-              (simple-var-ref count)
-              (literal 1))
-            (block-stmt
-              (assignment
-                (simple-var-ref count)
-                (binary-expr -
-                  (simple-var-ref count)
-                  (literal 1)))) (
-            (block-stmt
-              (assignment
-                (simple-var-ref count)
-                (literal false)))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref count)
-          (value-type int))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal unreached))))) ())
-      (block-stmt))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 37:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 37:2)
+      (var-def (position 20:5 20:27)
+        (variable (position 20:5 20:27) count (position 20:17 20:22) (type
+          (union-type (position 20:5 20:16)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:9 20:16) boolean))) (expr
+          (literal (position 20:25 20:26) 3))))
+      (while (position 21:5 32:6)
+        (type-test-expr is (position 21:11 21:23)
+          (simple-var-ref (position 21:11 21:16) count (position 21:11 21:16))
+          (value-type (position 21:20 21:23) int))
+        (block-stmt (position 21:24 32:6)
+          (var-def (position 22:9 22:23)
+            (variable (position 22:9 22:23) i (position 22:13 22:14) (type
+              (value-type (position 22:9 22:12) int)) (expr
+              (simple-var-ref (position 22:17 22:22) count (position 22:17 22:22)))))
+          (expression-stmt (position 23:9 23:23)
+            (invocation (position 23:9 23:22) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (simple-var-ref (position 23:20 23:21) i (position 23:20 23:21)))))
+          (if (position 26:9 31:10)
+            (binary-expr (position 26:12 26:21) >
+              (simple-var-ref (position 26:12 26:17) count (position 26:12 26:17))
+              (literal (position 26:20 26:21) 1))
+            (block-stmt (position 26:22 28:10)
+              (assignment (position 27:13 27:31)
+                (simple-var-ref (position 27:13 27:18) count (position 27:13 27:18))
+                (binary-expr (position 27:21 27:30) -
+                  (simple-var-ref (position 27:21 27:26) count (position 27:21 27:26))
+                  (literal (position 27:29 27:30) 1)))) (
+            (block-stmt (position 29:14 31:10)
+              (assignment (position 30:13 30:27)
+                (simple-var-ref (position 30:13 30:18) count (position 30:13 30:18))
+                (literal (position 30:21 30:26) false)))))))
+      (if (position 33:5 36:6)
+        (type-test-expr is (position 33:8 33:20)
+          (simple-var-ref (position 33:8 33:13) count (position 33:8 33:13))
+          (value-type (position 33:17 33:20) int))
+        (block-stmt (position 33:21 36:6)
+          (expression-stmt (position 35:9 35:33)
+            (invocation (position 35:9 35:32) io (position 35:9 35:11) println (position 35:12 35:19) (
+              (literal (position 35:20 35:31) unreached))))) ())
+      (block-stmt (position 33:5 37:2)))))

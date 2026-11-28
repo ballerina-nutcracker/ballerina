@@ -1,41 +1,43 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (type-definition R
-    (record-type
-      (field x
-        (array-type
-          (value-type int) dimensions: 1 ([])))))
-  (type-definition W
-    (record-type
-      (field x
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type null)) dimensions: 1 ([])))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (list-constructor-expr))))))
-      (var-def
-        (variable w (type
-          (user-defined-type W)) (expr
-          (simple-var-ref r))))
-      (var-def
-        (variable x (type
-          (array-type
-            (union-type
-              (value-type int)
-              (value-type null)) dimensions: 1 ([]))) (expr
-          (field-based-access x
-            (simple-var-ref w)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref x)
-          (literal 0))
-        (literal <nil>)))))
+  (type-definition (position 17:1 19:4) R (position 17:6 17:7)
+    (record-type (position 17:8 19:3)
+      (field (position 18:5 18:13) x
+        (array-type (position 18:5 18:10)
+          (value-type (position 18:5 18:8) int) dimensions: 1 ([])))))
+  (type-definition (position 21:1 23:4) W (position 21:6 21:7)
+    (record-type (position 21:8 23:3)
+      (field (position 22:5 22:14) x
+        (array-type (position 22:5 22:11)
+          (union-type (position 22:5 22:9)
+            (value-type (position 22:5 22:8) int)
+            (value-type (position 22:8 22:9) null)) dimensions: 1 ([])))))
+  (function (position 25:1 30:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 30:2)
+      (var-def (position 26:5 26:19)
+        (variable (position 26:5 26:19) r (position 26:7 26:8) (type
+          (user-defined-type (position 26:5 26:6) R (position 26:5 26:6))) (expr
+          (mapping-constructor-expr (position 26:11 26:18)
+            (key-value (position 26:12 26:17)
+              (key (position 26:12 26:13)
+                (literal (position 26:12 26:13) x))
+              (list-constructor-expr (position 26:15 26:17)))))))
+      (var-def (position 27:5 27:13)
+        (variable (position 27:5 27:13) w (position 27:7 27:8) (type
+          (user-defined-type (position 27:5 27:6) W (position 27:5 27:6))) (expr
+          (simple-var-ref (position 27:11 27:12) r (position 27:11 27:12)))))
+      (var-def (position 28:5 28:20)
+        (variable (position 28:5 28:20) x (position 28:12 28:13) (type
+          (array-type (position 28:5 28:11)
+            (union-type (position 28:5 28:9)
+              (value-type (position 28:5 28:8) int)
+              (value-type (position 28:8 28:9) null)) dimensions: 1 ([]))) (expr
+          (field-based-access (position 28:16 28:19) x (position 28:18 28:19)
+            (simple-var-ref (position 28:16 28:17) w (position 28:16 28:17))))))
+      (assignment (position 29:5 29:15)
+        (index-based-access (position 29:5 29:9)
+          (simple-var-ref (position 29:5 29:6) x (position 29:5 29:6))
+          (literal (position 29:7 29:8) 0))
+        (literal (position 29:12 29:14) <nil>)))))

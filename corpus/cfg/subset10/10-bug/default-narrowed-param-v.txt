@@ -1,90 +1,90 @@
 (C
   (m
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref b)
-          (literal 1)))
+      (return (position 32:9 32:22)
+        (binary-expr (position 32:16 32:21) +
+          (simple-var-ref (position 32:16 32:17) b (position 32:16 32:17))
+          (literal (position 32:20 32:21) 1)))
     )
   )
 )
 (chain
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (simple-var-ref y)
-        (simple-var-ref z)))
+    (return (position 27:5 27:19)
+      (list-constructor-expr (position 27:12 27:18)
+        (simple-var-ref (position 27:13 27:14) y (position 27:13 27:14))
+        (simple-var-ref (position 27:16 27:17) z (position 27:16 27:17))))
   )
 )
 (f
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref b)
-        (literal 1)))
+    (return (position 19:5 19:18)
+      (binary-expr (position 19:12 19:17) +
+        (simple-var-ref (position 19:12 19:13) b (position 19:12 19:13))
+        (literal (position 19:16 19:17) 1)))
   )
 )
 (g
   (bb0 () ()
-    (return
-      (invocation fn ()))
+    (return (position 23:5 23:17)
+      (invocation (position 23:12 23:16) fn (position 23:12 23:14) ()))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal 3) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal x) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal 3)
-          (literal 10))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation g (
-          (literal 5) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation g (
-          (literal s) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation chain (
-          (literal 3) <default> <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation chain (
-          (literal s) <default> <default>)))))
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation m expr:
-          (simple-var-ref c) (
-          (literal 7) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation m expr:
-          (simple-var-ref c) (
-          (literal y) <default>)))))
+    (expression-stmt (position 37:5 37:22)
+      (invocation (position 37:5 37:21) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:20) f (position 37:16 37:17) (
+          (literal (position 37:18 37:19) 3) <default> (position 37:16 37:20))))))
+    (expression-stmt (position 38:5 38:24)
+      (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (invocation (position 38:16 38:22) f (position 38:16 38:17) (
+          (literal (position 38:18 38:21) x) <default> (position 38:16 38:22))))))
+    (expression-stmt (position 39:5 39:26)
+      (invocation (position 39:5 39:25) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (invocation (position 39:16 39:24) f (position 39:16 39:17) (
+          (literal (position 39:18 39:19) 3)
+          (literal (position 39:21 39:23) 10))))))
+    (expression-stmt (position 40:5 40:22)
+      (invocation (position 40:5 40:21) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:20) g (position 40:16 40:17) (
+          (literal (position 40:18 40:19) 5) <default> (position 40:16 40:20))))))
+    (expression-stmt (position 41:5 41:24)
+      (invocation (position 41:5 41:23) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:22) g (position 41:16 41:17) (
+          (literal (position 41:18 41:21) s) <default> (position 41:16 41:22))))))
+    (expression-stmt (position 42:5 42:26)
+      (invocation (position 42:5 42:25) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:24) chain (position 42:16 42:21) (
+          (literal (position 42:22 42:23) 3) <default> (position 42:16 42:24) <default> (position 42:16 42:24))))))
+    (expression-stmt (position 43:5 43:28)
+      (invocation (position 43:5 43:27) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (invocation (position 43:16 43:26) chain (position 43:16 43:21) (
+          (literal (position 43:22 43:25) s) <default> (position 43:16 43:26) <default> (position 43:16 43:26))))))
+    (var-def (position 44:5 44:15)
+      (variable (position 44:5 44:15) c (position 44:7 44:8) (type
+        (user-defined-type (position 44:5 44:6) C (position 44:5 44:6))) (expr
+        (new (position 44:11 44:14) ()))))
+    (expression-stmt (position 45:5 45:24)
+      (invocation (position 45:5 45:23) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (invocation (position 45:16 45:22) m (position 45:18 45:19) expr:
+          (simple-var-ref (position 45:16 45:17) c (position 45:16 45:17)) (
+          (literal (position 45:20 45:21) 7) <default> (position 45:16 45:22))))))
+    (expression-stmt (position 46:5 46:26)
+      (invocation (position 46:5 46:25) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (invocation (position 46:16 46:24) m (position 46:18 46:19) expr:
+          (simple-var-ref (position 46:16 46:17) c (position 46:16 46:17)) (
+          (literal (position 46:20 46:23) y) <default> (position 46:16 46:24))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (ternary-expr
-      (type-test-expr is
-        (simple-var-ref a)
-        (value-type int))
-      (simple-var-ref a)
-      (unary-expr -
-        (literal 1)))
+    (ternary-expr (position 22:61 22:78)
+      (type-test-expr is (position 22:61 22:69)
+        (simple-var-ref (position 22:61 22:62) a (position 22:61 22:62))
+        (value-type (position 22:66 22:69) int))
+      (simple-var-ref (position 22:72 22:73) a (position 22:72 22:73))
+      (unary-expr (position 22:76 22:78) -
+        (literal (position 22:77 22:78) 1)))
   )
 )

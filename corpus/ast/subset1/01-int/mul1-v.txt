@@ -1,22 +1,24 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation mul (
-            (literal 4)
-            (literal 2))))))))
-  (function mul (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr *
-          (simple-var-ref x)
-          (simple-var-ref y))))))
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 23:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 23:2)
+      (expression-stmt (position 22:3 22:25)
+        (invocation (position 22:3 22:24) io (position 22:3 22:5) println (position 22:6 22:13) (
+          (invocation (position 22:14 22:23) mul (position 22:14 22:17) (
+            (literal (position 22:18 22:19) 4)
+            (literal (position 22:21 22:22) 2))))))))
+  (function (position 25:1 27:2) mul (position 25:10 25:13) (
+    (variable (position 25:14 25:19) x (position 25:18 25:19) (type
+      (value-type (position 25:14 25:17) int)))
+    (variable (position 25:21 25:26) y (position 25:25 25:26) (type
+      (value-type (position 25:21 25:24) int)))) (
+    (return-type-desc (position 25:36 25:39)
+      (value-type (position 25:36 25:39) int)))
+    (block-function-body (position 25:40 27:2)
+      (return (position 26:3 26:16)
+        (binary-expr (position 26:10 26:15) *
+          (simple-var-ref (position 26:10 26:11) x (position 26:10 26:11))
+          (simple-var-ref (position 26:14 26:15) y (position 26:14 26:15)))))))

@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref moduleValue))))
+    (expression-stmt (position 25:5 25:29)
+      (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:27) moduleValue (position 25:16 25:27)))))
   )
 )
 (mayFail
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 19:5 19:14)
+      (literal (position 19:12 19:13) 1))
   )
 )
