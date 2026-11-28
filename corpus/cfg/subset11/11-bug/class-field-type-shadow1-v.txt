@@ -1,14 +1,14 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Person)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (simple-var-ref p))
-        (field-based-access Name
-          (simple-var-ref p)))))
+    (var-def (position 27:5 27:20)
+      (variable (position 27:5 27:20) p (position 27:12 27:13) (type
+        (user-defined-type (position 27:5 27:11) Person (position 27:5 27:11))) (expr
+        (new (position 27:16 27:19) ()))))
+    (expression-stmt (position 28:5 28:29)
+      (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (field-based-access (position 28:16 28:19) n (position 28:18 28:19)
+          (simple-var-ref (position 28:16 28:17) p (position 28:16 28:17)))
+        (field-based-access (position 28:21 28:27) Name (position 28:23 28:27)
+          (simple-var-ref (position 28:21 28:22) p (position 28:21 28:22))))))
   )
 )

@@ -1,29 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const T (
-    (tuple-type
-      (value-type null)
-      (value-type int))) (
-    (list-constructor-expr
-      (literal <nil>)
-      (literal 1))))
-  (const M (
-    (constrained-type
-      (builtin-ref-type map)
-      (union-type
-        (value-type int)
-        (value-type null)))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal a)
-        (literal <nil>)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref T))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref M)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (const (position 19:1 19:29) T (position 19:17 19:18) (
+    (tuple-type (position 19:7 19:16)
+      (member (position 19:8 19:10)
+        (value-type (position 19:8 19:10) null))
+      (member (position 19:12 19:15)
+        (value-type (position 19:12 19:15) int)))) (
+    (list-constructor-expr (position 19:21 19:28)
+      (literal (position 19:22 19:24) <nil>)
+      (literal (position 19:26 19:27) 1))))
+  (const (position 20:1 20:31) M (position 20:17 20:18) (
+    (constrained-type (position 20:7 20:16)
+      (builtin-ref-type (position 20:7 20:16) map)
+      (union-type (position 20:11 20:15)
+        (value-type (position 20:11 20:14) int)
+        (value-type (position 20:14 20:15) null)))) (
+    (mapping-constructor-expr (position 20:21 20:30)
+      (key-value (position 20:22 20:29)
+        (key (position 20:22 20:25)
+          (literal (position 20:22 20:25) a))
+        (literal (position 20:27 20:29) <nil>)))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) T (position 23:16 23:17)))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) M (position 24:16 24:17))))))))

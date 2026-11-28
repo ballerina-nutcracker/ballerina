@@ -1,51 +1,55 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable pairs (type
-        (array-type
-          (tuple-type
-            (value-type string)
-            (value-type int)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (list-constructor-expr
-            (literal a)
-            (literal 1))
-          (list-constructor-expr
-            (literal b)
-            (literal 2))))))
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal v)
-            (query-expr
-              (from-clause
-                (var-def
-                  (variable p))
-                (simple-var-ref pairs))
-              (select-clause
-                (list-constructor-expr
-                  (index-based-access
-                    (simple-var-ref p)
-                    (literal 0))
-                  (binary-expr *
-                    (index-based-access
-                      (simple-var-ref p)
-                      (literal 1))
-                    (literal 2))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref r)
-          (user-defined-type A)))))
+    (var-def (position 29:5 29:50)
+      (variable (position 29:5 29:50) pairs (position 29:21 29:26) (type
+        (array-type (position 29:5 29:20)
+          (tuple-type (position 29:5 29:18)
+            (member (position 29:6 29:12)
+              (value-type (position 29:6 29:12) string))
+            (member (position 29:14 29:17)
+              (value-type (position 29:14 29:17) int))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 29:29 29:49)
+          (list-constructor-expr (position 29:30 29:38)
+            (literal (position 29:31 29:34) a)
+            (literal (position 29:36 29:37) 1))
+          (list-constructor-expr (position 29:40 29:48)
+            (literal (position 29:41 29:44) b)
+            (literal (position 29:46 29:47) 2))))))
+    (var-def (position 30:5 34:7)
+      (variable (position 30:5 34:7) r (position 30:9 30:10) (type
+        (union-type (position 30:5 30:8)
+          (user-defined-type (position 30:5 30:6) A (position 30:5 30:6))
+          (user-defined-type (position 30:7 30:8) B (position 30:7 30:8)))) (expr
+        (mapping-constructor-expr (position 30:13 34:6)
+          (key-value (position 31:9 32:36)
+            (key (position 31:9 31:10)
+              (literal (position 31:9 31:10) v))
+            (query-expr (position 31:12 32:36)
+              (from-clause (position 31:16 31:35)
+                (var-def (position 31:21 31:26)
+                  (variable (position 31:21 31:26) p (position 31:25 31:26)))
+                (simple-var-ref (position 31:30 31:35) pairs (position 31:30 31:35)))
+              (select-clause (position 32:13 32:36)
+                (list-constructor-expr (position 32:20 32:36)
+                  (index-based-access (position 32:21 32:25)
+                    (simple-var-ref (position 32:21 32:22) p (position 32:21 32:22))
+                    (literal (position 32:23 32:24) 0))
+                  (binary-expr (position 32:27 32:35) *
+                    (index-based-access (position 32:27 32:31)
+                      (simple-var-ref (position 32:27 32:28) p (position 32:27 32:28))
+                      (literal (position 32:29 32:30) 1))
+                    (literal (position 32:34 32:35) 2))))))
+          (key-value (position 33:9 33:13)
+            (key (position 33:9 33:10)
+              (literal (position 33:9 33:10) m))
+            (literal (position 33:12 33:13) 1))))))
+    (expression-stmt (position 35:5 35:19)
+      (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:17) r (position 35:16 35:17)))))
+    (expression-stmt (position 36:5 36:24)
+      (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:22)
+          (simple-var-ref (position 36:16 36:17) r (position 36:16 36:17))
+          (user-defined-type (position 36:21 36:22) A (position 36:21 36:22))))))
   )
 )

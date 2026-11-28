@@ -1,31 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable val (type
-          (value-type anydata)) (expr
-          (literal <nil>))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref val))))
-      (assignment
-        (simple-var-ref val)
-        (literal 5))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref val))))
-      (assignment
-        (simple-var-ref val)
-        (literal 7.5))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref val))))
-      (assignment
-        (simple-var-ref val)
-        (literal test))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref val)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 28:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 28:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) val (position 20:13 20:16) (type
+          (value-type (position 20:5 20:12) anydata)) (expr
+          (literal (position 20:19 20:21) <nil>))))
+      (expression-stmt (position 21:5 21:21)
+        (invocation (position 21:5 21:20) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:19) val (position 21:16 21:19)))))
+      (assignment (position 22:5 22:13)
+        (simple-var-ref (position 22:5 22:8) val (position 22:5 22:8))
+        (literal (position 22:11 22:12) 5))
+      (expression-stmt (position 23:5 23:21)
+        (invocation (position 23:5 23:20) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:19) val (position 23:16 23:19)))))
+      (assignment (position 24:5 24:15)
+        (simple-var-ref (position 24:5 24:8) val (position 24:5 24:8))
+        (literal (position 24:11 24:14) 7.5))
+      (expression-stmt (position 25:5 25:21)
+        (invocation (position 25:5 25:20) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:19) val (position 25:16 25:19)))))
+      (assignment (position 26:5 26:18)
+        (simple-var-ref (position 26:5 26:8) val (position 26:5 26:8))
+        (literal (position 26:11 26:17) test))
+      (expression-stmt (position 27:5 27:21)
+        (invocation (position 27:5 27:20) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:19) val (position 27:16 27:19))))))))

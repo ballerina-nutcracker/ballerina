@@ -1,59 +1,66 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (class-definition SimpleListener
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (function makeListener () (
-    (union-type
-      (user-defined-type SimpleListener)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal cannot init listener))))))
-  (variable l (type
-    (user-defined-type SimpleListener)) (expr
-    (invocation makeListener ())))
-  (service
+  (class-definition (position 17:1 35:2) SimpleListener (position 17:7 17:21)
+    (function (position 18:5 21:6) attach (position 18:21 18:27) (
+      (variable (position 18:28 18:49) svc (position 18:46 18:49) (type
+        (object-type (position 18:28 18:45) service)))
+      (variable (position 18:51 18:70) attachPoint (position 18:54 18:65) (type
+        (value-type (position 18:51 18:53) null)) (expr
+        (literal (position 18:68 18:70) <nil>)))) (
+      (return-type-desc (position 18:80 18:82)
+        (value-type (position 18:80 18:82) null)))
+      (block-function-body (position 18:83 21:6)
+        (var-def (position 19:9 19:21)
+          (variable (position 19:9 19:21) _ (position 19:13 19:14) (expr
+            (simple-var-ref (position 19:17 19:20) svc (position 19:17 19:20)))))
+        (var-def (position 20:9 20:29)
+          (variable (position 20:9 20:29) _ (position 20:13 20:14) (expr
+            (simple-var-ref (position 20:17 20:28) attachPoint (position 20:17 20:28)))))))
+    (function (position 23:5 25:6) detach (position 23:21 23:27) (
+      (variable (position 23:28 23:49) svc (position 23:46 23:49) (type
+        (object-type (position 23:28 23:45) service)))) (
+      (return-type-desc (position 23:59 23:65)
+        (union-type (position 23:59 23:65)
+          (error-type (position 23:59 23:64))
+          (value-type (position 23:64 23:65) null))))
+      (block-function-body (position 23:66 25:6)
+        (var-def (position 24:9 24:21)
+          (variable (position 24:9 24:21) _ (position 24:13 24:14) (expr
+            (simple-var-ref (position 24:17 24:20) svc (position 24:17 24:20)))))))
+    (function (position 30:5 31:6) gracefulStop (position 30:21 30:33) () (
+      (return-type-desc (position 30:44 30:50)
+        (union-type (position 30:44 30:50)
+          (error-type (position 30:44 30:49))
+          (value-type (position 30:49 30:50) null))))
+      (block-function-body (position 30:51 31:6)))
+    (function (position 33:5 34:6) immediateStop (position 33:21 33:34) () (
+      (return-type-desc (position 33:45 33:51)
+        (union-type (position 33:45 33:51)
+          (error-type (position 33:45 33:50))
+          (value-type (position 33:50 33:51) null))))
+      (block-function-body (position 33:52 34:6)))
+    (function (position 27:5 28:6) start (position 27:21 27:27) () (
+      (return-type-desc (position 27:38 27:44)
+        (union-type (position 27:38 27:44)
+          (error-type (position 27:38 27:43))
+          (value-type (position 27:43 27:44) null))))
+      (block-function-body (position 27:45 28:6))))
+  (function (position 37:1 39:2) makeListener (position 37:10 37:22) () (
+    (return-type-desc (position 37:33 37:53)
+      (union-type (position 37:33 37:53)
+        (user-defined-type (position 37:33 37:47) SimpleListener (position 37:33 37:47))
+        (error-type (position 37:48 37:53)))))
+    (block-function-body (position 37:54 39:2)
+      (return (position 38:5 38:42)
+        (error-constructor-expr (position 38:12 38:41) (
+          (literal (position 38:18 38:40) cannot init listener))))))
+  (variable (position 41:1 41:44) l (position 41:25 41:26) (type
+    (user-defined-type (position 41:10 41:24) SimpleListener (position 41:10 41:24))) (expr
+    (invocation (position 41:29 41:43) makeListener (position 41:29 41:41) ())))
+  (service (position 43:1 44:2)
     (on
-    (simple-var-ref l)))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+    (simple-var-ref (position 43:12 43:13) l (position 43:12 43:13))))
+  (function (position 46:1 47:2) main (position 46:17 46:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 46:24 47:2))))

@@ -1,133 +1,133 @@
 (isKeyword
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal return))
+    (binary-expr (position 30:8 30:21) ==
+      (simple-var-ref (position 30:8 30:9) s (position 30:8 30:9))
+      (literal (position 30:13 30:21) return))
   )
   (bb1 (bb0) ()
-    (return
-      (literal true))
+    (return (position 31:9 31:21)
+      (literal (position 31:16 31:20) true))
   )
   (bb2 (bb0) (bb3 bb4)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal boolean))
+    (binary-expr (position 33:8 33:22) ==
+      (simple-var-ref (position 33:8 33:9) s (position 33:8 33:9))
+      (literal (position 33:13 33:22) boolean))
   )
   (bb3 (bb2) ()
-    (return
-      (literal true))
+    (return (position 34:9 34:21)
+      (literal (position 34:16 34:20) true))
   )
   (bb4 (bb2) (bb5 bb6)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal int))
+    (binary-expr (position 36:8 36:18) ==
+      (simple-var-ref (position 36:8 36:9) s (position 36:8 36:9))
+      (literal (position 36:13 36:18) int))
   )
   (bb5 (bb4) ()
-    (return
-      (literal true))
+    (return (position 37:9 37:21)
+      (literal (position 37:16 37:20) true))
   )
   (bb6 (bb4) (bb7 bb8)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal string))
+    (binary-expr (position 39:8 39:21) ==
+      (simple-var-ref (position 39:8 39:9) s (position 39:8 39:9))
+      (literal (position 39:13 39:21) string))
   )
   (bb7 (bb6) ()
-    (return
-      (literal true))
+    (return (position 40:9 40:21)
+      (literal (position 40:16 40:20) true))
   )
   (bb8 (bb6) (bb9 bb10)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal while))
+    (binary-expr (position 42:8 42:20) ==
+      (simple-var-ref (position 42:8 42:9) s (position 42:8 42:9))
+      (literal (position 42:13 42:20) while))
   )
   (bb9 (bb8) ()
-    (return
-      (literal true))
+    (return (position 43:9 43:21)
+      (literal (position 43:16 43:20) true))
   )
   (bb10 (bb8) (bb11 bb12)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal foreach))
+    (binary-expr (position 45:8 45:22) ==
+      (simple-var-ref (position 45:8 45:9) s (position 45:8 45:9))
+      (literal (position 45:13 45:22) foreach))
   )
   (bb11 (bb10) ()
-    (return
-      (literal true))
+    (return (position 46:9 46:21)
+      (literal (position 46:16 46:20) true))
   )
   (bb12 (bb10) (bb13 bb14)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal if))
+    (binary-expr (position 48:8 48:17) ==
+      (simple-var-ref (position 48:8 48:9) s (position 48:8 48:9))
+      (literal (position 48:13 48:17) if))
   )
   (bb13 (bb12) ()
-    (return
-      (literal true))
+    (return (position 49:9 49:21)
+      (literal (position 49:16 49:20) true))
   )
   (bb14 (bb12) (bb15 bb16)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal else))
+    (binary-expr (position 51:8 51:19) ==
+      (simple-var-ref (position 51:8 51:9) s (position 51:8 51:9))
+      (literal (position 51:13 51:19) else))
   )
   (bb15 (bb14) ()
-    (return
-      (literal true))
+    (return (position 52:9 52:21)
+      (literal (position 52:16 52:20) true))
   )
   (bb16 (bb14) (bb17 bb18)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal map))
+    (binary-expr (position 54:8 54:18) ==
+      (simple-var-ref (position 54:8 54:9) s (position 54:8 54:9))
+      (literal (position 54:13 54:18) map))
   )
   (bb17 (bb16) ()
-    (return
-      (literal true))
+    (return (position 55:9 55:21)
+      (literal (position 55:16 55:20) true))
   )
   (bb18 (bb16) (bb19 bb20)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal true))
+    (binary-expr (position 57:8 57:19) ==
+      (simple-var-ref (position 57:8 57:9) s (position 57:8 57:9))
+      (literal (position 57:13 57:19) true))
   )
   (bb19 (bb18) ()
-    (return
-      (literal true))
+    (return (position 58:9 58:21)
+      (literal (position 58:16 58:20) true))
   )
   (bb20 (bb18) (bb21 bb22)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal false))
+    (binary-expr (position 60:8 60:20) ==
+      (simple-var-ref (position 60:8 60:9) s (position 60:8 60:9))
+      (literal (position 60:13 60:20) false))
   )
   (bb21 (bb20) ()
-    (return
-      (literal true))
+    (return (position 61:9 61:21)
+      (literal (position 61:16 61:20) true))
   )
   (bb22 (bb20) ()
-    (return
-      (literal false))
+    (return (position 63:5 63:18)
+      (literal (position 63:12 63:17) false))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal string))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal hello))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal if))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal else))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal false))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isKeyword (
-          (literal return))))))
+    (expression-stmt (position 21:5 21:37)
+      (invocation (position 21:5 21:36) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:35) isKeyword (position 21:16 21:25) (
+          (literal (position 21:26 21:34) string))))))
+    (expression-stmt (position 22:5 22:36)
+      (invocation (position 22:5 22:35) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:34) isKeyword (position 22:16 22:25) (
+          (literal (position 22:26 22:33) hello))))))
+    (expression-stmt (position 23:5 23:33)
+      (invocation (position 23:5 23:32) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:31) isKeyword (position 23:16 23:25) (
+          (literal (position 23:26 23:30) if))))))
+    (expression-stmt (position 24:5 24:35)
+      (invocation (position 24:5 24:34) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:33) isKeyword (position 24:16 24:25) (
+          (literal (position 24:26 24:32) else))))))
+    (expression-stmt (position 25:5 25:36)
+      (invocation (position 25:5 25:35) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:34) isKeyword (position 25:16 25:25) (
+          (literal (position 25:26 25:33) false))))))
+    (expression-stmt (position 26:5 26:37)
+      (invocation (position 26:5 26:36) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:35) isKeyword (position 26:16 26:25) (
+          (literal (position 26:26 26:34) return))))))
   )
 )

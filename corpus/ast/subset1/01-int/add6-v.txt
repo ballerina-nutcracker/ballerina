@@ -1,164 +1,166 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (group-expr
-              (unary-expr -
-                (literal 3)))
-            (group-expr
-              (unary-expr -
-                (literal 5))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (group-expr
-                (unary-expr -
-                  (literal 3)))
-              (group-expr
-                (unary-expr -
-                  (literal 5)))))
-            (group-expr
-              (unary-expr -
-                (literal 11))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (group-expr
-                (unary-expr -
-                  (literal 3)))
-              (group-expr
-                (unary-expr -
-                  (literal 5)))))
-            (invocation add (
-              (group-expr
-                (unary-expr -
-                  (literal 5)))
-              (group-expr
-                (unary-expr -
-                  (literal 9))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 3)))
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))))
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))
-                (group-expr
-                  (unary-expr -
-                    (literal 9)))))))
-            (group-expr
-              (unary-expr -
-                (literal 12))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 3)))
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))))
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))
-                (group-expr
-                  (unary-expr -
-                    (literal 9)))))))
-            (invocation add (
-              (group-expr
-                (unary-expr -
-                  (literal 4)))
-              (group-expr
-                (unary-expr -
-                  (literal 7))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 3)))
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))))
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))
-                (group-expr
-                  (unary-expr -
-                    (literal 9)))))))
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 4)))
-                (group-expr
-                  (unary-expr -
-                    (literal 7)))))
-              (group-expr
-                (unary-expr -
-                  (literal 5))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 3)))
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))))
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 5)))
-                (group-expr
-                  (unary-expr -
-                    (literal 9)))))))
-            (invocation add (
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 4)))
-                (group-expr
-                  (unary-expr -
-                    (literal 7)))))
-              (invocation add (
-                (group-expr
-                  (unary-expr -
-                    (literal 23)))
-                (group-expr
-                  (unary-expr -
-                    (literal 50))))))))))))))
-  (function add (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y))))))
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 20:1 28:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 28:2)
+      (expression-stmt (position 21:5 21:33)
+        (invocation (position 21:5 21:32) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:31) add (position 21:16 21:19) (
+            (group-expr (position 21:20 21:24)
+              (unary-expr (position 21:21 21:23) -
+                (literal (position 21:22 21:23) 3)))
+            (group-expr (position 21:26 21:30)
+              (unary-expr (position 21:27 21:29) -
+                (literal (position 21:28 21:29) 5))))))))
+      (expression-stmt (position 22:5 22:45)
+        (invocation (position 22:5 22:44) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:43) add (position 22:16 22:19) (
+            (invocation (position 22:20 22:35) add (position 22:20 22:23) (
+              (group-expr (position 22:24 22:28)
+                (unary-expr (position 22:25 22:27) -
+                  (literal (position 22:26 22:27) 3)))
+              (group-expr (position 22:30 22:34)
+                (unary-expr (position 22:31 22:33) -
+                  (literal (position 22:32 22:33) 5)))))
+            (group-expr (position 22:37 22:42)
+              (unary-expr (position 22:38 22:41) -
+                (literal (position 22:39 22:41) 11))))))))
+      (expression-stmt (position 23:5 23:55)
+        (invocation (position 23:5 23:54) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:53) add (position 23:16 23:19) (
+            (invocation (position 23:20 23:35) add (position 23:20 23:23) (
+              (group-expr (position 23:24 23:28)
+                (unary-expr (position 23:25 23:27) -
+                  (literal (position 23:26 23:27) 3)))
+              (group-expr (position 23:30 23:34)
+                (unary-expr (position 23:31 23:33) -
+                  (literal (position 23:32 23:33) 5)))))
+            (invocation (position 23:37 23:52) add (position 23:37 23:40) (
+              (group-expr (position 23:41 23:45)
+                (unary-expr (position 23:42 23:44) -
+                  (literal (position 23:43 23:44) 5)))
+              (group-expr (position 23:47 23:51)
+                (unary-expr (position 23:48 23:50) -
+                  (literal (position 23:49 23:50) 9))))))))))
+      (expression-stmt (position 24:5 24:67)
+        (invocation (position 24:5 24:66) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:65) add (position 24:16 24:19) (
+            (invocation (position 24:20 24:57) add (position 24:20 24:23) (
+              (invocation (position 24:24 24:39) add (position 24:24 24:27) (
+                (group-expr (position 24:28 24:32)
+                  (unary-expr (position 24:29 24:31) -
+                    (literal (position 24:30 24:31) 3)))
+                (group-expr (position 24:34 24:38)
+                  (unary-expr (position 24:35 24:37) -
+                    (literal (position 24:36 24:37) 5)))))
+              (invocation (position 24:41 24:56) add (position 24:41 24:44) (
+                (group-expr (position 24:45 24:49)
+                  (unary-expr (position 24:46 24:48) -
+                    (literal (position 24:47 24:48) 5)))
+                (group-expr (position 24:51 24:55)
+                  (unary-expr (position 24:52 24:54) -
+                    (literal (position 24:53 24:54) 9)))))))
+            (group-expr (position 24:59 24:64)
+              (unary-expr (position 24:60 24:63) -
+                (literal (position 24:61 24:63) 12))))))))
+      (expression-stmt (position 25:5 25:77)
+        (invocation (position 25:5 25:76) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:75) add (position 25:16 25:19) (
+            (invocation (position 25:20 25:57) add (position 25:20 25:23) (
+              (invocation (position 25:24 25:39) add (position 25:24 25:27) (
+                (group-expr (position 25:28 25:32)
+                  (unary-expr (position 25:29 25:31) -
+                    (literal (position 25:30 25:31) 3)))
+                (group-expr (position 25:34 25:38)
+                  (unary-expr (position 25:35 25:37) -
+                    (literal (position 25:36 25:37) 5)))))
+              (invocation (position 25:41 25:56) add (position 25:41 25:44) (
+                (group-expr (position 25:45 25:49)
+                  (unary-expr (position 25:46 25:48) -
+                    (literal (position 25:47 25:48) 5)))
+                (group-expr (position 25:51 25:55)
+                  (unary-expr (position 25:52 25:54) -
+                    (literal (position 25:53 25:54) 9)))))))
+            (invocation (position 25:59 25:74) add (position 25:59 25:62) (
+              (group-expr (position 25:63 25:67)
+                (unary-expr (position 25:64 25:66) -
+                  (literal (position 25:65 25:66) 4)))
+              (group-expr (position 25:69 25:73)
+                (unary-expr (position 25:70 25:72) -
+                  (literal (position 25:71 25:72) 7))))))))))
+      (expression-stmt (position 26:5 26:88)
+        (invocation (position 26:5 26:87) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:86) add (position 26:16 26:19) (
+            (invocation (position 26:20 26:57) add (position 26:20 26:23) (
+              (invocation (position 26:24 26:39) add (position 26:24 26:27) (
+                (group-expr (position 26:28 26:32)
+                  (unary-expr (position 26:29 26:31) -
+                    (literal (position 26:30 26:31) 3)))
+                (group-expr (position 26:34 26:38)
+                  (unary-expr (position 26:35 26:37) -
+                    (literal (position 26:36 26:37) 5)))))
+              (invocation (position 26:41 26:56) add (position 26:41 26:44) (
+                (group-expr (position 26:45 26:49)
+                  (unary-expr (position 26:46 26:48) -
+                    (literal (position 26:47 26:48) 5)))
+                (group-expr (position 26:51 26:55)
+                  (unary-expr (position 26:52 26:54) -
+                    (literal (position 26:53 26:54) 9)))))))
+            (invocation (position 26:59 26:85) add (position 26:59 26:62) (
+              (invocation (position 26:63 26:78) add (position 26:63 26:66) (
+                (group-expr (position 26:67 26:71)
+                  (unary-expr (position 26:68 26:70) -
+                    (literal (position 26:69 26:70) 4)))
+                (group-expr (position 26:73 26:77)
+                  (unary-expr (position 26:74 26:76) -
+                    (literal (position 26:75 26:76) 7)))))
+              (group-expr (position 26:80 26:84)
+                (unary-expr (position 26:81 26:83) -
+                  (literal (position 26:82 26:83) 5))))))))))
+      (expression-stmt (position 27:5 27:101)
+        (invocation (position 27:5 27:100) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:99) add (position 27:16 27:19) (
+            (invocation (position 27:20 27:57) add (position 27:20 27:23) (
+              (invocation (position 27:24 27:39) add (position 27:24 27:27) (
+                (group-expr (position 27:28 27:32)
+                  (unary-expr (position 27:29 27:31) -
+                    (literal (position 27:30 27:31) 3)))
+                (group-expr (position 27:34 27:38)
+                  (unary-expr (position 27:35 27:37) -
+                    (literal (position 27:36 27:37) 5)))))
+              (invocation (position 27:41 27:56) add (position 27:41 27:44) (
+                (group-expr (position 27:45 27:49)
+                  (unary-expr (position 27:46 27:48) -
+                    (literal (position 27:47 27:48) 5)))
+                (group-expr (position 27:51 27:55)
+                  (unary-expr (position 27:52 27:54) -
+                    (literal (position 27:53 27:54) 9)))))))
+            (invocation (position 27:59 27:98) add (position 27:59 27:62) (
+              (invocation (position 27:63 27:78) add (position 27:63 27:66) (
+                (group-expr (position 27:67 27:71)
+                  (unary-expr (position 27:68 27:70) -
+                    (literal (position 27:69 27:70) 4)))
+                (group-expr (position 27:73 27:77)
+                  (unary-expr (position 27:74 27:76) -
+                    (literal (position 27:75 27:76) 7)))))
+              (invocation (position 27:80 27:97) add (position 27:80 27:83) (
+                (group-expr (position 27:84 27:89)
+                  (unary-expr (position 27:85 27:88) -
+                    (literal (position 27:86 27:88) 23)))
+                (group-expr (position 27:91 27:96)
+                  (unary-expr (position 27:92 27:95) -
+                    (literal (position 27:93 27:95) 50))))))))))))))
+  (function (position 30:1 32:2) add (position 30:10 30:13) (
+    (variable (position 30:14 30:19) x (position 30:18 30:19) (type
+      (value-type (position 30:14 30:17) int)))
+    (variable (position 30:21 30:26) y (position 30:25 30:26) (type
+      (value-type (position 30:21 30:24) int)))) (
+    (return-type-desc (position 30:36 30:39)
+      (value-type (position 30:36 30:39) int)))
+    (block-function-body (position 30:40 32:2)
+      (return (position 31:5 31:18)
+        (binary-expr (position 31:12 31:17) +
+          (simple-var-ref (position 31:12 31:13) x (position 31:12 31:13))
+          (simple-var-ref (position 31:16 31:17) y (position 31:16 31:17)))))))

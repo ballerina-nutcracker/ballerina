@@ -1,102 +1,103 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (literal 0))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (unary-expr -
-          (literal 1)))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (literal 2147483647))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (literal 2147483646))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (literal 2147483648))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (unary-expr -
-          (literal 2147483648)))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (unary-expr -
-          (literal 2147483647)))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (unary-expr -
-          (literal 2147483649)))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (literal 9223372036854775807))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal)))))
-      (assignment
-        (simple-var-ref i)
-        (binary-expr -
-          (unary-expr -
-            (literal 9223372036854775807))
-          (literal 1)))
-      (expression-stmt
-        (invocation io println (
-          (type-conversion-expr
-            (simple-var-ref i)
-            (value-type decimal))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 42:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 42:2)
+      (var-def (position 20:5 20:15)
+        (variable (position 20:5 20:15) i (position 20:9 20:10) (type
+          (value-type (position 20:5 20:8) int)) (expr
+          (literal (position 20:13 20:14) 1))))
+      (expression-stmt (position 21:5 21:28)
+        (invocation (position 21:5 21:27) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (type-conversion-expr (position 21:16 21:26)
+            (simple-var-ref (position 21:25 21:26) i (position 21:25 21:26))
+            (value-type (position 21:17 21:24) decimal)))))
+      (assignment (position 22:5 22:11)
+        (simple-var-ref (position 22:5 22:6) i (position 22:5 22:6))
+        (literal (position 22:9 22:10) 0))
+      (expression-stmt (position 23:5 23:28)
+        (invocation (position 23:5 23:27) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (type-conversion-expr (position 23:16 23:26)
+            (simple-var-ref (position 23:25 23:26) i (position 23:25 23:26))
+            (value-type (position 23:17 23:24) decimal)))))
+      (assignment (position 24:5 24:12)
+        (simple-var-ref (position 24:5 24:6) i (position 24:5 24:6))
+        (unary-expr (position 24:9 24:11) -
+          (literal (position 24:10 24:11) 1)))
+      (expression-stmt (position 25:5 25:28)
+        (invocation (position 25:5 25:27) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-conversion-expr (position 25:16 25:26)
+            (simple-var-ref (position 25:25 25:26) i (position 25:25 25:26))
+            (value-type (position 25:17 25:24) decimal)))))
+      (assignment (position 26:5 26:20)
+        (simple-var-ref (position 26:5 26:6) i (position 26:5 26:6))
+        (literal (position 26:9 26:19) 2147483647))
+      (expression-stmt (position 27:5 27:28)
+        (invocation (position 27:5 27:27) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-conversion-expr (position 27:16 27:26)
+            (simple-var-ref (position 27:25 27:26) i (position 27:25 27:26))
+            (value-type (position 27:17 27:24) decimal)))))
+      (assignment (position 28:5 28:20)
+        (simple-var-ref (position 28:5 28:6) i (position 28:5 28:6))
+        (literal (position 28:9 28:19) 2147483646))
+      (expression-stmt (position 29:5 29:28)
+        (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-conversion-expr (position 29:16 29:26)
+            (simple-var-ref (position 29:25 29:26) i (position 29:25 29:26))
+            (value-type (position 29:17 29:24) decimal)))))
+      (assignment (position 30:5 30:20)
+        (simple-var-ref (position 30:5 30:6) i (position 30:5 30:6))
+        (literal (position 30:9 30:19) 2147483648))
+      (expression-stmt (position 31:5 31:28)
+        (invocation (position 31:5 31:27) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (type-conversion-expr (position 31:16 31:26)
+            (simple-var-ref (position 31:25 31:26) i (position 31:25 31:26))
+            (value-type (position 31:17 31:24) decimal)))))
+      (assignment (position 32:5 32:21)
+        (simple-var-ref (position 32:5 32:6) i (position 32:5 32:6))
+        (unary-expr (position 32:9 32:20) -
+          (literal (position 32:10 32:20) 2147483648)))
+      (expression-stmt (position 33:5 33:28)
+        (invocation (position 33:5 33:27) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (type-conversion-expr (position 33:16 33:26)
+            (simple-var-ref (position 33:25 33:26) i (position 33:25 33:26))
+            (value-type (position 33:17 33:24) decimal)))))
+      (assignment (position 34:5 34:21)
+        (simple-var-ref (position 34:5 34:6) i (position 34:5 34:6))
+        (unary-expr (position 34:9 34:20) -
+          (literal (position 34:10 34:20) 2147483647)))
+      (expression-stmt (position 35:5 35:28)
+        (invocation (position 35:5 35:27) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-conversion-expr (position 35:16 35:26)
+            (simple-var-ref (position 35:25 35:26) i (position 35:25 35:26))
+            (value-type (position 35:17 35:24) decimal)))))
+      (assignment (position 36:5 36:21)
+        (simple-var-ref (position 36:5 36:6) i (position 36:5 36:6))
+        (unary-expr (position 36:9 36:20) -
+          (literal (position 36:10 36:20) 2147483649)))
+      (expression-stmt (position 37:5 37:28)
+        (invocation (position 37:5 37:27) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (type-conversion-expr (position 37:16 37:26)
+            (simple-var-ref (position 37:25 37:26) i (position 37:25 37:26))
+            (value-type (position 37:17 37:24) decimal)))))
+      (assignment (position 38:5 38:29)
+        (simple-var-ref (position 38:5 38:6) i (position 38:5 38:6))
+        (literal (position 38:9 38:28) 9223372036854775807))
+      (expression-stmt (position 39:5 39:28)
+        (invocation (position 39:5 39:27) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-conversion-expr (position 39:16 39:26)
+            (simple-var-ref (position 39:25 39:26) i (position 39:25 39:26))
+            (value-type (position 39:17 39:24) decimal)))))
+      (assignment (position 40:5 40:34)
+        (simple-var-ref (position 40:5 40:6) i (position 40:5 40:6))
+        (binary-expr (position 40:9 40:33) -
+          (unary-expr (position 40:9 40:29) -
+            (literal (position 40:10 40:29) 9223372036854775807))
+          (literal (position 40:32 40:33) 1)))
+      (expression-stmt (position 41:5 41:28)
+        (invocation (position 41:5 41:27) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-conversion-expr (position 41:16 41:26)
+            (simple-var-ref (position 41:25 41:26) i (position 41:25 41:26))
+            (value-type (position 41:17 41:24) decimal))))))))

@@ -1,89 +1,92 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation printClosestSquareNum (
-          (literal 1))))
-      (expression-stmt
-        (invocation printClosestSquareNum (
-          (literal 0))))
-      (expression-stmt
-        (invocation printClosestSquareNum (
-          (literal 5))))
-      (expression-stmt
-        (invocation printClosestSquareNum (
-          (literal 17))))))
-  (function printClosestSquareNum (
-    (variable x (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (simple-var-ref x))))
-      (while
-        (binary-expr >=
-          (simple-var-ref i)
-          (literal 0))
-        (block-stmt
-          (if
-            (group-expr
-              (invocation isSquareNumber (
-                (simple-var-ref i))))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (simple-var-ref i))))
-              (return
-                (literal <nil>))) ())
-          (block-stmt
-            (assignment
-              (simple-var-ref i)
-              (binary-expr -
-                (simple-var-ref i)
-                (literal 1))))))))
-  (function isSquareNumber (
-    (variable x (type
-      (value-type int)))) (
-    (value-type boolean))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr <=
-          (simple-var-ref i)
-          (simple-var-ref x))
-        (block-stmt
-          (if
-            (group-expr
-              (binary-expr ==
-                (binary-expr *
-                  (simple-var-ref i)
-                  (simple-var-ref i))
-                (simple-var-ref x)))
-            (block-stmt
-              (return
-                (literal true))) (
-            (if
-              (group-expr
-                (binary-expr >
-                  (binary-expr *
-                    (simple-var-ref i)
-                    (simple-var-ref i))
-                  (simple-var-ref x)))
-              (block-stmt
-                (return
-                  (literal false))) ())))
-          (assignment
-            (simple-var-ref i)
-            (binary-expr +
-              (simple-var-ref i)
-              (literal 1)))))
-      (return
-        (literal false)))))
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 26:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 26:2)
+      (expression-stmt (position 22:5 22:30)
+        (invocation (position 22:5 22:29) printClosestSquareNum (position 22:5 22:26) (
+          (literal (position 22:27 22:28) 1))))
+      (expression-stmt (position 23:5 23:30)
+        (invocation (position 23:5 23:29) printClosestSquareNum (position 23:5 23:26) (
+          (literal (position 23:27 23:28) 0))))
+      (expression-stmt (position 24:5 24:30)
+        (invocation (position 24:5 24:29) printClosestSquareNum (position 24:5 24:26) (
+          (literal (position 24:27 24:28) 5))))
+      (expression-stmt (position 25:5 25:31)
+        (invocation (position 25:5 25:30) printClosestSquareNum (position 25:5 25:26) (
+          (literal (position 25:27 25:29) 17))))))
+  (function (position 28:1 37:2) printClosestSquareNum (position 28:10 28:31) (
+    (variable (position 28:32 28:37) x (position 28:36 28:37) (type
+      (value-type (position 28:32 28:35) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:39 37:2)
+      (var-def (position 29:5 29:15)
+        (variable (position 29:5 29:15) i (position 29:9 29:10) (type
+          (value-type (position 29:5 29:8) int)) (expr
+          (simple-var-ref (position 29:13 29:14) x (position 29:13 29:14)))))
+      (while (position 30:5 36:6)
+        (binary-expr (position 30:11 30:17) >=
+          (simple-var-ref (position 30:11 30:12) i (position 30:11 30:12))
+          (literal (position 30:16 30:17) 0))
+        (block-stmt (position 30:18 36:6)
+          (if (position 31:9 34:10)
+            (group-expr (position 31:12 31:31)
+              (invocation (position 31:13 31:30) isSquareNumber (position 31:13 31:27) (
+                (simple-var-ref (position 31:28 31:29) i (position 31:28 31:29)))))
+            (block-stmt (position 31:32 34:10)
+              (expression-stmt (position 32:13 32:27)
+                (invocation (position 32:13 32:26) io (position 32:13 32:15) println (position 32:16 32:23) (
+                  (simple-var-ref (position 32:24 32:25) i (position 32:24 32:25)))))
+              (return (position 33:13 33:20)
+                (literal (position 33:13 33:20) <nil>))) ())
+          (block-stmt (position 35:9 36:6)
+            (assignment (position 35:9 35:19)
+              (simple-var-ref (position 35:9 35:10) i (position 35:9 35:10))
+              (binary-expr (position 35:13 35:18) -
+                (simple-var-ref (position 35:13 35:14) i (position 35:13 35:14))
+                (literal (position 35:17 35:18) 1))))))))
+  (function (position 39:1 51:2) isSquareNumber (position 39:10 39:24) (
+    (variable (position 39:25 39:30) x (position 39:29 39:30) (type
+      (value-type (position 39:25 39:28) int)))) (
+    (return-type-desc (position 39:40 39:47)
+      (value-type (position 39:40 39:47) boolean)))
+    (block-function-body (position 39:48 51:2)
+      (var-def (position 40:5 40:15)
+        (variable (position 40:5 40:15) i (position 40:9 40:10) (type
+          (value-type (position 40:5 40:8) int)) (expr
+          (literal (position 40:13 40:14) 0))))
+      (while (position 41:5 48:6)
+        (binary-expr (position 41:11 41:17) <=
+          (simple-var-ref (position 41:11 41:12) i (position 41:11 41:12))
+          (simple-var-ref (position 41:16 41:17) x (position 41:16 41:17)))
+        (block-stmt (position 41:18 48:6)
+          (if (position 42:9 46:10)
+            (group-expr (position 42:12 42:22)
+              (binary-expr (position 42:13 42:21) ==
+                (binary-expr (position 42:13 42:16) *
+                  (simple-var-ref (position 42:13 42:14) i (position 42:13 42:14))
+                  (simple-var-ref (position 42:15 42:16) i (position 42:15 42:16)))
+                (simple-var-ref (position 42:20 42:21) x (position 42:20 42:21))))
+            (block-stmt (position 42:23 44:10)
+              (return (position 43:13 43:25)
+                (literal (position 43:20 43:24) true))) (
+            (if (position 44:16 46:10)
+              (group-expr (position 44:19 44:28)
+                (binary-expr (position 44:20 44:27) >
+                  (binary-expr (position 44:20 44:23) *
+                    (simple-var-ref (position 44:20 44:21) i (position 44:20 44:21))
+                    (simple-var-ref (position 44:22 44:23) i (position 44:22 44:23)))
+                  (simple-var-ref (position 44:26 44:27) x (position 44:26 44:27))))
+              (block-stmt (position 44:29 46:10)
+                (return (position 45:13 45:26)
+                  (literal (position 45:20 45:25) false))) ())))
+          (assignment (position 47:9 47:19)
+            (simple-var-ref (position 47:9 47:10) i (position 47:9 47:10))
+            (binary-expr (position 47:13 47:18) +
+              (simple-var-ref (position 47:13 47:14) i (position 47:13 47:14))
+              (literal (position 47:17 47:18) 1)))))
+      (return (position 50:5 50:18)
+        (literal (position 50:12 50:17) false)))))

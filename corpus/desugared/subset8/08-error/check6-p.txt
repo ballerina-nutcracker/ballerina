@@ -1,19 +1,21 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (check-panicked-expr
-          (invocation newError ())))
-      (expression-stmt
-        (invocation io println (
-          (literal may not reach))))))
-  (function newError () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal failed successfully)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (expression-stmt (position 20:5 20:27)
+        (check-panicked-expr (position 20:5 20:26)
+          (invocation (position 20:16 20:26) newError (position 20:16 20:24) ())))
+      (expression-stmt (position 21:5 21:33)
+        (invocation (position 21:5 21:32) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (literal (position 21:16 21:31) may not reach))))))
+  (function (position 24:1 26:2) newError (position 24:10 24:18) () (
+    (return-type-desc (position 24:29 24:35)
+      (union-type (position 24:29 24:35)
+        (error-type (position 24:29 24:34))
+        (value-type (position 24:34 24:35) null))))
+    (block-function-body (position 24:36 26:2)
+      (return (position 25:5 25:41)
+        (error-constructor-expr (position 25:12 25:40) (
+          (literal (position 25:18 25:39) failed successfully)))))))

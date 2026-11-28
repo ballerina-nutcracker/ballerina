@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type Foo)
-          (user-defined-type Bar))) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref f)
-          (user-defined-type Foo)))))
+    (var-def (position 28:5 28:20)
+      (variable (position 28:5 28:20) f (position 28:13 28:14) (type
+        (union-type (position 28:5 28:12)
+          (user-defined-type (position 28:5 28:8) Foo (position 28:5 28:8))
+          (user-defined-type (position 28:9 28:12) Bar (position 28:9 28:12)))) (expr
+        (mapping-constructor-expr (position 28:17 28:19)))))
+    (expression-stmt (position 29:5 29:26)
+      (invocation (position 29:5 29:25) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (type-test-expr is (position 29:16 29:24)
+          (simple-var-ref (position 29:16 29:17) f (position 29:16 29:17))
+          (user-defined-type (position 29:21 29:24) Foo (position 29:21 29:24))))))
   )
 )

@@ -1,51 +1,54 @@
-(package
-  (import-package ballerina io (as io))
-  (variable number (type
-    (union-type
-      (value-type int)
-      (value-type null))))
-  (variable text (type
-    (union-type
-      (value-type string)
-      (value-type null))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref number)
-        (literal 1))
-      (assignment
-        (simple-var-ref text)
-        (literal a))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (simple-var-ref number)
-            (invocation mutateNumber ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (simple-var-ref text)
-            (invocation mutateText ())))))))
-  (function mutateNumber () (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (assignment
-        (simple-var-ref number)
-        (literal 100))
-      (return
-        (literal 1))))
-  (function mutateText () (
-    (union-type
-      (value-type string)
-      (value-type null)))
-    (block-function-body
-      (assignment
-        (simple-var-ref text)
-        (literal mutated))
-      (return
-        (literal b)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:17) number (position 19:6 19:12) (type
+    (union-type (position 19:1 19:5)
+      (value-type (position 19:1 19:4) int)
+      (value-type (position 19:4 19:5) null))))
+  (variable (position 20:1 20:20) text (position 20:9 20:13) (type
+    (union-type (position 20:1 20:8)
+      (value-type (position 20:1 20:7) string)
+      (value-type (position 20:7 20:8) null))))
+  (function (position 19:15 19:16) init (position <built-in>) () ()
+    (block-function-body (position 19:15 19:16)
+      (assignment (position 19:15 19:16)
+        (simple-var-ref (position 19:15 19:16) number (position 19:6 19:12))
+        (literal (position 19:15 19:16) 1))
+      (assignment (position 20:16 20:19)
+        (simple-var-ref (position 20:16 20:19) text (position 20:9 20:13))
+        (literal (position 20:16 20:19) a))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (expression-stmt (position 23:5 23:41)
+        (invocation (position 23:5 23:40) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:39) +
+            (simple-var-ref (position 23:16 23:22) number (position 23:16 23:22))
+            (invocation (position 23:25 23:39) mutateNumber (position 23:25 23:37) ())))))
+      (expression-stmt (position 24:5 24:37)
+        (invocation (position 24:5 24:36) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (binary-expr (position 24:16 24:35) +
+            (simple-var-ref (position 24:16 24:20) text (position 24:16 24:20))
+            (invocation (position 24:23 24:35) mutateText (position 24:23 24:33) ())))))))
+  (function (position 27:1 30:2) mutateNumber (position 27:10 27:22) () (
+    (return-type-desc (position 27:33 27:37)
+      (union-type (position 27:33 27:37)
+        (value-type (position 27:33 27:36) int)
+        (value-type (position 27:36 27:37) null))))
+    (block-function-body (position 27:38 30:2)
+      (assignment (position 28:5 28:18)
+        (simple-var-ref (position 28:5 28:11) number (position 28:5 28:11))
+        (literal (position 28:14 28:17) 100))
+      (return (position 29:5 29:14)
+        (literal (position 29:12 29:13) 1))))
+  (function (position 32:1 35:2) mutateText (position 32:10 32:20) () (
+    (return-type-desc (position 32:31 32:38)
+      (union-type (position 32:31 32:38)
+        (value-type (position 32:31 32:37) string)
+        (value-type (position 32:37 32:38) null))))
+    (block-function-body (position 32:39 35:2)
+      (assignment (position 33:5 33:22)
+        (simple-var-ref (position 33:5 33:9) text (position 33:5 33:9))
+        (literal (position 33:12 33:21) mutated))
+      (return (position 34:5 34:16)
+        (literal (position 34:12 34:15) b)))))

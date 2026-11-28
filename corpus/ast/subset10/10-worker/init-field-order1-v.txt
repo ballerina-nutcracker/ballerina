@@ -1,76 +1,81 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function spin () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable acc (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref i)
-          (literal 5000))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref acc)
-            (simple-var-ref i))
-          (compound-assignment +
-            (simple-var-ref i)
-            (literal 1))))
-      (return
-        (simple-var-ref acc))))
-  (class-definition Holder
-    (variable value (type
-      (value-type int)) (expr
-      (invocation spin ())))
-    (variable seen (type
-      (value-type int)) (expr
-      (unary-expr -
-        (literal 1))))
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (named-worker reader (
-          (value-type int))
-          (block-function-body
-            (return
-              (field-based-access value
-                (simple-var-ref self)))))
-        (var-def
-          (variable observed (type
-            (value-type int)) (expr
-            (single-wait-action
-              (simple-var-ref reader)))))
-        (lock
-          (block-stmt
-            (assignment
-              (field-based-access seen
-                (simple-var-ref self))
-              (simple-var-ref observed))))))
-    (function sawInitializedField () (
-      (value-type boolean))
-      (block-function-body
-        (lock
-          (block-stmt
-            (return
-              (binary-expr ==
-                (field-based-access seen
-                  (simple-var-ref self))
-                (invocation spin ()))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable h (type
-          (user-defined-type Holder)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sawInitializedField expr:
-            (simple-var-ref h) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) spin (position 19:19 19:23) () (
+    (return-type-desc (position 19:34 19:37)
+      (value-type (position 19:34 19:37) int)))
+    (block-function-body (position 19:38 27:2)
+      (var-def (position 20:5 20:15)
+        (variable (position 20:5 20:15) i (position 20:9 20:10) (type
+          (value-type (position 20:5 20:8) int)) (expr
+          (literal (position 20:13 20:14) 0))))
+      (var-def (position 21:5 21:17)
+        (variable (position 21:5 21:17) acc (position 21:9 21:12) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (literal (position 21:15 21:16) 0))))
+      (while (position 22:5 25:6)
+        (binary-expr (position 22:11 22:19) <
+          (simple-var-ref (position 22:11 22:12) i (position 22:11 22:12))
+          (literal (position 22:15 22:19) 5000))
+        (block-stmt (position 22:20 25:6)
+          (compound-assignment (position 23:9 23:18) +
+            (simple-var-ref (position 23:9 23:12) acc (position 23:9 23:12))
+            (simple-var-ref (position 23:16 23:17) i (position 23:16 23:17)))
+          (compound-assignment (position 24:9 24:16) +
+            (simple-var-ref (position 24:9 24:10) i (position 24:9 24:10))
+            (literal (position 24:14 24:15) 1))))
+      (return (position 26:5 26:16)
+        (simple-var-ref (position 26:12 26:15) acc (position 26:12 26:15)))))
+  (class-definition (position 33:1 52:2) Holder (position 33:16 33:22)
+    (variable (position 34:5 34:30) value (position 34:15 34:20) (type
+      (value-type (position 34:11 34:14) int)) (expr
+      (invocation (position 34:23 34:29) spin (position 34:23 34:27) ())))
+    (variable (position 35:5 35:27) seen (position 35:17 35:21) (type
+      (value-type (position 35:13 35:16) int)) (expr
+      (unary-expr (position 35:24 35:26) -
+        (literal (position 35:25 35:26) 1))))
+    (function (position 37:5 45:6) init (position 37:23 37:27) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 37:30 45:6)
+        (named-worker (position 38:9 40:10) reader (
+          (return-type-desc (position 38:31 38:34)
+            (value-type (position 38:31 38:34) int)))
+          (block-function-body (position 38:35 40:10)
+            (return (position 39:13 39:31)
+              (field-based-access (position 39:20 39:30) value (position 39:25 39:30)
+                (simple-var-ref (position 39:20 39:24) self (position 39:20 39:24))))))
+        (var-def (position 41:9 41:36)
+          (variable (position 41:9 41:36) observed (position 41:13 41:21) (type
+            (value-type (position 41:9 41:12) int)) (expr
+            (single-wait-action (position 41:24 41:35)
+              (simple-var-ref (position 41:29 41:35) reader (position 41:29 41:35))))))
+        (lock (position 42:9 44:10)
+          (block-stmt (position 42:14 44:10)
+            (assignment (position 43:13 43:34)
+              (field-based-access (position 43:13 43:22) seen (position 43:18 43:22)
+                (simple-var-ref (position 43:13 43:17) self (position 43:13 43:17)))
+              (simple-var-ref (position 43:25 43:33) observed (position 43:25 43:33)))))))
+    (function (position 47:5 51:6) sawInitializedField (position 47:23 47:42) () (
+      (return-type-desc (position 47:53 47:60)
+        (value-type (position 47:53 47:60) boolean)))
+      (block-function-body (position 47:61 51:6)
+        (lock (position 48:9 50:10)
+          (block-stmt (position 48:14 50:10)
+            (return (position 49:13 49:40)
+              (binary-expr (position 49:20 49:39) ==
+                (field-based-access (position 49:20 49:29) seen (position 49:25 49:29)
+                  (simple-var-ref (position 49:20 49:24) self (position 49:20 49:24)))
+                (invocation (position 49:33 49:39) spin (position 49:33 49:37) ()))))))))
+  (function (position 54:1 57:2) main (position 54:17 54:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 54:24 57:2)
+      (var-def (position 55:5 55:20)
+        (variable (position 55:5 55:20) h (position 55:12 55:13) (type
+          (user-defined-type (position 55:5 55:11) Holder (position 55:5 55:11))) (expr
+          (new (position 55:16 55:19) ()))))
+      (expression-stmt (position 56:5 56:41)
+        (invocation (position 56:5 56:40) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:39) sawInitializedField (position 56:18 56:37) expr:
+            (simple-var-ref (position 56:16 56:17) h (position 56:16 56:17)) ())))))))

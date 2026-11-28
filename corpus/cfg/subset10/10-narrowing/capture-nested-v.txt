@@ -1,95 +1,98 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable outerFn (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable own (type
-                  (union-type
-                    (value-type int)
-                    (value-type string))) (expr
-                  (literal 1))))
-              (var-def
-                (variable before (type
-                  (value-type int)) (expr
-                  (literal 0))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref own)
-                  (value-type int))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref before)
-                    (simple-var-ref own))) ())
-              (block-stmt
-                (var-def
-                  (variable inner (type
-                    (function-type () (
-                      (value-type null)))) (expr
-                    (lambda
-                      (function $anonFunc$_1 () (
-                        (value-type null))
-                        (block-function-body
-                          (assignment
-                            (simple-var-ref own)
-                            (literal changed))))))))
-                (expression-stmt
-                  (invocation inner ()))
-                (return
-                  (simple-var-ref before)))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation outerFn ()))))
+    (var-def (position 22:5 33:7)
+      (variable (position 22:5 33:7) outerFn (position 22:29 22:36) (type
+        (function-type (position 22:5 22:28) () (
+          (value-type (position 22:25 22:28) int)))) (expr
+        (lambda (position 22:39 33:6)
+          (function (position 22:39 33:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 22:59 22:62)
+              (value-type (position 22:59 22:62) int)))
+            (block-function-body (position 22:63 33:6)
+              (var-def (position 23:9 23:28)
+                (variable (position 23:9 23:28) own (position 23:20 23:23) (type
+                  (union-type (position 23:9 23:19)
+                    (value-type (position 23:9 23:12) int)
+                    (value-type (position 23:13 23:19) string))) (expr
+                  (literal (position 23:26 23:27) 1))))
+              (var-def (position 24:9 24:24)
+                (variable (position 24:9 24:24) before (position 24:13 24:19) (type
+                  (value-type (position 24:9 24:12) int)) (expr
+                  (literal (position 24:22 24:23) 0))))
+              (if (position 25:9 27:10)
+                (type-test-expr is (position 25:12 25:22)
+                  (simple-var-ref (position 25:12 25:15) own (position 25:12 25:15))
+                  (value-type (position 25:19 25:22) int))
+                (block-stmt (position 25:23 27:10)
+                  (assignment (position 26:13 26:26)
+                    (simple-var-ref (position 26:13 26:19) before (position 26:13 26:19))
+                    (simple-var-ref (position 26:22 26:25) own (position 26:22 26:25)))) ())
+              (block-stmt (position 28:9 33:6)
+                (var-def (position 28:9 30:11)
+                  (variable (position 28:9 30:11) inner (position 28:21 28:26) (type
+                    (function-type (position 28:9 28:20) () (
+                      (value-type (position <built-in>) null)))) (expr
+                    (lambda (position 28:29 30:10)
+                      (function (position 28:29 30:10) $anonFunc$_1 (position <built-in>) () (
+                        (return-type-desc (position <built-in>)
+                          (value-type (position <built-in>) null)))
+                        (block-function-body (position 28:41 30:10)
+                          (assignment (position 29:13 29:29)
+                            (simple-var-ref (position 29:13 29:16) own (position 29:13 29:16))
+                            (literal (position 29:19 29:28) changed))))))))
+                (expression-stmt (position 31:9 31:17)
+                  (invocation (position 31:9 31:16) inner (position 31:9 31:14) ()))
+                (return (position 32:9 32:23)
+                  (simple-var-ref (position 32:16 32:22) before (position 32:16 32:22))))))))))
+    (expression-stmt (position 34:5 34:27)
+      (invocation (position 34:5 34:26) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:25) outerFn (position 34:16 34:23) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable own (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable before (type
-        (value-type int)) (expr
-        (literal 0))))
-    (type-test-expr is
-      (simple-var-ref own)
-      (value-type int))
+    (var-def (position 23:9 23:28)
+      (variable (position 23:9 23:28) own (position 23:20 23:23) (type
+        (union-type (position 23:9 23:19)
+          (value-type (position 23:9 23:12) int)
+          (value-type (position 23:13 23:19) string))) (expr
+        (literal (position 23:26 23:27) 1))))
+    (var-def (position 24:9 24:24)
+      (variable (position 24:9 24:24) before (position 24:13 24:19) (type
+        (value-type (position 24:9 24:12) int)) (expr
+        (literal (position 24:22 24:23) 0))))
+    (type-test-expr is (position 25:12 25:22)
+      (simple-var-ref (position 25:12 25:15) own (position 25:12 25:15))
+      (value-type (position 25:19 25:22) int))
   )
   (bb1 (bb0) (bb2)
-    (assignment
-      (simple-var-ref before)
-      (simple-var-ref own))
+    (assignment (position 26:13 26:26)
+      (simple-var-ref (position 26:13 26:19) before (position 26:13 26:19))
+      (simple-var-ref (position 26:22 26:25) own (position 26:22 26:25)))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable inner (type
-        (function-type () (
-          (value-type null)))) (expr
-        (lambda
-          (function $anonFunc$_1 () (
-            (value-type null))
-            (block-function-body
-              (assignment
-                (simple-var-ref own)
-                (literal changed))))))))
-    (expression-stmt
-      (invocation inner ()))
-    (return
-      (simple-var-ref before))
+    (var-def (position 28:9 30:11)
+      (variable (position 28:9 30:11) inner (position 28:21 28:26) (type
+        (function-type (position 28:9 28:20) () (
+          (value-type (position <built-in>) null)))) (expr
+        (lambda (position 28:29 30:10)
+          (function (position 28:29 30:10) $anonFunc$_1 (position <built-in>) () (
+            (return-type-desc (position <built-in>)
+              (value-type (position <built-in>) null)))
+            (block-function-body (position 28:41 30:10)
+              (assignment (position 29:13 29:29)
+                (simple-var-ref (position 29:13 29:16) own (position 29:13 29:16))
+                (literal (position 29:19 29:28) changed))))))))
+    (expression-stmt (position 31:9 31:17)
+      (invocation (position 31:9 31:16) inner (position 31:9 31:14) ()))
+    (return (position 32:9 32:23)
+      (simple-var-ref (position 32:16 32:22) before (position 32:16 32:22)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (assignment
-      (simple-var-ref own)
-      (literal changed))
+    (assignment (position 29:13 29:29)
+      (simple-var-ref (position 29:13 29:16) own (position 29:13 29:16))
+      (literal (position 29:19 29:28) changed))
   )
 )

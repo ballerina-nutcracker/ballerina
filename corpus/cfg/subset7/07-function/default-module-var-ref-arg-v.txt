@@ -1,23 +1,23 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation viaCall ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation viaCall (
-          (literal 3))))))
+    (expression-stmt (position 32:5 32:27)
+      (invocation (position 32:5 32:26) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:25) viaCall (position 32:16 32:23) ( <default> (position 32:16 32:25))))))
+    (expression-stmt (position 33:5 33:28)
+      (invocation (position 33:5 33:27) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:26) viaCall (position 33:16 33:23) (
+          (literal (position 33:24 33:25) 3))))))
   )
 )
 (twice
   (bb0 () ()
-    (binary-expr *
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 27:47 27:52) *
+      (simple-var-ref (position 27:47 27:48) x (position 27:47 27:48))
+      (literal (position 27:51 27:52) 2))
   )
 )
 (viaCall
   (bb0 () ()
-    (simple-var-ref n)
+    (simple-var-ref (position 29:54 29:55) n (position 29:54 29:55))
   )
 )

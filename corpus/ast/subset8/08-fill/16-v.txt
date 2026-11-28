@@ -1,31 +1,34 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition M
-    (constrained-type
-      (builtin-ref-type map)
-      (union-type
-        (value-type int)
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (user-defined-type M) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 2))
-        (mapping-constructor-expr
-          (key-value
-            (literal int)
-            (literal 1))
-          (key-value
-            (literal string)
-            (literal str))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:24) M (position 19:6 19:7)
+    (constrained-type (position 19:8 19:23)
+      (builtin-ref-type (position 19:8 19:23) map)
+      (union-type (position 19:12 19:22)
+        (value-type (position 19:12 19:15) int)
+        (value-type (position 19:16 19:22) string))))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:16)
+        (variable (position 22:5 22:16) a (position 22:9 22:10) (type
+          (array-type (position 22:5 22:8)
+            (user-defined-type (position 22:5 22:6) M (position 22:5 22:6)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 22:13 22:15)))))
+      (assignment (position 23:5 23:40)
+        (index-based-access (position 23:5 23:9)
+          (simple-var-ref (position 23:5 23:6) a (position 23:5 23:6))
+          (literal (position 23:7 23:8) 2))
+        (mapping-constructor-expr (position 23:12 23:39)
+          (key-value (position 23:13 23:21)
+            (key (position 23:13 23:18)
+              (literal (position 23:13 23:18) int))
+            (literal (position 23:20 23:21) 1))
+          (key-value (position 23:23 23:38)
+            (key (position 23:23 23:31)
+              (literal (position 23:23 23:31) string))
+            (literal (position 23:33 23:38) str))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17))))))))

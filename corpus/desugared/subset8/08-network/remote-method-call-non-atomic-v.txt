@@ -1,58 +1,62 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition Client1
-    (variable base (type
-      (value-type string)))
-    (function init (
-      (variable base (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal base))
-          (simple-var-ref base))))
-    (function $remote$get (
-      (variable path (type
-        (value-type string)))) (
-      (value-type string))
-      (block-function-body
-        (return
-          (binary-expr +
-            (binary-expr +
-              (index-based-access
-                (simple-var-ref self)
-                (literal base))
-              (simple-var-ref path))
-            (literal get))))))
-  (class-definition Client
-    (function init () ()
-      (block-function-body))
-    (function $remote$get (
-      (variable path (type
-        (value-type string)))) (
-      (value-type string))
-      (block-function-body
-        (return
-          (binary-expr +
-            (simple-var-ref path)
-            (literal get))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (union-type
-            (user-defined-type Client)
-            (user-defined-type Client1))) (expr
-          (new ()))))
-      (var-def
-        (variable res (type
-          (value-type string)) (expr
-          (remote-method-call get expr:
-            (simple-var-ref c) (
-            (literal foo))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref res)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 31:2) Client1 (position 19:14 19:21)
+    (variable (position 20:5 20:17) base (position 20:12 20:16) (type
+      (value-type (position 20:5 20:11) string)))
+    (function (position 22:5 25:6) init (position 22:14 22:18) (
+      (variable (position 22:19 22:30) base (position 22:26 22:30) (type
+        (value-type (position 22:19 22:25) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:32 25:6)
+        (assignment (position 23:9 23:26)
+          (index-based-access (position 23:9 23:18)
+            (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13))
+            (literal (position 23:9 23:18) base))
+          (simple-var-ref (position 23:21 23:25) base (position 23:21 23:25)))))
+    (function (position 27:5 29:6) $remote$get (position 27:21 27:24) (
+      (variable (position 27:25 27:36) path (position 27:32 27:36) (type
+        (value-type (position 27:25 27:31) string)))) (
+      (return-type-desc (position 27:46 27:52)
+        (value-type (position 27:46 27:52) string)))
+      (block-function-body (position 27:53 29:6)
+        (return (position 28:9 28:41)
+          (binary-expr (position 28:16 28:40) +
+            (binary-expr (position 28:16 28:32) +
+              (index-based-access (position 28:16 28:25)
+                (simple-var-ref (position 28:16 28:20) self (position 28:16 28:20))
+                (literal (position 28:16 28:25) base))
+              (simple-var-ref (position 28:28 28:32) path (position 28:28 28:32)))
+            (literal (position 28:35 28:40) get))))))
+  (class-definition (position 33:1 38:2) Client (position 33:14 33:20)
+    (function (position 33:1 38:2) init (position <built-in>) () ()
+      (block-function-body (position 33:1 38:2)))
+    (function (position 34:5 36:6) $remote$get (position 34:21 34:24) (
+      (variable (position 34:25 34:36) path (position 34:32 34:36) (type
+        (value-type (position 34:25 34:31) string)))) (
+      (return-type-desc (position 34:46 34:52)
+        (value-type (position 34:46 34:52) string)))
+      (block-function-body (position 34:53 36:6)
+        (return (position 35:9 35:29)
+          (binary-expr (position 35:16 35:28) +
+            (simple-var-ref (position 35:16 35:20) path (position 35:16 35:20))
+            (literal (position 35:23 35:28) get))))))
+  (function (position 40:1 44:2) main (position 40:17 40:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:24 44:2)
+      (var-def (position 41:5 41:31)
+        (variable (position 41:5 41:31) c (position 41:20 41:21) (type
+          (union-type (position 41:5 41:19)
+            (user-defined-type (position 41:5 41:11) Client (position 41:5 41:11))
+            (user-defined-type (position 41:12 41:19) Client1 (position 41:12 41:19)))) (expr
+          (new (position 41:24 41:30) ()))))
+      (var-def (position 42:5 42:32)
+        (variable (position 42:5 42:32) res (position 42:12 42:15) (type
+          (value-type (position 42:5 42:11) string)) (expr
+          (remote-method-call (position 42:18 42:31) get (position 42:21 42:24) expr:
+            (simple-var-ref (position 42:18 42:19) c (position 42:18 42:19)) (
+            (literal (position 42:25 42:30) foo))))))
+      (expression-stmt (position 43:5 43:21)
+        (invocation (position 43:5 43:20) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:19) res (position 43:16 43:19))))))))

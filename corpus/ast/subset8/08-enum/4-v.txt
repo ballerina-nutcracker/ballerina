@@ -1,46 +1,47 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const RED enum-member (
-    (value-type string)) (
-    (literal RED)))
-  (const GREEN enum-member (
-    (value-type string)) (
-    (literal green)))
-  (const BLUE enum-member (
-    (value-type string)) (
-    (literal BLUE)))
-  (type-definition Color enum
-    (union-type
-      (union-type
-        (user-defined-type RED)
-        (user-defined-type GREEN))
-      (user-defined-type BLUE)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (user-defined-type Color)) (expr
-          (simple-var-ref GREEN))))
-      (var-def
-        (variable x (type
-          (union-type
-            (union-type
-              (finite-type
-                (literal RED))
-              (finite-type
-                (literal green)))
-            (finite-type
-              (literal BLUE)))) (expr
-          (simple-var-ref c))))
-      (var-def
-        (variable y (type
-          (value-type string)) (expr
-          (simple-var-ref c))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref y)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (const (position 20:5 20:8) RED (position 20:5 20:8) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 20:5 20:8) RED)))
+  (const (position 21:5 21:20) GREEN (position 21:5 21:10) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 21:13 21:20) green)))
+  (const (position 22:5 22:9) BLUE (position 22:5 22:9) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 22:5 22:9) BLUE)))
+  (type-definition (position 19:1 23:2) Color (position 19:13 19:18) enum
+    (union-type (position 19:1 23:2)
+      (union-type (position 19:1 23:2)
+        (user-defined-type (position 20:5 20:8) RED (position 20:5 20:8))
+        (user-defined-type (position 21:5 21:10) GREEN (position 21:5 21:10)))
+      (user-defined-type (position 22:5 22:9) BLUE (position 22:5 22:9))))
+  (function (position 25:1 33:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 33:2)
+      (var-def (position 26:5 26:21)
+        (variable (position 26:5 26:21) c (position 26:11 26:12) (type
+          (user-defined-type (position 26:5 26:10) Color (position 26:5 26:10))) (expr
+          (simple-var-ref (position 26:15 26:20) GREEN (position 26:15 26:20)))))
+      (var-def (position 28:5 28:32)
+        (variable (position 28:5 28:32) x (position 28:26 28:27) (type
+          (union-type (position 28:5 28:25)
+            (union-type (position 28:5 28:18)
+              (finite-type (position 28:5 28:10)
+                (literal (position 28:5 28:10) RED))
+              (finite-type (position 28:11 28:18)
+                (literal (position 28:11 28:18) green)))
+            (finite-type (position 28:19 28:25)
+              (literal (position 28:19 28:25) BLUE)))) (expr
+          (simple-var-ref (position 28:30 28:31) c (position 28:30 28:31)))))
+      (var-def (position 29:5 29:18)
+        (variable (position 29:5 29:18) y (position 29:12 29:13) (type
+          (value-type (position 29:5 29:11) string)) (expr
+          (simple-var-ref (position 29:16 29:17) c (position 29:16 29:17)))))
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:17) x (position 31:16 31:17)))))
+      (expression-stmt (position 32:5 32:19)
+        (invocation (position 32:5 32:18) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:17) y (position 32:16 32:17))))))))

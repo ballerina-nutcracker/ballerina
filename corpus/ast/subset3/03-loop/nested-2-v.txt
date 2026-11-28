@@ -1,40 +1,42 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foreachInWhile ()))))
-  (function foreachInWhile () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable count (type
-          (value-type int)) (expr
-          (literal 3))))
-      (while
-        (binary-expr >
-          (simple-var-ref count)
-          (literal 0))
-        (block-stmt
-          (assignment
-            (simple-var-ref count)
-            (binary-expr -
-              (simple-var-ref count)
-              (literal 1)))
-          (foreach
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (binary-expr ..<
-              (literal 1)
-              (literal 3))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (binary-expr +
-                    (binary-expr *
-                      (simple-var-ref count)
-                      (literal 10))
-                    (simple-var-ref i))))))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:22)
+        (invocation (position 21:5 21:21) foreachInWhile (position 21:5 21:19) ()))))
+  (function (position 24:1 37:2) foreachInWhile (position 24:17 24:31) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:34 37:2)
+      (var-def (position 25:5 25:19)
+        (variable (position 25:5 25:19) count (position 25:9 25:14) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (literal (position 25:17 25:18) 3))))
+      (while (position 26:5 36:6)
+        (binary-expr (position 26:11 26:20) >
+          (simple-var-ref (position 26:11 26:16) count (position 26:11 26:16))
+          (literal (position 26:19 26:20) 0))
+        (block-stmt (position 26:21 36:6)
+          (assignment (position 27:9 27:27)
+            (simple-var-ref (position 27:9 27:14) count (position 27:9 27:14))
+            (binary-expr (position 27:17 27:26) -
+              (simple-var-ref (position 27:17 27:22) count (position 27:17 27:22))
+              (literal (position 27:25 27:26) 1)))
+          (foreach (position 28:9 35:10)
+            (var-def (position 28:17 28:22)
+              (variable (position 28:17 28:22) i (position 28:21 28:22) (type
+                (value-type (position 28:17 28:20) int))))
+            (binary-expr (position 28:26 28:33) ..<
+              (literal (position 28:26 28:27) 1)
+              (literal (position 28:32 28:33) 3))
+            (block-stmt (position 28:34 35:10)
+              (expression-stmt (position 29:13 29:40)
+                (invocation (position 29:13 29:39) io (position 29:13 29:15) println (position 29:16 29:23) (
+                  (binary-expr (position 29:24 29:38) +
+                    (binary-expr (position 29:24 29:34) *
+                      (simple-var-ref (position 29:24 29:29) count (position 29:24 29:29))
+                      (literal (position 29:32 29:34) 10))
+                    (simple-var-ref (position 29:37 29:38) i (position 29:37 29:38)))))))))))))

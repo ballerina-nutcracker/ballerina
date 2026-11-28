@@ -1,62 +1,68 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field x
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 2)])))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type FLAT)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))
-      (var-def
-        (variable n (type
-          (user-defined-type NESTED)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal b)
-                  (literal 1))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref n)
-            (value-type readonly)))))
-      (var-def
-        (variable l (type
-          (user-defined-type LIST_FIELD)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (list-constructor-expr
-                (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref l))))
-      (var-def
-        (variable r (type
-          (user-defined-type FILLED)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (list-constructor-expr
-                (literal 0)
-                (literal 0)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 20:4) R (position 18:6 18:7)
+    (record-type (position 18:8 20:3)
+      (field (position 19:5 19:14) x
+        (array-type (position 19:5 19:11)
+          (value-type (position 19:5 19:8) int) dimensions: 1 ([
+          (literal (position 19:9 19:10) 2)])))))
+  (function (position 27:1 37:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 37:2)
+      (var-def (position 28:5 28:21)
+        (variable (position 28:5 28:21) f (position 28:10 28:11) (type
+          (user-defined-type (position 28:5 28:9) FLAT (position 28:5 28:9))) (expr
+          (mapping-constructor-expr (position 28:14 28:20)
+            (key-value (position 28:15 28:19)
+              (key (position 28:15 28:16)
+                (literal (position 28:15 28:16) a))
+              (literal (position 28:18 28:19) 1))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) f (position 29:16 29:17)))))
+      (var-def (position 30:5 30:28)
+        (variable (position 30:5 30:28) n (position 30:12 30:13) (type
+          (user-defined-type (position 30:5 30:11) NESTED (position 30:5 30:11))) (expr
+          (mapping-constructor-expr (position 30:16 30:27)
+            (key-value (position 30:17 30:26)
+              (key (position 30:17 30:18)
+                (literal (position 30:17 30:18) a))
+              (mapping-constructor-expr (position 30:20 30:26)
+                (key-value (position 30:21 30:25)
+                  (key (position 30:21 30:22)
+                    (literal (position 30:21 30:22) b))
+                  (literal (position 30:24 30:25) 1))))))))
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:17) n (position 31:16 31:17)))))
+      (expression-stmt (position 32:5 32:31)
+        (invocation (position 32:5 32:30) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:29)
+            (simple-var-ref (position 32:16 32:17) n (position 32:16 32:17))
+            (value-type (position 32:21 32:29) readonly)))))
+      (var-def (position 33:5 33:29)
+        (variable (position 33:5 33:29) l (position 33:16 33:17) (type
+          (user-defined-type (position 33:5 33:15) LIST_FIELD (position 33:5 33:15))) (expr
+          (mapping-constructor-expr (position 33:20 33:28)
+            (key-value (position 33:21 33:27)
+              (key (position 33:21 33:22)
+                (literal (position 33:21 33:22) a))
+              (list-constructor-expr (position 33:24 33:27)
+                (literal (position 33:25 33:26) 1)))))))
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:17) l (position 34:16 34:17)))))
+      (var-def (position 35:5 35:28)
+        (variable (position 35:5 35:28) r (position 35:12 35:13) (type
+          (user-defined-type (position 35:5 35:11) FILLED (position 35:5 35:11))) (expr
+          (mapping-constructor-expr (position 35:16 35:27)
+            (key-value (position 35:17 35:26)
+              (key (position 35:17 35:18)
+                (literal (position 35:17 35:18) x))
+              (list-constructor-expr (position 35:20 35:26)
+                (literal (position 35:21 35:22) 0)
+                (literal (position 35:24 35:25) 0)))))))
+      (expression-stmt (position 36:5 36:19)
+        (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:17) r (position 36:16 36:17))))))))

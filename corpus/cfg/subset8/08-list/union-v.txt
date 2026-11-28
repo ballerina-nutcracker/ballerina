@@ -1,28 +1,28 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (value-type any)) (expr
-        (list-constructor-expr))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (array-type
-        (value-type any) dimensions: 1 ([])))
+    (var-def (position 23:5 23:16)
+      (variable (position 23:5 23:16) x (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) any)) (expr
+        (list-constructor-expr (position 23:13 23:15)))))
+    (type-test-expr is (position 24:8 24:18)
+      (simple-var-ref (position 24:8 24:9) x (position 24:8 24:9))
+      (array-type (position 24:13 24:18)
+        (value-type (position 24:13 24:16) any) dimensions: 1 ([])))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal any[]))))
+    (expression-stmt (position 25:9 25:29)
+      (invocation (position 25:9 25:28) io (position 25:9 25:11) println (position 25:12 25:19) (
+        (literal (position 25:20 25:27) any[]))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (type-test-expr is
-      (simple-var-ref x)
-      (user-defined-type AE))
+    (type-test-expr is (position 27:8 27:15)
+      (simple-var-ref (position 27:8 27:9) x (position 27:8 27:9))
+      (user-defined-type (position 27:13 27:15) AE (position 27:13 27:15)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal AE))))
+    (expression-stmt (position 28:9 28:26)
+      (invocation (position 28:9 28:25) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (literal (position 28:20 28:24) AE))))
   )
   (bb4 (bb3 bb2) ())
 )

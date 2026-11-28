@@ -1,31 +1,34 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type any))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))
-          (key-value
-            (literal c)
-            (literal 3))))))
+    (var-def (position 20:5 20:37)
+      (variable (position 20:5 20:37) m (position 20:14 20:15) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) any))) (expr
+        (mapping-constructor-expr (position 20:18 20:36)
+          (key-value (position 20:19 20:23)
+            (key (position 20:19 20:20)
+              (literal (position 20:19 20:20) a))
+            (literal (position 20:22 20:23) 1))
+          (key-value (position 20:25 20:29)
+            (key (position 20:25 20:26)
+              (literal (position 20:25 20:26) b))
+            (literal (position 20:28 20:29) 2))
+          (key-value (position 20:31 20:35)
+            (key (position 20:31 20:32)
+              (literal (position 20:31 20:32) c))
+            (literal (position 20:34 20:35) 3))))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref m)
-    (var-def
-      (variable val (type
-        (value-type any))))
+    (simple-var-ref (position 21:24 21:25) m (position 21:24 21:25))
+    (var-def (position 21:13 21:20)
+      (variable (position 21:13 21:20) val (position 21:17 21:20) (type
+        (value-type (position 21:13 21:16) any))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (expression-stmt (position 22:9 22:25)
+      (invocation (position 22:9 22:24) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (simple-var-ref (position 22:20 22:23) val (position 22:20 22:23)))))
   )
   (bb3 (bb1) ())
 )

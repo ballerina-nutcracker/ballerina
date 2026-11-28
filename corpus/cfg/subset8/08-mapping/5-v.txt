@@ -1,17 +1,20 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (field-based-access c
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2))
-            (key-value
-              (literal c)
-              (literal 3)))))))
+    (expression-stmt (position 20:5 20:40)
+      (invocation (position 20:5 20:39) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (field-based-access (position 20:16 20:38) c (position 20:37 20:38)
+          (mapping-constructor-expr (position 20:16 20:36)
+            (key-value (position 20:17 20:21)
+              (key (position 20:17 20:18)
+                (literal (position 20:17 20:18) a))
+              (literal (position 20:20 20:21) 1))
+            (key-value (position 20:23 20:27)
+              (key (position 20:23 20:24)
+                (literal (position 20:23 20:24) b))
+              (literal (position 20:26 20:27) 2))
+            (key-value (position 20:29 20:35)
+              (key (position 20:29 20:32)
+                (literal (position 20:29 20:32) c))
+              (literal (position 20:34 20:35) 3)))))))
   )
 )

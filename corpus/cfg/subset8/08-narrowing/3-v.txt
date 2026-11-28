@@ -1,49 +1,49 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation zero (
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation zero (
-          (unary-expr -
-            (literal 0)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation zero (
-          (literal 1))))))
+    (expression-stmt (position 21:5 21:27)
+      (invocation (position 21:5 21:26) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:25) zero (position 21:16 21:20) (
+          (literal (position 21:21 21:24) 0))))))
+    (expression-stmt (position 22:5 22:28)
+      (invocation (position 22:5 22:27) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:26) zero (position 22:16 22:20) (
+          (unary-expr (position 22:21 22:25) -
+            (literal (position 22:22 22:25) 0)))))))
+    (expression-stmt (position 23:5 23:27)
+      (invocation (position 23:5 23:26) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:25) zero (position 23:16 23:20) (
+          (literal (position 23:21 23:24) 1))))))
   )
 )
 (zero
   (bb0 () (bb1 bb7)
-    (binary-expr ==
-      (simple-var-ref v)
-      (literal 0))
+    (binary-expr (position 27:8 27:16) ==
+      (simple-var-ref (position 27:8 27:9) v (position 27:8 27:9))
+      (literal (position 27:13 27:16) 0))
   )
   (bb1 (bb0) (bb2 bb4)
-    (binary-expr ===
-      (simple-var-ref v)
-      (unary-expr -
-        (literal 0)))
+    (binary-expr (position 28:12 28:22) ===
+      (simple-var-ref (position 28:12 28:13) v (position 28:12 28:13))
+      (unary-expr (position 28:18 28:22) -
+        (literal (position 28:19 28:22) 0)))
   )
   (bb2 (bb1) ()
-    (return
-      (literal -))
+    (return (position 29:13 29:24)
+      (literal (position 29:20 29:23) -))
   )
   (bb3 (bb6) (bb7))
   (bb4 (bb1) (bb5 bb6)
-    (binary-expr ===
-      (simple-var-ref v)
-      (literal 0))
+    (binary-expr (position 31:17 31:26) ===
+      (simple-var-ref (position 31:17 31:18) v (position 31:17 31:18))
+      (literal (position 31:23 31:26) 0))
   )
   (bb5 (bb4) ()
-    (return
-      (literal +))
+    (return (position 32:13 32:24)
+      (literal (position 32:20 32:23) +))
   )
   (bb6 (bb4) (bb3))
   (bb7 (bb3 bb0) ()
-    (return
-      (literal !))
+    (return (position 35:5 35:16)
+      (literal (position 35:12 35:15) !))
   )
 )

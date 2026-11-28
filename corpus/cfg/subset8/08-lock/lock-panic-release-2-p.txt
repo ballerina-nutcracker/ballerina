@@ -1,25 +1,25 @@
 (bump
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (binary-expr /
-          (literal 1)
-          (simple-var-ref x)))))
+    (var-def (position 24:5 24:15)
+      (variable (position 24:5 24:15) x (position 24:9 24:10) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (literal (position 24:13 24:14) 0))))
+    (var-def (position 25:5 25:19)
+      (variable (position 25:5 25:19) _ (position 25:9 25:10) (type
+        (value-type (position 25:5 25:8) int)) (expr
+        (binary-expr (position 25:13 25:18) /
+          (literal (position 25:13 25:14) 1)
+          (simple-var-ref (position 25:17 25:18) x (position 25:17 25:18))))))
   )
 )
 (main
   (bb0 () ()
-    (assignment
-      (simple-var-ref counter)
-      (binary-expr +
-        (simple-var-ref counter)
-        (literal 1)))
-    (expression-stmt
-      (invocation bump ()))
+    (assignment (position 30:9 30:31)
+      (simple-var-ref (position 30:9 30:16) counter (position 30:9 30:16))
+      (binary-expr (position 30:19 30:30) +
+        (simple-var-ref (position 30:19 30:26) counter (position 30:19 30:26))
+        (literal (position 30:29 30:30) 1)))
+    (expression-stmt (position 31:9 31:16)
+      (invocation (position 31:9 31:15) bump (position 31:9 31:13) ()))
   )
 )

@@ -21,44 +21,49 @@ function namedMissingValue() returns int => callee(1, b = ); // @error
 function positionalAfterNamed() returns int => callee(a = 1, 2); // @error
 function valid() returns int => callee(1, b = 3);
 -- ast --
-(package
-  (function callee (
-    (variable a (type
-      (value-type int)))
-    (variable b (type
-      (value-type int)) (expr
-      (literal 2)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref a)
-        (simple-var-ref b))))
-  (function missingComma () (
-    (value-type int))
-    (expr-function-body
-      (invocation callee (
-        (literal 1)
-        (literal 2)))))
-  (function namedMissingValue () (
-    (value-type int))
-    (expr-function-body
-      (invocation callee (
-        (literal 1)
-        (named-arg b
-          (simple-var-ref (bad-identifier)))))))
-  (function positionalAfterNamed () (
-    (value-type int))
-    (expr-function-body
-      (invocation callee (
-        (named-arg a
-          (bad-expr-or-action simple-literal))))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (invocation callee (
-        (literal 1)
-        (named-arg b
-          (literal 3)))))))
+(package (position unknown)
+  (function (position 1:1 18:1) callee (position 17:10 17:16) (
+    (variable (position 17:17 17:22) a (position 17:21 17:22) (type
+      (value-type (position 17:17 17:21) int)))
+    (variable (position 17:24 17:33) b (position 17:28 17:30) (type
+      (value-type (position 17:24 17:28) int)) (expr
+      (literal (position 17:32 17:33) 2)))) (
+    (return-type-desc (position 17:43 17:47)
+      (value-type (position 17:43 17:47) int)))
+    (expr-function-body (position 17:47 18:1)
+      (binary-expr (position 17:50 17:55) +
+        (simple-var-ref (position 17:50 17:52) a (position 17:50 17:52))
+        (simple-var-ref (position 17:54 17:55) b (position 17:54 17:55)))))
+  (function (position 18:1 19:1) missingComma (position 18:10 18:22) () (
+    (return-type-desc (position 18:33 18:37)
+      (value-type (position 18:33 18:37) int)))
+    (expr-function-body (position 18:37 19:1)
+      (invocation (position 18:40 18:51) callee (position 18:40 18:46) (
+        (literal (position 18:47 18:49) 1)
+        (literal (position 18:49 18:50) 2)))))
+  (function (position 19:1 20:1) namedMissingValue (position 19:10 19:27) () (
+    (return-type-desc (position 19:38 19:42)
+      (value-type (position 19:38 19:42) int)))
+    (expr-function-body (position 19:42 20:1)
+      (invocation (position 19:45 19:60) callee (position 19:45 19:51) (
+        (literal (position 19:52 19:53) 1)
+        (named-arg (position 19:55 19:59) b (position 19:55 19:57)
+          (simple-var-ref (position 19:59 19:59) (bad-identifier) (position 19:59 19:59)))))))
+  (function (position 20:1 21:1) positionalAfterNamed (position 20:10 20:30) () (
+    (return-type-desc (position 20:41 20:45)
+      (value-type (position 20:41 20:45) int)))
+    (expr-function-body (position 20:45 21:1)
+      (invocation (position 20:48 20:64) callee (position 20:48 20:54) (
+        (named-arg (position 20:55 20:63) a (position 20:55 20:57)
+          (bad-expr-or-action simple-literal (position 20:59 20:63)))))))
+  (function (position 21:1 22:1) valid (position 21:10 21:15) () (
+    (return-type-desc (position 21:26 21:30)
+      (value-type (position 21:26 21:30) int)))
+    (expr-function-body (position 21:30 22:1)
+      (invocation (position 21:33 21:49) callee (position 21:33 21:39) (
+        (literal (position 21:40 21:41) 1)
+        (named-arg (position 21:43 21:48) b (position 21:43 21:45)
+          (literal (position 21:47 21:48) 3)))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> call-args-e.bal:19:59

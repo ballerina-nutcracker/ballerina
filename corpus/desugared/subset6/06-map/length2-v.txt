@@ -1,61 +1,63 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable days (type
-          (array-type
-            (value-type any) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal Monday)
-            (literal Tuesday)
-            (literal Wednesday)
-            (literal Thursday)
-            (literal Friday)
-            (literal Saturday)
-            (literal Sunday)))))
-      (var-def
-        (variable dayNumber (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type any))) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable $desugar$0 (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation lang.array length (
-            (simple-var-ref days))))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$0)
-          (simple-var-ref $desugar$1))
-        (block-stmt
-          (var-def
-            (variable i (type
-              (value-type int)) (expr
-              (simple-var-ref $desugar$0))))
-          (assignment
-            (index-based-access
-              (simple-var-ref dayNumber)
-              (type-conversion-expr
-                (index-based-access
-                  (simple-var-ref days)
-                  (simple-var-ref i))
-                (value-type string)))
-            (binary-expr +
-              (simple-var-ref i)
-              (literal 1)))
-          (assignment
-            (simple-var-ref $desugar$0)
-            (binary-expr +
-              (simple-var-ref $desugar$0)
-              (numeric-literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref dayNumber)
-            (literal Sunday))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 22:28 22:41) lang (position 22:28 22:41) array (position 22:28 22:41) (as lang.array (position 22:28 22:41)))
+  (function (position 19:1 26:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 26:2)
+      (var-def (position 20:5 20:97)
+        (variable (position 20:5 20:97) days (position 20:11 20:15) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) any) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:18 20:96)
+            (literal (position 20:19 20:27) Monday)
+            (literal (position 20:29 20:38) Tuesday)
+            (literal (position 20:40 20:51) Wednesday)
+            (literal (position 20:53 20:63) Thursday)
+            (literal (position 20:65 20:73) Friday)
+            (literal (position 20:75 20:85) Saturday)
+            (literal (position 20:87 20:95) Sunday)))))
+      (var-def (position 21:5 21:29)
+        (variable (position 21:5 21:29) dayNumber (position 21:14 21:23) (type
+          (constrained-type (position 21:5 21:13)
+            (builtin-ref-type (position 21:5 21:13) map)
+            (value-type (position 21:9 21:12) any))) (expr
+          (mapping-constructor-expr (position 21:26 21:28)))))
+      (var-def (position 22:22 22:41)
+        (variable (position 22:22 22:41) $desugar$0 (position <built-in>) (expr
+          (literal (position 22:22 22:23) 0))))
+      (var-def (position 22:22 22:41)
+        (variable (position 22:22 22:41) $desugar$1 (position <built-in>) (expr
+          (invocation (position 22:28 22:41) lang.array (position 22:28 22:41) length (position 22:33 22:39) (
+            (simple-var-ref (position 22:28 22:32) days (position 22:28 22:32)))))))
+      (while (position 22:22 22:41)
+        (binary-expr (position 22:22 22:41) <
+          (simple-var-ref (position 22:22 22:41) $desugar$0 (position <built-in>))
+          (simple-var-ref (position 22:22 22:41) $desugar$1 (position <built-in>)))
+        (block-stmt (position 22:42 24:6)
+          (var-def (position 22:13 22:18)
+            (variable (position 22:13 22:18) i (position 22:17 22:18) (type
+              (value-type (position 22:13 22:16) int)) (expr
+              (simple-var-ref (position 22:22 22:41) $desugar$0 (position <built-in>)))))
+          (assignment (position 23:9 23:44)
+            (index-based-access (position 23:9 23:35)
+              (simple-var-ref (position 23:9 23:18) dayNumber (position 23:9 23:18))
+              (type-conversion-expr (position 23:19 23:34)
+                (index-based-access (position 23:27 23:34)
+                  (simple-var-ref (position 23:27 23:31) days (position 23:27 23:31))
+                  (simple-var-ref (position 23:32 23:33) i (position 23:32 23:33)))
+                (value-type (position 23:20 23:26) string)))
+            (binary-expr (position 23:38 23:43) +
+              (simple-var-ref (position 23:38 23:39) i (position 23:38 23:39))
+              (literal (position 23:42 23:43) 1)))
+          (assignment (position 22:22 22:41)
+            (simple-var-ref (position 22:22 22:41) $desugar$0 (position <built-in>))
+            (binary-expr (position 22:22 22:41) +
+              (simple-var-ref (position 22:22 22:41) $desugar$0 (position <built-in>))
+              (numeric-literal (position 22:22 22:41) 1))))
+        (on-fail (position 22:22 22:41)))
+      (expression-stmt (position 25:5 25:37)
+        (invocation (position 25:5 25:36) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (index-based-access (position 25:16 25:35)
+            (simple-var-ref (position 25:16 25:25) dayNumber (position 25:16 25:25))
+            (literal (position 25:26 25:34) Sunday))))))))

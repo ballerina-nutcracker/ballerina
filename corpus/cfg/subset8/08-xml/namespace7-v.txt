@@ -1,12 +1,12 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable elem (type
-        (value-type xml)) (expr
-        (xml-element-literal f
-          (xml-element-literal x)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref elem))))
+    (var-def (position 22:5 22:37)
+      (variable (position 22:5 22:37) elem (position 22:9 22:13) (type
+        (value-type (position 22:5 22:8) xml)) (expr
+        (xml-element-literal (position 22:21 22:35) f
+          (xml-element-literal (position 22:24 22:31) x)))))
+    (expression-stmt (position 23:5 23:22)
+      (invocation (position 23:5 23:21) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:20) elem (position 23:16 23:20)))))
   )
 )

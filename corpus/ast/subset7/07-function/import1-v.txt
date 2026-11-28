@@ -1,34 +1,38 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type int)) (
-      (value-type null))))
-  (type-definition F1
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (function-type-param
-      (value-type string))) (
-      (value-type null))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (simple-var-ref io println))))
-      (expression-stmt
-        (invocation f (
-          (literal 1))))
-      (var-def
-        (variable f1 (type
-          (user-defined-type F1)) (expr
-          (simple-var-ref io println))))
-      (expression-stmt
-        (invocation f1 (
-          (literal 1)
-          (literal 2)
-          (literal hello)
-          (literal world)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 18:1 18:22) F (position 18:6 18:7)
+    (function-type (position 18:8 18:21) (
+      (function-type-param (position 18:17 18:20)
+        (value-type (position 18:17 18:20) int))) (
+      (value-type (position <built-in>) null))))
+  (type-definition (position 19:1 19:39) F1 (position 19:6 19:8)
+    (function-type (position 19:9 19:38) (
+      (function-type-param (position 19:18 19:21)
+        (value-type (position 19:18 19:21) int))
+      (function-type-param (position 19:23 19:26)
+        (value-type (position 19:23 19:26) int))
+      (function-type-param (position 19:28 19:37)
+        (value-type (position 19:28 19:34) string))) (
+      (value-type (position <built-in>) null))))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (var-def (position 21:5 21:22)
+        (variable (position 21:5 21:22) f (position 21:7 21:8) (type
+          (user-defined-type (position 21:5 21:6) F (position 21:5 21:6))) (expr
+          (simple-var-ref (position 21:11 21:21) io (position 21:11 21:13) println (position 21:14 21:21)))))
+      (expression-stmt (position 22:5 22:10)
+        (invocation (position 22:5 22:9) f (position 22:5 22:6) (
+          (literal (position 22:7 22:8) 1))))
+      (var-def (position 23:5 23:24)
+        (variable (position 23:5 23:24) f1 (position 23:8 23:10) (type
+          (user-defined-type (position 23:5 23:7) F1 (position 23:5 23:7))) (expr
+          (simple-var-ref (position 23:13 23:23) io (position 23:13 23:15) println (position 23:16 23:23)))))
+      (expression-stmt (position 24:5 24:32)
+        (invocation (position 24:5 24:31) f1 (position 24:5 24:7) (
+          (literal (position 24:8 24:9) 1)
+          (literal (position 24:11 24:12) 2)
+          (literal (position 24:14 24:21) hello)
+          (literal (position 24:23 24:30) world)))))))

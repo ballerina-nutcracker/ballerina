@@ -1,7 +1,7 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation _ println (
-        (literal quoted underscore import prefix))))
+    (expression-stmt (position 20:5 20:51)
+      (invocation (position 20:5 20:50) _ (position 20:5 20:7) println (position 20:8 20:15) (
+        (literal (position 20:16 20:49) quoted underscore import prefix))))
   )
 )

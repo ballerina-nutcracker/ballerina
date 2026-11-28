@@ -1,21 +1,21 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type F)) (expr
-        (simple-var-ref io println))))
-    (expression-stmt
-      (invocation f (
-        (literal 1))))
-    (var-def
-      (variable f1 (type
-        (user-defined-type F1)) (expr
-        (simple-var-ref io println))))
-    (expression-stmt
-      (invocation f1 (
-        (literal 1)
-        (literal 2)
-        (literal hello)
-        (literal world))))
+    (var-def (position 21:5 21:22)
+      (variable (position 21:5 21:22) f (position 21:7 21:8) (type
+        (user-defined-type (position 21:5 21:6) F (position 21:5 21:6))) (expr
+        (simple-var-ref (position 21:11 21:21) io (position 21:11 21:13) println (position 21:14 21:21)))))
+    (expression-stmt (position 22:5 22:10)
+      (invocation (position 22:5 22:9) f (position 22:5 22:6) (
+        (literal (position 22:7 22:8) 1))))
+    (var-def (position 23:5 23:24)
+      (variable (position 23:5 23:24) f1 (position 23:8 23:10) (type
+        (user-defined-type (position 23:5 23:7) F1 (position 23:5 23:7))) (expr
+        (simple-var-ref (position 23:13 23:23) io (position 23:13 23:15) println (position 23:16 23:23)))))
+    (expression-stmt (position 24:5 24:32)
+      (invocation (position 24:5 24:31) f1 (position 24:5 24:7) (
+        (literal (position 24:8 24:9) 1)
+        (literal (position 24:11 24:12) 2)
+        (literal (position 24:14 24:21) hello)
+        (literal (position 24:23 24:30) world))))
   )
 )

@@ -1,62 +1,62 @@
 (Store
   (get
     (bb0 () ()
-      (return
-        (invocation lang.value clone (
-          (field-based-access xs
-            (simple-var-ref self)))))
+      (return (position 31:13 31:36)
+        (invocation (position 31:20 31:35) lang.value (position 31:20 31:35) clone (position 31:28 31:33) (
+          (field-based-access (position 31:20 31:27) xs (position 31:25 31:27)
+            (simple-var-ref (position 31:20 31:24) self (position 31:20 31:24))))))
     )
   )
   (set
     (bb0 () ()
-      (assignment
-        (field-based-access xs
-          (simple-var-ref self))
-        (invocation value clone (
-          (simple-var-ref v))))
+      (assignment (position 25:13 25:38)
+        (field-based-access (position 25:13 25:20) xs (position 25:18 25:20)
+          (simple-var-ref (position 25:13 25:17) self (position 25:13 25:17)))
+        (invocation (position 25:23 25:37) value (position 25:23 25:28) clone (position 25:29 25:34) (
+          (simple-var-ref (position 25:35 25:36) v (position 25:35 25:36)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (user-defined-type Store)) (expr
-        (new ()))))
-    (var-def
-      (variable v (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation set expr:
-        (simple-var-ref s) (
-        (simple-var-ref v))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref v)
-        (literal 3))))
-    (var-def
-      (variable got (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (invocation get expr:
-          (simple-var-ref s) ()))))
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref got)
-        (literal 4))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref got))))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref s) ()))))
+    (var-def (position 37:5 37:19)
+      (variable (position 37:5 37:19) s (position 37:11 37:12) (type
+        (user-defined-type (position 37:5 37:10) Store (position 37:5 37:10))) (expr
+        (new (position 37:15 37:18) ()))))
+    (var-def (position 38:5 38:22)
+      (variable (position 38:5 38:22) v (position 38:11 38:12) (type
+        (array-type (position 38:5 38:10)
+          (value-type (position 38:5 38:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 38:15 38:21)
+          (literal (position 38:16 38:17) 1)
+          (literal (position 38:19 38:20) 2)))))
+    (expression-stmt (position 39:5 39:14)
+      (invocation (position 39:5 39:13) set (position 39:7 39:10) expr:
+        (simple-var-ref (position 39:5 39:6) s (position 39:5 39:6)) (
+        (simple-var-ref (position 39:11 39:12) v (position 39:11 39:12)))))
+    (expression-stmt (position 40:5 40:15)
+      (invocation (position 40:5 40:14) lang.array (position 40:5 40:14) push (position 40:7 40:11) (
+        (simple-var-ref (position 40:5 40:6) v (position 40:5 40:6))
+        (literal (position 40:12 40:13) 3))))
+    (var-def (position 41:5 41:25)
+      (variable (position 41:5 41:25) got (position 41:11 41:14) (type
+        (array-type (position 41:5 41:10)
+          (value-type (position 41:5 41:8) int) dimensions: 1 ([]))) (expr
+        (invocation (position 41:17 41:24) get (position 41:19 41:22) expr:
+          (simple-var-ref (position 41:17 41:18) s (position 41:17 41:18)) ()))))
+    (expression-stmt (position 42:5 42:17)
+      (invocation (position 42:5 42:16) lang.array (position 42:5 42:16) push (position 42:9 42:13) (
+        (simple-var-ref (position 42:5 42:8) got (position 42:5 42:8))
+        (literal (position 42:14 42:15) 4))))
+    (expression-stmt (position 43:5 43:19)
+      (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:17) v (position 43:16 43:17)))))
+    (expression-stmt (position 44:5 44:21)
+      (invocation (position 44:5 44:20) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (simple-var-ref (position 44:16 44:19) got (position 44:16 44:19)))))
+    (expression-stmt (position 45:5 45:25)
+      (invocation (position 45:5 45:24) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (invocation (position 45:16 45:23) get (position 45:18 45:21) expr:
+          (simple-var-ref (position 45:16 45:17) s (position 45:16 45:17)) ()))))
   )
 )

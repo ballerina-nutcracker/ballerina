@@ -10,9 +10,9 @@
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal declared))))
+    (expression-stmt (position 39:5 39:28)
+      (invocation (position 39:5 39:27) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (literal (position 39:16 39:26) declared))))
   )
 )
 (nilUnionRet

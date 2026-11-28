@@ -1,31 +1,36 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition L1
-    (tuple-type
-      (value-type int)
-      (union-type
-        (value-type int)
-        (value-type string))))
-  (type-definition L2
-    (tuple-type
-      (value-type byte)
-      (value-type byte)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable l (type
-          (intersection-type
-            (user-defined-type L1)
-            (user-defined-type L2))) (expr
-          (list-constructor-expr
-            (literal 5)
-            (literal 6)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref l)
-          (literal 0))
-        (literal 100))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref l)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 18:1 18:27) L1 (position 18:6 18:8)
+    (tuple-type (position 18:9 18:26)
+      (member (position 18:10 18:13)
+        (value-type (position 18:10 18:13) int))
+      (member (position 18:15 18:25)
+        (union-type (position 18:15 18:25)
+          (value-type (position 18:15 18:18) int)
+          (value-type (position 18:19 18:25) string)))))
+  (type-definition (position 19:1 19:22) L2 (position 19:6 19:8)
+    (tuple-type (position 19:9 19:21)
+      (member (position 19:10 19:14)
+        (value-type (position 19:10 19:14) byte))
+      (member (position 19:16 19:20)
+        (value-type (position 19:16 19:20) byte))))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:22)
+        (variable (position 22:5 22:22) l (position 22:11 22:12) (type
+          (intersection-type (position 22:5 22:10)
+            (user-defined-type (position 22:5 22:7) L1 (position 22:5 22:7))
+            (user-defined-type (position 22:8 22:10) L2 (position 22:8 22:10)))) (expr
+          (list-constructor-expr (position 22:15 22:21)
+            (literal (position 22:16 22:17) 5)
+            (literal (position 22:19 22:20) 6)))))
+      (assignment (position 23:5 23:16)
+        (index-based-access (position 23:5 23:9)
+          (simple-var-ref (position 23:5 23:6) l (position 23:5 23:6))
+          (literal (position 23:7 23:8) 0))
+        (literal (position 23:12 23:15) 100))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) l (position 24:16 24:17))))))))

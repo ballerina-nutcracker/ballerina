@@ -1,47 +1,50 @@
-(package
-  (import-package ballerina io (as io))
-  (variable g1 (type
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))))
-  (variable g2 (type
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref g1)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal s))))
-      (assignment
-        (simple-var-ref g2)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref g1)
-                (user-defined-type B)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref g2)
-            (user-defined-type A))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 27:1 27:28) g1 (position 27:14 27:16) (type
+    (union-type (position 27:10 27:13)
+      (user-defined-type (position 27:10 27:11) A (position 27:10 27:11))
+      (user-defined-type (position 27:12 27:13) B (position 27:12 27:13)))))
+  (variable (position 29:1 29:23) g2 (position 29:11 29:13) (type
+    (union-type (position 29:7 29:10)
+      (user-defined-type (position 29:7 29:8) A (position 29:7 29:8))
+      (user-defined-type (position 29:9 29:10) B (position 29:9 29:10)))))
+  (type-definition (position 19:1 21:4) A (position 19:6 19:7)
+    (record-type (position 19:8 21:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:4) B (position 23:6 23:7)
+    (record-type (position 23:8 25:3)
+      (field (position 24:5 24:14) x
+        (value-type (position 24:5 24:11) string))))
+  (function (position 27:19 27:27) init (position <built-in>) () ()
+    (block-function-body (position 27:19 27:27)
+      (assignment (position 27:19 27:27)
+        (simple-var-ref (position 27:19 27:27) g1 (position 27:14 27:16))
+        (mapping-constructor-expr (position 27:19 27:27)
+          (key-value (position 27:20 27:26)
+            (key (position 27:20 27:21)
+              (literal (position 27:20 27:21) x))
+            (literal (position 27:23 27:26) s))))
+      (assignment (position 29:16 29:22)
+        (simple-var-ref (position 29:16 29:22) g2 (position 29:11 29:13))
+        (mapping-constructor-expr (position 29:16 29:22)
+          (key-value (position 29:17 29:21)
+            (key (position 29:17 29:18)
+              (literal (position 29:17 29:18) x))
+            (literal (position 29:20 29:21) 1))))))
+  (function (position 31:1 36:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 36:2)
+      (lock (position 32:5 34:6)
+        (block-stmt (position 32:10 34:6)
+          (expression-stmt (position 33:9 33:29)
+            (invocation (position 33:9 33:28) io (position 33:9 33:11) println (position 33:12 33:19) (
+              (type-test-expr is (position 33:20 33:27)
+                (simple-var-ref (position 33:20 33:22) g1 (position 33:20 33:22))
+                (user-defined-type (position 33:26 33:27) B (position 33:26 33:27))))))))
+      (expression-stmt (position 35:5 35:25)
+        (invocation (position 35:5 35:24) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:23)
+            (simple-var-ref (position 35:16 35:18) g2 (position 35:16 35:18))
+            (user-defined-type (position 35:22 35:23) A (position 35:22 35:23)))))))))

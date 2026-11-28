@@ -1,15 +1,15 @@
 (main
   (bb0 () (bb2 bb1)
-    (var-def
-      (variable x (type
-        (value-type float)) (expr
-        (literal 1))))
-    (simple-var-ref x)
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) x (position 20:11 20:12) (type
+        (value-type (position 20:5 20:10) float)) (expr
+        (literal (position 20:15 20:18) 1))))
+    (simple-var-ref (position 21:11 21:12) x (position 21:11 21:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 23:13 23:27)
+      (invocation (position 23:13 23:26) io (position 23:13 23:15) println (position 23:16 23:23) (
+        (simple-var-ref (position 23:24 23:25) x (position 23:24 23:25)))))
   )
 )

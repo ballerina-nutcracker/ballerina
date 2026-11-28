@@ -1,80 +1,82 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable y (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal two))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (var-def (position 22:5 22:28)
+      (variable (position 22:5 22:28) x (position 22:22 22:23) (type
+        (union-type (position 22:11 22:21)
+          (value-type (position 22:11 22:14) int)
+          (value-type (position 22:15 22:21) string))) (expr
+        (literal (position 22:26 22:27) 1))))
+    (var-def (position 23:5 23:32)
+      (variable (position 23:5 23:32) y (position 23:22 23:23) (type
+        (union-type (position 23:11 23:21)
+          (value-type (position 23:11 23:14) int)
+          (value-type (position 23:15 23:21) string))) (expr
+        (literal (position 23:26 23:31) two))))
+    (type-test-expr is (position 24:8 24:16)
+      (simple-var-ref (position 24:8 24:9) x (position 24:8 24:9))
+      (value-type (position 24:13 24:16) int))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable inherited (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref x))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation inherited ()))))
+    (var-def (position 25:9 27:11)
+      (variable (position 25:9 27:11) inherited (position 25:33 25:42) (type
+        (function-type (position 25:9 25:32) () (
+          (value-type (position 25:29 25:32) int)))) (expr
+        (lambda (position 25:45 27:10)
+          (function (position 25:45 27:10) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 25:65 25:68)
+              (value-type (position 25:65 25:68) int)))
+            (block-function-body (position 25:69 27:10)
+              (return (position 26:13 26:22)
+                (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21)))))))))
+    (expression-stmt (position 28:9 28:33)
+      (invocation (position 28:9 28:32) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (invocation (position 28:20 28:31) inherited (position 28:20 28:29) ()))))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable fresh (type
-        (function-type () (
-          (value-type int)))) (expr
-        (lambda
-          (function $anonFunc$_1 () (
-            (value-type int))
-            (block-function-body
-              (if
-                (type-test-expr is
-                  (simple-var-ref y)
-                  (value-type string))
-                (block-stmt
-                  (return
-                    (invocation lang.string length (
-                      (simple-var-ref y))))) ())
-              (block-stmt
-                (return
-                  (literal 0)))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fresh ()))))
+    (var-def (position 30:5 35:7)
+      (variable (position 30:5 35:7) fresh (position 30:29 30:34) (type
+        (function-type (position 30:5 30:28) () (
+          (value-type (position 30:25 30:28) int)))) (expr
+        (lambda (position 30:37 35:6)
+          (function (position 30:37 35:6) $anonFunc$_1 (position <built-in>) () (
+            (return-type-desc (position 30:57 30:60)
+              (value-type (position 30:57 30:60) int)))
+            (block-function-body (position 30:61 35:6)
+              (if (position 31:9 33:10)
+                (type-test-expr is (position 31:12 31:23)
+                  (simple-var-ref (position 31:12 31:13) y (position 31:12 31:13))
+                  (value-type (position 31:17 31:23) string))
+                (block-stmt (position 31:24 33:10)
+                  (return (position 32:13 32:31)
+                    (invocation (position 32:20 32:30) lang.string (position 32:20 32:30) length (position 32:22 32:28) (
+                      (simple-var-ref (position 32:20 32:21) y (position 32:20 32:21)))))) ())
+              (block-stmt (position 34:9 35:6)
+                (return (position 34:9 34:18)
+                  (literal (position 34:16 34:17) 0)))))))))
+    (expression-stmt (position 36:5 36:25)
+      (invocation (position 36:5 36:24) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:23) fresh (position 36:16 36:21) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 26:13 26:22)
+      (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21)))
   )
 )
 ($anonFunc$_1
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref y)
-      (value-type string))
+    (type-test-expr is (position 31:12 31:23)
+      (simple-var-ref (position 31:12 31:13) y (position 31:12 31:13))
+      (value-type (position 31:17 31:23) string))
   )
   (bb1 (bb0) ()
-    (return
-      (invocation lang.string length (
-        (simple-var-ref y))))
+    (return (position 32:13 32:31)
+      (invocation (position 32:20 32:30) lang.string (position 32:20 32:30) length (position 32:22 32:28) (
+        (simple-var-ref (position 32:20 32:21) y (position 32:20 32:21)))))
   )
   (bb2 (bb0) ()
-    (return
-      (literal 0))
+    (return (position 34:9 34:18)
+      (literal (position 34:16 34:17) 0))
   )
 )

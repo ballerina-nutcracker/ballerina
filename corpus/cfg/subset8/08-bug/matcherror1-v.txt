@@ -1,22 +1,22 @@
 (foo
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 20:11 20:12) v (position 20:11 20:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal should not match))))
+    (expression-stmt (position 22:13 22:44)
+      (invocation (position 22:13 22:43) io (position 22:13 22:15) println (position 22:16 22:23) (
+        (literal (position 22:24 22:42) should not match))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo (
-        (error-constructor-expr (
-          (literal hi))))))
-    (expression-stmt
-      (invocation io println (
-        (literal done))))
+    (expression-stmt (position 28:5 28:22)
+      (invocation (position 28:5 28:21) foo (position 28:5 28:8) (
+        (error-constructor-expr (position 28:9 28:20) (
+          (literal (position 28:15 28:19) hi))))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (literal (position 29:16 29:22) done))))
   )
 )

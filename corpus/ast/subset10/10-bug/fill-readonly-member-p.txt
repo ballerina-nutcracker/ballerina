@@ -1,30 +1,31 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (constrained-type
-            (builtin-ref-type map)
-            (intersection-type
-              (constrained-type
-                (builtin-ref-type map)
-                (value-type int))
-              (value-type readonly)))) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable w (type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))) (expr
-          (simple-var-ref r))))
-      (assignment
-        (index-based-access
-          (index-based-access
-            (simple-var-ref w)
-            (literal k))
-          (literal y))
-        (literal 1)))))
+  (function (position 17:1 21:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 21:2)
+      (var-def (position 18:5 18:37)
+        (variable (position 18:5 18:37) r (position 18:30 18:31) (type
+          (constrained-type (position 18:5 18:29)
+            (builtin-ref-type (position 18:5 18:29) map)
+            (intersection-type (position 18:9 18:28)
+              (constrained-type (position 18:9 18:17)
+                (builtin-ref-type (position 18:9 18:17) map)
+                (value-type (position 18:13 18:16) int))
+              (value-type (position 18:20 18:28) readonly)))) (expr
+          (mapping-constructor-expr (position 18:34 18:36)))))
+      (var-def (position 19:5 19:25)
+        (variable (position 19:5 19:25) w (position 19:19 19:20) (type
+          (constrained-type (position 19:5 19:18)
+            (builtin-ref-type (position 19:5 19:18) map)
+            (constrained-type (position 19:9 19:17)
+              (builtin-ref-type (position 19:9 19:17) map)
+              (value-type (position 19:13 19:16) int)))) (expr
+          (simple-var-ref (position 19:23 19:24) r (position 19:23 19:24)))))
+      (assignment (position 20:5 20:21)
+        (index-based-access (position 20:5 20:16)
+          (index-based-access (position 20:5 20:11)
+            (simple-var-ref (position 20:5 20:6) w (position 20:5 20:6))
+            (literal (position 20:7 20:10) k))
+          (literal (position 20:12 20:15) y))
+        (literal (position 20:19 20:20) 1)))))

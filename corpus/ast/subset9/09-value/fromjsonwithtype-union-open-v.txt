@@ -1,129 +1,133 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition PetByAge
-    (record-type
-      (field age
-        (value-type int))
-      (field nickname optional
-        (value-type string))))
-  (type-definition PetByType
-    (record-type
-      (field pet_type
-        (union-type
-          (finite-type
-            (literal Cat))
-          (finite-type
-            (literal Dog))))
-      (field hunts optional
-        (value-type boolean))))
-  (type-definition Pet
-    (union-type
-      (user-defined-type PetByAge)
-      (user-defined-type PetByType)))
-  (type-definition IntStrArr
-    (union-type
-      (array-type
-        (value-type int) dimensions: 1 ([]))
-      (array-type
-        (value-type string) dimensions: 1 ([]))))
-  (type-definition IntFloat
-    (union-type
-      (value-type int)
-      (value-type float)))
-  (type-definition ByteOrString
-    (union-type
-      (value-type byte)
-      (value-type string)))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable petJson (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal nickname)
-              (literal Fido))
-            (key-value
-              (literal pet_type)
-              (literal Dog))
-            (key-value
-              (literal age)
-              (literal 4))))))
-      (var-def
-        (variable pet (type
-          (user-defined-type Pet)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref petJson) (
-              (simple-var-ref Pet)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref pet))))
-      (var-def
-        (variable arrJson (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable arrVal (type
-          (user-defined-type IntStrArr)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref arrJson) (
-              (simple-var-ref IntStrArr)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref arrVal))))
-      (var-def
-        (variable strArrJson (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (literal a)
-            (literal b)))))
-      (var-def
-        (variable strArrVal (type
-          (user-defined-type IntStrArr)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref strArrJson) (
-              (simple-var-ref IntStrArr)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref strArrVal))))
-      (var-def
-        (variable floatJson (type
-          (builtin-ref-type json)) (expr
-          (literal 12.0))))
-      (var-def
-        (variable numVal (type
-          (user-defined-type IntFloat)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref floatJson) (
-              (simple-var-ref IntFloat)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref numVal)
-            (value-type float)))))
-      (var-def
-        (variable floatAsByte (type
-          (builtin-ref-type json)) (expr
-          (literal 200.0))))
-      (var-def
-        (variable asByte (type
-          (user-defined-type ByteOrString)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref floatAsByte) (
-              (simple-var-ref ByteOrString)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref asByte))))
-      (return
-        (literal <nil>)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) PetByAge (position 19:6 19:14)
+    (record-type (position 19:15 22:2)
+      (field (position 20:5 20:13) age
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:22) nickname optional
+        (value-type (position 21:5 21:11) string))))
+  (type-definition (position 24:1 27:3) PetByType (position 24:6 24:15)
+    (record-type (position 24:16 27:2)
+      (field (position 25:5 25:26) pet_type
+        (union-type (position 25:5 25:16)
+          (finite-type (position 25:5 25:10)
+            (literal (position 25:5 25:10) Cat))
+          (finite-type (position 25:11 25:16)
+            (literal (position 25:11 25:16) Dog))))
+      (field (position 26:5 26:20) hunts optional
+        (value-type (position 26:5 26:12) boolean))))
+  (type-definition (position 29:1 29:29) Pet (position 29:6 29:9)
+    (union-type (position 29:10 29:28)
+      (user-defined-type (position 29:10 29:18) PetByAge (position 29:10 29:18))
+      (user-defined-type (position 29:19 29:28) PetByType (position 29:19 29:28))))
+  (type-definition (position 31:1 31:31) IntStrArr (position 31:6 31:15)
+    (union-type (position 31:16 31:30)
+      (array-type (position 31:16 31:21)
+        (value-type (position 31:16 31:19) int) dimensions: 1 ([]))
+      (array-type (position 31:22 31:30)
+        (value-type (position 31:22 31:28) string) dimensions: 1 ([]))))
+  (type-definition (position 32:1 32:25) IntFloat (position 32:6 32:14)
+    (union-type (position 32:15 32:24)
+      (value-type (position 32:15 32:18) int)
+      (value-type (position 32:19 32:24) float)))
+  (type-definition (position 33:1 33:31) ByteOrString (position 33:6 33:18)
+    (union-type (position 33:19 33:30)
+      (value-type (position 33:19 33:23) byte)
+      (value-type (position 33:24 33:30) string)))
+  (function (position 35:1 58:2) main (position 35:17 35:21) () (
+    (return-type-desc (position 35:32 35:38)
+      (union-type (position 35:32 35:38)
+        (error-type (position 35:32 35:37))
+        (value-type (position 35:37 35:38) null))))
+    (block-function-body (position 35:39 58:2)
+      (var-def (position 36:5 36:70)
+        (variable (position 36:5 36:70) petJson (position 36:10 36:17) (type
+          (builtin-ref-type (position 36:5 36:9) json)) (expr
+          (mapping-constructor-expr (position 36:20 36:69)
+            (key-value (position 36:21 36:39)
+              (key (position 36:21 36:31)
+                (literal (position 36:21 36:31) nickname))
+              (literal (position 36:33 36:39) Fido))
+            (key-value (position 36:41 36:58)
+              (key (position 36:41 36:51)
+                (literal (position 36:41 36:51) pet_type))
+              (literal (position 36:53 36:58) Dog))
+            (key-value (position 36:60 36:68)
+              (key (position 36:60 36:65)
+                (literal (position 36:60 36:65) age))
+              (literal (position 36:67 36:68) 4))))))
+      (var-def (position 37:5 37:51)
+        (variable (position 37:5 37:51) pet (position 37:9 37:12) (type
+          (user-defined-type (position 37:5 37:8) Pet (position 37:5 37:8))) (expr
+          (checked-expr (position 37:15 37:50)
+            (invocation (position 37:21 37:50) fromJsonWithType (position 37:29 37:45) expr:
+              (simple-var-ref (position 37:21 37:28) petJson (position 37:21 37:28)) (
+              (simple-var-ref (position 37:46 37:49) Pet (position 37:46 37:49))))))))
+      (expression-stmt (position 38:5 38:21)
+        (invocation (position 38:5 38:20) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:19) pet (position 38:16 38:19)))))
+      (var-def (position 41:5 41:27)
+        (variable (position 41:5 41:27) arrJson (position 41:10 41:17) (type
+          (builtin-ref-type (position 41:5 41:9) json)) (expr
+          (list-constructor-expr (position 41:20 41:26)
+            (literal (position 41:21 41:22) 1)
+            (literal (position 41:24 41:25) 2)))))
+      (var-def (position 42:5 42:66)
+        (variable (position 42:5 42:66) arrVal (position 42:15 42:21) (type
+          (user-defined-type (position 42:5 42:14) IntStrArr (position 42:5 42:14))) (expr
+          (checked-expr (position 42:24 42:65)
+            (invocation (position 42:30 42:65) fromJsonWithType (position 42:38 42:54) expr:
+              (simple-var-ref (position 42:30 42:37) arrJson (position 42:30 42:37)) (
+              (simple-var-ref (position 42:55 42:64) IntStrArr (position 42:55 42:64))))))))
+      (expression-stmt (position 43:5 43:24)
+        (invocation (position 43:5 43:23) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:22) arrVal (position 43:16 43:22)))))
+      (var-def (position 46:5 46:34)
+        (variable (position 46:5 46:34) strArrJson (position 46:10 46:20) (type
+          (builtin-ref-type (position 46:5 46:9) json)) (expr
+          (list-constructor-expr (position 46:23 46:33)
+            (literal (position 46:24 46:27) a)
+            (literal (position 46:29 46:32) b)))))
+      (var-def (position 47:5 47:72)
+        (variable (position 47:5 47:72) strArrVal (position 47:15 47:24) (type
+          (user-defined-type (position 47:5 47:14) IntStrArr (position 47:5 47:14))) (expr
+          (checked-expr (position 47:27 47:71)
+            (invocation (position 47:33 47:71) fromJsonWithType (position 47:44 47:60) expr:
+              (simple-var-ref (position 47:33 47:43) strArrJson (position 47:33 47:43)) (
+              (simple-var-ref (position 47:61 47:70) IntStrArr (position 47:61 47:70))))))))
+      (expression-stmt (position 48:5 48:27)
+        (invocation (position 48:5 48:26) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (simple-var-ref (position 48:16 48:25) strArrVal (position 48:16 48:25)))))
+      (var-def (position 50:5 50:27)
+        (variable (position 50:5 50:27) floatJson (position 50:10 50:19) (type
+          (builtin-ref-type (position 50:5 50:9) json)) (expr
+          (literal (position 50:22 50:26) 12.0))))
+      (var-def (position 51:5 51:66)
+        (variable (position 51:5 51:66) numVal (position 51:14 51:20) (type
+          (user-defined-type (position 51:5 51:13) IntFloat (position 51:5 51:13))) (expr
+          (checked-expr (position 51:23 51:65)
+            (invocation (position 51:29 51:65) fromJsonWithType (position 51:39 51:55) expr:
+              (simple-var-ref (position 51:29 51:38) floatJson (position 51:29 51:38)) (
+              (simple-var-ref (position 51:56 51:64) IntFloat (position 51:56 51:64))))))))
+      (expression-stmt (position 52:5 52:33)
+        (invocation (position 52:5 52:32) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (type-test-expr is (position 52:16 52:31)
+            (simple-var-ref (position 52:16 52:22) numVal (position 52:16 52:22))
+            (value-type (position 52:26 52:31) float)))))
+      (var-def (position 54:5 54:30)
+        (variable (position 54:5 54:30) floatAsByte (position 54:10 54:21) (type
+          (builtin-ref-type (position 54:5 54:9) json)) (expr
+          (literal (position 54:24 54:29) 200.0))))
+      (var-def (position 55:5 55:76)
+        (variable (position 55:5 55:76) asByte (position 55:18 55:24) (type
+          (user-defined-type (position 55:5 55:17) ByteOrString (position 55:5 55:17))) (expr
+          (checked-expr (position 55:27 55:75)
+            (invocation (position 55:33 55:75) fromJsonWithType (position 55:45 55:61) expr:
+              (simple-var-ref (position 55:33 55:44) floatAsByte (position 55:33 55:44)) (
+              (simple-var-ref (position 55:62 55:74) ByteOrString (position 55:62 55:74))))))))
+      (expression-stmt (position 56:5 56:24)
+        (invocation (position 56:5 56:23) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (simple-var-ref (position 56:16 56:22) asByte (position 56:16 56:22)))))
+      (return (position 57:5 57:12)
+        (literal (position 57:5 57:12) <nil>)))))

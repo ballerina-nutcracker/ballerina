@@ -1,76 +1,78 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable calls (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function nullable () (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (literal <nil>))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable absent (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (var-def
-        (variable liftedLhs (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (group-expr
-              (binary-expr +
-                (simple-var-ref absent)
-                (literal 1)))
-            (literal 10)))))
-      (var-def
-        (variable liftedRhs (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (literal <nil>)
-            (group-expr
-              (nil-conditional-expr
-                (group-expr
-                  (binary-expr +
-                    (simple-var-ref absent)
-                    (literal 1)))
-                (literal 20)))))))
-      (var-def
-        (variable present (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal 30))))
-      (var-def
-        (variable lazyRhs (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (simple-var-ref present)
-            (group-expr
-              (nil-conditional-expr
-                (group-expr
-                  (binary-expr +
-                    (invocation nullable ())
-                    (literal 1)))
-                (literal 40)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref liftedLhs))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref liftedRhs))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lazyRhs))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref calls)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:15) calls (position 19:5 19:10) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:13 19:14) 0)))
+  (function (position 21:1 24:2) nullable (position 21:10 21:18) () (
+    (return-type-desc (position 21:29 21:33)
+      (union-type (position 21:29 21:33)
+        (value-type (position 21:29 21:32) int)
+        (value-type (position 21:32 21:33) null))))
+    (block-function-body (position 21:34 24:2)
+      (compound-assignment (position 22:5 22:16) +
+        (simple-var-ref (position 22:5 22:10) calls (position 22:5 22:10))
+        (literal (position 22:14 22:15) 1))
+      (return (position 23:5 23:15)
+        (literal (position 23:12 23:14) <nil>))))
+  (function (position 26:1 37:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 37:2)
+      (var-def (position 27:5 27:22)
+        (variable (position 27:5 27:22) absent (position 27:10 27:16) (type
+          (union-type (position 27:5 27:9)
+            (value-type (position 27:5 27:8) int)
+            (value-type (position 27:8 27:9) null))) (expr
+          (literal (position 27:19 27:21) <nil>))))
+      (var-def (position 28:5 28:40)
+        (variable (position 28:5 28:40) liftedLhs (position 28:9 28:18) (type
+          (value-type (position 28:5 28:8) int)) (expr
+          (nil-conditional-expr (position 28:21 28:39)
+            (group-expr (position 28:21 28:33)
+              (binary-expr (position 28:22 28:32) +
+                (simple-var-ref (position 28:22 28:28) absent (position 28:22 28:28))
+                (literal (position 28:31 28:32) 1)))
+            (literal (position 28:37 28:39) 10)))))
+      (var-def (position 29:5 29:48)
+        (variable (position 29:5 29:48) liftedRhs (position 29:9 29:18) (type
+          (value-type (position 29:5 29:8) int)) (expr
+          (nil-conditional-expr (position 29:21 29:47)
+            (literal (position 29:21 29:23) <nil>)
+            (group-expr (position 29:27 29:47)
+              (nil-conditional-expr (position 29:28 29:46)
+                (group-expr (position 29:28 29:40)
+                  (binary-expr (position 29:29 29:39) +
+                    (simple-var-ref (position 29:29 29:35) absent (position 29:29 29:35))
+                    (literal (position 29:38 29:39) 1)))
+                (literal (position 29:44 29:46) 20)))))))
+      (var-def (position 30:5 30:23)
+        (variable (position 30:5 30:23) present (position 30:10 30:17) (type
+          (union-type (position 30:5 30:9)
+            (value-type (position 30:5 30:8) int)
+            (value-type (position 30:8 30:9) null))) (expr
+          (literal (position 30:20 30:22) 30))))
+      (var-def (position 31:5 31:55)
+        (variable (position 31:5 31:55) lazyRhs (position 31:9 31:16) (type
+          (value-type (position 31:5 31:8) int)) (expr
+          (nil-conditional-expr (position 31:19 31:54)
+            (simple-var-ref (position 31:19 31:26) present (position 31:19 31:26))
+            (group-expr (position 31:30 31:54)
+              (nil-conditional-expr (position 31:31 31:53)
+                (group-expr (position 31:31 31:47)
+                  (binary-expr (position 31:32 31:46) +
+                    (invocation (position 31:32 31:42) nullable (position 31:32 31:40) ())
+                    (literal (position 31:45 31:46) 1)))
+                (literal (position 31:51 31:53) 40)))))))
+      (expression-stmt (position 33:5 33:27)
+        (invocation (position 33:5 33:26) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:25) liftedLhs (position 33:16 33:25)))))
+      (expression-stmt (position 34:5 34:27)
+        (invocation (position 34:5 34:26) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:25) liftedRhs (position 34:16 34:25)))))
+      (expression-stmt (position 35:5 35:25)
+        (invocation (position 35:5 35:24) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:23) lazyRhs (position 35:16 35:23)))))
+      (expression-stmt (position 36:5 36:23)
+        (invocation (position 36:5 36:22) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:21) calls (position 36:16 36:21))))))))

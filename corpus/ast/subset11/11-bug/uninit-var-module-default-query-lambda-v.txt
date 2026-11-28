@@ -1,40 +1,44 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function apply (
-    (variable f (type
-      (function-type () (
-        (value-type int)))))) (
-    (value-type int))
-    (expr-function-body
-      (invocation f ())))
-  (function foo (
-    (variable xs (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))) (expr
-      (query-expr
-        (from-clause
-          (var-def
-            (variable n (type
-              (value-type int))))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))
-        (select-clause
-          (invocation apply (
-            (lambda
-              (function $anonFunc$_0 () (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (simple-var-ref n)))))))))))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (expr-function-body
-      (simple-var-ref xs)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation foo ())))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 18:62) apply (position 18:10 18:15) (
+    (variable (position 18:16 18:41) f (position 18:40 18:41) (type
+      (function-type (position 18:16 18:39) () (
+        (value-type (position 18:36 18:39) int)))))) (
+    (return-type-desc (position 18:51 18:54)
+      (value-type (position 18:51 18:54) int)))
+    (expr-function-body (position 18:55 18:62)
+      (invocation (position 18:58 18:61) f (position 18:58 18:59) ())))
+  (function (position 20:1 20:119) foo (position 20:10 20:13) (
+    (variable (position 20:14 20:97) xs (position 20:20 20:22) (type
+      (array-type (position 20:14 20:19)
+        (value-type (position 20:14 20:17) int) dimensions: 1 ([]))) (expr
+      (query-expr (position 20:25 20:97)
+        (from-clause (position 20:25 20:45)
+          (var-def (position 20:30 20:35)
+            (variable (position 20:30 20:35) n (position 20:34 20:35) (type
+              (value-type (position 20:30 20:33) int))))
+          (list-constructor-expr (position 20:39 20:45)
+            (literal (position 20:40 20:41) 1)
+            (literal (position 20:43 20:44) 2)))
+        (select-clause (position 20:46 20:97)
+          (invocation (position 20:53 20:97) apply (position 20:53 20:58) (
+            (lambda (position 20:59 20:96)
+              (function (position 20:59 20:96) $anonFunc$_0 (position <built-in>) () (
+                (return-type-desc (position 20:79 20:82)
+                  (value-type (position 20:79 20:82) int)))
+                (block-function-body (position 20:83 20:96)
+                  (return (position 20:85 20:94)
+                    (simple-var-ref (position 20:92 20:93) n (position 20:92 20:93))))))))))))) (
+    (return-type-desc (position 20:107 20:112)
+      (array-type (position 20:107 20:112)
+        (value-type (position 20:107 20:110) int) dimensions: 1 ([]))))
+    (expr-function-body (position 20:113 20:119)
+      (simple-var-ref (position 20:116 20:118) xs (position 20:116 20:118))))
+  (function (position 22:1 24:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 24:2)
+      (expression-stmt (position 23:5 23:23)
+        (invocation (position 23:5 23:22) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:21) foo (position 23:16 23:19) ())))))))

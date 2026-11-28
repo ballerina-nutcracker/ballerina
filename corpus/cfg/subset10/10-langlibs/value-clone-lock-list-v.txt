@@ -1,31 +1,31 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable wrapped (type
-        (array-type
-          (value-type int) dimensions: 2 ([][]))) (expr
-        (invocation wrap ()))))
-    (expression-stmt
-      (invocation lang.array push (
-        (index-based-access
-          (simple-var-ref wrapped)
-          (literal 0))
-        (literal 3))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref wrapped))))
-    (expression-stmt
-      (invocation io println (
-        (invocation wrap ()))))
+    (var-def (position 27:5 27:30)
+      (variable (position 27:5 27:30) wrapped (position 27:13 27:20) (type
+        (array-type (position 27:5 27:12)
+          (value-type (position 27:5 27:8) int) dimensions: 2 ([][]))) (expr
+        (invocation (position 27:23 27:29) wrap (position 27:23 27:27) ()))))
+    (expression-stmt (position 28:5 28:24)
+      (invocation (position 28:5 28:23) lang.array (position 28:5 28:23) push (position 28:16 28:20) (
+        (index-based-access (position 28:5 28:15)
+          (simple-var-ref (position 28:5 28:12) wrapped (position 28:5 28:12))
+          (literal (position 28:13 28:14) 0))
+        (literal (position 28:21 28:22) 3))))
+    (expression-stmt (position 29:5 29:25)
+      (invocation (position 29:5 29:24) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:23) wrapped (position 29:16 29:23)))))
+    (expression-stmt (position 30:5 30:24)
+      (invocation (position 30:5 30:23) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:22) wrap (position 30:16 30:20) ()))))
   )
 )
 (wrap
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (invocation lang.value clone (
-          (simple-var-ref data)))
-        (list-constructor-expr
-          (literal 0))))
+    (return (position 22:9 22:36)
+      (list-constructor-expr (position 22:16 22:35)
+        (invocation (position 22:17 22:29) lang.value (position 22:17 22:29) clone (position 22:22 22:27) (
+          (simple-var-ref (position 22:17 22:21) data (position 22:17 22:21))))
+        (list-constructor-expr (position 22:31 22:34)
+          (literal (position 22:32 22:33) 0))))
   )
 )

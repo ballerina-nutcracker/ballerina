@@ -1,84 +1,91 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable src (type
-        (user-defined-type SourceX)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-    (var-def
-      (variable target (type
-        (user-defined-type Target)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref src))
-          (key-value
-            (literal y)
-            (literal hi))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref target))))
-    (var-def
-      (variable ints (type
-        (user-defined-type IntRest)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))))))
-    (var-def
-      (variable wide (type
-        (user-defined-type WideRest)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref ints))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref wide))))
-    (var-def
-      (variable closed (type
-        (user-defined-type ClosedWithRest)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref src))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref closed))))
-    (var-def
-      (variable nothing (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type never))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable fromNever (type
-        (user-defined-type Target)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref nothing))
-          (key-value
-            (literal x)
-            (literal 2))
-          (key-value
-            (literal y)
-            (literal z))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref fromNever))))
-    (var-def
-      (variable withContext (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref src))
-          (key-value
-            (literal nested)
-            (mapping-constructor-expr
-              (key-value
-                (literal a)
-                (literal 1))))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access nested
-          (simple-var-ref withContext)))))
+    (var-def (position 41:5 41:26)
+      (variable (position 41:5 41:26) src (position 41:13 41:16) (type
+        (user-defined-type (position 41:5 41:12) SourceX (position 41:5 41:12))) (expr
+        (mapping-constructor-expr (position 41:19 41:25)
+          (key-value (position 41:20 41:24)
+            (key (position 41:20 41:21)
+              (literal (position 41:20 41:21) x))
+            (literal (position 41:23 41:24) 1))))))
+    (var-def (position 42:5 42:39)
+      (variable (position 42:5 42:39) target (position 42:12 42:18) (type
+        (user-defined-type (position 42:5 42:11) Target (position 42:5 42:11))) (expr
+        (mapping-constructor-expr (position 42:21 42:38)
+          (mapping-spread-field (position 42:22 42:28)
+            (simple-var-ref (position 42:25 42:28) src (position 42:25 42:28)))
+          (key-value (position 42:30 42:37)
+            (key (position 42:30 42:31)
+              (literal (position 42:30 42:31) y))
+            (literal (position 42:33 42:37) hi))))))
+    (expression-stmt (position 43:5 43:24)
+      (invocation (position 43:5 43:23) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:22) target (position 43:16 43:22)))))
+    (var-def (position 45:5 45:29)
+      (variable (position 45:5 45:29) ints (position 45:13 45:17) (type
+        (user-defined-type (position 45:5 45:12) IntRest (position 45:5 45:12))) (expr
+        (mapping-constructor-expr (position 45:20 45:28)
+          (key-value (position 45:21 45:27)
+            (key (position 45:21 45:24)
+              (literal (position 45:21 45:24) a))
+            (literal (position 45:26 45:27) 1))))))
+    (var-def (position 46:5 46:31)
+      (variable (position 46:5 46:31) wide (position 46:14 46:18) (type
+        (user-defined-type (position 46:5 46:13) WideRest (position 46:5 46:13))) (expr
+        (mapping-constructor-expr (position 46:21 46:30)
+          (mapping-spread-field (position 46:22 46:29)
+            (simple-var-ref (position 46:25 46:29) ints (position 46:25 46:29)))))))
+    (expression-stmt (position 47:5 47:22)
+      (invocation (position 47:5 47:21) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (simple-var-ref (position 47:16 47:20) wide (position 47:16 47:20)))))
+    (var-def (position 49:5 49:38)
+      (variable (position 49:5 49:38) closed (position 49:20 49:26) (type
+        (user-defined-type (position 49:5 49:19) ClosedWithRest (position 49:5 49:19))) (expr
+        (mapping-constructor-expr (position 49:29 49:37)
+          (mapping-spread-field (position 49:30 49:36)
+            (simple-var-ref (position 49:33 49:36) src (position 49:33 49:36)))))))
+    (expression-stmt (position 50:5 50:24)
+      (invocation (position 50:5 50:23) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (simple-var-ref (position 50:16 50:22) closed (position 50:16 50:22)))))
+    (var-def (position 52:5 52:29)
+      (variable (position 52:5 52:29) nothing (position 52:16 52:23) (type
+        (constrained-type (position 52:5 52:15)
+          (builtin-ref-type (position 52:5 52:15) map)
+          (value-type (position 52:9 52:14) never))) (expr
+        (mapping-constructor-expr (position 52:26 52:28)))))
+    (var-def (position 53:5 53:51)
+      (variable (position 53:5 53:51) fromNever (position 53:12 53:21) (type
+        (user-defined-type (position 53:5 53:11) Target (position 53:5 53:11))) (expr
+        (mapping-constructor-expr (position 53:24 53:50)
+          (mapping-spread-field (position 53:25 53:35)
+            (simple-var-ref (position 53:28 53:35) nothing (position 53:28 53:35)))
+          (key-value (position 53:37 53:41)
+            (key (position 53:37 53:38)
+              (literal (position 53:37 53:38) x))
+            (literal (position 53:40 53:41) 2))
+          (key-value (position 53:43 53:49)
+            (key (position 53:43 53:44)
+              (literal (position 53:43 53:44) y))
+            (literal (position 53:46 53:49) z))))))
+    (expression-stmt (position 54:5 54:27)
+      (invocation (position 54:5 54:26) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:25) fromNever (position 54:16 54:25)))))
+    (var-def (position 56:5 56:50)
+      (variable (position 56:5 56:50) withContext (position 56:9 56:20) (expr
+        (mapping-constructor-expr (position 56:23 56:49)
+          (mapping-spread-field (position 56:24 56:30)
+            (simple-var-ref (position 56:27 56:30) src (position 56:27 56:30)))
+          (key-value (position 56:32 56:48)
+            (key (position 56:32 56:38)
+              (literal (position 56:32 56:38) nested))
+            (mapping-constructor-expr (position 56:40 56:48)
+              (key-value (position 56:41 56:47)
+                (key (position 56:41 56:42)
+                  (literal (position 56:41 56:42) a))
+                (literal (position 56:44 56:47) 1))))))))
+    (expression-stmt (position 57:5 57:36)
+      (invocation (position 57:5 57:35) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (field-based-access (position 57:16 57:34) nested (position 57:28 57:34)
+          (simple-var-ref (position 57:16 57:27) withContext (position 57:16 57:27))))))
   )
 )

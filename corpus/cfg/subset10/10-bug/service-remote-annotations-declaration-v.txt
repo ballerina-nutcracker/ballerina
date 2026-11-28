@@ -1,22 +1,22 @@
 (AnnotationListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref path))))
-      (expression-stmt
-        (invocation io println (
-          (literal attached))))
+      (var-def (position 24:9 24:21)
+        (variable (position 24:9 24:21) _ (position 24:13 24:14) (expr
+          (simple-var-ref (position 24:17 24:20) svc (position 24:17 24:20)))))
+      (var-def (position 25:9 25:22)
+        (variable (position 25:9 25:22) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:21) path (position 25:17 25:21)))))
+      (expression-stmt (position 26:9 26:32)
+        (invocation (position 26:9 26:31) io (position 26:9 26:11) println (position 26:12 26:19) (
+          (literal (position 26:20 26:30) attached))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 30:9 30:21)
+        (variable (position 30:9 30:21) _ (position 30:13 30:14) (expr
+          (simple-var-ref (position 30:17 30:20) svc (position 30:17 30:20)))))
     )
   )
   (gracefulStop
@@ -31,9 +31,9 @@
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal main))))
+    (expression-stmt (position 45:5 45:24)
+      (invocation (position 45:5 45:23) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (literal (position 45:16 45:22) main))))
   )
 )
 ($remote$ping

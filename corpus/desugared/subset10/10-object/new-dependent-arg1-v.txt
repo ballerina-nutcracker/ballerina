@@ -1,111 +1,114 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang value (as lang.value))
-  (class-definition IntHolder
-    (variable v (type
-      (value-type int)))
-    (function init (
-      (variable v (type
-        (value-type int)))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal v))
-          (binary-expr +
-            (simple-var-ref v)
-            (simple-var-ref marker))))))
-  (class-definition FloatHolder
-    (variable v (type
-      (value-type float)))
-    (function init (
-      (variable v (type
-        (value-type float)))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal v))
-          (simple-var-ref v))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker)))))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable j (type
-          (builtin-ref-type json)) (expr
-          (literal 1))))
-      (var-def
-        (variable h (type
-          (union-type
-            (user-defined-type IntHolder)
-            (user-defined-type FloatHolder))) (expr
-          (new (
-            (checked-expr
-              (invocation lang.value cloneWithType (
-                (simple-var-ref j)
-                (typedesc-expr))))
-            (literal 0))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref h)
-            (user-defined-type IntHolder)))))
-      (var-def
-        (variable h2 (type
-          (union-type
-            (user-defined-type FloatHolder)
-            (user-defined-type IntHolder))) (expr
-          (new (
-            (checked-expr
-              (invocation lang.value cloneWithType (
-                (simple-var-ref j)
-                (typedesc-expr))))
-            (literal x))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref h2)
-          (user-defined-type FloatHolder))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref h2)
-                (literal v)))))) ())
-      (block-stmt
-        (var-def
-          (variable d (type
-            (builtin-ref-type json)) (expr
-            (literal 2))))
-        (var-def
-          (variable h3 (type
-            (union-type
-              (user-defined-type IntHolder)
-              (user-defined-type FloatHolder))) (expr
-            (new (
-              (checked-expr
-                (invocation lang.value fromJsonWithType (
-                  (simple-var-ref d)
-                  (typedesc-expr))))
-              (literal 1))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref h3)
-            (user-defined-type IntHolder))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (index-based-access
-                  (simple-var-ref h3)
-                  (literal v)))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 31:42 31:59) lang (position 31:42 31:59) value (position 31:42 31:59) (as lang.value (position 31:42 31:59)))
+  (class-definition (position 19:1 22:2) IntHolder (position 19:7 19:16)
+    (variable (position 20:5 20:11) v (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)))
+    (function (position 21:5 21:62) init (position 21:14 21:18) (
+      (variable (position 21:19 21:24) v (position 21:23 21:24) (type
+        (value-type (position 21:19 21:22) int)))
+      (variable (position 21:26 21:36) marker (position 21:30 21:36) (type
+        (value-type (position 21:26 21:29) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:38 21:62)
+        (assignment (position 21:40 21:60)
+          (index-based-access (position 21:40 21:46)
+            (simple-var-ref (position 21:40 21:44) self (position 21:40 21:44))
+            (literal (position 21:40 21:46) v))
+          (binary-expr (position 21:49 21:59) +
+            (simple-var-ref (position 21:49 21:50) v (position 21:49 21:50))
+            (simple-var-ref (position 21:53 21:59) marker (position 21:53 21:59)))))))
+  (class-definition (position 24:1 27:2) FloatHolder (position 24:7 24:18)
+    (variable (position 25:5 25:13) v (position 25:11 25:12) (type
+      (value-type (position 25:5 25:10) float)))
+    (function (position 26:5 26:74) init (position 26:14 26:18) (
+      (variable (position 26:19 26:26) v (position 26:25 26:26) (type
+        (value-type (position 26:19 26:24) float)))
+      (variable (position 26:28 26:41) marker (position 26:35 26:41) (type
+        (value-type (position 26:28 26:34) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 26:43 26:74)
+        (assignment (position 26:45 26:56)
+          (index-based-access (position 26:45 26:51)
+            (simple-var-ref (position 26:45 26:49) self (position 26:45 26:49))
+            (literal (position 26:45 26:51) v))
+          (simple-var-ref (position 26:54 26:55) v (position 26:54 26:55)))
+        (var-def (position 26:57 26:72)
+          (variable (position 26:57 26:72) _ (position 26:61 26:62) (expr
+            (simple-var-ref (position 26:65 26:71) marker (position 26:65 26:71))))))))
+  (function (position 29:1 42:2) main (position 29:17 29:21) () (
+    (return-type-desc (position 29:32 29:38)
+      (union-type (position 29:32 29:38)
+        (error-type (position 29:32 29:37))
+        (value-type (position 29:37 29:38) null))))
+    (block-function-body (position 29:39 42:2)
+      (var-def (position 30:5 30:16)
+        (variable (position 30:5 30:16) j (position 30:10 30:11) (type
+          (builtin-ref-type (position 30:5 30:9) json)) (expr
+          (literal (position 30:14 30:15) 1))))
+      (var-def (position 31:5 31:64)
+        (variable (position 31:5 31:64) h (position 31:27 31:28) (type
+          (union-type (position 31:5 31:26)
+            (user-defined-type (position 31:5 31:14) IntHolder (position 31:5 31:14))
+            (user-defined-type (position 31:15 31:26) FloatHolder (position 31:15 31:26)))) (expr
+          (new (position 31:31 31:63) (
+            (checked-expr (position 31:36 31:59)
+              (invocation (position 31:42 31:59) lang.value (position 31:42 31:59) cloneWithType (position 31:44 31:57) (
+                (simple-var-ref (position 31:42 31:43) j (position 31:42 31:43))
+                (typedesc-expr (position 31:42 31:59)))))
+            (literal (position 31:61 31:62) 0))))))
+      (expression-stmt (position 32:5 32:32)
+        (invocation (position 32:5 32:31) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:30)
+            (simple-var-ref (position 32:16 32:17) h (position 32:16 32:17))
+            (user-defined-type (position 32:21 32:30) IntHolder (position 32:21 32:30))))))
+      (var-def (position 33:5 33:67)
+        (variable (position 33:5 33:67) h2 (position 33:27 33:29) (type
+          (union-type (position 33:5 33:26)
+            (user-defined-type (position 33:5 33:16) FloatHolder (position 33:5 33:16))
+            (user-defined-type (position 33:17 33:26) IntHolder (position 33:17 33:26)))) (expr
+          (new (position 33:32 33:66) (
+            (checked-expr (position 33:37 33:60)
+              (invocation (position 33:43 33:60) lang.value (position 33:43 33:60) cloneWithType (position 33:45 33:58) (
+                (simple-var-ref (position 33:43 33:44) j (position 33:43 33:44))
+                (typedesc-expr (position 33:43 33:60)))))
+            (literal (position 33:62 33:65) x))))))
+      (if (position 34:5 36:6)
+        (type-test-expr is (position 34:8 34:25)
+          (simple-var-ref (position 34:8 34:10) h2 (position 34:8 34:10))
+          (user-defined-type (position 34:14 34:25) FloatHolder (position 34:14 34:25)))
+        (block-stmt (position 34:26 36:6)
+          (expression-stmt (position 35:9 35:26)
+            (invocation (position 35:9 35:25) io (position 35:9 35:11) println (position 35:12 35:19) (
+              (index-based-access (position 35:20 35:24)
+                (simple-var-ref (position 35:20 35:22) h2 (position 35:20 35:22))
+                (literal (position 35:20 35:24) v)))))) ())
+      (block-stmt (position 37:5 42:2)
+        (var-def (position 37:5 37:16)
+          (variable (position 37:5 37:16) d (position 37:10 37:11) (type
+            (builtin-ref-type (position 37:5 37:9) json)) (expr
+            (literal (position 37:14 37:15) 2))))
+        (var-def (position 38:5 38:68)
+          (variable (position 38:5 38:68) h3 (position 38:27 38:29) (type
+            (union-type (position 38:5 38:26)
+              (user-defined-type (position 38:5 38:14) IntHolder (position 38:5 38:14))
+              (user-defined-type (position 38:15 38:26) FloatHolder (position 38:15 38:26)))) (expr
+            (new (position 38:32 38:67) (
+              (checked-expr (position 38:37 38:63)
+                (invocation (position 38:43 38:63) lang.value (position 38:43 38:63) fromJsonWithType (position 38:45 38:61) (
+                  (simple-var-ref (position 38:43 38:44) d (position 38:43 38:44))
+                  (typedesc-expr (position 38:43 38:63)))))
+              (literal (position 38:65 38:66) 1))))))
+        (if (position 39:5 41:6)
+          (type-test-expr is (position 39:8 39:23)
+            (simple-var-ref (position 39:8 39:10) h3 (position 39:8 39:10))
+            (user-defined-type (position 39:14 39:23) IntHolder (position 39:14 39:23)))
+          (block-stmt (position 39:24 41:6)
+            (expression-stmt (position 40:9 40:26)
+              (invocation (position 40:9 40:25) io (position 40:9 40:11) println (position 40:12 40:19) (
+                (index-based-access (position 40:20 40:24)
+                  (simple-var-ref (position 40:20 40:22) h3 (position 40:20 40:22))
+                  (literal (position 40:20 40:24) v)))))) ())
+        (block-stmt (position 39:5 42:2))))))

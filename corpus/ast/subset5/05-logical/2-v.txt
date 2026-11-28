@@ -1,78 +1,83 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (invocation lhsTrue ())
-            (invocation rhsTrue ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (invocation lhsFalse ())
-            (invocation rhsTrue ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (invocation lhsTrue ())
-            (invocation rhsFalse ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (invocation lhsFalse ())
-            (invocation rhsFalse ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ||
-            (invocation lhsTrue ())
-            (invocation rhsTrue ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ||
-            (invocation lhsFalse ())
-            (invocation rhsTrue ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ||
-            (invocation lhsTrue ())
-            (invocation rhsFalse ())))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ||
-            (invocation lhsFalse ())
-            (invocation rhsFalse ())))))))
-  (function lhsTrue () (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal lhsTrue))))
-      (return
-        (literal true))))
-  (function rhsTrue () (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal rhsTrue))))
-      (return
-        (literal true))))
-  (function lhsFalse () (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal lhsFalse))))
-      (return
-        (literal false))))
-  (function rhsFalse () (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal rhsFalse))))
-      (return
-        (literal false)))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 17:1 45:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 45:2)
+      (expression-stmt (position 18:5 18:40)
+        (invocation (position 18:5 18:39) io (position 18:5 18:7) println (position 18:8 18:15) (
+          (binary-expr (position 18:16 18:38) &&
+            (invocation (position 18:16 18:25) lhsTrue (position 18:16 18:23) ())
+            (invocation (position 18:29 18:38) rhsTrue (position 18:29 18:36) ())))))
+      (expression-stmt (position 22:5 22:41)
+        (invocation (position 22:5 22:40) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:39) &&
+            (invocation (position 22:16 22:26) lhsFalse (position 22:16 22:24) ())
+            (invocation (position 22:30 22:39) rhsTrue (position 22:30 22:37) ())))))
+      (expression-stmt (position 25:5 25:41)
+        (invocation (position 25:5 25:40) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (binary-expr (position 25:16 25:39) &&
+            (invocation (position 25:16 25:25) lhsTrue (position 25:16 25:23) ())
+            (invocation (position 25:29 25:39) rhsFalse (position 25:29 25:37) ())))))
+      (expression-stmt (position 29:5 29:42)
+        (invocation (position 29:5 29:41) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (binary-expr (position 29:16 29:40) &&
+            (invocation (position 29:16 29:26) lhsFalse (position 29:16 29:24) ())
+            (invocation (position 29:30 29:40) rhsFalse (position 29:30 29:38) ())))))
+      (expression-stmt (position 32:5 32:40)
+        (invocation (position 32:5 32:39) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (binary-expr (position 32:16 32:38) ||
+            (invocation (position 32:16 32:25) lhsTrue (position 32:16 32:23) ())
+            (invocation (position 32:29 32:38) rhsTrue (position 32:29 32:36) ())))))
+      (expression-stmt (position 35:5 35:41)
+        (invocation (position 35:5 35:40) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:39) ||
+            (invocation (position 35:16 35:26) lhsFalse (position 35:16 35:24) ())
+            (invocation (position 35:30 35:39) rhsTrue (position 35:30 35:37) ())))))
+      (expression-stmt (position 39:5 39:41)
+        (invocation (position 39:5 39:40) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (binary-expr (position 39:16 39:39) ||
+            (invocation (position 39:16 39:25) lhsTrue (position 39:16 39:23) ())
+            (invocation (position 39:29 39:39) rhsFalse (position 39:29 39:37) ())))))
+      (expression-stmt (position 42:5 42:42)
+        (invocation (position 42:5 42:41) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (binary-expr (position 42:16 42:40) ||
+            (invocation (position 42:16 42:26) lhsFalse (position 42:16 42:24) ())
+            (invocation (position 42:30 42:40) rhsFalse (position 42:30 42:38) ())))))))
+  (function (position 47:1 50:2) lhsTrue (position 47:17 47:24) () (
+    (return-type-desc (position 47:35 47:42)
+      (value-type (position 47:35 47:42) boolean)))
+    (block-function-body (position 47:43 50:2)
+      (expression-stmt (position 48:5 48:27)
+        (invocation (position 48:5 48:26) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (literal (position 48:16 48:25) lhsTrue))))
+      (return (position 49:5 49:17)
+        (literal (position 49:12 49:16) true))))
+  (function (position 52:1 55:2) rhsTrue (position 52:17 52:24) () (
+    (return-type-desc (position 52:35 52:42)
+      (value-type (position 52:35 52:42) boolean)))
+    (block-function-body (position 52:43 55:2)
+      (expression-stmt (position 53:5 53:27)
+        (invocation (position 53:5 53:26) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (literal (position 53:16 53:25) rhsTrue))))
+      (return (position 54:5 54:17)
+        (literal (position 54:12 54:16) true))))
+  (function (position 57:1 60:2) lhsFalse (position 57:17 57:25) () (
+    (return-type-desc (position 57:36 57:43)
+      (value-type (position 57:36 57:43) boolean)))
+    (block-function-body (position 57:44 60:2)
+      (expression-stmt (position 58:5 58:28)
+        (invocation (position 58:5 58:27) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (literal (position 58:16 58:26) lhsFalse))))
+      (return (position 59:5 59:18)
+        (literal (position 59:12 59:17) false))))
+  (function (position 62:1 65:2) rhsFalse (position 62:17 62:25) () (
+    (return-type-desc (position 62:36 62:43)
+      (value-type (position 62:36 62:43) boolean)))
+    (block-function-body (position 62:44 65:2)
+      (expression-stmt (position 63:5 63:28)
+        (invocation (position 63:5 63:27) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (literal (position 63:16 63:26) rhsFalse))))
+      (return (position 64:5 64:18)
+        (literal (position 64:12 64:17) false)))))

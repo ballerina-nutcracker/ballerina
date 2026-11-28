@@ -1,69 +1,69 @@
 (earlyReturn
   (bb0 () (bb1))
   (bb1 (bb0 bb5) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref n))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 21:22 21:29) ..<
+      (literal (position 21:22 21:23) 0)
+      (simple-var-ref (position 21:28 21:29) n (position 21:28 21:29)))
+    (var-def (position 21:13 21:18)
+      (variable (position 21:13 21:18) i (position 21:17 21:18) (type
+        (value-type (position 21:13 21:16) int))))
   )
   (bb2 (bb1) (bb4 bb5)
-    (binary-expr ==
-      (simple-var-ref i)
-      (literal 3))
+    (binary-expr (position 22:12 22:18) ==
+      (simple-var-ref (position 22:12 22:13) i (position 22:12 22:13))
+      (literal (position 22:17 22:18) 3))
   )
   (bb3 (bb1) ()
-    (return
-      (unary-expr -
-        (literal 1)))
+    (return (position 26:5 26:15)
+      (unary-expr (position 26:12 26:14) -
+        (literal (position 26:13 26:14) 1)))
   )
   (bb4 (bb2) ()
-    (return
-      (binary-expr *
-        (simple-var-ref i)
-        (literal 10)))
+    (return (position 23:13 23:27)
+      (binary-expr (position 23:20 23:26) *
+        (simple-var-ref (position 23:20 23:21) i (position 23:20 23:21))
+        (literal (position 23:24 23:26) 10)))
   )
   (bb5 (bb2) (bb1))
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation earlyReturn (
-          (literal 10))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation earlyReturn (
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation normalReturn (
-          (literal 5))))))
+    (expression-stmt (position 38:5 38:33)
+      (invocation (position 38:5 38:32) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (invocation (position 38:16 38:31) earlyReturn (position 38:16 38:27) (
+          (literal (position 38:28 38:30) 10))))))
+    (expression-stmt (position 39:5 39:32)
+      (invocation (position 39:5 39:31) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (invocation (position 39:16 39:30) earlyReturn (position 39:16 39:27) (
+          (literal (position 39:28 39:29) 2))))))
+    (expression-stmt (position 40:5 40:33)
+      (invocation (position 40:5 40:32) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:31) normalReturn (position 40:16 40:28) (
+          (literal (position 40:29 40:30) 5))))))
   )
 )
 (normalReturn
   (bb0 () (bb1)
-    (var-def
-      (variable sum (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 30:5 30:17)
+      (variable (position 30:5 30:17) sum (position 30:9 30:12) (type
+        (value-type (position 30:5 30:8) int)) (expr
+        (literal (position 30:15 30:16) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref n))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 31:22 31:29) ..<
+      (literal (position 31:22 31:23) 0)
+      (simple-var-ref (position 31:28 31:29) n (position 31:28 31:29)))
+    (var-def (position 31:13 31:18)
+      (variable (position 31:13 31:18) i (position 31:17 31:18) (type
+        (value-type (position 31:13 31:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref sum)
-      (simple-var-ref i))
+    (compound-assignment (position 32:9 32:18) +
+      (simple-var-ref (position 32:9 32:12) sum (position 32:9 32:12))
+      (simple-var-ref (position 32:16 32:17) i (position 32:16 32:17)))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref sum))
+    (return (position 34:5 34:16)
+      (simple-var-ref (position 34:12 34:15) sum (position 34:12 34:15)))
   )
 )

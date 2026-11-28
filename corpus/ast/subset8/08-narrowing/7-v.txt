@@ -1,55 +1,57 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal 0.0))))
-      (expression-stmt
-        (invocation foo (
-          (unary-expr -
-            (literal 0.0)))))
-      (expression-stmt
-        (invocation foo (
-          (literal 1.0))))))
-  (function foo (
-    (variable f (type
-      (value-type float)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (simple-var-ref f)
-          (literal 0.0))
-        (block-stmt
-          (if
-            (binary-expr ==
-              (binary-expr /
-                (literal 1.0)
-                (simple-var-ref f))
-              (binary-expr /
-                (literal 2.0)
-                (literal 0.0)))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal positive zero))))) (
-            (if
-              (binary-expr ==
-                (binary-expr /
-                  (literal 3.0)
-                  (simple-var-ref f))
-                (binary-expr /
-                  (literal 4.0)
-                  (unary-expr -
-                    (literal 0.0))))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (literal negative zero))))) ())))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal non-zero))))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (expression-stmt (position 21:5 21:14)
+        (invocation (position 21:5 21:13) foo (position 21:5 21:8) (
+          (literal (position 21:9 21:12) 0.0))))
+      (expression-stmt (position 22:5 22:15)
+        (invocation (position 22:5 22:14) foo (position 22:5 22:8) (
+          (unary-expr (position 22:9 22:13) -
+            (literal (position 22:10 22:13) 0.0)))))
+      (expression-stmt (position 23:5 23:14)
+        (invocation (position 23:5 23:13) foo (position 23:5 23:8) (
+          (literal (position 23:9 23:12) 1.0))))))
+  (function (position 26:1 38:2) foo (position 26:10 26:13) (
+    (variable (position 26:14 26:21) f (position 26:20 26:21) (type
+      (value-type (position 26:14 26:19) float)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:23 38:2)
+      (if (position 27:5 37:6)
+        (binary-expr (position 27:8 27:16) ==
+          (simple-var-ref (position 27:8 27:9) f (position 27:8 27:9))
+          (literal (position 27:13 27:16) 0.0))
+        (block-stmt (position 27:17 34:6)
+          (if (position 28:9 33:10)
+            (binary-expr (position 28:12 28:32) ==
+              (binary-expr (position 28:12 28:19) /
+                (literal (position 28:12 28:15) 1.0)
+                (simple-var-ref (position 28:18 28:19) f (position 28:18 28:19)))
+              (binary-expr (position 28:23 28:32) /
+                (literal (position 28:23 28:26) 2.0)
+                (literal (position 28:29 28:32) 0.0)))
+            (block-stmt (position 28:33 30:10)
+              (expression-stmt (position 29:13 29:41)
+                (invocation (position 29:13 29:40) io (position 29:13 29:15) println (position 29:16 29:23) (
+                  (literal (position 29:24 29:39) positive zero))))) (
+            (if (position 31:14 33:10)
+              (binary-expr (position 31:17 31:38) ==
+                (binary-expr (position 31:17 31:24) /
+                  (literal (position 31:17 31:20) 3.0)
+                  (simple-var-ref (position 31:23 31:24) f (position 31:23 31:24)))
+                (binary-expr (position 31:28 31:38) /
+                  (literal (position 31:28 31:31) 4.0)
+                  (unary-expr (position 31:34 31:38) -
+                    (literal (position 31:35 31:38) 0.0))))
+              (block-stmt (position 31:39 33:10)
+                (expression-stmt (position 32:13 32:41)
+                  (invocation (position 32:13 32:40) io (position 32:13 32:15) println (position 32:16 32:23) (
+                    (literal (position 32:24 32:39) negative zero))))) ())))) (
+        (block-stmt (position 35:10 37:6)
+          (expression-stmt (position 36:9 36:32)
+            (invocation (position 36:9 36:31) io (position 36:9 36:11) println (position 36:12 36:19) (
+              (literal (position 36:20 36:30) non-zero))))))))))

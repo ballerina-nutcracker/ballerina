@@ -1,36 +1,38 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition foo
-    (variable bar (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal bar))
-          (literal 5))))
-    (resource-function get name:test
-      (param bar
-        (value-type string))
-      (value-type null)
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref bar))))
-        (expression-stmt
-          (invocation io println (
-            (index-based-access
-              (simple-var-ref self)
-              (literal bar))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type foo)) (expr
-          (new ()))))
-      (expression-stmt
-        (client-resource-access get expr:
-          (simple-var-ref f) name:test computed:
-          (literal a))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 21:1 28:2) foo (position 21:14 21:17)
+    (variable (position 22:5 22:25) bar (position 22:17 22:20) (type
+      (value-type (position 22:13 22:16) int)))
+    (function (position 21:1 28:2) init (position <built-in>) () ()
+      (block-function-body (position 21:1 28:2)
+        (assignment (position 22:23 22:24)
+          (index-based-access (position 22:23 22:24)
+            (simple-var-ref (position 22:23 22:24) self (position <built-in>))
+            (literal (position 22:23 22:24) bar))
+          (literal (position 22:23 22:24) 5))))
+    (resource-function (position 24:5 27:6) get (position 24:23 24:26) name:test (position 24:27 24:31)
+      (param (position 24:32 24:44) bar
+        (value-type (position 24:33 24:39) string))
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null))
+      (block-function-body (position 24:47 27:6)
+        (expression-stmt (position 25:9 25:25)
+          (invocation (position 25:9 25:24) io (position 25:9 25:11) println (position 25:12 25:19) (
+            (simple-var-ref (position 25:20 25:23) bar (position 25:20 25:23)))))
+        (expression-stmt (position 26:9 26:30)
+          (invocation (position 26:9 26:29) io (position 26:9 26:11) println (position 26:12 26:19) (
+            (index-based-access (position 26:20 26:28)
+              (simple-var-ref (position 26:20 26:24) self (position 26:20 26:24))
+              (literal (position 26:20 26:28) bar))))))))
+  (function (position 30:1 33:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 33:2)
+      (var-def (position 31:5 31:20)
+        (variable (position 31:5 31:20) f (position 31:9 31:10) (type
+          (user-defined-type (position 31:5 31:8) foo (position 31:5 31:8))) (expr
+          (new (position 31:13 31:19) ()))))
+      (expression-stmt (position 32:5 32:20)
+        (client-resource-access (position 32:5 32:19) get expr:
+          (simple-var-ref (position 32:5 32:6) f (position 32:5 32:6)) name:test (position 32:9 32:13) computed: (position 32:14 32:19)
+          (literal (position 32:15 32:18) a))))))

@@ -17,12 +17,12 @@
 
 enum Colour { G = } // @error
 -- ast --
-(package
-  (const G enum-member (
-    (value-type string)) (
-    (simple-var-ref (bad-identifier))))
-  (type-definition Colour enum
-    (user-defined-type G)))
+(package (position unknown)
+  (const (position 17:15 17:19) G (position 17:15 17:17) enum-member (
+    (value-type (position <built-in>) string)) (
+    (simple-var-ref (position 17:19 17:19) (bad-identifier) (position 17:19 17:19))))
+  (type-definition (position 1:1 18:1) Colour (position 17:6 17:13) enum
+    (user-defined-type (position 17:15 17:17) G (position 17:15 17:17))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> enum-empty-e.bal:17:19

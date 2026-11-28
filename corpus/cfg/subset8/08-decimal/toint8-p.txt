@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (value-type decimal)) (expr
-        (literal 9223372036854775807.5))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (simple-var-ref d)
-          (value-type int)))))
+    (var-def (position 20:5 20:40)
+      (variable (position 20:5 20:40) d (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) decimal)) (expr
+        (literal (position 20:17 20:39) 9223372036854775807.5))))
+    (expression-stmt (position 21:5 21:24)
+      (invocation (position 21:5 21:23) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-conversion-expr (position 21:16 21:22)
+          (simple-var-ref (position 21:21 21:22) d (position 21:21 21:22))
+          (value-type (position 21:17 21:20) int)))))
   )
 )

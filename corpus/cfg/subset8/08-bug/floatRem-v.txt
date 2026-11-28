@@ -1,86 +1,86 @@
 (getFloat
   (bb0 () (bb1)
-    (var-def
-      (variable buffer (type
-        (array-type
-          (value-type float) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 5.5)
-          (literal 3.3)
-          (literal 7.5)
-          (literal 9.5)
-          (literal 10.54)))))
-    (var-def
-      (variable currentVal (type
-        (value-type float)) (expr
-        (literal 0))))
-    (var-def
-      (variable bufferSize (type
-        (value-type int)) (expr
-        (invocation lang.array length (
-          (simple-var-ref buffer))))))
-    (var-def
-      (variable currentIndex (type
-        (value-type int)) (expr
-        (binary-expr %
-          (group-expr
-            (binary-expr +
-              (simple-var-ref seed)
-              (simple-var-ref seed)))
-          (simple-var-ref bufferSize)))))
+    (var-def (position 29:5 29:55)
+      (variable (position 29:5 29:55) buffer (position 29:13 29:19) (type
+        (array-type (position 29:5 29:12)
+          (value-type (position 29:5 29:10) float) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 29:22 29:54)
+          (literal (position 29:23 29:26) 1)
+          (literal (position 29:28 29:31) 5.5)
+          (literal (position 29:33 29:36) 3.3)
+          (literal (position 29:38 29:41) 7.5)
+          (literal (position 29:43 29:46) 9.5)
+          (literal (position 29:48 29:53) 10.54)))))
+    (var-def (position 30:5 30:26)
+      (variable (position 30:5 30:26) currentVal (position 30:11 30:21) (type
+        (value-type (position 30:5 30:10) float)) (expr
+        (literal (position 30:24 30:25) 0))))
+    (var-def (position 31:5 31:38)
+      (variable (position 31:5 31:38) bufferSize (position 31:9 31:19) (type
+        (value-type (position 31:5 31:8) int)) (expr
+        (invocation (position 31:22 31:37) lang.array (position 31:22 31:37) length (position 31:29 31:35) (
+          (simple-var-ref (position 31:22 31:28) buffer (position 31:22 31:28)))))))
+    (var-def (position 32:5 32:51)
+      (variable (position 32:5 32:51) currentIndex (position 32:9 32:21) (type
+        (value-type (position 32:5 32:8) int)) (expr
+        (binary-expr (position 32:24 32:50) %
+          (group-expr (position 32:24 32:37)
+            (binary-expr (position 32:25 32:36) +
+              (simple-var-ref (position 32:25 32:29) seed (position 32:25 32:29))
+              (simple-var-ref (position 32:32 32:36) seed (position 32:32 32:36))))
+          (simple-var-ref (position 32:40 32:50) bufferSize (position 32:40 32:50))))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref iterations))
-    (var-def
-      (variable _ (type
-        (value-type int))))
+    (binary-expr (position 33:22 33:38) ..<
+      (literal (position 33:22 33:23) 0)
+      (simple-var-ref (position 33:28 33:38) iterations (position 33:28 33:38)))
+    (var-def (position 33:13 33:18)
+      (variable (position 33:13 33:18) _ (position 33:17 33:18) (type
+        (value-type (position 33:13 33:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref currentVal)
-      (index-based-access
-        (simple-var-ref buffer)
-        (simple-var-ref currentIndex)))
-    (assignment
-      (simple-var-ref currentIndex)
-      (binary-expr %
-        (group-expr
-          (binary-expr +
-            (simple-var-ref currentIndex)
-            (simple-var-ref seed)))
-        (simple-var-ref bufferSize)))
+    (compound-assignment (position 34:9 34:44) +
+      (simple-var-ref (position 34:9 34:19) currentVal (position 34:9 34:19))
+      (index-based-access (position 34:23 34:43)
+        (simple-var-ref (position 34:23 34:29) buffer (position 34:23 34:29))
+        (simple-var-ref (position 34:30 34:42) currentIndex (position 34:30 34:42))))
+    (assignment (position 35:9 35:59)
+      (simple-var-ref (position 35:9 35:21) currentIndex (position 35:9 35:21))
+      (binary-expr (position 35:24 35:58) %
+        (group-expr (position 35:24 35:45)
+          (binary-expr (position 35:25 35:44) +
+            (simple-var-ref (position 35:25 35:37) currentIndex (position 35:25 35:37))
+            (simple-var-ref (position 35:40 35:44) seed (position 35:40 35:44))))
+        (simple-var-ref (position 35:48 35:58) bufferSize (position 35:48 35:58))))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref currentVal))
+    (return (position 37:5 37:23)
+      (simple-var-ref (position 37:12 37:22) currentVal (position 37:12 37:22)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (value-type float)) (expr
-        (invocation getFloat (
-          (literal 5)
-          (literal 100000))))))
-    (var-def
-      (variable b (type
-        (value-type float)) (expr
-        (invocation getFloat (
-          (literal 89)
-          (literal 20000))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr %
-          (simple-var-ref a)
-          (simple-var-ref b)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr %
-          (simple-var-ref b)
-          (simple-var-ref a)))))
+    (var-def (position 20:5 20:35)
+      (variable (position 20:5 20:35) a (position 20:11 20:12) (type
+        (value-type (position 20:5 20:10) float)) (expr
+        (invocation (position 20:15 20:34) getFloat (position 20:15 20:23) (
+          (literal (position 20:24 20:25) 5)
+          (literal (position 20:27 20:33) 100000))))))
+    (var-def (position 21:5 21:35)
+      (variable (position 21:5 21:35) b (position 21:11 21:12) (type
+        (value-type (position 21:5 21:10) float)) (expr
+        (invocation (position 21:15 21:34) getFloat (position 21:15 21:23) (
+          (literal (position 21:24 21:26) 89)
+          (literal (position 21:28 21:33) 20000))))))
+    (expression-stmt (position 22:5 22:23)
+      (invocation (position 22:5 22:22) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:21) %
+          (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+          (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))))
+    (expression-stmt (position 23:5 23:23)
+      (invocation (position 23:5 23:22) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:21) %
+          (simple-var-ref (position 23:16 23:17) b (position 23:16 23:17))
+          (simple-var-ref (position 23:20 23:21) a (position 23:20 23:21))))))
   )
 )

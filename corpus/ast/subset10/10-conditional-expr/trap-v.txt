@@ -1,68 +1,70 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function panicValue () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal boom))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable selected (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (ternary-expr
-                (literal true)
-                (invocation panicValue ())
-                (literal 1)))))))
-      (var-def
-        (variable unselected (type
-          (value-type int)) (expr
-          (ternary-expr
-            (literal false)
-            (invocation panicValue ())
-            (literal 2)))))
-      (var-def
-        (variable trueArmTrap (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (ternary-expr
-            (literal true)
-            (trap-expr
-              (invocation panicValue ()))
-            (literal 3)))))
-      (var-def
-        (variable falseArmTrap (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (ternary-expr
-            (literal false)
-            (literal 4)
-            (trap-expr
-              (invocation panicValue ()))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref selected)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref unselected))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trueArmTrap)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref falseArmTrap)
-            (error-type))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:59) panicValue (position 19:10 19:20) () (
+    (return-type-desc (position 19:31 19:34)
+      (value-type (position 19:31 19:34) int)))
+    (block-function-body (position 19:35 19:59)
+      (panic (position 19:37 19:57)
+        (error-constructor-expr (position 19:43 19:56) (
+          (literal (position 19:49 19:55) boom))))))
+  (function (position 21:1 30:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 30:2)
+      (var-def (position 22:5 22:57)
+        (variable (position 22:5 22:57) selected (position 22:15 22:23) (type
+          (union-type (position 22:5 22:14)
+            (value-type (position 22:5 22:8) int)
+            (error-type (position 22:9 22:14)))) (expr
+          (trap-expr (position 22:26 22:56)
+            (group-expr (position 22:31 22:56)
+              (ternary-expr (position 22:32 22:55)
+                (literal (position 22:32 22:36) true)
+                (invocation (position 22:39 22:51) panicValue (position 22:39 22:49) ())
+                (literal (position 22:54 22:55) 1)))))))
+      (var-def (position 23:5 23:47)
+        (variable (position 23:5 23:47) unselected (position 23:9 23:19) (type
+          (value-type (position 23:5 23:8) int)) (expr
+          (ternary-expr (position 23:22 23:46)
+            (literal (position 23:22 23:27) false)
+            (invocation (position 23:30 23:42) panicValue (position 23:30 23:40) ())
+            (literal (position 23:45 23:46) 2)))))
+      (var-def (position 24:5 24:58)
+        (variable (position 24:5 24:58) trueArmTrap (position 24:15 24:26) (type
+          (union-type (position 24:5 24:14)
+            (value-type (position 24:5 24:8) int)
+            (error-type (position 24:9 24:14)))) (expr
+          (ternary-expr (position 24:29 24:57)
+            (literal (position 24:29 24:33) true)
+            (trap-expr (position 24:36 24:53)
+              (invocation (position 24:41 24:53) panicValue (position 24:41 24:51) ()))
+            (literal (position 24:56 24:57) 3)))))
+      (var-def (position 25:5 25:60)
+        (variable (position 25:5 25:60) falseArmTrap (position 25:15 25:27) (type
+          (union-type (position 25:5 25:14)
+            (value-type (position 25:5 25:8) int)
+            (error-type (position 25:9 25:14)))) (expr
+          (ternary-expr (position 25:30 25:59)
+            (literal (position 25:30 25:35) false)
+            (literal (position 25:38 25:39) 4)
+            (trap-expr (position 25:42 25:59)
+              (invocation (position 25:47 25:59) panicValue (position 25:47 25:57) ()))))))
+      (expression-stmt (position 26:5 26:35)
+        (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:33)
+            (simple-var-ref (position 26:16 26:24) selected (position 26:16 26:24))
+            (error-type (position 26:28 26:33))))))
+      (expression-stmt (position 27:5 27:28)
+        (invocation (position 27:5 27:27) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:26) unselected (position 27:16 27:26)))))
+      (expression-stmt (position 28:5 28:38)
+        (invocation (position 28:5 28:37) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:36)
+            (simple-var-ref (position 28:16 28:27) trueArmTrap (position 28:16 28:27))
+            (error-type (position 28:31 28:36))))))
+      (expression-stmt (position 29:5 29:39)
+        (invocation (position 29:5 29:38) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:37)
+            (simple-var-ref (position 29:16 29:28) falseArmTrap (position 29:16 29:28))
+            (error-type (position 29:32 29:37)))))))))

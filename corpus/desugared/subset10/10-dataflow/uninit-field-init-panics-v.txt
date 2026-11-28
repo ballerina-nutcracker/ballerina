@@ -1,19 +1,21 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition Foo
-    (variable a (type
-      (value-type int)))
-    (variable b (type
-      (value-type int)))
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal always)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal ok)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 26:2) Foo (position 19:7 19:10)
+    (variable (position 20:5 20:11) a (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)))
+    (variable (position 21:5 21:11) b (position 21:9 21:10) (type
+      (value-type (position 21:5 21:8) int)))
+    (function (position 23:5 25:6) init (position 23:14 23:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:21 25:6)
+        (panic (position 24:9 24:31)
+          (error-constructor-expr (position 24:15 24:30) (
+            (literal (position 24:21 24:29) always)))))))
+  (function (position 28:1 30:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 30:2)
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (literal (position 29:16 29:20) ok)))))))

@@ -1,31 +1,32 @@
-(package
-  (import-package ballerina io (as io))
-  (variable counter (type
-    (value-type int)))
-  (variable xs (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref counter)
-        (literal 0))
-      (assignment
-        (simple-var-ref xs)
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref counter))))))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref xs)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:26) counter (position 19:14 19:21) (type
+    (value-type (position 19:10 19:13) int)))
+  (variable (position 20:1 20:31) xs (position 20:16 20:18) (type
+    (array-type (position 20:10 20:15)
+      (value-type (position 20:10 20:13) int) dimensions: 1 ([]))))
+  (function (position 19:24 19:25) init (position <built-in>) () ()
+    (block-function-body (position 19:24 19:25)
+      (assignment (position 19:24 19:25)
+        (simple-var-ref (position 19:24 19:25) counter (position 19:14 19:21))
+        (literal (position 19:24 19:25) 0))
+      (assignment (position 20:21 20:30)
+        (simple-var-ref (position 20:21 20:30) xs (position 20:16 20:18))
+        (list-constructor-expr (position 20:21 20:30)
+          (literal (position 20:22 20:23) 1)
+          (literal (position 20:25 20:26) 2)
+          (literal (position 20:28 20:29) 3)))))
+  (function (position 22:1 29:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 29:2)
+      (lock (position 23:5 25:6)
+        (block-stmt (position 23:10 25:6)
+          (expression-stmt (position 24:9 24:29)
+            (invocation (position 24:9 24:28) io (position 24:9 24:11) println (position 24:12 24:19) (
+              (simple-var-ref (position 24:20 24:27) counter (position 24:20 24:27)))))))
+      (lock (position 26:5 28:6)
+        (block-stmt (position 26:10 28:6)
+          (expression-stmt (position 27:9 27:24)
+            (invocation (position 27:9 27:23) io (position 27:9 27:11) println (position 27:12 27:19) (
+              (simple-var-ref (position 27:20 27:22) xs (position 27:20 27:22))))))))))

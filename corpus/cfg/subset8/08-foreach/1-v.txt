@@ -1,61 +1,62 @@
 (NumberGenerator
   (iterator
     (bb0 () ()
-      (return
-        (new ()))
+      (return (position 36:9 36:20)
+        (new (position 36:16 36:19) ()))
     )
   )
 )
 (NumberIterator
   (next
     (bb0 () (bb1 bb2)
-      (binary-expr >=
-        (field-based-access idx
-          (simple-var-ref self))
-        (literal 3))
+      (binary-expr (position 24:12 24:25) >=
+        (field-based-access (position 24:12 24:20) idx (position 24:17 24:20)
+          (simple-var-ref (position 24:12 24:16) self (position 24:12 24:16)))
+        (literal (position 24:24 24:25) 3))
     )
     (bb1 (bb0) ()
-      (return
-        (literal <nil>))
+      (return (position 25:13 25:23)
+        (literal (position 25:20 25:22) <nil>))
     )
     (bb2 (bb0) ()
-      (var-def
-        (variable val (type
-          (value-type int)) (expr
-          (index-based-access
-            (field-based-access items
-              (simple-var-ref self))
-            (field-based-access idx
-              (simple-var-ref self))))))
-      (compound-assignment +
-        (field-based-access idx
-          (simple-var-ref self))
-        (literal 1))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (simple-var-ref val))))
+      (var-def (position 27:9 27:40)
+        (variable (position 27:9 27:40) val (position 27:13 27:16) (type
+          (value-type (position 27:9 27:12) int)) (expr
+          (index-based-access (position 27:19 27:39)
+            (field-based-access (position 27:19 27:29) items (position 27:24 27:29)
+              (simple-var-ref (position 27:19 27:23) self (position 27:19 27:23)))
+            (field-based-access (position 27:30 27:38) idx (position 27:35 27:38)
+              (simple-var-ref (position 27:30 27:34) self (position 27:30 27:34)))))))
+      (compound-assignment (position 28:9 28:23) +
+        (field-based-access (position 28:9 28:17) idx (position 28:14 28:17)
+          (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)))
+        (literal (position 28:21 28:22) 1))
+      (return (position 29:9 29:29)
+        (mapping-constructor-expr (position 29:16 29:28)
+          (key-value (position 29:17 29:27)
+            (key (position 29:17 29:22)
+              (literal (position 29:17 29:22) value))
+            (simple-var-ref (position 29:24 29:27) val (position 29:24 29:27)))))
     )
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable gen (type
-        (user-defined-type NumberGenerator)) (expr
-        (new ()))))
+    (var-def (position 41:5 41:31)
+      (variable (position 41:5 41:31) gen (position 41:21 41:24) (type
+        (user-defined-type (position 41:5 41:20) NumberGenerator (position 41:5 41:20))) (expr
+        (new (position 41:27 41:30) ()))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref gen)
-    (var-def
-      (variable val (type
-        (value-type int))))
+    (simple-var-ref (position 42:24 42:27) gen (position 42:24 42:27))
+    (var-def (position 42:13 42:20)
+      (variable (position 42:13 42:20) val (position 42:17 42:20) (type
+        (value-type (position 42:13 42:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (expression-stmt (position 43:9 43:25)
+      (invocation (position 43:9 43:24) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (simple-var-ref (position 43:20 43:23) val (position 43:20 43:23)))))
   )
   (bb3 (bb1) ())
 )

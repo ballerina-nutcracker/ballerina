@@ -1,70 +1,71 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 3)
-            (literal 1)
-            (literal 2)
-            (literal 1)))))
-      (var-def
-        (variable asc (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (order-by-clause
-              (order-key ascending
-                (simple-var-ref x)))
-            (select-clause
-              (simple-var-ref x))))))
-      (var-def
-        (variable desc (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (order-by-clause
-              (order-key descending
-                (simple-var-ref x)))
-            (select-clause
-              (simple-var-ref x))))))
-      (var-def
-        (variable filtered (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (order-by-clause
-              (order-key descending
-                (simple-var-ref x)))
-            (where-clause
-              (binary-expr >
-                (simple-var-ref x)
-                (literal 1)))
-            (select-clause
-              (simple-var-ref x))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref asc))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref desc))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref filtered)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 34:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 34:2)
+      (var-def (position 20:5 20:29)
+        (variable (position 20:5 20:29) xs (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:28)
+            (literal (position 20:17 20:18) 3)
+            (literal (position 20:20 20:21) 1)
+            (literal (position 20:23 20:24) 2)
+            (literal (position 20:26 20:27) 1)))))
+      (var-def (position 21:5 23:18)
+        (variable (position 21:5 23:18) asc (position 21:11 21:14) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 21:17 23:17)
+            (from-clause (position 21:17 21:33)
+              (var-def (position 21:22 21:27)
+                (variable (position 21:22 21:27) x (position 21:26 21:27)))
+              (simple-var-ref (position 21:31 21:33) xs (position 21:31 21:33)))
+            (order-by-clause (position 22:9 22:29)
+              (order-key (position 22:18 22:29) ascending
+                (simple-var-ref (position 22:18 22:19) x (position 22:18 22:19))))
+            (select-clause (position 23:9 23:17)
+              (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17)))))))
+      (var-def (position 24:5 26:18)
+        (variable (position 24:5 26:18) desc (position 24:11 24:15) (type
+          (array-type (position 24:5 24:10)
+            (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 24:18 26:17)
+            (from-clause (position 24:18 24:34)
+              (var-def (position 24:23 24:28)
+                (variable (position 24:23 24:28) x (position 24:27 24:28)))
+              (simple-var-ref (position 24:32 24:34) xs (position 24:32 24:34)))
+            (order-by-clause (position 25:9 25:30)
+              (order-key (position 25:18 25:30) descending
+                (simple-var-ref (position 25:18 25:19) x (position 25:18 25:19))))
+            (select-clause (position 26:9 26:17)
+              (simple-var-ref (position 26:16 26:17) x (position 26:16 26:17)))))))
+      (var-def (position 27:5 30:18)
+        (variable (position 27:5 30:18) filtered (position 27:11 27:19) (type
+          (array-type (position 27:5 27:10)
+            (value-type (position 27:5 27:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 27:22 30:17)
+            (from-clause (position 27:22 27:38)
+              (var-def (position 27:27 27:32)
+                (variable (position 27:27 27:32) x (position 27:31 27:32)))
+              (simple-var-ref (position 27:36 27:38) xs (position 27:36 27:38)))
+            (order-by-clause (position 28:9 28:30)
+              (order-key (position 28:18 28:30) descending
+                (simple-var-ref (position 28:18 28:19) x (position 28:18 28:19))))
+            (where-clause (position 29:9 29:20)
+              (binary-expr (position 29:15 29:20) >
+                (simple-var-ref (position 29:15 29:16) x (position 29:15 29:16))
+                (literal (position 29:19 29:20) 1)))
+            (select-clause (position 30:9 30:17)
+              (simple-var-ref (position 30:16 30:17) x (position 30:16 30:17)))))))
+      (expression-stmt (position 31:5 31:21)
+        (invocation (position 31:5 31:20) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:19) asc (position 31:16 31:19)))))
+      (expression-stmt (position 32:5 32:22)
+        (invocation (position 32:5 32:21) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:20) desc (position 32:16 32:20)))))
+      (expression-stmt (position 33:5 33:26)
+        (invocation (position 33:5 33:25) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:24) filtered (position 33:16 33:24))))))))

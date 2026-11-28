@@ -1,53 +1,58 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (named-worker w1 (
-        (value-type int))
-        (block-function-body
-          (return
-            (literal 1))))
-      (named-worker w2 (
-        (value-type string))
-        (block-function-body
-          (return
-            (literal two))))
-      (named-worker w3 (
-        (value-type int))
-        (block-function-body
-          (return
-            (literal 3))))
-      (named-worker w4 (
-        (value-type int))
-        (block-function-body
-          (return
-            (literal 3))))
-      (var-def
-        (variable multiple (type
-          (record-type
-            (field w1
-              (value-type int))
-            (field w2
-              (value-type string)))) (expr
-          (multiple-wait-action w1
-            (simple-var-ref w1) w2
-            (simple-var-ref w2)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access w1
-            (simple-var-ref multiple)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access w2
-            (simple-var-ref multiple)))))
-      (var-def
-        (variable alternate (type
-          (value-type int)) (expr
-          (alternate-wait-action
-            (simple-var-ref w3)
-            (simple-var-ref w4)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref alternate)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 44:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 44:2)
+      (named-worker (position 20:5 22:6) w1 (
+        (return-type-desc (position 20:23 20:26)
+          (value-type (position 20:23 20:26) int)))
+        (block-function-body (position 20:27 22:6)
+          (return (position 21:9 21:18)
+            (literal (position 21:16 21:17) 1))))
+      (named-worker (position 23:5 25:6) w2 (
+        (return-type-desc (position 23:23 23:29)
+          (value-type (position 23:23 23:29) string)))
+        (block-function-body (position 23:30 25:6)
+          (return (position 24:9 24:22)
+            (literal (position 24:16 24:21) two))))
+      (named-worker (position 26:5 28:6) w3 (
+        (return-type-desc (position 26:23 26:26)
+          (value-type (position 26:23 26:26) int)))
+        (block-function-body (position 26:27 28:6)
+          (return (position 27:9 27:18)
+            (literal (position 27:16 27:17) 3))))
+      (named-worker (position 29:5 31:6) w4 (
+        (return-type-desc (position 29:23 29:26)
+          (value-type (position 29:23 29:26) int)))
+        (block-function-body (position 29:27 31:6)
+          (return (position 30:9 30:18)
+            (literal (position 30:16 30:17) 3))))
+      (var-def (position 33:5 36:33)
+        (variable (position 33:5 36:33) multiple (position 36:8 36:16) (type
+          (record-type (position 33:5 36:7)
+            (field (position 34:9 34:16) w1
+              (value-type (position 34:9 34:12) int))
+            (field (position 35:9 35:19) w2
+              (value-type (position 35:9 35:15) string)))) (expr
+          (multiple-wait-action (position 36:19 36:32) w1
+            (simple-var-ref (position 36:25 36:27) w1 (position 36:25 36:27)) w2
+            (simple-var-ref (position 36:29 36:31) w2 (position 36:29 36:31))))))
+      (expression-stmt (position 37:5 37:29)
+        (invocation (position 37:5 37:28) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (field-based-access (position 37:16 37:27) w1 (position 37:25 37:27)
+            (simple-var-ref (position 37:16 37:24) multiple (position 37:16 37:24))))))
+      (expression-stmt (position 38:5 38:29)
+        (invocation (position 38:5 38:28) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (field-based-access (position 38:16 38:27) w2 (position 38:25 38:27)
+            (simple-var-ref (position 38:16 38:24) multiple (position 38:16 38:24))))))
+      (var-def (position 42:5 42:34)
+        (variable (position 42:5 42:34) alternate (position 42:9 42:18) (type
+          (value-type (position 42:5 42:8) int)) (expr
+          (alternate-wait-action (position 42:21 42:33)
+            (simple-var-ref (position 42:26 42:28) w3 (position 42:26 42:28))
+            (simple-var-ref (position 42:31 42:33) w4 (position 42:31 42:33))))))
+      (expression-stmt (position 43:5 43:27)
+        (invocation (position 43:5 43:26) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:25) alternate (position 43:16 43:25))))))))

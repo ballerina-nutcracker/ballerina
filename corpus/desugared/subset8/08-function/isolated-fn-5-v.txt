@@ -1,45 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (function foo (
-    (variable x (type
-      (value-type int)) (expr
-      (simple-var-ref val)))
-    (variable y (type
-      (value-type int)) (expr
-      (binary-expr +
-        (simple-var-ref x)
-        (literal 1))))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref y))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation $default$0 ()))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation $default$1 (
-            (simple-var-ref $desugar$0))))))
-      (expression-stmt
-        (invocation foo (
-          (simple-var-ref $desugar$0)
-          (simple-var-ref $desugar$1))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (numeric-literal 5))))
-  (function $default$1 (
-    (variable x (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (literal 1))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 22:1 25:2) foo (position 22:19 22:22) (
+    (variable (position 22:23 22:34) x (position 22:27 22:28) (type
+      (value-type (position 22:23 22:26) int)) (expr
+      (simple-var-ref (position 22:31 22:34) val (position 22:31 22:34))))
+    (variable (position 22:36 22:49) y (position 22:40 22:41) (type
+      (value-type (position 22:36 22:39) int)) (expr
+      (binary-expr (position 22:44 22:49) +
+        (simple-var-ref (position 22:44 22:45) x (position 22:44 22:45))
+        (literal (position 22:48 22:49) 1))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:51 25:2)
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17)))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) y (position 24:16 24:17)))))))
+  (function (position 27:1 29:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 29:2)
+      (var-def (position 28:5 28:10)
+        (variable (position 28:5 28:10) $desugar$0 (position <built-in>) (expr
+          (invocation (position 28:5 28:10) $default$0 (position <built-in>) ()))))
+      (var-def (position 28:5 28:10)
+        (variable (position 28:5 28:10) $desugar$1 (position <built-in>) (expr
+          (invocation (position 28:5 28:10) $default$1 (position <built-in>) (
+            (simple-var-ref (position 28:5 28:10) $desugar$0 (position <built-in>)))))))
+      (expression-stmt (position 28:5 28:11)
+        (invocation (position 28:5 28:10) foo (position 28:5 28:8) (
+          (simple-var-ref (position 28:5 28:10) $desugar$0 (position <built-in>))
+          (simple-var-ref (position 28:5 28:10) $desugar$1 (position <built-in>)))))))
+  (function (position 22:31 22:34) $default$0 (position 22:31 22:34) () ()
+    (block-function-body (position 22:31 22:34)
+      (return (position 22:31 22:34)
+        (numeric-literal (position 22:31 22:34) 5))))
+  (function (position 22:44 22:49) $default$1 (position 22:44 22:49) (
+    (variable (position unknown) x (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 22:44 22:49)
+      (return (position 22:44 22:49)
+        (binary-expr (position 22:44 22:49) +
+          (simple-var-ref (position 22:44 22:45) x (position 22:44 22:45))
+          (literal (position 22:48 22:49) 1))))))

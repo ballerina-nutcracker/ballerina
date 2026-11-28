@@ -1,59 +1,87 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Meta
-    (intersection-type
-      (value-type readonly)
-      (record-type
-        (field name
-          (value-type string))
-        (field code
-          (value-type int)))))
-  (annotation fnInfo
-    (user-defined-type Meta)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Meta (position 19:6 19:10)
+    (intersection-type (position 19:11 22:3)
+      (value-type (position 19:11 19:19) readonly)
+      (record-type (position 19:22 22:3)
+        (field (position 20:5 20:17) name
+          (value-type (position 20:5 20:11) string))
+        (field (position 21:5 21:14) code
+          (value-type (position 21:5 21:8) int)))))
+  (annotation (position 24:1 24:36) fnInfo (position 24:17 24:23)
+    (user-defined-type (position 24:12 24:16) Meta (position 24:12 24:16))
     (attach-point function))
-  (annotation paramInfo
+  (annotation (position 25:1 25:35) paramInfo (position 25:12 25:21)
     (attach-point parameter))
-  (annotation constInfo const
-    (user-defined-type Meta)
+  (annotation (position 26:1 26:49) constInfo (position 26:23 26:32) const
+    (user-defined-type (position 26:18 26:22) Meta (position 26:18 26:22))
     (attach-point source const))
-  (annotation varInfo const
-    (user-defined-type Meta)
+  (annotation (position 27:1 27:45) varInfo (position 27:23 27:30) const
+    (user-defined-type (position 27:18 27:22) Meta (position 27:18 27:22))
     (attach-point source var))
-  (const LIMIT () (
-    (literal 10)))
-  (variable offset (type
-    (value-type int)) (expr
-    (literal 1)))
-  (function add (
-    (variable left (type
-      (value-type int)))
-    (variable right (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref left)
-          (simple-var-ref right))))
-    (annotation-attachment fnInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal add))
-        (key-value
-          (literal code)
-          (literal 3)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (literal 2)
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (simple-var-ref LIMIT)
-            (simple-var-ref offset))))))))
+  (const (position 29:1 30:18) LIMIT (position 30:7 30:12) () (
+    (literal (position 30:15 30:17) 10))
+    (annotation-attachment (position 29:1 29:36) constInfo (position 29:2 29:11)
+      (mapping-constructor-expr (position 29:12 29:36)
+        (key-value (position 29:13 29:26)
+          (key (position 29:13 29:17)
+            (literal (position 29:13 29:17) name))
+          (literal (position 29:19 29:26) limit))
+        (key-value (position 29:28 29:35)
+          (key (position 29:28 29:32)
+            (literal (position 29:28 29:32) code))
+          (literal (position 29:34 29:35) 1)))))
+  (variable (position 32:1 33:16) offset (position 33:5 33:11) (type
+    (value-type (position 33:1 33:4) int)) (expr
+    (literal (position 33:14 33:15) 1))
+    (annotation-attachment (position 32:1 32:35) varInfo (position 32:2 32:9)
+      (mapping-constructor-expr (position 32:10 32:35)
+        (key-value (position 32:11 32:25)
+          (key (position 32:11 32:15)
+            (literal (position 32:11 32:15) name))
+          (literal (position 32:17 32:25) offset))
+        (key-value (position 32:27 32:34)
+          (key (position 32:27 32:31)
+            (literal (position 32:27 32:31) code))
+          (literal (position 32:33 32:34) 2)))))
+  (function (position 36:1 38:2) add (position 36:10 36:13) (
+    (variable (position 36:14 36:33) left (position 36:29 36:33) (type
+      (value-type (position 36:25 36:28) int))
+      (annotation-attachment (position 36:14 36:24) paramInfo (position 36:15 36:24)
+        (literal (position 36:14 36:24) true)))
+    (variable (position 36:35 36:55) right (position 36:50 36:55) (type
+      (value-type (position 36:46 36:49) int))
+      (annotation-attachment (position 36:35 36:45) paramInfo (position 36:36 36:45)
+        (literal (position 36:35 36:45) true)))) (
+    (return-type-desc (position 36:65 36:68)
+      (value-type (position 36:65 36:68) int)))
+    (block-function-body (position 36:69 38:2)
+      (return (position 37:5 37:25)
+        (binary-expr (position 37:12 37:24) +
+          (simple-var-ref (position 37:12 37:16) left (position 37:12 37:16))
+          (simple-var-ref (position 37:19 37:24) right (position 37:19 37:24)))))
+    (annotation-attachment (position 35:1 35:31) fnInfo (position 35:2 35:8)
+      (mapping-constructor-expr (position 35:9 35:31)
+        (key-value (position 35:10 35:21)
+          (key (position 35:10 35:14)
+            (literal (position 35:10 35:14) name))
+          (literal (position 35:16 35:21) add))
+        (key-value (position 35:23 35:30)
+          (key (position 35:23 35:27)
+            (literal (position 35:23 35:27) code))
+          (literal (position 35:29 35:30) 3)))))
+  (function (position 40:1 43:2) main (position 40:17 40:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:24 43:2)
+      (expression-stmt (position 41:5 41:27)
+        (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:25) add (position 41:16 41:19) (
+            (literal (position 41:20 41:21) 2)
+            (literal (position 41:23 41:24) 3))))))
+      (expression-stmt (position 42:5 42:32)
+        (invocation (position 42:5 42:31) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (binary-expr (position 42:16 42:30) +
+            (simple-var-ref (position 42:16 42:21) LIMIT (position 42:16 42:21))
+            (simple-var-ref (position 42:24 42:30) offset (position 42:24 42:30)))))))))

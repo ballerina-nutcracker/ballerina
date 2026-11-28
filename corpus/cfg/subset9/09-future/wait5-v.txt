@@ -1,198 +1,198 @@
 (failure
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal failed))))
+    (return (position 27:5 27:28)
+      (error-constructor-expr (position 27:12 27:27) (
+        (literal (position 27:18 27:26) failed))))
   )
 )
 (identity
   (bb0 () ()
-    (return
-      (simple-var-ref value))
+    (return (position 31:5 31:18)
+      (simple-var-ref (position 31:12 31:17) value (position 31:12 31:17)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable numberFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation number ())))))
-    (var-def
-      (variable textFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type string))) (expr
-        (start-action
-          (invocation text ())))))
-    (var-def
-      (variable failureFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (error-type))) (expr
-        (start-action
-          (invocation failure ())))))
-    (var-def
-      (variable result (type
-        (record-type
-          (field numberFuture
-            (union-type
-              (value-type int)
-              (error-type)))
-          (field label
-            (union-type
-              (value-type string)
-              (error-type)))
-          (field failureFuture
-            (error-type)))) (expr
-        (multiple-wait-action numberFuture
-          (simple-var-ref numberFuture) label
-          (invocation identity (
-            (simple-var-ref textFuture))) failureFuture
-          (simple-var-ref failureFuture)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access numberFuture
-          (simple-var-ref result)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access label
-          (simple-var-ref result)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.error message (
-          (field-based-access failureFuture
-            (simple-var-ref result)))))))
-    (var-def
-      (variable repeated (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation number ())))))
-    (var-def
-      (variable repeatedResult (expr
-        (multiple-wait-action first
-          (simple-var-ref repeated) second
-          (simple-var-ref repeated)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref repeatedResult)
-          (literal first)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref repeatedResult)
-          (literal second)))))
-    (var-def
-      (variable inferredNumber (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation number ())))))
-    (var-def
-      (variable inferredText (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type string))) (expr
-        (start-action
-          (invocation text ())))))
-    (var-def
-      (variable inferred (expr
-        (multiple-wait-action number
-          (simple-var-ref inferredNumber) text
-          (simple-var-ref inferredText)))))
-    (var-def
-      (variable inferredNumberResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (field-based-access number
-          (simple-var-ref inferred)))))
-    (var-def
-      (variable inferredTextResult (type
-        (union-type
-          (value-type string)
-          (error-type))) (expr
-        (field-based-access text
-          (simple-var-ref inferred)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inferredNumberResult))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inferredTextResult))))
-    (var-def
-      (variable mapped (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation number ())))))
-    (var-def
-      (variable mappedResult (type
-        (constrained-type
-          (builtin-ref-type map)
-          (union-type
-            (value-type int)
-            (error-type)))) (expr
-        (multiple-wait-action value
-          (simple-var-ref mapped)))))
-    (assignment
-      (index-based-access
-        (simple-var-ref mappedResult)
-        (literal extra))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref mappedResult)
-          (literal extra)))))
-    (var-def
-      (variable open (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation number ())))))
-    (var-def
-      (variable openResult (type
-        (record-type
-          (field value
-            (union-type
-              (value-type int)
-              (error-type)))
+    (var-def (position 35:5 35:47)
+      (variable (position 35:5 35:47) numberFuture (position 35:17 35:29) (type
+        (constrained-type (position 35:5 35:16)
+          (builtin-ref-type (position 35:5 35:16) future)
+          (value-type (position 35:12 35:15) int))) (expr
+        (start-action (position 35:32 35:46)
+          (invocation (position 35:38 35:46) number (position 35:38 35:44) ())))))
+    (var-def (position 36:5 36:46)
+      (variable (position 36:5 36:46) textFuture (position 36:20 36:30) (type
+        (constrained-type (position 36:5 36:19)
+          (builtin-ref-type (position 36:5 36:19) future)
+          (value-type (position 36:12 36:18) string))) (expr
+        (start-action (position 36:33 36:45)
+          (invocation (position 36:39 36:45) text (position 36:39 36:43) ())))))
+    (var-def (position 37:5 37:51)
+      (variable (position 37:5 37:51) failureFuture (position 37:19 37:32) (type
+        (constrained-type (position 37:5 37:18)
+          (builtin-ref-type (position 37:5 37:18) future)
+          (error-type (position 37:12 37:17)))) (expr
+        (start-action (position 37:35 37:50)
+          (invocation (position 37:41 37:50) failure (position 37:41 37:48) ())))))
+    (var-def (position 38:5 42:81)
+      (variable (position 38:5 42:81) result (position 42:8 42:14) (type
+        (record-type (position 38:5 42:7)
+          (field (position 39:9 39:32) numberFuture
+            (union-type (position 39:9 39:18)
+              (value-type (position 39:9 39:12) int)
+              (error-type (position 39:13 39:18))))
+          (field (position 40:9 40:28) label
+            (union-type (position 40:9 40:21)
+              (value-type (position 40:9 40:15) string)
+              (error-type (position 40:16 40:21))))
+          (field (position 41:9 41:29) failureFuture
+            (error-type (position 41:9 41:14))))) (expr
+        (multiple-wait-action (position 42:17 42:80) numberFuture
+          (simple-var-ref (position 42:23 42:35) numberFuture (position 42:23 42:35)) label
+          (invocation (position 42:44 42:64) identity (position 42:44 42:52) (
+            (simple-var-ref (position 42:53 42:63) textFuture (position 42:53 42:63)))) failureFuture
+          (simple-var-ref (position 42:66 42:79) failureFuture (position 42:66 42:79))))))
+    (expression-stmt (position 43:5 43:37)
+      (invocation (position 43:5 43:36) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (field-based-access (position 43:16 43:35) numberFuture (position 43:23 43:35)
+          (simple-var-ref (position 43:16 43:22) result (position 43:16 43:22))))))
+    (expression-stmt (position 44:5 44:30)
+      (invocation (position 44:5 44:29) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (field-based-access (position 44:16 44:28) label (position 44:23 44:28)
+          (simple-var-ref (position 44:16 44:22) result (position 44:16 44:22))))))
+    (expression-stmt (position 45:5 45:48)
+      (invocation (position 45:5 45:47) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (invocation (position 45:16 45:46) lang.error (position 45:16 45:46) message (position 45:37 45:44) (
+          (field-based-access (position 45:16 45:36) failureFuture (position 45:23 45:36)
+            (simple-var-ref (position 45:16 45:22) result (position 45:16 45:22))))))))
+    (var-def (position 47:5 47:43)
+      (variable (position 47:5 47:43) repeated (position 47:17 47:25) (type
+        (constrained-type (position 47:5 47:16)
+          (builtin-ref-type (position 47:5 47:16) future)
+          (value-type (position 47:12 47:15) int))) (expr
+        (start-action (position 47:28 47:42)
+          (invocation (position 47:34 47:42) number (position 47:34 47:40) ())))))
+    (var-def (position 48:5 48:67)
+      (variable (position 48:5 48:67) repeatedResult (position 48:9 48:23) (expr
+        (multiple-wait-action (position 48:26 48:66) first
+          (simple-var-ref (position 48:39 48:47) repeated (position 48:39 48:47)) second
+          (simple-var-ref (position 48:57 48:65) repeated (position 48:57 48:65))))))
+    (expression-stmt (position 49:5 49:41)
+      (invocation (position 49:5 49:40) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (index-based-access (position 49:16 49:39)
+          (simple-var-ref (position 49:16 49:30) repeatedResult (position 49:16 49:30))
+          (literal (position 49:31 49:38) first)))))
+    (expression-stmt (position 50:5 50:42)
+      (invocation (position 50:5 50:41) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (index-based-access (position 50:16 50:40)
+          (simple-var-ref (position 50:16 50:30) repeatedResult (position 50:16 50:30))
+          (literal (position 50:31 50:39) second)))))
+    (var-def (position 52:5 52:49)
+      (variable (position 52:5 52:49) inferredNumber (position 52:17 52:31) (type
+        (constrained-type (position 52:5 52:16)
+          (builtin-ref-type (position 52:5 52:16) future)
+          (value-type (position 52:12 52:15) int))) (expr
+        (start-action (position 52:34 52:48)
+          (invocation (position 52:40 52:48) number (position 52:40 52:46) ())))))
+    (var-def (position 53:5 53:48)
+      (variable (position 53:5 53:48) inferredText (position 53:20 53:32) (type
+        (constrained-type (position 53:5 53:19)
+          (builtin-ref-type (position 53:5 53:19) future)
+          (value-type (position 53:12 53:18) string))) (expr
+        (start-action (position 53:35 53:47)
+          (invocation (position 53:41 53:47) text (position 53:41 53:45) ())))))
+    (var-def (position 54:5 54:70)
+      (variable (position 54:5 54:70) inferred (position 54:9 54:17) (expr
+        (multiple-wait-action (position 54:20 54:69) number
+          (simple-var-ref (position 54:34 54:48) inferredNumber (position 54:34 54:48)) text
+          (simple-var-ref (position 54:56 54:68) inferredText (position 54:56 54:68))))))
+    (var-def (position 55:5 55:54)
+      (variable (position 55:5 55:54) inferredNumberResult (position 55:15 55:35) (type
+        (union-type (position 55:5 55:14)
+          (value-type (position 55:5 55:8) int)
+          (error-type (position 55:9 55:14)))) (expr
+        (field-based-access (position 55:38 55:53) number (position 55:47 55:53)
+          (simple-var-ref (position 55:38 55:46) inferred (position 55:38 55:46))))))
+    (var-def (position 56:5 56:53)
+      (variable (position 56:5 56:53) inferredTextResult (position 56:18 56:36) (type
+        (union-type (position 56:5 56:17)
+          (value-type (position 56:5 56:11) string)
+          (error-type (position 56:12 56:17)))) (expr
+        (field-based-access (position 56:39 56:52) text (position 56:48 56:52)
+          (simple-var-ref (position 56:39 56:47) inferred (position 56:39 56:47))))))
+    (expression-stmt (position 57:5 57:38)
+      (invocation (position 57:5 57:37) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (simple-var-ref (position 57:16 57:36) inferredNumberResult (position 57:16 57:36)))))
+    (expression-stmt (position 58:5 58:36)
+      (invocation (position 58:5 58:35) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (simple-var-ref (position 58:16 58:34) inferredTextResult (position 58:16 58:34)))))
+    (var-def (position 60:5 60:41)
+      (variable (position 60:5 60:41) mapped (position 60:17 60:23) (type
+        (constrained-type (position 60:5 60:16)
+          (builtin-ref-type (position 60:5 60:16) future)
+          (value-type (position 60:12 60:15) int))) (expr
+        (start-action (position 60:26 60:40)
+          (invocation (position 60:32 60:40) number (position 60:32 60:38) ())))))
+    (var-def (position 61:5 61:56)
+      (variable (position 61:5 61:56) mappedResult (position 61:20 61:32) (type
+        (constrained-type (position 61:5 61:19)
+          (builtin-ref-type (position 61:5 61:19) map)
+          (union-type (position 61:9 61:18)
+            (value-type (position 61:9 61:12) int)
+            (error-type (position 61:13 61:18))))) (expr
+        (multiple-wait-action (position 61:35 61:55) value
+          (simple-var-ref (position 61:48 61:54) mapped (position 61:48 61:54))))))
+    (assignment (position 62:5 62:31)
+      (index-based-access (position 62:5 62:26)
+        (simple-var-ref (position 62:5 62:17) mappedResult (position 62:5 62:17))
+        (literal (position 62:18 62:25) extra))
+      (literal (position 62:29 62:30) 2))
+    (expression-stmt (position 63:5 63:39)
+      (invocation (position 63:5 63:38) io (position 63:5 63:7) println (position 63:8 63:15) (
+        (index-based-access (position 63:16 63:37)
+          (simple-var-ref (position 63:16 63:28) mappedResult (position 63:16 63:28))
+          (literal (position 63:29 63:36) extra)))))
+    (var-def (position 65:5 65:39)
+      (variable (position 65:5 65:39) open (position 65:17 65:21) (type
+        (constrained-type (position 65:5 65:16)
+          (builtin-ref-type (position 65:5 65:16) future)
+          (value-type (position 65:12 65:15) int))) (expr
+        (start-action (position 65:24 65:38)
+          (invocation (position 65:30 65:38) number (position 65:30 65:36) ())))))
+    (var-def (position 66:5 69:40)
+      (variable (position 66:5 69:40) openResult (position 69:8 69:18) (type
+        (record-type (position 66:5 69:7)
+          (field (position 67:9 67:25) value
+            (union-type (position 67:9 67:18)
+              (value-type (position 67:9 67:12) int)
+              (error-type (position 67:13 67:18))))
           (rest
-            (union-type
-              (value-type int)
-              (error-type))))) (expr
-        (multiple-wait-action value
-          (simple-var-ref open)))))
-    (assignment
-      (index-based-access
-        (simple-var-ref openResult)
-        (literal extra))
-      (literal 3))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref openResult)
-          (literal extra)))))
+            (union-type (position 68:9 68:18)
+              (value-type (position 68:9 68:12) int)
+              (error-type (position 68:13 68:18)))))) (expr
+        (multiple-wait-action (position 69:21 69:39) value
+          (simple-var-ref (position 69:34 69:38) open (position 69:34 69:38))))))
+    (assignment (position 70:5 70:29)
+      (index-based-access (position 70:5 70:24)
+        (simple-var-ref (position 70:5 70:15) openResult (position 70:5 70:15))
+        (literal (position 70:16 70:23) extra))
+      (literal (position 70:27 70:28) 3))
+    (expression-stmt (position 71:5 71:37)
+      (invocation (position 71:5 71:36) io (position 71:5 71:7) println (position 71:8 71:15) (
+        (index-based-access (position 71:16 71:35)
+          (simple-var-ref (position 71:16 71:26) openResult (position 71:16 71:26))
+          (literal (position 71:27 71:34) extra)))))
   )
 )
 (number
   (bb0 () ()
-    (return
-      (literal 42))
+    (return (position 19:5 19:15)
+      (literal (position 19:12 19:14) 42))
   )
 )
 (text
   (bb0 () ()
-    (return
-      (literal done))
+    (return (position 23:5 23:19)
+      (literal (position 23:12 23:18) done))
   )
 )

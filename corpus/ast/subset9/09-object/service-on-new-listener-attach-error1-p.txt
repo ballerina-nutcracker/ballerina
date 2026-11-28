@@ -1,54 +1,60 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (class-definition FailingListener
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (return
-          (error-constructor-expr (
-            (literal attach failed))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (service
+  (class-definition (position 17:1 36:2) FailingListener (position 17:7 17:22)
+    (function (position 18:5 22:6) attach (position 18:21 18:27) (
+      (variable (position 18:28 18:49) svc (position 18:46 18:49) (type
+        (object-type (position 18:28 18:45) service)))
+      (variable (position 18:51 18:70) attachPoint (position 18:54 18:65) (type
+        (value-type (position 18:51 18:53) null)) (expr
+        (literal (position 18:68 18:70) <nil>)))) (
+      (return-type-desc (position 18:80 18:86)
+        (union-type (position 18:80 18:86)
+          (error-type (position 18:80 18:85))
+          (value-type (position 18:85 18:86) null))))
+      (block-function-body (position 18:87 22:6)
+        (var-def (position 19:9 19:21)
+          (variable (position 19:9 19:21) _ (position 19:13 19:14) (expr
+            (simple-var-ref (position 19:17 19:20) svc (position 19:17 19:20)))))
+        (var-def (position 20:9 20:29)
+          (variable (position 20:9 20:29) _ (position 20:13 20:14) (expr
+            (simple-var-ref (position 20:17 20:28) attachPoint (position 20:17 20:28)))))
+        (return (position 21:9 21:39)
+          (error-constructor-expr (position 21:16 21:38) (
+            (literal (position 21:22 21:37) attach failed))))))
+    (function (position 24:5 26:6) detach (position 24:21 24:27) (
+      (variable (position 24:28 24:49) svc (position 24:46 24:49) (type
+        (object-type (position 24:28 24:45) service)))) (
+      (return-type-desc (position 24:59 24:65)
+        (union-type (position 24:59 24:65)
+          (error-type (position 24:59 24:64))
+          (value-type (position 24:64 24:65) null))))
+      (block-function-body (position 24:66 26:6)
+        (var-def (position 25:9 25:21)
+          (variable (position 25:9 25:21) _ (position 25:13 25:14) (expr
+            (simple-var-ref (position 25:17 25:20) svc (position 25:17 25:20)))))))
+    (function (position 31:5 32:6) gracefulStop (position 31:21 31:33) () (
+      (return-type-desc (position 31:44 31:50)
+        (union-type (position 31:44 31:50)
+          (error-type (position 31:44 31:49))
+          (value-type (position 31:49 31:50) null))))
+      (block-function-body (position 31:51 32:6)))
+    (function (position 34:5 35:6) immediateStop (position 34:21 34:34) () (
+      (return-type-desc (position 34:45 34:51)
+        (union-type (position 34:45 34:51)
+          (error-type (position 34:45 34:50))
+          (value-type (position 34:50 34:51) null))))
+      (block-function-body (position 34:52 35:6)))
+    (function (position 28:5 29:6) start (position 28:21 28:27) () (
+      (return-type-desc (position 28:38 28:44)
+        (union-type (position 28:38 28:44)
+          (error-type (position 28:38 28:43))
+          (value-type (position 28:43 28:44) null))))
+      (block-function-body (position 28:45 29:6))))
+  (service (position 38:1 39:2)
     (on
-    (new
-      (user-defined-type FailingListener) ())))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+    (new (position 38:12 38:33)
+      (user-defined-type (position 38:16 38:31) FailingListener (position 38:16 38:31)) ())))
+  (function (position 41:1 42:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 42:2))))

@@ -1,26 +1,27 @@
-(package
-  (import-package ballerina lang xml (as lang.xml))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (value-type xml)) (expr
-          (xml-element-literal root
-            (xml-element-literal item
-              (xml-text-literal A))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.xml map (
-          (invocation lang.xml elements (
-            (simple-var-ref value)
-            (literal <nil>)))
-          (lambda
-            (function $xmlStep$main$0 (
-              (variable $xmlStepItem)) ()
-              (expr-function-body
-                (invocation lang.xml $stepIndex (
-                  (invocation lang.xml getChildren (
-                    (simple-var-ref $xmlStepItem)))
-                  (unary-expr -
-                    (literal 1)))))))))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 18:9 18:20) lang (position 18:9 18:20) xml (position 18:9 18:20) (as lang.xml (position 18:9 18:20)))
+  (function (position 16:1 19:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 19:2)
+      (var-def (position 17:5 17:51)
+        (variable (position 17:5 17:51) value (position 17:9 17:14) (type
+          (value-type (position 17:5 17:8) xml)) (expr
+          (xml-element-literal (position 17:22 17:49) root
+            (xml-element-literal (position 17:28 17:42) item
+              (xml-text-literal (position 17:34 17:35) A))))))
+      (assignment (position 18:5 18:21)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:20) lang.xml (position 18:9 18:20) map (position 18:9 18:20) (
+          (invocation (position 18:9 18:20) lang.xml (position 18:9 18:20) elements (position 18:9 18:20) (
+            (simple-var-ref (position 18:9 18:14) value (position 18:9 18:14))
+            (literal (position 18:9 18:20) <nil>)))
+          (lambda (position 18:9 18:20)
+            (function (position 18:9 18:20) $xmlStep$main$0 (position 18:9 18:20) (
+              (variable (position 18:9 18:20) $xmlStepItem (position 18:9 18:20))) ()
+              (expr-function-body (position 18:9 18:20)
+                (invocation (position 18:16 18:20) lang.xml (position 18:16 18:20) $stepIndex (position 18:16 18:20) (
+                  (invocation (position 18:9 18:20) lang.xml (position 18:9 18:20) getChildren (position 18:9 18:20) (
+                    (simple-var-ref (position 18:9 18:20) $xmlStepItem (position 18:9 18:20))))
+                  (unary-expr (position 18:17 18:19) -
+                    (literal (position 18:18 18:19) 1)))))))))))))

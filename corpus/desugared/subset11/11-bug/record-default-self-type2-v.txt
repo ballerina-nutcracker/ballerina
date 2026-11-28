@@ -1,46 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition A
-    (union-type
-      (user-defined-type B)
-      (value-type int)))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field y
-        (value-type boolean)
-        (type-test-expr is
-          (group-expr
-            (type-conversion-expr
-              (literal 3)
-              (value-type anydata)))
-          (user-defined-type B)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (user-defined-type B)) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (simple-var-ref b))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (type-test-expr is
-          (group-expr
-            (type-conversion-expr
-              (literal 3)
-              (value-type anydata)))
-          (user-defined-type B))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:14) A (position 19:6 19:7)
+    (union-type (position 19:8 19:13)
+      (user-defined-type (position 19:8 19:9) B (position 19:8 19:9))
+      (value-type (position 19:10 19:13) int)))
+  (type-definition (position 21:1 24:4) B (position 21:6 21:7)
+    (record-type (position 21:8 24:3)
+      (field (position 22:5 22:15) x
+        (value-type (position 22:5 22:8) int)
+        (literal (position 22:13 22:14) 1))
+      (field (position 23:5 23:35) y
+        (value-type (position 23:5 23:12) boolean)
+        (type-test-expr is (position 23:17 23:34)
+          (group-expr (position 23:17 23:29)
+            (type-conversion-expr (position 23:18 23:28)
+              (literal (position 23:27 23:28) 3)
+              (value-type (position 23:19 23:26) anydata)))
+          (user-defined-type (position 23:33 23:34) B (position 23:33 23:34))))))
+  (function (position 26:1 30:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 30:2)
+      (var-def (position 27:5 27:14)
+        (variable (position 27:5 27:14) b (position 27:7 27:8) (type
+          (user-defined-type (position 27:5 27:6) B (position 27:5 27:6))) (expr
+          (mapping-constructor-expr (position 27:11 27:13)))))
+      (var-def (position 28:5 28:13)
+        (variable (position 28:5 28:13) a (position 28:7 28:8) (type
+          (user-defined-type (position 28:5 28:6) A (position 28:5 28:6))) (expr
+          (simple-var-ref (position 28:11 28:12) b (position 28:11 28:12)))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) a (position 29:16 29:17)))))))
+  (function (position 22:13 22:14) $default$0 (position 22:13 22:14) () ()
+    (block-function-body (position 22:13 22:14)
+      (return (position 22:13 22:14)
+        (literal (position 22:13 22:14) 1))))
+  (function (position 23:17 23:34) $default$1 (position 23:17 23:34) () ()
+    (block-function-body (position 23:17 23:34)
+      (return (position 23:17 23:34)
+        (type-test-expr is (position 23:17 23:34)
+          (group-expr (position 23:17 23:29)
+            (type-conversion-expr (position 23:18 23:28)
+              (literal (position 23:27 23:28) 3)
+              (value-type (position 23:19 23:26) anydata)))
+          (user-defined-type (position 23:33 23:34) B (position 23:33 23:34)))))))

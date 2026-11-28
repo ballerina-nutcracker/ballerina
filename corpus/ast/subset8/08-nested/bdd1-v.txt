@@ -1,575 +1,591 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b1 (type
-          (user-defined-type Bdd)) (expr
-          (invocation bddUnion (
-            (invocation bddAtom (
-              (literal 1)))
-            (invocation bddAtom (
-              (literal 2))))))))
-      (var-def
-        (variable b2 (type
-          (user-defined-type Bdd)) (expr
-          (invocation bddUnion (
-            (invocation bddAtom (
-              (literal 2)))
-            (invocation bddAtom (
-              (literal 1))))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref b1)
-            (simple-var-ref b2)))))
-      (var-def
-        (variable b3 (type
-          (user-defined-type Bdd)) (expr
-          (invocation bddIntersect (
-            (invocation bddAtom (
-              (literal 1)))
-            (invocation bddAtom (
-              (literal 2))))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref b1)
-            (simple-var-ref b3)))))))
-  (type-definition Bdd
-    (union-type
-      (user-defined-type BddNode)
-      (value-type boolean)))
-  (type-definition Atom
-    (value-type int))
-  (type-definition BddNode
-    (record-type
-      (field atom
-        (user-defined-type Atom))
-      (field left
-        (user-defined-type Bdd))
-      (field middle
-        (user-defined-type Bdd))
-      (field right
-        (user-defined-type Bdd))))
-  (function bddAtom (
-    (variable atom (type
-      (user-defined-type Atom)))) (
-    (user-defined-type BddNode))
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal atom)
-            (simple-var-ref atom))
-          (key-value
-            (literal left)
-            (literal true))
-          (key-value
-            (literal middle)
-            (literal false))
-          (key-value
-            (literal right)
-            (literal false))))))
-  (function bddUnion (
-    (variable b1 (type
-      (user-defined-type Bdd)))
-    (variable b2 (type
-      (user-defined-type Bdd)))) (
-    (user-defined-type Bdd))
-    (block-function-body
-      (if
-        (binary-expr ===
-          (simple-var-ref b1)
-          (simple-var-ref b2))
-        (block-stmt
-          (return
-            (simple-var-ref b1))) (
-        (if
-          (type-test-expr is
-            (simple-var-ref b1)
-            (value-type boolean))
-          (block-stmt
-            (if
-              (binary-expr ==
-                (simple-var-ref b1)
-                (literal true))
-              (block-stmt
-                (return
-                  (literal true))) ())
-            (block-stmt
-              (return
-                (simple-var-ref b2)))) (
-          (if
-            (type-test-expr is
-              (simple-var-ref b2)
-              (value-type boolean))
-            (block-stmt
-              (if
-                (binary-expr ==
-                  (simple-var-ref b2)
-                  (literal true))
-                (block-stmt
-                  (return
-                    (literal true))) ())
-              (block-stmt
-                (return
-                  (simple-var-ref b1)))) (
-            (block-stmt
-              (var-def
-                (variable cmp (type
-                  (value-type int)) (expr
-                  (invocation atomCmp (
-                    (field-based-access atom
-                      (simple-var-ref b1))
-                    (field-based-access atom
-                      (simple-var-ref b2)))))))
-              (if
-                (binary-expr <
-                  (simple-var-ref cmp)
-                  (literal 0))
-                (block-stmt
-                  (return
-                    (invocation bddCreate (
-                      (field-based-access atom
-                        (simple-var-ref b1))
-                      (field-based-access left
-                        (simple-var-ref b1))
-                      (invocation bddUnion (
-                        (field-based-access middle
-                          (simple-var-ref b1))
-                        (simple-var-ref b2)))
-                      (field-based-access right
-                        (simple-var-ref b1)))))) (
-                (if
-                  (binary-expr >
-                    (simple-var-ref cmp)
-                    (literal 0))
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b2))
-                        (field-based-access left
-                          (simple-var-ref b2))
-                        (invocation bddUnion (
-                          (simple-var-ref b1)
-                          (field-based-access middle
-                            (simple-var-ref b2))))
-                        (field-based-access right
-                          (simple-var-ref b2)))))) (
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b1))
-                        (invocation bddUnion (
-                          (field-based-access left
-                            (simple-var-ref b1))
-                          (field-based-access left
-                            (simple-var-ref b2))))
-                        (invocation bddUnion (
-                          (field-based-access middle
-                            (simple-var-ref b1))
-                          (field-based-access middle
-                            (simple-var-ref b2))))
-                        (invocation bddUnion (
-                          (field-based-access right
-                            (simple-var-ref b1))
-                          (field-based-access right
-                            (simple-var-ref b2)))))))))))))))))))))
-  (function bddIntersect (
-    (variable b1 (type
-      (user-defined-type Bdd)))
-    (variable b2 (type
-      (user-defined-type Bdd)))) (
-    (user-defined-type Bdd))
-    (block-function-body
-      (if
-        (binary-expr ===
-          (simple-var-ref b1)
-          (simple-var-ref b2))
-        (block-stmt
-          (return
-            (simple-var-ref b1))) (
-        (if
-          (type-test-expr is
-            (simple-var-ref b1)
-            (value-type boolean))
-          (block-stmt
-            (if
-              (binary-expr ==
-                (simple-var-ref b1)
-                (literal true))
-              (block-stmt
-                (return
-                  (simple-var-ref b2))) ())
-            (block-stmt
-              (return
-                (literal false)))) (
-          (if
-            (type-test-expr is
-              (simple-var-ref b2)
-              (value-type boolean))
-            (block-stmt
-              (if
-                (binary-expr ==
-                  (simple-var-ref b2)
-                  (literal true))
-                (block-stmt
-                  (return
-                    (simple-var-ref b1))) ())
-              (block-stmt
-                (return
-                  (literal false)))) (
-            (block-stmt
-              (var-def
-                (variable cmp (type
-                  (value-type int)) (expr
-                  (invocation atomCmp (
-                    (field-based-access atom
-                      (simple-var-ref b1))
-                    (field-based-access atom
-                      (simple-var-ref b2)))))))
-              (if
-                (binary-expr <
-                  (simple-var-ref cmp)
-                  (literal 0))
-                (block-stmt
-                  (return
-                    (invocation bddCreate (
-                      (field-based-access atom
-                        (simple-var-ref b1))
-                      (invocation bddIntersect (
-                        (field-based-access left
-                          (simple-var-ref b1))
-                        (simple-var-ref b2)))
-                      (invocation bddIntersect (
-                        (field-based-access middle
-                          (simple-var-ref b1))
-                        (simple-var-ref b2)))
-                      (invocation bddIntersect (
-                        (field-based-access right
-                          (simple-var-ref b1))
-                        (simple-var-ref b2))))))) (
-                (if
-                  (binary-expr >
-                    (simple-var-ref cmp)
-                    (literal 0))
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b2))
-                        (invocation bddIntersect (
-                          (simple-var-ref b1)
-                          (field-based-access left
-                            (simple-var-ref b2))))
-                        (invocation bddIntersect (
-                          (simple-var-ref b1)
-                          (field-based-access middle
-                            (simple-var-ref b2))))
-                        (invocation bddIntersect (
-                          (simple-var-ref b1)
-                          (field-based-access right
-                            (simple-var-ref b2)))))))) (
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b1))
-                        (invocation bddIntersect (
-                          (invocation bddUnion (
-                            (field-based-access left
-                              (simple-var-ref b1))
-                            (field-based-access middle
-                              (simple-var-ref b1))))
-                          (invocation bddUnion (
-                            (field-based-access left
-                              (simple-var-ref b2))
-                            (field-based-access middle
-                              (simple-var-ref b2))))))
-                        (literal false)
-                        (invocation bddIntersect (
-                          (invocation bddUnion (
-                            (field-based-access right
-                              (simple-var-ref b1))
-                            (field-based-access middle
-                              (simple-var-ref b1))))
-                          (invocation bddUnion (
-                            (field-based-access right
-                              (simple-var-ref b2))
-                            (field-based-access middle
-                              (simple-var-ref b2)))))))))))))))))))))))
-  (function bddDiff (
-    (variable b1 (type
-      (user-defined-type Bdd)))
-    (variable b2 (type
-      (user-defined-type Bdd)))) (
-    (user-defined-type Bdd))
-    (block-function-body
-      (if
-        (binary-expr ===
-          (simple-var-ref b1)
-          (simple-var-ref b2))
-        (block-stmt
-          (return
-            (literal false))) (
-        (if
-          (type-test-expr is
-            (simple-var-ref b2)
-            (value-type boolean))
-          (block-stmt
-            (if
-              (binary-expr ==
-                (simple-var-ref b2)
-                (literal true))
-              (block-stmt
-                (return
-                  (literal false))) ())
-            (block-stmt
-              (return
-                (simple-var-ref b1)))) (
-          (if
-            (type-test-expr is
-              (simple-var-ref b1)
-              (value-type boolean))
-            (block-stmt
-              (if
-                (binary-expr ==
-                  (simple-var-ref b1)
-                  (literal true))
-                (block-stmt
-                  (return
-                    (invocation bddComplement (
-                      (simple-var-ref b2))))) ())
-              (block-stmt
-                (return
-                  (literal false)))) (
-            (block-stmt
-              (var-def
-                (variable cmp (type
-                  (value-type int)) (expr
-                  (invocation atomCmp (
-                    (field-based-access atom
-                      (simple-var-ref b1))
-                    (field-based-access atom
-                      (simple-var-ref b2)))))))
-              (if
-                (binary-expr <
-                  (simple-var-ref cmp)
-                  (literal 0))
-                (block-stmt
-                  (return
-                    (invocation bddCreate (
-                      (field-based-access atom
-                        (simple-var-ref b1))
-                      (invocation bddDiff (
-                        (invocation bddUnion (
-                          (field-based-access left
-                            (simple-var-ref b1))
-                          (field-based-access middle
-                            (simple-var-ref b1))))
-                        (simple-var-ref b2)))
-                      (literal false)
-                      (invocation bddDiff (
-                        (invocation bddUnion (
-                          (field-based-access right
-                            (simple-var-ref b1))
-                          (field-based-access middle
-                            (simple-var-ref b1))))
-                        (simple-var-ref b2))))))) (
-                (if
-                  (binary-expr >
-                    (simple-var-ref cmp)
-                    (literal 0))
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b2))
-                        (invocation bddDiff (
-                          (simple-var-ref b1)
-                          (invocation bddUnion (
-                            (field-based-access left
-                              (simple-var-ref b2))
-                            (field-based-access middle
-                              (simple-var-ref b2))))))
-                        (literal false)
-                        (invocation bddDiff (
-                          (simple-var-ref b1)
-                          (invocation bddUnion (
-                            (field-based-access right
-                              (simple-var-ref b2))
-                            (field-based-access middle
-                              (simple-var-ref b2)))))))))) (
-                  (block-stmt
-                    (return
-                      (invocation bddCreate (
-                        (field-based-access atom
-                          (simple-var-ref b1))
-                        (invocation bddDiff (
-                          (field-based-access left
-                            (simple-var-ref b1))
-                          (field-based-access left
-                            (simple-var-ref b2))))
-                        (invocation bddDiff (
-                          (field-based-access middle
-                            (simple-var-ref b1))
-                          (field-based-access middle
-                            (simple-var-ref b2))))
-                        (invocation bddDiff (
-                          (field-based-access right
-                            (simple-var-ref b1))
-                          (field-based-access right
-                            (simple-var-ref b2)))))))))))))))))))))
-  (function bddComplement (
-    (variable b (type
-      (user-defined-type Bdd)))) (
-    (user-defined-type Bdd))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref b)
-          (value-type boolean))
-        (block-stmt
-          (return
-            (unary-expr !
-              (simple-var-ref b)))) (
-        (block-stmt
-          (if
-            (binary-expr ===
-              (field-based-access right
-                (simple-var-ref b))
-              (literal false))
-            (block-stmt
-              (return
-                (invocation bddCreate (
-                  (field-based-access atom
-                    (simple-var-ref b))
-                  (literal false)
-                  (invocation bddComplement (
-                    (invocation bddUnion (
-                      (field-based-access left
-                        (simple-var-ref b))
-                      (field-based-access middle
-                        (simple-var-ref b))))))
-                  (invocation bddComplement (
-                    (field-based-access middle
-                      (simple-var-ref b)))))))) (
-            (if
-              (binary-expr ===
-                (field-based-access left
-                  (simple-var-ref b))
-                (literal false))
-              (block-stmt
-                (return
-                  (invocation bddCreate (
-                    (field-based-access atom
-                      (simple-var-ref b))
-                    (invocation bddComplement (
-                      (field-based-access middle
-                        (simple-var-ref b))))
-                    (invocation bddComplement (
-                      (invocation bddUnion (
-                        (field-based-access right
-                          (simple-var-ref b))
-                        (field-based-access middle
-                          (simple-var-ref b))))))
-                    (literal false))))) (
-              (if
-                (binary-expr ===
-                  (field-based-access middle
-                    (simple-var-ref b))
-                  (literal false))
-                (block-stmt
-                  (return
-                    (invocation bddCreate (
-                      (field-based-access atom
-                        (simple-var-ref b))
-                      (invocation bddComplement (
-                        (field-based-access left
-                          (simple-var-ref b))))
-                      (invocation bddComplement (
-                        (invocation bddUnion (
-                          (field-based-access left
-                            (simple-var-ref b))
-                          (field-based-access right
-                            (simple-var-ref b))))))
-                      (invocation bddComplement (
-                        (field-based-access right
-                          (simple-var-ref b)))))))) (
-                (block-stmt
-                  (return
-                    (invocation bddCreate (
-                      (field-based-access atom
-                        (simple-var-ref b))
-                      (invocation bddComplement (
-                        (invocation bddUnion (
-                          (field-based-access left
-                            (simple-var-ref b))
-                          (field-based-access middle
-                            (simple-var-ref b))))))
-                      (literal false)
-                      (invocation bddComplement (
-                        (invocation bddUnion (
-                          (field-based-access right
-                            (simple-var-ref b))
-                          (field-based-access middle
-                            (simple-var-ref b)))))))))))))))))))))
-  (function bddCreate (
-    (variable atom (type
-      (user-defined-type Atom)))
-    (variable left (type
-      (user-defined-type Bdd)))
-    (variable middle (type
-      (user-defined-type Bdd)))
-    (variable right (type
-      (user-defined-type Bdd)))) (
-    (user-defined-type Bdd))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (simple-var-ref middle)
-          (literal true))
-        (block-stmt
-          (return
-            (literal true))) ())
-      (block-stmt
-        (if
-          (binary-expr ==
-            (simple-var-ref left)
-            (simple-var-ref right))
-          (block-stmt
-            (return
-              (invocation bddUnion (
-                (simple-var-ref left)
-                (simple-var-ref middle))))) ())
-        (block-stmt
-          (return
-            (mapping-constructor-expr
-              (key-value
-                (literal atom)
-                (simple-var-ref atom))
-              (key-value
-                (literal left)
-                (simple-var-ref left))
-              (key-value
-                (literal middle)
-                (simple-var-ref middle))
-              (key-value
-                (literal right)
-                (simple-var-ref right))))))))
-  (function atomCmp (
-    (variable a1 (type
-      (user-defined-type Atom)))
-    (variable a2 (type
-      (user-defined-type Atom)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr -
-          (simple-var-ref a1)
-          (simple-var-ref a2))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:47)
+        (variable (position 20:5 20:47) b1 (position 20:9 20:11) (type
+          (user-defined-type (position 20:5 20:8) Bdd (position 20:5 20:8))) (expr
+          (invocation (position 20:14 20:46) bddUnion (position 20:14 20:22) (
+            (invocation (position 20:23 20:33) bddAtom (position 20:23 20:30) (
+              (literal (position 20:31 20:32) 1)))
+            (invocation (position 20:35 20:45) bddAtom (position 20:35 20:42) (
+              (literal (position 20:43 20:44) 2))))))))
+      (var-def (position 21:5 21:47)
+        (variable (position 21:5 21:47) b2 (position 21:9 21:11) (type
+          (user-defined-type (position 21:5 21:8) Bdd (position 21:5 21:8))) (expr
+          (invocation (position 21:14 21:46) bddUnion (position 21:14 21:22) (
+            (invocation (position 21:23 21:33) bddAtom (position 21:23 21:30) (
+              (literal (position 21:31 21:32) 2)))
+            (invocation (position 21:35 21:45) bddAtom (position 21:35 21:42) (
+              (literal (position 21:43 21:44) 1))))))))
+      (expression-stmt (position 22:5 22:26)
+        (invocation (position 22:5 22:25) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:24) ==
+            (simple-var-ref (position 22:16 22:18) b1 (position 22:16 22:18))
+            (simple-var-ref (position 22:22 22:24) b2 (position 22:22 22:24))))))
+      (var-def (position 23:5 23:51)
+        (variable (position 23:5 23:51) b3 (position 23:9 23:11) (type
+          (user-defined-type (position 23:5 23:8) Bdd (position 23:5 23:8))) (expr
+          (invocation (position 23:14 23:50) bddIntersect (position 23:14 23:26) (
+            (invocation (position 23:27 23:37) bddAtom (position 23:27 23:34) (
+              (literal (position 23:35 23:36) 1)))
+            (invocation (position 23:39 23:49) bddAtom (position 23:39 23:46) (
+              (literal (position 23:47 23:48) 2))))))))
+      (expression-stmt (position 24:5 24:26)
+        (invocation (position 24:5 24:25) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (binary-expr (position 24:16 24:24) ==
+            (simple-var-ref (position 24:16 24:18) b1 (position 24:16 24:18))
+            (simple-var-ref (position 24:22 24:24) b3 (position 24:22 24:24))))))))
+  (type-definition (position 27:1 27:33) Bdd (position 27:13 27:16)
+    (union-type (position 27:17 27:32)
+      (user-defined-type (position 27:17 27:24) BddNode (position 27:17 27:24))
+      (value-type (position 27:25 27:32) boolean)))
+  (type-definition (position 29:1 29:22) Atom (position 29:13 29:17)
+    (value-type (position 29:18 29:21) int))
+  (type-definition (position 31:1 36:4) BddNode (position 31:13 31:20)
+    (record-type (position 31:21 36:3)
+      (field (position 32:5 32:15) atom
+        (user-defined-type (position 32:5 32:9) Atom (position 32:5 32:9)))
+      (field (position 33:5 33:14) left
+        (user-defined-type (position 33:5 33:8) Bdd (position 33:5 33:8)))
+      (field (position 34:5 34:16) middle
+        (user-defined-type (position 34:5 34:8) Bdd (position 34:5 34:8)))
+      (field (position 35:5 35:15) right
+        (user-defined-type (position 35:5 35:8) Bdd (position 35:5 35:8)))))
+  (function (position 38:1 40:2) bddAtom (position 38:10 38:17) (
+    (variable (position 38:18 38:27) atom (position 38:23 38:27) (type
+      (user-defined-type (position 38:18 38:22) Atom (position 38:18 38:22))))) (
+    (return-type-desc (position 38:37 38:44)
+      (user-defined-type (position 38:37 38:44) BddNode (position 38:37 38:44))))
+    (block-function-body (position 38:45 40:2)
+      (return (position 39:5 39:66)
+        (mapping-constructor-expr (position 39:12 39:65)
+          (key-value (position 39:13 39:23)
+            (key (position 39:13 39:17)
+              (literal (position 39:13 39:17) atom))
+            (simple-var-ref (position 39:19 39:23) atom (position 39:19 39:23)))
+          (key-value (position 39:25 39:35)
+            (key (position 39:25 39:29)
+              (literal (position 39:25 39:29) left))
+            (literal (position 39:31 39:35) true))
+          (key-value (position 39:37 39:50)
+            (key (position 39:37 39:43)
+              (literal (position 39:37 39:43) middle))
+            (literal (position 39:45 39:50) false))
+          (key-value (position 39:52 39:64)
+            (key (position 39:52 39:57)
+              (literal (position 39:52 39:57) right))
+            (literal (position 39:59 39:64) false))))))
+  (function (position 42:1 79:2) bddUnion (position 42:10 42:18) (
+    (variable (position 42:19 42:25) b1 (position 42:23 42:25) (type
+      (user-defined-type (position 42:19 42:22) Bdd (position 42:19 42:22))))
+    (variable (position 42:27 42:33) b2 (position 42:31 42:33) (type
+      (user-defined-type (position 42:27 42:30) Bdd (position 42:27 42:30))))) (
+    (return-type-desc (position 42:43 42:46)
+      (user-defined-type (position 42:43 42:46) Bdd (position 42:43 42:46))))
+    (block-function-body (position 42:47 79:2)
+      (if (position 43:5 78:6)
+        (binary-expr (position 43:8 43:17) ===
+          (simple-var-ref (position 43:8 43:10) b1 (position 43:8 43:10))
+          (simple-var-ref (position 43:15 43:17) b2 (position 43:15 43:17)))
+        (block-stmt (position 43:18 45:6)
+          (return (position 44:9 44:19)
+            (simple-var-ref (position 44:16 44:18) b1 (position 44:16 44:18)))) (
+        (if (position 46:10 78:6)
+          (type-test-expr is (position 46:13 46:26)
+            (simple-var-ref (position 46:13 46:15) b1 (position 46:13 46:15))
+            (value-type (position 46:19 46:26) boolean))
+          (block-stmt (position 46:27 51:6)
+            (if (position 47:9 49:10)
+              (binary-expr (position 47:12 47:22) ==
+                (simple-var-ref (position 47:12 47:14) b1 (position 47:12 47:14))
+                (literal (position 47:18 47:22) true))
+              (block-stmt (position 47:23 49:10)
+                (return (position 48:13 48:25)
+                  (literal (position 48:20 48:24) true))) ())
+            (block-stmt (position 50:9 51:6)
+              (return (position 50:9 50:19)
+                (simple-var-ref (position 50:16 50:18) b2 (position 50:16 50:18))))) (
+          (if (position 52:10 78:6)
+            (type-test-expr is (position 52:13 52:26)
+              (simple-var-ref (position 52:13 52:15) b2 (position 52:13 52:15))
+              (value-type (position 52:19 52:26) boolean))
+            (block-stmt (position 52:27 57:6)
+              (if (position 53:9 55:10)
+                (binary-expr (position 53:12 53:22) ==
+                  (simple-var-ref (position 53:12 53:14) b2 (position 53:12 53:14))
+                  (literal (position 53:18 53:22) true))
+                (block-stmt (position 53:23 55:10)
+                  (return (position 54:13 54:25)
+                    (literal (position 54:20 54:24) true))) ())
+              (block-stmt (position 56:9 57:6)
+                (return (position 56:9 56:19)
+                  (simple-var-ref (position 56:16 56:18) b1 (position 56:16 56:18))))) (
+            (block-stmt (position 58:10 78:6)
+              (var-def (position 59:9 59:45)
+                (variable (position 59:9 59:45) cmp (position 59:13 59:16) (type
+                  (value-type (position 59:9 59:12) int)) (expr
+                  (invocation (position 59:19 59:44) atomCmp (position 59:19 59:26) (
+                    (field-based-access (position 59:27 59:34) atom (position 59:30 59:34)
+                      (simple-var-ref (position 59:27 59:29) b1 (position 59:27 59:29)))
+                    (field-based-access (position 59:36 59:43) atom (position 59:39 59:43)
+                      (simple-var-ref (position 59:36 59:38) b2 (position 59:36 59:38))))))))
+              (if (position 60:9 77:10)
+                (binary-expr (position 60:12 60:19) <
+                  (simple-var-ref (position 60:12 60:15) cmp (position 60:12 60:15))
+                  (literal (position 60:18 60:19) 0))
+                (block-stmt (position 60:20 65:10)
+                  (return (position 61:13 64:31)
+                    (invocation (position 61:20 64:30) bddCreate (position 61:20 61:29) (
+                      (field-based-access (position 61:30 61:37) atom (position 61:33 61:37)
+                        (simple-var-ref (position 61:30 61:32) b1 (position 61:30 61:32)))
+                      (field-based-access (position 62:21 62:28) left (position 62:24 62:28)
+                        (simple-var-ref (position 62:21 62:23) b1 (position 62:21 62:23)))
+                      (invocation (position 63:21 63:44) bddUnion (position 63:21 63:29) (
+                        (field-based-access (position 63:30 63:39) middle (position 63:33 63:39)
+                          (simple-var-ref (position 63:30 63:32) b1 (position 63:30 63:32)))
+                        (simple-var-ref (position 63:41 63:43) b2 (position 63:41 63:43))))
+                      (field-based-access (position 64:21 64:29) right (position 64:24 64:29)
+                        (simple-var-ref (position 64:21 64:23) b1 (position 64:21 64:23))))))) (
+                (if (position 66:14 77:10)
+                  (binary-expr (position 66:17 66:24) >
+                    (simple-var-ref (position 66:17 66:20) cmp (position 66:17 66:20))
+                    (literal (position 66:23 66:24) 0))
+                  (block-stmt (position 66:25 71:10)
+                    (return (position 67:13 70:31)
+                      (invocation (position 67:20 70:30) bddCreate (position 67:20 67:29) (
+                        (field-based-access (position 67:30 67:37) atom (position 67:33 67:37)
+                          (simple-var-ref (position 67:30 67:32) b2 (position 67:30 67:32)))
+                        (field-based-access (position 68:21 68:28) left (position 68:24 68:28)
+                          (simple-var-ref (position 68:21 68:23) b2 (position 68:21 68:23)))
+                        (invocation (position 69:21 69:44) bddUnion (position 69:21 69:29) (
+                          (simple-var-ref (position 69:30 69:32) b1 (position 69:30 69:32))
+                          (field-based-access (position 69:34 69:43) middle (position 69:37 69:43)
+                            (simple-var-ref (position 69:34 69:36) b2 (position 69:34 69:36)))))
+                        (field-based-access (position 70:21 70:29) right (position 70:24 70:29)
+                          (simple-var-ref (position 70:21 70:23) b2 (position 70:21 70:23))))))) (
+                  (block-stmt (position 72:14 77:10)
+                    (return (position 73:13 76:51)
+                      (invocation (position 73:20 76:50) bddCreate (position 73:20 73:29) (
+                        (field-based-access (position 73:30 73:37) atom (position 73:33 73:37)
+                          (simple-var-ref (position 73:30 73:32) b1 (position 73:30 73:32)))
+                        (invocation (position 74:21 74:47) bddUnion (position 74:21 74:29) (
+                          (field-based-access (position 74:30 74:37) left (position 74:33 74:37)
+                            (simple-var-ref (position 74:30 74:32) b1 (position 74:30 74:32)))
+                          (field-based-access (position 74:39 74:46) left (position 74:42 74:46)
+                            (simple-var-ref (position 74:39 74:41) b2 (position 74:39 74:41)))))
+                        (invocation (position 75:21 75:51) bddUnion (position 75:21 75:29) (
+                          (field-based-access (position 75:30 75:39) middle (position 75:33 75:39)
+                            (simple-var-ref (position 75:30 75:32) b1 (position 75:30 75:32)))
+                          (field-based-access (position 75:41 75:50) middle (position 75:44 75:50)
+                            (simple-var-ref (position 75:41 75:43) b2 (position 75:41 75:43)))))
+                        (invocation (position 76:21 76:49) bddUnion (position 76:21 76:29) (
+                          (field-based-access (position 76:30 76:38) right (position 76:33 76:38)
+                            (simple-var-ref (position 76:30 76:32) b1 (position 76:30 76:32)))
+                          (field-based-access (position 76:40 76:48) right (position 76:43 76:48)
+                            (simple-var-ref (position 76:40 76:42) b2 (position 76:40 76:42))))))))))))))))))))))
+  (function (position 81:1 118:2) bddIntersect (position 81:10 81:22) (
+    (variable (position 81:23 81:29) b1 (position 81:27 81:29) (type
+      (user-defined-type (position 81:23 81:26) Bdd (position 81:23 81:26))))
+    (variable (position 81:31 81:37) b2 (position 81:35 81:37) (type
+      (user-defined-type (position 81:31 81:34) Bdd (position 81:31 81:34))))) (
+    (return-type-desc (position 81:47 81:50)
+      (user-defined-type (position 81:47 81:50) Bdd (position 81:47 81:50))))
+    (block-function-body (position 81:51 118:2)
+      (if (position 82:5 117:6)
+        (binary-expr (position 82:8 82:17) ===
+          (simple-var-ref (position 82:8 82:10) b1 (position 82:8 82:10))
+          (simple-var-ref (position 82:15 82:17) b2 (position 82:15 82:17)))
+        (block-stmt (position 82:18 84:6)
+          (return (position 83:9 83:19)
+            (simple-var-ref (position 83:16 83:18) b1 (position 83:16 83:18)))) (
+        (if (position 85:10 117:6)
+          (type-test-expr is (position 85:13 85:26)
+            (simple-var-ref (position 85:13 85:15) b1 (position 85:13 85:15))
+            (value-type (position 85:19 85:26) boolean))
+          (block-stmt (position 85:27 90:6)
+            (if (position 86:9 88:10)
+              (binary-expr (position 86:12 86:22) ==
+                (simple-var-ref (position 86:12 86:14) b1 (position 86:12 86:14))
+                (literal (position 86:18 86:22) true))
+              (block-stmt (position 86:23 88:10)
+                (return (position 87:13 87:23)
+                  (simple-var-ref (position 87:20 87:22) b2 (position 87:20 87:22)))) ())
+            (block-stmt (position 89:9 90:6)
+              (return (position 89:9 89:22)
+                (literal (position 89:16 89:21) false)))) (
+          (if (position 91:10 117:6)
+            (type-test-expr is (position 91:13 91:26)
+              (simple-var-ref (position 91:13 91:15) b2 (position 91:13 91:15))
+              (value-type (position 91:19 91:26) boolean))
+            (block-stmt (position 91:27 96:6)
+              (if (position 92:9 94:10)
+                (binary-expr (position 92:12 92:22) ==
+                  (simple-var-ref (position 92:12 92:14) b2 (position 92:12 92:14))
+                  (literal (position 92:18 92:22) true))
+                (block-stmt (position 92:23 94:10)
+                  (return (position 93:13 93:23)
+                    (simple-var-ref (position 93:20 93:22) b1 (position 93:20 93:22)))) ())
+              (block-stmt (position 95:9 96:6)
+                (return (position 95:9 95:22)
+                  (literal (position 95:16 95:21) false)))) (
+            (block-stmt (position 97:10 117:6)
+              (var-def (position 98:9 98:45)
+                (variable (position 98:9 98:45) cmp (position 98:13 98:16) (type
+                  (value-type (position 98:9 98:12) int)) (expr
+                  (invocation (position 98:19 98:44) atomCmp (position 98:19 98:26) (
+                    (field-based-access (position 98:27 98:34) atom (position 98:30 98:34)
+                      (simple-var-ref (position 98:27 98:29) b1 (position 98:27 98:29)))
+                    (field-based-access (position 98:36 98:43) atom (position 98:39 98:43)
+                      (simple-var-ref (position 98:36 98:38) b2 (position 98:36 98:38))))))))
+              (if (position 99:9 116:10)
+                (binary-expr (position 99:12 99:19) <
+                  (simple-var-ref (position 99:12 99:15) cmp (position 99:12 99:15))
+                  (literal (position 99:18 99:19) 0))
+                (block-stmt (position 99:20 104:10)
+                  (return (position 100:13 103:49)
+                    (invocation (position 100:20 103:48) bddCreate (position 100:20 100:29) (
+                      (field-based-access (position 100:30 100:37) atom (position 100:33 100:37)
+                        (simple-var-ref (position 100:30 100:32) b1 (position 100:30 100:32)))
+                      (invocation (position 101:21 101:46) bddIntersect (position 101:21 101:33) (
+                        (field-based-access (position 101:34 101:41) left (position 101:37 101:41)
+                          (simple-var-ref (position 101:34 101:36) b1 (position 101:34 101:36)))
+                        (simple-var-ref (position 101:43 101:45) b2 (position 101:43 101:45))))
+                      (invocation (position 102:21 102:48) bddIntersect (position 102:21 102:33) (
+                        (field-based-access (position 102:34 102:43) middle (position 102:37 102:43)
+                          (simple-var-ref (position 102:34 102:36) b1 (position 102:34 102:36)))
+                        (simple-var-ref (position 102:45 102:47) b2 (position 102:45 102:47))))
+                      (invocation (position 103:21 103:47) bddIntersect (position 103:21 103:33) (
+                        (field-based-access (position 103:34 103:42) right (position 103:37 103:42)
+                          (simple-var-ref (position 103:34 103:36) b1 (position 103:34 103:36)))
+                        (simple-var-ref (position 103:44 103:46) b2 (position 103:44 103:46)))))))) (
+                (if (position 105:14 116:10)
+                  (binary-expr (position 105:17 105:24) >
+                    (simple-var-ref (position 105:17 105:20) cmp (position 105:17 105:20))
+                    (literal (position 105:23 105:24) 0))
+                  (block-stmt (position 105:25 110:10)
+                    (return (position 106:13 109:49)
+                      (invocation (position 106:20 109:48) bddCreate (position 106:20 106:29) (
+                        (field-based-access (position 106:30 106:37) atom (position 106:33 106:37)
+                          (simple-var-ref (position 106:30 106:32) b2 (position 106:30 106:32)))
+                        (invocation (position 107:21 107:46) bddIntersect (position 107:21 107:33) (
+                          (simple-var-ref (position 107:34 107:36) b1 (position 107:34 107:36))
+                          (field-based-access (position 107:38 107:45) left (position 107:41 107:45)
+                            (simple-var-ref (position 107:38 107:40) b2 (position 107:38 107:40)))))
+                        (invocation (position 108:21 108:48) bddIntersect (position 108:21 108:33) (
+                          (simple-var-ref (position 108:34 108:36) b1 (position 108:34 108:36))
+                          (field-based-access (position 108:38 108:47) middle (position 108:41 108:47)
+                            (simple-var-ref (position 108:38 108:40) b2 (position 108:38 108:40)))))
+                        (invocation (position 109:21 109:47) bddIntersect (position 109:21 109:33) (
+                          (simple-var-ref (position 109:34 109:36) b1 (position 109:34 109:36))
+                          (field-based-access (position 109:38 109:46) right (position 109:41 109:46)
+                            (simple-var-ref (position 109:38 109:40) b2 (position 109:38 109:40))))))))) (
+                  (block-stmt (position 111:14 116:10)
+                    (return (position 112:13 115:97)
+                      (invocation (position 112:20 115:96) bddCreate (position 112:20 112:29) (
+                        (field-based-access (position 112:30 112:37) atom (position 112:33 112:37)
+                          (simple-var-ref (position 112:30 112:32) b1 (position 112:30 112:32)))
+                        (invocation (position 113:21 113:93) bddIntersect (position 113:21 113:33) (
+                          (invocation (position 113:34 113:62) bddUnion (position 113:34 113:42) (
+                            (field-based-access (position 113:43 113:50) left (position 113:46 113:50)
+                              (simple-var-ref (position 113:43 113:45) b1 (position 113:43 113:45)))
+                            (field-based-access (position 113:52 113:61) middle (position 113:55 113:61)
+                              (simple-var-ref (position 113:52 113:54) b1 (position 113:52 113:54)))))
+                          (invocation (position 113:64 113:92) bddUnion (position 113:64 113:72) (
+                            (field-based-access (position 113:73 113:80) left (position 113:76 113:80)
+                              (simple-var-ref (position 113:73 113:75) b2 (position 113:73 113:75)))
+                            (field-based-access (position 113:82 113:91) middle (position 113:85 113:91)
+                              (simple-var-ref (position 113:82 113:84) b2 (position 113:82 113:84)))))))
+                        (literal (position 114:21 114:26) false)
+                        (invocation (position 115:21 115:95) bddIntersect (position 115:21 115:33) (
+                          (invocation (position 115:34 115:63) bddUnion (position 115:34 115:42) (
+                            (field-based-access (position 115:43 115:51) right (position 115:46 115:51)
+                              (simple-var-ref (position 115:43 115:45) b1 (position 115:43 115:45)))
+                            (field-based-access (position 115:53 115:62) middle (position 115:56 115:62)
+                              (simple-var-ref (position 115:53 115:55) b1 (position 115:53 115:55)))))
+                          (invocation (position 115:65 115:94) bddUnion (position 115:65 115:73) (
+                            (field-based-access (position 115:74 115:82) right (position 115:77 115:82)
+                              (simple-var-ref (position 115:74 115:76) b2 (position 115:74 115:76)))
+                            (field-based-access (position 115:84 115:93) middle (position 115:87 115:93)
+                              (simple-var-ref (position 115:84 115:86) b2 (position 115:84 115:86))))))))))))))))))))))))
+  (function (position 120:1 160:2) bddDiff (position 120:10 120:17) (
+    (variable (position 120:18 120:24) b1 (position 120:22 120:24) (type
+      (user-defined-type (position 120:18 120:21) Bdd (position 120:18 120:21))))
+    (variable (position 120:26 120:32) b2 (position 120:30 120:32) (type
+      (user-defined-type (position 120:26 120:29) Bdd (position 120:26 120:29))))) (
+    (return-type-desc (position 120:42 120:45)
+      (user-defined-type (position 120:42 120:45) Bdd (position 120:42 120:45))))
+    (block-function-body (position 120:46 160:2)
+      (if (position 121:5 159:6)
+        (binary-expr (position 121:8 121:17) ===
+          (simple-var-ref (position 121:8 121:10) b1 (position 121:8 121:10))
+          (simple-var-ref (position 121:15 121:17) b2 (position 121:15 121:17)))
+        (block-stmt (position 121:18 123:6)
+          (return (position 122:9 122:22)
+            (literal (position 122:16 122:21) false))) (
+        (if (position 124:10 159:6)
+          (type-test-expr is (position 124:13 124:26)
+            (simple-var-ref (position 124:13 124:15) b2 (position 124:13 124:15))
+            (value-type (position 124:19 124:26) boolean))
+          (block-stmt (position 124:27 129:6)
+            (if (position 125:9 127:10)
+              (binary-expr (position 125:12 125:22) ==
+                (simple-var-ref (position 125:12 125:14) b2 (position 125:12 125:14))
+                (literal (position 125:18 125:22) true))
+              (block-stmt (position 125:23 127:10)
+                (return (position 126:13 126:26)
+                  (literal (position 126:20 126:25) false))) ())
+            (block-stmt (position 128:9 129:6)
+              (return (position 128:9 128:19)
+                (simple-var-ref (position 128:16 128:18) b1 (position 128:16 128:18))))) (
+          (if (position 130:10 159:6)
+            (type-test-expr is (position 130:13 130:26)
+              (simple-var-ref (position 130:13 130:15) b1 (position 130:13 130:15))
+              (value-type (position 130:19 130:26) boolean))
+            (block-stmt (position 130:27 135:6)
+              (if (position 131:9 133:10)
+                (binary-expr (position 131:12 131:22) ==
+                  (simple-var-ref (position 131:12 131:14) b1 (position 131:12 131:14))
+                  (literal (position 131:18 131:22) true))
+                (block-stmt (position 131:23 133:10)
+                  (return (position 132:13 132:38)
+                    (invocation (position 132:20 132:37) bddComplement (position 132:20 132:33) (
+                      (simple-var-ref (position 132:34 132:36) b2 (position 132:34 132:36)))))) ())
+              (block-stmt (position 134:9 135:6)
+                (return (position 134:9 134:22)
+                  (literal (position 134:16 134:21) false)))) (
+            (block-stmt (position 136:10 159:6)
+              (var-def (position 137:9 137:45)
+                (variable (position 137:9 137:45) cmp (position 137:13 137:16) (type
+                  (value-type (position 137:9 137:12) int)) (expr
+                  (invocation (position 137:19 137:44) atomCmp (position 137:19 137:26) (
+                    (field-based-access (position 137:27 137:34) atom (position 137:30 137:34)
+                      (simple-var-ref (position 137:27 137:29) b1 (position 137:27 137:29)))
+                    (field-based-access (position 137:36 137:43) atom (position 137:39 137:43)
+                      (simple-var-ref (position 137:36 137:38) b2 (position 137:36 137:38))))))))
+              (if (position 138:9 158:10)
+                (binary-expr (position 138:12 138:19) <
+                  (simple-var-ref (position 138:12 138:15) cmp (position 138:12 138:15))
+                  (literal (position 138:18 138:19) 0))
+                (block-stmt (position 138:20 143:10)
+                  (return (position 139:13 142:65)
+                    (invocation (position 139:20 142:64) bddCreate (position 139:20 139:29) (
+                      (field-based-access (position 139:30 139:37) atom (position 139:33 139:37)
+                        (simple-var-ref (position 139:30 139:32) b1 (position 139:30 139:32)))
+                      (invocation (position 140:21 140:62) bddDiff (position 140:21 140:28) (
+                        (invocation (position 140:29 140:57) bddUnion (position 140:29 140:37) (
+                          (field-based-access (position 140:38 140:45) left (position 140:41 140:45)
+                            (simple-var-ref (position 140:38 140:40) b1 (position 140:38 140:40)))
+                          (field-based-access (position 140:47 140:56) middle (position 140:50 140:56)
+                            (simple-var-ref (position 140:47 140:49) b1 (position 140:47 140:49)))))
+                        (simple-var-ref (position 140:59 140:61) b2 (position 140:59 140:61))))
+                      (literal (position 141:21 141:26) false)
+                      (invocation (position 142:21 142:63) bddDiff (position 142:21 142:28) (
+                        (invocation (position 142:29 142:58) bddUnion (position 142:29 142:37) (
+                          (field-based-access (position 142:38 142:46) right (position 142:41 142:46)
+                            (simple-var-ref (position 142:38 142:40) b1 (position 142:38 142:40)))
+                          (field-based-access (position 142:48 142:57) middle (position 142:51 142:57)
+                            (simple-var-ref (position 142:48 142:50) b1 (position 142:48 142:50)))))
+                        (simple-var-ref (position 142:60 142:62) b2 (position 142:60 142:62)))))))) (
+                (if (position 144:14 158:10)
+                  (binary-expr (position 144:17 144:24) >
+                    (simple-var-ref (position 144:17 144:20) cmp (position 144:17 144:20))
+                    (literal (position 144:23 144:24) 0))
+                  (block-stmt (position 144:25 150:10)
+                    (return (position 145:13 148:65)
+                      (invocation (position 145:20 148:64) bddCreate (position 145:20 145:29) (
+                        (field-based-access (position 145:30 145:37) atom (position 145:33 145:37)
+                          (simple-var-ref (position 145:30 145:32) b2 (position 145:30 145:32)))
+                        (invocation (position 146:21 146:62) bddDiff (position 146:21 146:28) (
+                          (simple-var-ref (position 146:29 146:31) b1 (position 146:29 146:31))
+                          (invocation (position 146:33 146:61) bddUnion (position 146:33 146:41) (
+                            (field-based-access (position 146:42 146:49) left (position 146:45 146:49)
+                              (simple-var-ref (position 146:42 146:44) b2 (position 146:42 146:44)))
+                            (field-based-access (position 146:51 146:60) middle (position 146:54 146:60)
+                              (simple-var-ref (position 146:51 146:53) b2 (position 146:51 146:53)))))))
+                        (literal (position 147:21 147:26) false)
+                        (invocation (position 148:21 148:63) bddDiff (position 148:21 148:28) (
+                          (simple-var-ref (position 148:29 148:31) b1 (position 148:29 148:31))
+                          (invocation (position 148:33 148:62) bddUnion (position 148:33 148:41) (
+                            (field-based-access (position 148:42 148:50) right (position 148:45 148:50)
+                              (simple-var-ref (position 148:42 148:44) b2 (position 148:42 148:44)))
+                            (field-based-access (position 148:52 148:61) middle (position 148:55 148:61)
+                              (simple-var-ref (position 148:52 148:54) b2 (position 148:52 148:54))))))))))) (
+                  (block-stmt (position 151:14 158:10)
+                    (return (position 154:13 157:50)
+                      (invocation (position 154:20 157:49) bddCreate (position 154:20 154:29) (
+                        (field-based-access (position 154:30 154:37) atom (position 154:33 154:37)
+                          (simple-var-ref (position 154:30 154:32) b1 (position 154:30 154:32)))
+                        (invocation (position 155:21 155:46) bddDiff (position 155:21 155:28) (
+                          (field-based-access (position 155:29 155:36) left (position 155:32 155:36)
+                            (simple-var-ref (position 155:29 155:31) b1 (position 155:29 155:31)))
+                          (field-based-access (position 155:38 155:45) left (position 155:41 155:45)
+                            (simple-var-ref (position 155:38 155:40) b2 (position 155:38 155:40)))))
+                        (invocation (position 156:21 156:50) bddDiff (position 156:21 156:28) (
+                          (field-based-access (position 156:29 156:38) middle (position 156:32 156:38)
+                            (simple-var-ref (position 156:29 156:31) b1 (position 156:29 156:31)))
+                          (field-based-access (position 156:40 156:49) middle (position 156:43 156:49)
+                            (simple-var-ref (position 156:40 156:42) b2 (position 156:40 156:42)))))
+                        (invocation (position 157:21 157:48) bddDiff (position 157:21 157:28) (
+                          (field-based-access (position 157:29 157:37) right (position 157:32 157:37)
+                            (simple-var-ref (position 157:29 157:31) b1 (position 157:29 157:31)))
+                          (field-based-access (position 157:39 157:47) right (position 157:42 157:47)
+                            (simple-var-ref (position 157:39 157:41) b2 (position 157:39 157:41))))))))))))))))))))))
+  (function (position 162:1 192:2) bddComplement (position 162:10 162:23) (
+    (variable (position 162:24 162:29) b (position 162:28 162:29) (type
+      (user-defined-type (position 162:24 162:27) Bdd (position 162:24 162:27))))) (
+    (return-type-desc (position 162:39 162:42)
+      (user-defined-type (position 162:39 162:42) Bdd (position 162:39 162:42))))
+    (block-function-body (position 162:43 192:2)
+      (if (position 163:5 191:6)
+        (type-test-expr is (position 163:8 163:20)
+          (simple-var-ref (position 163:8 163:9) b (position 163:8 163:9))
+          (value-type (position 163:13 163:20) boolean))
+        (block-stmt (position 163:21 165:6)
+          (return (position 164:9 164:19)
+            (unary-expr (position 164:16 164:18) !
+              (simple-var-ref (position 164:17 164:18) b (position 164:17 164:18))))) (
+        (block-stmt (position 166:10 191:6)
+          (if (position 167:9 190:10)
+            (binary-expr (position 167:12 167:29) ===
+              (field-based-access (position 167:12 167:19) right (position 167:14 167:19)
+                (simple-var-ref (position 167:12 167:13) b (position 167:12 167:13)))
+              (literal (position 167:24 167:29) false))
+            (block-stmt (position 167:30 172:10)
+              (return (position 168:13 171:46)
+                (invocation (position 168:20 171:45) bddCreate (position 168:20 168:29) (
+                  (field-based-access (position 168:30 168:36) atom (position 168:32 168:36)
+                    (simple-var-ref (position 168:30 168:31) b (position 168:30 168:31)))
+                  (literal (position 169:21 169:26) false)
+                  (invocation (position 170:21 170:62) bddComplement (position 170:21 170:34) (
+                    (invocation (position 170:35 170:61) bddUnion (position 170:35 170:43) (
+                      (field-based-access (position 170:44 170:50) left (position 170:46 170:50)
+                        (simple-var-ref (position 170:44 170:45) b (position 170:44 170:45)))
+                      (field-based-access (position 170:52 170:60) middle (position 170:54 170:60)
+                        (simple-var-ref (position 170:52 170:53) b (position 170:52 170:53)))))))
+                  (invocation (position 171:21 171:44) bddComplement (position 171:21 171:34) (
+                    (field-based-access (position 171:35 171:43) middle (position 171:37 171:43)
+                      (simple-var-ref (position 171:35 171:36) b (position 171:35 171:36))))))))) (
+            (if (position 173:14 190:10)
+              (binary-expr (position 173:17 173:33) ===
+                (field-based-access (position 173:17 173:23) left (position 173:19 173:23)
+                  (simple-var-ref (position 173:17 173:18) b (position 173:17 173:18)))
+                (literal (position 173:28 173:33) false))
+              (block-stmt (position 173:34 178:10)
+                (return (position 174:13 177:28)
+                  (invocation (position 174:20 177:27) bddCreate (position 174:20 174:29) (
+                    (field-based-access (position 174:30 174:36) atom (position 174:32 174:36)
+                      (simple-var-ref (position 174:30 174:31) b (position 174:30 174:31)))
+                    (invocation (position 175:21 175:44) bddComplement (position 175:21 175:34) (
+                      (field-based-access (position 175:35 175:43) middle (position 175:37 175:43)
+                        (simple-var-ref (position 175:35 175:36) b (position 175:35 175:36)))))
+                    (invocation (position 176:21 176:63) bddComplement (position 176:21 176:34) (
+                      (invocation (position 176:35 176:62) bddUnion (position 176:35 176:43) (
+                        (field-based-access (position 176:44 176:51) right (position 176:46 176:51)
+                          (simple-var-ref (position 176:44 176:45) b (position 176:44 176:45)))
+                        (field-based-access (position 176:53 176:61) middle (position 176:55 176:61)
+                          (simple-var-ref (position 176:53 176:54) b (position 176:53 176:54)))))))
+                    (literal (position 177:21 177:26) false))))) (
+              (if (position 179:14 190:10)
+                (binary-expr (position 179:17 179:35) ===
+                  (field-based-access (position 179:17 179:25) middle (position 179:19 179:25)
+                    (simple-var-ref (position 179:17 179:18) b (position 179:17 179:18)))
+                  (literal (position 179:30 179:35) false))
+                (block-stmt (position 179:36 184:10)
+                  (return (position 180:13 183:45)
+                    (invocation (position 180:20 183:44) bddCreate (position 180:20 180:29) (
+                      (field-based-access (position 180:30 180:36) atom (position 180:32 180:36)
+                        (simple-var-ref (position 180:30 180:31) b (position 180:30 180:31)))
+                      (invocation (position 181:21 181:42) bddComplement (position 181:21 181:34) (
+                        (field-based-access (position 181:35 181:41) left (position 181:37 181:41)
+                          (simple-var-ref (position 181:35 181:36) b (position 181:35 181:36)))))
+                      (invocation (position 182:21 182:61) bddComplement (position 182:21 182:34) (
+                        (invocation (position 182:35 182:60) bddUnion (position 182:35 182:43) (
+                          (field-based-access (position 182:44 182:50) left (position 182:46 182:50)
+                            (simple-var-ref (position 182:44 182:45) b (position 182:44 182:45)))
+                          (field-based-access (position 182:52 182:59) right (position 182:54 182:59)
+                            (simple-var-ref (position 182:52 182:53) b (position 182:52 182:53)))))))
+                      (invocation (position 183:21 183:43) bddComplement (position 183:21 183:34) (
+                        (field-based-access (position 183:35 183:42) right (position 183:37 183:42)
+                          (simple-var-ref (position 183:35 183:36) b (position 183:35 183:36))))))))) (
+                (block-stmt (position 185:14 190:10)
+                  (return (position 186:13 189:65)
+                    (invocation (position 186:20 189:64) bddCreate (position 186:20 186:29) (
+                      (field-based-access (position 186:30 186:36) atom (position 186:32 186:36)
+                        (simple-var-ref (position 186:30 186:31) b (position 186:30 186:31)))
+                      (invocation (position 187:21 187:62) bddComplement (position 187:21 187:34) (
+                        (invocation (position 187:35 187:61) bddUnion (position 187:35 187:43) (
+                          (field-based-access (position 187:44 187:50) left (position 187:46 187:50)
+                            (simple-var-ref (position 187:44 187:45) b (position 187:44 187:45)))
+                          (field-based-access (position 187:52 187:60) middle (position 187:54 187:60)
+                            (simple-var-ref (position 187:52 187:53) b (position 187:52 187:53)))))))
+                      (literal (position 188:21 188:26) false)
+                      (invocation (position 189:21 189:63) bddComplement (position 189:21 189:34) (
+                        (invocation (position 189:35 189:62) bddUnion (position 189:35 189:43) (
+                          (field-based-access (position 189:44 189:51) right (position 189:46 189:51)
+                            (simple-var-ref (position 189:44 189:45) b (position 189:44 189:45)))
+                          (field-based-access (position 189:53 189:61) middle (position 189:55 189:61)
+                            (simple-var-ref (position 189:53 189:54) b (position 189:53 189:54))))))))))))))))))))))
+  (function (position 194:1 202:2) bddCreate (position 194:10 194:19) (
+    (variable (position 194:20 194:29) atom (position 194:25 194:29) (type
+      (user-defined-type (position 194:20 194:24) Atom (position 194:20 194:24))))
+    (variable (position 194:31 194:39) left (position 194:35 194:39) (type
+      (user-defined-type (position 194:31 194:34) Bdd (position 194:31 194:34))))
+    (variable (position 194:41 194:51) middle (position 194:45 194:51) (type
+      (user-defined-type (position 194:41 194:44) Bdd (position 194:41 194:44))))
+    (variable (position 194:53 194:62) right (position 194:57 194:62) (type
+      (user-defined-type (position 194:53 194:56) Bdd (position 194:53 194:56))))) (
+    (return-type-desc (position 194:72 194:75)
+      (user-defined-type (position 194:72 194:75) Bdd (position 194:72 194:75))))
+    (block-function-body (position 194:76 202:2)
+      (if (position 195:5 197:6)
+        (binary-expr (position 195:8 195:22) ==
+          (simple-var-ref (position 195:8 195:14) middle (position 195:8 195:14))
+          (literal (position 195:18 195:22) true))
+        (block-stmt (position 195:23 197:6)
+          (return (position 196:9 196:21)
+            (literal (position 196:16 196:20) true))) ())
+      (block-stmt (position 198:5 202:2)
+        (if (position 198:5 200:6)
+          (binary-expr (position 198:8 198:21) ==
+            (simple-var-ref (position 198:8 198:12) left (position 198:8 198:12))
+            (simple-var-ref (position 198:16 198:21) right (position 198:16 198:21)))
+          (block-stmt (position 198:22 200:6)
+            (return (position 199:9 199:39)
+              (invocation (position 199:16 199:38) bddUnion (position 199:16 199:24) (
+                (simple-var-ref (position 199:25 199:29) left (position 199:25 199:29))
+                (simple-var-ref (position 199:31 199:37) middle (position 199:31 199:37)))))) ())
+        (block-stmt (position 201:5 202:2)
+          (return (position 201:5 201:67)
+            (mapping-constructor-expr (position 201:12 201:66)
+              (key-value (position 201:13 201:23)
+                (key (position 201:13 201:17)
+                  (literal (position 201:13 201:17) atom))
+                (simple-var-ref (position 201:19 201:23) atom (position 201:19 201:23)))
+              (key-value (position 201:25 201:35)
+                (key (position 201:25 201:29)
+                  (literal (position 201:25 201:29) left))
+                (simple-var-ref (position 201:31 201:35) left (position 201:31 201:35)))
+              (key-value (position 201:37 201:51)
+                (key (position 201:37 201:43)
+                  (literal (position 201:37 201:43) middle))
+                (simple-var-ref (position 201:45 201:51) middle (position 201:45 201:51)))
+              (key-value (position 201:53 201:65)
+                (key (position 201:53 201:58)
+                  (literal (position 201:53 201:58) right))
+                (simple-var-ref (position 201:60 201:65) right (position 201:60 201:65)))))))))
+  (function (position 204:1 206:2) atomCmp (position 204:10 204:17) (
+    (variable (position 204:18 204:25) a1 (position 204:23 204:25) (type
+      (user-defined-type (position 204:18 204:22) Atom (position 204:18 204:22))))
+    (variable (position 204:27 204:34) a2 (position 204:32 204:34) (type
+      (user-defined-type (position 204:27 204:31) Atom (position 204:27 204:31))))) (
+    (return-type-desc (position 204:44 204:47)
+      (value-type (position 204:44 204:47) int)))
+    (block-function-body (position 204:48 206:2)
+      (return (position 205:5 205:20)
+        (binary-expr (position 205:12 205:19) -
+          (simple-var-ref (position 205:12 205:14) a1 (position 205:12 205:14))
+          (simple-var-ref (position 205:17 205:19) a2 (position 205:17 205:19)))))))

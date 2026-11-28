@@ -1,32 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition BooleanOrString
-    (union-type
-      (value-type boolean)
-      (value-type string)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable max (type
-          (value-type anydata)) (expr
-          (literal 9223372036854775807))))
-      (var-def
-        (variable r (type
-          (union-type
-            (user-defined-type BooleanOrString)
-            (error-type))) (expr
-          (invocation cloneWithType expr:
-            (simple-var-ref max) (
-            (simple-var-ref BooleanOrString))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref r)
-          (error-type))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation message expr:
-                (simple-var-ref r) ()))))) ())
-      (block-stmt))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:37) BooleanOrString (position 19:6 19:21)
+    (union-type (position 19:22 19:36)
+      (value-type (position 19:22 19:29) boolean)
+      (value-type (position 19:30 19:36) string)))
+  (function (position 21:1 27:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 27:2)
+      (var-def (position 22:5 22:39)
+        (variable (position 22:5 22:39) max (position 22:13 22:16) (type
+          (value-type (position 22:5 22:12) anydata)) (expr
+          (literal (position 22:19 22:38) 9223372036854775807))))
+      (var-def (position 23:5 23:66)
+        (variable (position 23:5 23:66) r (position 23:27 23:28) (type
+          (union-type (position 23:5 23:26)
+            (user-defined-type (position 23:5 23:20) BooleanOrString (position 23:5 23:20))
+            (error-type (position 23:21 23:26)))) (expr
+          (invocation (position 23:31 23:65) cloneWithType (position 23:35 23:48) expr:
+            (simple-var-ref (position 23:31 23:34) max (position 23:31 23:34)) (
+            (simple-var-ref (position 23:49 23:64) BooleanOrString (position 23:49 23:64)))))))
+      (if (position 24:5 26:6)
+        (type-test-expr is (position 24:8 24:18)
+          (simple-var-ref (position 24:8 24:9) r (position 24:8 24:9))
+          (error-type (position 24:13 24:18)))
+        (block-stmt (position 24:19 26:6)
+          (expression-stmt (position 25:9 25:33)
+            (invocation (position 25:9 25:32) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (invocation (position 25:20 25:31) message (position 25:22 25:29) expr:
+                (simple-var-ref (position 25:20 25:21) r (position 25:20 25:21)) ()))))) ())
+      (block-stmt (position 24:5 27:2)))))

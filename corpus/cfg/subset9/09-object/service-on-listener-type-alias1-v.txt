@@ -1,19 +1,19 @@
 (Listener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (var-def (position 27:9 27:21)
+        (variable (position 27:9 27:21) _ (position 27:13 27:14) (expr
+          (simple-var-ref (position 27:17 27:20) svc (position 27:17 27:20)))))
+      (var-def (position 28:9 28:29)
+        (variable (position 28:9 28:29) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:28) attachPoint (position 28:17 28:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 32:9 32:21)
+        (variable (position 32:9 32:21) _ (position 32:13 32:14) (expr
+          (simple-var-ref (position 32:17 32:20) svc (position 32:17 32:20)))))
     )
   )
   (gracefulStop

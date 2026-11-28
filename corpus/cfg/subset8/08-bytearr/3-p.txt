@@ -1,34 +1,34 @@
 (asAny
   (bb0 () ()
-    (return
-      (simple-var-ref a))
+    (return (position 29:5 29:14)
+      (simple-var-ref (position 29:12 29:13) a (position 29:12 29:13)))
   )
 )
 (f
   (bb0 () ()
-    (assignment
-      (index-based-access
-        (simple-var-ref a)
-        (literal 100))
-      (invocation asAny (
-        (literal 1))))
-    (assignment
-      (index-based-access
-        (simple-var-ref a)
-        (literal 1))
-      (invocation asAny (
-        (literal 256))))
+    (assignment (position 23:5 23:23)
+      (index-based-access (position 23:5 23:11)
+        (simple-var-ref (position 23:5 23:6) a (position 23:5 23:6))
+        (literal (position 23:7 23:10) 100))
+      (invocation (position 23:14 23:22) asAny (position 23:14 23:19) (
+        (literal (position 23:20 23:21) 1))))
+    (assignment (position 25:5 25:23)
+      (index-based-access (position 25:5 25:9)
+        (simple-var-ref (position 25:5 25:6) a (position 25:5 25:6))
+        (literal (position 25:7 25:8) 1))
+      (invocation (position 25:12 25:22) asAny (position 25:12 25:17) (
+        (literal (position 25:18 25:21) 256))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable b1 (type
-        (array-type
-          (value-type byte) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation f (
-        (simple-var-ref b1))))
+    (var-def (position 18:5 18:20)
+      (variable (position 18:5 18:20) b1 (position 18:12 18:14) (type
+        (array-type (position 18:5 18:11)
+          (value-type (position 18:5 18:9) byte) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 18:17 18:19)))))
+    (expression-stmt (position 19:5 19:11)
+      (invocation (position 19:5 19:10) f (position 19:5 19:6) (
+        (simple-var-ref (position 19:7 19:9) b1 (position 19:7 19:9)))))
   )
 )

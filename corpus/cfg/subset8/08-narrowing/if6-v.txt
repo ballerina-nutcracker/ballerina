@@ -1,38 +1,38 @@
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable x (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type boolean))
-          (value-type float))) (expr
-        (literal 0.1))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type boolean))
+    (var-def (position 20:5 20:31)
+      (variable (position 20:5 20:31) x (position 20:23 20:24) (type
+        (union-type (position 20:5 20:22)
+          (union-type (position 20:5 20:16)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:9 20:16) boolean))
+          (value-type (position 20:17 20:22) float))) (expr
+        (literal (position 20:27 20:30) 0.1))))
+    (type-test-expr is (position 21:8 21:20)
+      (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+      (value-type (position 21:13 21:20) boolean))
   )
   (bb1 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 22:9 22:16)
+      (literal (position 22:9 22:16) <nil>))
   )
   (bb2 (bb5) ()
-    (var-def
-      (variable f (type
-        (value-type float)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref f))))
+    (var-def (position 27:5 27:17)
+      (variable (position 27:5 27:17) f (position 27:11 27:12) (type
+        (value-type (position 27:5 27:10) float)) (expr
+        (simple-var-ref (position 27:15 27:16) x (position 27:15 27:16)))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) f (position 28:16 28:17)))))
   )
   (bb3 (bb0) (bb4 bb5)
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (type-test-expr is (position 24:13 24:21)
+      (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+      (value-type (position 24:18 24:21) int))
   )
   (bb4 (bb3) ()
-    (return
-      (literal <nil>))
+    (return (position 25:9 25:16)
+      (literal (position 25:9 25:16) <nil>))
   )
   (bb5 (bb3) (bb2))
 )

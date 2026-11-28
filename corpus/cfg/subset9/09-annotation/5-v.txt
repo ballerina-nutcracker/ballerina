@@ -1,60 +1,60 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable descriptor (type
-        (constrained-type
-          (value-type typedesc)
-          (user-defined-type Person))) (expr
-        (invocation personType ()))))
-    (var-def
-      (variable copied (type
-        (constrained-type
-          (value-type typedesc)
-          (user-defined-type Person))) (expr
-        (simple-var-ref descriptor))))
-    (var-def
-      (variable infoValue (type
-        (union-type
-          (user-defined-type Info)
-          (value-type null))) (expr
-        (annot-access-expr info
-          (simple-var-ref copied)))))
-    (type-test-expr is
-      (simple-var-ref infoValue)
-      (user-defined-type Info))
+    (var-def (position 38:5 38:48)
+      (variable (position 38:5 38:48) descriptor (position 38:22 38:32) (type
+        (constrained-type (position 38:5 38:21)
+          (value-type (position 38:5 38:21) typedesc)
+          (user-defined-type (position 38:14 38:20) Person (position 38:14 38:20)))) (expr
+        (invocation (position 38:35 38:47) personType (position 38:35 38:45) ()))))
+    (var-def (position 39:5 39:42)
+      (variable (position 39:5 39:42) copied (position 39:22 39:28) (type
+        (constrained-type (position 39:5 39:21)
+          (value-type (position 39:5 39:21) typedesc)
+          (user-defined-type (position 39:14 39:20) Person (position 39:14 39:20)))) (expr
+        (simple-var-ref (position 39:31 39:41) descriptor (position 39:31 39:41)))))
+    (var-def (position 41:5 41:36)
+      (variable (position 41:5 41:36) infoValue (position 41:11 41:20) (type
+        (union-type (position 41:5 41:10)
+          (user-defined-type (position 41:5 41:9) Info (position 41:5 41:9))
+          (value-type (position 41:9 41:10) null))) (expr
+        (annot-access-expr (position 41:23 41:35) info (position 41:31 41:35)
+          (simple-var-ref (position 41:23 41:29) copied (position 41:23 41:29))))))
+    (type-test-expr is (position 42:8 42:25)
+      (simple-var-ref (position 42:8 42:17) infoValue (position 42:8 42:17))
+      (user-defined-type (position 42:21 42:25) Info (position 42:21 42:25)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access name
-          (simple-var-ref infoValue)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access code
-          (simple-var-ref infoValue)))))
+    (expression-stmt (position 43:9 43:36)
+      (invocation (position 43:9 43:35) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (field-based-access (position 43:20 43:34) name (position 43:30 43:34)
+          (simple-var-ref (position 43:20 43:29) infoValue (position 43:20 43:29))))))
+    (expression-stmt (position 44:9 44:36)
+      (invocation (position 44:9 44:35) io (position 44:9 44:11) println (position 44:12 44:19) (
+        (field-based-access (position 44:20 44:34) code (position 44:30 44:34)
+          (simple-var-ref (position 44:20 44:29) infoValue (position 44:20 44:29))))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable markerValue (type
-        (union-type
-          (value-type boolean)
-          (value-type null))) (expr
-        (annot-access-expr marker
-          (simple-var-ref copied)))))
-    (type-test-expr is
-      (simple-var-ref markerValue)
-      (value-type boolean))
+    (var-def (position 47:5 47:43)
+      (variable (position 47:5 47:43) markerValue (position 47:14 47:25) (type
+        (union-type (position 47:5 47:13)
+          (value-type (position 47:5 47:12) boolean)
+          (value-type (position 47:12 47:13) null))) (expr
+        (annot-access-expr (position 47:28 47:42) marker (position 47:36 47:42)
+          (simple-var-ref (position 47:28 47:34) copied (position 47:28 47:34))))))
+    (type-test-expr is (position 48:8 48:30)
+      (simple-var-ref (position 48:8 48:19) markerValue (position 48:8 48:19))
+      (value-type (position 48:23 48:30) boolean))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref markerValue))))
+    (expression-stmt (position 49:9 49:33)
+      (invocation (position 49:9 49:32) io (position 49:9 49:11) println (position 49:12 49:19) (
+        (simple-var-ref (position 49:20 49:31) markerValue (position 49:20 49:31)))))
   )
   (bb4 (bb3 bb2) ())
 )
 (personType
   (bb0 () ()
-    (return
-      (simple-var-ref Person))
+    (return (position 34:5 34:19)
+      (simple-var-ref (position 34:12 34:18) Person (position 34:12 34:18)))
   )
 )

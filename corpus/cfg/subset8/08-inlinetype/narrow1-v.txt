@@ -1,36 +1,36 @@
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable arr (type
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type string)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal a)
-          (literal 1)
-          (literal b)))))
-    (type-test-expr is
-      (simple-var-ref arr)
-      (array-type
-        (value-type int) dimensions: 1 ([])))
+    (var-def (position 20:5 20:40)
+      (variable (position 20:5 20:40) arr (position 20:20 20:23) (type
+        (array-type (position 20:5 20:19)
+          (union-type (position 20:6 20:16)
+            (value-type (position 20:6 20:9) int)
+            (value-type (position 20:10 20:16) string)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:26 20:39)
+          (literal (position 20:27 20:30) a)
+          (literal (position 20:32 20:33) 1)
+          (literal (position 20:35 20:38) b)))))
+    (type-test-expr is (position 21:8 21:20)
+      (simple-var-ref (position 21:8 21:11) arr (position 21:8 21:11))
+      (array-type (position 21:15 21:20)
+        (value-type (position 21:15 21:18) int) dimensions: 1 ([])))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal all ints))))
+    (expression-stmt (position 22:9 22:32)
+      (invocation (position 22:9 22:31) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (literal (position 22:20 22:30) all ints))))
   )
   (bb2 (bb1 bb5) ())
   (bb3 (bb0) (bb4 bb5)
-    (type-test-expr is
-      (simple-var-ref arr)
-      (array-type
-        (value-type string) dimensions: 1 ([])))
+    (type-test-expr is (position 24:13 24:28)
+      (simple-var-ref (position 24:13 24:16) arr (position 24:13 24:16))
+      (array-type (position 24:20 24:28)
+        (value-type (position 24:20 24:26) string) dimensions: 1 ([])))
   )
   (bb4 (bb3) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal all strings))))
+    (expression-stmt (position 25:9 25:35)
+      (invocation (position 25:9 25:34) io (position 25:9 25:11) println (position 25:12 25:19) (
+        (literal (position 25:20 25:33) all strings))))
   )
   (bb5 (bb4 bb3) (bb2))
 )

@@ -1,29 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (tuple-type
-      (value-type int)
-      (value-type byte)
-      (value-type string)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Foo)) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal foo)))))
-      (foreach
-        (var-def
-          (variable i (type
-            (union-type
-              (value-type int)
-              (value-type string)))))
-        (simple-var-ref f)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:30) Foo (position 18:6 18:9)
+    (tuple-type (position 18:10 18:29)
+      (member (position 18:11 18:14)
+        (value-type (position 18:11 18:14) int))
+      (member (position 18:16 18:20)
+        (value-type (position 18:16 18:20) byte))
+      (member (position 18:22 18:28)
+        (value-type (position 18:22 18:28) string))))
+  (function (position 20:1 27:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 27:2)
+      (var-def (position 21:5 21:27)
+        (variable (position 21:5 21:27) f (position 21:9 21:10) (type
+          (user-defined-type (position 21:5 21:8) Foo (position 21:5 21:8))) (expr
+          (list-constructor-expr (position 21:13 21:26)
+            (literal (position 21:14 21:15) 1)
+            (literal (position 21:17 21:18) 2)
+            (literal (position 21:20 21:25) foo)))))
+      (foreach (position 22:5 26:6)
+        (var-def (position 22:13 22:25)
+          (variable (position 22:13 22:25) i (position 22:24 22:25) (type
+            (union-type (position 22:13 22:23)
+              (value-type (position 22:13 22:16) int)
+              (value-type (position 22:17 22:23) string)))))
+        (simple-var-ref (position 22:29 22:30) f (position 22:29 22:30))
+        (block-stmt (position 22:31 26:6)
+          (expression-stmt (position 23:9 23:23)
+            (invocation (position 23:9 23:22) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (simple-var-ref (position 23:20 23:21) i (position 23:20 23:21))))))))))

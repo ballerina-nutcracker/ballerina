@@ -1,22 +1,24 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Mixed
-    (tuple-type
-      (value-type int) (rest
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (user-defined-type Mixed)) (expr
-          (list-constructor-expr
-            (literal 1)))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref x) (
-          (literal foo))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:29) Mixed (position 19:6 19:11)
+    (tuple-type (position 19:12 19:28)
+      (member (position 19:13 19:16)
+        (value-type (position 19:13 19:16) int)) (rest
+        (value-type (position 19:18 19:24) string))))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:19)
+        (variable (position 22:5 22:19) x (position 22:11 22:12) (type
+          (user-defined-type (position 22:5 22:10) Mixed (position 22:5 22:10))) (expr
+          (list-constructor-expr (position 22:15 22:18)
+            (literal (position 22:16 22:17) 1)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) push (position 23:7 23:11) expr:
+          (simple-var-ref (position 23:5 23:6) x (position 23:5 23:6)) (
+          (literal (position 23:12 23:17) foo))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))))))))

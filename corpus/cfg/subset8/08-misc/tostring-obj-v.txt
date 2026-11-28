@@ -1,22 +1,22 @@
 (Box
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access val
-          (simple-var-ref self))
-        (simple-var-ref v))
+      (assignment (position 22:9 22:22)
+        (field-based-access (position 22:9 22:17) val (position 22:14 22:17)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (simple-var-ref (position 22:20 22:21) v (position 22:20 22:21)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type Box)) (expr
-        (new (
-          (literal 42))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref b))))
+    (var-def (position 27:5 27:22)
+      (variable (position 27:5 27:22) b (position 27:9 27:10) (type
+        (user-defined-type (position 27:5 27:8) Box (position 27:5 27:8))) (expr
+        (new (position 27:13 27:21) (
+          (literal (position 27:18 27:20) 42))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) b (position 28:16 28:17)))))
   )
 )

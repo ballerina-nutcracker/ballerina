@@ -21,29 +21,31 @@ function nested() {
 }
 function valid() {}
 -- ast --
-(package
-  (function nested () (
-    (value-type null))
-    (block-function-body
-      (if
-        (literal true)
-        (block-stmt
-          (var-def
-            (variable inner (type
-              (value-type int)) (expr
-              (literal 1))))) (
-        (block-stmt
-          (var-def
-            (variable other (type
-              (value-type int)) (expr
-              (literal 2)))))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 3))))))
-  (function valid () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (function (position 1:1 21:1) nested (position 17:10 17:16) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:19 21:1)
+      (if (position 18:1 19:1)
+        (literal (position 18:8 18:13) true)
+        (block-stmt (position 18:13 18:30)
+          (var-def (position 18:15 18:30)
+            (variable (position 18:15 18:30) inner (position 18:19 18:25) (type
+              (value-type (position 18:15 18:19) int)) (expr
+              (literal (position 18:27 18:28) 1))))) (
+        (block-stmt (position 18:35 19:1)
+          (var-def (position 18:37 18:52)
+            (variable (position 18:37 18:52) other (position 18:41 18:47) (type
+              (value-type (position 18:37 18:41) int)) (expr
+              (literal (position 18:49 18:50) 2)))))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) later (position 19:9 19:15) (type
+          (value-type (position 19:1 19:9) int)) (expr
+          (literal (position 19:17 19:18) 3))))))
+  (function (position 21:1 22:1) valid (position 21:10 21:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:18 22:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: unused variable 'inner'
   --> nested-block-e.bal:18:15
