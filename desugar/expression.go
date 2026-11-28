@@ -285,7 +285,9 @@ func walkFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess) de
 		expr.Expr = result.(ast.BLangExpression)
 	}
 
-	if expr.IsOptionalAccess() {
+	// A member that may be a method evaluates to a function value bound to the
+	// receiver, not to a field read, so it stays a field access.
+	if expr.IsOptionalAccess() || IsMethodValueAccess(cx.typeCtx(), expr) {
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	}
 
@@ -423,6 +425,18 @@ func createNilLiteral(pos diagnostics.Location) *ast.BLangLiteral {
 	lit.Ty = semtypes.Nil
 	setPositionIfMissing(lit, pos)
 	return lit
+}
+
+// IsMethodValueAccess reports whether the receiver of the non-optional field
+// access expr is an object and the member it names is a method in at least one
+// object the receiver may hold.
+func IsMethodValueAccess(tyCtx semtypes.Context, expr *ast.BLangFieldBaseAccess) bool {
+	containerTy := expr.Expr.Type()
+	if !semtypes.IsSubtype(tyCtx, containerTy, semtypes.Object) {
+		return false
+	}
+	kind := semtypes.ObjectMemberKind(tyCtx, semtypes.StringConst(expr.Field.GetValue()), containerTy)
+	return !semtypes.IsEmpty(tyCtx, semtypes.Intersect(kind, semtypes.StringConst("method")))
 }
 
 func createFieldIndexAccess(expr ast.BLangExpression, fieldName string, ty semtypes.SemType, pos diagnostics.Location) *ast.BLangIndexBasedAccess {

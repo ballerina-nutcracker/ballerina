@@ -1,0 +1,122 @@
+module $anon.. v 0.0.0;
+class Counter {
+  total int
+
+  add(int) -> int{
+    bb0 {
+      %3 = ConstantLoad total
+      %4 = self[%3];
+      %5 = %4;
+      %6 = n;
+      %7 = + %5 %6;
+      self[%3] = %7;
+      %9 = ConstantLoad total
+      %8 = self[%9];
+      %0 = %8;
+      return;
+    }
+  }
+
+  init(int) -> nil{
+    bb0 {
+      %3 = ConstantLoad total
+      self[%3] = total;
+      return;
+    }
+  }
+}
+apply(function(int) returns int,int) -> int{
+  bb0 {
+    %3 = n;
+    %4 = fn(%3) -> bb1;
+  }
+  bb1 {
+    %0 = %4;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Counter
+    %2 = ConstantLoad 10
+    %3 = %1.init(%2) -> bb1;
+  }
+  bb1 {
+    %5 = %3 is nil
+    %5 ? bb2 : bb3;
+  }
+  bb2 {
+    %4 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %4 = %3;
+    GOTO bb4;
+  }
+  bb4 {
+    c = %4;
+    %7 = method_value c.add
+    f = %7;
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %11 = f(%10) -> bb5;
+  }
+  bb5 {
+    %12 = %11;
+    %13 = println(%12) -> bb6;
+  }
+  bb6 {
+    %14 = method_value c.add
+    %15 = ConstantLoad 2
+    %16 = %15;
+    %17 = apply(%14,%16) -> bb7;
+  }
+  bb7 {
+    %18 = %17;
+    %19 = println(%18) -> bb8;
+  }
+  bb8 {
+    %20 = ConstantLoad fn
+    %21 = method_value c.add
+    %22 = newMap {| fn: function(int) returns int, never... |}{%20=%21}
+    h = %22;
+    %25 = ConstantLoad fn
+    %24 = h[%25];
+    g = %24;
+    %27 = ConstantLoad 3
+    %28 = %27;
+    %29 = g(%28) -> bb9;
+  }
+  bb9 {
+    %30 = %29;
+    %31 = println(%30) -> bb10;
+  }
+  bb10 {
+    %32 = ConstantLoad 1
+    %33 = ConstantLoad 2
+    %34 = ConstantLoad 2
+    %35 = newArray [int, int, never...][%34]{%32, %33}
+    %36 = method_value c.add
+    %37 = map(%35,%36) -> bb11;
+  }
+  bb11 {
+    totals = %37;
+    %39 = println(totals) -> bb12;
+  }
+  bb12 {
+    %40 = ConstantLoad 4
+    %41 = %40;
+    %42 = start f(%41) isolated=false -> bb13;
+  }
+  bb13 {
+    fut = %42;
+    %44 = wait fut -> bb14;
+  }
+  bb14 {
+    last = %44;
+    %46 = println(last) -> bb15;
+  }
+  bb15 {
+    return;
+  }
+}

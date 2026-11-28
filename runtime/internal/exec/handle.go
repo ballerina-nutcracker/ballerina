@@ -73,7 +73,26 @@ func nativeHandleFor(reg *modules.Registry, lookupKey string) *InvokableHandle {
 }
 
 func NewFunctionValueHandle(env *extern.Env, fnValue *values.Function) (*InvokableHandle, error) {
-	return newLookupKeyHandle(env, fnValue.LookupKey, parentFrameFromFunctionValue(fnValue))
+	handle, err := newLookupKeyHandle(env, fnValue.LookupKey, parentFrameFromFunctionValue(fnValue))
+	if err != nil || fnValue.Receiver == nil {
+		return handle, err
+	}
+	return newInvokableHandle(
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			return handle.invoke(ctx, withReceiver(fnValue, args))
+		},
+		handle.descriptor,
+		handle.firstParam,
+	), nil
+}
+
+// withReceiver returns the arguments with which to call the function behind
+// fnValue: args, preceded by self when fnValue is a method value.
+func withReceiver(fnValue *values.Function, args []values.BalValue) []values.BalValue {
+	if fnValue.Receiver == nil {
+		return args
+	}
+	return append([]values.BalValue{fnValue.Receiver}, args...)
 }
 
 func newLookupKeyHandle(env *extern.Env, lookupKey string, parentFrame *Frame) (*InvokableHandle, error) {

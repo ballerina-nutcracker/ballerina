@@ -1,0 +1,65 @@
+(B
+  (get
+    (bb0 () ()
+      (return (position 29:9 29:18)
+        (literal (position 29:16 29:17) 2))
+    )
+  )
+)
+(Tagged
+  (get
+    (bb0 () ()
+      (return (position 23:9 23:25)
+        (field-based-access (position 23:16 23:24) tag (position 23:21 23:24)
+          (simple-var-ref (position 23:16 23:20) self (position 23:16 23:20))))
+    )
+  )
+)
+(getUntagged
+  (bb0 () (bb1 bb2)
+    (type-test-expr !is (position 46:8 46:20)
+      (simple-var-ref (position 46:8 46:9) x (position 46:8 46:9))
+      (user-defined-type (position 46:14 46:20) Tagged (position 46:14 46:20)))
+  )
+  (bb1 (bb0) ()
+    (return (position 47:9 47:27)
+      (invocation (position 47:16 47:26) run (position 47:16 47:19) (
+        (field-based-access (position 47:20 47:25) get (position 47:22 47:25)
+          (simple-var-ref (position 47:20 47:21) x (position 47:20 47:21))))))
+  )
+  (bb2 (bb0) ()
+    (return (position 49:5 49:14)
+      (literal (position 49:12 49:13) 0))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 53:5 53:38)
+      (invocation (position 53:5 53:37) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (invocation (position 53:16 53:36) getUntagged (position 53:16 53:27) (
+          (new (position 53:28 53:35)
+            (user-defined-type (position 53:32 53:33) B (position 53:32 53:33)) ()))))))
+    (expression-stmt (position 54:5 54:38)
+      (invocation (position 54:5 54:37) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (invocation (position 54:16 54:36) getUntagged (position 54:16 54:27) (
+          (new (position 54:28 54:35)
+            (user-defined-type (position 54:32 54:33) C (position 54:32 54:33)) ()))))))
+    (expression-stmt (position 55:5 55:43)
+      (invocation (position 55:5 55:42) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (invocation (position 55:16 55:41) getUntagged (position 55:16 55:27) (
+          (new (position 55:28 55:40)
+            (user-defined-type (position 55:32 55:38) Tagged (position 55:32 55:38)) ()))))))
+  )
+)
+(run
+  (bb0 () ()
+    (return (position 40:5 40:16)
+      (invocation (position 40:12 40:15) f (position 40:12 40:13) ()))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (return (position 35:9 35:18)
+      (literal (position 35:16 35:17) 3))
+  )
+)

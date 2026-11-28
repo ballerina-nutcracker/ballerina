@@ -1,0 +1,39 @@
+(A
+  (get
+    (bb0 () ()
+      (return (position 21:9 21:18)
+        (literal (position 21:16 21:17) 1))
+    )
+  )
+)
+(call
+  (bb0 () ()
+    (var-def (position 30:5 30:40)
+      (variable (position 30:5 30:40) f (position 30:29 30:30) (type
+        (function-type (position 30:5 30:28) () (
+          (value-type (position 30:25 30:28) int)))) (expr
+        (field-based-access (position 30:33 30:39) get (position 30:36 30:39)
+          (simple-var-ref (position 30:33 30:35) ab (position 30:33 30:35))))))
+    (return (position 31:5 31:16)
+      (invocation (position 31:12 31:15) f (position 31:12 31:13) ()))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 35:5 35:31)
+      (invocation (position 35:5 35:30) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:29) call (position 35:16 35:20) (
+          (new (position 35:21 35:28)
+            (user-defined-type (position 35:25 35:26) A (position 35:25 35:26)) ()))))))
+    (expression-stmt (position 36:5 36:31)
+      (invocation (position 36:5 36:30) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:29) call (position 36:16 36:20) (
+          (new (position 36:21 36:28)
+            (user-defined-type (position 36:25 36:26) B (position 36:25 36:26)) ()))))))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (literal (position 26:41 26:42) 2)
+  )
+)
