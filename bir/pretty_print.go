@@ -250,6 +250,8 @@ func (p *PrettyPrinter) PrintInstruction(instruction BIRInstruction) string {
 		return p.PrintStreamClose(instruction)
 	case *FPLoad:
 		return p.PrintFPLoad(instruction)
+	case *MethodValueLoad:
+		return p.PrintMethodValueLoad(instruction)
 	case *PushScopeFrame:
 		return p.PrintPushScopeFrame(instruction)
 	case *PopScopeFrame:
@@ -279,6 +281,10 @@ func (p *PrettyPrinter) PrintFPLoad(fpLoad *FPLoad) string {
 		kind = "closure_fp"
 	}
 	return fmt.Sprintf("%s = %s %s", p.PrintOperand(*fpLoad.LhsOp), kind, fpLoad.FunctionLookupKey)
+}
+
+func (p *PrettyPrinter) PrintMethodValueLoad(load *MethodValueLoad) string {
+	return fmt.Sprintf("%s = method_value %s.%s", p.PrintOperand(*load.LhsOp), p.PrintOperand(*load.ReceiverOp), load.Name)
 }
 
 func (p *PrettyPrinter) PrintPushScopeFrame(push *PushScopeFrame) string {
@@ -683,6 +689,8 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "panic"
 	case InstructionKindFPLoad:
 		return "fpLoad"
+	case InstructionKindMethodValueLoad:
+		return "methodValueLoad"
 	case InstructionKindNewXMLElement:
 		return "newXMLElement"
 	case InstructionKindNewXMLText:

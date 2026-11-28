@@ -368,6 +368,7 @@ func buildResourceCallArgs(ctx *extern.Context, receiver *values.Object, match *
 func execFpCall(ctx *extern.Context, callInfo *bir.Call, frame *Frame) *bir.BIRBasicBlock {
 	args := extractArgs(ctx, callInfo.Args, frame)
 	fnValue := getOperandValue(ctx, callInfo.FpOperand, frame).(*values.Function)
+	args = withReceiver(fnValue, args)
 	lookupKey := fnValue.LookupKey
 	var result values.BalValue
 	reg := ctx.Env.Registry.(*modules.Registry)
