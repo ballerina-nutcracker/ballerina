@@ -1,46 +1,49 @@
-(package
-  (import-package ballerina io (as io))
-  (variable v (type
-    (value-type any)))
-  (variable r (type
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))))
-  (variable k)
-  (type-definition A
-    (record-type
-      (field x
-        (value-type boolean))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref v)
-        (literal 1))
-      (assignment
-        (simple-var-ref k)
-        (literal 5))
-      (assignment
-        (simple-var-ref r)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-test-expr is
-              (simple-var-ref v)
-              (object-type
-                (method-decl run (
-                  (param p
-                    (value-type int))) (
-                  (value-type null))))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref k)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 26:1 26:11) v (position 26:5 26:6) (type
+    (value-type (position 26:1 26:4) any)))
+  (variable (position 28:1 28:55) r (position 28:5 28:6) (type
+    (union-type (position 28:1 28:4)
+      (user-defined-type (position 28:1 28:2) A (position 28:1 28:2))
+      (user-defined-type (position 28:3 28:4) B (position 28:3 28:4)))))
+  (variable (position 30:1 30:17) k (position 30:11 30:12))
+  (type-definition (position 18:1 20:4) A (position 18:6 18:7)
+    (record-type (position 18:8 20:3)
+      (field (position 19:5 19:15) x
+        (value-type (position 19:5 19:12) boolean))))
+  (type-definition (position 22:1 24:4) B (position 22:6 22:7)
+    (record-type (position 22:8 24:3)
+      (field (position 23:5 23:14) x
+        (value-type (position 23:5 23:11) string))))
+  (function (position 26:9 26:10) init (position <built-in>) () ()
+    (block-function-body (position 26:9 26:10)
+      (assignment (position 26:9 26:10)
+        (simple-var-ref (position 26:9 26:10) v (position 26:5 26:6))
+        (literal (position 26:9 26:10) 1))
+      (assignment (position 30:15 30:16)
+        (simple-var-ref (position 30:15 30:16) k (position 30:11 30:12))
+        (literal (position 30:15 30:16) 5))
+      (assignment (position 28:9 28:54)
+        (simple-var-ref (position 28:9 28:54) r (position 28:5 28:6))
+        (mapping-constructor-expr (position 28:9 28:54)
+          (key-value (position 28:10 28:53)
+            (key (position 28:10 28:11)
+              (literal (position 28:10 28:11) x))
+            (type-test-expr is (position 28:13 28:53)
+              (simple-var-ref (position 28:13 28:14) v (position 28:13 28:14))
+              (object-type (position 28:18 28:53)
+                (method-decl (position 28:27 28:51) run (
+                  (param (position 28:40 28:49) p (position 28:44 28:45)
+                    (value-type (position 28:40 28:43) int)
+                    (simple-var-ref (position 28:48 28:49) k (position 28:48 28:49)))) (
+                  (value-type (position <built-in>) null))))))))))
+  (function (position 32:1 35:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 35:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17)))))
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:17) k (position 34:16 34:17))))))))

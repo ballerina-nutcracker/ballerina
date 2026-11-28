@@ -1,21 +1,22 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type string)) (expr
-          (literal world))))
-      (var-def
-        (variable v (type
-          (value-type xml)) (expr
-          (xml-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (var-def (position 20:5 20:24)
+        (variable (position 20:5 20:24) x (position 20:12 20:13) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (literal (position 20:16 20:23) world))))
+      (var-def (position 21:5 21:30)
+        (variable (position 21:5 21:30) v (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-template-literal (position 21:13 21:29)
             (template-string "hello ")
             (xml-template-content-insertion
-              (simple-var-ref x))
+              (simple-var-ref (position 21:26 21:27) x (position 21:26 21:27)))
             (template-string "")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v)))))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) v (position 22:16 22:17))))))))

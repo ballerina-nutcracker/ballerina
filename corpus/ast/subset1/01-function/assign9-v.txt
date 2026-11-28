@@ -1,25 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (const c1 () (
-    (literal 43)))
-  (const c2 () (
-    (literal 44)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (literal 100))
-      (assignment
-        (wildcard-binding-pattern)
-        (binary-expr +
-          (literal 100)
-          (literal 11)))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref c1))
-      (assignment
-        (wildcard-binding-pattern)
-        (binary-expr +
-          (simple-var-ref c1)
-          (simple-var-ref c2))))))
+  (const (position 19:1 19:15) c1 (position 19:7 19:9) () (
+    (literal (position 19:12 19:14) 43)))
+  (const (position 20:1 20:15) c2 (position 20:7 20:9) () (
+    (literal (position 20:12 20:14) 44)))
+  (function (position 22:1 27:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 27:2)
+      (assignment (position 23:5 23:13)
+        (wildcard-binding-pattern (position 23:5 23:6))
+        (literal (position 23:9 23:12) 100))
+      (assignment (position 24:5 24:18)
+        (wildcard-binding-pattern (position 24:5 24:6))
+        (binary-expr (position 24:9 24:17) +
+          (literal (position 24:9 24:12) 100)
+          (literal (position 24:15 24:17) 11)))
+      (assignment (position 25:5 25:12)
+        (wildcard-binding-pattern (position 25:5 25:6))
+        (simple-var-ref (position 25:9 25:11) c1 (position 25:9 25:11)))
+      (assignment (position 26:5 26:17)
+        (wildcard-binding-pattern (position 26:5 26:6))
+        (binary-expr (position 26:9 26:16) +
+          (simple-var-ref (position 26:9 26:11) c1 (position 26:9 26:11))
+          (simple-var-ref (position 26:14 26:16) c2 (position 26:14 26:16)))))))

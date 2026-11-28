@@ -1,224 +1,224 @@
 (Client
   (Client.$resource$get$0
     (bb0 () ()
-      (return
-        (literal 9))
+      (return (position 37:9 37:18)
+        (literal (position 37:16 37:17) 9))
     )
   )
   (Client.$resource$get$1
     (bb0 () ()
-      (return
-        (list-constructor-expr
-          (literal 5)
-          (literal 6)))
+      (return (position 41:9 41:23)
+        (list-constructor-expr (position 41:16 41:22)
+          (literal (position 41:17 41:18) 5)
+          (literal (position 41:20 41:21) 6)))
     )
   )
   ($remote$checked
     (bb0 () ()
-      (return
-        (literal 8))
+      (return (position 29:9 29:18)
+        (literal (position 29:16 29:17) 8))
     )
   )
   ($remote$failing
     (bb0 () ()
-      (return
-        (error-constructor-expr (
-          (literal boom))))
+      (return (position 33:9 33:30)
+        (error-constructor-expr (position 33:16 33:29) (
+          (literal (position 33:22 33:28) boom))))
     )
   )
   ($remote$value
     (bb0 () ()
-      (return
-        (literal 7))
+      (return (position 21:9 21:18)
+        (literal (position 21:16 21:17) 7))
     )
   )
   ($remote$values
     (bb0 () ()
-      (return
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))
+      (return (position 25:9 25:23)
+        (list-constructor-expr (position 25:16 25:22)
+          (literal (position 25:17 25:18) 1)
+          (literal (position 25:20 25:21) 2)))
     )
   )
 )
 (failing
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal boom))))
+    (return (position 54:5 54:26)
+      (error-constructor-expr (position 54:12 54:25) (
+        (literal (position 54:18 54:24) boom))))
   )
 )
 (list
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (literal 3)
-        (literal 4)))
+    (return (position 50:5 50:19)
+      (list-constructor-expr (position 50:12 50:18)
+        (literal (position 50:13 50:14) 3)
+        (literal (position 50:16 50:17) 4)))
   )
 )
 (main
   (bb0 () (bb2 bb3 bb1)
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation one ())))))
-    (single-wait-action
-      (simple-var-ref f))
+    (var-def (position 58:5 58:33)
+      (variable (position 58:5 58:33) f (position 58:17 58:18) (type
+        (constrained-type (position 58:5 58:16)
+          (builtin-ref-type (position 58:5 58:16) future)
+          (value-type (position 58:12 58:15) int))) (expr
+        (start-action (position 58:21 58:32)
+          (invocation (position 58:27 58:32) one (position 58:27 58:30) ())))))
+    (single-wait-action (position 59:11 59:17)
+      (simple-var-ref (position 59:16 59:17) f (position 59:16 59:17)))
   )
   (bb1 (bb2 bb3 bb0) (bb5)
-    (start-action
-      (invocation one ()))
+    (start-action (position 68:11 68:22)
+      (invocation (position 68:17 68:22) one (position 68:17 68:20) ()))
   )
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal wait one))))
+    (expression-stmt (position 61:13 61:36)
+      (invocation (position 61:13 61:35) io (position 61:13 61:15) println (position 61:16 61:23) (
+        (literal (position 61:24 61:34) wait one))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal wait other))))
+    (expression-stmt (position 64:13 64:38)
+      (invocation (position 64:13 64:37) io (position 64:13 64:15) println (position 64:16 64:23) (
+        (literal (position 64:24 64:36) wait other))))
   )
   (bb4 (bb5) (bb7 bb8)
-    (var-def
-      (variable c (type
-        (user-defined-type Client)) (expr
-        (new ()))))
-    (remote-method-call value expr:
-      (simple-var-ref c) ())
+    (var-def (position 74:5 74:20)
+      (variable (position 74:5 74:20) c (position 74:12 74:13) (type
+        (user-defined-type (position 74:5 74:11) Client (position 74:5 74:11))) (expr
+        (new (position 74:16 74:19) ()))))
+    (remote-method-call (position 75:11 75:21) value (position 75:14 75:19) expr:
+      (simple-var-ref (position 75:11 75:12) c (position 75:11 75:12)) ())
   )
   (bb5 (bb1) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal start))))
+    (expression-stmt (position 70:13 70:33)
+      (invocation (position 70:13 70:32) io (position 70:13 70:15) println (position 70:16 70:23) (
+        (literal (position 70:24 70:31) start))))
   )
   (bb6 (bb7 bb8) (bb10 bb9)
-    (checked-expr
-      (remote-method-call checked expr:
-        (simple-var-ref c) ()))
+    (checked-expr (position 84:11 84:29)
+      (remote-method-call (position 84:17 84:29) checked (position 84:20 84:27) expr:
+        (simple-var-ref (position 84:17 84:18) c (position 84:17 84:18)) ()))
   )
   (bb7 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal remote seven))))
+    (expression-stmt (position 77:13 77:40)
+      (invocation (position 77:13 77:39) io (position 77:13 77:15) println (position 77:16 77:23) (
+        (literal (position 77:24 77:38) remote seven))))
   )
   (bb8 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal remote other))))
+    (expression-stmt (position 80:13 80:40)
+      (invocation (position 80:13 80:39) io (position 80:13 80:15) println (position 80:16 80:23) (
+        (literal (position 80:24 80:38) remote other))))
   )
   (bb9 (bb10 bb6) (bb12 bb11)
-    (trap-expr
-      (remote-method-call value expr:
-        (simple-var-ref c) ()))
+    (trap-expr (position 90:11 90:26)
+      (remote-method-call (position 90:16 90:26) value (position 90:19 90:24) expr:
+        (simple-var-ref (position 90:16 90:17) c (position 90:16 90:17)) ()))
   )
   (bb10 (bb6) (bb9)
-    (expression-stmt
-      (invocation io println (
-        (literal check eight))))
+    (expression-stmt (position 86:13 86:39)
+      (invocation (position 86:13 86:38) io (position 86:13 86:15) println (position 86:16 86:23) (
+        (literal (position 86:24 86:37) check eight))))
   )
   (bb11 (bb12 bb9) (bb14 bb13)
-    (client-resource-access get expr:
-      (simple-var-ref c) name:num)
+    (client-resource-access (position 96:11 96:18) get expr:
+      (simple-var-ref (position 96:11 96:12) c (position 96:11 96:12)) name:num (position 96:15 96:18))
   )
   (bb12 (bb9) (bb11)
-    (expression-stmt
-      (invocation io println (
-        (literal trap seven))))
+    (expression-stmt (position 92:13 92:38)
+      (invocation (position 92:13 92:37) io (position 92:13 92:15) println (position 92:16 92:23) (
+        (literal (position 92:24 92:36) trap seven))))
   )
   (bb13 (bb14 bb11) (bb16 bb15)
-    (var-def
-      (variable failed (type
-        (constrained-type
-          (builtin-ref-type future)
-          (union-type
-            (value-type int)
-            (error-type)))) (expr
-        (start-action
-          (invocation failing ())))))
-    (single-wait-action
-      (simple-var-ref failed))
+    (var-def (position 102:5 102:48)
+      (variable (position 102:5 102:48) failed (position 102:23 102:29) (type
+        (constrained-type (position 102:5 102:22)
+          (builtin-ref-type (position 102:5 102:22) future)
+          (union-type (position 102:12 102:21)
+            (value-type (position 102:12 102:15) int)
+            (error-type (position 102:16 102:21))))) (expr
+        (start-action (position 102:32 102:47)
+          (invocation (position 102:38 102:47) failing (position 102:38 102:45) ())))))
+    (single-wait-action (position 103:11 103:22)
+      (simple-var-ref (position 103:16 103:22) failed (position 103:16 103:22)))
   )
   (bb14 (bb11) (bb13)
-    (expression-stmt
-      (invocation io println (
-        (literal resource nine))))
+    (expression-stmt (position 98:13 98:41)
+      (invocation (position 98:13 98:40) io (position 98:13 98:15) println (position 98:16 98:23) (
+        (literal (position 98:24 98:39) resource nine))))
   )
   (bb15 (bb16 bb13) (bb18 bb17)
-    (remote-method-call failing expr:
-      (simple-var-ref c) ())
+    (remote-method-call (position 109:11 109:23) failing (position 109:14 109:21) expr:
+      (simple-var-ref (position 109:11 109:12) c (position 109:11 109:12)) ())
   )
   (bb16 (bb13) (bb15)
-    (expression-stmt
-      (invocation io println (
-        (literal wait wildcard))))
+    (expression-stmt (position 105:13 105:41)
+      (invocation (position 105:13 105:40) io (position 105:13 105:15) println (position 105:16 105:23) (
+        (literal (position 105:24 105:39) wait wildcard))))
   )
   (bb17 (bb18 bb15) (bb19))
   (bb18 (bb15) (bb17)
-    (expression-stmt
-      (invocation io println (
-        (literal remote wildcard))))
+    (expression-stmt (position 111:13 111:43)
+      (invocation (position 111:13 111:42) io (position 111:13 111:15) println (position 111:16 111:23) (
+        (literal (position 111:24 111:41) remote wildcard))))
   )
   (bb19 (bb17 bb20) (bb20 bb21)
-    (remote-method-call values expr:
-      (simple-var-ref c) ())
-    (var-def
-      (variable x (type
-        (value-type int))))
+    (remote-method-call (position 115:22 115:33) values (position 115:25 115:31) expr:
+      (simple-var-ref (position 115:22 115:23) c (position 115:22 115:23)) ())
+    (var-def (position 115:13 115:18)
+      (variable (position 115:13 115:18) x (position 115:17 115:18) (type
+        (value-type (position 115:13 115:16) int))))
   )
   (bb20 (bb19) (bb19)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 116:9 116:23)
+      (invocation (position 116:9 116:22) io (position 116:9 116:11) println (position 116:12 116:19) (
+        (simple-var-ref (position 116:20 116:21) x (position 116:20 116:21)))))
   )
   (bb21 (bb19) (bb22))
   (bb22 (bb21 bb23) (bb23 bb24)
-    (client-resource-access get expr:
-      (simple-var-ref c) name:items)
-    (var-def
-      (variable x (type
-        (value-type int))))
+    (client-resource-access (position 120:22 120:31) get expr:
+      (simple-var-ref (position 120:22 120:23) c (position 120:22 120:23)) name:items (position 120:26 120:31))
+    (var-def (position 120:13 120:18)
+      (variable (position 120:13 120:18) x (position 120:17 120:18) (type
+        (value-type (position 120:13 120:16) int))))
   )
   (bb23 (bb22) (bb22)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 121:9 121:23)
+      (invocation (position 121:9 121:22) io (position 121:9 121:11) println (position 121:12 121:19) (
+        (simple-var-ref (position 121:20 121:21) x (position 121:20 121:21)))))
   )
   (bb24 (bb22) (bb25)
-    (var-def
-      (variable g (type
-        (constrained-type
-          (builtin-ref-type future)
-          (array-type
-            (value-type int) dimensions: 1 ([])))) (expr
-        (start-action
-          (invocation list ())))))
+    (var-def (position 125:5 125:36)
+      (variable (position 125:5 125:36) g (position 125:19 125:20) (type
+        (constrained-type (position 125:5 125:18)
+          (builtin-ref-type (position 125:5 125:18) future)
+          (array-type (position 125:12 125:17)
+            (value-type (position 125:12 125:15) int) dimensions: 1 ([])))) (expr
+        (start-action (position 125:23 125:35)
+          (invocation (position 125:29 125:35) list (position 125:29 125:33) ())))))
   )
   (bb25 (bb24 bb26) (bb26 bb27)
-    (check-panicked-expr
-      (single-wait-action
-        (simple-var-ref g)))
-    (var-def
-      (variable x (type
-        (value-type int))))
+    (check-panicked-expr (position 126:22 126:39)
+      (single-wait-action (position 126:33 126:39)
+        (simple-var-ref (position 126:38 126:39) g (position 126:38 126:39))))
+    (var-def (position 126:13 126:18)
+      (variable (position 126:13 126:18) x (position 126:17 126:18) (type
+        (value-type (position 126:13 126:16) int))))
   )
   (bb26 (bb25) (bb25)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 127:9 127:23)
+      (invocation (position 127:9 127:22) io (position 127:9 127:11) println (position 127:12 127:19) (
+        (simple-var-ref (position 127:20 127:21) x (position 127:20 127:21)))))
   )
   (bb27 (bb25) ()
-    (expression-stmt
-      (invocation io println (
-        (literal done))))
+    (expression-stmt (position 130:5 130:24)
+      (invocation (position 130:5 130:23) io (position 130:5 130:7) println (position 130:8 130:15) (
+        (literal (position 130:16 130:22) done))))
   )
 )
 (one
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 46:5 46:14)
+      (literal (position 46:12 46:13) 1))
   )
 )

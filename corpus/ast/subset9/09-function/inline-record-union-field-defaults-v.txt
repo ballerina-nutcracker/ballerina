@@ -1,34 +1,37 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Outer
-    (record-type
-      (field allowDataProjection
-        (union-type
-          (record-type
-            (field nilAsOptionalField
-              (value-type boolean)
-              (literal false))
-            (field absentAsNilableType
-              (value-type boolean)
-              (literal false)))
-          (finite-type
-            (literal false)))
-        (mapping-constructor-expr))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable options (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal allowDataProjection)
-              (mapping-constructor-expr
-                (key-value
-                  (literal nilAsOptionalField)
-                  (literal true))))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access allowDataProjection
-            (simple-var-ref options))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 24:4) Outer (position 19:6 19:11)
+    (record-type (position 19:12 24:3)
+      (field (position 20:5 23:38) allowDataProjection
+        (union-type (position 20:5 23:12)
+          (record-type (position 20:5 23:6)
+            (field (position 21:9 21:44) nilAsOptionalField
+              (value-type (position 21:9 21:16) boolean)
+              (literal (position 21:38 21:43) false))
+            (field (position 22:9 22:45) absentAsNilableType
+              (value-type (position 22:9 22:16) boolean)
+              (literal (position 22:39 22:44) false)))
+          (finite-type (position 23:7 23:12)
+            (literal (position 23:7 23:12) false)))
+        (mapping-constructor-expr (position 23:35 23:37)))))
+  (function (position 26:1 29:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 29:2)
+      (var-def (position 27:5 27:71)
+        (variable (position 27:5 27:71) options (position 27:11 27:18) (type
+          (user-defined-type (position 27:5 27:10) Outer (position 27:5 27:10))) (expr
+          (mapping-constructor-expr (position 27:21 27:70)
+            (key-value (position 27:22 27:69)
+              (key (position 27:22 27:41)
+                (literal (position 27:22 27:41) allowDataProjection))
+              (mapping-constructor-expr (position 27:43 27:69)
+                (key-value (position 27:44 27:68)
+                  (key (position 27:44 27:62)
+                    (literal (position 27:44 27:62) nilAsOptionalField))
+                  (literal (position 27:64 27:68) true))))))))
+      (expression-stmt (position 28:5 28:45)
+        (invocation (position 28:5 28:44) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (field-based-access (position 28:16 28:43) allowDataProjection (position 28:24 28:43)
+            (simple-var-ref (position 28:16 28:23) options (position 28:16 28:23)))))))))

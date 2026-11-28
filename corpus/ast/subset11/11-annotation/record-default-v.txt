@@ -1,63 +1,65 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Code
-    (record-type
-      (field value
-        (value-type int)
-        (literal 5))
-      (field label
-        (value-type string)
-        (literal none))))
-  (annotation codeAnnot
-    (user-defined-type Code)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 20:1 23:4) Code (position 20:6 20:10)
+    (record-type (position 20:11 23:3)
+      (field (position 21:5 21:19) value
+        (value-type (position 21:5 21:8) int)
+        (literal (position 21:17 21:18) 5))
+      (field (position 22:5 22:27) label
+        (value-type (position 22:5 22:11) string)
+        (literal (position 22:20 22:26) none))))
+  (annotation (position 25:1 25:35) codeAnnot (position 25:17 25:26)
+    (user-defined-type (position 25:12 25:16) Code (position 25:12 25:16))
     (attach-point type))
-  (variable runtimeCode (type
-    (value-type int)) (expr
-    (literal 77)))
-  (type-definition FoldedTarget
-    (annotation-attachment codeAnnot
-      (mapping-constructor-expr))
-    (value-type int))
-  (type-definition RuntimeTarget
-    (annotation-attachment codeAnnot
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (simple-var-ref runtimeCode))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable folded (type
-          (union-type
-            (user-defined-type Code)
-            (value-type null))) (expr
-          (annot-access-expr codeAnnot
-            (simple-var-ref FoldedTarget)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref folded)
-          (user-defined-type Code))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref folded))))) ())
-      (block-stmt
-        (var-def
-          (variable runtimeValue (type
-            (union-type
-              (user-defined-type Code)
-              (value-type null))) (expr
-            (annot-access-expr codeAnnot
-              (simple-var-ref RuntimeTarget)))))
-        (if
-          (type-test-expr is
-            (simple-var-ref runtimeValue)
-            (user-defined-type Code))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref runtimeValue))))) ())
-        (block-stmt)))))
+  (variable (position 27:1 27:22) runtimeCode (position 27:5 27:16) (type
+    (value-type (position 27:1 27:4) int)) (expr
+    (literal (position 27:19 27:21) 77)))
+  (type-definition (position 29:1 30:23) FoldedTarget (position 30:6 30:18)
+    (annotation-attachment (position 29:1 29:14) codeAnnot (position 29:2 29:11)
+      (mapping-constructor-expr (position 29:12 29:14)))
+    (value-type (position 30:19 30:22) int))
+  (type-definition (position 32:1 33:24) RuntimeTarget (position 33:6 33:19)
+    (annotation-attachment (position 32:1 32:32) codeAnnot (position 32:2 32:11)
+      (mapping-constructor-expr (position 32:12 32:32)
+        (key-value (position 32:13 32:31)
+          (key (position 32:13 32:18)
+            (literal (position 32:13 32:18) value))
+          (simple-var-ref (position 32:20 32:31) runtimeCode (position 32:20 32:31)))))
+    (value-type (position 33:20 33:23) int))
+  (function (position 35:1 44:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 44:2)
+      (var-def (position 36:5 36:44)
+        (variable (position 36:5 36:44) folded (position 36:11 36:17) (type
+          (union-type (position 36:5 36:10)
+            (user-defined-type (position 36:5 36:9) Code (position 36:5 36:9))
+            (value-type (position 36:9 36:10) null))) (expr
+          (annot-access-expr (position 36:20 36:43) codeAnnot (position 36:34 36:43)
+            (simple-var-ref (position 36:20 36:32) FoldedTarget (position 36:20 36:32))))))
+      (if (position 37:5 39:6)
+        (type-test-expr is (position 37:8 37:22)
+          (simple-var-ref (position 37:8 37:14) folded (position 37:8 37:14))
+          (user-defined-type (position 37:18 37:22) Code (position 37:18 37:22)))
+        (block-stmt (position 37:23 39:6)
+          (expression-stmt (position 38:9 38:28)
+            (invocation (position 38:9 38:27) io (position 38:9 38:11) println (position 38:12 38:19) (
+              (simple-var-ref (position 38:20 38:26) folded (position 38:20 38:26)))))) ())
+      (block-stmt (position 40:5 44:2)
+        (var-def (position 40:5 40:51)
+          (variable (position 40:5 40:51) runtimeValue (position 40:11 40:23) (type
+            (union-type (position 40:5 40:10)
+              (user-defined-type (position 40:5 40:9) Code (position 40:5 40:9))
+              (value-type (position 40:9 40:10) null))) (expr
+            (annot-access-expr (position 40:26 40:50) codeAnnot (position 40:41 40:50)
+              (simple-var-ref (position 40:26 40:39) RuntimeTarget (position 40:26 40:39))))))
+        (if (position 41:5 43:6)
+          (type-test-expr is (position 41:8 41:28)
+            (simple-var-ref (position 41:8 41:20) runtimeValue (position 41:8 41:20))
+            (user-defined-type (position 41:24 41:28) Code (position 41:24 41:28)))
+          (block-stmt (position 41:29 43:6)
+            (expression-stmt (position 42:9 42:34)
+              (invocation (position 42:9 42:33) io (position 42:9 42:11) println (position 42:12 42:19) (
+                (simple-var-ref (position 42:20 42:32) runtimeValue (position 42:20 42:32)))))) ())
+        (block-stmt (position 41:5 44:2))))))

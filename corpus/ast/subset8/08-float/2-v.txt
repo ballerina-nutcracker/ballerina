@@ -1,48 +1,49 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (value-type float)) (expr
-          (literal 0.1))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))
-      (assignment
-        (simple-var-ref f)
-        (binary-expr /
-          (literal 1.0)
-          (literal 3.0)))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))
-      (expression-stmt
-        (invocation io println (
-          (literal 0.0))))
-      (expression-stmt
-        (invocation io println (
-          (unary-expr -
-            (literal 0.0)))))
-      (expression-stmt
-        (invocation io println (
-          (unary-expr -
-            (literal 2.225073858507202E-308)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr /
-            (literal 0.0)
-            (literal 0.0)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr /
-            (literal 1.0)
-            (literal 0.0)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr /
-            (unary-expr -
-              (literal 1.0))
-            (literal 0.0))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 38:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 38:2)
+      (var-def (position 21:5 21:19)
+        (variable (position 21:5 21:19) f (position 21:11 21:12) (type
+          (value-type (position 21:5 21:10) float)) (expr
+          (literal (position 21:15 21:18) 0.1))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) f (position 22:16 22:17)))))
+      (assignment (position 24:5 24:19)
+        (simple-var-ref (position 24:5 24:6) f (position 24:5 24:6))
+        (binary-expr (position 24:9 24:18) /
+          (literal (position 24:9 24:12) 1.0)
+          (literal (position 24:15 24:18) 3.0)))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) f (position 25:16 25:17)))))
+      (expression-stmt (position 27:5 27:21)
+        (invocation (position 27:5 27:20) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (literal (position 27:16 27:19) 0.0))))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (unary-expr (position 29:16 29:20) -
+            (literal (position 29:17 29:20) 0.0)))))
+      (expression-stmt (position 31:5 31:41)
+        (invocation (position 31:5 31:40) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (unary-expr (position 31:16 31:39) -
+            (literal (position 31:17 31:39) 2.225073858507202E-308)))))
+      (expression-stmt (position 33:5 33:27)
+        (invocation (position 33:5 33:26) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (binary-expr (position 33:16 33:25) /
+            (literal (position 33:16 33:19) 0.0)
+            (literal (position 33:22 33:25) 0.0)))))
+      (expression-stmt (position 35:5 35:27)
+        (invocation (position 35:5 35:26) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:25) /
+            (literal (position 35:16 35:19) 1.0)
+            (literal (position 35:22 35:25) 0.0)))))
+      (expression-stmt (position 37:5 37:28)
+        (invocation (position 37:5 37:27) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (binary-expr (position 37:16 37:26) /
+            (unary-expr (position 37:16 37:20) -
+              (literal (position 37:17 37:20) 1.0))
+            (literal (position 37:23 37:26) 0.0))))))))

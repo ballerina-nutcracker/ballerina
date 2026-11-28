@@ -1,477 +1,496 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (variable evaluationCount (type
-    (value-type int)))
-  (variable bodyRan (type
-    (value-type boolean)))
-  (type-definition IntSupplier
-    (function-type () (
-      (value-type int))))
-  (class-definition Worker
-    (variable value (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref value))))
-    (function run () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))))))
-  (class-definition Client
-    (variable value (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref value))))
-    (function $remote$run () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref evaluationCount)
-        (literal 0))
-      (assignment
-        (simple-var-ref bodyRan)
-        (literal false))))
-  (function one () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 1))))
-  (function two () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 2))))
-  (function identity (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref value))))
-  (function readFirst (
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (index-based-access
-          (simple-var-ref values)
-          (literal 0)))))
-  (function delayed () (
-    (value-type int))
-    (block-function-body
-      (assignment
-        (simple-var-ref bodyRan)
-        (literal true))
-      (return
-        (literal 10))))
-  (function parallel () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 20))))
-  (function failArgument () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal argument))))))
-  (function failBody () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal body))))))
-  (function mark () (
-    (value-type int))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref evaluationCount)
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref evaluationCount))))
-      (return
-        (simple-var-ref evaluationCount))))
-  (function defaultAndRest (
-    (variable first (type
-      (value-type int)))
-    (variable second (type
-      (value-type int)) (expr
-      (invocation mark ())))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (binary-expr +
-            (simple-var-ref first)
-            (simple-var-ref second))
-          (invocation lang.array length (
-            (simple-var-ref rest)))))))
-  (function named (
-    (variable first (type
-      (value-type int)))
-    (variable second (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (binary-expr *
-            (simple-var-ref first)
-            (literal 10))
-          (simple-var-ref second)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable printlnResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type null))) (expr
-          (start-action isolated
-            (invocation io println (
-              (literal started println)))))))
-      (var-def
-        (variable printlnError (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (single-wait-action
-            (simple-var-ref printlnResult)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref printlnError)
-            (value-type null)))))
-      (var-def
-        (variable scalar (type
-          (value-type int)) (expr
-          (literal 5))))
-      (var-def
-        (variable scalarResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation identity (
-              (simple-var-ref scalar)))))))
-      (assignment
-        (simple-var-ref scalar)
-        (literal 6))
-      (var-def
-        (variable scalarValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref scalarResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref scalarValue))))
-      (var-def
-        (variable selected (type
-          (user-defined-type IntSupplier)) (expr
-          (simple-var-ref one))))
-      (var-def
-        (variable functionResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation selected ())))))
-      (assignment
-        (simple-var-ref selected)
-        (simple-var-ref two))
-      (var-def
-        (variable functionValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref functionResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref functionValue))))
-      (var-def
-        (variable captured (type
-          (value-type int)) (expr
-          (literal 7))))
-      (var-def
-        (variable closure (type
-          (user-defined-type IntSupplier)) (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type int))
-              (block-function-body
-                (return
-                  (simple-var-ref captured))))))))
-      (var-def
-        (variable closureResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation closure ())))))
-      (assignment
-        (simple-var-ref captured)
-        (literal 8))
-      (var-def
-        (variable closureValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref closureResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref closureValue))))
-      (var-def
-        (variable target (type
-          (user-defined-type Worker)) (expr
-          (new (
-            (literal 11))))))
-      (var-def
-        (variable methodResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation run expr:
-              (simple-var-ref target) ())))))
-      (assignment
-        (simple-var-ref target)
-        (new (
-          (literal 12))))
-      (var-def
-        (variable methodValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref methodResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref methodValue))))
-      (var-def
-        (variable endpoint (type
-          (user-defined-type Client)) (expr
-          (new (
-            (literal 13))))))
-      (var-def
-        (variable remoteResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (remote-method-call run expr:
-              (simple-var-ref endpoint) ())))))
-      (assignment
-        (simple-var-ref endpoint)
-        (new (
-          (literal 14))))
-      (var-def
-        (variable remoteValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref remoteResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref remoteValue))))
-      (var-def
-        (variable values (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 15)))))
-      (var-def
-        (variable referenceResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation readFirst (
-              (simple-var-ref values)))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref values)
-          (literal 0))
-        (literal 16))
-      (var-def
-        (variable referenceValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref referenceResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref referenceValue))))
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation mark ()))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation $default$0 (
-            (simple-var-ref $desugar$0))))))
-      (var-def
-        (variable defaultResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation defaultAndRest (
-              (simple-var-ref $desugar$0)
-              (simple-var-ref $desugar$1)))))))
-      (var-def
-        (variable defaultValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref defaultResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref defaultValue))))
-      (var-def
-        (variable restResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation defaultAndRest (
-              (invocation mark ())
-              (invocation mark ())
-              (invocation mark ())
-              (invocation mark ())))))))
-      (var-def
-        (variable restValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref restResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref restValue))))
-      (var-def
-        (variable namedResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation named (
-              (invocation mark ())
-              (invocation mark ())))))))
-      (var-def
-        (variable namedValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref namedResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref namedValue))))
-      (var-def
-        (variable argumentPanic (expr
-          (trap-expr
-            (start-action
-              (invocation identity (
-                (invocation failArgument ()))))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref argumentPanic)
-            (error-type)))))
-      (var-def
-        (variable bodyPanic (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation failBody ())))))
-      (var-def
-        (variable bodyPanicResult (expr
-          (trap-expr
-            (single-wait-action
-              (simple-var-ref bodyPanic))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref bodyPanicResult)
-            (error-type)))))
-      (var-def
-        (variable delayedResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation delayed ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref bodyRan))))
-      (var-def
-        (variable delayedValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref delayedResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref delayedValue))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref bodyRan))))
-      (var-def
-        (variable parallelResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action isolated
-            (invocation parallel ())))))
-      (var-def
-        (variable parallelValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref parallelResult)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref parallelValue))))))
-  (function $default$0 (
-    (variable first (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (invocation mark ())))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 63:29 63:42) lang (position 63:29 63:42) array (position 63:29 63:42) (as lang.array (position 63:29 63:42)))
+  (variable (position 20:1 20:25) evaluationCount (position 20:5 20:20) (type
+    (value-type (position 20:1 20:4) int)))
+  (variable (position 21:1 21:25) bodyRan (position 21:9 21:16) (type
+    (value-type (position 21:1 21:8) boolean)))
+  (type-definition (position 18:1 18:41) IntSupplier (position 18:6 18:17)
+    (function-type (position 18:18 18:40) () (
+      (value-type (position 18:37 18:40) int))))
+  (class-definition (position 70:1 80:2) Worker (position 70:7 70:13)
+    (variable (position 71:5 71:23) value (position 71:17 71:22) (type
+      (value-type (position 71:13 71:16) int)))
+    (function (position 73:5 75:6) init (position 73:14 73:18) (
+      (variable (position 73:19 73:28) value (position 73:23 73:28) (type
+        (value-type (position 73:19 73:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 73:30 75:6)
+        (assignment (position 74:9 74:28)
+          (index-based-access (position 74:9 74:19)
+            (simple-var-ref (position 74:9 74:13) self (position 74:9 74:13))
+            (literal (position 74:9 74:19) value))
+          (simple-var-ref (position 74:22 74:27) value (position 74:22 74:27)))))
+    (function (position 77:5 79:6) run (position 77:14 77:17) () (
+      (return-type-desc (position 77:28 77:31)
+        (value-type (position 77:28 77:31) int)))
+      (block-function-body (position 77:32 79:6)
+        (return (position 78:9 78:27)
+          (index-based-access (position 78:16 78:26)
+            (simple-var-ref (position 78:16 78:20) self (position 78:16 78:20))
+            (literal (position 78:16 78:26) value))))))
+  (class-definition (position 82:1 92:2) Client (position 82:14 82:20)
+    (variable (position 83:5 83:23) value (position 83:17 83:22) (type
+      (value-type (position 83:13 83:16) int)))
+    (function (position 85:5 87:6) init (position 85:14 85:18) (
+      (variable (position 85:19 85:28) value (position 85:23 85:28) (type
+        (value-type (position 85:19 85:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 85:30 87:6)
+        (assignment (position 86:9 86:28)
+          (index-based-access (position 86:9 86:19)
+            (simple-var-ref (position 86:9 86:13) self (position 86:9 86:13))
+            (literal (position 86:9 86:19) value))
+          (simple-var-ref (position 86:22 86:27) value (position 86:22 86:27)))))
+    (function (position 89:5 91:6) $remote$run (position 89:21 89:24) () (
+      (return-type-desc (position 89:35 89:38)
+        (value-type (position 89:35 89:38) int)))
+      (block-function-body (position 89:39 91:6)
+        (return (position 90:9 90:27)
+          (index-based-access (position 90:16 90:26)
+            (simple-var-ref (position 90:16 90:20) self (position 90:16 90:20))
+            (literal (position 90:16 90:26) value))))))
+  (function (position 20:23 20:24) init (position <built-in>) () ()
+    (block-function-body (position 20:23 20:24)
+      (assignment (position 20:23 20:24)
+        (simple-var-ref (position 20:23 20:24) evaluationCount (position 20:5 20:20))
+        (literal (position 20:23 20:24) 0))
+      (assignment (position 21:19 21:24)
+        (simple-var-ref (position 21:19 21:24) bodyRan (position 21:9 21:16))
+        (literal (position 21:19 21:24) false))))
+  (function (position 23:1 25:2) one (position 23:10 23:13) () (
+    (return-type-desc (position 23:24 23:27)
+      (value-type (position 23:24 23:27) int)))
+    (block-function-body (position 23:28 25:2)
+      (return (position 24:5 24:14)
+        (literal (position 24:12 24:13) 1))))
+  (function (position 27:1 29:2) two (position 27:10 27:13) () (
+    (return-type-desc (position 27:24 27:27)
+      (value-type (position 27:24 27:27) int)))
+    (block-function-body (position 27:28 29:2)
+      (return (position 28:5 28:14)
+        (literal (position 28:12 28:13) 2))))
+  (function (position 31:1 33:2) identity (position 31:10 31:18) (
+    (variable (position 31:19 31:28) value (position 31:23 31:28) (type
+      (value-type (position 31:19 31:22) int)))) (
+    (return-type-desc (position 31:38 31:41)
+      (value-type (position 31:38 31:41) int)))
+    (block-function-body (position 31:42 33:2)
+      (return (position 32:5 32:18)
+        (simple-var-ref (position 32:12 32:17) value (position 32:12 32:17)))))
+  (function (position 35:1 37:2) readFirst (position 35:10 35:19) (
+    (variable (position 35:20 35:32) values (position 35:26 35:32) (type
+      (array-type (position 35:20 35:25)
+        (value-type (position 35:20 35:23) int) dimensions: 1 ([]))))) (
+    (return-type-desc (position 35:42 35:45)
+      (value-type (position 35:42 35:45) int)))
+    (block-function-body (position 35:46 37:2)
+      (return (position 36:5 36:22)
+        (index-based-access (position 36:12 36:21)
+          (simple-var-ref (position 36:12 36:18) values (position 36:12 36:18))
+          (literal (position 36:19 36:20) 0)))))
+  (function (position 39:1 42:2) delayed (position 39:10 39:17) () (
+    (return-type-desc (position 39:28 39:31)
+      (value-type (position 39:28 39:31) int)))
+    (block-function-body (position 39:32 42:2)
+      (assignment (position 40:5 40:20)
+        (simple-var-ref (position 40:5 40:12) bodyRan (position 40:5 40:12))
+        (literal (position 40:15 40:19) true))
+      (return (position 41:5 41:15)
+        (literal (position 41:12 41:14) 10))))
+  (function (position 44:1 46:2) parallel (position 44:19 44:27) () (
+    (return-type-desc (position 44:38 44:41)
+      (value-type (position 44:38 44:41) int)))
+    (block-function-body (position 44:42 46:2)
+      (return (position 45:5 45:15)
+        (literal (position 45:12 45:14) 20))))
+  (function (position 48:1 50:2) failArgument (position 48:10 48:22) () (
+    (return-type-desc (position 48:33 48:36)
+      (value-type (position 48:33 48:36) int)))
+    (block-function-body (position 48:37 50:2)
+      (panic (position 49:5 49:29)
+        (error-constructor-expr (position 49:11 49:28) (
+          (literal (position 49:17 49:27) argument))))))
+  (function (position 52:1 54:2) failBody (position 52:10 52:18) () (
+    (return-type-desc (position 52:29 52:32)
+      (value-type (position 52:29 52:32) int)))
+    (block-function-body (position 52:33 54:2)
+      (panic (position 53:5 53:25)
+        (error-constructor-expr (position 53:11 53:24) (
+          (literal (position 53:17 53:23) body))))))
+  (function (position 56:1 60:2) mark (position 56:10 56:14) () (
+    (return-type-desc (position 56:25 56:28)
+      (value-type (position 56:25 56:28) int)))
+    (block-function-body (position 56:29 60:2)
+      (compound-assignment (position 57:5 57:26) +
+        (simple-var-ref (position 57:5 57:20) evaluationCount (position 57:5 57:20))
+        (literal (position 57:24 57:25) 1))
+      (expression-stmt (position 58:5 58:33)
+        (invocation (position 58:5 58:32) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (simple-var-ref (position 58:16 58:31) evaluationCount (position 58:16 58:31)))))
+      (return (position 59:5 59:28)
+        (simple-var-ref (position 59:12 59:27) evaluationCount (position 59:12 59:27)))))
+  (function (position 62:1 64:2) defaultAndRest (position 62:10 62:24) (
+    (variable (position 62:25 62:34) first (position 62:29 62:34) (type
+      (value-type (position 62:25 62:28) int)))
+    (variable (position 62:36 62:55) second (position 62:40 62:46) (type
+      (value-type (position 62:36 62:39) int)) (expr
+      (invocation (position 62:49 62:55) mark (position 62:49 62:53) ())))
+    (variable (position 62:57 62:68) rest (position 62:64 62:68) (type
+      (value-type (position 62:57 62:60) int)))) (
+    (return-type-desc (position 62:78 62:81)
+      (value-type (position 62:78 62:81) int)))
+    (block-function-body (position 62:82 64:2)
+      (return (position 63:5 63:43)
+        (binary-expr (position 63:12 63:42) +
+          (binary-expr (position 63:12 63:26) +
+            (simple-var-ref (position 63:12 63:17) first (position 63:12 63:17))
+            (simple-var-ref (position 63:20 63:26) second (position 63:20 63:26)))
+          (invocation (position 63:29 63:42) lang.array (position 63:29 63:42) length (position 63:34 63:40) (
+            (simple-var-ref (position 63:29 63:33) rest (position 63:29 63:33))))))))
+  (function (position 66:1 68:2) named (position 66:10 66:15) (
+    (variable (position 66:16 66:25) first (position 66:20 66:25) (type
+      (value-type (position 66:16 66:19) int)))
+    (variable (position 66:27 66:37) second (position 66:31 66:37) (type
+      (value-type (position 66:27 66:30) int)))) (
+    (return-type-desc (position 66:47 66:50)
+      (value-type (position 66:47 66:50) int)))
+    (block-function-body (position 66:51 68:2)
+      (return (position 67:5 67:32)
+        (binary-expr (position 67:12 67:31) +
+          (binary-expr (position 67:12 67:22) *
+            (simple-var-ref (position 67:12 67:17) first (position 67:12 67:17))
+            (literal (position 67:20 67:22) 10))
+          (simple-var-ref (position 67:25 67:31) second (position 67:25 67:31))))))
+  (function (position 94:1 172:2) main (position 94:17 94:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 94:24 172:2)
+      (var-def (position 95:5 95:68)
+        (variable (position 95:5 95:68) printlnResult (position 95:16 95:29) (type
+          (constrained-type (position 95:5 95:15)
+            (builtin-ref-type (position 95:5 95:15) future)
+            (value-type (position 95:12 95:14) null))) (expr
+          (start-action (position 95:32 95:67) isolated
+            (invocation (position 95:38 95:67) io (position 95:38 95:40) println (position 95:41 95:48) (
+              (literal (position 95:49 95:66) started println)))))))
+      (var-def (position 96:5 96:46)
+        (variable (position 96:5 96:46) printlnError (position 96:12 96:24) (type
+          (union-type (position 96:5 96:11)
+            (error-type (position 96:5 96:10))
+            (value-type (position 96:10 96:11) null))) (expr
+          (single-wait-action (position 96:27 96:45)
+            (simple-var-ref (position 96:32 96:45) printlnResult (position 96:32 96:45))))))
+      (expression-stmt (position 97:5 97:36)
+        (invocation (position 97:5 97:35) io (position 97:5 97:7) println (position 97:8 97:15) (
+          (type-test-expr is (position 97:16 97:34)
+            (simple-var-ref (position 97:16 97:28) printlnError (position 97:16 97:28))
+            (value-type (position 97:32 97:34) null)))))
+      (var-def (position 99:5 99:20)
+        (variable (position 99:5 99:20) scalar (position 99:9 99:15) (type
+          (value-type (position 99:5 99:8) int)) (expr
+          (literal (position 99:18 99:19) 5))))
+      (var-def (position 100:5 100:55)
+        (variable (position 100:5 100:55) scalarResult (position 100:17 100:29) (type
+          (constrained-type (position 100:5 100:16)
+            (builtin-ref-type (position 100:5 100:16) future)
+            (value-type (position 100:12 100:15) int))) (expr
+          (start-action (position 100:32 100:54)
+            (invocation (position 100:38 100:54) identity (position 100:38 100:46) (
+              (simple-var-ref (position 100:47 100:53) scalar (position 100:47 100:53))))))))
+      (assignment (position 101:5 101:16)
+        (simple-var-ref (position 101:5 101:11) scalar (position 101:5 101:11))
+        (literal (position 101:14 101:15) 6))
+      (var-def (position 102:5 102:47)
+        (variable (position 102:5 102:47) scalarValue (position 102:15 102:26) (type
+          (union-type (position 102:5 102:14)
+            (value-type (position 102:5 102:8) int)
+            (error-type (position 102:9 102:14)))) (expr
+          (single-wait-action (position 102:29 102:46)
+            (simple-var-ref (position 102:34 102:46) scalarResult (position 102:34 102:46))))))
+      (expression-stmt (position 103:5 103:29)
+        (invocation (position 103:5 103:28) io (position 103:5 103:7) println (position 103:8 103:15) (
+          (simple-var-ref (position 103:16 103:27) scalarValue (position 103:16 103:27)))))
+      (var-def (position 105:5 105:32)
+        (variable (position 105:5 105:32) selected (position 105:17 105:25) (type
+          (user-defined-type (position 105:5 105:16) IntSupplier (position 105:5 105:16))) (expr
+          (simple-var-ref (position 105:28 105:31) one (position 105:28 105:31)))))
+      (var-def (position 106:5 106:51)
+        (variable (position 106:5 106:51) functionResult (position 106:17 106:31) (type
+          (constrained-type (position 106:5 106:16)
+            (builtin-ref-type (position 106:5 106:16) future)
+            (value-type (position 106:12 106:15) int))) (expr
+          (start-action (position 106:34 106:50)
+            (invocation (position 106:40 106:50) selected (position 106:40 106:48) ())))))
+      (assignment (position 107:5 107:20)
+        (simple-var-ref (position 107:5 107:13) selected (position 107:5 107:13))
+        (simple-var-ref (position 107:16 107:19) two (position 107:16 107:19)))
+      (var-def (position 108:5 108:51)
+        (variable (position 108:5 108:51) functionValue (position 108:15 108:28) (type
+          (union-type (position 108:5 108:14)
+            (value-type (position 108:5 108:8) int)
+            (error-type (position 108:9 108:14)))) (expr
+          (single-wait-action (position 108:31 108:50)
+            (simple-var-ref (position 108:36 108:50) functionResult (position 108:36 108:50))))))
+      (expression-stmt (position 109:5 109:31)
+        (invocation (position 109:5 109:30) io (position 109:5 109:7) println (position 109:8 109:15) (
+          (simple-var-ref (position 109:16 109:29) functionValue (position 109:16 109:29)))))
+      (var-def (position 111:5 111:22)
+        (variable (position 111:5 111:22) captured (position 111:9 111:17) (type
+          (value-type (position 111:5 111:8) int)) (expr
+          (literal (position 111:20 111:21) 7))))
+      (var-def (position 112:5 114:7)
+        (variable (position 112:5 114:7) closure (position 112:17 112:24) (type
+          (user-defined-type (position 112:5 112:16) IntSupplier (position 112:5 112:16))) (expr
+          (lambda (position 112:27 114:6)
+            (function (position 112:27 114:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 112:46 112:49)
+                (value-type (position 112:46 112:49) int)))
+              (block-function-body (position 112:50 114:6)
+                (return (position 113:9 113:25)
+                  (simple-var-ref (position 113:16 113:24) captured (position 113:16 113:24)))))))))
+      (var-def (position 115:5 115:49)
+        (variable (position 115:5 115:49) closureResult (position 115:17 115:30) (type
+          (constrained-type (position 115:5 115:16)
+            (builtin-ref-type (position 115:5 115:16) future)
+            (value-type (position 115:12 115:15) int))) (expr
+          (start-action (position 115:33 115:48)
+            (invocation (position 115:39 115:48) closure (position 115:39 115:46) ())))))
+      (assignment (position 116:5 116:18)
+        (simple-var-ref (position 116:5 116:13) captured (position 116:5 116:13))
+        (literal (position 116:16 116:17) 8))
+      (var-def (position 117:5 117:49)
+        (variable (position 117:5 117:49) closureValue (position 117:15 117:27) (type
+          (union-type (position 117:5 117:14)
+            (value-type (position 117:5 117:8) int)
+            (error-type (position 117:9 117:14)))) (expr
+          (single-wait-action (position 117:30 117:48)
+            (simple-var-ref (position 117:35 117:48) closureResult (position 117:35 117:48))))))
+      (expression-stmt (position 118:5 118:30)
+        (invocation (position 118:5 118:29) io (position 118:5 118:7) println (position 118:8 118:15) (
+          (simple-var-ref (position 118:16 118:28) closureValue (position 118:16 118:28)))))
+      (var-def (position 120:5 120:30)
+        (variable (position 120:5 120:30) target (position 120:12 120:18) (type
+          (user-defined-type (position 120:5 120:11) Worker (position 120:5 120:11))) (expr
+          (new (position 120:21 120:29) (
+            (literal (position 120:26 120:28) 11))))))
+      (var-def (position 121:5 121:51)
+        (variable (position 121:5 121:51) methodResult (position 121:17 121:29) (type
+          (constrained-type (position 121:5 121:16)
+            (builtin-ref-type (position 121:5 121:16) future)
+            (value-type (position 121:12 121:15) int))) (expr
+          (start-action (position 121:32 121:50)
+            (invocation (position 121:38 121:50) run (position 121:45 121:48) expr:
+              (simple-var-ref (position 121:38 121:44) target (position 121:38 121:44)) ())))))
+      (assignment (position 122:5 122:23)
+        (simple-var-ref (position 122:5 122:11) target (position 122:5 122:11))
+        (new (position 122:14 122:22) (
+          (literal (position 122:19 122:21) 12))))
+      (var-def (position 123:5 123:47)
+        (variable (position 123:5 123:47) methodValue (position 123:15 123:26) (type
+          (union-type (position 123:5 123:14)
+            (value-type (position 123:5 123:8) int)
+            (error-type (position 123:9 123:14)))) (expr
+          (single-wait-action (position 123:29 123:46)
+            (simple-var-ref (position 123:34 123:46) methodResult (position 123:34 123:46))))))
+      (expression-stmt (position 124:5 124:29)
+        (invocation (position 124:5 124:28) io (position 124:5 124:7) println (position 124:8 124:15) (
+          (simple-var-ref (position 124:16 124:27) methodValue (position 124:16 124:27)))))
+      (var-def (position 126:5 126:32)
+        (variable (position 126:5 126:32) endpoint (position 126:12 126:20) (type
+          (user-defined-type (position 126:5 126:11) Client (position 126:5 126:11))) (expr
+          (new (position 126:23 126:31) (
+            (literal (position 126:28 126:30) 13))))))
+      (var-def (position 127:5 127:54)
+        (variable (position 127:5 127:54) remoteResult (position 127:17 127:29) (type
+          (constrained-type (position 127:5 127:16)
+            (builtin-ref-type (position 127:5 127:16) future)
+            (value-type (position 127:12 127:15) int))) (expr
+          (start-action (position 127:32 127:53)
+            (remote-method-call (position 127:38 127:53) run (position 127:48 127:51) expr:
+              (simple-var-ref (position 127:38 127:46) endpoint (position 127:38 127:46)) ())))))
+      (assignment (position 128:5 128:25)
+        (simple-var-ref (position 128:5 128:13) endpoint (position 128:5 128:13))
+        (new (position 128:16 128:24) (
+          (literal (position 128:21 128:23) 14))))
+      (var-def (position 129:5 129:47)
+        (variable (position 129:5 129:47) remoteValue (position 129:15 129:26) (type
+          (union-type (position 129:5 129:14)
+            (value-type (position 129:5 129:8) int)
+            (error-type (position 129:9 129:14)))) (expr
+          (single-wait-action (position 129:29 129:46)
+            (simple-var-ref (position 129:34 129:46) remoteResult (position 129:34 129:46))))))
+      (expression-stmt (position 130:5 130:29)
+        (invocation (position 130:5 130:28) io (position 130:5 130:7) println (position 130:8 130:15) (
+          (simple-var-ref (position 130:16 130:27) remoteValue (position 130:16 130:27)))))
+      (var-def (position 132:5 132:25)
+        (variable (position 132:5 132:25) values (position 132:11 132:17) (type
+          (array-type (position 132:5 132:10)
+            (value-type (position 132:5 132:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 132:20 132:24)
+            (literal (position 132:21 132:23) 15)))))
+      (var-def (position 133:5 133:59)
+        (variable (position 133:5 133:59) referenceResult (position 133:17 133:32) (type
+          (constrained-type (position 133:5 133:16)
+            (builtin-ref-type (position 133:5 133:16) future)
+            (value-type (position 133:12 133:15) int))) (expr
+          (start-action (position 133:35 133:58)
+            (invocation (position 133:41 133:58) readFirst (position 133:41 133:50) (
+              (simple-var-ref (position 133:51 133:57) values (position 133:51 133:57))))))))
+      (assignment (position 134:5 134:20)
+        (index-based-access (position 134:5 134:14)
+          (simple-var-ref (position 134:5 134:11) values (position 134:5 134:11))
+          (literal (position 134:12 134:13) 0))
+        (literal (position 134:17 134:19) 16))
+      (var-def (position 135:5 135:53)
+        (variable (position 135:5 135:53) referenceValue (position 135:15 135:29) (type
+          (union-type (position 135:5 135:14)
+            (value-type (position 135:5 135:8) int)
+            (error-type (position 135:9 135:14)))) (expr
+          (single-wait-action (position 135:32 135:52)
+            (simple-var-ref (position 135:37 135:52) referenceResult (position 135:37 135:52))))))
+      (expression-stmt (position 136:5 136:32)
+        (invocation (position 136:5 136:31) io (position 136:5 136:7) println (position 136:8 136:15) (
+          (simple-var-ref (position 136:16 136:30) referenceValue (position 136:16 136:30)))))
+      (var-def (position 138:54 138:60)
+        (variable (position 138:54 138:60) $desugar$0 (position <built-in>) (expr
+          (invocation (position 138:54 138:60) mark (position 138:54 138:58) ()))))
+      (var-def (position 138:39 138:61)
+        (variable (position 138:39 138:61) $desugar$1 (position <built-in>) (expr
+          (invocation (position 138:39 138:61) $default$0 (position <built-in>) (
+            (simple-var-ref (position 138:54 138:60) $desugar$0 (position <built-in>)))))))
+      (var-def (position 138:5 138:62)
+        (variable (position 138:5 138:62) defaultResult (position 138:17 138:30) (type
+          (constrained-type (position 138:5 138:16)
+            (builtin-ref-type (position 138:5 138:16) future)
+            (value-type (position 138:12 138:15) int))) (expr
+          (start-action (position 138:33 138:61)
+            (invocation (position 138:39 138:61) defaultAndRest (position 138:39 138:53) (
+              (simple-var-ref (position 138:54 138:60) $desugar$0 (position <built-in>))
+              (simple-var-ref (position 138:39 138:61) $desugar$1 (position <built-in>))))))))
+      (var-def (position 141:5 141:49)
+        (variable (position 141:5 141:49) defaultValue (position 141:15 141:27) (type
+          (union-type (position 141:5 141:14)
+            (value-type (position 141:5 141:8) int)
+            (error-type (position 141:9 141:14)))) (expr
+          (single-wait-action (position 141:30 141:48)
+            (simple-var-ref (position 141:35 141:48) defaultResult (position 141:35 141:48))))))
+      (expression-stmt (position 142:5 142:30)
+        (invocation (position 142:5 142:29) io (position 142:5 142:7) println (position 142:8 142:15) (
+          (simple-var-ref (position 142:16 142:28) defaultValue (position 142:16 142:28)))))
+      (var-def (position 143:5 143:83)
+        (variable (position 143:5 143:83) restResult (position 143:17 143:27) (type
+          (constrained-type (position 143:5 143:16)
+            (builtin-ref-type (position 143:5 143:16) future)
+            (value-type (position 143:12 143:15) int))) (expr
+          (start-action (position 143:30 143:82)
+            (invocation (position 143:36 143:82) defaultAndRest (position 143:36 143:50) (
+              (invocation (position 143:51 143:57) mark (position 143:51 143:55) ())
+              (invocation (position 143:59 143:65) mark (position 143:59 143:63) ())
+              (invocation (position 143:67 143:73) mark (position 143:67 143:71) ())
+              (invocation (position 143:75 143:81) mark (position 143:75 143:79) ())))))))
+      (var-def (position 148:5 148:43)
+        (variable (position 148:5 148:43) restValue (position 148:15 148:24) (type
+          (union-type (position 148:5 148:14)
+            (value-type (position 148:5 148:8) int)
+            (error-type (position 148:9 148:14)))) (expr
+          (single-wait-action (position 148:27 148:42)
+            (simple-var-ref (position 148:32 148:42) restResult (position 148:32 148:42))))))
+      (expression-stmt (position 149:5 149:27)
+        (invocation (position 149:5 149:26) io (position 149:5 149:7) println (position 149:8 149:15) (
+          (simple-var-ref (position 149:16 149:25) restValue (position 149:16 149:25)))))
+      (var-def (position 150:5 150:76)
+        (variable (position 150:5 150:76) namedResult (position 150:17 150:28) (type
+          (constrained-type (position 150:5 150:16)
+            (builtin-ref-type (position 150:5 150:16) future)
+            (value-type (position 150:12 150:15) int))) (expr
+          (start-action (position 150:31 150:75)
+            (invocation (position 150:37 150:75) named (position 150:37 150:42) (
+              (invocation (position 150:68 150:74) mark (position 150:68 150:72) ())
+              (invocation (position 150:52 150:58) mark (position 150:52 150:56) ())))))))
+      (var-def (position 153:5 153:45)
+        (variable (position 153:5 153:45) namedValue (position 153:15 153:25) (type
+          (union-type (position 153:5 153:14)
+            (value-type (position 153:5 153:8) int)
+            (error-type (position 153:9 153:14)))) (expr
+          (single-wait-action (position 153:28 153:44)
+            (simple-var-ref (position 153:33 153:44) namedResult (position 153:33 153:44))))))
+      (expression-stmt (position 154:5 154:28)
+        (invocation (position 154:5 154:27) io (position 154:5 154:7) println (position 154:8 154:15) (
+          (simple-var-ref (position 154:16 154:26) namedValue (position 154:16 154:26)))))
+      (var-def (position 156:5 156:61)
+        (variable (position 156:5 156:61) argumentPanic (position 156:9 156:22) (expr
+          (trap-expr (position 156:25 156:60)
+            (start-action (position 156:30 156:60)
+              (invocation (position 156:36 156:60) identity (position 156:36 156:44) (
+                (invocation (position 156:45 156:59) failArgument (position 156:45 156:57) ()))))))))
+      (expression-stmt (position 157:5 157:40)
+        (invocation (position 157:5 157:39) io (position 157:5 157:7) println (position 157:8 157:15) (
+          (type-test-expr is (position 157:16 157:38)
+            (simple-var-ref (position 157:16 157:29) argumentPanic (position 157:16 157:29))
+            (error-type (position 157:33 157:38))))))
+      (var-def (position 159:5 159:46)
+        (variable (position 159:5 159:46) bodyPanic (position 159:17 159:26) (type
+          (constrained-type (position 159:5 159:16)
+            (builtin-ref-type (position 159:5 159:16) future)
+            (value-type (position 159:12 159:15) int))) (expr
+          (start-action (position 159:29 159:45)
+            (invocation (position 159:35 159:45) failBody (position 159:35 159:43) ())))))
+      (var-def (position 160:5 160:47)
+        (variable (position 160:5 160:47) bodyPanicResult (position 160:9 160:24) (expr
+          (trap-expr (position 160:27 160:46)
+            (single-wait-action (position 160:32 160:46)
+              (simple-var-ref (position 160:37 160:46) bodyPanic (position 160:37 160:46)))))))
+      (expression-stmt (position 161:5 161:42)
+        (invocation (position 161:5 161:41) io (position 161:5 161:7) println (position 161:8 161:15) (
+          (type-test-expr is (position 161:16 161:40)
+            (simple-var-ref (position 161:16 161:31) bodyPanicResult (position 161:16 161:31))
+            (error-type (position 161:35 161:40))))))
+      (var-def (position 163:5 163:49)
+        (variable (position 163:5 163:49) delayedResult (position 163:17 163:30) (type
+          (constrained-type (position 163:5 163:16)
+            (builtin-ref-type (position 163:5 163:16) future)
+            (value-type (position 163:12 163:15) int))) (expr
+          (start-action (position 163:33 163:48)
+            (invocation (position 163:39 163:48) delayed (position 163:39 163:46) ())))))
+      (expression-stmt (position 164:5 164:25)
+        (invocation (position 164:5 164:24) io (position 164:5 164:7) println (position 164:8 164:15) (
+          (simple-var-ref (position 164:16 164:23) bodyRan (position 164:16 164:23)))))
+      (var-def (position 165:5 165:49)
+        (variable (position 165:5 165:49) delayedValue (position 165:15 165:27) (type
+          (union-type (position 165:5 165:14)
+            (value-type (position 165:5 165:8) int)
+            (error-type (position 165:9 165:14)))) (expr
+          (single-wait-action (position 165:30 165:48)
+            (simple-var-ref (position 165:35 165:48) delayedResult (position 165:35 165:48))))))
+      (expression-stmt (position 166:5 166:30)
+        (invocation (position 166:5 166:29) io (position 166:5 166:7) println (position 166:8 166:15) (
+          (simple-var-ref (position 166:16 166:28) delayedValue (position 166:16 166:28)))))
+      (expression-stmt (position 167:5 167:25)
+        (invocation (position 167:5 167:24) io (position 167:5 167:7) println (position 167:8 167:15) (
+          (simple-var-ref (position 167:16 167:23) bodyRan (position 167:16 167:23)))))
+      (var-def (position 169:5 169:51)
+        (variable (position 169:5 169:51) parallelResult (position 169:17 169:31) (type
+          (constrained-type (position 169:5 169:16)
+            (builtin-ref-type (position 169:5 169:16) future)
+            (value-type (position 169:12 169:15) int))) (expr
+          (start-action (position 169:34 169:50) isolated
+            (invocation (position 169:40 169:50) parallel (position 169:40 169:48) ())))))
+      (var-def (position 170:5 170:51)
+        (variable (position 170:5 170:51) parallelValue (position 170:15 170:28) (type
+          (union-type (position 170:5 170:14)
+            (value-type (position 170:5 170:8) int)
+            (error-type (position 170:9 170:14)))) (expr
+          (single-wait-action (position 170:31 170:50)
+            (simple-var-ref (position 170:36 170:50) parallelResult (position 170:36 170:50))))))
+      (expression-stmt (position 171:5 171:31)
+        (invocation (position 171:5 171:30) io (position 171:5 171:7) println (position 171:8 171:15) (
+          (simple-var-ref (position 171:16 171:29) parallelValue (position 171:16 171:29)))))))
+  (function (position 62:49 62:55) $default$0 (position 62:49 62:55) (
+    (variable (position unknown) first (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 62:49 62:55)
+      (return (position 62:49 62:55)
+        (invocation (position 62:49 62:55) mark (position 62:49 62:53) ())))))

@@ -1,137 +1,154 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation medium
-    (user-defined-type MediumInfo)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 24:1 24:38) medium (position 24:23 24:29)
+    (user-defined-type (position 24:12 24:22) MediumInfo (position 24:12 24:22))
     (attach-point type))
-  (type-definition MediumInfo
-    (record-type
-      (field id
-        (value-type int))
-      (field values
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 64)])))))
-  (type-definition T1
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 1))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T2
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 2))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T3
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 3))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T4
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 4))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T5
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 5))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T6
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 6))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T7
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 7))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T8
-    (annotation-attachment medium
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (literal 8))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable first (type
-          (union-type
-            (user-defined-type MediumInfo)
-            (value-type null))) (expr
-          (annot-access-expr medium
-            (simple-var-ref T1)))))
-      (var-def
-        (variable last (type
-          (union-type
-            (user-defined-type MediumInfo)
-            (value-type null))) (expr
-          (annot-access-expr medium
-            (simple-var-ref T8)))))
-      (if
-        (binary-expr &&
-          (type-test-expr is
-            (simple-var-ref first)
-            (user-defined-type MediumInfo))
-          (type-test-expr is
-            (simple-var-ref last)
-            (user-defined-type MediumInfo)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref first)
-                (literal id)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref last)
-                (literal id)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (index-based-access
-                  (simple-var-ref last)
-                  (literal values))
-                (literal 63)))))) ())
-      (block-stmt))))
+  (type-definition (position 19:1 22:4) MediumInfo (position 19:6 19:16)
+    (record-type (position 19:17 22:3)
+      (field (position 20:5 20:12) id
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:20) values
+        (array-type (position 21:5 21:12)
+          (value-type (position 21:5 21:8) int) dimensions: 1 ([
+          (literal (position 21:9 21:11) 64)])))))
+  (type-definition (position 26:1 27:13) T1 (position 27:6 27:8)
+    (annotation-attachment (position 26:1 26:28) medium (position 26:2 26:8)
+      (mapping-constructor-expr (position 26:9 26:28)
+        (key-value (position 26:10 26:15)
+          (key (position 26:10 26:12)
+            (literal (position 26:10 26:12) id))
+          (literal (position 26:14 26:15) 1))
+        (key-value (position 26:17 26:27)
+          (key (position 26:17 26:23)
+            (literal (position 26:17 26:23) values))
+          (list-constructor-expr (position 26:25 26:27)))))
+    (value-type (position 27:9 27:12) int))
+  (type-definition (position 28:1 29:13) T2 (position 29:6 29:8)
+    (annotation-attachment (position 28:1 28:28) medium (position 28:2 28:8)
+      (mapping-constructor-expr (position 28:9 28:28)
+        (key-value (position 28:10 28:15)
+          (key (position 28:10 28:12)
+            (literal (position 28:10 28:12) id))
+          (literal (position 28:14 28:15) 2))
+        (key-value (position 28:17 28:27)
+          (key (position 28:17 28:23)
+            (literal (position 28:17 28:23) values))
+          (list-constructor-expr (position 28:25 28:27)))))
+    (value-type (position 29:9 29:12) int))
+  (type-definition (position 30:1 31:13) T3 (position 31:6 31:8)
+    (annotation-attachment (position 30:1 30:28) medium (position 30:2 30:8)
+      (mapping-constructor-expr (position 30:9 30:28)
+        (key-value (position 30:10 30:15)
+          (key (position 30:10 30:12)
+            (literal (position 30:10 30:12) id))
+          (literal (position 30:14 30:15) 3))
+        (key-value (position 30:17 30:27)
+          (key (position 30:17 30:23)
+            (literal (position 30:17 30:23) values))
+          (list-constructor-expr (position 30:25 30:27)))))
+    (value-type (position 31:9 31:12) int))
+  (type-definition (position 32:1 33:13) T4 (position 33:6 33:8)
+    (annotation-attachment (position 32:1 32:28) medium (position 32:2 32:8)
+      (mapping-constructor-expr (position 32:9 32:28)
+        (key-value (position 32:10 32:15)
+          (key (position 32:10 32:12)
+            (literal (position 32:10 32:12) id))
+          (literal (position 32:14 32:15) 4))
+        (key-value (position 32:17 32:27)
+          (key (position 32:17 32:23)
+            (literal (position 32:17 32:23) values))
+          (list-constructor-expr (position 32:25 32:27)))))
+    (value-type (position 33:9 33:12) int))
+  (type-definition (position 34:1 35:13) T5 (position 35:6 35:8)
+    (annotation-attachment (position 34:1 34:28) medium (position 34:2 34:8)
+      (mapping-constructor-expr (position 34:9 34:28)
+        (key-value (position 34:10 34:15)
+          (key (position 34:10 34:12)
+            (literal (position 34:10 34:12) id))
+          (literal (position 34:14 34:15) 5))
+        (key-value (position 34:17 34:27)
+          (key (position 34:17 34:23)
+            (literal (position 34:17 34:23) values))
+          (list-constructor-expr (position 34:25 34:27)))))
+    (value-type (position 35:9 35:12) int))
+  (type-definition (position 36:1 37:13) T6 (position 37:6 37:8)
+    (annotation-attachment (position 36:1 36:28) medium (position 36:2 36:8)
+      (mapping-constructor-expr (position 36:9 36:28)
+        (key-value (position 36:10 36:15)
+          (key (position 36:10 36:12)
+            (literal (position 36:10 36:12) id))
+          (literal (position 36:14 36:15) 6))
+        (key-value (position 36:17 36:27)
+          (key (position 36:17 36:23)
+            (literal (position 36:17 36:23) values))
+          (list-constructor-expr (position 36:25 36:27)))))
+    (value-type (position 37:9 37:12) int))
+  (type-definition (position 38:1 39:13) T7 (position 39:6 39:8)
+    (annotation-attachment (position 38:1 38:28) medium (position 38:2 38:8)
+      (mapping-constructor-expr (position 38:9 38:28)
+        (key-value (position 38:10 38:15)
+          (key (position 38:10 38:12)
+            (literal (position 38:10 38:12) id))
+          (literal (position 38:14 38:15) 7))
+        (key-value (position 38:17 38:27)
+          (key (position 38:17 38:23)
+            (literal (position 38:17 38:23) values))
+          (list-constructor-expr (position 38:25 38:27)))))
+    (value-type (position 39:9 39:12) int))
+  (type-definition (position 40:1 41:13) T8 (position 41:6 41:8)
+    (annotation-attachment (position 40:1 40:28) medium (position 40:2 40:8)
+      (mapping-constructor-expr (position 40:9 40:28)
+        (key-value (position 40:10 40:15)
+          (key (position 40:10 40:12)
+            (literal (position 40:10 40:12) id))
+          (literal (position 40:14 40:15) 8))
+        (key-value (position 40:17 40:27)
+          (key (position 40:17 40:23)
+            (literal (position 40:17 40:23) values))
+          (list-constructor-expr (position 40:25 40:27)))))
+    (value-type (position 41:9 41:12) int))
+  (function (position 43:1 51:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 51:2)
+      (var-def (position 44:5 44:36)
+        (variable (position 44:5 44:36) first (position 44:17 44:22) (type
+          (union-type (position 44:5 44:16)
+            (user-defined-type (position 44:5 44:15) MediumInfo (position 44:5 44:15))
+            (value-type (position 44:15 44:16) null))) (expr
+          (annot-access-expr (position 44:25 44:35) medium (position 44:29 44:35)
+            (simple-var-ref (position 44:25 44:27) T1 (position 44:25 44:27))))))
+      (var-def (position 45:5 45:35)
+        (variable (position 45:5 45:35) last (position 45:17 45:21) (type
+          (union-type (position 45:5 45:16)
+            (user-defined-type (position 45:5 45:15) MediumInfo (position 45:5 45:15))
+            (value-type (position 45:15 45:16) null))) (expr
+          (annot-access-expr (position 45:24 45:34) medium (position 45:28 45:34)
+            (simple-var-ref (position 45:24 45:26) T8 (position 45:24 45:26))))))
+      (if (position 46:5 50:6)
+        (binary-expr (position 46:8 46:49) &&
+          (type-test-expr is (position 46:8 46:27)
+            (simple-var-ref (position 46:8 46:13) first (position 46:8 46:13))
+            (user-defined-type (position 46:17 46:27) MediumInfo (position 46:17 46:27)))
+          (type-test-expr is (position 46:31 46:49)
+            (simple-var-ref (position 46:31 46:35) last (position 46:31 46:35))
+            (user-defined-type (position 46:39 46:49) MediumInfo (position 46:39 46:49))))
+        (block-stmt (position 46:50 50:6)
+          (expression-stmt (position 47:9 47:30)
+            (invocation (position 47:9 47:29) io (position 47:9 47:11) println (position 47:12 47:19) (
+              (index-based-access (position 47:20 47:28)
+                (simple-var-ref (position 47:20 47:25) first (position 47:20 47:25))
+                (literal (position 47:20 47:28) id)))))
+          (expression-stmt (position 48:9 48:29)
+            (invocation (position 48:9 48:28) io (position 48:9 48:11) println (position 48:12 48:19) (
+              (index-based-access (position 48:20 48:27)
+                (simple-var-ref (position 48:20 48:24) last (position 48:20 48:24))
+                (literal (position 48:20 48:27) id)))))
+          (expression-stmt (position 49:9 49:37)
+            (invocation (position 49:9 49:36) io (position 49:9 49:11) println (position 49:12 49:19) (
+              (index-based-access (position 49:20 49:35)
+                (index-based-access (position 49:20 49:31)
+                  (simple-var-ref (position 49:20 49:24) last (position 49:20 49:24))
+                  (literal (position 49:20 49:31) values))
+                (literal (position 49:32 49:34) 63)))))) ())
+      (block-stmt (position 46:5 51:2)))))

@@ -1,37 +1,40 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function pick (
-    (variable flag (type
-      (value-type boolean)))) (
-    (value-type int))
-    (block-function-body
-      (named-worker w (
-        (value-type int))
-        (block-function-body
-          (return
-            (literal 7))))
-      (if
-        (simple-var-ref flag)
-        (block-stmt
-          (var-def
-            (variable r (type
-              (value-type int)) (expr
-              (single-wait-action
-                (simple-var-ref w)))))
-          (return
-            (simple-var-ref r))) ())
-      (block-stmt
-        (return
-          (literal 0)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation pick (
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation pick (
-            (literal false)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 27:2) pick (position 18:10 18:14) (
+    (variable (position 18:15 18:27) flag (position 18:23 18:27) (type
+      (value-type (position 18:15 18:22) boolean)))) (
+    (return-type-desc (position 18:37 18:40)
+      (value-type (position 18:37 18:40) int)))
+    (block-function-body (position 18:41 27:2)
+      (named-worker (position 19:5 21:6) w (
+        (return-type-desc (position 19:22 19:25)
+          (value-type (position 19:22 19:25) int)))
+        (block-function-body (position 19:26 21:6)
+          (return (position 20:9 20:18)
+            (literal (position 20:16 20:17) 7))))
+      (if (position 22:5 25:6)
+        (simple-var-ref (position 22:8 22:12) flag (position 22:8 22:12))
+        (block-stmt (position 22:13 25:6)
+          (var-def (position 23:9 23:24)
+            (variable (position 23:9 23:24) r (position 23:13 23:14) (type
+              (value-type (position 23:9 23:12) int)) (expr
+              (single-wait-action (position 23:17 23:23)
+                (simple-var-ref (position 23:22 23:23) w (position 23:22 23:23))))))
+          (return (position 24:9 24:18)
+            (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17)))) ())
+      (block-stmt (position 26:5 27:2)
+        (return (position 26:5 26:14)
+          (literal (position 26:12 26:13) 0)))))
+  (function (position 29:1 32:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 32:2)
+      (expression-stmt (position 30:5 30:28)
+        (invocation (position 30:5 30:27) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:26) pick (position 30:16 30:20) (
+            (literal (position 30:21 30:25) true))))))
+      (expression-stmt (position 31:5 31:29)
+        (invocation (position 31:5 31:28) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:27) pick (position 31:16 31:20) (
+            (literal (position 31:21 31:26) false)))))))))

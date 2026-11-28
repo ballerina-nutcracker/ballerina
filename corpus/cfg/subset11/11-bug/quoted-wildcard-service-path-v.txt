@@ -1,26 +1,26 @@
 (Listener
   (attach
     (bb0 () (bb1 bb2)
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (type-test-expr is
-        (simple-var-ref name)
-        (array-type
-          (value-type string) dimensions: 1 ([])))
+      (var-def (position 22:9 22:21)
+        (variable (position 22:9 22:21) _ (position 22:13 22:14) (expr
+          (simple-var-ref (position 22:17 22:20) svc (position 22:17 22:20)))))
+      (type-test-expr is (position 23:12 23:28)
+        (simple-var-ref (position 23:12 23:16) name (position 23:12 23:16))
+        (array-type (position 23:20 23:28)
+          (value-type (position 23:20 23:26) string) dimensions: 1 ([])))
     )
     (bb1 (bb0) (bb2)
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref name))))
+      (expression-stmt (position 24:13 24:30)
+        (invocation (position 24:13 24:29) io (position 24:13 24:15) println (position 24:16 24:23) (
+          (simple-var-ref (position 24:24 24:28) name (position 24:24 24:28)))))
     )
     (bb2 (bb1 bb0) ())
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 35:9 35:21)
+        (variable (position 35:9 35:21) _ (position 35:13 35:14) (expr
+          (simple-var-ref (position 35:17 35:20) svc (position 35:17 35:20)))))
     )
   )
   (gracefulStop

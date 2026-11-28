@@ -1,26 +1,28 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable o (type
-        (user-defined-type Outer)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref o))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access port
-          (simple-var-ref CONFIG)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref CONFIG)
-          (mapping-constructor-expr
-            (key-value
-              (literal host)
-              (literal h))
-            (key-value
-              (literal port)
-              (literal 8080)))))))
+    (var-def (position 37:5 37:18)
+      (variable (position 37:5 37:18) o (position 37:11 37:12) (type
+        (user-defined-type (position 37:5 37:10) Outer (position 37:5 37:10))) (expr
+        (mapping-constructor-expr (position 37:15 37:17)))))
+    (expression-stmt (position 38:5 38:19)
+      (invocation (position 38:5 38:18) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:17) o (position 38:16 38:17)))))
+    (expression-stmt (position 39:5 39:29)
+      (invocation (position 39:5 39:28) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (field-based-access (position 39:16 39:27) port (position 39:23 39:27)
+          (simple-var-ref (position 39:16 39:22) CONFIG (position 39:16 39:22))))))
+    (expression-stmt (position 40:5 40:51)
+      (invocation (position 40:5 40:50) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (binary-expr (position 40:16 40:49) ==
+          (simple-var-ref (position 40:16 40:22) CONFIG (position 40:16 40:22))
+          (mapping-constructor-expr (position 40:26 40:49)
+            (key-value (position 40:27 40:36)
+              (key (position 40:27 40:31)
+                (literal (position 40:27 40:31) host))
+              (literal (position 40:33 40:36) h))
+            (key-value (position 40:38 40:48)
+              (key (position 40:38 40:42)
+                (literal (position 40:38 40:42) port))
+              (literal (position 40:44 40:48) 8080)))))))
   )
 )

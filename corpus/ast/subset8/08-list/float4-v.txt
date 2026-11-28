@@ -1,24 +1,25 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (array-type
-            (value-type float) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref x)
-          (literal 1))
-        (literal 1.5))
-      (assignment
-        (index-based-access
-          (simple-var-ref x)
-          (literal 3))
-        (literal 2.5))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (var-def (position 21:5 21:20)
+        (variable (position 21:5 21:20) x (position 21:13 21:14) (type
+          (array-type (position 21:5 21:12)
+            (value-type (position 21:5 21:10) float) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 21:17 21:19)))))
+      (assignment (position 22:5 22:16)
+        (index-based-access (position 22:5 22:9)
+          (simple-var-ref (position 22:5 22:6) x (position 22:5 22:6))
+          (literal (position 22:7 22:8) 1))
+        (literal (position 22:12 22:15) 1.5))
+      (assignment (position 23:5 23:16)
+        (index-based-access (position 23:5 23:9)
+          (simple-var-ref (position 23:5 23:6) x (position 23:5 23:6))
+          (literal (position 23:7 23:8) 3))
+        (literal (position 23:12 23:15) 2.5))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))))))))

@@ -1,261 +1,274 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition UniformTypeBitSet
-    (value-type int))
-  (type-definition SemType
-    (union-type
-      (user-defined-type UniformTypeBitSet)
-      (user-defined-type ComplexSemType)))
-  (type-definition ProperSubtypeData
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (user-defined-type StringSubtype)
-              (user-defined-type FloatSubtype))
-            (user-defined-type IntSubtype))
-          (user-defined-type BooleanSubtype))
-        (user-defined-type XmlSubtype))
-      (user-defined-type BddNode)))
-  (type-definition SubtypeData
-    (union-type
-      (user-defined-type ProperSubtypeData)
-      (value-type boolean)))
-  (type-definition Char
-    (value-type string))
-  (type-definition ComplexSemType
-    (record-type
-      (field all
-        (user-defined-type UniformTypeBitSet))
-      (field some
-        (user-defined-type UniformTypeBitSet))
-      (field subtypeDataList
-        (array-type
-          (user-defined-type ProperSubtypeData) dimensions: 1 ([])))))
-  (type-definition StringSubtype
-    (record-type
-      (field char
-        (user-defined-type CharStringSubtype))
-      (field nonChar
-        (user-defined-type NonCharStringSubtype))))
-  (type-definition CharStringSubtype
-    (record-type
-      (field allowed
-        (value-type boolean))
-      (field values
-        (array-type
-          (user-defined-type Char) dimensions: 1 ([])))))
-  (type-definition NonCharStringSubtype
-    (record-type
-      (field allowed
-        (value-type boolean))
-      (field values
-        (array-type
-          (value-type string) dimensions: 1 ([])))))
-  (type-definition FloatSubtype
-    (record-type
-      (field allowed
-        (value-type boolean))
-      (field values
-        (array-type
-          (value-type float) dimensions: 1 ([])))))
-  (type-definition BooleanSubtype
-    (record-type
-      (field value
-        (value-type boolean))))
-  (type-definition IntSubtype
-    (array-type
-      (user-defined-type Range) dimensions: 1 ([])))
-  (type-definition Range
-    (record-type
-      (field min
-        (value-type int))
-      (field max
-        (value-type int))))
-  (type-definition XmlSubtype
-    (record-type
-      (field primitives
-        (value-type int))
-      (field sequence
-        (user-defined-type Bdd))))
-  (type-definition Bdd
-    (union-type
-      (user-defined-type BddNode)
-      (value-type boolean)))
-  (type-definition BddNode
-    (record-type
-      (field atom
-        (user-defined-type Atom))
-      (field left
-        (user-defined-type Bdd))
-      (field middle
-        (user-defined-type Bdd))
-      (field right
-        (user-defined-type Bdd))))
-  (type-definition Atom
-    (union-type
-      (user-defined-type RecAtom)
-      (user-defined-type TypeAtom)))
-  (type-definition RecAtom
-    (value-type int))
-  (type-definition TypeAtom
-    (record-type
-      (field index
-        (value-type int))
-      (field atomicType
-        (user-defined-type AtomicType))))
-  (type-definition AtomicType
-    (union-type
-      (user-defined-type ListAtomicType)
-      (user-defined-type MappingAtomicType)))
-  (type-definition ListAtomicType
-    (record-type
-      (field members
-        (array-type
-          (user-defined-type SemType) dimensions: 1 ([])))
-      (field rest
-        (user-defined-type SemType))))
-  (type-definition MappingAtomicType
-    (record-type
-      (field names
-        (array-type
-          (value-type string) dimensions: 1 ([])))
-      (field types
-        (array-type
-          (user-defined-type SemType) dimensions: 1 ([])))
-      (field rest
-        (user-defined-type SemType))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mat (type
-          (user-defined-type MappingAtomicType)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal names)
-              (list-constructor-expr
-                (literal x)
-                (literal y)))
-            (key-value
-              (literal types)
-              (list-constructor-expr
-                (numeric-literal 256)
-                (numeric-literal 256)))
-            (key-value
-              (literal rest)
-              (numeric-literal 0))))))
-      (var-def
-        (variable bdd (type
-          (user-defined-type BddNode)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal atom)
-              (mapping-constructor-expr
-                (key-value
-                  (literal index)
-                  (literal 42))
-                (key-value
-                  (literal atomicType)
-                  (simple-var-ref mat))))
-            (key-value
-              (literal left)
-              (literal true))
-            (key-value
-              (literal middle)
-              (literal false))
-            (key-value
-              (literal right)
-              (literal false))))))
-      (var-def
-        (variable semType (type
-          (user-defined-type SemType)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal all)
-              (literal 0))
-            (key-value
-              (literal some)
-              (numeric-literal 262144))
-            (key-value
-              (literal subtypeDataList)
-              (list-constructor-expr
-                (simple-var-ref bdd)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref semType)
-            (user-defined-type Bdd)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref semType)
-          (user-defined-type ComplexSemType))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal complex))))
-          (var-def
-            (variable list (type
-              (array-type
-                (user-defined-type SubtypeData) dimensions: 1 ([]))) (expr
-              (index-based-access
-                (simple-var-ref semType)
-                (literal subtypeDataList)))))
-          (var-def
-            (variable st (type
-              (user-defined-type SubtypeData)) (expr
-              (index-based-access
-                (simple-var-ref list)
-                (literal 0)))))
-          (if
-            (type-test-expr is
-              (simple-var-ref st)
-              (user-defined-type BddNode))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal bdd))))
-              (var-def
-                (variable atom (type
-                  (user-defined-type Atom)) (expr
-                  (index-based-access
-                    (simple-var-ref st)
-                    (literal atom)))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref atom)
-                  (user-defined-type TypeAtom))
-                (block-stmt
-                  (expression-stmt
-                    (invocation io println (
-                      (index-based-access
-                        (simple-var-ref atom)
-                        (literal index)))))
-                  (var-def
-                    (variable t (type
-                      (user-defined-type AtomicType)) (expr
-                      (index-based-access
-                        (simple-var-ref atom)
-                        (literal atomicType)))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref t)
-                      (user-defined-type MappingAtomicType))
-                    (block-stmt
-                      (var-def
-                        (variable names (type
-                          (array-type
-                            (value-type string) dimensions: 1 ([]))) (expr
-                          (index-based-access
-                            (simple-var-ref t)
-                            (literal names)))))
-                      (expression-stmt
-                        (invocation io println (
-                          (index-based-access
-                            (simple-var-ref names)
-                            (literal 0)))))) ())
-                  (block-stmt)) ())
-              (block-stmt)) ())
-          (block-stmt)) ())
-      (block-stmt))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:35) UniformTypeBitSet (position 19:13 19:30)
+    (value-type (position 19:31 19:34) int))
+  (type-definition (position 21:1 21:54) SemType (position 21:13 21:20)
+    (union-type (position 21:21 21:53)
+      (user-defined-type (position 21:21 21:38) UniformTypeBitSet (position 21:21 21:38))
+      (user-defined-type (position 21:39 21:53) ComplexSemType (position 21:39 21:53))))
+  (type-definition (position 23:1 23:96) ProperSubtypeData (position 23:6 23:23)
+    (union-type (position 23:24 23:95)
+      (union-type (position 23:24 23:87)
+        (union-type (position 23:24 23:76)
+          (union-type (position 23:24 23:61)
+            (union-type (position 23:24 23:50)
+              (user-defined-type (position 23:24 23:37) StringSubtype (position 23:24 23:37))
+              (user-defined-type (position 23:38 23:50) FloatSubtype (position 23:38 23:50)))
+            (user-defined-type (position 23:51 23:61) IntSubtype (position 23:51 23:61)))
+          (user-defined-type (position 23:62 23:76) BooleanSubtype (position 23:62 23:76)))
+        (user-defined-type (position 23:77 23:87) XmlSubtype (position 23:77 23:87)))
+      (user-defined-type (position 23:88 23:95) BddNode (position 23:88 23:95))))
+  (type-definition (position 25:1 25:44) SubtypeData (position 25:6 25:17)
+    (union-type (position 25:18 25:43)
+      (user-defined-type (position 25:18 25:35) ProperSubtypeData (position 25:18 25:35))
+      (value-type (position 25:36 25:43) boolean)))
+  (type-definition (position 27:1 27:18) Char (position 27:6 27:10)
+    (value-type (position 27:11 27:17) string))
+  (type-definition (position 29:1 33:4) ComplexSemType (position 29:13 29:27)
+    (record-type (position 29:28 33:3)
+      (field (position 30:5 30:27) all
+        (user-defined-type (position 30:5 30:22) UniformTypeBitSet (position 30:5 30:22)))
+      (field (position 31:5 31:28) some
+        (user-defined-type (position 31:5 31:22) UniformTypeBitSet (position 31:5 31:22)))
+      (field (position 32:5 32:41) subtypeDataList
+        (array-type (position 32:5 32:24)
+          (user-defined-type (position 32:5 32:22) ProperSubtypeData (position 32:5 32:22)) dimensions: 1 ([])))))
+  (type-definition (position 35:1 38:4) StringSubtype (position 35:6 35:19)
+    (record-type (position 35:20 38:3)
+      (field (position 36:5 36:28) char
+        (user-defined-type (position 36:5 36:22) CharStringSubtype (position 36:5 36:22)))
+      (field (position 37:5 37:34) nonChar
+        (user-defined-type (position 37:5 37:25) NonCharStringSubtype (position 37:5 37:25)))))
+  (type-definition (position 40:1 43:4) CharStringSubtype (position 40:6 40:23)
+    (record-type (position 40:24 43:3)
+      (field (position 41:5 41:21) allowed
+        (value-type (position 41:5 41:12) boolean))
+      (field (position 42:5 42:19) values
+        (array-type (position 42:5 42:11)
+          (user-defined-type (position 42:5 42:9) Char (position 42:5 42:9)) dimensions: 1 ([])))))
+  (type-definition (position 45:1 48:4) NonCharStringSubtype (position 45:6 45:26)
+    (record-type (position 45:27 48:3)
+      (field (position 46:5 46:21) allowed
+        (value-type (position 46:5 46:12) boolean))
+      (field (position 47:5 47:21) values
+        (array-type (position 47:5 47:13)
+          (value-type (position 47:5 47:11) string) dimensions: 1 ([])))))
+  (type-definition (position 50:1 53:4) FloatSubtype (position 50:6 50:18)
+    (record-type (position 50:19 53:3)
+      (field (position 51:5 51:21) allowed
+        (value-type (position 51:5 51:12) boolean))
+      (field (position 52:5 52:20) values
+        (array-type (position 52:5 52:12)
+          (value-type (position 52:5 52:10) float) dimensions: 1 ([])))))
+  (type-definition (position 55:1 57:4) BooleanSubtype (position 55:6 55:20)
+    (record-type (position 55:21 57:3)
+      (field (position 56:5 56:19) value
+        (value-type (position 56:5 56:12) boolean))))
+  (type-definition (position 59:1 59:25) IntSubtype (position 59:6 59:16)
+    (array-type (position 59:17 59:24)
+      (user-defined-type (position 59:17 59:22) Range (position 59:17 59:22)) dimensions: 1 ([])))
+  (type-definition (position 61:1 64:4) Range (position 61:6 61:11)
+    (record-type (position 61:12 64:3)
+      (field (position 62:5 62:13) min
+        (value-type (position 62:5 62:8) int))
+      (field (position 63:5 63:13) max
+        (value-type (position 63:5 63:8) int))))
+  (type-definition (position 66:1 69:4) XmlSubtype (position 66:13 66:23)
+    (record-type (position 66:24 69:3)
+      (field (position 67:5 67:20) primitives
+        (value-type (position 67:5 67:8) int))
+      (field (position 68:5 68:18) sequence
+        (user-defined-type (position 68:5 68:8) Bdd (position 68:5 68:8)))))
+  (type-definition (position 71:1 71:33) Bdd (position 71:13 71:16)
+    (union-type (position 71:17 71:32)
+      (user-defined-type (position 71:17 71:24) BddNode (position 71:17 71:24))
+      (value-type (position 71:25 71:32) boolean)))
+  (type-definition (position 73:1 78:4) BddNode (position 73:13 73:20)
+    (record-type (position 73:21 78:3)
+      (field (position 74:5 74:15) atom
+        (user-defined-type (position 74:5 74:9) Atom (position 74:5 74:9)))
+      (field (position 75:5 75:14) left
+        (user-defined-type (position 75:5 75:8) Bdd (position 75:5 75:8)))
+      (field (position 76:5 76:16) middle
+        (user-defined-type (position 76:5 76:8) Bdd (position 76:5 76:8)))
+      (field (position 77:5 77:15) right
+        (user-defined-type (position 77:5 77:8) Bdd (position 77:5 77:8)))))
+  (type-definition (position 80:1 80:28) Atom (position 80:6 80:10)
+    (union-type (position 80:11 80:27)
+      (user-defined-type (position 80:11 80:18) RecAtom (position 80:11 80:18))
+      (user-defined-type (position 80:19 80:27) TypeAtom (position 80:19 80:27))))
+  (type-definition (position 82:1 82:18) RecAtom (position 82:6 82:13)
+    (value-type (position 82:14 82:17) int))
+  (type-definition (position 84:1 87:4) TypeAtom (position 84:6 84:14)
+    (record-type (position 84:15 87:3)
+      (field (position 85:5 85:15) index
+        (value-type (position 85:5 85:8) int))
+      (field (position 86:5 86:27) atomicType
+        (user-defined-type (position 86:5 86:15) AtomicType (position 86:5 86:15)))))
+  (type-definition (position 89:1 89:50) AtomicType (position 89:6 89:16)
+    (union-type (position 89:17 89:49)
+      (user-defined-type (position 89:17 89:31) ListAtomicType (position 89:17 89:31))
+      (user-defined-type (position 89:32 89:49) MappingAtomicType (position 89:32 89:49))))
+  (type-definition (position 91:1 94:4) ListAtomicType (position 91:13 91:27)
+    (record-type (position 91:28 94:3)
+      (field (position 92:5 92:23) members
+        (array-type (position 92:5 92:14)
+          (user-defined-type (position 92:5 92:12) SemType (position 92:5 92:12)) dimensions: 1 ([])))
+      (field (position 93:5 93:18) rest
+        (user-defined-type (position 93:5 93:12) SemType (position 93:5 93:12)))))
+  (type-definition (position 96:1 100:4) MappingAtomicType (position 96:13 96:30)
+    (record-type (position 96:31 100:3)
+      (field (position 97:5 97:20) names
+        (array-type (position 97:5 97:13)
+          (value-type (position 97:5 97:11) string) dimensions: 1 ([])))
+      (field (position 98:5 98:21) types
+        (array-type (position 98:5 98:14)
+          (user-defined-type (position 98:5 98:12) SemType (position 98:5 98:12)) dimensions: 1 ([])))
+      (field (position 99:5 99:18) rest
+        (user-defined-type (position 99:5 99:12) SemType (position 99:5 99:12)))))
+  (function (position 136:1 171:2) main (position 136:17 136:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 136:24 171:2)
+      (var-def (position 137:5 141:7)
+        (variable (position 137:5 141:7) mat (position 137:23 137:26) (type
+          (user-defined-type (position 137:5 137:22) MappingAtomicType (position 137:5 137:22))) (expr
+          (mapping-constructor-expr (position 137:29 141:6)
+            (key-value (position 138:9 138:26)
+              (key (position 138:9 138:14)
+                (literal (position 138:9 138:14) names))
+              (list-constructor-expr (position 138:16 138:26)
+                (literal (position 138:17 138:20) x)
+                (literal (position 138:22 138:25) y)))
+            (key-value (position 139:9 139:30)
+              (key (position 139:9 139:14)
+                (literal (position 139:9 139:14) types))
+              (list-constructor-expr (position 139:16 139:30)
+                (numeric-literal (position 139:17 139:22) 256)
+                (numeric-literal (position 139:24 139:29) 256)))
+            (key-value (position 140:9 140:20)
+              (key (position 140:9 140:13)
+                (literal (position 140:9 140:13) rest))
+              (numeric-literal (position 140:15 140:20) 0))))))
+      (var-def (position 142:5 147:7)
+        (variable (position 142:5 147:7) bdd (position 142:13 142:16) (type
+          (user-defined-type (position 142:5 142:12) BddNode (position 142:5 142:12))) (expr
+          (mapping-constructor-expr (position 142:19 147:6)
+            (key-value (position 143:9 143:43)
+              (key (position 143:9 143:13)
+                (literal (position 143:9 143:13) atom))
+              (mapping-constructor-expr (position 143:15 143:43)
+                (key-value (position 143:16 143:25)
+                  (key (position 143:16 143:21)
+                    (literal (position 143:16 143:21) index))
+                  (literal (position 143:23 143:25) 42))
+                (key-value (position 143:27 143:42)
+                  (key (position 143:27 143:37)
+                    (literal (position 143:27 143:37) atomicType))
+                  (simple-var-ref (position 143:39 143:42) mat (position 143:39 143:42)))))
+            (key-value (position 144:9 144:19)
+              (key (position 144:9 144:13)
+                (literal (position 144:9 144:13) left))
+              (literal (position 144:15 144:19) true))
+            (key-value (position 145:9 145:22)
+              (key (position 145:9 145:15)
+                (literal (position 145:9 145:15) middle))
+              (literal (position 145:17 145:22) false))
+            (key-value (position 146:9 146:21)
+              (key (position 146:9 146:14)
+                (literal (position 146:9 146:14) right))
+              (literal (position 146:16 146:21) false))))))
+      (var-def (position 148:5 152:7)
+        (variable (position 148:5 152:7) semType (position 148:13 148:20) (type
+          (user-defined-type (position 148:5 148:12) SemType (position 148:5 148:12))) (expr
+          (mapping-constructor-expr (position 148:23 152:6)
+            (key-value (position 149:9 149:15)
+              (key (position 149:9 149:12)
+                (literal (position 149:9 149:12) all))
+              (literal (position 149:14 149:15) 0))
+            (key-value (position 150:9 150:22)
+              (key (position 150:9 150:13)
+                (literal (position 150:9 150:13) some))
+              (numeric-literal (position 150:15 150:22) 262144))
+            (key-value (position 151:9 151:31)
+              (key (position 151:9 151:24)
+                (literal (position 151:9 151:24) subtypeDataList))
+              (list-constructor-expr (position 151:26 151:31)
+                (simple-var-ref (position 151:27 151:30) bdd (position 151:27 151:30))))))))
+      (expression-stmt (position 153:5 153:32)
+        (invocation (position 153:5 153:31) io (position 153:5 153:7) println (position 153:8 153:15) (
+          (type-test-expr is (position 153:16 153:30)
+            (simple-var-ref (position 153:16 153:23) semType (position 153:16 153:23))
+            (user-defined-type (position 153:27 153:30) Bdd (position 153:27 153:30))))))
+      (if (position 154:5 170:6)
+        (type-test-expr is (position 154:8 154:33)
+          (simple-var-ref (position 154:8 154:15) semType (position 154:8 154:15))
+          (user-defined-type (position 154:19 154:33) ComplexSemType (position 154:19 154:33)))
+        (block-stmt (position 154:34 170:6)
+          (expression-stmt (position 155:9 155:31)
+            (invocation (position 155:9 155:30) io (position 155:9 155:11) println (position 155:12 155:19) (
+              (literal (position 155:20 155:29) complex))))
+          (var-def (position 156:9 156:54)
+            (variable (position 156:9 156:54) list (position 156:23 156:27) (type
+              (array-type (position 156:9 156:22)
+                (user-defined-type (position 156:9 156:20) SubtypeData (position 156:9 156:20)) dimensions: 1 ([]))) (expr
+              (index-based-access (position 156:30 156:53)
+                (simple-var-ref (position 156:30 156:37) semType (position 156:30 156:37))
+                (literal (position 156:30 156:53) subtypeDataList)))))
+          (var-def (position 157:9 157:34)
+            (variable (position 157:9 157:34) st (position 157:21 157:23) (type
+              (user-defined-type (position 157:9 157:20) SubtypeData (position 157:9 157:20))) (expr
+              (index-based-access (position 157:26 157:33)
+                (simple-var-ref (position 157:26 157:30) list (position 157:26 157:30))
+                (literal (position 157:31 157:32) 0)))))
+          (if (position 158:9 169:10)
+            (type-test-expr is (position 158:12 158:25)
+              (simple-var-ref (position 158:12 158:14) st (position 158:12 158:14))
+              (user-defined-type (position 158:18 158:25) BddNode (position 158:18 158:25)))
+            (block-stmt (position 158:26 169:10)
+              (expression-stmt (position 159:13 159:31)
+                (invocation (position 159:13 159:30) io (position 159:13 159:15) println (position 159:16 159:23) (
+                  (literal (position 159:24 159:29) bdd))))
+              (var-def (position 160:13 160:33)
+                (variable (position 160:13 160:33) atom (position 160:18 160:22) (type
+                  (user-defined-type (position 160:13 160:17) Atom (position 160:13 160:17))) (expr
+                  (index-based-access (position 160:25 160:32)
+                    (simple-var-ref (position 160:25 160:27) st (position 160:25 160:27))
+                    (literal (position 160:25 160:32) atom)))))
+              (if (position 161:13 168:14)
+                (type-test-expr is (position 161:16 161:32)
+                  (simple-var-ref (position 161:16 161:20) atom (position 161:16 161:20))
+                  (user-defined-type (position 161:24 161:32) TypeAtom (position 161:24 161:32)))
+                (block-stmt (position 161:33 168:14)
+                  (expression-stmt (position 162:17 162:40)
+                    (invocation (position 162:17 162:39) io (position 162:17 162:19) println (position 162:20 162:27) (
+                      (index-based-access (position 162:28 162:38)
+                        (simple-var-ref (position 162:28 162:32) atom (position 162:28 162:32))
+                        (literal (position 162:28 162:38) index)))))
+                  (var-def (position 163:17 163:48)
+                    (variable (position 163:17 163:48) t (position 163:28 163:29) (type
+                      (user-defined-type (position 163:17 163:27) AtomicType (position 163:17 163:27))) (expr
+                      (index-based-access (position 163:32 163:47)
+                        (simple-var-ref (position 163:32 163:36) atom (position 163:32 163:36))
+                        (literal (position 163:32 163:47) atomicType)))))
+                  (if (position 164:17 167:18)
+                    (type-test-expr is (position 164:20 164:42)
+                      (simple-var-ref (position 164:20 164:21) t (position 164:20 164:21))
+                      (user-defined-type (position 164:25 164:42) MappingAtomicType (position 164:25 164:42)))
+                    (block-stmt (position 164:43 167:18)
+                      (var-def (position 165:21 165:46)
+                        (variable (position 165:21 165:46) names (position 165:30 165:35) (type
+                          (array-type (position 165:21 165:29)
+                            (value-type (position 165:21 165:27) string) dimensions: 1 ([]))) (expr
+                          (index-based-access (position 165:38 165:45)
+                            (simple-var-ref (position 165:38 165:39) t (position 165:38 165:39))
+                            (literal (position 165:38 165:45) names)))))
+                      (expression-stmt (position 166:21 166:42)
+                        (invocation (position 166:21 166:41) io (position 166:21 166:23) println (position 166:24 166:31) (
+                          (index-based-access (position 166:32 166:40)
+                            (simple-var-ref (position 166:32 166:37) names (position 166:32 166:37))
+                            (literal (position 166:38 166:39) 0)))))) ())
+                  (block-stmt (position 164:17 168:14))) ())
+              (block-stmt (position 161:13 169:10))) ())
+          (block-stmt (position 158:9 170:6))) ())
+      (block-stmt (position 154:5 171:2)))))

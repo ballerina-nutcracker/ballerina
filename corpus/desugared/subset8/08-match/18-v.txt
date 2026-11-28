@@ -1,32 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal foo))))))
-  (function foo (
-    (variable x (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref x)
-        (match-clause
-          (const-pattern
-            (literal foo))
-          (const-pattern
-            (literal true))
-          (const-pattern
-            (literal 42))
-          (block-stmt
-            (if
-              (binary-expr ==
-                (simple-var-ref x)
-                (literal foo))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (literal foo!))))) ())
-            (block-stmt)))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:16)
+        (invocation (position 21:5 21:15) foo (position 21:5 21:8) (
+          (literal (position 21:9 21:14) foo))))))
+  (function (position 24:1 32:2) foo (position 24:17 24:20) (
+    (variable (position 24:21 24:26) x (position 24:25 24:26) (type
+      (value-type (position 24:21 24:24) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:28 32:2)
+      (match (position 25:5 31:6)
+        (simple-var-ref (position 25:11 25:12) x (position 25:11 25:12))
+        (match-clause (position 26:9 30:10)
+          (const-pattern (position 26:9 26:14)
+            (literal (position 26:9 26:14) foo))
+          (const-pattern (position 26:15 26:19)
+            (literal (position 26:15 26:19) true))
+          (const-pattern (position 26:20 26:22)
+            (literal (position 26:20 26:22) 42))
+          (block-stmt (position 26:26 30:10)
+            (if (position 27:13 29:14)
+              (binary-expr (position 27:16 27:26) ==
+                (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))
+                (literal (position 27:21 27:26) foo))
+              (block-stmt (position 27:27 29:14)
+                (expression-stmt (position 28:17 28:36)
+                  (invocation (position 28:17 28:35) io (position 28:17 28:19) println (position 28:20 28:27) (
+                    (literal (position 28:28 28:34) foo!))))) ())
+            (block-stmt (position 27:13 30:10))))))))

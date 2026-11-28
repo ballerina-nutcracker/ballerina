@@ -1,34 +1,40 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R1
-    (record-type
-      (field foo
-        (value-type int))))
-  (type-definition R2
-    (record-type
-      (field bar
-        (value-type float))))
-  (type-definition R3
-    (record-type
-      (field baz
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r3 (type
-          (user-defined-type R3)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 1))
-            (key-value
-              (literal bar)
-              (literal 1.5))
-            (key-value
-              (literal baz)
-              (literal baz))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r3)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) R1 (position 19:6 19:8)
+    (record-type (position 19:9 21:3)
+      (field (position 20:5 20:13) foo
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:3) R2 (position 23:6 23:8)
+    (record-type (position 23:9 25:2)
+      (field (position 24:5 24:15) bar
+        (value-type (position 24:5 24:10) float))))
+  (type-definition (position 27:1 31:4) R3 (position 27:6 27:8)
+    (record-type (position 27:9 31:3)
+      (user-defined-type (position 28:6 28:8) R1 (position 28:6 28:8))
+      (user-defined-type (position 29:6 29:8) R2 (position 29:6 29:8))
+      (field (position 30:5 30:16) baz
+        (value-type (position 30:5 30:11) string))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 36:2)
+      (var-def (position 34:5 34:44)
+        (variable (position 34:5 34:44) r3 (position 34:8 34:10) (type
+          (user-defined-type (position 34:5 34:7) R3 (position 34:5 34:7))) (expr
+          (mapping-constructor-expr (position 34:13 34:43)
+            (key-value (position 34:14 34:20)
+              (key (position 34:14 34:17)
+                (literal (position 34:14 34:17) foo))
+              (literal (position 34:19 34:20) 1))
+            (key-value (position 34:22 34:30)
+              (key (position 34:22 34:25)
+                (literal (position 34:22 34:25) bar))
+              (literal (position 34:27 34:30) 1.5))
+            (key-value (position 34:32 34:42)
+              (key (position 34:32 34:35)
+                (literal (position 34:32 34:35) baz))
+              (literal (position 34:37 34:42) baz))))))
+      (expression-stmt (position 35:5 35:20)
+        (invocation (position 35:5 35:19) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:18) r3 (position 35:16 35:18))))))))

@@ -1,25 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition S
-    (tuple-type
-      (value-type null)
-      (value-type boolean)
-      (value-type int)
-      (value-type float)
-      (value-type decimal)
-      (value-type string)))
-  (const A (
-    (user-defined-type S)) (
-    (list-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref A)
-            (value-type readonly))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:51) S (position 18:6 18:7)
+    (tuple-type (position 18:8 18:50)
+      (member (position 18:9 18:11)
+        (value-type (position 18:9 18:11) null))
+      (member (position 18:13 18:20)
+        (value-type (position 18:13 18:20) boolean))
+      (member (position 18:22 18:25)
+        (value-type (position 18:22 18:25) int))
+      (member (position 18:27 18:32)
+        (value-type (position 18:27 18:32) float))
+      (member (position 18:34 18:41)
+        (value-type (position 18:34 18:41) decimal))
+      (member (position 18:43 18:49)
+        (value-type (position 18:43 18:49) string))))
+  (const (position 20:1 20:16) A (position 20:9 20:10) (
+    (user-defined-type (position 20:7 20:8) S (position 20:7 20:8))) (
+    (list-constructor-expr (position 20:13 20:15))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) A (position 23:16 23:17)))))
+      (expression-stmt (position 24:5 24:31)
+        (invocation (position 24:5 24:30) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:29)
+            (simple-var-ref (position 24:16 24:17) A (position 24:16 24:17))
+            (value-type (position 24:21 24:29) readonly))))))))

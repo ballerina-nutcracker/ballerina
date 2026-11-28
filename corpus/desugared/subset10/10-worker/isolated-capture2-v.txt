@@ -1,61 +1,65 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (class-definition Counter
-    (variable n (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal n))
-          (literal 3))))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (lock
-          (block-stmt
-            (return
-              (index-based-access
-                (simple-var-ref self)
-                (literal n))))))))
-  (function read (
-    (variable c (type
-      (user-defined-type Counter)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation lang.__internal createLatch ()))))
-      (var-def
-        (variable $desugar$1))
-      (var-def
-        (variable $desugar$2 (expr
-          (lambda
-            (function $worker:read:w () (
-              (value-type int))
-              (block-function-body
-                (expression-stmt
-                  (invocation lang.__internal waitOnLatch (
-                    (simple-var-ref $desugar$0))))
-                (return
-                  (invocation get expr:
-                    (simple-var-ref c) ()))))))))
-      (assignment
-        (simple-var-ref $desugar$1)
-        (start-action isolated
-          (invocation $desugar$2 ())))
-      (expression-stmt
-        (invocation lang.__internal openLatch (
-          (simple-var-ref $desugar$0))))
-      (return
-        (single-wait-action
-          (simple-var-ref $desugar$1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation read (
-            (new ())))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (class-definition (position 19:1 27:2) Counter (position 19:16 19:23)
+    (variable (position 20:5 20:23) n (position 20:17 20:18) (type
+      (value-type (position 20:13 20:16) int)))
+    (function (position 19:1 27:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 27:2)
+        (assignment (position 20:21 20:22)
+          (index-based-access (position 20:21 20:22)
+            (simple-var-ref (position 20:21 20:22) self (position <built-in>))
+            (literal (position 20:21 20:22) n))
+          (literal (position 20:21 20:22) 3))))
+    (function (position 22:5 26:6) get (position 22:23 22:26) () (
+      (return-type-desc (position 22:37 22:40)
+        (value-type (position 22:37 22:40) int)))
+      (block-function-body (position 22:41 26:6)
+        (lock (position 23:9 25:10)
+          (block-stmt (position 23:14 25:10)
+            (return (position 24:13 24:27)
+              (index-based-access (position 24:20 24:26)
+                (simple-var-ref (position 24:20 24:24) self (position 24:20 24:24))
+                (literal (position 24:20 24:26) n))))))))
+  (function (position 31:1 36:2) read (position 31:19 31:23) (
+    (variable (position 31:24 31:33) c (position 31:32 31:33) (type
+      (user-defined-type (position 31:24 31:31) Counter (position 31:24 31:31))))) (
+    (return-type-desc (position 31:43 31:46)
+      (value-type (position 31:43 31:46) int)))
+    (block-function-body (position 31:47 36:2)
+      (var-def (position 32:5 34:6)
+        (variable (position 32:5 34:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 32:5 34:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 32:5 34:6)
+        (variable (position 32:5 34:6) $desugar$1 (position <built-in>)))
+      (var-def (position 32:5 34:6)
+        (variable (position 32:5 34:6) $desugar$2 (position <built-in>) (expr
+          (lambda (position 32:5 34:6)
+            (function (position 32:5 34:6) $worker:read:w (position <built-in>) () (
+              (return-type-desc (position 32:22 32:25)
+                (value-type (position 32:22 32:25) int)))
+              (block-function-body (position 32:26 34:6)
+                (expression-stmt (position 32:5 34:6)
+                  (invocation (position 32:5 34:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 32:5 34:6) $desugar$0 (position <built-in>)))))
+                (return (position 33:9 33:24)
+                  (invocation (position 33:16 33:23) get (position 33:18 33:21) expr:
+                    (simple-var-ref (position 33:16 33:17) c (position 33:16 33:17)) ()))))))))
+      (assignment (position 32:5 34:6)
+        (simple-var-ref (position 32:5 34:6) $desugar$1 (position <built-in>))
+        (start-action (position 32:5 34:6) isolated
+          (invocation (position 32:5 34:6) $desugar$2 (position <built-in>) ())))
+      (expression-stmt (position 32:5 34:6)
+        (invocation (position 32:5 34:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 32:5 34:6) $desugar$0 (position <built-in>)))))
+      (return (position 35:5 35:19)
+        (single-wait-action (position 35:12 35:18)
+          (simple-var-ref (position 35:17 35:18) $desugar$1 (position <built-in>))))))
+  (function (position 38:1 40:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 40:2)
+      (expression-stmt (position 39:5 39:27)
+        (invocation (position 39:5 39:26) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:25) read (position 39:16 39:20) (
+            (new (position 39:21 39:24) ())))))))))

@@ -1,54 +1,57 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable ageOnly (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal age)
-            (literal 5))))))
-    (var-def
-      (variable ageOnlyPet (type
-        (user-defined-type Pet)) (expr
-        (checked-expr
-          (invocation lang.value fromJsonWithType (
-            (simple-var-ref ageOnly)
-            (simple-var-ref Pet)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref ageOnlyPet))))
-    (var-def
-      (variable typeOnly (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal pet_type)
-            (literal Cat))))))
-    (var-def
-      (variable typeOnlyPet (type
-        (user-defined-type Pet)) (expr
-        (checked-expr
-          (invocation lang.value fromJsonWithType (
-            (simple-var-ref typeOnly)
-            (simple-var-ref Pet)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref typeOnlyPet))))
-    (var-def
-      (variable petJson (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal nickname)
-            (literal Fido))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation lang.value fromJsonWithType (
-            (simple-var-ref petJson)
-            (simple-var-ref Pet)))
-          (error-type)))))
-    (return
-      (literal <nil>))
+    (var-def (position 34:5 34:31)
+      (variable (position 34:5 34:31) ageOnly (position 34:10 34:17) (type
+        (builtin-ref-type (position 34:5 34:9) json)) (expr
+        (mapping-constructor-expr (position 34:20 34:30)
+          (key-value (position 34:21 34:29)
+            (key (position 34:21 34:26)
+              (literal (position 34:21 34:26) age))
+            (literal (position 34:28 34:29) 5))))))
+    (var-def (position 35:5 35:58)
+      (variable (position 35:5 35:58) ageOnlyPet (position 35:9 35:19) (type
+        (user-defined-type (position 35:5 35:8) Pet (position 35:5 35:8))) (expr
+        (checked-expr (position 35:22 35:57)
+          (invocation (position 35:28 35:57) lang.value (position 35:28 35:57) fromJsonWithType (position 35:36 35:52) (
+            (simple-var-ref (position 35:28 35:35) ageOnly (position 35:28 35:35))
+            (simple-var-ref (position 35:53 35:56) Pet (position 35:53 35:56))))))))
+    (expression-stmt (position 36:5 36:28)
+      (invocation (position 36:5 36:27) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (simple-var-ref (position 36:16 36:26) ageOnlyPet (position 36:16 36:26)))))
+    (var-def (position 39:5 39:41)
+      (variable (position 39:5 39:41) typeOnly (position 39:10 39:18) (type
+        (builtin-ref-type (position 39:5 39:9) json)) (expr
+        (mapping-constructor-expr (position 39:21 39:40)
+          (key-value (position 39:22 39:39)
+            (key (position 39:22 39:32)
+              (literal (position 39:22 39:32) pet_type))
+            (literal (position 39:34 39:39) Cat))))))
+    (var-def (position 40:5 40:60)
+      (variable (position 40:5 40:60) typeOnlyPet (position 40:9 40:20) (type
+        (user-defined-type (position 40:5 40:8) Pet (position 40:5 40:8))) (expr
+        (checked-expr (position 40:23 40:59)
+          (invocation (position 40:29 40:59) lang.value (position 40:29 40:59) fromJsonWithType (position 40:38 40:54) (
+            (simple-var-ref (position 40:29 40:37) typeOnly (position 40:29 40:37))
+            (simple-var-ref (position 40:55 40:58) Pet (position 40:55 40:58))))))))
+    (expression-stmt (position 41:5 41:29)
+      (invocation (position 41:5 41:28) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:27) typeOnlyPet (position 41:16 41:27)))))
+    (var-def (position 47:5 47:41)
+      (variable (position 47:5 47:41) petJson (position 47:10 47:17) (type
+        (builtin-ref-type (position 47:5 47:9) json)) (expr
+        (mapping-constructor-expr (position 47:20 47:40)
+          (key-value (position 47:21 47:39)
+            (key (position 47:21 47:31)
+              (literal (position 47:21 47:31) nickname))
+            (literal (position 47:33 47:39) Fido))))))
+    (expression-stmt (position 48:5 48:56)
+      (invocation (position 48:5 48:55) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:54)
+          (invocation (position 48:16 48:45) lang.value (position 48:16 48:45) fromJsonWithType (position 48:24 48:40) (
+            (simple-var-ref (position 48:16 48:23) petJson (position 48:16 48:23))
+            (simple-var-ref (position 48:41 48:44) Pet (position 48:41 48:44))))
+          (error-type (position 48:49 48:54))))))
+    (return (position 49:5 49:12)
+      (literal (position 49:5 49:12) <nil>))
   )
 )

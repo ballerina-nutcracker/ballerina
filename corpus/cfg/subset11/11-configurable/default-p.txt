@@ -1,7 +1,7 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref port))))
+    (expression-stmt (position 25:5 25:22)
+      (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:20) port (position 25:16 25:20)))))
   )
 )

@@ -1,38 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (literal true))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 10))))
-    (var-def
-      (variable f (type
-        (value-type float)) (expr
-        (literal 1.5))))
-    (var-def
-      (variable d (type
-        (value-type decimal)) (expr
-        (literal 2.25))))
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal hi))))
-    (expression-stmt
-      (invocation io println (
-        (string-template-literal
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) b (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) boolean)) (expr
+        (literal (position 20:17 20:21) true))))
+    (var-def (position 21:5 21:16)
+      (variable (position 21:5 21:16) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:15) 10))))
+    (var-def (position 22:5 22:19)
+      (variable (position 22:5 22:19) f (position 22:11 22:12) (type
+        (value-type (position 22:5 22:10) float)) (expr
+        (literal (position 22:15 22:18) 1.5))))
+    (var-def (position 23:5 23:23)
+      (variable (position 23:5 23:23) d (position 23:13 23:14) (type
+        (value-type (position 23:5 23:12) decimal)) (expr
+        (literal (position 23:17 23:22) 2.25))))
+    (var-def (position 24:5 24:21)
+      (variable (position 24:5 24:21) s (position 24:12 24:13) (type
+        (value-type (position 24:5 24:11) string)) (expr
+        (literal (position 24:16 24:20) hi))))
+    (expression-stmt (position 25:5 25:65)
+      (invocation (position 25:5 25:64) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (string-template-literal (position 25:16 25:63)
           (template-string "b=")
-          (simple-var-ref b)
+          (simple-var-ref (position 25:28 25:29) b (position 25:28 25:29))
           (template-string ", i=")
-          (simple-var-ref i)
+          (simple-var-ref (position 25:36 25:37) i (position 25:36 25:37))
           (template-string ", f=")
-          (simple-var-ref f)
+          (simple-var-ref (position 25:44 25:45) f (position 25:44 25:45))
           (template-string ", d=")
-          (simple-var-ref d)
+          (simple-var-ref (position 25:52 25:53) d (position 25:52 25:53))
           (template-string ", s=")
-          (simple-var-ref s)
+          (simple-var-ref (position 25:60 25:61) s (position 25:60 25:61))
           (template-string "")))))
   )
 )

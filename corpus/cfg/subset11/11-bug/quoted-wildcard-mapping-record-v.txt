@@ -1,16 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (user-defined-type WithUnderscore)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal _)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref value)
-          (literal _)))))
+    (var-def (position 24:5 24:36)
+      (variable (position 24:5 24:36) value (position 24:20 24:25) (type
+        (user-defined-type (position 24:5 24:19) WithUnderscore (position 24:5 24:19))) (expr
+        (mapping-constructor-expr (position 24:28 24:35)
+          (key-value (position 24:29 24:34)
+            (key (position 24:29 24:31)
+              (literal (position 24:29 24:31) _))
+            (literal (position 24:33 24:34) 1))))))
+    (expression-stmt (position 25:5 25:28)
+      (invocation (position 25:5 25:27) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (index-based-access (position 25:16 25:26)
+          (simple-var-ref (position 25:16 25:21) value (position 25:16 25:21))
+          (literal (position 25:22 25:25) _)))))
   )
 )

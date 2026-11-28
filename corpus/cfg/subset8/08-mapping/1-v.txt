@@ -1,234 +1,294 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 2))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal a))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal a))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal c))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal a))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal a))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal a))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal b))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal a))
-                (key-value
-                  (literal y)
-                  (literal 2))))
-            (key-value
-              (literal b)
-              (literal 2)))))))
+    (expression-stmt (position 20:5 20:46)
+      (invocation (position 20:5 20:45) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:44) ==
+          (mapping-constructor-expr (position 20:16 20:28)
+            (key-value (position 20:17 20:21)
+              (key (position 20:17 20:18)
+                (literal (position 20:17 20:18) a))
+              (literal (position 20:20 20:21) 1))
+            (key-value (position 20:23 20:27)
+              (key (position 20:23 20:24)
+                (literal (position 20:23 20:24) b))
+              (literal (position 20:26 20:27) 2)))
+          (mapping-constructor-expr (position 20:32 20:44)
+            (key-value (position 20:33 20:37)
+              (key (position 20:33 20:34)
+                (literal (position 20:33 20:34) a))
+              (literal (position 20:36 20:37) 1))
+            (key-value (position 20:39 20:43)
+              (key (position 20:39 20:40)
+                (literal (position 20:39 20:40) b))
+              (literal (position 20:42 20:43) 2)))))))
+    (expression-stmt (position 21:5 21:47)
+      (invocation (position 21:5 21:46) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:45) ===
+          (mapping-constructor-expr (position 21:16 21:28)
+            (key-value (position 21:17 21:21)
+              (key (position 21:17 21:18)
+                (literal (position 21:17 21:18) a))
+              (literal (position 21:20 21:21) 1))
+            (key-value (position 21:23 21:27)
+              (key (position 21:23 21:24)
+                (literal (position 21:23 21:24) b))
+              (literal (position 21:26 21:27) 2)))
+          (mapping-constructor-expr (position 21:33 21:45)
+            (key-value (position 21:34 21:38)
+              (key (position 21:34 21:35)
+                (literal (position 21:34 21:35) a))
+              (literal (position 21:37 21:38) 1))
+            (key-value (position 21:40 21:44)
+              (key (position 21:40 21:41)
+                (literal (position 21:40 21:41) b))
+              (literal (position 21:43 21:44) 2)))))))
+    (expression-stmt (position 22:5 22:46)
+      (invocation (position 22:5 22:45) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:44) ==
+          (mapping-constructor-expr (position 22:16 22:28)
+            (key-value (position 22:17 22:21)
+              (key (position 22:17 22:18)
+                (literal (position 22:17 22:18) a))
+              (literal (position 22:20 22:21) 2))
+            (key-value (position 22:23 22:27)
+              (key (position 22:23 22:24)
+                (literal (position 22:23 22:24) b))
+              (literal (position 22:26 22:27) 2)))
+          (mapping-constructor-expr (position 22:32 22:44)
+            (key-value (position 22:33 22:37)
+              (key (position 22:33 22:34)
+                (literal (position 22:33 22:34) a))
+              (literal (position 22:36 22:37) 1))
+            (key-value (position 22:39 22:43)
+              (key (position 22:39 22:40)
+                (literal (position 22:39 22:40) b))
+              (literal (position 22:42 22:43) 2)))))))
+    (expression-stmt (position 23:5 23:68)
+      (invocation (position 23:5 23:67) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:66) ==
+          (mapping-constructor-expr (position 23:16 23:39)
+            (key-value (position 23:17 23:32)
+              (key (position 23:17 23:18)
+                (literal (position 23:17 23:18) a))
+              (mapping-constructor-expr (position 23:20 23:32)
+                (key-value (position 23:21 23:25)
+                  (key (position 23:21 23:22)
+                    (literal (position 23:21 23:22) x))
+                  (literal (position 23:24 23:25) 1))
+                (key-value (position 23:27 23:31)
+                  (key (position 23:27 23:28)
+                    (literal (position 23:27 23:28) y))
+                  (literal (position 23:30 23:31) 2))))
+            (key-value (position 23:34 23:38)
+              (key (position 23:34 23:35)
+                (literal (position 23:34 23:35) b))
+              (literal (position 23:37 23:38) 2)))
+          (mapping-constructor-expr (position 23:43 23:66)
+            (key-value (position 23:44 23:59)
+              (key (position 23:44 23:45)
+                (literal (position 23:44 23:45) a))
+              (mapping-constructor-expr (position 23:47 23:59)
+                (key-value (position 23:48 23:52)
+                  (key (position 23:48 23:49)
+                    (literal (position 23:48 23:49) x))
+                  (literal (position 23:51 23:52) 1))
+                (key-value (position 23:54 23:58)
+                  (key (position 23:54 23:55)
+                    (literal (position 23:54 23:55) y))
+                  (literal (position 23:57 23:58) 2))))
+            (key-value (position 23:61 23:65)
+              (key (position 23:61 23:62)
+                (literal (position 23:61 23:62) b))
+              (literal (position 23:64 23:65) 2)))))))
+    (expression-stmt (position 24:5 24:69)
+      (invocation (position 24:5 24:68) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:67) ===
+          (mapping-constructor-expr (position 24:16 24:39)
+            (key-value (position 24:17 24:32)
+              (key (position 24:17 24:18)
+                (literal (position 24:17 24:18) a))
+              (mapping-constructor-expr (position 24:20 24:32)
+                (key-value (position 24:21 24:25)
+                  (key (position 24:21 24:22)
+                    (literal (position 24:21 24:22) x))
+                  (literal (position 24:24 24:25) 1))
+                (key-value (position 24:27 24:31)
+                  (key (position 24:27 24:28)
+                    (literal (position 24:27 24:28) y))
+                  (literal (position 24:30 24:31) 2))))
+            (key-value (position 24:34 24:38)
+              (key (position 24:34 24:35)
+                (literal (position 24:34 24:35) b))
+              (literal (position 24:37 24:38) 2)))
+          (mapping-constructor-expr (position 24:44 24:67)
+            (key-value (position 24:45 24:60)
+              (key (position 24:45 24:46)
+                (literal (position 24:45 24:46) a))
+              (mapping-constructor-expr (position 24:48 24:60)
+                (key-value (position 24:49 24:53)
+                  (key (position 24:49 24:50)
+                    (literal (position 24:49 24:50) x))
+                  (literal (position 24:52 24:53) 1))
+                (key-value (position 24:55 24:59)
+                  (key (position 24:55 24:56)
+                    (literal (position 24:55 24:56) y))
+                  (literal (position 24:58 24:59) 2))))
+            (key-value (position 24:62 24:66)
+              (key (position 24:62 24:63)
+                (literal (position 24:62 24:63) b))
+              (literal (position 24:65 24:66) 2)))))))
+    (expression-stmt (position 25:5 25:68)
+      (invocation (position 25:5 25:67) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:66) ==
+          (mapping-constructor-expr (position 25:16 25:39)
+            (key-value (position 25:17 25:32)
+              (key (position 25:17 25:18)
+                (literal (position 25:17 25:18) a))
+              (mapping-constructor-expr (position 25:20 25:32)
+                (key-value (position 25:21 25:25)
+                  (key (position 25:21 25:22)
+                    (literal (position 25:21 25:22) x))
+                  (literal (position 25:24 25:25) 2))
+                (key-value (position 25:27 25:31)
+                  (key (position 25:27 25:28)
+                    (literal (position 25:27 25:28) y))
+                  (literal (position 25:30 25:31) 2))))
+            (key-value (position 25:34 25:38)
+              (key (position 25:34 25:35)
+                (literal (position 25:34 25:35) b))
+              (literal (position 25:37 25:38) 2)))
+          (mapping-constructor-expr (position 25:43 25:66)
+            (key-value (position 25:44 25:59)
+              (key (position 25:44 25:45)
+                (literal (position 25:44 25:45) a))
+              (mapping-constructor-expr (position 25:47 25:59)
+                (key-value (position 25:48 25:52)
+                  (key (position 25:48 25:49)
+                    (literal (position 25:48 25:49) x))
+                  (literal (position 25:51 25:52) 1))
+                (key-value (position 25:54 25:58)
+                  (key (position 25:54 25:55)
+                    (literal (position 25:54 25:55) y))
+                  (literal (position 25:57 25:58) 2))))
+            (key-value (position 25:61 25:65)
+              (key (position 25:61 25:62)
+                (literal (position 25:61 25:62) b))
+              (literal (position 25:64 25:65) 2)))))))
+    (expression-stmt (position 26:5 26:50)
+      (invocation (position 26:5 26:49) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:48) ==
+          (mapping-constructor-expr (position 26:16 26:30)
+            (key-value (position 26:17 26:23)
+              (key (position 26:17 26:18)
+                (literal (position 26:17 26:18) a))
+              (literal (position 26:20 26:23) a))
+            (key-value (position 26:25 26:29)
+              (key (position 26:25 26:26)
+                (literal (position 26:25 26:26) b))
+              (literal (position 26:28 26:29) 2)))
+          (mapping-constructor-expr (position 26:34 26:48)
+            (key-value (position 26:35 26:41)
+              (key (position 26:35 26:36)
+                (literal (position 26:35 26:36) a))
+              (literal (position 26:38 26:41) a))
+            (key-value (position 26:43 26:47)
+              (key (position 26:43 26:44)
+                (literal (position 26:43 26:44) b))
+              (literal (position 26:46 26:47) 2)))))))
+    (expression-stmt (position 27:5 27:50)
+      (invocation (position 27:5 27:49) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:48) ==
+          (mapping-constructor-expr (position 27:16 27:30)
+            (key-value (position 27:17 27:23)
+              (key (position 27:17 27:18)
+                (literal (position 27:17 27:18) a))
+              (literal (position 27:20 27:23) c))
+            (key-value (position 27:25 27:29)
+              (key (position 27:25 27:26)
+                (literal (position 27:25 27:26) b))
+              (literal (position 27:28 27:29) 2)))
+          (mapping-constructor-expr (position 27:34 27:48)
+            (key-value (position 27:35 27:41)
+              (key (position 27:35 27:36)
+                (literal (position 27:35 27:36) a))
+              (literal (position 27:38 27:41) a))
+            (key-value (position 27:43 27:47)
+              (key (position 27:43 27:44)
+                (literal (position 27:43 27:44) b))
+              (literal (position 27:46 27:47) 2)))))))
+    (expression-stmt (position 28:5 28:72)
+      (invocation (position 28:5 28:71) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:70) ==
+          (mapping-constructor-expr (position 28:16 28:41)
+            (key-value (position 28:17 28:34)
+              (key (position 28:17 28:18)
+                (literal (position 28:17 28:18) a))
+              (mapping-constructor-expr (position 28:20 28:34)
+                (key-value (position 28:21 28:27)
+                  (key (position 28:21 28:22)
+                    (literal (position 28:21 28:22) x))
+                  (literal (position 28:24 28:27) a))
+                (key-value (position 28:29 28:33)
+                  (key (position 28:29 28:30)
+                    (literal (position 28:29 28:30) y))
+                  (literal (position 28:32 28:33) 2))))
+            (key-value (position 28:36 28:40)
+              (key (position 28:36 28:37)
+                (literal (position 28:36 28:37) b))
+              (literal (position 28:39 28:40) 2)))
+          (mapping-constructor-expr (position 28:45 28:70)
+            (key-value (position 28:46 28:63)
+              (key (position 28:46 28:47)
+                (literal (position 28:46 28:47) a))
+              (mapping-constructor-expr (position 28:49 28:63)
+                (key-value (position 28:50 28:56)
+                  (key (position 28:50 28:51)
+                    (literal (position 28:50 28:51) x))
+                  (literal (position 28:53 28:56) a))
+                (key-value (position 28:58 28:62)
+                  (key (position 28:58 28:59)
+                    (literal (position 28:58 28:59) y))
+                  (literal (position 28:61 28:62) 2))))
+            (key-value (position 28:65 28:69)
+              (key (position 28:65 28:66)
+                (literal (position 28:65 28:66) b))
+              (literal (position 28:68 28:69) 2)))))))
+    (expression-stmt (position 29:5 29:72)
+      (invocation (position 29:5 29:71) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (binary-expr (position 29:16 29:70) ==
+          (mapping-constructor-expr (position 29:16 29:41)
+            (key-value (position 29:17 29:34)
+              (key (position 29:17 29:18)
+                (literal (position 29:17 29:18) a))
+              (mapping-constructor-expr (position 29:20 29:34)
+                (key-value (position 29:21 29:27)
+                  (key (position 29:21 29:22)
+                    (literal (position 29:21 29:22) x))
+                  (literal (position 29:24 29:27) b))
+                (key-value (position 29:29 29:33)
+                  (key (position 29:29 29:30)
+                    (literal (position 29:29 29:30) y))
+                  (literal (position 29:32 29:33) 2))))
+            (key-value (position 29:36 29:40)
+              (key (position 29:36 29:37)
+                (literal (position 29:36 29:37) b))
+              (literal (position 29:39 29:40) 2)))
+          (mapping-constructor-expr (position 29:45 29:70)
+            (key-value (position 29:46 29:63)
+              (key (position 29:46 29:47)
+                (literal (position 29:46 29:47) a))
+              (mapping-constructor-expr (position 29:49 29:63)
+                (key-value (position 29:50 29:56)
+                  (key (position 29:50 29:51)
+                    (literal (position 29:50 29:51) x))
+                  (literal (position 29:53 29:56) a))
+                (key-value (position 29:58 29:62)
+                  (key (position 29:58 29:59)
+                    (literal (position 29:58 29:59) y))
+                  (literal (position 29:61 29:62) 2))))
+            (key-value (position 29:65 29:69)
+              (key (position 29:65 29:66)
+                (literal (position 29:65 29:66) b))
+              (literal (position 29:68 29:69) 2)))))))
   )
 )

@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref g)
-          (user-defined-type A)))))
+    (expression-stmt (position 32:5 32:24)
+      (invocation (position 32:5 32:23) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (type-test-expr is (position 32:16 32:22)
+          (simple-var-ref (position 32:16 32:17) g (position 32:16 32:17))
+          (user-defined-type (position 32:21 32:22) A (position 32:21 32:22))))))
   )
 )

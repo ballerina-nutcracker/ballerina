@@ -1,27 +1,28 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x1 (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable x2 (type
-          (array-type
-            (union-type
-              (value-type any)
-              (error-type)) dimensions: 1 ([]))) (expr
-          (simple-var-ref x1))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref x2) (
-          (literal 255))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref x1)
-            (literal 0))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:19)
+        (variable (position 20:5 20:19) x1 (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:18)))))
+      (var-def (position 21:5 21:27)
+        (variable (position 21:5 21:27) x2 (position 21:19 21:21) (type
+          (array-type (position 21:5 21:18)
+            (union-type (position 21:6 21:15)
+              (value-type (position 21:6 21:9) any)
+              (error-type (position 21:10 21:15))) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 21:24 21:26) x1 (position 21:24 21:26)))))
+      (expression-stmt (position 22:5 22:18)
+        (invocation (position 22:5 22:17) push (position 22:8 22:12) expr:
+          (simple-var-ref (position 22:5 22:7) x2 (position 22:5 22:7)) (
+          (literal (position 22:13 22:16) 255))))
+      (expression-stmt (position 23:5 23:23)
+        (invocation (position 23:5 23:22) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (index-based-access (position 23:16 23:21)
+            (simple-var-ref (position 23:16 23:18) x1 (position 23:16 23:18))
+            (literal (position 23:19 23:20) 0))))))))

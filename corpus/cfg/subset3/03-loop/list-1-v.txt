@@ -1,24 +1,24 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
+    (var-def (position 20:5 20:27)
+      (variable (position 20:5 20:27) arr (position 20:11 20:14) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) any) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:17 20:26)
+          (literal (position 20:18 20:19) 1)
+          (literal (position 20:21 20:22) 2)
+          (literal (position 20:24 20:25) 3)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref arr)
-    (var-def
-      (variable val (type
-        (value-type any))))
+    (simple-var-ref (position 21:24 21:27) arr (position 21:24 21:27))
+    (var-def (position 21:13 21:20)
+      (variable (position 21:13 21:20) val (position 21:17 21:20) (type
+        (value-type (position 21:13 21:16) any))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (expression-stmt (position 22:9 22:25)
+      (invocation (position 22:9 22:24) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (simple-var-ref (position 22:20 22:23) val (position 22:20 22:23)))))
   )
   (bb3 (bb1) ())
 )

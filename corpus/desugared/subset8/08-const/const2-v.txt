@@ -1,17 +1,18 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (numeric-literal -3))))
-      (expression-stmt
-        (invocation io println (
-          (numeric-literal -2))))
-      (expression-stmt
-        (invocation io println (
-          (numeric-literal 8))))
-      (expression-stmt
-        (invocation io println (
-          (numeric-literal 3.7)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 23:1 29:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 29:2)
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (numeric-literal (position 24:16 24:17) -3))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (numeric-literal (position 25:16 25:17) -2))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (numeric-literal (position 26:16 26:17) 8))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (numeric-literal (position 27:16 27:17) 3.7)))))))

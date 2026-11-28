@@ -14,85 +14,85 @@ F(9) = 34
 ==================BEGIN CFG==================
 (fibonacci
   (bb0 () (bb1 bb2)
-    (group-expr
-      (binary-expr <=
-        (simple-var-ref n)
-        (literal 1)))
+    (group-expr (position 29:8 29:16)
+      (binary-expr (position 29:9 29:15) <=
+        (simple-var-ref (position 29:9 29:10) n (position 29:9 29:10))
+        (literal (position 29:14 29:15) 1)))
   )
   (bb1 (bb0) ()
-    (return
-      (simple-var-ref n))
+    (return (position 30:9 30:18)
+      (simple-var-ref (position 30:16 30:17) n (position 30:16 30:17)))
   )
   (bb2 (bb0) (bb3)
-    (var-def
-      (variable prev (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable curr (type
-        (value-type int)) (expr
-        (literal 1))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 2))))
+    (var-def (position 32:5 32:18)
+      (variable (position 32:5 32:18) prev (position 32:9 32:13) (type
+        (value-type (position 32:5 32:8) int)) (expr
+        (literal (position 32:16 32:17) 0))))
+    (var-def (position 33:5 33:18)
+      (variable (position 33:5 33:18) curr (position 33:9 33:13) (type
+        (value-type (position 33:5 33:8) int)) (expr
+        (literal (position 33:16 33:17) 1))))
+    (var-def (position 34:5 34:15)
+      (variable (position 34:5 34:15) i (position 34:9 34:10) (type
+        (value-type (position 34:5 34:8) int)) (expr
+        (literal (position 34:13 34:14) 2))))
   )
   (bb3 (bb2 bb4) (bb4 bb5)
-    (group-expr
-      (binary-expr <=
-        (simple-var-ref i)
-        (simple-var-ref n)))
+    (group-expr (position 35:11 35:19)
+      (binary-expr (position 35:12 35:18) <=
+        (simple-var-ref (position 35:12 35:13) i (position 35:12 35:13))
+        (simple-var-ref (position 35:17 35:18) n (position 35:17 35:18))))
   )
   (bb4 (bb3) (bb3)
-    (var-def
-      (variable next (type
-        (value-type int)) (expr
-        (binary-expr +
-          (simple-var-ref prev)
-          (simple-var-ref curr)))))
-    (assignment
-      (simple-var-ref prev)
-      (simple-var-ref curr))
-    (assignment
-      (simple-var-ref curr)
-      (simple-var-ref next))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (var-def (position 36:9 36:32)
+      (variable (position 36:9 36:32) next (position 36:13 36:17) (type
+        (value-type (position 36:9 36:12) int)) (expr
+        (binary-expr (position 36:20 36:31) +
+          (simple-var-ref (position 36:20 36:24) prev (position 36:20 36:24))
+          (simple-var-ref (position 36:27 36:31) curr (position 36:27 36:31))))))
+    (assignment (position 37:9 37:21)
+      (simple-var-ref (position 37:9 37:13) prev (position 37:9 37:13))
+      (simple-var-ref (position 37:16 37:20) curr (position 37:16 37:20)))
+    (assignment (position 38:9 38:21)
+      (simple-var-ref (position 38:9 38:13) curr (position 38:9 38:13))
+      (simple-var-ref (position 38:16 38:20) next (position 38:16 38:20)))
+    (compound-assignment (position 39:9 39:16) +
+      (simple-var-ref (position 39:9 39:10) i (position 39:9 39:10))
+      (literal (position 39:14 39:15) 1))
   )
   (bb5 (bb3) ()
-    (return
-      (simple-var-ref curr))
+    (return (position 41:5 41:17)
+      (simple-var-ref (position 41:12 41:16) curr (position 41:12 41:16)))
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable n (type
-        (value-type int)) (expr
-        (literal 10))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:16)
+      (variable (position 20:5 20:16) n (position 20:9 20:10) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:13 20:15) 10))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (group-expr
-      (binary-expr <
-        (simple-var-ref i)
-        (simple-var-ref n)))
+    (group-expr (position 22:11 22:18)
+      (binary-expr (position 22:12 22:17) <
+        (simple-var-ref (position 22:12 22:13) i (position 22:12 22:13))
+        (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal F()
-        (simple-var-ref i)
-        (literal ) = )
-        (invocation fibonacci (
-          (simple-var-ref i))))))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (expression-stmt (position 23:9 23:51)
+      (invocation (position 23:9 23:50) io (position 23:9 23:11) println (position 23:12 23:19) (
+        (literal (position 23:20 23:24) F()
+        (simple-var-ref (position 23:26 23:27) i (position 23:26 23:27))
+        (literal (position 23:29 23:35) ) = )
+        (invocation (position 23:37 23:49) fibonacci (position 23:37 23:46) (
+          (simple-var-ref (position 23:47 23:48) i (position 23:47 23:48)))))))
+    (compound-assignment (position 24:9 24:16) +
+      (simple-var-ref (position 24:9 24:10) i (position 24:9 24:10))
+      (literal (position 24:14 24:15) 1))
   )
   (bb3 (bb1) ())
 )

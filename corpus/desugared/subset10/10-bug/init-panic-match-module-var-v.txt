@@ -1,40 +1,42 @@
-(package
-  (import-package ballerina io (as io))
-  (variable value (type
-    (value-type int)))
-  (variable mode (type
-    (value-type int)))
-  (function init () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (simple-var-ref mode)
-        (literal 1))
-      (match
-        (simple-var-ref mode)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (block-stmt
-            (assignment
-              (simple-var-ref value)
-              (literal 10))))
-        (match-clause
-          (const-pattern
-            (literal 2))
-          (block-stmt
-            (assignment
-              (simple-var-ref value)
-              (literal 20))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal unknown mode)))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref value)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 20:1 20:11) value (position 20:5 20:10) (type
+    (value-type (position 20:1 20:4) int)))
+  (variable (position 21:1 21:14) mode (position 21:5 21:9) (type
+    (value-type (position 21:1 21:4) int)))
+  (function (position 23:1 35:2) init (position 23:10 23:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:17 35:2)
+      (assignment (position 21:12 21:13)
+        (simple-var-ref (position 21:12 21:13) mode (position 21:5 21:9))
+        (literal (position 21:12 21:13) 1))
+      (match (position 24:5 34:6)
+        (simple-var-ref (position 24:11 24:15) mode (position 24:11 24:15))
+        (match-clause (position 25:9 27:10)
+          (const-pattern (position 25:9 25:10)
+            (literal (position 25:9 25:10) 1))
+          (block-stmt (position 25:14 27:10)
+            (assignment (position 26:13 26:24)
+              (simple-var-ref (position 26:13 26:18) value (position 26:13 26:18))
+              (literal (position 26:21 26:23) 10))))
+        (match-clause (position 28:9 30:10)
+          (const-pattern (position 28:9 28:10)
+            (literal (position 28:9 28:10) 2))
+          (block-stmt (position 28:14 30:10)
+            (assignment (position 29:13 29:24)
+              (simple-var-ref (position 29:13 29:18) value (position 29:13 29:18))
+              (literal (position 29:21 29:23) 20))))
+        (match-clause (position 31:9 33:10)
+          (wildcard-match-pattern (position 31:9 31:10))
+          (block-stmt (position 31:14 33:10)
+            (panic (position 32:13 32:41)
+              (error-constructor-expr (position 32:19 32:40) (
+                (literal (position 32:25 32:39) unknown mode)))))))))
+  (function (position 37:1 39:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 39:2)
+      (expression-stmt (position 38:5 38:23)
+        (invocation (position 38:5 38:22) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:21) value (position 38:16 38:21))))))))

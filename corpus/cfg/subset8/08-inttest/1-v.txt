@@ -1,42 +1,42 @@
 (foo
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref y)
-        (literal 1)))
+    (return (position 30:5 30:18)
+      (binary-expr (position 30:12 30:17) +
+        (simple-var-ref (position 30:12 30:13) y (position 30:12 30:13))
+        (literal (position 30:16 30:17) 1)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation foo (
-            (literal 1)))
-          (user-defined-type I)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation foo (
-            (literal 3)))
-          (user-defined-type I)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation foo (
-            (literal 2)))
-          (user-defined-type I)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation foo (
-            (literal 4)))
-          (user-defined-type I)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation foo (
-            (literal 0)))
-          (user-defined-type I)))))
+    (expression-stmt (position 22:5 22:29)
+      (invocation (position 22:5 22:28) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:27)
+          (invocation (position 22:16 22:22) foo (position 22:16 22:19) (
+            (literal (position 22:20 22:21) 1)))
+          (user-defined-type (position 22:26 22:27) I (position 22:26 22:27))))))
+    (expression-stmt (position 23:5 23:29)
+      (invocation (position 23:5 23:28) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-test-expr is (position 23:16 23:27)
+          (invocation (position 23:16 23:22) foo (position 23:16 23:19) (
+            (literal (position 23:20 23:21) 3)))
+          (user-defined-type (position 23:26 23:27) I (position 23:26 23:27))))))
+    (expression-stmt (position 24:5 24:29)
+      (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:27)
+          (invocation (position 24:16 24:22) foo (position 24:16 24:19) (
+            (literal (position 24:20 24:21) 2)))
+          (user-defined-type (position 24:26 24:27) I (position 24:26 24:27))))))
+    (expression-stmt (position 25:5 25:29)
+      (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:27)
+          (invocation (position 25:16 25:22) foo (position 25:16 25:19) (
+            (literal (position 25:20 25:21) 4)))
+          (user-defined-type (position 25:26 25:27) I (position 25:26 25:27))))))
+    (expression-stmt (position 26:5 26:29)
+      (invocation (position 26:5 26:28) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:27)
+          (invocation (position 26:16 26:22) foo (position 26:16 26:19) (
+            (literal (position 26:20 26:21) 0)))
+          (user-defined-type (position 26:26 26:27) I (position 26:26 26:27))))))
   )
 )

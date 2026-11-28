@@ -1,68 +1,68 @@
 (bar
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref x)
-      (error-type))
+    (type-test-expr is (position 31:8 31:18)
+      (simple-var-ref (position 31:8 31:9) x (position 31:8 31:9))
+      (error-type (position 31:13 31:18)))
   )
   (bb1 (bb0) ()
-    (return
-      (simple-var-ref x))
+    (return (position 32:9 32:18)
+      (simple-var-ref (position 32:16 32:17) x (position 32:16 32:17)))
   )
   (bb2 (bb0) (bb3 bb4)
-    (type-test-expr is
-      (simple-var-ref y)
-      (error-type))
+    (type-test-expr is (position 34:8 34:18)
+      (simple-var-ref (position 34:8 34:9) y (position 34:8 34:9))
+      (error-type (position 34:13 34:18)))
   )
   (bb3 (bb2) ()
-    (return
-      (simple-var-ref y))
+    (return (position 35:9 35:18)
+      (simple-var-ref (position 35:16 35:17) y (position 35:16 35:17)))
   )
   (bb4 (bb2) ()
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 37:5 37:18)
+      (binary-expr (position 37:12 37:17) +
+        (simple-var-ref (position 37:12 37:13) x (position 37:12 37:13))
+        (simple-var-ref (position 37:16 37:17) y (position 37:16 37:17))))
   )
 )
 (boom
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal deep))))
+    (panic (position 27:5 27:25)
+      (error-constructor-expr (position 27:11 27:24) (
+        (literal (position 27:17 27:23) deep))))
   )
 )
 (foo
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (simple-var-ref x)
-      (literal 0))
+    (binary-expr (position 20:8 20:14) ==
+      (simple-var-ref (position 20:8 20:9) x (position 20:8 20:9))
+      (literal (position 20:13 20:14) 0))
   )
   (bb1 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal zero!))))
+    (panic (position 21:9 21:30)
+      (error-constructor-expr (position 21:15 21:29) (
+        (literal (position 21:21 21:28) zero!))))
   )
   (bb2 (bb0) ()
-    (return
-      (binary-expr *
-        (simple-var-ref x)
-        (literal 2)))
+    (return (position 23:5 23:18)
+      (binary-expr (position 23:12 23:17) *
+        (simple-var-ref (position 23:12 23:13) x (position 23:12 23:13))
+        (literal (position 23:16 23:17) 2)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable result (expr
-        (trap-expr
-          (invocation bar (
-            (trap-expr
-              (invocation foo (
-                (literal 0))))
-            (trap-expr
-              (trap-expr
-                (invocation boom ())))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 41:5 44:7)
+      (variable (position 41:5 44:7) result (position 41:9 41:15) (expr
+        (trap-expr (position 41:18 44:6)
+          (invocation (position 41:23 44:6) bar (position 41:23 41:26) (
+            (trap-expr (position 42:9 42:20)
+              (invocation (position 42:14 42:20) foo (position 42:14 42:17) (
+                (literal (position 42:18 42:19) 0))))
+            (trap-expr (position 43:9 43:25)
+              (trap-expr (position 43:14 43:25)
+                (invocation (position 43:19 43:25) boom (position 43:19 43:23) ())))))))))
+    (expression-stmt (position 46:5 46:24)
+      (invocation (position 46:5 46:23) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (simple-var-ref (position 46:16 46:22) result (position 46:16 46:22)))))
   )
 )

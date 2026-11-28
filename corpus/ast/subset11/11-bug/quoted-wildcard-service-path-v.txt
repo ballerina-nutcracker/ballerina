@@ -1,67 +1,73 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Service
-    (object-type service))
-  (class-definition public Listener
-    (function attach (
-      (variable svc (type
-        (user-defined-type Service)))
-      (variable name (type
-        (union-type
-          (array-type
-            (value-type string) dimensions: 1 ([]))
-          (union-type
-            (value-type string)
-            (value-type null)))) (expr
-        (literal <nil>)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (if
-          (type-test-expr is
-            (simple-var-ref name)
-            (array-type
-              (value-type string) dimensions: 1 ([])))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref name))))) ())
-        (block-stmt)))
-    (function detach (
-      (variable svc (type
-        (user-defined-type Service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (service
-    (absolute-resource-path _ a)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:39) Service (position 18:13 18:20)
+    (object-type (position 18:21 18:38) service))
+  (class-definition (position 20:1 37:2) public Listener (position 20:23 20:31)
+    (function (position 21:5 26:6) attach (position 21:30 21:36) (
+      (variable (position 21:37 21:48) svc (position 21:45 21:48) (type
+        (user-defined-type (position 21:37 21:44) Service (position 21:37 21:44))))
+      (variable (position 21:50 21:76) name (position 21:67 21:71) (type
+        (union-type (position 21:50 21:66)
+          (array-type (position 21:50 21:58)
+            (value-type (position 21:50 21:56) string) dimensions: 1 ([]))
+          (union-type (position 21:59 21:66)
+            (value-type (position 21:59 21:65) string)
+            (value-type (position 21:65 21:66) null)))) (expr
+        (literal (position 21:74 21:76) <nil>)))) (
+      (return-type-desc (position 21:86 21:92)
+        (union-type (position 21:86 21:92)
+          (error-type (position 21:86 21:91))
+          (value-type (position 21:91 21:92) null))))
+      (block-function-body (position 21:93 26:6)
+        (var-def (position 22:9 22:21)
+          (variable (position 22:9 22:21) _ (position 22:13 22:14) (expr
+            (simple-var-ref (position 22:17 22:20) svc (position 22:17 22:20)))))
+        (if (position 23:9 25:10)
+          (type-test-expr is (position 23:12 23:28)
+            (simple-var-ref (position 23:12 23:16) name (position 23:12 23:16))
+            (array-type (position 23:20 23:28)
+              (value-type (position 23:20 23:26) string) dimensions: 1 ([])))
+          (block-stmt (position 23:29 25:10)
+            (expression-stmt (position 24:13 24:30)
+              (invocation (position 24:13 24:29) io (position 24:13 24:15) println (position 24:16 24:23) (
+                (simple-var-ref (position 24:24 24:28) name (position 24:24 24:28)))))) ())
+        (block-stmt (position 23:9 26:6))))
+    (function (position 34:5 36:6) detach (position 34:30 34:36) (
+      (variable (position 34:37 34:48) svc (position 34:45 34:48) (type
+        (user-defined-type (position 34:37 34:44) Service (position 34:37 34:44))))) (
+      (return-type-desc (position 34:58 34:64)
+        (union-type (position 34:58 34:64)
+          (error-type (position 34:58 34:63))
+          (value-type (position 34:63 34:64) null))))
+      (block-function-body (position 34:65 36:6)
+        (var-def (position 35:9 35:21)
+          (variable (position 35:9 35:21) _ (position 35:13 35:14) (expr
+            (simple-var-ref (position 35:17 35:20) svc (position 35:17 35:20)))))))
+    (function (position 30:5 30:62) gracefulStop (position 30:30 30:42) () (
+      (return-type-desc (position 30:53 30:59)
+        (union-type (position 30:53 30:59)
+          (error-type (position 30:53 30:58))
+          (value-type (position 30:58 30:59) null))))
+      (block-function-body (position 30:60 30:62)))
+    (function (position 32:5 32:63) immediateStop (position 32:30 32:43) () (
+      (return-type-desc (position 32:54 32:60)
+        (union-type (position 32:54 32:60)
+          (error-type (position 32:54 32:59))
+          (value-type (position 32:59 32:60) null))))
+      (block-function-body (position 32:61 32:63)))
+    (function (position 28:5 28:56) start (position 28:30 28:36) () (
+      (return-type-desc (position 28:47 28:53)
+        (union-type (position 28:47 28:53)
+          (error-type (position 28:47 28:52))
+          (value-type (position 28:52 28:53) null))))
+      (block-function-body (position 28:54 28:56))))
+  (service (position 39:1 40:2)
+    (absolute-resource-path _ (position 39:10 39:12) a (position 39:13 39:14))
     (on
-    (new
-      (user-defined-type Listener) ())))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+    (new (position 39:18 39:32)
+      (user-defined-type (position 39:22 39:30) Listener (position 39:22 39:30)) ())))
+  (function (position 42:1 43:2) main (position 42:17 42:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 42:24 43:2))))

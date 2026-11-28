@@ -1,346 +1,371 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Meta
-    (record-type
-      (field name
-        (value-type string))))
-  (annotation RecordFieldMarker
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Meta (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (annotation (position 23:1 23:46) RecordFieldMarker (position 23:12 23:29)
     (attach-point recordfield))
-  (annotation ObjectFieldMarker
+  (annotation (position 25:1 25:46) ObjectFieldMarker (position 25:12 25:29)
     (attach-point objectfield))
-  (annotation FieldMarker
+  (annotation (position 27:1 27:33) FieldMarker (position 27:12 27:23)
     (attach-point field))
-  (annotation FieldInfo
-    (user-defined-type Meta)
+  (annotation (position 29:1 29:43) FieldInfo (position 29:17 29:26)
+    (user-defined-type (position 29:12 29:16) Meta (position 29:12 29:16))
     (attach-point recordfield))
-  (annotation SourceFieldInfo const
-    (user-defined-type Meta)
+  (annotation (position 31:1 31:62) SourceFieldInfo (position 31:23 31:38) const
+    (user-defined-type (position 31:18 31:22) Meta (position 31:18 31:22))
     (attach-point source recordfield))
-  (variable moduleVar (type
-    (record-type
-      (field x
-        (annotation-attachment RecordFieldMarker
-          (literal true))
-        (value-type int)))) (expr
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 1)))))
-  (type-definition Nested
-    (record-type
-      (field inner
-        (record-type
-          (field y
-            (annotation-attachment RecordFieldMarker
-              (literal true))
-            (value-type int))))))
-  (type-definition RecordArray
-    (array-type
-      (record-type
-        (field x
-          (annotation-attachment RecordFieldMarker
-            (literal true))
-          (value-type int))) dimensions: 1 ([])))
-  (type-definition RecordOrInt
-    (union-type
-      (record-type
-        (field x
-          (annotation-attachment RecordFieldMarker
-            (literal true))
-          (value-type int)))
-      (value-type int)))
-  (type-definition ReadonlyRecord
-    (intersection-type
-      (value-type readonly)
-      (record-type
-        (field x
-          (annotation-attachment RecordFieldMarker
-            (literal true))
-          (value-type int)))))
-  (type-definition WithObject
-    (record-type
-      (field obj
-        (object-type
-          (field x
-            (annotation-attachment ObjectFieldMarker
-              (literal true))
-            (value-type int))))))
-  (type-definition LateConst
-    (record-type
-      (field inner
-        (record-type
-          (field y
-            (annotation-attachment SourceFieldInfo
-              (mapping-constructor-expr
-                (key-value
-                  (literal name)
-                  (simple-var-ref LATE))))
-            (value-type int))))))
-  (const LATE () (
-    (literal declaredLater)))
-  (class-definition Point
-    (variable x (type
-      (value-type int)) (expr
-      (literal 9))))
-  (class-definition Holder
-    (variable held (type
-      (record-type
-        (field x
-          (annotation-attachment RecordFieldMarker
-            (literal true))
-          (value-type int)))) (expr
-      (mapping-constructor-expr
-        (key-value
-          (literal x)
-          (literal 10))))))
-  (function sum (
-    (variable a (type
-      (record-type
-        (field x
-          (annotation-attachment RecordFieldMarker
-            (literal true))
-          (value-type int)))))
-    (variable b (type
-      (record-type
-        (field x
-          (annotation-attachment FieldInfo
-            (mapping-constructor-expr
-              (key-value
-                (literal name)
-                (literal b))))
-          (value-type int)))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref a))
-          (field-based-access x
-            (simple-var-ref b))))))
-  (function make () (
-    (record-type
-      (field x
-        (annotation-attachment RecordFieldMarker
-          (literal true))
-        (value-type int))))
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 12))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref moduleVar)))))
-      (var-def
-        (variable nested (type
-          (user-defined-type Nested)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal inner)
-              (mapping-constructor-expr
-                (key-value
-                  (literal y)
-                  (literal 2))))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access y
-            (field-based-access inner
-              (simple-var-ref nested))))))
-      (var-def
-        (variable array (type
-          (user-defined-type RecordArray)) (expr
-          (list-constructor-expr
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 3)))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (index-based-access
-              (simple-var-ref array)
-              (literal 0))))))
-      (var-def
-        (variable recordOrInt (type
-          (user-defined-type RecordOrInt)) (expr
-          (literal 4))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref recordOrInt))))
-      (var-def
-        (variable readonlyRecord (type
-          (user-defined-type ReadonlyRecord)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref readonlyRecord)))))
-      (var-def
-        (variable local (type
-          (record-type
-            (field x
-              (annotation-attachment RecordFieldMarker
-                (literal true))
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 6))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref local)))))
-      (var-def
-        (variable generic (type
-          (record-type
-            (field x
-              (annotation-attachment FieldMarker
-                (literal true))
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 7))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref generic)))))
-      (var-def
-        (variable valued (type
-          (record-type
-            (field x
-              (annotation-attachment FieldInfo
-                (mapping-constructor-expr
-                  (key-value
-                    (literal name)
-                    (literal literal))))
-              (annotation-attachment RecordFieldMarker
-                (literal true))
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 8))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref valued)))))
-      (var-def
-        (variable obj (type
-          (object-type
-            (field x
-              (annotation-attachment ObjectFieldMarker
-                (literal true))
-              (annotation-attachment FieldMarker
-                (literal true))
-              (value-type int)))) (expr
-          (new
-            (user-defined-type Point) ()))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref obj)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (field-based-access held
-              (new
-                (user-defined-type Holder) ()))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sum (
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 5)))
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 6))))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (invocation make ())))))
-      (var-def
-        (variable withObject (type
-          (user-defined-type WithObject)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal obj)
-              (new
-                (user-defined-type Point) ()))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (field-based-access x
-              (field-based-access obj
-                (simple-var-ref withObject)))
-            (literal 4)))))
-      (var-def
-        (variable lateConst (type
-          (user-defined-type LateConst)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal inner)
-              (mapping-constructor-expr
-                (key-value
-                  (literal y)
-                  (literal 14))))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access y
-            (field-based-access inner
-              (simple-var-ref lateConst))))))
-      (var-def
-        (variable mapped (type
-          (constrained-type
-            (builtin-ref-type map)
-            (record-type
-              (field x
-                (annotation-attachment RecordFieldMarker
-                  (literal true))
-                (value-type int))))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 15))))))))
-      (expression-stmt
-        (invocation io println (
-          (optional-field-based-access x
-            (index-based-access
-              (simple-var-ref mapped)
-              (literal a))))))
-      (var-def
-        (variable name (type
-          (value-type string)) (expr
-          (literal local))))
-      (var-def
-        (variable runtimeValue (type
-          (record-type
-            (field x
-              (annotation-attachment FieldInfo
-                (mapping-constructor-expr
-                  (key-value
-                    (literal name)
-                    (simple-var-ref name))))
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 16))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref runtimeValue))))))))
+  (variable (position 33:1 33:59) moduleVar (position 33:40 33:49) (type
+    (record-type (position 33:1 33:39)
+      (field (position 33:11 33:36) x
+        (annotation-attachment (position 33:11 33:29) RecordFieldMarker (position 33:12 33:29)
+          (literal (position 33:11 33:29) true))
+        (value-type (position 33:30 33:33) int)))) (expr
+    (mapping-constructor-expr (position 33:52 33:58)
+      (key-value (position 33:53 33:57)
+        (key (position 33:53 33:54)
+          (literal (position 33:53 33:54) x))
+        (literal (position 33:56 33:57) 1)))))
+  (type-definition (position 35:1 37:4) Nested (position 35:6 35:12)
+    (record-type (position 35:13 37:3)
+      (field (position 36:5 36:50) inner
+        (record-type (position 36:5 36:43)
+          (field (position 36:15 36:40) y
+            (annotation-attachment (position 36:15 36:33) RecordFieldMarker (position 36:16 36:33)
+              (literal (position 36:15 36:33) true))
+            (value-type (position 36:34 36:37) int))))))
+  (type-definition (position 39:1 39:59) RecordArray (position 39:6 39:17)
+    (array-type (position 39:18 39:58)
+      (record-type (position 39:18 39:56)
+        (field (position 39:28 39:53) x
+          (annotation-attachment (position 39:28 39:46) RecordFieldMarker (position 39:29 39:46)
+            (literal (position 39:28 39:46) true))
+          (value-type (position 39:47 39:50) int))) dimensions: 1 ([])))
+  (type-definition (position 41:1 41:61) RecordOrInt (position 41:6 41:17)
+    (union-type (position 41:18 41:60)
+      (record-type (position 41:18 41:56)
+        (field (position 41:28 41:53) x
+          (annotation-attachment (position 41:28 41:46) RecordFieldMarker (position 41:29 41:46)
+            (literal (position 41:28 41:46) true))
+          (value-type (position 41:47 41:50) int)))
+      (value-type (position 41:57 41:60) int)))
+  (type-definition (position 43:1 43:71) ReadonlyRecord (position 43:6 43:20)
+    (intersection-type (position 43:21 43:70)
+      (value-type (position 43:21 43:29) readonly)
+      (record-type (position 43:32 43:70)
+        (field (position 43:42 43:67) x
+          (annotation-attachment (position 43:42 43:60) RecordFieldMarker (position 43:43 43:60)
+            (literal (position 43:42 43:60) true))
+          (value-type (position 43:61 43:64) int)))))
+  (type-definition (position 45:1 47:4) WithObject (position 45:6 45:16)
+    (record-type (position 45:17 47:3)
+      (field (position 46:5 46:46) obj
+        (object-type (position 46:5 46:41)
+          (field (position 46:14 46:39) x
+            (annotation-attachment (position 46:14 46:32) ObjectFieldMarker (position 46:15 46:32)
+              (literal (position 46:14 46:32) true))
+            (value-type (position 46:33 46:36) int))))))
+  (type-definition (position 49:1 51:4) LateConst (position 49:6 49:15)
+    (record-type (position 49:16 51:3)
+      (field (position 50:5 50:61) inner
+        (record-type (position 50:5 50:54)
+          (field (position 50:15 50:51) y
+            (annotation-attachment (position 50:15 50:44) SourceFieldInfo (position 50:16 50:31)
+              (mapping-constructor-expr (position 50:32 50:44)
+                (key-value (position 50:33 50:43)
+                  (key (position 50:33 50:37)
+                    (literal (position 50:33 50:37) name))
+                  (simple-var-ref (position 50:39 50:43) LATE (position 50:39 50:43)))))
+            (value-type (position 50:45 50:48) int))))))
+  (const (position 53:1 53:30) LATE (position 53:7 53:11) () (
+    (literal (position 53:14 53:29) declaredLater)))
+  (class-definition (position 55:1 57:2) Point (position 55:7 55:12)
+    (variable (position 56:5 56:15) x (position 56:9 56:10) (type
+      (value-type (position 56:5 56:8) int)) (expr
+      (literal (position 56:13 56:14) 9))))
+  (class-definition (position 59:1 61:2) Holder (position 59:7 59:13)
+    (variable (position 60:5 60:59) held (position 60:44 60:48) (type
+      (record-type (position 60:5 60:43)
+        (field (position 60:15 60:40) x
+          (annotation-attachment (position 60:15 60:33) RecordFieldMarker (position 60:16 60:33)
+            (literal (position 60:15 60:33) true))
+          (value-type (position 60:34 60:37) int)))) (expr
+      (mapping-constructor-expr (position 60:51 60:58)
+        (key-value (position 60:52 60:57)
+          (key (position 60:52 60:53)
+            (literal (position 60:52 60:53) x))
+          (literal (position 60:55 60:57) 10))))))
+  (function (position 63:1 65:2) sum (position 63:10 63:13) (
+    (variable (position 63:14 63:54) a (position 63:53 63:54) (type
+      (record-type (position 63:14 63:52)
+        (field (position 63:24 63:49) x
+          (annotation-attachment (position 63:24 63:42) RecordFieldMarker (position 63:25 63:42)
+            (literal (position 63:24 63:42) true))
+          (value-type (position 63:43 63:46) int)))))
+    (variable (position 63:56 63:100) b (position 63:99 63:100) (type
+      (record-type (position 63:56 63:98)
+        (field (position 63:66 63:95) x
+          (annotation-attachment (position 63:66 63:88) FieldInfo (position 63:67 63:76)
+            (mapping-constructor-expr (position 63:77 63:88)
+              (key-value (position 63:78 63:87)
+                (key (position 63:78 63:82)
+                  (literal (position 63:78 63:82) name))
+                (literal (position 63:84 63:87) b))))
+          (value-type (position 63:89 63:92) int)))))) (
+    (return-type-desc (position 63:110 63:113)
+      (value-type (position 63:110 63:113) int)))
+    (block-function-body (position 63:114 65:2)
+      (return (position 64:5 64:22)
+        (binary-expr (position 64:12 64:21) +
+          (field-based-access (position 64:12 64:15) x (position 64:14 64:15)
+            (simple-var-ref (position 64:12 64:13) a (position 64:12 64:13)))
+          (field-based-access (position 64:18 64:21) x (position 64:20 64:21)
+            (simple-var-ref (position 64:18 64:19) b (position 64:18 64:19)))))))
+  (function (position 67:1 69:2) make (position 67:10 67:14) () (
+    (return-type-desc (position 67:25 67:63)
+      (record-type (position 67:25 67:63)
+        (field (position 67:35 67:60) x
+          (annotation-attachment (position 67:35 67:53) RecordFieldMarker (position 67:36 67:53)
+            (literal (position 67:35 67:53) true))
+          (value-type (position 67:54 67:57) int)))))
+    (block-function-body (position 67:64 69:2)
+      (return (position 68:5 68:20)
+        (mapping-constructor-expr (position 68:12 68:19)
+          (key-value (position 68:13 68:18)
+            (key (position 68:13 68:14)
+              (literal (position 68:13 68:14) x))
+            (literal (position 68:16 68:18) 12))))))
+  (function (position 71:1 116:2) main (position 71:17 71:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 71:24 116:2)
+      (expression-stmt (position 72:5 72:29)
+        (invocation (position 72:5 72:28) io (position 72:5 72:7) println (position 72:8 72:15) (
+          (field-based-access (position 72:16 72:27) x (position 72:26 72:27)
+            (simple-var-ref (position 72:16 72:25) moduleVar (position 72:16 72:25))))))
+      (var-def (position 74:5 74:37)
+        (variable (position 74:5 74:37) nested (position 74:12 74:18) (type
+          (user-defined-type (position 74:5 74:11) Nested (position 74:5 74:11))) (expr
+          (mapping-constructor-expr (position 74:21 74:36)
+            (key-value (position 74:22 74:35)
+              (key (position 74:22 74:27)
+                (literal (position 74:22 74:27) inner))
+              (mapping-constructor-expr (position 74:29 74:35)
+                (key-value (position 74:30 74:34)
+                  (key (position 74:30 74:31)
+                    (literal (position 74:30 74:31) y))
+                  (literal (position 74:33 74:34) 2))))))))
+      (expression-stmt (position 75:5 75:32)
+        (invocation (position 75:5 75:31) io (position 75:5 75:7) println (position 75:8 75:15) (
+          (field-based-access (position 75:16 75:30) y (position 75:29 75:30)
+            (field-based-access (position 75:16 75:28) inner (position 75:23 75:28)
+              (simple-var-ref (position 75:16 75:22) nested (position 75:16 75:22)))))))
+      (var-def (position 77:5 77:34)
+        (variable (position 77:5 77:34) array (position 77:17 77:22) (type
+          (user-defined-type (position 77:5 77:16) RecordArray (position 77:5 77:16))) (expr
+          (list-constructor-expr (position 77:25 77:33)
+            (mapping-constructor-expr (position 77:26 77:32)
+              (key-value (position 77:27 77:31)
+                (key (position 77:27 77:28)
+                  (literal (position 77:27 77:28) x))
+                (literal (position 77:30 77:31) 3)))))))
+      (expression-stmt (position 78:5 78:28)
+        (invocation (position 78:5 78:27) io (position 78:5 78:7) println (position 78:8 78:15) (
+          (field-based-access (position 78:16 78:26) x (position 78:25 78:26)
+            (index-based-access (position 78:16 78:24)
+              (simple-var-ref (position 78:16 78:21) array (position 78:16 78:21))
+              (literal (position 78:22 78:23) 0))))))
+      (var-def (position 80:5 80:33)
+        (variable (position 80:5 80:33) recordOrInt (position 80:17 80:28) (type
+          (user-defined-type (position 80:5 80:16) RecordOrInt (position 80:5 80:16))) (expr
+          (literal (position 80:31 80:32) 4))))
+      (expression-stmt (position 81:5 81:29)
+        (invocation (position 81:5 81:28) io (position 81:5 81:7) println (position 81:8 81:15) (
+          (simple-var-ref (position 81:16 81:27) recordOrInt (position 81:16 81:27)))))
+      (var-def (position 83:5 83:44)
+        (variable (position 83:5 83:44) readonlyRecord (position 83:20 83:34) (type
+          (user-defined-type (position 83:5 83:19) ReadonlyRecord (position 83:5 83:19))) (expr
+          (mapping-constructor-expr (position 83:37 83:43)
+            (key-value (position 83:38 83:42)
+              (key (position 83:38 83:39)
+                (literal (position 83:38 83:39) x))
+              (literal (position 83:41 83:42) 5))))))
+      (expression-stmt (position 84:5 84:34)
+        (invocation (position 84:5 84:33) io (position 84:5 84:7) println (position 84:8 84:15) (
+          (field-based-access (position 84:16 84:32) x (position 84:31 84:32)
+            (simple-var-ref (position 84:16 84:30) readonlyRecord (position 84:16 84:30))))))
+      (var-def (position 86:5 86:59)
+        (variable (position 86:5 86:59) local (position 86:44 86:49) (type
+          (record-type (position 86:5 86:43)
+            (field (position 86:15 86:40) x
+              (annotation-attachment (position 86:15 86:33) RecordFieldMarker (position 86:16 86:33)
+                (literal (position 86:15 86:33) true))
+              (value-type (position 86:34 86:37) int)))) (expr
+          (mapping-constructor-expr (position 86:52 86:58)
+            (key-value (position 86:53 86:57)
+              (key (position 86:53 86:54)
+                (literal (position 86:53 86:54) x))
+              (literal (position 86:56 86:57) 6))))))
+      (expression-stmt (position 87:5 87:25)
+        (invocation (position 87:5 87:24) io (position 87:5 87:7) println (position 87:8 87:15) (
+          (field-based-access (position 87:16 87:23) x (position 87:22 87:23)
+            (simple-var-ref (position 87:16 87:21) local (position 87:16 87:21))))))
+      (var-def (position 89:5 89:55)
+        (variable (position 89:5 89:55) generic (position 89:38 89:45) (type
+          (record-type (position 89:5 89:37)
+            (field (position 89:15 89:34) x
+              (annotation-attachment (position 89:15 89:27) FieldMarker (position 89:16 89:27)
+                (literal (position 89:15 89:27) true))
+              (value-type (position 89:28 89:31) int)))) (expr
+          (mapping-constructor-expr (position 89:48 89:54)
+            (key-value (position 89:49 89:53)
+              (key (position 89:49 89:50)
+                (literal (position 89:49 89:50) x))
+              (literal (position 89:52 89:53) 7))))))
+      (expression-stmt (position 90:5 90:27)
+        (invocation (position 90:5 90:26) io (position 90:5 90:7) println (position 90:8 90:15) (
+          (field-based-access (position 90:16 90:25) x (position 90:24 90:25)
+            (simple-var-ref (position 90:16 90:23) generic (position 90:16 90:23))))))
+      (var-def (position 92:5 92:89)
+        (variable (position 92:5 92:89) valued (position 92:73 92:79) (type
+          (record-type (position 92:5 92:72)
+            (field (position 92:15 92:69) x
+              (annotation-attachment (position 92:15 92:43) FieldInfo (position 92:16 92:25)
+                (mapping-constructor-expr (position 92:26 92:43)
+                  (key-value (position 92:27 92:42)
+                    (key (position 92:27 92:31)
+                      (literal (position 92:27 92:31) name))
+                    (literal (position 92:33 92:42) literal))))
+              (annotation-attachment (position 92:44 92:62) RecordFieldMarker (position 92:45 92:62)
+                (literal (position 92:44 92:62) true))
+              (value-type (position 92:63 92:66) int)))) (expr
+          (mapping-constructor-expr (position 92:82 92:88)
+            (key-value (position 92:83 92:87)
+              (key (position 92:83 92:84)
+                (literal (position 92:83 92:84) x))
+              (literal (position 92:86 92:87) 8))))))
+      (expression-stmt (position 93:5 93:26)
+        (invocation (position 93:5 93:25) io (position 93:5 93:7) println (position 93:8 93:15) (
+          (field-based-access (position 93:16 93:24) x (position 93:23 93:24)
+            (simple-var-ref (position 93:16 93:22) valued (position 93:16 93:22))))))
+      (var-def (position 95:5 95:73)
+        (variable (position 95:5 95:73) obj (position 95:55 95:58) (type
+          (object-type (position 95:5 95:54)
+            (field (position 95:14 95:52) x
+              (annotation-attachment (position 95:14 95:32) ObjectFieldMarker (position 95:15 95:32)
+                (literal (position 95:14 95:32) true))
+              (annotation-attachment (position 95:33 95:45) FieldMarker (position 95:34 95:45)
+                (literal (position 95:33 95:45) true))
+              (value-type (position 95:46 95:49) int)))) (expr
+          (new (position 95:61 95:72)
+            (user-defined-type (position 95:65 95:70) Point (position 95:65 95:70)) ()))))
+      (expression-stmt (position 96:5 96:23)
+        (invocation (position 96:5 96:22) io (position 96:5 96:7) println (position 96:8 96:15) (
+          (field-based-access (position 96:16 96:21) x (position 96:20 96:21)
+            (simple-var-ref (position 96:16 96:19) obj (position 96:16 96:19))))))
+      (expression-stmt (position 98:5 98:37)
+        (invocation (position 98:5 98:36) io (position 98:5 98:7) println (position 98:8 98:15) (
+          (field-based-access (position 98:16 98:35) x (position 98:34 98:35)
+            (field-based-access (position 98:16 98:33) held (position 98:29 98:33)
+              (new (position 98:16 98:28)
+                (user-defined-type (position 98:20 98:26) Holder (position 98:20 98:26)) ()))))))
+      (expression-stmt (position 100:5 100:37)
+        (invocation (position 100:5 100:36) io (position 100:5 100:7) println (position 100:8 100:15) (
+          (invocation (position 100:16 100:35) sum (position 100:16 100:19) (
+            (mapping-constructor-expr (position 100:20 100:26)
+              (key-value (position 100:21 100:25)
+                (key (position 100:21 100:22)
+                  (literal (position 100:21 100:22) x))
+                (literal (position 100:24 100:25) 5)))
+            (mapping-constructor-expr (position 100:28 100:34)
+              (key-value (position 100:29 100:33)
+                (key (position 100:29 100:30)
+                  (literal (position 100:29 100:30) x))
+                (literal (position 100:32 100:33) 6))))))))
+      (expression-stmt (position 102:5 102:26)
+        (invocation (position 102:5 102:25) io (position 102:5 102:7) println (position 102:8 102:15) (
+          (field-based-access (position 102:16 102:24) x (position 102:23 102:24)
+            (invocation (position 102:16 102:22) make (position 102:16 102:20) ())))))
+      (var-def (position 104:5 104:48)
+        (variable (position 104:5 104:48) withObject (position 104:16 104:26) (type
+          (user-defined-type (position 104:5 104:15) WithObject (position 104:5 104:15))) (expr
+          (mapping-constructor-expr (position 104:29 104:47)
+            (key-value (position 104:30 104:46)
+              (key (position 104:30 104:33)
+                (literal (position 104:30 104:33) obj))
+              (new (position 104:35 104:46)
+                (user-defined-type (position 104:39 104:44) Point (position 104:39 104:44)) ()))))))
+      (expression-stmt (position 105:5 105:38)
+        (invocation (position 105:5 105:37) io (position 105:5 105:7) println (position 105:8 105:15) (
+          (binary-expr (position 105:16 105:36) +
+            (field-based-access (position 105:16 105:32) x (position 105:31 105:32)
+              (field-based-access (position 105:16 105:30) obj (position 105:27 105:30)
+                (simple-var-ref (position 105:16 105:26) withObject (position 105:16 105:26))))
+            (literal (position 105:35 105:36) 4)))))
+      (var-def (position 107:5 107:44)
+        (variable (position 107:5 107:44) lateConst (position 107:15 107:24) (type
+          (user-defined-type (position 107:5 107:14) LateConst (position 107:5 107:14))) (expr
+          (mapping-constructor-expr (position 107:27 107:43)
+            (key-value (position 107:28 107:42)
+              (key (position 107:28 107:33)
+                (literal (position 107:28 107:33) inner))
+              (mapping-constructor-expr (position 107:35 107:42)
+                (key-value (position 107:36 107:41)
+                  (key (position 107:36 107:37)
+                    (literal (position 107:36 107:37) y))
+                  (literal (position 107:39 107:41) 14))))))))
+      (expression-stmt (position 108:5 108:35)
+        (invocation (position 108:5 108:34) io (position 108:5 108:7) println (position 108:8 108:15) (
+          (field-based-access (position 108:16 108:33) y (position 108:32 108:33)
+            (field-based-access (position 108:16 108:31) inner (position 108:26 108:31)
+              (simple-var-ref (position 108:16 108:25) lateConst (position 108:16 108:25)))))))
+      (var-def (position 110:5 110:71)
+        (variable (position 110:5 110:71) mapped (position 110:49 110:55) (type
+          (constrained-type (position 110:5 110:48)
+            (builtin-ref-type (position 110:5 110:48) map)
+            (record-type (position 110:9 110:47)
+              (field (position 110:19 110:44) x
+                (annotation-attachment (position 110:19 110:37) RecordFieldMarker (position 110:20 110:37)
+                  (literal (position 110:19 110:37) true))
+                (value-type (position 110:38 110:41) int))))) (expr
+          (mapping-constructor-expr (position 110:58 110:70)
+            (key-value (position 110:59 110:69)
+              (key (position 110:59 110:60)
+                (literal (position 110:59 110:60) a))
+              (mapping-constructor-expr (position 110:62 110:69)
+                (key-value (position 110:63 110:68)
+                  (key (position 110:63 110:64)
+                    (literal (position 110:63 110:64) x))
+                  (literal (position 110:66 110:68) 15))))))))
+      (expression-stmt (position 111:5 111:32)
+        (invocation (position 111:5 111:31) io (position 111:5 111:7) println (position 111:8 111:15) (
+          (optional-field-based-access (position 111:16 111:30) x (position 111:29 111:30)
+            (index-based-access (position 111:16 111:27)
+              (simple-var-ref (position 111:16 111:22) mapped (position 111:16 111:22))
+              (literal (position 111:23 111:26) a))))))
+      (var-def (position 113:5 113:27)
+        (variable (position 113:5 113:27) name (position 113:12 113:16) (type
+          (value-type (position 113:5 113:11) string)) (expr
+          (literal (position 113:19 113:26) local))))
+      (var-def (position 114:5 114:72)
+        (variable (position 114:5 114:72) runtimeValue (position 114:49 114:61) (type
+          (record-type (position 114:5 114:48)
+            (field (position 114:15 114:45) x
+              (annotation-attachment (position 114:15 114:38) FieldInfo (position 114:16 114:25)
+                (mapping-constructor-expr (position 114:26 114:38)
+                  (key-value (position 114:27 114:37)
+                    (key (position 114:27 114:31)
+                      (literal (position 114:27 114:31) name))
+                    (simple-var-ref (position 114:33 114:37) name (position 114:33 114:37)))))
+              (value-type (position 114:39 114:42) int)))) (expr
+          (mapping-constructor-expr (position 114:64 114:71)
+            (key-value (position 114:65 114:70)
+              (key (position 114:65 114:66)
+                (literal (position 114:65 114:66) x))
+              (literal (position 114:68 114:70) 16))))))
+      (expression-stmt (position 115:5 115:32)
+        (invocation (position 115:5 115:31) io (position 115:5 115:7) println (position 115:8 115:15) (
+          (field-based-access (position 115:16 115:30) x (position 115:29 115:30)
+            (simple-var-ref (position 115:16 115:28) runtimeValue (position 115:16 115:28)))))))))

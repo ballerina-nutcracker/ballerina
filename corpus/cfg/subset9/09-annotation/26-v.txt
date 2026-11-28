@@ -1,19 +1,19 @@
 (SimpleListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (var-def (position 41:9 41:21)
+        (variable (position 41:9 41:21) _ (position 41:13 41:14) (expr
+          (simple-var-ref (position 41:17 41:20) svc (position 41:17 41:20)))))
+      (var-def (position 42:9 42:29)
+        (variable (position 42:9 42:29) _ (position 42:13 42:14) (expr
+          (simple-var-ref (position 42:17 42:28) attachPoint (position 42:17 42:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 46:9 46:21)
+        (variable (position 46:9 46:21) _ (position 46:13 46:14) (expr
+          (simple-var-ref (position 46:17 46:20) svc (position 46:17 46:20)))))
     )
   )
   (gracefulStop
@@ -28,48 +28,48 @@
 )
 (alpha
   (bb0 () ()
-    (return
-      (simple-var-ref value))
+    (return (position 63:9 63:22)
+      (simple-var-ref (position 63:16 63:21) value (position 63:16 63:21)))
   )
 )
 (alphaName
   (bb0 () ()
-    (return
-      (literal runtime-alpha))
+    (return (position 32:5 32:28)
+      (literal (position 32:12 32:27) runtime-alpha))
   )
 )
 (annotationName
   (bb0 () ()
-    (return
-      (literal runtime-service))
+    (return (position 28:5 28:30)
+      (literal (position 28:12 28:29) runtime-service))
   )
 )
 (beta
   (bb0 () ()
-    (return
-      (simple-var-ref value))
+    (return (position 67:9 67:22)
+      (simple-var-ref (position 67:16 67:21) value (position 67:16 67:21)))
   )
 )
 (betaName
   (bb0 () ()
-    (return
-      (literal runtime-beta))
+    (return (position 36:5 36:27)
+      (literal (position 36:12 36:26) runtime-beta))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal service annotations retained))))
+    (expression-stmt (position 76:5 76:48)
+      (invocation (position 76:5 76:47) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (literal (position 76:16 76:46) service annotations retained))))
   )
 )
 ($resource$get$0
   (bb0 () ()
-    (return
-      (invocation alpha expr:
-        (simple-var-ref self) (
-        (invocation beta expr:
-          (simple-var-ref self) (
-          (literal 42))))))
+    (return (position 71:9 71:42)
+      (invocation (position 71:16 71:41) alpha (position 71:21 71:26) expr:
+        (simple-var-ref (position 71:16 71:20) self (position 71:16 71:20)) (
+        (invocation (position 71:27 71:40) beta (position 71:32 71:36) expr:
+          (simple-var-ref (position 71:27 71:31) self (position 71:27 71:31)) (
+          (literal (position 71:37 71:39) 42))))))
   )
 )

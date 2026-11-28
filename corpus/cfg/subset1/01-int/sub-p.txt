@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable INT_MIN (type
-        (value-type int)) (expr
-        (binary-expr -
-          (unary-expr -
-            (literal 9223372036854775807))
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sub (
-          (simple-var-ref INT_MIN)
-          (literal 1))))))
+    (var-def (position 20:5 20:44)
+      (variable (position 20:5 20:44) INT_MIN (position 20:9 20:16) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (binary-expr (position 20:19 20:43) -
+          (unary-expr (position 20:19 20:39) -
+            (literal (position 20:20 20:39) 9223372036854775807))
+          (literal (position 20:42 20:43) 1)))))
+    (expression-stmt (position 21:5 21:33)
+      (invocation (position 21:5 21:32) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:31) sub (position 21:16 21:19) (
+          (simple-var-ref (position 21:20 21:27) INT_MIN (position 21:20 21:27))
+          (literal (position 21:29 21:30) 1))))))
   )
 )
 (sub
   (bb0 () ()
-    (return
-      (binary-expr -
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 25:5 25:18)
+      (binary-expr (position 25:12 25:17) -
+        (simple-var-ref (position 25:12 25:13) x (position 25:12 25:13))
+        (simple-var-ref (position 25:16 25:17) y (position 25:16 25:17))))
   )
 )

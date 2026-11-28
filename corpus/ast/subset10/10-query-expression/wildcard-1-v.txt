@@ -1,121 +1,122 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable a (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable _ (type
-                  (value-type int))))
-              (simple-var-ref xs))
-            (let-clause
-              (var-def
-                (variable _ (type
-                  (value-type int)) (expr
-                  (literal 5))))
-              (var-def
-                (variable _ (type
-                  (value-type string)) (expr
-                  (literal s)))))
-            (select-clause
-              (literal 7))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (var-def
-        (variable b (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x (type
-                  (value-type int))))
-              (simple-var-ref xs))
-            (join-clause
-              (var-def
-                (variable _ (type
-                  (value-type int))))
-              (list-constructor-expr
-                (literal 10)
-                (literal 20))
-              (on-clause
-                (literal 1)
-                (literal 1)))
-            (select-clause
-              (simple-var-ref x))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable c (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable _))
-              (simple-var-ref xs))
-            (join-clause
-              (var-def
-                (variable _))
-              (list-constructor-expr
-                (literal 3))
-              (on-clause
-                (literal 1)
-                (literal 1)))
-            (let-clause
-              (var-def
-                (variable _ (expr
-                  (literal q)))))
-            (select-clause
-              (literal 9))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c))))
-      (var-def
-        (variable zs (type
-          (array-type
-            (union-type
-              (value-type int)
-              (value-type null)) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal <nil>)))))
-      (var-def
-        (variable d (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable _ (type
-                  (union-type
-                    (value-type int)
-                    (value-type null)))))
-              (simple-var-ref zs))
-            (let-clause
-              (var-def
-                (variable _ (type
-                  (union-type
-                    (value-type int)
-                    (value-type null))) (expr
-                  (literal <nil>)))))
-            (select-clause
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref d)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 30:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 30:2)
+      (var-def (position 20:5 20:23)
+        (variable (position 20:5 20:23) xs (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:22)
+            (literal (position 20:17 20:18) 1)
+            (literal (position 20:20 20:21) 2)))))
+      (var-def (position 21:5 21:71)
+        (variable (position 21:5 21:71) a (position 21:11 21:12) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 21:15 21:70)
+            (from-clause (position 21:15 21:31)
+              (var-def (position 21:20 21:25)
+                (variable (position 21:20 21:25) _ (position 21:24 21:25) (type
+                  (value-type (position 21:20 21:23) int))))
+              (simple-var-ref (position 21:29 21:31) xs (position 21:29 21:31)))
+            (let-clause (position 21:32 21:61)
+              (var-def (position 21:36 21:45)
+                (variable (position 21:36 21:45) _ (position 21:40 21:41) (type
+                  (value-type (position 21:36 21:39) int)) (expr
+                  (literal (position 21:44 21:45) 5))))
+              (var-def (position 21:47 21:61)
+                (variable (position 21:47 21:61) _ (position 21:54 21:55) (type
+                  (value-type (position 21:47 21:53) string)) (expr
+                  (literal (position 21:58 21:61) s)))))
+            (select-clause (position 21:62 21:70)
+              (literal (position 21:69 21:70) 7))))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17)))))
+      (var-def (position 23:5 23:78)
+        (variable (position 23:5 23:78) b (position 23:11 23:12) (type
+          (array-type (position 23:5 23:10)
+            (value-type (position 23:5 23:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 23:15 23:77)
+            (from-clause (position 23:15 23:31)
+              (var-def (position 23:20 23:25)
+                (variable (position 23:20 23:25) x (position 23:24 23:25) (type
+                  (value-type (position 23:20 23:23) int))))
+              (simple-var-ref (position 23:29 23:31) xs (position 23:29 23:31)))
+            (join-clause (position 23:32 23:68)
+              (var-def (position 23:37 23:42)
+                (variable (position 23:37 23:42) _ (position 23:41 23:42) (type
+                  (value-type (position 23:37 23:40) int))))
+              (list-constructor-expr (position 23:46 23:54)
+                (literal (position 23:47 23:49) 10)
+                (literal (position 23:51 23:53) 20))
+              (on-clause (position 23:55 23:68)
+                (literal (position 23:58 23:59) 1)
+                (literal (position 23:67 23:68) 1)))
+            (select-clause (position 23:69 23:77)
+              (simple-var-ref (position 23:76 23:77) x (position 23:76 23:77)))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) b (position 24:16 24:17)))))
+      (var-def (position 25:5 25:89)
+        (variable (position 25:5 25:89) c (position 25:11 25:12) (type
+          (array-type (position 25:5 25:10)
+            (value-type (position 25:5 25:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 25:15 25:88)
+            (from-clause (position 25:15 25:31)
+              (var-def (position 25:20 25:25)
+                (variable (position 25:20 25:25) _ (position 25:24 25:25)))
+              (simple-var-ref (position 25:29 25:31) xs (position 25:29 25:31)))
+            (join-clause (position 25:32 25:63)
+              (var-def (position 25:37 25:42)
+                (variable (position 25:37 25:42) _ (position 25:41 25:42)))
+              (list-constructor-expr (position 25:46 25:49)
+                (literal (position 25:47 25:48) 3))
+              (on-clause (position 25:50 25:63)
+                (literal (position 25:53 25:54) 1)
+                (literal (position 25:62 25:63) 1)))
+            (let-clause (position 25:64 25:79)
+              (var-def (position 25:68 25:79)
+                (variable (position 25:68 25:79) _ (position 25:72 25:73) (expr
+                  (literal (position 25:76 25:79) q)))))
+            (select-clause (position 25:80 25:88)
+              (literal (position 25:87 25:88) 9))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) c (position 26:16 26:17)))))
+      (var-def (position 27:5 27:25)
+        (variable (position 27:5 27:25) zs (position 27:12 27:14) (type
+          (array-type (position 27:5 27:11)
+            (union-type (position 27:5 27:9)
+              (value-type (position 27:5 27:8) int)
+              (value-type (position 27:8 27:9) null)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 27:17 27:24)
+            (literal (position 27:18 27:19) 1)
+            (literal (position 27:21 27:23) <nil>)))))
+      (var-def (position 28:5 28:58)
+        (variable (position 28:5 28:58) d (position 28:11 28:12) (type
+          (array-type (position 28:5 28:10)
+            (value-type (position 28:5 28:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 28:15 28:57)
+            (from-clause (position 28:15 28:32)
+              (var-def (position 28:20 28:26)
+                (variable (position 28:20 28:26) _ (position 28:25 28:26) (type
+                  (union-type (position 28:20 28:24)
+                    (value-type (position 28:20 28:23) int)
+                    (value-type (position 28:23 28:24) null)))))
+              (simple-var-ref (position 28:30 28:32) zs (position 28:30 28:32)))
+            (let-clause (position 28:33 28:48)
+              (var-def (position 28:37 28:48)
+                (variable (position 28:37 28:48) _ (position 28:42 28:43) (type
+                  (union-type (position 28:37 28:41)
+                    (value-type (position 28:37 28:40) int)
+                    (value-type (position 28:40 28:41) null))) (expr
+                  (literal (position 28:46 28:48) <nil>)))))
+            (select-clause (position 28:49 28:57)
+              (literal (position 28:56 28:57) 2))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) d (position 29:16 29:17))))))))

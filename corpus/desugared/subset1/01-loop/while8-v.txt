@@ -1,20 +1,22 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo ()))))
-  (function foo () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (value-type boolean)) (expr
-          (literal false))))
-      (while
-        (simple-var-ref b)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 0)))))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 23:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 23:2)
+      (expression-stmt (position 22:5 22:11)
+        (invocation (position 22:5 22:10) foo (position 22:5 22:8) ()))))
+  (function (position 25:1 30:2) foo (position 25:10 25:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:16 30:2)
+      (var-def (position 26:5 26:23)
+        (variable (position 26:5 26:23) b (position 26:13 26:14) (type
+          (value-type (position 26:5 26:12) boolean)) (expr
+          (literal (position 26:17 26:22) false))))
+      (while (position 27:5 29:6)
+        (simple-var-ref (position 27:11 27:12) b (position 27:11 27:12))
+        (block-stmt (position 27:13 29:6)
+          (expression-stmt (position 28:9 28:23)
+            (invocation (position 28:9 28:22) io (position 28:9 28:11) println (position 28:12 28:19) (
+              (literal (position 28:20 28:21) 0)))))))))

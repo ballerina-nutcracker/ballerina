@@ -1,111 +1,111 @@
 (main
   (bb0 () (bb1 bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation decimals sum ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimals sum (
-          (literal 1.1)
-          (literal 2.2)
-          (unary-expr -
-            (literal 0.3)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimals max (
-          (literal 1.1)
-          (literal 2.2)
-          (unary-expr -
-            (literal 3.0)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimals min (
-          (literal 1.1)
-          (literal 2.2)
-          (unary-expr -
-            (literal 3.0)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal abs (
-          (group-expr
-            (unary-expr -
-              (literal 1.23))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal round (
-          (literal 1.235)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal quantize (
-          (literal 1.234)
-          (literal 0.00))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal floor (
-          (group-expr
-            (unary-expr -
-              (literal 1.2))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal ceiling (
-          (group-expr
-            (unary-expr -
-              (literal 1.2))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal floor (
-          (group-expr
-            (unary-expr -
-              (literal 0.01))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal ceiling (
-          (group-expr
-            (literal 0.01)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal floor (
-          (group-expr
-            (literal 0.01)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal ceiling (
-          (group-expr
-            (unary-expr -
-              (literal 0.01))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal ceiling (
-          (group-expr
-            (literal 0)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.decimal floor (
-          (group-expr
-            (literal 0)))))))
-    (var-def
-      (variable parsed (type
-        (union-type
-          (value-type decimal)
-          (error-type))) (expr
-        (invocation decimals fromString (
-          (literal +12.30))))))
-    (type-test-expr is
-      (simple-var-ref parsed)
-      (value-type decimal))
+    (expression-stmt (position 21:5 21:32)
+      (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:30) decimals (position 21:16 21:24) sum (position 21:25 21:28) ()))))
+    (expression-stmt (position 22:5 22:49)
+      (invocation (position 22:5 22:48) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:47) decimals (position 22:16 22:24) sum (position 22:25 22:28) (
+          (literal (position 22:29 22:33) 1.1)
+          (literal (position 22:35 22:39) 2.2)
+          (unary-expr (position 22:41 22:46) -
+            (literal (position 22:42 22:46) 0.3)))))))
+    (expression-stmt (position 23:5 23:49)
+      (invocation (position 23:5 23:48) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:47) decimals (position 23:16 23:24) max (position 23:25 23:28) (
+          (literal (position 23:29 23:33) 1.1)
+          (literal (position 23:35 23:39) 2.2)
+          (unary-expr (position 23:41 23:46) -
+            (literal (position 23:42 23:46) 3.0)))))))
+    (expression-stmt (position 24:5 24:49)
+      (invocation (position 24:5 24:48) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:47) decimals (position 24:16 24:24) min (position 24:25 24:28) (
+          (literal (position 24:29 24:33) 1.1)
+          (literal (position 24:35 24:39) 2.2)
+          (unary-expr (position 24:41 24:46) -
+            (literal (position 24:42 24:46) 3.0)))))))
+    (expression-stmt (position 25:5 25:32)
+      (invocation (position 25:5 25:31) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:30) lang.decimal (position 25:16 25:30) abs (position 25:25 25:28) (
+          (group-expr (position 25:16 25:24)
+            (unary-expr (position 25:17 25:23) -
+              (literal (position 25:18 25:23) 1.23))))))))
+    (expression-stmt (position 26:5 26:33)
+      (invocation (position 26:5 26:32) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:31) lang.decimal (position 26:16 26:31) round (position 26:23 26:28) (
+          (literal (position 26:16 26:22) 1.235)
+          (literal (position 26:29 26:30) 2))))))
+    (expression-stmt (position 27:5 27:40)
+      (invocation (position 27:5 27:39) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:38) lang.decimal (position 27:16 27:38) quantize (position 27:23 27:31) (
+          (literal (position 27:16 27:22) 1.234)
+          (literal (position 27:32 27:37) 0.00))))))
+    (expression-stmt (position 28:5 28:33)
+      (invocation (position 28:5 28:32) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:31) lang.decimal (position 28:16 28:31) floor (position 28:24 28:29) (
+          (group-expr (position 28:16 28:23)
+            (unary-expr (position 28:17 28:22) -
+              (literal (position 28:18 28:22) 1.2))))))))
+    (expression-stmt (position 29:5 29:35)
+      (invocation (position 29:5 29:34) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:33) lang.decimal (position 29:16 29:33) ceiling (position 29:24 29:31) (
+          (group-expr (position 29:16 29:23)
+            (unary-expr (position 29:17 29:22) -
+              (literal (position 29:18 29:22) 1.2))))))))
+    (expression-stmt (position 30:5 30:34)
+      (invocation (position 30:5 30:33) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:32) lang.decimal (position 30:16 30:32) floor (position 30:25 30:30) (
+          (group-expr (position 30:16 30:24)
+            (unary-expr (position 30:17 30:23) -
+              (literal (position 30:18 30:23) 0.01))))))))
+    (expression-stmt (position 31:5 31:35)
+      (invocation (position 31:5 31:34) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:33) lang.decimal (position 31:16 31:33) ceiling (position 31:24 31:31) (
+          (group-expr (position 31:16 31:23)
+            (literal (position 31:17 31:22) 0.01)))))))
+    (expression-stmt (position 32:5 32:33)
+      (invocation (position 32:5 32:32) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:31) lang.decimal (position 32:16 32:31) floor (position 32:24 32:29) (
+          (group-expr (position 32:16 32:23)
+            (literal (position 32:17 32:22) 0.01)))))))
+    (expression-stmt (position 33:5 33:36)
+      (invocation (position 33:5 33:35) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:34) lang.decimal (position 33:16 33:34) ceiling (position 33:25 33:32) (
+          (group-expr (position 33:16 33:24)
+            (unary-expr (position 33:17 33:23) -
+              (literal (position 33:18 33:23) 0.01))))))))
+    (expression-stmt (position 34:5 34:32)
+      (invocation (position 34:5 34:31) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:30) lang.decimal (position 34:16 34:30) ceiling (position 34:21 34:28) (
+          (group-expr (position 34:16 34:20)
+            (literal (position 34:17 34:19) 0)))))))
+    (expression-stmt (position 35:5 35:30)
+      (invocation (position 35:5 35:29) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:28) lang.decimal (position 35:16 35:28) floor (position 35:21 35:26) (
+          (group-expr (position 35:16 35:20)
+            (literal (position 35:17 35:19) 0)))))))
+    (var-def (position 37:5 37:58)
+      (variable (position 37:5 37:58) parsed (position 37:19 37:25) (type
+        (union-type (position 37:5 37:18)
+          (value-type (position 37:5 37:12) decimal)
+          (error-type (position 37:13 37:18)))) (expr
+        (invocation (position 37:28 37:57) decimals (position 37:28 37:36) fromString (position 37:37 37:47) (
+          (literal (position 37:48 37:56) +12.30))))))
+    (type-test-expr is (position 38:8 38:25)
+      (simple-var-ref (position 38:8 38:14) parsed (position 38:8 38:14))
+      (value-type (position 38:18 38:25) decimal))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref parsed))))
+    (expression-stmt (position 39:9 39:28)
+      (invocation (position 39:9 39:27) io (position 39:9 39:11) println (position 39:12 39:19) (
+        (simple-var-ref (position 39:20 39:26) parsed (position 39:20 39:26)))))
   )
   (bb2 (bb1 bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimals fromString (
-            (literal bad)))
-          (error-type)))))
+    (expression-stmt (position 41:5 41:53)
+      (invocation (position 41:5 41:52) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (type-test-expr is (position 41:16 41:51)
+          (invocation (position 41:16 41:42) decimals (position 41:16 41:24) fromString (position 41:25 41:35) (
+            (literal (position 41:36 41:41) bad)))
+          (error-type (position 41:46 41:51))))))
   )
 )

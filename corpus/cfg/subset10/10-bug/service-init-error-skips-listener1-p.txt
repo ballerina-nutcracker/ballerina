@@ -1,26 +1,26 @@
 (L
   (init
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener init))))
+      (expression-stmt (position 20:9 20:37)
+        (invocation (position 20:9 20:36) io (position 20:9 20:11) println (position 20:12 20:19) (
+          (literal (position 20:20 20:35) listener init))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (var-def (position 24:9 24:21)
+        (variable (position 24:9 24:21) _ (position 24:13 24:14) (expr
+          (simple-var-ref (position 24:17 24:20) svc (position 24:17 24:20)))))
+      (var-def (position 25:9 25:29)
+        (variable (position 25:9 25:29) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:28) attachPoint (position 25:17 25:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 29:9 29:21)
+        (variable (position 29:9 29:21) _ (position 29:13 29:14) (expr
+          (simple-var-ref (position 29:17 29:20) svc (position 29:17 29:20)))))
     )
   )
   (gracefulStop
@@ -35,9 +35,9 @@
 )
 (init
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal service init failed))))
+    (return (position 46:9 46:45)
+      (error-constructor-expr (position 46:16 46:44) (
+        (literal (position 46:22 46:43) service init failed))))
   )
 )
 (main

@@ -1,69 +1,72 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition I
-    (union-type
-      (union-type
-        (finite-type
-          (literal 2))
-        (finite-type
-          (literal 3)))
-      (finite-type
-        (literal 4))))
-  (type-definition I12
-    (union-type
-      (finite-type
-        (literal 1))
-      (finite-type
-        (literal 2))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation foo (
-              (literal 1)))
-            (user-defined-type I)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation foo (
-              (literal 4)))
-            (user-defined-type I)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation bar (
-              (literal true)))
-            (user-defined-type I)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation bar (
-              (literal false)))
-            (user-defined-type I)))))))
-  (function foo (
-    (variable y (type
-      (value-type int)))) (
-    (user-defined-type int Signed32))
-    (block-function-body
-      (return
-        (type-conversion-expr
-          (group-expr
-            (binary-expr +
-              (simple-var-ref y)
-              (literal 1)))
-          (user-defined-type int Signed32)))))
-  (function bar (
-    (variable z (type
-      (value-type boolean)))) (
-    (user-defined-type I12))
-    (block-function-body
-      (if
-        (simple-var-ref z)
-        (block-stmt
-          (return
-            (literal 2))) (
-        (block-stmt
-          (return
-            (literal 1))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:14) I (position 19:6 19:7)
+    (union-type (position 19:8 19:13)
+      (union-type (position 19:8 19:11)
+        (finite-type (position 19:8 19:9)
+          (literal (position 19:8 19:9) 2))
+        (finite-type (position 19:10 19:11)
+          (literal (position 19:10 19:11) 3)))
+      (finite-type (position 19:12 19:13)
+        (literal (position 19:12 19:13) 4))))
+  (type-definition (position 21:1 21:14) I12 (position 21:6 21:9)
+    (union-type (position 21:10 21:13)
+      (finite-type (position 21:10 21:11)
+        (literal (position 21:10 21:11) 1))
+      (finite-type (position 21:12 21:13)
+        (literal (position 21:12 21:13) 2))))
+  (function (position 23:1 28:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 28:2)
+      (expression-stmt (position 24:5 24:29)
+        (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:27)
+            (invocation (position 24:16 24:22) foo (position 24:16 24:19) (
+              (literal (position 24:20 24:21) 1)))
+            (user-defined-type (position 24:26 24:27) I (position 24:26 24:27))))))
+      (expression-stmt (position 25:5 25:29)
+        (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:27)
+            (invocation (position 25:16 25:22) foo (position 25:16 25:19) (
+              (literal (position 25:20 25:21) 4)))
+            (user-defined-type (position 25:26 25:27) I (position 25:26 25:27))))))
+      (expression-stmt (position 26:5 26:32)
+        (invocation (position 26:5 26:31) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:30)
+            (invocation (position 26:16 26:25) bar (position 26:16 26:19) (
+              (literal (position 26:20 26:24) true)))
+            (user-defined-type (position 26:29 26:30) I (position 26:29 26:30))))))
+      (expression-stmt (position 27:5 27:33)
+        (invocation (position 27:5 27:32) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:31)
+            (invocation (position 27:16 27:26) bar (position 27:16 27:19) (
+              (literal (position 27:20 27:25) false)))
+            (user-defined-type (position 27:30 27:31) I (position 27:30 27:31))))))))
+  (function (position 30:1 32:2) foo (position 30:10 30:13) (
+    (variable (position 30:14 30:19) y (position 30:18 30:19) (type
+      (value-type (position 30:14 30:17) int)))) (
+    (return-type-desc (position 30:29 30:41)
+      (user-defined-type (position 30:29 30:41) int (position 30:29 30:32) Signed32 (position 30:33 30:41))))
+    (block-function-body (position 30:42 32:2)
+      (return (position 31:5 31:34)
+        (type-conversion-expr (position 31:12 31:33)
+          (group-expr (position 31:26 31:33)
+            (binary-expr (position 31:27 31:32) +
+              (simple-var-ref (position 31:27 31:28) y (position 31:27 31:28))
+              (literal (position 31:31 31:32) 1)))
+          (user-defined-type (position 31:13 31:25) int (position 31:13 31:16) Signed32 (position 31:17 31:25))))))
+  (function (position 34:1 41:2) bar (position 34:10 34:13) (
+    (variable (position 34:14 34:23) z (position 34:22 34:23) (type
+      (value-type (position 34:14 34:21) boolean)))) (
+    (return-type-desc (position 34:33 34:36)
+      (user-defined-type (position 34:33 34:36) I12 (position 34:33 34:36))))
+    (block-function-body (position 34:37 41:2)
+      (if (position 35:5 40:6)
+        (simple-var-ref (position 35:8 35:9) z (position 35:8 35:9))
+        (block-stmt (position 35:10 37:6)
+          (return (position 36:9 36:18)
+            (literal (position 36:16 36:17) 2))) (
+        (block-stmt (position 38:10 40:6)
+          (return (position 39:9 39:18)
+            (literal (position 39:16 39:17) 1))))))))

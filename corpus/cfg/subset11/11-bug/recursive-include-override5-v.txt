@@ -1,23 +1,23 @@
 (C
   (next
     (bb0 () ()
-      (return
-        (literal <nil>))
+      (return (position 32:9 32:19)
+        (literal (position 32:16 32:18) <nil>))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (user-defined-type Node)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref n) ())
-          (value-type null)))))
+    (var-def (position 37:5 37:22)
+      (variable (position 37:5 37:22) n (position 37:10 37:11) (type
+        (user-defined-type (position 37:5 37:9) Node (position 37:5 37:9))) (expr
+        (new (position 37:14 37:21)
+          (user-defined-type (position 37:18 37:19) C (position 37:18 37:19)) ()))))
+    (expression-stmt (position 38:5 38:32)
+      (invocation (position 38:5 38:31) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (type-test-expr is (position 38:16 38:30)
+          (invocation (position 38:16 38:24) next (position 38:18 38:22) expr:
+            (simple-var-ref (position 38:16 38:17) n (position 38:16 38:17)) ())
+          (value-type (position 38:28 38:30) null)))))
   )
 )

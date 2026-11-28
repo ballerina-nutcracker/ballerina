@@ -1,32 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition M
-    (record-type
-      (field r
-        (value-type int)
-        (invocation next ()))
-      (field y
-        (value-type int)
-        (literal 1))))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 42))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"r":5,"y":1}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"r":5,"y":1}))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation next ()))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 1)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 23:1 26:4) M (position 23:6 23:7)
+    (record-type (position 23:8 26:3)
+      (field (position 24:5 24:20) r
+        (value-type (position 24:5 24:8) int)
+        (invocation (position 24:13 24:19) next (position 24:13 24:17) ()))
+      (field (position 25:5 25:15) y
+        (value-type (position 25:5 25:8) int)
+        (literal (position 25:13 25:14) 1))))
+  (function (position 19:1 21:2) next (position 19:19 19:23) () (
+    (return-type-desc (position 19:34 19:37)
+      (value-type (position 19:34 19:37) int)))
+    (block-function-body (position 19:38 21:2)
+      (return (position 20:5 20:15)
+        (literal (position 20:12 20:14) 42))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 36:2)
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (literal (position 34:16 34:17) {"r":5,"y":1}))))
+      (expression-stmt (position 35:5 35:19)
+        (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (literal (position 35:16 35:17) {"r":5,"y":1}))))))
+  (function (position 24:13 24:19) $default$0 (position 24:13 24:19) () ()
+    (block-function-body (position 24:13 24:19)
+      (return (position 24:13 24:19)
+        (invocation (position 24:13 24:19) next (position 24:13 24:17) ()))))
+  (function (position 25:13 25:14) $default$1 (position 25:13 25:14) () ()
+    (block-function-body (position 25:13 25:14)
+      (return (position 25:13 25:14)
+        (literal (position 25:13 25:14) 1)))))

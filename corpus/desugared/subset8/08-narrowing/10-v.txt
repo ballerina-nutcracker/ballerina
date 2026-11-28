@@ -1,43 +1,45 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal 1))))))
-  (function foo (
-    (variable v (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type any)) (expr
-          (simple-var-ref v))))
-      (if
-        (type-test-expr is
-          (simple-var-ref x)
-          (value-type int))
-        (block-stmt
-          (var-def
-            (variable b (type
-              (value-type boolean)) (expr
-              (literal true))))
-          (while
-            (literal true)
-            (block-stmt
-              (if
-                (simple-var-ref b)
-                (block-stmt
-                  (assignment
-                    (simple-var-ref x)
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (literal 1)))
-                  (break)) ())
-              (block-stmt)))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref x))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:12)
+        (invocation (position 21:5 21:11) foo (position 21:5 21:8) (
+          (literal (position 21:9 21:10) 1))))))
+  (function (position 24:1 36:2) foo (position 24:10 24:13) (
+    (variable (position 24:14 24:19) v (position 24:18 24:19) (type
+      (value-type (position 24:14 24:17) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:21 36:2)
+      (var-def (position 25:5 25:15)
+        (variable (position 25:5 25:15) x (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) any)) (expr
+          (simple-var-ref (position 25:13 25:14) v (position 25:13 25:14)))))
+      (if (position 26:5 34:6)
+        (type-test-expr is (position 26:8 26:16)
+          (simple-var-ref (position 26:8 26:9) x (position 26:8 26:9))
+          (value-type (position 26:13 26:16) int))
+        (block-stmt (position 26:17 34:6)
+          (var-def (position 27:9 27:26)
+            (variable (position 27:9 27:26) b (position 27:17 27:18) (type
+              (value-type (position 27:9 27:16) boolean)) (expr
+              (literal (position 27:21 27:25) true))))
+          (while (position 28:9 33:10)
+            (literal (position 28:15 28:19) true)
+            (block-stmt (position 28:20 33:10)
+              (if (position 29:13 32:14)
+                (simple-var-ref (position 29:16 29:17) b (position 29:16 29:17))
+                (block-stmt (position 29:18 32:14)
+                  (assignment (position 30:17 30:27)
+                    (simple-var-ref (position 30:17 30:18) x (position 30:17 30:18))
+                    (binary-expr (position 30:21 30:26) +
+                      (simple-var-ref (position 30:21 30:22) x (position 30:21 30:22))
+                      (literal (position 30:25 30:26) 1)))
+                  (break (position 31:17 31:23))) ())
+              (block-stmt (position 29:13 33:10))))) ())
+      (block-stmt (position 35:5 36:2)
+        (expression-stmt (position 35:5 35:19)
+          (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+            (simple-var-ref (position 35:16 35:17) x (position 35:16 35:17)))))))))

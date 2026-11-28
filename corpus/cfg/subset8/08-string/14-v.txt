@@ -1,8 +1,8 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (list-constructor-expr
-          (literal x"y\z)))))
+    (expression-stmt (position 21:5 21:29)
+      (invocation (position 21:5 21:28) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (list-constructor-expr (position 21:16 21:27)
+          (literal (position 21:17 21:26) x"y\z)))))
   )
 )

@@ -1,39 +1,42 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type boolean))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal true))
-            (key-value
-              (literal y)
-              (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref m)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref m)
-            (literal y)))))
-      (if
-        (binary-expr ==
-          (index-based-access
-            (simple-var-ref m)
-            (literal z))
-          (literal <nil>))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal nil))))) ())
-      (block-stmt))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 27:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 27:2)
+      (var-def (position 21:5 21:42)
+        (variable (position 21:5 21:42) m (position 21:18 21:19) (type
+          (constrained-type (position 21:5 21:17)
+            (builtin-ref-type (position 21:5 21:17) map)
+            (value-type (position 21:9 21:16) boolean))) (expr
+          (mapping-constructor-expr (position 21:22 21:41)
+            (key-value (position 21:23 21:30)
+              (key (position 21:23 21:24)
+                (literal (position 21:23 21:24) x))
+              (literal (position 21:26 21:30) true))
+            (key-value (position 21:32 21:40)
+              (key (position 21:32 21:33)
+                (literal (position 21:32 21:33) y))
+              (literal (position 21:35 21:40) false))))))
+      (expression-stmt (position 22:5 22:24)
+        (invocation (position 22:5 22:23) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (index-based-access (position 22:16 22:22)
+            (simple-var-ref (position 22:16 22:17) m (position 22:16 22:17))
+            (literal (position 22:18 22:21) x)))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (index-based-access (position 23:16 23:22)
+            (simple-var-ref (position 23:16 23:17) m (position 23:16 23:17))
+            (literal (position 23:18 23:21) y)))))
+      (if (position 24:5 26:6)
+        (binary-expr (position 24:8 24:20) ==
+          (index-based-access (position 24:8 24:14)
+            (simple-var-ref (position 24:8 24:9) m (position 24:8 24:9))
+            (literal (position 24:10 24:13) z))
+          (literal (position 24:18 24:20) <nil>))
+        (block-stmt (position 24:21 26:6)
+          (expression-stmt (position 25:9 25:27)
+            (invocation (position 25:9 25:26) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (literal (position 25:20 25:25) nil))))) ())
+      (block-stmt (position 24:5 27:2)))))

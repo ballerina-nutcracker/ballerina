@@ -1,35 +1,35 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type float))) (expr
-        (literal 1))))
-    (binary-expr ||
-      (type-test-expr is
-        (simple-var-ref x)
-        (value-type int))
-      (type-test-expr is
-        (simple-var-ref x)
-        (value-type float)))
+    (var-def (position 18:5 18:28)
+      (variable (position 18:5 18:28) x (position 18:22 18:23) (type
+        (union-type (position 18:5 18:21)
+          (union-type (position 18:5 18:15)
+            (value-type (position 18:5 18:8) int)
+            (value-type (position 18:9 18:15) string))
+          (value-type (position 18:16 18:21) float))) (expr
+        (literal (position 18:26 18:27) 1))))
+    (binary-expr (position 19:8 19:30) ||
+      (type-test-expr is (position 19:8 19:16)
+        (simple-var-ref (position 19:8 19:9) x (position 19:8 19:9))
+        (value-type (position 19:13 19:16) int))
+      (type-test-expr is (position 19:20 19:30)
+        (simple-var-ref (position 19:20 19:21) x (position 19:20 19:21))
+        (value-type (position 19:25 19:30) float)))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (value-type int)
-          (value-type float))) (expr
-        (simple-var-ref x))))
-    (return
-      (literal <nil>))
+    (var-def (position 20:9 20:25)
+      (variable (position 20:9 20:25) _ (position 20:19 20:20) (type
+        (union-type (position 20:9 20:18)
+          (value-type (position 20:9 20:12) int)
+          (value-type (position 20:13 20:18) float))) (expr
+        (simple-var-ref (position 20:23 20:24) x (position 20:23 20:24)))))
+    (return (position 21:9 21:16)
+      (literal (position 21:9 21:16) <nil>))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref x))))
+    (var-def (position 23:5 23:18)
+      (variable (position 23:5 23:18) _ (position 23:12 23:13) (type
+        (value-type (position 23:5 23:11) string)) (expr
+        (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17)))))
   )
 )

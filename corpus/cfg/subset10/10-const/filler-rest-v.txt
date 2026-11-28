@@ -1,33 +1,34 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (var-def
-      (variable rows (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref rows)
-            (literal 0))
-          (intersection-type
-            (value-type readonly)
-            (tuple-type
-              (finite-type
-                (literal 0))))))))
-    (var-def
-      (variable first (type
-        (user-defined-type Row)) (expr
-        (index-based-access
-          (simple-var-ref A)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.array length (
-          (simple-var-ref first))))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) A (position 23:16 23:17)))))
+    (var-def (position 24:5 24:20)
+      (variable (position 24:5 24:20) rows (position 24:11 24:15) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) any) dimensions: 1 ([]))) (expr
+        (simple-var-ref (position 24:18 24:19) A (position 24:18 24:19)))))
+    (expression-stmt (position 25:5 25:43)
+      (invocation (position 25:5 25:42) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:41)
+          (index-based-access (position 25:16 25:23)
+            (simple-var-ref (position 25:16 25:20) rows (position 25:16 25:20))
+            (literal (position 25:21 25:22) 0))
+          (intersection-type (position 25:27 25:41)
+            (value-type (position 25:27 25:35) readonly)
+            (tuple-type (position 25:38 25:41)
+              (member (position 25:39 25:40)
+                (finite-type (position 25:39 25:40)
+                  (literal (position 25:39 25:40) 0)))))))))
+    (var-def (position 26:5 26:22)
+      (variable (position 26:5 26:22) first (position 26:9 26:14) (type
+        (user-defined-type (position 26:5 26:8) Row (position 26:5 26:8))) (expr
+        (index-based-access (position 26:17 26:21)
+          (simple-var-ref (position 26:17 26:18) A (position 26:17 26:18))
+          (literal (position 26:19 26:20) 0)))))
+    (expression-stmt (position 27:5 27:32)
+      (invocation (position 27:5 27:31) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:30) lang.array (position 27:16 27:30) length (position 27:22 27:28) (
+          (simple-var-ref (position 27:16 27:21) first (position 27:16 27:21)))))))
   )
 )

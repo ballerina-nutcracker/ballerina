@@ -1,103 +1,106 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition A
-    (variable va (type
-      (value-type int)))
-    (variable b (type
-      (union-type
-        (user-defined-type B)
-        (value-type null))))
-    (function init (
-      (variable va (type
-        (value-type int)))
-      (variable b (type
-        (union-type
-          (user-defined-type B)
-          (value-type null))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal va))
-          (simple-var-ref va))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal b))
-          (simple-var-ref b)))))
-  (class-definition B
-    (variable vb (type
-      (value-type int)))
-    (variable a (type
-      (union-type
-        (user-defined-type A)
-        (value-type null))))
-    (function init (
-      (variable vb (type
-        (value-type int)))
-      (variable a (type
-        (union-type
-          (user-defined-type A)
-          (value-type null))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal vb))
-          (simple-var-ref vb))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal a))
-          (simple-var-ref a)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (new (
-            (literal 1)
-            (literal <nil>))))))
-      (var-def
-        (variable b (type
-          (user-defined-type B)) (expr
-          (new (
-            (literal 2)
-            (simple-var-ref a))))))
-      (var-def
-        (variable a2 (type
-          (user-defined-type A)) (expr
-          (new (
-            (literal 3)
-            (simple-var-ref b))))))
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (index-based-access
-            (simple-var-ref a2)
-            (literal va)))))
-      (var-def
-        (variable bRef (type
-          (union-type
-            (user-defined-type B)
-            (value-type null))) (expr
-          (index-based-access
-            (simple-var-ref a2)
-            (literal b)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref bRef)
-          (user-defined-type B))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref total)
-            (index-based-access
-              (simple-var-ref bRef)
-              (literal vb)))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref total))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 27:2) A (position 19:7 19:8)
+    (variable (position 20:5 20:12) va (position 20:9 20:11) (type
+      (value-type (position 20:5 20:8) int)))
+    (variable (position 21:5 21:10) b (position 21:8 21:9) (type
+      (union-type (position 21:5 21:7)
+        (user-defined-type (position 21:5 21:6) B (position 21:5 21:6))
+        (value-type (position 21:6 21:7) null))))
+    (function (position 23:5 26:6) init (position 23:14 23:18) (
+      (variable (position 23:19 23:25) va (position 23:23 23:25) (type
+        (value-type (position 23:19 23:22) int)))
+      (variable (position 23:27 23:31) b (position 23:30 23:31) (type
+        (union-type (position 23:27 23:29)
+          (user-defined-type (position 23:27 23:28) B (position 23:27 23:28))
+          (value-type (position 23:28 23:29) null))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:33 26:6)
+        (assignment (position 24:9 24:22)
+          (index-based-access (position 24:9 24:16)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13))
+            (literal (position 24:9 24:16) va))
+          (simple-var-ref (position 24:19 24:21) va (position 24:19 24:21)))
+        (assignment (position 25:9 25:20)
+          (index-based-access (position 25:9 25:15)
+            (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13))
+            (literal (position 25:9 25:15) b))
+          (simple-var-ref (position 25:18 25:19) b (position 25:18 25:19))))))
+  (class-definition (position 29:1 37:2) B (position 29:7 29:8)
+    (variable (position 30:5 30:12) vb (position 30:9 30:11) (type
+      (value-type (position 30:5 30:8) int)))
+    (variable (position 31:5 31:10) a (position 31:8 31:9) (type
+      (union-type (position 31:5 31:7)
+        (user-defined-type (position 31:5 31:6) A (position 31:5 31:6))
+        (value-type (position 31:6 31:7) null))))
+    (function (position 33:5 36:6) init (position 33:14 33:18) (
+      (variable (position 33:19 33:25) vb (position 33:23 33:25) (type
+        (value-type (position 33:19 33:22) int)))
+      (variable (position 33:27 33:31) a (position 33:30 33:31) (type
+        (union-type (position 33:27 33:29)
+          (user-defined-type (position 33:27 33:28) A (position 33:27 33:28))
+          (value-type (position 33:28 33:29) null))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 33:33 36:6)
+        (assignment (position 34:9 34:22)
+          (index-based-access (position 34:9 34:16)
+            (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13))
+            (literal (position 34:9 34:16) vb))
+          (simple-var-ref (position 34:19 34:21) vb (position 34:19 34:21)))
+        (assignment (position 35:9 35:20)
+          (index-based-access (position 35:9 35:15)
+            (simple-var-ref (position 35:9 35:13) self (position 35:9 35:13))
+            (literal (position 35:9 35:15) a))
+          (simple-var-ref (position 35:18 35:19) a (position 35:18 35:19))))))
+  (function (position 39:1 49:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 49:2)
+      (var-def (position 40:5 40:23)
+        (variable (position 40:5 40:23) a (position 40:7 40:8) (type
+          (user-defined-type (position 40:5 40:6) A (position 40:5 40:6))) (expr
+          (new (position 40:11 40:22) (
+            (literal (position 40:16 40:17) 1)
+            (literal (position 40:19 40:21) <nil>))))))
+      (var-def (position 41:5 41:22)
+        (variable (position 41:5 41:22) b (position 41:7 41:8) (type
+          (user-defined-type (position 41:5 41:6) B (position 41:5 41:6))) (expr
+          (new (position 41:11 41:21) (
+            (literal (position 41:16 41:17) 2)
+            (simple-var-ref (position 41:19 41:20) a (position 41:19 41:20)))))))
+      (var-def (position 42:5 42:23)
+        (variable (position 42:5 42:23) a2 (position 42:7 42:9) (type
+          (user-defined-type (position 42:5 42:6) A (position 42:5 42:6))) (expr
+          (new (position 42:12 42:22) (
+            (literal (position 42:17 42:18) 3)
+            (simple-var-ref (position 42:20 42:21) b (position 42:20 42:21)))))))
+      (var-def (position 43:5 43:23)
+        (variable (position 43:5 43:23) total (position 43:9 43:14) (type
+          (value-type (position 43:5 43:8) int)) (expr
+          (index-based-access (position 43:17 43:22)
+            (simple-var-ref (position 43:17 43:19) a2 (position 43:17 43:19))
+            (literal (position 43:17 43:22) va)))))
+      (var-def (position 44:5 44:20)
+        (variable (position 44:5 44:20) bRef (position 44:8 44:12) (type
+          (union-type (position 44:5 44:7)
+            (user-defined-type (position 44:5 44:6) B (position 44:5 44:6))
+            (value-type (position 44:6 44:7) null))) (expr
+          (index-based-access (position 44:15 44:19)
+            (simple-var-ref (position 44:15 44:17) a2 (position 44:15 44:17))
+            (literal (position 44:15 44:19) b)))))
+      (if (position 45:5 47:6)
+        (type-test-expr is (position 45:8 45:17)
+          (simple-var-ref (position 45:8 45:12) bRef (position 45:8 45:12))
+          (user-defined-type (position 45:16 45:17) B (position 45:16 45:17)))
+        (block-stmt (position 45:18 47:6)
+          (compound-assignment (position 46:9 46:26) +
+            (simple-var-ref (position 46:9 46:14) total (position 46:9 46:14))
+            (index-based-access (position 46:18 46:25)
+              (simple-var-ref (position 46:18 46:22) bRef (position 46:18 46:22))
+              (literal (position 46:18 46:25) vb)))) ())
+      (block-stmt (position 48:5 49:2)
+        (expression-stmt (position 48:5 48:23)
+          (invocation (position 48:5 48:22) io (position 48:5 48:7) println (position 48:8 48:15) (
+            (simple-var-ref (position 48:16 48:21) total (position 48:16 48:21)))))))))

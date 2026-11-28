@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (error-type
-          (user-defined-type D))) (expr
-        (error-constructor-expr (
-          (literal m)) (
-          (named-arg _
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e))))
+    (var-def (position 24:5 24:37)
+      (variable (position 24:5 24:37) e (position 24:14 24:15) (type
+        (error-type (position 24:5 24:13)
+          (user-defined-type (position 24:11 24:12) D (position 24:11 24:12)))) (expr
+        (error-constructor-expr (position 24:18 24:36) (
+          (literal (position 24:24 24:27) m)) (
+          (named-arg (position 24:29 24:35) _ (position 24:29 24:31)
+            (literal (position 24:34 24:35) 2)))))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) e (position 25:16 25:17)))))
   )
 )

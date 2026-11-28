@@ -1,75 +1,75 @@
 (Holder
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access pos
-          (simple-var-ref self))
-        (simple-var-ref pos))
+      (assignment (position 37:9 37:24)
+        (field-based-access (position 37:9 37:17) pos (position 37:14 37:17)
+          (simple-var-ref (position 37:9 37:13) self (position 37:9 37:13)))
+        (simple-var-ref (position 37:20 37:23) pos (position 37:20 37:23)))
     )
   )
 )
 (firstOf
   (bb0 () ()
-    (simple-var-ref pos)
+    (simple-var-ref (position 31:68 31:71) pos (position 31:68 31:71))
   )
 )
 (lengthOf
   (bb0 () ()
-    (simple-var-ref n)
+    (simple-var-ref (position 27:67 27:68) n (position 27:67 27:68))
   )
 )
 (letters
   (bb0 () ()
-    (list-constructor-expr
-      (literal 10)
-      (literal 20)
-      (literal 30)
-      (literal 20))
+    (list-constructor-expr (position 24:46 24:62)
+      (literal (position 24:47 24:49) 10)
+      (literal (position 24:51 24:53) 20)
+      (literal (position 24:55 24:57) 30)
+      (literal (position 24:59 24:61) 20))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation lengthOf (
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lengthOf (
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3))
-          (literal 99))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation firstOf ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation firstOf (
-          (literal 7))))))
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access pos
-          (simple-var-ref h)))))
-    (var-def
-      (variable p (type
-        (user-defined-type Positions)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access found
-          (simple-var-ref p)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.array length (
-          (invocation letters ()))))))
+    (expression-stmt (position 46:5 46:37)
+      (invocation (position 46:5 46:36) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (invocation (position 46:16 46:35) lengthOf (position 46:16 46:24) (
+          (list-constructor-expr (position 46:25 46:34)
+            (literal (position 46:26 46:27) 1)
+            (literal (position 46:29 46:30) 2)
+            (literal (position 46:32 46:33) 3)) <default> (position 46:16 46:35))))))
+    (expression-stmt (position 47:5 47:41)
+      (invocation (position 47:5 47:40) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (invocation (position 47:16 47:39) lengthOf (position 47:16 47:24) (
+          (list-constructor-expr (position 47:25 47:34)
+            (literal (position 47:26 47:27) 1)
+            (literal (position 47:29 47:30) 2)
+            (literal (position 47:32 47:33) 3))
+          (literal (position 47:36 47:38) 99))))))
+    (expression-stmt (position 49:5 49:27)
+      (invocation (position 49:5 49:26) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:25) firstOf (position 49:16 49:23) ( <default> (position 49:16 49:25))))))
+    (expression-stmt (position 50:5 50:28)
+      (invocation (position 50:5 50:27) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:26) firstOf (position 50:16 50:23) (
+          (literal (position 50:24 50:25) 7))))))
+    (var-def (position 52:5 52:20)
+      (variable (position 52:5 52:20) h (position 52:12 52:13) (type
+        (user-defined-type (position 52:5 52:11) Holder (position 52:5 52:11))) (expr
+        (new (position 52:16 52:19) ( <default> (position 52:16 52:19))))))
+    (expression-stmt (position 53:5 53:23)
+      (invocation (position 53:5 53:22) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (field-based-access (position 53:16 53:21) pos (position 53:18 53:21)
+          (simple-var-ref (position 53:16 53:17) h (position 53:16 53:17))))))
+    (var-def (position 55:5 55:22)
+      (variable (position 55:5 55:22) p (position 55:15 55:16) (type
+        (user-defined-type (position 55:5 55:14) Positions (position 55:5 55:14))) (expr
+        (mapping-constructor-expr (position 55:19 55:21)))))
+    (expression-stmt (position 56:5 56:25)
+      (invocation (position 56:5 56:24) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (field-based-access (position 56:16 56:23) found (position 56:18 56:23)
+          (simple-var-ref (position 56:16 56:17) p (position 56:16 56:17))))))
+    (expression-stmt (position 59:5 59:36)
+      (invocation (position 59:5 59:35) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (invocation (position 59:16 59:34) lang.array (position 59:16 59:34) length (position 59:26 59:32) (
+          (invocation (position 59:16 59:25) letters (position 59:16 59:23) ()))))))
   )
 )

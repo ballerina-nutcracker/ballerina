@@ -1,55 +1,62 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (function foo (
-    (variable x (type
-      (value-type int)))) (
-    (user-defined-type F))
-    (block-function-body
-      (return
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable sum (type
-                  (value-type int)) (expr
-                  (simple-var-ref x))))
-              (foreach
-                (var-def
-                  (variable i (type
-                    (value-type int))))
-                (binary-expr ..<
-                  (literal 0)
-                  (invocation length expr:
-                    (simple-var-ref a) ()))
-                (block-stmt
-                  (compound-assignment +
-                    (simple-var-ref sum)
-                    (index-based-access
-                      (simple-var-ref a)
-                      (simple-var-ref i)))))
-              (return
-                (simple-var-ref sum))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (invocation foo (
-            (literal 10))))))
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (invocation f (
-            (literal 1)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 19:1 19:39) F (position 19:6 19:7)
+    (function-type (position 19:8 19:38) (
+      (function-type-param (position 19:17 19:20)
+        (value-type (position 19:17 19:20) int))
+      (function-type-param (position 19:22 19:25)
+        (value-type (position 19:22 19:25) int))) (
+      (value-type (position 19:35 19:38) int))))
+  (function (position 21:1 29:2) foo (position 21:10 21:13) (
+    (variable (position 21:14 21:19) x (position 21:18 21:19) (type
+      (value-type (position 21:14 21:17) int)))) (
+    (return-type-desc (position 21:29 21:30)
+      (user-defined-type (position 21:29 21:30) F (position 21:29 21:30))))
+    (block-function-body (position 21:31 29:2)
+      (return (position 22:5 28:7)
+        (lambda (position 22:12 28:6)
+          (function (position 22:12 28:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 22:21 22:29) a (position 22:28 22:29) (type
+              (value-type (position 22:21 22:24) int)))) (
+            (return-type-desc (position 22:39 22:42)
+              (value-type (position 22:39 22:42) int)))
+            (block-function-body (position 22:43 28:6)
+              (var-def (position 23:17 23:29)
+                (variable (position 23:17 23:29) sum (position 23:21 23:24) (type
+                  (value-type (position 23:17 23:20) int)) (expr
+                  (simple-var-ref (position 23:27 23:28) x (position 23:27 23:28)))))
+              (foreach (position 24:17 26:18)
+                (var-def (position 24:25 24:30)
+                  (variable (position 24:25 24:30) i (position 24:29 24:30) (type
+                    (value-type (position 24:25 24:28) int))))
+                (binary-expr (position 24:34 24:50) ..<
+                  (literal (position 24:34 24:35) 0)
+                  (invocation (position 24:40 24:50) length (position 24:42 24:48) expr:
+                    (simple-var-ref (position 24:40 24:41) a (position 24:40 24:41)) ()))
+                (block-stmt (position 24:51 26:18)
+                  (compound-assignment (position 25:21 25:33) +
+                    (simple-var-ref (position 25:21 25:24) sum (position 25:21 25:24))
+                    (index-based-access (position 25:28 25:32)
+                      (simple-var-ref (position 25:28 25:29) a (position 25:28 25:29))
+                      (simple-var-ref (position 25:30 25:31) i (position 25:30 25:31))))))
+              (return (position 27:17 27:28)
+                (simple-var-ref (position 27:24 27:27) sum (position 27:24 27:27)))))))))
+  (function (position 31:1 35:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 35:2)
+      (var-def (position 32:5 32:19)
+        (variable (position 32:5 32:19) f (position 32:7 32:8) (type
+          (user-defined-type (position 32:5 32:6) F (position 32:5 32:6))) (expr
+          (invocation (position 32:11 32:18) foo (position 32:11 32:14) (
+            (literal (position 32:15 32:17) 10))))))
+      (var-def (position 33:5 33:21)
+        (variable (position 33:5 33:21) x (position 33:9 33:10) (type
+          (value-type (position 33:5 33:8) int)) (expr
+          (invocation (position 33:13 33:20) f (position 33:13 33:14) (
+            (literal (position 33:15 33:16) 1)
+            (literal (position 33:18 33:19) 2))))))
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:17) x (position 34:16 34:17))))))))

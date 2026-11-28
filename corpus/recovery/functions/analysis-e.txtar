@@ -39,98 +39,105 @@ function analysis() {
     int finalSibling = "wrong"; // @error independent semantic analysis
 }
 -- ast --
-(package
-  (variable missingInitializer (type
-    (value-type int)) (expr
-    (binary-expr +
-      (simple-var-ref missingGlobal)
-      (literal 1))))
-  (variable abandoned (type
-    (user-defined-type Unknown)) (expr
-    (invocation ordinary ())))
-  (function ordinary () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function analysis () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable broken (type
-          (value-type int)) (expr
-          (binary-expr +
-            (simple-var-ref missingLocal)
-            (invocation ordinary ())))))
-      (if
-        (simple-var-ref missingCondition)
-        (block-stmt
-          (expression-stmt
-            (invocation ordinary ()))) ())
-      (block-stmt
-        (var-def
-          (variable later (type
-            (value-type int)) (expr
-            (literal wrong))))
-        (var-def
-          (variable defaultError (expr
-            (lambda
-              (function $anonFunc$_0 (
-                (variable x (type
-                  (value-type int)) (expr
-                  (literal wrong)))) (
-                (value-type int))
-                (expr-function-body
-                  (simple-var-ref missingBody)))))))
-        (var-def
-          (variable signatureError (expr
-            (lambda
-              (function $anonFunc$_1 (
-                (variable x (type
-                  (value-type int)) (expr
-                  (invocation ordinary ())))) (
-                (value-type int))
-                (expr-function-body
-                  (simple-var-ref missingSignatureBody)))))))
-        (var-def
-          (variable isolatedBody (expr
-            (lambda
-              (function $anonFunc$_2 () (
-                (value-type int))
-                (expr-function-body
-                  (binary-expr +
-                    (invocation ordinary ())
-                    (simple-var-ref missingIsolated))))))))
-        (var-def
-          (variable nested (expr
-            (lambda
-              (function $anonFunc$_3 () (
-                (value-type int))
-                (block-function-body
-                  (var-def
-                    (variable inner (expr
-                      (lambda
-                        (function $anonFunc$_4 () (
-                          (value-type int))
-                          (expr-function-body
-                            (binary-expr +
-                              (invocation ordinary ())
-                              (simple-var-ref missingNested))))))))
-                  (if
-                    (simple-var-ref missingNestedCondition)
-                    (block-stmt
-                      (expression-stmt
-                        (invocation ordinary ()))) ())
-                  (block-stmt
-                    (var-def
-                      (variable isolatedDefault (type
-                        (value-type int)) (expr
-                        (literal wrong))))
-                    (return
-                      (literal 1)))))))))
-        (var-def
-          (variable finalSibling (type
-            (value-type int)) (expr
-            (literal wrong))))))))
+(package (position unknown)
+  (variable (position 18:1 19:1) missingInitializer (position 18:5 18:24) (type
+    (value-type (position 18:1 18:5) int)) (expr
+    (binary-expr (position 18:26 18:43) +
+      (simple-var-ref (position 18:26 18:40) missingGlobal (position 18:26 18:40))
+      (literal (position 18:42 18:43) 1))))
+  (variable (position 19:1 20:1) abandoned (position 19:9 19:19) (type
+    (user-defined-type (position 19:1 19:9) Unknown (position 19:1 19:9))) (expr
+    (invocation (position 19:21 19:31) ordinary (position 19:21 19:29) ())))
+  (function (position 1:1 18:1) ordinary (position 17:10 17:18) () (
+    (return-type-desc (position 17:29 17:33)
+      (value-type (position 17:29 17:33) int)))
+    (expr-function-body (position 17:33 18:1)
+      (literal (position 17:36 17:37) 1)))
+  (function (position 20:1 40:1) analysis (position 21:10 21:18) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:21 40:1)
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) broken (position 22:9 22:16) (type
+          (value-type (position 22:1 22:9) int)) (expr
+          (binary-expr (position 22:18 22:43) +
+            (simple-var-ref (position 22:18 22:31) missingLocal (position 22:18 22:31))
+            (invocation (position 22:33 22:43) ordinary (position 22:33 22:41) ())))))
+      (if (position 23:1 26:1)
+        (simple-var-ref (position 23:8 23:25) missingCondition (position 23:8 23:25))
+        (block-stmt (position 23:25 26:1)
+          (expression-stmt (position 24:1 25:1)
+            (invocation (position 24:1 24:19) ordinary (position 24:1 24:17) ()))) ())
+      (block-stmt (position 26:1 40:1)
+        (var-def (position 26:1 27:1)
+          (variable (position 26:1 27:1) later (position 26:9 26:15) (type
+            (value-type (position 26:1 26:9) int)) (expr
+            (literal (position 26:17 26:24) wrong))))
+        (var-def (position 27:1 28:1)
+          (variable (position 27:1 28:1) defaultError (position 27:9 27:22) (expr
+            (lambda (position 27:24 27:76)
+              (function (position 27:24 27:76) $anonFunc$_0 (position <built-in>) (
+                (variable (position 27:33 27:48) x (position 27:37 27:39) (type
+                  (value-type (position 27:33 27:37) int)) (expr
+                  (literal (position 27:41 27:48) wrong)))) (
+                (return-type-desc (position 27:58 27:62)
+                  (value-type (position 27:58 27:62) int)))
+                (expr-function-body (position 27:62 27:76)
+                  (simple-var-ref (position 27:65 27:76) missingBody (position 27:65 27:76))))))))
+        (var-def (position 28:1 29:1)
+          (variable (position 28:1 29:1) signatureError (position 28:9 28:24) (expr
+            (lambda (position 28:26 28:99)
+              (function (position 28:26 28:99) $anonFunc$_1 (position <built-in>) (
+                (variable (position 28:44 28:62) x (position 28:48 28:50) (type
+                  (value-type (position 28:44 28:48) int)) (expr
+                  (invocation (position 28:52 28:62) ordinary (position 28:52 28:60) ())))) (
+                (return-type-desc (position 28:72 28:76)
+                  (value-type (position 28:72 28:76) int)))
+                (expr-function-body (position 28:76 28:99)
+                  (simple-var-ref (position 28:79 28:99) missingSignatureBody (position 28:79 28:99))))))))
+        (var-def (position 29:1 30:1)
+          (variable (position 29:1 30:1) isolatedBody (position 29:9 29:22) (expr
+            (lambda (position 29:24 29:87)
+              (function (position 29:24 29:87) $anonFunc$_2 (position <built-in>) () (
+                (return-type-desc (position 29:52 29:56)
+                  (value-type (position 29:52 29:56) int)))
+                (expr-function-body (position 29:56 29:87)
+                  (binary-expr (position 29:59 29:87) +
+                    (invocation (position 29:59 29:70) ordinary (position 29:59 29:67) ())
+                    (simple-var-ref (position 29:72 29:87) missingIsolated (position 29:72 29:87)))))))))
+        (var-def (position 30:1 38:1)
+          (variable (position 30:1 38:1) nested (position 30:9 30:16) (expr
+            (lambda (position 30:18 37:6)
+              (function (position 30:18 37:6) $anonFunc$_3 (position <built-in>) () (
+                (return-type-desc (position 30:46 30:50)
+                  (value-type (position 30:46 30:50) int)))
+                (block-function-body (position 30:50 37:6)
+                  (var-def (position 31:1 32:1)
+                    (variable (position 31:1 32:1) inner (position 31:13 31:19) (expr
+                      (lambda (position 31:21 31:73)
+                        (function (position 31:21 31:73) $anonFunc$_4 (position <built-in>) () (
+                          (return-type-desc (position 31:40 31:44)
+                            (value-type (position 31:40 31:44) int)))
+                          (expr-function-body (position 31:44 31:73)
+                            (binary-expr (position 31:47 31:73) +
+                              (invocation (position 31:47 31:58) ordinary (position 31:47 31:55) ())
+                              (simple-var-ref (position 31:60 31:73) missingNested (position 31:60 31:73)))))))))
+                  (if (position 32:1 35:1)
+                    (simple-var-ref (position 32:12 32:35) missingNestedCondition (position 32:12 32:35))
+                    (block-stmt (position 32:35 35:1)
+                      (expression-stmt (position 33:1 34:1)
+                        (invocation (position 33:1 33:23) ordinary (position 33:1 33:21) ()))) ())
+                  (block-stmt (position 35:1 37:6)
+                    (var-def (position 35:1 36:1)
+                      (variable (position 35:1 36:1) isolatedDefault (position 35:13 35:29) (type
+                        (value-type (position 35:1 35:13) int)) (expr
+                        (literal (position 35:31 35:38) wrong))))
+                    (return (position 36:1 37:1)
+                      (literal (position 36:16 36:17) 1)))))))))
+        (var-def (position 38:1 39:1)
+          (variable (position 38:1 39:1) finalSibling (position 38:9 38:22) (type
+            (value-type (position 38:1 38:9) int)) (expr
+            (literal (position 38:24 38:31) wrong))))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missingBody
   --> analysis-e.bal:27:65

@@ -1,34 +1,38 @@
-(package
-  (import-package ballerina io (as io))
-  (function foo () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal boom!))))))
-  (function bar () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (trap-expr
-          (invocation foo ())))))
-  (function baz () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (trap-expr
-          (invocation bar ())))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable res (expr
-          (trap-expr
-            (invocation baz ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref res)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 21:2) foo (position 19:10 19:13) () (
+    (return-type-desc (position 19:24 19:27)
+      (value-type (position 19:24 19:27) int)))
+    (block-function-body (position 19:28 21:2)
+      (panic (position 20:5 20:26)
+        (error-constructor-expr (position 20:11 20:25) (
+          (literal (position 20:17 20:24) boom!))))))
+  (function (position 23:1 25:2) bar (position 23:10 23:13) () (
+    (return-type-desc (position 23:24 23:33)
+      (union-type (position 23:24 23:33)
+        (value-type (position 23:24 23:27) int)
+        (error-type (position 23:28 23:33)))))
+    (block-function-body (position 23:34 25:2)
+      (return (position 24:5 24:23)
+        (trap-expr (position 24:12 24:22)
+          (invocation (position 24:17 24:22) foo (position 24:17 24:20) ())))))
+  (function (position 27:1 29:2) baz (position 27:10 27:13) () (
+    (return-type-desc (position 27:24 27:33)
+      (union-type (position 27:24 27:33)
+        (value-type (position 27:24 27:27) int)
+        (error-type (position 27:28 27:33)))))
+    (block-function-body (position 27:34 29:2)
+      (return (position 28:5 28:23)
+        (trap-expr (position 28:12 28:22)
+          (invocation (position 28:17 28:22) bar (position 28:17 28:20) ())))))
+  (function (position 31:1 35:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 35:2)
+      (var-def (position 32:5 32:26)
+        (variable (position 32:5 32:26) res (position 32:9 32:12) (expr
+          (trap-expr (position 32:15 32:25)
+            (invocation (position 32:20 32:25) baz (position 32:20 32:23) ())))))
+      (expression-stmt (position 34:5 34:21)
+        (invocation (position 34:5 34:20) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:19) res (position 34:16 34:19))))))))

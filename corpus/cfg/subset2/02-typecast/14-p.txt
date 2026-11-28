@@ -1,17 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (value-type decimal)) (expr
-        (literal 1E+19))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (type-conversion-expr
-          (simple-var-ref d)
-          (value-type int)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (var-def (position 21:5 21:23)
+      (variable (position 21:5 21:23) d (position 21:13 21:14) (type
+        (value-type (position 21:5 21:12) decimal)) (expr
+        (literal (position 21:17 21:22) 1E+19))))
+    (var-def (position 22:5 22:20)
+      (variable (position 22:5 22:20) i (position 22:9 22:10) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (type-conversion-expr (position 22:13 22:19)
+          (simple-var-ref (position 22:18 22:19) d (position 22:18 22:19))
+          (value-type (position 22:14 22:17) int)))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) i (position 23:16 23:17)))))
   )
 )

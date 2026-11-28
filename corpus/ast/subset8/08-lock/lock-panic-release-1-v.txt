@@ -1,44 +1,46 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable counter (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function bump () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref counter)
-            (binary-expr +
-              (simple-var-ref counter)
-              (literal 1)))
-          (panic
-            (error-constructor-expr (
-              (literal boom))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable e (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation bump ())))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e)
-            (error-type)))))
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref counter)
-            (binary-expr +
-              (simple-var-ref counter)
-              (literal 1)))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref counter)))))))))
+  (import-package (position 27:1 27:21) ballerina (position 27:8 27:18) io (position 27:18 27:20) (as io (position 27:18 27:20)))
+  (variable (position 29:1 29:26) counter (position 29:14 29:21) (type
+    (value-type (position 29:10 29:13) int)) (expr
+    (literal (position 29:24 29:25) 0)))
+  (function (position 31:1 36:2) bump (position 31:10 31:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:17 36:2)
+      (lock (position 32:5 35:6)
+        (block-stmt (position 32:10 35:6)
+          (assignment (position 33:9 33:31)
+            (simple-var-ref (position 33:9 33:16) counter (position 33:9 33:16))
+            (binary-expr (position 33:19 33:30) +
+              (simple-var-ref (position 33:19 33:26) counter (position 33:19 33:26))
+              (literal (position 33:29 33:30) 1)))
+          (panic (position 34:9 34:29)
+            (error-constructor-expr (position 34:15 34:28) (
+              (literal (position 34:21 34:27) boom))))))))
+  (function (position 38:1 45:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 45:2)
+      (var-def (position 39:5 39:28)
+        (variable (position 39:5 39:28) e (position 39:12 39:13) (type
+          (union-type (position 39:5 39:11)
+            (error-type (position 39:5 39:10))
+            (value-type (position 39:10 39:11) null))) (expr
+          (trap-expr (position 39:16 39:27)
+            (invocation (position 39:21 39:27) bump (position 39:21 39:25) ())))))
+      (expression-stmt (position 40:5 40:28)
+        (invocation (position 40:5 40:27) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (type-test-expr is (position 40:16 40:26)
+            (simple-var-ref (position 40:16 40:17) e (position 40:16 40:17))
+            (error-type (position 40:21 40:26))))))
+      (lock (position 41:5 44:6)
+        (block-stmt (position 41:10 44:6)
+          (assignment (position 42:9 42:31)
+            (simple-var-ref (position 42:9 42:16) counter (position 42:9 42:16))
+            (binary-expr (position 42:19 42:30) +
+              (simple-var-ref (position 42:19 42:26) counter (position 42:19 42:26))
+              (literal (position 42:29 42:30) 1)))
+          (expression-stmt (position 43:9 43:29)
+            (invocation (position 43:9 43:28) io (position 43:9 43:11) println (position 43:12 43:19) (
+              (simple-var-ref (position 43:20 43:27) counter (position 43:20 43:27))))))))))

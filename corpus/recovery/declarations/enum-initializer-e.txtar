@@ -18,22 +18,23 @@
 public enum Colour { R, G = } // @error
 function useColour() returns Colour { return R; }
 -- ast --
-(package
-  (const R enum-member (
-    (value-type string)) (
-    (literal R)))
-  (const G enum-member (
-    (value-type string)) (
-    (simple-var-ref (bad-identifier))))
-  (type-definition Colour enum
-    (union-type
-      (user-defined-type R)
-      (user-defined-type G)))
-  (function useColour () (
-    (user-defined-type Colour))
-    (block-function-body
-      (return
-        (simple-var-ref R)))))
+(package (position unknown)
+  (const (position 17:22 17:23) R (position 17:22 17:23) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:22 17:23) R)))
+  (const (position 17:25 17:29) G (position 17:25 17:27) enum-member (
+    (value-type (position <built-in>) string)) (
+    (simple-var-ref (position 17:29 17:29) (bad-identifier) (position 17:29 17:29))))
+  (type-definition (position 1:1 18:1) Colour (position 17:13 17:20) enum
+    (union-type (position 1:1 18:1)
+      (user-defined-type (position 17:22 17:23) R (position 17:22 17:23))
+      (user-defined-type (position 17:25 17:27) G (position 17:25 17:27))))
+  (function (position 18:1 19:1) useColour (position 18:10 18:19) () (
+    (return-type-desc (position 18:30 18:37)
+      (user-defined-type (position 18:30 18:37) Colour (position 18:30 18:37))))
+    (block-function-body (position 18:37 19:1)
+      (return (position 18:39 18:49)
+        (simple-var-ref (position 18:46 18:47) R (position 18:46 18:47))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> enum-initializer-e.bal:17:29

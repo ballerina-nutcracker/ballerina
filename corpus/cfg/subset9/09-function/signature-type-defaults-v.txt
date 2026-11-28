@@ -1,43 +1,45 @@
 (Client
   (Client.$resource$get$0
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref callbacks))))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 14))))
+      (var-def (position 28:9 28:27)
+        (variable (position 28:9 28:27) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:26) callbacks (position 28:17 28:26)))))
+      (return (position 29:9 29:28)
+        (mapping-constructor-expr (position 29:16 29:27)
+          (key-value (position 29:17 29:26)
+            (key (position 29:17 29:22)
+              (literal (position 29:17 29:22) value))
+            (literal (position 29:24 29:26) 14))))
     )
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal ok))))
+    (expression-stmt (position 34:5 34:22)
+      (invocation (position 34:5 34:21) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (literal (position 34:16 34:20) ok))))
   )
 )
 (regular
   (bb0 () ()
-    (var-def
-      (variable _ (expr
-        (simple-var-ref callbacks))))
-    (return
-      (lambda
-        (function $anonFunc$_0 (
-          (variable value (type
-            (value-type int)))) (
-          (value-type int))
-          (block-function-body
-            (return
-              (simple-var-ref value))))))
+    (var-def (position 20:5 20:23)
+      (variable (position 20:5 20:23) _ (position 20:9 20:10) (expr
+        (simple-var-ref (position 20:13 20:22) callbacks (position 20:13 20:22)))))
+    (return (position 21:5 23:7)
+      (lambda (position 21:12 23:6)
+        (function (position 21:12 23:6) $anonFunc$_0 (position <built-in>) (
+          (variable (position 21:21 21:30) value (position 21:25 21:30) (type
+            (value-type (position 21:21 21:24) int)))) (
+          (return-type-desc (position 21:40 21:43)
+            (value-type (position 21:40 21:43) int)))
+          (block-function-body (position 21:44 23:6)
+            (return (position 22:9 22:22)
+              (simple-var-ref (position 22:16 22:21) value (position 22:16 22:21)))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (simple-var-ref value))
+    (return (position 22:9 22:22)
+      (simple-var-ref (position 22:16 22:21) value (position 22:16 22:21)))
   )
 )

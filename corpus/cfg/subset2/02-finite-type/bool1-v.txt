@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (finite-type
-          (literal true))) (expr
-        (literal true))))
-    (var-def
-      (variable d (type
-        (value-type boolean)) (expr
-        (simple-var-ref c))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
+    (var-def (position 19:5 19:19)
+      (variable (position 19:5 19:19) c (position 19:10 19:11) (type
+        (finite-type (position 19:5 19:9)
+          (literal (position 19:5 19:9) true))) (expr
+        (literal (position 19:14 19:18) true))))
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) d (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) boolean)) (expr
+        (simple-var-ref (position 20:17 20:18) c (position 20:17 20:18)))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) d (position 21:16 21:17)))))
   )
 )

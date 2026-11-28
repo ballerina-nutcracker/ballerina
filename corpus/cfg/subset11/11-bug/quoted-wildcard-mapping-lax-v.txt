@@ -1,15 +1,16 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal _)
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access '_
-          (simple-var-ref value)))))
+    (var-def (position 20:5 20:27)
+      (variable (position 20:5 20:27) value (position 20:10 20:15) (type
+        (builtin-ref-type (position 20:5 20:9) json)) (expr
+        (mapping-constructor-expr (position 20:18 20:26)
+          (key-value (position 20:19 20:25)
+            (key (position 20:19 20:22)
+              (literal (position 20:19 20:22) _))
+            (literal (position 20:24 20:25) 3))))))
+    (expression-stmt (position 21:5 21:26)
+      (invocation (position 21:5 21:25) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (field-based-access (position 21:16 21:24) '_ (position 21:22 21:24)
+          (simple-var-ref (position 21:16 21:21) value (position 21:16 21:21))))))
   )
 )

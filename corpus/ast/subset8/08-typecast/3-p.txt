@@ -1,24 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (type-conversion-expr
-            (invocation f ())
-            (value-type int)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref i))))))
-  (function f () (
-    (union-type
-      (union-type
-        (value-type float)
-        (value-type int))
-      (value-type boolean)))
-    (block-function-body
-      (return
-        (literal true)))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:22)
+        (variable (position 21:5 21:22) i (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (type-conversion-expr (position 21:13 21:21)
+            (invocation (position 21:18 21:21) f (position 21:18 21:19) ())
+            (value-type (position 21:14 21:17) int)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) i (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) f (position 25:10 25:11) () (
+    (return-type-desc (position 25:22 25:39)
+      (union-type (position 25:22 25:39)
+        (union-type (position 25:22 25:31)
+          (value-type (position 25:22 25:27) float)
+          (value-type (position 25:28 25:31) int))
+        (value-type (position 25:32 25:39) boolean))))
+    (block-function-body (position 25:40 27:2)
+      (return (position 26:5 26:17)
+        (literal (position 26:12 26:16) true)))))

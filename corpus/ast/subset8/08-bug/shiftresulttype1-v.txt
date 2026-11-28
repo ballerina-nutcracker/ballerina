@@ -1,130 +1,131 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (user-defined-type int Unsigned8)) (expr
-          (literal 250))))
-      (var-def
-        (variable a (type
-          (user-defined-type int Signed8)) (expr
-          (literal 2))))
-      (var-def
-        (variable b (type
-          (user-defined-type int Signed8)) (expr
-          (unary-expr -
-            (literal 120)))))
-      (var-def
-        (variable c (type
-          (user-defined-type int Unsigned8)) (expr
-          (literal 1))))
-      (var-def
-        (variable d (type
-          (user-defined-type int Signed16)) (expr
-          (literal 8))))
-      (var-def
-        (variable e (type
-          (user-defined-type int Signed16)) (expr
-          (unary-expr -
-            (literal 32755)))))
-      (var-def
-        (variable f (type
-          (user-defined-type int Unsigned16)) (expr
-          (literal 3))))
-      (var-def
-        (variable g (type
-          (user-defined-type int Signed32)) (expr
-          (literal 6))))
-      (var-def
-        (variable h (type
-          (user-defined-type int Signed32)) (expr
-          (unary-expr -
-            (literal 2147483647)))))
-      (var-def
-        (variable i (type
-          (user-defined-type int Unsigned32)) (expr
-          (literal 5))))
-      (var-def
-        (variable x1 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref a)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x1))))
-      (var-def
-        (variable x2 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref b)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x2))))
-      (var-def
-        (variable x3 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref c)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x3))))
-      (var-def
-        (variable x4 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref d)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x4))))
-      (var-def
-        (variable x5 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref e)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x5))))
-      (var-def
-        (variable x6 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref f)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x6))))
-      (var-def
-        (variable x7 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref g)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x7))))
-      (var-def
-        (variable x8 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref h)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x8))))
-      (var-def
-        (variable x9 (type
-          (user-defined-type int Unsigned8)) (expr
-          (binary-expr >>
-            (simple-var-ref x)
-            (simple-var-ref i)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x9)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 54:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 54:2)
+      (var-def (position 20:5 20:27)
+        (variable (position 20:5 20:27) x (position 20:19 20:20) (type
+          (user-defined-type (position 20:5 20:18) int (position 20:5 20:8) Unsigned8 (position 20:9 20:18))) (expr
+          (literal (position 20:23 20:26) 250))))
+      (var-def (position 21:5 21:23)
+        (variable (position 21:5 21:23) a (position 21:17 21:18) (type
+          (user-defined-type (position 21:5 21:16) int (position 21:5 21:8) Signed8 (position 21:9 21:16))) (expr
+          (literal (position 21:21 21:22) 2))))
+      (var-def (position 22:5 22:26)
+        (variable (position 22:5 22:26) b (position 22:17 22:18) (type
+          (user-defined-type (position 22:5 22:16) int (position 22:5 22:8) Signed8 (position 22:9 22:16))) (expr
+          (unary-expr (position 22:21 22:25) -
+            (literal (position 22:22 22:25) 120)))))
+      (var-def (position 23:5 23:25)
+        (variable (position 23:5 23:25) c (position 23:19 23:20) (type
+          (user-defined-type (position 23:5 23:18) int (position 23:5 23:8) Unsigned8 (position 23:9 23:18))) (expr
+          (literal (position 23:23 23:24) 1))))
+      (var-def (position 24:5 24:24)
+        (variable (position 24:5 24:24) d (position 24:18 24:19) (type
+          (user-defined-type (position 24:5 24:17) int (position 24:5 24:8) Signed16 (position 24:9 24:17))) (expr
+          (literal (position 24:22 24:23) 8))))
+      (var-def (position 25:5 25:29)
+        (variable (position 25:5 25:29) e (position 25:18 25:19) (type
+          (user-defined-type (position 25:5 25:17) int (position 25:5 25:8) Signed16 (position 25:9 25:17))) (expr
+          (unary-expr (position 25:22 25:28) -
+            (literal (position 25:23 25:28) 32755)))))
+      (var-def (position 26:5 26:26)
+        (variable (position 26:5 26:26) f (position 26:20 26:21) (type
+          (user-defined-type (position 26:5 26:19) int (position 26:5 26:8) Unsigned16 (position 26:9 26:19))) (expr
+          (literal (position 26:24 26:25) 3))))
+      (var-def (position 27:5 27:24)
+        (variable (position 27:5 27:24) g (position 27:18 27:19) (type
+          (user-defined-type (position 27:5 27:17) int (position 27:5 27:8) Signed32 (position 27:9 27:17))) (expr
+          (literal (position 27:22 27:23) 6))))
+      (var-def (position 28:5 28:34)
+        (variable (position 28:5 28:34) h (position 28:18 28:19) (type
+          (user-defined-type (position 28:5 28:17) int (position 28:5 28:8) Signed32 (position 28:9 28:17))) (expr
+          (unary-expr (position 28:22 28:33) -
+            (literal (position 28:23 28:33) 2147483647)))))
+      (var-def (position 29:5 29:26)
+        (variable (position 29:5 29:26) i (position 29:20 29:21) (type
+          (user-defined-type (position 29:5 29:19) int (position 29:5 29:8) Unsigned32 (position 29:9 29:19))) (expr
+          (literal (position 29:24 29:25) 5))))
+      (var-def (position 31:5 31:31)
+        (variable (position 31:5 31:31) x1 (position 31:19 31:21) (type
+          (user-defined-type (position 31:5 31:18) int (position 31:5 31:8) Unsigned8 (position 31:9 31:18))) (expr
+          (binary-expr (position 31:24 31:30) >>
+            (simple-var-ref (position 31:24 31:25) x (position 31:24 31:25))
+            (simple-var-ref (position 31:29 31:30) a (position 31:29 31:30))))))
+      (expression-stmt (position 32:5 32:20)
+        (invocation (position 32:5 32:19) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:18) x1 (position 32:16 32:18)))))
+      (var-def (position 33:5 33:31)
+        (variable (position 33:5 33:31) x2 (position 33:19 33:21) (type
+          (user-defined-type (position 33:5 33:18) int (position 33:5 33:8) Unsigned8 (position 33:9 33:18))) (expr
+          (binary-expr (position 33:24 33:30) >>
+            (simple-var-ref (position 33:24 33:25) x (position 33:24 33:25))
+            (simple-var-ref (position 33:29 33:30) b (position 33:29 33:30))))))
+      (expression-stmt (position 34:5 34:20)
+        (invocation (position 34:5 34:19) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:18) x2 (position 34:16 34:18)))))
+      (var-def (position 36:5 36:31)
+        (variable (position 36:5 36:31) x3 (position 36:19 36:21) (type
+          (user-defined-type (position 36:5 36:18) int (position 36:5 36:8) Unsigned8 (position 36:9 36:18))) (expr
+          (binary-expr (position 36:24 36:30) >>
+            (simple-var-ref (position 36:24 36:25) x (position 36:24 36:25))
+            (simple-var-ref (position 36:29 36:30) c (position 36:29 36:30))))))
+      (expression-stmt (position 37:5 37:20)
+        (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:18) x3 (position 37:16 37:18)))))
+      (var-def (position 39:5 39:31)
+        (variable (position 39:5 39:31) x4 (position 39:19 39:21) (type
+          (user-defined-type (position 39:5 39:18) int (position 39:5 39:8) Unsigned8 (position 39:9 39:18))) (expr
+          (binary-expr (position 39:24 39:30) >>
+            (simple-var-ref (position 39:24 39:25) x (position 39:24 39:25))
+            (simple-var-ref (position 39:29 39:30) d (position 39:29 39:30))))))
+      (expression-stmt (position 40:5 40:20)
+        (invocation (position 40:5 40:19) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:18) x4 (position 40:16 40:18)))))
+      (var-def (position 41:5 41:31)
+        (variable (position 41:5 41:31) x5 (position 41:19 41:21) (type
+          (user-defined-type (position 41:5 41:18) int (position 41:5 41:8) Unsigned8 (position 41:9 41:18))) (expr
+          (binary-expr (position 41:24 41:30) >>
+            (simple-var-ref (position 41:24 41:25) x (position 41:24 41:25))
+            (simple-var-ref (position 41:29 41:30) e (position 41:29 41:30))))))
+      (expression-stmt (position 42:5 42:20)
+        (invocation (position 42:5 42:19) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:18) x5 (position 42:16 42:18)))))
+      (var-def (position 44:5 44:31)
+        (variable (position 44:5 44:31) x6 (position 44:19 44:21) (type
+          (user-defined-type (position 44:5 44:18) int (position 44:5 44:8) Unsigned8 (position 44:9 44:18))) (expr
+          (binary-expr (position 44:24 44:30) >>
+            (simple-var-ref (position 44:24 44:25) x (position 44:24 44:25))
+            (simple-var-ref (position 44:29 44:30) f (position 44:29 44:30))))))
+      (expression-stmt (position 45:5 45:20)
+        (invocation (position 45:5 45:19) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (simple-var-ref (position 45:16 45:18) x6 (position 45:16 45:18)))))
+      (var-def (position 47:5 47:31)
+        (variable (position 47:5 47:31) x7 (position 47:19 47:21) (type
+          (user-defined-type (position 47:5 47:18) int (position 47:5 47:8) Unsigned8 (position 47:9 47:18))) (expr
+          (binary-expr (position 47:24 47:30) >>
+            (simple-var-ref (position 47:24 47:25) x (position 47:24 47:25))
+            (simple-var-ref (position 47:29 47:30) g (position 47:29 47:30))))))
+      (expression-stmt (position 48:5 48:20)
+        (invocation (position 48:5 48:19) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (simple-var-ref (position 48:16 48:18) x7 (position 48:16 48:18)))))
+      (var-def (position 49:5 49:31)
+        (variable (position 49:5 49:31) x8 (position 49:19 49:21) (type
+          (user-defined-type (position 49:5 49:18) int (position 49:5 49:8) Unsigned8 (position 49:9 49:18))) (expr
+          (binary-expr (position 49:24 49:30) >>
+            (simple-var-ref (position 49:24 49:25) x (position 49:24 49:25))
+            (simple-var-ref (position 49:29 49:30) h (position 49:29 49:30))))))
+      (expression-stmt (position 50:5 50:20)
+        (invocation (position 50:5 50:19) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:18) x8 (position 50:16 50:18)))))
+      (var-def (position 52:5 52:31)
+        (variable (position 52:5 52:31) x9 (position 52:19 52:21) (type
+          (user-defined-type (position 52:5 52:18) int (position 52:5 52:8) Unsigned8 (position 52:9 52:18))) (expr
+          (binary-expr (position 52:24 52:30) >>
+            (simple-var-ref (position 52:24 52:25) x (position 52:24 52:25))
+            (simple-var-ref (position 52:29 52:30) i (position 52:29 52:30))))))
+      (expression-stmt (position 53:5 53:20)
+        (invocation (position 53:5 53:19) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (simple-var-ref (position 53:16 53:18) x9 (position 53:16 53:18))))))))

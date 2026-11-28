@@ -1,20 +1,20 @@
 (C
   ('_
     (bb0 () ()
-      (literal 5)
+      (literal (position 24:34 24:35) 5)
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable o (type
-        (user-defined-type O)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation '_ expr:
-          (simple-var-ref o) ()))))
+    (var-def (position 28:5 28:19)
+      (variable (position 28:5 28:19) o (position 28:7 28:8) (type
+        (user-defined-type (position 28:5 28:6) O (position 28:5 28:6))) (expr
+        (new (position 28:11 28:18)
+          (user-defined-type (position 28:15 28:16) C (position 28:15 28:16)) ()))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:22) '_ (position 29:18 29:20) expr:
+          (simple-var-ref (position 29:16 29:17) o (position 29:16 29:17)) ()))))
   )
 )

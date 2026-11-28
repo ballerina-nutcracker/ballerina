@@ -1,23 +1,24 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type decimal)) (expr
-          (literal 2.3d))))
-      (if
-        (type-test-expr !is
-          (simple-var-ref x)
-          (finite-type
-            (literal 2.3d)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal not 2.3))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal is 2.3))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) x (position 20:13 20:14) (type
+          (value-type (position 20:5 20:12) decimal)) (expr
+          (literal (position 20:17 20:21) 2.3d))))
+      (if (position 21:5 26:6)
+        (type-test-expr !is (position 21:8 21:18)
+          (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+          (finite-type (position 21:14 21:18)
+            (literal (position 21:14 21:18) 2.3d)))
+        (block-stmt (position 21:19 23:6)
+          (expression-stmt (position 22:9 22:31)
+            (invocation (position 22:9 22:30) io (position 22:9 22:11) println (position 22:12 22:19) (
+              (literal (position 22:20 22:29) not 2.3))))) (
+        (block-stmt (position 24:10 26:6)
+          (expression-stmt (position 25:9 25:30)
+            (invocation (position 25:9 25:29) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (literal (position 25:20 25:28) is 2.3))))))))))

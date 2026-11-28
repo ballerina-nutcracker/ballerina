@@ -1,32 +1,35 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (named-worker failed (
-        (union-type
-          (value-type int)
-          (error-type)))
-        (block-function-body
-          (return
-            (error-constructor-expr (
-              (literal first failed))))))
-      (named-worker succeeded (
-        (union-type
-          (value-type int)
-          (error-type)))
-        (block-function-body
-          (return
-            (literal 5))))
-      (var-def
-        (variable r (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (alternate-wait-action
-            (simple-var-ref failed)
-            (simple-var-ref succeeded)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 21:1 30:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 30:2)
+      (named-worker (position 22:5 24:6) failed (
+        (return-type-desc (position 22:27 22:36)
+          (union-type (position 22:27 22:36)
+            (value-type (position 22:27 22:30) int)
+            (error-type (position 22:31 22:36)))))
+        (block-function-body (position 22:37 24:6)
+          (return (position 23:9 23:38)
+            (error-constructor-expr (position 23:16 23:37) (
+              (literal (position 23:22 23:36) first failed))))))
+      (named-worker (position 25:5 27:6) succeeded (
+        (return-type-desc (position 25:30 25:39)
+          (union-type (position 25:30 25:39)
+            (value-type (position 25:30 25:33) int)
+            (error-type (position 25:34 25:39)))))
+        (block-function-body (position 25:40 27:6)
+          (return (position 26:9 26:18)
+            (literal (position 26:16 26:17) 5))))
+      (var-def (position 28:5 28:43)
+        (variable (position 28:5 28:43) r (position 28:15 28:16) (type
+          (union-type (position 28:5 28:14)
+            (value-type (position 28:5 28:8) int)
+            (error-type (position 28:9 28:14)))) (expr
+          (alternate-wait-action (position 28:19 28:42)
+            (simple-var-ref (position 28:24 28:30) failed (position 28:24 28:30))
+            (simple-var-ref (position 28:33 28:42) succeeded (position 28:33 28:42))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))))))))

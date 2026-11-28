@@ -1,28 +1,28 @@
 (isReadonly
   (bb0 () ()
-    (type-test-expr is
-      (simple-var-ref v)
-      (value-type readonly))
+    (type-test-expr is (position 23:47 23:60)
+      (simple-var-ref (position 23:47 23:48) v (position 23:47 23:48))
+      (value-type (position 23:52 23:60) readonly))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isReadonly (
-          (index-based-access
-            (simple-var-ref A)
-            (literal a)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) A (position 26:16 26:17)))))
+    (expression-stmt (position 27:5 27:36)
+      (invocation (position 27:5 27:35) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:34) isReadonly (position 27:16 27:26) (
+          (index-based-access (position 27:27 27:33)
+            (simple-var-ref (position 27:27 27:28) A (position 27:27 27:28))
+            (literal (position 27:29 27:32) a)))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) B (position 28:16 28:17)))))
   )
 )
 (next
   (bb0 () ()
-    (literal 42)
+    (literal (position 18:41 18:43) 42)
   )
 )

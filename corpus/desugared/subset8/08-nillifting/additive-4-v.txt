@@ -1,45 +1,46 @@
-(package
-  (import-package ballerina io (as io))
-  (variable x (type
-    (union-type
-      (value-type int)
-      (value-type null))))
-  (variable y (type
-    (union-type
-      (value-type int)
-      (value-type null))))
-  (variable a (type
-    (union-type
-      (value-type int)
-      (value-type null))))
-  (variable b (type
-    (union-type
-      (value-type int)
-      (value-type null))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref x)
-        (literal 5))
-      (assignment
-        (simple-var-ref y)
-        (literal <nil>))
-      (assignment
-        (simple-var-ref a)
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y)))
-      (assignment
-        (simple-var-ref b)
-        (binary-expr -
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:12) x (position 19:6 19:7) (type
+    (union-type (position 19:1 19:5)
+      (value-type (position 19:1 19:4) int)
+      (value-type (position 19:4 19:5) null))))
+  (variable (position 20:1 20:13) y (position 20:6 20:7) (type
+    (union-type (position 20:1 20:5)
+      (value-type (position 20:1 20:4) int)
+      (value-type (position 20:4 20:5) null))))
+  (variable (position 22:1 22:16) a (position 22:6 22:7) (type
+    (union-type (position 22:1 22:5)
+      (value-type (position 22:1 22:4) int)
+      (value-type (position 22:4 22:5) null))))
+  (variable (position 23:1 23:16) b (position 23:6 23:7) (type
+    (union-type (position 23:1 23:5)
+      (value-type (position 23:1 23:4) int)
+      (value-type (position 23:4 23:5) null))))
+  (function (position 19:10 19:11) init (position <built-in>) () ()
+    (block-function-body (position 19:10 19:11)
+      (assignment (position 19:10 19:11)
+        (simple-var-ref (position 19:10 19:11) x (position 19:6 19:7))
+        (literal (position 19:10 19:11) 5))
+      (assignment (position 20:10 20:12)
+        (simple-var-ref (position 20:10 20:12) y (position 20:6 20:7))
+        (literal (position 20:10 20:12) <nil>))
+      (assignment (position 22:10 22:15)
+        (simple-var-ref (position 22:10 22:15) a (position 22:6 22:7))
+        (binary-expr (position 22:10 22:15) +
+          (simple-var-ref (position 22:10 22:11) x (position 22:10 22:11))
+          (simple-var-ref (position 22:14 22:15) y (position 22:14 22:15))))
+      (assignment (position 23:10 23:15)
+        (simple-var-ref (position 23:10 23:15) b (position 23:6 23:7))
+        (binary-expr (position 23:10 23:15) -
+          (simple-var-ref (position 23:10 23:11) x (position 23:10 23:11))
+          (simple-var-ref (position 23:14 23:15) y (position 23:14 23:15))))))
+  (function (position 25:1 28:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 28:2)
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17)))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) b (position 27:16 27:17))))))))

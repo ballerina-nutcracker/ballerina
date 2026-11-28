@@ -1,96 +1,117 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable t1 (type
-        (union-type
-          (union-type
-            (tuple-type
-              (value-type int))
-            (tuple-type
-              (value-type int)
-              (value-type int)))
-          (tuple-type
-            (value-type int)
-            (value-type int)
-            (value-type int)))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t1)
-          (tuple-type
-            (value-type int)
-            (value-type int)
-            (value-type int))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t1)
-          (tuple-type
-            (value-type byte)
-            (value-type byte)
-            (value-type byte))))))
-    (var-def
-      (variable t2 (type
-        (union-type
-          (union-type
-            (union-type
-              (tuple-type
-                (value-type int))
-              (tuple-type
-                (value-type int)
-                (value-type int)))
-            (value-type int))
-          (value-type byte))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t2)
-          (tuple-type
-            (value-type int)
-            (value-type int))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t2)
-          (tuple-type
-            (value-type byte)
-            (value-type byte))))))
-    (var-def
-      (variable t3 (type
-        (union-type
-          (union-type
-            (tuple-type (rest
-                (value-type int)))
-            (value-type int))
-          (value-type byte))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t3)
-          (tuple-type (rest
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t3)
-          (tuple-type
-            (value-type int)
-            (value-type int))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref t3)
-          (tuple-type (rest
-              (value-type byte)))))))
+    (var-def (position 20:5 20:53)
+      (variable (position 20:5 20:53) t1 (position 20:38 20:40) (type
+        (union-type (position 20:5 20:37)
+          (union-type (position 20:5 20:21)
+            (tuple-type (position 20:5 20:10)
+              (member (position 20:6 20:9)
+                (value-type (position 20:6 20:9) int)))
+            (tuple-type (position 20:11 20:21)
+              (member (position 20:12 20:15)
+                (value-type (position 20:12 20:15) int))
+              (member (position 20:17 20:20)
+                (value-type (position 20:17 20:20) int))))
+          (tuple-type (position 20:22 20:37)
+            (member (position 20:23 20:26)
+              (value-type (position 20:23 20:26) int))
+            (member (position 20:28 20:31)
+              (value-type (position 20:28 20:31) int))
+            (member (position 20:33 20:36)
+              (value-type (position 20:33 20:36) int))))) (expr
+        (list-constructor-expr (position 20:43 20:52)
+          (literal (position 20:44 20:45) 1)
+          (literal (position 20:47 20:48) 2)
+          (literal (position 20:50 20:51) 3)))))
+    (expression-stmt (position 21:5 21:39)
+      (invocation (position 21:5 21:38) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-test-expr is (position 21:16 21:37)
+          (simple-var-ref (position 21:16 21:18) t1 (position 21:16 21:18))
+          (tuple-type (position 21:22 21:37)
+            (member (position 21:23 21:26)
+              (value-type (position 21:23 21:26) int))
+            (member (position 21:28 21:31)
+              (value-type (position 21:28 21:31) int))
+            (member (position 21:33 21:36)
+              (value-type (position 21:33 21:36) int)))))))
+    (expression-stmt (position 22:5 22:42)
+      (invocation (position 22:5 22:41) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:40)
+          (simple-var-ref (position 22:16 22:18) t1 (position 22:16 22:18))
+          (tuple-type (position 22:22 22:40)
+            (member (position 22:23 22:27)
+              (value-type (position 22:23 22:27) byte))
+            (member (position 22:29 22:33)
+              (value-type (position 22:29 22:33) byte))
+            (member (position 22:35 22:39)
+              (value-type (position 22:35 22:39) byte)))))))
+    (var-def (position 24:5 24:43)
+      (variable (position 24:5 24:43) t2 (position 24:31 24:33) (type
+        (union-type (position 24:5 24:30)
+          (union-type (position 24:5 24:25)
+            (union-type (position 24:5 24:21)
+              (tuple-type (position 24:5 24:10)
+                (member (position 24:6 24:9)
+                  (value-type (position 24:6 24:9) int)))
+              (tuple-type (position 24:11 24:21)
+                (member (position 24:12 24:15)
+                  (value-type (position 24:12 24:15) int))
+                (member (position 24:17 24:20)
+                  (value-type (position 24:17 24:20) int))))
+            (value-type (position 24:22 24:25) int))
+          (value-type (position 24:26 24:30) byte))) (expr
+        (list-constructor-expr (position 24:36 24:42)
+          (literal (position 24:37 24:38) 1)
+          (literal (position 24:40 24:41) 2)))))
+    (expression-stmt (position 25:5 25:34)
+      (invocation (position 25:5 25:33) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:32)
+          (simple-var-ref (position 25:16 25:18) t2 (position 25:16 25:18))
+          (tuple-type (position 25:22 25:32)
+            (member (position 25:23 25:26)
+              (value-type (position 25:23 25:26) int))
+            (member (position 25:28 25:31)
+              (value-type (position 25:28 25:31) int)))))))
+    (expression-stmt (position 26:5 26:36)
+      (invocation (position 26:5 26:35) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:34)
+          (simple-var-ref (position 26:16 26:18) t2 (position 26:16 26:18))
+          (tuple-type (position 26:22 26:34)
+            (member (position 26:23 26:27)
+              (value-type (position 26:23 26:27) byte))
+            (member (position 26:29 26:33)
+              (value-type (position 26:29 26:33) byte)))))))
+    (var-def (position 28:5 28:35)
+      (variable (position 28:5 28:35) t3 (position 28:23 28:25) (type
+        (union-type (position 28:5 28:22)
+          (union-type (position 28:5 28:17)
+            (tuple-type (position 28:5 28:13) (rest
+                (value-type (position 28:6 28:9) int)))
+            (value-type (position 28:14 28:17) int))
+          (value-type (position 28:18 28:22) byte))) (expr
+        (list-constructor-expr (position 28:28 28:34)
+          (literal (position 28:29 28:30) 1)
+          (literal (position 28:32 28:33) 2)))))
+    (expression-stmt (position 29:5 29:32)
+      (invocation (position 29:5 29:31) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (type-test-expr is (position 29:16 29:30)
+          (simple-var-ref (position 29:16 29:18) t3 (position 29:16 29:18))
+          (tuple-type (position 29:22 29:30) (rest
+              (value-type (position 29:23 29:26) int)))))))
+    (expression-stmt (position 30:5 30:34)
+      (invocation (position 30:5 30:33) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (type-test-expr is (position 30:16 30:32)
+          (simple-var-ref (position 30:16 30:18) t3 (position 30:16 30:18))
+          (tuple-type (position 30:22 30:32)
+            (member (position 30:23 30:26)
+              (value-type (position 30:23 30:26) int))
+            (member (position 30:28 30:31)
+              (value-type (position 30:28 30:31) int)))))))
+    (expression-stmt (position 31:5 31:33)
+      (invocation (position 31:5 31:32) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (type-test-expr is (position 31:16 31:31)
+          (simple-var-ref (position 31:16 31:18) t3 (position 31:16 31:18))
+          (tuple-type (position 31:22 31:31) (rest
+              (value-type (position 31:23 31:27) byte)))))))
   )
 )

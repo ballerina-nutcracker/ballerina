@@ -1,32 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation printBranch (
-          (literal 5))))
-      (expression-stmt
-        (invocation printBranch (
-          (literal 10))))
-      (expression-stmt
-        (invocation printBranch (
-          (literal 15))))))
-  (function printBranch (
-    (variable x (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (group-expr
-          (binary-expr <
-            (simple-var-ref x)
-            (literal 10)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 1))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 0))))))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (expression-stmt (position 22:5 22:20)
+        (invocation (position 22:5 22:19) printBranch (position 22:5 22:16) (
+          (literal (position 22:17 22:18) 5))))
+      (expression-stmt (position 23:5 23:21)
+        (invocation (position 23:5 23:20) printBranch (position 23:5 23:16) (
+          (literal (position 23:17 23:19) 10))))
+      (expression-stmt (position 24:5 24:21)
+        (invocation (position 24:5 24:20) printBranch (position 24:5 24:16) (
+          (literal (position 24:17 24:19) 15))))))
+  (function (position 27:1 34:2) printBranch (position 27:10 27:21) (
+    (variable (position 27:22 27:27) x (position 27:26 27:27) (type
+      (value-type (position 27:22 27:25) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:29 34:2)
+      (if (position 28:5 33:6)
+        (group-expr (position 28:8 28:14)
+          (binary-expr (position 28:9 28:13) <
+            (simple-var-ref (position 28:9 28:10) x (position 28:9 28:10))
+            (literal (position 28:11 28:13) 10)))
+        (block-stmt (position 28:15 30:6)
+          (expression-stmt (position 29:9 29:23)
+            (invocation (position 29:9 29:22) io (position 29:9 29:11) println (position 29:12 29:19) (
+              (literal (position 29:20 29:21) 1))))) (
+        (block-stmt (position 31:10 33:6)
+          (expression-stmt (position 32:9 32:23)
+            (invocation (position 32:9 32:22) io (position 32:9 32:11) println (position 32:12 32:19) (
+              (literal (position 32:20 32:21) 0))))))))))

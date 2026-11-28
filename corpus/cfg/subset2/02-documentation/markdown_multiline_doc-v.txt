@@ -1,14 +1,14 @@
 (test
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref param1))))
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref param2))))
-    (return
-      (literal ))
+    (var-def (position 41:5 41:23)
+      (variable (position 41:5 41:23) _ (position 41:12 41:13) (type
+        (value-type (position 41:5 41:11) string)) (expr
+        (simple-var-ref (position 41:16 41:22) param1 (position 41:16 41:22)))))
+    (var-def (position 42:5 42:23)
+      (variable (position 42:5 42:23) _ (position 42:12 42:13) (type
+        (value-type (position 42:5 42:11) string)) (expr
+        (simple-var-ref (position 42:16 42:22) param2 (position 42:16 42:22)))))
+    (return (position 43:5 43:15)
+      (literal (position 43:12 43:14) ))
   )
 )

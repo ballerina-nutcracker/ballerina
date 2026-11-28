@@ -1,166 +1,176 @@
 (defaults
   (bb0 () (bb1 bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (simple-var-ref m))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref m))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (simple-var-ref l))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (simple-var-ref lambda))))))
-    (type-test-expr is
-      (simple-var-ref lambda)
-      (tuple-type
-        (function-type (
-          (value-type xml)) (
-          (array-type
-            (value-type xml) dimensions: 1 ([]))))
-        (value-type int)))
+    (expression-stmt (position 69:5 69:25)
+      (invocation (position 69:5 69:24) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (invocation (position 69:16 69:23) kind (position 69:16 69:20) (
+          (simple-var-ref (position 69:21 69:22) m (position 69:21 69:22)))))))
+    (expression-stmt (position 70:5 70:19)
+      (invocation (position 70:5 70:18) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (simple-var-ref (position 70:16 70:17) m (position 70:16 70:17)))))
+    (expression-stmt (position 71:5 71:25)
+      (invocation (position 71:5 71:24) io (position 71:5 71:7) println (position 71:8 71:15) (
+        (invocation (position 71:16 71:23) kind (position 71:16 71:20) (
+          (simple-var-ref (position 71:21 71:22) l (position 71:21 71:22)))))))
+    (expression-stmt (position 72:5 72:19)
+      (invocation (position 72:5 72:18) io (position 72:5 72:7) println (position 72:8 72:15) (
+        (simple-var-ref (position 72:16 72:17) l (position 72:16 72:17)))))
+    (expression-stmt (position 73:5 73:30)
+      (invocation (position 73:5 73:29) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (invocation (position 73:16 73:28) kind (position 73:16 73:20) (
+          (simple-var-ref (position 73:21 73:27) lambda (position 73:21 73:27)))))))
+    (type-test-expr is (position 74:8 74:53)
+      (simple-var-ref (position 74:8 74:14) lambda (position 74:8 74:14))
+      (tuple-type (position 74:18 74:53)
+        (member (position 74:19 74:47)
+          (function-type (position 74:19 74:47) (
+            (function-type-param (position 74:29 74:32)
+              (value-type (position 74:29 74:32) xml))) (
+            (array-type (position 74:42 74:47)
+              (value-type (position 74:42 74:45) xml) dimensions: 1 ([])))))
+        (member (position 74:49 74:52)
+          (value-type (position 74:49 74:52) int))))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable f (expr
-        (index-based-access
-          (simple-var-ref lambda)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (xml-element-literal root
-            (xml-sequence-literal
-              (xml-element-literal a
-                (xml-text-literal 1))
-              (xml-element-literal b
-                (xml-text-literal 2)))))))))
+    (var-def (position 75:9 75:27)
+      (variable (position 75:9 75:27) f (position 75:13 75:14) (expr
+        (index-based-access (position 75:17 75:26)
+          (simple-var-ref (position 75:17 75:23) lambda (position 75:17 75:23))
+          (literal (position 75:24 75:25) 0)))))
+    (expression-stmt (position 76:9 76:60)
+      (invocation (position 76:9 76:59) io (position 76:9 76:11) println (position 76:12 76:19) (
+        (invocation (position 76:20 76:58) f (position 76:20 76:21) (
+          (xml-element-literal (position 76:27 76:56) root
+            (xml-sequence-literal (position 76:27 76:56)
+              (xml-element-literal (position 76:33 76:41) a
+                (xml-text-literal (position 76:36 76:37) 1))
+              (xml-element-literal (position 76:41 76:49) b
+                (xml-text-literal (position 76:44 76:45) 2)))))))))
   )
   (bb2 (bb1 bb0) ())
 )
 (kind
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref v)
-      (user-defined-type A))
+    (type-test-expr is (position 36:8 36:14)
+      (simple-var-ref (position 36:8 36:9) v (position 36:8 36:9))
+      (user-defined-type (position 36:13 36:14) A (position 36:13 36:14)))
   )
   (bb1 (bb0) ()
-    (return
-      (literal A))
+    (return (position 37:9 37:20)
+      (literal (position 37:16 37:19) A))
   )
   (bb2 (bb0) (bb3 bb4)
-    (type-test-expr is
-      (simple-var-ref v)
-      (user-defined-type B))
+    (type-test-expr is (position 39:8 39:14)
+      (simple-var-ref (position 39:8 39:9) v (position 39:8 39:9))
+      (user-defined-type (position 39:13 39:14) B (position 39:13 39:14)))
   )
   (bb3 (bb2) ()
-    (return
-      (literal B))
+    (return (position 40:9 40:20)
+      (literal (position 40:16 40:19) B))
   )
   (bb4 (bb2) (bb5 bb6)
-    (type-test-expr is
-      (simple-var-ref v)
-      (tuple-type
-        (value-type xml)
-        (value-type int)))
+    (type-test-expr is (position 42:8 42:23)
+      (simple-var-ref (position 42:8 42:9) v (position 42:8 42:9))
+      (tuple-type (position 42:13 42:23)
+        (member (position 42:14 42:17)
+          (value-type (position 42:14 42:17) xml))
+        (member (position 42:19 42:22)
+          (value-type (position 42:19 42:22) int))))
   )
   (bb5 (bb4) ()
-    (return
-      (literal [xml, int]))
+    (return (position 43:9 43:29)
+      (literal (position 43:16 43:28) [xml, int]))
   )
   (bb6 (bb4) (bb7 bb8)
-    (type-test-expr is
-      (simple-var-ref v)
-      (tuple-type
-        (value-type xml)
-        (value-type string)))
+    (type-test-expr is (position 45:8 45:26)
+      (simple-var-ref (position 45:8 45:9) v (position 45:8 45:9))
+      (tuple-type (position 45:13 45:26)
+        (member (position 45:14 45:17)
+          (value-type (position 45:14 45:17) xml))
+        (member (position 45:19 45:25)
+          (value-type (position 45:19 45:25) string))))
   )
   (bb7 (bb6) ()
-    (return
-      (literal [xml, string]))
+    (return (position 46:9 46:32)
+      (literal (position 46:16 46:31) [xml, string]))
   )
   (bb8 (bb6) (bb9 bb10)
-    (type-test-expr is
-      (simple-var-ref v)
-      (tuple-type
-        (function-type (
-          (value-type xml)) (
-          (array-type
-            (value-type xml) dimensions: 1 ([]))))
-        (value-type int)))
+    (type-test-expr is (position 48:8 48:48)
+      (simple-var-ref (position 48:8 48:9) v (position 48:8 48:9))
+      (tuple-type (position 48:13 48:48)
+        (member (position 48:14 48:42)
+          (function-type (position 48:14 48:42) (
+            (function-type-param (position 48:24 48:27)
+              (value-type (position 48:24 48:27) xml))) (
+            (array-type (position 48:37 48:42)
+              (value-type (position 48:37 48:40) xml) dimensions: 1 ([])))))
+        (member (position 48:44 48:47)
+          (value-type (position 48:44 48:47) int))))
   )
   (bb9 (bb8) ()
-    (return
-      (literal [function (xml) returns xml[], int]))
+    (return (position 49:9 49:54)
+      (literal (position 49:16 49:53) [function (xml) returns xml[], int]))
   )
   (bb10 (bb8) ()
-    (return
-      (literal other))
+    (return (position 51:5 51:20)
+      (literal (position 51:12 51:19) other))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (field-based-access inner
-            (simple-var-ref h)))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access inner
-          (simple-var-ref h)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (field-based-access list
-            (simple-var-ref h)))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access list
-          (simple-var-ref h)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind (
-          (field-based-access lambda
-            (simple-var-ref h)))))))
-    (expression-stmt
-      (invocation defaults ( <default> <default> <default>)))
+    (var-def (position 57:5 57:19)
+      (variable (position 57:5 57:19) h (position 57:12 57:13) (type
+        (user-defined-type (position 57:5 57:11) Holder (position 57:5 57:11))) (expr
+        (mapping-constructor-expr (position 57:16 57:18)))))
+    (expression-stmt (position 58:5 58:31)
+      (invocation (position 58:5 58:30) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (invocation (position 58:16 58:29) kind (position 58:16 58:20) (
+          (field-based-access (position 58:21 58:28) inner (position 58:23 58:28)
+            (simple-var-ref (position 58:21 58:22) h (position 58:21 58:22))))))))
+    (expression-stmt (position 59:5 59:25)
+      (invocation (position 59:5 59:24) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (field-based-access (position 59:16 59:23) inner (position 59:18 59:23)
+          (simple-var-ref (position 59:16 59:17) h (position 59:16 59:17))))))
+    (expression-stmt (position 60:5 60:30)
+      (invocation (position 60:5 60:29) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (invocation (position 60:16 60:28) kind (position 60:16 60:20) (
+          (field-based-access (position 60:21 60:27) list (position 60:23 60:27)
+            (simple-var-ref (position 60:21 60:22) h (position 60:21 60:22))))))))
+    (expression-stmt (position 61:5 61:24)
+      (invocation (position 61:5 61:23) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (field-based-access (position 61:16 61:22) list (position 61:18 61:22)
+          (simple-var-ref (position 61:16 61:17) h (position 61:16 61:17))))))
+    (expression-stmt (position 62:5 62:32)
+      (invocation (position 62:5 62:31) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (invocation (position 62:16 62:30) kind (position 62:16 62:20) (
+          (field-based-access (position 62:21 62:29) lambda (position 62:23 62:29)
+            (simple-var-ref (position 62:21 62:22) h (position 62:21 62:22))))))))
+    (expression-stmt (position 63:5 63:16)
+      (invocation (position 63:5 63:15) defaults (position 63:5 63:13) ( <default> (position 63:5 63:15) <default> (position 63:5 63:15) <default> (position 63:5 63:15))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (list-constructor-expr
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier a)))
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier b))))
+    (list-constructor-expr (position 32:98 32:112)
+      (xml-step-expression (position 32:99 32:104)
+        (simple-var-ref (position 32:99 32:100) s (position 32:99 32:100))
+        (xml-step-element-children (position 32:100 32:104)
+          (xml-name-pattern-identifier a (position 32:102 32:103))))
+      (xml-step-expression (position 32:106 32:111)
+        (simple-var-ref (position 32:106 32:107) s (position 32:106 32:107))
+        (xml-step-element-children (position 32:107 32:111)
+          (xml-name-pattern-identifier b (position 32:109 32:110)))))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (list-constructor-expr
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier a)))
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier b))))
+    (list-constructor-expr (position 68:102 68:116)
+      (xml-step-expression (position 68:103 68:108)
+        (simple-var-ref (position 68:103 68:104) s (position 68:103 68:104))
+        (xml-step-element-children (position 68:104 68:108)
+          (xml-name-pattern-identifier a (position 68:106 68:107))))
+      (xml-step-expression (position 68:110 68:115)
+        (simple-var-ref (position 68:110 68:111) s (position 68:110 68:111))
+        (xml-step-element-children (position 68:111 68:115)
+          (xml-name-pattern-identifier b (position 68:113 68:114)))))
   )
 )

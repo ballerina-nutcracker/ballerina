@@ -1,133 +1,145 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable grouped (type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))) (expr
-          (mapping-constructor-expr
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 36:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 36:2)
+      (var-def (position 20:5 20:56)
+        (variable (position 20:5 20:56) grouped (position 20:19 20:26) (type
+          (constrained-type (position 20:5 20:18)
+            (builtin-ref-type (position 20:5 20:18) map)
+            (constrained-type (position 20:9 20:17)
+              (builtin-ref-type (position 20:9 20:17) map)
+              (value-type (position 20:13 20:16) int)))) (expr
+          (mapping-constructor-expr (position 20:29 20:55)
             (readonly-fields child)
-            (key-value
-              (literal child)
-              (group-expr
-                (mapping-constructor-expr
-                  (key-value
-                    (literal x)
-                    (literal 1)))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref grouped))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (index-based-access
-              (simple-var-ref grouped)
-              (literal child)))))))
-      (var-def
-        (variable direct (type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))) (expr
-          (mapping-constructor-expr
+            (key-value (position 20:30 20:54)
+              (key (position 20:39 20:44)
+                (literal (position 20:39 20:44) child))
+              (group-expr (position 20:46 20:54)
+                (mapping-constructor-expr (position 20:47 20:53)
+                  (key-value (position 20:48 20:52)
+                    (key (position 20:48 20:49)
+                      (literal (position 20:48 20:49) x))
+                    (literal (position 20:51 20:52) 1)))))))))
+      (expression-stmt (position 21:5 21:25)
+        (invocation (position 21:5 21:24) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:23) grouped (position 21:16 21:23)))))
+      (expression-stmt (position 22:5 22:46)
+        (invocation (position 22:5 22:45) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:44) isReadonly (position 22:16 22:26) (
+            (index-based-access (position 22:27 22:43)
+              (simple-var-ref (position 22:27 22:34) grouped (position 22:27 22:34))
+              (literal (position 22:35 22:42) child)))))))
+      (var-def (position 24:5 24:53)
+        (variable (position 24:5 24:53) direct (position 24:19 24:25) (type
+          (constrained-type (position 24:5 24:18)
+            (builtin-ref-type (position 24:5 24:18) map)
+            (constrained-type (position 24:9 24:17)
+              (builtin-ref-type (position 24:9 24:17) map)
+              (value-type (position 24:13 24:16) int)))) (expr
+          (mapping-constructor-expr (position 24:28 24:52)
             (readonly-fields child)
-            (key-value
-              (literal child)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (index-based-access
-              (simple-var-ref direct)
-              (literal child)))))))
-      (var-def
-        (variable widened (type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type float)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal child)
-              (group-expr
-                (mapping-constructor-expr
-                  (key-value
-                    (literal x)
-                    (literal 1)))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref widened))))
-      (var-def
-        (variable alternative (type
-          (union-type
-            (constrained-type
-              (builtin-ref-type map)
-              (constrained-type
-                (builtin-ref-type map)
-                (value-type int)))
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type string)))) (expr
-          (mapping-constructor-expr
+            (key-value (position 24:29 24:51)
+              (key (position 24:38 24:43)
+                (literal (position 24:38 24:43) child))
+              (mapping-constructor-expr (position 24:45 24:51)
+                (key-value (position 24:46 24:50)
+                  (key (position 24:46 24:47)
+                    (literal (position 24:46 24:47) x))
+                  (literal (position 24:49 24:50) 1))))))))
+      (expression-stmt (position 25:5 25:45)
+        (invocation (position 25:5 25:44) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:43) isReadonly (position 25:16 25:26) (
+            (index-based-access (position 25:27 25:42)
+              (simple-var-ref (position 25:27 25:33) direct (position 25:27 25:33))
+              (literal (position 25:34 25:41) child)))))))
+      (var-def (position 27:5 27:49)
+        (variable (position 27:5 27:49) widened (position 27:21 27:28) (type
+          (constrained-type (position 27:5 27:20)
+            (builtin-ref-type (position 27:5 27:20) map)
+            (constrained-type (position 27:9 27:19)
+              (builtin-ref-type (position 27:9 27:19) map)
+              (value-type (position 27:13 27:18) float)))) (expr
+          (mapping-constructor-expr (position 27:31 27:48)
+            (key-value (position 27:32 27:47)
+              (key (position 27:32 27:37)
+                (literal (position 27:32 27:37) child))
+              (group-expr (position 27:39 27:47)
+                (mapping-constructor-expr (position 27:40 27:46)
+                  (key-value (position 27:41 27:45)
+                    (key (position 27:41 27:42)
+                      (literal (position 27:41 27:42) x))
+                    (literal (position 27:44 27:45) 1)))))))))
+      (expression-stmt (position 28:5 28:25)
+        (invocation (position 28:5 28:24) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:23) widened (position 28:16 28:23)))))
+      (var-def (position 30:5 30:70)
+        (variable (position 30:5 30:70) alternative (position 30:31 30:42) (type
+          (union-type (position 30:5 30:30)
+            (constrained-type (position 30:5 30:18)
+              (builtin-ref-type (position 30:5 30:18) map)
+              (constrained-type (position 30:9 30:17)
+                (builtin-ref-type (position 30:9 30:17) map)
+                (value-type (position 30:13 30:16) int)))
+            (constrained-type (position 30:19 30:30)
+              (builtin-ref-type (position 30:19 30:30) map)
+              (value-type (position 30:23 30:29) string)))) (expr
+          (mapping-constructor-expr (position 30:45 30:69)
             (readonly-fields child)
-            (key-value
-              (literal child)
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (index-based-access
-              (simple-var-ref alternative)
-              (literal child)))))))
-      (var-def
-        (variable groupedAlternative (type
-          (union-type
-            (constrained-type
-              (builtin-ref-type map)
-              (constrained-type
-                (builtin-ref-type map)
-                (value-type int)))
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type string)))) (expr
-          (mapping-constructor-expr
+            (key-value (position 30:46 30:68)
+              (key (position 30:55 30:60)
+                (literal (position 30:55 30:60) child))
+              (mapping-constructor-expr (position 30:62 30:68)
+                (key-value (position 30:63 30:67)
+                  (key (position 30:63 30:64)
+                    (literal (position 30:63 30:64) x))
+                  (literal (position 30:66 30:67) 1))))))))
+      (expression-stmt (position 31:5 31:50)
+        (invocation (position 31:5 31:49) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:48) isReadonly (position 31:16 31:26) (
+            (index-based-access (position 31:27 31:47)
+              (simple-var-ref (position 31:27 31:38) alternative (position 31:27 31:38))
+              (literal (position 31:39 31:46) child)))))))
+      (var-def (position 33:5 33:79)
+        (variable (position 33:5 33:79) groupedAlternative (position 33:31 33:49) (type
+          (union-type (position 33:5 33:30)
+            (constrained-type (position 33:5 33:18)
+              (builtin-ref-type (position 33:5 33:18) map)
+              (constrained-type (position 33:9 33:17)
+                (builtin-ref-type (position 33:9 33:17) map)
+                (value-type (position 33:13 33:16) int)))
+            (constrained-type (position 33:19 33:30)
+              (builtin-ref-type (position 33:19 33:30) map)
+              (value-type (position 33:23 33:29) string)))) (expr
+          (mapping-constructor-expr (position 33:52 33:78)
             (readonly-fields child)
-            (key-value
-              (literal child)
-              (group-expr
-                (mapping-constructor-expr
-                  (key-value
-                    (literal x)
-                    (literal 1)))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref groupedAlternative))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (index-based-access
-              (simple-var-ref groupedAlternative)
-              (literal child)))))))))
-  (function isReadonly (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref v)
-          (value-type readonly))))))
+            (key-value (position 33:53 33:77)
+              (key (position 33:62 33:67)
+                (literal (position 33:62 33:67) child))
+              (group-expr (position 33:69 33:77)
+                (mapping-constructor-expr (position 33:70 33:76)
+                  (key-value (position 33:71 33:75)
+                    (key (position 33:71 33:72)
+                      (literal (position 33:71 33:72) x))
+                    (literal (position 33:74 33:75) 1)))))))))
+      (expression-stmt (position 34:5 34:36)
+        (invocation (position 34:5 34:35) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:34) groupedAlternative (position 34:16 34:34)))))
+      (expression-stmt (position 35:5 35:57)
+        (invocation (position 35:5 35:56) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:55) isReadonly (position 35:16 35:26) (
+            (index-based-access (position 35:27 35:54)
+              (simple-var-ref (position 35:27 35:45) groupedAlternative (position 35:27 35:45))
+              (literal (position 35:46 35:53) child)))))))))
+  (function (position 38:1 40:2) isReadonly (position 38:10 38:20) (
+    (variable (position 38:21 38:26) v (position 38:25 38:26) (type
+      (value-type (position 38:21 38:24) any)))) (
+    (return-type-desc (position 38:36 38:43)
+      (value-type (position 38:36 38:43) boolean)))
+    (block-function-body (position 38:44 40:2)
+      (return (position 39:5 39:26)
+        (type-test-expr is (position 39:12 39:25)
+          (simple-var-ref (position 39:12 39:13) v (position 39:12 39:13))
+          (value-type (position 39:17 39:25) readonly))))))

@@ -1,32 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable values (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 19)
-            (literal 20)))))
-      (var-def
-        (variable valuesStream (type
-          (stream-type
-            (value-type int)
-            (value-type null))) (expr
-          (invocation toStream expr:
-            (simple-var-ref values) ()))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation next expr:
-          (simple-var-ref valuesStream) ()))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation remove expr:
-          (simple-var-ref values) (
-          (literal 0))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation next expr:
-          (simple-var-ref valuesStream) ())))))
+  (function (position 17:1 23:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 23:2)
+      (var-def (position 18:5 18:29)
+        (variable (position 18:5 18:29) values (position 18:11 18:17) (type
+          (array-type (position 18:5 18:10)
+            (value-type (position 18:5 18:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 18:20 18:28)
+            (literal (position 18:21 18:23) 19)
+            (literal (position 18:25 18:27) 20)))))
+      (var-def (position 19:5 19:54)
+        (variable (position 19:5 19:54) valuesStream (position 19:21 19:33) (type
+          (stream-type (position 19:5 19:20)
+            (value-type (position 19:12 19:15) int)
+            (value-type (position 19:17 19:19) null))) (expr
+          (invocation (position 19:36 19:53) toStream (position 19:43 19:51) expr:
+            (simple-var-ref (position 19:36 19:42) values (position 19:36 19:42)) ()))))
+      (assignment (position 20:5 20:29)
+        (wildcard-binding-pattern (position 20:5 20:6))
+        (invocation (position 20:9 20:28) next (position 20:22 20:26) expr:
+          (simple-var-ref (position 20:9 20:21) valuesStream (position 20:9 20:21)) ()))
+      (assignment (position 21:5 21:26)
+        (wildcard-binding-pattern (position 21:5 21:6))
+        (invocation (position 21:9 21:25) remove (position 21:16 21:22) expr:
+          (simple-var-ref (position 21:9 21:15) values (position 21:9 21:15)) (
+          (literal (position 21:23 21:24) 0))))
+      (assignment (position 22:5 22:29)
+        (wildcard-binding-pattern (position 22:5 22:6))
+        (invocation (position 22:9 22:28) next (position 22:22 22:26) expr:
+          (simple-var-ref (position 22:9 22:21) valuesStream (position 22:9 22:21)) ())))))

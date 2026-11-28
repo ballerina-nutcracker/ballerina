@@ -1,94 +1,100 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang string (as lang.string))
-  (class-definition First
-    (variable a (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (record-type
-          (field a
-            (value-type int)))))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal a))
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref value)
-              (literal a))
-            (simple-var-ref marker)))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal First)))))
-  (class-definition Second
-    (variable a (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (record-type
-          (field a
-            (value-type int)))))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal a))
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref value)
-              (literal a))
-            (invocation lang.string length (
-              (simple-var-ref marker)))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal Second)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (record-type
-            (field a
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))))))
-      (var-def
-        (variable y (type
-          (value-type any)) (expr
-          (simple-var-ref value))))
-      (var-def
-        (variable c (type
-          (union-type
-            (user-defined-type First)
-            (user-defined-type Second))) (expr
-          (new (
-            (type-conversion-expr
-              (simple-var-ref y)
-              (record-type
-                (field a
-                  (value-type int)
-                  (literal 1))))
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref c) ()))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref c)
-            (literal a))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 34:28 34:43) lang (position 34:28 34:43) string (position 34:28 34:43) (as lang.string (position 34:28 34:43)))
+  (class-definition (position 18:1 28:2) First (position 18:7 18:12)
+    (variable (position 19:5 19:11) a (position 19:9 19:10) (type
+      (value-type (position 19:5 19:8) int)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:44) value (position 21:39 21:44) (type
+        (record-type (position 21:19 21:38)
+          (field (position 21:29 21:35) a
+            (value-type (position 21:29 21:32) int)))))
+      (variable (position 21:46 21:56) marker (position 21:50 21:56) (type
+        (value-type (position 21:46 21:49) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:58 23:6)
+        (assignment (position 22:9 22:35)
+          (index-based-access (position 22:9 22:15)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13))
+            (literal (position 22:9 22:15) a))
+          (binary-expr (position 22:18 22:34) +
+            (index-based-access (position 22:18 22:25)
+              (simple-var-ref (position 22:18 22:23) value (position 22:18 22:23))
+              (literal (position 22:18 22:25) a))
+            (simple-var-ref (position 22:28 22:34) marker (position 22:28 22:34))))))
+    (function (position 25:5 27:6) kind (position 25:14 25:18) () (
+      (return-type-desc (position 25:29 25:35)
+        (value-type (position 25:29 25:35) string)))
+      (block-function-body (position 25:36 27:6)
+        (return (position 26:9 26:24)
+          (literal (position 26:16 26:23) First)))))
+  (class-definition (position 30:1 40:2) Second (position 30:7 30:13)
+    (variable (position 31:5 31:11) a (position 31:9 31:10) (type
+      (value-type (position 31:5 31:8) int)))
+    (function (position 33:5 35:6) init (position 33:14 33:18) (
+      (variable (position 33:19 33:44) value (position 33:39 33:44) (type
+        (record-type (position 33:19 33:38)
+          (field (position 33:29 33:35) a
+            (value-type (position 33:29 33:32) int)))))
+      (variable (position 33:46 33:59) marker (position 33:53 33:59) (type
+        (value-type (position 33:46 33:52) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 33:61 35:6)
+        (assignment (position 34:9 34:44)
+          (index-based-access (position 34:9 34:15)
+            (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13))
+            (literal (position 34:9 34:15) a))
+          (binary-expr (position 34:18 34:43) +
+            (index-based-access (position 34:18 34:25)
+              (simple-var-ref (position 34:18 34:23) value (position 34:18 34:23))
+              (literal (position 34:18 34:25) a))
+            (invocation (position 34:28 34:43) lang.string (position 34:28 34:43) length (position 34:35 34:41) (
+              (simple-var-ref (position 34:28 34:34) marker (position 34:28 34:34))))))))
+    (function (position 37:5 39:6) kind (position 37:14 37:18) () (
+      (return-type-desc (position 37:29 37:35)
+        (value-type (position 37:29 37:35) string)))
+      (block-function-body (position 37:36 39:6)
+        (return (position 38:9 38:25)
+          (literal (position 38:16 38:24) Second)))))
+  (function (position 42:1 48:2) main (position 42:17 42:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 42:24 48:2)
+      (var-def (position 43:5 43:40)
+        (variable (position 43:5 43:40) value (position 43:25 43:30) (type
+          (record-type (position 43:5 43:24)
+            (field (position 43:15 43:21) a
+              (value-type (position 43:15 43:18) int)))) (expr
+          (mapping-constructor-expr (position 43:33 43:39)
+            (key-value (position 43:34 43:38)
+              (key (position 43:34 43:35)
+                (literal (position 43:34 43:35) a))
+              (literal (position 43:37 43:38) 2))))))
+      (var-def (position 44:5 44:19)
+        (variable (position 44:5 44:19) y (position 44:9 44:10) (type
+          (value-type (position 44:5 44:8) any)) (expr
+          (simple-var-ref (position 44:13 44:18) value (position 44:13 44:18)))))
+      (var-def (position 45:5 45:58)
+        (variable (position 45:5 45:58) c (position 45:18 45:19) (type
+          (union-type (position 45:5 45:17)
+            (user-defined-type (position 45:5 45:10) First (position 45:5 45:10))
+            (user-defined-type (position 45:11 45:17) Second (position 45:11 45:17)))) (expr
+          (new (position 45:22 45:57) (
+            (type-conversion-expr (position 45:27 45:53)
+              (simple-var-ref (position 45:52 45:53) y (position 45:52 45:53))
+              (record-type (position 45:28 45:51)
+                (field (position 45:38 45:48) a
+                  (value-type (position 45:38 45:41) int)
+                  (literal (position 45:46 45:47) 1))))
+            (literal (position 45:55 45:56) 1))))))
+      (expression-stmt (position 46:5 46:26)
+        (invocation (position 46:5 46:25) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (invocation (position 46:16 46:24) kind (position 46:18 46:22) expr:
+            (simple-var-ref (position 46:16 46:17) c (position 46:16 46:17)) ()))))
+      (expression-stmt (position 47:5 47:21)
+        (invocation (position 47:5 47:20) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (index-based-access (position 47:16 47:19)
+            (simple-var-ref (position 47:16 47:17) c (position 47:16 47:17))
+            (literal (position 47:16 47:19) a))))))))

@@ -20,17 +20,18 @@ function loop() {
     }
 }
 -- ast --
-(package
-  (function loop () (
-    (value-type null))
-    (block-function-body
-      (foreach
-        (var-def
-          (variable (bad-identifier) (type
-            (value-type int))))
-        (list-constructor-expr
-          (literal 1))
-        (block-stmt)))))
+(package (position unknown)
+  (function (position 1:1 21:1) loop (position 17:10 17:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:17 21:1)
+      (foreach (position 18:1 20:1)
+        (var-def (position 18:13 18:19)
+          (variable (position 18:13 18:19) (bad-identifier) (position 18:17 18:19) (type
+            (value-type (position 18:13 18:17) int))))
+        (list-constructor-expr (position 18:22 18:26)
+          (literal (position 18:23 18:24) 1))
+        (block-stmt (position 18:26 20:1))))))
 -- stderr --
 error[SYNTAX_ERROR]: incomplete quoted identifier
   --> bad-binding-names-e.bal:18:17

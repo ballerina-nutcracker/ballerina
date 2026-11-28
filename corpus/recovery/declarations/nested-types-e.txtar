@@ -38,66 +38,71 @@ UnknownArray failedValue = []; // @error unused value
 int independentValue = 3;
 function independent(Independent value) returns int => value.value + independentValue;
 -- ast --
-(package
-  (variable unresolvedValue (type
-    (value-type int)) (expr
-    (simple-var-ref discardedValue)))
-  (variable failedValue (type
-    (user-defined-type UnknownArray)) (expr
-    (list-constructor-expr)))
-  (variable independentValue (type
-    (value-type int)) (expr
-    (literal 3)))
-  (type-definition BrokenArray
-    (array-type
-      (bad-type qualified-reference (tokens (":" 17:25 17:26))) dimensions: 1 ([])))
-  (type-definition BrokenTuple
-    (tuple-type
-      (value-type int)
-      (bad-type qualified-reference (tokens (":" 18:31 18:32)))))
-  (type-definition UnknownArray
-    (array-type
-      (user-defined-type MissingElement) dimensions: 1 ([])))
-  (type-definition UnknownRecord
-    (record-type
-      (field broken
-        (user-defined-type MissingField))
-      (field surviving
-        (value-type int))
-      (field another
-        (user-defined-type AnotherMissingField))))
-  (type-definition Independent
-    (record-type
-      (field value
-        (value-type int))))
-  (class-definition UnknownFields
-    (variable broken (type
-      (user-defined-type MissingClassField)))
-    (variable surviving (type
-      (value-type int)))
-    (variable another (type
-      (user-defined-type MissingSecondField)))
-    (function survivingMethod (
-      (variable value (type
-        (value-type int)))) (
-      (value-type int))
-      (expr-function-body
-        (simple-var-ref value))))
-  (function consumeFailed (
-    (variable value (type
-      (user-defined-type UnknownArray)))) (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function independent (
-    (variable value (type
-      (user-defined-type Independent)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (field-based-access value
-          (simple-var-ref value))
-        (simple-var-ref independentValue)))))
+(package (position unknown)
+  (variable (position 35:1 36:1) unresolvedValue (position 35:5 35:21) (type
+    (value-type (position 35:1 35:5) int)) (expr
+    (simple-var-ref (position 35:23 35:37) discardedValue (position 35:23 35:37))))
+  (variable (position 36:1 37:1) failedValue (position 36:14 36:26) (type
+    (user-defined-type (position 36:1 36:14) UnknownArray (position 36:1 36:14))) (expr
+    (list-constructor-expr (position 36:28 36:30))))
+  (variable (position 37:1 38:1) independentValue (position 37:5 37:22) (type
+    (value-type (position 37:1 37:5) int)) (expr
+    (literal (position 37:24 37:25) 3)))
+  (type-definition (position 1:1 18:1) BrokenArray (position 17:6 17:18)
+    (array-type (position 17:18 17:28)
+      (bad-type qualified-reference (position 17:18 17:26) (tokens (":" 17:25 17:26))) dimensions: 1 ([])))
+  (type-definition (position 18:1 19:1) BrokenTuple (position 18:6 18:18)
+    (tuple-type (position 18:18 18:33)
+      (member (position 18:19 18:22)
+        (value-type (position 18:19 18:22) int))
+      (member (position 18:24 18:32)
+        (bad-type qualified-reference (position 18:24 18:32) (tokens (":" 18:31 18:32))))))
+  (type-definition (position 19:1 20:1) UnknownArray (position 19:6 19:19)
+    (array-type (position 19:19 19:35)
+      (user-defined-type (position 19:19 19:33) MissingElement (position 19:19 19:33)) dimensions: 1 ([])))
+  (type-definition (position 20:1 25:1) UnknownRecord (position 20:6 20:20)
+    (record-type (position 20:20 24:2)
+      (field (position 21:1 22:1) broken
+        (user-defined-type (position 21:1 21:18) MissingField (position 21:1 21:18)))
+      (field (position 22:1 23:1) surviving
+        (value-type (position 22:1 22:9) int))
+      (field (position 23:1 24:1) another
+        (user-defined-type (position 23:1 23:25) AnotherMissingField (position 23:1 23:25)))))
+  (type-definition (position 32:1 35:1) Independent (position 32:6 32:18)
+    (record-type (position 32:18 34:2)
+      (field (position 33:1 34:1) value
+        (value-type (position 33:1 33:9) int))))
+  (class-definition (position 26:1 32:1) UnknownFields (position 26:7 26:21)
+    (variable (position 27:1 28:1) broken (position 27:23 27:29) (type
+      (user-defined-type (position 27:1 27:23) MissingClassField (position 27:1 27:23))))
+    (variable (position 28:1 29:1) surviving (position 28:9 28:18) (type
+      (value-type (position 28:1 28:9) int)))
+    (variable (position 30:1 31:1) another (position 30:24 30:31) (type
+      (user-defined-type (position 30:1 30:24) MissingSecondField (position 30:1 30:24))))
+    (function (position 29:1 30:1) survivingMethod (position 29:14 29:29) (
+      (variable (position 29:30 29:39) value (position 29:34 29:39) (type
+        (value-type (position 29:30 29:34) int)))) (
+      (return-type-desc (position 29:49 29:53)
+        (value-type (position 29:49 29:53) int)))
+      (expr-function-body (position 29:53 30:1)
+        (simple-var-ref (position 29:56 29:61) value (position 29:56 29:61)))))
+  (function (position 25:1 26:1) consumeFailed (position 25:10 25:23) (
+    (variable (position 25:24 25:42) value (position 25:37 25:42) (type
+      (user-defined-type (position 25:24 25:37) UnknownArray (position 25:24 25:37))))) (
+    (return-type-desc (position 25:52 25:56)
+      (value-type (position 25:52 25:56) int)))
+    (expr-function-body (position 25:56 26:1)
+      (literal (position 25:59 25:60) 1)))
+  (function (position 38:1 39:1) independent (position 38:10 38:21) (
+    (variable (position 38:22 38:39) value (position 38:34 38:39) (type
+      (user-defined-type (position 38:22 38:34) Independent (position 38:22 38:34))))) (
+    (return-type-desc (position 38:49 38:53)
+      (value-type (position 38:49 38:53) int)))
+    (expr-function-body (position 38:53 39:1)
+      (binary-expr (position 38:56 38:86) +
+        (field-based-access (position 38:56 38:68) value (position 38:62 38:68)
+          (simple-var-ref (position 38:56 38:61) value (position 38:56 38:61)))
+        (simple-var-ref (position 38:70 38:86) independentValue (position 38:70 38:86))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: discardedValue
   --> nested-types-e.bal:35:23

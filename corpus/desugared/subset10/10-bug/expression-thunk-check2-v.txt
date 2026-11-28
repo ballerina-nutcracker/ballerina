@@ -1,91 +1,95 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang error (as lang.error))
-  (function checkedInt (
-    (variable shouldFail (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (if
-        (simple-var-ref shouldFail)
-        (block-stmt
-          (return
-            (error-constructor-expr (
-              (literal checked int failed))))) ())
-      (block-stmt
-        (return
-          (literal 10)))))
-  (function fallibleDefaulted (
-    (variable value (type
-      (value-type int)))
-    (variable increment (type
-      (value-type int)) (expr
-      (literal 1)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (simple-var-ref increment)))))
-  (function checkedValues (
-    (variable shouldFail (type
-      (value-type boolean)))) (
-    (union-type
-      (array-type
-        (union-type
-          (value-type int)
-          (error-type)) dimensions: 1 ([]))
-      (error-type)))
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (checked-expr
-                (invocation checkedInt (
-                  (simple-var-ref shouldFail)))))))
-          (var-def
-            (variable $desugar$1 (expr
-              (invocation $default$0 (
-                (simple-var-ref $desugar$0))))))
-          (invocation fallibleDefaulted (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation checkedValues (
-            (literal false))))))
-      (var-def
-        (variable failed (type
-          (union-type
-            (array-type
-              (union-type
-                (value-type int)
-                (error-type)) dimensions: 1 ([]))
-            (error-type))) (expr
-          (invocation checkedValues (
-            (literal true))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref failed)
-          (error-type))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation lang.error message (
-                (simple-var-ref failed))))))) ())
-      (block-stmt)))
-  (function $default$0 (
-    (variable value (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (literal 1)))))
+(package (position unknown)
+  (import-package (position 15:1 15:21) ballerina (position 15:8 15:18) io (position 15:18 15:20) (as io (position 15:18 15:20)))
+  (import-package (position unknown) ballerina (position 37:20 37:36) lang (position 37:20 37:36) error (position 37:20 37:36) (as lang.error (position 37:20 37:36)))
+  (function (position 17:1 22:2) checkedInt (position 17:10 17:20) (
+    (variable (position 17:21 17:39) shouldFail (position 17:29 17:39) (type
+      (value-type (position 17:21 17:28) boolean)))) (
+    (return-type-desc (position 17:49 17:58)
+      (union-type (position 17:49 17:58)
+        (value-type (position 17:49 17:52) int)
+        (error-type (position 17:53 17:58)))))
+    (block-function-body (position 17:59 22:2)
+      (if (position 18:5 20:6)
+        (simple-var-ref (position 18:8 18:18) shouldFail (position 18:8 18:18))
+        (block-stmt (position 18:19 20:6)
+          (return (position 19:9 19:44)
+            (error-constructor-expr (position 19:16 19:43) (
+              (literal (position 19:22 19:42) checked int failed))))) ())
+      (block-stmt (position 21:5 22:2)
+        (return (position 21:5 21:15)
+          (literal (position 21:12 21:14) 10)))))
+  (function (position 24:1 26:2) fallibleDefaulted (position 24:10 24:27) (
+    (variable (position 24:28 24:37) value (position 24:32 24:37) (type
+      (value-type (position 24:28 24:31) int)))
+    (variable (position 24:39 24:56) increment (position 24:43 24:52) (type
+      (value-type (position 24:39 24:42) int)) (expr
+      (literal (position 24:55 24:56) 1)))) (
+    (return-type-desc (position 24:66 24:75)
+      (union-type (position 24:66 24:75)
+        (value-type (position 24:66 24:69) int)
+        (error-type (position 24:70 24:75)))))
+    (block-function-body (position 24:76 26:2)
+      (return (position 25:5 25:30)
+        (binary-expr (position 25:12 25:29) +
+          (simple-var-ref (position 25:12 25:17) value (position 25:12 25:17))
+          (simple-var-ref (position 25:20 25:29) increment (position 25:20 25:29))))))
+  (function (position 28:1 30:2) checkedValues (position 28:10 28:23) (
+    (variable (position 28:24 28:42) shouldFail (position 28:32 28:42) (type
+      (value-type (position 28:24 28:31) boolean)))) (
+    (return-type-desc (position 28:52 28:71)
+      (union-type (position 28:52 28:71)
+        (array-type (position 28:52 28:65)
+          (union-type (position 28:53 28:62)
+            (value-type (position 28:53 28:56) int)
+            (error-type (position 28:57 28:62))) dimensions: 1 ([]))
+        (error-type (position 28:66 28:71)))))
+    (block-function-body (position 28:72 30:2)
+      (return (position 29:5 29:62)
+        (list-constructor-expr (position 29:12 29:61)
+          (expression-thunk (position 29:13 29:60)
+          (var-def (position 29:31 29:59)
+            (variable (position 29:31 29:59) $desugar$0 (position <built-in>) (expr
+              (checked-expr (position 29:31 29:59)
+                (invocation (position 29:37 29:59) checkedInt (position 29:37 29:47) (
+                  (simple-var-ref (position 29:48 29:58) shouldFail (position 29:48 29:58))))))))
+          (var-def (position 29:13 29:60)
+            (variable (position 29:13 29:60) $desugar$1 (position <built-in>) (expr
+              (invocation (position 29:13 29:60) $default$0 (position <built-in>) (
+                (simple-var-ref (position 29:31 29:59) $desugar$0 (position <built-in>)))))))
+          (invocation (position 29:13 29:60) fallibleDefaulted (position 29:13 29:30) (
+            (simple-var-ref (position 29:31 29:59) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 29:13 29:60) $desugar$1 (position <built-in>)))))))))
+  (function (position 32:1 39:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 39:2)
+      (expression-stmt (position 33:5 33:38)
+        (invocation (position 33:5 33:37) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:36) checkedValues (position 33:16 33:29) (
+            (literal (position 33:30 33:35) false))))))
+      (var-def (position 35:5 35:54)
+        (variable (position 35:5 35:54) failed (position 35:25 35:31) (type
+          (union-type (position 35:5 35:24)
+            (array-type (position 35:5 35:18)
+              (union-type (position 35:6 35:15)
+                (value-type (position 35:6 35:9) int)
+                (error-type (position 35:10 35:15))) dimensions: 1 ([]))
+            (error-type (position 35:19 35:24)))) (expr
+          (invocation (position 35:34 35:53) checkedValues (position 35:34 35:47) (
+            (literal (position 35:48 35:52) true))))))
+      (if (position 36:5 38:6)
+        (type-test-expr is (position 36:8 36:23)
+          (simple-var-ref (position 36:8 36:14) failed (position 36:8 36:14))
+          (error-type (position 36:18 36:23)))
+        (block-stmt (position 36:24 38:6)
+          (expression-stmt (position 37:9 37:38)
+            (invocation (position 37:9 37:37) io (position 37:9 37:11) println (position 37:12 37:19) (
+              (invocation (position 37:20 37:36) lang.error (position 37:20 37:36) message (position 37:27 37:34) (
+                (simple-var-ref (position 37:20 37:26) failed (position 37:20 37:26)))))))) ())
+      (block-stmt (position 36:5 39:2))))
+  (function (position 24:55 24:56) $default$0 (position 24:55 24:56) (
+    (variable (position unknown) value (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 24:55 24:56)
+      (return (position 24:55 24:56)
+        (literal (position 24:55 24:56) 1)))))

@@ -1,25 +1,26 @@
 (main
   (bb0 () ()
-    (named-worker w (
-      (value-type int))
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal boom))))))
-    (var-def
-      (variable v (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref w)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
+    (named-worker (position 20:5 22:6) w (
+      (return-type-desc (position 20:22 20:25)
+        (value-type (position 20:22 20:25) int)))
+      (block-function-body (position 20:26 22:6)
+        (panic (position 21:9 21:29)
+          (error-constructor-expr (position 21:15 21:28) (
+            (literal (position 21:21 21:27) boom))))))
+    (var-def (position 23:5 23:20)
+      (variable (position 23:5 23:20) v (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) int)) (expr
+        (single-wait-action (position 23:13 23:19)
+          (simple-var-ref (position 23:18 23:19) w (position 23:18 23:19))))))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) v (position 24:16 24:17)))))
   )
 )
 (worker w
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal boom))))
+    (panic (position 21:9 21:29)
+      (error-constructor-expr (position 21:15 21:28) (
+        (literal (position 21:21 21:27) boom))))
   )
 )

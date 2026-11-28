@@ -1,12 +1,12 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
+    (expression-stmt (position 33:5 33:19)
+      (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:17) A (position 33:16 33:17)))))
   )
 )
 (seed
   (bb0 () ()
-    (literal 1)
+    (literal (position 21:41 21:42) 1)
   )
 )

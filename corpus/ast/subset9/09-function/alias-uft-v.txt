@@ -1,44 +1,48 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Base
-    (function-type (
-      (union-type
-        (user-defined-type Alias)
-        (value-type null))) (
-      (value-type int))))
-  (type-definition Alias
-    (user-defined-type Base))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Alias)) (expr
-          (lambda
-            (function $anonFunc$_0 (
-              (variable next (type
-                (union-type
-                  (user-defined-type Alias)
-                  (value-type null))) (expr
-                (literal <nil>)))) (
-              (value-type int))
-              (block-function-body
-                (if
-                  (type-test-expr is
-                    (simple-var-ref next)
-                    (value-type null))
-                  (block-stmt
-                    (return
-                      (literal 1))) ())
-                (block-stmt
-                  (return
-                    (literal 2)))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f (
-            (named-arg next
-              (simple-var-ref f))))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:50) Base (position 18:6 18:10)
+    (function-type (position 18:11 18:49) (
+      (function-type-param (position 18:20 18:36) next (position 18:27 18:31)
+        (union-type (position 18:20 18:26)
+          (user-defined-type (position 18:20 18:25) Alias (position 18:20 18:25))
+          (value-type (position 18:25 18:26) null))
+        (literal (position 18:34 18:36) <nil>))) (
+      (value-type (position 18:46 18:49) int))))
+  (type-definition (position 19:1 19:17) Alias (position 19:6 19:11)
+    (user-defined-type (position 19:12 19:16) Base (position 19:12 19:16)))
+  (function (position 21:1 30:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 30:2)
+      (var-def (position 22:5 27:7)
+        (variable (position 22:5 27:7) f (position 22:11 22:12) (type
+          (user-defined-type (position 22:5 22:10) Alias (position 22:5 22:10))) (expr
+          (lambda (position 22:15 27:6)
+            (function (position 22:15 27:6) $anonFunc$_0 (position <built-in>) (
+              (variable (position 22:24 22:40) next (position 22:31 22:35) (type
+                (union-type (position 22:24 22:30)
+                  (user-defined-type (position 22:24 22:29) Alias (position 22:24 22:29))
+                  (value-type (position 22:29 22:30) null))) (expr
+                (literal (position 22:38 22:40) <nil>)))) (
+              (return-type-desc (position 22:50 22:53)
+                (value-type (position 22:50 22:53) int)))
+              (block-function-body (position 22:54 27:6)
+                (if (position 23:9 25:10)
+                  (type-test-expr is (position 23:12 23:22)
+                    (simple-var-ref (position 23:12 23:16) next (position 23:12 23:16))
+                    (value-type (position 23:20 23:22) null))
+                  (block-stmt (position 23:23 25:10)
+                    (return (position 24:13 24:22)
+                      (literal (position 24:20 24:21) 1))) ())
+                (block-stmt (position 26:9 27:6)
+                  (return (position 26:9 26:18)
+                    (literal (position 26:16 26:17) 2)))))))))
+      (expression-stmt (position 28:5 28:21)
+        (invocation (position 28:5 28:20) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:19) f (position 28:16 28:17) ()))))
+      (expression-stmt (position 29:5 29:29)
+        (invocation (position 29:5 29:28) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:27) f (position 29:16 29:17) (
+            (named-arg (position 29:18 29:26) next (position 29:18 29:22)
+              (simple-var-ref (position 29:25 29:26) f (position 29:25 29:26)))))))))))

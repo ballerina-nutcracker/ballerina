@@ -1,60 +1,64 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition Person
-    (record-type
-      (field name
-        (value-type string))
-      (field age
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Person)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal John))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (var-def
-        (variable $desugar$0 (expr
-          (simple-var-ref p))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation lang.map keys (
-            (simple-var-ref $desugar$0))))))
-      (var-def
-        (variable $desugar$2 (expr
-          (numeric-literal 0))))
-      (var-def
-        (variable $desugar$3 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$1))))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$2)
-          (simple-var-ref $desugar$3))
-        (block-stmt
-          (var-def
-            (variable val (type
-              (union-type
-                (value-type string)
-                (value-type int))) (expr
-              (index-based-access
-                (simple-var-ref $desugar$0)
-                (index-based-access
-                  (simple-var-ref $desugar$1)
-                  (simple-var-ref $desugar$2))))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref val))))
-          (assignment
-            (simple-var-ref $desugar$2)
-            (binary-expr +
-              (simple-var-ref $desugar$2)
-              (numeric-literal 1))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) map (position unknown) (as lang.map (position <built-in>)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (function (position 24:1 30:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:2)
+      (var-def (position 25:5 25:40)
+        (variable (position 25:5 25:40) p (position 25:12 25:13) (type
+          (user-defined-type (position 25:5 25:11) Person (position 25:5 25:11))) (expr
+          (mapping-constructor-expr (position 25:16 25:39)
+            (key-value (position 25:17 25:29)
+              (key (position 25:17 25:21)
+                (literal (position 25:17 25:21) name))
+              (literal (position 25:23 25:29) John))
+            (key-value (position 25:31 25:38)
+              (key (position 25:31 25:34)
+                (literal (position 25:31 25:34) age))
+              (literal (position 25:36 25:38) 30))))))
+      (var-def (position 26:31 26:32)
+        (variable (position 26:31 26:32) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 26:31 26:32) p (position 26:31 26:32)))))
+      (var-def (position 26:31 26:32)
+        (variable (position 26:31 26:32) $desugar$1 (position <built-in>) (expr
+          (invocation (position 26:31 26:32) lang.map (position <built-in>) keys (position <built-in>) (
+            (simple-var-ref (position 26:31 26:32) $desugar$0 (position <built-in>)))))))
+      (var-def (position 26:31 26:32)
+        (variable (position 26:31 26:32) $desugar$2 (position <built-in>) (expr
+          (numeric-literal (position 26:31 26:32) 0))))
+      (var-def (position 26:31 26:32)
+        (variable (position 26:31 26:32) $desugar$3 (position <built-in>) (expr
+          (invocation (position 26:31 26:32) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 26:31 26:32) $desugar$1 (position <built-in>)))))))
+      (while (position 26:31 26:32)
+        (binary-expr (position 26:31 26:32) <
+          (simple-var-ref (position 26:31 26:32) $desugar$2 (position <built-in>))
+          (simple-var-ref (position 26:31 26:32) $desugar$3 (position <built-in>)))
+        (block-stmt (position 26:33 29:6)
+          (var-def (position 26:13 26:27)
+            (variable (position 26:13 26:27) val (position 26:24 26:27) (type
+              (union-type (position 26:13 26:23)
+                (value-type (position 26:13 26:19) string)
+                (value-type (position 26:20 26:23) int))) (expr
+              (index-based-access (position 26:31 26:32)
+                (simple-var-ref (position 26:31 26:32) $desugar$0 (position <built-in>))
+                (index-based-access (position 26:31 26:32)
+                  (simple-var-ref (position 26:31 26:32) $desugar$1 (position <built-in>))
+                  (simple-var-ref (position 26:31 26:32) $desugar$2 (position <built-in>)))))))
+          (expression-stmt (position 27:9 27:25)
+            (invocation (position 27:9 27:24) io (position 27:9 27:11) println (position 27:12 27:19) (
+              (simple-var-ref (position 27:20 27:23) val (position 27:20 27:23)))))
+          (assignment (position 26:31 26:32)
+            (simple-var-ref (position 26:31 26:32) $desugar$2 (position <built-in>))
+            (binary-expr (position 26:31 26:32) +
+              (simple-var-ref (position 26:31 26:32) $desugar$2 (position <built-in>))
+              (numeric-literal (position 26:31 26:32) 1))))
+        (on-fail (position 26:31 26:32))))))

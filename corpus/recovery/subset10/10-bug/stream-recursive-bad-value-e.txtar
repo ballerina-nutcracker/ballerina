@@ -21,20 +21,21 @@ type T record {| R r; |}; // @error
 public function main() {
 }
 -- ast --
-(package
-  (type-definition R
-    (stream-type
-      (union-type
-        (user-defined-type R)
-        (bad-type simple-reference))
-      (value-type int)))
-  (type-definition T
-    (record-type
-      (field r
-        (user-defined-type R))))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (type-definition (position 1:1 18:1) R (position 17:6 17:8)
+    (stream-type (position 17:8 17:23)
+      (union-type (position 17:15 17:17)
+        (user-defined-type (position 17:15 17:16) R (position 17:15 17:16))
+        (bad-type simple-reference (position 17:17 17:17)))
+      (value-type (position 17:19 17:22) int)))
+  (type-definition (position 18:1 19:1) T (position 18:6 18:8)
+    (record-type (position 18:8 18:25)
+      (field (position 18:18 18:23) r
+        (user-defined-type (position 18:18 18:20) R (position 18:18 18:20)))))
+  (function (position 19:1 22:1) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: type definition R is empty
   --> stream-recursive-bad-value-e.bal:1:1

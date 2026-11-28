@@ -1,43 +1,46 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (var-def (position 21:5 21:22)
+      (variable (position 21:5 21:22) x (position 21:16 21:17) (type
+        (union-type (position 21:5 21:15)
+          (value-type (position 21:5 21:8) int)
+          (value-type (position 21:9 21:15) string))) (expr
+        (literal (position 21:20 21:21) 1))))
+    (type-test-expr is (position 22:8 22:16)
+      (simple-var-ref (position 22:8 22:9) x (position 22:8 22:9))
+      (value-type (position 22:13 22:16) int))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable pair (type
-        (tuple-type
-          (value-type int)
-          (function-type () (
-            (value-type null))))) (expr
-        (list-constructor-expr
-          (simple-var-ref x)
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type null))
-              (block-function-body
-                (assignment
-                  (simple-var-ref x)
-                  (literal changed)))))))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref pair)
-          (literal 0)))))
+    (var-def (position 23:9 25:12)
+      (variable (position 23:9 25:12) pair (position 23:28 23:32) (type
+        (tuple-type (position 23:9 23:27)
+          (member (position 23:10 23:13)
+            (value-type (position 23:10 23:13) int))
+          (member (position 23:15 23:26)
+            (function-type (position 23:15 23:26) () (
+              (value-type (position <built-in>) null)))))) (expr
+        (list-constructor-expr (position 23:35 25:11)
+          (simple-var-ref (position 23:36 23:37) x (position 23:36 23:37))
+          (lambda (position 23:39 25:10)
+            (function (position 23:39 25:10) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 23:51 25:10)
+                (assignment (position 24:13 24:27)
+                  (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+                  (literal (position 24:17 24:26) changed)))))))))
+    (expression-stmt (position 26:9 26:29)
+      (invocation (position 26:9 26:28) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (index-based-access (position 26:20 26:27)
+          (simple-var-ref (position 26:20 26:24) pair (position 26:20 26:24))
+          (literal (position 26:25 26:26) 0)))))
   )
   (bb2 (bb1 bb0) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (assignment
-      (simple-var-ref x)
-      (literal changed))
+    (assignment (position 24:13 24:27)
+      (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+      (literal (position 24:17 24:26) changed))
   )
 )

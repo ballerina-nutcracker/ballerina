@@ -1,67 +1,73 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition IntList
-    (record-type
-      (field i
-        (value-type int))
-      (field next
-        (union-type
-          (user-defined-type IntList)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable l (type
-          (user-defined-type IntList)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal i)
-              (literal 42))
-            (key-value
-              (literal next)
-              (mapping-constructor-expr
-                (key-value
-                  (literal i)
-                  (literal 40))
-                (key-value
-                  (literal next)
-                  (literal <nil>))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sum (
-            (simple-var-ref l))))))))
-  (function sum (
-    (variable intList (type
-      (union-type
-        (user-defined-type IntList)
-        (value-type null))))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable temp (type
-          (union-type
-            (user-defined-type IntList)
-            (value-type null))) (expr
-          (simple-var-ref intList))))
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr !=
-          (simple-var-ref temp)
-          (literal <nil>))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref total)
-            (index-based-access
-              (simple-var-ref temp)
-              (literal i)))
-          (assignment
-            (simple-var-ref temp)
-            (index-based-access
-              (simple-var-ref temp)
-              (literal next)))))
-      (return
-        (simple-var-ref total)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) IntList (position 19:6 19:13)
+    (record-type (position 19:14 22:2)
+      (field (position 20:5 20:11) i
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:19) next
+        (union-type (position 21:5 21:13)
+          (user-defined-type (position 21:5 21:12) IntList (position 21:5 21:12))
+          (value-type (position 21:12 21:13) null)))))
+  (function (position 24:1 27:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 27:2)
+      (var-def (position 25:5 25:50)
+        (variable (position 25:5 25:50) l (position 25:13 25:14) (type
+          (user-defined-type (position 25:5 25:12) IntList (position 25:5 25:12))) (expr
+          (mapping-constructor-expr (position 25:17 25:49)
+            (key-value (position 25:18 25:23)
+              (key (position 25:18 25:19)
+                (literal (position 25:18 25:19) i))
+              (literal (position 25:21 25:23) 42))
+            (key-value (position 25:25 25:48)
+              (key (position 25:25 25:29)
+                (literal (position 25:25 25:29) next))
+              (mapping-constructor-expr (position 25:31 25:48)
+                (key-value (position 25:32 25:37)
+                  (key (position 25:32 25:33)
+                    (literal (position 25:32 25:33) i))
+                  (literal (position 25:35 25:37) 40))
+                (key-value (position 25:39 25:47)
+                  (key (position 25:39 25:43)
+                    (literal (position 25:39 25:43) next))
+                  (literal (position 25:45 25:47) <nil>))))))))
+      (expression-stmt (position 26:5 26:24)
+        (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:22) sum (position 26:16 26:19) (
+            (simple-var-ref (position 26:20 26:21) l (position 26:20 26:21)))))))))
+  (function (position 29:1 37:2) sum (position 29:10 29:13) (
+    (variable (position 29:14 29:30) intList (position 29:23 29:30) (type
+      (union-type (position 29:14 29:22)
+        (user-defined-type (position 29:14 29:21) IntList (position 29:14 29:21))
+        (value-type (position 29:21 29:22) null))))) (
+    (return-type-desc (position 29:40 29:43)
+      (value-type (position 29:40 29:43) int)))
+    (block-function-body (position 29:44 37:2)
+      (var-def (position 30:5 30:29)
+        (variable (position 30:5 30:29) temp (position 30:14 30:18) (type
+          (union-type (position 30:5 30:13)
+            (user-defined-type (position 30:5 30:12) IntList (position 30:5 30:12))
+            (value-type (position 30:12 30:13) null))) (expr
+          (simple-var-ref (position 30:21 30:28) intList (position 30:21 30:28)))))
+      (var-def (position 31:5 31:19)
+        (variable (position 31:5 31:19) total (position 31:9 31:14) (type
+          (value-type (position 31:5 31:8) int)) (expr
+          (literal (position 31:17 31:18) 0))))
+      (while (position 32:5 35:6)
+        (binary-expr (position 32:11 32:21) !=
+          (simple-var-ref (position 32:11 32:15) temp (position 32:11 32:15))
+          (literal (position 32:19 32:21) <nil>))
+        (block-stmt (position 32:22 35:6)
+          (compound-assignment (position 33:9 33:25) +
+            (simple-var-ref (position 33:9 33:14) total (position 33:9 33:14))
+            (index-based-access (position 33:18 33:24)
+              (simple-var-ref (position 33:18 33:22) temp (position 33:18 33:22))
+              (literal (position 33:18 33:24) i)))
+          (assignment (position 34:9 34:26)
+            (simple-var-ref (position 34:9 34:13) temp (position 34:9 34:13))
+            (index-based-access (position 34:16 34:25)
+              (simple-var-ref (position 34:16 34:20) temp (position 34:16 34:20))
+              (literal (position 34:16 34:25) next)))))
+      (return (position 36:5 36:18)
+        (simple-var-ref (position 36:12 36:17) total (position 36:12 36:17))))))

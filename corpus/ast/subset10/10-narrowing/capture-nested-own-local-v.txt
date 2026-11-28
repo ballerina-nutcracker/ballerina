@@ -1,54 +1,57 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable outerFn (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type int))
-              (block-function-body
-                (var-def
-                  (variable x (type
-                    (union-type
-                      (value-type int)
-                      (value-type string))) (expr
-                    (literal 1))))
-                (if
-                  (type-test-expr is
-                    (simple-var-ref x)
-                    (value-type int))
-                  (block-stmt
-                    (var-def
-                      (variable y (type
-                        (value-type int)) (expr
-                        (simple-var-ref x))))
-                    (var-def
-                      (variable nested (type
-                        (function-type () (
-                          (value-type int)))) (expr
-                        (lambda
-                          (function $anonFunc$_1 () (
-                            (value-type int))
-                            (block-function-body
-                              (return
-                                (ternary-expr
-                                  (type-test-expr is
-                                    (simple-var-ref x)
-                                    (value-type int))
-                                  (literal 1)
-                                  (literal 2)))))))))
-                    (return
-                      (binary-expr +
-                        (simple-var-ref y)
-                        (invocation nested ())))) ())
-                (block-stmt
-                  (return
-                    (literal 0)))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation outerFn ())))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 21:1 34:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 34:2)
+      (var-def (position 22:5 32:7)
+        (variable (position 22:5 32:7) outerFn (position 22:29 22:36) (type
+          (function-type (position 22:5 22:28) () (
+            (value-type (position 22:25 22:28) int)))) (expr
+          (lambda (position 22:39 32:6)
+            (function (position 22:39 32:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 22:59 22:62)
+                (value-type (position 22:59 22:62) int)))
+              (block-function-body (position 22:63 32:6)
+                (var-def (position 23:9 23:26)
+                  (variable (position 23:9 23:26) x (position 23:20 23:21) (type
+                    (union-type (position 23:9 23:19)
+                      (value-type (position 23:9 23:12) int)
+                      (value-type (position 23:13 23:19) string))) (expr
+                    (literal (position 23:24 23:25) 1))))
+                (if (position 24:9 30:10)
+                  (type-test-expr is (position 24:12 24:20)
+                    (simple-var-ref (position 24:12 24:13) x (position 24:12 24:13))
+                    (value-type (position 24:17 24:20) int))
+                  (block-stmt (position 24:21 30:10)
+                    (var-def (position 25:13 25:23)
+                      (variable (position 25:13 25:23) y (position 25:17 25:18) (type
+                        (value-type (position 25:13 25:16) int)) (expr
+                        (simple-var-ref (position 25:21 25:22) x (position 25:21 25:22)))))
+                    (var-def (position 26:13 28:15)
+                      (variable (position 26:13 28:15) nested (position 26:37 26:43) (type
+                        (function-type (position 26:13 26:36) () (
+                          (value-type (position 26:33 26:36) int)))) (expr
+                        (lambda (position 26:46 28:14)
+                          (function (position 26:46 28:14) $anonFunc$_1 (position <built-in>) () (
+                            (return-type-desc (position 26:66 26:69)
+                              (value-type (position 26:66 26:69) int)))
+                            (block-function-body (position 26:70 28:14)
+                              (return (position 27:17 27:41)
+                                (ternary-expr (position 27:24 27:40)
+                                  (type-test-expr is (position 27:24 27:32)
+                                    (simple-var-ref (position 27:24 27:25) x (position 27:24 27:25))
+                                    (value-type (position 27:29 27:32) int))
+                                  (literal (position 27:35 27:36) 1)
+                                  (literal (position 27:39 27:40) 2)))))))))
+                    (return (position 29:13 29:33)
+                      (binary-expr (position 29:20 29:32) +
+                        (simple-var-ref (position 29:20 29:21) y (position 29:20 29:21))
+                        (invocation (position 29:24 29:32) nested (position 29:24 29:30) ())))) ())
+                (block-stmt (position 31:9 32:6)
+                  (return (position 31:9 31:18)
+                    (literal (position 31:16 31:17) 0)))))))))
+      (expression-stmt (position 33:5 33:27)
+        (invocation (position 33:5 33:26) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:25) outerFn (position 33:16 33:23) ())))))))

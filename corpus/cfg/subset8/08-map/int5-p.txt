@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable mi (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable ma (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type any))) (expr
-        (simple-var-ref mi))))
-    (assignment
-      (index-based-access
-        (simple-var-ref ma)
-        (literal x))
-      (literal <nil>))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref ma))
+    (var-def (position 19:5 19:22)
+      (variable (position 19:5 19:22) mi (position 19:14 19:16) (type
+        (constrained-type (position 19:5 19:13)
+          (builtin-ref-type (position 19:5 19:13) map)
+          (value-type (position 19:9 19:12) int))) (expr
+        (mapping-constructor-expr (position 19:19 19:21)))))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) ma (position 20:14 20:16) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) any))) (expr
+        (simple-var-ref (position 20:19 20:21) mi (position 20:19 20:21)))))
+    (assignment (position 21:5 21:18)
+      (index-based-access (position 21:5 21:12)
+        (simple-var-ref (position 21:5 21:7) ma (position 21:5 21:7))
+        (literal (position 21:8 21:11) x))
+      (literal (position 21:15 21:17) <nil>))
+    (assignment (position 22:5 22:12)
+      (wildcard-binding-pattern (position 22:5 22:6))
+      (simple-var-ref (position 22:9 22:11) ma (position 22:9 22:11)))
   )
 )

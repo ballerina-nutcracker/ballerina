@@ -1,126 +1,131 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Shape
-    (object-type
-      (method-decl area () (
-        (value-type int)))))
-  (class-definition Square
-    (function area () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 4)))))
-  (class-definition Circle
-    (function area () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 3)))))
-  (function inc (
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (literal 1)))))
-  (function work (
-    (variable shape (type
-      (user-defined-type Shape)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable j (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref j)
-          (literal 200))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref total)
-            (binary-expr +
-              (invocation inc (
-                (invocation area expr:
-                  (simple-var-ref shape) ())))
-              (invocation length expr:
-                (literal x) ())))
-          (compound-assignment +
-            (simple-var-ref j)
-            (literal 1))))
-      (return
-        (simple-var-ref total))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable futures (type
-          (array-type
-            (constrained-type
-              (builtin-ref-type future)
-              (value-type int)) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref i)
-          (literal 200))
-        (block-stmt
-          (var-def
-            (variable square (type
-              (constrained-type
-                (builtin-ref-type future)
-                (value-type int))) (expr
-              (start-action
-                (invocation work (
-                  (new
-                    (user-defined-type Square) ())))))))
-          (var-def
-            (variable circle (type
-              (constrained-type
-                (builtin-ref-type future)
-                (value-type int))) (expr
-              (start-action
-                (invocation work (
-                  (new
-                    (user-defined-type Circle) ())))))))
-          (expression-stmt
-            (invocation push expr:
-              (simple-var-ref futures) (
-              (simple-var-ref square)
-              (simple-var-ref circle))))
-          (compound-assignment +
-            (simple-var-ref i)
-            (literal 1))))
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (literal 0))))
-      (foreach
-        (var-def
-          (variable f (type
-            (constrained-type
-              (builtin-ref-type future)
-              (value-type int)))))
-        (simple-var-ref futures)
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref total)
-            (checked-expr
-              (single-wait-action
-                (simple-var-ref f))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref total)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Shape (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (method-decl (position 20:5 20:42) area () (
+        (value-type (position 20:38 20:41) int)))))
+  (class-definition (position 23:1 27:2) Square (position 23:16 23:22)
+    (function (position 24:5 26:6) area (position 24:23 24:27) () (
+      (return-type-desc (position 24:38 24:41)
+        (value-type (position 24:38 24:41) int)))
+      (block-function-body (position 24:42 26:6)
+        (return (position 25:9 25:18)
+          (literal (position 25:16 25:17) 4)))))
+  (class-definition (position 29:1 33:2) Circle (position 29:16 29:22)
+    (function (position 30:5 32:6) area (position 30:23 30:27) () (
+      (return-type-desc (position 30:38 30:41)
+        (value-type (position 30:38 30:41) int)))
+      (block-function-body (position 30:42 32:6)
+        (return (position 31:9 31:18)
+          (literal (position 31:16 31:17) 3)))))
+  (function (position 35:1 37:2) inc (position 35:19 35:22) (
+    (variable (position 35:23 35:28) x (position 35:27 35:28) (type
+      (value-type (position 35:23 35:26) int)))) (
+    (return-type-desc (position 35:38 35:41)
+      (value-type (position 35:38 35:41) int)))
+    (block-function-body (position 35:42 37:2)
+      (return (position 36:5 36:18)
+        (binary-expr (position 36:12 36:17) +
+          (simple-var-ref (position 36:12 36:13) x (position 36:12 36:13))
+          (literal (position 36:16 36:17) 1)))))
+  (function (position 39:1 47:2) work (position 39:19 39:23) (
+    (variable (position 39:24 39:35) shape (position 39:30 39:35) (type
+      (user-defined-type (position 39:24 39:29) Shape (position 39:24 39:29))))) (
+    (return-type-desc (position 39:45 39:48)
+      (value-type (position 39:45 39:48) int)))
+    (block-function-body (position 39:49 47:2)
+      (var-def (position 40:5 40:19)
+        (variable (position 40:5 40:19) total (position 40:9 40:14) (type
+          (value-type (position 40:5 40:8) int)) (expr
+          (literal (position 40:17 40:18) 0))))
+      (var-def (position 41:5 41:15)
+        (variable (position 41:5 41:15) j (position 41:9 41:10) (type
+          (value-type (position 41:5 41:8) int)) (expr
+          (literal (position 41:13 41:14) 0))))
+      (while (position 42:5 45:6)
+        (binary-expr (position 42:11 42:18) <
+          (simple-var-ref (position 42:11 42:12) j (position 42:11 42:12))
+          (literal (position 42:15 42:18) 200))
+        (block-stmt (position 42:19 45:6)
+          (compound-assignment (position 43:9 43:51) +
+            (simple-var-ref (position 43:9 43:14) total (position 43:9 43:14))
+            (binary-expr (position 43:18 43:50) +
+              (invocation (position 43:18 43:35) inc (position 43:18 43:21) (
+                (invocation (position 43:22 43:34) area (position 43:28 43:32) expr:
+                  (simple-var-ref (position 43:22 43:27) shape (position 43:22 43:27)) ())))
+              (invocation (position 43:38 43:50) length (position 43:42 43:48) expr:
+                (literal (position 43:38 43:41) x) ())))
+          (compound-assignment (position 44:9 44:16) +
+            (simple-var-ref (position 44:9 44:10) j (position 44:9 44:10))
+            (literal (position 44:14 44:15) 1))))
+      (return (position 46:5 46:18)
+        (simple-var-ref (position 46:12 46:17) total (position 46:12 46:17)))))
+  (function (position 49:1 63:2) main (position 49:17 49:21) () (
+    (return-type-desc (position 49:32 49:38)
+      (union-type (position 49:32 49:38)
+        (error-type (position 49:32 49:37))
+        (value-type (position 49:37 49:38) null))))
+    (block-function-body (position 49:39 63:2)
+      (var-def (position 50:5 50:32)
+        (variable (position 50:5 50:32) futures (position 50:19 50:26) (type
+          (array-type (position 50:5 50:18)
+            (constrained-type (position 50:5 50:16)
+              (builtin-ref-type (position 50:5 50:16) future)
+              (value-type (position 50:12 50:15) int)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 50:29 50:31)))))
+      (var-def (position 51:5 51:15)
+        (variable (position 51:5 51:15) i (position 51:9 51:10) (type
+          (value-type (position 51:5 51:8) int)) (expr
+          (literal (position 51:13 51:14) 0))))
+      (while (position 52:5 57:6)
+        (binary-expr (position 52:11 52:18) <
+          (simple-var-ref (position 52:11 52:12) i (position 52:11 52:12))
+          (literal (position 52:15 52:18) 200))
+        (block-stmt (position 52:19 57:6)
+          (var-def (position 53:9 53:55)
+            (variable (position 53:9 53:55) square (position 53:21 53:27) (type
+              (constrained-type (position 53:9 53:20)
+                (builtin-ref-type (position 53:9 53:20) future)
+                (value-type (position 53:16 53:19) int))) (expr
+              (start-action (position 53:30 53:54)
+                (invocation (position 53:36 53:54) work (position 53:36 53:40) (
+                  (new (position 53:41 53:53)
+                    (user-defined-type (position 53:45 53:51) Square (position 53:45 53:51)) ())))))))
+          (var-def (position 54:9 54:55)
+            (variable (position 54:9 54:55) circle (position 54:21 54:27) (type
+              (constrained-type (position 54:9 54:20)
+                (builtin-ref-type (position 54:9 54:20) future)
+                (value-type (position 54:16 54:19) int))) (expr
+              (start-action (position 54:30 54:54)
+                (invocation (position 54:36 54:54) work (position 54:36 54:40) (
+                  (new (position 54:41 54:53)
+                    (user-defined-type (position 54:45 54:51) Circle (position 54:45 54:51)) ())))))))
+          (expression-stmt (position 55:9 55:38)
+            (invocation (position 55:9 55:37) push (position 55:17 55:21) expr:
+              (simple-var-ref (position 55:9 55:16) futures (position 55:9 55:16)) (
+              (simple-var-ref (position 55:22 55:28) square (position 55:22 55:28))
+              (simple-var-ref (position 55:30 55:36) circle (position 55:30 55:36)))))
+          (compound-assignment (position 56:9 56:16) +
+            (simple-var-ref (position 56:9 56:10) i (position 56:9 56:10))
+            (literal (position 56:14 56:15) 1))))
+      (var-def (position 58:5 58:19)
+        (variable (position 58:5 58:19) total (position 58:9 58:14) (type
+          (value-type (position 58:5 58:8) int)) (expr
+          (literal (position 58:17 58:18) 0))))
+      (foreach (position 59:5 61:6)
+        (var-def (position 59:13 59:26)
+          (variable (position 59:13 59:26) f (position 59:25 59:26) (type
+            (constrained-type (position 59:13 59:24)
+              (builtin-ref-type (position 59:13 59:24) future)
+              (value-type (position 59:20 59:23) int)))))
+        (simple-var-ref (position 59:30 59:37) futures (position 59:30 59:37))
+        (block-stmt (position 59:38 61:6)
+          (compound-assignment (position 60:9 60:31) +
+            (simple-var-ref (position 60:9 60:14) total (position 60:9 60:14))
+            (checked-expr (position 60:18 60:30)
+              (single-wait-action (position 60:24 60:30)
+                (simple-var-ref (position 60:29 60:30) f (position 60:29 60:30)))))))
+      (expression-stmt (position 62:5 62:23)
+        (invocation (position 62:5 62:22) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (simple-var-ref (position 62:16 62:21) total (position 62:16 62:21))))))))

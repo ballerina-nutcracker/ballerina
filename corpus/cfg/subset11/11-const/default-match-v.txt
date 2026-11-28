@@ -1,60 +1,65 @@
 (describe
   (bb0 () (bb1 bb2)
-    (simple-var-ref r)
+    (simple-var-ref (position 34:11 34:12) r (position 34:11 34:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal default))
+    (return (position 36:13 36:30)
+      (literal (position 36:20 36:29) default))
   )
   (bb2 (bb0) ()
-    (return
-      (literal other))
+    (return (position 39:13 39:28)
+      (literal (position 39:20 39:27) other))
   )
 )
 (isDefault
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (user-defined-type DefaultR)))
+    (return (position 45:5 45:26)
+      (type-test-expr is (position 45:12 45:25)
+        (simple-var-ref (position 45:12 45:13) v (position 45:12 45:13))
+        (user-defined-type (position 45:17 45:25) DefaultR (position 45:17 45:25))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation describe (
-          (mapping-constructor-expr))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation describe (
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 5))
-            (key-value
-              (literal leaf)
-              (mapping-constructor-expr
-                (key-value
-                  (literal n)
-                  (literal 1))))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation describe (
-          (mapping-constructor-expr
-            (key-value
-              (literal leaf)
-              (mapping-constructor-expr
-                (key-value
-                  (literal n)
-                  (literal 2))))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isDefault (
-          (simple-var-ref A))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isDefault (
-          (simple-var-ref B))))))
+    (expression-stmt (position 49:5 49:30)
+      (invocation (position 49:5 49:29) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:28) describe (position 49:16 49:24) (
+          (mapping-constructor-expr (position 49:25 49:27)))))))
+    (expression-stmt (position 50:5 50:48)
+      (invocation (position 50:5 50:47) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:46) describe (position 50:16 50:24) (
+          (mapping-constructor-expr (position 50:25 50:45)
+            (key-value (position 50:26 50:30)
+              (key (position 50:26 50:27)
+                (literal (position 50:26 50:27) x))
+              (literal (position 50:29 50:30) 5))
+            (key-value (position 50:32 50:44)
+              (key (position 50:32 50:36)
+                (literal (position 50:32 50:36) leaf))
+              (mapping-constructor-expr (position 50:38 50:44)
+                (key-value (position 50:39 50:43)
+                  (key (position 50:39 50:40)
+                    (literal (position 50:39 50:40) n))
+                  (literal (position 50:42 50:43) 1))))))))))
+    (expression-stmt (position 51:5 51:42)
+      (invocation (position 51:5 51:41) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (invocation (position 51:16 51:40) describe (position 51:16 51:24) (
+          (mapping-constructor-expr (position 51:25 51:39)
+            (key-value (position 51:26 51:38)
+              (key (position 51:26 51:30)
+                (literal (position 51:26 51:30) leaf))
+              (mapping-constructor-expr (position 51:32 51:38)
+                (key-value (position 51:33 51:37)
+                  (key (position 51:33 51:34)
+                    (literal (position 51:33 51:34) n))
+                  (literal (position 51:36 51:37) 2))))))))))
+    (expression-stmt (position 52:5 52:30)
+      (invocation (position 52:5 52:29) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (invocation (position 52:16 52:28) isDefault (position 52:16 52:25) (
+          (simple-var-ref (position 52:26 52:27) A (position 52:26 52:27)))))))
+    (expression-stmt (position 53:5 53:30)
+      (invocation (position 53:5 53:29) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (invocation (position 53:16 53:28) isDefault (position 53:16 53:25) (
+          (simple-var-ref (position 53:26 53:27) B (position 53:26 53:27)))))))
   )
 )

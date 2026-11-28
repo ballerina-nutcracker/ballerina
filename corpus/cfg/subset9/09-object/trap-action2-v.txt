@@ -1,219 +1,219 @@
 (Client
   (Client.$resource$get$0
     (bb0 () ()
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (binary-expr +
-          (simple-var-ref id)
-          (simple-var-ref value)))
+      (compound-assignment (position 40:9 40:20) +
+        (simple-var-ref (position 40:9 40:14) calls (position 40:9 40:14))
+        (literal (position 40:18 40:19) 1))
+      (return (position 41:9 41:27)
+        (binary-expr (position 41:16 41:26) +
+          (simple-var-ref (position 41:16 41:18) id (position 41:16 41:18))
+          (simple-var-ref (position 41:21 41:26) value (position 41:21 41:26))))
     )
   )
   (Client.$resource$get$1
     (bb0 () ()
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (invocation lang.array length (
-          (simple-var-ref values))))
+      (compound-assignment (position 50:9 50:20) +
+        (simple-var-ref (position 50:9 50:14) calls (position 50:9 50:14))
+        (literal (position 50:18 50:19) 1))
+      (return (position 51:9 51:32)
+        (invocation (position 51:16 51:31) lang.array (position 51:16 51:31) length (position 51:23 51:29) (
+          (simple-var-ref (position 51:16 51:22) values (position 51:16 51:22)))))
     )
   )
   ($remote$value
     (bb0 () ()
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (simple-var-ref value))
+      (compound-assignment (position 35:9 35:20) +
+        (simple-var-ref (position 35:9 35:14) calls (position 35:9 35:14))
+        (literal (position 35:18 35:19) 1))
+      (return (position 36:9 36:22)
+        (simple-var-ref (position 36:16 36:21) value (position 36:16 36:21)))
     )
   )
   ($remote$values
     (bb0 () ()
-      (compound-assignment +
-        (simple-var-ref calls)
-        (literal 1))
-      (return
-        (invocation lang.array length (
-          (simple-var-ref values))))
+      (compound-assignment (position 45:9 45:20) +
+        (simple-var-ref (position 45:9 45:14) calls (position 45:9 45:14))
+        (literal (position 45:18 45:19) 1))
+      (return (position 46:9 46:32)
+        (invocation (position 46:16 46:31) lang.array (position 46:16 46:31) length (position 46:23 46:29) (
+          (simple-var-ref (position 46:16 46:22) values (position 46:16 46:22)))))
     )
   )
 )
 (failClient
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal receiver panic))))
+    (panic (position 30:5 30:35)
+      (error-constructor-expr (position 30:11 30:34) (
+        (literal (position 30:17 30:33) receiver panic))))
   )
 )
 (failInt
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (simple-var-ref message))))
+    (panic (position 22:5 22:26)
+      (error-constructor-expr (position 22:11 22:25) (
+        (simple-var-ref (position 22:17 22:24) message (position 22:17 22:24)))))
   )
 )
 (failValues
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal spread panic))))
+    (panic (position 26:5 26:33)
+      (error-constructor-expr (position 26:11 26:32) (
+        (literal (position 26:17 26:31) spread panic))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Client)) (expr
-        (new ()))))
-    (var-def
-      (variable remoteReceiver (expr
-        (trap-expr
-          (remote-method-call value expr:
-            (group-expr
-              (invocation failClient ())) (
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref remoteReceiver))))))
-    (var-def
-      (variable resourceReceiver (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (group-expr
-              (invocation failClient ())) name:item computed:
-            (literal 1)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref resourceReceiver))))))
-    (var-def
-      (variable path (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (simple-var-ref c) name:item computed:
-            (invocation failInt (
-              (literal path panic)))
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref path))))))
-    (var-def
-      (variable remoteArgument (expr
-        (trap-expr
-          (remote-method-call value expr:
-            (simple-var-ref c) (
-            (invocation failInt (
-              (literal remote argument panic)))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref remoteArgument))))))
-    (var-def
-      (variable resourceArgument (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (simple-var-ref c) name:item computed:
-            (literal 1)
-            (invocation failInt (
-              (literal resource argument panic))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref resourceArgument))))))
-    (var-def
-      (variable remoteDefault (expr
-        (trap-expr
-          (remote-method-call value expr:
-            (simple-var-ref c) ( <default>))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref remoteDefault))))))
-    (var-def
-      (variable resourceDefault (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (simple-var-ref c) name:item computed:
-            (literal 1) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref resourceDefault))))))
-    (var-def
-      (variable useSpread (type
-        (value-type boolean)) (expr
-        (literal true))))
-    (var-def
-      (variable remoteSpread (expr
-        (trap-expr
-          (remote-method-call values expr:
-            (simple-var-ref c) (
-            (ternary-expr
-              (simple-var-ref useSpread)
-              (list-constructor-expr
-                (literal 0)
-                (invocation failValues ()))
-              (list-constructor-expr))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref remoteSpread))))))
-    (var-def
-      (variable resourceSpread (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (simple-var-ref c) name:values
-            (ternary-expr
-              (simple-var-ref useSpread)
-              (list-constructor-expr
-                (literal 0)
-                (invocation failValues ()))
-              (list-constructor-expr)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation message (
-          (simple-var-ref resourceSpread))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref calls))))
-    (var-def
-      (variable remoteValue (expr
-        (trap-expr
-          (remote-method-call value expr:
-            (simple-var-ref c) (
-            (literal 5)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref remoteValue))))
-    (var-def
-      (variable resourceValue (expr
-        (trap-expr
-          (client-resource-access get expr:
-            (simple-var-ref c) name:item computed:
-            (literal 2)
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref resourceValue))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref calls))))
+    (var-def (position 60:5 60:20)
+      (variable (position 60:5 60:20) c (position 60:12 60:13) (type
+        (user-defined-type (position 60:5 60:11) Client (position 60:5 60:11))) (expr
+        (new (position 60:16 60:19) ()))))
+    (var-def (position 61:5 61:56)
+      (variable (position 61:5 61:56) remoteReceiver (position 61:9 61:23) (expr
+        (trap-expr (position 61:26 61:55)
+          (remote-method-call (position 61:31 61:55) value (position 61:47 61:52) expr:
+            (group-expr (position 61:31 61:45)
+              (invocation (position 61:32 61:44) failClient (position 61:32 61:42) ())) (
+            (literal (position 61:53 61:54) 1)))))))
+    (expression-stmt (position 62:5 62:41)
+      (invocation (position 62:5 62:40) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (invocation (position 62:16 62:39) message (position 62:16 62:23) (
+          (simple-var-ref (position 62:24 62:38) remoteReceiver (position 62:24 62:38)))))))
+    (var-def (position 63:5 63:66)
+      (variable (position 63:5 63:66) resourceReceiver (position 63:9 63:25) (expr
+        (trap-expr (position 63:28 63:65)
+          (client-resource-access (position 63:33 63:65) get expr:
+            (group-expr (position 63:33 63:47)
+              (invocation (position 63:34 63:46) failClient (position 63:34 63:44) ())) name:item (position 63:50 63:54) computed: (position 63:55 63:58)
+            (literal (position 63:56 63:57) 1)
+            (literal (position 63:63 63:64) 1))))))
+    (expression-stmt (position 64:5 64:43)
+      (invocation (position 64:5 64:42) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (invocation (position 64:16 64:41) message (position 64:16 64:23) (
+          (simple-var-ref (position 64:24 64:40) resourceReceiver (position 64:24 64:40)))))))
+    (var-def (position 66:5 66:61)
+      (variable (position 66:5 66:61) path (position 66:9 66:13) (expr
+        (trap-expr (position 66:16 66:60)
+          (client-resource-access (position 66:21 66:60) get expr:
+            (simple-var-ref (position 66:21 66:22) c (position 66:21 66:22)) name:item (position 66:25 66:29) computed: (position 66:30 66:53)
+            (invocation (position 66:31 66:52) failInt (position 66:31 66:38) (
+              (literal (position 66:39 66:51) path panic)))
+            (literal (position 66:58 66:59) 1))))))
+    (expression-stmt (position 67:5 67:31)
+      (invocation (position 67:5 67:30) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (invocation (position 67:16 67:29) message (position 67:16 67:23) (
+          (simple-var-ref (position 67:24 67:28) path (position 67:24 67:28)))))))
+    (var-def (position 68:5 68:74)
+      (variable (position 68:5 68:74) remoteArgument (position 68:9 68:23) (expr
+        (trap-expr (position 68:26 68:73)
+          (remote-method-call (position 68:31 68:73) value (position 68:34 68:39) expr:
+            (simple-var-ref (position 68:31 68:32) c (position 68:31 68:32)) (
+            (invocation (position 68:40 68:72) failInt (position 68:40 68:47) (
+              (literal (position 68:48 68:71) remote argument panic)))))))))
+    (expression-stmt (position 69:5 69:41)
+      (invocation (position 69:5 69:40) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (invocation (position 69:16 69:39) message (position 69:16 69:23) (
+          (simple-var-ref (position 69:24 69:38) remoteArgument (position 69:24 69:38)))))))
+    (var-def (position 70:5 70:86)
+      (variable (position 70:5 70:86) resourceArgument (position 70:9 70:25) (expr
+        (trap-expr (position 70:28 70:85)
+          (client-resource-access (position 70:33 70:85) get expr:
+            (simple-var-ref (position 70:33 70:34) c (position 70:33 70:34)) name:item (position 70:37 70:41) computed: (position 70:42 70:45)
+            (literal (position 70:43 70:44) 1)
+            (invocation (position 70:50 70:84) failInt (position 70:50 70:57) (
+              (literal (position 70:58 70:83) resource argument panic))))))))
+    (expression-stmt (position 71:5 71:43)
+      (invocation (position 71:5 71:42) io (position 71:5 71:7) println (position 71:8 71:15) (
+        (invocation (position 71:16 71:41) message (position 71:16 71:23) (
+          (simple-var-ref (position 71:24 71:40) resourceArgument (position 71:24 71:40)))))))
+    (var-def (position 73:5 73:41)
+      (variable (position 73:5 73:41) remoteDefault (position 73:9 73:22) (expr
+        (trap-expr (position 73:25 73:40)
+          (remote-method-call (position 73:30 73:40) value (position 73:33 73:38) expr:
+            (simple-var-ref (position 73:30 73:31) c (position 73:30 73:31)) ( <default> (position 73:30 73:40)))))))
+    (expression-stmt (position 74:5 74:40)
+      (invocation (position 74:5 74:39) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (invocation (position 74:16 74:38) message (position 74:16 74:23) (
+          (simple-var-ref (position 74:24 74:37) remoteDefault (position 74:24 74:37)))))))
+    (var-def (position 75:5 75:45)
+      (variable (position 75:5 75:45) resourceDefault (position 75:9 75:24) (expr
+        (trap-expr (position 75:27 75:44)
+          (client-resource-access (position 75:32 75:44) get expr:
+            (simple-var-ref (position 75:32 75:33) c (position 75:32 75:33)) name:item (position 75:36 75:40) computed: (position 75:41 75:44)
+            (literal (position 75:42 75:43) 1) <default> (position 75:32 75:44))))))
+    (expression-stmt (position 76:5 76:42)
+      (invocation (position 76:5 76:41) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (invocation (position 76:16 76:40) message (position 76:16 76:23) (
+          (simple-var-ref (position 76:24 76:39) resourceDefault (position 76:24 76:39)))))))
+    (var-def (position 78:5 78:30)
+      (variable (position 78:5 78:30) useSpread (position 78:13 78:22) (type
+        (value-type (position 78:5 78:12) boolean)) (expr
+        (literal (position 78:25 78:29) true))))
+    (var-def (position 79:5 79:78)
+      (variable (position 79:5 79:78) remoteSpread (position 79:9 79:21) (expr
+        (trap-expr (position 79:24 79:77)
+          (remote-method-call (position 79:29 79:77) values (position 79:32 79:38) expr:
+            (simple-var-ref (position 79:29 79:30) c (position 79:29 79:30)) (
+            (ternary-expr (position 79:39 79:76)
+              (simple-var-ref (position 79:39 79:48) useSpread (position 79:39 79:48))
+              (list-constructor-expr (position 79:51 79:71)
+                (literal (position 79:52 79:53) 0)
+                (invocation (position 79:58 79:70) failValues (position 79:58 79:68) ()))
+              (list-constructor-expr (position 79:74 79:76)))))))))
+    (expression-stmt (position 80:5 80:39)
+      (invocation (position 80:5 80:38) io (position 80:5 80:7) println (position 80:8 80:15) (
+        (invocation (position 80:16 80:37) message (position 80:16 80:23) (
+          (simple-var-ref (position 80:24 80:36) remoteSpread (position 80:24 80:36)))))))
+    (var-def (position 81:5 81:85)
+      (variable (position 81:5 81:85) resourceSpread (position 81:9 81:23) (expr
+        (trap-expr (position 81:26 81:84)
+          (client-resource-access (position 81:31 81:84) get expr:
+            (simple-var-ref (position 81:31 81:32) c (position 81:31 81:32)) name:values (position 81:35 81:41)
+            (ternary-expr (position 81:46 81:83)
+              (simple-var-ref (position 81:46 81:55) useSpread (position 81:46 81:55))
+              (list-constructor-expr (position 81:58 81:78)
+                (literal (position 81:59 81:60) 0)
+                (invocation (position 81:65 81:77) failValues (position 81:65 81:75) ()))
+              (list-constructor-expr (position 81:81 81:83))))))))
+    (expression-stmt (position 82:5 82:41)
+      (invocation (position 82:5 82:40) io (position 82:5 82:7) println (position 82:8 82:15) (
+        (invocation (position 82:16 82:39) message (position 82:16 82:23) (
+          (simple-var-ref (position 82:24 82:38) resourceSpread (position 82:24 82:38)))))))
+    (expression-stmt (position 83:5 83:23)
+      (invocation (position 83:5 83:22) io (position 83:5 83:7) println (position 83:8 83:15) (
+        (simple-var-ref (position 83:16 83:21) calls (position 83:16 83:21)))))
+    (var-def (position 85:5 85:40)
+      (variable (position 85:5 85:40) remoteValue (position 85:9 85:20) (expr
+        (trap-expr (position 85:23 85:39)
+          (remote-method-call (position 85:28 85:39) value (position 85:31 85:36) expr:
+            (simple-var-ref (position 85:28 85:29) c (position 85:28 85:29)) (
+            (literal (position 85:37 85:38) 5)))))))
+    (expression-stmt (position 86:5 86:29)
+      (invocation (position 86:5 86:28) io (position 86:5 86:7) println (position 86:8 86:15) (
+        (simple-var-ref (position 86:16 86:27) remoteValue (position 86:16 86:27)))))
+    (var-def (position 87:5 87:50)
+      (variable (position 87:5 87:50) resourceValue (position 87:9 87:22) (expr
+        (trap-expr (position 87:25 87:49)
+          (client-resource-access (position 87:30 87:49) get expr:
+            (simple-var-ref (position 87:30 87:31) c (position 87:30 87:31)) name:item (position 87:34 87:38) computed: (position 87:39 87:42)
+            (literal (position 87:40 87:41) 2)
+            (literal (position 87:47 87:48) 3))))))
+    (expression-stmt (position 88:5 88:31)
+      (invocation (position 88:5 88:30) io (position 88:5 88:7) println (position 88:8 88:15) (
+        (simple-var-ref (position 88:16 88:29) resourceValue (position 88:16 88:29)))))
+    (expression-stmt (position 89:5 89:23)
+      (invocation (position 89:5 89:22) io (position 89:5 89:7) println (position 89:8 89:15) (
+        (simple-var-ref (position 89:16 89:21) calls (position 89:16 89:21)))))
   )
 )
 (message
   (bb0 () ()
-    (return
-      (ternary-expr
-        (type-test-expr is
-          (simple-var-ref result)
-          (error-type))
-        (invocation lang.error message (
-          (simple-var-ref result)))
-        (literal not trapped)))
+    (return (position 56:5 56:63)
+      (ternary-expr (position 56:12 56:62)
+        (type-test-expr is (position 56:12 56:27)
+          (simple-var-ref (position 56:12 56:18) result (position 56:12 56:18))
+          (error-type (position 56:22 56:27)))
+        (invocation (position 56:30 56:46) lang.error (position 56:30 56:46) message (position 56:37 56:44) (
+          (simple-var-ref (position 56:30 56:36) result (position 56:30 56:36))))
+        (literal (position 56:49 56:62) not trapped)))
   )
 )

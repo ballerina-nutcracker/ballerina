@@ -1,22 +1,22 @@
 (catch
   (bb0 () ()
-    (expression-stmt
-      (checked-expr
-        (invocation neverErr ())))
-    (return
-      (literal 22))
+    (expression-stmt (position 24:5 24:22)
+      (checked-expr (position 24:5 24:21)
+        (invocation (position 24:11 24:21) neverErr (position 24:11 24:19) ())))
+    (return (position 25:5 25:15)
+      (literal (position 25:12 25:14) 22))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation catch ()))))
+    (expression-stmt (position 20:5 20:25)
+      (invocation (position 20:5 20:24) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:23) catch (position 20:16 20:21) ()))))
   )
 )
 (neverErr
   (bb0 () ()
-    (return
-      (literal <nil>))
+    (return (position 29:5 29:15)
+      (literal (position 29:12 29:14) <nil>))
   )
 )

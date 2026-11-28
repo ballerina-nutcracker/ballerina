@@ -1,23 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (record-type
-            (field foo
-              (value-type int))
-            (field bar
-              (value-type string)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 5))
-            (key-value
-              (literal bar)
-              (literal ff))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 21:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 21:2)
+      (var-def (position 19:5 19:61)
+        (variable (position 19:5 19:61) r (position 19:37 19:38) (type
+          (record-type (position 19:5 19:36)
+            (field (position 19:14 19:22) foo
+              (value-type (position 19:14 19:17) int))
+            (field (position 19:23 19:34) bar
+              (value-type (position 19:23 19:29) string)))) (expr
+          (mapping-constructor-expr (position 19:41 19:60)
+            (key-value (position 19:42 19:48)
+              (key (position 19:42 19:45)
+                (literal (position 19:42 19:45) foo))
+              (literal (position 19:47 19:48) 5))
+            (key-value (position 19:50 19:59)
+              (key (position 19:50 19:53)
+                (literal (position 19:50 19:53) bar))
+              (literal (position 19:55 19:59) ff))))))
+      (expression-stmt (position 20:5 20:19)
+        (invocation (position 20:5 20:18) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (simple-var-ref (position 20:16 20:17) r (position 20:16 20:17))))))))

@@ -1,117 +1,122 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition IntOptions
-    (record-type
-      (field width
-        (value-type int)
-        (literal 1))
-      (field height
-        (value-type int)
-        (literal 2))))
-  (type-definition StringOptions
-    (record-type
-      (field label
-        (value-type string)
-        (literal none))))
-  (class-definition IntShape
-    (variable area (type
-      (value-type int)))
-    (function init (
-      (variable scale (type
-        (value-type int)))
-      (variable options (type
-        (user-defined-type IntOptions)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal area))
-          (binary-expr *
-            (binary-expr *
-              (simple-var-ref scale)
-              (index-based-access
-                (simple-var-ref options)
-                (literal width)))
-            (index-based-access
-              (simple-var-ref options)
-              (literal height)))))))
-  (class-definition StringShape
-    (variable label (type
-      (value-type string)))
-    (function init (
-      (variable scale (type
-        (value-type int)))
-      (variable options (type
-        (user-defined-type StringOptions)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal label))
-          (index-based-access
-            (simple-var-ref options)
-            (literal label)))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref scale)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (union-type
-            (user-defined-type IntShape)
-            (user-defined-type StringShape))) (expr
-          (new (
-            (literal 2)
-            (mapping-constructor-expr
-              (key-value
-                (literal width)
-                (literal 3))))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref a)
-          (user-defined-type IntShape))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref a)
-                (literal area)))))) ())
-      (block-stmt
-        (var-def
-          (variable b (type
-            (union-type
-              (user-defined-type IntShape)
-              (user-defined-type StringShape))) (expr
-            (new (
-              (literal 1)
-              (mapping-constructor-expr
-                (key-value
-                  (literal label)
-                  (literal box))))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref b)
-            (user-defined-type StringShape))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (index-based-access
-                  (simple-var-ref b)
-                  (literal label)))))) ())
-        (block-stmt))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 2))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal none)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:4) IntOptions (position 18:6 18:16)
+    (record-type (position 18:17 21:3)
+      (field (position 19:5 19:19) width
+        (value-type (position 19:5 19:8) int)
+        (literal (position 19:17 19:18) 1))
+      (field (position 20:5 20:20) height
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:18 20:19) 2))))
+  (type-definition (position 23:1 25:4) StringOptions (position 23:6 23:19)
+    (record-type (position 23:20 25:3)
+      (field (position 24:5 24:27) label
+        (value-type (position 24:5 24:11) string)
+        (literal (position 24:20 24:26) none))))
+  (class-definition (position 27:1 33:2) IntShape (position 27:7 27:15)
+    (variable (position 28:5 28:14) area (position 28:9 28:13) (type
+      (value-type (position 28:5 28:8) int)))
+    (function (position 30:5 32:6) init (position 30:14 30:18) (
+      (variable (position 30:19 30:28) scale (position 30:23 30:28) (type
+        (value-type (position 30:19 30:22) int)))
+      (variable (position 30:30 30:49) options (position 30:42 30:49) (type
+        (user-defined-type (position 30:31 30:41) IntOptions (position 30:31 30:41))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 30:51 32:6)
+        (assignment (position 31:9 31:60)
+          (index-based-access (position 31:9 31:18)
+            (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13))
+            (literal (position 31:9 31:18) area))
+          (binary-expr (position 31:21 31:59) *
+            (binary-expr (position 31:21 31:42) *
+              (simple-var-ref (position 31:21 31:26) scale (position 31:21 31:26))
+              (index-based-access (position 31:29 31:42)
+                (simple-var-ref (position 31:29 31:36) options (position 31:29 31:36))
+                (literal (position 31:29 31:42) width)))
+            (index-based-access (position 31:45 31:59)
+              (simple-var-ref (position 31:45 31:52) options (position 31:45 31:52))
+              (literal (position 31:45 31:59) height)))))))
+  (class-definition (position 35:1 42:2) StringShape (position 35:7 35:18)
+    (variable (position 36:5 36:18) label (position 36:12 36:17) (type
+      (value-type (position 36:5 36:11) string)))
+    (function (position 38:5 41:6) init (position 38:14 38:18) (
+      (variable (position 38:19 38:28) scale (position 38:23 38:28) (type
+        (value-type (position 38:19 38:22) int)))
+      (variable (position 38:30 38:52) options (position 38:45 38:52) (type
+        (user-defined-type (position 38:31 38:44) StringOptions (position 38:31 38:44))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 38:54 41:6)
+        (assignment (position 39:9 39:36)
+          (index-based-access (position 39:9 39:19)
+            (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13))
+            (literal (position 39:9 39:19) label))
+          (index-based-access (position 39:22 39:35)
+            (simple-var-ref (position 39:22 39:29) options (position 39:22 39:29))
+            (literal (position 39:22 39:35) label)))
+        (var-def (position 40:9 40:23)
+          (variable (position 40:9 40:23) _ (position 40:13 40:14) (expr
+            (simple-var-ref (position 40:17 40:22) scale (position 40:17 40:22))))))))
+  (function (position 44:1 53:2) main (position 44:17 44:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:24 53:2)
+      (var-def (position 45:5 45:57)
+        (variable (position 45:5 45:57) a (position 45:26 45:27) (type
+          (union-type (position 45:5 45:25)
+            (user-defined-type (position 45:5 45:13) IntShape (position 45:5 45:13))
+            (user-defined-type (position 45:14 45:25) StringShape (position 45:14 45:25)))) (expr
+          (new (position 45:30 45:56) (
+            (literal (position 45:43 45:44) 2)
+            (mapping-constructor-expr (position 45:30 45:56)
+              (key-value (position 45:46 45:55)
+                (key (position 45:46 45:55)
+                  (literal (position 45:46 45:55) width))
+                (literal (position 45:54 45:55) 3))))))))
+      (if (position 46:5 48:6)
+        (type-test-expr is (position 46:8 46:21)
+          (simple-var-ref (position 46:8 46:9) a (position 46:8 46:9))
+          (user-defined-type (position 46:13 46:21) IntShape (position 46:13 46:21)))
+        (block-stmt (position 46:22 48:6)
+          (expression-stmt (position 47:9 47:28)
+            (invocation (position 47:9 47:27) io (position 47:9 47:11) println (position 47:12 47:19) (
+              (index-based-access (position 47:20 47:26)
+                (simple-var-ref (position 47:20 47:21) a (position 47:20 47:21))
+                (literal (position 47:20 47:26) area)))))) ())
+      (block-stmt (position 49:5 53:2)
+        (var-def (position 49:5 49:53)
+          (variable (position 49:5 49:53) b (position 49:26 49:27) (type
+            (union-type (position 49:5 49:25)
+              (user-defined-type (position 49:5 49:13) IntShape (position 49:5 49:13))
+              (user-defined-type (position 49:14 49:25) StringShape (position 49:14 49:25)))) (expr
+            (new (position 49:30 49:52) (
+              (literal (position 49:35 49:36) 1)
+              (mapping-constructor-expr (position 49:30 49:52)
+                (key-value (position 49:38 49:51)
+                  (key (position 49:38 49:51)
+                    (literal (position 49:38 49:51) label))
+                  (literal (position 49:46 49:51) box))))))))
+        (if (position 50:5 52:6)
+          (type-test-expr is (position 50:8 50:24)
+            (simple-var-ref (position 50:8 50:9) b (position 50:8 50:9))
+            (user-defined-type (position 50:13 50:24) StringShape (position 50:13 50:24)))
+          (block-stmt (position 50:25 52:6)
+            (expression-stmt (position 51:9 51:29)
+              (invocation (position 51:9 51:28) io (position 51:9 51:11) println (position 51:12 51:19) (
+                (index-based-access (position 51:20 51:27)
+                  (simple-var-ref (position 51:20 51:21) b (position 51:20 51:21))
+                  (literal (position 51:20 51:27) label)))))) ())
+        (block-stmt (position 50:5 53:2)))))
+  (function (position 19:17 19:18) $default$0 (position 19:17 19:18) () ()
+    (block-function-body (position 19:17 19:18)
+      (return (position 19:17 19:18)
+        (literal (position 19:17 19:18) 1))))
+  (function (position 20:18 20:19) $default$1 (position 20:18 20:19) () ()
+    (block-function-body (position 20:18 20:19)
+      (return (position 20:18 20:19)
+        (literal (position 20:18 20:19) 2))))
+  (function (position 24:20 24:26) $default$2 (position 24:20 24:26) () ()
+    (block-function-body (position 24:20 24:26)
+      (return (position 24:20 24:26)
+        (literal (position 24:20 24:26) none)))))

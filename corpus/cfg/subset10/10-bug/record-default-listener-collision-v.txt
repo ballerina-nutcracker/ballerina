@@ -1,31 +1,31 @@
 (SimpleListener
   (init
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener initialized))))
-      (return
-        (literal <nil>))
+      (expression-stmt (position 21:9 21:44)
+        (invocation (position 21:9 21:43) io (position 21:9 21:11) println (position 21:12 21:19) (
+          (literal (position 21:20 21:42) listener initialized))))
+      (return (position 22:9 22:19)
+        (literal (position 22:16 22:18) <nil>))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation io println (
-          (literal attached))))
+      (var-def (position 26:9 26:21)
+        (variable (position 26:9 26:21) _ (position 26:13 26:14) (expr
+          (simple-var-ref (position 26:17 26:20) svc (position 26:17 26:20)))))
+      (var-def (position 27:9 27:29)
+        (variable (position 27:9 27:29) _ (position 27:13 27:14) (expr
+          (simple-var-ref (position 27:17 27:28) attachPoint (position 27:17 27:28)))))
+      (expression-stmt (position 28:9 28:32)
+        (invocation (position 28:9 28:31) io (position 28:9 28:11) println (position 28:12 28:19) (
+          (literal (position 28:20 28:30) attached))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 32:9 32:21)
+        (variable (position 32:9 32:21) _ (position 32:13 32:14) (expr
+          (simple-var-ref (position 32:17 32:20) svc (position 32:17 32:20)))))
     )
   )
   (gracefulStop
@@ -40,13 +40,13 @@
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type WithDefault)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref r)))))
+    (var-def (position 53:5 53:24)
+      (variable (position 53:5 53:24) r (position 53:17 53:18) (type
+        (user-defined-type (position 53:5 53:16) WithDefault (position 53:5 53:16))) (expr
+        (mapping-constructor-expr (position 53:21 53:23)))))
+    (expression-stmt (position 54:5 54:21)
+      (invocation (position 54:5 54:20) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (field-based-access (position 54:16 54:19) a (position 54:18 54:19)
+          (simple-var-ref (position 54:16 54:17) r (position 54:16 54:17))))))
   )
 )

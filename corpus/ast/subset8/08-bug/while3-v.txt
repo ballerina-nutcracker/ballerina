@@ -1,33 +1,35 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation f (
-          (literal true))))
-      (expression-stmt
-        (invocation f (
-          (literal false))))))
-  (function f (
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type null))
-    (block-function-body
-      (while
-        (literal true)
-        (block-stmt
-          (if
-            (simple-var-ref b)
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal b))))
-              (break)) (
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal r))))
-              (return
-                (literal <nil>))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (expression-stmt (position 20:5 20:13)
+        (invocation (position 20:5 20:12) f (position 20:5 20:6) (
+          (literal (position 20:7 20:11) true))))
+      (expression-stmt (position 21:5 21:14)
+        (invocation (position 21:5 21:13) f (position 21:5 21:6) (
+          (literal (position 21:7 21:12) false))))))
+  (function (position 24:1 35:2) f (position 24:10 24:11) (
+    (variable (position 24:12 24:21) b (position 24:20 24:21) (type
+      (value-type (position 24:12 24:19) boolean)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:23 35:2)
+      (while (position 25:5 34:6)
+        (literal (position 25:11 25:15) true)
+        (block-stmt (position 25:16 34:6)
+          (if (position 26:9 33:10)
+            (simple-var-ref (position 26:12 26:13) b (position 26:12 26:13))
+            (block-stmt (position 26:14 29:10)
+              (expression-stmt (position 27:13 27:29)
+                (invocation (position 27:13 27:28) io (position 27:13 27:15) println (position 27:16 27:23) (
+                  (literal (position 27:24 27:27) b))))
+              (break (position 28:13 28:19))) (
+            (block-stmt (position 30:14 33:10)
+              (expression-stmt (position 31:13 31:29)
+                (invocation (position 31:13 31:28) io (position 31:13 31:15) println (position 31:16 31:23) (
+                  (literal (position 31:24 31:27) r))))
+              (return (position 32:13 32:20)
+                (literal (position 32:13 32:20) <nil>))))))))))

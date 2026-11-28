@@ -1,110 +1,113 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable val (type
-        (value-type int)) (expr
-        (literal 10))))
-    (var-def
-      (variable a (type
-        (user-defined-type F)) (expr
-        (lambda
-          (function $anonFunc$_0 (
-            (variable p (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (compound-assignment *
-                (simple-var-ref val)
-                (literal 2))
-              (return
-                (binary-expr +
-                  (simple-var-ref val)
-                  (simple-var-ref p)))))))))
-    (var-def
-      (variable b (type
-        (user-defined-type F)) (expr
-        (lambda
-          (function $anonFunc$_1 (
-            (variable p (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (assignment
-                (simple-var-ref val)
-                (binary-expr +
-                  (simple-var-ref val)
-                  (invocation a (
-                    (simple-var-ref p)))))
-              (return
-                (simple-var-ref val))))))))
-    (var-def
-      (variable c (type
-        (user-defined-type F)) (expr
-        (lambda
-          (function $anonFunc$_2 (
-            (variable p (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (assignment
-                (simple-var-ref val)
-                (binary-expr +
-                  (invocation a (
-                    (simple-var-ref p)))
-                  (simple-var-ref val)))
-              (return
-                (simple-var-ref val))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation b (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
-    (assignment
-      (simple-var-ref val)
-      (literal 10))
-    (expression-stmt
-      (invocation io println (
-        (invocation c (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (var-def (position 21:5 21:18)
+      (variable (position 21:5 21:18) val (position 21:9 21:12) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:15 21:17) 10))))
+    (var-def (position 22:5 25:7)
+      (variable (position 22:5 25:7) a (position 22:7 22:8) (type
+        (user-defined-type (position 22:5 22:6) F (position 22:5 22:6))) (expr
+        (lambda (position 22:11 25:6)
+          (function (position 22:11 25:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 22:20 22:25) p (position 22:24 22:25) (type
+              (value-type (position 22:20 22:23) int)))) (
+            (return-type-desc (position 22:35 22:38)
+              (value-type (position 22:35 22:38) int)))
+            (block-function-body (position 22:39 25:6)
+              (compound-assignment (position 23:9 23:18) *
+                (simple-var-ref (position 23:9 23:12) val (position 23:9 23:12))
+                (literal (position 23:16 23:17) 2))
+              (return (position 24:9 24:24)
+                (binary-expr (position 24:16 24:23) +
+                  (simple-var-ref (position 24:16 24:19) val (position 24:16 24:19))
+                  (simple-var-ref (position 24:22 24:23) p (position 24:22 24:23))))))))))
+    (var-def (position 26:5 29:7)
+      (variable (position 26:5 29:7) b (position 26:7 26:8) (type
+        (user-defined-type (position 26:5 26:6) F (position 26:5 26:6))) (expr
+        (lambda (position 26:11 29:6)
+          (function (position 26:11 29:6) $anonFunc$_1 (position <built-in>) (
+            (variable (position 26:20 26:25) p (position 26:24 26:25) (type
+              (value-type (position 26:20 26:23) int)))) (
+            (return-type-desc (position 26:35 26:38)
+              (value-type (position 26:35 26:38) int)))
+            (block-function-body (position 26:39 29:6)
+              (assignment (position 27:9 27:26)
+                (simple-var-ref (position 27:9 27:12) val (position 27:9 27:12))
+                (binary-expr (position 27:15 27:25) +
+                  (simple-var-ref (position 27:15 27:18) val (position 27:15 27:18))
+                  (invocation (position 27:21 27:25) a (position 27:21 27:22) (
+                    (simple-var-ref (position 27:23 27:24) p (position 27:23 27:24))))))
+              (return (position 28:9 28:20)
+                (simple-var-ref (position 28:16 28:19) val (position 28:16 28:19)))))))))
+    (var-def (position 30:5 33:7)
+      (variable (position 30:5 33:7) c (position 30:7 30:8) (type
+        (user-defined-type (position 30:5 30:6) F (position 30:5 30:6))) (expr
+        (lambda (position 30:11 33:6)
+          (function (position 30:11 33:6) $anonFunc$_2 (position <built-in>) (
+            (variable (position 30:20 30:25) p (position 30:24 30:25) (type
+              (value-type (position 30:20 30:23) int)))) (
+            (return-type-desc (position 30:35 30:38)
+              (value-type (position 30:35 30:38) int)))
+            (block-function-body (position 30:39 33:6)
+              (assignment (position 31:9 31:26)
+                (simple-var-ref (position 31:9 31:12) val (position 31:9 31:12))
+                (binary-expr (position 31:15 31:25) +
+                  (invocation (position 31:15 31:19) a (position 31:15 31:16) (
+                    (simple-var-ref (position 31:17 31:18) p (position 31:17 31:18))))
+                  (simple-var-ref (position 31:22 31:25) val (position 31:22 31:25))))
+              (return (position 32:9 32:20)
+                (simple-var-ref (position 32:16 32:19) val (position 32:16 32:19)))))))))
+    (expression-stmt (position 34:5 34:22)
+      (invocation (position 34:5 34:21) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:20) b (position 34:16 34:17) (
+          (literal (position 34:18 34:19) 3))))))
+    (expression-stmt (position 35:5 35:21)
+      (invocation (position 35:5 35:20) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:19) val (position 35:16 35:19)))))
+    (assignment (position 36:5 36:14)
+      (simple-var-ref (position 36:5 36:8) val (position 36:5 36:8))
+      (literal (position 36:11 36:13) 10))
+    (expression-stmt (position 37:5 37:22)
+      (invocation (position 37:5 37:21) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:20) c (position 37:16 37:17) (
+          (literal (position 37:18 37:19) 3))))))
+    (expression-stmt (position 38:5 38:21)
+      (invocation (position 38:5 38:20) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:19) val (position 38:16 38:19)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (compound-assignment *
-      (simple-var-ref val)
-      (literal 2))
-    (return
-      (binary-expr +
-        (simple-var-ref val)
-        (simple-var-ref p)))
+    (compound-assignment (position 23:9 23:18) *
+      (simple-var-ref (position 23:9 23:12) val (position 23:9 23:12))
+      (literal (position 23:16 23:17) 2))
+    (return (position 24:9 24:24)
+      (binary-expr (position 24:16 24:23) +
+        (simple-var-ref (position 24:16 24:19) val (position 24:16 24:19))
+        (simple-var-ref (position 24:22 24:23) p (position 24:22 24:23))))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (assignment
-      (simple-var-ref val)
-      (binary-expr +
-        (simple-var-ref val)
-        (invocation a (
-          (simple-var-ref p)))))
-    (return
-      (simple-var-ref val))
+    (assignment (position 27:9 27:26)
+      (simple-var-ref (position 27:9 27:12) val (position 27:9 27:12))
+      (binary-expr (position 27:15 27:25) +
+        (simple-var-ref (position 27:15 27:18) val (position 27:15 27:18))
+        (invocation (position 27:21 27:25) a (position 27:21 27:22) (
+          (simple-var-ref (position 27:23 27:24) p (position 27:23 27:24))))))
+    (return (position 28:9 28:20)
+      (simple-var-ref (position 28:16 28:19) val (position 28:16 28:19)))
   )
 )
 ($anonFunc$_2
   (bb0 () ()
-    (assignment
-      (simple-var-ref val)
-      (binary-expr +
-        (invocation a (
-          (simple-var-ref p)))
-        (simple-var-ref val)))
-    (return
-      (simple-var-ref val))
+    (assignment (position 31:9 31:26)
+      (simple-var-ref (position 31:9 31:12) val (position 31:9 31:12))
+      (binary-expr (position 31:15 31:25) +
+        (invocation (position 31:15 31:19) a (position 31:15 31:16) (
+          (simple-var-ref (position 31:17 31:18) p (position 31:17 31:18))))
+        (simple-var-ref (position 31:22 31:25) val (position 31:22 31:25))))
+    (return (position 32:9 32:20)
+      (simple-var-ref (position 32:16 32:19) val (position 32:16 32:19)))
   )
 )

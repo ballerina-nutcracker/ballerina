@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
-    (expression-stmt
-      (invocation nothing ()))
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (literal (position 21:16 21:17) 0))))
+    (expression-stmt (position 22:5 22:15)
+      (invocation (position 22:5 22:14) nothing (position 22:5 22:12) ()))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (literal (position 23:16 23:17) 1))))
   )
 )
 (nothing

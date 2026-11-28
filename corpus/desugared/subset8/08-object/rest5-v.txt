@@ -1,65 +1,70 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (type-definition Summer
-    (object-type
-      (method-decl sum (
-        (param a
-          (value-type int))
-        (param b
-          (value-type int))) (
-        (value-type int)))))
-  (class-definition IntAdder
-    (function init () ()
-      (block-function-body))
-    (function sum () (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable total (type
-            (value-type int)) (expr
-            (literal 0))))
-        (var-def
-          (variable $desugar$0 (expr
-            (literal 0))))
-        (var-def
-          (variable $desugar$1 (expr
-            (invocation lang.array length (
-              (simple-var-ref vals))))))
-        (while
-          (binary-expr <
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1))
-          (block-stmt
-            (var-def
-              (variable i (type
-                (value-type int)) (expr
-                (simple-var-ref $desugar$0))))
-            (assignment
-              (simple-var-ref total)
-              (binary-expr +
-                (simple-var-ref total)
-                (index-based-access
-                  (simple-var-ref vals)
-                  (simple-var-ref i))))
-            (assignment
-              (simple-var-ref $desugar$0)
-              (binary-expr +
-                (simple-var-ref $desugar$0)
-                (numeric-literal 1)))))
-        (return
-          (simple-var-ref total)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (user-defined-type Summer)) (expr
-          (new
-            (user-defined-type IntAdder) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sum expr:
-            (simple-var-ref s) (
-            (literal 10)
-            (literal 5)))))))))
+(package (position unknown)
+  (import-package (position 21:1 21:21) ballerina (position 21:8 21:18) io (position 21:18 21:20) (as io (position 21:18 21:20)))
+  (import-package (position unknown) ballerina (position 30:32 30:45) lang (position 30:32 30:45) array (position 30:32 30:45) (as lang.array (position 30:32 30:45)))
+  (type-definition (position 23:1 25:3) Summer (position 23:6 23:12)
+    (object-type (position 23:13 25:2)
+      (method-decl (position 24:5 24:44) sum (
+        (param (position 24:18 24:23) a (position 24:22 24:23)
+          (value-type (position 24:18 24:21) int))
+        (param (position 24:25 24:30) b (position 24:29 24:30)
+          (value-type (position 24:25 24:28) int))) (
+        (value-type (position 24:40 24:43) int)))))
+  (class-definition (position 27:1 35:2) IntAdder (position 27:7 27:15)
+    (function (position 27:1 35:2) init (position <built-in>) () ()
+      (block-function-body (position 27:1 35:2)))
+    (function (position 28:5 34:6) sum (position 28:14 28:17) (
+      (variable (position 28:18 28:29) vals (position 28:25 28:29) (type
+        (value-type (position 28:18 28:21) int)))) (
+      (return-type-desc (position 28:39 28:42)
+        (value-type (position 28:39 28:42) int)))
+      (block-function-body (position 28:43 34:6)
+        (var-def (position 29:9 29:23)
+          (variable (position 29:9 29:23) total (position 29:13 29:18) (type
+            (value-type (position 29:9 29:12) int)) (expr
+            (literal (position 29:21 29:22) 0))))
+        (var-def (position 30:26 30:45)
+          (variable (position 30:26 30:45) $desugar$0 (position <built-in>) (expr
+            (literal (position 30:26 30:27) 0))))
+        (var-def (position 30:26 30:45)
+          (variable (position 30:26 30:45) $desugar$1 (position <built-in>) (expr
+            (invocation (position 30:32 30:45) lang.array (position 30:32 30:45) length (position 30:37 30:43) (
+              (simple-var-ref (position 30:32 30:36) vals (position 30:32 30:36)))))))
+        (while (position 30:26 30:45)
+          (binary-expr (position 30:26 30:45) <
+            (simple-var-ref (position 30:26 30:45) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 30:26 30:45) $desugar$1 (position <built-in>)))
+          (block-stmt (position 30:46 32:10)
+            (var-def (position 30:17 30:22)
+              (variable (position 30:17 30:22) i (position 30:21 30:22) (type
+                (value-type (position 30:17 30:20) int)) (expr
+                (simple-var-ref (position 30:26 30:45) $desugar$0 (position <built-in>)))))
+            (assignment (position 31:13 31:37)
+              (simple-var-ref (position 31:13 31:18) total (position 31:13 31:18))
+              (binary-expr (position 31:21 31:36) +
+                (simple-var-ref (position 31:21 31:26) total (position 31:21 31:26))
+                (index-based-access (position 31:29 31:36)
+                  (simple-var-ref (position 31:29 31:33) vals (position 31:29 31:33))
+                  (simple-var-ref (position 31:34 31:35) i (position 31:34 31:35)))))
+            (assignment (position 30:26 30:45)
+              (simple-var-ref (position 30:26 30:45) $desugar$0 (position <built-in>))
+              (binary-expr (position 30:26 30:45) +
+                (simple-var-ref (position 30:26 30:45) $desugar$0 (position <built-in>))
+                (numeric-literal (position 30:26 30:45) 1))))
+          (on-fail (position 30:26 30:45)))
+        (return (position 33:9 33:22)
+          (simple-var-ref (position 33:16 33:21) total (position 33:16 33:21))))))
+  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 40:2)
+      (var-def (position 38:5 38:31)
+        (variable (position 38:5 38:31) s (position 38:12 38:13) (type
+          (user-defined-type (position 38:5 38:11) Summer (position 38:5 38:11))) (expr
+          (new (position 38:16 38:30)
+            (user-defined-type (position 38:20 38:28) IntAdder (position 38:20 38:28)) ()))))
+      (expression-stmt (position 39:5 39:30)
+        (invocation (position 39:5 39:29) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:28) sum (position 39:18 39:21) expr:
+            (simple-var-ref (position 39:16 39:17) s (position 39:16 39:17)) (
+            (literal (position 39:22 39:24) 10)
+            (literal (position 39:26 39:27) 5)))))))))

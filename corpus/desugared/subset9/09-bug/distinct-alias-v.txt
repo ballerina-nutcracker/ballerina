@@ -1,96 +1,99 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition ParentError
-    (error-type))
-  (type-definition ChildError
-    (user-defined-type ParentError))
-  (type-definition ParentObject
-    (object-type
-      (method-decl id () (
-        (value-type int)))))
-  (type-definition ChildObject
-    (user-defined-type ParentObject))
-  (type-definition ChildClass
-    (user-defined-type ParentClass))
-  (class-definition ParentClass
-    (function init () ()
-      (block-function-body)))
-  (class-definition ParentObjectImpl
-    (function init () ()
-      (block-function-body))
-    (function id () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 0)))))
-  (class-definition ChildObjectImpl
-    (function init () ()
-      (block-function-body))
-    (function id () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable childError (type
-          (user-defined-type ChildError)) (expr
-          (error-constructor-expr
-            (user-defined-type ChildError) (
-            (literal child))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref childError)
-            (user-defined-type ParentError)))))
-      (var-def
-        (variable parentError (type
-          (user-defined-type ParentError)) (expr
-          (error-constructor-expr
-            (user-defined-type ParentError) (
-            (literal parent))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref parentError)
-            (user-defined-type ChildError)))))
-      (var-def
-        (variable childObject (type
-          (user-defined-type ChildObject)) (expr
-          (new
-            (user-defined-type ChildObjectImpl) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref childObject)
-            (user-defined-type ParentObject)))))
-      (var-def
-        (variable parentObject (type
-          (user-defined-type ParentObject)) (expr
-          (new
-            (user-defined-type ParentObjectImpl) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref parentObject)
-            (user-defined-type ChildObject)))))
-      (var-def
-        (variable childClass (type
-          (user-defined-type ChildClass)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref childClass)
-            (user-defined-type ParentClass)))))
-      (var-def
-        (variable parentClass (type
-          (user-defined-type ParentClass)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref parentClass)
-            (user-defined-type ChildClass))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:33) ParentError (position 18:6 18:17)
+    (error-type (position 18:27 18:32)))
+  (type-definition (position 19:1 19:38) ChildError (position 19:6 19:16)
+    (user-defined-type (position 19:26 19:37) ParentError (position 19:26 19:37)))
+  (type-definition (position 21:1 23:3) ParentObject (position 21:6 21:18)
+    (object-type (position 21:28 23:2)
+      (method-decl (position 22:5 22:31) id () (
+        (value-type (position 22:27 22:30) int)))))
+  (type-definition (position 25:1 25:40) ChildObject (position 25:6 25:17)
+    (user-defined-type (position 25:27 25:39) ParentObject (position 25:27 25:39)))
+  (type-definition (position 30:1 30:38) ChildClass (position 30:6 30:16)
+    (user-defined-type (position 30:26 30:37) ParentClass (position 30:26 30:37)))
+  (class-definition (position 27:1 28:2) ParentClass (position 27:7 27:18)
+    (function (position 27:1 28:2) init (position <built-in>) () ()
+      (block-function-body (position 27:1 28:2))))
+  (class-definition (position 32:1 38:2) ParentObjectImpl (position 32:7 32:23)
+    (function (position 32:1 38:2) init (position <built-in>) () ()
+      (block-function-body (position 32:1 38:2)))
+    (function (position 35:5 37:6) id (position 35:14 35:16) () (
+      (return-type-desc (position 35:27 35:30)
+        (value-type (position 35:27 35:30) int)))
+      (block-function-body (position 35:31 37:6)
+        (return (position 36:9 36:18)
+          (literal (position 36:16 36:17) 0)))))
+  (class-definition (position 40:1 46:2) ChildObjectImpl (position 40:7 40:22)
+    (function (position 40:1 46:2) init (position <built-in>) () ()
+      (block-function-body (position 40:1 46:2)))
+    (function (position 43:5 45:6) id (position 43:14 43:16) () (
+      (return-type-desc (position 43:27 43:30)
+        (value-type (position 43:27 43:30) int)))
+      (block-function-body (position 43:31 45:6)
+        (return (position 44:9 44:18)
+          (literal (position 44:16 44:17) 1)))))
+  (function (position 48:1 66:2) main (position 48:17 48:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 48:24 66:2)
+      (var-def (position 49:5 49:55)
+        (variable (position 49:5 49:55) childError (position 49:16 49:26) (type
+          (user-defined-type (position 49:5 49:15) ChildError (position 49:5 49:15))) (expr
+          (error-constructor-expr (position 49:29 49:54)
+            (user-defined-type (position 49:35 49:45) ChildError (position 49:35 49:45)) (
+            (literal (position 49:46 49:53) child))))))
+      (expression-stmt (position 50:5 50:43)
+        (invocation (position 50:5 50:42) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (type-test-expr is (position 50:16 50:41)
+            (simple-var-ref (position 50:16 50:26) childError (position 50:16 50:26))
+            (user-defined-type (position 50:30 50:41) ParentError (position 50:30 50:41))))))
+      (var-def (position 52:5 52:59)
+        (variable (position 52:5 52:59) parentError (position 52:17 52:28) (type
+          (user-defined-type (position 52:5 52:16) ParentError (position 52:5 52:16))) (expr
+          (error-constructor-expr (position 52:31 52:58)
+            (user-defined-type (position 52:37 52:48) ParentError (position 52:37 52:48)) (
+            (literal (position 52:49 52:57) parent))))))
+      (expression-stmt (position 53:5 53:43)
+        (invocation (position 53:5 53:42) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (type-test-expr is (position 53:16 53:41)
+            (simple-var-ref (position 53:16 53:27) parentError (position 53:16 53:27))
+            (user-defined-type (position 53:31 53:41) ChildError (position 53:31 53:41))))))
+      (var-def (position 55:5 55:53)
+        (variable (position 55:5 55:53) childObject (position 55:17 55:28) (type
+          (user-defined-type (position 55:5 55:16) ChildObject (position 55:5 55:16))) (expr
+          (new (position 55:31 55:52)
+            (user-defined-type (position 55:35 55:50) ChildObjectImpl (position 55:35 55:50)) ()))))
+      (expression-stmt (position 56:5 56:45)
+        (invocation (position 56:5 56:44) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (type-test-expr is (position 56:16 56:43)
+            (simple-var-ref (position 56:16 56:27) childObject (position 56:16 56:27))
+            (user-defined-type (position 56:31 56:43) ParentObject (position 56:31 56:43))))))
+      (var-def (position 58:5 58:56)
+        (variable (position 58:5 58:56) parentObject (position 58:18 58:30) (type
+          (user-defined-type (position 58:5 58:17) ParentObject (position 58:5 58:17))) (expr
+          (new (position 58:33 58:55)
+            (user-defined-type (position 58:37 58:53) ParentObjectImpl (position 58:37 58:53)) ()))))
+      (expression-stmt (position 59:5 59:45)
+        (invocation (position 59:5 59:44) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (type-test-expr is (position 59:16 59:43)
+            (simple-var-ref (position 59:16 59:28) parentObject (position 59:16 59:28))
+            (user-defined-type (position 59:32 59:43) ChildObject (position 59:32 59:43))))))
+      (var-def (position 61:5 61:33)
+        (variable (position 61:5 61:33) childClass (position 61:16 61:26) (type
+          (user-defined-type (position 61:5 61:15) ChildClass (position 61:5 61:15))) (expr
+          (new (position 61:29 61:32) ()))))
+      (expression-stmt (position 62:5 62:43)
+        (invocation (position 62:5 62:42) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (type-test-expr is (position 62:16 62:41)
+            (simple-var-ref (position 62:16 62:26) childClass (position 62:16 62:26))
+            (user-defined-type (position 62:30 62:41) ParentClass (position 62:30 62:41))))))
+      (var-def (position 64:5 64:35)
+        (variable (position 64:5 64:35) parentClass (position 64:17 64:28) (type
+          (user-defined-type (position 64:5 64:16) ParentClass (position 64:5 64:16))) (expr
+          (new (position 64:31 64:34) ()))))
+      (expression-stmt (position 65:5 65:43)
+        (invocation (position 65:5 65:42) io (position 65:5 65:7) println (position 65:8 65:15) (
+          (type-test-expr is (position 65:16 65:41)
+            (simple-var-ref (position 65:16 65:27) parentClass (position 65:16 65:27))
+            (user-defined-type (position 65:31 65:41) ChildClass (position 65:31 65:41)))))))))

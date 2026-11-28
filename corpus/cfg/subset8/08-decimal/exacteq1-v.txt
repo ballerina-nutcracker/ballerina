@@ -1,51 +1,51 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 1)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (unary-expr -
-            (literal 9.999999999999999999999999999999999E+6144))
-          (unary-expr -
-            (literal 9.999999999999999999999999999999999E+6144))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0.000001)
-          (literal 0.000001)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 1.0)
-          (literal 1.00)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0.0)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 0.00000100)
-          (literal 0.000001)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 1E-6142)
-          (literal 1.0E-6142)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (literal 1.00E+5)
-          (literal 1.0E+5)))))
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:25) ===
+          (literal (position 20:16 20:18) 1)
+          (literal (position 20:23 20:25) 1)))))
+    (expression-stmt (position 21:5 21:27)
+      (invocation (position 21:5 21:26) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:25) ===
+          (literal (position 21:16 21:18) 0)
+          (literal (position 21:23 21:25) 0)))))
+    (expression-stmt (position 22:5 22:107)
+      (invocation (position 22:5 22:106) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:105) ===
+          (unary-expr (position 22:16 22:58) -
+            (literal (position 22:17 22:58) 9.999999999999999999999999999999999E+6144))
+          (unary-expr (position 22:63 22:105) -
+            (literal (position 22:64 22:105) 9.999999999999999999999999999999999E+6144))))))
+    (expression-stmt (position 23:5 23:41)
+      (invocation (position 23:5 23:40) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:39) ===
+          (literal (position 23:16 23:25) 0.000001)
+          (literal (position 23:30 23:39) 0.000001)))))
+    (expression-stmt (position 24:5 24:32)
+      (invocation (position 24:5 24:31) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:30) ===
+          (literal (position 24:16 24:20) 1.0)
+          (literal (position 24:25 24:30) 1.00)))))
+    (expression-stmt (position 25:5 25:29)
+      (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:27) ===
+          (literal (position 25:16 25:20) 0.0)
+          (literal (position 25:25 25:27) 0)))))
+    (expression-stmt (position 26:5 26:43)
+      (invocation (position 26:5 26:42) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:41) ===
+          (literal (position 26:16 26:27) 0.00000100)
+          (literal (position 26:32 26:41) 0.000001)))))
+    (expression-stmt (position 27:5 27:40)
+      (invocation (position 27:5 27:39) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:38) ===
+          (literal (position 27:16 27:24) 1E-6142)
+          (literal (position 27:29 27:38) 1.0E-6142)))))
+    (expression-stmt (position 28:5 28:34)
+      (invocation (position 28:5 28:33) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:32) !==
+          (literal (position 28:16 28:22) 1.00E+5)
+          (literal (position 28:27 28:32) 1.0E+5)))))
   )
 )

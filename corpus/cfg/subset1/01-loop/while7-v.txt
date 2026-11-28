@@ -1,98 +1,98 @@
 (isSquareNumber
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 40:5 40:15)
+      (variable (position 40:5 40:15) i (position 40:9 40:10) (type
+        (value-type (position 40:5 40:8) int)) (expr
+        (literal (position 40:13 40:14) 0))))
   )
   (bb1 (bb0 bb5) (bb2 bb3)
-    (binary-expr <=
-      (simple-var-ref i)
-      (simple-var-ref x))
+    (binary-expr (position 41:11 41:17) <=
+      (simple-var-ref (position 41:11 41:12) i (position 41:11 41:12))
+      (simple-var-ref (position 41:16 41:17) x (position 41:16 41:17)))
   )
   (bb2 (bb1) (bb4 bb6)
-    (group-expr
-      (binary-expr ==
-        (binary-expr *
-          (simple-var-ref i)
-          (simple-var-ref i))
-        (simple-var-ref x)))
+    (group-expr (position 42:12 42:22)
+      (binary-expr (position 42:13 42:21) ==
+        (binary-expr (position 42:13 42:16) *
+          (simple-var-ref (position 42:13 42:14) i (position 42:13 42:14))
+          (simple-var-ref (position 42:15 42:16) i (position 42:15 42:16)))
+        (simple-var-ref (position 42:20 42:21) x (position 42:20 42:21))))
   )
   (bb3 (bb1) ()
-    (return
-      (literal false))
+    (return (position 50:5 50:18)
+      (literal (position 50:12 50:17) false))
   )
   (bb4 (bb2) ()
-    (return
-      (literal true))
+    (return (position 43:13 43:25)
+      (literal (position 43:20 43:24) true))
   )
   (bb5 (bb8) (bb1)
-    (assignment
-      (simple-var-ref i)
-      (binary-expr +
-        (simple-var-ref i)
-        (literal 1)))
+    (assignment (position 47:9 47:19)
+      (simple-var-ref (position 47:9 47:10) i (position 47:9 47:10))
+      (binary-expr (position 47:13 47:18) +
+        (simple-var-ref (position 47:13 47:14) i (position 47:13 47:14))
+        (literal (position 47:17 47:18) 1)))
   )
   (bb6 (bb2) (bb7 bb8)
-    (group-expr
-      (binary-expr >
-        (binary-expr *
-          (simple-var-ref i)
-          (simple-var-ref i))
-        (simple-var-ref x)))
+    (group-expr (position 44:19 44:28)
+      (binary-expr (position 44:20 44:27) >
+        (binary-expr (position 44:20 44:23) *
+          (simple-var-ref (position 44:20 44:21) i (position 44:20 44:21))
+          (simple-var-ref (position 44:22 44:23) i (position 44:22 44:23)))
+        (simple-var-ref (position 44:26 44:27) x (position 44:26 44:27))))
   )
   (bb7 (bb6) ()
-    (return
-      (literal false))
+    (return (position 45:13 45:26)
+      (literal (position 45:20 45:25) false))
   )
   (bb8 (bb6) (bb5))
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printClosestSquareNum (
-        (literal 1))))
-    (expression-stmt
-      (invocation printClosestSquareNum (
-        (literal 0))))
-    (expression-stmt
-      (invocation printClosestSquareNum (
-        (literal 5))))
-    (expression-stmt
-      (invocation printClosestSquareNum (
-        (literal 17))))
+    (expression-stmt (position 22:5 22:30)
+      (invocation (position 22:5 22:29) printClosestSquareNum (position 22:5 22:26) (
+        (literal (position 22:27 22:28) 1))))
+    (expression-stmt (position 23:5 23:30)
+      (invocation (position 23:5 23:29) printClosestSquareNum (position 23:5 23:26) (
+        (literal (position 23:27 23:28) 0))))
+    (expression-stmt (position 24:5 24:30)
+      (invocation (position 24:5 24:29) printClosestSquareNum (position 24:5 24:26) (
+        (literal (position 24:27 24:28) 5))))
+    (expression-stmt (position 25:5 25:31)
+      (invocation (position 25:5 25:30) printClosestSquareNum (position 25:5 25:26) (
+        (literal (position 25:27 25:29) 17))))
   )
 )
 (printClosestSquareNum
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
+    (var-def (position 29:5 29:15)
+      (variable (position 29:5 29:15) i (position 29:9 29:10) (type
+        (value-type (position 29:5 29:8) int)) (expr
+        (simple-var-ref (position 29:13 29:14) x (position 29:13 29:14)))))
   )
   (bb1 (bb0 bb5) (bb2 bb3)
-    (binary-expr >=
-      (simple-var-ref i)
-      (literal 0))
+    (binary-expr (position 30:11 30:17) >=
+      (simple-var-ref (position 30:11 30:12) i (position 30:11 30:12))
+      (literal (position 30:16 30:17) 0))
   )
   (bb2 (bb1) (bb4 bb5)
-    (group-expr
-      (invocation isSquareNumber (
-        (simple-var-ref i))))
+    (group-expr (position 31:12 31:31)
+      (invocation (position 31:13 31:30) isSquareNumber (position 31:13 31:27) (
+        (simple-var-ref (position 31:28 31:29) i (position 31:28 31:29)))))
   )
   (bb3 (bb1) ())
   (bb4 (bb2) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
-    (return
-      (literal <nil>))
+    (expression-stmt (position 32:13 32:27)
+      (invocation (position 32:13 32:26) io (position 32:13 32:15) println (position 32:16 32:23) (
+        (simple-var-ref (position 32:24 32:25) i (position 32:24 32:25)))))
+    (return (position 33:13 33:20)
+      (literal (position 33:13 33:20) <nil>))
   )
   (bb5 (bb2) (bb1)
-    (assignment
-      (simple-var-ref i)
-      (binary-expr -
-        (simple-var-ref i)
-        (literal 1)))
+    (assignment (position 35:9 35:19)
+      (simple-var-ref (position 35:9 35:10) i (position 35:9 35:10))
+      (binary-expr (position 35:13 35:18) -
+        (simple-var-ref (position 35:13 35:14) i (position 35:13 35:14))
+        (literal (position 35:17 35:18) 1)))
   )
 )

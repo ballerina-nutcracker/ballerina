@@ -1,263 +1,269 @@
 (Buffer
   (init
     (bb0 () ()
-      (var-def
-        (variable count (type
-          (value-type int)) (expr
-          (literal 2))))
-      (assignment
-        (field-based-access count
-          (simple-var-ref self))
-        (simple-var-ref count))
+      (var-def (position 26:9 26:23)
+        (variable (position 26:9 26:23) count (position 26:13 26:18) (type
+          (value-type (position 26:9 26:12) int)) (expr
+          (literal (position 26:21 26:22) 2))))
+      (assignment (position 27:9 27:28)
+        (field-based-access (position 27:9 27:19) count (position 27:14 27:19)
+          (simple-var-ref (position 27:9 27:13) self (position 27:9 27:13)))
+        (simple-var-ref (position 27:22 27:27) count (position 27:22 27:27)))
     )
   )
   (capture
     (bb0 () ()
-      (var-def
-        (variable count (type
-          (value-type int)) (expr
-          (literal 3))))
-      (var-def
-        (variable next (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type int))
-              (block-function-body
-                (compound-assignment +
-                  (simple-var-ref count)
-                  (literal 1))
-                (compound-assignment +
-                  (field-based-access count
-                    (simple-var-ref self))
-                  (literal 10))
-                (return
-                  (simple-var-ref count))))))))
-      (var-def
-        (variable result (type
-          (value-type int)) (expr
-          (invocation next ()))))
-      (return
-        (list-constructor-expr
-          (simple-var-ref result)
-          (simple-var-ref count)
-          (field-based-access count
-            (simple-var-ref self))))
+      (var-def (position 37:9 37:23)
+        (variable (position 37:9 37:23) count (position 37:13 37:18) (type
+          (value-type (position 37:9 37:12) int)) (expr
+          (literal (position 37:21 37:22) 3))))
+      (var-def (position 38:9 42:11)
+        (variable (position 38:9 42:11) next (position 38:33 38:37) (type
+          (function-type (position 38:9 38:32) () (
+            (value-type (position 38:29 38:32) int)))) (expr
+          (lambda (position 38:40 42:10)
+            (function (position 38:40 42:10) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 38:60 38:63)
+                (value-type (position 38:60 38:63) int)))
+              (block-function-body (position 38:64 42:10)
+                (compound-assignment (position 39:13 39:24) +
+                  (simple-var-ref (position 39:13 39:18) count (position 39:13 39:18))
+                  (literal (position 39:22 39:23) 1))
+                (compound-assignment (position 40:13 40:30) +
+                  (field-based-access (position 40:13 40:23) count (position 40:18 40:23)
+                    (simple-var-ref (position 40:13 40:17) self (position 40:13 40:17)))
+                  (literal (position 40:27 40:29) 10))
+                (return (position 41:13 41:26)
+                  (simple-var-ref (position 41:20 41:25) count (position 41:20 41:25)))))))))
+      (var-def (position 43:9 43:29)
+        (variable (position 43:9 43:29) result (position 43:13 43:19) (type
+          (value-type (position 43:9 43:12) int)) (expr
+          (invocation (position 43:22 43:28) next (position 43:22 43:26) ()))))
+      (return (position 44:9 44:44)
+        (list-constructor-expr (position 44:16 44:43)
+          (simple-var-ref (position 44:17 44:23) result (position 44:17 44:23))
+          (simple-var-ref (position 44:25 44:30) count (position 44:25 44:30))
+          (field-based-access (position 44:32 44:42) count (position 44:37 44:42)
+            (simple-var-ref (position 44:32 44:36) self (position 44:32 44:36)))))
     )
   )
   (lambdas
     (bb0 () ()
-      (var-def
-        (variable required (type
-          (function-type (
-            (value-type int)) (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_1 (
-              (variable value (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (simple-var-ref value)
-                    (field-based-access value
-                      (simple-var-ref self))))))))))
-      (var-def
-        (variable rest (type
-          (function-type (
-            (function-type-param
-            (value-type int))) (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_2 () (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (invocation lang.array length (
-                      (simple-var-ref values)))
-                    (field-based-access values
-                      (simple-var-ref self))))))))))
-      (return
-        (binary-expr +
-          (invocation required (
-            (literal 5)))
-          (invocation rest (
-            (literal 1)
-            (literal 2)))))
+      (var-def (position 48:9 50:11)
+        (variable (position 48:9 50:11) required (position 48:36 48:44) (type
+          (function-type (position 48:9 48:35) (
+            (function-type-param (position 48:19 48:22)
+              (value-type (position 48:19 48:22) int))) (
+            (value-type (position 48:32 48:35) int)))) (expr
+          (lambda (position 48:47 50:10)
+            (function (position 48:47 50:10) $anonFunc$_1 (position <built-in>) (
+              (variable (position 48:57 48:66) value (position 48:61 48:66) (type
+                (value-type (position 48:57 48:60) int)))) (
+              (return-type-desc (position 48:76 48:79)
+                (value-type (position 48:76 48:79) int)))
+              (block-function-body (position 48:80 50:10)
+                (return (position 49:13 49:39)
+                  (binary-expr (position 49:20 49:38) +
+                    (simple-var-ref (position 49:20 49:25) value (position 49:20 49:25))
+                    (field-based-access (position 49:28 49:38) value (position 49:33 49:38)
+                      (simple-var-ref (position 49:28 49:32) self (position 49:28 49:32)))))))))))
+      (var-def (position 51:9 53:11)
+        (variable (position 51:9 53:11) rest (position 51:39 51:43) (type
+          (function-type (position 51:9 51:38) (
+            (function-type-param (position 51:19 51:25)
+              (value-type (position 51:19 51:22) int))) (
+            (value-type (position 51:35 51:38) int)))) (expr
+          (lambda (position 51:46 53:10)
+            (function (position 51:46 53:10) $anonFunc$_2 (position <built-in>) (
+              (variable (position 51:56 51:69) values (position 51:63 51:69) (type
+                (value-type (position 51:56 51:59) int)))) (
+              (return-type-desc (position 51:79 51:82)
+                (value-type (position 51:79 51:82) int)))
+              (block-function-body (position 51:83 53:10)
+                (return (position 52:13 52:50)
+                  (binary-expr (position 52:20 52:49) +
+                    (invocation (position 52:20 52:35) lang.array (position 52:20 52:35) length (position 52:27 52:33) (
+                      (simple-var-ref (position 52:20 52:26) values (position 52:20 52:26))))
+                    (field-based-access (position 52:38 52:49) values (position 52:43 52:49)
+                      (simple-var-ref (position 52:38 52:42) self (position 52:38 52:42)))))))))))
+      (return (position 54:9 54:41)
+        (binary-expr (position 54:16 54:40) +
+          (invocation (position 54:16 54:27) required (position 54:16 54:24) (
+            (literal (position 54:25 54:26) 5)))
+          (invocation (position 54:30 54:40) rest (position 54:30 54:34) (
+            (literal (position 54:35 54:36) 1)
+            (literal (position 54:38 54:39) 2)))))
     )
   )
   (loop
     (bb0 () (bb1)
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (literal 0))))
+      (var-def (position 58:9 58:23)
+        (variable (position 58:9 58:23) total (position 58:13 58:18) (type
+          (value-type (position 58:9 58:12) int)) (expr
+          (literal (position 58:21 58:22) 0))))
     )
     (bb1 (bb0 bb2) (bb2 bb3)
-      (list-constructor-expr
-        (literal 1)
-        (literal 2))
-      (var-def
-        (variable item (type
-          (value-type int))))
+      (list-constructor-expr (position 59:29 59:35)
+        (literal (position 59:30 59:31) 1)
+        (literal (position 59:33 59:34) 2))
+      (var-def (position 59:17 59:25)
+        (variable (position 59:17 59:25) item (position 59:21 59:25) (type
+          (value-type (position 59:17 59:20) int))))
     )
     (bb2 (bb1) (bb1)
-      (compound-assignment +
-        (simple-var-ref total)
-        (simple-var-ref item))
-      (compound-assignment +
-        (field-based-access item
-          (simple-var-ref self))
-        (literal 10))
+      (compound-assignment (position 60:13 60:27) +
+        (simple-var-ref (position 60:13 60:18) total (position 60:13 60:18))
+        (simple-var-ref (position 60:22 60:26) item (position 60:22 60:26)))
+      (compound-assignment (position 61:13 61:29) +
+        (field-based-access (position 61:13 61:22) item (position 61:18 61:22)
+          (simple-var-ref (position 61:13 61:17) self (position 61:13 61:17)))
+        (literal (position 61:26 61:28) 10))
     )
     (bb3 (bb1) ()
-      (return
-        (binary-expr +
-          (simple-var-ref total)
-          (field-based-access item
-            (simple-var-ref self))))
+      (return (position 63:9 63:34)
+        (binary-expr (position 63:16 63:33) +
+          (simple-var-ref (position 63:16 63:21) total (position 63:16 63:21))
+          (field-based-access (position 63:24 63:33) item (position 63:29 63:33)
+            (simple-var-ref (position 63:24 63:28) self (position 63:24 63:28)))))
     )
   )
   (take
     (bb0 () ()
-      (var-def
-        (variable lexeme (type
-          (value-type string)) (expr
-          (field-based-access lexeme
-            (simple-var-ref self)))))
-      (assignment
-        (field-based-access lexeme
-          (simple-var-ref self))
-        (literal ))
-      (return
-        (simple-var-ref lexeme))
+      (var-def (position 31:9 31:37)
+        (variable (position 31:9 31:37) lexeme (position 31:16 31:22) (type
+          (value-type (position 31:9 31:15) string)) (expr
+          (field-based-access (position 31:25 31:36) lexeme (position 31:30 31:36)
+            (simple-var-ref (position 31:25 31:29) self (position 31:25 31:29))))))
+      (assignment (position 32:9 32:26)
+        (field-based-access (position 32:9 32:20) lexeme (position 32:14 32:20)
+          (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+        (literal (position 32:23 32:25) ))
+      (return (position 33:9 33:23)
+        (simple-var-ref (position 33:16 33:22) lexeme (position 33:16 33:22)))
     )
   )
 )
 (Child
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access inherited
-          (simple-var-ref self))
-        (literal 7))
+      (assignment (position 75:9 75:28)
+        (field-based-access (position 75:9 75:23) inherited (position 75:14 75:23)
+          (simple-var-ref (position 75:9 75:13) self (position 75:9 75:13)))
+        (literal (position 75:26 75:27) 7))
     )
   )
   (read
     (bb0 () ()
-      (var-def
-        (variable inherited (type
-          (value-type int)) (expr
-          (literal 9))))
-      (return
-        (binary-expr +
-          (simple-var-ref inherited)
-          (field-based-access inherited
-            (simple-var-ref self))))
+      (var-def (position 79:9 79:27)
+        (variable (position 79:9 79:27) inherited (position 79:13 79:22) (type
+          (value-type (position 79:9 79:12) int)) (expr
+          (literal (position 79:25 79:26) 9))))
+      (return (position 80:9 80:43)
+        (binary-expr (position 80:16 80:42) +
+          (simple-var-ref (position 80:16 80:25) inherited (position 80:16 80:25))
+          (field-based-access (position 80:28 80:42) inherited (position 80:33 80:42)
+            (simple-var-ref (position 80:28 80:32) self (position 80:28 80:32)))))
     )
   )
 )
 (Resource
   (Resource.$resource$get$0
     (bb0 () ()
-      (var-def
-        (variable count (type
-          (value-type int)) (expr
-          (literal 2))))
-      (return
-        (binary-expr +
-          (simple-var-ref count)
-          (field-based-access count
-            (simple-var-ref self))))
+      (var-def (position 88:9 88:23)
+        (variable (position 88:9 88:23) count (position 88:13 88:18) (type
+          (value-type (position 88:9 88:12) int)) (expr
+          (literal (position 88:21 88:22) 2))))
+      (return (position 89:9 89:35)
+        (binary-expr (position 89:16 89:34) +
+          (simple-var-ref (position 89:16 89:21) count (position 89:16 89:21))
+          (field-based-access (position 89:24 89:34) count (position 89:29 89:34)
+            (simple-var-ref (position 89:24 89:28) self (position 89:24 89:28)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable buffer (type
-        (user-defined-type Buffer)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access count
-          (simple-var-ref buffer)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation take expr:
-          (simple-var-ref buffer) ()))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (field-based-access lexeme
-            (simple-var-ref buffer))
-          (literal )))))
-    (expression-stmt
-      (invocation io println (
-        (invocation capture expr:
-          (simple-var-ref buffer) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lambdas expr:
-          (simple-var-ref buffer) ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation loop expr:
-          (simple-var-ref buffer) ()))))
-    (var-def
-      (variable child (type
-        (user-defined-type Child)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation read expr:
-          (simple-var-ref child) ()))))
-    (var-def
-      (variable clientValue (type
-        (user-defined-type Resource)) (expr
-        (new ()))))
-    (var-def
-      (variable result (type
-        (value-type int)) (expr
-        (client-resource-access get expr:
-          (simple-var-ref clientValue) name:value))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 94:5 94:25)
+      (variable (position 94:5 94:25) buffer (position 94:12 94:18) (type
+        (user-defined-type (position 94:5 94:11) Buffer (position 94:5 94:11))) (expr
+        (new (position 94:21 94:24) ()))))
+    (expression-stmt (position 95:5 95:30)
+      (invocation (position 95:5 95:29) io (position 95:5 95:7) println (position 95:8 95:15) (
+        (field-based-access (position 95:16 95:28) count (position 95:23 95:28)
+          (simple-var-ref (position 95:16 95:22) buffer (position 95:16 95:22))))))
+    (expression-stmt (position 96:5 96:31)
+      (invocation (position 96:5 96:30) io (position 96:5 96:7) println (position 96:8 96:15) (
+        (invocation (position 96:16 96:29) take (position 96:23 96:27) expr:
+          (simple-var-ref (position 96:16 96:22) buffer (position 96:16 96:22)) ()))))
+    (expression-stmt (position 97:5 97:37)
+      (invocation (position 97:5 97:36) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (binary-expr (position 97:16 97:35) ==
+          (field-based-access (position 97:16 97:29) lexeme (position 97:23 97:29)
+            (simple-var-ref (position 97:16 97:22) buffer (position 97:16 97:22)))
+          (literal (position 97:33 97:35) )))))
+    (expression-stmt (position 98:5 98:34)
+      (invocation (position 98:5 98:33) io (position 98:5 98:7) println (position 98:8 98:15) (
+        (invocation (position 98:16 98:32) capture (position 98:23 98:30) expr:
+          (simple-var-ref (position 98:16 98:22) buffer (position 98:16 98:22)) ()))))
+    (expression-stmt (position 99:5 99:34)
+      (invocation (position 99:5 99:33) io (position 99:5 99:7) println (position 99:8 99:15) (
+        (invocation (position 99:16 99:32) lambdas (position 99:23 99:30) expr:
+          (simple-var-ref (position 99:16 99:22) buffer (position 99:16 99:22)) ()))))
+    (expression-stmt (position 100:5 100:31)
+      (invocation (position 100:5 100:30) io (position 100:5 100:7) println (position 100:8 100:15) (
+        (invocation (position 100:16 100:29) loop (position 100:23 100:27) expr:
+          (simple-var-ref (position 100:16 100:22) buffer (position 100:16 100:22)) ()))))
+    (var-def (position 101:5 101:23)
+      (variable (position 101:5 101:23) child (position 101:11 101:16) (type
+        (user-defined-type (position 101:5 101:10) Child (position 101:5 101:10))) (expr
+        (new (position 101:19 101:22) ()))))
+    (expression-stmt (position 102:5 102:30)
+      (invocation (position 102:5 102:29) io (position 102:5 102:7) println (position 102:8 102:15) (
+        (invocation (position 102:16 102:28) read (position 102:22 102:26) expr:
+          (simple-var-ref (position 102:16 102:21) child (position 102:16 102:21)) ()))))
+    (var-def (position 103:5 103:32)
+      (variable (position 103:5 103:32) clientValue (position 103:14 103:25) (type
+        (user-defined-type (position 103:5 103:13) Resource (position 103:5 103:13))) (expr
+        (new (position 103:28 103:31) ()))))
+    (var-def (position 104:5 104:38)
+      (variable (position 104:5 104:38) result (position 104:9 104:15) (type
+        (value-type (position 104:5 104:8) int)) (expr
+        (client-resource-access (position 104:18 104:37) get expr:
+          (simple-var-ref (position 104:18 104:29) clientValue (position 104:18 104:29)) name:value (position 104:32 104:37)))))
+    (expression-stmt (position 105:5 105:24)
+      (invocation (position 105:5 105:23) io (position 105:5 105:7) println (position 105:8 105:15) (
+        (simple-var-ref (position 105:16 105:22) result (position 105:16 105:22)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref count)
-      (literal 1))
-    (compound-assignment +
-      (field-based-access count
-        (simple-var-ref self))
-      (literal 10))
-    (return
-      (simple-var-ref count))
+    (compound-assignment (position 39:13 39:24) +
+      (simple-var-ref (position 39:13 39:18) count (position 39:13 39:18))
+      (literal (position 39:22 39:23) 1))
+    (compound-assignment (position 40:13 40:30) +
+      (field-based-access (position 40:13 40:23) count (position 40:18 40:23)
+        (simple-var-ref (position 40:13 40:17) self (position 40:13 40:17)))
+      (literal (position 40:27 40:29) 10))
+    (return (position 41:13 41:26)
+      (simple-var-ref (position 41:20 41:25) count (position 41:20 41:25)))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref value)
-        (field-based-access value
-          (simple-var-ref self))))
+    (return (position 49:13 49:39)
+      (binary-expr (position 49:20 49:38) +
+        (simple-var-ref (position 49:20 49:25) value (position 49:20 49:25))
+        (field-based-access (position 49:28 49:38) value (position 49:33 49:38)
+          (simple-var-ref (position 49:28 49:32) self (position 49:28 49:32)))))
   )
 )
 ($anonFunc$_2
   (bb0 () ()
-    (return
-      (binary-expr +
-        (invocation lang.array length (
-          (simple-var-ref values)))
-        (field-based-access values
-          (simple-var-ref self))))
+    (return (position 52:13 52:50)
+      (binary-expr (position 52:20 52:49) +
+        (invocation (position 52:20 52:35) lang.array (position 52:20 52:35) length (position 52:27 52:33) (
+          (simple-var-ref (position 52:20 52:26) values (position 52:20 52:26))))
+        (field-based-access (position 52:38 52:49) values (position 52:43 52:49)
+          (simple-var-ref (position 52:38 52:42) self (position 52:38 52:42)))))
   )
 )

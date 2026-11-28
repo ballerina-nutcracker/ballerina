@@ -1,35 +1,35 @@
 (alwaysErr
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal original error))))
+    (return (position 33:5 33:36)
+      (error-constructor-expr (position 33:12 33:35) (
+        (literal (position 33:18 33:34) original error))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable result (type
-        (union-type
-          (error-type)
-          (value-type null))) (expr
-        (trap-expr
-          (invocation nestedScopeCheckpanic ())))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 20:5 20:50)
+      (variable (position 20:5 20:50) result (position 20:12 20:18) (type
+        (union-type (position 20:5 20:11)
+          (error-type (position 20:5 20:10))
+          (value-type (position 20:10 20:11) null))) (expr
+        (trap-expr (position 20:21 20:49)
+          (invocation (position 20:26 20:49) nestedScopeCheckpanic (position 20:26 20:47) ())))))
+    (expression-stmt (position 21:5 21:24)
+      (invocation (position 21:5 21:23) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:22) result (position 21:16 21:22)))))
   )
 )
 (nestedScopeCheckpanic
   (bb0 () (bb1)
-    (literal true)
+    (literal (position 25:8 25:12) true)
   )
   (bb1 (bb0) (bb2)
-    (literal true)
+    (literal (position 26:12 26:16) true)
   )
   (bb2 (bb1) (bb3)
-    (expression-stmt
-      (check-panicked-expr
-        (invocation alwaysErr ())))
+    (expression-stmt (position 27:13 27:36)
+      (check-panicked-expr (position 27:13 27:35)
+        (invocation (position 27:24 27:35) alwaysErr (position 27:24 27:33) ())))
   )
   (bb3 (bb2) (bb4))
   (bb4 (bb3) ())

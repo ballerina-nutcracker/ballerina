@@ -1,36 +1,37 @@
-(package
-  (import-package ballerina lang float (as float))
-  (import-package ballerina io (as io))
-  (type-definition Color enum
-    (union-type
-      (user-defined-type RED)
-      (user-defined-type GREEN)))
-  (type-definition R
-    (record-type
-      (field c
-        (user-defined-type Color)
-        (simple-var-ref GREEN))
-      (field pi
-        (value-type float)
-        (simple-var-ref float PI))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"c":"GREEN","pi":3.141592653589793}))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (index-based-access
-              (literal {"c":"GREEN","pi":3.141592653589793})
-              (literal c))
-            (literal GREEN)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal GREEN))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (numeric-literal 3.141592653589793)))))
+(package (position unknown)
+  (import-package (position 18:1 18:30) ballerina (position 18:8 18:18) lang (position 18:18 18:22) float (position 18:23 18:29) (as float (position 18:23 18:29)))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 20:1 23:2) Color (position 20:6 20:11) enum
+    (union-type (position 20:1 23:2)
+      (user-defined-type (position 21:5 21:8) RED (position 21:5 21:8))
+      (user-defined-type (position 22:5 22:10) GREEN (position 22:5 22:10))))
+  (type-definition (position 25:1 28:4) R (position 25:6 25:7)
+    (record-type (position 25:8 28:3)
+      (field (position 26:5 26:21) c
+        (user-defined-type (position 26:5 26:10) Color (position 26:5 26:10))
+        (simple-var-ref (position 26:15 26:20) GREEN (position 26:15 26:20)))
+      (field (position 27:5 27:25) pi
+        (value-type (position 27:5 27:10) float)
+        (simple-var-ref (position 27:16 27:24) float (position 27:16 27:21) PI (position 27:22 27:24)))))
+  (function (position 32:1 35:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 35:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (literal (position 33:16 33:17) {"c":"GREEN","pi":3.141592653589793}))))
+      (expression-stmt (position 34:5 34:30)
+        (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (binary-expr (position 34:16 34:28) ==
+            (index-based-access (position 34:16 34:19)
+              (literal (position 34:16 34:17) {"c":"GREEN","pi":3.141592653589793})
+              (literal (position 34:16 34:19) c))
+            (literal (position 34:23 34:28) GREEN)))))))
+  (function (position 26:15 26:20) $default$0 (position 26:15 26:20) () ()
+    (block-function-body (position 26:15 26:20)
+      (return (position 26:15 26:20)
+        (literal (position 26:15 26:20) GREEN))))
+  (function (position 27:16 27:24) $default$1 (position 27:16 27:24) () ()
+    (block-function-body (position 27:16 27:24)
+      (return (position 27:16 27:24)
+        (numeric-literal (position 27:16 27:24) 3.141592653589793)))))

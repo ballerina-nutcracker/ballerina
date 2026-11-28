@@ -1,36 +1,36 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type boolean))) (expr
-        (literal 8))))
+    (var-def (position 20:5 20:23)
+      (variable (position 20:5 20:23) x (position 20:17 20:18) (type
+        (union-type (position 20:5 20:16)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:9 20:16) boolean))) (expr
+        (literal (position 20:21 20:22) 8))))
   )
   (bb1 (bb0) (bb2)
-    (literal true)
+    (literal (position 21:11 21:15) true)
   )
   (bb2 (bb1) (bb3 bb4)
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type boolean))
+    (type-test-expr is (position 22:12 22:24)
+      (simple-var-ref (position 22:12 22:13) x (position 22:12 22:13))
+      (value-type (position 22:17 22:24) boolean))
   )
   (bb3 (bb2) ()
-    (expression-stmt
-      (invocation io println (
-        (literal b))))
-    (return
-      (literal <nil>))
+    (expression-stmt (position 23:13 23:29)
+      (invocation (position 23:13 23:28) io (position 23:13 23:15) println (position 23:16 23:23) (
+        (literal (position 23:24 23:27) b))))
+    (return (position 24:13 24:20)
+      (literal (position 24:13 24:20) <nil>))
   )
   (bb4 (bb2) ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (literal i))))
-    (return
-      (literal <nil>))
+    (var-def (position 26:9 26:19)
+      (variable (position 26:9 26:19) _ (position 26:13 26:14) (type
+        (value-type (position 26:9 26:12) int)) (expr
+        (simple-var-ref (position 26:17 26:18) x (position 26:17 26:18)))))
+    (expression-stmt (position 27:9 27:25)
+      (invocation (position 27:9 27:24) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (literal (position 27:20 27:23) i))))
+    (return (position 28:9 28:16)
+      (literal (position 28:9 28:16) <nil>))
   )
 )

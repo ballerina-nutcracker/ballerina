@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation xml createProcessingInstruction (
-        (literal XmL)
-        (literal content))))
+    (assignment (position 18:5 18:59)
+      (wildcard-binding-pattern (position 18:5 18:6))
+      (invocation (position 18:9 18:58) xml (position 18:9 18:12) createProcessingInstruction (position 18:13 18:40) (
+        (literal (position 18:41 18:46) XmL)
+        (literal (position 18:48 18:57) content))))
   )
 )

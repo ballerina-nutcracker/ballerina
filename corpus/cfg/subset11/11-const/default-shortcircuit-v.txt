@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (field-based-access andGuard
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access orGuard
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access ternary
-          (simple-var-ref A)))))
+    (expression-stmt (position 29:5 29:28)
+      (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (field-based-access (position 29:16 29:26) andGuard (position 29:18 29:26)
+          (simple-var-ref (position 29:16 29:17) A (position 29:16 29:17))))))
+    (expression-stmt (position 30:5 30:27)
+      (invocation (position 30:5 30:26) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (field-based-access (position 30:16 30:25) orGuard (position 30:18 30:25)
+          (simple-var-ref (position 30:16 30:17) A (position 30:16 30:17))))))
+    (expression-stmt (position 31:5 31:27)
+      (invocation (position 31:5 31:26) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (field-based-access (position 31:16 31:25) ternary (position 31:18 31:25)
+          (simple-var-ref (position 31:16 31:17) A (position 31:16 31:17))))))
   )
 )

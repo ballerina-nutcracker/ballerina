@@ -1,18 +1,20 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable options (type
-        (user-defined-type Outer)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal allowDataProjection)
-            (mapping-constructor-expr
-              (key-value
-                (literal nilAsOptionalField)
-                (literal true))))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access allowDataProjection
-          (simple-var-ref options)))))
+    (var-def (position 27:5 27:71)
+      (variable (position 27:5 27:71) options (position 27:11 27:18) (type
+        (user-defined-type (position 27:5 27:10) Outer (position 27:5 27:10))) (expr
+        (mapping-constructor-expr (position 27:21 27:70)
+          (key-value (position 27:22 27:69)
+            (key (position 27:22 27:41)
+              (literal (position 27:22 27:41) allowDataProjection))
+            (mapping-constructor-expr (position 27:43 27:69)
+              (key-value (position 27:44 27:68)
+                (key (position 27:44 27:62)
+                  (literal (position 27:44 27:62) nilAsOptionalField))
+                (literal (position 27:64 27:68) true))))))))
+    (expression-stmt (position 28:5 28:45)
+      (invocation (position 28:5 28:44) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (field-based-access (position 28:16 28:43) allowDataProjection (position 28:24 28:43)
+          (simple-var-ref (position 28:16 28:23) options (position 28:16 28:23))))))
   )
 )

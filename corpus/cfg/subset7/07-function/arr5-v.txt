@@ -1,39 +1,39 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable val (type
-        (user-defined-type Point2D)) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable fn (type
-        (user-defined-type IncrementFn)) (expr
-        (simple-var-ref point2DIncOverride))))
-    (var-def
-      (variable result (type
-        (user-defined-type Point)) (expr
-        (invocation fn (
-          (simple-var-ref val)
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 23:5 23:26)
+      (variable (position 23:5 23:26) val (position 23:13 23:16) (type
+        (user-defined-type (position 23:5 23:12) Point2D (position 23:5 23:12))) (expr
+        (list-constructor-expr (position 23:19 23:25)
+          (literal (position 23:20 23:21) 1)
+          (literal (position 23:23 23:24) 2)))))
+    (var-def (position 24:5 24:41)
+      (variable (position 24:5 24:41) fn (position 24:17 24:19) (type
+        (user-defined-type (position 24:5 24:16) IncrementFn (position 24:5 24:16))) (expr
+        (simple-var-ref (position 24:22 24:40) point2DIncOverride (position 24:22 24:40)))))
+    (var-def (position 25:5 25:31)
+      (variable (position 25:5 25:31) result (position 25:11 25:17) (type
+        (user-defined-type (position 25:5 25:10) Point (position 25:5 25:10))) (expr
+        (invocation (position 25:20 25:30) fn (position 25:20 25:22) (
+          (simple-var-ref (position 25:23 25:26) val (position 25:23 25:26))
+          (literal (position 25:28 25:29) 1))))))
+    (expression-stmt (position 26:5 26:24)
+      (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:22) result (position 26:16 26:22)))))
   )
 )
 (point2DIncOverride
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (binary-expr +
-          (index-based-access
-            (simple-var-ref point)
-            (literal 0))
-          (simple-var-ref increment))
-        (binary-expr +
-          (index-based-access
-            (simple-var-ref point)
-            (literal 1))
-          (simple-var-ref increment))))
+    (return (position 30:5 30:57)
+      (list-constructor-expr (position 30:12 30:56)
+        (binary-expr (position 30:13 30:33) +
+          (index-based-access (position 30:13 30:21)
+            (simple-var-ref (position 30:13 30:18) point (position 30:13 30:18))
+            (literal (position 30:19 30:20) 0))
+          (simple-var-ref (position 30:24 30:33) increment (position 30:24 30:33)))
+        (binary-expr (position 30:35 30:55) +
+          (index-based-access (position 30:35 30:43)
+            (simple-var-ref (position 30:35 30:40) point (position 30:35 30:40))
+            (literal (position 30:41 30:42) 1))
+          (simple-var-ref (position 30:46 30:55) increment (position 30:46 30:55)))))
   )
 )

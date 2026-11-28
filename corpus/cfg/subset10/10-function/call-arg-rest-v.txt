@@ -1,82 +1,82 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation sum ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sum (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sum (
-          (literal 1)
-          (literal 2)
-          (literal 3)
-          (literal 4))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation scaled (
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation scaled (
-          (literal 2)
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation scaled (
-          (literal 2)
-          (literal 5)
-          (literal 6)
-          (literal 7))))))
+    (expression-stmt (position 20:5 20:23)
+      (invocation (position 20:5 20:22) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:21) sum (position 20:16 20:19) ()))))
+    (expression-stmt (position 21:5 21:24)
+      (invocation (position 21:5 21:23) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:22) sum (position 21:16 21:19) (
+          (literal (position 21:20 21:21) 1))))))
+    (expression-stmt (position 22:5 22:33)
+      (invocation (position 22:5 22:32) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:31) sum (position 22:16 22:19) (
+          (literal (position 22:20 22:21) 1)
+          (literal (position 22:23 22:24) 2)
+          (literal (position 22:26 22:27) 3)
+          (literal (position 22:29 22:30) 4))))))
+    (expression-stmt (position 23:5 23:27)
+      (invocation (position 23:5 23:26) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:25) scaled (position 23:16 23:22) (
+          (literal (position 23:23 23:24) 2))))))
+    (expression-stmt (position 24:5 24:30)
+      (invocation (position 24:5 24:29) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:28) scaled (position 24:16 24:22) (
+          (literal (position 24:23 24:24) 2)
+          (literal (position 24:26 24:27) 5))))))
+    (expression-stmt (position 25:5 25:36)
+      (invocation (position 25:5 25:35) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:34) scaled (position 25:16 25:22) (
+          (literal (position 25:23 25:24) 2)
+          (literal (position 25:26 25:27) 5)
+          (literal (position 25:29 25:30) 6)
+          (literal (position 25:32 25:33) 7))))))
   )
 )
 (scaled
   (bb0 () (bb1)
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 37:5 37:19)
+      (variable (position 37:5 37:19) total (position 37:9 37:14) (type
+        (value-type (position 37:5 37:8) int)) (expr
+        (literal (position 37:17 37:18) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref values)
-    (var-def
-      (variable v (type
-        (value-type int))))
+    (simple-var-ref (position 38:22 38:28) values (position 38:22 38:28))
+    (var-def (position 38:13 38:18)
+      (variable (position 38:13 38:18) v (position 38:17 38:18) (type
+        (value-type (position 38:13 38:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref total)
-      (binary-expr *
-        (simple-var-ref factor)
-        (simple-var-ref v)))
+    (compound-assignment (position 39:9 39:29) +
+      (simple-var-ref (position 39:9 39:14) total (position 39:9 39:14))
+      (binary-expr (position 39:18 39:28) *
+        (simple-var-ref (position 39:18 39:24) factor (position 39:18 39:24))
+        (simple-var-ref (position 39:27 39:28) v (position 39:27 39:28))))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref total))
+    (return (position 41:5 41:18)
+      (simple-var-ref (position 41:12 41:17) total (position 41:12 41:17)))
   )
 )
 (sum
   (bb0 () (bb1)
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 29:5 29:19)
+      (variable (position 29:5 29:19) total (position 29:9 29:14) (type
+        (value-type (position 29:5 29:8) int)) (expr
+        (literal (position 29:17 29:18) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref values)
-    (var-def
-      (variable v (type
-        (value-type int))))
+    (simple-var-ref (position 30:22 30:28) values (position 30:22 30:28))
+    (var-def (position 30:13 30:18)
+      (variable (position 30:13 30:18) v (position 30:17 30:18) (type
+        (value-type (position 30:13 30:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref total)
-      (simple-var-ref v))
+    (compound-assignment (position 31:9 31:20) +
+      (simple-var-ref (position 31:9 31:14) total (position 31:9 31:14))
+      (simple-var-ref (position 31:18 31:19) v (position 31:18 31:19)))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref total))
+    (return (position 33:5 33:18)
+      (simple-var-ref (position 33:12 33:17) total (position 33:12 33:17)))
   )
 )

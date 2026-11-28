@@ -1,25 +1,27 @@
-(package
-  (import-package ballerina lang value (as lang.value))
-  (type-definition Person
-    (record-type
-      (field name
-        (value-type string))
-      (field age
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable missing (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))))))
-      (var-def
-        (variable _ (type
-          (user-defined-type Person)) (expr
-          (check-panicked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref missing)
-              (simple-var-ref Person))))))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 24:27 24:59) lang (position 24:27 24:59) value (position 24:27 24:59) (as lang.value (position 24:27 24:59)))
+  (type-definition (position 17:1 20:4) Person (position 17:6 17:12)
+    (record-type (position 17:13 20:3)
+      (field (position 18:5 18:17) name
+        (value-type (position 18:5 18:11) string))
+      (field (position 19:5 19:13) age
+        (value-type (position 19:5 19:8) int))))
+  (function (position 22:1 25:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 25:2)
+      (var-def (position 23:5 23:38)
+        (variable (position 23:5 23:38) missing (position 23:10 23:17) (type
+          (builtin-ref-type (position 23:5 23:9) json)) (expr
+          (mapping-constructor-expr (position 23:20 23:37)
+            (key-value (position 23:21 23:36)
+              (key (position 23:21 23:27)
+                (literal (position 23:21 23:27) name))
+              (literal (position 23:29 23:36) Alice))))))
+      (var-def (position 24:5 24:60)
+        (variable (position 24:5 24:60) _ (position 24:12 24:13) (type
+          (user-defined-type (position 24:5 24:11) Person (position 24:5 24:11))) (expr
+          (check-panicked-expr (position 24:16 24:59)
+            (invocation (position 24:27 24:59) lang.value (position 24:27 24:59) fromJsonWithType (position 24:35 24:51) (
+              (simple-var-ref (position 24:27 24:34) missing (position 24:27 24:34))
+              (simple-var-ref (position 24:52 24:58) Person (position 24:52 24:58)))))))))))

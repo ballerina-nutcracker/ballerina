@@ -1,14 +1,14 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref moduleValue))
+    (assignment (position 23:5 23:21)
+      (wildcard-binding-pattern (position 23:5 23:6))
+      (simple-var-ref (position 23:9 23:20) moduleValue (position 23:9 23:20)))
   )
 )
 (mayFail
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal module init failed))))
+    (return (position 17:5 17:40)
+      (error-constructor-expr (position 17:12 17:39) (
+        (literal (position 17:18 17:38) module init failed))))
   )
 )

@@ -1,23 +1,24 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (xmlns
-    (literal https://example.com/attr) as p)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable body (type
-          (value-type string)) (expr
-          (literal hello))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (xmlns (position 19:1 19:39)
+    (literal (position 19:7 19:33) https://example.com/attr) as p (position 19:37 19:38))
+  (function (position 21:1 24:95) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 24:95)
+      (var-def (position 22:5 22:27)
+        (variable (position 22:5 22:27) body (position 22:12 22:16) (type
+          (value-type (position 22:5 22:11) string)) (expr
+          (literal (position 22:19 22:26) hello))))
+      (var-def (position 23:5 23:49)
+        (variable (position 23:5 23:49) x (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (xml-template-literal (position 23:13 23:48)
             (template-string "<root p:name=\"v\">")
             (xml-template-content-insertion
-              (simple-var-ref body))
+              (simple-var-ref (position 23:35 23:39) body (position 23:35 23:39)))
             (template-string "</root>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+      (expression-stmt (position 24:3 24:17)
+        (invocation (position 24:3 24:16) io (position 24:3 24:5) println (position 24:6 24:13) (
+          (simple-var-ref (position 24:14 24:15) x (position 24:14 24:15))))))))

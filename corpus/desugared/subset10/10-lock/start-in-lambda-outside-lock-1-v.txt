@@ -1,64 +1,68 @@
-(package
-  (import-package ballerina io (as io))
-  (variable counter (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref counter)
-        (literal 0))))
-  (function isolatedFn (
-    (variable n (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref n))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type int))
-              (block-function-body
-                (var-def
-                  (variable r (type
-                    (constrained-type
-                      (builtin-ref-type future)
-                      (value-type int))) (expr
-                    (start-action isolated
-                      (invocation isolatedFn (
-                        (literal 42)))))))
-                (return
-                  (check-panicked-expr
-                    (single-wait-action
-                      (simple-var-ref r))))))))))
-      (var-def
-        (variable g (type
-          (function-type () (
-            (value-type int)))) (expr
-          (simple-var-ref f))))
-      (lock
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref counter)
-            (literal 1))
-          (assignment
-            (simple-var-ref g)
-            (lambda
-              (function $anonFunc$_1 () (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (invocation isolatedFn (
-                      (literal 7))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation g ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:26) counter (position 19:14 19:21) (type
+    (value-type (position 19:10 19:13) int)))
+  (function (position 19:24 19:25) init (position <built-in>) () ()
+    (block-function-body (position 19:24 19:25)
+      (assignment (position 19:24 19:25)
+        (simple-var-ref (position 19:24 19:25) counter (position 19:14 19:21))
+        (literal (position 19:24 19:25) 0))))
+  (function (position 21:1 23:2) isolatedFn (position 21:19 21:29) (
+    (variable (position 21:30 21:35) n (position 21:34 21:35) (type
+      (value-type (position 21:30 21:33) int)))) (
+    (return-type-desc (position 21:45 21:48)
+      (value-type (position 21:45 21:48) int)))
+    (block-function-body (position 21:49 23:2)
+      (return (position 22:5 22:14)
+        (simple-var-ref (position 22:12 22:13) n (position 22:12 22:13)))))
+  (function (position 25:1 39:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 39:2)
+      (var-def (position 26:5 29:7)
+        (variable (position 26:5 29:7) f (position 26:38 26:39) (type
+          (function-type (position 26:5 26:37) () (
+            (value-type (position 26:34 26:37) int)))) (expr
+          (lambda (position 26:42 29:6)
+            (function (position 26:42 29:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 26:71 26:74)
+                (value-type (position 26:71 26:74) int)))
+              (block-function-body (position 26:75 29:6)
+                (var-def (position 27:9 27:46)
+                  (variable (position 27:9 27:46) r (position 27:21 27:22) (type
+                    (constrained-type (position 27:9 27:20)
+                      (builtin-ref-type (position 27:9 27:20) future)
+                      (value-type (position 27:16 27:19) int))) (expr
+                    (start-action (position 27:25 27:45) isolated
+                      (invocation (position 27:31 27:45) isolatedFn (position 27:31 27:41) (
+                        (literal (position 27:42 27:44) 42)))))))
+                (return (position 28:9 28:34)
+                  (check-panicked-expr (position 28:16 28:33)
+                    (single-wait-action (position 28:27 28:33)
+                      (simple-var-ref (position 28:32 28:33) r (position 28:32 28:33)))))))))))
+      (var-def (position 30:5 30:44)
+        (variable (position 30:5 30:44) g (position 30:38 30:39) (type
+          (function-type (position 30:5 30:37) () (
+            (value-type (position 30:34 30:37) int)))) (expr
+          (simple-var-ref (position 30:42 30:43) f (position 30:42 30:43)))))
+      (lock (position 31:5 36:6)
+        (block-stmt (position 31:10 36:6)
+          (compound-assignment (position 32:9 32:22) +
+            (simple-var-ref (position 32:9 32:16) counter (position 32:9 32:16))
+            (literal (position 32:20 32:21) 1))
+          (assignment (position 33:9 35:11)
+            (simple-var-ref (position 33:9 33:10) g (position 33:9 33:10))
+            (lambda (position 33:13 35:10)
+              (function (position 33:13 35:10) $anonFunc$_1 (position <built-in>) () (
+                (return-type-desc (position 33:42 33:45)
+                  (value-type (position 33:42 33:45) int)))
+                (block-function-body (position 33:46 35:10)
+                  (return (position 34:13 34:34)
+                    (invocation (position 34:20 34:33) isolatedFn (position 34:20 34:30) (
+                      (literal (position 34:31 34:32) 7))))))))))
+      (expression-stmt (position 37:5 37:21)
+        (invocation (position 37:5 37:20) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:19) f (position 37:16 37:17) ()))))
+      (expression-stmt (position 38:5 38:21)
+        (invocation (position 38:5 38:20) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:19) g (position 38:16 38:17) ())))))))

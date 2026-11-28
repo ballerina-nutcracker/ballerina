@@ -1,79 +1,82 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Emit
-    (variable n (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null)))
-      (block-function-body
-        (if
-          (binary-expr >=
-            (field-based-access n
-              (simple-var-ref self))
-            (literal 2))
-          (block-stmt
-            (return
-              (literal <nil>))) ())
-        (block-stmt
-          (var-def
-            (variable current (type
-              (value-type int)) (expr
-              (field-based-access n
-                (simple-var-ref self)))))
-          (assignment
-            (field-based-access n
-              (simple-var-ref self))
-            (binary-expr +
-              (simple-var-ref current)
-              (literal 1)))
-          (return
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (simple-var-ref current))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (stream-type
-            (value-type int)
-            (value-type null))) (expr
-          (new (
-            (new
-              (user-defined-type Emit) ()))))))
-      (var-def
-        (variable c (type
-          (value-type null)) (expr
-          (invocation close expr:
-            (simple-var-ref s) ()))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c))))
-      (var-def
-        (variable r (type
-          (union-type
-            (record-type
-              (field value
-                (value-type int)))
-            (value-type null))) (expr
-          (invocation next expr:
-            (simple-var-ref s) ()))))
-      (if
-        (type-test-expr is
-          (simple-var-ref r)
-          (record-type
-            (field value
-              (value-type int))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref r)))))) ())
-      (block-stmt))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 30:2) Emit (position 19:7 19:11)
+    (variable (position 20:5 20:15) n (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)) (expr
+      (literal (position 20:13 20:14) 0)))
+    (function (position 22:5 29:6) next (position 22:30 22:34) () (
+      (return-type-desc (position 22:45 22:71)
+        (union-type (position 22:45 22:71)
+          (record-type (position 22:45 22:68)
+            (field (position 22:55 22:65) value
+              (value-type (position 22:55 22:58) int)))
+          (value-type (position 22:69 22:71) null))))
+      (block-function-body (position 22:72 29:6)
+        (if (position 23:9 25:10)
+          (binary-expr (position 23:12 23:23) >=
+            (field-based-access (position 23:12 23:18) n (position 23:17 23:18)
+              (simple-var-ref (position 23:12 23:16) self (position 23:12 23:16)))
+            (literal (position 23:22 23:23) 2))
+          (block-stmt (position 23:24 25:10)
+            (return (position 24:13 24:23)
+              (literal (position 24:20 24:22) <nil>))) ())
+        (block-stmt (position 26:9 29:6)
+          (var-def (position 26:9 26:30)
+            (variable (position 26:9 26:30) current (position 26:13 26:20) (type
+              (value-type (position 26:9 26:12) int)) (expr
+              (field-based-access (position 26:23 26:29) n (position 26:28 26:29)
+                (simple-var-ref (position 26:23 26:27) self (position 26:23 26:27))))))
+          (assignment (position 27:9 27:30)
+            (field-based-access (position 27:9 27:15) n (position 27:14 27:15)
+              (simple-var-ref (position 27:9 27:13) self (position 27:9 27:13)))
+            (binary-expr (position 27:18 27:29) +
+              (simple-var-ref (position 27:18 27:25) current (position 27:18 27:25))
+              (literal (position 27:28 27:29) 1)))
+          (return (position 28:9 28:33)
+            (mapping-constructor-expr (position 28:16 28:32)
+              (key-value (position 28:17 28:31)
+                (key (position 28:17 28:22)
+                  (literal (position 28:17 28:22) value))
+                (simple-var-ref (position 28:24 28:31) current (position 28:24 28:31)))))))))
+  (function (position 32:1 40:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 40:2)
+      (var-def (position 33:5 33:42)
+        (variable (position 33:5 33:42) s (position 33:21 33:22) (type
+          (stream-type (position 33:5 33:20)
+            (value-type (position 33:12 33:15) int)
+            (value-type (position 33:17 33:19) null))) (expr
+          (new (position 33:25 33:41) (
+            (new (position 33:30 33:40)
+              (user-defined-type (position 33:34 33:38) Emit (position 33:34 33:38)) ()))))))
+      (var-def (position 34:5 34:22)
+        (variable (position 34:5 34:22) c (position 34:8 34:9) (type
+          (value-type (position 34:5 34:7) null)) (expr
+          (invocation (position 34:12 34:21) close (position 34:14 34:19) expr:
+            (simple-var-ref (position 34:12 34:13) s (position 34:12 34:13)) ()))))
+      (expression-stmt (position 35:5 35:19)
+        (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:17) c (position 35:16 35:17)))))
+      (var-def (position 36:5 36:45)
+        (variable (position 36:5 36:45) r (position 36:32 36:33) (type
+          (union-type (position 36:5 36:31)
+            (record-type (position 36:5 36:28)
+              (field (position 36:15 36:25) value
+                (value-type (position 36:15 36:18) int)))
+            (value-type (position 36:29 36:31) null))) (expr
+          (invocation (position 36:36 36:44) next (position 36:38 36:42) expr:
+            (simple-var-ref (position 36:36 36:37) s (position 36:36 36:37)) ()))))
+      (if (position 37:5 39:6)
+        (type-test-expr is (position 37:8 37:36)
+          (simple-var-ref (position 37:8 37:9) r (position 37:8 37:9))
+          (record-type (position 37:13 37:36)
+            (field (position 37:23 37:33) value
+              (value-type (position 37:23 37:26) int))))
+        (block-stmt (position 37:37 39:6)
+          (expression-stmt (position 38:9 38:29)
+            (invocation (position 38:9 38:28) io (position 38:9 38:11) println (position 38:12 38:19) (
+              (field-based-access (position 38:20 38:27) value (position 38:22 38:27)
+                (simple-var-ref (position 38:20 38:21) r (position 38:20 38:21))))))) ())
+      (block-stmt (position 37:5 40:2)))))

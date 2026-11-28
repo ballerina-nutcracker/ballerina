@@ -1,19 +1,19 @@
 (g
   (bb0 () ()
-    (return
-      (literal true))
+    (return (position 26:5 26:17)
+      (literal (position 26:12 26:16) true))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (value-type float)) (expr
-        (type-conversion-expr
-          (invocation g ())
-          (value-type float)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref f))))
+    (var-def (position 21:5 21:26)
+      (variable (position 21:5 21:26) f (position 21:11 21:12) (type
+        (value-type (position 21:5 21:10) float)) (expr
+        (type-conversion-expr (position 21:15 21:25)
+          (invocation (position 21:22 21:25) g (position 21:22 21:23) ())
+          (value-type (position 21:16 21:21) float)))))
+    (expression-stmt (position 22:5 22:19)
+      (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:17) f (position 22:16 22:17)))))
   )
 )

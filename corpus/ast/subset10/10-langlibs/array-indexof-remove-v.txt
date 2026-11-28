@@ -1,118 +1,119 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable arr (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 10)
-            (literal 20)
-            (literal 30)
-            (literal 40)
-            (literal 30)))))
-      (var-def
-        (variable first (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (invocation indexOf expr:
-            (simple-var-ref arr) (
-            (literal 30)
-            (literal 0))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref first)
-          (value-type int))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref first))))) ())
-      (block-stmt
-        (var-def
-          (variable afterFirst (type
-            (union-type
-              (value-type int)
-              (value-type null))) (expr
-            (invocation indexOf expr:
-              (simple-var-ref arr) (
-              (literal 30)
-              (literal 3))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref afterFirst)
-            (value-type int))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref afterFirst))))) ())
-        (block-stmt
-          (var-def
-            (variable missing (type
-              (union-type
-                (value-type int)
-                (value-type null))) (expr
-              (invocation indexOf expr:
-                (simple-var-ref arr) (
-                (literal 99)
-                (literal 0))))))
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref missing)
-                (value-type null)))))
-          (var-def
-            (variable atLength (type
-              (union-type
-                (value-type int)
-                (value-type null))) (expr
-              (invocation indexOf expr:
-                (simple-var-ref arr) (
-                (literal 30)
-                (invocation length expr:
-                  (simple-var-ref arr) ()))))))
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref atLength)
-                (value-type null)))))
-          (var-def
-            (variable pastLength (type
-              (union-type
-                (value-type int)
-                (value-type null))) (expr
-              (invocation indexOf expr:
-                (simple-var-ref arr) (
-                (literal 30)
-                (binary-expr +
-                  (invocation length expr:
-                    (simple-var-ref arr) ())
-                  (literal 1000)))))))
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref pastLength)
-                (value-type null)))))
-          (var-def
-            (variable removed (type
-              (value-type int)) (expr
-              (invocation remove expr:
-                (simple-var-ref arr) (
-                (literal 1))))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref removed))))
-          (expression-stmt
-            (invocation io println (
-              (invocation length expr:
-                (simple-var-ref arr) ()))))
-          (expression-stmt
-            (invocation removeAll expr:
-              (simple-var-ref arr) ()))
-          (expression-stmt
-            (invocation io println (
-              (invocation length expr:
-                (simple-var-ref arr) ())))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 47:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 47:2)
+      (var-def (position 20:5 20:38)
+        (variable (position 20:5 20:38) arr (position 20:11 20:14) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:17 20:37)
+            (literal (position 20:18 20:20) 10)
+            (literal (position 20:22 20:24) 20)
+            (literal (position 20:26 20:28) 30)
+            (literal (position 20:30 20:32) 40)
+            (literal (position 20:34 20:36) 30)))))
+      (var-def (position 22:5 22:37)
+        (variable (position 22:5 22:37) first (position 22:10 22:15) (type
+          (union-type (position 22:5 22:9)
+            (value-type (position 22:5 22:8) int)
+            (value-type (position 22:8 22:9) null))) (expr
+          (invocation (position 22:18 22:36) indexOf (position 22:22 22:29) expr:
+            (simple-var-ref (position 22:18 22:21) arr (position 22:18 22:21)) (
+            (literal (position 22:30 22:32) 30)
+            (literal (position 22:34 22:35) 0))))))
+      (if (position 23:5 25:6)
+        (type-test-expr is (position 23:8 23:20)
+          (simple-var-ref (position 23:8 23:13) first (position 23:8 23:13))
+          (value-type (position 23:17 23:20) int))
+        (block-stmt (position 23:21 25:6)
+          (expression-stmt (position 24:9 24:27)
+            (invocation (position 24:9 24:26) io (position 24:9 24:11) println (position 24:12 24:19) (
+              (simple-var-ref (position 24:20 24:25) first (position 24:20 24:25)))))) ())
+      (block-stmt (position 27:5 47:2)
+        (var-def (position 27:5 27:42)
+          (variable (position 27:5 27:42) afterFirst (position 27:10 27:20) (type
+            (union-type (position 27:5 27:9)
+              (value-type (position 27:5 27:8) int)
+              (value-type (position 27:8 27:9) null))) (expr
+            (invocation (position 27:23 27:41) indexOf (position 27:27 27:34) expr:
+              (simple-var-ref (position 27:23 27:26) arr (position 27:23 27:26)) (
+              (literal (position 27:35 27:37) 30)
+              (literal (position 27:39 27:40) 3))))))
+        (if (position 28:5 30:6)
+          (type-test-expr is (position 28:8 28:25)
+            (simple-var-ref (position 28:8 28:18) afterFirst (position 28:8 28:18))
+            (value-type (position 28:22 28:25) int))
+          (block-stmt (position 28:26 30:6)
+            (expression-stmt (position 29:9 29:32)
+              (invocation (position 29:9 29:31) io (position 29:9 29:11) println (position 29:12 29:19) (
+                (simple-var-ref (position 29:20 29:30) afterFirst (position 29:20 29:30)))))) ())
+        (block-stmt (position 32:5 47:2)
+          (var-def (position 32:5 32:39)
+            (variable (position 32:5 32:39) missing (position 32:10 32:17) (type
+              (union-type (position 32:5 32:9)
+                (value-type (position 32:5 32:8) int)
+                (value-type (position 32:8 32:9) null))) (expr
+              (invocation (position 32:20 32:38) indexOf (position 32:24 32:31) expr:
+                (simple-var-ref (position 32:20 32:23) arr (position 32:20 32:23)) (
+                (literal (position 32:32 32:34) 99)
+                (literal (position 32:36 32:37) 0))))))
+          (expression-stmt (position 33:5 33:31)
+            (invocation (position 33:5 33:30) io (position 33:5 33:7) println (position 33:8 33:15) (
+              (type-test-expr is (position 33:16 33:29)
+                (simple-var-ref (position 33:16 33:23) missing (position 33:16 33:23))
+                (value-type (position 33:27 33:29) null)))))
+          (var-def (position 35:5 35:51)
+            (variable (position 35:5 35:51) atLength (position 35:10 35:18) (type
+              (union-type (position 35:5 35:9)
+                (value-type (position 35:5 35:8) int)
+                (value-type (position 35:8 35:9) null))) (expr
+              (invocation (position 35:21 35:50) indexOf (position 35:25 35:32) expr:
+                (simple-var-ref (position 35:21 35:24) arr (position 35:21 35:24)) (
+                (literal (position 35:33 35:35) 30)
+                (invocation (position 35:37 35:49) length (position 35:41 35:47) expr:
+                  (simple-var-ref (position 35:37 35:40) arr (position 35:37 35:40)) ()))))))
+          (expression-stmt (position 36:5 36:32)
+            (invocation (position 36:5 36:31) io (position 36:5 36:7) println (position 36:8 36:15) (
+              (type-test-expr is (position 36:16 36:30)
+                (simple-var-ref (position 36:16 36:24) atLength (position 36:16 36:24))
+                (value-type (position 36:28 36:30) null)))))
+          (var-def (position 38:5 38:60)
+            (variable (position 38:5 38:60) pastLength (position 38:10 38:20) (type
+              (union-type (position 38:5 38:9)
+                (value-type (position 38:5 38:8) int)
+                (value-type (position 38:8 38:9) null))) (expr
+              (invocation (position 38:23 38:59) indexOf (position 38:27 38:34) expr:
+                (simple-var-ref (position 38:23 38:26) arr (position 38:23 38:26)) (
+                (literal (position 38:35 38:37) 30)
+                (binary-expr (position 38:39 38:58) +
+                  (invocation (position 38:39 38:51) length (position 38:43 38:49) expr:
+                    (simple-var-ref (position 38:39 38:42) arr (position 38:39 38:42)) ())
+                  (literal (position 38:54 38:58) 1000)))))))
+          (expression-stmt (position 39:5 39:34)
+            (invocation (position 39:5 39:33) io (position 39:5 39:7) println (position 39:8 39:15) (
+              (type-test-expr is (position 39:16 39:32)
+                (simple-var-ref (position 39:16 39:26) pastLength (position 39:16 39:26))
+                (value-type (position 39:30 39:32) null)))))
+          (var-def (position 41:5 41:33)
+            (variable (position 41:5 41:33) removed (position 41:9 41:16) (type
+              (value-type (position 41:5 41:8) int)) (expr
+              (invocation (position 41:19 41:32) remove (position 41:23 41:29) expr:
+                (simple-var-ref (position 41:19 41:22) arr (position 41:19 41:22)) (
+                (literal (position 41:30 41:31) 1))))))
+          (expression-stmt (position 42:5 42:25)
+            (invocation (position 42:5 42:24) io (position 42:5 42:7) println (position 42:8 42:15) (
+              (simple-var-ref (position 42:16 42:23) removed (position 42:16 42:23)))))
+          (expression-stmt (position 43:5 43:30)
+            (invocation (position 43:5 43:29) io (position 43:5 43:7) println (position 43:8 43:15) (
+              (invocation (position 43:16 43:28) length (position 43:20 43:26) expr:
+                (simple-var-ref (position 43:16 43:19) arr (position 43:16 43:19)) ()))))
+          (expression-stmt (position 45:5 45:21)
+            (invocation (position 45:5 45:20) removeAll (position 45:9 45:18) expr:
+              (simple-var-ref (position 45:5 45:8) arr (position 45:5 45:8)) ()))
+          (expression-stmt (position 46:5 46:30)
+            (invocation (position 46:5 46:29) io (position 46:5 46:7) println (position 46:8 46:15) (
+              (invocation (position 46:16 46:28) length (position 46:20 46:26) expr:
+                (simple-var-ref (position 46:16 46:19) arr (position 46:16 46:19)) ())))))))))

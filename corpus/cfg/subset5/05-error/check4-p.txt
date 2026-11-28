@@ -1,37 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (unary-expr -
-          (check-panicked-expr
-            (invocation nonNil (
-              (index-based-access
-                (simple-var-ref m)
-                (literal y)))))))))
+    (var-def (position 20:5 20:27)
+      (variable (position 20:5 20:27) m (position 20:14 20:15) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int))) (expr
+        (mapping-constructor-expr (position 20:18 20:26)
+          (key-value (position 20:20 20:24)
+            (key (position 20:20 20:21)
+              (literal (position 20:20 20:21) x))
+            (literal (position 20:23 20:24) 1))))))
+    (expression-stmt (position 21:5 21:44)
+      (invocation (position 21:5 21:43) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (unary-expr (position 21:16 21:42) -
+          (check-panicked-expr (position 21:17 21:42)
+            (invocation (position 21:28 21:42) nonNil (position 21:28 21:34) (
+              (index-based-access (position 21:35 21:41)
+                (simple-var-ref (position 21:35 21:36) m (position 21:35 21:36))
+                (literal (position 21:37 21:40) y)))))))))
   )
 )
 (nonNil
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (simple-var-ref n)
-      (literal <nil>))
+    (binary-expr (position 25:8 25:15) ==
+      (simple-var-ref (position 25:8 25:9) n (position 25:8 25:9))
+      (literal (position 25:13 25:15) <nil>))
   )
   (bb1 (bb0) ()
-    (return
-      (error-constructor-expr (
-        (literal nil))))
+    (return (position 26:9 26:29)
+      (error-constructor-expr (position 26:16 26:28) (
+        (literal (position 26:22 26:27) nil))))
   )
   (bb2 (bb0) ()
-    (return
-      (simple-var-ref n))
+    (return (position 29:9 29:18)
+      (simple-var-ref (position 29:16 29:17) n (position 29:16 29:17)))
   )
 )

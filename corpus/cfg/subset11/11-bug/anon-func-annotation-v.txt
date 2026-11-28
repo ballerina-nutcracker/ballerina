@@ -1,228 +1,277 @@
 (apply
   (bb0 () ()
-    (return
-      (invocation fn (
-        (literal 1))))
+    (return (position 42:5 42:18)
+      (invocation (position 42:12 42:17) fn (position 42:12 42:14) (
+        (literal (position 42:15 42:16) 1))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable required (expr
-        (lambda
-          (function $anonFunc$_3 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref x))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation required (
-          (literal 1))))))
-    (var-def
-      (variable defaultable (expr
-        (lambda
-          (function $anonFunc$_4 (
-            (variable x (type
-              (value-type int)) (expr
-              (literal 2)))) (
-            (value-type int))
-            (block-function-body
-              (return
-                (simple-var-ref x))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation defaultable ( <default>)))))
-    (var-def
-      (variable rest (expr
-        (lambda
-          (function $anonFunc$_5 () (
-            (value-type int))
-            (block-function-body
-              (return
-                (invocation lang.array length (
-                  (simple-var-ref xs))))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation rest (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
-    (var-def
-      (variable returnAnnotated (expr
-        (lambda
-          (function $anonFunc$_6 () (
-            (annotation-attachment ReturnMarker
-              (literal true))
-            (value-type int))
-            (block-function-body
-              (return
-                (literal 4))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation returnAnnotated ()))))
-    (var-def
-      (variable exprBody (expr
-        (lambda
-          (function $anonFunc$_7 (
-            (variable x (type
-              (value-type int)))) (
-            (annotation-attachment ReturnMarker
-              (literal true))
-            (value-type int))
-            (expr-function-body
-              (simple-var-ref x)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation exprBody (
-          (literal 5))))))
-    (var-def
-      (variable literalValue (expr
-        (lambda
-          (function $anonFunc$_8 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (expr-function-body
-              (simple-var-ref x)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation literalValue (
-          (literal 6))))))
-    (var-def
-      (variable constValue (expr
-        (lambda
-          (function $anonFunc$_9 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (expr-function-body
-              (simple-var-ref x)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation constValue (
-          (literal 7))))))
-    (var-def
-      (variable local (type
-        (value-type string)) (expr
-        (literal local))))
-    (var-def
-      (variable runtimeValue (expr
-        (lambda
-          (function $anonFunc$_10 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (expr-function-body
-              (simple-var-ref x)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation runtimeValue (
-          (literal 8))))))
-    (var-def
-      (variable repeated (expr
-        (lambda
-          (function $anonFunc$_11 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (expr-function-body
-              (simple-var-ref x)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation repeated (
-          (literal 9))))))
-    (var-def
-      (variable holder (type
-        (user-defined-type Holder)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable held (expr
-        (field-based-access fn
-          (simple-var-ref holder)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation held (
-          (literal 9))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation moduleFn (
-          (literal 9))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation apply ( <default>)))))
+    (var-def (position 48:5 50:7)
+      (variable (position 48:5 50:7) required (position 48:9 48:17) (expr
+        (lambda (position 48:20 50:6)
+          (function (position 48:20 50:6) $anonFunc$_3 (position <built-in>) (
+            (variable (position 48:29 48:47) x (position 48:46 48:47) (type
+              (value-type (position 48:42 48:45) int))
+              (annotation-attachment (position 48:29 48:41) ParamMarker (position 48:30 48:41)
+                (literal (position 48:29 48:41) true)))) (
+            (return-type-desc (position 48:57 48:60)
+              (value-type (position 48:57 48:60) int)))
+            (block-function-body (position 48:61 50:6)
+              (return (position 49:9 49:18)
+                (simple-var-ref (position 49:16 49:17) x (position 49:16 49:17)))))))))
+    (expression-stmt (position 51:5 51:29)
+      (invocation (position 51:5 51:28) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (invocation (position 51:16 51:27) required (position 51:16 51:24) (
+          (literal (position 51:25 51:26) 1))))))
+    (var-def (position 53:5 55:7)
+      (variable (position 53:5 55:7) defaultable (position 53:9 53:20) (expr
+        (lambda (position 53:23 55:6)
+          (function (position 53:23 55:6) $anonFunc$_4 (position <built-in>) (
+            (variable (position 53:32 53:54) x (position 53:49 53:50) (type
+              (value-type (position 53:45 53:48) int)) (expr
+              (literal (position 53:53 53:54) 2))
+              (annotation-attachment (position 53:32 53:44) ParamMarker (position 53:33 53:44)
+                (literal (position 53:32 53:44) true)))) (
+            (return-type-desc (position 53:64 53:67)
+              (value-type (position 53:64 53:67) int)))
+            (block-function-body (position 53:68 55:6)
+              (return (position 54:9 54:18)
+                (simple-var-ref (position 54:16 54:17) x (position 54:16 54:17)))))))))
+    (expression-stmt (position 56:5 56:31)
+      (invocation (position 56:5 56:30) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:29) defaultable (position 56:16 56:27) ( <default> (position 56:16 56:29))))))
+    (var-def (position 58:5 60:7)
+      (variable (position 58:5 60:7) rest (position 58:9 58:13) (expr
+        (lambda (position 58:16 60:6)
+          (function (position 58:16 60:6) $anonFunc$_5 (position <built-in>) (
+            (variable (position 58:25 58:47) xs (position 58:45 58:47) (type
+              (value-type (position 58:38 58:41) int))
+              (annotation-attachment (position 58:25 58:37) ParamMarker (position 58:26 58:37)
+                (literal (position 58:25 58:37) true)))) (
+            (return-type-desc (position 58:57 58:60)
+              (value-type (position 58:57 58:60) int)))
+            (block-function-body (position 58:61 60:6)
+              (return (position 59:9 59:28)
+                (invocation (position 59:16 59:27) lang.array (position 59:16 59:27) length (position 59:19 59:25) (
+                  (simple-var-ref (position 59:16 59:18) xs (position 59:16 59:18)))))))))))
+    (expression-stmt (position 61:5 61:31)
+      (invocation (position 61:5 61:30) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (invocation (position 61:16 61:29) rest (position 61:16 61:20) (
+          (literal (position 61:21 61:22) 1)
+          (literal (position 61:24 61:25) 2)
+          (literal (position 61:27 61:28) 3))))))
+    (var-def (position 63:5 65:7)
+      (variable (position 63:5 65:7) returnAnnotated (position 63:9 63:24) (expr
+        (lambda (position 63:27 65:6)
+          (function (position 63:27 65:6) $anonFunc$_6 (position <built-in>) () (
+            (return-type-desc (position 63:60 63:63)
+              (annotation-attachment (position 63:46 63:59) ReturnMarker (position 63:47 63:59)
+                (literal (position 63:46 63:59) true))
+              (value-type (position 63:60 63:63) int)))
+            (block-function-body (position 63:64 65:6)
+              (return (position 64:9 64:18)
+                (literal (position 64:16 64:17) 4))))))))
+    (expression-stmt (position 66:5 66:35)
+      (invocation (position 66:5 66:34) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (invocation (position 66:16 66:33) returnAnnotated (position 66:16 66:31) ()))))
+    (var-def (position 68:5 68:80)
+      (variable (position 68:5 68:80) exprBody (position 68:9 68:17) (expr
+        (lambda (position 68:20 68:79)
+          (function (position 68:20 68:79) $anonFunc$_7 (position <built-in>) (
+            (variable (position 68:29 68:47) x (position 68:46 68:47) (type
+              (value-type (position 68:42 68:45) int))
+              (annotation-attachment (position 68:29 68:41) ParamMarker (position 68:30 68:41)
+                (literal (position 68:29 68:41) true)))) (
+            (return-type-desc (position 68:71 68:74)
+              (annotation-attachment (position 68:57 68:70) ReturnMarker (position 68:58 68:70)
+                (literal (position 68:57 68:70) true))
+              (value-type (position 68:71 68:74) int)))
+            (expr-function-body (position 68:75 68:79)
+              (simple-var-ref (position 68:78 68:79) x (position 68:78 68:79))))))))
+    (expression-stmt (position 69:5 69:29)
+      (invocation (position 69:5 69:28) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (invocation (position 69:16 69:27) exprBody (position 69:16 69:24) (
+          (literal (position 69:25 69:26) 5))))))
+    (var-def (position 71:5 71:86)
+      (variable (position 71:5 71:86) literalValue (position 71:9 71:21) (expr
+        (lambda (position 71:24 71:85)
+          (function (position 71:24 71:85) $anonFunc$_8 (position <built-in>) (
+            (variable (position 71:33 71:67) x (position 71:66 71:67) (type
+              (value-type (position 71:62 71:65) int))
+              (annotation-attachment (position 71:33 71:61) ParamInfo (position 71:34 71:43)
+                (mapping-constructor-expr (position 71:44 71:61)
+                  (key-value (position 71:45 71:60)
+                    (key (position 71:45 71:49)
+                      (literal (position 71:45 71:49) name))
+                    (literal (position 71:51 71:60) literal)))))) (
+            (return-type-desc (position 71:77 71:80)
+              (value-type (position 71:77 71:80) int)))
+            (expr-function-body (position 71:81 71:85)
+              (simple-var-ref (position 71:84 71:85) x (position 71:84 71:85))))))))
+    (expression-stmt (position 72:5 72:33)
+      (invocation (position 72:5 72:32) io (position 72:5 72:7) println (position 72:8 72:15) (
+        (invocation (position 72:16 72:31) literalValue (position 72:16 72:28) (
+          (literal (position 72:29 72:30) 6))))))
+    (var-def (position 74:5 74:85)
+      (variable (position 74:5 74:85) constValue (position 74:9 74:19) (expr
+        (lambda (position 74:22 74:84)
+          (function (position 74:22 74:84) $anonFunc$_9 (position <built-in>) (
+            (variable (position 74:31 74:66) x (position 74:65 74:66) (type
+              (value-type (position 74:61 74:64) int))
+              (annotation-attachment (position 74:31 74:60) SourceParamInfo (position 74:32 74:47)
+                (mapping-constructor-expr (position 74:48 74:60)
+                  (key-value (position 74:49 74:59)
+                    (key (position 74:49 74:53)
+                      (literal (position 74:49 74:53) name))
+                    (simple-var-ref (position 74:55 74:59) NAME (position 74:55 74:59))))))) (
+            (return-type-desc (position 74:76 74:79)
+              (value-type (position 74:76 74:79) int)))
+            (expr-function-body (position 74:80 74:84)
+              (simple-var-ref (position 74:83 74:84) x (position 74:83 74:84))))))))
+    (expression-stmt (position 75:5 75:31)
+      (invocation (position 75:5 75:30) io (position 75:5 75:7) println (position 75:8 75:15) (
+        (invocation (position 75:16 75:29) constValue (position 75:16 75:26) (
+          (literal (position 75:27 75:28) 7))))))
+    (var-def (position 77:5 77:28)
+      (variable (position 77:5 77:28) local (position 77:12 77:17) (type
+        (value-type (position 77:5 77:11) string)) (expr
+        (literal (position 77:20 77:27) local))))
+    (var-def (position 78:5 78:82)
+      (variable (position 78:5 78:82) runtimeValue (position 78:9 78:21) (expr
+        (lambda (position 78:24 78:81)
+          (function (position 78:24 78:81) $anonFunc$_10 (position <built-in>) (
+            (variable (position 78:33 78:63) x (position 78:62 78:63) (type
+              (value-type (position 78:58 78:61) int))
+              (annotation-attachment (position 78:33 78:57) ParamInfo (position 78:34 78:43)
+                (mapping-constructor-expr (position 78:44 78:57)
+                  (key-value (position 78:45 78:56)
+                    (key (position 78:45 78:49)
+                      (literal (position 78:45 78:49) name))
+                    (simple-var-ref (position 78:51 78:56) local (position 78:51 78:56))))))) (
+            (return-type-desc (position 78:73 78:76)
+              (value-type (position 78:73 78:76) int)))
+            (expr-function-body (position 78:77 78:81)
+              (simple-var-ref (position 78:80 78:81) x (position 78:80 78:81))))))))
+    (expression-stmt (position 79:5 79:33)
+      (invocation (position 79:5 79:32) io (position 79:5 79:7) println (position 79:8 79:15) (
+        (invocation (position 79:16 79:31) runtimeValue (position 79:16 79:28) (
+          (literal (position 79:29 79:30) 8))))))
+    (var-def (position 81:5 81:101)
+      (variable (position 81:5 81:101) repeated (position 81:9 81:17) (expr
+        (lambda (position 81:20 81:100)
+          (function (position 81:20 81:100) $anonFunc$_11 (position <built-in>) (
+            (variable (position 81:29 81:82) x (position 81:81 81:82) (type
+              (value-type (position 81:77 81:80) int))
+              (annotation-attachment (position 81:29 81:52) ParamInfos (position 81:30 81:40)
+                (mapping-constructor-expr (position 81:41 81:52)
+                  (key-value (position 81:42 81:51)
+                    (key (position 81:42 81:46)
+                      (literal (position 81:42 81:46) name))
+                    (literal (position 81:48 81:51) a))))
+              (annotation-attachment (position 81:53 81:76) ParamInfos (position 81:54 81:64)
+                (mapping-constructor-expr (position 81:65 81:76)
+                  (key-value (position 81:66 81:75)
+                    (key (position 81:66 81:70)
+                      (literal (position 81:66 81:70) name))
+                    (literal (position 81:72 81:75) b)))))) (
+            (return-type-desc (position 81:92 81:95)
+              (value-type (position 81:92 81:95) int)))
+            (expr-function-body (position 81:96 81:100)
+              (simple-var-ref (position 81:99 81:100) x (position 81:99 81:100))))))))
+    (expression-stmt (position 82:5 82:29)
+      (invocation (position 82:5 82:28) io (position 82:5 82:7) println (position 82:8 82:15) (
+        (invocation (position 82:16 82:27) repeated (position 82:16 82:24) (
+          (literal (position 82:25 82:26) 9))))))
+    (var-def (position 84:5 84:24)
+      (variable (position 84:5 84:24) holder (position 84:12 84:18) (type
+        (user-defined-type (position 84:5 84:11) Holder (position 84:5 84:11))) (expr
+        (mapping-constructor-expr (position 84:21 84:23)))))
+    (var-def (position 85:5 85:26)
+      (variable (position 85:5 85:26) held (position 85:9 85:13) (expr
+        (field-based-access (position 85:16 85:25) fn (position 85:23 85:25)
+          (simple-var-ref (position 85:16 85:22) holder (position 85:16 85:22))))))
+    (expression-stmt (position 86:5 86:25)
+      (invocation (position 86:5 86:24) io (position 86:5 86:7) println (position 86:8 86:15) (
+        (invocation (position 86:16 86:23) held (position 86:16 86:20) (
+          (literal (position 86:21 86:22) 9))))))
+    (expression-stmt (position 88:5 88:29)
+      (invocation (position 88:5 88:28) io (position 88:5 88:7) println (position 88:8 88:15) (
+        (invocation (position 88:16 88:27) moduleFn (position 88:16 88:24) (
+          (literal (position 88:25 88:26) 9))))))
+    (expression-stmt (position 90:5 90:25)
+      (invocation (position 90:5 90:24) io (position 90:5 90:7) println (position 90:8 90:15) (
+        (invocation (position 90:16 90:23) apply (position 90:16 90:21) ( <default> (position 90:16 90:23))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref x)
-      (literal 1))
+    (binary-expr (position 36:95 36:100) +
+      (simple-var-ref (position 36:95 36:96) x (position 36:95 36:96))
+      (literal (position 36:99 36:100) 1))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 39:97 39:102) +
+      (simple-var-ref (position 39:97 39:98) x (position 39:97 39:98))
+      (literal (position 39:101 39:102) 2))
   )
 )
 ($anonFunc$_10
   (bb0 () ()
-    (simple-var-ref x)
+    (simple-var-ref (position 78:80 78:81) x (position 78:80 78:81))
   )
 )
 ($anonFunc$_11
   (bb0 () ()
-    (simple-var-ref x)
+    (simple-var-ref (position 81:99 81:100) x (position 81:99 81:100))
   )
 )
 ($anonFunc$_2
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref x)
-      (literal 3))
+    (binary-expr (position 41:103 41:108) +
+      (simple-var-ref (position 41:103 41:104) x (position 41:103 41:104))
+      (literal (position 41:107 41:108) 3))
   )
 )
 ($anonFunc$_3
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 49:9 49:18)
+      (simple-var-ref (position 49:16 49:17) x (position 49:16 49:17)))
   )
 )
 ($anonFunc$_4
   (bb0 () ()
-    (return
-      (simple-var-ref x))
+    (return (position 54:9 54:18)
+      (simple-var-ref (position 54:16 54:17) x (position 54:16 54:17)))
   )
 )
 ($anonFunc$_5
   (bb0 () ()
-    (return
-      (invocation lang.array length (
-        (simple-var-ref xs))))
+    (return (position 59:9 59:28)
+      (invocation (position 59:16 59:27) lang.array (position 59:16 59:27) length (position 59:19 59:25) (
+        (simple-var-ref (position 59:16 59:18) xs (position 59:16 59:18)))))
   )
 )
 ($anonFunc$_6
   (bb0 () ()
-    (return
-      (literal 4))
+    (return (position 64:9 64:18)
+      (literal (position 64:16 64:17) 4))
   )
 )
 ($anonFunc$_7
   (bb0 () ()
-    (simple-var-ref x)
+    (simple-var-ref (position 68:78 68:79) x (position 68:78 68:79))
   )
 )
 ($anonFunc$_8
   (bb0 () ()
-    (simple-var-ref x)
+    (simple-var-ref (position 71:84 71:85) x (position 71:84 71:85))
   )
 )
 ($anonFunc$_9
   (bb0 () ()
-    (simple-var-ref x)
+    (simple-var-ref (position 74:83 74:84) x (position 74:83 74:84))
   )
 )

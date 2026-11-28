@@ -1,41 +1,43 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang runtime (as runtime))
-  (variable woke (type
-    (value-type boolean)) (expr
-    (literal false)))
-  (function sleeper (
-    (variable seconds (type
-      (value-type decimal)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation runtime sleep (
-          (simple-var-ref seconds))))
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref woke)
-            (literal true))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (start-action
-          (invocation sleeper (
-            (literal 1e300)))))
-      (assignment
-        (wildcard-binding-pattern)
-        (start-action
-          (invocation sleeper (
-            (literal 99999999999)))))
-      (expression-stmt
-        (invocation runtime sleep (
-          (literal 0.05))))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref woke)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:31) ballerina (position 18:8 18:18) lang (position 18:18 18:22) runtime (position 18:23 18:30) (as runtime (position 18:23 18:30)))
+  (variable (position 20:1 20:31) woke (position 20:18 20:22) (type
+    (value-type (position 20:10 20:17) boolean)) (expr
+    (literal (position 20:25 20:30) false)))
+  (function (position 22:1 27:2) sleeper (position 22:10 22:17) (
+    (variable (position 22:18 22:33) seconds (position 22:26 22:33) (type
+      (value-type (position 22:18 22:25) decimal)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:35 27:2)
+      (expression-stmt (position 23:5 23:28)
+        (invocation (position 23:5 23:27) runtime (position 23:5 23:12) sleep (position 23:13 23:18) (
+          (simple-var-ref (position 23:19 23:26) seconds (position 23:19 23:26)))))
+      (lock (position 24:5 26:6)
+        (block-stmt (position 24:10 26:6)
+          (assignment (position 25:9 25:21)
+            (simple-var-ref (position 25:9 25:13) woke (position 25:9 25:13))
+            (literal (position 25:16 25:20) true))))))
+  (function (position 31:1 38:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 38:2)
+      (assignment (position 32:5 32:30)
+        (wildcard-binding-pattern (position 32:5 32:6))
+        (start-action (position 32:9 32:29)
+          (invocation (position 32:15 32:29) sleeper (position 32:15 32:22) (
+            (literal (position 32:23 32:28) 1e300)))))
+      (assignment (position 33:5 33:36)
+        (wildcard-binding-pattern (position 33:5 33:6))
+        (start-action (position 33:9 33:35)
+          (invocation (position 33:15 33:35) sleeper (position 33:15 33:22) (
+            (literal (position 33:23 33:34) 99999999999)))))
+      (expression-stmt (position 34:5 34:25)
+        (invocation (position 34:5 34:24) runtime (position 34:5 34:12) sleep (position 34:13 34:18) (
+          (literal (position 34:19 34:23) 0.05))))
+      (lock (position 35:5 37:6)
+        (block-stmt (position 35:10 37:6)
+          (expression-stmt (position 36:9 36:26)
+            (invocation (position 36:9 36:25) io (position 36:9 36:11) println (position 36:12 36:19) (
+              (simple-var-ref (position 36:20 36:24) woke (position 36:20 36:24))))))))))

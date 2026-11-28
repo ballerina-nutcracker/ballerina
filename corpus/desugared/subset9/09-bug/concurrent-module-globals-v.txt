@@ -1,81 +1,84 @@
-(package
-  (import-package ballerina io (as io))
-  (variable counterA (type
-    (value-type int)))
-  (variable counterB (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref counterA)
-        (literal 0))
-      (assignment
-        (simple-var-ref counterB)
-        (literal 0))))
-  (function incrementA () (
-    (value-type int))
-    (block-function-body
-      (lock
-        (block-stmt
-          (while
-            (binary-expr <
-              (simple-var-ref counterA)
-              (literal 10000))
-            (block-stmt
-              (compound-assignment +
-                (simple-var-ref counterA)
-                (literal 1))))
-          (return
-            (simple-var-ref counterA))))))
-  (function incrementB () (
-    (value-type int))
-    (block-function-body
-      (lock
-        (block-stmt
-          (while
-            (binary-expr <
-              (simple-var-ref counterB)
-              (literal 10000))
-            (block-stmt
-              (compound-assignment +
-                (simple-var-ref counterB)
-                (literal 1))))
-          (return
-            (simple-var-ref counterB))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action isolated
-            (invocation incrementA ())))))
-      (var-def
-        (variable b (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action isolated
-            (invocation incrementB ())))))
-      (var-def
-        (variable aResult (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref a)))))
-      (var-def
-        (variable bResult (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (single-wait-action
-            (simple-var-ref b)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref aResult))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref bResult)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 18:1 18:27) counterA (position 18:14 18:22) (type
+    (value-type (position 18:10 18:13) int)))
+  (variable (position 19:1 19:27) counterB (position 19:14 19:22) (type
+    (value-type (position 19:10 19:13) int)))
+  (function (position 18:25 18:26) init (position <built-in>) () ()
+    (block-function-body (position 18:25 18:26)
+      (assignment (position 18:25 18:26)
+        (simple-var-ref (position 18:25 18:26) counterA (position 18:14 18:22))
+        (literal (position 18:25 18:26) 0))
+      (assignment (position 19:25 19:26)
+        (simple-var-ref (position 19:25 19:26) counterB (position 19:14 19:22))
+        (literal (position 19:25 19:26) 0))))
+  (function (position 21:1 28:2) incrementA (position 21:19 21:29) () (
+    (return-type-desc (position 21:40 21:43)
+      (value-type (position 21:40 21:43) int)))
+    (block-function-body (position 21:44 28:2)
+      (lock (position 22:5 27:6)
+        (block-stmt (position 22:10 27:6)
+          (while (position 23:9 25:10)
+            (binary-expr (position 23:15 23:31) <
+              (simple-var-ref (position 23:15 23:23) counterA (position 23:15 23:23))
+              (literal (position 23:26 23:31) 10000))
+            (block-stmt (position 23:32 25:10)
+              (compound-assignment (position 24:13 24:27) +
+                (simple-var-ref (position 24:13 24:21) counterA (position 24:13 24:21))
+                (literal (position 24:25 24:26) 1))))
+          (return (position 26:9 26:25)
+            (simple-var-ref (position 26:16 26:24) counterA (position 26:16 26:24)))))))
+  (function (position 30:1 37:2) incrementB (position 30:19 30:29) () (
+    (return-type-desc (position 30:40 30:43)
+      (value-type (position 30:40 30:43) int)))
+    (block-function-body (position 30:44 37:2)
+      (lock (position 31:5 36:6)
+        (block-stmt (position 31:10 36:6)
+          (while (position 32:9 34:10)
+            (binary-expr (position 32:15 32:31) <
+              (simple-var-ref (position 32:15 32:23) counterB (position 32:15 32:23))
+              (literal (position 32:26 32:31) 10000))
+            (block-stmt (position 32:32 34:10)
+              (compound-assignment (position 33:13 33:27) +
+                (simple-var-ref (position 33:13 33:21) counterB (position 33:13 33:21))
+                (literal (position 33:25 33:26) 1))))
+          (return (position 35:9 35:25)
+            (simple-var-ref (position 35:16 35:24) counterB (position 35:16 35:24)))))))
+  (function (position 39:1 46:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 46:2)
+      (var-def (position 40:5 40:40)
+        (variable (position 40:5 40:40) a (position 40:17 40:18) (type
+          (constrained-type (position 40:5 40:16)
+            (builtin-ref-type (position 40:5 40:16) future)
+            (value-type (position 40:12 40:15) int))) (expr
+          (start-action (position 40:21 40:39) isolated
+            (invocation (position 40:27 40:39) incrementA (position 40:27 40:37) ())))))
+      (var-def (position 41:5 41:40)
+        (variable (position 41:5 41:40) b (position 41:17 41:18) (type
+          (constrained-type (position 41:5 41:16)
+            (builtin-ref-type (position 41:5 41:16) future)
+            (value-type (position 41:12 41:15) int))) (expr
+          (start-action (position 41:21 41:39) isolated
+            (invocation (position 41:27 41:39) incrementB (position 41:27 41:37) ())))))
+      (var-def (position 42:5 42:32)
+        (variable (position 42:5 42:32) aResult (position 42:15 42:22) (type
+          (union-type (position 42:5 42:14)
+            (value-type (position 42:5 42:8) int)
+            (error-type (position 42:9 42:14)))) (expr
+          (single-wait-action (position 42:25 42:31)
+            (simple-var-ref (position 42:30 42:31) a (position 42:30 42:31))))))
+      (var-def (position 43:5 43:32)
+        (variable (position 43:5 43:32) bResult (position 43:15 43:22) (type
+          (union-type (position 43:5 43:14)
+            (value-type (position 43:5 43:8) int)
+            (error-type (position 43:9 43:14)))) (expr
+          (single-wait-action (position 43:25 43:31)
+            (simple-var-ref (position 43:30 43:31) b (position 43:30 43:31))))))
+      (expression-stmt (position 44:5 44:25)
+        (invocation (position 44:5 44:24) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:23) aResult (position 44:16 44:23)))))
+      (expression-stmt (position 45:5 45:25)
+        (invocation (position 45:5 45:24) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (simple-var-ref (position 45:16 45:23) bResult (position 45:16 45:23))))))))

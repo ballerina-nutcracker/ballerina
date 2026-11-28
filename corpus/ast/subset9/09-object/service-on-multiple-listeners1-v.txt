@@ -1,83 +1,91 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition TaggedListener
-    (variable tag (type
-      (value-type string)))
-    (function init (
-      (variable tag (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access tag
-            (simple-var-ref self))
-          (simple-var-ref tag))))
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (expression-stmt
-          (invocation io println (
-            (literal attached: )
-            (field-based-access tag
-              (simple-var-ref self)))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (function makeListener (
-    (variable tag (type
-      (value-type string)))) (
-    (user-defined-type TaggedListener))
-    (block-function-body
-      (return
-        (new
-          (user-defined-type TaggedListener) (
-          (simple-var-ref tag))))))
-  (variable l (type
-    (user-defined-type TaggedListener)) (expr
-    (new (
-      (literal var)))))
-  (service
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 44:2) TaggedListener (position 19:7 19:21)
+    (variable (position 20:5 20:16) tag (position 20:12 20:15) (type
+      (value-type (position 20:5 20:11) string)))
+    (function (position 22:5 24:6) init (position 22:14 22:18) (
+      (variable (position 22:19 22:29) tag (position 22:26 22:29) (type
+        (value-type (position 22:19 22:25) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:31 24:6)
+        (assignment (position 23:9 23:24)
+          (field-based-access (position 23:9 23:17) tag (position 23:14 23:17)
+            (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+          (simple-var-ref (position 23:20 23:23) tag (position 23:20 23:23)))))
+    (function (position 26:5 30:6) attach (position 26:21 26:27) (
+      (variable (position 26:28 26:49) svc (position 26:46 26:49) (type
+        (object-type (position 26:28 26:45) service)))
+      (variable (position 26:51 26:70) attachPoint (position 26:54 26:65) (type
+        (value-type (position 26:51 26:53) null)) (expr
+        (literal (position 26:68 26:70) <nil>)))) (
+      (return-type-desc (position 26:80 26:82)
+        (value-type (position 26:80 26:82) null)))
+      (block-function-body (position 26:83 30:6)
+        (var-def (position 27:9 27:21)
+          (variable (position 27:9 27:21) _ (position 27:13 27:14) (expr
+            (simple-var-ref (position 27:17 27:20) svc (position 27:17 27:20)))))
+        (var-def (position 28:9 28:29)
+          (variable (position 28:9 28:29) _ (position 28:13 28:14) (expr
+            (simple-var-ref (position 28:17 28:28) attachPoint (position 28:17 28:28)))))
+        (expression-stmt (position 29:9 29:44)
+          (invocation (position 29:9 29:43) io (position 29:9 29:11) println (position 29:12 29:19) (
+            (literal (position 29:20 29:32) attached: )
+            (field-based-access (position 29:34 29:42) tag (position 29:39 29:42)
+              (simple-var-ref (position 29:34 29:38) self (position 29:34 29:38))))))))
+    (function (position 32:5 34:6) detach (position 32:21 32:27) (
+      (variable (position 32:28 32:49) svc (position 32:46 32:49) (type
+        (object-type (position 32:28 32:45) service)))) (
+      (return-type-desc (position 32:59 32:65)
+        (union-type (position 32:59 32:65)
+          (error-type (position 32:59 32:64))
+          (value-type (position 32:64 32:65) null))))
+      (block-function-body (position 32:66 34:6)
+        (var-def (position 33:9 33:21)
+          (variable (position 33:9 33:21) _ (position 33:13 33:14) (expr
+            (simple-var-ref (position 33:17 33:20) svc (position 33:17 33:20)))))))
+    (function (position 39:5 40:6) gracefulStop (position 39:21 39:33) () (
+      (return-type-desc (position 39:44 39:50)
+        (union-type (position 39:44 39:50)
+          (error-type (position 39:44 39:49))
+          (value-type (position 39:49 39:50) null))))
+      (block-function-body (position 39:51 40:6)))
+    (function (position 42:5 43:6) immediateStop (position 42:21 42:34) () (
+      (return-type-desc (position 42:45 42:51)
+        (union-type (position 42:45 42:51)
+          (error-type (position 42:45 42:50))
+          (value-type (position 42:50 42:51) null))))
+      (block-function-body (position 42:52 43:6)))
+    (function (position 36:5 37:6) start (position 36:21 36:27) () (
+      (return-type-desc (position 36:38 36:44)
+        (union-type (position 36:38 36:44)
+          (error-type (position 36:38 36:43))
+          (value-type (position 36:43 36:44) null))))
+      (block-function-body (position 36:45 37:6))))
+  (function (position 46:1 48:2) makeListener (position 46:10 46:22) (
+    (variable (position 46:23 46:33) tag (position 46:30 46:33) (type
+      (value-type (position 46:23 46:29) string)))) (
+    (return-type-desc (position 46:43 46:57)
+      (user-defined-type (position 46:43 46:57) TaggedListener (position 46:43 46:57))))
+    (block-function-body (position 46:58 48:2)
+      (return (position 47:5 47:36)
+        (new (position 47:12 47:35)
+          (user-defined-type (position 47:16 47:30) TaggedListener (position 47:16 47:30)) (
+          (simple-var-ref (position 47:31 47:34) tag (position 47:31 47:34)))))))
+  (variable (position 50:1 50:41) l (position 50:25 50:26) (type
+    (user-defined-type (position 50:10 50:24) TaggedListener (position 50:10 50:24))) (expr
+    (new (position 50:29 50:40) (
+      (literal (position 50:34 50:39) var)))))
+  (service (position 52:1 56:2)
     (on
-    (simple-var-ref l)
-    (new
-      (user-defined-type TaggedListener) (
-      (literal inline)))
-    (invocation makeListener (
-      (literal call)))))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+    (simple-var-ref (position 52:12 52:13) l (position 52:12 52:13))
+    (new (position 52:15 52:43)
+      (user-defined-type (position 52:19 52:33) TaggedListener (position 52:19 52:33)) (
+      (literal (position 52:34 52:42) inline)))
+    (invocation (position 52:45 52:65) makeListener (position 52:45 52:57) (
+      (literal (position 52:58 52:64) call)))))
+  (function (position 58:1 59:2) main (position 58:17 58:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 58:24 59:2))))

@@ -1,41 +1,41 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type F)) (expr
-        (simple-var-ref sum))))
-    (expression-stmt
-      (invocation f (
-        (literal 1)
-        (literal 2))))
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) f (position 20:7 20:8) (type
+        (user-defined-type (position 20:5 20:6) F (position 20:5 20:6))) (expr
+        (simple-var-ref (position 20:11 20:14) sum (position 20:11 20:14)))))
+    (expression-stmt (position 21:5 21:13)
+      (invocation (position 21:5 21:12) f (position 21:5 21:6) (
+        (literal (position 21:7 21:8) 1)
+        (literal (position 21:10 21:11) 2))))
   )
 )
 (sum
   (bb0 () (bb1)
-    (var-def
-      (variable result (type
-        (value-type int)) (expr
-        (simple-var-ref init))))
+    (var-def (position 25:5 25:23)
+      (variable (position 25:5 25:23) result (position 25:9 25:15) (type
+        (value-type (position 25:5 25:8) int)) (expr
+        (simple-var-ref (position 25:18 25:22) init (position 25:18 25:22)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (invocation lang.array length (
-        (simple-var-ref rest))))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 26:22 26:41) ..<
+      (literal (position 26:22 26:23) 0)
+      (invocation (position 26:28 26:41) lang.array (position 26:28 26:41) length (position 26:33 26:39) (
+        (simple-var-ref (position 26:28 26:32) rest (position 26:28 26:32)))))
+    (var-def (position 26:13 26:18)
+      (variable (position 26:13 26:18) i (position 26:17 26:18) (type
+        (value-type (position 26:13 26:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref result)
-      (index-based-access
-        (simple-var-ref rest)
-        (simple-var-ref i)))
+    (compound-assignment (position 27:9 27:27) +
+      (simple-var-ref (position 27:9 27:15) result (position 27:9 27:15))
+      (index-based-access (position 27:19 27:26)
+        (simple-var-ref (position 27:19 27:23) rest (position 27:19 27:23))
+        (simple-var-ref (position 27:24 27:25) i (position 27:24 27:25))))
   )
   (bb3 (bb1) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:22) result (position 29:16 29:22)))))
   )
 )

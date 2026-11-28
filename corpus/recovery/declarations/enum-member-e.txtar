@@ -18,27 +18,28 @@
 enum Colour { R, , B } // @error
 function useColour() returns Colour { return B; }
 -- ast --
-(package
-  (const R enum-member (
-    (value-type string)) (
-    (literal R)))
-  (const (bad-identifier) enum-member (
-    (value-type string)) (
-    (literal )))
-  (const B enum-member (
-    (value-type string)) (
-    (literal B)))
-  (type-definition Colour enum
-    (union-type
-      (union-type
-        (user-defined-type R)
-        (user-defined-type ))
-      (user-defined-type B)))
-  (function useColour () (
-    (user-defined-type Colour))
-    (block-function-body
-      (return
-        (simple-var-ref B)))))
+(package (position unknown)
+  (const (position 17:15 17:16) R (position 17:15 17:16) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:15 17:16) R)))
+  (const (position 17:18 17:18) (bad-identifier) (position 17:18 17:18) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:18 17:18) )))
+  (const (position 17:20 17:22) B (position 17:20 17:22) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:20 17:22) B)))
+  (type-definition (position 1:1 18:1) Colour (position 17:6 17:13) enum
+    (union-type (position 1:1 18:1)
+      (union-type (position 1:1 18:1)
+        (user-defined-type (position 17:15 17:16) R (position 17:15 17:16))
+        (user-defined-type (position 17:18 17:18)  (position 17:18 17:18)))
+      (user-defined-type (position 17:20 17:22) B (position 17:20 17:22))))
+  (function (position 18:1 19:1) useColour (position 18:10 18:19) () (
+    (return-type-desc (position 18:30 18:37)
+      (user-defined-type (position 18:30 18:37) Colour (position 18:30 18:37))))
+    (block-function-body (position 18:37 19:1)
+      (return (position 18:39 18:49)
+        (simple-var-ref (position 18:46 18:47) B (position 18:46 18:47))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown type: 
   --> enum-member-e.bal:17:18

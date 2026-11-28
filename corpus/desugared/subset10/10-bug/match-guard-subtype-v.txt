@@ -1,65 +1,67 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Flag
-    (union-type
-      (finite-type
-        (literal true))
-      (finite-type
-        (literal false))))
-  (type-definition Yes
-    (finite-type
-      (literal true)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation classify (
-            (literal 1)
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation classify (
-            (literal 1)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation classify (
-            (literal 2)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation classify (
-            (literal 3)
-            (literal true))))))))
-  (function classify (
-    (variable v (type
-      (value-type int)))
-    (variable f (type
-      (user-defined-type Flag)))) (
-    (value-type string))
-    (block-function-body
-      (var-def
-        (variable y (type
-          (user-defined-type Yes)) (expr
-          (literal true))))
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 20:1 20:22) Flag (position 20:6 20:10)
+    (union-type (position 20:11 20:21)
+      (finite-type (position 20:11 20:15)
+        (literal (position 20:11 20:15) true))
+      (finite-type (position 20:16 20:21)
+        (literal (position 20:16 20:21) false))))
+  (type-definition (position 22:1 22:15) Yes (position 22:6 22:9)
+    (finite-type (position 22:10 22:14)
+      (literal (position 22:10 22:14) true)))
+  (function (position 24:1 29:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 29:2)
+      (expression-stmt (position 25:5 25:35)
+        (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:33) classify (position 25:16 25:24) (
+            (literal (position 25:25 25:26) 1)
+            (literal (position 25:28 25:32) true))))))
+      (expression-stmt (position 26:5 26:36)
+        (invocation (position 26:5 26:35) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:34) classify (position 26:16 26:24) (
+            (literal (position 26:25 26:26) 1)
+            (literal (position 26:28 26:33) false))))))
+      (expression-stmt (position 27:5 27:36)
+        (invocation (position 27:5 27:35) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:34) classify (position 27:16 27:24) (
+            (literal (position 27:25 27:26) 2)
+            (literal (position 27:28 27:33) false))))))
+      (expression-stmt (position 28:5 28:35)
+        (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:33) classify (position 28:16 28:24) (
+            (literal (position 28:25 28:26) 3)
+            (literal (position 28:28 28:32) true))))))))
+  (function (position 31:1 42:2) classify (position 31:10 31:18) (
+    (variable (position 31:19 31:24) v (position 31:23 31:24) (type
+      (value-type (position 31:19 31:22) int)))
+    (variable (position 31:26 31:32) f (position 31:31 31:32) (type
+      (user-defined-type (position 31:26 31:30) Flag (position 31:26 31:30))))) (
+    (return-type-desc (position 31:42 31:48)
+      (value-type (position 31:42 31:48) string)))
+    (block-function-body (position 31:49 42:2)
+      (var-def (position 32:5 32:18)
+        (variable (position 32:5 32:18) y (position 32:9 32:10) (type
+          (user-defined-type (position 32:5 32:8) Yes (position 32:5 32:8))) (expr
+          (literal (position 32:13 32:17) true))))
+      (match (position 33:5 40:6)
+        (simple-var-ref (position 33:11 33:12) v (position 33:11 33:12))
+        (match-clause (position 34:9 36:10)
+          (const-pattern (position 34:9 34:10)
+            (literal (position 34:9 34:10) 1))
           (match-guard
-            (simple-var-ref f))
-          (block-stmt
-            (return
-              (literal flag))))
-        (match-clause
-          (const-pattern
-            (literal 2))
+            (simple-var-ref (position 34:14 34:15) f (position 34:14 34:15)))
+          (block-stmt (position 34:19 36:10)
+            (return (position 35:13 35:27)
+              (literal (position 35:20 35:26) flag))))
+        (match-clause (position 37:9 39:10)
+          (const-pattern (position 37:9 37:10)
+            (literal (position 37:9 37:10) 2))
           (match-guard
-            (simple-var-ref y))
-          (block-stmt
-            (return
-              (literal yes)))))
-      (return
-        (literal other)))))
+            (simple-var-ref (position 37:14 37:15) y (position 37:14 37:15)))
+          (block-stmt (position 37:19 39:10)
+            (return (position 38:13 38:26)
+              (literal (position 38:20 38:25) yes)))))
+      (return (position 41:5 41:20)
+        (literal (position 41:12 41:19) other)))))

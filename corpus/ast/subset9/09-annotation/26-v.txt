@@ -1,110 +1,146 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Meta
-    (record-type
-      (field name
-        (value-type string))))
-  (annotation serviceMeta
-    (user-defined-type Meta)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Meta (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))))
+  (annotation (position 23:1 23:40) serviceMeta (position 23:17 23:28)
+    (user-defined-type (position 23:12 23:16) Meta (position 23:12 23:16))
     (attach-point service))
-  (annotation runtimeServiceMeta
-    (user-defined-type Meta)
+  (annotation (position 24:1 24:47) runtimeServiceMeta (position 24:17 24:35)
+    (user-defined-type (position 24:12 24:16) Meta (position 24:12 24:16))
     (attach-point service))
-  (annotation parameterMeta
-    (user-defined-type Meta)
+  (annotation (position 25:1 25:44) parameterMeta (position 25:17 25:30)
+    (user-defined-type (position 25:12 25:16) Meta (position 25:12 25:16))
     (attach-point parameter))
-  (function annotationName () (
-    (value-type string))
-    (block-function-body
-      (return
-        (literal runtime-service))))
-  (function alphaName () (
-    (value-type string))
-    (block-function-body
-      (return
-        (literal runtime-alpha))))
-  (function betaName () (
-    (value-type string))
-    (block-function-body
-      (return
-        (literal runtime-beta))))
-  (class-definition SimpleListener
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (union-type
-          (array-type
-            (value-type string) dimensions: 1 ([]))
-          (union-type
-            (value-type string)
-            (value-type null)))) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (service
-    (absolute-resource-path annotated)
+  (function (position 27:1 29:2) annotationName (position 27:10 27:24) () (
+    (return-type-desc (position 27:35 27:41)
+      (value-type (position 27:35 27:41) string)))
+    (block-function-body (position 27:42 29:2)
+      (return (position 28:5 28:30)
+        (literal (position 28:12 28:29) runtime-service))))
+  (function (position 31:1 33:2) alphaName (position 31:10 31:19) () (
+    (return-type-desc (position 31:30 31:36)
+      (value-type (position 31:30 31:36) string)))
+    (block-function-body (position 31:37 33:2)
+      (return (position 32:5 32:28)
+        (literal (position 32:12 32:27) runtime-alpha))))
+  (function (position 35:1 37:2) betaName (position 35:10 35:18) () (
+    (return-type-desc (position 35:29 35:35)
+      (value-type (position 35:29 35:35) string)))
+    (block-function-body (position 35:36 37:2)
+      (return (position 36:5 36:27)
+        (literal (position 36:12 36:26) runtime-beta))))
+  (class-definition (position 39:1 57:2) SimpleListener (position 39:7 39:21)
+    (function (position 40:5 43:6) attach (position 40:21 40:27) (
+      (variable (position 40:28 40:49) svc (position 40:46 40:49) (type
+        (object-type (position 40:28 40:45) service)))
+      (variable (position 40:51 40:84) attachPoint (position 40:68 40:79) (type
+        (union-type (position 40:51 40:67)
+          (array-type (position 40:51 40:59)
+            (value-type (position 40:51 40:57) string) dimensions: 1 ([]))
+          (union-type (position 40:60 40:67)
+            (value-type (position 40:60 40:66) string)
+            (value-type (position 40:66 40:67) null)))) (expr
+        (literal (position 40:82 40:84) <nil>)))) (
+      (return-type-desc (position 40:94 40:96)
+        (value-type (position 40:94 40:96) null)))
+      (block-function-body (position 40:97 43:6)
+        (var-def (position 41:9 41:21)
+          (variable (position 41:9 41:21) _ (position 41:13 41:14) (expr
+            (simple-var-ref (position 41:17 41:20) svc (position 41:17 41:20)))))
+        (var-def (position 42:9 42:29)
+          (variable (position 42:9 42:29) _ (position 42:13 42:14) (expr
+            (simple-var-ref (position 42:17 42:28) attachPoint (position 42:17 42:28)))))))
+    (function (position 45:5 47:6) detach (position 45:21 45:27) (
+      (variable (position 45:28 45:49) svc (position 45:46 45:49) (type
+        (object-type (position 45:28 45:45) service)))) (
+      (return-type-desc (position 45:59 45:65)
+        (union-type (position 45:59 45:65)
+          (error-type (position 45:59 45:64))
+          (value-type (position 45:64 45:65) null))))
+      (block-function-body (position 45:66 47:6)
+        (var-def (position 46:9 46:21)
+          (variable (position 46:9 46:21) _ (position 46:13 46:14) (expr
+            (simple-var-ref (position 46:17 46:20) svc (position 46:17 46:20)))))))
+    (function (position 52:5 53:6) gracefulStop (position 52:21 52:33) () (
+      (return-type-desc (position 52:44 52:50)
+        (union-type (position 52:44 52:50)
+          (error-type (position 52:44 52:49))
+          (value-type (position 52:49 52:50) null))))
+      (block-function-body (position 52:51 53:6)))
+    (function (position 55:5 56:6) immediateStop (position 55:21 55:34) () (
+      (return-type-desc (position 55:45 55:51)
+        (union-type (position 55:45 55:51)
+          (error-type (position 55:45 55:50))
+          (value-type (position 55:50 55:51) null))))
+      (block-function-body (position 55:52 56:6)))
+    (function (position 49:5 50:6) start (position 49:21 49:27) () (
+      (return-type-desc (position 49:38 49:44)
+        (union-type (position 49:38 49:44)
+          (error-type (position 49:38 49:43))
+          (value-type (position 49:43 49:44) null))))
+      (block-function-body (position 49:45 50:6))))
+  (service (position 61:1 73:2)
+    (absolute-resource-path annotated (position 61:10 61:19))
     (on
-    (new
-      (user-defined-type SimpleListener) ()))
-    (function alpha (
-      (variable value (type
-        (value-type int)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref value))))
-    (function beta (
-      (variable value (type
-        (value-type int)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref value))))
-    (resource-function get name:value
-      (value-type int)
-      (block-function-body
-        (return
-          (invocation alpha expr:
-            (simple-var-ref self) (
-            (invocation beta expr:
-              (simple-var-ref self) (
-              (literal 42)))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal service annotations retained)))))))
+    (new (position 61:23 61:43)
+      (user-defined-type (position 61:27 61:41) SimpleListener (position 61:27 61:41)) ()))
+    (annotation-attachment (position 59:1 59:35) serviceMeta (position 59:2 59:13)
+      (mapping-constructor-expr (position 59:14 59:35)
+        (key-value (position 59:15 59:34)
+          (key (position 59:15 59:19)
+            (literal (position 59:15 59:19) name))
+          (literal (position 59:21 59:34) declaration))))
+    (annotation-attachment (position 60:1 60:45) runtimeServiceMeta (position 60:2 60:20)
+      (mapping-constructor-expr (position 60:21 60:45)
+        (key-value (position 60:22 60:44)
+          (key (position 60:22 60:26)
+            (literal (position 60:22 60:26) name))
+          (invocation (position 60:28 60:44) annotationName (position 60:28 60:42) ()))))
+    (function (position 62:5 64:6) alpha (position 62:14 62:19) (
+      (variable (position 62:20 62:64) value (position 62:59 62:64) (type
+        (value-type (position 62:55 62:58) int))
+        (annotation-attachment (position 62:20 62:54) parameterMeta (position 62:21 62:34)
+          (mapping-constructor-expr (position 62:35 62:54)
+            (key-value (position 62:36 62:53)
+              (key (position 62:36 62:40)
+                (literal (position 62:36 62:40) name))
+              (invocation (position 62:42 62:53) alphaName (position 62:42 62:51) ())))))) (
+      (return-type-desc (position 62:74 62:77)
+        (value-type (position 62:74 62:77) int)))
+      (block-function-body (position 62:78 64:6)
+        (return (position 63:9 63:22)
+          (simple-var-ref (position 63:16 63:21) value (position 63:16 63:21)))))
+    (function (position 66:5 68:6) beta (position 66:14 66:18) (
+      (variable (position 66:19 66:62) value (position 66:57 66:62) (type
+        (value-type (position 66:53 66:56) int))
+        (annotation-attachment (position 66:19 66:52) parameterMeta (position 66:20 66:33)
+          (mapping-constructor-expr (position 66:34 66:52)
+            (key-value (position 66:35 66:51)
+              (key (position 66:35 66:39)
+                (literal (position 66:35 66:39) name))
+              (invocation (position 66:41 66:51) betaName (position 66:41 66:49) ())))))) (
+      (return-type-desc (position 66:72 66:75)
+        (value-type (position 66:72 66:75) int)))
+      (block-function-body (position 66:76 68:6)
+        (return (position 67:9 67:22)
+          (simple-var-ref (position 67:16 67:21) value (position 67:16 67:21)))))
+    (resource-function (position 70:5 72:6) get (position 70:23 70:26) name:value (position 70:27 70:32)
+      (return-type-desc (position 70:43 70:46)
+        (value-type (position 70:43 70:46) int))
+      (block-function-body (position 70:47 72:6)
+        (return (position 71:9 71:42)
+          (invocation (position 71:16 71:41) alpha (position 71:21 71:26) expr:
+            (simple-var-ref (position 71:16 71:20) self (position 71:16 71:20)) (
+            (invocation (position 71:27 71:40) beta (position 71:32 71:36) expr:
+              (simple-var-ref (position 71:27 71:31) self (position 71:27 71:31)) (
+              (literal (position 71:37 71:39) 42)))))))))
+  (function (position 75:1 77:2) main (position 75:17 75:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 75:24 77:2)
+      (expression-stmt (position 76:5 76:48)
+        (invocation (position 76:5 76:47) io (position 76:5 76:7) println (position 76:8 76:15) (
+          (literal (position 76:16 76:46) service annotations retained)))))))

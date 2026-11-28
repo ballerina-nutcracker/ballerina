@@ -1,109 +1,114 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function letters () (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (expr-function-body
-      (list-constructor-expr
-        (literal 10)
-        (literal 20)
-        (literal 30)
-        (literal 20))))
-  (function lengthOf (
-    (variable arr (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))
-    (variable n (type
-      (value-type int)) (expr
-      (invocation length expr:
-        (simple-var-ref arr) ())))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref n)))
-  (function firstOf (
-    (variable pos (type
-      (union-type
-        (value-type int)
-        (value-type null))) (expr
-      (invocation indexOf expr:
-        (invocation letters ()) (
-        (literal 30)))))) (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (expr-function-body
-      (simple-var-ref pos)))
-  (class-definition Holder
-    (variable pos (type
-      (union-type
-        (value-type int)
-        (value-type null))))
-    (function init (
-      (variable pos (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation indexOf expr:
-          (invocation letters ()) (
-          (literal 20)))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access pos
-            (simple-var-ref self))
-          (simple-var-ref pos)))))
-  (type-definition Positions
-    (record-type
-      (field found
-        (union-type
-          (value-type int)
-          (value-type null))
-        (invocation indexOf expr:
-          (invocation letters ()) (
-          (literal 30))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation lengthOf (
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lengthOf (
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)
-              (literal 3))
-            (literal 99))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation firstOf ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation firstOf (
-            (literal 7))))))
-      (var-def
-        (variable h (type
-          (user-defined-type Holder)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access pos
-            (simple-var-ref h)))))
-      (var-def
-        (variable p (type
-          (user-defined-type Positions)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access found
-            (simple-var-ref p)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (invocation letters ()) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 24:1 24:63) letters (position 24:19 24:26) () (
+    (return-type-desc (position 24:37 24:42)
+      (array-type (position 24:37 24:42)
+        (value-type (position 24:37 24:40) int) dimensions: 1 ([]))))
+    (expr-function-body (position 24:43 24:63)
+      (list-constructor-expr (position 24:46 24:62)
+        (literal (position 24:47 24:49) 10)
+        (literal (position 24:51 24:53) 20)
+        (literal (position 24:55 24:57) 30)
+        (literal (position 24:59 24:61) 20))))
+  (function (position 27:1 27:69) lengthOf (position 27:10 27:18) (
+    (variable (position 27:19 27:28) arr (position 27:25 27:28) (type
+      (array-type (position 27:19 27:24)
+        (value-type (position 27:19 27:22) int) dimensions: 1 ([]))))
+    (variable (position 27:30 27:50) n (position 27:34 27:35) (type
+      (value-type (position 27:30 27:33) int)) (expr
+      (invocation (position 27:38 27:50) length (position 27:42 27:48) expr:
+        (simple-var-ref (position 27:38 27:41) arr (position 27:38 27:41)) ())))) (
+    (return-type-desc (position 27:60 27:63)
+      (value-type (position 27:60 27:63) int)))
+    (expr-function-body (position 27:64 27:69)
+      (simple-var-ref (position 27:67 27:68) n (position 27:67 27:68))))
+  (function (position 31:1 31:72) firstOf (position 31:10 31:17) (
+    (variable (position 31:18 31:50) pos (position 31:23 31:26) (type
+      (union-type (position 31:18 31:22)
+        (value-type (position 31:18 31:21) int)
+        (value-type (position 31:21 31:22) null))) (expr
+      (invocation (position 31:29 31:50) indexOf (position 31:39 31:46) expr:
+        (invocation (position 31:29 31:38) letters (position 31:29 31:36) ()) (
+        (literal (position 31:47 31:49) 30)))))) (
+    (return-type-desc (position 31:60 31:64)
+      (union-type (position 31:60 31:64)
+        (value-type (position 31:60 31:63) int)
+        (value-type (position 31:63 31:64) null))))
+    (expr-function-body (position 31:65 31:72)
+      (simple-var-ref (position 31:68 31:71) pos (position 31:68 31:71))))
+  (class-definition (position 33:1 39:2) Holder (position 33:7 33:13)
+    (variable (position 34:5 34:14) pos (position 34:10 34:13) (type
+      (union-type (position 34:5 34:9)
+        (value-type (position 34:5 34:8) int)
+        (value-type (position 34:8 34:9) null))))
+    (function (position 36:5 38:6) init (position 36:14 36:18) (
+      (variable (position 36:19 36:51) pos (position 36:24 36:27) (type
+        (union-type (position 36:19 36:23)
+          (value-type (position 36:19 36:22) int)
+          (value-type (position 36:22 36:23) null))) (expr
+        (invocation (position 36:30 36:51) indexOf (position 36:40 36:47) expr:
+          (invocation (position 36:30 36:39) letters (position 36:30 36:37) ()) (
+          (literal (position 36:48 36:50) 20)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 36:53 38:6)
+        (assignment (position 37:9 37:24)
+          (field-based-access (position 37:9 37:17) pos (position 37:14 37:17)
+            (simple-var-ref (position 37:9 37:13) self (position 37:9 37:13)))
+          (simple-var-ref (position 37:20 37:23) pos (position 37:20 37:23))))))
+  (type-definition (position 41:1 43:4) Positions (position 41:6 41:15)
+    (record-type (position 41:16 43:3)
+      (field (position 42:5 42:40) found
+        (union-type (position 42:5 42:9)
+          (value-type (position 42:5 42:8) int)
+          (value-type (position 42:8 42:9) null))
+        (invocation (position 42:18 42:39) indexOf (position 42:28 42:35) expr:
+          (invocation (position 42:18 42:27) letters (position 42:18 42:25) ()) (
+          (literal (position 42:36 42:38) 30))))))
+  (function (position 45:1 60:2) main (position 45:17 45:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 45:24 60:2)
+      (expression-stmt (position 46:5 46:37)
+        (invocation (position 46:5 46:36) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (invocation (position 46:16 46:35) lengthOf (position 46:16 46:24) (
+            (list-constructor-expr (position 46:25 46:34)
+              (literal (position 46:26 46:27) 1)
+              (literal (position 46:29 46:30) 2)
+              (literal (position 46:32 46:33) 3)))))))
+      (expression-stmt (position 47:5 47:41)
+        (invocation (position 47:5 47:40) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:39) lengthOf (position 47:16 47:24) (
+            (list-constructor-expr (position 47:25 47:34)
+              (literal (position 47:26 47:27) 1)
+              (literal (position 47:29 47:30) 2)
+              (literal (position 47:32 47:33) 3))
+            (literal (position 47:36 47:38) 99))))))
+      (expression-stmt (position 49:5 49:27)
+        (invocation (position 49:5 49:26) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:25) firstOf (position 49:16 49:23) ()))))
+      (expression-stmt (position 50:5 50:28)
+        (invocation (position 50:5 50:27) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:26) firstOf (position 50:16 50:23) (
+            (literal (position 50:24 50:25) 7))))))
+      (var-def (position 52:5 52:20)
+        (variable (position 52:5 52:20) h (position 52:12 52:13) (type
+          (user-defined-type (position 52:5 52:11) Holder (position 52:5 52:11))) (expr
+          (new (position 52:16 52:19) ()))))
+      (expression-stmt (position 53:5 53:23)
+        (invocation (position 53:5 53:22) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (field-based-access (position 53:16 53:21) pos (position 53:18 53:21)
+            (simple-var-ref (position 53:16 53:17) h (position 53:16 53:17))))))
+      (var-def (position 55:5 55:22)
+        (variable (position 55:5 55:22) p (position 55:15 55:16) (type
+          (user-defined-type (position 55:5 55:14) Positions (position 55:5 55:14))) (expr
+          (mapping-constructor-expr (position 55:19 55:21)))))
+      (expression-stmt (position 56:5 56:25)
+        (invocation (position 56:5 56:24) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (field-based-access (position 56:16 56:23) found (position 56:18 56:23)
+            (simple-var-ref (position 56:16 56:17) p (position 56:16 56:17))))))
+      (expression-stmt (position 59:5 59:36)
+        (invocation (position 59:5 59:35) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (invocation (position 59:16 59:34) length (position 59:26 59:32) expr:
+            (invocation (position 59:16 59:25) letters (position 59:16 59:23) ()) ())))))))

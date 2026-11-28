@@ -1,82 +1,87 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function padded (
-    (variable s (type
-      (value-type string)) (expr
-      (invocation substring expr:
-        (simple-var-ref name) (
-        (literal 0)
-        (literal 3)))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (simple-var-ref s))))
-  (function sized (
-    (variable n (type
-      (value-type int)) (expr
-      (invocation length expr:
-        (simple-var-ref items) ())))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref n))))
-  (function initial (
-    (variable s (type
-      (value-type string)) (expr
-      (invocation substring expr:
-        (simple-var-ref greeting) (
-        (literal 0)
-        (literal 2)))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (simple-var-ref s))))
-  (function head (
-    (variable text (type
-      (value-type string)))
-    (variable n (type
-      (value-type int)) (expr
-      (invocation length expr:
-        (simple-var-ref text) ())))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (invocation substring expr:
-          (simple-var-ref text) (
-          (literal 0)
-          (simple-var-ref n))))))
-  (variable name (type
-    (value-type string)) (expr
-    (literal ballerina)))
-  (variable items (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr
-      (literal 1)
-      (literal 2)
-      (literal 3)
-      (literal 4))))
-  (variable greeting (expr
-    (literal hello)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation padded ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sized ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation head (
-            (literal abc))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation head (
-            (literal abcdef)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation initial ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 24:2) padded (position 22:10 22:16) (
+    (variable (position 22:17 22:48) s (position 22:24 22:25) (type
+      (value-type (position 22:17 22:23) string)) (expr
+      (invocation (position 22:28 22:48) substring (position 22:33 22:42) expr:
+        (simple-var-ref (position 22:28 22:32) name (position 22:28 22:32)) (
+        (literal (position 22:43 22:44) 0)
+        (literal (position 22:46 22:47) 3)))))) (
+    (return-type-desc (position 22:58 22:64)
+      (value-type (position 22:58 22:64) string)))
+    (block-function-body (position 22:65 24:2)
+      (return (position 23:5 23:14)
+        (simple-var-ref (position 23:12 23:13) s (position 23:12 23:13)))))
+  (function (position 26:1 28:2) sized (position 26:10 26:15) (
+    (variable (position 26:16 26:38) n (position 26:20 26:21) (type
+      (value-type (position 26:16 26:19) int)) (expr
+      (invocation (position 26:24 26:38) length (position 26:30 26:36) expr:
+        (simple-var-ref (position 26:24 26:29) items (position 26:24 26:29)) ())))) (
+    (return-type-desc (position 26:48 26:51)
+      (value-type (position 26:48 26:51) int)))
+    (block-function-body (position 26:52 28:2)
+      (return (position 27:5 27:14)
+        (simple-var-ref (position 27:12 27:13) n (position 27:12 27:13)))))
+  (function (position 32:1 34:2) initial (position 32:10 32:17) (
+    (variable (position 32:18 32:53) s (position 32:25 32:26) (type
+      (value-type (position 32:18 32:24) string)) (expr
+      (invocation (position 32:29 32:53) substring (position 32:38 32:47) expr:
+        (simple-var-ref (position 32:29 32:37) greeting (position 32:29 32:37)) (
+        (literal (position 32:48 32:49) 0)
+        (literal (position 32:51 32:52) 2)))))) (
+    (return-type-desc (position 32:63 32:69)
+      (value-type (position 32:63 32:69) string)))
+    (block-function-body (position 32:70 34:2)
+      (return (position 33:5 33:14)
+        (simple-var-ref (position 33:12 33:13) s (position 33:12 33:13)))))
+  (function (position 38:1 40:2) head (position 38:10 38:14) (
+    (variable (position 38:15 38:26) text (position 38:22 38:26) (type
+      (value-type (position 38:15 38:21) string)))
+    (variable (position 38:28 38:49) n (position 38:32 38:33) (type
+      (value-type (position 38:28 38:31) int)) (expr
+      (invocation (position 38:36 38:49) length (position 38:41 38:47) expr:
+        (simple-var-ref (position 38:36 38:40) text (position 38:36 38:40)) ())))) (
+    (return-type-desc (position 38:59 38:65)
+      (value-type (position 38:59 38:65) string)))
+    (block-function-body (position 38:66 40:2)
+      (return (position 39:5 39:33)
+        (invocation (position 39:12 39:32) substring (position 39:17 39:26) expr:
+          (simple-var-ref (position 39:12 39:16) text (position 39:12 39:16)) (
+          (literal (position 39:27 39:28) 0)
+          (simple-var-ref (position 39:30 39:31) n (position 39:30 39:31)))))))
+  (variable (position 42:1 42:27) name (position 42:8 42:12) (type
+    (value-type (position 42:1 42:7) string)) (expr
+    (literal (position 42:15 42:26) ballerina)))
+  (variable (position 43:1 43:28) items (position 43:7 43:12) (type
+    (array-type (position 43:1 43:6)
+      (value-type (position 43:1 43:4) int) dimensions: 1 ([]))) (expr
+    (list-constructor-expr (position 43:15 43:27)
+      (literal (position 43:16 43:17) 1)
+      (literal (position 43:19 43:20) 2)
+      (literal (position 43:22 43:23) 3)
+      (literal (position 43:25 43:26) 4))))
+  (variable (position 44:1 44:24) greeting (position 44:5 44:13) (expr
+    (literal (position 44:16 44:23) hello)))
+  (function (position 46:1 52:2) main (position 46:17 46:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 46:24 52:2)
+      (expression-stmt (position 47:5 47:26)
+        (invocation (position 47:5 47:25) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:24) padded (position 47:16 47:22) ()))))
+      (expression-stmt (position 48:5 48:25)
+        (invocation (position 48:5 48:24) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (invocation (position 48:16 48:23) sized (position 48:16 48:21) ()))))
+      (expression-stmt (position 49:5 49:29)
+        (invocation (position 49:5 49:28) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:27) head (position 49:16 49:20) (
+            (literal (position 49:21 49:26) abc))))))
+      (expression-stmt (position 50:5 50:35)
+        (invocation (position 50:5 50:34) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:33) head (position 50:16 50:20) (
+            (literal (position 50:21 50:29) abcdef)
+            (literal (position 50:31 50:32) 2))))))
+      (expression-stmt (position 51:5 51:27)
+        (invocation (position 51:5 51:26) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:25) initial (position 51:16 51:23) ())))))))

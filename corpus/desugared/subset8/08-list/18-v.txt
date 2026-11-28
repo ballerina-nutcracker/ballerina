@@ -1,42 +1,45 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 4)
-            (literal 5)
-            (literal 6)
-            (literal 7)
-            (literal 8)
-            (literal 9)
-            (literal 10)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref a)
-            (index-based-access
-              (list-constructor-expr
-                (literal 0)
-                (literal 1))
-              (literal 0))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref a)
-            (index-based-access
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 1))
-                (key-value
-                  (literal y)
-                  (literal 2)))
-              (literal x)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (var-def (position 20:5 20:47)
+        (variable (position 20:5 20:47) a (position 20:11 20:12) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:15 20:46)
+            (literal (position 20:16 20:17) 1)
+            (literal (position 20:19 20:20) 2)
+            (literal (position 20:22 20:23) 3)
+            (literal (position 20:25 20:26) 4)
+            (literal (position 20:28 20:29) 5)
+            (literal (position 20:31 20:32) 6)
+            (literal (position 20:34 20:35) 7)
+            (literal (position 20:37 20:38) 8)
+            (literal (position 20:40 20:41) 9)
+            (literal (position 20:43 20:45) 10)))))
+      (expression-stmt (position 21:5 21:30)
+        (invocation (position 21:5 21:29) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (index-based-access (position 21:16 21:28)
+            (simple-var-ref (position 21:16 21:17) a (position 21:16 21:17))
+            (index-based-access (position 21:18 21:27)
+              (list-constructor-expr (position 21:18 21:24)
+                (literal (position 21:19 21:20) 0)
+                (literal (position 21:22 21:23) 1))
+              (literal (position 21:25 21:26) 0))))))
+      (expression-stmt (position 22:5 22:35)
+        (invocation (position 22:5 22:34) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (index-based-access (position 22:16 22:33)
+            (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+            (index-based-access (position 22:18 22:32)
+              (mapping-constructor-expr (position 22:18 22:30)
+                (key-value (position 22:19 22:23)
+                  (key (position 22:19 22:20)
+                    (literal (position 22:19 22:20) x))
+                  (literal (position 22:22 22:23) 1))
+                (key-value (position 22:25 22:29)
+                  (key (position 22:25 22:26)
+                    (literal (position 22:25 22:26) y))
+                  (literal (position 22:28 22:29) 2)))
+              (literal (position 22:18 22:32) x)))))))))

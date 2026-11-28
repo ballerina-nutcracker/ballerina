@@ -1,49 +1,53 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition IntValue
-    (function init (
-      (variable value (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref value)))))))
-  (class-definition StringValue
-    (function init (
-      (variable value (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref value)))))))
-  (function selected (
-    (variable value (type
-      (union-type
-        (user-defined-type IntValue)
-        (user-defined-type StringValue))) (expr
-      (new (
-        (numeric-literal 1)))))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref value)
-          (user-defined-type IntValue)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$0 ()))))
-          (invocation selected (
-            (simple-var-ref $desugar$0)))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (new (
-          (numeric-literal 1)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 19:63) IntValue (position 19:7 19:15)
+    (function (position 19:18 19:61) init (position 19:27 19:31) (
+      (variable (position 19:32 19:41) value (position 19:36 19:41) (type
+        (value-type (position 19:32 19:35) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 19:43 19:61)
+        (var-def (position 19:45 19:59)
+          (variable (position 19:45 19:59) _ (position 19:49 19:50) (expr
+            (simple-var-ref (position 19:53 19:58) value (position 19:53 19:58))))))))
+  (class-definition (position 20:1 20:69) StringValue (position 20:7 20:18)
+    (function (position 20:21 20:67) init (position 20:30 20:34) (
+      (variable (position 20:35 20:47) value (position 20:42 20:47) (type
+        (value-type (position 20:35 20:41) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:49 20:67)
+        (var-def (position 20:51 20:65)
+          (variable (position 20:51 20:65) _ (position 20:55 20:56) (expr
+            (simple-var-ref (position 20:59 20:64) value (position 20:59 20:64))))))))
+  (function (position 22:1 24:2) selected (position 22:10 22:18) (
+    (variable (position 22:19 22:59) value (position 22:40 22:45) (type
+      (union-type (position 22:19 22:39)
+        (user-defined-type (position 22:19 22:27) IntValue (position 22:19 22:27))
+        (user-defined-type (position 22:28 22:39) StringValue (position 22:28 22:39)))) (expr
+      (new (position 22:48 22:59) (
+        (numeric-literal (position 22:53 22:58) 1)))))) (
+    (return-type-desc (position 22:69 22:76)
+      (value-type (position 22:69 22:76) boolean)))
+    (block-function-body (position 22:77 24:2)
+      (return (position 23:5 23:30)
+        (type-test-expr is (position 23:12 23:29)
+          (simple-var-ref (position 23:12 23:17) value (position 23:12 23:17))
+          (user-defined-type (position 23:21 23:29) IntValue (position 23:21 23:29))))))
+  (function (position 28:1 30:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 30:2)
+      (expression-stmt (position 29:5 29:28)
+        (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (expression-thunk (position 29:16 29:26)
+          (var-def (position 29:16 29:26)
+            (variable (position 29:16 29:26) $desugar$0 (position <built-in>) (expr
+              (invocation (position 29:16 29:26) $default$0 (position <built-in>) ()))))
+          (invocation (position 29:16 29:26) selected (position 29:16 29:24) (
+            (simple-var-ref (position 29:16 29:26) $desugar$0 (position <built-in>))))))))))
+  (function (position 22:48 22:59) $default$0 (position 22:48 22:59) () ()
+    (block-function-body (position 22:48 22:59)
+      (return (position 22:48 22:59)
+        (new (position 22:48 22:59) (
+          (numeric-literal (position 22:53 22:58) 1)))))))

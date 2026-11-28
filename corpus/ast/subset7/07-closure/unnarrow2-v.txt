@@ -1,56 +1,60 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (function foo (
-    (variable flag (type
-      (value-type boolean)))
-    (variable offset (type
-      (value-type int)))) (
-    (user-defined-type F))
-    (block-function-body
-      (return
-        (lambda
-          (function $anonFunc$_0 (
-            (variable x (type
-              (value-type int)))) (
-            (value-type int))
-            (block-function-body
-              (if
-                (group-expr
-                  (simple-var-ref flag))
-                (block-stmt
-                  (return
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (simple-var-ref offset)))) (
-                (block-stmt
-                  (return
-                    (binary-expr -
-                      (simple-var-ref x)
-                      (simple-var-ref offset))))))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (invocation foo (
-            (literal true)
-            (literal 10))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f (
-            (literal 5))))))
-      (assignment
-        (simple-var-ref f)
-        (invocation foo (
-          (literal false)
-          (literal 10))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f (
-            (literal 5)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 17:1 17:34) F (position 17:6 17:7)
+    (function-type (position 17:8 17:33) (
+      (function-type-param (position 17:17 17:20)
+        (value-type (position 17:17 17:20) int))) (
+      (value-type (position 17:30 17:33) int))))
+  (function (position 19:1 28:2) foo (position 19:10 19:13) (
+    (variable (position 19:14 19:26) flag (position 19:22 19:26) (type
+      (value-type (position 19:14 19:21) boolean)))
+    (variable (position 19:28 19:38) offset (position 19:32 19:38) (type
+      (value-type (position 19:28 19:31) int)))) (
+    (return-type-desc (position 19:48 19:49)
+      (user-defined-type (position 19:48 19:49) F (position 19:48 19:49))))
+    (block-function-body (position 19:50 28:2)
+      (return (position 20:5 27:7)
+        (lambda (position 20:12 27:6)
+          (function (position 20:12 27:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 20:21 20:26) x (position 20:25 20:26) (type
+              (value-type (position 20:21 20:24) int)))) (
+            (return-type-desc (position 20:36 20:39)
+              (value-type (position 20:36 20:39) int)))
+            (block-function-body (position 20:40 27:6)
+              (if (position 21:9 26:10)
+                (group-expr (position 21:12 21:18)
+                  (simple-var-ref (position 21:13 21:17) flag (position 21:13 21:17)))
+                (block-stmt (position 21:19 23:10)
+                  (return (position 22:13 22:31)
+                    (binary-expr (position 22:20 22:30) +
+                      (simple-var-ref (position 22:20 22:21) x (position 22:20 22:21))
+                      (simple-var-ref (position 22:24 22:30) offset (position 22:24 22:30))))) (
+                (block-stmt (position 24:14 26:10)
+                  (return (position 25:13 25:31)
+                    (binary-expr (position 25:20 25:30) -
+                      (simple-var-ref (position 25:20 25:21) x (position 25:20 25:21))
+                      (simple-var-ref (position 25:24 25:30) offset (position 25:24 25:30)))))))))))))
+  (function (position 30:1 35:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 35:2)
+      (var-def (position 31:5 31:25)
+        (variable (position 31:5 31:25) f (position 31:7 31:8) (type
+          (user-defined-type (position 31:5 31:6) F (position 31:5 31:6))) (expr
+          (invocation (position 31:11 31:24) foo (position 31:11 31:14) (
+            (literal (position 31:15 31:19) true)
+            (literal (position 31:21 31:23) 10))))))
+      (expression-stmt (position 32:5 32:22)
+        (invocation (position 32:5 32:21) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:20) f (position 32:16 32:17) (
+            (literal (position 32:18 32:19) 5))))))
+      (assignment (position 33:5 33:24)
+        (simple-var-ref (position 33:5 33:6) f (position 33:5 33:6))
+        (invocation (position 33:9 33:23) foo (position 33:9 33:12) (
+          (literal (position 33:13 33:18) false)
+          (literal (position 33:20 33:22) 10))))
+      (expression-stmt (position 34:5 34:22)
+        (invocation (position 34:5 34:21) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:20) f (position 34:16 34:17) (
+            (literal (position 34:18 34:19) 5)))))))))

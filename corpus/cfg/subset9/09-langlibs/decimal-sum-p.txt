@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation decimals sum (
-        (literal 9.999999999999999999999999999999999E+6144)
-        (literal 9.999999999999999999999999999999999E+6144))))
+    (assignment (position 20:5 20:108)
+      (wildcard-binding-pattern (position 20:5 20:6))
+      (invocation (position 20:9 20:107) decimals (position 20:9 20:17) sum (position 20:18 20:21) (
+        (literal (position 20:22 20:63) 9.999999999999999999999999999999999E+6144)
+        (literal (position 20:65 20:106) 9.999999999999999999999999999999999E+6144))))
   )
 )

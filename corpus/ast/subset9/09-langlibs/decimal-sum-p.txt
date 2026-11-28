@@ -1,11 +1,12 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina lang decimal (as decimals))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation decimals sum (
-          (literal 9.999999999999999999999999999999999E6144d)
-          (literal 9.999999999999999999999999999999999E6144d)))))))
+  (import-package (position 17:1 17:44) ballerina (position 17:8 17:18) lang (position 17:18 17:22) decimal (position 17:23 17:31) (as decimals (position 17:35 17:43)))
+  (function (position 19:1 21:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 21:2)
+      (assignment (position 20:5 20:108)
+        (wildcard-binding-pattern (position 20:5 20:6))
+        (invocation (position 20:9 20:107) decimals (position 20:9 20:17) sum (position 20:18 20:21) (
+          (literal (position 20:22 20:63) 9.999999999999999999999999999999999E6144d)
+          (literal (position 20:65 20:106) 9.999999999999999999999999999999999E6144d)))))))

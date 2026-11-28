@@ -1,21 +1,21 @@
 (errorViaCheck
   (bb0 () ()
-    (expression-stmt
-      (checked-expr
-        (invocation newError ())))
+    (expression-stmt (position 24:5 24:22)
+      (checked-expr (position 24:5 24:21)
+        (invocation (position 24:11 24:21) newError (position 24:11 24:19) ())))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation errorViaCheck ()))))
+    (expression-stmt (position 20:5 20:33)
+      (invocation (position 20:5 20:32) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:31) errorViaCheck (position 20:16 20:29) ()))))
   )
 )
 (newError
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal failed successfully))))
+    (return (position 28:5 28:41)
+      (error-constructor-expr (position 28:12 28:40) (
+        (literal (position 28:18 28:39) failed successfully))))
   )
 )

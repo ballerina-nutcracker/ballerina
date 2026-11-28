@@ -1,75 +1,75 @@
 (main
   (bb0 () (bb1 bb4)
-    (var-def
-      (variable a (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable b (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 2))))
-    (var-def
-      (variable c (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal three))))
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref a)
-        (value-type int))
-      (group-expr
-        (binary-expr ||
-          (type-test-expr is
-            (simple-var-ref b)
-            (value-type int))
-          (type-test-expr is
-            (simple-var-ref c)
-            (value-type int)))))
+    (var-def (position 22:5 22:22)
+      (variable (position 22:5 22:22) a (position 22:16 22:17) (type
+        (union-type (position 22:5 22:15)
+          (value-type (position 22:5 22:8) int)
+          (value-type (position 22:9 22:15) string))) (expr
+        (literal (position 22:20 22:21) 1))))
+    (var-def (position 23:5 23:22)
+      (variable (position 23:5 23:22) b (position 23:16 23:17) (type
+        (union-type (position 23:5 23:15)
+          (value-type (position 23:5 23:8) int)
+          (value-type (position 23:9 23:15) string))) (expr
+        (literal (position 23:20 23:21) 2))))
+    (var-def (position 24:5 24:28)
+      (variable (position 24:5 24:28) c (position 24:16 24:17) (type
+        (union-type (position 24:5 24:15)
+          (value-type (position 24:5 24:8) int)
+          (value-type (position 24:9 24:15) string))) (expr
+        (literal (position 24:20 24:27) three))))
+    (binary-expr (position 25:8 25:42) &&
+      (type-test-expr is (position 25:8 25:16)
+        (simple-var-ref (position 25:8 25:9) a (position 25:8 25:9))
+        (value-type (position 25:13 25:16) int))
+      (group-expr (position 25:20 25:42)
+        (binary-expr (position 25:21 25:41) ||
+          (type-test-expr is (position 25:21 25:29)
+            (simple-var-ref (position 25:21 25:22) b (position 25:21 25:22))
+            (value-type (position 25:26 25:29) int))
+          (type-test-expr is (position 25:33 25:41)
+            (simple-var-ref (position 25:33 25:34) c (position 25:33 25:34))
+            (value-type (position 25:38 25:41) int)))))
   )
   (bb1 (bb0) (bb2 bb3)
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref a)
-          (literal 1)))))
-    (type-test-expr is
-      (simple-var-ref b)
-      (value-type int))
+    (expression-stmt (position 26:9 26:27)
+      (invocation (position 26:9 26:26) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (binary-expr (position 26:20 26:25) +
+          (simple-var-ref (position 26:20 26:21) a (position 26:20 26:21))
+          (literal (position 26:24 26:25) 1)))))
+    (type-test-expr is (position 27:12 27:20)
+      (simple-var-ref (position 27:12 27:13) b (position 27:12 27:13))
+      (value-type (position 27:17 27:20) int))
   )
   (bb2 (bb1) (bb3)
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref b)
-          (literal 1)))))
+    (expression-stmt (position 28:13 28:31)
+      (invocation (position 28:13 28:30) io (position 28:13 28:15) println (position 28:16 28:23) (
+        (binary-expr (position 28:24 28:29) +
+          (simple-var-ref (position 28:24 28:25) b (position 28:24 28:25))
+          (literal (position 28:28 28:29) 1)))))
   )
   (bb3 (bb2 bb1) (bb4))
   (bb4 (bb3 bb0) (bb5 bb6)
-    (binary-expr ||
-      (unary-expr !
-        (group-expr
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type int))))
-      (unary-expr !
-        (group-expr
-          (binary-expr &&
-            (type-test-expr is
-              (simple-var-ref b)
-              (value-type int))
-            (type-test-expr is
-              (simple-var-ref c)
-              (value-type int))))))
+    (binary-expr (position 31:8 31:46) ||
+      (unary-expr (position 31:8 31:19) !
+        (group-expr (position 31:9 31:19)
+          (type-test-expr is (position 31:10 31:18)
+            (simple-var-ref (position 31:10 31:11) a (position 31:10 31:11))
+            (value-type (position 31:15 31:18) int))))
+      (unary-expr (position 31:23 31:46) !
+        (group-expr (position 31:24 31:46)
+          (binary-expr (position 31:25 31:45) &&
+            (type-test-expr is (position 31:25 31:33)
+              (simple-var-ref (position 31:25 31:26) b (position 31:25 31:26))
+              (value-type (position 31:30 31:33) int))
+            (type-test-expr is (position 31:37 31:45)
+              (simple-var-ref (position 31:37 31:38) c (position 31:37 31:38))
+              (value-type (position 31:42 31:45) int))))))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal dual))))
+    (expression-stmt (position 32:9 32:28)
+      (invocation (position 32:9 32:27) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (literal (position 32:20 32:26) dual))))
   )
   (bb6 (bb5 bb4) ())
 )

@@ -1,69 +1,75 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field f
-        (function-type () (
-          (union-type
-            (user-defined-type S)
-            (value-type null))))
-        (lambda
-          (function $anonFunc$_0 () (
-            (union-type
-              (user-defined-type S)
-              (value-type null)))
-            (block-function-body
-              (return
-                (mapping-constructor-expr
-                  (key-value
-                    (literal r)
-                    (mapping-constructor-expr
-                      (key-value
-                        (literal f)
-                        (lambda
-                          (function $anonFunc$_1 () (
-                            (union-type
-                              (user-defined-type S)
-                              (value-type null)))
-                            (expr-function-body
-                              (literal <nil>)))))))
-                  (key-value
-                    (literal k)
-                    (literal 5))))))))))
-  (type-definition S
-    (record-type
-      (field r
-        (user-defined-type R)
-        (mapping-constructor-expr))
-      (field k
-        (value-type int)
-        (literal 1))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (user-defined-type S)) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable g (expr
-          (field-based-access f
-            (field-based-access r
-              (simple-var-ref s))))))
-      (var-def
-        (variable t (type
-          (union-type
-            (user-defined-type S)
-            (value-type null))) (expr
-          (invocation g ()))))
-      (expression-stmt
-        (invocation io println (
-          (ternary-expr
-            (type-test-expr is
-              (simple-var-ref t)
-              (user-defined-type S))
-            (field-based-access k
-              (simple-var-ref t))
-            (unary-expr -
-              (literal 1)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 22:4) R (position 18:6 18:7)
+    (record-type (position 18:8 22:3)
+      (field (position 19:5 21:7) f
+        (function-type (position 19:5 19:36) () (
+          (union-type (position 19:34 19:36)
+            (user-defined-type (position 19:34 19:35) S (position 19:34 19:35))
+            (value-type (position 19:35 19:36) null))))
+        (lambda (position 19:41 21:6)
+          (function (position 19:41 21:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 19:70 19:72)
+              (union-type (position 19:70 19:72)
+                (user-defined-type (position 19:70 19:71) S (position 19:70 19:71))
+                (value-type (position 19:71 19:72) null))))
+            (block-function-body (position 19:73 21:6)
+              (return (position 20:9 20:70)
+                (mapping-constructor-expr (position 20:16 20:69)
+                  (key-value (position 20:17 20:62)
+                    (key (position 20:17 20:18)
+                      (literal (position 20:17 20:18) r))
+                    (mapping-constructor-expr (position 20:20 20:62)
+                      (key-value (position 20:21 20:61)
+                        (key (position 20:21 20:22)
+                          (literal (position 20:21 20:22) f))
+                        (lambda (position 20:24 20:61)
+                          (function (position 20:24 20:61) $anonFunc$_1 (position <built-in>) () (
+                            (return-type-desc (position 20:53 20:55)
+                              (union-type (position 20:53 20:55)
+                                (user-defined-type (position 20:53 20:54) S (position 20:53 20:54))
+                                (value-type (position 20:54 20:55) null))))
+                            (expr-function-body (position 20:56 20:61)
+                              (literal (position 20:59 20:61) <nil>)))))))
+                  (key-value (position 20:64 20:68)
+                    (key (position 20:64 20:65)
+                      (literal (position 20:64 20:65) k))
+                    (literal (position 20:67 20:68) 5))))))))))
+  (type-definition (position 24:1 27:4) S (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:14) r
+        (user-defined-type (position 25:5 25:6) R (position 25:5 25:6))
+        (mapping-constructor-expr (position 25:11 25:13)))
+      (field (position 26:5 26:15) k
+        (value-type (position 26:5 26:8) int)
+        (literal (position 26:13 26:14) 1))))
+  (function (position 29:1 34:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 34:2)
+      (var-def (position 30:5 30:14)
+        (variable (position 30:5 30:14) s (position 30:7 30:8) (type
+          (user-defined-type (position 30:5 30:6) S (position 30:5 30:6))) (expr
+          (mapping-constructor-expr (position 30:11 30:13)))))
+      (var-def (position 31:5 31:19)
+        (variable (position 31:5 31:19) g (position 31:9 31:10) (expr
+          (field-based-access (position 31:13 31:18) f (position 31:17 31:18)
+            (field-based-access (position 31:13 31:16) r (position 31:15 31:16)
+              (simple-var-ref (position 31:13 31:14) s (position 31:13 31:14)))))))
+      (var-def (position 32:5 32:16)
+        (variable (position 32:5 32:16) t (position 32:8 32:9) (type
+          (union-type (position 32:5 32:7)
+            (user-defined-type (position 32:5 32:6) S (position 32:5 32:6))
+            (value-type (position 32:6 32:7) null))) (expr
+          (invocation (position 32:12 32:15) g (position 32:12 32:13) ()))))
+      (expression-stmt (position 33:5 33:35)
+        (invocation (position 33:5 33:34) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (ternary-expr (position 33:16 33:33)
+            (type-test-expr is (position 33:16 33:22)
+              (simple-var-ref (position 33:16 33:17) t (position 33:16 33:17))
+              (user-defined-type (position 33:21 33:22) S (position 33:21 33:22)))
+            (field-based-access (position 33:25 33:28) k (position 33:27 33:28)
+              (simple-var-ref (position 33:25 33:26) t (position 33:25 33:26)))
+            (unary-expr (position 33:31 33:33) -
+              (literal (position 33:32 33:33) 1)))))))))

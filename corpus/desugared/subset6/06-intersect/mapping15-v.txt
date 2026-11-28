@@ -1,61 +1,65 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R1
-    (record-type
-      (field l1
-        (value-type int))
-      (field l2
-        (union-type
-          (finite-type
-            (literal 1))
-          (finite-type
-            (literal 2))))))
-  (type-definition R2
-    (record-type
-      (field l1
-        (value-type byte))
-      (field l2
-        (union-type
-          (finite-type
-            (literal 2))
-          (finite-type
-            (literal 3))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (intersection-type
-            (user-defined-type R1)
-            (user-defined-type R2))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal l1)
-              (literal 5))
-            (key-value
-              (literal l2)
-              (literal 2))
-            (key-value
-              (literal l3)
-              (literal l))))))
-      (var-def
-        (variable l1 (type
-          (union-type
-            (value-type byte)
-            (value-type null))) (expr
-          (index-based-access
-            (simple-var-ref r)
-            (literal l1)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref l1))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r)
-            (literal l2)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r)
-            (literal l3))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 18:1 21:3) R1 (position 18:6 18:8)
+    (record-type (position 18:9 21:2)
+      (field (position 19:5 19:12) l1
+        (value-type (position 19:5 19:8) int))
+      (field (position 20:5 20:12) l2
+        (union-type (position 20:5 20:8)
+          (finite-type (position 20:5 20:6)
+            (literal (position 20:5 20:6) 1))
+          (finite-type (position 20:7 20:8)
+            (literal (position 20:7 20:8) 2))))))
+  (type-definition (position 23:1 26:3) R2 (position 23:6 23:8)
+    (record-type (position 23:9 26:2)
+      (field (position 24:5 24:13) l1
+        (value-type (position 24:5 24:9) byte))
+      (field (position 25:5 25:12) l2
+        (union-type (position 25:5 25:8)
+          (finite-type (position 25:5 25:6)
+            (literal (position 25:5 25:6) 2))
+          (finite-type (position 25:7 25:8)
+            (literal (position 25:7 25:8) 3))))))
+  (function (position 28:1 34:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 34:2)
+      (var-def (position 29:5 29:43)
+        (variable (position 29:5 29:43) r (position 29:11 29:12) (type
+          (intersection-type (position 29:5 29:10)
+            (user-defined-type (position 29:5 29:7) R1 (position 29:5 29:7))
+            (user-defined-type (position 29:8 29:10) R2 (position 29:8 29:10)))) (expr
+          (mapping-constructor-expr (position 29:15 29:42)
+            (key-value (position 29:17 29:22)
+              (key (position 29:17 29:19)
+                (literal (position 29:17 29:19) l1))
+              (literal (position 29:21 29:22) 5))
+            (key-value (position 29:24 29:29)
+              (key (position 29:24 29:26)
+                (literal (position 29:24 29:26) l2))
+              (literal (position 29:28 29:29) 2))
+            (key-value (position 29:31 29:40)
+              (key (position 29:31 29:35)
+                (literal (position 29:31 29:35) l3))
+              (literal (position 29:37 29:40) l))))))
+      (var-def (position 30:5 30:21)
+        (variable (position 30:5 30:21) l1 (position 30:11 30:13) (type
+          (union-type (position 30:5 30:10)
+            (value-type (position 30:5 30:9) byte)
+            (value-type (position 30:9 30:10) null))) (expr
+          (index-based-access (position 30:16 30:20)
+            (simple-var-ref (position 30:16 30:17) r (position 30:16 30:17))
+            (literal (position 30:16 30:20) l1)))))
+      (expression-stmt (position 31:5 31:20)
+        (invocation (position 31:5 31:19) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:18) l1 (position 31:16 31:18)))))
+      (expression-stmt (position 32:5 32:22)
+        (invocation (position 32:5 32:21) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (index-based-access (position 32:16 32:20)
+            (simple-var-ref (position 32:16 32:17) r (position 32:16 32:17))
+            (literal (position 32:16 32:20) l2)))))
+      (expression-stmt (position 33:5 33:25)
+        (invocation (position 33:5 33:24) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (index-based-access (position 33:16 33:23)
+            (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17))
+            (literal (position 33:18 33:22) l3))))))))

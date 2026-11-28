@@ -17,12 +17,13 @@
 package cfg
 
 import (
+	"cmp"
 	"fmt"
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"html"
-	"sort"
+	"slices"
 	"strings"
 )
 
@@ -61,8 +62,11 @@ func (e *CFGDotExporter) Export(cfg *PackageCFG) string {
 		entries = append(entries, fnEntry{ref: ref, name: name, cfg: *fcfg})
 	}
 
-	sort.Slice(entries, func(i, j int) bool {
-		return entries[i].name < entries[j].name
+	slices.SortFunc(entries, func(a, b fnEntry) int {
+		if order := cmp.Compare(a.name, b.name); order != 0 {
+			return order
+		}
+		return compareSameNamedCFGs(e.ctx, a.name, a.cfg, b.cfg)
 	})
 
 	// Export each function's CFG
@@ -138,7 +142,7 @@ func (e *CFGDotExporter) exportBasicBlock(funcName string, bb *basicBlock) {
 
 // formatNode formats an AST node for display in the DOT label
 func (e *CFGDotExporter) formatNode(node ast.BLangNode) string {
-	printer := &ast.PrettyPrinter{}
+	printer := &ast.PrettyPrinter{DiagnosticEnv: e.ctx.DiagnosticEnv()}
 	nodeStr := printer.Print(node)
 
 	// Escape HTML special characters

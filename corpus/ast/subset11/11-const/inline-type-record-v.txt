@@ -1,71 +1,76 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const A (
-    (record-type
-      (field x
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 3)]))))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (list-constructor-expr
-          (literal 1))))))
-  (const B (
-    (record-type
-      (field x
-        (value-type int)
-        (literal 5)))) (
-    (mapping-constructor-expr)))
-  (const C (
-    (record-type
-      (field x
-        (value-type int)
-        (literal 5)))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 1)))))
-  (const D (
-    (record-type
-      (field r
-        (record-type
-          (field y
-            (value-type int)
-            (literal 2)))))) (
-    (mapping-constructor-expr
-      (key-value
-        (literal r)
-        (mapping-constructor-expr)))))
-  (function isReadonly (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (expr-function-body
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type readonly))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (simple-var-ref A))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref B))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref D))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isReadonly (
-            (simple-var-ref D)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (const (position 18:1 18:43) A (position 18:30 18:31) (
+    (record-type (position 18:7 18:29)
+      (field (position 18:17 18:26) x
+        (array-type (position 18:17 18:23)
+          (value-type (position 18:17 18:20) int) dimensions: 1 ([
+          (literal (position 18:21 18:22) 3)]))))) (
+    (mapping-constructor-expr (position 18:34 18:42)
+      (key-value (position 18:35 18:41)
+        (key (position 18:35 18:36)
+          (literal (position 18:35 18:36) x))
+        (list-constructor-expr (position 18:38 18:41)
+          (literal (position 18:39 18:40) 1))))))
+  (const (position 19:1 19:38) B (position 19:31 19:32) (
+    (record-type (position 19:7 19:30)
+      (field (position 19:17 19:27) x
+        (value-type (position 19:17 19:20) int)
+        (literal (position 19:25 19:26) 5)))) (
+    (mapping-constructor-expr (position 19:35 19:37))))
+  (const (position 20:1 20:42) C (position 20:31 20:32) (
+    (record-type (position 20:7 20:30)
+      (field (position 20:17 20:27) x
+        (value-type (position 20:17 20:20) int)
+        (literal (position 20:25 20:26) 5)))) (
+    (mapping-constructor-expr (position 20:35 20:41)
+      (key-value (position 20:36 20:40)
+        (key (position 20:36 20:37)
+          (literal (position 20:36 20:37) x))
+        (literal (position 20:39 20:40) 1)))))
+  (const (position 21:1 21:59) D (position 21:47 21:48) (
+    (record-type (position 21:7 21:46)
+      (field (position 21:17 21:43) r
+        (record-type (position 21:17 21:40)
+          (field (position 21:27 21:37) y
+            (value-type (position 21:27 21:30) int)
+            (literal (position 21:35 21:36) 2)))))) (
+    (mapping-constructor-expr (position 21:51 21:58)
+      (key-value (position 21:52 21:57)
+        (key (position 21:52 21:53)
+          (literal (position 21:52 21:53) r))
+        (mapping-constructor-expr (position 21:55 21:57))))))
+  (function (position 23:1 23:61) isReadonly (position 23:10 23:20) (
+    (variable (position 23:21 23:26) v (position 23:25 23:26) (type
+      (value-type (position 23:21 23:24) any)))) (
+    (return-type-desc (position 23:36 23:43)
+      (value-type (position 23:36 23:43) boolean)))
+    (expr-function-body (position 23:44 23:61)
+      (type-test-expr is (position 23:47 23:60)
+        (simple-var-ref (position 23:47 23:48) v (position 23:47 23:48))
+        (value-type (position 23:52 23:60) readonly))))
+  (function (position 25:1 32:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 32:2)
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) A (position 26:16 26:17)))))
+      (expression-stmt (position 27:5 27:31)
+        (invocation (position 27:5 27:30) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:29) isReadonly (position 27:16 27:26) (
+            (simple-var-ref (position 27:27 27:28) A (position 27:27 27:28)))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) B (position 28:16 28:17)))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) C (position 29:16 29:17)))))
+      (expression-stmt (position 30:5 30:19)
+        (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:17) D (position 30:16 30:17)))))
+      (expression-stmt (position 31:5 31:31)
+        (invocation (position 31:5 31:30) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:29) isReadonly (position 31:16 31:26) (
+            (simple-var-ref (position 31:27 31:28) D (position 31:27 31:28))))))))))

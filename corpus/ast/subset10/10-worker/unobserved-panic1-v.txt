@@ -1,48 +1,52 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function label (
-    (variable f (type
-      (constrained-type
-        (builtin-ref-type future)
-        (value-type int))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref f)
-            (constrained-type
-              (builtin-ref-type future)
-              (value-type int)))
-          (literal future)
-          (literal other)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (named-worker failing (
-        (value-type int))
-        (block-function-body
-          (panic
-            (error-constructor-expr (
-              (literal unobserved))))))
-      (named-worker other (
-        (value-type string))
-        (block-function-body
-          (return
-            (literal other done))))
-      (expression-stmt
-        (invocation io println (
-          (invocation label (
-            (simple-var-ref failing))))))
-      (var-def
-        (variable result (type
-          (value-type string)) (expr
-          (single-wait-action
-            (simple-var-ref other)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result))))
-      (expression-stmt
-        (invocation io println (
-          (literal main done)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 24:2) label (position 22:10 22:15) (
+    (variable (position 22:16 22:29) f (position 22:28 22:29) (type
+      (constrained-type (position 22:16 22:27)
+        (builtin-ref-type (position 22:16 22:27) future)
+        (value-type (position 22:23 22:26) int))))) (
+    (return-type-desc (position 22:39 22:45)
+      (value-type (position 22:39 22:45) string)))
+    (block-function-body (position 22:46 24:2)
+      (return (position 23:5 23:50)
+        (ternary-expr (position 23:12 23:49)
+          (type-test-expr is (position 23:12 23:28)
+            (simple-var-ref (position 23:12 23:13) f (position 23:12 23:13))
+            (constrained-type (position 23:17 23:28)
+              (builtin-ref-type (position 23:17 23:28) future)
+              (value-type (position 23:24 23:27) int)))
+          (literal (position 23:31 23:39) future)
+          (literal (position 23:42 23:49) other)))))
+  (function (position 26:1 37:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 37:2)
+      (named-worker (position 27:5 29:6) failing (
+        (return-type-desc (position 27:28 27:31)
+          (value-type (position 27:28 27:31) int)))
+        (block-function-body (position 27:32 29:6)
+          (panic (position 28:9 28:35)
+            (error-constructor-expr (position 28:15 28:34) (
+              (literal (position 28:21 28:33) unobserved))))))
+      (named-worker (position 30:5 32:6) other (
+        (return-type-desc (position 30:26 30:32)
+          (value-type (position 30:26 30:32) string)))
+        (block-function-body (position 30:33 32:6)
+          (return (position 31:9 31:29)
+            (literal (position 31:16 31:28) other done))))
+      (expression-stmt (position 33:5 33:32)
+        (invocation (position 33:5 33:31) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:30) label (position 33:16 33:21) (
+            (simple-var-ref (position 33:22 33:29) failing (position 33:22 33:29)))))))
+      (var-def (position 34:5 34:32)
+        (variable (position 34:5 34:32) result (position 34:12 34:18) (type
+          (value-type (position 34:5 34:11) string)) (expr
+          (single-wait-action (position 34:21 34:31)
+            (simple-var-ref (position 34:26 34:31) other (position 34:26 34:31))))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:22) result (position 35:16 35:22)))))
+      (expression-stmt (position 36:5 36:29)
+        (invocation (position 36:5 36:28) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (literal (position 36:16 36:27) main done)))))))

@@ -1,43 +1,44 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Sign
-    (union-type
-      (union-type
-        (finite-type
-          (literal +))
-        (finite-type
-          (literal -)))
-      (finite-type
-        (literal ))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable signs (type
-          (array-type
-            (user-defined-type Sign) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref signs)
-          (literal 2))
-        (literal -))
-      (assignment
-        (index-based-access
-          (simple-var-ref signs)
-          (literal 0))
-        (literal +))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (binary-expr +
-              (index-based-access
-                (simple-var-ref signs)
-                (literal 0))
-              (index-based-access
-                (simple-var-ref signs)
-                (literal 1)))
-            (index-based-access
-              (simple-var-ref signs)
-              (literal 2)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:22) Sign (position 19:6 19:10)
+    (union-type (position 19:11 19:21)
+      (union-type (position 19:11 19:18)
+        (finite-type (position 19:11 19:14)
+          (literal (position 19:11 19:14) +))
+        (finite-type (position 19:15 19:18)
+          (literal (position 19:15 19:18) -)))
+      (finite-type (position 19:19 19:21)
+        (literal (position 19:19 19:21) ))))
+  (function (position 21:1 26:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 26:2)
+      (var-def (position 22:5 22:23)
+        (variable (position 22:5 22:23) signs (position 22:12 22:17) (type
+          (array-type (position 22:5 22:11)
+            (user-defined-type (position 22:5 22:9) Sign (position 22:5 22:9)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 22:20 22:22)))))
+      (assignment (position 23:5 23:20)
+        (index-based-access (position 23:5 23:13)
+          (simple-var-ref (position 23:5 23:10) signs (position 23:5 23:10))
+          (literal (position 23:11 23:12) 2))
+        (literal (position 23:16 23:19) -))
+      (assignment (position 24:5 24:20)
+        (index-based-access (position 24:5 24:13)
+          (simple-var-ref (position 24:5 24:10) signs (position 24:5 24:10))
+          (literal (position 24:11 24:12) 0))
+        (literal (position 24:16 24:19) +))
+      (expression-stmt (position 25:5 25:48)
+        (invocation (position 25:5 25:47) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (binary-expr (position 25:16 25:46) +
+            (binary-expr (position 25:16 25:35) +
+              (index-based-access (position 25:16 25:24)
+                (simple-var-ref (position 25:16 25:21) signs (position 25:16 25:21))
+                (literal (position 25:22 25:23) 0))
+              (index-based-access (position 25:27 25:35)
+                (simple-var-ref (position 25:27 25:32) signs (position 25:27 25:32))
+                (literal (position 25:33 25:34) 1)))
+            (index-based-access (position 25:38 25:46)
+              (simple-var-ref (position 25:38 25:43) signs (position 25:38 25:43))
+              (literal (position 25:44 25:45) 2)))))))))

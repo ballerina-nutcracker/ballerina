@@ -1,63 +1,64 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (value-type xml)) (expr
-          (xml-sequence-literal
-            (xml-element-literal a)
-            (xml-text-literal hello)))))
-      (var-def
-        (variable next (type
-          (union-type
-            (record-type
-              (field value
-                (union-type
-                  (union-type
-                    (union-type
-                      (user-defined-type xml Element)
-                      (user-defined-type xml Comment))
-                    (user-defined-type xml ProcessingInstruction))
-                  (user-defined-type xml Text))))
-            (value-type null))) (expr
-          (invocation next expr:
-            (invocation xml iterator (
-              (simple-var-ref xs))) ()))))
-      (if
-        (binary-expr !=
-          (simple-var-ref next)
-          (literal <nil>))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref next)
-                (literal value)))))) ())
-      (block-stmt
-        (var-def
-          (variable element (type
-            (user-defined-type xml Element)) (expr
-            (xml-element-literal e))))
-        (var-def
-          (variable elementNext (type
-            (union-type
-              (record-type
-                (field value
-                  (user-defined-type xml Element)))
-              (value-type null))) (expr
-            (invocation next expr:
-              (invocation xml iterator (
-                (simple-var-ref element))) ()))))
-        (if
-          (binary-expr !=
-            (simple-var-ref elementNext)
-            (literal <nil>))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (index-based-access
-                  (simple-var-ref elementNext)
-                  (literal value)))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 32:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 32:2)
+      (var-def (position 20:5 20:30)
+        (variable (position 20:5 20:30) xs (position 20:9 20:11) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (xml-sequence-literal (position 20:14 20:29)
+            (xml-element-literal (position 20:19 20:23) a)
+            (xml-text-literal (position 20:23 20:28) hello)))))
+      (var-def (position 21:5 22:37)
+        (variable (position 21:5 22:37) next (position 21:85 21:89) (type
+          (union-type (position 21:5 21:84)
+            (record-type (position 21:5 21:83)
+              (field (position 21:15 21:80) value
+                (union-type (position 21:15 21:73)
+                  (union-type (position 21:15 21:64)
+                    (union-type (position 21:15 21:38)
+                      (user-defined-type (position 21:15 21:26) xml (position 21:15 21:18) Element (position 21:19 21:26))
+                      (user-defined-type (position 21:27 21:38) xml (position 21:27 21:30) Comment (position 21:31 21:38)))
+                    (user-defined-type (position 21:39 21:64) xml (position 21:39 21:42) ProcessingInstruction (position 21:43 21:64)))
+                  (user-defined-type (position 21:65 21:73) xml (position 21:65 21:68) Text (position 21:69 21:73)))))
+            (value-type (position 21:83 21:84) null))) (expr
+          (invocation (position 22:9 22:36) next (position 22:30 22:34) expr:
+            (invocation (position 22:9 22:29) xml (position 22:9 22:12) iterator (position 22:13 22:21) (
+              (simple-var-ref (position 22:26 22:28) xs (position 22:26 22:28)))) ()))))
+      (if (position 23:5 25:6)
+        (binary-expr (position 23:8 23:18) !=
+          (simple-var-ref (position 23:8 23:12) next (position 23:8 23:12))
+          (literal (position 23:16 23:18) <nil>))
+        (block-stmt (position 23:19 25:6)
+          (expression-stmt (position 24:9 24:32)
+            (invocation (position 24:9 24:31) io (position 24:9 24:11) println (position 24:12 24:19) (
+              (index-based-access (position 24:20 24:30)
+                (simple-var-ref (position 24:20 24:24) next (position 24:20 24:24))
+                (literal (position 24:20 24:30) value)))))) ())
+      (block-stmt (position 27:5 32:2)
+        (var-def (position 27:5 27:38)
+          (variable (position 27:5 27:38) element (position 27:17 27:24) (type
+            (user-defined-type (position 27:5 27:16) xml (position 27:5 27:8) Element (position 27:9 27:16))) (expr
+            (xml-element-literal (position 27:32 27:36) e))))
+        (var-def (position 28:5 28:85)
+          (variable (position 28:5 28:85) elementNext (position 28:38 28:49) (type
+            (union-type (position 28:5 28:37)
+              (record-type (position 28:5 28:36)
+                (field (position 28:15 28:33) value
+                  (user-defined-type (position 28:15 28:26) xml (position 28:15 28:18) Element (position 28:19 28:26))))
+              (value-type (position 28:36 28:37) null))) (expr
+            (invocation (position 28:52 28:84) next (position 28:78 28:82) expr:
+              (invocation (position 28:52 28:77) xml (position 28:52 28:55) iterator (position 28:56 28:64) (
+                (simple-var-ref (position 28:69 28:76) element (position 28:69 28:76)))) ()))))
+        (if (position 29:5 31:6)
+          (binary-expr (position 29:8 29:25) !=
+            (simple-var-ref (position 29:8 29:19) elementNext (position 29:8 29:19))
+            (literal (position 29:23 29:25) <nil>))
+          (block-stmt (position 29:26 31:6)
+            (expression-stmt (position 30:9 30:39)
+              (invocation (position 30:9 30:38) io (position 30:9 30:11) println (position 30:12 30:19) (
+                (index-based-access (position 30:20 30:37)
+                  (simple-var-ref (position 30:20 30:31) elementNext (position 30:20 30:31))
+                  (literal (position 30:20 30:37) value)))))) ())
+        (block-stmt (position 29:5 32:2))))))

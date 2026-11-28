@@ -1,95 +1,99 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition XmlArg
-    (variable value (type
-      (value-type xml)))
-    (variable marker (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (value-type xml)))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (simple-var-ref value))
-        (assignment
-          (field-based-access marker
-            (simple-var-ref self))
-          (simple-var-ref marker)))))
-  (class-definition StringArg
-    (variable value (type
-      (value-type xml)))
-    (variable marker (type
-      (value-type string)))
-    (function init (
-      (variable value (type
-        (value-type xml)))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (simple-var-ref value))
-        (assignment
-          (field-based-access marker
-            (simple-var-ref self))
-          (simple-var-ref marker)))))
-  (function show (
-    (variable v (type
-      (value-type any)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type XmlArg)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type StringArg)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-element-literal root
-            (xml-element-literal a
-              (xml-text-literal 1))))))
-      (var-def
-        (variable s (type
-          (union-type
-            (user-defined-type XmlArg)
-            (user-defined-type StringArg))) (expr
-          (new (
-            (xml-step-expression
-              (simple-var-ref x)
-              (xml-step-element-children
-                (xml-name-pattern-identifier a)))
-            (literal 1))))))
-      (expression-stmt
-        (invocation show (
-          (simple-var-ref s))))
-      (if
-        (type-test-expr is
-          (simple-var-ref s)
-          (user-defined-type XmlArg))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref s)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access marker
-                (simple-var-ref s)))))) ())
-      (block-stmt))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 27:2) XmlArg (position 19:7 19:13)
+    (variable (position 20:5 20:15) value (position 20:9 20:14) (type
+      (value-type (position 20:5 20:8) xml)))
+    (variable (position 21:5 21:16) marker (position 21:9 21:15) (type
+      (value-type (position 21:5 21:8) int)))
+    (function (position 23:5 26:6) init (position 23:14 23:18) (
+      (variable (position 23:19 23:28) value (position 23:23 23:28) (type
+        (value-type (position 23:19 23:22) xml)))
+      (variable (position 23:30 23:40) marker (position 23:34 23:40) (type
+        (value-type (position 23:30 23:33) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:42 26:6)
+        (assignment (position 24:9 24:28)
+          (field-based-access (position 24:9 24:19) value (position 24:14 24:19)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+          (simple-var-ref (position 24:22 24:27) value (position 24:22 24:27)))
+        (assignment (position 25:9 25:30)
+          (field-based-access (position 25:9 25:20) marker (position 25:14 25:20)
+            (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+          (simple-var-ref (position 25:23 25:29) marker (position 25:23 25:29))))))
+  (class-definition (position 29:1 37:2) StringArg (position 29:7 29:16)
+    (variable (position 30:5 30:15) value (position 30:9 30:14) (type
+      (value-type (position 30:5 30:8) xml)))
+    (variable (position 31:5 31:19) marker (position 31:12 31:18) (type
+      (value-type (position 31:5 31:11) string)))
+    (function (position 33:5 36:6) init (position 33:14 33:18) (
+      (variable (position 33:19 33:28) value (position 33:23 33:28) (type
+        (value-type (position 33:19 33:22) xml)))
+      (variable (position 33:30 33:43) marker (position 33:37 33:43) (type
+        (value-type (position 33:30 33:36) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 33:45 36:6)
+        (assignment (position 34:9 34:28)
+          (field-based-access (position 34:9 34:19) value (position 34:14 34:19)
+            (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13)))
+          (simple-var-ref (position 34:22 34:27) value (position 34:22 34:27)))
+        (assignment (position 35:9 35:30)
+          (field-based-access (position 35:9 35:20) marker (position 35:14 35:20)
+            (simple-var-ref (position 35:9 35:13) self (position 35:9 35:13)))
+          (simple-var-ref (position 35:23 35:29) marker (position 35:23 35:29))))))
+  (function (position 39:1 42:2) show (position 39:10 39:14) (
+    (variable (position 39:15 39:20) v (position 39:19 39:20) (type
+      (value-type (position 39:15 39:18) any)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:22 42:2)
+      (expression-stmt (position 40:5 40:29)
+        (invocation (position 40:5 40:28) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (type-test-expr is (position 40:16 40:27)
+            (simple-var-ref (position 40:16 40:17) v (position 40:16 40:17))
+            (user-defined-type (position 40:21 40:27) XmlArg (position 40:21 40:27))))))
+      (expression-stmt (position 41:5 41:32)
+        (invocation (position 41:5 41:31) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:30)
+            (simple-var-ref (position 41:16 41:17) v (position 41:16 41:17))
+            (user-defined-type (position 41:21 41:30) StringArg (position 41:21 41:30))))))))
+  (function (position 44:1 52:2) main (position 44:17 44:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:24 52:2)
+      (var-def (position 45:5 45:41)
+        (variable (position 45:5 45:41) x (position 45:9 45:10) (type
+          (value-type (position 45:5 45:8) xml)) (expr
+          (xml-element-literal (position 45:18 45:39) root
+            (xml-element-literal (position 45:24 45:32) a
+              (xml-text-literal (position 45:27 45:28) 1))))))
+      (var-def (position 46:5 46:41)
+        (variable (position 46:5 46:41) s (position 46:22 46:23) (type
+          (union-type (position 46:5 46:21)
+            (user-defined-type (position 46:5 46:11) XmlArg (position 46:5 46:11))
+            (user-defined-type (position 46:12 46:21) StringArg (position 46:12 46:21)))) (expr
+          (new (position 46:26 46:40) (
+            (xml-step-expression (position 46:31 46:36)
+              (simple-var-ref (position 46:31 46:32) x (position 46:31 46:32))
+              (xml-step-element-children (position 46:32 46:36)
+                (xml-name-pattern-identifier a (position 46:34 46:35))))
+            (literal (position 46:38 46:39) 1))))))
+      (expression-stmt (position 47:5 47:13)
+        (invocation (position 47:5 47:12) show (position 47:5 47:9) (
+          (simple-var-ref (position 47:10 47:11) s (position 47:10 47:11)))))
+      (if (position 48:5 51:6)
+        (type-test-expr is (position 48:8 48:19)
+          (simple-var-ref (position 48:8 48:9) s (position 48:8 48:9))
+          (user-defined-type (position 48:13 48:19) XmlArg (position 48:13 48:19)))
+        (block-stmt (position 48:20 51:6)
+          (expression-stmt (position 49:9 49:29)
+            (invocation (position 49:9 49:28) io (position 49:9 49:11) println (position 49:12 49:19) (
+              (field-based-access (position 49:20 49:27) value (position 49:22 49:27)
+                (simple-var-ref (position 49:20 49:21) s (position 49:20 49:21))))))
+          (expression-stmt (position 50:9 50:30)
+            (invocation (position 50:9 50:29) io (position 50:9 50:11) println (position 50:12 50:19) (
+              (field-based-access (position 50:20 50:28) marker (position 50:22 50:28)
+                (simple-var-ref (position 50:20 50:21) s (position 50:20 50:21))))))) ())
+      (block-stmt (position 48:5 52:2)))))

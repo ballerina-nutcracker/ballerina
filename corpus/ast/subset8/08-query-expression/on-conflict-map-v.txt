@@ -1,104 +1,107 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable conflictHitCount (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function onConflictNil () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref conflictHitCount)
-        (literal 1))
-      (return
-        (literal <nil>))))
-  (function onConflictError () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal duplicate key))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)))))
-      (var-def
-        (variable out1 (type
-          (union-type
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int))
-            (error-type))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (select-clause
-              (list-constructor-expr
-                (literal k)
-                (simple-var-ref x)))
-            (on-conflict-clause
-              (invocation onConflictNil ()))))))
-      (var-def
-        (variable out2 (type
-          (union-type
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int))
-            (error-type))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (select-clause
-              (list-constructor-expr
-                (literal k)
-                (simple-var-ref x)))
-            (on-conflict-clause
-              (invocation onConflictError ()))))))
-      (var-def
-        (variable contextualMap (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type decimal))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable _))
-              (list-constructor-expr
-                (literal 1)))
-            (select-clause
-              (list-constructor-expr
-                (literal k)
-                (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref out1))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref conflictHitCount))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref out2)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref contextualMap)
-              (literal k))
-            (value-type decimal))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:26) conflictHitCount (position 19:5 19:21) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:24 19:25) 0)))
+  (function (position 21:1 24:2) onConflictNil (position 21:10 21:23) () (
+    (return-type-desc (position 21:34 21:40)
+      (union-type (position 21:34 21:40)
+        (error-type (position 21:34 21:39))
+        (value-type (position 21:39 21:40) null))))
+    (block-function-body (position 21:41 24:2)
+      (compound-assignment (position 22:5 22:27) +
+        (simple-var-ref (position 22:5 22:21) conflictHitCount (position 22:5 22:21))
+        (literal (position 22:25 22:26) 1))
+      (return (position 23:5 23:15)
+        (literal (position 23:12 23:14) <nil>))))
+  (function (position 26:1 28:2) onConflictError (position 26:10 26:25) () (
+    (return-type-desc (position 26:36 26:42)
+      (union-type (position 26:36 26:42)
+        (error-type (position 26:36 26:41))
+        (value-type (position 26:41 26:42) null))))
+    (block-function-body (position 26:43 28:2)
+      (return (position 27:5 27:35)
+        (error-constructor-expr (position 27:12 27:34) (
+          (literal (position 27:18 27:33) duplicate key))))))
+  (function (position 30:1 44:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 44:2)
+      (var-def (position 31:5 31:26)
+        (variable (position 31:5 31:26) xs (position 31:11 31:13) (type
+          (array-type (position 31:5 31:10)
+            (value-type (position 31:5 31:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 31:16 31:25)
+            (literal (position 31:17 31:18) 1)
+            (literal (position 31:20 31:21) 2)
+            (literal (position 31:23 31:24) 3)))))
+      (var-def (position 32:5 34:37)
+        (variable (position 32:5 34:37) out1 (position 32:20 32:24) (type
+          (union-type (position 32:5 32:19)
+            (constrained-type (position 32:5 32:13)
+              (builtin-ref-type (position 32:5 32:13) map)
+              (value-type (position 32:9 32:12) int))
+            (error-type (position 32:14 32:19)))) (expr
+          (query-expr (position 32:27 34:36)
+            (from-clause (position 32:31 32:47)
+              (var-def (position 32:36 32:41)
+                (variable (position 32:36 32:41) x (position 32:40 32:41)))
+              (simple-var-ref (position 32:45 32:47) xs (position 32:45 32:47)))
+            (select-clause (position 33:9 33:24)
+              (list-constructor-expr (position 33:16 33:24)
+                (literal (position 33:17 33:20) k)
+                (simple-var-ref (position 33:22 33:23) x (position 33:22 33:23))))
+            (on-conflict-clause (position 34:9 34:36)
+              (invocation (position 34:21 34:36) onConflictNil (position 34:21 34:34) ()))))))
+      (var-def (position 35:5 37:39)
+        (variable (position 35:5 37:39) out2 (position 35:20 35:24) (type
+          (union-type (position 35:5 35:19)
+            (constrained-type (position 35:5 35:13)
+              (builtin-ref-type (position 35:5 35:13) map)
+              (value-type (position 35:9 35:12) int))
+            (error-type (position 35:14 35:19)))) (expr
+          (query-expr (position 35:27 37:38)
+            (from-clause (position 35:31 35:47)
+              (var-def (position 35:36 35:41)
+                (variable (position 35:36 35:41) x (position 35:40 35:41)))
+              (simple-var-ref (position 35:45 35:47) xs (position 35:45 35:47)))
+            (select-clause (position 36:9 36:24)
+              (list-constructor-expr (position 36:16 36:24)
+                (literal (position 36:17 36:20) k)
+                (simple-var-ref (position 36:22 36:23) x (position 36:22 36:23))))
+            (on-conflict-clause (position 37:9 37:38)
+              (invocation (position 37:21 37:38) onConflictError (position 37:21 37:36) ()))))))
+      (var-def (position 38:5 39:25)
+        (variable (position 38:5 39:25) contextualMap (position 38:18 38:31) (type
+          (constrained-type (position 38:5 38:17)
+            (builtin-ref-type (position 38:5 38:17) map)
+            (value-type (position 38:9 38:16) decimal))) (expr
+          (query-expr (position 38:34 39:24)
+            (from-clause (position 38:38 38:55)
+              (var-def (position 38:43 38:48)
+                (variable (position 38:43 38:48) _ (position 38:47 38:48)))
+              (list-constructor-expr (position 38:52 38:55)
+                (literal (position 38:53 38:54) 1)))
+            (select-clause (position 39:9 39:24)
+              (list-constructor-expr (position 39:16 39:24)
+                (literal (position 39:17 39:20) k)
+                (literal (position 39:22 39:23) 1)))))))
+      (expression-stmt (position 40:5 40:22)
+        (invocation (position 40:5 40:21) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:20) out1 (position 40:16 40:20)))))
+      (expression-stmt (position 41:5 41:34)
+        (invocation (position 41:5 41:33) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:32) conflictHitCount (position 41:16 41:32)))))
+      (expression-stmt (position 42:5 42:31)
+        (invocation (position 42:5 42:30) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:29)
+            (simple-var-ref (position 42:16 42:20) out2 (position 42:16 42:20))
+            (error-type (position 42:24 42:29))))))
+      (expression-stmt (position 43:5 43:47)
+        (invocation (position 43:5 43:46) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (type-test-expr is (position 43:16 43:45)
+            (index-based-access (position 43:16 43:34)
+              (simple-var-ref (position 43:16 43:29) contextualMap (position 43:16 43:29))
+              (literal (position 43:30 43:33) k))
+            (value-type (position 43:38 43:45) decimal))))))))

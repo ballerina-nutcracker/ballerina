@@ -1,26 +1,29 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Foo
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal init called))))))
-    (function foo () (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation init expr:
-            (simple-var-ref self) ())))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Foo)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation foo expr:
-          (simple-var-ref f) ())))))
+  (import-package (position 20:1 20:21) ballerina (position 20:8 20:18) io (position 20:18 20:20) (as io (position 20:18 20:20)))
+  (class-definition (position 22:1 31:2) Foo (position 22:7 22:10)
+    (function (position 23:5 25:6) init (position 23:14 23:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:21 25:6)
+        (expression-stmt (position 24:9 24:35)
+          (invocation (position 24:9 24:34) io (position 24:9 24:11) println (position 24:12 24:19) (
+            (literal (position 24:20 24:33) init called))))))
+    (function (position 27:5 29:6) foo (position 27:14 27:17) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:20 29:6)
+        (expression-stmt (position 28:9 28:21)
+          (invocation (position 28:9 28:20) init (position 28:14 28:18) expr:
+            (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)) ())))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 36:2)
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) f (position 34:9 34:10) (type
+          (user-defined-type (position 34:5 34:8) Foo (position 34:5 34:8))) (expr
+          (new (position 34:13 34:19) ()))))
+      (expression-stmt (position 35:5 35:13)
+        (invocation (position 35:5 35:12) foo (position 35:7 35:10) expr:
+          (simple-var-ref (position 35:5 35:6) f (position 35:5 35:6)) ())))))

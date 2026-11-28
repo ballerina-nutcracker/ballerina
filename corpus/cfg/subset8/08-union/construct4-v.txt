@@ -1,29 +1,32 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable xyz (type
-        (union-type
-          (user-defined-type ZY)
-          (user-defined-type XYZ))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal z)
-            (literal 3))
-          (key-value
-            (literal y)
-            (literal 2))))))
-    (type-test-expr is
-      (simple-var-ref xyz)
-      (user-defined-type XYZ))
+    (var-def (position 31:5 31:37)
+      (variable (position 31:5 31:37) xyz (position 31:12 31:15) (type
+        (union-type (position 31:5 31:11)
+          (user-defined-type (position 31:5 31:7) ZY (position 31:5 31:7))
+          (user-defined-type (position 31:8 31:11) XYZ (position 31:8 31:11)))) (expr
+        (mapping-constructor-expr (position 31:18 31:36)
+          (key-value (position 31:19 31:23)
+            (key (position 31:19 31:20)
+              (literal (position 31:19 31:20) x))
+            (literal (position 31:22 31:23) 1))
+          (key-value (position 31:25 31:29)
+            (key (position 31:25 31:26)
+              (literal (position 31:25 31:26) z))
+            (literal (position 31:28 31:29) 3))
+          (key-value (position 31:31 31:35)
+            (key (position 31:31 31:32)
+              (literal (position 31:31 31:32) y))
+            (literal (position 31:34 31:35) 2))))))
+    (type-test-expr is (position 32:8 32:18)
+      (simple-var-ref (position 32:8 32:11) xyz (position 32:8 32:11))
+      (user-defined-type (position 32:15 32:18) XYZ (position 32:15 32:18)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access z
-          (simple-var-ref xyz)))))
+    (expression-stmt (position 33:9 33:27)
+      (invocation (position 33:9 33:26) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (field-based-access (position 33:20 33:25) z (position 33:24 33:25)
+          (simple-var-ref (position 33:20 33:23) xyz (position 33:20 33:23))))))
   )
   (bb2 (bb1 bb0) ())
 )

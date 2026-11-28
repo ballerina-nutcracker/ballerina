@@ -42,79 +42,85 @@ function calls(Counter obj) returns string {
     return s + g(z); // @error
 }
 -- ast --
-(package
-  (import-package ballerina lang value (as lang.value))
-  (class-definition Counter
-    (variable count (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function bar () (
-      (value-type int))
-      (expr-function-body
-        (field-based-access count
-          (simple-var-ref self))))
-    (function reset () (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access count
-            (simple-var-ref self))
-          (literal 0)))))
-  (function foo () (
-    (value-type null))
-    (block-function-body))
-  (function f (
-    (variable a (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref a)))
-  (function g (
-    (variable a (type
-      (value-type int)))) (
-    (value-type string))
-    (expr-function-body
-      (invocation lang.value toString (
-        (simple-var-ref a)))))
-  (function calls (
-    (variable obj (type
-      (user-defined-type Counter)))) (
-    (value-type string))
-    (block-function-body
-      (expression-stmt
-        (invocation foo ()))
-      (expression-stmt
-        (invocation reset expr:
-          (simple-var-ref obj) ()))
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (invocation f (
-            (literal 1))))))
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (invocation g (
-            (simple-var-ref x))))))
-      (var-def
-        (variable y (type
-          (value-type int)) (expr
-          (binary-expr +
-            (simple-var-ref x)
-            (invocation f (
-              (literal 2)))))))
-      (var-def
-        (variable z (type
-          (value-type int)) (expr
-          (binary-expr +
-            (invocation bar expr:
-              (simple-var-ref obj) ())
-            (simple-var-ref y)))))
-      (return
-        (binary-expr +
-          (simple-var-ref s)
-          (invocation g (
-            (simple-var-ref z))))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 21:37 21:49) lang (position 21:37 21:49) value (position 21:37 21:49) (as lang.value (position 21:37 21:49)))
+  (class-definition (position 22:1 32:1) Counter (position 23:7 23:15)
+    (variable (position 24:1 25:1) count (position 24:9 24:15) (type
+      (value-type (position 24:1 24:9) int)) (expr
+      (literal (position 24:17 24:18) 0)))
+    (function (position 25:1 27:1) bar (position 26:14 26:17) () (
+      (return-type-desc (position 26:28 26:32)
+        (value-type (position 26:28 26:32) int)))
+      (expr-function-body (position 26:32 27:1)
+        (field-based-access (position 26:35 26:45) count (position 26:40 26:45)
+          (simple-var-ref (position 26:35 26:39) self (position 26:35 26:39)))))
+    (function (position 27:1 31:1) reset (position 28:14 28:19) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 28:22 31:1)
+        (assignment (position 29:1 30:1)
+          (field-based-access (position 29:1 29:20) count (position 29:14 29:20)
+            (simple-var-ref (position 29:1 29:13) self (position 29:1 29:13)))
+          (literal (position 29:22 29:23) 0)))))
+  (function (position 1:1 18:1) foo (position 17:10 17:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:16 18:1)))
+  (function (position 18:1 20:1) f (position 19:10 19:11) (
+    (variable (position 19:12 19:17) a (position 19:16 19:17) (type
+      (value-type (position 19:12 19:16) int)))) (
+    (return-type-desc (position 19:27 19:31)
+      (value-type (position 19:27 19:31) int)))
+    (expr-function-body (position 19:31 20:1)
+      (simple-var-ref (position 19:34 19:35) a (position 19:34 19:35))))
+  (function (position 20:1 22:1) g (position 21:10 21:11) (
+    (variable (position 21:12 21:17) a (position 21:16 21:17) (type
+      (value-type (position 21:12 21:16) int)))) (
+    (return-type-desc (position 21:27 21:34)
+      (value-type (position 21:27 21:34) string)))
+    (expr-function-body (position 21:34 22:1)
+      (invocation (position 21:37 21:49) lang.value (position 21:37 21:49) toString (position 21:39 21:47) (
+        (simple-var-ref (position 21:37 21:38) a (position 21:37 21:38))))))
+  (function (position 32:1 43:1) calls (position 34:10 34:15) (
+    (variable (position 34:16 34:27) obj (position 34:24 34:27) (type
+      (user-defined-type (position 34:16 34:24) Counter (position 34:16 34:24))))) (
+    (return-type-desc (position 34:37 34:44)
+      (value-type (position 34:37 34:44) string)))
+    (block-function-body (position 34:44 43:1)
+      (expression-stmt (position 35:1 36:1)
+        (invocation (position 35:1 36:1) foo (position 35:1 35:8) ()))
+      (expression-stmt (position 36:1 37:1)
+        (invocation (position 36:1 37:1) reset (position 36:9 36:14) expr:
+          (simple-var-ref (position 36:1 36:8) obj (position 36:1 36:8)) ()))
+      (var-def (position 37:1 38:1)
+        (variable (position 37:1 38:1) x (position 37:9 37:11) (type
+          (value-type (position 37:1 37:9) int)) (expr
+          (invocation (position 37:13 38:1) f (position 37:13 37:14) (
+            (literal (position 37:15 37:16) 1))))))
+      (var-def (position 38:1 39:1)
+        (variable (position 38:1 39:1) s (position 38:12 38:14) (type
+          (value-type (position 38:1 38:12) string)) (expr
+          (invocation (position 38:16 39:1) g (position 38:16 38:17) (
+            (simple-var-ref (position 38:18 38:19) x (position 38:18 38:19)))))))
+      (var-def (position 39:1 40:1)
+        (variable (position 39:1 40:1) y (position 39:9 39:11) (type
+          (value-type (position 39:1 39:9) int)) (expr
+          (binary-expr (position 39:13 40:1) +
+            (simple-var-ref (position 39:13 39:15) x (position 39:13 39:15))
+            (invocation (position 39:17 40:1) f (position 39:17 39:18) (
+              (literal (position 39:19 39:20) 2)))))))
+      (var-def (position 40:1 41:1)
+        (variable (position 40:1 41:1) z (position 40:9 40:11) (type
+          (value-type (position 40:1 40:9) int)) (expr
+          (binary-expr (position 40:13 41:1) +
+            (invocation (position 40:13 40:23) bar (position 40:17 40:20) expr:
+              (simple-var-ref (position 40:13 40:16) obj (position 40:13 40:16)) ())
+            (simple-var-ref (position 40:25 41:1) y (position 40:25 41:1))))))
+      (return (position 41:1 42:1)
+        (binary-expr (position 41:12 41:20) +
+          (simple-var-ref (position 41:12 41:14) s (position 41:12 41:14))
+          (invocation (position 41:16 41:20) g (position 41:16 41:17) (
+            (simple-var-ref (position 41:18 41:19) z (position 41:18 41:19)))))))))
 -- stderr --
 error[SYNTAX_ERROR]: missing semicolon token
   --> missing-semicolon-call-e.bal:36:1

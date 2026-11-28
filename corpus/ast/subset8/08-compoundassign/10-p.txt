@@ -1,12 +1,13 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable INT_MAX (type
-          (value-type int)) (expr
-          (literal 9223372036854775807))))
-      (compound-assignment *
-        (simple-var-ref INT_MAX)
-        (literal 2)))))
+  (function (position 18:1 21:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 21:2)
+      (var-def (position 19:5 19:39)
+        (variable (position 19:5 19:39) INT_MAX (position 19:9 19:16) (type
+          (value-type (position 19:5 19:8) int)) (expr
+          (literal (position 19:19 19:38) 9223372036854775807))))
+      (compound-assignment (position 20:5 20:18) *
+        (simple-var-ref (position 20:5 20:12) INT_MAX (position 20:5 20:12))
+        (literal (position 20:16 20:17) 2)))))

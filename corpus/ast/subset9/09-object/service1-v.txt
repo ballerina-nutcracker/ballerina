@@ -1,149 +1,159 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition serviceLifeCycle
-    (object-type service
-      (method-decl onAttach public (
-        (param message
-          (value-type string))) (
-        (value-type null)))
-      (method-decl onDetach public (
-        (param message
-          (value-type string))) (
-        (value-type null)))
-      (method-decl trigger (
-        (param message
-          (value-type string))) (
-        (value-type null)))))
-  (class-definition MyListener
-    (variable s (type
-      (union-type
-        (user-defined-type serviceLifeCycle)
-        (value-type null))) (expr
-      (literal <nil>)))
-    (function attach (
-      (variable svc (type
-        (user-defined-type serviceLifeCycle)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (expression-stmt
-          (invocation onAttach expr:
-            (simple-var-ref svc) (
-            (literal attached))))
-        (assignment
-          (field-based-access s
-            (simple-var-ref self))
-          (simple-var-ref svc))))
-    (function detach (
-      (variable svc (type
-        (user-defined-type serviceLifeCycle)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (expression-stmt
-          (invocation onDetach expr:
-            (simple-var-ref svc) (
-            (literal detached))))
-        (assignment
-          (field-based-access s
-            (simple-var-ref self))
-          (literal <nil>))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal graceful stop))))))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal immediate Stop))))))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal listener start))))))
-    (function trigger (
-      (variable message (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable svc (expr
-            (field-based-access s
-              (simple-var-ref self)))))
-        (if
-          (binary-expr ==
-            (simple-var-ref svc)
-            (literal <nil>))
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal no service))))) ())
-        (block-stmt
-          (expression-stmt
-            (invocation trigger expr:
-              (simple-var-ref svc) (
-              (simple-var-ref message))))))))
-  (variable l (type
-    (user-defined-type MyListener)) (expr
-    (new ())))
-  (service
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 23:3) serviceLifeCycle (position 19:13 19:29)
+    (object-type (position 19:30 23:2) service
+      (method-decl (position 20:5 20:46) onAttach public (
+        (param (position 20:30 20:44) message (position 20:37 20:44)
+          (value-type (position 20:30 20:36) string))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 21:5 21:46) onDetach public (
+        (param (position 21:30 21:44) message (position 21:37 21:44)
+          (value-type (position 21:30 21:36) string))) (
+        (value-type (position <built-in>) null)))
+      (method-decl (position 22:5 22:38) trigger (
+        (param (position 22:22 22:36) message (position 22:29 22:36)
+          (value-type (position 22:22 22:28) string))) (
+        (value-type (position <built-in>) null)))))
+  (class-definition (position 25:1 58:3) MyListener (position 25:7 25:17)
+    (variable (position 26:5 26:38) s (position 26:31 26:32) (type
+      (union-type (position 26:13 26:30)
+        (user-defined-type (position 26:13 26:29) serviceLifeCycle (position 26:13 26:29))
+        (value-type (position 26:29 26:30) null))) (expr
+      (literal (position 26:35 26:37) <nil>)))
+    (function (position 27:5 32:6) attach (position 27:21 27:27) (
+      (variable (position 27:28 27:48) svc (position 27:45 27:48) (type
+        (user-defined-type (position 27:28 27:44) serviceLifeCycle (position 27:28 27:44))))
+      (variable (position 27:50 27:69) attachPoint (position 27:53 27:64) (type
+        (value-type (position 27:50 27:52) null)) (expr
+        (literal (position 27:67 27:69) <nil>)))) (
+      (return-type-desc (position 27:79 27:81)
+        (value-type (position 27:79 27:81) null)))
+      (block-function-body (position 27:82 32:6)
+        (var-def (position 28:9 28:21)
+          (variable (position 28:9 28:21) _ (position 28:13 28:14) (expr
+            (simple-var-ref (position 28:17 28:20) svc (position 28:17 28:20)))))
+        (var-def (position 29:9 29:29)
+          (variable (position 29:9 29:29) _ (position 29:13 29:14) (expr
+            (simple-var-ref (position 29:17 29:28) attachPoint (position 29:17 29:28)))))
+        (expression-stmt (position 30:9 30:34)
+          (invocation (position 30:9 30:33) onAttach (position 30:13 30:21) expr:
+            (simple-var-ref (position 30:9 30:12) svc (position 30:9 30:12)) (
+            (literal (position 30:22 30:32) attached))))
+        (assignment (position 31:9 31:22)
+          (field-based-access (position 31:9 31:15) s (position 31:14 31:15)
+            (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+          (simple-var-ref (position 31:18 31:21) svc (position 31:18 31:21)))))
+    (function (position 34:5 38:6) detach (position 34:21 34:27) (
+      (variable (position 34:28 34:48) svc (position 34:45 34:48) (type
+        (user-defined-type (position 34:28 34:44) serviceLifeCycle (position 34:28 34:44))))) (
+      (return-type-desc (position 34:58 34:64)
+        (union-type (position 34:58 34:64)
+          (error-type (position 34:58 34:63))
+          (value-type (position 34:63 34:64) null))))
+      (block-function-body (position 34:65 38:6)
+        (var-def (position 35:9 35:21)
+          (variable (position 35:9 35:21) _ (position 35:13 35:14) (expr
+            (simple-var-ref (position 35:17 35:20) svc (position 35:17 35:20)))))
+        (expression-stmt (position 36:9 36:34)
+          (invocation (position 36:9 36:33) onDetach (position 36:13 36:21) expr:
+            (simple-var-ref (position 36:9 36:12) svc (position 36:9 36:12)) (
+            (literal (position 36:22 36:32) detached))))
+        (assignment (position 37:9 37:21)
+          (field-based-access (position 37:9 37:15) s (position 37:14 37:15)
+            (simple-var-ref (position 37:9 37:13) self (position 37:9 37:13)))
+          (literal (position 37:18 37:20) <nil>))))
+    (function (position 43:5 45:6) gracefulStop (position 43:21 43:33) () (
+      (return-type-desc (position 43:44 43:50)
+        (union-type (position 43:44 43:50)
+          (error-type (position 43:44 43:49))
+          (value-type (position 43:49 43:50) null))))
+      (block-function-body (position 43:51 45:6)
+        (expression-stmt (position 44:9 44:37)
+          (invocation (position 44:9 44:36) io (position 44:9 44:11) println (position 44:12 44:19) (
+            (literal (position 44:20 44:35) graceful stop))))))
+    (function (position 46:5 48:6) immediateStop (position 46:21 46:34) () (
+      (return-type-desc (position 46:45 46:51)
+        (union-type (position 46:45 46:51)
+          (error-type (position 46:45 46:50))
+          (value-type (position 46:50 46:51) null))))
+      (block-function-body (position 46:52 48:6)
+        (expression-stmt (position 47:9 47:38)
+          (invocation (position 47:9 47:37) io (position 47:9 47:11) println (position 47:12 47:19) (
+            (literal (position 47:20 47:36) immediate Stop))))))
+    (function (position 40:5 42:6) start (position 40:21 40:27) () (
+      (return-type-desc (position 40:38 40:44)
+        (union-type (position 40:38 40:44)
+          (error-type (position 40:38 40:43))
+          (value-type (position 40:43 40:44) null))))
+      (block-function-body (position 40:45 42:6)
+        (expression-stmt (position 41:9 41:38)
+          (invocation (position 41:9 41:37) io (position 41:9 41:11) println (position 41:12 41:19) (
+            (literal (position 41:20 41:36) listener start))))))
+    (function (position 50:5 56:6) trigger (position 50:14 50:21) (
+      (variable (position 50:22 50:36) message (position 50:29 50:36) (type
+        (value-type (position 50:22 50:28) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 50:38 56:6)
+        (var-def (position 51:9 51:26)
+          (variable (position 51:9 51:26) svc (position 51:13 51:16) (expr
+            (field-based-access (position 51:19 51:25) s (position 51:24 51:25)
+              (simple-var-ref (position 51:19 51:23) self (position 51:19 51:23))))))
+        (if (position 52:9 54:10)
+          (binary-expr (position 52:12 52:21) ==
+            (simple-var-ref (position 52:12 52:15) svc (position 52:12 52:15))
+            (literal (position 52:19 52:21) <nil>))
+          (block-stmt (position 52:22 54:10)
+            (panic (position 53:13 53:39)
+              (error-constructor-expr (position 53:19 53:38) (
+                (literal (position 53:25 53:37) no service))))) ())
+        (block-stmt (position 55:9 56:6)
+          (expression-stmt (position 55:9 55:30)
+            (invocation (position 55:9 55:29) trigger (position 55:13 55:20) expr:
+              (simple-var-ref (position 55:9 55:12) svc (position 55:9 55:12)) (
+              (simple-var-ref (position 55:21 55:28) message (position 55:21 55:28)))))))))
+  (variable (position 60:1 60:32) l (position 60:21 60:22) (type
+    (user-defined-type (position 60:10 60:20) MyListener (position 60:10 60:20))) (expr
+    (new (position 60:25 60:31) ())))
+  (service (position 62:1 74:2)
     (on
-    (simple-var-ref l))
-    (function onAttach (
-      (variable message (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal listener-> )
-            (simple-var-ref message))))))
-    (function onDetach (
-      (variable message (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal listener-> )
-            (simple-var-ref message))))))
-    (function trigger (
-      (variable message (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal trigger-> )
-            (simple-var-ref message)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation trigger expr:
-          (simple-var-ref l) (
-          (literal foo)))))))
+    (simple-var-ref (position 62:12 62:13) l (position 62:12 62:13)))
+    (function (position 63:5 65:6) onAttach (position 63:21 63:29) (
+      (variable (position 63:30 63:44) message (position 63:37 63:44) (type
+        (value-type (position 63:30 63:36) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 63:46 65:6)
+        (expression-stmt (position 64:9 64:44)
+          (invocation (position 64:9 64:43) io (position 64:9 64:11) println (position 64:12 64:19) (
+            (literal (position 64:20 64:33) listener-> )
+            (simple-var-ref (position 64:35 64:42) message (position 64:35 64:42)))))))
+    (function (position 67:5 69:6) onDetach (position 67:21 67:29) (
+      (variable (position 67:30 67:44) message (position 67:37 67:44) (type
+        (value-type (position 67:30 67:36) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 67:46 69:6)
+        (expression-stmt (position 68:9 68:44)
+          (invocation (position 68:9 68:43) io (position 68:9 68:11) println (position 68:12 68:19) (
+            (literal (position 68:20 68:33) listener-> )
+            (simple-var-ref (position 68:35 68:42) message (position 68:35 68:42)))))))
+    (function (position 71:5 73:6) trigger (position 71:14 71:21) (
+      (variable (position 71:22 71:36) message (position 71:29 71:36) (type
+        (value-type (position 71:22 71:28) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 71:38 73:6)
+        (expression-stmt (position 72:9 72:43)
+          (invocation (position 72:9 72:42) io (position 72:9 72:11) println (position 72:12 72:19) (
+            (literal (position 72:20 72:32) trigger-> )
+            (simple-var-ref (position 72:34 72:41) message (position 72:34 72:41))))))))
+  (function (position 76:1 78:2) main (position 76:17 76:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 76:24 78:2)
+      (expression-stmt (position 77:5 77:22)
+        (invocation (position 77:5 77:21) trigger (position 77:7 77:14) expr:
+          (simple-var-ref (position 77:5 77:6) l (position 77:5 77:6)) (
+          (literal (position 77:15 77:20) foo)))))))
