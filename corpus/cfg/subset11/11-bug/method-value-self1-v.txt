@@ -1,0 +1,33 @@
+(A
+  (get
+    (bb0 () ()
+      (return (position 23:9 23:23)
+        (field-based-access (position 23:16 23:22) x (position 23:21 23:22)
+          (simple-var-ref (position 23:16 23:20) self (position 23:16 23:20))))
+    )
+  )
+  (viaSelf
+    (bb0 () ()
+      (var-def (position 27:9 27:46)
+        (variable (position 27:9 27:46) f (position 27:33 27:34) (type
+          (function-type (position 27:9 27:32) () (
+            (value-type (position 27:29 27:32) int)))) (expr
+          (field-based-access (position 27:37 27:45) get (position 27:42 27:45)
+            (simple-var-ref (position 27:37 27:41) self (position 27:37 27:41))))))
+      (return (position 28:9 28:20)
+        (invocation (position 28:16 28:19) f (position 28:16 28:17) ()))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 33:5 33:15)
+      (variable (position 33:5 33:15) a (position 33:7 33:8) (type
+        (user-defined-type (position 33:5 33:6) A (position 33:5 33:6))) (expr
+        (new (position 33:11 33:14) ()))))
+    (expression-stmt (position 34:5 34:29)
+      (invocation (position 34:5 34:28) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:27) viaSelf (position 34:18 34:25) expr:
+          (simple-var-ref (position 34:16 34:17) a (position 34:16 34:17)) ()))))
+  )
+)
