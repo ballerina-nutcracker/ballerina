@@ -732,6 +732,11 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		fpLoad := bir.NewFPLoad(string(functionLookupKey), ty, lhsOp, pos)
 		fpLoad.IsClosure = isClosure
 		return fpLoad
+	case bir.InstructionKindMethodValueLoad:
+		name := br.readStringCPEntry()
+		lhsOp := br.readOperand(varMap)
+		receiverOp := br.readOperand(varMap)
+		return bir.NewMethodValueLoad(string(name), lhsOp, receiverOp, pos)
 	case bir.InstructionKindPushScope:
 		var numLocals int32
 		br.read(&numLocals)

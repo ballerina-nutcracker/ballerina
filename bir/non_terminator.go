@@ -138,6 +138,17 @@ type (
 		IsClosure         bool
 	}
 
+	// MethodValueLoad evaluates `obj.name` where the member may be a method of
+	// the object ReceiverOp evaluates to. If the object has a method with that
+	// name, the result is a function value that calls the method with self
+	// bound to the object; otherwise it is the value of the field with that
+	// name.
+	MethodValueLoad struct {
+		birInstructionBase
+		ReceiverOp *BIROperand
+		Name       string
+	}
+
 	PushScopeFrame struct {
 		birInstructionBase
 		NumLocals int
@@ -246,6 +257,7 @@ var (
 	_ BIRAssignInstruction    = &StreamNext{}
 	_ BIRAssignInstruction    = &StreamClose{}
 	_ BIRAssignInstruction    = &FPLoad{}
+	_ BIRAssignInstruction    = &MethodValueLoad{}
 	_ BIRInstruction          = &PushScopeFrame{}
 	_ BIRInstruction          = &PopScopeFrame{}
 	_ BIRAssignInstruction    = &NewXMLElement{}
@@ -406,6 +418,14 @@ func (f *FPLoad) GetKind() InstructionKind {
 	return InstructionKindFPLoad
 }
 
+func (m *MethodValueLoad) GetLhsOperand() *BIROperand {
+	return m.LhsOp
+}
+
+func (m *MethodValueLoad) GetKind() InstructionKind {
+	return InstructionKindMethodValueLoad
+}
+
 func (n *NewMap) GetKind() InstructionKind {
 	return InstructionKindNewStructure
 }
@@ -532,6 +552,15 @@ func NewFPLoad(functionLookupKey string, typ semtypes.SemType, lhsOp *BIROperand
 		LhsOp:             lhsOp,
 		FunctionLookupKey: functionLookupKey,
 		Type:              typ,
+	}
+}
+
+func NewMethodValueLoad(name string, lhsOp, receiverOp *BIROperand, pos Location) *MethodValueLoad {
+	return &MethodValueLoad{
+		Pos:        pos,
+		LhsOp:      lhsOp,
+		ReceiverOp: receiverOp,
+		Name:       name,
 	}
 }
 

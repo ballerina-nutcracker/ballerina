@@ -33,6 +33,9 @@ type Function struct {
 	LookupKey string
 	// TODO: fix type here and remove unwanted casts
 	ParentFrame any // *exec.Frame at runtime, nil for non-closures
+	// Receiver is the object a method value is bound to. It is passed as self
+	// when the function is called; nil for functions that are not methods.
+	Receiver *Object
 }
 
 // TypeDesc is the runtime representation of a typedesc value: the type it

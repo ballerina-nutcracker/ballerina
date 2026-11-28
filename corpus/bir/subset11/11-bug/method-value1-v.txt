@@ -1,0 +1,91 @@
+module $anon.. v 0.0.0;
+class A {
+  x int
+
+  get() -> int{
+    bb0 {
+      %3 = ConstantLoad x
+      %2 = self[%3];
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 1
+      %3 = ConstantLoad x
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:A
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    a = %3;
+    %6 = method_value a.get
+    f = %6;
+    %8 = f() -> bb5;
+  }
+  bb5 {
+    %9 = %8;
+    %10 = println(%9) -> bb6;
+  }
+  bb6 {
+    %11 = method_value a.get
+    g = %11;
+    %13 = g() -> bb7;
+  }
+  bb7 {
+    %14 = %13;
+    %15 = println(%14) -> bb8;
+  }
+  bb8 {
+    %16 = f is function() returns int
+    %17 = %16;
+    %18 = println(%17) -> bb9;
+  }
+  bb9 {
+    %19 = newObject $anon/.:A
+    %20 = %19.init() -> bb10;
+  }
+  bb10 {
+    %22 = %20 is nil
+    %22 ? bb11 : bb12;
+  }
+  bb11 {
+    %21 = %19;
+    GOTO bb13;
+  }
+  bb12 {
+    %21 = %20;
+    GOTO bb13;
+  }
+  bb13 {
+    b = %21;
+    %24 = method_value b.get
+    h = %24;
+    %26 = === f h;
+    %27 = %26;
+    %28 = println(%27) -> bb14;
+  }
+  bb14 {
+    return;
+  }
+}
