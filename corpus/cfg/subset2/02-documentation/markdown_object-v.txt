@@ -1,52 +1,52 @@
 (TestConnector
   (testAction
     (bb0 () ()
-      (var-def
-        (variable value (type
-          (value-type boolean)) (expr
-          (literal false))))
-      (return
-        (simple-var-ref value))
+      (var-def (position 28:9 28:31)
+        (variable (position 28:9 28:31) value (position 28:17 28:22) (type
+          (value-type (position 28:9 28:16) boolean)) (expr
+          (literal (position 28:25 28:30) false))))
+      (return (position 29:9 29:22)
+        (simple-var-ref (position 29:16 29:21) value (position 29:16 29:21)))
     )
   )
   (testSend
     (bb0 () ()
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref ep))))
-      (var-def
-        (variable value (type
-          (value-type boolean)) (expr
-          (literal false))))
-      (return
-        (simple-var-ref value))
+      (var-def (position 36:9 36:23)
+        (variable (position 36:9 36:23) _ (position 36:16 36:17) (type
+          (value-type (position 36:9 36:15) string)) (expr
+          (simple-var-ref (position 36:20 36:22) ep (position 36:20 36:22)))))
+      (var-def (position 37:9 37:31)
+        (variable (position 37:9 37:31) value (position 37:17 37:22) (type
+          (value-type (position 37:9 37:16) boolean)) (expr
+          (literal (position 37:25 37:30) false))))
+      (return (position 38:9 38:22)
+        (simple-var-ref (position 38:16 38:21) value (position 38:16 38:21)))
     )
   )
 )
 (TestConnector2
   (testAction
     (bb0 () ()
-      (var-def
-        (variable value (type
-          (value-type boolean)) (expr
-          (literal false))))
-      (return
-        (simple-var-ref value))
+      (var-def (position 60:9 60:31)
+        (variable (position 60:9 60:31) value (position 60:17 60:22) (type
+          (value-type (position 60:9 60:16) boolean)) (expr
+          (literal (position 60:25 60:30) false))))
+      (return (position 61:9 61:22)
+        (simple-var-ref (position 61:16 61:21) value (position 61:16 61:21)))
     )
   )
   (testSend
     (bb0 () ()
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref ep))))
-      (var-def
-        (variable value (type
-          (value-type boolean)) (expr
-          (literal false))))
-      (return
-        (simple-var-ref value))
+      (var-def (position 68:9 68:23)
+        (variable (position 68:9 68:23) _ (position 68:16 68:17) (type
+          (value-type (position 68:9 68:15) string)) (expr
+          (simple-var-ref (position 68:20 68:22) ep (position 68:20 68:22)))))
+      (var-def (position 69:9 69:31)
+        (variable (position 69:9 69:31) value (position 69:17 69:22) (type
+          (value-type (position 69:9 69:16) boolean)) (expr
+          (literal (position 69:25 69:30) false))))
+      (return (position 70:9 70:22)
+        (simple-var-ref (position 70:16 70:21) value (position 70:16 70:21)))
     )
   )
 )

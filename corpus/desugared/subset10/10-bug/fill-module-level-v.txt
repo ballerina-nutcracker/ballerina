@@ -1,47 +1,48 @@
-(package
-  (import-package ballerina io (as io))
-  (variable g (type
-    (user-defined-type Holder)))
-  (variable gm (type
-    (constrained-type
-      (builtin-ref-type map)
-      (user-defined-type Holder))))
-  (type-definition Holder
-    (record-type
-      (field m optional
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int)))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref g)
-        (mapping-constructor-expr))
-      (assignment
-        (simple-var-ref gm)
-        (mapping-constructor-expr))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (index-based-access
-            (simple-var-ref g)
-            (literal m))
-          (literal k))
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref g))))
-      (assignment
-        (index-based-access
-          (index-based-access
-            (index-based-access
-              (simple-var-ref gm)
-              (literal a))
-            (literal m))
-          (literal k))
-        (literal 2))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref gm)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 23:1 23:15) g (position 23:8 23:9) (type
+    (user-defined-type (position 23:1 23:7) Holder (position 23:1 23:7))))
+  (variable (position 25:1 25:21) gm (position 25:13 25:15) (type
+    (constrained-type (position 25:1 25:12)
+      (builtin-ref-type (position 25:1 25:12) map)
+      (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11)))))
+  (type-definition (position 19:1 21:4) Holder (position 19:6 19:12)
+    (record-type (position 19:13 21:3)
+      (field (position 20:5 20:17) m optional
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int)))))
+  (function (position 23:12 23:14) init (position <built-in>) () ()
+    (block-function-body (position 23:12 23:14)
+      (assignment (position 23:12 23:14)
+        (simple-var-ref (position 23:12 23:14) g (position 23:8 23:9))
+        (mapping-constructor-expr (position 23:12 23:14)))
+      (assignment (position 25:18 25:20)
+        (simple-var-ref (position 25:18 25:20) gm (position 25:13 25:15))
+        (mapping-constructor-expr (position 25:18 25:20)))))
+  (function (position 27:1 33:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 33:2)
+      (assignment (position 28:5 28:18)
+        (index-based-access (position 28:5 28:13)
+          (index-based-access (position 28:5 28:8)
+            (simple-var-ref (position 28:5 28:6) g (position 28:5 28:6))
+            (literal (position 28:5 28:8) m))
+          (literal (position 28:9 28:12) k))
+        (literal (position 28:16 28:17) 1))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) g (position 29:16 29:17)))))
+      (assignment (position 31:5 31:27)
+        (index-based-access (position 31:5 31:22)
+          (index-based-access (position 31:5 31:17)
+            (index-based-access (position 31:5 31:12)
+              (simple-var-ref (position 31:5 31:7) gm (position 31:5 31:7))
+              (literal (position 31:8 31:11) a))
+            (literal (position 31:13 31:16) m))
+          (literal (position 31:18 31:21) k))
+        (literal (position 31:25 31:26) 2))
+      (expression-stmt (position 32:5 32:20)
+        (invocation (position 32:5 32:19) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:18) gm (position 32:16 32:18))))))))

@@ -1,141 +1,147 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang value (as lang.value))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable strJson (type
-          (builtin-ref-type json)) (expr
-          (literal hello))))
-      (var-def
-        (variable strOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref strJson)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref strOut))))
-      (var-def
-        (variable intJson (type
-          (builtin-ref-type json)) (expr
-          (literal 42))))
-      (var-def
-        (variable intOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref intJson)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref intOut))))
-      (var-def
-        (variable boolJson (type
-          (builtin-ref-type json)) (expr
-          (literal true))))
-      (var-def
-        (variable boolOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref boolJson)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref boolOut))))
-      (var-def
-        (variable arr (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal <nil>)
-            (literal 3)))))
-      (var-def
-        (variable arrOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref arr)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref arrOut))))
-      (var-def
-        (variable m (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (key-value
-              (literal b)
-              (literal <nil>))))))
-      (var-def
-        (variable mapOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref m)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mapOut))))
-      (var-def
-        (variable nested (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (list-constructor-expr
-              (literal 3)
-              (literal 4))))))
-      (var-def
-        (variable nestedOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref nested)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nestedOut))))
-      (var-def
-        (variable rec (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal items)
-              (list-constructor-expr
-                (literal 1)
-                (literal 2)))
-            (key-value
-              (literal meta)
-              (mapping-constructor-expr
-                (key-value
-                  (literal n)
-                  (literal 2))))))))
-      (var-def
-        (variable recOut (type
-          (builtin-ref-type json)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref rec)
-              (typedesc-expr
-                (builtin-ref-type json))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref recOut))))
-      (return
-        (literal <nil>)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 22:25 22:55) lang (position 22:25 22:55) value (position 22:25 22:55) (as lang.value (position 22:25 22:55)))
+  (function (position 19:1 52:2) main (position 19:17 19:21) () (
+    (return-type-desc (position 19:32 19:38)
+      (union-type (position 19:32 19:38)
+        (error-type (position 19:32 19:37))
+        (value-type (position 19:37 19:38) null))))
+    (block-function-body (position 19:39 52:2)
+      (var-def (position 21:5 21:28)
+        (variable (position 21:5 21:28) strJson (position 21:10 21:17) (type
+          (builtin-ref-type (position 21:5 21:9) json)) (expr
+          (literal (position 21:20 21:27) hello))))
+      (var-def (position 22:5 22:56)
+        (variable (position 22:5 22:56) strOut (position 22:10 22:16) (type
+          (builtin-ref-type (position 22:5 22:9) json)) (expr
+          (checked-expr (position 22:19 22:55)
+            (invocation (position 22:25 22:55) lang.value (position 22:25 22:55) fromJsonWithType (position 22:33 22:49) (
+              (simple-var-ref (position 22:25 22:32) strJson (position 22:25 22:32))
+              (typedesc-expr (position 22:50 22:54)
+                (builtin-ref-type (position 22:50 22:54) json))))))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:22) strOut (position 23:16 23:22)))))
+      (var-def (position 25:5 25:23)
+        (variable (position 25:5 25:23) intJson (position 25:10 25:17) (type
+          (builtin-ref-type (position 25:5 25:9) json)) (expr
+          (literal (position 25:20 25:22) 42))))
+      (var-def (position 26:5 26:56)
+        (variable (position 26:5 26:56) intOut (position 26:10 26:16) (type
+          (builtin-ref-type (position 26:5 26:9) json)) (expr
+          (checked-expr (position 26:19 26:55)
+            (invocation (position 26:25 26:55) lang.value (position 26:25 26:55) fromJsonWithType (position 26:33 26:49) (
+              (simple-var-ref (position 26:25 26:32) intJson (position 26:25 26:32))
+              (typedesc-expr (position 26:50 26:54)
+                (builtin-ref-type (position 26:50 26:54) json))))))))
+      (expression-stmt (position 27:5 27:24)
+        (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:22) intOut (position 27:16 27:22)))))
+      (var-def (position 29:5 29:26)
+        (variable (position 29:5 29:26) boolJson (position 29:10 29:18) (type
+          (builtin-ref-type (position 29:5 29:9) json)) (expr
+          (literal (position 29:21 29:25) true))))
+      (var-def (position 30:5 30:58)
+        (variable (position 30:5 30:58) boolOut (position 30:10 30:17) (type
+          (builtin-ref-type (position 30:5 30:9) json)) (expr
+          (checked-expr (position 30:20 30:57)
+            (invocation (position 30:26 30:57) lang.value (position 30:26 30:57) fromJsonWithType (position 30:35 30:51) (
+              (simple-var-ref (position 30:26 30:34) boolJson (position 30:26 30:34))
+              (typedesc-expr (position 30:52 30:56)
+                (builtin-ref-type (position 30:52 30:56) json))))))))
+      (expression-stmt (position 31:5 31:25)
+        (invocation (position 31:5 31:24) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:23) boolOut (position 31:16 31:23)))))
+      (var-def (position 34:5 34:27)
+        (variable (position 34:5 34:27) arr (position 34:10 34:13) (type
+          (builtin-ref-type (position 34:5 34:9) json)) (expr
+          (list-constructor-expr (position 34:16 34:26)
+            (literal (position 34:17 34:18) 1)
+            (literal (position 34:20 34:22) <nil>)
+            (literal (position 34:24 34:25) 3)))))
+      (var-def (position 35:5 35:52)
+        (variable (position 35:5 35:52) arrOut (position 35:10 35:16) (type
+          (builtin-ref-type (position 35:5 35:9) json)) (expr
+          (checked-expr (position 35:19 35:51)
+            (invocation (position 35:25 35:51) lang.value (position 35:25 35:51) fromJsonWithType (position 35:29 35:45) (
+              (simple-var-ref (position 35:25 35:28) arr (position 35:25 35:28))
+              (typedesc-expr (position 35:46 35:50)
+                (builtin-ref-type (position 35:46 35:50) json))))))))
+      (expression-stmt (position 36:5 36:24)
+        (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:22) arrOut (position 36:16 36:22)))))
+      (var-def (position 39:5 39:32)
+        (variable (position 39:5 39:32) m (position 39:10 39:11) (type
+          (builtin-ref-type (position 39:5 39:9) json)) (expr
+          (mapping-constructor-expr (position 39:14 39:31)
+            (key-value (position 39:15 39:21)
+              (key (position 39:15 39:18)
+                (literal (position 39:15 39:18) a))
+              (literal (position 39:20 39:21) 1))
+            (key-value (position 39:23 39:30)
+              (key (position 39:23 39:26)
+                (literal (position 39:23 39:26) b))
+              (literal (position 39:28 39:30) <nil>))))))
+      (var-def (position 40:5 40:50)
+        (variable (position 40:5 40:50) mapOut (position 40:10 40:16) (type
+          (builtin-ref-type (position 40:5 40:9) json)) (expr
+          (checked-expr (position 40:19 40:49)
+            (invocation (position 40:25 40:49) lang.value (position 40:25 40:49) fromJsonWithType (position 40:27 40:43) (
+              (simple-var-ref (position 40:25 40:26) m (position 40:25 40:26))
+              (typedesc-expr (position 40:44 40:48)
+                (builtin-ref-type (position 40:44 40:48) json))))))))
+      (expression-stmt (position 41:5 41:24)
+        (invocation (position 41:5 41:23) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:22) mapOut (position 41:16 41:22)))))
+      (var-def (position 44:5 44:36)
+        (variable (position 44:5 44:36) nested (position 44:10 44:16) (type
+          (builtin-ref-type (position 44:5 44:9) json)) (expr
+          (list-constructor-expr (position 44:19 44:35)
+            (list-constructor-expr (position 44:20 44:26)
+              (literal (position 44:21 44:22) 1)
+              (literal (position 44:24 44:25) 2))
+            (list-constructor-expr (position 44:28 44:34)
+              (literal (position 44:29 44:30) 3)
+              (literal (position 44:32 44:33) 4))))))
+      (var-def (position 45:5 45:58)
+        (variable (position 45:5 45:58) nestedOut (position 45:10 45:19) (type
+          (builtin-ref-type (position 45:5 45:9) json)) (expr
+          (checked-expr (position 45:22 45:57)
+            (invocation (position 45:28 45:57) lang.value (position 45:28 45:57) fromJsonWithType (position 45:35 45:51) (
+              (simple-var-ref (position 45:28 45:34) nested (position 45:28 45:34))
+              (typedesc-expr (position 45:52 45:56)
+                (builtin-ref-type (position 45:52 45:56) json))))))))
+      (expression-stmt (position 46:5 46:27)
+        (invocation (position 46:5 46:26) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (simple-var-ref (position 46:16 46:25) nestedOut (position 46:16 46:25)))))
+      (var-def (position 48:5 48:52)
+        (variable (position 48:5 48:52) rec (position 48:10 48:13) (type
+          (builtin-ref-type (position 48:5 48:9) json)) (expr
+          (mapping-constructor-expr (position 48:16 48:51)
+            (key-value (position 48:17 48:32)
+              (key (position 48:17 48:24)
+                (literal (position 48:17 48:24) items))
+              (list-constructor-expr (position 48:26 48:32)
+                (literal (position 48:27 48:28) 1)
+                (literal (position 48:30 48:31) 2)))
+            (key-value (position 48:34 48:50)
+              (key (position 48:34 48:40)
+                (literal (position 48:34 48:40) meta))
+              (mapping-constructor-expr (position 48:42 48:50)
+                (key-value (position 48:43 48:49)
+                  (key (position 48:43 48:46)
+                    (literal (position 48:43 48:46) n))
+                  (literal (position 48:48 48:49) 2))))))))
+      (var-def (position 49:5 49:52)
+        (variable (position 49:5 49:52) recOut (position 49:10 49:16) (type
+          (builtin-ref-type (position 49:5 49:9) json)) (expr
+          (checked-expr (position 49:19 49:51)
+            (invocation (position 49:25 49:51) lang.value (position 49:25 49:51) fromJsonWithType (position 49:29 49:45) (
+              (simple-var-ref (position 49:25 49:28) rec (position 49:25 49:28))
+              (typedesc-expr (position 49:46 49:50)
+                (builtin-ref-type (position 49:46 49:50) json))))))))
+      (expression-stmt (position 50:5 50:24)
+        (invocation (position 50:5 50:23) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:22) recOut (position 50:16 50:22)))))
+      (return (position 51:5 51:12)
+        (literal (position 51:5 51:12) <nil>)))))

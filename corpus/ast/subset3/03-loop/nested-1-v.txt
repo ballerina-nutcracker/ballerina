@@ -1,34 +1,36 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation nestedForeach ()))))
-  (function nestedForeach () (
-    (value-type null))
-    (block-function-body
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (binary-expr ..<
-          (literal 1)
-          (literal 3))
-        (block-stmt
-          (foreach
-            (var-def
-              (variable j (type
-                (value-type int))))
-            (binary-expr ..<
-              (literal 1)
-              (literal 3))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (binary-expr +
-                    (binary-expr *
-                      (simple-var-ref i)
-                      (literal 10))
-                    (simple-var-ref j))))))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:21)
+        (invocation (position 21:5 21:20) nestedForeach (position 21:5 21:18) ()))))
+  (function (position 24:1 33:2) nestedForeach (position 24:17 24:30) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:33 33:2)
+      (foreach (position 25:5 32:6)
+        (var-def (position 25:13 25:18)
+          (variable (position 25:13 25:18) i (position 25:17 25:18) (type
+            (value-type (position 25:13 25:16) int))))
+        (binary-expr (position 25:22 25:29) ..<
+          (literal (position 25:22 25:23) 1)
+          (literal (position 25:28 25:29) 3))
+        (block-stmt (position 25:30 32:6)
+          (foreach (position 26:9 31:10)
+            (var-def (position 26:17 26:22)
+              (variable (position 26:17 26:22) j (position 26:21 26:22) (type
+                (value-type (position 26:17 26:20) int))))
+            (binary-expr (position 26:26 26:33) ..<
+              (literal (position 26:26 26:27) 1)
+              (literal (position 26:32 26:33) 3))
+            (block-stmt (position 26:34 31:10)
+              (expression-stmt (position 27:13 27:36)
+                (invocation (position 27:13 27:35) io (position 27:13 27:15) println (position 27:16 27:23) (
+                  (binary-expr (position 27:24 27:34) +
+                    (binary-expr (position 27:24 27:30) *
+                      (simple-var-ref (position 27:24 27:25) i (position 27:24 27:25))
+                      (literal (position 27:28 27:30) 10))
+                    (simple-var-ref (position 27:33 27:34) j (position 27:33 27:34)))))))))))))

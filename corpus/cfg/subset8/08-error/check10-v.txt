@@ -1,22 +1,22 @@
 (alwaysErr
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal err))))
+    (return (position 28:5 28:25)
+      (error-constructor-expr (position 28:12 28:24) (
+        (literal (position 28:18 28:23) err))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation passAlong ()))))
+    (expression-stmt (position 20:5 20:29)
+      (invocation (position 20:5 20:28) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:27) passAlong (position 20:16 20:25) ()))))
   )
 )
 (passAlong
   (bb0 () ()
-    (expression-stmt
-      (check-panicked-expr
-        (checked-expr
-          (invocation alwaysErr ()))))
+    (expression-stmt (position 24:5 24:34)
+      (check-panicked-expr (position 24:5 24:33)
+        (checked-expr (position 24:16 24:33)
+          (invocation (position 24:22 24:33) alwaysErr (position 24:22 24:31) ()))))
   )
 )

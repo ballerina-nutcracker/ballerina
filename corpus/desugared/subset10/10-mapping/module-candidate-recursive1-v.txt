@@ -1,47 +1,52 @@
-(package
-  (import-package ballerina io (as io))
-  (variable g (type
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type int))
-      (field next
-        (union-type
-          (user-defined-type A)
-          (value-type null)))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))
-      (field next
-        (union-type
-          (user-defined-type B)
-          (value-type null)))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref g)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal next)
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 2))
-              (key-value
-                (literal next)
-                (literal <nil>))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref g)
-            (user-defined-type A))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 29:1 29:40) g (position 29:5 29:6) (type
+    (union-type (position 29:1 29:4)
+      (user-defined-type (position 29:1 29:2) A (position 29:1 29:2))
+      (user-defined-type (position 29:3 29:4) B (position 29:3 29:4)))))
+  (type-definition (position 19:1 22:4) A (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:13) next
+        (union-type (position 21:5 21:7)
+          (user-defined-type (position 21:5 21:6) A (position 21:5 21:6))
+          (value-type (position 21:6 21:7) null)))))
+  (type-definition (position 24:1 27:4) B (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:14) x
+        (value-type (position 25:5 25:11) string))
+      (field (position 26:5 26:13) next
+        (union-type (position 26:5 26:7)
+          (user-defined-type (position 26:5 26:6) B (position 26:5 26:6))
+          (value-type (position 26:6 26:7) null)))))
+  (function (position 29:9 29:39) init (position <built-in>) () ()
+    (block-function-body (position 29:9 29:39)
+      (assignment (position 29:9 29:39)
+        (simple-var-ref (position 29:9 29:39) g (position 29:5 29:6))
+        (mapping-constructor-expr (position 29:9 29:39)
+          (key-value (position 29:10 29:14)
+            (key (position 29:10 29:11)
+              (literal (position 29:10 29:11) x))
+            (literal (position 29:13 29:14) 1))
+          (key-value (position 29:16 29:38)
+            (key (position 29:16 29:20)
+              (literal (position 29:16 29:20) next))
+            (mapping-constructor-expr (position 29:22 29:38)
+              (key-value (position 29:23 29:27)
+                (key (position 29:23 29:24)
+                  (literal (position 29:23 29:24) x))
+                (literal (position 29:26 29:27) 2))
+              (key-value (position 29:29 29:37)
+                (key (position 29:29 29:33)
+                  (literal (position 29:29 29:33) next))
+                (literal (position 29:35 29:37) <nil>))))))))
+  (function (position 31:1 33:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 33:2)
+      (expression-stmt (position 32:5 32:24)
+        (invocation (position 32:5 32:23) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:22)
+            (simple-var-ref (position 32:16 32:17) g (position 32:16 32:17))
+            (user-defined-type (position 32:21 32:22) A (position 32:21 32:22)))))))))

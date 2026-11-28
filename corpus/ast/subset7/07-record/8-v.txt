@@ -1,106 +1,115 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const c () (
-    (literal 10)))
-  (type-definition R
-    (record-type
-      (field id
-        (value-type int))
-      (field value
-        (value-type int)
-        (simple-var-ref c))
-      (field name
-        (value-type string)
-        (literal default))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access id
-            (simple-var-ref f)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref f)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access name
-            (simple-var-ref f)))))
-      (var-def
-        (variable f2 (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 2))
-            (key-value
-              (literal value)
-              (literal 20))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access id
-            (simple-var-ref f2)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref f2)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access name
-            (simple-var-ref f2)))))
-      (var-def
-        (variable f3 (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 3))
-            (key-value
-              (literal name)
-              (literal custom))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access id
-            (simple-var-ref f3)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref f3)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access name
-            (simple-var-ref f3)))))
-      (var-def
-        (variable f4 (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 4))
-            (key-value
-              (literal value)
-              (literal 30))
-            (key-value
-              (literal name)
-              (literal both))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access id
-            (simple-var-ref f4)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref f4)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access name
-            (simple-var-ref f4))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (const (position 19:1 19:14) c (position 19:7 19:8) () (
+    (literal (position 19:11 19:13) 10)))
+  (type-definition (position 21:1 25:4) R (position 21:6 21:7)
+    (record-type (position 21:8 25:3)
+      (field (position 22:5 22:12) id
+        (value-type (position 22:5 22:8) int))
+      (field (position 23:5 23:19) value
+        (value-type (position 23:5 23:8) int)
+        (simple-var-ref (position 23:17 23:18) c (position 23:17 23:18)))
+      (field (position 24:5 24:29) name
+        (value-type (position 24:5 24:11) string)
+        (literal (position 24:19 24:28) default))))
+  (function (position 27:1 47:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 47:2)
+      (var-def (position 28:5 28:19)
+        (variable (position 28:5 28:19) f (position 28:7 28:8) (type
+          (user-defined-type (position 28:5 28:6) R (position 28:5 28:6))) (expr
+          (mapping-constructor-expr (position 28:11 28:18)
+            (key-value (position 28:12 28:17)
+              (key (position 28:12 28:14)
+                (literal (position 28:12 28:14) id))
+              (literal (position 28:16 28:17) 1))))))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (field-based-access (position 29:16 29:20) id (position 29:18 29:20)
+            (simple-var-ref (position 29:16 29:17) f (position 29:16 29:17))))))
+      (expression-stmt (position 30:5 30:25)
+        (invocation (position 30:5 30:24) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (field-based-access (position 30:16 30:23) value (position 30:18 30:23)
+            (simple-var-ref (position 30:16 30:17) f (position 30:16 30:17))))))
+      (expression-stmt (position 31:5 31:24)
+        (invocation (position 31:5 31:23) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (field-based-access (position 31:16 31:22) name (position 31:18 31:22)
+            (simple-var-ref (position 31:16 31:17) f (position 31:16 31:17))))))
+      (var-def (position 33:5 33:31)
+        (variable (position 33:5 33:31) f2 (position 33:7 33:9) (type
+          (user-defined-type (position 33:5 33:6) R (position 33:5 33:6))) (expr
+          (mapping-constructor-expr (position 33:12 33:30)
+            (key-value (position 33:13 33:18)
+              (key (position 33:13 33:15)
+                (literal (position 33:13 33:15) id))
+              (literal (position 33:17 33:18) 2))
+            (key-value (position 33:20 33:29)
+              (key (position 33:20 33:25)
+                (literal (position 33:20 33:25) value))
+              (literal (position 33:27 33:29) 20))))))
+      (expression-stmt (position 34:5 34:23)
+        (invocation (position 34:5 34:22) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (field-based-access (position 34:16 34:21) id (position 34:19 34:21)
+            (simple-var-ref (position 34:16 34:18) f2 (position 34:16 34:18))))))
+      (expression-stmt (position 35:5 35:26)
+        (invocation (position 35:5 35:25) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (field-based-access (position 35:16 35:24) value (position 35:19 35:24)
+            (simple-var-ref (position 35:16 35:18) f2 (position 35:16 35:18))))))
+      (expression-stmt (position 36:5 36:25)
+        (invocation (position 36:5 36:24) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (field-based-access (position 36:16 36:23) name (position 36:19 36:23)
+            (simple-var-ref (position 36:16 36:18) f2 (position 36:16 36:18))))))
+      (var-def (position 38:5 38:36)
+        (variable (position 38:5 38:36) f3 (position 38:7 38:9) (type
+          (user-defined-type (position 38:5 38:6) R (position 38:5 38:6))) (expr
+          (mapping-constructor-expr (position 38:12 38:35)
+            (key-value (position 38:13 38:18)
+              (key (position 38:13 38:15)
+                (literal (position 38:13 38:15) id))
+              (literal (position 38:17 38:18) 3))
+            (key-value (position 38:20 38:34)
+              (key (position 38:20 38:24)
+                (literal (position 38:20 38:24) name))
+              (literal (position 38:26 38:34) custom))))))
+      (expression-stmt (position 39:5 39:23)
+        (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (field-based-access (position 39:16 39:21) id (position 39:19 39:21)
+            (simple-var-ref (position 39:16 39:18) f3 (position 39:16 39:18))))))
+      (expression-stmt (position 40:5 40:26)
+        (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (field-based-access (position 40:16 40:24) value (position 40:19 40:24)
+            (simple-var-ref (position 40:16 40:18) f3 (position 40:16 40:18))))))
+      (expression-stmt (position 41:5 41:25)
+        (invocation (position 41:5 41:24) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (field-based-access (position 41:16 41:23) name (position 41:19 41:23)
+            (simple-var-ref (position 41:16 41:18) f3 (position 41:16 41:18))))))
+      (var-def (position 43:5 43:45)
+        (variable (position 43:5 43:45) f4 (position 43:7 43:9) (type
+          (user-defined-type (position 43:5 43:6) R (position 43:5 43:6))) (expr
+          (mapping-constructor-expr (position 43:12 43:44)
+            (key-value (position 43:13 43:18)
+              (key (position 43:13 43:15)
+                (literal (position 43:13 43:15) id))
+              (literal (position 43:17 43:18) 4))
+            (key-value (position 43:20 43:29)
+              (key (position 43:20 43:25)
+                (literal (position 43:20 43:25) value))
+              (literal (position 43:27 43:29) 30))
+            (key-value (position 43:31 43:43)
+              (key (position 43:31 43:35)
+                (literal (position 43:31 43:35) name))
+              (literal (position 43:37 43:43) both))))))
+      (expression-stmt (position 44:5 44:23)
+        (invocation (position 44:5 44:22) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (field-based-access (position 44:16 44:21) id (position 44:19 44:21)
+            (simple-var-ref (position 44:16 44:18) f4 (position 44:16 44:18))))))
+      (expression-stmt (position 45:5 45:26)
+        (invocation (position 45:5 45:25) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (field-based-access (position 45:16 45:24) value (position 45:19 45:24)
+            (simple-var-ref (position 45:16 45:18) f4 (position 45:16 45:18))))))
+      (expression-stmt (position 46:5 46:25)
+        (invocation (position 46:5 46:24) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (field-based-access (position 46:16 46:23) name (position 46:19 46:23)
+            (simple-var-ref (position 46:16 46:18) f4 (position 46:16 46:18)))))))))

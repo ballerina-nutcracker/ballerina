@@ -1,238 +1,247 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function guarded (
-    (variable v (type
-      (value-type int)))
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 26:2) guarded (position 19:10 19:17) (
+    (variable (position 19:18 19:23) v (position 19:22 19:23) (type
+      (value-type (position 19:18 19:21) int)))
+    (variable (position 19:25 19:34) b (position 19:33 19:34) (type
+      (value-type (position 19:25 19:32) boolean)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:36 26:2)
+      (match (position 20:5 24:6)
+        (simple-var-ref (position 20:11 20:12) v (position 20:11 20:12))
+        (match-clause (position 21:9 23:10)
+          (wildcard-match-pattern (position 21:9 21:10))
           (match-guard
-            (simple-var-ref b))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal guarded)))))))
-      (expression-stmt
-        (invocation io println (
-          (literal after))))))
-  (function guardedThenConst (
-    (variable v (type
-      (value-type int)))
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
+            (simple-var-ref (position 21:14 21:15) b (position 21:14 21:15)))
+          (block-stmt (position 21:19 23:10)
+            (expression-stmt (position 22:13 22:35)
+              (invocation (position 22:13 22:34) io (position 22:13 22:15) println (position 22:16 22:23) (
+                (literal (position 22:24 22:33) guarded)))))))
+      (expression-stmt (position 25:5 25:25)
+        (invocation (position 25:5 25:24) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (literal (position 25:16 25:23) after))))))
+  (function (position 28:1 38:2) guardedThenConst (position 28:10 28:26) (
+    (variable (position 28:27 28:32) v (position 28:31 28:32) (type
+      (value-type (position 28:27 28:30) int)))
+    (variable (position 28:34 28:43) b (position 28:42 28:43) (type
+      (value-type (position 28:34 28:41) boolean)))) (
+    (return-type-desc (position 28:53 28:59)
+      (value-type (position 28:53 28:59) string)))
+    (block-function-body (position 28:60 38:2)
+      (match (position 29:5 36:6)
+        (simple-var-ref (position 29:11 29:12) v (position 29:11 29:12))
+        (match-clause (position 30:9 32:10)
+          (const-pattern (position 30:9 30:10)
+            (literal (position 30:9 30:10) 1))
           (match-guard
-            (simple-var-ref b))
-          (block-stmt
-            (return
-              (literal guarded one))))
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (block-stmt
-            (return
-              (literal one)))))
-      (return
-        (literal none))))
-  (function side (
-    (variable s (type
-      (value-type string)))) (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (literal guard )
-            (simple-var-ref s)))))
-      (return
-        (literal true))))
-  (function guardThenDefault (
-    (variable v (type
-      (value-type int)))
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type int))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
+            (simple-var-ref (position 30:14 30:15) b (position 30:14 30:15)))
+          (block-stmt (position 30:19 32:10)
+            (return (position 31:13 31:34)
+              (literal (position 31:20 31:33) guarded one))))
+        (match-clause (position 33:9 35:10)
+          (const-pattern (position 33:9 33:10)
+            (literal (position 33:9 33:10) 1))
+          (block-stmt (position 33:14 35:10)
+            (return (position 34:13 34:26)
+              (literal (position 34:20 34:25) one)))))
+      (return (position 37:5 37:19)
+        (literal (position 37:12 37:18) none))))
+  (function (position 40:1 43:2) side (position 40:10 40:14) (
+    (variable (position 40:15 40:23) s (position 40:22 40:23) (type
+      (value-type (position 40:15 40:21) string)))) (
+    (return-type-desc (position 40:33 40:40)
+      (value-type (position 40:33 40:40) boolean)))
+    (block-function-body (position 40:41 43:2)
+      (expression-stmt (position 41:5 41:30)
+        (invocation (position 41:5 41:29) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (binary-expr (position 41:16 41:28) +
+            (literal (position 41:16 41:24) guard )
+            (simple-var-ref (position 41:27 41:28) s (position 41:27 41:28))))))
+      (return (position 42:5 42:17)
+        (literal (position 42:12 42:16) true))))
+  (function (position 45:1 54:2) guardThenDefault (position 45:10 45:26) (
+    (variable (position 45:27 45:32) v (position 45:31 45:32) (type
+      (value-type (position 45:27 45:30) int)))
+    (variable (position 45:34 45:43) b (position 45:42 45:43) (type
+      (value-type (position 45:34 45:41) boolean)))) (
+    (return-type-desc (position 45:53 45:56)
+      (value-type (position 45:53 45:56) int)))
+    (block-function-body (position 45:57 54:2)
+      (match (position 46:5 53:6)
+        (simple-var-ref (position 46:11 46:12) v (position 46:11 46:12))
+        (match-clause (position 47:9 49:10)
+          (const-pattern (position 47:9 47:10)
+            (literal (position 47:9 47:10) 1))
           (match-guard
-            (simple-var-ref b))
-          (block-stmt
-            (return
-              (literal 10))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal 20)))))))
-  (function guardedExhaustive (
-    (variable v (type
-      (value-type boolean)))
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type int))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal true))
+            (simple-var-ref (position 47:14 47:15) b (position 47:14 47:15)))
+          (block-stmt (position 47:19 49:10)
+            (return (position 48:13 48:23)
+              (literal (position 48:20 48:22) 10))))
+        (match-clause (position 50:9 52:10)
+          (wildcard-match-pattern (position 50:9 50:10))
+          (block-stmt (position 50:14 52:10)
+            (return (position 51:13 51:23)
+              (literal (position 51:20 51:22) 20)))))))
+  (function (position 56:1 68:2) guardedExhaustive (position 56:10 56:27) (
+    (variable (position 56:28 56:37) v (position 56:36 56:37) (type
+      (value-type (position 56:28 56:35) boolean)))
+    (variable (position 56:39 56:48) b (position 56:47 56:48) (type
+      (value-type (position 56:39 56:46) boolean)))) (
+    (return-type-desc (position 56:58 56:61)
+      (value-type (position 56:58 56:61) int)))
+    (block-function-body (position 56:62 68:2)
+      (match (position 57:5 67:6)
+        (simple-var-ref (position 57:11 57:12) v (position 57:11 57:12))
+        (match-clause (position 58:9 60:10)
+          (const-pattern (position 58:9 58:13)
+            (literal (position 58:9 58:13) true))
           (match-guard
-            (simple-var-ref b))
-          (block-stmt
-            (return
-              (literal 1))))
-        (match-clause
-          (const-pattern
-            (literal true))
-          (block-stmt
-            (return
-              (literal 2))))
-        (match-clause
-          (const-pattern
-            (literal false))
-          (block-stmt
-            (return
-              (literal 3)))))))
-  (function failingGuard () (
-    (union-type
-      (value-type boolean)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal guard error))))))
-  (function checkGuard (
-    (variable v (type
-      (value-type int)))) (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+            (simple-var-ref (position 58:17 58:18) b (position 58:17 58:18)))
+          (block-stmt (position 58:22 60:10)
+            (return (position 59:13 59:22)
+              (literal (position 59:20 59:21) 1))))
+        (match-clause (position 61:9 63:10)
+          (const-pattern (position 61:9 61:13)
+            (literal (position 61:9 61:13) true))
+          (block-stmt (position 61:17 63:10)
+            (return (position 62:13 62:22)
+              (literal (position 62:20 62:21) 2))))
+        (match-clause (position 64:9 66:10)
+          (const-pattern (position 64:9 64:14)
+            (literal (position 64:9 64:14) false))
+          (block-stmt (position 64:18 66:10)
+            (return (position 65:13 65:22)
+              (literal (position 65:20 65:21) 3)))))))
+  (function (position 70:1 72:2) failingGuard (position 70:10 70:22) () (
+    (return-type-desc (position 70:33 70:46)
+      (union-type (position 70:33 70:46)
+        (value-type (position 70:33 70:40) boolean)
+        (error-type (position 70:41 70:46)))))
+    (block-function-body (position 70:47 72:2)
+      (return (position 71:5 71:33)
+        (error-constructor-expr (position 71:12 71:32) (
+          (literal (position 71:18 71:31) guard error))))))
+  (function (position 74:1 81:2) checkGuard (position 74:10 74:20) (
+    (variable (position 74:21 74:26) v (position 74:25 74:26) (type
+      (value-type (position 74:21 74:24) int)))) (
+    (return-type-desc (position 74:36 74:42)
+      (union-type (position 74:36 74:42)
+        (error-type (position 74:36 74:41))
+        (value-type (position 74:41 74:42) null))))
+    (block-function-body (position 74:43 81:2)
+      (match (position 75:5 79:6)
+        (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
+        (match-clause (position 76:9 78:10)
+          (wildcard-match-pattern (position 76:9 76:10))
           (match-guard
-            (checked-expr
-              (invocation failingGuard ())))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal check body)))))))
-      (expression-stmt
-        (invocation io println (
-          (literal check after))))))
-  (function shortCircuit (
-    (variable v (type
-      (value-type int)))
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
-          (const-pattern
-            (literal 2))
+            (checked-expr (position 76:14 76:34)
+              (invocation (position 76:20 76:34) failingGuard (position 76:20 76:32) ())))
+          (block-stmt (position 76:38 78:10)
+            (expression-stmt (position 77:13 77:38)
+              (invocation (position 77:13 77:37) io (position 77:13 77:15) println (position 77:16 77:23) (
+                (literal (position 77:24 77:36) check body)))))))
+      (expression-stmt (position 80:5 80:31)
+        (invocation (position 80:5 80:30) io (position 80:5 80:7) println (position 80:8 80:15) (
+          (literal (position 80:16 80:29) check after))))))
+  (function (position 83:1 92:2) shortCircuit (position 83:10 83:22) (
+    (variable (position 83:23 83:28) v (position 83:27 83:28) (type
+      (value-type (position 83:23 83:26) int)))
+    (variable (position 83:30 83:39) b (position 83:38 83:39) (type
+      (value-type (position 83:30 83:37) boolean)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 83:41 92:2)
+      (match (position 84:5 91:6)
+        (simple-var-ref (position 84:11 84:12) v (position 84:11 84:12))
+        (match-clause (position 85:9 87:10)
+          (const-pattern (position 85:9 85:10)
+            (literal (position 85:9 85:10) 1))
+          (const-pattern (position 85:11 85:12)
+            (literal (position 85:11 85:12) 2))
           (match-guard
-            (binary-expr &&
-              (simple-var-ref b)
-              (invocation side (
-                (literal short)))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal short body))))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal short default)))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation guarded (
-          (literal 1)
-          (literal true))))
-      (expression-stmt
-        (invocation guarded (
-          (literal 1)
-          (literal false))))
-      (expression-stmt
-        (invocation io println (
-          (invocation guardedThenConst (
-            (literal 1)
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation guardedThenConst (
-            (literal 1)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation guardedThenConst (
-            (literal 2)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation guardThenDefault (
-            (literal 1)
-            (literal true)))
-          (invocation guardThenDefault (
-            (literal 1)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation guardedExhaustive (
-            (literal true)
-            (literal true)))
-          (invocation guardedExhaustive (
-            (literal true)
-            (literal false)))
-          (invocation guardedExhaustive (
-            (literal false)
-            (literal true))))))
-      (var-def
-        (variable e (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (invocation checkGuard (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e)
-            (error-type)))))
-      (expression-stmt
-        (invocation shortCircuit (
-          (literal 1)
-          (literal false))))
-      (expression-stmt
-        (invocation shortCircuit (
-          (literal 3)
-          (literal true))))
-      (expression-stmt
-        (invocation shortCircuit (
-          (literal 2)
-          (literal true)))))))
+            (binary-expr (position 85:16 85:34) &&
+              (simple-var-ref (position 85:16 85:17) b (position 85:16 85:17))
+              (invocation (position 85:21 85:34) side (position 85:21 85:25) (
+                (literal (position 85:26 85:33) short)))))
+          (block-stmt (position 85:38 87:10)
+            (expression-stmt (position 86:13 86:38)
+              (invocation (position 86:13 86:37) io (position 86:13 86:15) println (position 86:16 86:23) (
+                (literal (position 86:24 86:36) short body))))))
+        (match-clause (position 88:9 90:10)
+          (wildcard-match-pattern (position 88:9 88:10))
+          (block-stmt (position 88:14 90:10)
+            (expression-stmt (position 89:13 89:41)
+              (invocation (position 89:13 89:40) io (position 89:13 89:15) println (position 89:16 89:23) (
+                (literal (position 89:24 89:39) short default)))))))))
+  (function (position 94:1 109:2) main (position 94:17 94:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 94:24 109:2)
+      (expression-stmt (position 95:5 95:22)
+        (invocation (position 95:5 95:21) guarded (position 95:5 95:12) (
+          (literal (position 95:13 95:14) 1)
+          (literal (position 95:16 95:20) true))))
+      (expression-stmt (position 97:5 97:23)
+        (invocation (position 97:5 97:22) guarded (position 97:5 97:12) (
+          (literal (position 97:13 97:14) 1)
+          (literal (position 97:16 97:21) false))))
+      (expression-stmt (position 98:5 98:43)
+        (invocation (position 98:5 98:42) io (position 98:5 98:7) println (position 98:8 98:15) (
+          (invocation (position 98:16 98:41) guardedThenConst (position 98:16 98:32) (
+            (literal (position 98:33 98:34) 1)
+            (literal (position 98:36 98:40) true))))))
+      (expression-stmt (position 99:5 99:44)
+        (invocation (position 99:5 99:43) io (position 99:5 99:7) println (position 99:8 99:15) (
+          (invocation (position 99:16 99:42) guardedThenConst (position 99:16 99:32) (
+            (literal (position 99:33 99:34) 1)
+            (literal (position 99:36 99:41) false))))))
+      (expression-stmt (position 100:5 100:44)
+        (invocation (position 100:5 100:43) io (position 100:5 100:7) println (position 100:8 100:15) (
+          (invocation (position 100:16 100:42) guardedThenConst (position 100:16 100:32) (
+            (literal (position 100:33 100:34) 2)
+            (literal (position 100:36 100:41) false))))))
+      (expression-stmt (position 101:5 101:71)
+        (invocation (position 101:5 101:70) io (position 101:5 101:7) println (position 101:8 101:15) (
+          (invocation (position 101:16 101:41) guardThenDefault (position 101:16 101:32) (
+            (literal (position 101:33 101:34) 1)
+            (literal (position 101:36 101:40) true)))
+          (invocation (position 101:43 101:69) guardThenDefault (position 101:43 101:59) (
+            (literal (position 101:60 101:61) 1)
+            (literal (position 101:63 101:68) false))))))
+      (expression-stmt (position 102:5 102:111)
+        (invocation (position 102:5 102:110) io (position 102:5 102:7) println (position 102:8 102:15) (
+          (invocation (position 102:16 102:45) guardedExhaustive (position 102:16 102:33) (
+            (literal (position 102:34 102:38) true)
+            (literal (position 102:40 102:44) true)))
+          (invocation (position 102:47 102:77) guardedExhaustive (position 102:47 102:64) (
+            (literal (position 102:65 102:69) true)
+            (literal (position 102:71 102:76) false)))
+          (invocation (position 102:79 102:109) guardedExhaustive (position 102:79 102:96) (
+            (literal (position 102:97 102:102) false)
+            (literal (position 102:104 102:108) true))))))
+      (var-def (position 103:5 103:30)
+        (variable (position 103:5 103:30) e (position 103:12 103:13) (type
+          (union-type (position 103:5 103:11)
+            (error-type (position 103:5 103:10))
+            (value-type (position 103:10 103:11) null))) (expr
+          (invocation (position 103:16 103:29) checkGuard (position 103:16 103:26) (
+            (literal (position 103:27 103:28) 1))))))
+      (expression-stmt (position 104:5 104:28)
+        (invocation (position 104:5 104:27) io (position 104:5 104:7) println (position 104:8 104:15) (
+          (type-test-expr is (position 104:16 104:26)
+            (simple-var-ref (position 104:16 104:17) e (position 104:16 104:17))
+            (error-type (position 104:21 104:26))))))
+      (expression-stmt (position 105:5 105:28)
+        (invocation (position 105:5 105:27) shortCircuit (position 105:5 105:17) (
+          (literal (position 105:18 105:19) 1)
+          (literal (position 105:21 105:26) false))))
+      (expression-stmt (position 106:5 106:27)
+        (invocation (position 106:5 106:26) shortCircuit (position 106:5 106:17) (
+          (literal (position 106:18 106:19) 3)
+          (literal (position 106:21 106:25) true))))
+      (expression-stmt (position 107:5 107:27)
+        (invocation (position 107:5 107:26) shortCircuit (position 107:5 107:17) (
+          (literal (position 107:18 107:19) 2)
+          (literal (position 107:21 107:25) true)))))))

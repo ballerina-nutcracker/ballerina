@@ -1,40 +1,40 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable neg1 (type
-        (value-type int)) (expr
-        (invocation neg (
-          (literal 17))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref neg1))))
-    (expression-stmt
-      (invocation io println (
-        (invocation neg (
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation neg (
-          (unary-expr -
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation negneg (
-          (literal 1))))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) neg1 (position 21:9 21:13) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (invocation (position 21:16 21:23) neg (position 21:16 21:19) (
+          (literal (position 21:20 21:22) 17))))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:20) neg1 (position 22:16 22:20)))))
+    (expression-stmt (position 23:5 23:24)
+      (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:22) neg (position 23:16 23:19) (
+          (literal (position 23:20 23:21) 0))))))
+    (expression-stmt (position 24:5 24:25)
+      (invocation (position 24:5 24:24) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:23) neg (position 24:16 24:19) (
+          (unary-expr (position 24:20 24:22) -
+            (literal (position 24:21 24:22) 1)))))))
+    (expression-stmt (position 25:5 25:27)
+      (invocation (position 25:5 25:26) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:25) negneg (position 25:16 25:22) (
+          (literal (position 25:23 25:24) 1))))))
   )
 )
 (neg
   (bb0 () ()
-    (return
-      (unary-expr -
-        (simple-var-ref x)))
+    (return (position 29:3 29:13)
+      (unary-expr (position 29:10 29:12) -
+        (simple-var-ref (position 29:11 29:12) x (position 29:11 29:12))))
   )
 )
 (negneg
   (bb0 () ()
-    (return
-      (unary-expr -
-        (unary-expr -
-          (simple-var-ref x))))
+    (return (position 33:5 33:17)
+      (unary-expr (position 33:12 33:16) -
+        (unary-expr (position 33:14 33:16) -
+          (simple-var-ref (position 33:15 33:16) x (position 33:15 33:16)))))
   )
 )

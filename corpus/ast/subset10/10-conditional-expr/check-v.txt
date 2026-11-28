@@ -1,131 +1,136 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function value (
-    (variable good (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (ternary-expr
-          (simple-var-ref good)
-          (literal 10)
-          (error-constructor-expr (
-            (literal bad)))))))
-  (function condition (
-    (variable good (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type boolean)
-      (error-type)))
-    (block-function-body
-      (return
-        (ternary-expr
-          (simple-var-ref good)
-          (literal true)
-          (error-constructor-expr (
-            (literal condition)))))))
-  (function checked (
-    (variable flag (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (checked-expr
-          (group-expr
-            (ternary-expr
-              (simple-var-ref flag)
-              (invocation value (
-                (literal true)))
-              (invocation value (
-                (literal false)))))))))
-  (function panicValue () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal panic))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation checked (
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation checked (
-              (literal false)))
-            (error-type)))))
-      (var-def
-        (variable safe (type
-          (value-type int)) (expr
-          (ternary-expr
-            (literal true)
-            (literal 1)
-            (group-expr
-              (check-panicked-expr
-                (invocation panicValue ())))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref safe))))
-      (var-def
-        (variable conditionPanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (ternary-expr
-                (group-expr
-                  (check-panicked-expr
-                    (invocation condition (
-                      (literal false)))))
-                (literal 1)
-                (literal 2)))))))
-      (var-def
-        (variable thenPanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (ternary-expr
-                (literal true)
-                (group-expr
-                  (check-panicked-expr
-                    (invocation panicValue ())))
-                (literal 2)))))))
-      (var-def
-        (variable elsePanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (ternary-expr
-                (literal false)
-                (literal 1)
-                (group-expr
-                  (check-panicked-expr
-                    (invocation panicValue ())))))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref conditionPanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref thenPanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref elsePanic)
-            (error-type))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 21:2) value (position 19:10 19:15) (
+    (variable (position 19:16 19:28) good (position 19:24 19:28) (type
+      (value-type (position 19:16 19:23) boolean)))) (
+    (return-type-desc (position 19:38 19:47)
+      (union-type (position 19:38 19:47)
+        (value-type (position 19:38 19:41) int)
+        (error-type (position 19:42 19:47)))))
+    (block-function-body (position 19:48 21:2)
+      (return (position 20:5 20:37)
+        (ternary-expr (position 20:12 20:36)
+          (simple-var-ref (position 20:12 20:16) good (position 20:12 20:16))
+          (literal (position 20:19 20:21) 10)
+          (error-constructor-expr (position 20:24 20:36) (
+            (literal (position 20:30 20:35) bad)))))))
+  (function (position 22:1 24:2) condition (position 22:10 22:19) (
+    (variable (position 22:20 22:32) good (position 22:28 22:32) (type
+      (value-type (position 22:20 22:27) boolean)))) (
+    (return-type-desc (position 22:42 22:55)
+      (union-type (position 22:42 22:55)
+        (value-type (position 22:42 22:49) boolean)
+        (error-type (position 22:50 22:55)))))
+    (block-function-body (position 22:56 24:2)
+      (return (position 23:5 23:45)
+        (ternary-expr (position 23:12 23:44)
+          (simple-var-ref (position 23:12 23:16) good (position 23:12 23:16))
+          (literal (position 23:19 23:23) true)
+          (error-constructor-expr (position 23:26 23:44) (
+            (literal (position 23:32 23:43) condition)))))))
+  (function (position 25:1 27:2) checked (position 25:10 25:17) (
+    (variable (position 25:18 25:30) flag (position 25:26 25:30) (type
+      (value-type (position 25:18 25:25) boolean)))) (
+    (return-type-desc (position 25:40 25:49)
+      (union-type (position 25:40 25:49)
+        (value-type (position 25:40 25:43) int)
+        (error-type (position 25:44 25:49)))))
+    (block-function-body (position 25:50 27:2)
+      (return (position 26:5 26:54)
+        (checked-expr (position 26:12 26:53)
+          (group-expr (position 26:18 26:53)
+            (ternary-expr (position 26:19 26:52)
+              (simple-var-ref (position 26:19 26:23) flag (position 26:19 26:23))
+              (invocation (position 26:26 26:37) value (position 26:26 26:31) (
+                (literal (position 26:32 26:36) true)))
+              (invocation (position 26:40 26:52) value (position 26:40 26:45) (
+                (literal (position 26:46 26:51) false)))))))))
+  (function (position 28:1 30:2) panicValue (position 28:10 28:20) () (
+    (return-type-desc (position 28:31 28:34)
+      (value-type (position 28:31 28:34) int)))
+    (block-function-body (position 28:35 30:2)
+      (panic (position 29:5 29:26)
+        (error-constructor-expr (position 29:11 29:25) (
+          (literal (position 29:17 29:24) panic))))))
+  (function (position 32:1 43:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 43:2)
+      (expression-stmt (position 33:5 33:31)
+        (invocation (position 33:5 33:30) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:29) checked (position 33:16 33:23) (
+            (literal (position 33:24 33:28) true))))))
+      (expression-stmt (position 34:5 34:41)
+        (invocation (position 34:5 34:40) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (type-test-expr is (position 34:16 34:39)
+            (invocation (position 34:16 34:30) checked (position 34:16 34:23) (
+              (literal (position 34:24 34:29) false)))
+            (error-type (position 34:34 34:39))))))
+      (var-def (position 35:5 35:53)
+        (variable (position 35:5 35:53) safe (position 35:9 35:13) (type
+          (value-type (position 35:5 35:8) int)) (expr
+          (ternary-expr (position 35:16 35:52)
+            (literal (position 35:16 35:20) true)
+            (literal (position 35:23 35:24) 1)
+            (group-expr (position 35:27 35:52)
+              (check-panicked-expr (position 35:28 35:51)
+                (invocation (position 35:39 35:51) panicValue (position 35:39 35:49) ())))))))
+      (expression-stmt (position 36:5 36:22)
+        (invocation (position 36:5 36:21) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:20) safe (position 36:16 36:20)))))
+      (var-def (position 37:5 37:77)
+        (variable (position 37:5 37:77) conditionPanic (position 37:15 37:29) (type
+          (union-type (position 37:5 37:14)
+            (value-type (position 37:5 37:8) int)
+            (error-type (position 37:9 37:14)))) (expr
+          (trap-expr (position 37:32 37:76)
+            (group-expr (position 37:37 37:76)
+              (ternary-expr (position 37:38 37:75)
+                (group-expr (position 37:38 37:67)
+                  (check-panicked-expr (position 37:39 37:66)
+                    (invocation (position 37:50 37:66) condition (position 37:50 37:59) (
+                      (literal (position 37:60 37:65) false)))))
+                (literal (position 37:70 37:71) 1)
+                (literal (position 37:74 37:75) 2)))))))
+      (var-def (position 38:5 38:71)
+        (variable (position 38:5 38:71) thenPanic (position 38:15 38:24) (type
+          (union-type (position 38:5 38:14)
+            (value-type (position 38:5 38:8) int)
+            (error-type (position 38:9 38:14)))) (expr
+          (trap-expr (position 38:27 38:70)
+            (group-expr (position 38:32 38:70)
+              (ternary-expr (position 38:33 38:69)
+                (literal (position 38:33 38:37) true)
+                (group-expr (position 38:40 38:65)
+                  (check-panicked-expr (position 38:41 38:64)
+                    (invocation (position 38:52 38:64) panicValue (position 38:52 38:62) ())))
+                (literal (position 38:68 38:69) 2)))))))
+      (var-def (position 39:5 39:72)
+        (variable (position 39:5 39:72) elsePanic (position 39:15 39:24) (type
+          (union-type (position 39:5 39:14)
+            (value-type (position 39:5 39:8) int)
+            (error-type (position 39:9 39:14)))) (expr
+          (trap-expr (position 39:27 39:71)
+            (group-expr (position 39:32 39:71)
+              (ternary-expr (position 39:33 39:70)
+                (literal (position 39:33 39:38) false)
+                (literal (position 39:41 39:42) 1)
+                (group-expr (position 39:45 39:70)
+                  (check-panicked-expr (position 39:46 39:69)
+                    (invocation (position 39:57 39:69) panicValue (position 39:57 39:67) ())))))))))
+      (expression-stmt (position 40:5 40:41)
+        (invocation (position 40:5 40:40) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (type-test-expr is (position 40:16 40:39)
+            (simple-var-ref (position 40:16 40:30) conditionPanic (position 40:16 40:30))
+            (error-type (position 40:34 40:39))))))
+      (expression-stmt (position 41:5 41:36)
+        (invocation (position 41:5 41:35) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:34)
+            (simple-var-ref (position 41:16 41:25) thenPanic (position 41:16 41:25))
+            (error-type (position 41:29 41:34))))))
+      (expression-stmt (position 42:5 42:36)
+        (invocation (position 42:5 42:35) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:34)
+            (simple-var-ref (position 42:16 42:25) elsePanic (position 42:16 42:25))
+            (error-type (position 42:29 42:34)))))))))

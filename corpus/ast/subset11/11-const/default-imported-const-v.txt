@@ -1,37 +1,38 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang float (as float))
-  (const RED enum-member (
-    (value-type string)) (
-    (literal RED)))
-  (const GREEN enum-member (
-    (value-type string)) (
-    (literal GREEN)))
-  (type-definition Color enum
-    (union-type
-      (user-defined-type RED)
-      (user-defined-type GREEN)))
-  (type-definition R
-    (record-type
-      (field c
-        (user-defined-type Color)
-        (simple-var-ref GREEN))
-      (field pi
-        (value-type float)
-        (simple-var-ref float PI))))
-  (const A (
-    (user-defined-type R)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (field-based-access c
-              (simple-var-ref A))
-            (simple-var-ref GREEN))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:30) ballerina (position 18:8 18:18) lang (position 18:18 18:22) float (position 18:23 18:29) (as float (position 18:23 18:29)))
+  (const (position 21:5 21:8) RED (position 21:5 21:8) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 21:5 21:8) RED)))
+  (const (position 22:5 22:10) GREEN (position 22:5 22:10) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 22:5 22:10) GREEN)))
+  (type-definition (position 20:1 23:2) Color (position 20:6 20:11) enum
+    (union-type (position 20:1 23:2)
+      (user-defined-type (position 21:5 21:8) RED (position 21:5 21:8))
+      (user-defined-type (position 22:5 22:10) GREEN (position 22:5 22:10))))
+  (type-definition (position 25:1 28:4) R (position 25:6 25:7)
+    (record-type (position 25:8 28:3)
+      (field (position 26:5 26:21) c
+        (user-defined-type (position 26:5 26:10) Color (position 26:5 26:10))
+        (simple-var-ref (position 26:15 26:20) GREEN (position 26:15 26:20)))
+      (field (position 27:5 27:25) pi
+        (value-type (position 27:5 27:10) float)
+        (simple-var-ref (position 27:16 27:24) float (position 27:16 27:21) PI (position 27:22 27:24)))))
+  (const (position 30:1 30:16) A (position 30:9 30:10) (
+    (user-defined-type (position 30:7 30:8) R (position 30:7 30:8))) (
+    (mapping-constructor-expr (position 30:13 30:15))))
+  (function (position 32:1 35:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 35:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) A (position 33:16 33:17)))))
+      (expression-stmt (position 34:5 34:30)
+        (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (binary-expr (position 34:16 34:28) ==
+            (field-based-access (position 34:16 34:19) c (position 34:18 34:19)
+              (simple-var-ref (position 34:16 34:17) A (position 34:16 34:17)))
+            (simple-var-ref (position 34:23 34:28) GREEN (position 34:23 34:28)))))))))

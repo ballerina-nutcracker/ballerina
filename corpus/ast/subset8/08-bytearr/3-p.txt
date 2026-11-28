@@ -1,38 +1,41 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b1 (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation f (
-          (simple-var-ref b1))))))
-  (function f (
-    (variable a (type
-      (array-type
-        (value-type any) dimensions: 1 ([]))))) (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 100))
-        (invocation asAny (
-          (literal 1))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 1))
-        (invocation asAny (
-          (literal 256))))))
-  (function asAny (
-    (variable a (type
-      (value-type any)))) (
-    (value-type any))
-    (block-function-body
-      (return
-        (simple-var-ref a)))))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:20)
+        (variable (position 18:5 18:20) b1 (position 18:12 18:14) (type
+          (array-type (position 18:5 18:11)
+            (value-type (position 18:5 18:9) byte) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 18:17 18:19)))))
+      (expression-stmt (position 19:5 19:11)
+        (invocation (position 19:5 19:10) f (position 19:5 19:6) (
+          (simple-var-ref (position 19:7 19:9) b1 (position 19:7 19:9)))))))
+  (function (position 22:1 26:2) f (position 22:10 22:11) (
+    (variable (position 22:12 22:19) a (position 22:18 22:19) (type
+      (array-type (position 22:12 22:17)
+        (value-type (position 22:12 22:15) any) dimensions: 1 ([]))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:21 26:2)
+      (assignment (position 23:5 23:23)
+        (index-based-access (position 23:5 23:11)
+          (simple-var-ref (position 23:5 23:6) a (position 23:5 23:6))
+          (literal (position 23:7 23:10) 100))
+        (invocation (position 23:14 23:22) asAny (position 23:14 23:19) (
+          (literal (position 23:20 23:21) 1))))
+      (assignment (position 25:5 25:23)
+        (index-based-access (position 25:5 25:9)
+          (simple-var-ref (position 25:5 25:6) a (position 25:5 25:6))
+          (literal (position 25:7 25:8) 1))
+        (invocation (position 25:12 25:22) asAny (position 25:12 25:17) (
+          (literal (position 25:18 25:21) 256))))))
+  (function (position 28:1 30:2) asAny (position 28:10 28:15) (
+    (variable (position 28:16 28:21) a (position 28:20 28:21) (type
+      (value-type (position 28:16 28:19) any)))) (
+    (return-type-desc (position 28:31 28:34)
+      (value-type (position 28:31 28:34) any)))
+    (block-function-body (position 28:35 30:2)
+      (return (position 29:5 29:14)
+        (simple-var-ref (position 29:12 29:13) a (position 29:12 29:13))))))

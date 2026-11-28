@@ -1,20 +1,21 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable foo (type
-          (union-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (array-type
-              (value-type string) dimensions: 1 ([])))) (expr
-          (list-constructor-expr
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref foo)
-            (array-type
-              (value-type int) dimensions: 1 ([])))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 21:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 21:2)
+      (var-def (position 19:5 19:30)
+        (variable (position 19:5 19:30) foo (position 19:20 19:23) (type
+          (union-type (position 19:5 19:19)
+            (array-type (position 19:5 19:10)
+              (value-type (position 19:5 19:8) int) dimensions: 1 ([]))
+            (array-type (position 19:11 19:19)
+              (value-type (position 19:11 19:17) string) dimensions: 1 ([])))) (expr
+          (list-constructor-expr (position 19:26 19:29)
+            (literal (position 19:27 19:28) 1)))))
+      (expression-stmt (position 20:5 20:30)
+        (invocation (position 20:5 20:29) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (type-test-expr is (position 20:16 20:28)
+            (simple-var-ref (position 20:16 20:19) foo (position 20:16 20:19))
+            (array-type (position 20:23 20:28)
+              (value-type (position 20:23 20:26) int) dimensions: 1 ([])))))))))

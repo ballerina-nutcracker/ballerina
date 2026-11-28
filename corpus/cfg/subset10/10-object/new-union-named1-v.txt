@@ -1,77 +1,79 @@
 (IntShape
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access area
-          (simple-var-ref self))
-        (binary-expr *
-          (binary-expr *
-            (simple-var-ref scale)
-            (field-based-access width
-              (simple-var-ref options)))
-          (field-based-access height
-            (simple-var-ref options))))
+      (assignment (position 31:9 31:60)
+        (field-based-access (position 31:9 31:18) area (position 31:14 31:18)
+          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+        (binary-expr (position 31:21 31:59) *
+          (binary-expr (position 31:21 31:42) *
+            (simple-var-ref (position 31:21 31:26) scale (position 31:21 31:26))
+            (field-based-access (position 31:29 31:42) width (position 31:37 31:42)
+              (simple-var-ref (position 31:29 31:36) options (position 31:29 31:36))))
+          (field-based-access (position 31:45 31:59) height (position 31:53 31:59)
+            (simple-var-ref (position 31:45 31:52) options (position 31:45 31:52)))))
     )
   )
 )
 (StringShape
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access label
-          (simple-var-ref self))
-        (field-based-access label
-          (simple-var-ref options)))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref scale))))
+      (assignment (position 39:9 39:36)
+        (field-based-access (position 39:9 39:19) label (position 39:14 39:19)
+          (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+        (field-based-access (position 39:22 39:35) label (position 39:30 39:35)
+          (simple-var-ref (position 39:22 39:29) options (position 39:22 39:29))))
+      (var-def (position 40:9 40:23)
+        (variable (position 40:9 40:23) _ (position 40:13 40:14) (expr
+          (simple-var-ref (position 40:17 40:22) scale (position 40:17 40:22)))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable a (type
-        (union-type
-          (user-defined-type IntShape)
-          (user-defined-type StringShape))) (expr
-        (new (
-          (literal 2)
-          (mapping-constructor-expr
-            (key-value
-              (literal width)
-              (literal 3))))))))
-    (type-test-expr is
-      (simple-var-ref a)
-      (user-defined-type IntShape))
+    (var-def (position 45:5 45:57)
+      (variable (position 45:5 45:57) a (position 45:26 45:27) (type
+        (union-type (position 45:5 45:25)
+          (user-defined-type (position 45:5 45:13) IntShape (position 45:5 45:13))
+          (user-defined-type (position 45:14 45:25) StringShape (position 45:14 45:25)))) (expr
+        (new (position 45:30 45:56) (
+          (literal (position 45:43 45:44) 2)
+          (mapping-constructor-expr (position 45:30 45:56)
+            (key-value (position 45:46 45:55)
+              (key (position 45:46 45:55)
+                (literal (position 45:46 45:55) width))
+              (literal (position 45:54 45:55) 3))))))))
+    (type-test-expr is (position 46:8 46:21)
+      (simple-var-ref (position 46:8 46:9) a (position 46:8 46:9))
+      (user-defined-type (position 46:13 46:21) IntShape (position 46:13 46:21)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access area
-          (simple-var-ref a)))))
+    (expression-stmt (position 47:9 47:28)
+      (invocation (position 47:9 47:27) io (position 47:9 47:11) println (position 47:12 47:19) (
+        (field-based-access (position 47:20 47:26) area (position 47:22 47:26)
+          (simple-var-ref (position 47:20 47:21) a (position 47:20 47:21))))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable b (type
-        (union-type
-          (user-defined-type IntShape)
-          (user-defined-type StringShape))) (expr
-        (new (
-          (literal 1)
-          (mapping-constructor-expr
-            (key-value
-              (literal label)
-              (literal box))))))))
-    (type-test-expr is
-      (simple-var-ref b)
-      (user-defined-type StringShape))
+    (var-def (position 49:5 49:53)
+      (variable (position 49:5 49:53) b (position 49:26 49:27) (type
+        (union-type (position 49:5 49:25)
+          (user-defined-type (position 49:5 49:13) IntShape (position 49:5 49:13))
+          (user-defined-type (position 49:14 49:25) StringShape (position 49:14 49:25)))) (expr
+        (new (position 49:30 49:52) (
+          (literal (position 49:35 49:36) 1)
+          (mapping-constructor-expr (position 49:30 49:52)
+            (key-value (position 49:38 49:51)
+              (key (position 49:38 49:51)
+                (literal (position 49:38 49:51) label))
+              (literal (position 49:46 49:51) box))))))))
+    (type-test-expr is (position 50:8 50:24)
+      (simple-var-ref (position 50:8 50:9) b (position 50:8 50:9))
+      (user-defined-type (position 50:13 50:24) StringShape (position 50:13 50:24)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access label
-          (simple-var-ref b)))))
+    (expression-stmt (position 51:9 51:29)
+      (invocation (position 51:9 51:28) io (position 51:9 51:11) println (position 51:12 51:19) (
+        (field-based-access (position 51:20 51:27) label (position 51:22 51:27)
+          (simple-var-ref (position 51:20 51:21) b (position 51:20 51:21))))))
   )
   (bb4 (bb3 bb2) ())
 )

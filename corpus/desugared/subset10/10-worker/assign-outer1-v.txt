@@ -1,40 +1,42 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation lang.__internal createLatch ()))))
-      (var-def
-        (variable $desugar$1))
-      (var-def
-        (variable $desugar$2 (expr
-          (lambda
-            (function $worker:main:w () (
-              (value-type null))
-              (block-function-body
-                (expression-stmt
-                  (invocation lang.__internal waitOnLatch (
-                    (simple-var-ref $desugar$0))))
-                (assignment
-                  (simple-var-ref x)
-                  (literal 5))))))))
-      (assignment
-        (simple-var-ref $desugar$1)
-        (start-action
-          (invocation $desugar$2 ())))
-      (expression-stmt
-        (invocation lang.__internal openLatch (
-          (simple-var-ref $desugar$0))))
-      (expression-stmt
-        (single-wait-action
-          (simple-var-ref $desugar$1)))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 21:1 28:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 28:2)
+      (var-def (position 22:5 22:15)
+        (variable (position 22:5 22:15) x (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) int)) (expr
+          (literal (position 22:13 22:14) 0))))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 23:5 25:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$1 (position <built-in>)))
+      (var-def (position 23:5 25:6)
+        (variable (position 23:5 25:6) $desugar$2 (position <built-in>) (expr
+          (lambda (position 23:5 25:6)
+            (function (position 23:5 25:6) $worker:main:w (position <built-in>) () (
+              (return-type-desc (position <built-in>)
+                (value-type (position <built-in>) null)))
+              (block-function-body (position 23:14 25:6)
+                (expression-stmt (position 23:5 25:6)
+                  (invocation (position 23:5 25:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+                (assignment (position 24:9 24:15)
+                  (simple-var-ref (position 24:9 24:10) x (position 24:9 24:10))
+                  (literal (position 24:13 24:14) 5))))))))
+      (assignment (position 23:5 25:6)
+        (simple-var-ref (position 23:5 25:6) $desugar$1 (position <built-in>))
+        (start-action (position 23:5 25:6)
+          (invocation (position 23:5 25:6) $desugar$2 (position <built-in>) ())))
+      (expression-stmt (position 23:5 25:6)
+        (invocation (position 23:5 25:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 23:5 25:6) $desugar$0 (position <built-in>)))))
+      (expression-stmt (position 26:5 26:12)
+        (single-wait-action (position 26:5 26:11)
+          (simple-var-ref (position 26:10 26:11) $desugar$1 (position <built-in>))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))))))))

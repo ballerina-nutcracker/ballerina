@@ -1,18 +1,19 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable moreOfNothings (type
-          (array-type
-            (value-type null) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal <nil>)
-            (literal <nil>)
-            (literal <nil>)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.array length (
-            (simple-var-ref moreOfNothings)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 21:16 21:39) lang (position 21:16 21:39) array (position 21:16 21:39) (as lang.array (position 21:16 21:39)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:40)
+        (variable (position 20:5 20:40) moreOfNothings (position 20:10 20:24) (type
+          (array-type (position 20:5 20:9)
+            (value-type (position 20:5 20:7) null) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:27 20:39)
+            (literal (position 20:28 20:30) <nil>)
+            (literal (position 20:32 20:34) <nil>)
+            (literal (position 20:36 20:38) <nil>)))))
+      (expression-stmt (position 21:5 21:41)
+        (invocation (position 21:5 21:40) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:39) lang.array (position 21:16 21:39) length (position 21:31 21:37) (
+            (simple-var-ref (position 21:16 21:30) moreOfNothings (position 21:16 21:30))))))))))

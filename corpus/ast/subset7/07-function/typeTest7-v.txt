@@ -1,112 +1,123 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (type-definition F2
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition F3
-    (function-type (
-      (value-type int)
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (union-type
-            (union-type
-              (user-defined-type F)
-              (user-defined-type F2))
-            (user-defined-type F3))) (expr
-          (simple-var-ref f1))))
-      (expression-stmt
-        (invocation io println (
-          (invocation call (
-            (simple-var-ref f))))))
-      (assignment
-        (simple-var-ref f)
-        (simple-var-ref f2))
-      (expression-stmt
-        (invocation io println (
-          (invocation call (
-            (simple-var-ref f))))))
-      (assignment
-        (simple-var-ref f)
-        (simple-var-ref f3))
-      (expression-stmt
-        (invocation io println (
-          (invocation call (
-            (simple-var-ref f))))))))
-  (function call (
-    (variable f (type
-      (union-type
-        (union-type
-          (user-defined-type F)
-          (user-defined-type F2))
-        (user-defined-type F3))))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref f)
-          (user-defined-type F))
-        (block-stmt
-          (return
-            (invocation f (
-              (literal 1))))) (
-        (if
-          (type-test-expr is
-            (simple-var-ref f)
-            (user-defined-type F2))
-          (block-stmt
-            (return
-              (invocation f (
-                (literal 1)
-                (literal 2))))) (
-          (block-stmt
-            (return
-              (invocation f (
-                (literal 1)
-                (literal 2)
-                (literal 3)))))))))))
-  (function f1 (
-    (variable i (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref i))))
-  (function f2 (
-    (variable i (type
-      (value-type int)))
-    (variable j (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref i)
-          (simple-var-ref j)))))
-  (function f3 (
-    (variable i (type
-      (value-type int)))
-    (variable j (type
-      (value-type int)))
-    (variable k (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (binary-expr +
-            (simple-var-ref i)
-            (simple-var-ref j))
-          (simple-var-ref k))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 18:1 18:34) F (position 18:6 18:7)
+    (function-type (position 18:8 18:33) (
+      (function-type-param (position 18:17 18:20)
+        (value-type (position 18:17 18:20) int))) (
+      (value-type (position 18:30 18:33) int))))
+  (type-definition (position 19:1 19:40) F2 (position 19:6 19:8)
+    (function-type (position 19:9 19:39) (
+      (function-type-param (position 19:18 19:21)
+        (value-type (position 19:18 19:21) int))
+      (function-type-param (position 19:23 19:26)
+        (value-type (position 19:23 19:26) int))) (
+      (value-type (position 19:36 19:39) int))))
+  (type-definition (position 20:1 20:45) F3 (position 20:6 20:8)
+    (function-type (position 20:9 20:44) (
+      (function-type-param (position 20:18 20:21)
+        (value-type (position 20:18 20:21) int))
+      (function-type-param (position 20:23 20:26)
+        (value-type (position 20:23 20:26) int))
+      (function-type-param (position 20:28 20:31)
+        (value-type (position 20:28 20:31) int))) (
+      (value-type (position 20:41 20:44) int))))
+  (function (position 22:1 29:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 29:2)
+      (var-def (position 23:5 23:20)
+        (variable (position 23:5 23:20) f (position 23:13 23:14) (type
+          (union-type (position 23:5 23:12)
+            (union-type (position 23:5 23:9)
+              (user-defined-type (position 23:5 23:6) F (position 23:5 23:6))
+              (user-defined-type (position 23:7 23:9) F2 (position 23:7 23:9)))
+            (user-defined-type (position 23:10 23:12) F3 (position 23:10 23:12)))) (expr
+          (simple-var-ref (position 23:17 23:19) f1 (position 23:17 23:19)))))
+      (expression-stmt (position 24:5 24:25)
+        (invocation (position 24:5 24:24) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:23) call (position 24:16 24:20) (
+            (simple-var-ref (position 24:21 24:22) f (position 24:21 24:22)))))))
+      (assignment (position 25:5 25:12)
+        (simple-var-ref (position 25:5 25:6) f (position 25:5 25:6))
+        (simple-var-ref (position 25:9 25:11) f2 (position 25:9 25:11)))
+      (expression-stmt (position 26:5 26:25)
+        (invocation (position 26:5 26:24) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:23) call (position 26:16 26:20) (
+            (simple-var-ref (position 26:21 26:22) f (position 26:21 26:22)))))))
+      (assignment (position 27:5 27:12)
+        (simple-var-ref (position 27:5 27:6) f (position 27:5 27:6))
+        (simple-var-ref (position 27:9 27:11) f3 (position 27:9 27:11)))
+      (expression-stmt (position 28:5 28:25)
+        (invocation (position 28:5 28:24) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:23) call (position 28:16 28:20) (
+            (simple-var-ref (position 28:21 28:22) f (position 28:21 28:22)))))))))
+  (function (position 31:1 41:2) call (position 31:10 31:14) (
+    (variable (position 31:15 31:24) f (position 31:23 31:24) (type
+      (union-type (position 31:15 31:22)
+        (union-type (position 31:15 31:19)
+          (user-defined-type (position 31:15 31:16) F (position 31:15 31:16))
+          (user-defined-type (position 31:17 31:19) F2 (position 31:17 31:19)))
+        (user-defined-type (position 31:20 31:22) F3 (position 31:20 31:22)))))) (
+    (return-type-desc (position 31:34 31:37)
+      (value-type (position 31:34 31:37) int)))
+    (block-function-body (position 31:38 41:2)
+      (if (position 32:5 40:6)
+        (type-test-expr is (position 32:8 32:14)
+          (simple-var-ref (position 32:8 32:9) f (position 32:8 32:9))
+          (user-defined-type (position 32:13 32:14) F (position 32:13 32:14)))
+        (block-stmt (position 32:15 34:6)
+          (return (position 33:9 33:21)
+            (invocation (position 33:16 33:20) f (position 33:16 33:17) (
+              (literal (position 33:18 33:19) 1))))) (
+        (if (position 35:10 40:6)
+          (type-test-expr is (position 35:13 35:20)
+            (simple-var-ref (position 35:13 35:14) f (position 35:13 35:14))
+            (user-defined-type (position 35:18 35:20) F2 (position 35:18 35:20)))
+          (block-stmt (position 35:21 37:6)
+            (return (position 36:9 36:24)
+              (invocation (position 36:16 36:23) f (position 36:16 36:17) (
+                (literal (position 36:18 36:19) 1)
+                (literal (position 36:21 36:22) 2))))) (
+          (block-stmt (position 38:10 40:6)
+            (return (position 39:9 39:27)
+              (invocation (position 39:16 39:26) f (position 39:16 39:17) (
+                (literal (position 39:18 39:19) 1)
+                (literal (position 39:21 39:22) 2)
+                (literal (position 39:24 39:25) 3)))))))))))
+  (function (position 43:1 45:2) f1 (position 43:10 43:12) (
+    (variable (position 43:13 43:18) i (position 43:17 43:18) (type
+      (value-type (position 43:13 43:16) int)))) (
+    (return-type-desc (position 43:28 43:31)
+      (value-type (position 43:28 43:31) int)))
+    (block-function-body (position 43:32 45:2)
+      (return (position 44:5 44:14)
+        (simple-var-ref (position 44:12 44:13) i (position 44:12 44:13)))))
+  (function (position 47:1 49:2) f2 (position 47:10 47:12) (
+    (variable (position 47:13 47:18) i (position 47:17 47:18) (type
+      (value-type (position 47:13 47:16) int)))
+    (variable (position 47:20 47:25) j (position 47:24 47:25) (type
+      (value-type (position 47:20 47:23) int)))) (
+    (return-type-desc (position 47:35 47:38)
+      (value-type (position 47:35 47:38) int)))
+    (block-function-body (position 47:39 49:2)
+      (return (position 48:5 48:18)
+        (binary-expr (position 48:12 48:17) +
+          (simple-var-ref (position 48:12 48:13) i (position 48:12 48:13))
+          (simple-var-ref (position 48:16 48:17) j (position 48:16 48:17))))))
+  (function (position 51:1 53:2) f3 (position 51:10 51:12) (
+    (variable (position 51:13 51:18) i (position 51:17 51:18) (type
+      (value-type (position 51:13 51:16) int)))
+    (variable (position 51:20 51:25) j (position 51:24 51:25) (type
+      (value-type (position 51:20 51:23) int)))
+    (variable (position 51:27 51:32) k (position 51:31 51:32) (type
+      (value-type (position 51:27 51:30) int)))) (
+    (return-type-desc (position 51:42 51:45)
+      (value-type (position 51:42 51:45) int)))
+    (block-function-body (position 51:46 53:2)
+      (return (position 52:5 52:22)
+        (binary-expr (position 52:12 52:21) +
+          (binary-expr (position 52:12 52:17) +
+            (simple-var-ref (position 52:12 52:13) i (position 52:12 52:13))
+            (simple-var-ref (position 52:16 52:17) j (position 52:16 52:17)))
+          (simple-var-ref (position 52:20 52:21) k (position 52:20 52:21)))))))

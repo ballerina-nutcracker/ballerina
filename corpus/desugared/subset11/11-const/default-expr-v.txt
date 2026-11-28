@@ -1,188 +1,191 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Exprs
-    (record-type
-      (field sum
-        (value-type int)
-        (binary-expr +
-          (numeric-literal 10)
-          (literal 5)))
-      (field neg
-        (value-type int)
-        (unary-expr -
-          (numeric-literal 10)))
-      (field conv
-        (value-type float)
-        (type-conversion-expr
-          (numeric-literal 10)
-          (value-type float)))
-      (field tmpl
-        (value-type string)
-        (string-template-literal
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 21:1 31:4) Exprs (position 21:6 21:11)
+    (record-type (position 21:12 31:3)
+      (field (position 22:5 22:24) sum
+        (value-type (position 22:5 22:8) int)
+        (binary-expr (position 22:15 22:23) +
+          (numeric-literal (position 22:15 22:19) 10)
+          (literal (position 22:22 22:23) 5)))
+      (field (position 23:5 23:21) neg
+        (value-type (position 23:5 23:8) int)
+        (unary-expr (position 23:15 23:20) -
+          (numeric-literal (position 23:16 23:20) 10)))
+      (field (position 24:5 24:30) conv
+        (value-type (position 24:5 24:10) float)
+        (type-conversion-expr (position 24:18 24:29)
+          (numeric-literal (position 24:25 24:29) 10)
+          (value-type (position 24:19 24:24) float)))
+      (field (position 25:5 25:39) tmpl
+        (value-type (position 25:5 25:11) string)
+        (string-template-literal (position 25:19 25:38)
           (template-string "hi ")
-          (literal bal)
+          (literal (position 25:32 25:36) bal)
           (template-string "")))
-      (field cond
-        (value-type int)
-        (ternary-expr
-          (binary-expr >
-            (numeric-literal 10)
-            (literal 5))
-          (literal 1)
-          (literal 2)))
-      (field guard
-        (value-type int)
-        (ternary-expr
-          (binary-expr >
-            (numeric-literal 10)
-            (literal 5))
-          (literal 1)
-          (binary-expr /
-            (literal 1)
-            (literal 0))))
-      (field list
-        (array-type
-          (value-type int) dimensions: 1 ([]))
-        (list-constructor-expr
-          (numeric-literal 10)
-          (literal 2)))
-      (field mapping
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type string))
-        (mapping-constructor-expr
-          (key-value
-            (literal k)
-            (literal bal))))
-      (field inner
-        (user-defined-type Inner)
-        (mapping-constructor-expr))))
-  (type-definition Inner
-    (record-type
-      (field n
-        (value-type int)
-        (binary-expr *
-          (numeric-literal 10)
-          (literal 2)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal sum)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal neg)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal conv)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal tmpl)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal cond)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal guard)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal list)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (literal mapping)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-              (literal inner))
-            (literal n)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
-            (value-type readonly)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (binary-expr +
-          (numeric-literal 10)
-          (literal 5)))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (unary-expr -
-          (numeric-literal 10)))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (type-conversion-expr
-          (numeric-literal 10)
-          (value-type float)))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (string-template-literal
+      (field (position 26:5 26:33) cond
+        (value-type (position 26:5 26:8) int)
+        (ternary-expr (position 26:16 26:32)
+          (binary-expr (position 26:16 26:24) >
+            (numeric-literal (position 26:16 26:20) 10)
+            (literal (position 26:23 26:24) 5))
+          (literal (position 26:27 26:28) 1)
+          (literal (position 26:31 26:32) 2)))
+      (field (position 27:5 27:38) guard
+        (value-type (position 27:5 27:8) int)
+        (ternary-expr (position 27:17 27:37)
+          (binary-expr (position 27:17 27:25) >
+            (numeric-literal (position 27:17 27:21) 10)
+            (literal (position 27:24 27:25) 5))
+          (literal (position 27:28 27:29) 1)
+          (binary-expr (position 27:32 27:37) /
+            (literal (position 27:32 27:33) 1)
+            (literal (position 27:36 27:37) 0))))
+      (field (position 28:5 28:28) list
+        (array-type (position 28:5 28:10)
+          (value-type (position 28:5 28:8) int) dimensions: 1 ([]))
+        (list-constructor-expr (position 28:18 28:27)
+          (numeric-literal (position 28:19 28:23) 10)
+          (literal (position 28:25 28:26) 2)))
+      (field (position 29:5 29:37) mapping
+        (constrained-type (position 29:5 29:16)
+          (builtin-ref-type (position 29:5 29:16) map)
+          (value-type (position 29:9 29:15) string))
+        (mapping-constructor-expr (position 29:27 29:36)
+          (key-value (position 29:28 29:35)
+            (key (position 29:28 29:29)
+              (literal (position 29:28 29:29) k))
+            (literal (position 29:31 29:35) bal))))
+      (field (position 30:5 30:22) inner
+        (user-defined-type (position 30:5 30:10) Inner (position 30:5 30:10))
+        (mapping-constructor-expr (position 30:19 30:21)))))
+  (type-definition (position 33:1 35:4) Inner (position 33:6 33:11)
+    (record-type (position 33:12 35:3)
+      (field (position 34:5 34:22) n
+        (value-type (position 34:5 34:8) int)
+        (binary-expr (position 34:13 34:21) *
+          (numeric-literal (position 34:13 34:17) 10)
+          (literal (position 34:20 34:21) 2)))))
+  (function (position 39:1 50:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 50:2)
+      (expression-stmt (position 40:5 40:23)
+        (invocation (position 40:5 40:22) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (index-based-access (position 40:16 40:21)
+            (literal (position 40:16 40:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 40:16 40:21) sum)))))
+      (expression-stmt (position 41:5 41:23)
+        (invocation (position 41:5 41:22) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (index-based-access (position 41:16 41:21)
+            (literal (position 41:16 41:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 41:16 41:21) neg)))))
+      (expression-stmt (position 42:5 42:24)
+        (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (index-based-access (position 42:16 42:22)
+            (literal (position 42:16 42:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 42:16 42:22) conv)))))
+      (expression-stmt (position 43:5 43:24)
+        (invocation (position 43:5 43:23) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (index-based-access (position 43:16 43:22)
+            (literal (position 43:16 43:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 43:16 43:22) tmpl)))))
+      (expression-stmt (position 44:5 44:24)
+        (invocation (position 44:5 44:23) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (index-based-access (position 44:16 44:22)
+            (literal (position 44:16 44:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 44:16 44:22) cond)))))
+      (expression-stmt (position 45:5 45:25)
+        (invocation (position 45:5 45:24) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (index-based-access (position 45:16 45:23)
+            (literal (position 45:16 45:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 45:16 45:23) guard)))))
+      (expression-stmt (position 46:5 46:24)
+        (invocation (position 46:5 46:23) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (index-based-access (position 46:16 46:22)
+            (literal (position 46:16 46:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 46:16 46:22) list)))))
+      (expression-stmt (position 47:5 47:27)
+        (invocation (position 47:5 47:26) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (index-based-access (position 47:16 47:25)
+            (literal (position 47:16 47:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (literal (position 47:16 47:25) mapping)))))
+      (expression-stmt (position 48:5 48:27)
+        (invocation (position 48:5 48:26) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (index-based-access (position 48:16 48:25)
+            (index-based-access (position 48:16 48:23)
+              (literal (position 48:16 48:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+              (literal (position 48:16 48:23) inner))
+            (literal (position 48:16 48:25) n)))))
+      (expression-stmt (position 49:5 49:31)
+        (invocation (position 49:5 49:30) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (type-test-expr is (position 49:16 49:29)
+            (literal (position 49:16 49:17) {"sum":15,"neg":-10,"conv":10.0,"tmpl":"hi bal","cond":1,"guard":1,"list":[10,2],"mapping":{"k":"bal"},"inner":{"n":20}})
+            (value-type (position 49:21 49:29) readonly)))))))
+  (function (position 22:15 22:23) $default$0 (position 22:15 22:23) () ()
+    (block-function-body (position 22:15 22:23)
+      (return (position 22:15 22:23)
+        (binary-expr (position 22:15 22:23) +
+          (numeric-literal (position 22:15 22:19) 10)
+          (literal (position 22:22 22:23) 5)))))
+  (function (position 23:15 23:20) $default$1 (position 23:15 23:20) () ()
+    (block-function-body (position 23:15 23:20)
+      (return (position 23:15 23:20)
+        (unary-expr (position 23:15 23:20) -
+          (numeric-literal (position 23:16 23:20) 10)))))
+  (function (position 24:18 24:29) $default$2 (position 24:18 24:29) () ()
+    (block-function-body (position 24:18 24:29)
+      (return (position 24:18 24:29)
+        (type-conversion-expr (position 24:18 24:29)
+          (numeric-literal (position 24:25 24:29) 10)
+          (value-type (position 24:19 24:24) float)))))
+  (function (position 25:19 25:38) $default$3 (position 25:19 25:38) () ()
+    (block-function-body (position 25:19 25:38)
+      (return (position 25:19 25:38)
+        (string-template-literal (position 25:19 25:38)
           (template-string "hi ")
-          (literal bal)
+          (literal (position 25:32 25:36) bal)
           (template-string "")))))
-  (function $default$4 () ()
-    (block-function-body
-      (return
-        (ternary-expr
-          (binary-expr >
-            (numeric-literal 10)
-            (literal 5))
-          (literal 1)
-          (literal 2)))))
-  (function $default$5 () ()
-    (block-function-body
-      (return
-        (ternary-expr
-          (binary-expr >
-            (numeric-literal 10)
-            (literal 5))
-          (literal 1)
-          (binary-expr /
-            (literal 1)
-            (literal 0))))))
-  (function $default$6 () ()
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (numeric-literal 10)
-          (literal 2)))))
-  (function $default$7 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal k)
-            (literal bal))))))
-  (function $default$8 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$9 () ()
-    (block-function-body
-      (return
-        (binary-expr *
-          (numeric-literal 10)
-          (literal 2))))))
+  (function (position 26:16 26:32) $default$4 (position 26:16 26:32) () ()
+    (block-function-body (position 26:16 26:32)
+      (return (position 26:16 26:32)
+        (ternary-expr (position 26:16 26:32)
+          (binary-expr (position 26:16 26:24) >
+            (numeric-literal (position 26:16 26:20) 10)
+            (literal (position 26:23 26:24) 5))
+          (literal (position 26:27 26:28) 1)
+          (literal (position 26:31 26:32) 2)))))
+  (function (position 27:17 27:37) $default$5 (position 27:17 27:37) () ()
+    (block-function-body (position 27:17 27:37)
+      (return (position 27:17 27:37)
+        (ternary-expr (position 27:17 27:37)
+          (binary-expr (position 27:17 27:25) >
+            (numeric-literal (position 27:17 27:21) 10)
+            (literal (position 27:24 27:25) 5))
+          (literal (position 27:28 27:29) 1)
+          (binary-expr (position 27:32 27:37) /
+            (literal (position 27:32 27:33) 1)
+            (literal (position 27:36 27:37) 0))))))
+  (function (position 28:18 28:27) $default$6 (position 28:18 28:27) () ()
+    (block-function-body (position 28:18 28:27)
+      (return (position 28:18 28:27)
+        (list-constructor-expr (position 28:18 28:27)
+          (numeric-literal (position 28:19 28:23) 10)
+          (literal (position 28:25 28:26) 2)))))
+  (function (position 29:27 29:36) $default$7 (position 29:27 29:36) () ()
+    (block-function-body (position 29:27 29:36)
+      (return (position 29:27 29:36)
+        (mapping-constructor-expr (position 29:27 29:36)
+          (key-value (position 29:28 29:35)
+            (key (position 29:28 29:29)
+              (literal (position 29:28 29:29) k))
+            (literal (position 29:31 29:35) bal))))))
+  (function (position 30:19 30:21) $default$8 (position 30:19 30:21) () ()
+    (block-function-body (position 30:19 30:21)
+      (return (position 30:19 30:21)
+        (mapping-constructor-expr (position 30:19 30:21)))))
+  (function (position 34:13 34:21) $default$9 (position 34:13 34:21) () ()
+    (block-function-body (position 34:13 34:21)
+      (return (position 34:13 34:21)
+        (binary-expr (position 34:13 34:21) *
+          (numeric-literal (position 34:13 34:17) 10)
+          (literal (position 34:20 34:21) 2))))))

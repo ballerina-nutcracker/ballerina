@@ -1,28 +1,28 @@
 (init
   (bb0 () (bb2 bb3 bb4)
-    (simple-var-ref mode)
+    (simple-var-ref (position 24:11 24:15) mode (position 24:11 24:15))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (assignment
-      (simple-var-ref value)
-      (literal 10))
+    (assignment (position 26:13 26:24)
+      (simple-var-ref (position 26:13 26:18) value (position 26:13 26:18))
+      (literal (position 26:21 26:23) 10))
   )
   (bb3 (bb0) (bb1)
-    (assignment
-      (simple-var-ref value)
-      (literal 20))
+    (assignment (position 29:13 29:24)
+      (simple-var-ref (position 29:13 29:18) value (position 29:13 29:18))
+      (literal (position 29:21 29:23) 20))
   )
   (bb4 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal unknown mode))))
+    (panic (position 32:13 32:41)
+      (error-constructor-expr (position 32:19 32:40) (
+        (literal (position 32:25 32:39) unknown mode))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (expression-stmt (position 38:5 38:23)
+      (invocation (position 38:5 38:22) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:21) value (position 38:16 38:21)))))
   )
 )

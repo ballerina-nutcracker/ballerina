@@ -1,26 +1,26 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable c (type
-        (union-type
-          (user-defined-type Code)
-          (value-type null))) (expr
-        (annot-access-expr codeAnnot
-          (simple-var-ref RuntimeDefaultTarget)))))
-    (type-test-expr is
-      (simple-var-ref c)
-      (user-defined-type Code))
+    (var-def (position 35:5 35:47)
+      (variable (position 35:5 35:47) c (position 35:11 35:12) (type
+        (union-type (position 35:5 35:10)
+          (user-defined-type (position 35:5 35:9) Code (position 35:5 35:9))
+          (value-type (position 35:9 35:10) null))) (expr
+        (annot-access-expr (position 35:15 35:46) codeAnnot (position 35:37 35:46)
+          (simple-var-ref (position 35:15 35:35) RuntimeDefaultTarget (position 35:15 35:35))))))
+    (type-test-expr is (position 36:8 36:17)
+      (simple-var-ref (position 36:8 36:9) c (position 36:8 36:9))
+      (user-defined-type (position 36:13 36:17) Code (position 36:13 36:17)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
+    (expression-stmt (position 37:9 37:23)
+      (invocation (position 37:9 37:22) io (position 37:9 37:11) println (position 37:12 37:19) (
+        (simple-var-ref (position 37:20 37:21) c (position 37:20 37:21)))))
   )
   (bb2 (bb1 bb0) ())
 )
 (seed
   (bb0 () ()
-    (return
-      (literal 11))
+    (return (position 21:5 21:15)
+      (literal (position 21:12 21:14) 11))
   )
 )

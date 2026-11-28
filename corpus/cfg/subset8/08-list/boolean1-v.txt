@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (array-type
-          (value-type boolean) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal true)))))
-    (expression-stmt
-      (invocation io println (
-        (unary-expr !
-          (index-based-access
-            (simple-var-ref v)
-            (literal 0))))))
+    (var-def (position 21:5 21:26)
+      (variable (position 21:5 21:26) v (position 21:15 21:16) (type
+        (array-type (position 21:5 21:14)
+          (value-type (position 21:5 21:12) boolean) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 21:19 21:25)
+          (literal (position 21:20 21:24) true)))))
+    (expression-stmt (position 22:5 22:23)
+      (invocation (position 22:5 22:22) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (unary-expr (position 22:16 22:21) !
+          (index-based-access (position 22:17 22:21)
+            (simple-var-ref (position 22:17 22:18) v (position 22:17 22:18))
+            (literal (position 22:19 22:20) 0))))))
   )
 )

@@ -1,77 +1,79 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable R (type
-    (user-defined-type object Iterable)) (expr
-    (binary-expr ...
-      (literal 1)
-      (literal 2))))
-  (function upTo (
-    (variable n (type
-      (value-type int)))) (
-    (user-defined-type object Iterable))
-    (block-function-body
-      (return
-        (binary-expr ..<
-          (literal 0)
-          (simple-var-ref n)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (expr
-          (binary-expr ...
-            (literal 7)
-            (literal 8)))))
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (simple-var-ref r)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))))
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (simple-var-ref r)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))))
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (group-expr
-          (binary-expr ..<
-            (literal 5)
-            (literal 6)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))))
-      (var-def
-        (variable it (type
-          (user-defined-type object Iterable)) (expr
-          (binary-expr ..<
-            (literal 1)
-            (literal 3)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref it)
-            (user-defined-type object Iterable)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref R)
-            (user-defined-type object Iterable)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation upTo (
-              (literal 2)))
-            (user-defined-type object Iterable))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:35) R (position 19:23 19:24) (type
+    (user-defined-type (position 19:7 19:22) object (position 19:7 19:13) Iterable (position 19:14 19:22))) (expr
+    (binary-expr (position 19:27 19:34) ...
+      (literal (position 19:27 19:28) 1)
+      (literal (position 19:33 19:34) 2))))
+  (function (position 21:1 23:2) upTo (position 21:19 21:23) (
+    (variable (position 21:24 21:29) n (position 21:28 21:29) (type
+      (value-type (position 21:24 21:27) int)))) (
+    (return-type-desc (position 21:39 21:54)
+      (user-defined-type (position 21:39 21:54) object (position 21:39 21:45) Iterable (position 21:46 21:54))))
+    (block-function-body (position 21:55 23:2)
+      (return (position 22:5 22:20)
+        (binary-expr (position 22:12 22:19) ..<
+          (literal (position 22:12 22:13) 0)
+          (simple-var-ref (position 22:18 22:19) n (position 22:18 22:19))))))
+  (function (position 27:1 44:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 44:2)
+      (var-def (position 28:5 28:21)
+        (variable (position 28:5 28:21) r (position 28:9 28:10) (expr
+          (binary-expr (position 28:13 28:20) ...
+            (literal (position 28:13 28:14) 7)
+            (literal (position 28:19 28:20) 8)))))
+      (foreach (position 29:5 32:6)
+        (var-def (position 29:13 29:18)
+          (variable (position 29:13 29:18) i (position 29:17 29:18) (type
+            (value-type (position 29:13 29:16) int))))
+        (simple-var-ref (position 29:22 29:23) r (position 29:22 29:23))
+        (block-stmt (position 29:24 32:6)
+          (expression-stmt (position 30:9 30:23)
+            (invocation (position 30:9 30:22) io (position 30:9 30:11) println (position 30:12 30:19) (
+              (simple-var-ref (position 30:20 30:21) i (position 30:20 30:21)))))))
+      (foreach (position 33:5 36:6)
+        (var-def (position 33:13 33:18)
+          (variable (position 33:13 33:18) i (position 33:17 33:18) (type
+            (value-type (position 33:13 33:16) int))))
+        (simple-var-ref (position 33:22 33:23) r (position 33:22 33:23))
+        (block-stmt (position 33:24 36:6)
+          (expression-stmt (position 34:9 34:23)
+            (invocation (position 34:9 34:22) io (position 34:9 34:11) println (position 34:12 34:19) (
+              (simple-var-ref (position 34:20 34:21) i (position 34:20 34:21)))))))
+      (foreach (position 37:5 39:6)
+        (var-def (position 37:13 37:18)
+          (variable (position 37:13 37:18) i (position 37:17 37:18) (type
+            (value-type (position 37:13 37:16) int))))
+        (group-expr (position 37:22 37:31)
+          (binary-expr (position 37:23 37:30) ..<
+            (literal (position 37:23 37:24) 5)
+            (literal (position 37:29 37:30) 6)))
+        (block-stmt (position 37:32 39:6)
+          (expression-stmt (position 38:9 38:23)
+            (invocation (position 38:9 38:22) io (position 38:9 38:11) println (position 38:12 38:19) (
+              (simple-var-ref (position 38:20 38:21) i (position 38:20 38:21)))))))
+      (var-def (position 40:5 40:34)
+        (variable (position 40:5 40:34) it (position 40:21 40:23) (type
+          (user-defined-type (position 40:5 40:20) object (position 40:5 40:11) Iterable (position 40:12 40:20))) (expr
+          (binary-expr (position 40:26 40:33) ..<
+            (literal (position 40:26 40:27) 1)
+            (literal (position 40:32 40:33) 3)))))
+      (expression-stmt (position 41:5 41:39)
+        (invocation (position 41:5 41:38) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:37)
+            (simple-var-ref (position 41:16 41:18) it (position 41:16 41:18))
+            (user-defined-type (position 41:22 41:37) object (position 41:22 41:28) Iterable (position 41:29 41:37))))))
+      (expression-stmt (position 42:5 42:38)
+        (invocation (position 42:5 42:37) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:36)
+            (simple-var-ref (position 42:16 42:17) R (position 42:16 42:17))
+            (user-defined-type (position 42:21 42:36) object (position 42:21 42:27) Iterable (position 42:28 42:36))))))
+      (expression-stmt (position 43:5 43:44)
+        (invocation (position 43:5 43:43) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (type-test-expr is (position 43:16 43:42)
+            (invocation (position 43:16 43:23) upTo (position 43:16 43:20) (
+              (literal (position 43:21 43:22) 2)))
+            (user-defined-type (position 43:27 43:42) object (position 43:27 43:33) Iterable (position 43:34 43:42)))))))))

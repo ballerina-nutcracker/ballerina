@@ -1,77 +1,79 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Const
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int)
-        (literal 5))))
-  (type-definition Runtime
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int)
-        (invocation next ()))))
-  (type-definition Open
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int)
-        (invocation next ()))))
-  (type-definition MaybeY
-    (record-type
-      (field x
-        (value-type int))
-      (field y optional
-        (value-type int))))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 42))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1,"y":5}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1,"y":9}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1,"y":9}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1,"y":3}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1,"y":9}))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"x":1,"y":9})
-            (intersection-type
-              (value-type readonly)
-              (record-type
-                (field x
-                  (finite-type
-                    (literal 1)))
-                (field y
-                  (finite-type
-                    (literal 9)))))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (invocation next ()))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (invocation next ())))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 23:1 26:4) Const (position 23:6 23:11)
+    (record-type (position 23:12 26:3)
+      (field (position 24:5 24:11) x
+        (value-type (position 24:5 24:8) int))
+      (field (position 25:5 25:15) y
+        (value-type (position 25:5 25:8) int)
+        (literal (position 25:13 25:14) 5))))
+  (type-definition (position 28:1 31:4) Runtime (position 28:6 28:13)
+    (record-type (position 28:14 31:3)
+      (field (position 29:5 29:11) x
+        (value-type (position 29:5 29:8) int))
+      (field (position 30:5 30:20) y
+        (value-type (position 30:5 30:8) int)
+        (invocation (position 30:13 30:19) next (position 30:13 30:17) ()))))
+  (type-definition (position 33:1 36:3) Open (position 33:6 33:10)
+    (record-type (position 33:11 36:2)
+      (field (position 34:5 34:11) x
+        (value-type (position 34:5 34:8) int))
+      (field (position 35:5 35:20) y
+        (value-type (position 35:5 35:8) int)
+        (invocation (position 35:13 35:19) next (position 35:13 35:17) ()))))
+  (type-definition (position 38:1 41:4) MaybeY (position 38:6 38:12)
+    (record-type (position 38:13 41:3)
+      (field (position 39:5 39:11) x
+        (value-type (position 39:5 39:8) int))
+      (field (position 40:5 40:12) y optional
+        (value-type (position 40:5 40:8) int))))
+  (function (position 19:1 21:2) next (position 19:19 19:23) () (
+    (return-type-desc (position 19:34 19:37)
+      (value-type (position 19:34 19:37) int)))
+    (block-function-body (position 19:38 21:2)
+      (return (position 20:5 20:15)
+        (literal (position 20:12 20:14) 42))))
+  (function (position 52:1 59:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 59:2)
+      (expression-stmt (position 53:5 53:19)
+        (invocation (position 53:5 53:18) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (literal (position 53:16 53:17) {"x":1,"y":5}))))
+      (expression-stmt (position 54:5 54:19)
+        (invocation (position 54:5 54:18) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (literal (position 54:16 54:17) {"x":1,"y":9}))))
+      (expression-stmt (position 55:5 55:19)
+        (invocation (position 55:5 55:18) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (literal (position 55:16 55:17) {"x":1,"y":9}))))
+      (expression-stmt (position 56:5 56:19)
+        (invocation (position 56:5 56:18) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (literal (position 56:16 56:17) {"x":1,"y":3}))))
+      (expression-stmt (position 57:5 57:19)
+        (invocation (position 57:5 57:18) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (literal (position 57:16 57:17) {"x":1,"y":9}))))
+      (expression-stmt (position 58:5 58:54)
+        (invocation (position 58:5 58:53) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (type-test-expr is (position 58:16 58:52)
+            (literal (position 58:16 58:17) {"x":1,"y":9})
+            (intersection-type (position 58:21 58:52)
+              (value-type (position 58:21 58:29) readonly)
+              (record-type (position 58:32 58:52)
+                (field (position 58:41 58:45) x
+                  (finite-type (position 58:41 58:42)
+                    (literal (position 58:41 58:42) 1)))
+                (field (position 58:46 58:50) y
+                  (finite-type (position 58:46 58:47)
+                    (literal (position 58:46 58:47) 9)))))))))))
+  (function (position 25:13 25:14) $default$0 (position 25:13 25:14) () ()
+    (block-function-body (position 25:13 25:14)
+      (return (position 25:13 25:14)
+        (literal (position 25:13 25:14) 5))))
+  (function (position 30:13 30:19) $default$1 (position 30:13 30:19) () ()
+    (block-function-body (position 30:13 30:19)
+      (return (position 30:13 30:19)
+        (invocation (position 30:13 30:19) next (position 30:13 30:17) ()))))
+  (function (position 35:13 35:19) $default$2 (position 35:13 35:19) () ()
+    (block-function-body (position 35:13 35:19)
+      (return (position 35:13 35:19)
+        (invocation (position 35:13 35:19) next (position 35:13 35:17) ())))))

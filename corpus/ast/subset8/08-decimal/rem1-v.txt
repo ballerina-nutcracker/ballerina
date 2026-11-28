@@ -1,104 +1,105 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1d)
-            (literal 1d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1d)
-            (literal 2d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (unary-expr -
-              (literal 1d))
-            (literal 2d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (unary-expr -
-              (literal 10d))
-            (literal 3d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 10d)
-            (unary-expr -
-              (literal 3d))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (unary-expr -
-              (literal 16.3d))
-            (literal 4.1d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 17.8d)
-            (unary-expr -
-              (literal 4.1d))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (unary-expr -
-              (literal 17.8d))
-            (unary-expr -
-              (literal 4.1d))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 27d)
-            (literal 4d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 28d)
-            (literal 5d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 10d)
-            (literal 3d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1E-6143d)
-            (literal 1E-6143d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1E-6143d)
-            (literal 1E-6142d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1E-6143d)
-            (unary-expr -
-              (literal 1E-6142d))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 1E-3d)
-            (literal 1E-2d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 9.05d)
-            (literal 0.1d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 9.0E31d)
-            (literal 1E-2d)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr %
-            (literal 9.00005d)
-            (literal 0.0001d))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 38:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 38:2)
+      (expression-stmt (position 20:5 20:25)
+        (invocation (position 20:5 20:24) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (binary-expr (position 20:16 20:23) %
+            (literal (position 20:16 20:18) 1d)
+            (literal (position 20:21 20:23) 1d)))))
+      (expression-stmt (position 21:5 21:25)
+        (invocation (position 21:5 21:24) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (binary-expr (position 21:16 21:23) %
+            (literal (position 21:16 21:18) 1d)
+            (literal (position 21:21 21:23) 2d)))))
+      (expression-stmt (position 22:5 22:26)
+        (invocation (position 22:5 22:25) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:24) %
+            (unary-expr (position 22:16 22:19) -
+              (literal (position 22:17 22:19) 1d))
+            (literal (position 22:22 22:24) 2d)))))
+      (expression-stmt (position 23:5 23:27)
+        (invocation (position 23:5 23:26) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:25) %
+            (unary-expr (position 23:16 23:20) -
+              (literal (position 23:17 23:20) 10d))
+            (literal (position 23:23 23:25) 3d)))))
+      (expression-stmt (position 24:5 24:27)
+        (invocation (position 24:5 24:26) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (binary-expr (position 24:16 24:25) %
+            (literal (position 24:16 24:19) 10d)
+            (unary-expr (position 24:22 24:25) -
+              (literal (position 24:23 24:25) 3d))))))
+      (expression-stmt (position 25:5 25:31)
+        (invocation (position 25:5 25:30) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (binary-expr (position 25:16 25:29) %
+            (unary-expr (position 25:16 25:22) -
+              (literal (position 25:17 25:22) 16.3d))
+            (literal (position 25:25 25:29) 4.1d)))))
+      (expression-stmt (position 26:5 26:31)
+        (invocation (position 26:5 26:30) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (binary-expr (position 26:16 26:29) %
+            (literal (position 26:16 26:21) 17.8d)
+            (unary-expr (position 26:24 26:29) -
+              (literal (position 26:25 26:29) 4.1d))))))
+      (expression-stmt (position 27:5 27:32)
+        (invocation (position 27:5 27:31) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (binary-expr (position 27:16 27:30) %
+            (unary-expr (position 27:16 27:22) -
+              (literal (position 27:17 27:22) 17.8d))
+            (unary-expr (position 27:25 27:30) -
+              (literal (position 27:26 27:30) 4.1d))))))
+      (expression-stmt (position 28:5 28:26)
+        (invocation (position 28:5 28:25) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (binary-expr (position 28:16 28:24) %
+            (literal (position 28:16 28:19) 27d)
+            (literal (position 28:22 28:24) 4d)))))
+      (expression-stmt (position 29:5 29:26)
+        (invocation (position 29:5 29:25) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (binary-expr (position 29:16 29:24) %
+            (literal (position 29:16 29:19) 28d)
+            (literal (position 29:22 29:24) 5d)))))
+      (expression-stmt (position 30:5 30:26)
+        (invocation (position 30:5 30:25) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (binary-expr (position 30:16 30:24) %
+            (literal (position 30:16 30:19) 10d)
+            (literal (position 30:22 30:24) 3d)))))
+      (expression-stmt (position 31:5 31:37)
+        (invocation (position 31:5 31:36) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (binary-expr (position 31:16 31:35) %
+            (literal (position 31:16 31:24) 1E-6143d)
+            (literal (position 31:27 31:35) 1E-6143d)))))
+      (expression-stmt (position 32:5 32:37)
+        (invocation (position 32:5 32:36) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (binary-expr (position 32:16 32:35) %
+            (literal (position 32:16 32:24) 1E-6143d)
+            (literal (position 32:27 32:35) 1E-6142d)))))
+      (expression-stmt (position 33:5 33:38)
+        (invocation (position 33:5 33:37) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (binary-expr (position 33:16 33:36) %
+            (literal (position 33:16 33:24) 1E-6143d)
+            (unary-expr (position 33:27 33:36) -
+              (literal (position 33:28 33:36) 1E-6142d))))))
+      (expression-stmt (position 34:5 34:31)
+        (invocation (position 34:5 34:30) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (binary-expr (position 34:16 34:29) %
+            (literal (position 34:16 34:21) 1E-3d)
+            (literal (position 34:24 34:29) 1E-2d)))))
+      (expression-stmt (position 35:5 35:30)
+        (invocation (position 35:5 35:29) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:28) %
+            (literal (position 35:16 35:21) 9.05d)
+            (literal (position 35:24 35:28) 0.1d)))))
+      (expression-stmt (position 36:5 36:33)
+        (invocation (position 36:5 36:32) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (binary-expr (position 36:16 36:31) %
+            (literal (position 36:16 36:23) 9.0E31d)
+            (literal (position 36:26 36:31) 1E-2d)))))
+      (expression-stmt (position 37:5 37:36)
+        (invocation (position 37:5 37:35) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (binary-expr (position 37:16 37:34) %
+            (literal (position 37:16 37:24) 9.00005d)
+            (literal (position 37:27 37:34) 0.0001d))))))))

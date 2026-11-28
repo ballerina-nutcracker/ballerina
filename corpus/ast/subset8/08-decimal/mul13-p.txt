@@ -1,19 +1,20 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable d1 (type
-          (value-type decimal)) (expr
-          (literal 9.999999999999999999999999999999999E-6001d))))
-      (var-def
-        (variable d2 (type
-          (value-type decimal)) (expr
-          (literal 1E-143d))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr *
-            (simple-var-ref d1)
-            (simple-var-ref d2))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (var-def (position 20:5 20:61)
+        (variable (position 20:5 20:61) d1 (position 20:13 20:15) (type
+          (value-type (position 20:5 20:12) decimal)) (expr
+          (literal (position 20:18 20:60) 9.999999999999999999999999999999999E-6001d))))
+      (var-def (position 21:5 21:26)
+        (variable (position 21:5 21:26) d2 (position 21:13 21:15) (type
+          (value-type (position 21:5 21:12) decimal)) (expr
+          (literal (position 21:18 21:25) 1E-143d))))
+      (expression-stmt (position 22:5 22:25)
+        (invocation (position 22:5 22:24) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:23) *
+            (simple-var-ref (position 22:16 22:18) d1 (position 22:16 22:18))
+            (simple-var-ref (position 22:21 22:23) d2 (position 22:21 22:23)))))))))

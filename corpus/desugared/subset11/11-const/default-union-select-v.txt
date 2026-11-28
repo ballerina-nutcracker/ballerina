@@ -1,56 +1,57 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition P
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field y
-        (value-type int)
-        (literal 2))))
-  (type-definition Q
-    (record-type
-      (field s
-        (value-type string)
-        (literal q))
-      (field f
-        (value-type boolean)
-        (literal true))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":3,"y":2}))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"x":3,"y":2})
-            (user-defined-type P)))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"y":4,"x":1}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"s":"z","f":true}))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"s":"z","f":true})
-            (user-defined-type Q)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 2))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal q))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (literal true)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) P (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:15) x
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:14) 1))
+      (field (position 21:5 21:15) y
+        (value-type (position 21:5 21:8) int)
+        (literal (position 21:13 21:14) 2))))
+  (type-definition (position 24:1 27:4) Q (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:20) s
+        (value-type (position 25:5 25:11) string)
+        (literal (position 25:16 25:19) q))
+      (field (position 26:5 26:22) f
+        (value-type (position 26:5 26:12) boolean)
+        (literal (position 26:17 26:21) true))))
+  (function (position 33:1 39:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 39:2)
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (literal (position 34:16 34:17) {"x":3,"y":2}))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:22)
+            (literal (position 35:16 35:17) {"x":3,"y":2})
+            (user-defined-type (position 35:21 35:22) P (position 35:21 35:22))))))
+      (expression-stmt (position 36:5 36:19)
+        (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (literal (position 36:16 36:17) {"y":4,"x":1}))))
+      (expression-stmt (position 37:5 37:19)
+        (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (literal (position 37:16 37:17) {"s":"z","f":true}))))
+      (expression-stmt (position 38:5 38:24)
+        (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (type-test-expr is (position 38:16 38:22)
+            (literal (position 38:16 38:17) {"s":"z","f":true})
+            (user-defined-type (position 38:21 38:22) Q (position 38:21 38:22))))))))
+  (function (position 20:13 20:14) $default$0 (position 20:13 20:14) () ()
+    (block-function-body (position 20:13 20:14)
+      (return (position 20:13 20:14)
+        (literal (position 20:13 20:14) 1))))
+  (function (position 21:13 21:14) $default$1 (position 21:13 21:14) () ()
+    (block-function-body (position 21:13 21:14)
+      (return (position 21:13 21:14)
+        (literal (position 21:13 21:14) 2))))
+  (function (position 25:16 25:19) $default$2 (position 25:16 25:19) () ()
+    (block-function-body (position 25:16 25:19)
+      (return (position 25:16 25:19)
+        (literal (position 25:16 25:19) q))))
+  (function (position 26:17 26:21) $default$3 (position 26:17 26:21) () ()
+    (block-function-body (position 26:17 26:21)
+      (return (position 26:17 26:21)
+        (literal (position 26:17 26:21) true)))))

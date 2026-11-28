@@ -1,27 +1,27 @@
 (IntValue
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref value))))
+      (var-def (position 19:45 19:59)
+        (variable (position 19:45 19:59) _ (position 19:49 19:50) (expr
+          (simple-var-ref (position 19:53 19:58) value (position 19:53 19:58)))))
     )
   )
 )
 (StringValue
   (init
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref value))))
+      (var-def (position 20:51 20:65)
+        (variable (position 20:51 20:65) _ (position 20:55 20:56) (expr
+          (simple-var-ref (position 20:59 20:64) value (position 20:59 20:64)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref selected)
-          (user-defined-type IntValue)))))
+    (expression-stmt (position 26:5 26:38)
+      (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:36)
+          (simple-var-ref (position 26:16 26:24) selected (position 26:16 26:24))
+          (user-defined-type (position 26:28 26:36) IntValue (position 26:28 26:36))))))
   )
 )

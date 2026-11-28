@@ -1,60 +1,62 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function add
-    (md-doc
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 29:1 31:2) add (position 29:10 29:13)
+    (md-doc (position 23:1 28:21)
       (doc-lines
-        (md-doc-line "Adds two numbers.")
-        (md-doc-line "@opaque")
-        (md-doc-line ""))
+        (md-doc-line (position 23:1 23:20) "Adds two numbers.")
+        (md-doc-line (position 24:1 24:10) "@opaque")
+        (md-doc-line (position 25:1 25:2) ""))
       (params
-        (md-param-doc (param-name a)
+        (md-param-doc (position 26:5 26:6) (param-name a (position unknown))
           (doc-lines
             "the first number"))
-        (md-param-doc (param-name b)
+        (md-param-doc (position 27:5 27:6) (param-name b (position unknown))
           (doc-lines
             "the second number")))
       (return-param
-        (md-return-param-doc
+        (md-return-param-doc (position 28:1 28:21)
           (doc-lines
             "the sum"))
       )) (
-    (variable a (type
-      (value-type int)))
-    (variable b (type
-      (value-type int)) (expr
-      (literal 2)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref a)
-          (simple-var-ref b)))))
-  (function main
-    (md-doc
+    (variable (position 29:14 29:19) a (position 29:18 29:19) (type
+      (value-type (position 29:14 29:17) int)))
+    (variable (position 29:21 29:30) b (position 29:25 29:26) (type
+      (value-type (position 29:21 29:24) int)) (expr
+      (literal (position 29:29 29:30) 2)))) (
+    (return-type-desc (position 29:40 29:43)
+      (value-type (position 29:40 29:43) int)))
+    (block-function-body (position 29:44 31:2)
+      (return (position 30:5 30:18)
+        (binary-expr (position 30:12 30:17) +
+          (simple-var-ref (position 30:12 30:13) a (position 30:12 30:13))
+          (simple-var-ref (position 30:16 30:17) b (position 30:16 30:17))))))
+  (function (position 34:1 39:2) main (position 34:17 34:21)
+    (md-doc (position 33:1 33:10)
       (doc-lines
-        (md-doc-line "@opaque"))) () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (literal 1)
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (named-arg a
-              (literal 1))
-            (named-arg b
-              (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (literal 1)
-            (named-arg b
-              (literal 10))))))))))
+        (md-doc-line (position 33:1 33:10) "@opaque"))) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:24 39:2)
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:22) add (position 35:16 35:19) (
+            (literal (position 35:20 35:21) 1))))))
+      (expression-stmt (position 36:5 36:27)
+        (invocation (position 36:5 36:26) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (invocation (position 36:16 36:25) add (position 36:16 36:19) (
+            (literal (position 36:20 36:21) 1)
+            (literal (position 36:23 36:24) 5))))))
+      (expression-stmt (position 37:5 37:35)
+        (invocation (position 37:5 37:34) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:33) add (position 37:16 37:19) (
+            (named-arg (position 37:20 37:25) a (position 37:20 37:21)
+              (literal (position 37:24 37:25) 1))
+            (named-arg (position 37:27 37:32) b (position 37:27 37:28)
+              (literal (position 37:31 37:32) 5)))))))
+      (expression-stmt (position 38:5 38:32)
+        (invocation (position 38:5 38:31) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:30) add (position 38:16 38:19) (
+            (literal (position 38:20 38:21) 1)
+            (named-arg (position 38:23 38:29) b (position 38:23 38:24)
+              (literal (position 38:27 38:29) 10))))))))))

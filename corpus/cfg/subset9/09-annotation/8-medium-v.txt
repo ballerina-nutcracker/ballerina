@@ -1,42 +1,42 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable first (type
-        (union-type
-          (user-defined-type MediumInfo)
-          (value-type null))) (expr
-        (annot-access-expr medium
-          (simple-var-ref T1)))))
-    (var-def
-      (variable last (type
-        (union-type
-          (user-defined-type MediumInfo)
-          (value-type null))) (expr
-        (annot-access-expr medium
-          (simple-var-ref T8)))))
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref first)
-        (user-defined-type MediumInfo))
-      (type-test-expr is
-        (simple-var-ref last)
-        (user-defined-type MediumInfo)))
+    (var-def (position 44:5 44:36)
+      (variable (position 44:5 44:36) first (position 44:17 44:22) (type
+        (union-type (position 44:5 44:16)
+          (user-defined-type (position 44:5 44:15) MediumInfo (position 44:5 44:15))
+          (value-type (position 44:15 44:16) null))) (expr
+        (annot-access-expr (position 44:25 44:35) medium (position 44:29 44:35)
+          (simple-var-ref (position 44:25 44:27) T1 (position 44:25 44:27))))))
+    (var-def (position 45:5 45:35)
+      (variable (position 45:5 45:35) last (position 45:17 45:21) (type
+        (union-type (position 45:5 45:16)
+          (user-defined-type (position 45:5 45:15) MediumInfo (position 45:5 45:15))
+          (value-type (position 45:15 45:16) null))) (expr
+        (annot-access-expr (position 45:24 45:34) medium (position 45:28 45:34)
+          (simple-var-ref (position 45:24 45:26) T8 (position 45:24 45:26))))))
+    (binary-expr (position 46:8 46:49) &&
+      (type-test-expr is (position 46:8 46:27)
+        (simple-var-ref (position 46:8 46:13) first (position 46:8 46:13))
+        (user-defined-type (position 46:17 46:27) MediumInfo (position 46:17 46:27)))
+      (type-test-expr is (position 46:31 46:49)
+        (simple-var-ref (position 46:31 46:35) last (position 46:31 46:35))
+        (user-defined-type (position 46:39 46:49) MediumInfo (position 46:39 46:49))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access id
-          (simple-var-ref first)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access id
-          (simple-var-ref last)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access values
-            (simple-var-ref last))
-          (literal 63)))))
+    (expression-stmt (position 47:9 47:30)
+      (invocation (position 47:9 47:29) io (position 47:9 47:11) println (position 47:12 47:19) (
+        (field-based-access (position 47:20 47:28) id (position 47:26 47:28)
+          (simple-var-ref (position 47:20 47:25) first (position 47:20 47:25))))))
+    (expression-stmt (position 48:9 48:29)
+      (invocation (position 48:9 48:28) io (position 48:9 48:11) println (position 48:12 48:19) (
+        (field-based-access (position 48:20 48:27) id (position 48:25 48:27)
+          (simple-var-ref (position 48:20 48:24) last (position 48:20 48:24))))))
+    (expression-stmt (position 49:9 49:37)
+      (invocation (position 49:9 49:36) io (position 49:9 49:11) println (position 49:12 49:19) (
+        (index-based-access (position 49:20 49:35)
+          (field-based-access (position 49:20 49:31) values (position 49:25 49:31)
+            (simple-var-ref (position 49:20 49:24) last (position 49:20 49:24)))
+          (literal (position 49:32 49:34) 63)))))
   )
   (bb2 (bb1 bb0) ())
 )

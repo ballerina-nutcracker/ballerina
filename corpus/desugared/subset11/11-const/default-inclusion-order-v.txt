@@ -1,39 +1,41 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Derived
-    (record-type
-      (field y
-        (value-type int)
-        (binary-expr +
-          (numeric-literal 1)
-          (literal 1)))))
-  (type-definition Base
-    (record-type
-      (field x
-        (value-type int)
-        (simple-var-ref Z))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"y":2,"x":1}))))
-      (var-def
-        (variable d (type
-          (user-defined-type Derived)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref d)
-            (literal {"y":2,"x":1})))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (binary-expr +
-          (numeric-literal 1)
-          (literal 1)))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (numeric-literal 1)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 21:1 24:4) Derived (position 21:6 21:13)
+    (record-type (position 21:14 24:3)
+      (user-defined-type (position 22:6 22:10) Base (position 22:6 22:10))
+      (field (position 23:5 23:19) y
+        (value-type (position 23:5 23:8) int)
+        (binary-expr (position 23:13 23:18) +
+          (numeric-literal (position 23:13 23:14) 1)
+          (literal (position 23:17 23:18) 1)))))
+  (type-definition (position 26:1 28:4) Base (position 26:6 26:10)
+    (record-type (position 26:11 28:3)
+      (field (position 27:5 27:15) x
+        (value-type (position 27:5 27:8) int)
+        (simple-var-ref (position 27:13 27:14) Z (position 27:13 27:14)))))
+  (function (position 32:1 36:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 36:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (literal (position 33:16 33:17) {"y":2,"x":1}))))
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) d (position 34:13 34:14) (type
+          (user-defined-type (position 34:5 34:12) Derived (position 34:5 34:12))) (expr
+          (mapping-constructor-expr (position 34:17 34:19)))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:22) ==
+            (simple-var-ref (position 35:16 35:17) d (position 35:16 35:17))
+            (literal (position 35:21 35:22) {"y":2,"x":1})))))))
+  (function (position 23:13 23:18) $default$0 (position 23:13 23:18) () ()
+    (block-function-body (position 23:13 23:18)
+      (return (position 23:13 23:18)
+        (binary-expr (position 23:13 23:18) +
+          (numeric-literal (position 23:13 23:14) 1)
+          (literal (position 23:17 23:18) 1)))))
+  (function (position 27:13 27:14) $default$1 (position 27:13 27:14) () ()
+    (block-function-body (position 27:13 27:14)
+      (return (position 27:13 27:14)
+        (numeric-literal (position 27:13 27:14) 1)))))

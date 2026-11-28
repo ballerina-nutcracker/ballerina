@@ -1,14 +1,14 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (check-panicked-expr
-        (invocation newError ())))
+    (expression-stmt (position 18:5 18:27)
+      (check-panicked-expr (position 18:5 18:26)
+        (invocation (position 18:16 18:26) newError (position 18:16 18:24) ())))
   )
 )
 (newError
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal failed successfully))))
+    (return (position 22:5 22:41)
+      (error-constructor-expr (position 22:12 22:40) (
+        (literal (position 22:18 22:39) failed successfully))))
   )
 )

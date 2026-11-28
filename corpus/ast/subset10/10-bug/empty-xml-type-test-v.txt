@@ -1,64 +1,65 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable empty (type
-          (value-type xml)) (expr
-          (xml-sequence-literal))))
-      (var-def
-        (variable elements (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (user-defined-type xml Element))) (expr
-          (xml-sequence-literal))))
-      (var-def
-        (variable missing (type
-          (value-type xml)) (expr
-          (xml-step-expression
-            (group-expr
-              (xml-element-literal a))
-            (xml-step-element-children
-              (xml-name-pattern-identifier b))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref empty)
-            (constrained-type
-              (builtin-ref-type xml)
-              (value-type never))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref empty)
-            (constrained-type
-              (builtin-ref-type xml)
-              (user-defined-type xml Element))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref empty)
-            (user-defined-type xml Text)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref elements)
-            (constrained-type
-              (builtin-ref-type xml)
-              (value-type never))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref missing)
-            (constrained-type
-              (builtin-ref-type xml)
-              (value-type never))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref missing)
-            (constrained-type
-              (builtin-ref-type xml)
-              (user-defined-type xml Element)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 30:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 30:2)
+      (var-def (position 20:5 20:24)
+        (variable (position 20:5 20:24) empty (position 20:9 20:14) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (xml-sequence-literal (position 20:17 20:23)))))
+      (var-def (position 21:5 21:40)
+        (variable (position 21:5 21:40) elements (position 21:22 21:30) (type
+          (constrained-type (position 21:5 21:21)
+            (builtin-ref-type (position 21:5 21:21) xml)
+            (user-defined-type (position 21:9 21:20) xml (position 21:9 21:12) Element (position 21:13 21:20)))) (expr
+          (xml-sequence-literal (position 21:33 21:39)))))
+      (var-def (position 22:5 22:36)
+        (variable (position 22:5 22:36) missing (position 22:9 22:16) (type
+          (value-type (position 22:5 22:8) xml)) (expr
+          (xml-step-expression (position 22:19 22:35)
+            (group-expr (position 22:19 22:31)
+              (xml-element-literal (position 22:25 22:29) a))
+            (xml-step-element-children (position 22:31 22:35)
+              (xml-name-pattern-identifier b (position 22:33 22:34)))))))
+      (expression-stmt (position 24:5 24:37)
+        (invocation (position 24:5 24:36) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:35)
+            (simple-var-ref (position 24:16 24:21) empty (position 24:16 24:21))
+            (constrained-type (position 24:25 24:35)
+              (builtin-ref-type (position 24:25 24:35) xml)
+              (value-type (position 24:29 24:34) never))))))
+      (expression-stmt (position 25:5 25:43)
+        (invocation (position 25:5 25:42) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:41)
+            (simple-var-ref (position 25:16 25:21) empty (position 25:16 25:21))
+            (constrained-type (position 25:25 25:41)
+              (builtin-ref-type (position 25:25 25:41) xml)
+              (user-defined-type (position 25:29 25:40) xml (position 25:29 25:32) Element (position 25:33 25:40)))))))
+      (expression-stmt (position 26:5 26:35)
+        (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:33)
+            (simple-var-ref (position 26:16 26:21) empty (position 26:16 26:21))
+            (user-defined-type (position 26:25 26:33) xml (position 26:25 26:28) Text (position 26:29 26:33))))))
+      (expression-stmt (position 27:5 27:40)
+        (invocation (position 27:5 27:39) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:38)
+            (simple-var-ref (position 27:16 27:24) elements (position 27:16 27:24))
+            (constrained-type (position 27:28 27:38)
+              (builtin-ref-type (position 27:28 27:38) xml)
+              (value-type (position 27:32 27:37) never))))))
+      (expression-stmt (position 28:5 28:39)
+        (invocation (position 28:5 28:38) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:37)
+            (simple-var-ref (position 28:16 28:23) missing (position 28:16 28:23))
+            (constrained-type (position 28:27 28:37)
+              (builtin-ref-type (position 28:27 28:37) xml)
+              (value-type (position 28:31 28:36) never))))))
+      (expression-stmt (position 29:5 29:45)
+        (invocation (position 29:5 29:44) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:43)
+            (simple-var-ref (position 29:16 29:23) missing (position 29:16 29:23))
+            (constrained-type (position 29:27 29:43)
+              (builtin-ref-type (position 29:27 29:43) xml)
+              (user-defined-type (position 29:31 29:42) xml (position 29:31 29:34) Element (position 29:35 29:42))))))))))

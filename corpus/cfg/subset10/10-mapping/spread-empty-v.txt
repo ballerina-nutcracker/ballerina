@@ -1,87 +1,92 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable empty (type
-        (user-defined-type EmptyClosed)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable a (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (mapping-spread-field
-            (simple-var-ref empty))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref a))))
-    (var-def
-      (variable excluded (type
-        (user-defined-type NeverX)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable b (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 2))
-          (mapping-spread-field
-            (simple-var-ref excluded))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref b))))
-    (var-def
-      (variable open (type
-        (user-defined-type NeverXOpen)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal 3))))))
-    (var-def
-      (variable c (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 4))
-          (mapping-spread-field
-            (simple-var-ref open))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
-    (var-def
-      (variable nothing (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type never))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable d (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 5))
-          (mapping-spread-field
-            (simple-var-ref nothing))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
-    (var-def
-      (variable one (type
-        (user-defined-type NeverX)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable two (type
-        (user-defined-type NeverX)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable e (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref one))
-          (mapping-spread-field
-            (simple-var-ref two))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e))))
+    (var-def (position 31:5 31:28)
+      (variable (position 31:5 31:28) empty (position 31:17 31:22) (type
+        (user-defined-type (position 31:5 31:16) EmptyClosed (position 31:5 31:16))) (expr
+        (mapping-constructor-expr (position 31:25 31:27)))))
+    (var-def (position 32:5 32:30)
+      (variable (position 32:5 32:30) a (position 32:9 32:10) (expr
+        (mapping-constructor-expr (position 32:13 32:29)
+          (key-value (position 32:14 32:18)
+            (key (position 32:14 32:15)
+              (literal (position 32:14 32:15) x))
+            (literal (position 32:17 32:18) 1))
+          (mapping-spread-field (position 32:20 32:28)
+            (simple-var-ref (position 32:23 32:28) empty (position 32:23 32:28)))))))
+    (expression-stmt (position 33:5 33:19)
+      (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:17) a (position 33:16 33:17)))))
+    (var-def (position 35:5 35:26)
+      (variable (position 35:5 35:26) excluded (position 35:12 35:20) (type
+        (user-defined-type (position 35:5 35:11) NeverX (position 35:5 35:11))) (expr
+        (mapping-constructor-expr (position 35:23 35:25)))))
+    (var-def (position 36:5 36:33)
+      (variable (position 36:5 36:33) b (position 36:9 36:10) (expr
+        (mapping-constructor-expr (position 36:13 36:32)
+          (key-value (position 36:14 36:18)
+            (key (position 36:14 36:15)
+              (literal (position 36:14 36:15) x))
+            (literal (position 36:17 36:18) 2))
+          (mapping-spread-field (position 36:20 36:31)
+            (simple-var-ref (position 36:23 36:31) excluded (position 36:23 36:31)))))))
+    (expression-stmt (position 37:5 37:19)
+      (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:17) b (position 37:16 37:17)))))
+    (var-def (position 39:5 39:32)
+      (variable (position 39:5 39:32) open (position 39:16 39:20) (type
+        (user-defined-type (position 39:5 39:15) NeverXOpen (position 39:5 39:15))) (expr
+        (mapping-constructor-expr (position 39:23 39:31)
+          (key-value (position 39:24 39:30)
+            (key (position 39:24 39:27)
+              (literal (position 39:24 39:27) y))
+            (literal (position 39:29 39:30) 3))))))
+    (var-def (position 40:5 40:29)
+      (variable (position 40:5 40:29) c (position 40:9 40:10) (expr
+        (mapping-constructor-expr (position 40:13 40:28)
+          (key-value (position 40:14 40:18)
+            (key (position 40:14 40:15)
+              (literal (position 40:14 40:15) x))
+            (literal (position 40:17 40:18) 4))
+          (mapping-spread-field (position 40:20 40:27)
+            (simple-var-ref (position 40:23 40:27) open (position 40:23 40:27)))))))
+    (expression-stmt (position 41:5 41:19)
+      (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:17) c (position 41:16 41:17)))))
+    (var-def (position 43:5 43:29)
+      (variable (position 43:5 43:29) nothing (position 43:16 43:23) (type
+        (constrained-type (position 43:5 43:15)
+          (builtin-ref-type (position 43:5 43:15) map)
+          (value-type (position 43:9 43:14) never))) (expr
+        (mapping-constructor-expr (position 43:26 43:28)))))
+    (var-def (position 44:5 44:32)
+      (variable (position 44:5 44:32) d (position 44:9 44:10) (expr
+        (mapping-constructor-expr (position 44:13 44:31)
+          (key-value (position 44:14 44:18)
+            (key (position 44:14 44:15)
+              (literal (position 44:14 44:15) x))
+            (literal (position 44:17 44:18) 5))
+          (mapping-spread-field (position 44:20 44:30)
+            (simple-var-ref (position 44:23 44:30) nothing (position 44:23 44:30)))))))
+    (expression-stmt (position 45:5 45:19)
+      (invocation (position 45:5 45:18) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (simple-var-ref (position 45:16 45:17) d (position 45:16 45:17)))))
+    (var-def (position 47:5 47:21)
+      (variable (position 47:5 47:21) one (position 47:12 47:15) (type
+        (user-defined-type (position 47:5 47:11) NeverX (position 47:5 47:11))) (expr
+        (mapping-constructor-expr (position 47:18 47:20)))))
+    (var-def (position 48:5 48:21)
+      (variable (position 48:5 48:21) two (position 48:12 48:15) (type
+        (user-defined-type (position 48:5 48:11) NeverX (position 48:5 48:11))) (expr
+        (mapping-constructor-expr (position 48:18 48:20)))))
+    (var-def (position 49:5 49:30)
+      (variable (position 49:5 49:30) e (position 49:9 49:10) (expr
+        (mapping-constructor-expr (position 49:13 49:29)
+          (mapping-spread-field (position 49:14 49:20)
+            (simple-var-ref (position 49:17 49:20) one (position 49:17 49:20)))
+          (mapping-spread-field (position 49:22 49:28)
+            (simple-var-ref (position 49:25 49:28) two (position 49:25 49:28)))))))
+    (expression-stmt (position 50:5 50:19)
+      (invocation (position 50:5 50:18) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (simple-var-ref (position 50:16 50:17) e (position 50:16 50:17)))))
   )
 )

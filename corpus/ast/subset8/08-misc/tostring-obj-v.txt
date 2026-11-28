@@ -1,26 +1,28 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Box
-    (variable val (type
-      (value-type int)))
-    (function init (
-      (variable v (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access val
-            (simple-var-ref self))
-          (simple-var-ref v)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (user-defined-type Box)) (expr
-          (new (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 24:2) Box (position 19:7 19:10)
+    (variable (position 20:5 20:13) val (position 20:9 20:12) (type
+      (value-type (position 20:5 20:8) int)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:24) v (position 21:23 21:24) (type
+        (value-type (position 21:19 21:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:26 23:6)
+        (assignment (position 22:9 22:22)
+          (field-based-access (position 22:9 22:17) val (position 22:14 22:17)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+          (simple-var-ref (position 22:20 22:21) v (position 22:20 22:21))))))
+  (function (position 26:1 29:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 29:2)
+      (var-def (position 27:5 27:22)
+        (variable (position 27:5 27:22) b (position 27:9 27:10) (type
+          (user-defined-type (position 27:5 27:8) Box (position 27:5 27:8))) (expr
+          (new (position 27:13 27:21) (
+            (literal (position 27:18 27:20) 42))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) b (position 28:16 28:17))))))))

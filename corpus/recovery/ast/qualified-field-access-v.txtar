@@ -24,25 +24,26 @@ function access(xml value) {
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 1:1 23:1) access (
-    (variable (position 17:17 17:26) value (type
+  (function (position 1:1 23:1) access (position 17:10 17:16) (
+    (variable (position 17:17 17:26) value (position 17:21 17:26) (type
       (value-type (position 17:17 17:21) xml)))) (
-    (value-type (position <built-in>) null))
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
     (block-function-body (position 17:28 23:1)
       (assignment (position 18:1 19:1)
         (wildcard-binding-pattern (position 18:1 18:7))
-        (field-based-access (position 18:9 18:22) _:lang
-          (simple-var-ref (position 18:9 18:14) value)))
+        (field-based-access (position 18:9 18:22) _ (position 18:15 18:17):lang (position 18:18 18:22)
+          (simple-var-ref (position 18:9 18:14) value (position 18:9 18:14))))
       (assignment (position 19:1 20:1)
         (wildcard-binding-pattern (position 19:1 19:7))
-        (optional-field-based-access (position 19:9 19:23) _:lang
-          (simple-var-ref (position 19:9 19:14) value)))
+        (optional-field-based-access (position 19:9 19:23) _ (position 19:16 19:18):lang (position 19:19 19:23)
+          (simple-var-ref (position 19:9 19:14) value (position 19:9 19:14))))
       (assignment (position 20:1 21:1)
         (wildcard-binding-pattern (position 20:1 20:7))
-        (field-based-access (position 20:9 20:23) mod:lang
-          (simple-var-ref (position 20:9 20:14) value)))
+        (field-based-access (position 20:9 20:23) mod (position 20:15 20:18):lang (position 20:19 20:23)
+          (simple-var-ref (position 20:9 20:14) value (position 20:9 20:14))))
       (assignment (position 21:1 22:1)
         (wildcard-binding-pattern (position 21:1 21:7))
-        (field-based-access (position 21:9 21:19) lang
-          (simple-var-ref (position 21:9 21:14) value))))))
+        (field-based-access (position 21:9 21:19) lang (position 21:15 21:19)
+          (simple-var-ref (position 21:9 21:14) value (position 21:9 21:14)))))))
 -- stderr --

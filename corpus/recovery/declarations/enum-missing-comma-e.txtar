@@ -18,22 +18,23 @@
 enum Palette { RED BLUE, GREEN } // @error
 function usePalette() returns Palette { return GREEN; }
 -- ast --
-(package
-  (const RED enum-member (
-    (value-type string)) (
-    (simple-var-ref BLUE)))
-  (const GREEN enum-member (
-    (value-type string)) (
-    (literal GREEN)))
-  (type-definition Palette enum
-    (union-type
-      (user-defined-type RED)
-      (user-defined-type GREEN)))
-  (function usePalette () (
-    (user-defined-type Palette))
-    (block-function-body
-      (return
-        (simple-var-ref GREEN)))))
+(package (position unknown)
+  (const (position 17:16 17:24) RED (position 17:16 17:20) enum-member (
+    (value-type (position <built-in>) string)) (
+    (simple-var-ref (position 17:20 17:24) BLUE (position 17:20 17:24))))
+  (const (position 17:26 17:32) GREEN (position 17:26 17:32) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:26 17:32) GREEN)))
+  (type-definition (position 1:1 18:1) Palette (position 17:6 17:14) enum
+    (union-type (position 1:1 18:1)
+      (user-defined-type (position 17:16 17:20) RED (position 17:16 17:20))
+      (user-defined-type (position 17:26 17:32) GREEN (position 17:26 17:32))))
+  (function (position 18:1 19:1) usePalette (position 18:10 18:20) () (
+    (return-type-desc (position 18:31 18:39)
+      (user-defined-type (position 18:31 18:39) Palette (position 18:31 18:39))))
+    (block-function-body (position 18:39 19:1)
+      (return (position 18:41 18:55)
+        (simple-var-ref (position 18:48 18:53) GREEN (position 18:48 18:53))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: BLUE
   --> enum-missing-comma-e.bal:17:20

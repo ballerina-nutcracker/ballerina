@@ -1,45 +1,51 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type null))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (simple-var-ref sum))))
-      (expression-stmt
-        (invocation f (
-          (literal 1)
-          (literal 2))))))
-  (function sum (
-    (variable init (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable result (type
-          (value-type int)) (expr
-          (simple-var-ref init))))
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (binary-expr ..<
-          (literal 0)
-          (invocation length expr:
-            (simple-var-ref rest) ()))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref result)
-            (index-based-access
-              (simple-var-ref rest)
-              (simple-var-ref i)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 17:1 17:27) F (position 17:6 17:7)
+    (function-type (position 17:8 17:26) (
+      (function-type-param (position 17:17 17:20)
+        (value-type (position 17:17 17:20) int))
+      (function-type-param (position 17:22 17:25)
+        (value-type (position 17:22 17:25) int))) (
+      (value-type (position <built-in>) null))))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:15)
+        (variable (position 20:5 20:15) f (position 20:7 20:8) (type
+          (user-defined-type (position 20:5 20:6) F (position 20:5 20:6))) (expr
+          (simple-var-ref (position 20:11 20:14) sum (position 20:11 20:14)))))
+      (expression-stmt (position 21:5 21:13)
+        (invocation (position 21:5 21:12) f (position 21:5 21:6) (
+          (literal (position 21:7 21:8) 1)
+          (literal (position 21:10 21:11) 2))))))
+  (function (position 24:1 30:2) sum (position 24:10 24:13) (
+    (variable (position 24:14 24:22) init (position 24:18 24:22) (type
+      (value-type (position 24:14 24:17) int)))
+    (variable (position 24:24 24:35) rest (position 24:31 24:35) (type
+      (value-type (position 24:24 24:27) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:37 30:2)
+      (var-def (position 25:5 25:23)
+        (variable (position 25:5 25:23) result (position 25:9 25:15) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (simple-var-ref (position 25:18 25:22) init (position 25:18 25:22)))))
+      (foreach (position 26:5 28:6)
+        (var-def (position 26:13 26:18)
+          (variable (position 26:13 26:18) i (position 26:17 26:18) (type
+            (value-type (position 26:13 26:16) int))))
+        (binary-expr (position 26:22 26:41) ..<
+          (literal (position 26:22 26:23) 0)
+          (invocation (position 26:28 26:41) length (position 26:33 26:39) expr:
+            (simple-var-ref (position 26:28 26:32) rest (position 26:28 26:32)) ()))
+        (block-stmt (position 26:42 28:6)
+          (compound-assignment (position 27:9 27:27) +
+            (simple-var-ref (position 27:9 27:15) result (position 27:9 27:15))
+            (index-based-access (position 27:19 27:26)
+              (simple-var-ref (position 27:19 27:23) rest (position 27:19 27:23))
+              (simple-var-ref (position 27:24 27:25) i (position 27:24 27:25))))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:22) result (position 29:16 29:22))))))))

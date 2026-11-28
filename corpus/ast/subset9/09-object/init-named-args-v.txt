@@ -1,79 +1,82 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition public Listener
-    (variable path (type
-      (value-type string)))
-    (variable recursive (type
-      (value-type boolean)))
-    (function init (
-      (variable path (type
-        (value-type string)))
-      (variable recursive (type
-        (value-type boolean)) (expr
-        (literal false)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (assignment
-          (field-based-access path
-            (simple-var-ref self))
-          (simple-var-ref path))
-        (assignment
-          (field-based-access recursive
-            (simple-var-ref self))
-          (simple-var-ref recursive))))
-    (function describe () (
-      (value-type string))
-      (block-function-body
-        (return
-          (string-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 31:2) public Listener (position 19:23 19:31)
+    (variable (position 20:5 20:31) path (position 20:26 20:30) (type
+      (value-type (position 20:19 20:25) string)))
+    (variable (position 21:5 21:37) recursive (position 21:27 21:36) (type
+      (value-type (position 21:19 21:26) boolean)))
+    (function (position 23:5 26:6) init (position 23:30 23:34) (
+      (variable (position 23:35 23:46) path (position 23:42 23:46) (type
+        (value-type (position 23:35 23:41) string)))
+      (variable (position 23:48 23:73) recursive (position 23:56 23:65) (type
+        (value-type (position 23:48 23:55) boolean)) (expr
+        (literal (position 23:68 23:73) false)))) (
+      (return-type-desc (position 23:83 23:89)
+        (union-type (position 23:83 23:89)
+          (error-type (position 23:83 23:88))
+          (value-type (position 23:88 23:89) null))))
+      (block-function-body (position 23:90 26:6)
+        (assignment (position 24:9 24:26)
+          (field-based-access (position 24:9 24:18) path (position 24:14 24:18)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+          (simple-var-ref (position 24:21 24:25) path (position 24:21 24:25)))
+        (assignment (position 25:9 25:36)
+          (field-based-access (position 25:9 25:23) recursive (position 25:14 25:23)
+            (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+          (simple-var-ref (position 25:26 25:35) recursive (position 25:26 25:35)))))
+    (function (position 28:5 30:6) describe (position 28:30 28:38) () (
+      (return-type-desc (position 28:49 28:55)
+        (value-type (position 28:49 28:55) string)))
+      (block-function-body (position 28:56 30:6)
+        (return (position 29:9 29:56)
+          (string-template-literal (position 29:16 29:55)
             (template-string "")
-            (field-based-access path
-              (simple-var-ref self))
+            (field-based-access (position 29:26 29:35) path (position 29:31 29:35)
+              (simple-var-ref (position 29:26 29:30) self (position 29:26 29:30)))
             (template-string ":")
-            (field-based-access recursive
-              (simple-var-ref self))
+            (field-based-access (position 29:39 29:53) recursive (position 29:44 29:53)
+              (simple-var-ref (position 29:39 29:43) self (position 29:39 29:43)))
             (template-string ""))))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable named (type
-          (user-defined-type Listener)) (expr
-          (checked-expr
-            (new (
-              (named-arg path
-                (literal /tmp))
-              (named-arg recursive
-                (literal true))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe expr:
-            (simple-var-ref named) ()))))
-      (var-def
-        (variable mixed (type
-          (user-defined-type Listener)) (expr
-          (checked-expr
-            (new (
-              (literal /var)
-              (named-arg recursive
-                (literal true))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe expr:
-            (simple-var-ref mixed) ()))))
-      (var-def
-        (variable defaulted (type
-          (user-defined-type Listener)) (expr
-          (checked-expr
-            (new (
-              (named-arg path
-                (literal /etc))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe expr:
-            (simple-var-ref defaulted) ())))))))
+  (function (position 33:1 42:2) main (position 33:17 33:21) () (
+    (return-type-desc (position 33:32 33:38)
+      (union-type (position 33:32 33:38)
+        (error-type (position 33:32 33:37))
+        (value-type (position 33:37 33:38) null))))
+    (block-function-body (position 33:39 42:2)
+      (var-def (position 34:5 34:66)
+        (variable (position 34:5 34:66) named (position 34:14 34:19) (type
+          (user-defined-type (position 34:5 34:13) Listener (position 34:5 34:13))) (expr
+          (checked-expr (position 34:22 34:65)
+            (new (position 34:28 34:65) (
+              (named-arg (position 34:33 34:46) path (position 34:33 34:37)
+                (literal (position 34:40 34:46) /tmp))
+              (named-arg (position 34:48 34:64) recursive (position 34:48 34:57)
+                (literal (position 34:60 34:64) true))))))))
+      (expression-stmt (position 35:5 35:34)
+        (invocation (position 35:5 35:33) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:32) describe (position 35:22 35:30) expr:
+            (simple-var-ref (position 35:16 35:21) named (position 35:16 35:21)) ()))))
+      (var-def (position 37:5 37:59)
+        (variable (position 37:5 37:59) mixed (position 37:14 37:19) (type
+          (user-defined-type (position 37:5 37:13) Listener (position 37:5 37:13))) (expr
+          (checked-expr (position 37:22 37:58)
+            (new (position 37:28 37:58) (
+              (literal (position 37:33 37:39) /var)
+              (named-arg (position 37:41 37:57) recursive (position 37:41 37:50)
+                (literal (position 37:53 37:57) true))))))))
+      (expression-stmt (position 38:5 38:34)
+        (invocation (position 38:5 38:33) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:32) describe (position 38:22 38:30) expr:
+            (simple-var-ref (position 38:16 38:21) mixed (position 38:16 38:21)) ()))))
+      (var-def (position 40:5 40:52)
+        (variable (position 40:5 40:52) defaulted (position 40:14 40:23) (type
+          (user-defined-type (position 40:5 40:13) Listener (position 40:5 40:13))) (expr
+          (checked-expr (position 40:26 40:51)
+            (new (position 40:32 40:51) (
+              (named-arg (position 40:37 40:50) path (position 40:37 40:41)
+                (literal (position 40:44 40:50) /etc))))))))
+      (expression-stmt (position 41:5 41:38)
+        (invocation (position 41:5 41:37) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:36) describe (position 41:26 41:34) expr:
+            (simple-var-ref (position 41:16 41:25) defaulted (position 41:16 41:25)) ())))))))

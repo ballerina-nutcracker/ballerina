@@ -1,173 +1,190 @@
 (Box
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref q))
+      (assignment (position 59:9 59:24)
+        (field-based-access (position 59:9 59:19) value (position 59:14 59:19)
+          (simple-var-ref (position 59:9 59:13) self (position 59:9 59:13)))
+        (simple-var-ref (position 59:22 59:23) q (position 59:22 59:23)))
     )
   )
 )
 (basePoint
   (bb0 () ()
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 1))
-      (key-value
-        (literal y)
-        (literal 2)))
+    (mapping-constructor-expr (position 37:48 37:60)
+      (key-value (position 37:49 37:53)
+        (key (position 37:49 37:50)
+          (literal (position 37:49 37:50) x))
+        (literal (position 37:52 37:53) 1))
+      (key-value (position 37:55 37:59)
+        (key (position 37:55 37:56)
+          (literal (position 37:55 37:56) y))
+        (literal (position 37:58 37:59) 2)))
   )
 )
 (chained
   (bb0 () ()
-    (simple-var-ref r)
+    (simple-var-ref (position 43:97 43:98) r (position 43:97 43:98))
   )
 )
 (fresh
   (bb0 () ()
-    (assignment
-      (index-based-access
-        (simple-var-ref m)
-        (literal size))
-      (invocation lang.map length (
-        (simple-var-ref m))))
-    (return
-      (simple-var-ref m))
+    (assignment (position 50:5 50:28)
+      (index-based-access (position 50:5 50:14)
+        (simple-var-ref (position 50:5 50:6) m (position 50:5 50:6))
+        (literal (position 50:7 50:13) size))
+      (invocation (position 50:17 50:27) lang.map (position 50:17 50:27) length (position 50:19 50:25) (
+        (simple-var-ref (position 50:17 50:18) m (position 50:17 50:18)))))
+    (return (position 51:5 51:14)
+      (simple-var-ref (position 51:12 51:13) m (position 51:12 51:13)))
   )
 )
 (fromCall
   (bb0 () ()
-    (simple-var-ref p)
+    (simple-var-ref (position 46:72 46:73) p (position 46:72 46:73))
   )
 )
 (fromPrevious
   (bb0 () ()
-    (simple-var-ref q)
+    (simple-var-ref (position 40:68 40:69) q (position 40:68 40:69))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Point)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal y)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromPrevious (
-          (simple-var-ref p) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromPrevious (
-          (simple-var-ref p)
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 3))
-            (key-value
-              (literal y)
-              (literal 4))
-            (key-value
-              (literal z)
-              (literal 5))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation chained (
-          (simple-var-ref p) <default> <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation chained (
-          (simple-var-ref p)
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 6))
-            (key-value
-              (literal y)
-              (literal 7))
-            (key-value
-              (literal z)
-              (literal 8))) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation chained (
-          (simple-var-ref p) <default>
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 9))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromCall ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromCall ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromCall (
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 0))
-            (key-value
-              (literal y)
-              (literal 0))
-            (key-value
-              (literal z)
-              (literal 0))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref defaultEvaluations))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fresh (
-          (simple-var-ref p) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fresh (
-          (simple-var-ref p) <default>)))))
-    (var-def
-      (variable defaulted (type
-        (user-defined-type Box)) (expr
-        (new (
-          (simple-var-ref p) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref defaulted)))))
-    (var-def
-      (variable supplied (type
-        (user-defined-type Box)) (expr
-        (new (
-          (simple-var-ref p)
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 11))
-            (key-value
-              (literal y)
-              (literal 12))
-            (key-value
-              (literal z)
-              (literal 13))))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref supplied)))))
+    (var-def (position 64:5 64:28)
+      (variable (position 64:5 64:28) p (position 64:11 64:12) (type
+        (user-defined-type (position 64:5 64:10) Point (position 64:5 64:10))) (expr
+        (mapping-constructor-expr (position 64:15 64:27)
+          (key-value (position 64:16 64:20)
+            (key (position 64:16 64:17)
+              (literal (position 64:16 64:17) x))
+            (literal (position 64:19 64:20) 1))
+          (key-value (position 64:22 64:26)
+            (key (position 64:22 64:23)
+              (literal (position 64:22 64:23) y))
+            (literal (position 64:25 64:26) 2))))))
+    (expression-stmt (position 66:5 66:33)
+      (invocation (position 66:5 66:32) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (invocation (position 66:16 66:31) fromPrevious (position 66:16 66:28) (
+          (simple-var-ref (position 66:29 66:30) p (position 66:29 66:30)) <default> (position 66:16 66:31))))))
+    (expression-stmt (position 67:5 67:53)
+      (invocation (position 67:5 67:52) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (invocation (position 67:16 67:51) fromPrevious (position 67:16 67:28) (
+          (simple-var-ref (position 67:29 67:30) p (position 67:29 67:30))
+          (mapping-constructor-expr (position 67:32 67:50)
+            (key-value (position 67:33 67:37)
+              (key (position 67:33 67:34)
+                (literal (position 67:33 67:34) x))
+              (literal (position 67:36 67:37) 3))
+            (key-value (position 67:39 67:43)
+              (key (position 67:39 67:40)
+                (literal (position 67:39 67:40) y))
+              (literal (position 67:42 67:43) 4))
+            (key-value (position 67:45 67:49)
+              (key (position 67:45 67:46)
+                (literal (position 67:45 67:46) z))
+              (literal (position 67:48 67:49) 5))))))))
+    (expression-stmt (position 69:5 69:28)
+      (invocation (position 69:5 69:27) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (invocation (position 69:16 69:26) chained (position 69:16 69:23) (
+          (simple-var-ref (position 69:24 69:25) p (position 69:24 69:25)) <default> (position 69:16 69:26) <default> (position 69:16 69:26))))))
+    (expression-stmt (position 70:5 70:48)
+      (invocation (position 70:5 70:47) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (invocation (position 70:16 70:46) chained (position 70:16 70:23) (
+          (simple-var-ref (position 70:24 70:25) p (position 70:24 70:25))
+          (mapping-constructor-expr (position 70:27 70:45)
+            (key-value (position 70:28 70:32)
+              (key (position 70:28 70:29)
+                (literal (position 70:28 70:29) x))
+              (literal (position 70:31 70:32) 6))
+            (key-value (position 70:34 70:38)
+              (key (position 70:34 70:35)
+                (literal (position 70:34 70:35) y))
+              (literal (position 70:37 70:38) 7))
+            (key-value (position 70:40 70:44)
+              (key (position 70:40 70:41)
+                (literal (position 70:40 70:41) z))
+              (literal (position 70:43 70:44) 8))) <default> (position 70:16 70:46))))))
+    (expression-stmt (position 71:5 71:40)
+      (invocation (position 71:5 71:39) io (position 71:5 71:7) println (position 71:8 71:15) (
+        (invocation (position 71:16 71:38) chained (position 71:16 71:23) (
+          (simple-var-ref (position 71:24 71:25) p (position 71:24 71:25)) <default> (position 71:16 71:38)
+          (mapping-constructor-expr (position 71:31 71:37)
+            (key-value (position 71:32 71:36)
+              (key (position 71:32 71:33)
+                (literal (position 71:32 71:33) a))
+              (literal (position 71:35 71:36) 9))))))))
+    (expression-stmt (position 73:5 73:28)
+      (invocation (position 73:5 73:27) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (invocation (position 73:16 73:26) fromCall (position 73:16 73:24) ( <default> (position 73:16 73:26))))))
+    (expression-stmt (position 74:5 74:28)
+      (invocation (position 74:5 74:27) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (invocation (position 74:16 74:26) fromCall (position 74:16 74:24) ( <default> (position 74:16 74:26))))))
+    (expression-stmt (position 75:5 75:46)
+      (invocation (position 75:5 75:45) io (position 75:5 75:7) println (position 75:8 75:15) (
+        (invocation (position 75:16 75:44) fromCall (position 75:16 75:24) (
+          (mapping-constructor-expr (position 75:25 75:43)
+            (key-value (position 75:26 75:30)
+              (key (position 75:26 75:27)
+                (literal (position 75:26 75:27) x))
+              (literal (position 75:29 75:30) 0))
+            (key-value (position 75:32 75:36)
+              (key (position 75:32 75:33)
+                (literal (position 75:32 75:33) y))
+              (literal (position 75:35 75:36) 0))
+            (key-value (position 75:38 75:42)
+              (key (position 75:38 75:39)
+                (literal (position 75:38 75:39) z))
+              (literal (position 75:41 75:42) 0))))))))
+    (expression-stmt (position 76:5 76:36)
+      (invocation (position 76:5 76:35) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (simple-var-ref (position 76:16 76:34) defaultEvaluations (position 76:16 76:34)))))
+    (expression-stmt (position 78:5 78:26)
+      (invocation (position 78:5 78:25) io (position 78:5 78:7) println (position 78:8 78:15) (
+        (invocation (position 78:16 78:24) fresh (position 78:16 78:21) (
+          (simple-var-ref (position 78:22 78:23) p (position 78:22 78:23)) <default> (position 78:16 78:24))))))
+    (expression-stmt (position 79:5 79:26)
+      (invocation (position 79:5 79:25) io (position 79:5 79:7) println (position 79:8 79:15) (
+        (invocation (position 79:16 79:24) fresh (position 79:16 79:21) (
+          (simple-var-ref (position 79:22 79:23) p (position 79:22 79:23)) <default> (position 79:16 79:24))))))
+    (var-def (position 81:5 81:29)
+      (variable (position 81:5 81:29) defaulted (position 81:9 81:18) (type
+        (user-defined-type (position 81:5 81:8) Box (position 81:5 81:8))) (expr
+        (new (position 81:21 81:28) (
+          (simple-var-ref (position 81:26 81:27) p (position 81:26 81:27)) <default> (position 81:21 81:28))))))
+    (expression-stmt (position 82:5 82:33)
+      (invocation (position 82:5 82:32) io (position 82:5 82:7) println (position 82:8 82:15) (
+        (field-based-access (position 82:16 82:31) value (position 82:26 82:31)
+          (simple-var-ref (position 82:16 82:25) defaulted (position 82:16 82:25))))))
+    (var-def (position 84:5 84:51)
+      (variable (position 84:5 84:51) supplied (position 84:9 84:17) (type
+        (user-defined-type (position 84:5 84:8) Box (position 84:5 84:8))) (expr
+        (new (position 84:20 84:50) (
+          (simple-var-ref (position 84:25 84:26) p (position 84:25 84:26))
+          (mapping-constructor-expr (position 84:28 84:49)
+            (key-value (position 84:29 84:34)
+              (key (position 84:29 84:30)
+                (literal (position 84:29 84:30) x))
+              (literal (position 84:32 84:34) 11))
+            (key-value (position 84:36 84:41)
+              (key (position 84:36 84:37)
+                (literal (position 84:36 84:37) y))
+              (literal (position 84:39 84:41) 12))
+            (key-value (position 84:43 84:48)
+              (key (position 84:43 84:44)
+                (literal (position 84:43 84:44) z))
+              (literal (position 84:46 84:48) 13))))))))
+    (expression-stmt (position 85:5 85:32)
+      (invocation (position 85:5 85:31) io (position 85:5 85:7) println (position 85:8 85:15) (
+        (field-based-access (position 85:16 85:30) value (position 85:25 85:30)
+          (simple-var-ref (position 85:16 85:24) supplied (position 85:16 85:24))))))
   )
 )
 (nextTag
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref defaultEvaluations)
-      (literal 1))
-    (return
-      (simple-var-ref defaultEvaluations))
+    (compound-assignment (position 33:5 33:29) +
+      (simple-var-ref (position 33:5 33:23) defaultEvaluations (position 33:5 33:23))
+      (literal (position 33:27 33:28) 1))
+    (return (position 34:5 34:31)
+      (simple-var-ref (position 34:12 34:30) defaultEvaluations (position 34:12 34:30)))
   )
 )

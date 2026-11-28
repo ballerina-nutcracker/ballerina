@@ -1,190 +1,208 @@
-(package
-  (import-package ballerina io (as io))
-  (variable modulePoint (type
-    (intersection-type
-      (user-defined-type Point)
-      (value-type readonly))))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition P3
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
-      (field z
-        (value-type int))))
-  (type-definition Defaulted
-    (record-type
-      (field base
-        (user-defined-type Point)
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))))
-      (field full
-        (user-defined-type P3)
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))
-          (key-value
-            (literal z)
-            (literal 4))))))
-  (class-definition Box
-    (variable initial (type
-      (user-defined-type P3)))
-    (variable value (type
-      (user-defined-type P3)))
-    (function init (
-      (variable p (type
-        (user-defined-type P3)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))
-          (key-value
-            (literal z)
-            (literal 3)))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal initial))
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref modulePoint))
-            (key-value
-              (literal z)
-              (literal 2))))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref p)))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref modulePoint)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal y)
-            (literal 2))))))
-  (function defaulted (
-    (variable p (type
-      (user-defined-type P3)) (expr
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (simple-var-ref modulePoint))
-        (key-value
-          (literal z)
-          (literal 1)))))) (
-    (user-defined-type P3))
-    (expr-function-body
-      (simple-var-ref p)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$0 ()))))
-          (invocation defaulted (
-            (simple-var-ref $desugar$0)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation defaulted (
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 5))
-              (key-value
-                (literal y)
-                (literal 6))
-              (key-value
-                (literal z)
-                (literal 7))))))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation $default$1 ()))))
-      (var-def
-        (variable box (type
-          (user-defined-type Box)) (expr
-          (new (
-            (simple-var-ref $desugar$1))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref box)
-            (literal initial)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref box)
-            (literal value)))))
-      (var-def
-        (variable supplied (type
-          (user-defined-type Box)) (expr
-          (new (
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 8))
-              (key-value
-                (literal y)
-                (literal 9))
-              (key-value
-                (literal z)
-                (literal 10))))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref supplied)
-            (literal value)))))
-      (var-def
-        (variable fields (type
-          (user-defined-type Defaulted)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref fields))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))
-          (key-value
-            (literal z)
-            (literal 1))))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))
-          (key-value
-            (literal z)
-            (literal 3))))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref modulePoint))
-          (key-value
-            (literal z)
-            (literal 4)))))))
+(package (position unknown)
+  (import-package (position 23:1 23:21) ballerina (position 23:8 23:18) io (position 23:18 23:20) (as io (position 23:18 23:20)))
+  (variable (position 36:1 36:51) modulePoint (position 36:24 36:35) (type
+    (intersection-type (position 36:7 36:23)
+      (user-defined-type (position 36:7 36:12) Point (position 36:7 36:12))
+      (value-type (position 36:15 36:23) readonly))))
+  (type-definition (position 25:1 28:4) Point (position 25:6 25:11)
+    (record-type (position 25:12 28:3)
+      (field (position 26:5 26:11) x
+        (value-type (position 26:5 26:8) int))
+      (field (position 27:5 27:11) y
+        (value-type (position 27:5 27:8) int))))
+  (type-definition (position 30:1 34:4) P3 (position 30:6 30:8)
+    (record-type (position 30:9 34:3)
+      (field (position 31:5 31:11) x
+        (value-type (position 31:5 31:8) int))
+      (field (position 32:5 32:11) y
+        (value-type (position 32:5 32:8) int))
+      (field (position 33:5 33:11) z
+        (value-type (position 33:5 33:8) int))))
+  (type-definition (position 49:1 52:4) Defaulted (position 49:6 49:15)
+    (record-type (position 49:16 52:3)
+      (field (position 50:5 50:35) base
+        (user-defined-type (position 50:5 50:10) Point (position 50:5 50:10))
+        (mapping-constructor-expr (position 50:18 50:34)
+          (mapping-spread-field (position 50:19 50:33)
+            (simple-var-ref (position 50:22 50:33) modulePoint (position 50:22 50:33)))))
+      (field (position 51:5 51:38) full
+        (user-defined-type (position 51:5 51:7) P3 (position 51:5 51:7))
+        (mapping-constructor-expr (position 51:15 51:37)
+          (mapping-spread-field (position 51:16 51:30)
+            (simple-var-ref (position 51:19 51:30) modulePoint (position 51:19 51:30)))
+          (key-value (position 51:32 51:36)
+            (key (position 51:32 51:33)
+              (literal (position 51:32 51:33) z))
+            (literal (position 51:35 51:36) 4))))))
+  (class-definition (position 40:1 47:2) Box (position 40:7 40:10)
+    (variable (position 41:5 41:41) initial (position 41:8 41:15) (type
+      (user-defined-type (position 41:5 41:7) P3 (position 41:5 41:7))))
+    (variable (position 42:5 42:14) value (position 42:8 42:13) (type
+      (user-defined-type (position 42:5 42:7) P3 (position 42:5 42:7))))
+    (function (position 44:5 46:6) init (position 44:14 44:18) (
+      (variable (position 44:19 44:48) p (position 44:22 44:23) (type
+        (user-defined-type (position 44:19 44:21) P3 (position 44:19 44:21))) (expr
+        (mapping-constructor-expr (position 44:26 44:48)
+          (mapping-spread-field (position 44:27 44:41)
+            (simple-var-ref (position 44:30 44:41) modulePoint (position 44:30 44:41)))
+          (key-value (position 44:43 44:47)
+            (key (position 44:43 44:44)
+              (literal (position 44:43 44:44) z))
+            (literal (position 44:46 44:47) 3)))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 44:50 46:6)
+        (assignment (position 41:18 41:40)
+          (index-based-access (position 41:18 41:40)
+            (simple-var-ref (position 41:18 41:40) self (position <built-in>))
+            (literal (position 41:18 41:40) initial))
+          (mapping-constructor-expr (position 41:18 41:40)
+            (mapping-spread-field (position 41:19 41:33)
+              (simple-var-ref (position 41:22 41:33) modulePoint (position 41:22 41:33)))
+            (key-value (position 41:35 41:39)
+              (key (position 41:35 41:36)
+                (literal (position 41:35 41:36) z))
+              (literal (position 41:38 41:39) 2))))
+        (assignment (position 45:9 45:24)
+          (index-based-access (position 45:9 45:19)
+            (simple-var-ref (position 45:9 45:13) self (position 45:9 45:13))
+            (literal (position 45:9 45:19) value))
+          (simple-var-ref (position 45:22 45:23) p (position 45:22 45:23))))))
+  (function (position 36:38 36:50) init (position <built-in>) () ()
+    (block-function-body (position 36:38 36:50)
+      (assignment (position 36:38 36:50)
+        (simple-var-ref (position 36:38 36:50) modulePoint (position 36:24 36:35))
+        (mapping-constructor-expr (position 36:38 36:50)
+          (key-value (position 36:39 36:43)
+            (key (position 36:39 36:40)
+              (literal (position 36:39 36:40) x))
+            (literal (position 36:42 36:43) 1))
+          (key-value (position 36:45 36:49)
+            (key (position 36:45 36:46)
+              (literal (position 36:45 36:46) y))
+            (literal (position 36:48 36:49) 2))))))
+  (function (position 38:1 38:67) defaulted (position 38:10 38:19) (
+    (variable (position 38:20 38:49) p (position 38:23 38:24) (type
+      (user-defined-type (position 38:20 38:22) P3 (position 38:20 38:22))) (expr
+      (mapping-constructor-expr (position 38:27 38:49)
+        (mapping-spread-field (position 38:28 38:42)
+          (simple-var-ref (position 38:31 38:42) modulePoint (position 38:31 38:42)))
+        (key-value (position 38:44 38:48)
+          (key (position 38:44 38:45)
+            (literal (position 38:44 38:45) z))
+          (literal (position 38:47 38:48) 1)))))) (
+    (return-type-desc (position 38:59 38:61)
+      (user-defined-type (position 38:59 38:61) P3 (position 38:59 38:61))))
+    (expr-function-body (position 38:62 38:67)
+      (simple-var-ref (position 38:65 38:66) p (position 38:65 38:66))))
+  (function (position 54:1 67:2) main (position 54:17 54:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 54:24 67:2)
+      (expression-stmt (position 55:5 55:29)
+        (invocation (position 55:5 55:28) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (expression-thunk (position 55:16 55:27)
+          (var-def (position 55:16 55:27)
+            (variable (position 55:16 55:27) $desugar$0 (position <built-in>) (expr
+              (invocation (position 55:16 55:27) $default$0 (position <built-in>) ()))))
+          (invocation (position 55:16 55:27) defaulted (position 55:16 55:25) (
+            (simple-var-ref (position 55:16 55:27) $desugar$0 (position <built-in>))))))))
+      (expression-stmt (position 56:5 56:47)
+        (invocation (position 56:5 56:46) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:45) defaulted (position 56:16 56:25) (
+            (mapping-constructor-expr (position 56:26 56:44)
+              (key-value (position 56:27 56:31)
+                (key (position 56:27 56:28)
+                  (literal (position 56:27 56:28) x))
+                (literal (position 56:30 56:31) 5))
+              (key-value (position 56:33 56:37)
+                (key (position 56:33 56:34)
+                  (literal (position 56:33 56:34) y))
+                (literal (position 56:36 56:37) 6))
+              (key-value (position 56:39 56:43)
+                (key (position 56:39 56:40)
+                  (literal (position 56:39 56:40) z))
+                (literal (position 56:42 56:43) 7))))))))
+      (var-def (position 58:15 58:18)
+        (variable (position 58:15 58:18) $desugar$1 (position <built-in>) (expr
+          (invocation (position 58:15 58:18) $default$1 (position <built-in>) ()))))
+      (var-def (position 58:5 58:19)
+        (variable (position 58:5 58:19) box (position 58:9 58:12) (type
+          (user-defined-type (position 58:5 58:8) Box (position 58:5 58:8))) (expr
+          (new (position 58:15 58:18) (
+            (simple-var-ref (position 58:15 58:18) $desugar$1 (position <built-in>)))))))
+      (expression-stmt (position 59:5 59:29)
+        (invocation (position 59:5 59:28) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (index-based-access (position 59:16 59:27)
+            (simple-var-ref (position 59:16 59:19) box (position 59:16 59:19))
+            (literal (position 59:16 59:27) initial)))))
+      (expression-stmt (position 60:5 60:27)
+        (invocation (position 60:5 60:26) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (index-based-access (position 60:16 60:25)
+            (simple-var-ref (position 60:16 60:19) box (position 60:16 60:19))
+            (literal (position 60:16 60:25) value)))))
+      (var-def (position 62:5 62:46)
+        (variable (position 62:5 62:46) supplied (position 62:9 62:17) (type
+          (user-defined-type (position 62:5 62:8) Box (position 62:5 62:8))) (expr
+          (new (position 62:20 62:45) (
+            (mapping-constructor-expr (position 62:25 62:44)
+              (key-value (position 62:26 62:30)
+                (key (position 62:26 62:27)
+                  (literal (position 62:26 62:27) x))
+                (literal (position 62:29 62:30) 8))
+              (key-value (position 62:32 62:36)
+                (key (position 62:32 62:33)
+                  (literal (position 62:32 62:33) y))
+                (literal (position 62:35 62:36) 9))
+              (key-value (position 62:38 62:43)
+                (key (position 62:38 62:39)
+                  (literal (position 62:38 62:39) z))
+                (literal (position 62:41 62:43) 10))))))))
+      (expression-stmt (position 63:5 63:32)
+        (invocation (position 63:5 63:31) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (index-based-access (position 63:16 63:30)
+            (simple-var-ref (position 63:16 63:24) supplied (position 63:16 63:24))
+            (literal (position 63:16 63:30) value)))))
+      (var-def (position 65:5 65:27)
+        (variable (position 65:5 65:27) fields (position 65:15 65:21) (type
+          (user-defined-type (position 65:5 65:14) Defaulted (position 65:5 65:14))) (expr
+          (mapping-constructor-expr (position 65:24 65:26)))))
+      (expression-stmt (position 66:5 66:24)
+        (invocation (position 66:5 66:23) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (simple-var-ref (position 66:16 66:22) fields (position 66:16 66:22)))))))
+  (function (position 38:27 38:49) $default$0 (position 38:27 38:49) () ()
+    (block-function-body (position 38:27 38:49)
+      (return (position 38:27 38:49)
+        (mapping-constructor-expr (position 38:27 38:49)
+          (mapping-spread-field (position 38:28 38:42)
+            (simple-var-ref (position 38:31 38:42) modulePoint (position 38:31 38:42)))
+          (key-value (position 38:44 38:48)
+            (key (position 38:44 38:45)
+              (literal (position 38:44 38:45) z))
+            (literal (position 38:47 38:48) 1))))))
+  (function (position 44:26 44:48) $default$1 (position 44:26 44:48) () ()
+    (block-function-body (position 44:26 44:48)
+      (return (position 44:26 44:48)
+        (mapping-constructor-expr (position 44:26 44:48)
+          (mapping-spread-field (position 44:27 44:41)
+            (simple-var-ref (position 44:30 44:41) modulePoint (position 44:30 44:41)))
+          (key-value (position 44:43 44:47)
+            (key (position 44:43 44:44)
+              (literal (position 44:43 44:44) z))
+            (literal (position 44:46 44:47) 3))))))
+  (function (position 50:18 50:34) $default$2 (position 50:18 50:34) () ()
+    (block-function-body (position 50:18 50:34)
+      (return (position 50:18 50:34)
+        (mapping-constructor-expr (position 50:18 50:34)
+          (mapping-spread-field (position 50:19 50:33)
+            (simple-var-ref (position 50:22 50:33) modulePoint (position 50:22 50:33)))))))
+  (function (position 51:15 51:37) $default$3 (position 51:15 51:37) () ()
+    (block-function-body (position 51:15 51:37)
+      (return (position 51:15 51:37)
+        (mapping-constructor-expr (position 51:15 51:37)
+          (mapping-spread-field (position 51:16 51:30)
+            (simple-var-ref (position 51:19 51:30) modulePoint (position 51:19 51:30)))
+          (key-value (position 51:32 51:36)
+            (key (position 51:32 51:33)
+              (literal (position 51:32 51:33) z))
+            (literal (position 51:35 51:36) 4)))))))

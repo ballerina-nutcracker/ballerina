@@ -1,50 +1,51 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Later
-    (record-type
-      (field x
-        (value-type int)
-        (simple-var-ref STEP2))))
-  (type-definition Alias
-    (user-defined-type Later))
-  (type-definition Inline
-    (record-type
-      (field nested
-        (record-type
-          (field y
-            (value-type int)
-            (simple-var-ref STEP1)))
-        (mapping-constructor-expr))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":6}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":6}))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (literal {"nested":{"y":3}})
-              (literal nested))
-            (literal y)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (literal {"x":6})
-            (literal {"x":6})))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (numeric-literal 6))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (numeric-literal 3)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 22:1 24:4) Later (position 22:6 22:11)
+    (record-type (position 22:12 24:3)
+      (field (position 23:5 23:19) x
+        (value-type (position 23:5 23:8) int)
+        (simple-var-ref (position 23:13 23:18) STEP2 (position 23:13 23:18)))))
+  (type-definition (position 26:1 26:18) Alias (position 26:6 26:11)
+    (user-defined-type (position 26:12 26:17) Later (position 26:12 26:17)))
+  (type-definition (position 28:1 30:4) Inline (position 28:6 28:12)
+    (record-type (position 28:13 30:3)
+      (field (position 29:5 29:43) nested
+        (record-type (position 29:5 29:30)
+          (field (position 29:14 29:28) y
+            (value-type (position 29:14 29:17) int)
+            (simple-var-ref (position 29:22 29:27) STEP1 (position 29:22 29:27))))
+        (mapping-constructor-expr (position 29:40 29:42)))))
+  (function (position 35:1 40:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 40:2)
+      (expression-stmt (position 36:5 36:19)
+        (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (literal (position 36:16 36:17) {"x":6}))))
+      (expression-stmt (position 37:5 37:19)
+        (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (literal (position 37:16 37:17) {"x":6}))))
+      (expression-stmt (position 38:5 38:28)
+        (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (index-based-access (position 38:16 38:26)
+            (index-based-access (position 38:16 38:24)
+              (literal (position 38:16 38:17) {"nested":{"y":3}})
+              (literal (position 38:16 38:24) nested))
+            (literal (position 38:16 38:26) y)))))
+      (expression-stmt (position 39:5 39:24)
+        (invocation (position 39:5 39:23) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (binary-expr (position 39:16 39:22) ==
+            (literal (position 39:16 39:17) {"x":6})
+            (literal (position 39:21 39:22) {"x":6})))))))
+  (function (position 23:13 23:18) $default$0 (position 23:13 23:18) () ()
+    (block-function-body (position 23:13 23:18)
+      (return (position 23:13 23:18)
+        (numeric-literal (position 23:13 23:18) 6))))
+  (function (position 29:40 29:42) $default$1 (position 29:40 29:42) () ()
+    (block-function-body (position 29:40 29:42)
+      (return (position 29:40 29:42)
+        (mapping-constructor-expr (position 29:40 29:42)))))
+  (function (position 29:22 29:27) $default$2 (position 29:22 29:27) () ()
+    (block-function-body (position 29:22 29:27)
+      (return (position 29:22 29:27)
+        (numeric-literal (position 29:22 29:27) 3)))))

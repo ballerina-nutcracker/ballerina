@@ -1,30 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable counter (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function inc () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref counter)
-            (binary-expr +
-              (simple-var-ref counter)
-              (literal 1)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation inc ()))
-      (expression-stmt
-        (invocation inc ()))
-      (expression-stmt
-        (invocation inc ()))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref counter)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:26) counter (position 19:14 19:21) (type
+    (value-type (position 19:10 19:13) int)) (expr
+    (literal (position 19:24 19:25) 0)))
+  (function (position 21:1 25:2) inc (position 21:10 21:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:16 25:2)
+      (lock (position 22:5 24:6)
+        (block-stmt (position 22:10 24:6)
+          (assignment (position 23:9 23:31)
+            (simple-var-ref (position 23:9 23:16) counter (position 23:9 23:16))
+            (binary-expr (position 23:19 23:30) +
+              (simple-var-ref (position 23:19 23:26) counter (position 23:19 23:26))
+              (literal (position 23:29 23:30) 1)))))))
+  (function (position 27:1 34:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 34:2)
+      (expression-stmt (position 28:5 28:11)
+        (invocation (position 28:5 28:10) inc (position 28:5 28:8) ()))
+      (expression-stmt (position 29:5 29:11)
+        (invocation (position 29:5 29:10) inc (position 29:5 29:8) ()))
+      (expression-stmt (position 30:5 30:11)
+        (invocation (position 30:5 30:10) inc (position 30:5 30:8) ()))
+      (lock (position 31:5 33:6)
+        (block-stmt (position 31:10 33:6)
+          (expression-stmt (position 32:9 32:29)
+            (invocation (position 32:9 32:28) io (position 32:9 32:11) println (position 32:12 32:19) (
+              (simple-var-ref (position 32:20 32:27) counter (position 32:20 32:27))))))))))

@@ -1,30 +1,31 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (user-defined-type Doubled)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (simple-var-ref d)))))
-    (var-def
-      (variable e (type
-        (user-defined-type Doubled)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal n)
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (simple-var-ref e)))))
+    (var-def (position 33:5 33:20)
+      (variable (position 33:5 33:20) d (position 33:13 33:14) (type
+        (user-defined-type (position 33:5 33:12) Doubled (position 33:5 33:12))) (expr
+        (mapping-constructor-expr (position 33:17 33:19)))))
+    (expression-stmt (position 34:5 34:21)
+      (invocation (position 34:5 34:20) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (field-based-access (position 34:16 34:19) n (position 34:18 34:19)
+          (simple-var-ref (position 34:16 34:17) d (position 34:16 34:17))))))
+    (var-def (position 36:5 36:24)
+      (variable (position 36:5 36:24) e (position 36:13 36:14) (type
+        (user-defined-type (position 36:5 36:12) Doubled (position 36:5 36:12))) (expr
+        (mapping-constructor-expr (position 36:17 36:23)
+          (key-value (position 36:18 36:22)
+            (key (position 36:18 36:19)
+              (literal (position 36:18 36:19) n))
+            (literal (position 36:21 36:22) 3))))))
+    (expression-stmt (position 37:5 37:21)
+      (invocation (position 37:5 37:20) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (field-based-access (position 37:16 37:19) n (position 37:18 37:19)
+          (simple-var-ref (position 37:16 37:17) e (position 37:16 37:17))))))
   )
 )
 (twice
   (bb0 () ()
-    (binary-expr *
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 26:47 26:52) *
+      (simple-var-ref (position 26:47 26:48) x (position 26:47 26:48))
+      (literal (position 26:51 26:52) 2))
   )
 )

@@ -1,139 +1,147 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition Tagged
-    (record-type
-      (field kind
-        (finite-type
-          (literal a)))))
-  (type-definition ReadonlyId
-    (record-type
-      (field id readonly
-        (value-type int))
-      (field name
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable empty (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref empty))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref empty)
-            (record-type)))))
-      (var-def
-        (variable nothing (type
-          (record-type)) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable emptySpread (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref nothing))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref emptySpread))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref emptySpread)
-            (record-type)))))
-      (var-def
-        (variable literal (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal kind)
-              (literal a))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref literal)
-            (record-type
-              (field kind
-                (value-type string)))))))
-      (var-def
-        (variable tagged (type
-          (user-defined-type Tagged)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal kind)
-              (literal a))))))
-      (var-def
-        (variable spreadSingleton (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref tagged))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref spreadSingleton)
-            (record-type
-              (field kind
-                (finite-type
-                  (literal a))))))))
-      (var-def
-        (variable p (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (var-def
-        (variable withReadonly (expr
-          (mapping-constructor-expr
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 26:4) Tagged (position 24:6 24:12)
+    (record-type (position 24:13 26:3)
+      (field (position 25:5 25:14) kind
+        (finite-type (position 25:5 25:8)
+          (literal (position 25:5 25:8) a)))))
+  (type-definition (position 28:1 31:4) ReadonlyId (position 28:6 28:16)
+    (record-type (position 28:17 31:3)
+      (field (position 29:5 29:21) id readonly
+        (value-type (position 29:14 29:17) int))
+      (field (position 30:5 30:17) name
+        (value-type (position 30:5 30:11) string))))
+  (function (position 33:1 63:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 63:2)
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) empty (position 34:9 34:14) (expr
+          (mapping-constructor-expr (position 34:17 34:19)))))
+      (expression-stmt (position 35:5 35:23)
+        (invocation (position 35:5 35:22) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:21) empty (position 35:16 35:21)))))
+      (expression-stmt (position 36:5 36:38)
+        (invocation (position 36:5 36:37) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (type-test-expr is (position 36:16 36:36)
+            (simple-var-ref (position 36:16 36:21) empty (position 36:16 36:21))
+            (record-type (position 36:25 36:36))))))
+      (var-def (position 38:5 38:30)
+        (variable (position 38:5 38:30) nothing (position 38:17 38:24) (type
+          (record-type (position 38:5 38:16))) (expr
+          (mapping-constructor-expr (position 38:27 38:29)))))
+      (var-def (position 39:5 39:36)
+        (variable (position 39:5 39:36) emptySpread (position 39:9 39:20) (expr
+          (mapping-constructor-expr (position 39:23 39:35)
+            (mapping-spread-field (position 39:24 39:34)
+              (simple-var-ref (position 39:27 39:34) nothing (position 39:27 39:34)))))))
+      (expression-stmt (position 40:5 40:29)
+        (invocation (position 40:5 40:28) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:27) emptySpread (position 40:16 40:27)))))
+      (expression-stmt (position 41:5 41:44)
+        (invocation (position 41:5 41:43) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:42)
+            (simple-var-ref (position 41:16 41:27) emptySpread (position 41:16 41:27))
+            (record-type (position 41:31 41:42))))))
+      (var-def (position 45:5 45:31)
+        (variable (position 45:5 45:31) literal (position 45:9 45:16) (expr
+          (mapping-constructor-expr (position 45:19 45:30)
+            (key-value (position 45:20 45:29)
+              (key (position 45:20 45:24)
+                (literal (position 45:20 45:24) kind))
+              (literal (position 45:26 45:29) a))))))
+      (expression-stmt (position 46:5 46:54)
+        (invocation (position 46:5 46:53) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:52)
+            (simple-var-ref (position 46:16 46:23) literal (position 46:16 46:23))
+            (record-type (position 46:27 46:52)
+              (field (position 46:37 46:49) kind
+                (value-type (position 46:37 46:43) string)))))))
+      (var-def (position 48:5 48:33)
+        (variable (position 48:5 48:33) tagged (position 48:12 48:18) (type
+          (user-defined-type (position 48:5 48:11) Tagged (position 48:5 48:11))) (expr
+          (mapping-constructor-expr (position 48:21 48:32)
+            (key-value (position 48:22 48:31)
+              (key (position 48:22 48:26)
+                (literal (position 48:22 48:26) kind))
+              (literal (position 48:28 48:31) a))))))
+      (var-def (position 49:5 49:39)
+        (variable (position 49:5 49:39) spreadSingleton (position 49:9 49:24) (expr
+          (mapping-constructor-expr (position 49:27 49:38)
+            (mapping-spread-field (position 49:28 49:37)
+              (simple-var-ref (position 49:31 49:37) tagged (position 49:31 49:37)))))))
+      (expression-stmt (position 50:5 50:59)
+        (invocation (position 50:5 50:58) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (type-test-expr is (position 50:16 50:57)
+            (simple-var-ref (position 50:16 50:31) spreadSingleton (position 50:16 50:31))
+            (record-type (position 50:35 50:57)
+              (field (position 50:45 50:54) kind
+                (finite-type (position 50:45 50:48)
+                  (literal (position 50:45 50:48) a))))))))
+      (var-def (position 53:5 53:28)
+        (variable (position 53:5 53:28) p (position 53:11 53:12) (type
+          (user-defined-type (position 53:5 53:10) Point (position 53:5 53:10))) (expr
+          (mapping-constructor-expr (position 53:15 53:27)
+            (key-value (position 53:16 53:20)
+              (key (position 53:16 53:17)
+                (literal (position 53:16 53:17) x))
+              (literal (position 53:19 53:20) 1))
+            (key-value (position 53:22 53:26)
+              (key (position 53:22 53:23)
+                (literal (position 53:22 53:23) y))
+              (literal (position 53:25 53:26) 2))))))
+      (var-def (position 54:5 54:50)
+        (variable (position 54:5 54:50) withReadonly (position 54:9 54:21) (expr
+          (mapping-constructor-expr (position 54:24 54:49)
             (readonly-fields tag)
-            (key-value
-              (literal tag)
-              (literal t))
-            (mapping-spread-field
-              (simple-var-ref p))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref withReadonly))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref withReadonly)
-            (record-type
-              (field tag readonly
-                (value-type string))
-              (field x
-                (value-type int))
-              (field y
-                (value-type int)))))))
-      (var-def
-        (variable src (type
-          (user-defined-type ReadonlyId)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 7))
-            (key-value
-              (literal name)
-              (literal a))))))
-      (var-def
-        (variable copied (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref src))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref copied)
-          (literal id))
-        (literal 8))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref copied)))))))
+            (key-value (position 54:25 54:42)
+              (key (position 54:34 54:37)
+                (literal (position 54:34 54:37) tag))
+              (literal (position 54:39 54:42) t))
+            (mapping-spread-field (position 54:44 54:48)
+              (simple-var-ref (position 54:47 54:48) p (position 54:47 54:48)))))))
+      (expression-stmt (position 55:5 55:30)
+        (invocation (position 55:5 55:29) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (simple-var-ref (position 55:16 55:28) withReadonly (position 55:16 55:28)))))
+      (expression-stmt (position 56:5 56:81)
+        (invocation (position 56:5 56:80) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (type-test-expr is (position 56:16 56:79)
+            (simple-var-ref (position 56:16 56:28) withReadonly (position 56:16 56:28))
+            (record-type (position 56:32 56:79)
+              (field (position 56:42 56:62) tag readonly
+                (value-type (position 56:51 56:57) string))
+              (field (position 56:63 56:69) x
+                (value-type (position 56:63 56:66) int))
+              (field (position 56:70 56:76) y
+                (value-type (position 56:70 56:73) int)))))))
+      (var-def (position 59:5 59:41)
+        (variable (position 59:5 59:41) src (position 59:16 59:19) (type
+          (user-defined-type (position 59:5 59:15) ReadonlyId (position 59:5 59:15))) (expr
+          (mapping-constructor-expr (position 59:22 59:40)
+            (key-value (position 59:23 59:28)
+              (key (position 59:23 59:25)
+                (literal (position 59:23 59:25) id))
+              (literal (position 59:27 59:28) 7))
+            (key-value (position 59:30 59:39)
+              (key (position 59:30 59:34)
+                (literal (position 59:30 59:34) name))
+              (literal (position 59:36 59:39) a))))))
+      (var-def (position 60:5 60:27)
+        (variable (position 60:5 60:27) copied (position 60:9 60:15) (expr
+          (mapping-constructor-expr (position 60:18 60:26)
+            (mapping-spread-field (position 60:19 60:25)
+              (simple-var-ref (position 60:22 60:25) src (position 60:22 60:25)))))))
+      (assignment (position 61:5 61:19)
+        (index-based-access (position 61:5 61:14)
+          (simple-var-ref (position 61:5 61:11) copied (position 61:5 61:11))
+          (literal (position 61:5 61:14) id))
+        (literal (position 61:17 61:18) 8))
+      (expression-stmt (position 62:5 62:24)
+        (invocation (position 62:5 62:23) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (simple-var-ref (position 62:16 62:22) copied (position 62:16 62:22))))))))

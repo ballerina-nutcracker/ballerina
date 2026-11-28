@@ -1,25 +1,25 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable empty (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (value-type never))) (expr
-        (xml-sequence-literal))))
-    (var-def
-      (variable iterator (expr
-        (invocation lang.xml iterator (
-          (simple-var-ref empty))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref iterator)
-          (object-type
-            (method-decl next public () (
-              (union-type
-                (record-type
-                  (field value
-                    (value-type never)))
-                (value-type null)))))))))
+    (var-def (position 19:5 19:31)
+      (variable (position 19:5 19:31) empty (position 19:16 19:21) (type
+        (constrained-type (position 19:5 19:15)
+          (builtin-ref-type (position 19:5 19:15) xml)
+          (value-type (position 19:9 19:14) never))) (expr
+        (xml-sequence-literal (position 19:24 19:30)))))
+    (var-def (position 20:5 20:37)
+      (variable (position 20:5 20:37) iterator (position 20:9 20:17) (expr
+        (invocation (position 20:20 20:36) lang.xml (position 20:20 20:36) iterator (position 20:26 20:34) (
+          (simple-var-ref (position 20:20 20:25) empty (position 20:20 20:25)))))))
+    (expression-stmt (position 21:5 23:8)
+      (invocation (position 21:5 23:7) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-test-expr is (position 21:16 23:6)
+          (simple-var-ref (position 21:16 21:24) iterator (position 21:16 21:24))
+          (object-type (position 21:28 23:6)
+            (method-decl (position 22:9 22:76) next public () (
+              (union-type (position 22:49 22:75)
+                (record-type (position 22:49 22:74)
+                  (field (position 22:59 22:71) value
+                    (value-type (position 22:59 22:64) never)))
+                (value-type (position 22:74 22:75) null)))))))))
   )
 )

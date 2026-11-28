@@ -1,138 +1,144 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (variable range (type
-    (user-defined-type object Iterable)))
-  (class-definition Holder
-    (variable r (type
-      (user-defined-type object Iterable)))
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal r))
-          (invocation lang.__internal createIntRange (
-            (literal 1)
-            (literal 2)
-            (literal true))))))
-    (function reset () (
-      (value-type null))
-      (block-function-body
-        (lock
-          (block-stmt
-            (assignment
-              (index-based-access
-                (simple-var-ref self)
-                (literal r))
-              (invocation lang.__internal createIntRange (
-                (literal 4)
-                (literal 5)
-                (literal true)))))))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref range)
-        (invocation lang.__internal createIntRange (
-          (literal 1)
-          (literal 3)
-          (literal false))))))
-  (function sum (
-    (variable n (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable r (expr
-          (invocation lang.__internal createIntRange (
-            (literal 1)
-            (simple-var-ref n)
-            (literal true))))))
-      (var-def
-        (variable it (expr
-          (invocation iterator expr:
-            (simple-var-ref r) ()))))
-      (var-def
-        (variable total (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable next (expr
-          (invocation next expr:
-            (simple-var-ref it) ()))))
-      (while
-        (type-test-expr !is
-          (simple-var-ref next)
-          (value-type null))
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref total)
-            (index-based-access
-              (simple-var-ref next)
-              (literal value)))
-          (assignment
-            (simple-var-ref next)
-            (invocation next expr:
-              (simple-var-ref it) ()))))
-      (return
-        (simple-var-ref total))))
-  (function count (
-    (variable n (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$0 (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$1 (expr
-          (simple-var-ref n))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$0)
-          (simple-var-ref $desugar$1))
-        (block-stmt
-          (var-def
-            (variable _ (type
-              (value-type int)) (expr
-              (simple-var-ref $desugar$0))))
-          (compound-assignment +
-            (simple-var-ref c)
-            (literal 1))
-          (assignment
-            (simple-var-ref $desugar$0)
-            (binary-expr +
-              (simple-var-ref $desugar$0)
-              (numeric-literal 1)))))
-      (return
-        (simple-var-ref c))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation sum (
-            (literal 4))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation count (
-            (literal 3))))))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref range)
-                (user-defined-type object Iterable)))))))
-      (var-def
-        (variable h (type
-          (user-defined-type Holder)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation reset expr:
-          (simple-var-ref h) ())))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (variable (position 23:1 23:42) range (position 23:26 23:31) (type
+    (user-defined-type (position 23:10 23:25) object (position 23:10 23:16) Iterable (position 23:17 23:25))))
+  (class-definition (position 25:1 37:2) Holder (position 25:16 25:22)
+    (variable (position 26:5 26:31) r (position 26:29 26:30) (type
+      (user-defined-type (position 26:13 26:28) object (position 26:13 26:19) Iterable (position 26:20 26:28))))
+    (function (position 28:5 30:6) init (position 28:23 28:27) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 28:30 30:6)
+        (assignment (position 29:9 29:26)
+          (index-based-access (position 29:9 29:15)
+            (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13))
+            (literal (position 29:9 29:15) r))
+          (invocation (position 29:18 29:25) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+            (literal (position 29:18 29:19) 1)
+            (literal (position 29:24 29:25) 2)
+            (literal (position 29:18 29:25) true))))))
+    (function (position 32:5 36:6) reset (position 32:23 32:28) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 32:31 36:6)
+        (lock (position 33:9 35:10)
+          (block-stmt (position 33:14 35:10)
+            (assignment (position 34:13 34:30)
+              (index-based-access (position 34:13 34:19)
+                (simple-var-ref (position 34:13 34:17) self (position 34:13 34:17))
+                (literal (position 34:13 34:19) r))
+              (invocation (position 34:22 34:29) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+                (literal (position 34:22 34:23) 4)
+                (literal (position 34:28 34:29) 5)
+                (literal (position 34:22 34:29) true)))))))))
+  (function (position 23:34 23:41) init (position <built-in>) () ()
+    (block-function-body (position 23:34 23:41)
+      (assignment (position 23:34 23:41)
+        (simple-var-ref (position 23:34 23:41) range (position 23:26 23:31))
+        (invocation (position 23:34 23:41) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+          (literal (position 23:34 23:35) 1)
+          (literal (position 23:40 23:41) 3)
+          (literal (position 23:34 23:41) false))))))
+  (function (position 39:1 49:2) sum (position 39:19 39:22) (
+    (variable (position 39:23 39:28) n (position 39:27 39:28) (type
+      (value-type (position 39:23 39:26) int)))) (
+    (return-type-desc (position 39:38 39:41)
+      (value-type (position 39:38 39:41) int)))
+    (block-function-body (position 39:42 49:2)
+      (var-def (position 40:5 40:21)
+        (variable (position 40:5 40:21) r (position 40:9 40:10) (expr
+          (invocation (position 40:13 40:20) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+            (literal (position 40:13 40:14) 1)
+            (simple-var-ref (position 40:19 40:20) n (position 40:19 40:20))
+            (literal (position 40:13 40:20) true))))))
+      (var-def (position 41:5 41:27)
+        (variable (position 41:5 41:27) it (position 41:9 41:11) (expr
+          (invocation (position 41:14 41:26) iterator (position 41:16 41:24) expr:
+            (simple-var-ref (position 41:14 41:15) r (position 41:14 41:15)) ()))))
+      (var-def (position 42:5 42:19)
+        (variable (position 42:5 42:19) total (position 42:9 42:14) (type
+          (value-type (position 42:5 42:8) int)) (expr
+          (literal (position 42:17 42:18) 0))))
+      (var-def (position 43:5 43:26)
+        (variable (position 43:5 43:26) next (position 43:9 43:13) (expr
+          (invocation (position 43:16 43:25) next (position 43:19 43:23) expr:
+            (simple-var-ref (position 43:16 43:18) it (position 43:16 43:18)) ()))))
+      (while (position 44:5 47:6)
+        (type-test-expr !is (position 44:11 44:22)
+          (simple-var-ref (position 44:11 44:15) next (position 44:11 44:15))
+          (value-type (position 44:20 44:22) null))
+        (block-stmt (position 44:23 47:6)
+          (compound-assignment (position 45:9 45:29) +
+            (simple-var-ref (position 45:9 45:14) total (position 45:9 45:14))
+            (index-based-access (position 45:18 45:28)
+              (simple-var-ref (position 45:18 45:22) next (position 45:18 45:22))
+              (literal (position 45:18 45:28) value)))
+          (assignment (position 46:9 46:26)
+            (simple-var-ref (position 46:9 46:13) next (position 46:9 46:13))
+            (invocation (position 46:16 46:25) next (position 46:19 46:23) expr:
+              (simple-var-ref (position 46:16 46:18) it (position 46:16 46:18)) ()))))
+      (return (position 48:5 48:18)
+        (simple-var-ref (position 48:12 48:17) total (position 48:12 48:17)))))
+  (function (position 51:1 57:2) count (position 51:19 51:24) (
+    (variable (position 51:25 51:30) n (position 51:29 51:30) (type
+      (value-type (position 51:25 51:28) int)))) (
+    (return-type-desc (position 51:40 51:43)
+      (value-type (position 51:40 51:43) int)))
+    (block-function-body (position 51:44 57:2)
+      (var-def (position 52:5 52:15)
+        (variable (position 52:5 52:15) c (position 52:9 52:10) (type
+          (value-type (position 52:5 52:8) int)) (expr
+          (literal (position 52:13 52:14) 0))))
+      (var-def (position 53:22 53:29)
+        (variable (position 53:22 53:29) $desugar$0 (position <built-in>) (expr
+          (literal (position 53:22 53:23) 0))))
+      (var-def (position 53:22 53:29)
+        (variable (position 53:22 53:29) $desugar$1 (position <built-in>) (expr
+          (simple-var-ref (position 53:28 53:29) n (position 53:28 53:29)))))
+      (while (position 53:22 53:29)
+        (binary-expr (position 53:22 53:29) <
+          (simple-var-ref (position 53:22 53:29) $desugar$0 (position <built-in>))
+          (simple-var-ref (position 53:22 53:29) $desugar$1 (position <built-in>)))
+        (block-stmt (position 53:30 55:6)
+          (var-def (position 53:13 53:18)
+            (variable (position 53:13 53:18) _ (position 53:17 53:18) (type
+              (value-type (position 53:13 53:16) int)) (expr
+              (simple-var-ref (position 53:22 53:29) $desugar$0 (position <built-in>)))))
+          (compound-assignment (position 54:9 54:16) +
+            (simple-var-ref (position 54:9 54:10) c (position 54:9 54:10))
+            (literal (position 54:14 54:15) 1))
+          (assignment (position 53:22 53:29)
+            (simple-var-ref (position 53:22 53:29) $desugar$0 (position <built-in>))
+            (binary-expr (position 53:22 53:29) +
+              (simple-var-ref (position 53:22 53:29) $desugar$0 (position <built-in>))
+              (numeric-literal (position 53:22 53:29) 1))))
+        (on-fail (position 53:22 53:29)))
+      (return (position 56:5 56:14)
+        (simple-var-ref (position 56:12 56:13) c (position 56:12 56:13)))))
+  (function (position 59:1 67:2) main (position 59:17 59:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 59:24 67:2)
+      (expression-stmt (position 60:5 60:24)
+        (invocation (position 60:5 60:23) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (invocation (position 60:16 60:22) sum (position 60:16 60:19) (
+            (literal (position 60:20 60:21) 4))))))
+      (expression-stmt (position 61:5 61:26)
+        (invocation (position 61:5 61:25) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (invocation (position 61:16 61:24) count (position 61:16 61:21) (
+            (literal (position 61:22 61:23) 3))))))
+      (lock (position 62:5 64:6)
+        (block-stmt (position 62:10 64:6)
+          (expression-stmt (position 63:9 63:46)
+            (invocation (position 63:9 63:45) io (position 63:9 63:11) println (position 63:12 63:19) (
+              (type-test-expr is (position 63:20 63:44)
+                (simple-var-ref (position 63:20 63:25) range (position 63:20 63:25))
+                (user-defined-type (position 63:29 63:44) object (position 63:29 63:35) Iterable (position 63:36 63:44))))))))
+      (var-def (position 65:5 65:20)
+        (variable (position 65:5 65:20) h (position 65:12 65:13) (type
+          (user-defined-type (position 65:5 65:11) Holder (position 65:5 65:11))) (expr
+          (new (position 65:16 65:19) ()))))
+      (expression-stmt (position 66:5 66:15)
+        (invocation (position 66:5 66:14) reset (position 66:7 66:12) expr:
+          (simple-var-ref (position 66:5 66:6) h (position 66:5 66:6)) ())))))

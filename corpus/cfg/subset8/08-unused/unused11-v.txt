@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Color)) (expr
-        (literal red))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
+    (var-def (position 27:5 27:21)
+      (variable (position 27:5 27:21) c (position 27:11 27:12) (type
+        (user-defined-type (position 27:5 27:10) Color (position 27:5 27:10))) (expr
+        (literal (position 27:15 27:20) red))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) c (position 28:16 28:17)))))
   )
 )

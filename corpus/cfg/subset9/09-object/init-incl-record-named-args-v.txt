@@ -1,49 +1,51 @@
 (Listener
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access path
-          (simple-var-ref self))
-        (field-based-access path
-          (simple-var-ref config)))
-      (assignment
-        (field-based-access recursive
-          (simple-var-ref self))
-        (field-based-access recursive
-          (simple-var-ref config)))
+      (assignment (position 29:9 29:33)
+        (field-based-access (position 29:9 29:18) path (position 29:14 29:18)
+          (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
+        (field-based-access (position 29:21 29:32) path (position 29:28 29:32)
+          (simple-var-ref (position 29:21 29:27) config (position 29:21 29:27))))
+      (assignment (position 30:9 30:43)
+        (field-based-access (position 30:9 30:23) recursive (position 30:14 30:23)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (field-based-access (position 30:26 30:42) recursive (position 30:33 30:42)
+          (simple-var-ref (position 30:26 30:32) config (position 30:26 30:32))))
     )
   )
   (describe
     (bb0 () ()
-      (return
-        (string-template-literal
+      (return (position 34:9 34:56)
+        (string-template-literal (position 34:16 34:55)
           (template-string "")
-          (field-based-access path
-            (simple-var-ref self))
+          (field-based-access (position 34:26 34:35) path (position 34:31 34:35)
+            (simple-var-ref (position 34:26 34:30) self (position 34:26 34:30)))
           (template-string ":")
-          (field-based-access recursive
-            (simple-var-ref self))
+          (field-based-access (position 34:39 34:53) recursive (position 34:44 34:53)
+            (simple-var-ref (position 34:39 34:43) self (position 34:39 34:43)))
           (template-string "")))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable instance (type
-        (user-defined-type Listener)) (expr
-        (checked-expr
-          (new (
-            (mapping-constructor-expr
-              (key-value
-                (literal path)
-                (literal /tmp))
-              (key-value
-                (literal recursive)
-                (literal true)))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation describe expr:
-          (simple-var-ref instance) ()))))
+    (var-def (position 39:5 39:69)
+      (variable (position 39:5 39:69) instance (position 39:14 39:22) (type
+        (user-defined-type (position 39:5 39:13) Listener (position 39:5 39:13))) (expr
+        (checked-expr (position 39:25 39:68)
+          (new (position 39:31 39:68) (
+            (mapping-constructor-expr (position 39:31 39:68)
+              (key-value (position 39:36 39:49)
+                (key (position 39:36 39:49)
+                  (literal (position 39:36 39:49) path))
+                (literal (position 39:43 39:49) /tmp))
+              (key-value (position 39:51 39:67)
+                (key (position 39:51 39:67)
+                  (literal (position 39:51 39:67) recursive))
+                (literal (position 39:63 39:67) true)))))))))
+    (expression-stmt (position 40:5 40:37)
+      (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:35) describe (position 40:25 40:33) expr:
+          (simple-var-ref (position 40:16 40:24) instance (position 40:16 40:24)) ()))))
   )
 )

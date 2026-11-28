@@ -1,109 +1,109 @@
 (crash
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal started strand panic))))
+    (panic (position 24:5 24:41)
+      (error-constructor-expr (position 24:11 24:40) (
+        (literal (position 24:17 24:39) started strand panic))))
   )
 )
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (start-action
-        (invocation printAndReturn (
-          (literal 1)))))
-    (var-def
-      (variable second (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation printAndReturn (
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
-    (var-def
-      (variable secondResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref second)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref secondResult))))
-    (var-def
-      (variable completed (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation printAndReturn (
-            (literal 3)))))))
-    (var-def
-      (variable completedResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref completed)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref completedResult))))
-    (assignment
-      (wildcard-binding-pattern)
-      (start-action
-        (invocation printAndReturn (
-          (literal 4)))))
-    (assignment
-      (simple-var-ref completedResult)
-      (single-wait-action
-        (simple-var-ref completed)))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref completedResult))))
-    (var-def
-      (variable failed (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation crash ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (start-action
-        (invocation printAndReturn (
-          (literal 5)))))
-    (var-def
-      (variable trapped (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (trap-expr
-          (single-wait-action
-            (simple-var-ref failed))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref trapped)
-          (error-type)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (start-action
-        (invocation printAndReturn (
-          (literal 6)))))
-    (expression-stmt
-      (invocation io println (
-        (literal 7))))
+    (assignment (position 28:5 28:33)
+      (wildcard-binding-pattern (position 28:5 28:6))
+      (start-action (position 28:9 28:32)
+        (invocation (position 28:15 28:32) printAndReturn (position 28:15 28:29) (
+          (literal (position 28:30 28:31) 1)))))
+    (var-def (position 29:5 29:50)
+      (variable (position 29:5 29:50) second (position 29:17 29:23) (type
+        (constrained-type (position 29:5 29:16)
+          (builtin-ref-type (position 29:5 29:16) future)
+          (value-type (position 29:12 29:15) int))) (expr
+        (start-action (position 29:26 29:49)
+          (invocation (position 29:32 29:49) printAndReturn (position 29:32 29:46) (
+            (literal (position 29:47 29:48) 2)))))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (literal (position 30:16 30:17) 0))))
+    (var-def (position 31:5 31:42)
+      (variable (position 31:5 31:42) secondResult (position 31:15 31:27) (type
+        (union-type (position 31:5 31:14)
+          (value-type (position 31:5 31:8) int)
+          (error-type (position 31:9 31:14)))) (expr
+        (single-wait-action (position 31:30 31:41)
+          (simple-var-ref (position 31:35 31:41) second (position 31:35 31:41))))))
+    (expression-stmt (position 32:5 32:30)
+      (invocation (position 32:5 32:29) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:28) secondResult (position 32:16 32:28)))))
+    (var-def (position 36:5 36:53)
+      (variable (position 36:5 36:53) completed (position 36:17 36:26) (type
+        (constrained-type (position 36:5 36:16)
+          (builtin-ref-type (position 36:5 36:16) future)
+          (value-type (position 36:12 36:15) int))) (expr
+        (start-action (position 36:29 36:52)
+          (invocation (position 36:35 36:52) printAndReturn (position 36:35 36:49) (
+            (literal (position 36:50 36:51) 3)))))))
+    (var-def (position 37:5 37:48)
+      (variable (position 37:5 37:48) completedResult (position 37:15 37:30) (type
+        (union-type (position 37:5 37:14)
+          (value-type (position 37:5 37:8) int)
+          (error-type (position 37:9 37:14)))) (expr
+        (single-wait-action (position 37:33 37:47)
+          (simple-var-ref (position 37:38 37:47) completed (position 37:38 37:47))))))
+    (expression-stmt (position 38:5 38:33)
+      (invocation (position 38:5 38:32) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:31) completedResult (position 38:16 38:31)))))
+    (assignment (position 40:5 40:33)
+      (wildcard-binding-pattern (position 40:5 40:6))
+      (start-action (position 40:9 40:32)
+        (invocation (position 40:15 40:32) printAndReturn (position 40:15 40:29) (
+          (literal (position 40:30 40:31) 4)))))
+    (assignment (position 41:5 41:38)
+      (simple-var-ref (position 41:5 41:20) completedResult (position 41:5 41:20))
+      (single-wait-action (position 41:23 41:37)
+        (simple-var-ref (position 41:28 41:37) completed (position 41:28 41:37))))
+    (expression-stmt (position 42:5 42:33)
+      (invocation (position 42:5 42:32) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:31) completedResult (position 42:16 42:31)))))
+    (var-def (position 45:5 45:40)
+      (variable (position 45:5 45:40) failed (position 45:17 45:23) (type
+        (constrained-type (position 45:5 45:16)
+          (builtin-ref-type (position 45:5 45:16) future)
+          (value-type (position 45:12 45:15) int))) (expr
+        (start-action (position 45:26 45:39)
+          (invocation (position 45:32 45:39) crash (position 45:32 45:37) ())))))
+    (assignment (position 46:5 46:33)
+      (wildcard-binding-pattern (position 46:5 46:6))
+      (start-action (position 46:9 46:32)
+        (invocation (position 46:15 46:32) printAndReturn (position 46:15 46:29) (
+          (literal (position 46:30 46:31) 5)))))
+    (var-def (position 47:5 47:42)
+      (variable (position 47:5 47:42) trapped (position 47:15 47:22) (type
+        (union-type (position 47:5 47:14)
+          (value-type (position 47:5 47:8) int)
+          (error-type (position 47:9 47:14)))) (expr
+        (trap-expr (position 47:25 47:41)
+          (single-wait-action (position 47:30 47:41)
+            (simple-var-ref (position 47:35 47:41) failed (position 47:35 47:41)))))))
+    (expression-stmt (position 48:5 48:34)
+      (invocation (position 48:5 48:33) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:32)
+          (simple-var-ref (position 48:16 48:23) trapped (position 48:16 48:23))
+          (error-type (position 48:27 48:32))))))
+    (assignment (position 51:5 51:33)
+      (wildcard-binding-pattern (position 51:5 51:6))
+      (start-action (position 51:9 51:32)
+        (invocation (position 51:15 51:32) printAndReturn (position 51:15 51:29) (
+          (literal (position 51:30 51:31) 6)))))
+    (expression-stmt (position 52:5 52:19)
+      (invocation (position 52:5 52:18) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (literal (position 52:16 52:17) 7))))
   )
 )
 (printAndReturn
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
-    (return
-      (simple-var-ref value))
+    (expression-stmt (position 19:5 19:23)
+      (invocation (position 19:5 19:22) io (position 19:5 19:7) println (position 19:8 19:15) (
+        (simple-var-ref (position 19:16 19:21) value (position 19:16 19:21)))))
+    (return (position 20:5 20:18)
+      (simple-var-ref (position 20:12 20:17) value (position 20:12 20:17)))
   )
 )

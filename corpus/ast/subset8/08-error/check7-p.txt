@@ -1,14 +1,16 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (check-panicked-expr
-          (invocation newError ())))))
-  (function newError () (
-    (error-type))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal failed successfully)))))))
+  (function (position 17:1 19:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 19:2)
+      (expression-stmt (position 18:5 18:27)
+        (check-panicked-expr (position 18:5 18:26)
+          (invocation (position 18:16 18:26) newError (position 18:16 18:24) ())))))
+  (function (position 21:1 23:2) newError (position 21:10 21:18) () (
+    (return-type-desc (position 21:29 21:34)
+      (error-type (position 21:29 21:34))))
+    (block-function-body (position 21:35 23:2)
+      (return (position 22:5 22:41)
+        (error-constructor-expr (position 22:12 22:40) (
+          (literal (position 22:18 22:39) failed successfully)))))))

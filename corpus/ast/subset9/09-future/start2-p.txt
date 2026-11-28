@@ -1,23 +1,25 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function crash () (
-    (value-type null))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal started))))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type null))) (expr
-          (start-action
-            (invocation crash ())))))
-      (return
-        (single-wait-action
-          (simple-var-ref f))))))
+  (function (position 16:1 18:2) crash (position 16:19 16:24) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:27 18:2)
+      (panic (position 17:5 17:28)
+        (error-constructor-expr (position 17:11 17:27) (
+          (literal (position 17:17 17:26) started))))))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position 20:32 20:38)
+      (union-type (position 20:32 20:38)
+        (error-type (position 20:32 20:37))
+        (value-type (position 20:37 20:38) null))))
+    (block-function-body (position 20:39 23:2)
+      (var-def (position 21:5 21:34)
+        (variable (position 21:5 21:34) f (position 21:16 21:17) (type
+          (constrained-type (position 21:5 21:15)
+            (builtin-ref-type (position 21:5 21:15) future)
+            (value-type (position 21:12 21:14) null))) (expr
+          (start-action (position 21:20 21:33)
+            (invocation (position 21:26 21:33) crash (position 21:26 21:31) ())))))
+      (return (position 22:5 22:19)
+        (single-wait-action (position 22:12 22:18)
+          (simple-var-ref (position 22:17 22:18) f (position 22:17 22:18)))))))

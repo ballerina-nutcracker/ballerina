@@ -1,118 +1,119 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition Nils
-    (record-type
-      (field a
-        (union-type
-          (value-type int)
-          (value-type null))
-        (literal <nil>))
-      (field b
-        (union-type
-          (value-type int)
-          (value-type null))
-        (literal 1))))
-  (type-definition Falsy
-    (record-type
-      (field b
-        (value-type boolean)
-        (literal false))
-      (field i
-        (value-type int)
-        (literal 0))
-      (field f
-        (value-type float)
-        (literal 0))
-      (field s
-        (value-type string)
-        (literal ))
-      (field l
-        (array-type
-          (value-type int) dimensions: 1 ([]))
-        (list-constructor-expr))
-      (field m
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))
-        (mapping-constructor-expr))))
-  (type-definition Optional
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field s optional
-        (value-type string))))
-  (type-definition Open
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"a":null,"b":1}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"b":null,"a":null}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"b":false,"i":0,"f":0.0,"s":"","l":[],"m":{}}))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"b":false,"i":0,"f":0.0,"s":"","l":[],"m":{}})
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":1}))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.map hasKey (
-            (literal {"x":1})
-            (literal s))))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"y":"extra","x":1}))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal false))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (literal 0))))
-  (function $default$4 () ()
-    (block-function-body
-      (return
-        (literal 0))))
-  (function $default$5 () ()
-    (block-function-body
-      (return
-        (literal ))))
-  (function $default$6 () ()
-    (block-function-body
-      (return
-        (list-constructor-expr))))
-  (function $default$7 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$8 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$9 () ()
-    (block-function-body
-      (return
-        (literal 1)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 53:16 53:29) lang (position 53:16 53:29) map (position 53:16 53:29) (as lang.map (position 53:16 53:29)))
+  (type-definition (position 18:1 21:4) Nils (position 18:6 18:10)
+    (record-type (position 18:11 21:3)
+      (field (position 19:5 19:17) a
+        (union-type (position 19:5 19:9)
+          (value-type (position 19:5 19:8) int)
+          (value-type (position 19:8 19:9) null))
+        (literal (position 19:14 19:16) <nil>))
+      (field (position 20:5 20:16) b
+        (union-type (position 20:5 20:9)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:8 20:9) null))
+        (literal (position 20:14 20:15) 1))))
+  (type-definition (position 23:1 30:4) Falsy (position 23:6 23:11)
+    (record-type (position 23:12 30:3)
+      (field (position 24:5 24:23) b
+        (value-type (position 24:5 24:12) boolean)
+        (literal (position 24:17 24:22) false))
+      (field (position 25:5 25:15) i
+        (value-type (position 25:5 25:8) int)
+        (literal (position 25:13 25:14) 0))
+      (field (position 26:5 26:19) f
+        (value-type (position 26:5 26:10) float)
+        (literal (position 26:15 26:18) 0))
+      (field (position 27:5 27:19) s
+        (value-type (position 27:5 27:11) string)
+        (literal (position 27:16 27:18) ))
+      (field (position 28:5 28:18) l
+        (array-type (position 28:5 28:10)
+          (value-type (position 28:5 28:8) int) dimensions: 1 ([]))
+        (list-constructor-expr (position 28:15 28:17)))
+      (field (position 29:5 29:21) m
+        (constrained-type (position 29:5 29:13)
+          (builtin-ref-type (position 29:5 29:13) map)
+          (value-type (position 29:9 29:12) int))
+        (mapping-constructor-expr (position 29:18 29:20)))))
+  (type-definition (position 32:1 35:4) Optional (position 32:6 32:14)
+    (record-type (position 32:15 35:3)
+      (field (position 33:5 33:15) x
+        (value-type (position 33:5 33:8) int)
+        (literal (position 33:13 33:14) 1))
+      (field (position 34:5 34:15) s optional
+        (value-type (position 34:5 34:11) string))))
+  (type-definition (position 37:1 39:3) Open (position 37:6 37:10)
+    (record-type (position 37:11 39:2)
+      (field (position 38:5 38:15) x
+        (value-type (position 38:5 38:8) int)
+        (literal (position 38:13 38:14) 1))))
+  (function (position 47:1 55:2) main (position 47:17 47:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 47:24 55:2)
+      (expression-stmt (position 48:5 48:19)
+        (invocation (position 48:5 48:18) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (literal (position 48:16 48:17) {"a":null,"b":1}))))
+      (expression-stmt (position 49:5 49:19)
+        (invocation (position 49:5 49:18) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (literal (position 49:16 49:17) {"b":null,"a":null}))))
+      (expression-stmt (position 50:5 50:19)
+        (invocation (position 50:5 50:18) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (literal (position 50:16 50:17) {"b":false,"i":0,"f":0.0,"s":"","l":[],"m":{}}))))
+      (expression-stmt (position 51:5 51:31)
+        (invocation (position 51:5 51:30) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (type-test-expr is (position 51:16 51:29)
+            (literal (position 51:16 51:17) {"b":false,"i":0,"f":0.0,"s":"","l":[],"m":{}})
+            (value-type (position 51:21 51:29) readonly)))))
+      (expression-stmt (position 52:5 52:19)
+        (invocation (position 52:5 52:18) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (literal (position 52:16 52:17) {"x":1}))))
+      (expression-stmt (position 53:5 53:31)
+        (invocation (position 53:5 53:30) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (invocation (position 53:16 53:29) lang.map (position 53:16 53:29) hasKey (position 53:18 53:24) (
+            (literal (position 53:16 53:17) {"x":1})
+            (literal (position 53:25 53:28) s))))))
+      (expression-stmt (position 54:5 54:19)
+        (invocation (position 54:5 54:18) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (literal (position 54:16 54:17) {"y":"extra","x":1}))))))
+  (function (position 19:14 19:16) $default$0 (position 19:14 19:16) () ()
+    (block-function-body (position 19:14 19:16)
+      (return (position 19:14 19:16)
+        (literal (position 19:14 19:16) <nil>))))
+  (function (position 20:14 20:15) $default$1 (position 20:14 20:15) () ()
+    (block-function-body (position 20:14 20:15)
+      (return (position 20:14 20:15)
+        (literal (position 20:14 20:15) 1))))
+  (function (position 24:17 24:22) $default$2 (position 24:17 24:22) () ()
+    (block-function-body (position 24:17 24:22)
+      (return (position 24:17 24:22)
+        (literal (position 24:17 24:22) false))))
+  (function (position 25:13 25:14) $default$3 (position 25:13 25:14) () ()
+    (block-function-body (position 25:13 25:14)
+      (return (position 25:13 25:14)
+        (literal (position 25:13 25:14) 0))))
+  (function (position 26:15 26:18) $default$4 (position 26:15 26:18) () ()
+    (block-function-body (position 26:15 26:18)
+      (return (position 26:15 26:18)
+        (literal (position 26:15 26:18) 0))))
+  (function (position 27:16 27:18) $default$5 (position 27:16 27:18) () ()
+    (block-function-body (position 27:16 27:18)
+      (return (position 27:16 27:18)
+        (literal (position 27:16 27:18) ))))
+  (function (position 28:15 28:17) $default$6 (position 28:15 28:17) () ()
+    (block-function-body (position 28:15 28:17)
+      (return (position 28:15 28:17)
+        (list-constructor-expr (position 28:15 28:17)))))
+  (function (position 29:18 29:20) $default$7 (position 29:18 29:20) () ()
+    (block-function-body (position 29:18 29:20)
+      (return (position 29:18 29:20)
+        (mapping-constructor-expr (position 29:18 29:20)))))
+  (function (position 33:13 33:14) $default$8 (position 33:13 33:14) () ()
+    (block-function-body (position 33:13 33:14)
+      (return (position 33:13 33:14)
+        (literal (position 33:13 33:14) 1))))
+  (function (position 38:13 38:14) $default$9 (position 38:13 38:14) () ()
+    (block-function-body (position 38:13 38:14)
+      (return (position 38:13 38:14)
+        (literal (position 38:13 38:14) 1)))))

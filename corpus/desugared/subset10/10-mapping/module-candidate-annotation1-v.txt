@@ -1,31 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation ann
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 27:1 27:32) ann (position 27:16 27:19)
+    (union-type (position 27:12 27:15)
+      (user-defined-type (position 27:12 27:13) A (position 27:12 27:13))
+      (user-defined-type (position 27:14 27:15) B (position 27:14 27:15)))
     (attach-point function))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))))
-  (function f () (
-    (value-type null))
-    (block-function-body)
-    (annotation-attachment ann
-      (mapping-constructor-expr
-        (key-value
-          (literal x)
-          (literal s)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation f ()))
-      (expression-stmt
-        (invocation io println (
-          (literal ok)))))))
+  (type-definition (position 19:1 21:4) A (position 19:6 19:7)
+    (record-type (position 19:8 21:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:4) B (position 23:6 23:7)
+    (record-type (position 23:8 25:3)
+      (field (position 24:5 24:14) x
+        (value-type (position 24:5 24:11) string))))
+  (function (position 30:1 31:2) f (position 30:10 30:11) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:14 31:2))
+    (annotation-attachment (position 29:1 29:14) ann (position 29:2 29:5)
+      (mapping-constructor-expr (position 29:6 29:14)
+        (key-value (position 29:7 29:13)
+          (key (position 29:7 29:8)
+            (literal (position 29:7 29:8) x))
+          (literal (position 29:10 29:13) s)))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 36:2)
+      (expression-stmt (position 34:5 34:9)
+        (invocation (position 34:5 34:8) f (position 34:5 34:6) ()))
+      (expression-stmt (position 35:5 35:22)
+        (invocation (position 35:5 35:21) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (literal (position 35:16 35:20) ok)))))))

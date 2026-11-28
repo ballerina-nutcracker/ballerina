@@ -1,14 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable w (type
-        (user-defined-type W)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal b)
-            (mapping-constructor-expr))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref w))))
+    (var-def (position 29:5 29:19)
+      (variable (position 29:5 29:19) w (position 29:7 29:8) (type
+        (user-defined-type (position 29:5 29:6) W (position 29:5 29:6))) (expr
+        (mapping-constructor-expr (position 29:11 29:18)
+          (key-value (position 29:12 29:17)
+            (key (position 29:12 29:13)
+              (literal (position 29:12 29:13) b))
+            (mapping-constructor-expr (position 29:15 29:17)))))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) w (position 30:16 30:17)))))
   )
 )

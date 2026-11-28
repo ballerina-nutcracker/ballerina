@@ -1,55 +1,59 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function takeInt (
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref x))))
-  (function takeFloat (
-    (variable x (type
-      (value-type float)))) (
-    (value-type float))
-    (block-function-body
-      (return
-        (simple-var-ref x))))
-  (function takeDecimal (
-    (variable x (type
-      (value-type decimal)))) (
-    (value-type decimal))
-    (block-function-body
-      (return
-        (simple-var-ref x))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation takeInt (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeFloat (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeDecimal (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeFloat (
-            (literal 1.5))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeDecimal (
-            (literal 1.5))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeFloat (
-            (literal 1.5f))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takeDecimal (
-            (literal 100d)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 21:2) takeInt (position 19:10 19:17) (
+    (variable (position 19:18 19:23) x (position 19:22 19:23) (type
+      (value-type (position 19:18 19:21) int)))) (
+    (return-type-desc (position 19:33 19:36)
+      (value-type (position 19:33 19:36) int)))
+    (block-function-body (position 19:37 21:2)
+      (return (position 20:5 20:14)
+        (simple-var-ref (position 20:12 20:13) x (position 20:12 20:13)))))
+  (function (position 23:1 25:2) takeFloat (position 23:10 23:19) (
+    (variable (position 23:20 23:27) x (position 23:26 23:27) (type
+      (value-type (position 23:20 23:25) float)))) (
+    (return-type-desc (position 23:37 23:42)
+      (value-type (position 23:37 23:42) float)))
+    (block-function-body (position 23:43 25:2)
+      (return (position 24:5 24:14)
+        (simple-var-ref (position 24:12 24:13) x (position 24:12 24:13)))))
+  (function (position 27:1 29:2) takeDecimal (position 27:10 27:21) (
+    (variable (position 27:22 27:31) x (position 27:30 27:31) (type
+      (value-type (position 27:22 27:29) decimal)))) (
+    (return-type-desc (position 27:41 27:48)
+      (value-type (position 27:41 27:48) decimal)))
+    (block-function-body (position 27:49 29:2)
+      (return (position 28:5 28:14)
+        (simple-var-ref (position 28:12 28:13) x (position 28:12 28:13)))))
+  (function (position 31:1 44:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 44:2)
+      (expression-stmt (position 33:5 33:29)
+        (invocation (position 33:5 33:28) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:27) takeInt (position 33:16 33:23) (
+            (literal (position 33:24 33:26) 42))))))
+      (expression-stmt (position 34:5 34:31)
+        (invocation (position 34:5 34:30) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:29) takeFloat (position 34:16 34:25) (
+            (literal (position 34:26 34:28) 42))))))
+      (expression-stmt (position 35:5 35:33)
+        (invocation (position 35:5 35:32) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:31) takeDecimal (position 35:16 35:27) (
+            (literal (position 35:28 35:30) 42))))))
+      (expression-stmt (position 38:5 38:32)
+        (invocation (position 38:5 38:31) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:30) takeFloat (position 38:16 38:25) (
+            (literal (position 38:26 38:29) 1.5))))))
+      (expression-stmt (position 39:5 39:34)
+        (invocation (position 39:5 39:33) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:32) takeDecimal (position 39:16 39:27) (
+            (literal (position 39:28 39:31) 1.5))))))
+      (expression-stmt (position 42:5 42:33)
+        (invocation (position 42:5 42:32) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:31) takeFloat (position 42:16 42:25) (
+            (literal (position 42:26 42:30) 1.5f))))))
+      (expression-stmt (position 43:5 43:35)
+        (invocation (position 43:5 43:34) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:33) takeDecimal (position 43:16 43:27) (
+            (literal (position 43:28 43:32) 100d)))))))))

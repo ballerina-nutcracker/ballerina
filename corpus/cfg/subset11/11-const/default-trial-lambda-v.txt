@@ -1,24 +1,25 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type B)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable g (expr
-        (field-based-access f
-          (simple-var-ref b)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation g ()))))
+    (var-def (position 41:5 41:14)
+      (variable (position 41:5 41:14) b (position 41:7 41:8) (type
+        (user-defined-type (position 41:5 41:6) B (position 41:5 41:6))) (expr
+        (mapping-constructor-expr (position 41:11 41:13)))))
+    (var-def (position 42:5 42:17)
+      (variable (position 42:5 42:17) g (position 42:9 42:10) (expr
+        (field-based-access (position 42:13 42:16) f (position 42:15 42:16)
+          (simple-var-ref (position 42:13 42:14) b (position 42:13 42:14))))))
+    (expression-stmt (position 43:5 43:21)
+      (invocation (position 43:5 43:20) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (invocation (position 43:16 43:19) g (position 43:16 43:17) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (mapping-constructor-expr
-        (key-value
-          (literal a)
-          (mapping-constructor-expr))))
+    (return (position 27:9 27:24)
+      (mapping-constructor-expr (position 27:16 27:23)
+        (key-value (position 27:17 27:22)
+          (key (position 27:17 27:18)
+            (literal (position 27:17 27:18) a))
+          (mapping-constructor-expr (position 27:20 27:22)))))
   )
 )

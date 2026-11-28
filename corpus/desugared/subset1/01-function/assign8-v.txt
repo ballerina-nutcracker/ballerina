@@ -1,56 +1,58 @@
-(package
-  (import-package ballerina io (as io))
-  (function foo (
-    (variable arr (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))
-    (variable i (type
-      (value-type int)))) (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref arr)
-          (simple-var-ref i))
-        (binary-expr +
-          (simple-var-ref i)
-          (literal 10)))
-      (return
-        (simple-var-ref arr))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable arr (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation foo (
-          (simple-var-ref arr)
-          (literal 0))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation foo (
-          (simple-var-ref arr)
-          (literal 1))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation foo (
-          (simple-var-ref arr)
-          (literal 2))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref arr))))
-      (var-def
-        (variable str (type
-          (value-type string)) (expr
-          (literal test str))))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref str))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref str)))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 24:2) foo (position 21:10 21:13) (
+    (variable (position 21:14 21:23) arr (position 21:20 21:23) (type
+      (array-type (position 21:14 21:19)
+        (value-type (position 21:14 21:17) int) dimensions: 1 ([]))))
+    (variable (position 21:25 21:30) i (position 21:29 21:30) (type
+      (value-type (position 21:25 21:28) int)))) (
+    (return-type-desc (position 21:40 21:45)
+      (array-type (position 21:40 21:45)
+        (value-type (position 21:40 21:43) int) dimensions: 1 ([]))))
+    (block-function-body (position 21:46 24:2)
+      (assignment (position 22:5 22:21)
+        (index-based-access (position 22:5 22:11)
+          (simple-var-ref (position 22:5 22:8) arr (position 22:5 22:8))
+          (simple-var-ref (position 22:9 22:10) i (position 22:9 22:10)))
+        (binary-expr (position 22:14 22:20) +
+          (simple-var-ref (position 22:14 22:15) i (position 22:14 22:15))
+          (literal (position 22:18 22:20) 10)))
+      (return (position 23:5 23:16)
+        (simple-var-ref (position 23:12 23:15) arr (position 23:12 23:15)))))
+  (function (position 26:1 36:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 36:2)
+      (var-def (position 27:5 27:20)
+        (variable (position 27:5 27:20) arr (position 27:11 27:14) (type
+          (array-type (position 27:5 27:10)
+            (value-type (position 27:5 27:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 27:17 27:19)))))
+      (assignment (position 28:5 28:21)
+        (wildcard-binding-pattern (position 28:5 28:6))
+        (invocation (position 28:9 28:20) foo (position 28:9 28:12) (
+          (simple-var-ref (position 28:13 28:16) arr (position 28:13 28:16))
+          (literal (position 28:18 28:19) 0))))
+      (assignment (position 29:5 29:21)
+        (wildcard-binding-pattern (position 29:5 29:6))
+        (invocation (position 29:9 29:20) foo (position 29:9 29:12) (
+          (simple-var-ref (position 29:13 29:16) arr (position 29:13 29:16))
+          (literal (position 29:18 29:19) 1))))
+      (assignment (position 30:5 30:21)
+        (wildcard-binding-pattern (position 30:5 30:6))
+        (invocation (position 30:9 30:20) foo (position 30:9 30:12) (
+          (simple-var-ref (position 30:13 30:16) arr (position 30:13 30:16))
+          (literal (position 30:18 30:19) 2))))
+      (expression-stmt (position 31:5 31:21)
+        (invocation (position 31:5 31:20) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:19) arr (position 31:16 31:19)))))
+      (var-def (position 33:5 33:29)
+        (variable (position 33:5 33:29) str (position 33:12 33:15) (type
+          (value-type (position 33:5 33:11) string)) (expr
+          (literal (position 33:18 33:28) test str))))
+      (assignment (position 34:5 34:13)
+        (wildcard-binding-pattern (position 34:5 34:6))
+        (simple-var-ref (position 34:9 34:12) str (position 34:9 34:12)))
+      (expression-stmt (position 35:5 35:21)
+        (invocation (position 35:5 35:20) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:19) str (position 35:16 35:19))))))))

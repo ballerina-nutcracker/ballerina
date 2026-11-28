@@ -1,36 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal foo)
-            (literal 10))
-          (key-value
-            (literal bar)
-            (literal 10))))))
-    (assignment
-      (field-based-access foo
-        (simple-var-ref r))
-      (field-based-access foo
-        (simple-var-ref r)))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access foo
-          (simple-var-ref r)))))
-    (assignment
-      (field-based-access foo
-        (simple-var-ref r))
-      (binary-expr +
-        (type-conversion-expr
-          (field-based-access foo
-            (simple-var-ref r))
-          (value-type int))
-        (literal 1)))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access foo
-          (simple-var-ref r)))))
+    (var-def (position 25:5 25:30)
+      (variable (position 25:5 25:30) r (position 25:7 25:8) (type
+        (user-defined-type (position 25:5 25:6) R (position 25:5 25:6))) (expr
+        (mapping-constructor-expr (position 25:11 25:29)
+          (key-value (position 25:12 25:19)
+            (key (position 25:12 25:15)
+              (literal (position 25:12 25:15) foo))
+            (literal (position 25:17 25:19) 10))
+          (key-value (position 25:21 25:28)
+            (key (position 25:21 25:24)
+              (literal (position 25:21 25:24) bar))
+            (literal (position 25:26 25:28) 10))))))
+    (assignment (position 26:5 26:19)
+      (field-based-access (position 26:5 26:10) foo (position 26:7 26:10)
+        (simple-var-ref (position 26:5 26:6) r (position 26:5 26:6)))
+      (field-based-access (position 26:13 26:18) foo (position 26:15 26:18)
+        (simple-var-ref (position 26:13 26:14) r (position 26:13 26:14))))
+    (expression-stmt (position 27:5 27:23)
+      (invocation (position 27:5 27:22) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (field-based-access (position 27:16 27:21) foo (position 27:18 27:21)
+          (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17))))))
+    (assignment (position 28:5 28:28)
+      (field-based-access (position 28:5 28:10) foo (position 28:7 28:10)
+        (simple-var-ref (position 28:5 28:6) r (position 28:5 28:6)))
+      (binary-expr (position 28:13 28:27) +
+        (type-conversion-expr (position 28:13 28:23)
+          (field-based-access (position 28:18 28:23) foo (position 28:20 28:23)
+            (simple-var-ref (position 28:18 28:19) r (position 28:18 28:19)))
+          (value-type (position 28:14 28:17) int))
+        (literal (position 28:26 28:27) 1)))
+    (expression-stmt (position 29:5 29:23)
+      (invocation (position 29:5 29:22) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (field-based-access (position 29:16 29:21) foo (position 29:18 29:21)
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))))))
   )
 )

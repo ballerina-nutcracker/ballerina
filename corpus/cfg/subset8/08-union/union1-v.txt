@@ -1,29 +1,30 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (user-defined-type B)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal true))))))
-    (var-def
-      (variable y (type
-        (user-defined-type AB)) (expr
-        (simple-var-ref x))))
-    (type-test-expr is
-      (simple-var-ref y)
-      (user-defined-type B))
+    (var-def (position 30:5 30:21)
+      (variable (position 30:5 30:21) x (position 30:7 30:8) (type
+        (user-defined-type (position 30:5 30:6) B (position 30:5 30:6))) (expr
+        (mapping-constructor-expr (position 30:11 30:20)
+          (key-value (position 30:12 30:19)
+            (key (position 30:12 30:13)
+              (literal (position 30:12 30:13) a))
+            (literal (position 30:15 30:19) true))))))
+    (var-def (position 31:5 31:14)
+      (variable (position 31:5 31:14) y (position 31:8 31:9) (type
+        (user-defined-type (position 31:5 31:7) AB (position 31:5 31:7))) (expr
+        (simple-var-ref (position 31:12 31:13) x (position 31:12 31:13)))))
+    (type-test-expr is (position 32:8 32:14)
+      (simple-var-ref (position 32:8 32:9) y (position 32:8 32:9))
+      (user-defined-type (position 32:13 32:14) B (position 32:13 32:14)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (field-based-access a
-          (simple-var-ref y)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref b))))
+    (var-def (position 33:9 33:25)
+      (variable (position 33:9 33:25) b (position 33:17 33:18) (type
+        (value-type (position 33:9 33:16) boolean)) (expr
+        (field-based-access (position 33:21 33:24) a (position 33:23 33:24)
+          (simple-var-ref (position 33:21 33:22) y (position 33:21 33:22))))))
+    (expression-stmt (position 34:9 34:23)
+      (invocation (position 34:9 34:22) io (position 34:9 34:11) println (position 34:12 34:19) (
+        (simple-var-ref (position 34:20 34:21) b (position 34:20 34:21)))))
   )
   (bb2 (bb1 bb0) ())
 )

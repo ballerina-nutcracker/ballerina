@@ -1,75 +1,89 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable r (type
-        (union-type
-          (tuple-type
-            (union-type
-              (tuple-type
-                (array-type
-                  (value-type int) dimensions: 1 ([]))
-                (value-type int))
-              (tuple-type
-                (array-type
-                  (value-type string) dimensions: 1 ([]))
-                (value-type string)))
-            (value-type int))
-          (tuple-type
-            (union-type
-              (tuple-type
-                (array-type
-                  (value-type int) dimensions: 1 ([]))
-                (value-type int))
-              (tuple-type
-                (array-type
-                  (value-type string) dimensions: 1 ([]))
-                (value-type string)))
-            (value-type string)))) (expr
-        (list-constructor-expr
-          (list-constructor-expr
-            (invocation lang.array map (
-              (simple-var-ref arr)
-              (lambda
-                (function $anonFunc$_0 (
-                  (variable x)) ()
-                  (expr-function-body
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (literal 1)))))))
-            (literal 1))
-          (literal t)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref r)
-            (literal 0))
-          (tuple-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (value-type int)))
-        (literal  )
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref r)
-            (literal 1))
-          (value-type string)))))
+    (var-def (position 20:5 20:24)
+      (variable (position 20:5 20:24) arr (position 20:11 20:14) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:17 20:23)
+          (literal (position 20:18 20:19) 1)
+          (literal (position 20:21 20:22) 2)))))
+    (var-def (position 21:5 22:41)
+      (variable (position 21:5 22:41) r (position 21:86 21:87) (type
+        (union-type (position 21:5 21:85)
+          (tuple-type (position 21:5 21:43)
+            (member (position 21:6 21:37)
+              (union-type (position 21:6 21:37)
+                (tuple-type (position 21:6 21:18)
+                  (member (position 21:7 21:12)
+                    (array-type (position 21:7 21:12)
+                      (value-type (position 21:7 21:10) int) dimensions: 1 ([])))
+                  (member (position 21:14 21:17)
+                    (value-type (position 21:14 21:17) int)))
+                (tuple-type (position 21:19 21:37)
+                  (member (position 21:20 21:28)
+                    (array-type (position 21:20 21:28)
+                      (value-type (position 21:20 21:26) string) dimensions: 1 ([])))
+                  (member (position 21:30 21:36)
+                    (value-type (position 21:30 21:36) string)))))
+            (member (position 21:39 21:42)
+              (value-type (position 21:39 21:42) int)))
+          (tuple-type (position 21:44 21:85)
+            (member (position 21:45 21:76)
+              (union-type (position 21:45 21:76)
+                (tuple-type (position 21:45 21:57)
+                  (member (position 21:46 21:51)
+                    (array-type (position 21:46 21:51)
+                      (value-type (position 21:46 21:49) int) dimensions: 1 ([])))
+                  (member (position 21:53 21:56)
+                    (value-type (position 21:53 21:56) int)))
+                (tuple-type (position 21:58 21:76)
+                  (member (position 21:59 21:67)
+                    (array-type (position 21:59 21:67)
+                      (value-type (position 21:59 21:65) string) dimensions: 1 ([])))
+                  (member (position 21:69 21:75)
+                    (value-type (position 21:69 21:75) string)))))
+            (member (position 21:78 21:84)
+              (value-type (position 21:78 21:84) string))))) (expr
+        (list-constructor-expr (position 22:9 22:40)
+          (list-constructor-expr (position 22:10 22:34)
+            (invocation (position 22:11 22:30) lang.array (position 22:11 22:30) map (position 22:15 22:18) (
+              (simple-var-ref (position 22:11 22:14) arr (position 22:11 22:14))
+              (lambda (position 22:19 22:29)
+                (function (position 22:19 22:29) $anonFunc$_0 (position <built-in>) (
+                  (variable (position 22:19 22:20) x (position 22:19 22:20))) ()
+                  (expr-function-body (position 22:24 22:29)
+                    (binary-expr (position 22:24 22:29) +
+                      (simple-var-ref (position 22:24 22:25) x (position 22:24 22:25))
+                      (literal (position 22:28 22:29) 1)))))))
+            (literal (position 22:32 22:33) 1))
+          (literal (position 22:36 22:39) t)))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) r (position 23:16 23:17)))))
+    (expression-stmt (position 24:5 24:59)
+      (invocation (position 24:5 24:58) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:36)
+          (index-based-access (position 24:16 24:20)
+            (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17))
+            (literal (position 24:18 24:19) 0))
+          (tuple-type (position 24:24 24:36)
+            (member (position 24:25 24:30)
+              (array-type (position 24:25 24:30)
+                (value-type (position 24:25 24:28) int) dimensions: 1 ([])))
+            (member (position 24:32 24:35)
+              (value-type (position 24:32 24:35) int))))
+        (literal (position 24:38 24:41)  )
+        (type-test-expr is (position 24:43 24:57)
+          (index-based-access (position 24:43 24:47)
+            (simple-var-ref (position 24:43 24:44) r (position 24:43 24:44))
+            (literal (position 24:45 24:46) 1))
+          (value-type (position 24:51 24:57) string)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref x)
-      (literal 1))
+    (binary-expr (position 22:24 22:29) +
+      (simple-var-ref (position 22:24 22:25) x (position 22:24 22:25))
+      (literal (position 22:28 22:29) 1))
   )
 )

@@ -1,68 +1,69 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Part
-    (array-type
-      (user-defined-type Part) dimensions: 1 ([])))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable yin (type
-          (user-defined-type Part)) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable yang (type
-          (user-defined-type Part)) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref yin)
-          (literal 0))
-        (simple-var-ref yang))
-      (assignment
-        (index-based-access
-          (simple-var-ref yang)
-          (literal 0))
-        (simple-var-ref yin))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref yin)
-            (simple-var-ref yang)))))
-      (var-def
-        (variable father (type
-          (user-defined-type Part)) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable son (type
-          (user-defined-type Part)) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable sprit (type
-          (user-defined-type Part)) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref father)
-          (literal 0))
-        (simple-var-ref son))
-      (assignment
-        (index-based-access
-          (simple-var-ref son)
-          (literal 0))
-        (simple-var-ref sprit))
-      (assignment
-        (index-based-access
-          (simple-var-ref sprit)
-          (literal 0))
-        (simple-var-ref father))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref father)
-            (simple-var-ref son)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref father)
-            (simple-var-ref yin))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:18) Part (position 19:6 19:10)
+    (array-type (position 19:11 19:17)
+      (user-defined-type (position 19:11 19:15) Part (position 19:11 19:15)) dimensions: 1 ([])))
+  (function (position 21:1 37:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 37:2)
+      (var-def (position 22:5 22:19)
+        (variable (position 22:5 22:19) yin (position 22:10 22:13) (type
+          (user-defined-type (position 22:5 22:9) Part (position 22:5 22:9))) (expr
+          (list-constructor-expr (position 22:16 22:18)))))
+      (var-def (position 23:5 23:20)
+        (variable (position 23:5 23:20) yang (position 23:10 23:14) (type
+          (user-defined-type (position 23:5 23:9) Part (position 23:5 23:9))) (expr
+          (list-constructor-expr (position 23:17 23:19)))))
+      (assignment (position 24:5 24:19)
+        (index-based-access (position 24:5 24:11)
+          (simple-var-ref (position 24:5 24:8) yin (position 24:5 24:8))
+          (literal (position 24:9 24:10) 0))
+        (simple-var-ref (position 24:14 24:18) yang (position 24:14 24:18)))
+      (assignment (position 25:5 25:19)
+        (index-based-access (position 25:5 25:12)
+          (simple-var-ref (position 25:5 25:9) yang (position 25:5 25:9))
+          (literal (position 25:10 25:11) 0))
+        (simple-var-ref (position 25:15 25:18) yin (position 25:15 25:18)))
+      (expression-stmt (position 26:5 26:29)
+        (invocation (position 26:5 26:28) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (binary-expr (position 26:16 26:27) ==
+            (simple-var-ref (position 26:16 26:19) yin (position 26:16 26:19))
+            (simple-var-ref (position 26:23 26:27) yang (position 26:23 26:27))))))
+      (var-def (position 28:5 28:22)
+        (variable (position 28:5 28:22) father (position 28:10 28:16) (type
+          (user-defined-type (position 28:5 28:9) Part (position 28:5 28:9))) (expr
+          (list-constructor-expr (position 28:19 28:21)))))
+      (var-def (position 29:5 29:19)
+        (variable (position 29:5 29:19) son (position 29:10 29:13) (type
+          (user-defined-type (position 29:5 29:9) Part (position 29:5 29:9))) (expr
+          (list-constructor-expr (position 29:16 29:18)))))
+      (var-def (position 30:5 30:21)
+        (variable (position 30:5 30:21) sprit (position 30:10 30:15) (type
+          (user-defined-type (position 30:5 30:9) Part (position 30:5 30:9))) (expr
+          (list-constructor-expr (position 30:18 30:20)))))
+      (assignment (position 31:5 31:21)
+        (index-based-access (position 31:5 31:14)
+          (simple-var-ref (position 31:5 31:11) father (position 31:5 31:11))
+          (literal (position 31:12 31:13) 0))
+        (simple-var-ref (position 31:17 31:20) son (position 31:17 31:20)))
+      (assignment (position 32:5 32:20)
+        (index-based-access (position 32:5 32:11)
+          (simple-var-ref (position 32:5 32:8) son (position 32:5 32:8))
+          (literal (position 32:9 32:10) 0))
+        (simple-var-ref (position 32:14 32:19) sprit (position 32:14 32:19)))
+      (assignment (position 33:5 33:23)
+        (index-based-access (position 33:5 33:13)
+          (simple-var-ref (position 33:5 33:10) sprit (position 33:5 33:10))
+          (literal (position 33:11 33:12) 0))
+        (simple-var-ref (position 33:16 33:22) father (position 33:16 33:22)))
+      (expression-stmt (position 34:5 34:31)
+        (invocation (position 34:5 34:30) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (binary-expr (position 34:16 34:29) ==
+            (simple-var-ref (position 34:16 34:22) father (position 34:16 34:22))
+            (simple-var-ref (position 34:26 34:29) son (position 34:26 34:29))))))
+      (expression-stmt (position 36:5 36:31)
+        (invocation (position 36:5 36:30) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (binary-expr (position 36:16 36:29) ==
+            (simple-var-ref (position 36:16 36:22) father (position 36:16 36:22))
+            (simple-var-ref (position 36:26 36:29) yin (position 36:26 36:29)))))))))

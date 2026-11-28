@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (user-defined-type Sign)) (expr
-        (literal 1))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 22:5 22:16)
+      (variable (position 22:5 22:16) x (position 22:10 22:11) (type
+        (user-defined-type (position 22:5 22:9) Sign (position 22:5 22:9))) (expr
+        (literal (position 22:14 22:15) 1))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17)))))
   )
 )

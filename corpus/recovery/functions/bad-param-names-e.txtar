@@ -19,20 +19,25 @@ function required(int _) {} // @error
 function rest(int... _) {} // @error
 function init(int '_) {} // @error
 -- ast --
-(package
-  (function init (
-    (variable (bad-identifier) (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body))
-  (function required (
-    (variable (bad-identifier) (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body))
-  (function rest () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (function (position 19:1 20:1) init (position 19:10 19:14) (
+    (variable (position 19:15 19:21) (bad-identifier) (position 19:19 19:21) (type
+      (value-type (position 19:15 19:19) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:23 20:1)))
+  (function (position 1:1 18:1) required (position 17:10 17:18) (
+    (variable (position 17:19 17:24) (bad-identifier) (position 17:23 17:24) (type
+      (value-type (position 17:19 17:23) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:26 18:1)))
+  (function (position 18:1 19:1) rest (position 18:10 18:14) (
+    (variable (position 18:15 18:23) (bad-identifier) (position 18:22 18:23) (type
+      (value-type (position 18:15 18:18) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:25 19:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: 'init' function cannot have parameters
   --> bad-param-names-e.bal:19:1

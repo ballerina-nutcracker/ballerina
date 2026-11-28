@@ -1,38 +1,38 @@
 (C
   (f
     (bb0 () ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref self))
-          (field-based-access y
-            (simple-var-ref self))))
+      (return (position 35:9 35:32)
+        (binary-expr (position 35:16 35:31) +
+          (field-based-access (position 35:16 35:22) x (position 35:21 35:22)
+            (simple-var-ref (position 35:16 35:20) self (position 35:16 35:20)))
+          (field-based-access (position 35:25 35:31) y (position 35:30 35:31)
+            (simple-var-ref (position 35:25 35:29) self (position 35:25 35:29)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable u (type
-        (user-defined-type U)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (var-def
-      (variable t (type
-        (user-defined-type T)) (expr
-        (simple-var-ref u))))
-    (var-def
-      (variable a (type
-        (value-type any)) (expr
-        (simple-var-ref u))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f expr:
-          (simple-var-ref t) ()))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref a)
-          (user-defined-type T)))))
+    (var-def (position 40:5 40:19)
+      (variable (position 40:5 40:19) u (position 40:7 40:8) (type
+        (user-defined-type (position 40:5 40:6) U (position 40:5 40:6))) (expr
+        (new (position 40:11 40:18)
+          (user-defined-type (position 40:15 40:16) C (position 40:15 40:16)) ()))))
+    (var-def (position 41:5 41:13)
+      (variable (position 41:5 41:13) t (position 41:7 41:8) (type
+        (user-defined-type (position 41:5 41:6) T (position 41:5 41:6))) (expr
+        (simple-var-ref (position 41:11 41:12) u (position 41:11 41:12)))))
+    (var-def (position 42:5 42:15)
+      (variable (position 42:5 42:15) a (position 42:9 42:10) (type
+        (value-type (position 42:5 42:8) any)) (expr
+        (simple-var-ref (position 42:13 42:14) u (position 42:13 42:14)))))
+    (expression-stmt (position 43:5 43:23)
+      (invocation (position 43:5 43:22) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (invocation (position 43:16 43:21) f (position 43:18 43:19) expr:
+          (simple-var-ref (position 43:16 43:17) t (position 43:16 43:17)) ()))))
+    (expression-stmt (position 44:5 44:24)
+      (invocation (position 44:5 44:23) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (type-test-expr is (position 44:16 44:22)
+          (simple-var-ref (position 44:16 44:17) a (position 44:16 44:17))
+          (user-defined-type (position 44:21 44:22) T (position 44:21 44:22))))))
   )
 )

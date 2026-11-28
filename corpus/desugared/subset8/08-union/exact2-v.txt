@@ -1,28 +1,29 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v1 (type
-          (union-type
-            (array-type
-              (value-type string) dimensions: 1 ([]))
-            (value-type string))) (expr
-          (literal o))))
-      (var-def
-        (variable v2 (type
-          (union-type
-            (array-type
-              (value-type any) dimensions: 1 ([]))
-            (value-type string))) (expr
-          (simple-var-ref v1))))
-      (var-def
-        (variable v3 (type
-          (value-type string)) (expr
-          (type-conversion-expr
-            (simple-var-ref v2)
-            (value-type string)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v3)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:30)
+        (variable (position 20:5 20:30) v1 (position 20:21 20:23) (type
+          (union-type (position 20:5 20:20)
+            (array-type (position 20:5 20:13)
+              (value-type (position 20:5 20:11) string) dimensions: 1 ([]))
+            (value-type (position 20:14 20:20) string))) (expr
+          (literal (position 20:26 20:29) o))))
+      (var-def (position 21:5 21:26)
+        (variable (position 21:5 21:26) v2 (position 21:18 21:20) (type
+          (union-type (position 21:5 21:17)
+            (array-type (position 21:5 21:10)
+              (value-type (position 21:5 21:8) any) dimensions: 1 ([]))
+            (value-type (position 21:11 21:17) string))) (expr
+          (simple-var-ref (position 21:23 21:25) v1 (position 21:23 21:25)))))
+      (var-def (position 22:5 22:28)
+        (variable (position 22:5 22:28) v3 (position 22:12 22:14) (type
+          (value-type (position 22:5 22:11) string)) (expr
+          (type-conversion-expr (position 22:17 22:27)
+            (simple-var-ref (position 22:25 22:27) v2 (position 22:25 22:27))
+            (value-type (position 22:18 22:24) string)))))
+      (expression-stmt (position 23:5 23:20)
+        (invocation (position 23:5 23:19) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:18) v3 (position 23:16 23:18))))))))

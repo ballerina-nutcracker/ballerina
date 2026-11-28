@@ -1,26 +1,28 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable r (type
-        (user-defined-type OpenRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal John))
-          (key-value
-            (literal age)
-            (literal 30))))))
+    (var-def (position 24:5 24:46)
+      (variable (position 24:5 24:46) r (position 24:16 24:17) (type
+        (user-defined-type (position 24:5 24:15) OpenRecord (position 24:5 24:15))) (expr
+        (mapping-constructor-expr (position 24:20 24:45)
+          (key-value (position 24:21 24:33)
+            (key (position 24:21 24:25)
+              (literal (position 24:21 24:25) name))
+            (literal (position 24:27 24:33) John))
+          (key-value (position 24:35 24:44)
+            (key (position 24:35 24:40)
+              (literal (position 24:35 24:40) age))
+            (literal (position 24:42 24:44) 30))))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref r)
-    (var-def
-      (variable val (type
-        (value-type any))))
+    (simple-var-ref (position 25:24 25:25) r (position 25:24 25:25))
+    (var-def (position 25:13 25:20)
+      (variable (position 25:13 25:20) val (position 25:17 25:20) (type
+        (value-type (position 25:13 25:16) any))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (expression-stmt (position 26:9 26:25)
+      (invocation (position 26:9 26:24) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (simple-var-ref (position 26:20 26:23) val (position 26:20 26:23)))))
   )
   (bb3 (bb1) ())
 )

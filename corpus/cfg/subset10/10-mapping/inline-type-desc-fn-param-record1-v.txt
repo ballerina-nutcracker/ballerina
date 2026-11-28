@@ -1,64 +1,78 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable h (type
-        (value-type any)) (expr
-        (simple-var-ref sum))))
-    (var-def
-      (variable x (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal f)
-            (type-conversion-expr
-              (simple-var-ref h)
-              (function-type (
-                (record-type
-                  (field a
-                    (value-type int)
-                    (literal 1))
-                  (field b
-                    (value-type int)))) (
-                (value-type int)))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref x)
-          (user-defined-type A)))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (user-defined-type A))
+    (var-def (position 31:5 31:17)
+      (variable (position 31:5 31:17) h (position 31:9 31:10) (type
+        (value-type (position 31:5 31:8) any)) (expr
+        (simple-var-ref (position 31:13 31:16) sum (position 31:13 31:16)))))
+    (var-def (position 32:5 32:92)
+      (variable (position 32:5 32:92) x (position 32:9 32:10) (type
+        (union-type (position 32:5 32:8)
+          (user-defined-type (position 32:5 32:6) A (position 32:5 32:6))
+          (user-defined-type (position 32:7 32:8) B (position 32:7 32:8)))) (expr
+        (mapping-constructor-expr (position 32:13 32:91)
+          (key-value (position 32:14 32:84)
+            (key (position 32:14 32:15)
+              (literal (position 32:14 32:15) f))
+            (type-conversion-expr (position 32:17 32:84)
+              (simple-var-ref (position 32:83 32:84) h (position 32:83 32:84))
+              (function-type (position 32:18 32:82) (
+                (function-type-param (position 32:28 32:69) r (position 32:59 32:60)
+                  (record-type (position 32:28 32:58)
+                    (field (position 32:38 32:48) a
+                      (value-type (position 32:38 32:41) int)
+                      (literal (position 32:46 32:47) 1))
+                    (field (position 32:49 32:55) b
+                      (value-type (position 32:49 32:52) int)))
+                  (mapping-constructor-expr (position 32:63 32:69)
+                    (key-value (position 32:64 32:68)
+                      (key (position 32:64 32:65)
+                        (literal (position 32:64 32:65) b))
+                      (literal (position 32:67 32:68) 2))))) (
+                (value-type (position 32:79 32:82) int)))))
+          (key-value (position 32:86 32:90)
+            (key (position 32:86 32:87)
+              (literal (position 32:86 32:87) m))
+            (literal (position 32:89 32:90) 1))))))
+    (expression-stmt (position 33:5 33:24)
+      (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (type-test-expr is (position 33:16 33:22)
+          (simple-var-ref (position 33:16 33:17) x (position 33:16 33:17))
+          (user-defined-type (position 33:21 33:22) A (position 33:21 33:22))))))
+    (type-test-expr is (position 34:8 34:14)
+      (simple-var-ref (position 34:8 34:9) x (position 34:8 34:9))
+      (user-defined-type (position 34:13 34:14) A (position 34:13 34:14)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable g (type
-        (function-type (
-          (record-type
-            (field a
-              (value-type int)
-              (literal 1))
-            (field b
-              (value-type int)))) (
-          (value-type int)))) (expr
-        (field-based-access f
-          (simple-var-ref x)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation g ( <default>)))))
+    (var-def (position 35:9 35:82)
+      (variable (position 35:9 35:82) g (position 35:74 35:75) (type
+        (function-type (position 35:9 35:73) (
+          (function-type-param (position 35:19 35:60) r (position 35:50 35:51)
+            (record-type (position 35:19 35:49)
+              (field (position 35:29 35:39) a
+                (value-type (position 35:29 35:32) int)
+                (literal (position 35:37 35:38) 1))
+              (field (position 35:40 35:46) b
+                (value-type (position 35:40 35:43) int)))
+            (mapping-constructor-expr (position 35:54 35:60)
+              (key-value (position 35:55 35:59)
+                (key (position 35:55 35:56)
+                  (literal (position 35:55 35:56) b))
+                (literal (position 35:58 35:59) 2))))) (
+          (value-type (position 35:70 35:73) int)))) (expr
+        (field-based-access (position 35:78 35:81) f (position 35:80 35:81)
+          (simple-var-ref (position 35:78 35:79) x (position 35:78 35:79))))))
+    (expression-stmt (position 36:9 36:25)
+      (invocation (position 36:9 36:24) io (position 36:9 36:11) println (position 36:12 36:19) (
+        (invocation (position 36:20 36:23) g (position 36:20 36:21) ( <default> (position 36:20 36:23))))))
   )
   (bb2 (bb1 bb0) ())
 )
 (sum
   (bb0 () ()
-    (binary-expr +
-      (field-based-access a
-        (simple-var-ref r))
-      (field-based-access b
-        (simple-var-ref r)))
+    (binary-expr (position 28:72 28:81) +
+      (field-based-access (position 28:72 28:75) a (position 28:74 28:75)
+        (simple-var-ref (position 28:72 28:73) r (position 28:72 28:73)))
+      (field-based-access (position 28:78 28:81) b (position 28:80 28:81)
+        (simple-var-ref (position 28:78 28:79) r (position 28:78 28:79))))
   )
 )

@@ -1,301 +1,309 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang map (as lang.map))
-  (annotation Tag
-    (user-defined-type Ann)
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 63:21 63:38) lang (position 63:21 63:38) array (position 63:21 63:38) (as lang.array (position 63:21 63:38)))
+  (import-package (position unknown) ballerina (position unknown) lang (position unknown) map (position unknown) (as lang.map (position unknown)))
+  (annotation (position 22:1 22:28) Tag (position 22:16 22:19)
+    (user-defined-type (position 22:12 22:15) Ann (position 22:12 22:15))
     (attach-point type))
-  (type-definition Ann
-    (record-type
-      (field name
-        (value-type string))))
-  (type-definition Tagged
-    (annotation-attachment Tag
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal tagged))))
-    (record-type
-      (field id
-        (value-type int))))
-  (class-definition IntArgs
-    (variable next (type
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null))))
-    (variable lax (type
-      (builtin-ref-type json)))
-    (variable ann (type
-      (union-type
-        (user-defined-type Ann)
-        (value-type null))))
-    (variable filtered (type
-      (value-type xml)))
-    (function init (
-      (variable next (type
-        (union-type
-          (record-type
-            (field value
-              (value-type int)))
-          (value-type null))))
-      (variable lax (type
-        (builtin-ref-type json)))
-      (variable ann (type
-        (union-type
-          (user-defined-type Ann)
-          (value-type null))))
-      (variable filtered (type
-        (value-type xml)))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal next))
-          (simple-var-ref next))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal lax))
-          (simple-var-ref lax))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal ann))
-          (simple-var-ref ann))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal filtered))
-          (simple-var-ref filtered))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal IntArgs)))))
-  (class-definition StringArgs
-    (function init (
-      (variable next (type
-        (union-type
-          (record-type
-            (field value
-              (value-type int)))
-          (value-type null))))
-      (variable lax (type
-        (builtin-ref-type json)))
-      (variable ann (type
-        (union-type
-          (user-defined-type Ann)
-          (value-type null))))
-      (variable filtered (type
-        (value-type xml)))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref next))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref lax))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref ann))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref filtered))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal StringArgs)))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (stream-type
-            (value-type int))) (expr
-          (invocation lang.array toStream (
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))))))
-      (var-def
-        (variable j (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal b)
-                  (literal 7))))))))
-      (var-def
-        (variable td (type
-          (constrained-type
-            (value-type typedesc)
-            (user-defined-type Tagged))) (expr
-          (simple-var-ref Tagged))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-sequence-literal
-            (xml-element-literal a
-              (xml-text-literal 1))
-            (xml-element-literal b
-              (xml-text-literal 2))))))
-      (var-def
-        (variable a (type
-          (union-type
-            (user-defined-type IntArgs)
-            (user-defined-type StringArgs))) (expr
-          (new (
-            (checked-expr
-              (invocation next expr:
-                (simple-var-ref s) ()))
-            (checked-expr
-              (expression-thunk
-              (var-def
-                (variable $desugar$3 (expr
-                  (expression-thunk
-                  (var-def
-                    (variable $desugar$0 (expr
-                      (simple-var-ref j))))
-                  (var-def
-                    (variable $desugar$1 (expr
-                      (error-constructor-expr (
-                        (literal lax field access failed))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$0))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$1)
-                        (simple-var-ref $desugar$0))) (
-                    (if
-                      (type-test-expr !is
-                        (simple-var-ref $desugar$0))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$1)
-                          (error-constructor-expr (
-                            (literal lax field access receiver is not a mapping))))) (
-                      (block-stmt
-                        (var-def
-                          (variable $desugar$2 (expr
-                            (trap-expr
-                              (invocation lang.map get (
-                                (simple-var-ref $desugar$0)
-                                (literal a)))))))
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$2))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$1)
-                              (simple-var-ref $desugar$2))) (
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$2))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$1)
-                                (simple-var-ref $desugar$2))) (
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$1)
-                                (error-constructor-expr (
-                                  (literal invalid lax field member))))))))))))))
-                  (simple-var-ref $desugar$1)))))
-              (var-def
-                (variable $desugar$4 (expr
-                  (error-constructor-expr (
-                    (literal lax field access failed))))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$3))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$4)
-                    (simple-var-ref $desugar$3))) (
-                (if
-                  (type-test-expr !is
-                    (simple-var-ref $desugar$3))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$4)
-                      (error-constructor-expr (
-                        (literal lax field access receiver is not a mapping))))) (
-                  (block-stmt
-                    (var-def
-                      (variable $desugar$5 (expr
-                        (trap-expr
-                          (invocation lang.map get (
-                            (simple-var-ref $desugar$3)
-                            (literal b)))))))
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$5))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$4)
-                          (simple-var-ref $desugar$5))) (
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$5))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$4)
-                            (simple-var-ref $desugar$5))) (
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$4)
-                            (error-constructor-expr (
-                              (literal invalid lax field member))))))))))))))
-              (simple-var-ref $desugar$4)))
-            (annot-access-expr Tag
-              (simple-var-ref td))
-            (xml-filter-expression
-              (simple-var-ref x)
-              (xml-name-pattern-identifier a))
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref a) ()))))
-      (if
-        (type-test-expr is
-          (simple-var-ref a)
-          (user-defined-type IntArgs))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref a)
-                (literal next))
-              (literal  )
-              (index-based-access
-                (simple-var-ref a)
-                (literal lax))
-              (literal  )
-              (index-based-access
-                (simple-var-ref a)
-                (literal ann))
-              (literal  )
-              (index-based-access
-                (simple-var-ref a)
-                (literal filtered)))))) ())
-      (block-stmt))))
+  (type-definition (position 18:1 20:4) Ann (position 18:6 18:9)
+    (record-type (position 18:10 20:3)
+      (field (position 19:5 19:17) name
+        (value-type (position 19:5 19:11) string))))
+  (type-definition (position 24:1 27:4) Tagged (position 25:6 25:12)
+    (annotation-attachment (position 24:1 24:22) Tag (position 24:2 24:5)
+      (mapping-constructor-expr (position 24:6 24:22)
+        (key-value (position 24:7 24:21)
+          (key (position 24:7 24:11)
+            (literal (position 24:7 24:11) name))
+          (literal (position 24:13 24:21) tagged))))
+    (record-type (position 25:13 27:3)
+      (field (position 26:5 26:12) id
+        (value-type (position 26:5 26:8) int))))
+  (class-definition (position 29:1 46:2) IntArgs (position 29:7 29:14)
+    (variable (position 30:5 30:33) next (position 30:28 30:32) (type
+      (union-type (position 30:5 30:27)
+        (record-type (position 30:5 30:26)
+          (field (position 30:14 30:24) value
+            (value-type (position 30:14 30:17) int)))
+        (value-type (position 30:26 30:27) null))))
+    (variable (position 31:5 31:14) lax (position 31:10 31:13) (type
+      (builtin-ref-type (position 31:5 31:9) json)))
+    (variable (position 32:5 32:14) ann (position 32:10 32:13) (type
+      (union-type (position 32:5 32:9)
+        (user-defined-type (position 32:5 32:8) Ann (position 32:5 32:8))
+        (value-type (position 32:8 32:9) null))))
+    (variable (position 33:5 33:18) filtered (position 33:9 33:17) (type
+      (value-type (position 33:5 33:8) xml)))
+    (function (position 35:5 41:6) init (position 35:14 35:18) (
+      (variable (position 35:19 35:46) next (position 35:42 35:46) (type
+        (union-type (position 35:19 35:41)
+          (record-type (position 35:19 35:40)
+            (field (position 35:28 35:38) value
+              (value-type (position 35:28 35:31) int)))
+          (value-type (position 35:40 35:41) null))))
+      (variable (position 35:48 35:56) lax (position 35:53 35:56) (type
+        (builtin-ref-type (position 35:48 35:52) json)))
+      (variable (position 35:58 35:66) ann (position 35:63 35:66) (type
+        (union-type (position 35:58 35:62)
+          (user-defined-type (position 35:58 35:61) Ann (position 35:58 35:61))
+          (value-type (position 35:61 35:62) null))))
+      (variable (position 35:68 35:80) filtered (position 35:72 35:80) (type
+        (value-type (position 35:68 35:71) xml)))
+      (variable (position 35:82 35:92) marker (position 35:86 35:92) (type
+        (value-type (position 35:82 35:85) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 35:94 41:6)
+        (assignment (position 36:9 36:26)
+          (index-based-access (position 36:9 36:18)
+            (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13))
+            (literal (position 36:9 36:18) next))
+          (simple-var-ref (position 36:21 36:25) next (position 36:21 36:25)))
+        (assignment (position 37:9 37:24)
+          (index-based-access (position 37:9 37:17)
+            (simple-var-ref (position 37:9 37:13) self (position 37:9 37:13))
+            (literal (position 37:9 37:17) lax))
+          (simple-var-ref (position 37:20 37:23) lax (position 37:20 37:23)))
+        (assignment (position 38:9 38:24)
+          (index-based-access (position 38:9 38:17)
+            (simple-var-ref (position 38:9 38:13) self (position 38:9 38:13))
+            (literal (position 38:9 38:17) ann))
+          (simple-var-ref (position 38:20 38:23) ann (position 38:20 38:23)))
+        (assignment (position 39:9 39:34)
+          (index-based-access (position 39:9 39:22)
+            (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13))
+            (literal (position 39:9 39:22) filtered))
+          (simple-var-ref (position 39:25 39:33) filtered (position 39:25 39:33)))
+        (var-def (position 40:9 40:24)
+          (variable (position 40:9 40:24) _ (position 40:13 40:14) (expr
+            (simple-var-ref (position 40:17 40:23) marker (position 40:17 40:23)))))))
+    (function (position 43:5 45:6) kind (position 43:14 43:18) () (
+      (return-type-desc (position 43:29 43:35)
+        (value-type (position 43:29 43:35) string)))
+      (block-function-body (position 43:36 45:6)
+        (return (position 44:9 44:26)
+          (literal (position 44:16 44:25) IntArgs)))))
+  (class-definition (position 48:1 60:2) StringArgs (position 48:7 48:17)
+    (function (position 49:5 55:6) init (position 49:14 49:18) (
+      (variable (position 49:19 49:46) next (position 49:42 49:46) (type
+        (union-type (position 49:19 49:41)
+          (record-type (position 49:19 49:40)
+            (field (position 49:28 49:38) value
+              (value-type (position 49:28 49:31) int)))
+          (value-type (position 49:40 49:41) null))))
+      (variable (position 49:48 49:56) lax (position 49:53 49:56) (type
+        (builtin-ref-type (position 49:48 49:52) json)))
+      (variable (position 49:58 49:66) ann (position 49:63 49:66) (type
+        (union-type (position 49:58 49:62)
+          (user-defined-type (position 49:58 49:61) Ann (position 49:58 49:61))
+          (value-type (position 49:61 49:62) null))))
+      (variable (position 49:68 49:80) filtered (position 49:72 49:80) (type
+        (value-type (position 49:68 49:71) xml)))
+      (variable (position 49:82 49:95) marker (position 49:89 49:95) (type
+        (value-type (position 49:82 49:88) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 49:97 55:6)
+        (var-def (position 50:9 50:22)
+          (variable (position 50:9 50:22) _ (position 50:13 50:14) (expr
+            (simple-var-ref (position 50:17 50:21) next (position 50:17 50:21)))))
+        (var-def (position 51:9 51:21)
+          (variable (position 51:9 51:21) _ (position 51:13 51:14) (expr
+            (simple-var-ref (position 51:17 51:20) lax (position 51:17 51:20)))))
+        (var-def (position 52:9 52:21)
+          (variable (position 52:9 52:21) _ (position 52:13 52:14) (expr
+            (simple-var-ref (position 52:17 52:20) ann (position 52:17 52:20)))))
+        (var-def (position 53:9 53:26)
+          (variable (position 53:9 53:26) _ (position 53:13 53:14) (expr
+            (simple-var-ref (position 53:17 53:25) filtered (position 53:17 53:25)))))
+        (var-def (position 54:9 54:24)
+          (variable (position 54:9 54:24) _ (position 54:13 54:14) (expr
+            (simple-var-ref (position 54:17 54:23) marker (position 54:17 54:23)))))))
+    (function (position 57:5 59:6) kind (position 57:14 57:18) () (
+      (return-type-desc (position 57:29 57:35)
+        (value-type (position 57:29 57:35) string)))
+      (block-function-body (position 57:36 59:6)
+        (return (position 58:9 58:29)
+          (literal (position 58:16 58:28) StringArgs)))))
+  (function (position 62:1 72:2) main (position 62:17 62:21) () (
+    (return-type-desc (position 62:32 62:38)
+      (union-type (position 62:32 62:38)
+        (error-type (position 62:32 62:37))
+        (value-type (position 62:37 62:38) null))))
+    (block-function-body (position 62:39 72:2)
+      (var-def (position 63:5 63:39)
+        (variable (position 63:5 63:39) s (position 63:17 63:18) (type
+          (stream-type (position 63:5 63:16)
+            (value-type (position 63:12 63:15) int))) (expr
+          (invocation (position 63:21 63:38) lang.array (position 63:21 63:38) toStream (position 63:28 63:36) (
+            (list-constructor-expr (position 63:21 63:27)
+              (literal (position 63:22 63:23) 1)
+              (literal (position 63:25 63:26) 2)))))))
+      (var-def (position 64:5 64:26)
+        (variable (position 64:5 64:26) j (position 64:10 64:11) (type
+          (builtin-ref-type (position 64:5 64:9) json)) (expr
+          (mapping-constructor-expr (position 64:14 64:25)
+            (key-value (position 64:15 64:24)
+              (key (position 64:15 64:16)
+                (literal (position 64:15 64:16) a))
+              (mapping-constructor-expr (position 64:18 64:24)
+                (key-value (position 64:19 64:23)
+                  (key (position 64:19 64:20)
+                    (literal (position 64:19 64:20) b))
+                  (literal (position 64:22 64:23) 7))))))))
+      (var-def (position 65:5 65:34)
+        (variable (position 65:5 65:34) td (position 65:22 65:24) (type
+          (constrained-type (position 65:5 65:21)
+            (value-type (position 65:5 65:21) typedesc)
+            (user-defined-type (position 65:14 65:20) Tagged (position 65:14 65:20)))) (expr
+          (simple-var-ref (position 65:27 65:33) Tagged (position 65:27 65:33)))))
+      (var-def (position 66:5 66:36)
+        (variable (position 66:5 66:36) x (position 66:9 66:10) (type
+          (value-type (position 66:5 66:8) xml)) (expr
+          (xml-sequence-literal (position 66:13 66:35)
+            (xml-element-literal (position 66:18 66:26) a
+              (xml-text-literal (position 66:21 66:22) 1))
+            (xml-element-literal (position 66:26 66:34) b
+              (xml-text-literal (position 66:29 66:30) 2))))))
+      (var-def (position 67:5 67:81)
+        (variable (position 67:5 67:81) a (position 67:24 67:25) (type
+          (union-type (position 67:5 67:23)
+            (user-defined-type (position 67:5 67:12) IntArgs (position 67:5 67:12))
+            (user-defined-type (position 67:13 67:23) StringArgs (position 67:13 67:23)))) (expr
+          (new (position 67:28 67:80) (
+            (checked-expr (position 67:33 67:47)
+              (invocation (position 67:39 67:47) next (position 67:41 67:45) expr:
+                (simple-var-ref (position 67:39 67:40) s (position 67:39 67:40)) ()))
+            (checked-expr (position 67:49 67:60)
+              (expression-thunk (position 67:55 67:60)
+              (var-def (position 67:55 67:60)
+                (variable (position 67:55 67:60) $desugar$3 (position <built-in>) (expr
+                  (expression-thunk (position 67:55 67:58)
+                  (var-def (position 67:55 67:58)
+                    (variable (position 67:55 67:58) $desugar$0 (position <built-in>) (expr
+                      (simple-var-ref (position 67:55 67:56) j (position 67:55 67:56)))))
+                  (var-def (position 67:55 67:58)
+                    (variable (position 67:55 67:58) $desugar$1 (position <built-in>) (expr
+                      (error-constructor-expr (position 67:55 67:58) (
+                        (literal (position 67:55 67:58) lax field access failed))))))
+                  (if (position 67:55 67:58)
+                    (type-test-expr is (position 67:55 67:58)
+                      (simple-var-ref (position 67:55 67:58) $desugar$0 (position <built-in>)))
+                    (block-stmt (position 67:55 67:58)
+                      (assignment (position 67:55 67:58)
+                        (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))
+                        (simple-var-ref (position 67:55 67:58) $desugar$0 (position <built-in>)))) (
+                    (if (position 67:55 67:58)
+                      (type-test-expr !is (position 67:55 67:58)
+                        (simple-var-ref (position 67:55 67:58) $desugar$0 (position <built-in>)))
+                      (block-stmt (position 67:55 67:58)
+                        (assignment (position 67:55 67:58)
+                          (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))
+                          (error-constructor-expr (position 67:55 67:58) (
+                            (literal (position 67:55 67:58) lax field access receiver is not a mapping))))) (
+                      (block-stmt (position 67:55 67:58)
+                        (var-def (position 67:55 67:58)
+                          (variable (position 67:55 67:58) $desugar$2 (position <built-in>) (expr
+                            (trap-expr (position 67:55 67:58)
+                              (invocation (position 67:55 67:58) lang.map (position 67:55 67:58) get (position 67:55 67:58) (
+                                (simple-var-ref (position 67:55 67:58) $desugar$0 (position <built-in>))
+                                (literal (position 67:55 67:58) a)))))))
+                        (if (position 67:55 67:58)
+                          (type-test-expr is (position 67:55 67:58)
+                            (simple-var-ref (position 67:55 67:58) $desugar$2 (position <built-in>)))
+                          (block-stmt (position 67:55 67:58)
+                            (assignment (position 67:55 67:58)
+                              (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))
+                              (simple-var-ref (position 67:55 67:58) $desugar$2 (position <built-in>)))) (
+                          (if (position 67:55 67:58)
+                            (type-test-expr is (position 67:55 67:58)
+                              (simple-var-ref (position 67:55 67:58) $desugar$2 (position <built-in>)))
+                            (block-stmt (position 67:55 67:58)
+                              (assignment (position 67:55 67:58)
+                                (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))
+                                (simple-var-ref (position 67:55 67:58) $desugar$2 (position <built-in>)))) (
+                            (block-stmt (position 67:55 67:58)
+                              (assignment (position 67:55 67:58)
+                                (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))
+                                (error-constructor-expr (position 67:55 67:58) (
+                                  (literal (position 67:55 67:58) invalid lax field member))))))))))))))
+                  (simple-var-ref (position 67:55 67:58) $desugar$1 (position <built-in>))))))
+              (var-def (position 67:55 67:60)
+                (variable (position 67:55 67:60) $desugar$4 (position <built-in>) (expr
+                  (error-constructor-expr (position 67:55 67:60) (
+                    (literal (position 67:55 67:60) lax field access failed))))))
+              (if (position 67:55 67:60)
+                (type-test-expr is (position 67:55 67:60)
+                  (simple-var-ref (position 67:55 67:60) $desugar$3 (position <built-in>)))
+                (block-stmt (position 67:55 67:60)
+                  (assignment (position 67:55 67:60)
+                    (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))
+                    (simple-var-ref (position 67:55 67:60) $desugar$3 (position <built-in>)))) (
+                (if (position 67:55 67:60)
+                  (type-test-expr !is (position 67:55 67:60)
+                    (simple-var-ref (position 67:55 67:60) $desugar$3 (position <built-in>)))
+                  (block-stmt (position 67:55 67:60)
+                    (assignment (position 67:55 67:60)
+                      (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))
+                      (error-constructor-expr (position 67:55 67:60) (
+                        (literal (position 67:55 67:60) lax field access receiver is not a mapping))))) (
+                  (block-stmt (position 67:55 67:60)
+                    (var-def (position 67:55 67:60)
+                      (variable (position 67:55 67:60) $desugar$5 (position <built-in>) (expr
+                        (trap-expr (position 67:55 67:60)
+                          (invocation (position 67:55 67:60) lang.map (position 67:55 67:60) get (position 67:55 67:60) (
+                            (simple-var-ref (position 67:55 67:60) $desugar$3 (position <built-in>))
+                            (literal (position 67:55 67:60) b)))))))
+                    (if (position 67:55 67:60)
+                      (type-test-expr is (position 67:55 67:60)
+                        (simple-var-ref (position 67:55 67:60) $desugar$5 (position <built-in>)))
+                      (block-stmt (position 67:55 67:60)
+                        (assignment (position 67:55 67:60)
+                          (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))
+                          (simple-var-ref (position 67:55 67:60) $desugar$5 (position <built-in>)))) (
+                      (if (position 67:55 67:60)
+                        (type-test-expr is (position 67:55 67:60)
+                          (simple-var-ref (position 67:55 67:60) $desugar$5 (position <built-in>)))
+                        (block-stmt (position 67:55 67:60)
+                          (assignment (position 67:55 67:60)
+                            (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))
+                            (simple-var-ref (position 67:55 67:60) $desugar$5 (position <built-in>)))) (
+                        (block-stmt (position 67:55 67:60)
+                          (assignment (position 67:55 67:60)
+                            (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))
+                            (error-constructor-expr (position 67:55 67:60) (
+                              (literal (position 67:55 67:60) invalid lax field member))))))))))))))
+              (simple-var-ref (position 67:55 67:60) $desugar$4 (position <built-in>))))
+            (annot-access-expr (position 67:62 67:69) Tag (position 67:66 67:69)
+              (simple-var-ref (position 67:62 67:64) td (position 67:62 67:64)))
+            (xml-filter-expression (position 67:71 67:76)
+              (simple-var-ref (position 67:71 67:72) x (position 67:71 67:72))
+              (xml-name-pattern-identifier a (position 67:74 67:75)))
+            (literal (position 67:78 67:79) 1))))))
+      (expression-stmt (position 68:5 68:26)
+        (invocation (position 68:5 68:25) io (position 68:5 68:7) println (position 68:8 68:15) (
+          (invocation (position 68:16 68:24) kind (position 68:18 68:22) expr:
+            (simple-var-ref (position 68:16 68:17) a (position 68:16 68:17)) ()))))
+      (if (position 69:5 71:6)
+        (type-test-expr is (position 69:8 69:20)
+          (simple-var-ref (position 69:8 69:9) a (position 69:8 69:9))
+          (user-defined-type (position 69:13 69:20) IntArgs (position 69:13 69:20)))
+        (block-stmt (position 69:21 71:6)
+          (expression-stmt (position 70:9 70:69)
+            (invocation (position 70:9 70:68) io (position 70:9 70:11) println (position 70:12 70:19) (
+              (index-based-access (position 70:20 70:26)
+                (simple-var-ref (position 70:20 70:21) a (position 70:20 70:21))
+                (literal (position 70:20 70:26) next))
+              (literal (position 70:28 70:31)  )
+              (index-based-access (position 70:33 70:38)
+                (simple-var-ref (position 70:33 70:34) a (position 70:33 70:34))
+                (literal (position 70:33 70:38) lax))
+              (literal (position 70:40 70:43)  )
+              (index-based-access (position 70:45 70:50)
+                (simple-var-ref (position 70:45 70:46) a (position 70:45 70:46))
+                (literal (position 70:45 70:50) ann))
+              (literal (position 70:52 70:55)  )
+              (index-based-access (position 70:57 70:67)
+                (simple-var-ref (position 70:57 70:58) a (position 70:57 70:58))
+                (literal (position 70:57 70:67) filtered)))))) ())
+      (block-stmt (position 69:5 72:2)))))

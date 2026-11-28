@@ -1,100 +1,107 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 23:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 23:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))
       (rest
-        (value-type float))))
-  (type-definition SPoint
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
-      (field z
-        (value-type string))))
-  (type-definition XY
-    (union-type
-      (union-type
-        (finite-type
-          (literal x))
-        (finite-type
-          (literal y)))
-      (finite-type
-        (literal z))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable sPoint (type
-          (user-defined-type SPoint)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 44))
-            (key-value
-              (literal y)
-              (literal 88))
-            (key-value
-              (literal z)
-              (literal point))))))
-      (var-def
-        (variable p (type
-          (union-type
-            (user-defined-type SPoint)
-            (user-defined-type Point))) (expr
-          (simple-var-ref sPoint))))
-      (var-def
-        (variable xy (type
-          (user-defined-type XY)) (expr
-          (literal z))))
-      (var-def
-        (variable x (type
-          (union-type
-            (union-type
-              (value-type int)
-              (value-type string))
-            (union-type
-              (value-type float)
-              (value-type null)))) (expr
-          (index-based-access
-            (simple-var-ref p)
-            (simple-var-ref xy)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))
-      (var-def
-        (variable point (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 44))
-            (key-value
-              (literal y)
-              (literal 88))
-            (key-value
-              (literal z)
-              (literal 2.0))))))
-      (assignment
-        (simple-var-ref p)
-        (simple-var-ref point))
-      (var-def
-        (variable y (type
-          (union-type
-            (union-type
-              (value-type int)
-              (value-type string))
-            (union-type
-              (value-type float)
-              (value-type null)))) (expr
-          (index-based-access
-            (simple-var-ref p)
-            (simple-var-ref xy)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref y)))))))
+        (value-type (position 22:5 22:10) float))))
+  (type-definition (position 25:1 29:4) SPoint (position 25:6 25:12)
+    (record-type (position 25:13 29:3)
+      (field (position 26:5 26:11) x
+        (value-type (position 26:5 26:8) int))
+      (field (position 27:5 27:11) y
+        (value-type (position 27:5 27:8) int))
+      (field (position 28:5 28:14) z
+        (value-type (position 28:5 28:11) string))))
+  (type-definition (position 31:1 31:21) XY (position 31:6 31:8)
+    (union-type (position 31:9 31:20)
+      (union-type (position 31:9 31:16)
+        (finite-type (position 31:9 31:12)
+          (literal (position 31:9 31:12) x))
+        (finite-type (position 31:13 31:16)
+          (literal (position 31:13 31:16) y)))
+      (finite-type (position 31:17 31:20)
+        (literal (position 31:17 31:20) z))))
+  (function (position 33:1 44:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 44:2)
+      (var-def (position 34:5 34:48)
+        (variable (position 34:5 34:48) sPoint (position 34:12 34:18) (type
+          (user-defined-type (position 34:5 34:11) SPoint (position 34:5 34:11))) (expr
+          (mapping-constructor-expr (position 34:21 34:47)
+            (key-value (position 34:22 34:27)
+              (key (position 34:22 34:23)
+                (literal (position 34:22 34:23) x))
+              (literal (position 34:25 34:27) 44))
+            (key-value (position 34:29 34:34)
+              (key (position 34:29 34:30)
+                (literal (position 34:29 34:30) y))
+              (literal (position 34:32 34:34) 88))
+            (key-value (position 34:36 34:46)
+              (key (position 34:36 34:37)
+                (literal (position 34:36 34:37) z))
+              (literal (position 34:39 34:46) point))))))
+      (var-def (position 35:5 35:29)
+        (variable (position 35:5 35:29) p (position 35:18 35:19) (type
+          (union-type (position 35:5 35:17)
+            (user-defined-type (position 35:5 35:11) SPoint (position 35:5 35:11))
+            (user-defined-type (position 35:12 35:17) Point (position 35:12 35:17)))) (expr
+          (simple-var-ref (position 35:22 35:28) sPoint (position 35:22 35:28)))))
+      (var-def (position 36:5 36:17)
+        (variable (position 36:5 36:17) xy (position 36:8 36:10) (type
+          (user-defined-type (position 36:5 36:7) XY (position 36:5 36:7))) (expr
+          (literal (position 36:13 36:16) z))))
+      (var-def (position 37:5 37:33)
+        (variable (position 37:5 37:33) x (position 37:23 37:24) (type
+          (union-type (position 37:5 37:22)
+            (union-type (position 37:5 37:15)
+              (value-type (position 37:5 37:8) int)
+              (value-type (position 37:9 37:15) string))
+            (union-type (position 37:16 37:22)
+              (value-type (position 37:16 37:21) float)
+              (value-type (position 37:21 37:22) null)))) (expr
+          (index-based-access (position 37:27 37:32)
+            (simple-var-ref (position 37:27 37:28) p (position 37:27 37:28))
+            (simple-var-ref (position 37:29 37:31) xy (position 37:29 37:31))))))
+      (expression-stmt (position 38:5 38:19)
+        (invocation (position 38:5 38:18) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:17) x (position 38:16 38:17)))))
+      (var-def (position 40:5 40:44)
+        (variable (position 40:5 40:44) point (position 40:11 40:16) (type
+          (user-defined-type (position 40:5 40:10) Point (position 40:5 40:10))) (expr
+          (mapping-constructor-expr (position 40:19 40:43)
+            (key-value (position 40:20 40:25)
+              (key (position 40:20 40:21)
+                (literal (position 40:20 40:21) x))
+              (literal (position 40:23 40:25) 44))
+            (key-value (position 40:27 40:32)
+              (key (position 40:27 40:28)
+                (literal (position 40:27 40:28) y))
+              (literal (position 40:30 40:32) 88))
+            (key-value (position 40:34 40:42)
+              (key (position 40:34 40:37)
+                (literal (position 40:34 40:37) z))
+              (literal (position 40:39 40:42) 2.0))))))
+      (assignment (position 41:5 41:15)
+        (simple-var-ref (position 41:5 41:6) p (position 41:5 41:6))
+        (simple-var-ref (position 41:9 41:14) point (position 41:9 41:14)))
+      (var-def (position 42:5 42:33)
+        (variable (position 42:5 42:33) y (position 42:23 42:24) (type
+          (union-type (position 42:5 42:22)
+            (union-type (position 42:5 42:15)
+              (value-type (position 42:5 42:8) int)
+              (value-type (position 42:9 42:15) string))
+            (union-type (position 42:16 42:22)
+              (value-type (position 42:16 42:21) float)
+              (value-type (position 42:21 42:22) null)))) (expr
+          (index-based-access (position 42:27 42:32)
+            (simple-var-ref (position 42:27 42:28) p (position 42:27 42:28))
+            (simple-var-ref (position 42:29 42:31) xy (position 42:29 42:31))))))
+      (expression-stmt (position 43:5 43:19)
+        (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:17) y (position 43:16 43:17))))))))

@@ -1,61 +1,62 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Inner
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field s
-        (value-type string)
-        (literal i))))
-  (type-definition Outer
-    (record-type
-      (field inner
-        (user-defined-type Inner)
-        (simple-var-ref I))
-      (field list
-        (array-type
-          (user-defined-type Inner) dimensions: 1 ([]))
-        (list-constructor-expr
-          (literal {"x":2,"s":"i"})
-          (mapping-constructor-expr)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]}))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (index-based-access
-              (literal {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]})
-              (literal inner))
-            (literal {"x":2,"s":"i"})))))
-      (var-def
-        (variable o (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref o)
-            (literal {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]})))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal i))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal {"x":2,"s":"i"}))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (literal {"x":2,"s":"i"})
-          (mapping-constructor-expr))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Inner (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:15) x
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:14) 1))
+      (field (position 21:5 21:20) s
+        (value-type (position 21:5 21:11) string)
+        (literal (position 21:16 21:19) i))))
+  (type-definition (position 26:1 29:4) Outer (position 26:6 26:11)
+    (record-type (position 26:12 29:3)
+      (field (position 27:5 27:21) inner
+        (user-defined-type (position 27:5 27:10) Inner (position 27:5 27:10))
+        (simple-var-ref (position 27:19 27:20) I (position 27:19 27:20)))
+      (field (position 28:5 28:28) list
+        (array-type (position 28:5 28:12)
+          (user-defined-type (position 28:5 28:10) Inner (position 28:5 28:10)) dimensions: 1 ([]))
+        (list-constructor-expr (position 28:20 28:27)
+          (literal (position 28:21 28:22) {"x":2,"s":"i"})
+          (mapping-constructor-expr (position 28:24 28:26))))))
+  (function (position 33:1 38:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 38:2)
+      (expression-stmt (position 34:5 34:19)
+        (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (literal (position 34:16 34:17) {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]}))))
+      (expression-stmt (position 35:5 35:30)
+        (invocation (position 35:5 35:29) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:28) ==
+            (index-based-access (position 35:16 35:23)
+              (literal (position 35:16 35:17) {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]})
+              (literal (position 35:16 35:23) inner))
+            (literal (position 35:27 35:28) {"x":2,"s":"i"})))))
+      (var-def (position 36:5 36:18)
+        (variable (position 36:5 36:18) o (position 36:11 36:12) (type
+          (user-defined-type (position 36:5 36:10) Outer (position 36:5 36:10))) (expr
+          (mapping-constructor-expr (position 36:15 36:17)))))
+      (expression-stmt (position 37:5 37:24)
+        (invocation (position 37:5 37:23) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (binary-expr (position 37:16 37:22) ==
+            (simple-var-ref (position 37:16 37:17) o (position 37:16 37:17))
+            (literal (position 37:21 37:22) {"inner":{"x":2,"s":"i"},"list":[{"x":2,"s":"i"},{"x":1,"s":"i"}]})))))))
+  (function (position 20:13 20:14) $default$0 (position 20:13 20:14) () ()
+    (block-function-body (position 20:13 20:14)
+      (return (position 20:13 20:14)
+        (literal (position 20:13 20:14) 1))))
+  (function (position 21:16 21:19) $default$1 (position 21:16 21:19) () ()
+    (block-function-body (position 21:16 21:19)
+      (return (position 21:16 21:19)
+        (literal (position 21:16 21:19) i))))
+  (function (position 27:19 27:20) $default$2 (position 27:19 27:20) () ()
+    (block-function-body (position 27:19 27:20)
+      (return (position 27:19 27:20)
+        (literal (position 27:19 27:20) {"x":2,"s":"i"}))))
+  (function (position 28:20 28:27) $default$3 (position 28:20 28:27) () ()
+    (block-function-body (position 28:20 28:27)
+      (return (position 28:20 28:27)
+        (list-constructor-expr (position 28:20 28:27)
+          (literal (position 28:21 28:22) {"x":2,"s":"i"})
+          (mapping-constructor-expr (position 28:24 28:26)))))))

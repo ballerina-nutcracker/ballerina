@@ -1,28 +1,29 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v (type
-          (array-type
-            (value-type int) dimensions: 2 ([][]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref v)
-          (literal 1))
-        (list-constructor-expr
-          (literal 17)))
-      (var-def
-        (variable v0 (type
-          (array-type
-            (value-type any) dimensions: 1 ([]))) (expr
-          (index-based-access
-            (simple-var-ref v)
-            (literal 0)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref v0)
-          (literal 0))
-        (literal <nil>)))))
+  (function (position 17:1 22:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 22:2)
+      (var-def (position 18:5 18:20)
+        (variable (position 18:5 18:20) v (position 18:13 18:14) (type
+          (array-type (position 18:5 18:12)
+            (value-type (position 18:5 18:8) int) dimensions: 2 ([][]))) (expr
+          (list-constructor-expr (position 18:17 18:19)))))
+      (assignment (position 19:5 19:17)
+        (index-based-access (position 19:5 19:9)
+          (simple-var-ref (position 19:5 19:6) v (position 19:5 19:6))
+          (literal (position 19:7 19:8) 1))
+        (list-constructor-expr (position 19:12 19:16)
+          (literal (position 19:13 19:15) 17)))
+      (var-def (position 20:5 20:21)
+        (variable (position 20:5 20:21) v0 (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) any) dimensions: 1 ([]))) (expr
+          (index-based-access (position 20:16 20:20)
+            (simple-var-ref (position 20:16 20:17) v (position 20:16 20:17))
+            (literal (position 20:18 20:19) 0)))))
+      (assignment (position 21:5 21:16)
+        (index-based-access (position 21:5 21:10)
+          (simple-var-ref (position 21:5 21:7) v0 (position 21:5 21:7))
+          (literal (position 21:8 21:9) 0))
+        (literal (position 21:13 21:15) <nil>)))))

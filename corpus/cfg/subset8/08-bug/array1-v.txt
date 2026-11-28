@@ -1,30 +1,30 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable v1 (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)))))
-    (var-def
-      (variable v2 (type
-        (user-defined-type ISA)) (expr
-        (simple-var-ref v1))))
-    (type-test-expr is
-      (simple-var-ref v2)
-      (array-type
-        (value-type int) dimensions: 1 ([])))
+    (var-def (position 22:5 22:20)
+      (variable (position 22:5 22:20) v1 (position 22:11 22:13) (type
+        (array-type (position 22:5 22:10)
+          (value-type (position 22:5 22:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 22:16 22:19)
+          (literal (position 22:17 22:18) 1)))))
+    (var-def (position 23:5 23:17)
+      (variable (position 23:5 23:17) v2 (position 23:9 23:11) (type
+        (user-defined-type (position 23:5 23:8) ISA (position 23:5 23:8))) (expr
+        (simple-var-ref (position 23:14 23:16) v1 (position 23:14 23:16)))))
+    (type-test-expr is (position 24:8 24:19)
+      (simple-var-ref (position 24:8 24:10) v2 (position 24:8 24:10))
+      (array-type (position 24:14 24:19)
+        (value-type (position 24:14 24:17) int) dimensions: 1 ([])))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (index-based-access
-          (simple-var-ref v2)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (var-def (position 25:9 25:23)
+      (variable (position 25:9 25:23) i (position 25:13 25:14) (type
+        (value-type (position 25:9 25:12) int)) (expr
+        (index-based-access (position 25:17 25:22)
+          (simple-var-ref (position 25:17 25:19) v2 (position 25:17 25:19))
+          (literal (position 25:20 25:21) 0)))))
+    (expression-stmt (position 26:9 26:23)
+      (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (simple-var-ref (position 26:20 26:21) i (position 26:20 26:21)))))
   )
   (bb2 (bb1 bb0) ())
 )

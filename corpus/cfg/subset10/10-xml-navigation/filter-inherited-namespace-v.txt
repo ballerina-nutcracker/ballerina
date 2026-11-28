@@ -1,24 +1,24 @@
 (main
   (bb0 () ()
-    (xmlns
-      (literal urn:items) as p)
-    (xmlns
-      (literal urn:items) as q)
-    (var-def
-      (variable root (type
-        (value-type xml)) (expr
-        (xml-element-literal root
-          (xml-element-literal p:item)))))
-    (var-def
-      (variable children (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref root)
-          (xml-step-all-children)))))
-    (expression-stmt
-      (invocation io println (
-        (xml-filter-expression
-          (simple-var-ref children)
-          (xml-name-pattern-qualified-identifier q item)))))
+    (xmlns (position 20:5 20:28)
+      (literal (position 20:11 20:22) urn:items) as p (position 20:26 20:27))
+    (xmlns (position 21:5 21:28)
+      (literal (position 21:11 21:22) urn:items) as q (position 21:26 21:27))
+    (var-def (position 22:5 22:63)
+      (variable (position 22:5 22:63) root (position 22:9 22:13) (type
+        (value-type (position 22:5 22:8) xml)) (expr
+        (xml-element-literal (position 22:21 22:61) root
+          (xml-element-literal (position 22:45 22:54) p:item)))))
+    (var-def (position 23:3 23:25)
+      (variable (position 23:3 23:25) children (position 23:7 23:15) (type
+        (value-type (position 23:3 23:6) xml)) (expr
+        (xml-step-expression (position 23:18 23:24)
+          (simple-var-ref (position 23:18 23:22) root (position 23:18 23:22))
+          (xml-step-all-children (position 23:22 23:24))))))
+    (expression-stmt (position 24:3 24:33)
+      (invocation (position 24:3 24:32) io (position 24:3 24:5) println (position 24:6 24:13) (
+        (xml-filter-expression (position 24:14 24:31)
+          (simple-var-ref (position 24:14 24:22) children (position 24:14 24:22))
+          (xml-name-pattern-qualified-identifier q (position 24:24 24:25) item (position 24:26 24:30))))))
   )
 )

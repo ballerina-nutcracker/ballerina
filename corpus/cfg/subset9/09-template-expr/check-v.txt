@@ -1,39 +1,39 @@
 (build
   (bb0 () ()
-    (return
-      (string-template-literal
+    (return (position 25:5 25:48)
+      (string-template-literal (position 25:12 25:47)
         (template-string "hello ")
-        (checked-expr
-          (invocation validate (
-            (simple-var-ref s))))
+        (checked-expr (position 25:28 25:45)
+          (invocation (position 25:34 25:45) validate (position 25:34 25:42) (
+            (simple-var-ref (position 25:43 25:44) s (position 25:43 25:44)))))
         (template-string "")))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation build (
-          (literal ok))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation build (
-          (literal bad))))))
+    (expression-stmt (position 20:5 20:29)
+      (invocation (position 20:5 20:28) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:27) build (position 20:16 20:21) (
+          (literal (position 20:22 20:26) ok))))))
+    (expression-stmt (position 21:5 21:30)
+      (invocation (position 21:5 21:29) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:28) build (position 21:16 21:21) (
+          (literal (position 21:22 21:27) bad))))))
   )
 )
 (validate
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal bad))
+    (binary-expr (position 29:8 29:18) ==
+      (simple-var-ref (position 29:8 29:9) s (position 29:8 29:9))
+      (literal (position 29:13 29:18) bad))
   )
   (bb1 (bb0) ()
-    (return
-      (error-constructor-expr (
-        (literal bad input))))
+    (return (position 30:9 30:35)
+      (error-constructor-expr (position 30:16 30:34) (
+        (literal (position 30:22 30:33) bad input))))
   )
   (bb2 (bb0) ()
-    (return
-      (simple-var-ref s))
+    (return (position 32:5 32:14)
+      (simple-var-ref (position 32:12 32:13) s (position 32:12 32:13)))
   )
 )

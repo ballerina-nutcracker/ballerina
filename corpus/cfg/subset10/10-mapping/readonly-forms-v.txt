@@ -1,77 +1,83 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable age (type
-        (value-type int)) (expr
-        (literal 36))))
-    (var-def
-      (variable explicitField (expr
-        (mapping-constructor-expr
+    (var-def (position 22:5 22:18)
+      (variable (position 22:5 22:18) age (position 22:9 22:12) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (literal (position 22:15 22:17) 36))))
+    (var-def (position 23:5 23:44)
+      (variable (position 23:5 23:44) explicitField (position 23:9 23:22) (expr
+        (mapping-constructor-expr (position 23:25 23:43)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (literal 36))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref explicitField))))
-    (var-def
-      (variable shorthand (expr
-        (mapping-constructor-expr
+          (key-value (position 23:26 23:42)
+            (key (position 23:35 23:38)
+              (literal (position 23:35 23:38) age))
+            (literal (position 23:40 23:42) 36))))))
+    (expression-stmt (position 24:5 24:31)
+      (invocation (position 24:5 24:30) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:29) explicitField (position 24:16 24:29)))))
+    (var-def (position 25:5 25:36)
+      (variable (position 25:5 25:36) shorthand (position 25:9 25:18) (expr
+        (mapping-constructor-expr (position 25:21 25:35)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (simple-var-ref age))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref shorthand))))
-    (var-def
-      (variable stringKey (expr
-        (mapping-constructor-expr
+          (key-value (position 25:22 25:34)
+            (key (position 25:31 25:34)
+              (literal (position 25:31 25:34) age))
+            (simple-var-ref (position 25:31 25:34) age (position 25:31 25:34)))))))
+    (expression-stmt (position 26:5 26:27)
+      (invocation (position 26:5 26:26) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:25) shorthand (position 26:16 26:25)))))
+    (var-def (position 27:5 27:42)
+      (variable (position 27:5 27:42) stringKey (position 27:9 27:18) (expr
+        (mapping-constructor-expr (position 27:21 27:41)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (literal 36))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref stringKey))))
-    (var-def
-      (variable contextualExplicit (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
+          (key-value (position 27:22 27:40)
+            (key (position 27:31 27:36)
+              (literal (position 27:31 27:36) age))
+            (literal (position 27:38 27:40) 36))))))
+    (expression-stmt (position 28:5 28:27)
+      (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:25) stringKey (position 28:16 28:25)))))
+    (var-def (position 30:5 30:54)
+      (variable (position 30:5 30:54) contextualExplicit (position 30:14 30:32) (type
+        (constrained-type (position 30:5 30:13)
+          (builtin-ref-type (position 30:5 30:13) map)
+          (value-type (position 30:9 30:12) int))) (expr
+        (mapping-constructor-expr (position 30:35 30:53)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (literal 36))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref contextualExplicit))))
-    (var-def
-      (variable contextualShorthand (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
+          (key-value (position 30:36 30:52)
+            (key (position 30:45 30:48)
+              (literal (position 30:45 30:48) age))
+            (literal (position 30:50 30:52) 36))))))
+    (expression-stmt (position 31:5 31:36)
+      (invocation (position 31:5 31:35) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:34) contextualExplicit (position 31:16 31:34)))))
+    (var-def (position 32:5 32:51)
+      (variable (position 32:5 32:51) contextualShorthand (position 32:14 32:33) (type
+        (constrained-type (position 32:5 32:13)
+          (builtin-ref-type (position 32:5 32:13) map)
+          (value-type (position 32:9 32:12) int))) (expr
+        (mapping-constructor-expr (position 32:36 32:50)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (simple-var-ref age))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref contextualShorthand))))
-    (var-def
-      (variable contextualStringKey (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
+          (key-value (position 32:37 32:49)
+            (key (position 32:46 32:49)
+              (literal (position 32:46 32:49) age))
+            (simple-var-ref (position 32:46 32:49) age (position 32:46 32:49)))))))
+    (expression-stmt (position 33:5 33:37)
+      (invocation (position 33:5 33:36) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:35) contextualShorthand (position 33:16 33:35)))))
+    (var-def (position 34:5 34:57)
+      (variable (position 34:5 34:57) contextualStringKey (position 34:14 34:33) (type
+        (constrained-type (position 34:5 34:13)
+          (builtin-ref-type (position 34:5 34:13) map)
+          (value-type (position 34:9 34:12) int))) (expr
+        (mapping-constructor-expr (position 34:36 34:56)
           (readonly-fields age)
-          (key-value
-            (literal age)
-            (literal 36))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref contextualStringKey))))
+          (key-value (position 34:37 34:55)
+            (key (position 34:46 34:51)
+              (literal (position 34:46 34:51) age))
+            (literal (position 34:53 34:55) 36))))))
+    (expression-stmt (position 35:5 35:37)
+      (invocation (position 35:5 35:36) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:35) contextualStringKey (position 35:16 35:35)))))
   )
 )

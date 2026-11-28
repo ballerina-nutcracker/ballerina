@@ -1,19 +1,19 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type string)) (expr
-        (literal x))))
-    (var-def
-      (variable v (type
-        (value-type xml)) (expr
-        (xml-template-literal
+    (var-def (position 20:5 20:20)
+      (variable (position 20:5 20:20) x (position 20:12 20:13) (type
+        (value-type (position 20:5 20:11) string)) (expr
+        (literal (position 20:16 20:19) x))))
+    (var-def (position 21:5 21:34)
+      (variable (position 21:5 21:34) v (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) xml)) (expr
+        (xml-template-literal (position 21:13 21:33)
           (template-string "<!-- c -->")
           (xml-template-content-insertion
-            (simple-var-ref x))
+            (simple-var-ref (position 21:30 21:31) x (position 21:30 21:31)))
           (template-string "")))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
+    (expression-stmt (position 22:5 22:19)
+      (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:17) v (position 22:16 22:17)))))
   )
 )

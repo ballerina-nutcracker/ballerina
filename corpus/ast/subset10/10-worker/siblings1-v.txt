@@ -1,32 +1,35 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (named-worker first (
-        (value-type int))
-        (block-function-body
-          (var-def
-            (variable peer (type
-              (value-type string)) (expr
-              (single-wait-action
-                (simple-var-ref second)))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref peer))))
-          (return
-            (literal 1))))
-      (named-worker second (
-        (value-type string))
-        (block-function-body
-          (return
-            (literal from second))))
-      (var-def
-        (variable result (type
-          (value-type int)) (expr
-          (single-wait-action
-            (simple-var-ref first)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 30:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 30:2)
+      (named-worker (position 20:5 24:6) first (
+        (return-type-desc (position 20:26 20:29)
+          (value-type (position 20:26 20:29) int)))
+        (block-function-body (position 20:30 24:6)
+          (var-def (position 21:9 21:35)
+            (variable (position 21:9 21:35) peer (position 21:16 21:20) (type
+              (value-type (position 21:9 21:15) string)) (expr
+              (single-wait-action (position 21:23 21:34)
+                (simple-var-ref (position 21:28 21:34) second (position 21:28 21:34))))))
+          (expression-stmt (position 22:9 22:26)
+            (invocation (position 22:9 22:25) io (position 22:9 22:11) println (position 22:12 22:19) (
+              (simple-var-ref (position 22:20 22:24) peer (position 22:20 22:24)))))
+          (return (position 23:9 23:18)
+            (literal (position 23:16 23:17) 1))))
+      (named-worker (position 25:5 27:6) second (
+        (return-type-desc (position 25:27 25:33)
+          (value-type (position 25:27 25:33) string)))
+        (block-function-body (position 25:34 27:6)
+          (return (position 26:9 26:30)
+            (literal (position 26:16 26:29) from second))))
+      (var-def (position 28:5 28:29)
+        (variable (position 28:5 28:29) result (position 28:9 28:15) (type
+          (value-type (position 28:5 28:8) int)) (expr
+          (single-wait-action (position 28:18 28:28)
+            (simple-var-ref (position 28:23 28:28) first (position 28:23 28:28))))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:22) result (position 29:16 29:22))))))))

@@ -1,54 +1,59 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition StringConfig
-    (record-type
-      (field count optional
-        (value-type never))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) StringConfig (position 19:6 19:18)
+    (record-type (position 19:19 22:3)
+      (field (position 20:5 20:18) count optional
+        (value-type (position 20:5 20:10) never))
       (rest
-        (value-type string))))
-  (type-definition IntConfig
-    (record-type
-      (field name optional
-        (value-type never))
-      (field city optional
-        (value-type never))
+        (value-type (position 21:5 21:11) string))))
+  (type-definition (position 24:1 28:4) IntConfig (position 24:6 24:15)
+    (record-type (position 24:16 28:3)
+      (field (position 25:5 25:17) name optional
+        (value-type (position 25:5 25:10) never))
+      (field (position 26:5 26:17) city optional
+        (value-type (position 26:5 26:10) never))
       (rest
-        (value-type int))))
-  (function foo (
-    (variable stringConfig (type
-      (user-defined-type StringConfig)))
-    (variable intConfig (type
-      (user-defined-type IntConfig)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref stringConfig)
-            (literal name)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref stringConfig)
-            (literal city)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref intConfig)
-            (literal count)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))
-            (key-value
-              (literal city)
-              (literal New York)))
-          (mapping-constructor-expr
-            (key-value
-              (literal count)
-              (literal 2)))))))))
+        (value-type (position 27:5 27:8) int))))
+  (function (position 30:1 34:2) foo (position 30:10 30:13) (
+    (variable (position 30:14 30:40) stringConfig (position 30:28 30:40) (type
+      (user-defined-type (position 30:15 30:27) StringConfig (position 30:15 30:27))))
+    (variable (position 30:42 30:62) intConfig (position 30:53 30:62) (type
+      (user-defined-type (position 30:43 30:52) IntConfig (position 30:43 30:52))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:64 34:2)
+      (expression-stmt (position 31:5 31:38)
+        (invocation (position 31:5 31:37) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (index-based-access (position 31:16 31:36)
+            (simple-var-ref (position 31:16 31:28) stringConfig (position 31:16 31:28))
+            (literal (position 31:29 31:35) name)))))
+      (expression-stmt (position 32:5 32:38)
+        (invocation (position 32:5 32:37) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (index-based-access (position 32:16 32:36)
+            (simple-var-ref (position 32:16 32:28) stringConfig (position 32:16 32:28))
+            (literal (position 32:29 32:35) city)))))
+      (expression-stmt (position 33:5 33:36)
+        (invocation (position 33:5 33:35) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (index-based-access (position 33:16 33:34)
+            (simple-var-ref (position 33:16 33:25) intConfig (position 33:16 33:25))
+            (literal (position 33:26 33:33) count)))))))
+  (function (position 36:1 38:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 38:2)
+      (expression-stmt (position 37:5 37:55)
+        (invocation (position 37:5 37:54) foo (position 37:5 37:8) (
+          (mapping-constructor-expr (position 37:5 37:54)
+            (key-value (position 37:9 37:23)
+              (key (position 37:9 37:23)
+                (literal (position 37:9 37:23) name))
+              (literal (position 37:16 37:23) Alice))
+            (key-value (position 37:25 37:42)
+              (key (position 37:25 37:42)
+                (literal (position 37:25 37:42) city))
+              (literal (position 37:32 37:42) New York)))
+          (mapping-constructor-expr (position 37:5 37:54)
+            (key-value (position 37:44 37:53)
+              (key (position 37:44 37:53)
+                (literal (position 37:44 37:53) count))
+              (literal (position 37:52 37:53) 2)))))))))

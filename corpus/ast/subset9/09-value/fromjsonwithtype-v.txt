@@ -1,207 +1,215 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition IntArray
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-  (type-definition Person
-    (record-type
-      (field name
-        (value-type string))
-      (field age
-        (value-type int))))
-  (type-definition PersonNilAge
-    (record-type
-      (field name
-        (value-type string))
-      (field age
-        (union-type
-          (value-type int)
-          (value-type null)))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable arrForAny (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable ad (type
-          (value-type anydata)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref arrForAny) (
-              (typedesc-expr
-                (value-type anydata))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ad))))
-      (var-def
-        (variable num (type
-          (builtin-ref-type json)) (expr
-          (literal 2022))))
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref num) (
-              (typedesc-expr
-                (value-type int))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))
-      (var-def
-        (variable b (type
-          (value-type boolean)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (literal true) (
-              (typedesc-expr
-                (value-type boolean))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable f (type
-          (value-type boolean)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (literal false) (
-              (typedesc-expr
-                (value-type boolean))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))
-      (var-def
-        (variable strVal (type
-          (builtin-ref-type json)) (expr
-          (literal hello))))
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref strVal) (
-              (typedesc-expr
-                (value-type string))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s))))
-      (var-def
-        (variable plainInt (type
-          (value-type int)) (expr
-          (literal 7))))
-      (var-def
-        (variable viaInt (type
-          (value-type int)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref plainInt) (
-              (typedesc-expr
-                (value-type int))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref viaInt))))
-      (var-def
-        (variable plainRecord (type
-          (record-type
-            (field name
-              (value-type string))
-            (field age
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (var-def
-        (variable viaRecord (type
-          (user-defined-type Person)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref plainRecord) (
-              (simple-var-ref Person)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref viaRecord))))
-      (var-def
-        (variable noAge (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation fromJsonWithType expr:
-              (simple-var-ref noAge) (
-              (simple-var-ref PersonNilAge)))
-            (error-type)))))
-      (var-def
-        (variable nullAge (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))
-            (key-value
-              (literal age)
-              (literal <nil>))))))
-      (var-def
-        (variable nilAgePerson (type
-          (user-defined-type PersonNilAge)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref nullAge) (
-              (simple-var-ref PersonNilAge)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nilAgePerson))))
-      (var-def
-        (variable arr (type
-          (builtin-ref-type json)) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 4)))))
-      (var-def
-        (variable inferred (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref arr) ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inferred))))
-      (var-def
-        (variable p (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal Alice))
-            (key-value
-              (literal age)
-              (literal 30))))))
-      (var-def
-        (variable person (type
-          (user-defined-type Person)) (expr
-          (checked-expr
-            (invocation fromJsonWithType expr:
-              (simple-var-ref p) (
-              (simple-var-ref Person)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref person))))
-      (return
-        (literal <nil>)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:21) IntArray (position 19:6 19:14)
+    (array-type (position 19:15 19:20)
+      (value-type (position 19:15 19:18) int) dimensions: 1 ([])))
+  (type-definition (position 21:1 24:4) Person (position 21:6 21:12)
+    (record-type (position 21:13 24:3)
+      (field (position 22:5 22:17) name
+        (value-type (position 22:5 22:11) string))
+      (field (position 23:5 23:13) age
+        (value-type (position 23:5 23:8) int))))
+  (type-definition (position 26:1 29:4) PersonNilAge (position 26:6 26:18)
+    (record-type (position 26:19 29:3)
+      (field (position 27:5 27:17) name
+        (value-type (position 27:5 27:11) string))
+      (field (position 28:5 28:14) age
+        (union-type (position 28:5 28:9)
+          (value-type (position 28:5 28:8) int)
+          (value-type (position 28:8 28:9) null)))))
+  (function (position 31:1 82:2) main (position 31:17 31:21) () (
+    (return-type-desc (position 31:32 31:38)
+      (union-type (position 31:32 31:38)
+        (error-type (position 31:32 31:37))
+        (value-type (position 31:37 31:38) null))))
+    (block-function-body (position 31:39 82:2)
+      (var-def (position 33:5 33:29)
+        (variable (position 33:5 33:29) arrForAny (position 33:10 33:19) (type
+          (builtin-ref-type (position 33:5 33:9) json)) (expr
+          (list-constructor-expr (position 33:22 33:28)
+            (literal (position 33:23 33:24) 1)
+            (literal (position 33:26 33:27) 2)))))
+      (var-def (position 34:5 34:60)
+        (variable (position 34:5 34:60) ad (position 34:13 34:15) (type
+          (value-type (position 34:5 34:12) anydata)) (expr
+          (checked-expr (position 34:18 34:59)
+            (invocation (position 34:24 34:59) fromJsonWithType (position 34:34 34:50) expr:
+              (simple-var-ref (position 34:24 34:33) arrForAny (position 34:24 34:33)) (
+              (typedesc-expr (position 34:51 34:58)
+                (value-type (position 34:51 34:58) anydata))))))))
+      (expression-stmt (position 35:5 35:20)
+        (invocation (position 35:5 35:19) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:18) ad (position 35:16 35:18)))))
+      (var-def (position 38:5 38:21)
+        (variable (position 38:5 38:21) num (position 38:10 38:13) (type
+          (builtin-ref-type (position 38:5 38:9) json)) (expr
+          (literal (position 38:16 38:20) 2022))))
+      (var-def (position 39:5 39:45)
+        (variable (position 39:5 39:45) n (position 39:9 39:10) (type
+          (value-type (position 39:5 39:8) int)) (expr
+          (checked-expr (position 39:13 39:44)
+            (invocation (position 39:19 39:44) fromJsonWithType (position 39:23 39:39) expr:
+              (simple-var-ref (position 39:19 39:22) num (position 39:19 39:22)) (
+              (typedesc-expr (position 39:40 39:43)
+                (value-type (position 39:40 39:43) int))))))))
+      (expression-stmt (position 40:5 40:19)
+        (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:17) n (position 40:16 40:17)))))
+      (var-def (position 42:5 42:54)
+        (variable (position 42:5 42:54) b (position 42:13 42:14) (type
+          (value-type (position 42:5 42:12) boolean)) (expr
+          (checked-expr (position 42:17 42:53)
+            (invocation (position 42:23 42:53) fromJsonWithType (position 42:28 42:44) expr:
+              (literal (position 42:23 42:27) true) (
+              (typedesc-expr (position 42:45 42:52)
+                (value-type (position 42:45 42:52) boolean))))))))
+      (expression-stmt (position 43:5 43:19)
+        (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:17) b (position 43:16 43:17)))))
+      (var-def (position 44:5 44:55)
+        (variable (position 44:5 44:55) f (position 44:13 44:14) (type
+          (value-type (position 44:5 44:12) boolean)) (expr
+          (checked-expr (position 44:17 44:54)
+            (invocation (position 44:23 44:54) fromJsonWithType (position 44:29 44:45) expr:
+              (literal (position 44:23 44:28) false) (
+              (typedesc-expr (position 44:46 44:53)
+                (value-type (position 44:46 44:53) boolean))))))))
+      (expression-stmt (position 45:5 45:19)
+        (invocation (position 45:5 45:18) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (simple-var-ref (position 45:16 45:17) f (position 45:16 45:17)))))
+      (var-def (position 47:5 47:27)
+        (variable (position 47:5 47:27) strVal (position 47:10 47:16) (type
+          (builtin-ref-type (position 47:5 47:9) json)) (expr
+          (literal (position 47:19 47:26) hello))))
+      (var-def (position 48:5 48:54)
+        (variable (position 48:5 48:54) s (position 48:12 48:13) (type
+          (value-type (position 48:5 48:11) string)) (expr
+          (checked-expr (position 48:16 48:53)
+            (invocation (position 48:22 48:53) fromJsonWithType (position 48:29 48:45) expr:
+              (simple-var-ref (position 48:22 48:28) strVal (position 48:22 48:28)) (
+              (typedesc-expr (position 48:46 48:52)
+                (value-type (position 48:46 48:52) string))))))))
+      (expression-stmt (position 49:5 49:19)
+        (invocation (position 49:5 49:18) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (simple-var-ref (position 49:16 49:17) s (position 49:16 49:17)))))
+      (var-def (position 54:5 54:22)
+        (variable (position 54:5 54:22) plainInt (position 54:9 54:17) (type
+          (value-type (position 54:5 54:8) int)) (expr
+          (literal (position 54:20 54:21) 7))))
+      (var-def (position 55:5 55:55)
+        (variable (position 55:5 55:55) viaInt (position 55:9 55:15) (type
+          (value-type (position 55:5 55:8) int)) (expr
+          (checked-expr (position 55:18 55:54)
+            (invocation (position 55:24 55:54) fromJsonWithType (position 55:33 55:49) expr:
+              (simple-var-ref (position 55:24 55:32) plainInt (position 55:24 55:32)) (
+              (typedesc-expr (position 55:50 55:53)
+                (value-type (position 55:50 55:53) int))))))))
+      (expression-stmt (position 56:5 56:24)
+        (invocation (position 56:5 56:23) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (simple-var-ref (position 56:16 56:22) viaInt (position 56:16 56:22)))))
+      (var-def (position 58:5 58:77)
+        (variable (position 58:5 58:77) plainRecord (position 58:38 58:49) (type
+          (record-type (position 58:5 58:37)
+            (field (position 58:14 58:26) name
+              (value-type (position 58:14 58:20) string))
+            (field (position 58:27 58:35) age
+              (value-type (position 58:27 58:30) int)))) (expr
+          (mapping-constructor-expr (position 58:52 58:76)
+            (key-value (position 58:53 58:66)
+              (key (position 58:53 58:57)
+                (literal (position 58:53 58:57) name))
+              (literal (position 58:59 58:66) Alice))
+            (key-value (position 58:68 58:75)
+              (key (position 58:68 58:71)
+                (literal (position 58:68 58:71) age))
+              (literal (position 58:73 58:75) 30))))))
+      (var-def (position 59:5 59:67)
+        (variable (position 59:5 59:67) viaRecord (position 59:12 59:21) (type
+          (user-defined-type (position 59:5 59:11) Person (position 59:5 59:11))) (expr
+          (checked-expr (position 59:24 59:66)
+            (invocation (position 59:30 59:66) fromJsonWithType (position 59:42 59:58) expr:
+              (simple-var-ref (position 59:30 59:41) plainRecord (position 59:30 59:41)) (
+              (simple-var-ref (position 59:59 59:65) Person (position 59:59 59:65))))))))
+      (expression-stmt (position 60:5 60:27)
+        (invocation (position 60:5 60:26) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (simple-var-ref (position 60:16 60:25) viaRecord (position 60:16 60:25)))))
+      (var-def (position 63:5 63:36)
+        (variable (position 63:5 63:36) noAge (position 63:10 63:15) (type
+          (builtin-ref-type (position 63:5 63:9) json)) (expr
+          (mapping-constructor-expr (position 63:18 63:35)
+            (key-value (position 63:19 63:34)
+              (key (position 63:19 63:25)
+                (literal (position 63:19 63:25) name))
+              (literal (position 63:27 63:34) Alice))))))
+      (expression-stmt (position 64:5 64:63)
+        (invocation (position 64:5 64:62) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (type-test-expr is (position 64:16 64:61)
+            (invocation (position 64:16 64:52) fromJsonWithType (position 64:22 64:38) expr:
+              (simple-var-ref (position 64:16 64:21) noAge (position 64:16 64:21)) (
+              (simple-var-ref (position 64:39 64:51) PersonNilAge (position 64:39 64:51))))
+            (error-type (position 64:56 64:61))))))
+      (var-def (position 67:5 67:51)
+        (variable (position 67:5 67:51) nullAge (position 67:10 67:17) (type
+          (builtin-ref-type (position 67:5 67:9) json)) (expr
+          (mapping-constructor-expr (position 67:20 67:50)
+            (key-value (position 67:21 67:36)
+              (key (position 67:21 67:27)
+                (literal (position 67:21 67:27) name))
+              (literal (position 67:29 67:36) Alice))
+            (key-value (position 67:38 67:49)
+              (key (position 67:38 67:43)
+                (literal (position 67:38 67:43) age))
+              (literal (position 67:45 67:49) <nil>))))))
+      (var-def (position 68:5 68:78)
+        (variable (position 68:5 68:78) nilAgePerson (position 68:18 68:30) (type
+          (user-defined-type (position 68:5 68:17) PersonNilAge (position 68:5 68:17))) (expr
+          (checked-expr (position 68:33 68:77)
+            (invocation (position 68:39 68:77) fromJsonWithType (position 68:47 68:63) expr:
+              (simple-var-ref (position 68:39 68:46) nullAge (position 68:39 68:46)) (
+              (simple-var-ref (position 68:64 68:76) PersonNilAge (position 68:64 68:76))))))))
+      (expression-stmt (position 69:5 69:30)
+        (invocation (position 69:5 69:29) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (simple-var-ref (position 69:16 69:28) nilAgePerson (position 69:16 69:28)))))
+      (var-def (position 72:5 72:29)
+        (variable (position 72:5 72:29) arr (position 72:10 72:13) (type
+          (builtin-ref-type (position 72:5 72:9) json)) (expr
+          (list-constructor-expr (position 72:16 72:28)
+            (literal (position 72:17 72:18) 1)
+            (literal (position 72:20 72:21) 2)
+            (literal (position 72:23 72:24) 3)
+            (literal (position 72:26 72:27) 4)))))
+      (var-def (position 73:5 73:51)
+        (variable (position 73:5 73:51) inferred (position 73:11 73:19) (type
+          (array-type (position 73:5 73:10)
+            (value-type (position 73:5 73:8) int) dimensions: 1 ([]))) (expr
+          (checked-expr (position 73:22 73:50)
+            (invocation (position 73:28 73:50) fromJsonWithType (position 73:32 73:48) expr:
+              (simple-var-ref (position 73:28 73:31) arr (position 73:28 73:31)) ())))))
+      (expression-stmt (position 74:5 74:26)
+        (invocation (position 74:5 74:25) io (position 74:5 74:7) println (position 74:8 74:15) (
+          (simple-var-ref (position 74:16 74:24) inferred (position 74:16 74:24)))))
+      (var-def (position 77:5 77:43)
+        (variable (position 77:5 77:43) p (position 77:10 77:11) (type
+          (builtin-ref-type (position 77:5 77:9) json)) (expr
+          (mapping-constructor-expr (position 77:14 77:42)
+            (key-value (position 77:15 77:30)
+              (key (position 77:15 77:21)
+                (literal (position 77:15 77:21) name))
+              (literal (position 77:23 77:30) Alice))
+            (key-value (position 77:32 77:41)
+              (key (position 77:32 77:37)
+                (literal (position 77:32 77:37) age))
+              (literal (position 77:39 77:41) 30))))))
+      (var-def (position 78:5 78:54)
+        (variable (position 78:5 78:54) person (position 78:12 78:18) (type
+          (user-defined-type (position 78:5 78:11) Person (position 78:5 78:11))) (expr
+          (checked-expr (position 78:21 78:53)
+            (invocation (position 78:27 78:53) fromJsonWithType (position 78:29 78:45) expr:
+              (simple-var-ref (position 78:27 78:28) p (position 78:27 78:28)) (
+              (simple-var-ref (position 78:46 78:52) Person (position 78:46 78:52))))))))
+      (expression-stmt (position 79:5 79:24)
+        (invocation (position 79:5 79:23) io (position 79:5 79:7) println (position 79:8 79:15) (
+          (simple-var-ref (position 79:16 79:22) person (position 79:16 79:22)))))
+      (return (position 81:5 81:12)
+        (literal (position 81:5 81:12) <nil>)))))

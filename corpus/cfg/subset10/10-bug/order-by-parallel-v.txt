@@ -1,412 +1,412 @@
 (list0
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 0)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 24:5 24:26)
+      (variable (position 24:5 24:26) xs (position 24:11 24:13) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:16 24:25)
+          (literal (position 24:17 24:18) 0)
+          (literal (position 24:20 24:21) 1)
+          (literal (position 24:23 24:24) 2)))))
+    (return (position 25:5 25:15)
+      (simple-var-ref (position 25:12 25:14) xs (position 25:12 25:14)))
   )
 )
 (list1
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 33:5 33:26)
+      (variable (position 33:5 33:26) xs (position 33:11 33:13) (type
+        (array-type (position 33:5 33:10)
+          (value-type (position 33:5 33:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 33:16 33:25)
+          (literal (position 33:17 33:18) 1)
+          (literal (position 33:20 33:21) 1)
+          (literal (position 33:23 33:24) 2)))))
+    (return (position 34:5 34:15)
+      (simple-var-ref (position 34:12 34:14) xs (position 34:12 34:14)))
   )
 )
 (list10
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 10)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 114:5 114:27)
+      (variable (position 114:5 114:27) xs (position 114:11 114:13) (type
+        (array-type (position 114:5 114:10)
+          (value-type (position 114:5 114:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 114:16 114:26)
+          (literal (position 114:17 114:19) 10)
+          (literal (position 114:21 114:22) 1)
+          (literal (position 114:24 114:25) 2)))))
+    (return (position 115:5 115:15)
+      (simple-var-ref (position 115:12 115:14) xs (position 115:12 115:14)))
   )
 )
 (list11
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 11)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 123:5 123:27)
+      (variable (position 123:5 123:27) xs (position 123:11 123:13) (type
+        (array-type (position 123:5 123:10)
+          (value-type (position 123:5 123:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 123:16 123:26)
+          (literal (position 123:17 123:19) 11)
+          (literal (position 123:21 123:22) 1)
+          (literal (position 123:24 123:25) 2)))))
+    (return (position 124:5 124:15)
+      (simple-var-ref (position 124:12 124:14) xs (position 124:12 124:14)))
   )
 )
 (list2
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 2)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 42:5 42:26)
+      (variable (position 42:5 42:26) xs (position 42:11 42:13) (type
+        (array-type (position 42:5 42:10)
+          (value-type (position 42:5 42:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 42:16 42:25)
+          (literal (position 42:17 42:18) 2)
+          (literal (position 42:20 42:21) 1)
+          (literal (position 42:23 42:24) 2)))))
+    (return (position 43:5 43:15)
+      (simple-var-ref (position 43:12 43:14) xs (position 43:12 43:14)))
   )
 )
 (list3
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 3)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 51:5 51:26)
+      (variable (position 51:5 51:26) xs (position 51:11 51:13) (type
+        (array-type (position 51:5 51:10)
+          (value-type (position 51:5 51:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 51:16 51:25)
+          (literal (position 51:17 51:18) 3)
+          (literal (position 51:20 51:21) 1)
+          (literal (position 51:23 51:24) 2)))))
+    (return (position 52:5 52:15)
+      (simple-var-ref (position 52:12 52:14) xs (position 52:12 52:14)))
   )
 )
 (list4
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 4)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 60:5 60:26)
+      (variable (position 60:5 60:26) xs (position 60:11 60:13) (type
+        (array-type (position 60:5 60:10)
+          (value-type (position 60:5 60:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 60:16 60:25)
+          (literal (position 60:17 60:18) 4)
+          (literal (position 60:20 60:21) 1)
+          (literal (position 60:23 60:24) 2)))))
+    (return (position 61:5 61:15)
+      (simple-var-ref (position 61:12 61:14) xs (position 61:12 61:14)))
   )
 )
 (list5
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 5)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 69:5 69:26)
+      (variable (position 69:5 69:26) xs (position 69:11 69:13) (type
+        (array-type (position 69:5 69:10)
+          (value-type (position 69:5 69:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 69:16 69:25)
+          (literal (position 69:17 69:18) 5)
+          (literal (position 69:20 69:21) 1)
+          (literal (position 69:23 69:24) 2)))))
+    (return (position 70:5 70:15)
+      (simple-var-ref (position 70:12 70:14) xs (position 70:12 70:14)))
   )
 )
 (list6
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 6)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 78:5 78:26)
+      (variable (position 78:5 78:26) xs (position 78:11 78:13) (type
+        (array-type (position 78:5 78:10)
+          (value-type (position 78:5 78:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 78:16 78:25)
+          (literal (position 78:17 78:18) 6)
+          (literal (position 78:20 78:21) 1)
+          (literal (position 78:23 78:24) 2)))))
+    (return (position 79:5 79:15)
+      (simple-var-ref (position 79:12 79:14) xs (position 79:12 79:14)))
   )
 )
 (list7
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 7)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 87:5 87:26)
+      (variable (position 87:5 87:26) xs (position 87:11 87:13) (type
+        (array-type (position 87:5 87:10)
+          (value-type (position 87:5 87:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 87:16 87:25)
+          (literal (position 87:17 87:18) 7)
+          (literal (position 87:20 87:21) 1)
+          (literal (position 87:23 87:24) 2)))))
+    (return (position 88:5 88:15)
+      (simple-var-ref (position 88:12 88:14) xs (position 88:12 88:14)))
   )
 )
 (list8
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 8)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 96:5 96:26)
+      (variable (position 96:5 96:26) xs (position 96:11 96:13) (type
+        (array-type (position 96:5 96:10)
+          (value-type (position 96:5 96:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 96:16 96:25)
+          (literal (position 96:17 96:18) 8)
+          (literal (position 96:20 96:21) 1)
+          (literal (position 96:23 96:24) 2)))))
+    (return (position 97:5 97:15)
+      (simple-var-ref (position 97:12 97:14) xs (position 97:12 97:14)))
   )
 )
 (list9
   (bb0 () ()
-    (var-def
-      (variable xs (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 9)
-          (literal 1)
-          (literal 2)))))
-    (return
-      (simple-var-ref xs))
+    (var-def (position 105:5 105:26)
+      (variable (position 105:5 105:26) xs (position 105:11 105:13) (type
+        (array-type (position 105:5 105:10)
+          (value-type (position 105:5 105:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 105:16 105:25)
+          (literal (position 105:17 105:18) 9)
+          (literal (position 105:20 105:21) 1)
+          (literal (position 105:23 105:24) 2)))))
+    (return (position 106:5 106:15)
+      (simple-var-ref (position 106:12 106:14) xs (position 106:12 106:14)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted0 (
-          (invocation list0 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted1 (
-          (invocation list1 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted2 (
-          (invocation list2 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted3 (
-          (invocation list3 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted4 (
-          (invocation list4 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted5 (
-          (invocation list5 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted6 (
-          (invocation list6 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted7 (
-          (invocation list7 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted8 (
-          (invocation list8 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted9 (
-          (invocation list9 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted10 (
-          (invocation list10 ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sorted11 (
-          (invocation list11 ()))))))
+    (expression-stmt (position 128:5 128:34)
+      (invocation (position 128:5 128:33) io (position 128:5 128:7) println (position 128:8 128:15) (
+        (invocation (position 128:16 128:32) sorted0 (position 128:16 128:23) (
+          (invocation (position 128:24 128:31) list0 (position 128:24 128:29) ()))))))
+    (expression-stmt (position 129:5 129:34)
+      (invocation (position 129:5 129:33) io (position 129:5 129:7) println (position 129:8 129:15) (
+        (invocation (position 129:16 129:32) sorted1 (position 129:16 129:23) (
+          (invocation (position 129:24 129:31) list1 (position 129:24 129:29) ()))))))
+    (expression-stmt (position 130:5 130:34)
+      (invocation (position 130:5 130:33) io (position 130:5 130:7) println (position 130:8 130:15) (
+        (invocation (position 130:16 130:32) sorted2 (position 130:16 130:23) (
+          (invocation (position 130:24 130:31) list2 (position 130:24 130:29) ()))))))
+    (expression-stmt (position 131:5 131:34)
+      (invocation (position 131:5 131:33) io (position 131:5 131:7) println (position 131:8 131:15) (
+        (invocation (position 131:16 131:32) sorted3 (position 131:16 131:23) (
+          (invocation (position 131:24 131:31) list3 (position 131:24 131:29) ()))))))
+    (expression-stmt (position 132:5 132:34)
+      (invocation (position 132:5 132:33) io (position 132:5 132:7) println (position 132:8 132:15) (
+        (invocation (position 132:16 132:32) sorted4 (position 132:16 132:23) (
+          (invocation (position 132:24 132:31) list4 (position 132:24 132:29) ()))))))
+    (expression-stmt (position 133:5 133:34)
+      (invocation (position 133:5 133:33) io (position 133:5 133:7) println (position 133:8 133:15) (
+        (invocation (position 133:16 133:32) sorted5 (position 133:16 133:23) (
+          (invocation (position 133:24 133:31) list5 (position 133:24 133:29) ()))))))
+    (expression-stmt (position 134:5 134:34)
+      (invocation (position 134:5 134:33) io (position 134:5 134:7) println (position 134:8 134:15) (
+        (invocation (position 134:16 134:32) sorted6 (position 134:16 134:23) (
+          (invocation (position 134:24 134:31) list6 (position 134:24 134:29) ()))))))
+    (expression-stmt (position 135:5 135:34)
+      (invocation (position 135:5 135:33) io (position 135:5 135:7) println (position 135:8 135:15) (
+        (invocation (position 135:16 135:32) sorted7 (position 135:16 135:23) (
+          (invocation (position 135:24 135:31) list7 (position 135:24 135:29) ()))))))
+    (expression-stmt (position 136:5 136:34)
+      (invocation (position 136:5 136:33) io (position 136:5 136:7) println (position 136:8 136:15) (
+        (invocation (position 136:16 136:32) sorted8 (position 136:16 136:23) (
+          (invocation (position 136:24 136:31) list8 (position 136:24 136:29) ()))))))
+    (expression-stmt (position 137:5 137:34)
+      (invocation (position 137:5 137:33) io (position 137:5 137:7) println (position 137:8 137:15) (
+        (invocation (position 137:16 137:32) sorted9 (position 137:16 137:23) (
+          (invocation (position 137:24 137:31) list9 (position 137:24 137:29) ()))))))
+    (expression-stmt (position 138:5 138:36)
+      (invocation (position 138:5 138:35) io (position 138:5 138:7) println (position 138:8 138:15) (
+        (invocation (position 138:16 138:34) sorted10 (position 138:16 138:24) (
+          (invocation (position 138:25 138:33) list10 (position 138:25 138:31) ()))))))
+    (expression-stmt (position 139:5 139:36)
+      (invocation (position 139:5 139:35) io (position 139:5 139:7) println (position 139:8 139:15) (
+        (invocation (position 139:16 139:34) sorted11 (position 139:16 139:24) (
+          (invocation (position 139:25 139:33) list11 (position 139:25 139:31) ()))))))
   )
 )
 (sorted0
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 20:5 20:60)
+      (query-expr (position 20:12 20:59)
+        (from-clause (position 20:12 20:28)
+          (var-def (position 20:17 20:22)
+            (variable (position 20:17 20:22) x (position 20:21 20:22) (type
+              (value-type (position 20:17 20:20) int))))
+          (simple-var-ref (position 20:26 20:28) xs (position 20:26 20:28)))
+        (order-by-clause (position 20:29 20:50)
+          (order-key (position 20:38 20:50) descending
+            (simple-var-ref (position 20:38 20:39) x (position 20:38 20:39))))
+        (select-clause (position 20:51 20:59)
+          (simple-var-ref (position 20:58 20:59) x (position 20:58 20:59)))))
   )
 )
 (sorted1
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 29:5 29:60)
+      (query-expr (position 29:12 29:59)
+        (from-clause (position 29:12 29:28)
+          (var-def (position 29:17 29:22)
+            (variable (position 29:17 29:22) x (position 29:21 29:22) (type
+              (value-type (position 29:17 29:20) int))))
+          (simple-var-ref (position 29:26 29:28) xs (position 29:26 29:28)))
+        (order-by-clause (position 29:29 29:50)
+          (order-key (position 29:38 29:50) descending
+            (simple-var-ref (position 29:38 29:39) x (position 29:38 29:39))))
+        (select-clause (position 29:51 29:59)
+          (simple-var-ref (position 29:58 29:59) x (position 29:58 29:59)))))
   )
 )
 (sorted10
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 110:5 110:60)
+      (query-expr (position 110:12 110:59)
+        (from-clause (position 110:12 110:28)
+          (var-def (position 110:17 110:22)
+            (variable (position 110:17 110:22) x (position 110:21 110:22) (type
+              (value-type (position 110:17 110:20) int))))
+          (simple-var-ref (position 110:26 110:28) xs (position 110:26 110:28)))
+        (order-by-clause (position 110:29 110:50)
+          (order-key (position 110:38 110:50) descending
+            (simple-var-ref (position 110:38 110:39) x (position 110:38 110:39))))
+        (select-clause (position 110:51 110:59)
+          (simple-var-ref (position 110:58 110:59) x (position 110:58 110:59)))))
   )
 )
 (sorted11
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 119:5 119:60)
+      (query-expr (position 119:12 119:59)
+        (from-clause (position 119:12 119:28)
+          (var-def (position 119:17 119:22)
+            (variable (position 119:17 119:22) x (position 119:21 119:22) (type
+              (value-type (position 119:17 119:20) int))))
+          (simple-var-ref (position 119:26 119:28) xs (position 119:26 119:28)))
+        (order-by-clause (position 119:29 119:50)
+          (order-key (position 119:38 119:50) descending
+            (simple-var-ref (position 119:38 119:39) x (position 119:38 119:39))))
+        (select-clause (position 119:51 119:59)
+          (simple-var-ref (position 119:58 119:59) x (position 119:58 119:59)))))
   )
 )
 (sorted2
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 38:5 38:60)
+      (query-expr (position 38:12 38:59)
+        (from-clause (position 38:12 38:28)
+          (var-def (position 38:17 38:22)
+            (variable (position 38:17 38:22) x (position 38:21 38:22) (type
+              (value-type (position 38:17 38:20) int))))
+          (simple-var-ref (position 38:26 38:28) xs (position 38:26 38:28)))
+        (order-by-clause (position 38:29 38:50)
+          (order-key (position 38:38 38:50) descending
+            (simple-var-ref (position 38:38 38:39) x (position 38:38 38:39))))
+        (select-clause (position 38:51 38:59)
+          (simple-var-ref (position 38:58 38:59) x (position 38:58 38:59)))))
   )
 )
 (sorted3
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 47:5 47:60)
+      (query-expr (position 47:12 47:59)
+        (from-clause (position 47:12 47:28)
+          (var-def (position 47:17 47:22)
+            (variable (position 47:17 47:22) x (position 47:21 47:22) (type
+              (value-type (position 47:17 47:20) int))))
+          (simple-var-ref (position 47:26 47:28) xs (position 47:26 47:28)))
+        (order-by-clause (position 47:29 47:50)
+          (order-key (position 47:38 47:50) descending
+            (simple-var-ref (position 47:38 47:39) x (position 47:38 47:39))))
+        (select-clause (position 47:51 47:59)
+          (simple-var-ref (position 47:58 47:59) x (position 47:58 47:59)))))
   )
 )
 (sorted4
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 56:5 56:60)
+      (query-expr (position 56:12 56:59)
+        (from-clause (position 56:12 56:28)
+          (var-def (position 56:17 56:22)
+            (variable (position 56:17 56:22) x (position 56:21 56:22) (type
+              (value-type (position 56:17 56:20) int))))
+          (simple-var-ref (position 56:26 56:28) xs (position 56:26 56:28)))
+        (order-by-clause (position 56:29 56:50)
+          (order-key (position 56:38 56:50) descending
+            (simple-var-ref (position 56:38 56:39) x (position 56:38 56:39))))
+        (select-clause (position 56:51 56:59)
+          (simple-var-ref (position 56:58 56:59) x (position 56:58 56:59)))))
   )
 )
 (sorted5
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 65:5 65:60)
+      (query-expr (position 65:12 65:59)
+        (from-clause (position 65:12 65:28)
+          (var-def (position 65:17 65:22)
+            (variable (position 65:17 65:22) x (position 65:21 65:22) (type
+              (value-type (position 65:17 65:20) int))))
+          (simple-var-ref (position 65:26 65:28) xs (position 65:26 65:28)))
+        (order-by-clause (position 65:29 65:50)
+          (order-key (position 65:38 65:50) descending
+            (simple-var-ref (position 65:38 65:39) x (position 65:38 65:39))))
+        (select-clause (position 65:51 65:59)
+          (simple-var-ref (position 65:58 65:59) x (position 65:58 65:59)))))
   )
 )
 (sorted6
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 74:5 74:60)
+      (query-expr (position 74:12 74:59)
+        (from-clause (position 74:12 74:28)
+          (var-def (position 74:17 74:22)
+            (variable (position 74:17 74:22) x (position 74:21 74:22) (type
+              (value-type (position 74:17 74:20) int))))
+          (simple-var-ref (position 74:26 74:28) xs (position 74:26 74:28)))
+        (order-by-clause (position 74:29 74:50)
+          (order-key (position 74:38 74:50) descending
+            (simple-var-ref (position 74:38 74:39) x (position 74:38 74:39))))
+        (select-clause (position 74:51 74:59)
+          (simple-var-ref (position 74:58 74:59) x (position 74:58 74:59)))))
   )
 )
 (sorted7
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 83:5 83:60)
+      (query-expr (position 83:12 83:59)
+        (from-clause (position 83:12 83:28)
+          (var-def (position 83:17 83:22)
+            (variable (position 83:17 83:22) x (position 83:21 83:22) (type
+              (value-type (position 83:17 83:20) int))))
+          (simple-var-ref (position 83:26 83:28) xs (position 83:26 83:28)))
+        (order-by-clause (position 83:29 83:50)
+          (order-key (position 83:38 83:50) descending
+            (simple-var-ref (position 83:38 83:39) x (position 83:38 83:39))))
+        (select-clause (position 83:51 83:59)
+          (simple-var-ref (position 83:58 83:59) x (position 83:58 83:59)))))
   )
 )
 (sorted8
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 92:5 92:60)
+      (query-expr (position 92:12 92:59)
+        (from-clause (position 92:12 92:28)
+          (var-def (position 92:17 92:22)
+            (variable (position 92:17 92:22) x (position 92:21 92:22) (type
+              (value-type (position 92:17 92:20) int))))
+          (simple-var-ref (position 92:26 92:28) xs (position 92:26 92:28)))
+        (order-by-clause (position 92:29 92:50)
+          (order-key (position 92:38 92:50) descending
+            (simple-var-ref (position 92:38 92:39) x (position 92:38 92:39))))
+        (select-clause (position 92:51 92:59)
+          (simple-var-ref (position 92:58 92:59) x (position 92:58 92:59)))))
   )
 )
 (sorted9
   (bb0 () ()
-    (return
-      (query-expr
-        (from-clause
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs))
-        (order-by-clause
-          (order-key descending
-            (simple-var-ref x)))
-        (select-clause
-          (simple-var-ref x))))
+    (return (position 101:5 101:60)
+      (query-expr (position 101:12 101:59)
+        (from-clause (position 101:12 101:28)
+          (var-def (position 101:17 101:22)
+            (variable (position 101:17 101:22) x (position 101:21 101:22) (type
+              (value-type (position 101:17 101:20) int))))
+          (simple-var-ref (position 101:26 101:28) xs (position 101:26 101:28)))
+        (order-by-clause (position 101:29 101:50)
+          (order-key (position 101:38 101:50) descending
+            (simple-var-ref (position 101:38 101:39) x (position 101:38 101:39))))
+        (select-clause (position 101:51 101:59)
+          (simple-var-ref (position 101:58 101:59) x (position 101:58 101:59)))))
   )
 )

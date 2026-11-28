@@ -1,216 +1,235 @@
-(package
-  (class-definition public File
-    (variable path (type
-      (value-type string)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal path))
-          (literal ))))
-    (function open
-      (md-doc
+(package (position unknown)
+  (class-definition (position 19:1 31:2) public File (position 19:14 19:18)
+    (variable (position 20:5 20:29) path (position 20:19 20:23) (type
+      (value-type (position 20:12 20:18) string)))
+    (function (position 19:1 31:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 31:2)
+        (assignment (position 20:26 20:28)
+          (index-based-access (position 20:26 20:28)
+            (simple-var-ref (position 20:26 20:28) self (position <built-in>))
+            (literal (position 20:26 20:28) path))
+          (literal (position 20:26 20:28) ))))
+    (function (position 27:5 30:6) open (position 27:21 27:25)
+      (md-doc (position 22:5 26:32)
         (doc-lines
-          (md-doc-line "Gets a access parameter value (`true` or `false`) for a given key. Please note that #foo will always be bigger than #bar.")
-          (md-doc-line "Example:")
-          (md-doc-line "`SymbolEnv pkgEnv = symbolEnter.packageEnvs.get(pkgNode.symbol);`"))
+          (md-doc-line (position 22:5 22:128) "Gets a access parameter value (`true` or `false`) for a given key. Please note that #foo will always be bigger than #bar.")
+          (md-doc-line (position 23:5 23:15) "Example:")
+          (md-doc-line (position 24:5 24:72) "`SymbolEnv pkgEnv = symbolEnter.packageEnvs.get(pkgNode.symbol);`"))
         (params
-          (md-param-doc (param-name accessMode)
+          (md-param-doc (position 25:9 25:19) (param-name accessMode (position unknown))
             (doc-lines
               "read or write mode")))
         (return-param
-          (md-return-param-doc
+          (md-return-param-doc (position 26:5 26:32)
             (doc-lines
               "success or not"))
         )) (
-      (variable accessMode (type
-        (value-type string)))) (
-      (value-type boolean))
-      (block-function-body
-        (var-def
-          (variable _ (type
-            (value-type string)) (expr
-            (simple-var-ref accessMode))))
-        (return
-          (literal true)))))
-  (function insert
-    (md-doc
+      (variable (position 27:26 27:43) accessMode (position 27:33 27:43) (type
+        (value-type (position 27:26 27:32) string)))) (
+      (return-type-desc (position 27:53 27:60)
+        (value-type (position 27:53 27:60) boolean)))
+      (block-function-body (position 27:61 30:6)
+        (var-def (position 28:9 28:31)
+          (variable (position 28:9 28:31) _ (position 28:16 28:17) (type
+            (value-type (position 28:9 28:15) string)) (expr
+            (simple-var-ref (position 28:20 28:30) accessMode (position 28:20 28:30)))))
+        (return (position 29:9 29:21)
+          (literal (position 29:16 29:20) true)))))
+  (function (position 37:1 41:2) insert (position 37:10 37:16)
+    (md-doc (position 33:1 36:31)
       (doc-lines
-        (md-doc-line ""))
+        (md-doc-line (position 33:1 33:2) ""))
       (params
-        (md-param-doc (param-name anUnion)
+        (md-param-doc (position 34:5 34:12) (param-name anUnion (position unknown))
           (doc-lines
             "value of param1"))
-        (md-param-doc (param-name anInt)
+        (md-param-doc (position 35:5 35:10) (param-name anInt (position unknown))
           (doc-lines
             "value of param2"))
-        (md-param-doc (param-name rest)
+        (md-param-doc (position 36:5 36:9) (param-name rest (position unknown))
           (doc-lines
             "value of rest param")))) (
-    (variable anUnion (type
-      (union-type
-        (union-type
-          (value-type string)
-          (value-type int))
-        (value-type float))))
-    (variable anInt (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (union-type
-            (union-type
-              (value-type string)
-              (value-type int))
-            (value-type float))) (expr
-          (simple-var-ref anUnion))))
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref anInt))))
-      (var-def
-        (variable _ (type
-          (array-type
-            (value-type string) dimensions: 1 ([]))) (expr
-          (simple-var-ref rest))))))
-  (function getX
-    (md-doc
+    (variable (position 37:17 37:41) anUnion (position 37:34 37:41) (type
+      (union-type (position 37:17 37:33)
+        (union-type (position 37:17 37:27)
+          (value-type (position 37:17 37:23) string)
+          (value-type (position 37:24 37:27) int))
+        (value-type (position 37:28 37:33) float))))
+    (variable (position 37:43 37:52) anInt (position 37:47 37:52) (type
+      (value-type (position 37:43 37:46) int)))
+    (variable (position 37:54 37:68) rest (position 37:64 37:68) (type
+      (value-type (position 37:54 37:60) string)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:70 41:2)
+      (var-def (position 38:5 38:34)
+        (variable (position 38:5 38:34) _ (position 38:22 38:23) (type
+          (union-type (position 38:5 38:21)
+            (union-type (position 38:5 38:15)
+              (value-type (position 38:5 38:11) string)
+              (value-type (position 38:12 38:15) int))
+            (value-type (position 38:16 38:21) float))) (expr
+          (simple-var-ref (position 38:26 38:33) anUnion (position 38:26 38:33)))))
+      (var-def (position 39:5 39:19)
+        (variable (position 39:5 39:19) _ (position 39:9 39:10) (type
+          (value-type (position 39:5 39:8) int)) (expr
+          (simple-var-ref (position 39:13 39:18) anInt (position 39:13 39:18)))))
+      (var-def (position 40:5 40:23)
+        (variable (position 40:5 40:23) _ (position 40:14 40:15) (type
+          (array-type (position 40:5 40:13)
+            (value-type (position 40:5 40:11) string) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 40:18 40:22) rest (position 40:18 40:22)))))))
+  (function (position 45:1 47:2) getX (position 45:10 45:14)
+    (md-doc (position 43:1 44:97)
       (doc-lines
-        (md-doc-line ""))
+        (md-doc-line (position 43:1 43:2) ""))
       (return-param
-        (md-return-param-doc
+        (md-return-param-doc (position 44:1 44:97)
           (doc-lines
             "`string` value of the X will be returned if found, else an `error` will be returned"))
       )) () (
-    (union-type
-      (value-type string)
-      (error-type)))
-    (block-function-body
-      (return
-        (literal ))))
-  (function updatePeople
-    (md-doc
+    (return-type-desc (position 45:25 45:37)
+      (union-type (position 45:25 45:37)
+        (value-type (position 45:25 45:31) string)
+        (error-type (position 45:32 45:37)))))
+    (block-function-body (position 45:38 47:2)
+      (return (position 46:5 46:15)
+        (literal (position 46:12 46:14) ))))
+  (function (position 52:1 55:2) updatePeople (position 52:10 52:22)
+    (md-doc (position 49:1 51:18)
       (doc-lines
-        (md-doc-line ""))
+        (md-doc-line (position 49:1 49:2) ""))
       (params
-        (md-param-doc (param-name aTuple)
+        (md-param-doc (position 50:5 50:11) (param-name aTuple (position unknown))
           (doc-lines
             "a `Tuple` where the values should represent name, age and weight of a person, in order"))
-        (md-param-doc (param-name anInt)
+        (md-param-doc (position 51:5 51:10) (param-name anInt (position unknown))
           (doc-lines
             "index")))) (
-    (variable aTuple (type
-      (tuple-type
-        (value-type string)
-        (value-type int)
-        (value-type float))))
-    (variable anInt (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (tuple-type
-            (value-type string)
-            (value-type int)
-            (value-type float))) (expr
-          (simple-var-ref aTuple))))
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref anInt))))))
-  (function searchPeople
-    (md-doc
+    (variable (position 52:23 52:50) aTuple (position 52:44 52:50) (type
+      (tuple-type (position 52:23 52:43)
+        (member (position 52:24 52:30)
+          (value-type (position 52:24 52:30) string))
+        (member (position 52:32 52:35)
+          (value-type (position 52:32 52:35) int))
+        (member (position 52:37 52:42)
+          (value-type (position 52:37 52:42) float)))))
+    (variable (position 52:52 52:61) anInt (position 52:56 52:61) (type
+      (value-type (position 52:52 52:55) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:63 55:2)
+      (var-def (position 53:5 53:37)
+        (variable (position 53:5 53:37) _ (position 53:26 53:27) (type
+          (tuple-type (position 53:5 53:25)
+            (member (position 53:6 53:12)
+              (value-type (position 53:6 53:12) string))
+            (member (position 53:14 53:17)
+              (value-type (position 53:14 53:17) int))
+            (member (position 53:19 53:24)
+              (value-type (position 53:19 53:24) float)))) (expr
+          (simple-var-ref (position 53:30 53:36) aTuple (position 53:30 53:36)))))
+      (var-def (position 54:5 54:19)
+        (variable (position 54:5 54:19) _ (position 54:9 54:10) (type
+          (value-type (position 54:5 54:8) int)) (expr
+          (simple-var-ref (position 54:13 54:18) anInt (position 54:13 54:18)))))))
+  (function (position 59:1 61:2) searchPeople (position 59:10 59:22)
+    (md-doc (position 57:1 58:103)
       (doc-lines
-        (md-doc-line ""))
+        (md-doc-line (position 57:1 57:2) ""))
       (return-param
-        (md-return-param-doc
+        (md-return-param-doc (position 58:1 58:103)
           (doc-lines
             "a `Tuple` will be returned and would represent name, age and weight of a person, in order"))
       )) () (
-    (tuple-type
-      (value-type string)
-      (value-type int)
-      (value-type float)))
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (literal )
-          (literal 1)
-          (literal 1)))))
-  (function add
-    (md-doc
+    (return-type-desc (position 59:33 59:53)
+      (tuple-type (position 59:33 59:53)
+        (member (position 59:34 59:40)
+          (value-type (position 59:34 59:40) string))
+        (member (position 59:42 59:45)
+          (value-type (position 59:42 59:45) int))
+        (member (position 59:47 59:52)
+          (value-type (position 59:47 59:52) float)))))
+    (block-function-body (position 59:54 61:2)
+      (return (position 60:5 60:25)
+        (list-constructor-expr (position 60:12 60:24)
+          (literal (position 60:13 60:15) )
+          (literal (position 60:17 60:18) 1)
+          (literal (position 60:20 60:23) 1)))))
+  (function (position 74:1 76:2) add (position 74:10 74:13)
+    (md-doc (position 63:1 73:29)
       (doc-lines
-        (md-doc-line "Test type`typeDef`")
-        (md-doc-line "Test service`helloWorld`")
-        (md-doc-line "Test variable`testVar`")
-        (md-doc-line "Test var`testVar`")
-        (md-doc-line "Test function`add`")
-        (md-doc-line "Test parameter`x`")
-        (md-doc-line "Test const`constant`")
-        (md-doc-line "Test annotation`annot`"))
+        (md-doc-line (position 63:1 63:22) "Test type`typeDef`")
+        (md-doc-line (position 64:1 64:28) "Test service`helloWorld`")
+        (md-doc-line (position 65:1 65:26) "Test variable`testVar`")
+        (md-doc-line (position 66:1 66:21) "Test var`testVar`")
+        (md-doc-line (position 67:1 67:22) "Test function`add`")
+        (md-doc-line (position 68:1 68:21) "Test parameter`x`")
+        (md-doc-line (position 69:1 69:24) "Test const`constant`")
+        (md-doc-line (position 70:1 70:26) "Test annotation`annot`"))
       (params
-        (md-param-doc (param-name x)
+        (md-param-doc (position 71:5 71:6) (param-name x (position unknown))
           (doc-lines
             "one thing to be added"))
-        (md-param-doc (param-name y)
+        (md-param-doc (position 72:5 72:6) (param-name y (position unknown))
           (doc-lines
             "another thing to be added")))
       (return-param
-        (md-return-param-doc
+        (md-return-param-doc (position 73:1 73:29)
           (doc-lines
             "the sum of them"))
       )
       (references
-        (md-ref-doc (type TYPE) (identifier "typeDef") (reference-name "typeDef"))
-        (md-ref-doc (type SERVICE) (identifier "helloWorld") (reference-name "helloWorld"))
-        (md-ref-doc (type VARIABLE) (identifier "testVar") (reference-name "testVar"))
-        (md-ref-doc (type VAR) (identifier "testVar") (reference-name "testVar"))
-        (md-ref-doc (type FUNCTION) (identifier "add") (reference-name "add"))
-        (md-ref-doc (type PARAMETER) (identifier "x") (reference-name "x"))
-        (md-ref-doc (type CONST) (identifier "constant") (reference-name "constant"))
-        (md-ref-doc (type ANNOTATION) (identifier "annot") (reference-name "annot")))) (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-  (function foo
-    (md-doc
+        (md-ref-doc (position 63:8 63:22) (type TYPE) (identifier "typeDef") (reference-name "typeDef"))
+        (md-ref-doc (position 64:8 64:28) (type SERVICE) (identifier "helloWorld") (reference-name "helloWorld"))
+        (md-ref-doc (position 65:8 65:26) (type VARIABLE) (identifier "testVar") (reference-name "testVar"))
+        (md-ref-doc (position 66:8 66:21) (type VAR) (identifier "testVar") (reference-name "testVar"))
+        (md-ref-doc (position 67:8 67:22) (type FUNCTION) (identifier "add") (reference-name "add"))
+        (md-ref-doc (position 68:8 68:21) (type PARAMETER) (identifier "x") (reference-name "x"))
+        (md-ref-doc (position 69:8 69:24) (type CONST) (identifier "constant") (reference-name "constant"))
+        (md-ref-doc (position 70:8 70:26) (type ANNOTATION) (identifier "annot") (reference-name "annot")))) (
+    (variable (position 74:14 74:19) x (position 74:18 74:19) (type
+      (value-type (position 74:14 74:17) int)))
+    (variable (position 74:21 74:26) y (position 74:25 74:26) (type
+      (value-type (position 74:21 74:24) int)))) (
+    (return-type-desc (position 74:36 74:39)
+      (value-type (position 74:36 74:39) int)))
+    (block-function-body (position 74:40 76:2)
+      (return (position 75:5 75:18)
+        (binary-expr (position 75:12 75:17) +
+          (simple-var-ref (position 75:12 75:13) x (position 75:12 75:13))
+          (simple-var-ref (position 75:16 75:17) y (position 75:16 75:17))))))
+  (function (position 79:1 82:2) foo (position 79:10 79:13)
+    (md-doc (position 78:1 78:45)
       (params
-        (md-param-doc (param-name example)
+        (md-param-doc (position 78:5 78:13) (param-name example (position unknown))
           (doc-lines
             "The error struct to be logged")))) (
-    (variable example (type
-      (error-type)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref example)
-          (error-type))
-        (block-stmt) ())
-      (block-stmt)))
-  (function foo_unicode
-    (md-doc
+    (variable (position 79:14 79:28) example (position 79:20 79:28) (type
+      (error-type (position 79:14 79:19))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 79:30 82:2)
+      (if (position 80:5 81:6)
+        (type-test-expr is (position 80:8 80:25)
+          (simple-var-ref (position 80:8 80:16) example (position 80:8 80:16))
+          (error-type (position 80:20 80:25)))
+        (block-stmt (position 80:26 81:6)) ())
+      (block-stmt (position 80:5 82:2))))
+  (function (position 85:1 88:2) foo_unicode (position 85:10 85:21)
+    (md-doc (position 84:1 84:76)
       (params
-        (md-param-doc (param-name foo_⍅Ͷ)
+        (md-param-doc (position 84:5 84:26) (param-name foo_⍅Ͷ (position unknown))
           (doc-lines
             "The error struct to be logged with unicode name")))) (
-    (variable foo_\u{2345}\u{0376} (type
-      (error-type)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref foo_\u{2345}\u{0376})
-          (error-type))
-        (block-stmt) ())
-      (block-stmt))))
+    (variable (position 85:22 85:49) foo_\u{2345}\u{0376} (position 85:28 85:49) (type
+      (error-type (position 85:22 85:27))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 85:51 88:2)
+      (if (position 86:5 87:6)
+        (type-test-expr is (position 86:8 86:38)
+          (simple-var-ref (position 86:8 86:29) foo_\u{2345}\u{0376} (position 86:8 86:29))
+          (error-type (position 86:33 86:38)))
+        (block-stmt (position 86:39 87:6)) ())
+      (block-stmt (position 86:5 88:2)))))

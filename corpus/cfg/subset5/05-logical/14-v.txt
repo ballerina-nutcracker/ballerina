@@ -1,68 +1,68 @@
 (f
   (bb0 () (bb1 bb3)
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref x)
-        (value-type string))
-      (invocation isEmpty (
-        (simple-var-ref x))))
+    (binary-expr (position 24:8 24:33) &&
+      (type-test-expr is (position 24:8 24:19)
+        (simple-var-ref (position 24:8 24:9) x (position 24:8 24:9))
+        (value-type (position 24:13 24:19) string))
+      (invocation (position 24:23 24:33) isEmpty (position 24:23 24:30) (
+        (simple-var-ref (position 24:31 24:32) x (position 24:31 24:32)))))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (literal empty str))))
-    (return
-      (literal <nil>))
+    (var-def (position 25:9 25:22)
+      (variable (position 25:9 25:22) _ (position 25:16 25:17) (type
+        (value-type (position 25:9 25:15) string)) (expr
+        (simple-var-ref (position 25:20 25:21) x (position 25:20 25:21)))))
+    (expression-stmt (position 26:9 26:33)
+      (invocation (position 26:9 26:32) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (literal (position 26:20 26:31) empty str))))
+    (return (position 27:9 27:16)
+      (literal (position 27:9 27:16) <nil>))
   )
   (bb2 (bb5) ()
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (literal non-empty str))))
+    (var-def (position 34:5 34:18)
+      (variable (position 34:5 34:18) _ (position 34:12 34:13) (type
+        (value-type (position 34:5 34:11) string)) (expr
+        (simple-var-ref (position 34:16 34:17) x (position 34:16 34:17)))))
+    (expression-stmt (position 35:5 35:33)
+      (invocation (position 35:5 35:32) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (literal (position 35:16 35:31) non-empty str))))
   )
   (bb3 (bb0) (bb4 bb5)
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (type-test-expr is (position 29:13 29:21)
+      (simple-var-ref (position 29:13 29:14) x (position 29:13 29:14))
+      (value-type (position 29:18 29:21) int))
   )
   (bb4 (bb3) ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (literal int))))
-    (return
-      (literal <nil>))
+    (var-def (position 30:9 30:19)
+      (variable (position 30:9 30:19) _ (position 30:13 30:14) (type
+        (value-type (position 30:9 30:12) int)) (expr
+        (simple-var-ref (position 30:17 30:18) x (position 30:17 30:18)))))
+    (expression-stmt (position 31:9 31:27)
+      (invocation (position 31:9 31:26) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (literal (position 31:20 31:25) int))))
+    (return (position 32:9 32:16)
+      (literal (position 32:9 32:16) <nil>))
   )
   (bb5 (bb3) (bb2))
 )
 (isEmpty
   (bb0 () ()
-    (return
-      (binary-expr ==
-        (simple-var-ref s)
-        (literal )))
+    (return (position 39:5 39:20)
+      (binary-expr (position 39:12 39:19) ==
+        (simple-var-ref (position 39:12 39:13) s (position 39:12 39:13))
+        (literal (position 39:17 39:19) )))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation f (
-        (literal a))))
-    (expression-stmt
-      (invocation f (
-        (literal ))))
-    (expression-stmt
-      (invocation f (
-        (literal 2))))
+    (expression-stmt (position 18:5 18:12)
+      (invocation (position 18:5 18:11) f (position 18:5 18:6) (
+        (literal (position 18:7 18:10) a))))
+    (expression-stmt (position 19:5 19:11)
+      (invocation (position 19:5 19:10) f (position 19:5 19:6) (
+        (literal (position 19:7 19:9) ))))
+    (expression-stmt (position 20:5 20:10)
+      (invocation (position 20:5 20:9) f (position 20:5 20:6) (
+        (literal (position 20:7 20:8) 2))))
   )
 )

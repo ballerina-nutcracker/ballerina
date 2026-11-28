@@ -1,41 +1,42 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (type-definition PathId
-    (value-type int))
-  (type-definition ServiceObject
-    (object-type service
-      (method-decl resource get name:name () (
-        (value-type string)))))
-  (type-definition ClientObject
-    (object-type client
-      (method-decl resource get name:name () (
-        (value-type string)))))
-  (type-definition ClientPaths
-    (object-type client
-      (method-decl resource get () (
-        (value-type string)))
-      (method-decl resource get name:items
-        (param id
-          (user-defined-type PathId)) (
-        (param count
-          (value-type int))) (
-        (value-type string)))
-      (method-decl resource get name:files
-        (rest tail
-          (value-type string)) () (
-        (value-type string)))
-      (method-decl resource get name:users () (
-        (value-type string)))
-      (method-decl resource post name:items
-        (param 
-          (value-type int)) (
-        (param value
-          (value-type string))) (
-        (value-type int)))
-      (method-decl get () (
-        (value-type int)))))
-  (type-definition IncludedClient
-    (object-type client))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+  (type-definition (position 18:1 18:17) PathId (position 18:6 18:12)
+    (value-type (position 18:13 18:16) int))
+  (type-definition (position 20:1 22:3) ServiceObject (position 20:6 20:19)
+    (object-type (position 20:20 22:2) service
+      (method-decl (position 21:5 21:49) resource get name:name (position 21:27 21:31) () (
+        (value-type (position 21:42 21:48) string)))))
+  (type-definition (position 24:1 26:3) ClientObject (position 24:6 24:18)
+    (object-type (position 24:19 26:2) client
+      (method-decl (position 25:5 25:49) resource get name:name (position 25:27 25:31) () (
+        (value-type (position 25:42 25:48) string)))))
+  (type-definition (position 28:1 35:3) ClientPaths (position 28:6 28:17)
+    (object-type (position 28:18 35:2) client
+      (method-decl (position 29:5 29:46) resource get () (
+        (value-type (position 29:39 29:45) string)))
+      (method-decl (position 30:5 30:71) resource get name:items (position 30:27 30:32)
+        (param (position 30:33 30:44) id
+          (user-defined-type (position 30:34 30:40) PathId (position 30:34 30:40))) (
+        (param (position 30:45 30:54) count (position 30:49 30:54)
+          (value-type (position 30:45 30:48) int))) (
+        (value-type (position 30:64 30:70) string)))
+      (method-decl (position 31:5 31:67) resource get name:files (position 31:27 31:32)
+        (rest (position 31:33 31:49) tail
+          (value-type (position 31:34 31:40) string)) () (
+        (value-type (position 31:60 31:66) string)))
+      (method-decl (position 33:5 33:50) resource get name:users (position 33:27 33:32) () (
+        (value-type (position 33:43 33:49) string)))
+      (method-decl (position 32:5 32:66) resource post name:items (position 32:28 32:33)
+        (param (position 32:34 32:39) 
+          (value-type (position 32:35 32:38) int)) (
+        (param (position 32:40 32:52) value (position 32:47 32:52)
+          (value-type (position 32:40 32:46) string))) (
+        (value-type (position 32:62 32:65) int)))
+      (method-decl (position 34:5 34:32) get () (
+        (value-type (position 34:28 34:31) int)))))
+  (type-definition (position 37:1 39:3) IncludedClient (position 37:6 37:20)
+    (object-type (position 37:21 39:2) client))
+  (function (position 41:1 42:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 42:2))))

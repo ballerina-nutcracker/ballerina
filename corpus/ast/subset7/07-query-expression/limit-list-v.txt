@@ -1,56 +1,57 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable xs (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 4)
-            (literal 5)))))
-      (var-def
-        (variable out1 (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (limit-clause
-              (literal 3))
-            (select-clause
-              (binary-expr *
-                (simple-var-ref x)
-                (literal 2)))))))
-      (var-def
-        (variable out2 (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable x))
-              (simple-var-ref xs))
-            (where-clause
-              (binary-expr ==
-                (binary-expr %
-                  (simple-var-ref x)
-                  (literal 2))
-                (literal 1)))
-            (limit-clause
-              (literal 2))
-            (select-clause
-              (simple-var-ref x))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref out1))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref out2)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 30:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 30:2)
+      (var-def (position 20:5 20:32)
+        (variable (position 20:5 20:32) xs (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:16 20:31)
+            (literal (position 20:17 20:18) 1)
+            (literal (position 20:20 20:21) 2)
+            (literal (position 20:23 20:24) 3)
+            (literal (position 20:26 20:27) 4)
+            (literal (position 20:29 20:30) 5)))))
+      (var-def (position 21:5 23:22)
+        (variable (position 21:5 23:22) out1 (position 21:11 21:15) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 21:18 23:21)
+            (from-clause (position 21:18 21:34)
+              (var-def (position 21:23 21:28)
+                (variable (position 21:23 21:28) x (position 21:27 21:28)))
+              (simple-var-ref (position 21:32 21:34) xs (position 21:32 21:34)))
+            (limit-clause (position 22:9 22:16)
+              (literal (position 22:15 22:16) 3))
+            (select-clause (position 23:9 23:21)
+              (binary-expr (position 23:16 23:21) *
+                (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17))
+                (literal (position 23:20 23:21) 2)))))))
+      (var-def (position 24:5 27:18)
+        (variable (position 24:5 27:18) out2 (position 24:11 24:15) (type
+          (array-type (position 24:5 24:10)
+            (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 24:18 27:17)
+            (from-clause (position 24:18 24:34)
+              (var-def (position 24:23 24:28)
+                (variable (position 24:23 24:28) x (position 24:27 24:28)))
+              (simple-var-ref (position 24:32 24:34) xs (position 24:32 24:34)))
+            (where-clause (position 25:9 25:25)
+              (binary-expr (position 25:15 25:25) ==
+                (binary-expr (position 25:15 25:20) %
+                  (simple-var-ref (position 25:15 25:16) x (position 25:15 25:16))
+                  (literal (position 25:19 25:20) 2))
+                (literal (position 25:24 25:25) 1)))
+            (limit-clause (position 26:9 26:16)
+              (literal (position 26:15 26:16) 2))
+            (select-clause (position 27:9 27:17)
+              (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17)))))))
+      (expression-stmt (position 28:5 28:22)
+        (invocation (position 28:5 28:21) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:20) out1 (position 28:16 28:20)))))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:20) out2 (position 29:16 29:20))))))))

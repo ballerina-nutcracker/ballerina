@@ -1,8 +1,8 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation xml createComment (
-        (literal bad--comment))))
+    (assignment (position 18:5 18:43)
+      (wildcard-binding-pattern (position 18:5 18:6))
+      (invocation (position 18:9 18:42) xml (position 18:9 18:12) createComment (position 18:13 18:26) (
+        (literal (position 18:27 18:41) bad--comment))))
   )
 )

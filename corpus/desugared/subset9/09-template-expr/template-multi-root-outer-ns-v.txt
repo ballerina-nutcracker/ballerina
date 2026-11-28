@@ -1,23 +1,24 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (xmlns
-    (literal https://example.com/outer) as p)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal ))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-template-literal
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (xmlns (position 19:1 19:40)
+    (literal (position 19:7 19:34) https://example.com/outer) as p (position 19:38 19:39))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:19)
+        (variable (position 22:5 22:19) s (position 22:12 22:13) (type
+          (value-type (position 22:5 22:11) string)) (expr
+          (literal (position 22:16 22:18) ))))
+      (var-def (position 23:5 23:41)
+        (variable (position 23:5 23:41) x (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (xml-template-literal (position 23:13 23:40)
             (template-string "<p:a xmlns:p=\"https://example.com/outer\">")
-            (invocation lang.__internal escapeXMLContent (
-              (simple-var-ref s)))
+            (invocation (position 23:25 23:26) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 23:25 23:26) s (position 23:25 23:26))))
             (template-string "</p:a><p:b xmlns:p=\"https://example.com/outer\"/>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))))))))

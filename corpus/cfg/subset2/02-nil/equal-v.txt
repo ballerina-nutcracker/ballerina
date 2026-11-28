@@ -1,75 +1,75 @@
 (main
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (invocation makeNil ())
-      (literal <nil>))
+    (binary-expr (position 21:8 21:23) ==
+      (invocation (position 21:8 21:17) makeNil (position 21:8 21:15) ())
+      (literal (position 21:21 21:23) <nil>))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 22:9 22:23)
+      (invocation (position 22:9 22:22) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (literal (position 22:20 22:21) 1))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (binary-expr ==
-      (literal <nil>)
-      (invocation makeNil ()))
+    (binary-expr (position 24:8 24:23) ==
+      (literal (position 24:8 24:10) <nil>)
+      (invocation (position 24:14 24:23) makeNil (position 24:14 24:21) ()))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal 2))))
+    (expression-stmt (position 25:9 25:23)
+      (invocation (position 25:9 25:22) io (position 25:9 25:11) println (position 25:12 25:19) (
+        (literal (position 25:20 25:21) 2))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (binary-expr ==
-      (literal <nil>)
-      (literal <nil>))
+    (binary-expr (position 27:8 27:16) ==
+      (literal (position 27:8 27:10) <nil>)
+      (literal (position 27:14 27:16) <nil>))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal 3))))
+    (expression-stmt (position 28:9 28:23)
+      (invocation (position 28:9 28:22) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (literal (position 28:20 28:21) 3))))
   )
   (bb6 (bb5 bb4) (bb7 bb9)
-    (binary-expr !=
-      (invocation makeNil ())
-      (literal <nil>))
+    (binary-expr (position 30:8 30:23) !=
+      (invocation (position 30:8 30:17) makeNil (position 30:8 30:15) ())
+      (literal (position 30:21 30:23) <nil>))
   )
   (bb7 (bb6) (bb8))
   (bb8 (bb7 bb9) (bb10 bb12)
-    (binary-expr !=
-      (literal <nil>)
-      (invocation makeNil ()))
+    (binary-expr (position 35:8 35:23) !=
+      (literal (position 35:8 35:10) <nil>)
+      (invocation (position 35:14 35:23) makeNil (position 35:14 35:21) ()))
   )
   (bb9 (bb6) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (literal 4))))
+    (expression-stmt (position 33:9 33:23)
+      (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (literal (position 33:20 33:21) 4))))
   )
   (bb10 (bb8) (bb11))
   (bb11 (bb10 bb12) (bb13 bb14)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (binary-expr !=
-          (literal <nil>)
-          (literal <nil>)))))
-    (simple-var-ref b)
+    (var-def (position 40:5 40:26)
+      (variable (position 40:5 40:26) b (position 40:13 40:14) (type
+        (value-type (position 40:5 40:12) boolean)) (expr
+        (binary-expr (position 40:17 40:25) !=
+          (literal (position 40:17 40:19) <nil>)
+          (literal (position 40:23 40:25) <nil>)))))
+    (simple-var-ref (position 41:8 41:9) b (position 41:8 41:9))
   )
   (bb12 (bb8) (bb11)
-    (expression-stmt
-      (invocation io println (
-        (literal 5))))
+    (expression-stmt (position 38:9 38:23)
+      (invocation (position 38:9 38:22) io (position 38:9 38:11) println (position 38:12 38:19) (
+        (literal (position 38:20 38:21) 5))))
   )
   (bb13 (bb11) (bb14)
-    (expression-stmt
-      (invocation io println (
-        (literal 6))))
+    (expression-stmt (position 42:9 42:23)
+      (invocation (position 42:9 42:22) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (literal (position 42:20 42:21) 6))))
   )
   (bb14 (bb13 bb11) ())
 )
 (makeNil
   (bb0 () ()
-    (return
-      (literal <nil>))
+    (return (position 47:5 47:12)
+      (literal (position 47:5 47:12) <nil>))
   )
 )

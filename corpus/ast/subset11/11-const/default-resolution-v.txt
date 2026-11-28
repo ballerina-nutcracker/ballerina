@@ -1,54 +1,55 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const A (
-    (user-defined-type Later)) (
-    (mapping-constructor-expr)))
-  (const B (
-    (user-defined-type Alias)) (
-    (mapping-constructor-expr)))
-  (const C (
-    (user-defined-type Inline)) (
-    (mapping-constructor-expr)))
-  (type-definition Later
-    (record-type
-      (field x
-        (value-type int)
-        (simple-var-ref STEP2))))
-  (type-definition Alias
-    (user-defined-type Later))
-  (type-definition Inline
-    (record-type
-      (field nested
-        (record-type
-          (field y
-            (value-type int)
-            (simple-var-ref STEP1)))
-        (mapping-constructor-expr))))
-  (const STEP1 (
-    (value-type int)) (
-    (literal 3)))
-  (const STEP2 (
-    (value-type int)) (
-    (binary-expr *
-      (simple-var-ref STEP1)
-      (literal 2))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref B))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access y
-            (field-based-access nested
-              (simple-var-ref C))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref A)
-            (simple-var-ref B))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (const (position 18:1 18:20) A (position 18:13 18:14) (
+    (user-defined-type (position 18:7 18:12) Later (position 18:7 18:12))) (
+    (mapping-constructor-expr (position 18:17 18:19))))
+  (const (position 19:1 19:20) B (position 19:13 19:14) (
+    (user-defined-type (position 19:7 19:12) Alias (position 19:7 19:12))) (
+    (mapping-constructor-expr (position 19:17 19:19))))
+  (const (position 20:1 20:21) C (position 20:14 20:15) (
+    (user-defined-type (position 20:7 20:13) Inline (position 20:7 20:13))) (
+    (mapping-constructor-expr (position 20:18 20:20))))
+  (type-definition (position 22:1 24:4) Later (position 22:6 22:11)
+    (record-type (position 22:12 24:3)
+      (field (position 23:5 23:19) x
+        (value-type (position 23:5 23:8) int)
+        (simple-var-ref (position 23:13 23:18) STEP2 (position 23:13 23:18)))))
+  (type-definition (position 26:1 26:18) Alias (position 26:6 26:11)
+    (user-defined-type (position 26:12 26:17) Later (position 26:12 26:17)))
+  (type-definition (position 28:1 30:4) Inline (position 28:6 28:12)
+    (record-type (position 28:13 30:3)
+      (field (position 29:5 29:43) nested
+        (record-type (position 29:5 29:30)
+          (field (position 29:14 29:28) y
+            (value-type (position 29:14 29:17) int)
+            (simple-var-ref (position 29:22 29:27) STEP1 (position 29:22 29:27))))
+        (mapping-constructor-expr (position 29:40 29:42)))))
+  (const (position 32:1 32:21) STEP1 (position 32:11 32:16) (
+    (value-type (position 32:7 32:10) int)) (
+    (literal (position 32:19 32:20) 3)))
+  (const (position 33:1 33:29) STEP2 (position 33:11 33:16) (
+    (value-type (position 33:7 33:10) int)) (
+    (binary-expr (position 33:19 33:28) *
+      (simple-var-ref (position 33:19 33:24) STEP1 (position 33:19 33:24))
+      (literal (position 33:27 33:28) 2))))
+  (function (position 35:1 40:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 40:2)
+      (expression-stmt (position 36:5 36:19)
+        (invocation (position 36:5 36:18) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:17) A (position 36:16 36:17)))))
+      (expression-stmt (position 37:5 37:19)
+        (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:17) B (position 37:16 37:17)))))
+      (expression-stmt (position 38:5 38:28)
+        (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (field-based-access (position 38:16 38:26) y (position 38:25 38:26)
+            (field-based-access (position 38:16 38:24) nested (position 38:18 38:24)
+              (simple-var-ref (position 38:16 38:17) C (position 38:16 38:17)))))))
+      (expression-stmt (position 39:5 39:24)
+        (invocation (position 39:5 39:23) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (binary-expr (position 39:16 39:22) ==
+            (simple-var-ref (position 39:16 39:17) A (position 39:16 39:17))
+            (simple-var-ref (position 39:21 39:22) B (position 39:21 39:22)))))))))

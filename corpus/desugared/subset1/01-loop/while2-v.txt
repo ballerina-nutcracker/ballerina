@@ -1,30 +1,32 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation printInts (
-          (literal 5))))))
-  (function printInts (
-    (variable maxExclusive (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 0))))
-      (while
-        (binary-expr <
-          (simple-var-ref i)
-          (simple-var-ref maxExclusive))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))
-          (assignment
-            (simple-var-ref i)
-            (binary-expr +
-              (simple-var-ref i)
-              (literal 1))))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 28:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 28:2)
+      (expression-stmt (position 22:5 22:18)
+        (invocation (position 22:5 22:17) printInts (position 22:5 22:14) (
+          (literal (position 22:15 22:16) 5))))))
+  (function (position 30:1 36:2) printInts (position 30:10 30:19) (
+    (variable (position 30:20 30:36) maxExclusive (position 30:24 30:36) (type
+      (value-type (position 30:20 30:23) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:38 36:2)
+      (var-def (position 31:5 31:15)
+        (variable (position 31:5 31:15) i (position 31:9 31:10) (type
+          (value-type (position 31:5 31:8) int)) (expr
+          (literal (position 31:13 31:14) 0))))
+      (while (position 32:5 35:6)
+        (binary-expr (position 32:11 32:27) <
+          (simple-var-ref (position 32:11 32:12) i (position 32:11 32:12))
+          (simple-var-ref (position 32:15 32:27) maxExclusive (position 32:15 32:27)))
+        (block-stmt (position 32:28 35:6)
+          (expression-stmt (position 33:9 33:23)
+            (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+              (simple-var-ref (position 33:20 33:21) i (position 33:20 33:21)))))
+          (assignment (position 34:9 34:19)
+            (simple-var-ref (position 34:9 34:10) i (position 34:9 34:10))
+            (binary-expr (position 34:13 34:18) +
+              (simple-var-ref (position 34:13 34:14) i (position 34:13 34:14))
+              (literal (position 34:17 34:18) 1))))))))

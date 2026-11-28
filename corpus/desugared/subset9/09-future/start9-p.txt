@@ -1,33 +1,37 @@
-(package
-  (variable lockGuard (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref lockGuard)
-        (literal 0))))
-  (function isolatedWorker () (
-    (value-type null))
-    (block-function-body))
-  (function startIndirectly () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (start-action isolated
-          (invocation isolatedWorker ())))))
-  (function caller () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref lockGuard)
-            (literal 0))
-          (expression-stmt
-            (invocation startIndirectly ()))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation caller ())))))
+(package (position unknown)
+  (variable (position 16:1 16:28) lockGuard (position 16:14 16:23) (type
+    (value-type (position 16:10 16:13) int)))
+  (function (position 16:26 16:27) init (position <built-in>) () ()
+    (block-function-body (position 16:26 16:27)
+      (assignment (position 16:26 16:27)
+        (simple-var-ref (position 16:26 16:27) lockGuard (position 16:14 16:23))
+        (literal (position 16:26 16:27) 0))))
+  (function (position 18:1 19:2) isolatedWorker (position 18:19 18:33) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:36 19:2)))
+  (function (position 21:1 23:2) startIndirectly (position 21:19 21:34) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:37 23:2)
+      (assignment (position 22:5 22:32)
+        (wildcard-binding-pattern (position 22:5 22:6))
+        (start-action (position 22:9 22:31) isolated
+          (invocation (position 22:15 22:31) isolatedWorker (position 22:15 22:29) ())))))
+  (function (position 25:1 30:2) caller (position 25:10 25:16) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:19 30:2)
+      (lock (position 26:5 29:6)
+        (block-stmt (position 26:10 29:6)
+          (compound-assignment (position 27:9 27:24) +
+            (simple-var-ref (position 27:9 27:18) lockGuard (position 27:9 27:18))
+            (literal (position 27:22 27:23) 0))
+          (expression-stmt (position 28:9 28:27)
+            (invocation (position 28:9 28:26) startIndirectly (position 28:9 28:24) ()))))))
+  (function (position 32:1 34:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 34:2)
+      (expression-stmt (position 33:5 33:14)
+        (invocation (position 33:5 33:13) caller (position 33:5 33:11) ())))))

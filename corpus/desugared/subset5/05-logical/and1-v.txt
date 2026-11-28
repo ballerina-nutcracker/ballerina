@@ -1,29 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (value-type boolean)) (expr
-          (binary-expr &&
-            (literal true)
-            (literal true)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (literal true)
-            (literal false)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (literal false)
-            (literal true)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (literal false)
-            (literal false))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 17:1 24:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 24:2)
+      (var-def (position 18:5 18:30)
+        (variable (position 18:5 18:30) b (position 18:13 18:14) (type
+          (value-type (position 18:5 18:12) boolean)) (expr
+          (binary-expr (position 18:17 18:29) &&
+            (literal (position 18:17 18:21) true)
+            (literal (position 18:25 18:29) true)))))
+      (expression-stmt (position 19:5 19:19)
+        (invocation (position 19:5 19:18) io (position 19:5 19:7) println (position 19:8 19:15) (
+          (simple-var-ref (position 19:16 19:17) b (position 19:16 19:17)))))
+      (expression-stmt (position 21:5 21:31)
+        (invocation (position 21:5 21:30) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (binary-expr (position 21:16 21:29) &&
+            (literal (position 21:16 21:20) true)
+            (literal (position 21:24 21:29) false)))))
+      (expression-stmt (position 22:5 22:31)
+        (invocation (position 22:5 22:30) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:29) &&
+            (literal (position 22:16 22:21) false)
+            (literal (position 22:25 22:29) true)))))
+      (expression-stmt (position 23:5 23:32)
+        (invocation (position 23:5 23:31) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:30) &&
+            (literal (position 23:16 23:21) false)
+            (literal (position 23:25 23:30) false))))))))

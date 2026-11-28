@@ -1,32 +1,32 @@
 (count
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 36:5 36:14)
+      (literal (position 36:12 36:13) 1))
   )
 )
 (f
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref p)
-        (user-defined-type B)))
+    (return (position 28:5 28:19)
+      (type-test-expr is (position 28:12 28:18)
+        (simple-var-ref (position 28:12 28:13) p (position 28:12 28:13))
+        (user-defined-type (position 28:17 28:18) B (position 28:17 28:18))))
   )
 )
 (g
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref p)
-        (user-defined-type A)))
+    (return (position 32:5 32:19)
+      (type-test-expr is (position 32:12 32:18)
+        (simple-var-ref (position 32:12 32:13) p (position 32:12 32:13))
+        (user-defined-type (position 32:17 32:18) A (position 32:17 32:18))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation f ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation g ( <default>)))))
+    (expression-stmt (position 40:5 40:21)
+      (invocation (position 40:5 40:20) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:19) f (position 40:16 40:17) ( <default> (position 40:16 40:19))))))
+    (expression-stmt (position 41:5 41:21)
+      (invocation (position 41:5 41:20) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:19) g (position 41:16 41:17) ( <default> (position 41:16 41:19))))))
   )
 )

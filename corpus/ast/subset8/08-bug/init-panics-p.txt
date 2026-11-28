@@ -1,11 +1,13 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function init () (
-    (value-type null))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal init panic))))))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+  (function (position 17:1 19:2) init (position 17:10 17:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:17 19:2)
+      (panic (position 18:5 18:31)
+        (error-constructor-expr (position 18:11 18:30) (
+          (literal (position 18:17 18:29) init panic))))))
+  (function (position 21:1 22:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 22:2))))

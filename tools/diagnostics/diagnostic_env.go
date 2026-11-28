@@ -162,6 +162,17 @@ func (de *DiagnosticEnv) EndColumn(loc Location) int {
 	return col
 }
 
+// OffsetsInSource reports whether both offsets of a Location that has a source lie
+// inside its registered document, so that its lines and columns can be resolved.
+func (de *DiagnosticEnv) OffsetsInSource(loc Location) bool {
+	doc := de.requireDoc(loc, "OffsetsInSource")
+	if _, _, err := doc.LinePositionFromTextPosition(loc.startOffset); err != nil {
+		return false
+	}
+	_, _, err := doc.LinePositionFromTextPosition(loc.endOffset)
+	return err == nil
+}
+
 func (de *DiagnosticEnv) requireDoc(loc Location, caller string) text.TextDocument {
 	doc := de.getDoc(loc)
 	if doc == nil {

@@ -1,22 +1,23 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition MyNil
-    (value-type null))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (user-defined-type MyNil)) (expr
-          (literal <nil>))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref n)
-            (value-type null)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal <nil>)
-            (user-defined-type MyNil))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:15) MyNil (position 19:6 19:11)
+    (value-type (position 19:12 19:14) null))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:18)
+        (variable (position 22:5 22:18) n (position 22:11 22:12) (type
+          (user-defined-type (position 22:5 22:10) MyNil (position 22:5 22:10))) (expr
+          (literal (position 22:15 22:17) <nil>))))
+      (expression-stmt (position 23:5 23:25)
+        (invocation (position 23:5 23:24) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (type-test-expr is (position 23:16 23:23)
+            (simple-var-ref (position 23:16 23:17) n (position 23:16 23:17))
+            (value-type (position 23:21 23:23) null)))))
+      (expression-stmt (position 24:5 24:29)
+        (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:27)
+            (literal (position 24:16 24:18) <nil>)
+            (user-defined-type (position 24:22 24:27) MyNil (position 24:22 24:27)))))))))

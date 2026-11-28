@@ -1,49 +1,49 @@
 (Baz
   (qux
     (bb0 () ()
-      (return
-        (client-resource-access get expr:
-          (simple-var-ref f) name:count))
+      (return (position 33:9 33:28)
+        (client-resource-access (position 33:16 33:27) get expr:
+          (simple-var-ref (position 33:16 33:17) f (position 33:16 33:17)) name:count (position 33:20 33:25)))
     )
   )
 )
 (Foo
   (Foo.$resource$get$0
     (bb0 () ()
-      (return
-        (literal 1))
+      (return (position 23:9 23:18)
+        (literal (position 23:16 23:17) 1))
     )
   )
 )
 (bar
   (bb0 () ()
-    (return
-      (client-resource-access get expr:
-        (simple-var-ref f) name:count))
+    (return (position 28:5 28:24)
+      (client-resource-access (position 28:12 28:23) get expr:
+        (simple-var-ref (position 28:12 28:13) f (position 28:12 28:13)) name:count (position 28:16 28:21)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Foo)) (expr
-        (new ()))))
-    (compound-assignment +
-      (simple-var-ref counter)
-      (client-resource-access get expr:
-        (simple-var-ref f) name:count))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref counter))))
-    (expression-stmt
-      (invocation io println (
-        (invocation bar (
-          (new ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation qux expr:
-          (new
-            (user-defined-type Baz) ()) (
-          (new ()))))))
+    (var-def (position 39:9 39:24)
+      (variable (position 39:9 39:24) f (position 39:13 39:14) (type
+        (user-defined-type (position 39:9 39:12) Foo (position 39:9 39:12))) (expr
+        (new (position 39:17 39:23) ()))))
+    (compound-assignment (position 40:9 40:32) +
+      (simple-var-ref (position 40:9 40:16) counter (position 40:9 40:16))
+      (client-resource-access (position 40:20 40:31) get expr:
+        (simple-var-ref (position 40:20 40:21) f (position 40:20 40:21)) name:count (position 40:24 40:29)))
+    (expression-stmt (position 43:9 43:29)
+      (invocation (position 43:9 43:28) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (simple-var-ref (position 43:20 43:27) counter (position 43:20 43:27)))))
+    (expression-stmt (position 45:5 45:29)
+      (invocation (position 45:5 45:28) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (invocation (position 45:16 45:27) bar (position 45:16 45:19) (
+          (new (position 45:20 45:26) ()))))))
+    (expression-stmt (position 46:5 46:39)
+      (invocation (position 46:5 46:38) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (invocation (position 46:16 46:37) qux (position 46:26 46:29) expr:
+          (new (position 46:16 46:25)
+            (user-defined-type (position 46:20 46:23) Baz (position 46:20 46:23)) ()) (
+          (new (position 46:30 46:36) ()))))))
   )
 )

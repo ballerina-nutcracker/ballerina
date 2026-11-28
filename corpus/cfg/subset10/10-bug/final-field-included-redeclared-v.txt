@@ -1,43 +1,43 @@
 (C
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 2))
+      (assignment (position 32:9 32:20)
+        (field-based-access (position 32:9 32:15) a (position 32:14 32:15)
+          (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+        (literal (position 32:18 32:19) 2))
     )
   )
   (reset
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 3))
+      (assignment (position 36:9 36:20)
+        (field-based-access (position 36:9 36:15) a (position 36:14 36:15)
+          (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13)))
+        (literal (position 36:18 36:19) 3))
     )
   )
 )
 (P
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 1))
+      (assignment (position 23:9 23:20)
+        (field-based-access (position 23:9 23:15) a (position 23:14 23:15)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (literal (position 23:18 23:19) 1))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation reset expr:
-        (simple-var-ref c) ()))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref c)))))
+    (var-def (position 41:5 41:15)
+      (variable (position 41:5 41:15) c (position 41:7 41:8) (type
+        (user-defined-type (position 41:5 41:6) C (position 41:5 41:6))) (expr
+        (new (position 41:11 41:14) ()))))
+    (expression-stmt (position 42:5 42:15)
+      (invocation (position 42:5 42:14) reset (position 42:7 42:12) expr:
+        (simple-var-ref (position 42:5 42:6) c (position 42:5 42:6)) ()))
+    (expression-stmt (position 43:5 43:21)
+      (invocation (position 43:5 43:20) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (field-based-access (position 43:16 43:19) a (position 43:18 43:19)
+          (simple-var-ref (position 43:16 43:17) c (position 43:16 43:17))))))
   )
 )

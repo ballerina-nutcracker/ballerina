@@ -1,35 +1,35 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (value-type xml)) (expr
-        (xml-element-literal e
-          (xml-attribute a
-            (literal x&amp;y&quot;z))
-          (xml-text-literal hello&amp;world)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e1))))
-    (var-def
-      (variable t (type
-        (value-type xml)) (expr
-        (xml-text-literal pure text &amp; entity))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref t))))
-    (var-def
-      (variable comment (type
-        (value-type xml)) (expr
-        (xml-comment-literal  safe comment ))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref comment))))
-    (var-def
-      (variable pi (type
-        (value-type xml)) (expr
-        (xml-pi-literal target some data))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref pi))))
+    (var-def (position 20:5 20:60)
+      (variable (position 20:5 20:60) e1 (position 20:9 20:11) (type
+        (value-type (position 20:5 20:8) xml)) (expr
+        (xml-element-literal (position 20:19 20:58) e
+          (xml-attribute (position 20:22 20:38) a
+            (literal (position 20:24 20:38) x&amp;y&quot;z))
+          (xml-text-literal (position 20:39 20:54) hello&amp;world)))))
+    (expression-stmt (position 21:3 21:18)
+      (invocation (position 21:3 21:17) io (position 21:3 21:5) println (position 21:6 21:13) (
+        (simple-var-ref (position 21:14 21:16) e1 (position 21:14 21:16)))))
+    (var-def (position 22:3 22:40)
+      (variable (position 22:3 22:40) t (position 22:7 22:8) (type
+        (value-type (position 22:3 22:6) xml)) (expr
+        (xml-text-literal (position 22:16 22:38) pure text &amp; entity))))
+    (expression-stmt (position 23:3 23:17)
+      (invocation (position 23:3 23:16) io (position 23:3 23:5) println (position 23:6 23:13) (
+        (simple-var-ref (position 23:14 23:15) t (position 23:14 23:15)))))
+    (var-def (position 24:3 24:45)
+      (variable (position 24:3 24:45) comment (position 24:7 24:14) (type
+        (value-type (position 24:3 24:6) xml)) (expr
+        (xml-comment-literal (position 24:22 24:43)  safe comment ))))
+    (expression-stmt (position 25:3 25:23)
+      (invocation (position 25:3 25:22) io (position 25:3 25:5) println (position 25:6 25:13) (
+        (simple-var-ref (position 25:14 25:21) comment (position 25:14 25:21)))))
+    (var-def (position 26:3 26:39)
+      (variable (position 26:3 26:39) pi (position 26:7 26:9) (type
+        (value-type (position 26:3 26:6) xml)) (expr
+        (xml-pi-literal (position 26:17 26:37) target some data))))
+    (expression-stmt (position 27:3 27:18)
+      (invocation (position 27:3 27:17) io (position 27:3 27:5) println (position 27:6 27:13) (
+        (simple-var-ref (position 27:14 27:16) pi (position 27:14 27:16)))))
   )
 )

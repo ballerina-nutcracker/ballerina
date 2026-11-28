@@ -1,126 +1,138 @@
 (main
   (bb0 () (bb1 bb8)
-    (var-def
-      (variable mat (type
-        (user-defined-type MappingAtomicType)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal names)
-            (list-constructor-expr
-              (literal x)
-              (literal y)))
-          (key-value
-            (literal types)
-            (list-constructor-expr
-              (simple-var-ref FLOAT)
-              (simple-var-ref FLOAT)))
-          (key-value
-            (literal rest)
-            (simple-var-ref NEVER))))))
-    (var-def
-      (variable bdd (type
-        (user-defined-type BddNode)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal atom)
-            (mapping-constructor-expr
-              (key-value
-                (literal index)
-                (literal 42))
-              (key-value
-                (literal atomicType)
-                (simple-var-ref mat))))
-          (key-value
-            (literal left)
-            (literal true))
-          (key-value
-            (literal middle)
-            (literal false))
-          (key-value
-            (literal right)
-            (literal false))))))
-    (var-def
-      (variable semType (type
-        (user-defined-type SemType)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal all)
-            (literal 0))
-          (key-value
-            (literal some)
-            (simple-var-ref LIST_RW))
-          (key-value
-            (literal subtypeDataList)
-            (list-constructor-expr
-              (simple-var-ref bdd)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref semType)
-          (user-defined-type Bdd)))))
-    (type-test-expr is
-      (simple-var-ref semType)
-      (user-defined-type ComplexSemType))
+    (var-def (position 137:5 141:7)
+      (variable (position 137:5 141:7) mat (position 137:23 137:26) (type
+        (user-defined-type (position 137:5 137:22) MappingAtomicType (position 137:5 137:22))) (expr
+        (mapping-constructor-expr (position 137:29 141:6)
+          (key-value (position 138:9 138:26)
+            (key (position 138:9 138:14)
+              (literal (position 138:9 138:14) names))
+            (list-constructor-expr (position 138:16 138:26)
+              (literal (position 138:17 138:20) x)
+              (literal (position 138:22 138:25) y)))
+          (key-value (position 139:9 139:30)
+            (key (position 139:9 139:14)
+              (literal (position 139:9 139:14) types))
+            (list-constructor-expr (position 139:16 139:30)
+              (simple-var-ref (position 139:17 139:22) FLOAT (position 139:17 139:22))
+              (simple-var-ref (position 139:24 139:29) FLOAT (position 139:24 139:29))))
+          (key-value (position 140:9 140:20)
+            (key (position 140:9 140:13)
+              (literal (position 140:9 140:13) rest))
+            (simple-var-ref (position 140:15 140:20) NEVER (position 140:15 140:20)))))))
+    (var-def (position 142:5 147:7)
+      (variable (position 142:5 147:7) bdd (position 142:13 142:16) (type
+        (user-defined-type (position 142:5 142:12) BddNode (position 142:5 142:12))) (expr
+        (mapping-constructor-expr (position 142:19 147:6)
+          (key-value (position 143:9 143:43)
+            (key (position 143:9 143:13)
+              (literal (position 143:9 143:13) atom))
+            (mapping-constructor-expr (position 143:15 143:43)
+              (key-value (position 143:16 143:25)
+                (key (position 143:16 143:21)
+                  (literal (position 143:16 143:21) index))
+                (literal (position 143:23 143:25) 42))
+              (key-value (position 143:27 143:42)
+                (key (position 143:27 143:37)
+                  (literal (position 143:27 143:37) atomicType))
+                (simple-var-ref (position 143:39 143:42) mat (position 143:39 143:42)))))
+          (key-value (position 144:9 144:19)
+            (key (position 144:9 144:13)
+              (literal (position 144:9 144:13) left))
+            (literal (position 144:15 144:19) true))
+          (key-value (position 145:9 145:22)
+            (key (position 145:9 145:15)
+              (literal (position 145:9 145:15) middle))
+            (literal (position 145:17 145:22) false))
+          (key-value (position 146:9 146:21)
+            (key (position 146:9 146:14)
+              (literal (position 146:9 146:14) right))
+            (literal (position 146:16 146:21) false))))))
+    (var-def (position 148:5 152:7)
+      (variable (position 148:5 152:7) semType (position 148:13 148:20) (type
+        (user-defined-type (position 148:5 148:12) SemType (position 148:5 148:12))) (expr
+        (mapping-constructor-expr (position 148:23 152:6)
+          (key-value (position 149:9 149:15)
+            (key (position 149:9 149:12)
+              (literal (position 149:9 149:12) all))
+            (literal (position 149:14 149:15) 0))
+          (key-value (position 150:9 150:22)
+            (key (position 150:9 150:13)
+              (literal (position 150:9 150:13) some))
+            (simple-var-ref (position 150:15 150:22) LIST_RW (position 150:15 150:22)))
+          (key-value (position 151:9 151:31)
+            (key (position 151:9 151:24)
+              (literal (position 151:9 151:24) subtypeDataList))
+            (list-constructor-expr (position 151:26 151:31)
+              (simple-var-ref (position 151:27 151:30) bdd (position 151:27 151:30))))))))
+    (expression-stmt (position 153:5 153:32)
+      (invocation (position 153:5 153:31) io (position 153:5 153:7) println (position 153:8 153:15) (
+        (type-test-expr is (position 153:16 153:30)
+          (simple-var-ref (position 153:16 153:23) semType (position 153:16 153:23))
+          (user-defined-type (position 153:27 153:30) Bdd (position 153:27 153:30))))))
+    (type-test-expr is (position 154:8 154:33)
+      (simple-var-ref (position 154:8 154:15) semType (position 154:8 154:15))
+      (user-defined-type (position 154:19 154:33) ComplexSemType (position 154:19 154:33)))
   )
   (bb1 (bb0) (bb2 bb7)
-    (expression-stmt
-      (invocation io println (
-        (literal complex))))
-    (var-def
-      (variable list (type
-        (array-type
-          (user-defined-type SubtypeData) dimensions: 1 ([]))) (expr
-        (field-based-access subtypeDataList
-          (simple-var-ref semType)))))
-    (var-def
-      (variable st (type
-        (user-defined-type SubtypeData)) (expr
-        (index-based-access
-          (simple-var-ref list)
-          (literal 0)))))
-    (type-test-expr is
-      (simple-var-ref st)
-      (user-defined-type BddNode))
+    (expression-stmt (position 155:9 155:31)
+      (invocation (position 155:9 155:30) io (position 155:9 155:11) println (position 155:12 155:19) (
+        (literal (position 155:20 155:29) complex))))
+    (var-def (position 156:9 156:54)
+      (variable (position 156:9 156:54) list (position 156:23 156:27) (type
+        (array-type (position 156:9 156:22)
+          (user-defined-type (position 156:9 156:20) SubtypeData (position 156:9 156:20)) dimensions: 1 ([]))) (expr
+        (field-based-access (position 156:30 156:53) subtypeDataList (position 156:38 156:53)
+          (simple-var-ref (position 156:30 156:37) semType (position 156:30 156:37))))))
+    (var-def (position 157:9 157:34)
+      (variable (position 157:9 157:34) st (position 157:21 157:23) (type
+        (user-defined-type (position 157:9 157:20) SubtypeData (position 157:9 157:20))) (expr
+        (index-based-access (position 157:26 157:33)
+          (simple-var-ref (position 157:26 157:30) list (position 157:26 157:30))
+          (literal (position 157:31 157:32) 0)))))
+    (type-test-expr is (position 158:12 158:25)
+      (simple-var-ref (position 158:12 158:14) st (position 158:12 158:14))
+      (user-defined-type (position 158:18 158:25) BddNode (position 158:18 158:25)))
   )
   (bb2 (bb1) (bb3 bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal bdd))))
-    (var-def
-      (variable atom (type
-        (user-defined-type Atom)) (expr
-        (field-based-access atom
-          (simple-var-ref st)))))
-    (type-test-expr is
-      (simple-var-ref atom)
-      (user-defined-type TypeAtom))
+    (expression-stmt (position 159:13 159:31)
+      (invocation (position 159:13 159:30) io (position 159:13 159:15) println (position 159:16 159:23) (
+        (literal (position 159:24 159:29) bdd))))
+    (var-def (position 160:13 160:33)
+      (variable (position 160:13 160:33) atom (position 160:18 160:22) (type
+        (user-defined-type (position 160:13 160:17) Atom (position 160:13 160:17))) (expr
+        (field-based-access (position 160:25 160:32) atom (position 160:28 160:32)
+          (simple-var-ref (position 160:25 160:27) st (position 160:25 160:27))))))
+    (type-test-expr is (position 161:16 161:32)
+      (simple-var-ref (position 161:16 161:20) atom (position 161:16 161:20))
+      (user-defined-type (position 161:24 161:32) TypeAtom (position 161:24 161:32)))
   )
   (bb3 (bb2) (bb4 bb5)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access index
-          (simple-var-ref atom)))))
-    (var-def
-      (variable t (type
-        (user-defined-type AtomicType)) (expr
-        (field-based-access atomicType
-          (simple-var-ref atom)))))
-    (type-test-expr is
-      (simple-var-ref t)
-      (user-defined-type MappingAtomicType))
+    (expression-stmt (position 162:17 162:40)
+      (invocation (position 162:17 162:39) io (position 162:17 162:19) println (position 162:20 162:27) (
+        (field-based-access (position 162:28 162:38) index (position 162:33 162:38)
+          (simple-var-ref (position 162:28 162:32) atom (position 162:28 162:32))))))
+    (var-def (position 163:17 163:48)
+      (variable (position 163:17 163:48) t (position 163:28 163:29) (type
+        (user-defined-type (position 163:17 163:27) AtomicType (position 163:17 163:27))) (expr
+        (field-based-access (position 163:32 163:47) atomicType (position 163:37 163:47)
+          (simple-var-ref (position 163:32 163:36) atom (position 163:32 163:36))))))
+    (type-test-expr is (position 164:20 164:42)
+      (simple-var-ref (position 164:20 164:21) t (position 164:20 164:21))
+      (user-defined-type (position 164:25 164:42) MappingAtomicType (position 164:25 164:42)))
   )
   (bb4 (bb3) (bb5)
-    (var-def
-      (variable names (type
-        (array-type
-          (value-type string) dimensions: 1 ([]))) (expr
-        (field-based-access names
-          (simple-var-ref t)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref names)
-          (literal 0)))))
+    (var-def (position 165:21 165:46)
+      (variable (position 165:21 165:46) names (position 165:30 165:35) (type
+        (array-type (position 165:21 165:29)
+          (value-type (position 165:21 165:27) string) dimensions: 1 ([]))) (expr
+        (field-based-access (position 165:38 165:45) names (position 165:40 165:45)
+          (simple-var-ref (position 165:38 165:39) t (position 165:38 165:39))))))
+    (expression-stmt (position 166:21 166:42)
+      (invocation (position 166:21 166:41) io (position 166:21 166:23) println (position 166:24 166:31) (
+        (index-based-access (position 166:32 166:40)
+          (simple-var-ref (position 166:32 166:37) names (position 166:32 166:37))
+          (literal (position 166:38 166:39) 0)))))
   )
   (bb5 (bb4 bb3) (bb6))
   (bb6 (bb5 bb2) (bb7))

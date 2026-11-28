@@ -1,29 +1,29 @@
 (g
   (bb0 () (bb1 bb2)
-    (simple-var-ref isInt)
+    (simple-var-ref (position 26:8 26:13) isInt (position 26:8 26:13))
   )
   (bb1 (bb0) ()
-    (return
-      (literal 8))
+    (return (position 27:9 27:18)
+      (literal (position 27:16 27:17) 8))
   )
   (bb2 (bb0) ()
-    (return
-      (literal 5.5))
+    (return (position 30:9 30:20)
+      (literal (position 30:16 30:19) 5.5))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (invocation g (
-            (literal true)))
-          (value-type float)))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (invocation g (
-            (literal false)))
-          (value-type float)))))
+    (expression-stmt (position 21:5 21:32)
+      (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-conversion-expr (position 21:16 21:30)
+          (invocation (position 21:23 21:30) g (position 21:23 21:24) (
+            (literal (position 21:25 21:29) true)))
+          (value-type (position 21:17 21:22) float)))))
+    (expression-stmt (position 22:5 22:33)
+      (invocation (position 22:5 22:32) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-conversion-expr (position 22:16 22:31)
+          (invocation (position 22:23 22:31) g (position 22:23 22:24) (
+            (literal (position 22:25 22:30) false)))
+          (value-type (position 22:17 22:22) float)))))
   )
 )

@@ -1,481 +1,542 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation operations
-    (user-defined-type Operations)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 80:1 80:42) operations (position 80:23 80:33)
+    (user-defined-type (position 80:12 80:22) Operations (position 80:12 80:22))
     (attach-point type))
-  (type-definition Operations
-    (record-type
-      (field unaryPlus
-        (value-type int))
-      (field negFloat
-        (value-type float))
-      (field negDecimal
-        (value-type decimal))
-      (field notFalse
-        (value-type boolean))
-      (field shortAnd
-        (value-type boolean))
-      (field shortOr
-        (value-type boolean))
-      (field addInt
-        (value-type int))
-      (field addFloat
-        (value-type float))
-      (field addDecimal
-        (value-type decimal))
-      (field subInt
-        (value-type int))
-      (field subFloat
-        (value-type float))
-      (field subDecimal
-        (value-type decimal))
-      (field mulInt
-        (value-type int))
-      (field mulFloat
-        (value-type float))
-      (field mulDecimal
-        (value-type decimal))
-      (field mulFloatInt
-        (value-type float))
-      (field mulIntFloat
-        (value-type float))
-      (field mulDecimalInt
-        (value-type decimal))
-      (field mulIntDecimal
-        (value-type decimal))
-      (field divInt
-        (value-type int))
-      (field divFloat
-        (value-type float))
-      (field divDecimal
-        (value-type decimal))
-      (field divFloatInt
-        (value-type float))
-      (field divDecimalInt
-        (value-type decimal))
-      (field modInt
-        (value-type int))
-      (field modFloat
-        (value-type float))
-      (field modDecimal
-        (value-type decimal))
-      (field equal
-        (value-type boolean))
-      (field notEqual
-        (value-type boolean))
-      (field refEqual
-        (value-type boolean))
-      (field refNotEqual
-        (value-type boolean))
-      (field nilRefEqual
-        (value-type boolean))
-      (field floatRefEqual
-        (value-type boolean))
-      (field stringRefEqual
-        (value-type boolean))
-      (field booleanRefEqual
-        (value-type boolean))
-      (field decimalRefEqual
-        (value-type boolean))
-      (field listRefEqual
-        (value-type boolean))
-      (field mapRefEqual
-        (value-type boolean))
-      (field greater
-        (value-type boolean))
-      (field greaterEqual
-        (value-type boolean))
-      (field less
-        (value-type boolean))
-      (field lessEqual
-        (value-type boolean))
-      (field bitAnd
-        (value-type int))
-      (field bitOr
-        (value-type int))
-      (field bitXor
-        (value-type int))
-      (field leftShift
-        (value-type int))
-      (field rightShift
-        (value-type int))
-      (field unsignedRightShift
-        (value-type int))
-      (field floatToInt
-        (value-type int))
-      (field decimalToInt
-        (value-type int))
-      (field intToFloat
-        (value-type float))
-      (field decimalToFloat
-        (value-type float))
-      (field intToDecimal
-        (value-type decimal))
-      (field floatToDecimal
-        (value-type decimal))
-      (field identityConversion
-        (value-type int))
-      (field nilUnary
-        (union-type
-          (value-type int)
-          (value-type null)))
-      (field nilMultiply
-        (union-type
-          (value-type int)
-          (value-type null)))
-      (field nilLess
-        (union-type
-          (value-type boolean)
-          (value-type null)))))
-  (type-definition Target
-    (annotation-attachment operations
-      (mapping-constructor-expr
-        (key-value
-          (literal unaryPlus)
-          (unary-expr +
-            (literal 5)))
-        (key-value
-          (literal negFloat)
-          (unary-expr -
-            (literal 2.5)))
-        (key-value
-          (literal negDecimal)
-          (unary-expr -
-            (literal 2.5)))
-        (key-value
-          (literal notFalse)
-          (unary-expr !
-            (literal false)))
-        (key-value
-          (literal shortAnd)
-          (binary-expr &&
-            (literal false)
-            (literal true)))
-        (key-value
-          (literal shortOr)
-          (binary-expr ||
-            (literal true)
-            (literal false)))
-        (key-value
-          (literal addInt)
-          (binary-expr +
-            (literal 20)
-            (literal 2)))
-        (key-value
-          (literal addFloat)
-          (binary-expr +
-            (literal 1.5)
-            (literal 2.5)))
-        (key-value
-          (literal addDecimal)
-          (binary-expr +
-            (literal 1.5)
-            (literal 2.5)))
-        (key-value
-          (literal subInt)
-          (binary-expr -
-            (literal 20)
-            (literal 2)))
-        (key-value
-          (literal subFloat)
-          (binary-expr -
-            (literal 5.5)
-            (literal 2.5)))
-        (key-value
-          (literal subDecimal)
-          (binary-expr -
-            (literal 5.5)
-            (literal 2.5)))
-        (key-value
-          (literal mulInt)
-          (binary-expr *
-            (literal 6)
-            (literal 7)))
-        (key-value
-          (literal mulFloat)
-          (binary-expr *
-            (literal 2.5)
-            (literal 2)))
-        (key-value
-          (literal mulDecimal)
-          (binary-expr *
-            (literal 2.5)
-            (literal 2)))
-        (key-value
-          (literal mulFloatInt)
-          (binary-expr *
-            (literal 2.5)
-            (literal 2)))
-        (key-value
-          (literal mulIntFloat)
-          (binary-expr *
-            (literal 2)
-            (literal 2.5)))
-        (key-value
-          (literal mulDecimalInt)
-          (binary-expr *
-            (literal 2.5)
-            (literal 2)))
-        (key-value
-          (literal mulIntDecimal)
-          (binary-expr *
-            (literal 2)
-            (literal 2.5)))
-        (key-value
-          (literal divInt)
-          (binary-expr /
-            (literal 21)
-            (literal 3)))
-        (key-value
-          (literal divFloat)
-          (binary-expr /
-            (literal 7.5)
-            (literal 2.5)))
-        (key-value
-          (literal divDecimal)
-          (binary-expr /
-            (literal 7.5)
-            (literal 2.5)))
-        (key-value
-          (literal divFloatInt)
-          (binary-expr /
-            (literal 7.5)
-            (literal 3)))
-        (key-value
-          (literal divDecimalInt)
-          (binary-expr /
-            (literal 7.5)
-            (literal 3)))
-        (key-value
-          (literal modInt)
-          (binary-expr %
-            (literal 22)
-            (literal 5)))
-        (key-value
-          (literal modFloat)
-          (binary-expr %
-            (literal 7.5)
-            (literal 2)))
-        (key-value
-          (literal modDecimal)
-          (binary-expr %
-            (literal 7.5)
-            (literal 2)))
-        (key-value
-          (literal equal)
-          (binary-expr ==
-            (literal 2)
-            (literal 2)))
-        (key-value
-          (literal notEqual)
-          (binary-expr !=
-            (literal 2)
-            (literal 2)))
-        (key-value
-          (literal refEqual)
-          (binary-expr ===
-            (literal 2)
-            (literal 2)))
-        (key-value
-          (literal refNotEqual)
-          (binary-expr !==
-            (literal 2)
-            (literal 2)))
-        (key-value
-          (literal nilRefEqual)
-          (binary-expr ===
-            (literal <nil>)
-            (literal <nil>)))
-        (key-value
-          (literal floatRefEqual)
-          (binary-expr ===
-            (literal 2.5)
-            (literal 2.5)))
-        (key-value
-          (literal stringRefEqual)
-          (binary-expr ===
-            (literal value)
-            (literal value)))
-        (key-value
-          (literal booleanRefEqual)
-          (binary-expr ===
-            (literal true)
-            (literal true)))
-        (key-value
-          (literal decimalRefEqual)
-          (binary-expr ===
-            (literal 2.5)
-            (literal 2.5)))
-        (key-value
-          (literal listRefEqual)
-          (binary-expr ===
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))))
-        (key-value
-          (literal mapRefEqual)
-          (binary-expr ===
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (literal 1)))
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (literal 1)))))
-        (key-value
-          (literal greater)
-          (binary-expr >
-            (literal 3)
-            (literal 2)))
-        (key-value
-          (literal greaterEqual)
-          (binary-expr >=
-            (literal 3)
-            (literal 3)))
-        (key-value
-          (literal less)
-          (binary-expr <
-            (literal 2)
-            (literal 3)))
-        (key-value
-          (literal lessEqual)
-          (binary-expr <=
-            (literal 3)
-            (literal 3)))
-        (key-value
-          (literal bitAnd)
-          (binary-expr &
-            (literal 7)
-            (literal 3)))
-        (key-value
-          (literal bitOr)
-          (binary-expr |
-            (literal 4)
-            (literal 3)))
-        (key-value
-          (literal bitXor)
-          (binary-expr ^
-            (literal 7)
-            (literal 3)))
-        (key-value
-          (literal leftShift)
-          (binary-expr <<
-            (literal 3)
-            (literal 2)))
-        (key-value
-          (literal rightShift)
-          (binary-expr >>
-            (unary-expr -
-              (literal 8))
-            (literal 2)))
-        (key-value
-          (literal unsignedRightShift)
-          (binary-expr >>>
-            (unary-expr -
-              (literal 1))
-            (literal 63)))
-        (key-value
-          (literal floatToInt)
-          (type-conversion-expr
-            (literal 2.5)
-            (value-type int)))
-        (key-value
-          (literal decimalToInt)
-          (type-conversion-expr
-            (literal 2.5)
-            (value-type int)))
-        (key-value
-          (literal intToFloat)
-          (type-conversion-expr
-            (literal 2)
-            (value-type float)))
-        (key-value
-          (literal decimalToFloat)
-          (type-conversion-expr
-            (literal 2.5)
-            (value-type float)))
-        (key-value
-          (literal intToDecimal)
-          (type-conversion-expr
-            (literal 2)
-            (value-type decimal)))
-        (key-value
-          (literal floatToDecimal)
-          (type-conversion-expr
-            (literal 2.5)
-            (value-type decimal)))
-        (key-value
-          (literal identityConversion)
-          (type-conversion-expr
-            (literal 2)
-            (value-type int)))
-        (key-value
-          (literal nilUnary)
-          (unary-expr -
-            (group-expr
-              (type-conversion-expr
-                (literal <nil>)
-                (union-type
-                  (value-type int)
-                  (value-type null))))))
-        (key-value
-          (literal nilMultiply)
-          (binary-expr *
-            (group-expr
-              (type-conversion-expr
-                (literal <nil>)
-                (union-type
-                  (value-type int)
-                  (value-type null))))
-            (literal 2)))
-        (key-value
-          (literal nilLess)
-          (binary-expr <
-            (group-expr
-              (type-conversion-expr
-                (literal <nil>)
-                (union-type
-                  (value-type int)
-                  (value-type null))))
-            (literal 2)))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (union-type
-            (user-defined-type Operations)
-            (value-type null))) (expr
-          (annot-access-expr operations
-            (simple-var-ref Target)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref value)
-          (user-defined-type Operations))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref value)
-                (literal addInt)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref value)
-                (literal mulDecimal)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref value)
-                (literal unsignedRightShift)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref value)
-                (literal floatToDecimal)))))) ())
-      (block-stmt))))
+  (type-definition (position 19:1 78:4) Operations (position 19:6 19:16)
+    (record-type (position 19:17 78:3)
+      (field (position 20:5 20:19) unaryPlus
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:20) negFloat
+        (value-type (position 21:5 21:10) float))
+      (field (position 22:5 22:24) negDecimal
+        (value-type (position 22:5 22:12) decimal))
+      (field (position 23:5 23:22) notFalse
+        (value-type (position 23:5 23:12) boolean))
+      (field (position 24:5 24:22) shortAnd
+        (value-type (position 24:5 24:12) boolean))
+      (field (position 25:5 25:21) shortOr
+        (value-type (position 25:5 25:12) boolean))
+      (field (position 26:5 26:16) addInt
+        (value-type (position 26:5 26:8) int))
+      (field (position 27:5 27:20) addFloat
+        (value-type (position 27:5 27:10) float))
+      (field (position 28:5 28:24) addDecimal
+        (value-type (position 28:5 28:12) decimal))
+      (field (position 29:5 29:16) subInt
+        (value-type (position 29:5 29:8) int))
+      (field (position 30:5 30:20) subFloat
+        (value-type (position 30:5 30:10) float))
+      (field (position 31:5 31:24) subDecimal
+        (value-type (position 31:5 31:12) decimal))
+      (field (position 32:5 32:16) mulInt
+        (value-type (position 32:5 32:8) int))
+      (field (position 33:5 33:20) mulFloat
+        (value-type (position 33:5 33:10) float))
+      (field (position 34:5 34:24) mulDecimal
+        (value-type (position 34:5 34:12) decimal))
+      (field (position 35:5 35:23) mulFloatInt
+        (value-type (position 35:5 35:10) float))
+      (field (position 36:5 36:23) mulIntFloat
+        (value-type (position 36:5 36:10) float))
+      (field (position 37:5 37:27) mulDecimalInt
+        (value-type (position 37:5 37:12) decimal))
+      (field (position 38:5 38:27) mulIntDecimal
+        (value-type (position 38:5 38:12) decimal))
+      (field (position 39:5 39:16) divInt
+        (value-type (position 39:5 39:8) int))
+      (field (position 40:5 40:20) divFloat
+        (value-type (position 40:5 40:10) float))
+      (field (position 41:5 41:24) divDecimal
+        (value-type (position 41:5 41:12) decimal))
+      (field (position 42:5 42:23) divFloatInt
+        (value-type (position 42:5 42:10) float))
+      (field (position 43:5 43:27) divDecimalInt
+        (value-type (position 43:5 43:12) decimal))
+      (field (position 44:5 44:16) modInt
+        (value-type (position 44:5 44:8) int))
+      (field (position 45:5 45:20) modFloat
+        (value-type (position 45:5 45:10) float))
+      (field (position 46:5 46:24) modDecimal
+        (value-type (position 46:5 46:12) decimal))
+      (field (position 47:5 47:19) equal
+        (value-type (position 47:5 47:12) boolean))
+      (field (position 48:5 48:22) notEqual
+        (value-type (position 48:5 48:12) boolean))
+      (field (position 49:5 49:22) refEqual
+        (value-type (position 49:5 49:12) boolean))
+      (field (position 50:5 50:25) refNotEqual
+        (value-type (position 50:5 50:12) boolean))
+      (field (position 51:5 51:25) nilRefEqual
+        (value-type (position 51:5 51:12) boolean))
+      (field (position 52:5 52:27) floatRefEqual
+        (value-type (position 52:5 52:12) boolean))
+      (field (position 53:5 53:28) stringRefEqual
+        (value-type (position 53:5 53:12) boolean))
+      (field (position 54:5 54:29) booleanRefEqual
+        (value-type (position 54:5 54:12) boolean))
+      (field (position 55:5 55:29) decimalRefEqual
+        (value-type (position 55:5 55:12) boolean))
+      (field (position 56:5 56:26) listRefEqual
+        (value-type (position 56:5 56:12) boolean))
+      (field (position 57:5 57:25) mapRefEqual
+        (value-type (position 57:5 57:12) boolean))
+      (field (position 58:5 58:21) greater
+        (value-type (position 58:5 58:12) boolean))
+      (field (position 59:5 59:26) greaterEqual
+        (value-type (position 59:5 59:12) boolean))
+      (field (position 60:5 60:18) less
+        (value-type (position 60:5 60:12) boolean))
+      (field (position 61:5 61:23) lessEqual
+        (value-type (position 61:5 61:12) boolean))
+      (field (position 62:5 62:16) bitAnd
+        (value-type (position 62:5 62:8) int))
+      (field (position 63:5 63:15) bitOr
+        (value-type (position 63:5 63:8) int))
+      (field (position 64:5 64:16) bitXor
+        (value-type (position 64:5 64:8) int))
+      (field (position 65:5 65:19) leftShift
+        (value-type (position 65:5 65:8) int))
+      (field (position 66:5 66:20) rightShift
+        (value-type (position 66:5 66:8) int))
+      (field (position 67:5 67:28) unsignedRightShift
+        (value-type (position 67:5 67:8) int))
+      (field (position 68:5 68:20) floatToInt
+        (value-type (position 68:5 68:8) int))
+      (field (position 69:5 69:22) decimalToInt
+        (value-type (position 69:5 69:8) int))
+      (field (position 70:5 70:22) intToFloat
+        (value-type (position 70:5 70:10) float))
+      (field (position 71:5 71:26) decimalToFloat
+        (value-type (position 71:5 71:10) float))
+      (field (position 72:5 72:26) intToDecimal
+        (value-type (position 72:5 72:12) decimal))
+      (field (position 73:5 73:28) floatToDecimal
+        (value-type (position 73:5 73:12) decimal))
+      (field (position 74:5 74:28) identityConversion
+        (value-type (position 74:5 74:8) int))
+      (field (position 75:5 75:19) nilUnary
+        (union-type (position 75:5 75:9)
+          (value-type (position 75:5 75:8) int)
+          (value-type (position 75:8 75:9) null)))
+      (field (position 76:5 76:22) nilMultiply
+        (union-type (position 76:5 76:9)
+          (value-type (position 76:5 76:8) int)
+          (value-type (position 76:8 76:9) null)))
+      (field (position 77:5 77:22) nilLess
+        (union-type (position 77:5 77:13)
+          (value-type (position 77:5 77:12) boolean)
+          (value-type (position 77:12 77:13) null)))))
+  (type-definition (position 82:1 142:17) Target (position 142:6 142:12)
+    (annotation-attachment (position 82:1 141:2) operations (position 82:2 82:12)
+      (mapping-constructor-expr (position 82:13 141:2)
+        (key-value (position 83:5 83:18)
+          (key (position 83:5 83:14)
+            (literal (position 83:5 83:14) unaryPlus))
+          (unary-expr (position 83:16 83:18) +
+            (literal (position 83:17 83:18) 5)))
+        (key-value (position 84:5 84:19)
+          (key (position 84:5 84:13)
+            (literal (position 84:5 84:13) negFloat))
+          (unary-expr (position 84:15 84:19) -
+            (literal (position 84:16 84:19) 2.5)))
+        (key-value (position 85:5 85:22)
+          (key (position 85:5 85:15)
+            (literal (position 85:5 85:15) negDecimal))
+          (unary-expr (position 85:17 85:22) -
+            (literal (position 85:18 85:22) 2.5)))
+        (key-value (position 86:5 86:21)
+          (key (position 86:5 86:13)
+            (literal (position 86:5 86:13) notFalse))
+          (unary-expr (position 86:15 86:21) !
+            (literal (position 86:16 86:21) false)))
+        (key-value (position 87:5 87:28)
+          (key (position 87:5 87:13)
+            (literal (position 87:5 87:13) shortAnd))
+          (binary-expr (position 87:15 87:28) &&
+            (literal (position 87:15 87:20) false)
+            (literal (position 87:24 87:28) true)))
+        (key-value (position 88:5 88:27)
+          (key (position 88:5 88:12)
+            (literal (position 88:5 88:12) shortOr))
+          (binary-expr (position 88:14 88:27) ||
+            (literal (position 88:14 88:18) true)
+            (literal (position 88:22 88:27) false)))
+        (key-value (position 89:5 89:19)
+          (key (position 89:5 89:11)
+            (literal (position 89:5 89:11) addInt))
+          (binary-expr (position 89:13 89:19) +
+            (literal (position 89:13 89:15) 20)
+            (literal (position 89:18 89:19) 2)))
+        (key-value (position 90:5 90:24)
+          (key (position 90:5 90:13)
+            (literal (position 90:5 90:13) addFloat))
+          (binary-expr (position 90:15 90:24) +
+            (literal (position 90:15 90:18) 1.5)
+            (literal (position 90:21 90:24) 2.5)))
+        (key-value (position 91:5 91:28)
+          (key (position 91:5 91:15)
+            (literal (position 91:5 91:15) addDecimal))
+          (binary-expr (position 91:17 91:28) +
+            (literal (position 91:17 91:21) 1.5)
+            (literal (position 91:24 91:28) 2.5)))
+        (key-value (position 92:5 92:19)
+          (key (position 92:5 92:11)
+            (literal (position 92:5 92:11) subInt))
+          (binary-expr (position 92:13 92:19) -
+            (literal (position 92:13 92:15) 20)
+            (literal (position 92:18 92:19) 2)))
+        (key-value (position 93:5 93:24)
+          (key (position 93:5 93:13)
+            (literal (position 93:5 93:13) subFloat))
+          (binary-expr (position 93:15 93:24) -
+            (literal (position 93:15 93:18) 5.5)
+            (literal (position 93:21 93:24) 2.5)))
+        (key-value (position 94:5 94:28)
+          (key (position 94:5 94:15)
+            (literal (position 94:5 94:15) subDecimal))
+          (binary-expr (position 94:17 94:28) -
+            (literal (position 94:17 94:21) 5.5)
+            (literal (position 94:24 94:28) 2.5)))
+        (key-value (position 95:5 95:18)
+          (key (position 95:5 95:11)
+            (literal (position 95:5 95:11) mulInt))
+          (binary-expr (position 95:13 95:18) *
+            (literal (position 95:13 95:14) 6)
+            (literal (position 95:17 95:18) 7)))
+        (key-value (position 96:5 96:24)
+          (key (position 96:5 96:13)
+            (literal (position 96:5 96:13) mulFloat))
+          (binary-expr (position 96:15 96:24) *
+            (literal (position 96:15 96:18) 2.5)
+            (literal (position 96:21 96:24) 2)))
+        (key-value (position 97:5 97:26)
+          (key (position 97:5 97:15)
+            (literal (position 97:5 97:15) mulDecimal))
+          (binary-expr (position 97:17 97:26) *
+            (literal (position 97:17 97:21) 2.5)
+            (literal (position 97:24 97:26) 2)))
+        (key-value (position 98:5 98:25)
+          (key (position 98:5 98:16)
+            (literal (position 98:5 98:16) mulFloatInt))
+          (binary-expr (position 98:18 98:25) *
+            (literal (position 98:18 98:21) 2.5)
+            (literal (position 98:24 98:25) 2)))
+        (key-value (position 99:5 99:25)
+          (key (position 99:5 99:16)
+            (literal (position 99:5 99:16) mulIntFloat))
+          (binary-expr (position 99:18 99:25) *
+            (literal (position 99:18 99:19) 2)
+            (literal (position 99:22 99:25) 2.5)))
+        (key-value (position 100:5 100:28)
+          (key (position 100:5 100:18)
+            (literal (position 100:5 100:18) mulDecimalInt))
+          (binary-expr (position 100:20 100:28) *
+            (literal (position 100:20 100:24) 2.5)
+            (literal (position 100:27 100:28) 2)))
+        (key-value (position 101:5 101:28)
+          (key (position 101:5 101:18)
+            (literal (position 101:5 101:18) mulIntDecimal))
+          (binary-expr (position 101:20 101:28) *
+            (literal (position 101:20 101:21) 2)
+            (literal (position 101:24 101:28) 2.5)))
+        (key-value (position 102:5 102:19)
+          (key (position 102:5 102:11)
+            (literal (position 102:5 102:11) divInt))
+          (binary-expr (position 102:13 102:19) /
+            (literal (position 102:13 102:15) 21)
+            (literal (position 102:18 102:19) 3)))
+        (key-value (position 103:5 103:24)
+          (key (position 103:5 103:13)
+            (literal (position 103:5 103:13) divFloat))
+          (binary-expr (position 103:15 103:24) /
+            (literal (position 103:15 103:18) 7.5)
+            (literal (position 103:21 103:24) 2.5)))
+        (key-value (position 104:5 104:28)
+          (key (position 104:5 104:15)
+            (literal (position 104:5 104:15) divDecimal))
+          (binary-expr (position 104:17 104:28) /
+            (literal (position 104:17 104:21) 7.5)
+            (literal (position 104:24 104:28) 2.5)))
+        (key-value (position 105:5 105:25)
+          (key (position 105:5 105:16)
+            (literal (position 105:5 105:16) divFloatInt))
+          (binary-expr (position 105:18 105:25) /
+            (literal (position 105:18 105:21) 7.5)
+            (literal (position 105:24 105:25) 3)))
+        (key-value (position 106:5 106:28)
+          (key (position 106:5 106:18)
+            (literal (position 106:5 106:18) divDecimalInt))
+          (binary-expr (position 106:20 106:28) /
+            (literal (position 106:20 106:24) 7.5)
+            (literal (position 106:27 106:28) 3)))
+        (key-value (position 107:5 107:19)
+          (key (position 107:5 107:11)
+            (literal (position 107:5 107:11) modInt))
+          (binary-expr (position 107:13 107:19) %
+            (literal (position 107:13 107:15) 22)
+            (literal (position 107:18 107:19) 5)))
+        (key-value (position 108:5 108:24)
+          (key (position 108:5 108:13)
+            (literal (position 108:5 108:13) modFloat))
+          (binary-expr (position 108:15 108:24) %
+            (literal (position 108:15 108:18) 7.5)
+            (literal (position 108:21 108:24) 2)))
+        (key-value (position 109:5 109:26)
+          (key (position 109:5 109:15)
+            (literal (position 109:5 109:15) modDecimal))
+          (binary-expr (position 109:17 109:26) %
+            (literal (position 109:17 109:21) 7.5)
+            (literal (position 109:24 109:26) 2)))
+        (key-value (position 110:5 110:18)
+          (key (position 110:5 110:10)
+            (literal (position 110:5 110:10) equal))
+          (binary-expr (position 110:12 110:18) ==
+            (literal (position 110:12 110:13) 2)
+            (literal (position 110:17 110:18) 2)))
+        (key-value (position 111:5 111:21)
+          (key (position 111:5 111:13)
+            (literal (position 111:5 111:13) notEqual))
+          (binary-expr (position 111:15 111:21) !=
+            (literal (position 111:15 111:16) 2)
+            (literal (position 111:20 111:21) 2)))
+        (key-value (position 112:5 112:22)
+          (key (position 112:5 112:13)
+            (literal (position 112:5 112:13) refEqual))
+          (binary-expr (position 112:15 112:22) ===
+            (literal (position 112:15 112:16) 2)
+            (literal (position 112:21 112:22) 2)))
+        (key-value (position 113:5 113:25)
+          (key (position 113:5 113:16)
+            (literal (position 113:5 113:16) refNotEqual))
+          (binary-expr (position 113:18 113:25) !==
+            (literal (position 113:18 113:19) 2)
+            (literal (position 113:24 113:25) 2)))
+        (key-value (position 114:5 114:27)
+          (key (position 114:5 114:16)
+            (literal (position 114:5 114:16) nilRefEqual))
+          (binary-expr (position 114:18 114:27) ===
+            (literal (position 114:18 114:20) <nil>)
+            (literal (position 114:25 114:27) <nil>)))
+        (key-value (position 115:5 115:31)
+          (key (position 115:5 115:18)
+            (literal (position 115:5 115:18) floatRefEqual))
+          (binary-expr (position 115:20 115:31) ===
+            (literal (position 115:20 115:23) 2.5)
+            (literal (position 115:28 115:31) 2.5)))
+        (key-value (position 116:5 116:40)
+          (key (position 116:5 116:19)
+            (literal (position 116:5 116:19) stringRefEqual))
+          (binary-expr (position 116:21 116:40) ===
+            (literal (position 116:21 116:28) value)
+            (literal (position 116:33 116:40) value)))
+        (key-value (position 117:5 117:35)
+          (key (position 117:5 117:20)
+            (literal (position 117:5 117:20) booleanRefEqual))
+          (binary-expr (position 117:22 117:35) ===
+            (literal (position 117:22 117:26) true)
+            (literal (position 117:31 117:35) true)))
+        (key-value (position 118:5 118:35)
+          (key (position 118:5 118:20)
+            (literal (position 118:5 118:20) decimalRefEqual))
+          (binary-expr (position 118:22 118:35) ===
+            (literal (position 118:22 118:26) 2.5)
+            (literal (position 118:31 118:35) 2.5)))
+        (key-value (position 119:5 119:36)
+          (key (position 119:5 119:17)
+            (literal (position 119:5 119:17) listRefEqual))
+          (binary-expr (position 119:19 119:36) ===
+            (list-constructor-expr (position 119:19 119:25)
+              (literal (position 119:20 119:21) 1)
+              (literal (position 119:23 119:24) 2))
+            (list-constructor-expr (position 119:30 119:36)
+              (literal (position 119:31 119:32) 1)
+              (literal (position 119:34 119:35) 2))))
+        (key-value (position 120:5 120:43)
+          (key (position 120:5 120:16)
+            (literal (position 120:5 120:16) mapRefEqual))
+          (binary-expr (position 120:18 120:43) ===
+            (mapping-constructor-expr (position 120:18 120:28)
+              (key-value (position 120:19 120:27)
+                (key (position 120:19 120:24)
+                  (literal (position 120:19 120:24) value))
+                (literal (position 120:26 120:27) 1)))
+            (mapping-constructor-expr (position 120:33 120:43)
+              (key-value (position 120:34 120:42)
+                (key (position 120:34 120:39)
+                  (literal (position 120:34 120:39) value))
+                (literal (position 120:41 120:42) 1)))))
+        (key-value (position 121:5 121:19)
+          (key (position 121:5 121:12)
+            (literal (position 121:5 121:12) greater))
+          (binary-expr (position 121:14 121:19) >
+            (literal (position 121:14 121:15) 3)
+            (literal (position 121:18 121:19) 2)))
+        (key-value (position 122:5 122:25)
+          (key (position 122:5 122:17)
+            (literal (position 122:5 122:17) greaterEqual))
+          (binary-expr (position 122:19 122:25) >=
+            (literal (position 122:19 122:20) 3)
+            (literal (position 122:24 122:25) 3)))
+        (key-value (position 123:5 123:16)
+          (key (position 123:5 123:9)
+            (literal (position 123:5 123:9) less))
+          (binary-expr (position 123:11 123:16) <
+            (literal (position 123:11 123:12) 2)
+            (literal (position 123:15 123:16) 3)))
+        (key-value (position 124:5 124:22)
+          (key (position 124:5 124:14)
+            (literal (position 124:5 124:14) lessEqual))
+          (binary-expr (position 124:16 124:22) <=
+            (literal (position 124:16 124:17) 3)
+            (literal (position 124:21 124:22) 3)))
+        (key-value (position 125:5 125:18)
+          (key (position 125:5 125:11)
+            (literal (position 125:5 125:11) bitAnd))
+          (binary-expr (position 125:13 125:18) &
+            (literal (position 125:13 125:14) 7)
+            (literal (position 125:17 125:18) 3)))
+        (key-value (position 126:5 126:17)
+          (key (position 126:5 126:10)
+            (literal (position 126:5 126:10) bitOr))
+          (binary-expr (position 126:12 126:17) |
+            (literal (position 126:12 126:13) 4)
+            (literal (position 126:16 126:17) 3)))
+        (key-value (position 127:5 127:18)
+          (key (position 127:5 127:11)
+            (literal (position 127:5 127:11) bitXor))
+          (binary-expr (position 127:13 127:18) ^
+            (literal (position 127:13 127:14) 7)
+            (literal (position 127:17 127:18) 3)))
+        (key-value (position 128:5 128:22)
+          (key (position 128:5 128:14)
+            (literal (position 128:5 128:14) leftShift))
+          (binary-expr (position 128:16 128:22) <<
+            (literal (position 128:16 128:17) 3)
+            (literal (position 128:21 128:22) 2)))
+        (key-value (position 129:5 129:24)
+          (key (position 129:5 129:15)
+            (literal (position 129:5 129:15) rightShift))
+          (binary-expr (position 129:17 129:24) >>
+            (unary-expr (position 129:17 129:19) -
+              (literal (position 129:18 129:19) 8))
+            (literal (position 129:23 129:24) 2)))
+        (key-value (position 130:5 130:34)
+          (key (position 130:5 130:23)
+            (literal (position 130:5 130:23) unsignedRightShift))
+          (binary-expr (position 130:25 130:34) >>>
+            (unary-expr (position 130:25 130:27) -
+              (literal (position 130:26 130:27) 1))
+            (literal (position 130:32 130:34) 63)))
+        (key-value (position 131:5 131:25)
+          (key (position 131:5 131:15)
+            (literal (position 131:5 131:15) floatToInt))
+          (type-conversion-expr (position 131:17 131:25)
+            (literal (position 131:22 131:25) 2.5)
+            (value-type (position 131:18 131:21) int)))
+        (key-value (position 132:5 132:28)
+          (key (position 132:5 132:17)
+            (literal (position 132:5 132:17) decimalToInt))
+          (type-conversion-expr (position 132:19 132:28)
+            (literal (position 132:24 132:28) 2.5)
+            (value-type (position 132:20 132:23) int)))
+        (key-value (position 133:5 133:25)
+          (key (position 133:5 133:15)
+            (literal (position 133:5 133:15) intToFloat))
+          (type-conversion-expr (position 133:17 133:25)
+            (literal (position 133:24 133:25) 2)
+            (value-type (position 133:18 133:23) float)))
+        (key-value (position 134:5 134:32)
+          (key (position 134:5 134:19)
+            (literal (position 134:5 134:19) decimalToFloat))
+          (type-conversion-expr (position 134:21 134:32)
+            (literal (position 134:28 134:32) 2.5)
+            (value-type (position 134:22 134:27) float)))
+        (key-value (position 135:5 135:29)
+          (key (position 135:5 135:17)
+            (literal (position 135:5 135:17) intToDecimal))
+          (type-conversion-expr (position 135:19 135:29)
+            (literal (position 135:28 135:29) 2)
+            (value-type (position 135:20 135:27) decimal)))
+        (key-value (position 136:5 136:33)
+          (key (position 136:5 136:19)
+            (literal (position 136:5 136:19) floatToDecimal))
+          (type-conversion-expr (position 136:21 136:33)
+            (literal (position 136:30 136:33) 2.5)
+            (value-type (position 136:22 136:29) decimal)))
+        (key-value (position 137:5 137:31)
+          (key (position 137:5 137:23)
+            (literal (position 137:5 137:23) identityConversion))
+          (type-conversion-expr (position 137:25 137:31)
+            (literal (position 137:30 137:31) 2)
+            (value-type (position 137:26 137:29) int)))
+        (key-value (position 138:5 138:26)
+          (key (position 138:5 138:13)
+            (literal (position 138:5 138:13) nilUnary))
+          (unary-expr (position 138:15 138:26) -
+            (group-expr (position 138:16 138:26)
+              (type-conversion-expr (position 138:17 138:25)
+                (literal (position 138:23 138:25) <nil>)
+                (union-type (position 138:18 138:22)
+                  (value-type (position 138:18 138:21) int)
+                  (value-type (position 138:21 138:22) null))))))
+        (key-value (position 139:5 139:32)
+          (key (position 139:5 139:16)
+            (literal (position 139:5 139:16) nilMultiply))
+          (binary-expr (position 139:18 139:32) *
+            (group-expr (position 139:18 139:28)
+              (type-conversion-expr (position 139:19 139:27)
+                (literal (position 139:25 139:27) <nil>)
+                (union-type (position 139:20 139:24)
+                  (value-type (position 139:20 139:23) int)
+                  (value-type (position 139:23 139:24) null))))
+            (literal (position 139:31 139:32) 2)))
+        (key-value (position 140:5 140:28)
+          (key (position 140:5 140:12)
+            (literal (position 140:5 140:12) nilLess))
+          (binary-expr (position 140:14 140:28) <
+            (group-expr (position 140:14 140:24)
+              (type-conversion-expr (position 140:15 140:23)
+                (literal (position 140:21 140:23) <nil>)
+                (union-type (position 140:16 140:20)
+                  (value-type (position 140:16 140:19) int)
+                  (value-type (position 140:19 140:20) null))))
+            (literal (position 140:27 140:28) 2)))))
+    (value-type (position 142:13 142:16) int))
+  (function (position 144:1 152:2) main (position 144:17 144:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 144:24 152:2)
+      (var-def (position 145:5 145:44)
+        (variable (position 145:5 145:44) value (position 145:17 145:22) (type
+          (union-type (position 145:5 145:16)
+            (user-defined-type (position 145:5 145:15) Operations (position 145:5 145:15))
+            (value-type (position 145:15 145:16) null))) (expr
+          (annot-access-expr (position 145:25 145:43) operations (position 145:33 145:43)
+            (simple-var-ref (position 145:25 145:31) Target (position 145:25 145:31))))))
+      (if (position 146:5 151:6)
+        (type-test-expr is (position 146:8 146:27)
+          (simple-var-ref (position 146:8 146:13) value (position 146:8 146:13))
+          (user-defined-type (position 146:17 146:27) Operations (position 146:17 146:27)))
+        (block-stmt (position 146:28 151:6)
+          (expression-stmt (position 147:9 147:34)
+            (invocation (position 147:9 147:33) io (position 147:9 147:11) println (position 147:12 147:19) (
+              (index-based-access (position 147:20 147:32)
+                (simple-var-ref (position 147:20 147:25) value (position 147:20 147:25))
+                (literal (position 147:20 147:32) addInt)))))
+          (expression-stmt (position 148:9 148:38)
+            (invocation (position 148:9 148:37) io (position 148:9 148:11) println (position 148:12 148:19) (
+              (index-based-access (position 148:20 148:36)
+                (simple-var-ref (position 148:20 148:25) value (position 148:20 148:25))
+                (literal (position 148:20 148:36) mulDecimal)))))
+          (expression-stmt (position 149:9 149:46)
+            (invocation (position 149:9 149:45) io (position 149:9 149:11) println (position 149:12 149:19) (
+              (index-based-access (position 149:20 149:44)
+                (simple-var-ref (position 149:20 149:25) value (position 149:20 149:25))
+                (literal (position 149:20 149:44) unsignedRightShift)))))
+          (expression-stmt (position 150:9 150:42)
+            (invocation (position 150:9 150:41) io (position 150:9 150:11) println (position 150:12 150:19) (
+              (index-based-access (position 150:20 150:40)
+                (simple-var-ref (position 150:20 150:25) value (position 150:20 150:25))
+                (literal (position 150:20 150:40) floatToDecimal)))))) ())
+      (block-stmt (position 146:5 152:2)))))

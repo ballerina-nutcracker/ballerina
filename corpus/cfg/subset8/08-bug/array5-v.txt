@@ -1,34 +1,34 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable v1 (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 42)))))
-    (var-def
-      (variable v2 (type
-        (user-defined-type ISA)) (expr
-        (simple-var-ref v1))))
-    (type-test-expr is
-      (simple-var-ref v2)
-      (user-defined-type IBA))
+    (var-def (position 24:5 24:21)
+      (variable (position 24:5 24:21) v1 (position 24:11 24:13) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:16 24:20)
+          (literal (position 24:17 24:19) 42)))))
+    (var-def (position 25:5 25:17)
+      (variable (position 25:5 25:17) v2 (position 25:9 25:11) (type
+        (user-defined-type (position 25:5 25:8) ISA (position 25:5 25:8))) (expr
+        (simple-var-ref (position 25:14 25:16) v1 (position 25:14 25:16)))))
+    (type-test-expr is (position 26:8 26:17)
+      (simple-var-ref (position 26:8 26:10) v2 (position 26:8 26:10))
+      (user-defined-type (position 26:14 26:17) IBA (position 26:14 26:17)))
   )
   (bb1 (bb0) (bb2)
-    (assignment
-      (index-based-access
-        (simple-var-ref v2)
-        (literal 0))
-      (literal 17))
-    (var-def
-      (variable n (type
-        (value-type int)) (expr
-        (index-based-access
-          (simple-var-ref v2)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref n))))
+    (assignment (position 27:9 27:20)
+      (index-based-access (position 27:9 27:14)
+        (simple-var-ref (position 27:9 27:11) v2 (position 27:9 27:11))
+        (literal (position 27:12 27:13) 0))
+      (literal (position 27:17 27:19) 17))
+    (var-def (position 28:9 28:23)
+      (variable (position 28:9 28:23) n (position 28:13 28:14) (type
+        (value-type (position 28:9 28:12) int)) (expr
+        (index-based-access (position 28:17 28:22)
+          (simple-var-ref (position 28:17 28:19) v2 (position 28:17 28:19))
+          (literal (position 28:20 28:21) 0)))))
+    (expression-stmt (position 29:9 29:23)
+      (invocation (position 29:9 29:22) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (simple-var-ref (position 29:20 29:21) n (position 29:20 29:21)))))
   )
   (bb2 (bb1 bb0) ())
 )

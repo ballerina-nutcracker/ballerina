@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref elem))))
-    (xmlns
-      (simple-var-ref URI) as local)
-    (var-def
-      (variable localElem (type
-        (value-type xml)) (expr
-        (xml-element-literal local:f))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref localElem))))
+    (expression-stmt (position 27:5 27:22)
+      (invocation (position 27:5 27:21) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:20) elem (position 27:16 27:20)))))
+    (xmlns (position 29:5 29:24)
+      (simple-var-ref (position 29:11 29:14) URI (position 29:11 29:14)) as local (position 29:18 29:23))
+    (var-def (position 30:5 30:38)
+      (variable (position 30:5 30:38) localElem (position 30:9 30:18) (type
+        (value-type (position 30:5 30:8) xml)) (expr
+        (xml-element-literal (position 30:26 30:36) local:f))))
+    (expression-stmt (position 31:5 31:27)
+      (invocation (position 31:5 31:26) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:25) localElem (position 31:16 31:25)))))
   )
 )

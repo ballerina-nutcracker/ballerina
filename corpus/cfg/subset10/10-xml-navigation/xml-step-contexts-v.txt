@@ -1,165 +1,165 @@
 (assert
   (bb0 () (bb1 bb2)
-    (binary-expr !=
-      (simple-var-ref actual)
-      (simple-var-ref expected))
+    (binary-expr (position 44:8 44:26) !=
+      (simple-var-ref (position 44:8 44:14) actual (position 44:8 44:14))
+      (simple-var-ref (position 44:18 44:26) expected (position 44:18 44:26)))
   )
   (bb1 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal values are not equal))))
+    (panic (position 45:9 45:45)
+      (error-constructor-expr (position 45:15 45:44) (
+        (literal (position 45:21 45:43) values are not equal))))
   )
   (bb2 (bb0) ())
 )
 (checkedReceiver
   (bb0 () ()
-    (return
-      (xml-step-expression
-        (group-expr
-          (checked-expr
-            (invocation xmlProducer ())))
-        (xml-step-all-children)))
+    (return (position 34:5 34:36)
+      (xml-step-expression (position 34:12 34:35)
+        (group-expr (position 34:12 34:33)
+          (checked-expr (position 34:13 34:32)
+            (invocation (position 34:19 34:32) xmlProducer (position 34:19 34:30) ())))
+        (xml-step-all-children (position 34:33 34:35))))
   )
 )
 (directReturn
   (bb0 () ()
-    (xml-step-expression
-      (simple-var-ref moduleSource)
-      (xml-step-all-children))
+    (xml-step-expression (position 39:40 39:54)
+      (simple-var-ref (position 39:40 39:52) moduleSource (position 39:40 39:52))
+      (xml-step-all-children (position 39:52 39:54)))
   )
 )
 (identity
   (bb0 () ()
-    (simple-var-ref value)
+    (simple-var-ref (position 41:45 41:50) value (position 41:45 41:50))
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable result (type
-        (user-defined-type Result)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable local (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (group-expr
-            (ternary-expr
-              (literal true)
-              (simple-var-ref moduleSource)
-              (xml-element-literal root)))
-          (xml-step-all-children)))))
-    (var-def
-      (variable cast (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (group-expr
-            (type-conversion-expr
-              (simple-var-ref moduleSource)
-              (value-type xml)))
-          (xml-step-all-children)))))
-    (expression-stmt
-      (invocation assert (
-        (simple-var-ref moduleResult)
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (simple-var-ref inferredModuleResult)
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (simple-var-ref publicModuleResult)
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation io println (
-        (literal xml-step-module-contexts ok))))
-    (expression-stmt
-      (invocation assert (
-        (field-based-access items
-          (simple-var-ref result))
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (invocation withDefault ( <default>))
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (checked-expr
-          (invocation checkedReceiver ()))
-        (xml-element-literal item
-          (xml-text-literal C)))))
-    (expression-stmt
-      (invocation assert (
-        (simple-var-ref local)
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (simple-var-ref cast)
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (invocation directReturn ())
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation assert (
-        (invocation identity (
-          (xml-step-expression
-            (simple-var-ref moduleSource)
-            (xml-step-all-children))))
-        (xml-element-literal item
-          (xml-text-literal A)))))
-    (expression-stmt
-      (invocation io println (
-        (literal xml-step-expression-contexts ok))))
-    (var-def
-      (variable trapped (type
-        (union-type
-          (value-type any)
-          (error-type))) (expr
-        (trap-expr
-          (xml-step-expression
-            (simple-var-ref moduleSource)
-            (xml-step-all-children)
-            (xml-step-index-extend
-              (unary-expr -
-                (literal 1))))))))
-    (type-test-expr is
-      (simple-var-ref trapped)
-      (error-type))
+    (var-def (position 50:5 50:24)
+      (variable (position 50:5 50:24) result (position 50:12 50:18) (type
+        (user-defined-type (position 50:5 50:11) Result (position 50:5 50:11))) (expr
+        (mapping-constructor-expr (position 50:21 50:23)))))
+    (var-def (position 51:5 51:57)
+      (variable (position 51:5 51:57) local (position 51:9 51:14) (type
+        (value-type (position 51:5 51:8) xml)) (expr
+        (xml-step-expression (position 51:17 51:56)
+          (group-expr (position 51:17 51:54)
+            (ternary-expr (position 51:18 51:53)
+              (literal (position 51:18 51:22) true)
+              (simple-var-ref (position 51:25 51:37) moduleSource (position 51:25 51:37))
+              (xml-element-literal (position 51:45 51:52) root)))
+          (xml-step-all-children (position 51:54 51:56))))))
+    (var-def (position 52:5 52:38)
+      (variable (position 52:5 52:38) cast (position 52:9 52:13) (type
+        (value-type (position 52:5 52:8) xml)) (expr
+        (xml-step-expression (position 52:16 52:37)
+          (group-expr (position 52:16 52:35)
+            (type-conversion-expr (position 52:17 52:34)
+              (simple-var-ref (position 52:22 52:34) moduleSource (position 52:22 52:34))
+              (value-type (position 52:18 52:21) xml)))
+          (xml-step-all-children (position 52:35 52:37))))))
+    (expression-stmt (position 53:5 53:48)
+      (invocation (position 53:5 53:47) assert (position 53:5 53:11) (
+        (simple-var-ref (position 53:12 53:24) moduleResult (position 53:12 53:24))
+        (xml-element-literal (position 53:31 53:45) item
+          (xml-text-literal (position 53:37 53:38) A)))))
+    (expression-stmt (position 54:5 54:56)
+      (invocation (position 54:5 54:55) assert (position 54:5 54:11) (
+        (simple-var-ref (position 54:12 54:32) inferredModuleResult (position 54:12 54:32))
+        (xml-element-literal (position 54:39 54:53) item
+          (xml-text-literal (position 54:45 54:46) A)))))
+    (expression-stmt (position 55:5 55:54)
+      (invocation (position 55:5 55:53) assert (position 55:5 55:11) (
+        (simple-var-ref (position 55:12 55:30) publicModuleResult (position 55:12 55:30))
+        (xml-element-literal (position 55:37 55:51) item
+          (xml-text-literal (position 55:43 55:44) A)))))
+    (expression-stmt (position 56:5 56:47)
+      (invocation (position 56:5 56:46) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (literal (position 56:16 56:45) xml-step-module-contexts ok))))
+    (expression-stmt (position 57:5 57:48)
+      (invocation (position 57:5 57:47) assert (position 57:5 57:11) (
+        (field-based-access (position 57:12 57:24) items (position 57:19 57:24)
+          (simple-var-ref (position 57:12 57:18) result (position 57:12 57:18)))
+        (xml-element-literal (position 57:31 57:45) item
+          (xml-text-literal (position 57:37 57:38) A)))))
+    (expression-stmt (position 58:5 58:49)
+      (invocation (position 58:5 58:48) assert (position 58:5 58:11) (
+        (invocation (position 58:12 58:25) withDefault (position 58:12 58:23) ( <default> (position 58:12 58:25)))
+        (xml-element-literal (position 58:32 58:46) item
+          (xml-text-literal (position 58:38 58:39) A)))))
+    (expression-stmt (position 59:5 59:59)
+      (invocation (position 59:5 59:58) assert (position 59:5 59:11) (
+        (checked-expr (position 59:12 59:35)
+          (invocation (position 59:18 59:35) checkedReceiver (position 59:18 59:33) ()))
+        (xml-element-literal (position 59:42 59:56) item
+          (xml-text-literal (position 59:48 59:49) C)))))
+    (expression-stmt (position 60:5 60:41)
+      (invocation (position 60:5 60:40) assert (position 60:5 60:11) (
+        (simple-var-ref (position 60:12 60:17) local (position 60:12 60:17))
+        (xml-element-literal (position 60:24 60:38) item
+          (xml-text-literal (position 60:30 60:31) A)))))
+    (expression-stmt (position 61:5 61:40)
+      (invocation (position 61:5 61:39) assert (position 61:5 61:11) (
+        (simple-var-ref (position 61:12 61:16) cast (position 61:12 61:16))
+        (xml-element-literal (position 61:23 61:37) item
+          (xml-text-literal (position 61:29 61:30) A)))))
+    (expression-stmt (position 62:5 62:50)
+      (invocation (position 62:5 62:49) assert (position 62:5 62:11) (
+        (invocation (position 62:12 62:26) directReturn (position 62:12 62:24) ())
+        (xml-element-literal (position 62:33 62:47) item
+          (xml-text-literal (position 62:39 62:40) A)))))
+    (expression-stmt (position 63:5 63:60)
+      (invocation (position 63:5 63:59) assert (position 63:5 63:11) (
+        (invocation (position 63:12 63:36) identity (position 63:12 63:20) (
+          (xml-step-expression (position 63:21 63:35)
+            (simple-var-ref (position 63:21 63:33) moduleSource (position 63:21 63:33))
+            (xml-step-all-children (position 63:33 63:35)))))
+        (xml-element-literal (position 63:43 63:57) item
+          (xml-text-literal (position 63:49 63:50) A)))))
+    (expression-stmt (position 64:5 64:51)
+      (invocation (position 64:5 64:50) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (literal (position 64:16 64:49) xml-step-expression-contexts ok))))
+    (var-def (position 65:5 65:49)
+      (variable (position 65:5 65:49) trapped (position 65:15 65:22) (type
+        (union-type (position 65:5 65:14)
+          (value-type (position 65:5 65:8) any)
+          (error-type (position 65:9 65:14)))) (expr
+        (trap-expr (position 65:25 65:48)
+          (xml-step-expression (position 65:30 65:48)
+            (simple-var-ref (position 65:30 65:42) moduleSource (position 65:30 65:42))
+            (xml-step-all-children (position 65:42 65:44))
+            (xml-step-index-extend (position 65:44 65:48)
+              (unary-expr (position 65:45 65:47) -
+                (literal (position 65:46 65:47) 1))))))))
+    (type-test-expr is (position 66:8 66:24)
+      (simple-var-ref (position 66:8 66:15) trapped (position 66:8 66:15))
+      (error-type (position 66:19 66:24)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation assert (
-        (invocation lang.error message (
-          (simple-var-ref trapped)))
-        (literal XML index out of range))))
+    (expression-stmt (position 67:9 67:61)
+      (invocation (position 67:9 67:60) assert (position 67:9 67:15) (
+        (invocation (position 67:16 67:33) lang.error (position 67:16 67:33) message (position 67:24 67:31) (
+          (simple-var-ref (position 67:16 67:23) trapped (position 67:16 67:23))))
+        (literal (position 67:35 67:59) XML index out of range))))
   )
   (bb2 (bb1 bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal xml-step-check-contexts ok))))
-    (expression-stmt
-      (invocation io println (
-        (literal xml-step-contexts ok))))
+    (expression-stmt (position 69:5 69:46)
+      (invocation (position 69:5 69:45) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (literal (position 69:16 69:44) xml-step-check-contexts ok))))
+    (expression-stmt (position 70:5 70:40)
+      (invocation (position 70:5 70:39) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (literal (position 70:16 70:38) xml-step-contexts ok))))
   )
 )
 (withDefault
   (bb0 () ()
-    (simple-var-ref value)
+    (simple-var-ref (position 31:65 31:70) value (position 31:65 31:70))
   )
 )
 (xmlProducer
   (bb0 () ()
-    (xml-element-literal root
-      (xml-element-literal item
-        (xml-text-literal C)))
+    (xml-element-literal (position 37:50 37:77) root
+      (xml-element-literal (position 37:56 37:70) item
+        (xml-text-literal (position 37:62 37:63) C)))
   )
 )
