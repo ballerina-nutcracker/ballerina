@@ -1,60 +1,61 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable bytes (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (invocation lang.string toBytes (
-            (literal hi))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.array length (
-            (simple-var-ref bytes))))))
-      (var-def
-        (variable back (type
-          (union-type
-            (value-type string)
-            (error-type))) (expr
-          (invocation string fromBytes (
-            (simple-var-ref bytes))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref back))))
-      (var-def
-        (variable invalid (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 255)
-            (literal 254)))))
-      (var-def
-        (variable invalidStr (type
-          (union-type
-            (value-type string)
-            (error-type))) (expr
-          (invocation string fromBytes (
-            (simple-var-ref invalid))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref invalidStr)
-            (error-type)))))
-      (var-def
-        (variable grown (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (invocation lang.string toBytes (
-            (literal hi))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref grown)
-          (literal 4))
-        (literal 65))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref grown)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 21:16 21:30) lang (position 21:16 21:30) array (position 21:16 21:30) (as lang.array (position 21:16 21:30)))
+  (import-package (position unknown) ballerina (position 20:20 20:34) lang (position 20:20 20:34) string (position 20:20 20:34) (as lang.string (position 20:20 20:34)))
+  (function (position 19:1 35:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 35:2)
+      (var-def (position 20:5 20:35)
+        (variable (position 20:5 20:35) bytes (position 20:12 20:17) (type
+          (array-type (position 20:5 20:11)
+            (value-type (position 20:5 20:9) byte) dimensions: 1 ([]))) (expr
+          (invocation (position 20:20 20:34) lang.string (position 20:20 20:34) toBytes (position 20:25 20:32) (
+            (literal (position 20:20 20:24) hi))))))
+      (expression-stmt (position 21:5 21:32)
+        (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:30) lang.array (position 21:16 21:30) length (position 21:22 21:28) (
+            (simple-var-ref (position 21:16 21:21) bytes (position 21:16 21:21)))))))
+      (var-def (position 23:5 23:49)
+        (variable (position 23:5 23:49) back (position 23:18 23:22) (type
+          (union-type (position 23:5 23:17)
+            (value-type (position 23:5 23:11) string)
+            (error-type (position 23:12 23:17)))) (expr
+          (invocation (position 23:25 23:48) string (position 23:25 23:31) fromBytes (position 23:32 23:41) (
+            (simple-var-ref (position 23:42 23:47) bytes (position 23:42 23:47)))))))
+      (expression-stmt (position 24:5 24:22)
+        (invocation (position 24:5 24:21) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:20) back (position 24:16 24:20)))))
+      (var-def (position 26:5 26:33)
+        (variable (position 26:5 26:33) invalid (position 26:12 26:19) (type
+          (array-type (position 26:5 26:11)
+            (value-type (position 26:5 26:9) byte) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 26:22 26:32)
+            (literal (position 26:23 26:26) 255)
+            (literal (position 26:28 26:31) 254)))))
+      (var-def (position 27:5 27:57)
+        (variable (position 27:5 27:57) invalidStr (position 27:18 27:28) (type
+          (union-type (position 27:5 27:17)
+            (value-type (position 27:5 27:11) string)
+            (error-type (position 27:12 27:17)))) (expr
+          (invocation (position 27:31 27:56) string (position 27:31 27:37) fromBytes (position 27:38 27:47) (
+            (simple-var-ref (position 27:48 27:55) invalid (position 27:48 27:55)))))))
+      (expression-stmt (position 28:5 28:37)
+        (invocation (position 28:5 28:36) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:35)
+            (simple-var-ref (position 28:16 28:26) invalidStr (position 28:16 28:26))
+            (error-type (position 28:30 28:35))))))
+      (var-def (position 32:5 32:35)
+        (variable (position 32:5 32:35) grown (position 32:12 32:17) (type
+          (array-type (position 32:5 32:11)
+            (value-type (position 32:5 32:9) byte) dimensions: 1 ([]))) (expr
+          (invocation (position 32:20 32:34) lang.string (position 32:20 32:34) toBytes (position 32:25 32:32) (
+            (literal (position 32:20 32:24) hi))))))
+      (assignment (position 33:5 33:19)
+        (index-based-access (position 33:5 33:13)
+          (simple-var-ref (position 33:5 33:10) grown (position 33:5 33:10))
+          (literal (position 33:11 33:12) 4))
+        (literal (position 33:16 33:18) 65))
+      (expression-stmt (position 34:5 34:23)
+        (invocation (position 34:5 34:22) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:21) grown (position 34:16 34:21))))))))

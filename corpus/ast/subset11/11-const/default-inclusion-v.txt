@@ -1,95 +1,105 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 42))))
-  (type-definition Base
-    (record-type
-      (field x
-        (value-type int)
-        (literal 1))
-      (field n
-        (union-type
-          (value-type int)
-          (value-type null))
-        (literal <nil>))
-      (field runtime
-        (value-type int)
-        (invocation next ()))))
-  (type-definition Middle
-    (record-type
-      (field s
-        (value-type string)
-        (literal m))))
-  (type-definition Leafy
-    (record-type
-      (field b
-        (value-type boolean)
-        (literal true))))
-  (type-definition OverrideToConstant
-    (record-type
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (type-definition OverrideToRuntime
-    (record-type
-      (field x
-        (value-type int)
-        (invocation next ()))
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (type-definition DropDefault
-    (record-type
-      (field x
-        (value-type int))
-      (field runtime
-        (value-type int)
-        (literal 7))))
-  (const A (
-    (user-defined-type Leafy)) (
-    (mapping-constructor-expr
-      (key-value
-        (literal runtime)
-        (literal 3)))))
-  (const B (
-    (user-defined-type OverrideToConstant)) (
-    (mapping-constructor-expr)))
-  (const C (
-    (user-defined-type OverrideToRuntime)) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 5)))))
-  (const D (
-    (user-defined-type DropDefault)) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 5)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref B))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref D))))
-      (var-def
-        (variable runtimeValue (type
-          (user-defined-type Leafy)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access runtime
-            (simple-var-ref runtimeValue))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 20:2) next (position 18:19 18:23) () (
+    (return-type-desc (position 18:34 18:37)
+      (value-type (position 18:34 18:37) int)))
+    (block-function-body (position 18:38 20:2)
+      (return (position 19:5 19:15)
+        (literal (position 19:12 19:14) 42))))
+  (type-definition (position 22:1 26:4) Base (position 22:6 22:10)
+    (record-type (position 22:11 26:3)
+      (field (position 23:5 23:15) x
+        (value-type (position 23:5 23:8) int)
+        (literal (position 23:13 23:14) 1))
+      (field (position 24:5 24:17) n
+        (union-type (position 24:5 24:9)
+          (value-type (position 24:5 24:8) int)
+          (value-type (position 24:8 24:9) null))
+        (literal (position 24:14 24:16) <nil>))
+      (field (position 25:5 25:26) runtime
+        (value-type (position 25:5 25:8) int)
+        (invocation (position 25:19 25:25) next (position 25:19 25:23) ()))))
+  (type-definition (position 28:1 31:4) Middle (position 28:6 28:12)
+    (record-type (position 28:13 31:3)
+      (user-defined-type (position 29:6 29:10) Base (position 29:6 29:10))
+      (field (position 30:5 30:20) s
+        (value-type (position 30:5 30:11) string)
+        (literal (position 30:16 30:19) m))))
+  (type-definition (position 33:1 36:4) Leafy (position 33:6 33:11)
+    (record-type (position 33:12 36:3)
+      (user-defined-type (position 34:6 34:12) Middle (position 34:6 34:12))
+      (field (position 35:5 35:22) b
+        (value-type (position 35:5 35:12) boolean)
+        (literal (position 35:17 35:21) true))))
+  (type-definition (position 38:1 41:4) OverrideToConstant (position 38:6 38:24)
+    (record-type (position 38:25 41:3)
+      (user-defined-type (position 39:6 39:10) Base (position 39:6 39:10))
+      (field (position 40:5 40:21) runtime
+        (value-type (position 40:5 40:8) int)
+        (literal (position 40:19 40:20) 7))))
+  (type-definition (position 43:1 47:4) OverrideToRuntime (position 43:6 43:23)
+    (record-type (position 43:24 47:3)
+      (user-defined-type (position 44:6 44:10) Base (position 44:6 44:10))
+      (field (position 45:5 45:20) x
+        (value-type (position 45:5 45:8) int)
+        (invocation (position 45:13 45:19) next (position 45:13 45:17) ()))
+      (field (position 46:5 46:21) runtime
+        (value-type (position 46:5 46:8) int)
+        (literal (position 46:19 46:20) 7))))
+  (type-definition (position 49:1 53:4) DropDefault (position 49:6 49:17)
+    (record-type (position 49:18 53:3)
+      (user-defined-type (position 50:6 50:10) Base (position 50:6 50:10))
+      (field (position 51:5 51:11) x
+        (value-type (position 51:5 51:8) int))
+      (field (position 52:5 52:21) runtime
+        (value-type (position 52:5 52:8) int)
+        (literal (position 52:19 52:20) 7))))
+  (const (position 55:1 55:30) A (position 55:13 55:14) (
+    (user-defined-type (position 55:7 55:12) Leafy (position 55:7 55:12))) (
+    (mapping-constructor-expr (position 55:17 55:29)
+      (key-value (position 55:18 55:28)
+        (key (position 55:18 55:25)
+          (literal (position 55:18 55:25) runtime))
+        (literal (position 55:27 55:28) 3)))))
+  (const (position 56:1 56:33) B (position 56:26 56:27) (
+    (user-defined-type (position 56:7 56:25) OverrideToConstant (position 56:7 56:25))) (
+    (mapping-constructor-expr (position 56:30 56:32))))
+  (const (position 57:1 57:36) C (position 57:25 57:26) (
+    (user-defined-type (position 57:7 57:24) OverrideToRuntime (position 57:7 57:24))) (
+    (mapping-constructor-expr (position 57:29 57:35)
+      (key-value (position 57:30 57:34)
+        (key (position 57:30 57:31)
+          (literal (position 57:30 57:31) x))
+        (literal (position 57:33 57:34) 5)))))
+  (const (position 58:1 58:30) D (position 58:19 58:20) (
+    (user-defined-type (position 58:7 58:18) DropDefault (position 58:7 58:18))) (
+    (mapping-constructor-expr (position 58:23 58:29)
+      (key-value (position 58:24 58:28)
+        (key (position 58:24 58:25)
+          (literal (position 58:24 58:25) x))
+        (literal (position 58:27 58:28) 5)))))
+  (function (position 60:1 67:2) main (position 60:17 60:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 60:24 67:2)
+      (expression-stmt (position 61:5 61:19)
+        (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (simple-var-ref (position 61:16 61:17) A (position 61:16 61:17)))))
+      (expression-stmt (position 62:5 62:19)
+        (invocation (position 62:5 62:18) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (simple-var-ref (position 62:16 62:17) B (position 62:16 62:17)))))
+      (expression-stmt (position 63:5 63:19)
+        (invocation (position 63:5 63:18) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (simple-var-ref (position 63:16 63:17) C (position 63:16 63:17)))))
+      (expression-stmt (position 64:5 64:19)
+        (invocation (position 64:5 64:18) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (simple-var-ref (position 64:16 64:17) D (position 64:16 64:17)))))
+      (var-def (position 65:5 65:29)
+        (variable (position 65:5 65:29) runtimeValue (position 65:11 65:23) (type
+          (user-defined-type (position 65:5 65:10) Leafy (position 65:5 65:10))) (expr
+          (mapping-constructor-expr (position 65:26 65:28)))))
+      (expression-stmt (position 66:5 66:38)
+        (invocation (position 66:5 66:37) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (field-based-access (position 66:16 66:36) runtime (position 66:29 66:36)
+            (simple-var-ref (position 66:16 66:28) runtimeValue (position 66:16 66:28)))))))))

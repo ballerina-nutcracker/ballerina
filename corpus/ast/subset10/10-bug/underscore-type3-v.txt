@@ -1,39 +1,41 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition _Value
-    (value-type int))
-  (function identity (
-    (variable _value (type
-      (user-defined-type _Value)))) (
-    (user-defined-type _Value))
-    (block-function-body
-      (return
-        (simple-var-ref _value))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _value (type
-          (user-defined-type _Value)) (expr
-          (invocation identity (
-            (literal 42))))))
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref _value))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation identity (
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref _value))))
-      (var-def
-        (variable _quotedValue (type
-          (user-defined-type _Value)) (expr
-          (invocation identity (
-            (literal 43))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref _quotedValue)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:17) _Value (position 19:6 19:12)
+    (value-type (position 19:13 19:16) int))
+  (function (position 21:1 23:2) identity (position 21:10 21:18) (
+    (variable (position 21:19 21:32) _value (position 21:26 21:32) (type
+      (user-defined-type (position 21:19 21:25) _Value (position 21:19 21:25))))) (
+    (return-type-desc (position 21:42 21:48)
+      (user-defined-type (position 21:42 21:48) _Value (position 21:42 21:48))))
+    (block-function-body (position 21:49 23:2)
+      (return (position 22:5 22:19)
+        (simple-var-ref (position 22:12 22:18) _value (position 22:12 22:18)))))
+  (function (position 25:1 32:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 32:2)
+      (var-def (position 26:5 26:34)
+        (variable (position 26:5 26:34) _value (position 26:12 26:18) (type
+          (user-defined-type (position 26:5 26:11) _Value (position 26:5 26:11))) (expr
+          (invocation (position 26:21 26:33) identity (position 26:21 26:29) (
+            (literal (position 26:30 26:32) 42))))))
+      (var-def (position 27:5 27:20)
+        (variable (position 27:5 27:20) _ (position 27:9 27:10) (type
+          (value-type (position 27:5 27:8) int)) (expr
+          (simple-var-ref (position 27:13 27:19) _value (position 27:13 27:19)))))
+      (assignment (position 28:5 28:21)
+        (wildcard-binding-pattern (position 28:5 28:6))
+        (invocation (position 28:9 28:20) identity (position 28:9 28:17) (
+          (literal (position 28:18 28:19) 1))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:22) _value (position 29:16 29:22)))))
+      (var-def (position 30:5 30:42)
+        (variable (position 30:5 30:42) _quotedValue (position 30:13 30:26) (type
+          (user-defined-type (position 30:5 30:12) _Value (position 30:5 30:12))) (expr
+          (invocation (position 30:29 30:41) identity (position 30:29 30:37) (
+            (literal (position 30:38 30:40) 43))))))
+      (expression-stmt (position 31:5 31:31)
+        (invocation (position 31:5 31:30) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:29) _quotedValue (position 31:16 31:29))))))))

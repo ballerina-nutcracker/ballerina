@@ -1,71 +1,71 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (error-type
-          (user-defined-type OpenDetail))) (expr
-        (error-constructor-expr (
-          (literal a)) (
-          (named-arg count
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e1))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type OpenErr)) (expr
-        (error-constructor-expr
-          (user-defined-type OpenErr) (
-          (literal b))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e2))))
-    (var-def
-      (variable e3 (type
-        (user-defined-type MapErr)) (expr
-        (error-constructor-expr
-          (user-defined-type MapErr) (
-          (literal c)) (
-          (named-arg x
-            (literal 1))
-          (named-arg y
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e3))))
-    (var-def
-      (variable e4 (type
-        (error-type)) (expr
-        (error-constructor-expr (
-          (literal d)) (
-          (named-arg anything
-            (literal true)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e4))))
-    (var-def
-      (variable e5 (type
-        (error-type
-          (user-defined-type RestOnlyDetail))) (expr
-        (error-constructor-expr (
-          (literal e)) (
-          (named-arg p
-            (literal x))
-          (named-arg q
-            (literal y)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e5))))
-    (var-def
-      (variable e6 (type
-        (error-type
-          (user-defined-type QuotedDetail))) (expr
-        (error-constructor-expr (
-          (literal f)) (
-          (named-arg type
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e6))))
+    (var-def (position 36:5 36:50)
+      (variable (position 36:5 36:50) e1 (position 36:23 36:25) (type
+        (error-type (position 36:5 36:22)
+          (user-defined-type (position 36:11 36:21) OpenDetail (position 36:11 36:21)))) (expr
+        (error-constructor-expr (position 36:28 36:49) (
+          (literal (position 36:34 36:37) a)) (
+          (named-arg (position 36:39 36:48) count (position 36:39 36:44)
+            (literal (position 36:47 36:48) 1)))))))
+    (expression-stmt (position 37:5 37:20)
+      (invocation (position 37:5 37:19) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:18) e1 (position 37:16 37:18)))))
+    (var-def (position 38:5 38:37)
+      (variable (position 38:5 38:37) e2 (position 38:13 38:15) (type
+        (user-defined-type (position 38:5 38:12) OpenErr (position 38:5 38:12))) (expr
+        (error-constructor-expr (position 38:18 38:36)
+          (user-defined-type (position 38:24 38:31) OpenErr (position 38:24 38:31)) (
+          (literal (position 38:32 38:35) b))))))
+    (expression-stmt (position 39:5 39:20)
+      (invocation (position 39:5 39:19) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:18) e2 (position 39:16 39:18)))))
+    (var-def (position 40:5 40:49)
+      (variable (position 40:5 40:49) e3 (position 40:12 40:14) (type
+        (user-defined-type (position 40:5 40:11) MapErr (position 40:5 40:11))) (expr
+        (error-constructor-expr (position 40:17 40:48)
+          (user-defined-type (position 40:23 40:29) MapErr (position 40:23 40:29)) (
+          (literal (position 40:30 40:33) c)) (
+          (named-arg (position 40:35 40:40) x (position 40:35 40:36)
+            (literal (position 40:39 40:40) 1))
+          (named-arg (position 40:42 40:47) y (position 40:42 40:43)
+            (literal (position 40:46 40:47) 2)))))))
+    (expression-stmt (position 41:5 41:20)
+      (invocation (position 41:5 41:19) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:18) e3 (position 41:16 41:18)))))
+    (var-def (position 42:5 42:44)
+      (variable (position 42:5 42:44) e4 (position 42:11 42:13) (type
+        (error-type (position 42:5 42:10))) (expr
+        (error-constructor-expr (position 42:16 42:43) (
+          (literal (position 42:22 42:25) d)) (
+          (named-arg (position 42:27 42:42) anything (position 42:27 42:35)
+            (literal (position 42:38 42:42) true)))))))
+    (expression-stmt (position 43:5 43:20)
+      (invocation (position 43:5 43:19) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:18) e4 (position 43:16 43:18)))))
+    (var-def (position 44:5 44:61)
+      (variable (position 44:5 44:61) e5 (position 44:27 44:29) (type
+        (error-type (position 44:5 44:26)
+          (user-defined-type (position 44:11 44:25) RestOnlyDetail (position 44:11 44:25)))) (expr
+        (error-constructor-expr (position 44:32 44:60) (
+          (literal (position 44:38 44:41) e)) (
+          (named-arg (position 44:43 44:50) p (position 44:43 44:44)
+            (literal (position 44:47 44:50) x))
+          (named-arg (position 44:52 44:59) q (position 44:52 44:53)
+            (literal (position 44:56 44:59) y)))))))
+    (expression-stmt (position 45:5 45:20)
+      (invocation (position 45:5 45:19) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (simple-var-ref (position 45:16 45:18) e5 (position 45:16 45:18)))))
+    (var-def (position 46:5 46:52)
+      (variable (position 46:5 46:52) e6 (position 46:25 46:27) (type
+        (error-type (position 46:5 46:24)
+          (user-defined-type (position 46:11 46:23) QuotedDetail (position 46:11 46:23)))) (expr
+        (error-constructor-expr (position 46:30 46:51) (
+          (literal (position 46:36 46:39) f)) (
+          (named-arg (position 46:41 46:50) type (position 46:41 46:46)
+            (literal (position 46:49 46:50) 1)))))))
+    (expression-stmt (position 47:5 47:20)
+      (invocation (position 47:5 47:19) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (simple-var-ref (position 47:16 47:18) e6 (position 47:16 47:18)))))
   )
 )

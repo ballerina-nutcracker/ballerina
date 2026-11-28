@@ -1,192 +1,192 @@
 (ignore
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref a))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref b))))
+    (var-def (position 104:5 104:15)
+      (variable (position 104:5 104:15) _ (position 104:9 104:10) (type
+        (value-type (position 104:5 104:8) int)) (expr
+        (simple-var-ref (position 104:13 104:14) a (position 104:13 104:14)))))
+    (var-def (position 105:5 105:15)
+      (variable (position 105:5 105:15) _ (position 105:9 105:10) (type
+        (value-type (position 105:5 105:8) int)) (expr
+        (simple-var-ref (position 105:13 105:14) b (position 105:13 105:14)))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable mul (type
-        (value-type int)) (expr
-        (binary-expr *
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref mul))
-    (var-def
-      (variable div (type
-        (value-type int)) (expr
-        (binary-expr /
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref div))
-    (var-def
-      (variable rmd (type
-        (value-type int)) (expr
-        (binary-expr %
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref rmd))
-    (var-def
-      (variable add (type
-        (value-type int)) (expr
-        (binary-expr +
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref add))
-    (var-def
-      (variable sub (type
-        (value-type int)) (expr
-        (binary-expr -
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref sub))
-    (var-def
-      (variable lt (type
-        (value-type boolean)) (expr
-        (binary-expr <
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref lt))
-    (var-def
-      (variable lteq (type
-        (value-type boolean)) (expr
-        (binary-expr <=
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref lteq))
-    (var-def
-      (variable gt (type
-        (value-type boolean)) (expr
-        (binary-expr >
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref gt))
-    (var-def
-      (variable gteq (type
-        (value-type boolean)) (expr
-        (binary-expr >=
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref gteq))
-    (var-def
-      (variable eq (type
-        (value-type boolean)) (expr
-        (binary-expr ==
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref eq))
-    (var-def
-      (variable neq (type
-        (value-type boolean)) (expr
-        (binary-expr !=
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref neq))
-    (var-def
-      (variable eeq (type
-        (value-type boolean)) (expr
-        (binary-expr ===
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref eeq))
-    (var-def
-      (variable neeq (type
-        (value-type boolean)) (expr
-        (binary-expr !==
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref neeq))
-    (var-def
-      (variable and (type
-        (value-type int)) (expr
-        (binary-expr &
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref and))
-    (var-def
-      (variable xor (type
-        (value-type int)) (expr
-        (binary-expr ^
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref xor))
-    (var-def
-      (variable or (type
-        (value-type int)) (expr
-        (binary-expr |
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref or))
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (invocation one ())
-          (invocation two ())))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref arr))
-    (expression-stmt
-      (invocation ignore (
-        (invocation one ())
-        (invocation two ()))))
+    (var-def (position 31:5 31:29)
+      (variable (position 31:5 31:29) mul (position 31:9 31:12) (type
+        (value-type (position 31:5 31:8) int)) (expr
+        (binary-expr (position 31:15 31:28) *
+          (invocation (position 31:15 31:20) one (position 31:15 31:18) ())
+          (invocation (position 31:23 31:28) two (position 31:23 31:26) ())))))
+    (assignment (position 33:5 33:13)
+      (wildcard-binding-pattern (position 33:5 33:6))
+      (simple-var-ref (position 33:9 33:12) mul (position 33:9 33:12)))
+    (var-def (position 35:5 35:29)
+      (variable (position 35:5 35:29) div (position 35:9 35:12) (type
+        (value-type (position 35:5 35:8) int)) (expr
+        (binary-expr (position 35:15 35:28) /
+          (invocation (position 35:15 35:20) one (position 35:15 35:18) ())
+          (invocation (position 35:23 35:28) two (position 35:23 35:26) ())))))
+    (assignment (position 37:5 37:13)
+      (wildcard-binding-pattern (position 37:5 37:6))
+      (simple-var-ref (position 37:9 37:12) div (position 37:9 37:12)))
+    (var-def (position 39:5 39:29)
+      (variable (position 39:5 39:29) rmd (position 39:9 39:12) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (binary-expr (position 39:15 39:28) %
+          (invocation (position 39:15 39:20) one (position 39:15 39:18) ())
+          (invocation (position 39:23 39:28) two (position 39:23 39:26) ())))))
+    (assignment (position 41:5 41:13)
+      (wildcard-binding-pattern (position 41:5 41:6))
+      (simple-var-ref (position 41:9 41:12) rmd (position 41:9 41:12)))
+    (var-def (position 43:5 43:29)
+      (variable (position 43:5 43:29) add (position 43:9 43:12) (type
+        (value-type (position 43:5 43:8) int)) (expr
+        (binary-expr (position 43:15 43:28) +
+          (invocation (position 43:15 43:20) one (position 43:15 43:18) ())
+          (invocation (position 43:23 43:28) two (position 43:23 43:26) ())))))
+    (assignment (position 45:5 45:13)
+      (wildcard-binding-pattern (position 45:5 45:6))
+      (simple-var-ref (position 45:9 45:12) add (position 45:9 45:12)))
+    (var-def (position 47:5 47:29)
+      (variable (position 47:5 47:29) sub (position 47:9 47:12) (type
+        (value-type (position 47:5 47:8) int)) (expr
+        (binary-expr (position 47:15 47:28) -
+          (invocation (position 47:15 47:20) one (position 47:15 47:18) ())
+          (invocation (position 47:23 47:28) two (position 47:23 47:26) ())))))
+    (assignment (position 49:5 49:13)
+      (wildcard-binding-pattern (position 49:5 49:6))
+      (simple-var-ref (position 49:9 49:12) sub (position 49:9 49:12)))
+    (var-def (position 51:5 51:32)
+      (variable (position 51:5 51:32) lt (position 51:13 51:15) (type
+        (value-type (position 51:5 51:12) boolean)) (expr
+        (binary-expr (position 51:18 51:31) <
+          (invocation (position 51:18 51:23) one (position 51:18 51:21) ())
+          (invocation (position 51:26 51:31) two (position 51:26 51:29) ())))))
+    (assignment (position 53:5 53:12)
+      (wildcard-binding-pattern (position 53:5 53:6))
+      (simple-var-ref (position 53:9 53:11) lt (position 53:9 53:11)))
+    (var-def (position 55:5 55:35)
+      (variable (position 55:5 55:35) lteq (position 55:13 55:17) (type
+        (value-type (position 55:5 55:12) boolean)) (expr
+        (binary-expr (position 55:20 55:34) <=
+          (invocation (position 55:20 55:25) one (position 55:20 55:23) ())
+          (invocation (position 55:29 55:34) two (position 55:29 55:32) ())))))
+    (assignment (position 57:5 57:14)
+      (wildcard-binding-pattern (position 57:5 57:6))
+      (simple-var-ref (position 57:9 57:13) lteq (position 57:9 57:13)))
+    (var-def (position 59:5 59:32)
+      (variable (position 59:5 59:32) gt (position 59:13 59:15) (type
+        (value-type (position 59:5 59:12) boolean)) (expr
+        (binary-expr (position 59:18 59:31) >
+          (invocation (position 59:18 59:23) one (position 59:18 59:21) ())
+          (invocation (position 59:26 59:31) two (position 59:26 59:29) ())))))
+    (assignment (position 61:5 61:12)
+      (wildcard-binding-pattern (position 61:5 61:6))
+      (simple-var-ref (position 61:9 61:11) gt (position 61:9 61:11)))
+    (var-def (position 63:5 63:35)
+      (variable (position 63:5 63:35) gteq (position 63:13 63:17) (type
+        (value-type (position 63:5 63:12) boolean)) (expr
+        (binary-expr (position 63:20 63:34) >=
+          (invocation (position 63:20 63:25) one (position 63:20 63:23) ())
+          (invocation (position 63:29 63:34) two (position 63:29 63:32) ())))))
+    (assignment (position 65:5 65:14)
+      (wildcard-binding-pattern (position 65:5 65:6))
+      (simple-var-ref (position 65:9 65:13) gteq (position 65:9 65:13)))
+    (var-def (position 67:5 67:33)
+      (variable (position 67:5 67:33) eq (position 67:13 67:15) (type
+        (value-type (position 67:5 67:12) boolean)) (expr
+        (binary-expr (position 67:18 67:32) ==
+          (invocation (position 67:18 67:23) one (position 67:18 67:21) ())
+          (invocation (position 67:27 67:32) two (position 67:27 67:30) ())))))
+    (assignment (position 69:5 69:12)
+      (wildcard-binding-pattern (position 69:5 69:6))
+      (simple-var-ref (position 69:9 69:11) eq (position 69:9 69:11)))
+    (var-def (position 71:5 71:34)
+      (variable (position 71:5 71:34) neq (position 71:13 71:16) (type
+        (value-type (position 71:5 71:12) boolean)) (expr
+        (binary-expr (position 71:19 71:33) !=
+          (invocation (position 71:19 71:24) one (position 71:19 71:22) ())
+          (invocation (position 71:28 71:33) two (position 71:28 71:31) ())))))
+    (assignment (position 73:5 73:13)
+      (wildcard-binding-pattern (position 73:5 73:6))
+      (simple-var-ref (position 73:9 73:12) neq (position 73:9 73:12)))
+    (var-def (position 75:5 75:35)
+      (variable (position 75:5 75:35) eeq (position 75:13 75:16) (type
+        (value-type (position 75:5 75:12) boolean)) (expr
+        (binary-expr (position 75:19 75:34) ===
+          (invocation (position 75:19 75:24) one (position 75:19 75:22) ())
+          (invocation (position 75:29 75:34) two (position 75:29 75:32) ())))))
+    (assignment (position 77:5 77:13)
+      (wildcard-binding-pattern (position 77:5 77:6))
+      (simple-var-ref (position 77:9 77:12) eeq (position 77:9 77:12)))
+    (var-def (position 79:5 79:36)
+      (variable (position 79:5 79:36) neeq (position 79:13 79:17) (type
+        (value-type (position 79:5 79:12) boolean)) (expr
+        (binary-expr (position 79:20 79:35) !==
+          (invocation (position 79:20 79:25) one (position 79:20 79:23) ())
+          (invocation (position 79:30 79:35) two (position 79:30 79:33) ())))))
+    (assignment (position 81:5 81:14)
+      (wildcard-binding-pattern (position 81:5 81:6))
+      (simple-var-ref (position 81:9 81:13) neeq (position 81:9 81:13)))
+    (var-def (position 83:5 83:29)
+      (variable (position 83:5 83:29) and (position 83:9 83:12) (type
+        (value-type (position 83:5 83:8) int)) (expr
+        (binary-expr (position 83:15 83:28) &
+          (invocation (position 83:15 83:20) one (position 83:15 83:18) ())
+          (invocation (position 83:23 83:28) two (position 83:23 83:26) ())))))
+    (assignment (position 85:5 85:13)
+      (wildcard-binding-pattern (position 85:5 85:6))
+      (simple-var-ref (position 85:9 85:12) and (position 85:9 85:12)))
+    (var-def (position 87:5 87:29)
+      (variable (position 87:5 87:29) xor (position 87:9 87:12) (type
+        (value-type (position 87:5 87:8) int)) (expr
+        (binary-expr (position 87:15 87:28) ^
+          (invocation (position 87:15 87:20) one (position 87:15 87:18) ())
+          (invocation (position 87:23 87:28) two (position 87:23 87:26) ())))))
+    (assignment (position 89:5 89:13)
+      (wildcard-binding-pattern (position 89:5 89:6))
+      (simple-var-ref (position 89:9 89:12) xor (position 89:9 89:12)))
+    (var-def (position 91:5 91:28)
+      (variable (position 91:5 91:28) or (position 91:9 91:11) (type
+        (value-type (position 91:5 91:8) int)) (expr
+        (binary-expr (position 91:14 91:27) |
+          (invocation (position 91:14 91:19) one (position 91:14 91:17) ())
+          (invocation (position 91:22 91:27) two (position 91:22 91:25) ())))))
+    (assignment (position 93:5 93:12)
+      (wildcard-binding-pattern (position 93:5 93:6))
+      (simple-var-ref (position 93:9 93:11) or (position 93:9 93:11)))
+    (var-def (position 95:5 95:32)
+      (variable (position 95:5 95:32) arr (position 95:11 95:14) (type
+        (array-type (position 95:5 95:10)
+          (value-type (position 95:5 95:8) any) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 95:17 95:31)
+          (invocation (position 95:18 95:23) one (position 95:18 95:21) ())
+          (invocation (position 95:25 95:30) two (position 95:25 95:28) ())))))
+    (assignment (position 97:5 97:13)
+      (wildcard-binding-pattern (position 97:5 97:6))
+      (simple-var-ref (position 97:9 97:12) arr (position 97:9 97:12)))
+    (expression-stmt (position 99:5 99:26)
+      (invocation (position 99:5 99:25) ignore (position 99:5 99:11) (
+        (invocation (position 99:12 99:17) one (position 99:12 99:15) ())
+        (invocation (position 99:19 99:24) two (position 99:19 99:22) ()))))
   )
 )
 (one
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
-    (return
-      (literal 1))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (literal (position 21:16 21:17) 1))))
+    (return (position 22:5 22:14)
+      (literal (position 22:12 22:13) 1))
   )
 )
 (two
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal 2))))
-    (return
-      (literal 2))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (literal (position 26:16 26:17) 2))))
+    (return (position 27:5 27:14)
+      (literal (position 27:12 27:13) 2))
   )
 )

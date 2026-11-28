@@ -1,84 +1,88 @@
-(package
-  (import-package ballerina io (as io))
-  (variable $annotation$0)
-  (variable FINAL_CODE (type
-    (value-type int)))
-  (annotation codeAnnot
-    (user-defined-type Code)
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 27:12 27:31) $annotation$0 (position 27:12 27:31))
+  (variable (position 25:1 25:26) FINAL_CODE (position 25:11 25:21) (type
+    (value-type (position 25:7 25:10) int)))
+  (annotation (position 23:1 23:35) codeAnnot (position 23:17 23:26)
+    (user-defined-type (position 23:12 23:16) Code (position 23:12 23:16))
     (attach-point type))
-  (type-definition Code
-    (record-type
-      (field value
-        (value-type int)
-        (literal 5))
-      (field label
-        (value-type string)
-        (literal none))))
-  (type-definition FinalTarget
-    (annotation-attachment codeAnnot
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (simple-var-ref FINAL_CODE))))
-    (value-type int))
-  (type-definition LabelTarget
-    (annotation-attachment codeAnnot
-      (mapping-constructor-expr
-        (key-value
-          (literal label)
-          (literal x))))
-    (value-type int))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref FINAL_CODE)
-        (literal 9))
-      (assignment
-        (simple-var-ref $annotation$0)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (simple-var-ref FINAL_CODE))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (union-type
-            (user-defined-type Code)
-            (value-type null))) (expr
-          (annot-access-expr codeAnnot
-            (simple-var-ref FinalTarget)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref f)
-          (user-defined-type Code))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref f))))) ())
-      (block-stmt
-        (var-def
-          (variable l (type
-            (union-type
-              (user-defined-type Code)
-              (value-type null))) (expr
-            (annot-access-expr codeAnnot
-              (simple-var-ref LabelTarget)))))
-        (if
-          (type-test-expr is
-            (simple-var-ref l)
-            (user-defined-type Code))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref l))))) ())
-        (block-stmt))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal none)))))
+  (type-definition (position 18:1 21:4) Code (position 18:6 18:10)
+    (record-type (position 18:11 21:3)
+      (field (position 19:5 19:19) value
+        (value-type (position 19:5 19:8) int)
+        (literal (position 19:17 19:18) 5))
+      (field (position 20:5 20:27) label
+        (value-type (position 20:5 20:11) string)
+        (literal (position 20:20 20:26) none))))
+  (type-definition (position 27:1 28:22) FinalTarget (position 28:6 28:17)
+    (annotation-attachment (position 27:1 27:31) codeAnnot (position 27:2 27:11)
+      (mapping-constructor-expr (position 27:12 27:31)
+        (key-value (position 27:13 27:30)
+          (key (position 27:13 27:18)
+            (literal (position 27:13 27:18) value))
+          (simple-var-ref (position 27:20 27:30) FINAL_CODE (position 27:20 27:30)))))
+    (value-type (position 28:18 28:21) int))
+  (type-definition (position 30:1 31:22) LabelTarget (position 31:6 31:17)
+    (annotation-attachment (position 30:1 30:24) codeAnnot (position 30:2 30:11)
+      (mapping-constructor-expr (position 30:12 30:24)
+        (key-value (position 30:13 30:23)
+          (key (position 30:13 30:18)
+            (literal (position 30:13 30:18) label))
+          (literal (position 30:20 30:23) x))))
+    (value-type (position 31:18 31:21) int))
+  (function (position 27:12 27:31) init (position <built-in>) () ()
+    (block-function-body (position 27:12 27:31)
+      (assignment (position 25:24 25:25)
+        (simple-var-ref (position 25:24 25:25) FINAL_CODE (position 25:11 25:21))
+        (literal (position 25:24 25:25) 9))
+      (assignment (position 27:12 27:31)
+        (simple-var-ref (position 27:12 27:31) $annotation$0 (position 27:12 27:31))
+        (mapping-constructor-expr (position 27:12 27:31)
+          (key-value (position 27:13 27:30)
+            (key (position 27:13 27:18)
+              (literal (position 27:13 27:18) value))
+            (simple-var-ref (position 27:20 27:30) FINAL_CODE (position 27:20 27:30)))))))
+  (function (position 33:1 42:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 42:2)
+      (var-def (position 34:5 34:38)
+        (variable (position 34:5 34:38) f (position 34:11 34:12) (type
+          (union-type (position 34:5 34:10)
+            (user-defined-type (position 34:5 34:9) Code (position 34:5 34:9))
+            (value-type (position 34:9 34:10) null))) (expr
+          (annot-access-expr (position 34:15 34:37) codeAnnot (position 34:28 34:37)
+            (simple-var-ref (position 34:15 34:26) FinalTarget (position 34:15 34:26))))))
+      (if (position 35:5 37:6)
+        (type-test-expr is (position 35:8 35:17)
+          (simple-var-ref (position 35:8 35:9) f (position 35:8 35:9))
+          (user-defined-type (position 35:13 35:17) Code (position 35:13 35:17)))
+        (block-stmt (position 35:18 37:6)
+          (expression-stmt (position 36:9 36:23)
+            (invocation (position 36:9 36:22) io (position 36:9 36:11) println (position 36:12 36:19) (
+              (simple-var-ref (position 36:20 36:21) f (position 36:20 36:21)))))) ())
+      (block-stmt (position 38:5 42:2)
+        (var-def (position 38:5 38:38)
+          (variable (position 38:5 38:38) l (position 38:11 38:12) (type
+            (union-type (position 38:5 38:10)
+              (user-defined-type (position 38:5 38:9) Code (position 38:5 38:9))
+              (value-type (position 38:9 38:10) null))) (expr
+            (annot-access-expr (position 38:15 38:37) codeAnnot (position 38:28 38:37)
+              (simple-var-ref (position 38:15 38:26) LabelTarget (position 38:15 38:26))))))
+        (if (position 39:5 41:6)
+          (type-test-expr is (position 39:8 39:17)
+            (simple-var-ref (position 39:8 39:9) l (position 39:8 39:9))
+            (user-defined-type (position 39:13 39:17) Code (position 39:13 39:17)))
+          (block-stmt (position 39:18 41:6)
+            (expression-stmt (position 40:9 40:23)
+              (invocation (position 40:9 40:22) io (position 40:9 40:11) println (position 40:12 40:19) (
+                (simple-var-ref (position 40:20 40:21) l (position 40:20 40:21)))))) ())
+        (block-stmt (position 39:5 42:2)))))
+  (function (position 19:17 19:18) $default$0 (position 19:17 19:18) () ()
+    (block-function-body (position 19:17 19:18)
+      (return (position 19:17 19:18)
+        (literal (position 19:17 19:18) 5))))
+  (function (position 20:20 20:26) $default$1 (position 20:20 20:26) () ()
+    (block-function-body (position 20:20 20:26)
+      (return (position 20:20 20:26)
+        (literal (position 20:20 20:26) none)))))

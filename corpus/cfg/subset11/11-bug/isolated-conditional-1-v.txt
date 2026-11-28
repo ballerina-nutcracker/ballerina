@@ -1,33 +1,33 @@
 (first
   (bb0 () ()
-    (return
-      (index-based-access
-        (simple-var-ref values)
-        (literal 0)))
+    (return (position 31:9 31:26)
+      (index-based-access (position 31:16 31:25)
+        (simple-var-ref (position 31:16 31:22) values (position 31:16 31:22))
+        (literal (position 31:23 31:24) 0)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation first ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation pick (
-          (literal false))))))
+    (expression-stmt (position 36:5 36:25)
+      (invocation (position 36:5 36:24) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:23) first (position 36:16 36:21) ()))))
+    (expression-stmt (position 37:5 37:29)
+      (invocation (position 37:5 37:28) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:27) pick (position 37:16 37:20) (
+          (literal (position 37:21 37:26) false))))))
   )
 )
 (pick
   (bb0 () ()
-    (return
-      (ternary-expr
-        (simple-var-ref b)
-        (list-constructor-expr
-          (index-based-access
-            (simple-var-ref values)
-            (literal 0)))
-        (list-constructor-expr
-          (invocation lang.array length (
-            (simple-var-ref values))))))
+    (return (position 25:9 25:52)
+      (ternary-expr (position 25:16 25:51)
+        (simple-var-ref (position 25:16 25:17) b (position 25:16 25:17))
+        (list-constructor-expr (position 25:20 25:31)
+          (index-based-access (position 25:21 25:30)
+            (simple-var-ref (position 25:21 25:27) values (position 25:21 25:27))
+            (literal (position 25:28 25:29) 0)))
+        (list-constructor-expr (position 25:34 25:51)
+          (invocation (position 25:35 25:50) lang.array (position 25:35 25:50) length (position 25:42 25:48) (
+            (simple-var-ref (position 25:35 25:41) values (position 25:35 25:41)))))))
   )
 )

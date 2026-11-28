@@ -1,93 +1,105 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const AGE (
-    (value-type int)) (
-    (literal 36)))
-  (const NUMBERS (
-    (array-type
-      (value-type int) dimensions: 1 ([]))) (
-    (list-constructor-expr
-      (literal 1)
-      (literal 2))))
-  (const ANNOTATED (
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type int))) (
-    (mapping-constructor-expr
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (const (position 21:1 21:20) AGE (position 21:11 21:14) (
+    (value-type (position 21:7 21:10) int)) (
+    (literal (position 21:17 21:19) 36)))
+  (const (position 22:1 22:30) NUMBERS (position 22:13 22:20) (
+    (array-type (position 22:7 22:12)
+      (value-type (position 22:7 22:10) int) dimensions: 1 ([]))) (
+    (list-constructor-expr (position 22:23 22:29)
+      (literal (position 22:24 22:25) 1)
+      (literal (position 22:27 22:28) 2))))
+  (const (position 23:1 23:50) ANNOTATED (position 23:16 23:25) (
+    (constrained-type (position 23:7 23:15)
+      (builtin-ref-type (position 23:7 23:15) map)
+      (value-type (position 23:11 23:14) int))) (
+    (mapping-constructor-expr (position 23:28 23:49)
       (readonly-fields a)
-      (key-value
-        (literal a)
-        (literal 1))
-      (key-value
-        (literal b)
-        (literal 2)))))
-  (const INFERRED () (
-    (mapping-constructor-expr
+      (key-value (position 23:29 23:42)
+        (key (position 23:38 23:39)
+          (literal (position 23:38 23:39) a))
+        (literal (position 23:41 23:42) 1))
+      (key-value (position 23:44 23:48)
+        (key (position 23:44 23:45)
+          (literal (position 23:44 23:45) b))
+        (literal (position 23:47 23:48) 2)))))
+  (const (position 24:1 24:49) INFERRED (position 24:7 24:15) () (
+    (mapping-constructor-expr (position 24:18 24:48)
       (readonly-fields age)
-      (key-value
-        (literal age)
-        (simple-var-ref AGE))
-      (key-value
-        (literal name)
-        (literal 1)))))
-  (const ALL_READONLY () (
-    (mapping-constructor-expr
+      (key-value (position 24:19 24:36)
+        (key (position 24:28 24:31)
+          (literal (position 24:28 24:31) age))
+        (simple-var-ref (position 24:33 24:36) AGE (position 24:33 24:36)))
+      (key-value (position 24:38 24:47)
+        (key (position 24:38 24:44)
+          (literal (position 24:38 24:44) name))
+        (literal (position 24:46 24:47) 1)))))
+  (const (position 25:1 25:38) ALL_READONLY (position 25:7 25:19) () (
+    (mapping-constructor-expr (position 25:22 25:37)
       (readonly-fields a)
-      (key-value
-        (literal a)
-        (literal 1)))))
-  (const NESTED () (
-    (mapping-constructor-expr
+      (key-value (position 25:23 25:36)
+        (key (position 25:32 25:33)
+          (literal (position 25:32 25:33) a))
+        (literal (position 25:35 25:36) 1)))))
+  (const (position 26:1 26:57) NESTED (position 26:7 26:13) () (
+    (mapping-constructor-expr (position 26:16 26:56)
       (readonly-fields inner)
-      (key-value
-        (literal inner)
-        (simple-var-ref ALL_READONLY))
-      (key-value
-        (literal other)
-        (literal 2)))))
-  (const SHORTHAND () (
-    (mapping-constructor-expr
+      (key-value (position 26:17 26:45)
+        (key (position 26:26 26:31)
+          (literal (position 26:26 26:31) inner))
+        (simple-var-ref (position 26:33 26:45) ALL_READONLY (position 26:33 26:45)))
+      (key-value (position 26:47 26:55)
+        (key (position 26:47 26:52)
+          (literal (position 26:47 26:52) other))
+        (literal (position 26:54 26:55) 2)))))
+  (const (position 27:1 27:34) SHORTHAND (position 27:7 27:16) () (
+    (mapping-constructor-expr (position 27:19 27:33)
       (readonly-fields AGE)
-      (key-value
-        (literal AGE)
-        (simple-var-ref AGE)))))
-  (const STRING_KEY () (
-    (mapping-constructor-expr
+      (key-value (position 27:20 27:32)
+        (key (position 27:29 27:32)
+          (literal (position 27:29 27:32) AGE))
+        (simple-var-ref (position 27:29 27:32) AGE (position 27:29 27:32))))))
+  (const (position 28:1 28:42) STRING_KEY (position 28:7 28:17) () (
+    (mapping-constructor-expr (position 28:20 28:41)
       (readonly-fields age)
-      (key-value
-        (literal age)
-        (simple-var-ref AGE)))))
-  (const CONST_REFS () (
-    (mapping-constructor-expr
+      (key-value (position 28:21 28:40)
+        (key (position 28:30 28:35)
+          (literal (position 28:30 28:35) age))
+        (simple-var-ref (position 28:37 28:40) AGE (position 28:37 28:40))))))
+  (const (position 29:1 29:76) CONST_REFS (position 29:7 29:17) () (
+    (mapping-constructor-expr (position 29:20 29:75)
       (readonly-fields numbers values)
-      (key-value
-        (literal numbers)
-        (simple-var-ref NUMBERS))
-      (key-value
-        (literal values)
-        (simple-var-ref ANNOTATED)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ANNOTATED))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref INFERRED))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref ALL_READONLY))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref NESTED))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref SHORTHAND))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref STRING_KEY))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref CONST_REFS)))))))
+      (key-value (position 29:21 29:46)
+        (key (position 29:30 29:37)
+          (literal (position 29:30 29:37) numbers))
+        (simple-var-ref (position 29:39 29:46) NUMBERS (position 29:39 29:46)))
+      (key-value (position 29:48 29:74)
+        (key (position 29:57 29:63)
+          (literal (position 29:57 29:63) values))
+        (simple-var-ref (position 29:65 29:74) ANNOTATED (position 29:65 29:74))))))
+  (function (position 31:1 39:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 39:2)
+      (expression-stmt (position 32:5 32:27)
+        (invocation (position 32:5 32:26) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:25) ANNOTATED (position 32:16 32:25)))))
+      (expression-stmt (position 33:5 33:26)
+        (invocation (position 33:5 33:25) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:24) INFERRED (position 33:16 33:24)))))
+      (expression-stmt (position 34:5 34:30)
+        (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:28) ALL_READONLY (position 34:16 34:28)))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:22) NESTED (position 35:16 35:22)))))
+      (expression-stmt (position 36:5 36:27)
+        (invocation (position 36:5 36:26) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:25) SHORTHAND (position 36:16 36:25)))))
+      (expression-stmt (position 37:5 37:28)
+        (invocation (position 37:5 37:27) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:26) STRING_KEY (position 37:16 37:26)))))
+      (expression-stmt (position 38:5 38:28)
+        (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:26) CONST_REFS (position 38:16 38:26))))))))

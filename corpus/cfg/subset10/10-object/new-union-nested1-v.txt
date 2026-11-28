@@ -1,113 +1,113 @@
 (IntBox
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
+      (assignment (position 22:9 22:28)
+        (field-based-access (position 22:9 22:19) value (position 22:14 22:19)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (simple-var-ref (position 22:22 22:27) value (position 22:22 22:27)))
     )
   )
 )
 (IntOuter
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access inner
-          (simple-var-ref self))
-        (simple-var-ref inner))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 38:9 38:28)
+        (field-based-access (position 38:9 38:19) inner (position 38:14 38:19)
+          (simple-var-ref (position 38:9 38:13) self (position 38:9 38:13)))
+        (simple-var-ref (position 38:22 38:27) inner (position 38:22 38:27)))
+      (var-def (position 39:9 39:24)
+        (variable (position 39:9 39:24) _ (position 39:13 39:14) (expr
+          (simple-var-ref (position 39:17 39:23) marker (position 39:17 39:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal IntOuter))
+      (return (position 43:9 43:27)
+        (literal (position 43:16 43:26) IntOuter))
     )
   )
 )
 (StringBox
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
+      (assignment (position 30:9 30:28)
+        (field-based-access (position 30:9 30:19) value (position 30:14 30:19)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (simple-var-ref (position 30:22 30:27) value (position 30:22 30:27)))
     )
   )
 )
 (StringOuter
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access inner
-          (simple-var-ref self))
-        (simple-var-ref inner))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 51:9 51:28)
+        (field-based-access (position 51:9 51:19) inner (position 51:14 51:19)
+          (simple-var-ref (position 51:9 51:13) self (position 51:9 51:13)))
+        (simple-var-ref (position 51:22 51:27) inner (position 51:22 51:27)))
+      (var-def (position 52:9 52:24)
+        (variable (position 52:9 52:24) _ (position 52:13 52:14) (expr
+          (simple-var-ref (position 52:17 52:23) marker (position 52:17 52:23)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal StringOuter))
+      (return (position 56:9 56:30)
+        (literal (position 56:16 56:29) StringOuter))
     )
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable o (type
-        (union-type
-          (user-defined-type IntOuter)
-          (user-defined-type StringOuter))) (expr
-        (new (
-          (new (
-            (literal 5)))
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref o) ()))))
-    (type-test-expr is
-      (simple-var-ref o)
-      (user-defined-type IntOuter))
+    (var-def (position 61:5 61:47)
+      (variable (position 61:5 61:47) o (position 61:26 61:27) (type
+        (union-type (position 61:5 61:25)
+          (user-defined-type (position 61:5 61:13) IntOuter (position 61:5 61:13))
+          (user-defined-type (position 61:14 61:25) StringOuter (position 61:14 61:25)))) (expr
+        (new (position 61:30 61:46) (
+          (new (position 61:35 61:42) (
+            (literal (position 61:40 61:41) 5)))
+          (literal (position 61:44 61:45) 1))))))
+    (expression-stmt (position 62:5 62:26)
+      (invocation (position 62:5 62:25) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (invocation (position 62:16 62:24) kind (position 62:18 62:22) expr:
+          (simple-var-ref (position 62:16 62:17) o (position 62:16 62:17)) ()))))
+    (type-test-expr is (position 63:8 63:21)
+      (simple-var-ref (position 63:8 63:9) o (position 63:8 63:9))
+      (user-defined-type (position 63:13 63:21) IntOuter (position 63:13 63:21)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access inner
-            (simple-var-ref o))
-          (user-defined-type IntBox)))))
+    (expression-stmt (position 64:9 64:39)
+      (invocation (position 64:9 64:38) io (position 64:9 64:11) println (position 64:12 64:19) (
+        (type-test-expr is (position 64:20 64:37)
+          (field-based-access (position 64:20 64:27) inner (position 64:22 64:27)
+            (simple-var-ref (position 64:20 64:21) o (position 64:20 64:21)))
+          (user-defined-type (position 64:31 64:37) IntBox (position 64:31 64:37))))))
   )
   (bb2 (bb1) (bb3)
-    (var-def
-      (variable s (type
-        (union-type
-          (user-defined-type IntOuter)
-          (user-defined-type StringOuter))) (expr
-        (new (
-          (new (
-            (literal five)))
-          (literal x))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref s) ()))))
-    (type-test-expr is
-      (simple-var-ref s)
-      (user-defined-type StringOuter))
+    (var-def (position 66:5 66:54)
+      (variable (position 66:5 66:54) s (position 66:26 66:27) (type
+        (union-type (position 66:5 66:25)
+          (user-defined-type (position 66:5 66:13) IntOuter (position 66:5 66:13))
+          (user-defined-type (position 66:14 66:25) StringOuter (position 66:14 66:25)))) (expr
+        (new (position 66:30 66:53) (
+          (new (position 66:35 66:47) (
+            (literal (position 66:40 66:46) five)))
+          (literal (position 66:49 66:52) x))))))
+    (expression-stmt (position 67:5 67:26)
+      (invocation (position 67:5 67:25) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (invocation (position 67:16 67:24) kind (position 67:18 67:22) expr:
+          (simple-var-ref (position 67:16 67:17) s (position 67:16 67:17)) ()))))
+    (type-test-expr is (position 68:8 68:24)
+      (simple-var-ref (position 68:8 68:9) s (position 68:8 68:9))
+      (user-defined-type (position 68:13 68:24) StringOuter (position 68:13 68:24)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access inner
-            (simple-var-ref s))
-          (user-defined-type StringBox)))))
+    (expression-stmt (position 69:9 69:42)
+      (invocation (position 69:9 69:41) io (position 69:9 69:11) println (position 69:12 69:19) (
+        (type-test-expr is (position 69:20 69:40)
+          (field-based-access (position 69:20 69:27) inner (position 69:22 69:27)
+            (simple-var-ref (position 69:20 69:21) s (position 69:20 69:21)))
+          (user-defined-type (position 69:31 69:40) StringBox (position 69:31 69:40))))))
   )
   (bb4 (bb3) ())
 )

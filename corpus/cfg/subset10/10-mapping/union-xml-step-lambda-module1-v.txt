@@ -1,63 +1,63 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (value-type xml)) (expr
-        (xml-element-literal root
-          (xml-sequence-literal
-            (xml-element-literal a
-              (xml-text-literal 1))
-            (xml-element-literal b
-              (xml-text-literal 2)))))))
-    (var-def
-      (variable v (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (simple-var-ref m))))
-    (expression-stmt
-      (invocation show (
-        (simple-var-ref v))))
-    (type-test-expr is
-      (simple-var-ref v)
-      (user-defined-type B))
+    (var-def (position 41:5 41:49)
+      (variable (position 41:5 41:49) x (position 41:9 41:10) (type
+        (value-type (position 41:5 41:8) xml)) (expr
+        (xml-element-literal (position 41:18 41:47) root
+          (xml-sequence-literal (position 41:18 41:47)
+            (xml-element-literal (position 41:24 41:32) a
+              (xml-text-literal (position 41:27 41:28) 1))
+            (xml-element-literal (position 41:32 41:40) b
+              (xml-text-literal (position 41:35 41:36) 2)))))))
+    (var-def (position 42:5 42:15)
+      (variable (position 42:5 42:15) v (position 42:9 42:10) (type
+        (union-type (position 42:5 42:8)
+          (user-defined-type (position 42:5 42:6) A (position 42:5 42:6))
+          (user-defined-type (position 42:7 42:8) B (position 42:7 42:8)))) (expr
+        (simple-var-ref (position 42:13 42:14) m (position 42:13 42:14)))))
+    (expression-stmt (position 43:5 43:13)
+      (invocation (position 43:5 43:12) show (position 43:5 43:9) (
+        (simple-var-ref (position 43:10 43:11) v (position 43:10 43:11)))))
+    (type-test-expr is (position 44:8 44:14)
+      (simple-var-ref (position 44:8 44:9) v (position 44:8 44:9))
+      (user-defined-type (position 44:13 44:14) B (position 44:13 44:14)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable f (expr
-        (field-based-access f
-          (simple-var-ref v)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (simple-var-ref x))))))
+    (var-def (position 45:9 45:21)
+      (variable (position 45:9 45:21) f (position 45:13 45:14) (expr
+        (field-based-access (position 45:17 45:20) f (position 45:19 45:20)
+          (simple-var-ref (position 45:17 45:18) v (position 45:17 45:18))))))
+    (expression-stmt (position 46:9 46:26)
+      (invocation (position 46:9 46:25) io (position 46:9 46:11) println (position 46:12 46:19) (
+        (invocation (position 46:20 46:24) f (position 46:20 46:21) (
+          (simple-var-ref (position 46:22 46:23) x (position 46:22 46:23)))))))
   )
   (bb2 (bb1 bb0) ())
 )
 (show
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type B)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type A)))))
+    (expression-stmt (position 36:5 36:24)
+      (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:22)
+          (simple-var-ref (position 36:16 36:17) v (position 36:16 36:17))
+          (user-defined-type (position 36:21 36:22) B (position 36:21 36:22))))))
+    (expression-stmt (position 37:5 37:24)
+      (invocation (position 37:5 37:23) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (type-test-expr is (position 37:16 37:22)
+          (simple-var-ref (position 37:16 37:17) v (position 37:16 37:17))
+          (user-defined-type (position 37:21 37:22) A (position 37:21 37:22))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (list-constructor-expr
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier a)))
-      (xml-step-expression
-        (simple-var-ref s)
-        (xml-step-element-children
-          (xml-name-pattern-identifier b))))
+    (list-constructor-expr (position 33:18 33:32)
+      (xml-step-expression (position 33:19 33:24)
+        (simple-var-ref (position 33:19 33:20) s (position 33:19 33:20))
+        (xml-step-element-children (position 33:20 33:24)
+          (xml-name-pattern-identifier a (position 33:22 33:23))))
+      (xml-step-expression (position 33:26 33:31)
+        (simple-var-ref (position 33:26 33:27) s (position 33:26 33:27))
+        (xml-step-element-children (position 33:27 33:31)
+          (xml-name-pattern-identifier b (position 33:29 33:30)))))
   )
 )

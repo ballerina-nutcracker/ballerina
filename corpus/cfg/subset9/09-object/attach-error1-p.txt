@@ -1,22 +1,22 @@
 (FailingListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (return
-        (error-constructor-expr (
-          (literal attach failed))))
+      (var-def (position 19:9 19:21)
+        (variable (position 19:9 19:21) _ (position 19:13 19:14) (expr
+          (simple-var-ref (position 19:17 19:20) svc (position 19:17 19:20)))))
+      (var-def (position 20:9 20:29)
+        (variable (position 20:9 20:29) _ (position 20:13 20:14) (expr
+          (simple-var-ref (position 20:17 20:28) attachPoint (position 20:17 20:28)))))
+      (return (position 21:9 21:39)
+        (error-constructor-expr (position 21:16 21:38) (
+          (literal (position 21:22 21:37) attach failed))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 25:9 25:21)
+        (variable (position 25:9 25:21) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:20) svc (position 25:17 25:20)))))
     )
   )
   (gracefulStop

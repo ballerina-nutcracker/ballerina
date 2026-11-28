@@ -1,44 +1,48 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (value-type int))
-  (function helper () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal helper))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable fn (type
-          (function-type () (
-            (value-type null)))) (expr
-          (simple-var-ref helper))))
-      (var-def
-        (variable f (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal fn)
-              (simple-var-ref fn))))))
-      (var-def
-        (variable g (expr
-          (field-based-access fn
-            (simple-var-ref f)))))
-      (expression-stmt
-        (invocation g ()))
-      (var-def
-        (variable t (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal Foo)
-              (simple-var-ref Foo))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref t)
-              (literal Foo))
-            (value-type typedesc))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 20:1 20:14) Foo (position 20:6 20:9)
+    (value-type (position 20:10 20:13) int))
+  (function (position 22:1 24:2) helper (position 22:10 22:16) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:19 24:2)
+      (expression-stmt (position 23:5 23:26)
+        (invocation (position 23:5 23:25) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (literal (position 23:16 23:24) helper))))))
+  (function (position 26:1 33:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 33:2)
+      (var-def (position 27:5 27:29)
+        (variable (position 27:5 27:29) fn (position 27:17 27:19) (type
+          (function-type (position 27:5 27:16) () (
+            (value-type (position <built-in>) null)))) (expr
+          (simple-var-ref (position 27:22 27:28) helper (position 27:22 27:28)))))
+      (var-def (position 28:5 28:18)
+        (variable (position 28:5 28:18) f (position 28:9 28:10) (expr
+          (mapping-constructor-expr (position 28:13 28:17)
+            (key-value (position 28:14 28:16)
+              (key (position 28:14 28:16)
+                (literal (position 28:14 28:16) fn))
+              (simple-var-ref (position 28:14 28:16) fn (position 28:14 28:16)))))))
+      (var-def (position 29:5 29:18)
+        (variable (position 29:5 29:18) g (position 29:9 29:10) (expr
+          (field-based-access (position 29:13 29:17) fn (position 29:15 29:17)
+            (simple-var-ref (position 29:13 29:14) f (position 29:13 29:14))))))
+      (expression-stmt (position 30:5 30:9)
+        (invocation (position 30:5 30:8) g (position 30:5 30:6) ()))
+      (var-def (position 31:5 31:19)
+        (variable (position 31:5 31:19) t (position 31:9 31:10) (expr
+          (mapping-constructor-expr (position 31:13 31:18)
+            (key-value (position 31:14 31:17)
+              (key (position 31:14 31:17)
+                (literal (position 31:14 31:17) Foo))
+              (simple-var-ref (position 31:14 31:17) Foo (position 31:14 31:17)))))))
+      (expression-stmt (position 32:5 32:38)
+        (invocation (position 32:5 32:37) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:36)
+            (index-based-access (position 32:16 32:24)
+              (simple-var-ref (position 32:16 32:17) t (position 32:16 32:17))
+              (literal (position 32:18 32:23) Foo))
+            (value-type (position 32:28 32:36) typedesc))))))))

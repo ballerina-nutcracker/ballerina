@@ -1,170 +1,171 @@
 (Emit
   (next
     (bb0 () (bb1 bb2)
-      (binary-expr >=
-        (field-based-access n
-          (simple-var-ref self))
-        (literal 1))
+      (binary-expr (position 25:12 25:23) >=
+        (field-based-access (position 25:12 25:18) n (position 25:17 25:18)
+          (simple-var-ref (position 25:12 25:16) self (position 25:12 25:16)))
+        (literal (position 25:22 25:23) 1))
     )
     (bb1 (bb0) ()
-      (return
-        (literal <nil>))
+      (return (position 26:13 26:23)
+        (literal (position 26:20 26:22) <nil>))
     )
     (bb2 (bb0) ()
-      (compound-assignment +
-        (field-based-access n
-          (simple-var-ref self))
-        (literal 1))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 1))))
+      (compound-assignment (position 28:9 28:21) +
+        (field-based-access (position 28:9 28:15) n (position 28:14 28:15)
+          (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)))
+        (literal (position 28:19 28:20) 1))
+      (return (position 29:9 29:27)
+        (mapping-constructor-expr (position 29:16 29:26)
+          (key-value (position 29:17 29:25)
+            (key (position 29:17 29:22)
+              (literal (position 29:17 29:22) value))
+            (literal (position 29:24 29:25) 1))))
     )
   )
 )
 (StrEmit
   (next
     (bb0 () ()
-      (return
-        (literal <nil>))
+      (return (position 35:9 35:19)
+        (literal (position 35:16 35:18) <nil>))
     )
   )
 )
 (closeNonInt
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref s)
-      (stream-type
-        (value-type int)))
+    (type-test-expr is (position 63:8 63:24)
+      (simple-var-ref (position 63:8 63:9) s (position 63:8 63:9))
+      (stream-type (position 63:13 63:24)
+        (value-type (position 63:20 63:23) int)))
   )
   (bb1 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 64:9 64:16)
+      (literal (position 64:9 64:16) <nil>))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable c (type
-        (union-type
-          (error-type)
-          (value-type null))) (expr
-        (invocation close expr:
-          (simple-var-ref s) ()))))
-    (return
-      (simple-var-ref c))
+    (var-def (position 66:5 66:26)
+      (variable (position 66:5 66:26) c (position 66:12 66:13) (type
+        (union-type (position 66:5 66:11)
+          (error-type (position 66:5 66:10))
+          (value-type (position 66:10 66:11) null))) (expr
+        (invocation (position 66:16 66:25) close (position 66:18 66:23) expr:
+          (simple-var-ref (position 66:16 66:17) s (position 66:16 66:17)) ()))))
+    (return (position 67:5 67:14)
+      (simple-var-ref (position 67:12 67:13) c (position 67:12 67:13)))
   )
 )
 (isParameterized
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (stream-type
-          (union-type
-            (value-type any)
-            (error-type))
-          (union-type
-            (error-type)
-            (value-type null)))))
+    (return (position 55:5 55:43)
+      (type-test-expr is (position 55:12 55:42)
+        (simple-var-ref (position 55:12 55:13) v (position 55:12 55:13))
+        (stream-type (position 55:17 55:42)
+          (union-type (position 55:24 55:33)
+            (value-type (position 55:24 55:27) any)
+            (error-type (position 55:28 55:33)))
+          (union-type (position 55:35 55:41)
+            (error-type (position 55:35 55:40))
+            (value-type (position 55:40 55:41) null)))))
   )
 )
 (isValueAny
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (stream-type
-          (value-type any)
-          (union-type
-            (error-type)
-            (value-type null)))))
+    (return (position 59:5 59:37)
+      (type-test-expr is (position 59:12 59:36)
+        (simple-var-ref (position 59:12 59:13) v (position 59:12 59:13))
+        (stream-type (position 59:17 59:36)
+          (value-type (position 59:24 59:27) any)
+          (union-type (position 59:29 59:35)
+            (error-type (position 59:29 59:34))
+            (value-type (position 59:34 59:35) null)))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable bare (type
-        (builtin-ref-type stream)) (expr
-        (new (
-          (new
-            (user-defined-type Emit) ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isParameterized (
-          (simple-var-ref bare))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isValueAny (
-          (simple-var-ref bare))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isParameterized (
-          (invocation toBare (
-            (invocation toParameterized (
-              (simple-var-ref bare))))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isParameterized (
-          (invocation toAliased (
-            (simple-var-ref bare))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation next expr:
-          (invocation toAliased (
-            (simple-var-ref bare))) ()))))
-    (var-def
-      (variable strs (type
-        (stream-type
-          (value-type string)
-          (value-type null))) (expr
-        (new (
-          (new
-            (user-defined-type StrEmit) ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation closeNonInt (
-          (simple-var-ref strs))))))
+    (var-def (position 71:5 71:36)
+      (variable (position 71:5 71:36) bare (position 71:12 71:16) (type
+        (builtin-ref-type (position 71:5 71:11) stream)) (expr
+        (new (position 71:19 71:35) (
+          (new (position 71:24 71:34)
+            (user-defined-type (position 71:28 71:32) Emit (position 71:28 71:32)) ()))))))
+    (expression-stmt (position 72:5 72:39)
+      (invocation (position 72:5 72:38) io (position 72:5 72:7) println (position 72:8 72:15) (
+        (invocation (position 72:16 72:37) isParameterized (position 72:16 72:31) (
+          (simple-var-ref (position 72:32 72:36) bare (position 72:32 72:36)))))))
+    (expression-stmt (position 73:5 73:34)
+      (invocation (position 73:5 73:33) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (invocation (position 73:16 73:32) isValueAny (position 73:16 73:26) (
+          (simple-var-ref (position 73:27 73:31) bare (position 73:27 73:31)))))))
+    (expression-stmt (position 74:5 74:64)
+      (invocation (position 74:5 74:63) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (invocation (position 74:16 74:62) isParameterized (position 74:16 74:31) (
+          (invocation (position 74:32 74:61) toBare (position 74:32 74:38) (
+            (invocation (position 74:39 74:60) toParameterized (position 74:39 74:54) (
+              (simple-var-ref (position 74:55 74:59) bare (position 74:55 74:59)))))))))))
+    (expression-stmt (position 75:5 75:50)
+      (invocation (position 75:5 75:49) io (position 75:5 75:7) println (position 75:8 75:15) (
+        (invocation (position 75:16 75:48) isParameterized (position 75:16 75:31) (
+          (invocation (position 75:32 75:47) toAliased (position 75:32 75:41) (
+            (simple-var-ref (position 75:42 75:46) bare (position 75:42 75:46)))))))))
+    (expression-stmt (position 76:5 76:40)
+      (invocation (position 76:5 76:39) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (invocation (position 76:16 76:38) next (position 76:32 76:36) expr:
+          (invocation (position 76:16 76:31) toAliased (position 76:16 76:25) (
+            (simple-var-ref (position 76:26 76:30) bare (position 76:26 76:30)))) ()))))
+    (var-def (position 77:5 77:51)
+      (variable (position 77:5 77:51) strs (position 77:24 77:28) (type
+        (stream-type (position 77:5 77:23)
+          (value-type (position 77:12 77:18) string)
+          (value-type (position 77:20 77:22) null))) (expr
+        (new (position 77:31 77:50) (
+          (new (position 77:36 77:49)
+            (user-defined-type (position 77:40 77:47) StrEmit (position 77:40 77:47)) ()))))))
+    (expression-stmt (position 78:5 78:35)
+      (invocation (position 78:5 78:34) io (position 78:5 78:7) println (position 78:8 78:15) (
+        (invocation (position 78:16 78:33) closeNonInt (position 78:16 78:27) (
+          (simple-var-ref (position 78:28 78:32) strs (position 78:28 78:32)))))))
   )
 )
 (toAliased
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (stream-type
-          (union-type
-            (value-type any)
-            (error-type))
-          (union-type
-            (user-defined-type E)
-            (value-type null)))) (expr
-        (simple-var-ref s))))
-    (return
-      (simple-var-ref t))
+    (var-def (position 50:5 50:33)
+      (variable (position 50:5 50:33) t (position 50:27 50:28) (type
+        (stream-type (position 50:5 50:26)
+          (union-type (position 50:12 50:21)
+            (value-type (position 50:12 50:15) any)
+            (error-type (position 50:16 50:21)))
+          (union-type (position 50:23 50:25)
+            (user-defined-type (position 50:23 50:24) E (position 50:23 50:24))
+            (value-type (position 50:24 50:25) null)))) (expr
+        (simple-var-ref (position 50:31 50:32) s (position 50:31 50:32)))))
+    (return (position 51:5 51:14)
+      (simple-var-ref (position 51:12 51:13) t (position 51:12 51:13)))
   )
 )
 (toBare
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (builtin-ref-type stream)) (expr
-        (simple-var-ref s))))
-    (return
-      (simple-var-ref t))
+    (var-def (position 45:5 45:18)
+      (variable (position 45:5 45:18) t (position 45:12 45:13) (type
+        (builtin-ref-type (position 45:5 45:11) stream)) (expr
+        (simple-var-ref (position 45:16 45:17) s (position 45:16 45:17)))))
+    (return (position 46:5 46:14)
+      (simple-var-ref (position 46:12 46:13) t (position 46:12 46:13)))
   )
 )
 (toParameterized
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (stream-type
-          (union-type
-            (value-type any)
-            (error-type))
-          (union-type
-            (error-type)
-            (value-type null)))) (expr
-        (simple-var-ref s))))
-    (return
-      (simple-var-ref t))
+    (var-def (position 40:5 40:37)
+      (variable (position 40:5 40:37) t (position 40:31 40:32) (type
+        (stream-type (position 40:5 40:30)
+          (union-type (position 40:12 40:21)
+            (value-type (position 40:12 40:15) any)
+            (error-type (position 40:16 40:21)))
+          (union-type (position 40:23 40:29)
+            (error-type (position 40:23 40:28))
+            (value-type (position 40:28 40:29) null)))) (expr
+        (simple-var-ref (position 40:35 40:36) s (position 40:35 40:36)))))
+    (return (position 41:5 41:14)
+      (simple-var-ref (position 41:12 41:13) t (position 41:12 41:13)))
   )
 )

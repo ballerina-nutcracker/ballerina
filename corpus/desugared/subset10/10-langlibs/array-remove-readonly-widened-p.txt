@@ -1,25 +1,26 @@
-(package
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable ro (type
-          (intersection-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (value-type readonly))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)))))
-      (var-def
-        (variable widened (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (simple-var-ref ro))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.array remove (
-          (simple-var-ref widened)
-          (literal 0)))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 23:9 23:26) lang (position 23:9 23:26) array (position 23:9 23:26) (as lang.array (position 23:9 23:26)))
+  (function (position 17:1 24:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 24:2)
+      (var-def (position 18:5 18:37)
+        (variable (position 18:5 18:37) ro (position 18:22 18:24) (type
+          (intersection-type (position 18:5 18:21)
+            (array-type (position 18:5 18:10)
+              (value-type (position 18:5 18:8) int) dimensions: 1 ([]))
+            (value-type (position 18:13 18:21) readonly))) (expr
+          (list-constructor-expr (position 18:27 18:36)
+            (literal (position 18:28 18:29) 1)
+            (literal (position 18:31 18:32) 2)
+            (literal (position 18:34 18:35) 3)))))
+      (var-def (position 22:5 22:24)
+        (variable (position 22:5 22:24) widened (position 22:11 22:18) (type
+          (array-type (position 22:5 22:10)
+            (value-type (position 22:5 22:8) int) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 22:21 22:23) ro (position 22:21 22:23)))))
+      (assignment (position 23:5 23:27)
+        (wildcard-binding-pattern (position 23:5 23:6))
+        (invocation (position 23:9 23:26) lang.array (position 23:9 23:26) remove (position 23:17 23:23) (
+          (simple-var-ref (position 23:9 23:16) widened (position 23:9 23:16))
+          (literal (position 23:24 23:25) 0)))))))

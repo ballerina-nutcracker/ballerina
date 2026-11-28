@@ -1,32 +1,32 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable nilValue (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (literal <nil>))))
-    (var-def
-      (variable result (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (binary-expr +
-          (invocation sideEffect ())
-          (simple-var-ref nilValue)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref result)
-          (value-type null)))))
+    (var-def (position 20:5 20:24)
+      (variable (position 20:5 20:24) nilValue (position 20:10 20:18) (type
+        (union-type (position 20:5 20:9)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:8 20:9) null))) (expr
+        (literal (position 20:21 20:23) <nil>))))
+    (var-def (position 21:5 21:43)
+      (variable (position 21:5 21:43) result (position 21:10 21:16) (type
+        (union-type (position 21:5 21:9)
+          (value-type (position 21:5 21:8) int)
+          (value-type (position 21:8 21:9) null))) (expr
+        (binary-expr (position 21:19 21:42) +
+          (invocation (position 21:19 21:31) sideEffect (position 21:19 21:29) ())
+          (simple-var-ref (position 21:34 21:42) nilValue (position 21:34 21:42))))))
+    (expression-stmt (position 22:5 22:30)
+      (invocation (position 22:5 22:29) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:28)
+          (simple-var-ref (position 22:16 22:22) result (position 22:16 22:22))
+          (value-type (position 22:26 22:28) null)))))
   )
 )
 (sideEffect
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal side-effect))))
-    (return
-      (literal 1))
+    (expression-stmt (position 26:5 26:31)
+      (invocation (position 26:5 26:30) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (literal (position 26:16 26:29) side-effect))))
+    (return (position 27:5 27:14)
+      (literal (position 27:12 27:13) 1))
   )
 )

@@ -1,87 +1,92 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition A1
-    (record-type
-      (field a2
-        (union-type
-          (user-defined-type A2)
-          (value-type null))
-        (literal <nil>))
-      (field p
-        (value-type int)
-        (literal 1))))
-  (type-definition A2
-    (record-type
-      (field b
-        (union-type
-          (user-defined-type B)
-          (value-type null))
-        (literal <nil>))
-      (field q
-        (value-type int)
-        (literal 2))))
-  (type-definition B
-    (record-type
-      (field f
-        (union-type
-          (user-defined-type X)
-          (user-defined-type Y))
-        (mapping-constructor-expr
-          (key-value
-            (literal a1)
-            (mapping-constructor-expr))
-          (key-value
-            (literal a2)
-            (mapping-constructor-expr))))))
-  (type-definition X
-    (record-type
-      (field a1
-        (user-defined-type A1))
-      (field a2
-        (user-defined-type A2))))
-  (type-definition Y
-    (record-type
-      (field a1
-        (user-defined-type A1))
-      (field a2
-        (user-defined-type A2))
-      (field s
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (user-defined-type B)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref b)
-            (literal f)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (literal 2))))
-  (function $default$4 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal a1)
-            (mapping-constructor-expr))
-          (key-value
-            (literal a2)
-            (mapping-constructor-expr)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:4) A1 (position 18:6 18:8)
+    (record-type (position 18:9 21:3)
+      (field (position 19:5 19:17) a2
+        (union-type (position 19:5 19:8)
+          (user-defined-type (position 19:5 19:7) A2 (position 19:5 19:7))
+          (value-type (position 19:7 19:8) null))
+        (literal (position 19:14 19:16) <nil>))
+      (field (position 20:5 20:15) p
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:14) 1))))
+  (type-definition (position 23:1 26:4) A2 (position 23:6 23:8)
+    (record-type (position 23:9 26:3)
+      (field (position 24:5 24:15) b
+        (union-type (position 24:5 24:7)
+          (user-defined-type (position 24:5 24:6) B (position 24:5 24:6))
+          (value-type (position 24:6 24:7) null))
+        (literal (position 24:12 24:14) <nil>))
+      (field (position 25:5 25:15) q
+        (value-type (position 25:5 25:8) int)
+        (literal (position 25:13 25:14) 2))))
+  (type-definition (position 28:1 30:4) B (position 28:6 28:7)
+    (record-type (position 28:8 30:3)
+      (field (position 29:5 29:30) f
+        (union-type (position 29:5 29:8)
+          (user-defined-type (position 29:5 29:6) X (position 29:5 29:6))
+          (user-defined-type (position 29:7 29:8) Y (position 29:7 29:8)))
+        (mapping-constructor-expr (position 29:13 29:29)
+          (key-value (position 29:14 29:20)
+            (key (position 29:14 29:16)
+              (literal (position 29:14 29:16) a1))
+            (mapping-constructor-expr (position 29:18 29:20)))
+          (key-value (position 29:22 29:28)
+            (key (position 29:22 29:24)
+              (literal (position 29:22 29:24) a2))
+            (mapping-constructor-expr (position 29:26 29:28)))))))
+  (type-definition (position 32:1 35:4) X (position 32:6 32:7)
+    (record-type (position 32:8 35:3)
+      (field (position 33:5 33:11) a1
+        (user-defined-type (position 33:5 33:7) A1 (position 33:5 33:7)))
+      (field (position 34:5 34:11) a2
+        (user-defined-type (position 34:5 34:7) A2 (position 34:5 34:7)))))
+  (type-definition (position 37:1 41:4) Y (position 37:6 37:7)
+    (record-type (position 37:8 41:3)
+      (field (position 38:5 38:11) a1
+        (user-defined-type (position 38:5 38:7) A1 (position 38:5 38:7)))
+      (field (position 39:5 39:11) a2
+        (user-defined-type (position 39:5 39:7) A2 (position 39:5 39:7)))
+      (field (position 40:5 40:14) s
+        (value-type (position 40:5 40:11) string))))
+  (function (position 43:1 46:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 46:2)
+      (var-def (position 44:5 44:14)
+        (variable (position 44:5 44:14) b (position 44:7 44:8) (type
+          (user-defined-type (position 44:5 44:6) B (position 44:5 44:6))) (expr
+          (mapping-constructor-expr (position 44:11 44:13)))))
+      (expression-stmt (position 45:5 45:21)
+        (invocation (position 45:5 45:20) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (index-based-access (position 45:16 45:19)
+            (simple-var-ref (position 45:16 45:17) b (position 45:16 45:17))
+            (literal (position 45:16 45:19) f)))))))
+  (function (position 19:14 19:16) $default$0 (position 19:14 19:16) () ()
+    (block-function-body (position 19:14 19:16)
+      (return (position 19:14 19:16)
+        (literal (position 19:14 19:16) <nil>))))
+  (function (position 20:13 20:14) $default$1 (position 20:13 20:14) () ()
+    (block-function-body (position 20:13 20:14)
+      (return (position 20:13 20:14)
+        (literal (position 20:13 20:14) 1))))
+  (function (position 24:12 24:14) $default$2 (position 24:12 24:14) () ()
+    (block-function-body (position 24:12 24:14)
+      (return (position 24:12 24:14)
+        (literal (position 24:12 24:14) <nil>))))
+  (function (position 25:13 25:14) $default$3 (position 25:13 25:14) () ()
+    (block-function-body (position 25:13 25:14)
+      (return (position 25:13 25:14)
+        (literal (position 25:13 25:14) 2))))
+  (function (position 29:13 29:29) $default$4 (position 29:13 29:29) () ()
+    (block-function-body (position 29:13 29:29)
+      (return (position 29:13 29:29)
+        (mapping-constructor-expr (position 29:13 29:29)
+          (key-value (position 29:14 29:20)
+            (key (position 29:14 29:16)
+              (literal (position 29:14 29:16) a1))
+            (mapping-constructor-expr (position 29:18 29:20)))
+          (key-value (position 29:22 29:28)
+            (key (position 29:22 29:24)
+              (literal (position 29:22 29:24) a2))
+            (mapping-constructor-expr (position 29:26 29:28))))))))

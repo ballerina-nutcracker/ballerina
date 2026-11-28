@@ -1,48 +1,52 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ===
-            (invocation mkInt (
-              (literal 2)))
-            (literal 2)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr !==
-            (literal 17)
-            (invocation mkInt (
-              (literal 17)))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ===
-            (invocation mkBoolean (
-              (literal true)))
-            (literal true)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr !==
-            (literal false)
-            (invocation mkBoolean (
-              (literal false)))))))))
-  (function mkNil () (
-    (value-type any))
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function mkInt (
-    (variable n (type
-      (value-type int)))) (
-    (value-type any))
-    (block-function-body
-      (return
-        (simple-var-ref n))))
-  (function mkBoolean (
-    (variable b (type
-      (value-type boolean)))) (
-    (value-type any))
-    (block-function-body
-      (return
-        (simple-var-ref b)))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (expression-stmt (position 21:5 21:32)
+        (invocation (position 21:5 21:31) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (binary-expr (position 21:16 21:30) ===
+            (invocation (position 21:16 21:24) mkInt (position 21:16 21:21) (
+              (literal (position 21:22 21:23) 2)))
+            (literal (position 21:29 21:30) 2)))))
+      (expression-stmt (position 22:5 22:34)
+        (invocation (position 22:5 22:33) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:32) !==
+            (literal (position 22:16 22:18) 17)
+            (invocation (position 22:23 22:32) mkInt (position 22:23 22:28) (
+              (literal (position 22:29 22:31) 17)))))))
+      (expression-stmt (position 23:5 23:42)
+        (invocation (position 23:5 23:41) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:40) ===
+            (invocation (position 23:16 23:31) mkBoolean (position 23:16 23:25) (
+              (literal (position 23:26 23:30) true)))
+            (literal (position 23:36 23:40) true)))))
+      (expression-stmt (position 24:5 24:44)
+        (invocation (position 24:5 24:43) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (binary-expr (position 24:16 24:42) !==
+            (literal (position 24:16 24:21) false)
+            (invocation (position 24:26 24:42) mkBoolean (position 24:26 24:35) (
+              (literal (position 24:36 24:41) false)))))))))
+  (function (position 27:1 29:2) mkNil (position 27:10 27:15) () (
+    (return-type-desc (position 27:26 27:29)
+      (value-type (position 27:26 27:29) any)))
+    (block-function-body (position 27:30 29:2)
+      (return (position 28:5 28:15)
+        (literal (position 28:12 28:14) <nil>))))
+  (function (position 31:1 33:2) mkInt (position 31:10 31:15) (
+    (variable (position 31:16 31:21) n (position 31:20 31:21) (type
+      (value-type (position 31:16 31:19) int)))) (
+    (return-type-desc (position 31:31 31:34)
+      (value-type (position 31:31 31:34) any)))
+    (block-function-body (position 31:35 33:2)
+      (return (position 32:5 32:14)
+        (simple-var-ref (position 32:12 32:13) n (position 32:12 32:13)))))
+  (function (position 35:1 37:2) mkBoolean (position 35:10 35:19) (
+    (variable (position 35:20 35:29) b (position 35:28 35:29) (type
+      (value-type (position 35:20 35:27) boolean)))) (
+    (return-type-desc (position 35:39 35:42)
+      (value-type (position 35:39 35:42) any)))
+    (block-function-body (position 35:43 37:2)
+      (return (position 36:5 36:14)
+        (simple-var-ref (position 36:12 36:13) b (position 36:12 36:13))))))

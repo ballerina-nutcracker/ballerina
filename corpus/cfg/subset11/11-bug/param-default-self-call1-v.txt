@@ -1,16 +1,16 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation rec (
-          (literal 3) <default>)))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:22) rec (position 24:16 24:19) (
+          (literal (position 24:20 24:21) 3) <default> (position 24:16 24:22))))))
   )
 )
 (rec
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref n)
-        (simple-var-ref d)))
+    (return (position 20:5 20:18)
+      (binary-expr (position 20:12 20:17) +
+        (simple-var-ref (position 20:12 20:13) n (position 20:12 20:13))
+        (simple-var-ref (position 20:16 20:17) d (position 20:16 20:17))))
   )
 )

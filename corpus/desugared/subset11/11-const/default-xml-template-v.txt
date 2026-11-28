@@ -1,33 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (type-definition Doc
-    (record-type
-      (field value
-        (value-type xml)
-        (xml-template-literal
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (type-definition (position 20:1 23:4) Doc (position 20:6 20:9)
+    (record-type (position 20:10 23:3)
+      (field (position 22:5 22:38) value
+        (value-type (position 22:5 22:8) xml)
+        (xml-template-literal (position 22:17 22:37)
           (template-string "<a>")
           (xml-template-content-insertion
-            (invocation lang.__internal escapeXMLContent (
-              (literal x))))
+            (invocation (position 22:27 22:31) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (literal (position 22:27 22:31) x))))
           (template-string "</a>")))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable d (type
-          (user-defined-type Doc)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref d)
-            (literal value)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (xml-template-literal
+  (function (position 25:1 28:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 28:2)
+      (var-def (position 26:5 26:16)
+        (variable (position 26:5 26:16) d (position 26:9 26:10) (type
+          (user-defined-type (position 26:5 26:8) Doc (position 26:5 26:8))) (expr
+          (mapping-constructor-expr (position 26:13 26:15)))))
+      (expression-stmt (position 27:5 27:25)
+        (invocation (position 27:5 27:24) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:23)
+            (simple-var-ref (position 27:16 27:17) d (position 27:16 27:17))
+            (literal (position 27:16 27:23) value)))))))
+  (function (position 22:17 22:37) $default$0 (position 22:17 22:37) () ()
+    (block-function-body (position 22:17 22:37)
+      (return (position 22:17 22:37)
+        (xml-template-literal (position 22:17 22:37)
           (template-string "<a>")
-          (invocation lang.__internal escapeXMLContent (
-            (literal x)))
+          (invocation (position 22:27 22:31) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+            (literal (position 22:27 22:31) x)))
           (template-string "</a>"))))))

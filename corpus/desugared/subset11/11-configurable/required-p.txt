@@ -1,21 +1,22 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (variable host (type
-    (value-type string)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref host)
-        (invocation lang.__internal configurableValue (
-          (literal $anon)
-          (literal .)
-          (literal host)
-          (literal <nil>)
-          (typedesc-expr))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref host)))))))
+(package (position unknown)
+  (import-package (position 20:1 20:21) ballerina (position 20:8 20:18) io (position 20:18 20:20) (as io (position 20:18 20:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (variable (position 22:1 22:37) host (position 22:28 22:32) (type
+    (value-type (position 22:21 22:27) string)))
+  (function (position 22:35 22:36) init (position <built-in>) () ()
+    (block-function-body (position 22:35 22:36)
+      (assignment (position 22:35 22:36)
+        (simple-var-ref (position 22:35 22:36) host (position 22:28 22:32))
+        (invocation (position 22:35 22:36) lang.__internal (position <built-in>) configurableValue (position <built-in>) (
+          (literal (position 22:35 22:36) $anon)
+          (literal (position 22:35 22:36) .)
+          (literal (position 22:35 22:36) host)
+          (literal (position 22:35 22:36) <nil>)
+          (typedesc-expr (position 22:35 22:36)))))))
+  (function (position 24:1 26:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 26:2)
+      (expression-stmt (position 25:5 25:22)
+        (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:20) host (position 25:16 25:20))))))))

@@ -1,166 +1,166 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (group-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (group-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (group-expr
-            (list-constructor-expr
-              (list-constructor-expr
-                (literal 1)
-                (literal 2))
-              (literal 3)))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (literal a)
-            (literal 2))
-          (list-constructor-expr
-            (literal a)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (list-constructor-expr
-            (literal a)
-            (literal 2))
-          (list-constructor-expr
-            (literal a)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 3))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (literal 4))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (literal ab)
-            (literal 3))
-          (list-constructor-expr
-            (literal ab)
-            (literal 4))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (literal ab)
-            (literal 3))
-          (list-constructor-expr
-            (literal ac)
-            (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal ab)
-              (literal 3))
-            (literal 5))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal ab)
-              (literal 4))
-            (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal ab)
-              (literal 3))
-            (literal 5))
-          (list-constructor-expr
-            (list-constructor-expr
-              (literal ac)
-              (literal 3))
-            (literal 5))))))
+    (expression-stmt (position 20:5 20:34)
+      (invocation (position 20:5 20:33) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (binary-expr (position 20:16 20:32) ==
+          (list-constructor-expr (position 20:16 20:22)
+            (literal (position 20:17 20:18) 1)
+            (literal (position 20:20 20:21) 2))
+          (list-constructor-expr (position 20:26 20:32)
+            (literal (position 20:27 20:28) 1)
+            (literal (position 20:30 20:31) 2))))))
+    (expression-stmt (position 21:5 21:35)
+      (invocation (position 21:5 21:34) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:33) ===
+          (list-constructor-expr (position 21:16 21:22)
+            (literal (position 21:17 21:18) 1)
+            (literal (position 21:20 21:21) 2))
+          (list-constructor-expr (position 21:27 21:33)
+            (literal (position 21:28 21:29) 1)
+            (literal (position 21:31 21:32) 2))))))
+    (expression-stmt (position 22:5 22:44)
+      (invocation (position 22:5 22:43) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:42) ==
+          (list-constructor-expr (position 22:16 22:27)
+            (list-constructor-expr (position 22:17 22:23)
+              (literal (position 22:18 22:19) 1)
+              (literal (position 22:21 22:22) 2))
+            (literal (position 22:25 22:26) 3))
+          (list-constructor-expr (position 22:31 22:42)
+            (list-constructor-expr (position 22:32 22:38)
+              (literal (position 22:33 22:34) 1)
+              (literal (position 22:36 22:37) 2))
+            (literal (position 22:40 22:41) 3))))))
+    (expression-stmt (position 23:5 23:35)
+      (invocation (position 23:5 23:34) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:33) ===
+          (list-constructor-expr (position 23:16 23:22)
+            (literal (position 23:17 23:18) 1)
+            (literal (position 23:20 23:21) 2))
+          (list-constructor-expr (position 23:27 23:33)
+            (literal (position 23:28 23:29) 1)
+            (literal (position 23:31 23:32) 2))))))
+    (expression-stmt (position 24:5 24:45)
+      (invocation (position 24:5 24:44) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:43) ===
+          (list-constructor-expr (position 24:16 24:27)
+            (list-constructor-expr (position 24:17 24:23)
+              (literal (position 24:18 24:19) 1)
+              (literal (position 24:21 24:22) 2))
+            (literal (position 24:25 24:26) 3))
+          (list-constructor-expr (position 24:32 24:43)
+            (list-constructor-expr (position 24:33 24:39)
+              (literal (position 24:34 24:35) 1)
+              (literal (position 24:37 24:38) 2))
+            (literal (position 24:41 24:42) 3))))))
+    (expression-stmt (position 25:5 25:36)
+      (invocation (position 25:5 25:35) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:34) ==
+          (group-expr (position 25:16 25:24)
+            (list-constructor-expr (position 25:17 25:23)
+              (literal (position 25:18 25:19) 1)
+              (literal (position 25:21 25:22) 2)))
+          (list-constructor-expr (position 25:28 25:34)
+            (literal (position 25:29 25:30) 1)
+            (literal (position 25:32 25:33) 2))))))
+    (expression-stmt (position 26:5 26:37)
+      (invocation (position 26:5 26:36) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:35) ===
+          (group-expr (position 26:16 26:24)
+            (list-constructor-expr (position 26:17 26:23)
+              (literal (position 26:18 26:19) 1)
+              (literal (position 26:21 26:22) 2)))
+          (list-constructor-expr (position 26:29 26:35)
+            (literal (position 26:30 26:31) 1)
+            (literal (position 26:33 26:34) 2))))))
+    (expression-stmt (position 27:5 27:46)
+      (invocation (position 27:5 27:45) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:44) ==
+          (group-expr (position 27:16 27:29)
+            (list-constructor-expr (position 27:17 27:28)
+              (list-constructor-expr (position 27:18 27:24)
+                (literal (position 27:19 27:20) 1)
+                (literal (position 27:22 27:23) 2))
+              (literal (position 27:26 27:27) 3)))
+          (list-constructor-expr (position 27:33 27:44)
+            (list-constructor-expr (position 27:34 27:40)
+              (literal (position 27:35 27:36) 1)
+              (literal (position 27:38 27:39) 2))
+            (literal (position 27:42 27:43) 3))))))
+    (expression-stmt (position 29:5 29:38)
+      (invocation (position 29:5 29:37) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (binary-expr (position 29:16 29:36) ==
+          (list-constructor-expr (position 29:16 29:24)
+            (literal (position 29:17 29:20) a)
+            (literal (position 29:22 29:23) 2))
+          (list-constructor-expr (position 29:28 29:36)
+            (literal (position 29:29 29:32) a)
+            (literal (position 29:34 29:35) 2))))))
+    (expression-stmt (position 30:5 30:39)
+      (invocation (position 30:5 30:38) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (binary-expr (position 30:16 30:37) ===
+          (list-constructor-expr (position 30:16 30:24)
+            (literal (position 30:17 30:20) a)
+            (literal (position 30:22 30:23) 2))
+          (list-constructor-expr (position 30:29 30:37)
+            (literal (position 30:30 30:33) a)
+            (literal (position 30:35 30:36) 2))))))
+    (expression-stmt (position 32:5 32:44)
+      (invocation (position 32:5 32:43) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (binary-expr (position 32:16 32:42) ==
+          (list-constructor-expr (position 32:16 32:27)
+            (list-constructor-expr (position 32:17 32:23)
+              (literal (position 32:18 32:19) 1)
+              (literal (position 32:21 32:22) 2))
+            (literal (position 32:25 32:26) 3))
+          (list-constructor-expr (position 32:31 32:42)
+            (list-constructor-expr (position 32:32 32:38)
+              (literal (position 32:33 32:34) 1)
+              (literal (position 32:36 32:37) 2))
+            (literal (position 32:40 32:41) 4))))))
+    (expression-stmt (position 33:5 33:40)
+      (invocation (position 33:5 33:39) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (binary-expr (position 33:16 33:38) ==
+          (list-constructor-expr (position 33:16 33:25)
+            (literal (position 33:17 33:21) ab)
+            (literal (position 33:23 33:24) 3))
+          (list-constructor-expr (position 33:29 33:38)
+            (literal (position 33:30 33:34) ab)
+            (literal (position 33:36 33:37) 4))))))
+    (expression-stmt (position 34:5 34:40)
+      (invocation (position 34:5 34:39) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (binary-expr (position 34:16 34:38) ==
+          (list-constructor-expr (position 34:16 34:25)
+            (literal (position 34:17 34:21) ab)
+            (literal (position 34:23 34:24) 3))
+          (list-constructor-expr (position 34:29 34:38)
+            (literal (position 34:30 34:34) ac)
+            (literal (position 34:36 34:37) 3))))))
+    (expression-stmt (position 35:5 35:50)
+      (invocation (position 35:5 35:49) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (binary-expr (position 35:16 35:48) ==
+          (list-constructor-expr (position 35:16 35:30)
+            (list-constructor-expr (position 35:17 35:26)
+              (literal (position 35:18 35:22) ab)
+              (literal (position 35:24 35:25) 3))
+            (literal (position 35:28 35:29) 5))
+          (list-constructor-expr (position 35:34 35:48)
+            (list-constructor-expr (position 35:35 35:44)
+              (literal (position 35:36 35:40) ab)
+              (literal (position 35:42 35:43) 4))
+            (literal (position 35:46 35:47) 5))))))
+    (expression-stmt (position 36:5 36:50)
+      (invocation (position 36:5 36:49) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (binary-expr (position 36:16 36:48) ==
+          (list-constructor-expr (position 36:16 36:30)
+            (list-constructor-expr (position 36:17 36:26)
+              (literal (position 36:18 36:22) ab)
+              (literal (position 36:24 36:25) 3))
+            (literal (position 36:28 36:29) 5))
+          (list-constructor-expr (position 36:34 36:48)
+            (list-constructor-expr (position 36:35 36:44)
+              (literal (position 36:36 36:40) ac)
+              (literal (position 36:42 36:43) 3))
+            (literal (position 36:46 36:47) 5))))))
   )
 )

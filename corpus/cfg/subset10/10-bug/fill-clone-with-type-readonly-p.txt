@@ -1,36 +1,36 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable r (type
-        (intersection-type
-          (constrained-type
-            (builtin-ref-type map)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)))
-          (value-type readonly))) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref v)
-            (typedesc-expr)))))))
-    (var-def
-      (variable w (type
-        (constrained-type
-          (builtin-ref-type map)
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int)))) (expr
-        (simple-var-ref r))))
-    (assignment
-      (index-based-access
-        (index-based-access
-          (simple-var-ref w)
-          (literal a))
-        (literal b))
-      (literal 1))
+    (var-def (position 18:5 18:20)
+      (variable (position 18:5 18:20) v (position 18:13 18:14) (type
+        (value-type (position 18:5 18:12) anydata)) (expr
+        (mapping-constructor-expr (position 18:17 18:19)))))
+    (var-def (position 19:5 19:58)
+      (variable (position 19:5 19:58) r (position 19:30 19:31) (type
+        (intersection-type (position 19:5 19:29)
+          (constrained-type (position 19:5 19:18)
+            (builtin-ref-type (position 19:5 19:18) map)
+            (constrained-type (position 19:9 19:17)
+              (builtin-ref-type (position 19:9 19:17) map)
+              (value-type (position 19:13 19:16) int)))
+          (value-type (position 19:21 19:29) readonly))) (expr
+        (checked-expr (position 19:34 19:57)
+          (invocation (position 19:40 19:57) lang.value (position 19:40 19:57) cloneWithType (position 19:42 19:55) (
+            (simple-var-ref (position 19:40 19:41) v (position 19:40 19:41))
+            (typedesc-expr (position 19:40 19:57))))))))
+    (var-def (position 20:5 20:25)
+      (variable (position 20:5 20:25) w (position 20:19 20:20) (type
+        (constrained-type (position 20:5 20:18)
+          (builtin-ref-type (position 20:5 20:18) map)
+          (constrained-type (position 20:9 20:17)
+            (builtin-ref-type (position 20:9 20:17) map)
+            (value-type (position 20:13 20:16) int)))) (expr
+        (simple-var-ref (position 20:23 20:24) r (position 20:23 20:24)))))
+    (assignment (position 21:5 21:21)
+      (index-based-access (position 21:5 21:16)
+        (index-based-access (position 21:5 21:11)
+          (simple-var-ref (position 21:5 21:6) w (position 21:5 21:6))
+          (literal (position 21:7 21:10) a))
+        (literal (position 21:12 21:15) b))
+      (literal (position 21:19 21:20) 1))
   )
 )

@@ -1,22 +1,22 @@
 (alwaysErr
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal err))))
+    (return (position 28:5 28:25)
+      (error-constructor-expr (position 28:12 28:24) (
+        (literal (position 28:18 28:23) err))))
   )
 )
 (doPanic
   (bb0 () ()
-    (expression-stmt
-      (checked-expr
-        (check-panicked-expr
-          (invocation alwaysErr ()))))
+    (expression-stmt (position 24:5 24:34)
+      (checked-expr (position 24:5 24:33)
+        (check-panicked-expr (position 24:11 24:33)
+          (invocation (position 24:22 24:33) alwaysErr (position 24:22 24:31) ()))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation doPanic ()))))
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:25) doPanic (position 20:16 20:23) ()))))
   )
 )

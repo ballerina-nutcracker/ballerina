@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.float toExpString (
-        (group-expr
-          (literal 12.456))
-        (unary-expr -
-          (literal 1)))))
+    (assignment (position 18:5 18:34)
+      (wildcard-binding-pattern (position 18:5 18:6))
+      (invocation (position 18:9 18:33) lang.float (position 18:9 18:33) toExpString (position 18:18 18:29) (
+        (group-expr (position 18:9 18:17)
+          (literal (position 18:10 18:16) 12.456))
+        (unary-expr (position 18:30 18:32) -
+          (literal (position 18:31 18:32) 1)))))
   )
 )

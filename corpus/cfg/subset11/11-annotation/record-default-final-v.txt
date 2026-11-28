@@ -1,37 +1,37 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable f (type
-        (union-type
-          (user-defined-type Code)
-          (value-type null))) (expr
-        (annot-access-expr codeAnnot
-          (simple-var-ref FinalTarget)))))
-    (type-test-expr is
-      (simple-var-ref f)
-      (user-defined-type Code))
+    (var-def (position 34:5 34:38)
+      (variable (position 34:5 34:38) f (position 34:11 34:12) (type
+        (union-type (position 34:5 34:10)
+          (user-defined-type (position 34:5 34:9) Code (position 34:5 34:9))
+          (value-type (position 34:9 34:10) null))) (expr
+        (annot-access-expr (position 34:15 34:37) codeAnnot (position 34:28 34:37)
+          (simple-var-ref (position 34:15 34:26) FinalTarget (position 34:15 34:26))))))
+    (type-test-expr is (position 35:8 35:17)
+      (simple-var-ref (position 35:8 35:9) f (position 35:8 35:9))
+      (user-defined-type (position 35:13 35:17) Code (position 35:13 35:17)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref f))))
+    (expression-stmt (position 36:9 36:23)
+      (invocation (position 36:9 36:22) io (position 36:9 36:11) println (position 36:12 36:19) (
+        (simple-var-ref (position 36:20 36:21) f (position 36:20 36:21)))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable l (type
-        (union-type
-          (user-defined-type Code)
-          (value-type null))) (expr
-        (annot-access-expr codeAnnot
-          (simple-var-ref LabelTarget)))))
-    (type-test-expr is
-      (simple-var-ref l)
-      (user-defined-type Code))
+    (var-def (position 38:5 38:38)
+      (variable (position 38:5 38:38) l (position 38:11 38:12) (type
+        (union-type (position 38:5 38:10)
+          (user-defined-type (position 38:5 38:9) Code (position 38:5 38:9))
+          (value-type (position 38:9 38:10) null))) (expr
+        (annot-access-expr (position 38:15 38:37) codeAnnot (position 38:28 38:37)
+          (simple-var-ref (position 38:15 38:26) LabelTarget (position 38:15 38:26))))))
+    (type-test-expr is (position 39:8 39:17)
+      (simple-var-ref (position 39:8 39:9) l (position 39:8 39:9))
+      (user-defined-type (position 39:13 39:17) Code (position 39:13 39:17)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l))))
+    (expression-stmt (position 40:9 40:23)
+      (invocation (position 40:9 40:22) io (position 40:9 40:11) println (position 40:12 40:19) (
+        (simple-var-ref (position 40:20 40:21) l (position 40:20 40:21)))))
   )
   (bb4 (bb3 bb2) ())
 )

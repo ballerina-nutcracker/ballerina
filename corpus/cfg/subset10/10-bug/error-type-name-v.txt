@@ -1,74 +1,74 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type E)) (expr
-        (error-constructor-expr (
-          (literal x))))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type E)) (expr
-        (error-constructor-expr
-          (user-defined-type E) (
-          (literal x))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e1))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e2))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type MyError) (
-          (literal m)) (
-          (named-arg code
-            (literal 5)))))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type AliasError) (
-          (literal a)) (
-          (named-arg code
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type ReadonlyError) (
-          (literal r)) (
-          (named-arg code
-            (literal 2)))))))
-    (var-def
-      (variable list (type
-        (array-type
-          (union-type
-            (value-type any)
-            (error-type)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (simple-var-ref e2)
-          (error-constructor-expr
-            (user-defined-type MyError) (
-            (literal m)) (
-            (named-arg code
-              (literal 5))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.value toBalString (
-          (simple-var-ref list))))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type DistinctError) (
-          (literal d))))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type AliasOfDistinctError) (
-          (literal ad))))))
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr
-          (user-defined-type BothDistinctError) (
-          (literal b))))))
+    (var-def (position 40:5 40:23)
+      (variable (position 40:5 40:23) e1 (position 40:7 40:9) (type
+        (user-defined-type (position 40:5 40:6) E (position 40:5 40:6))) (expr
+        (error-constructor-expr (position 40:12 40:22) (
+          (literal (position 40:18 40:21) x))))))
+    (var-def (position 41:5 41:25)
+      (variable (position 41:5 41:25) e2 (position 41:7 41:9) (type
+        (user-defined-type (position 41:5 41:6) E (position 41:5 41:6))) (expr
+        (error-constructor-expr (position 41:12 41:24)
+          (user-defined-type (position 41:18 41:19) E (position 41:18 41:19)) (
+          (literal (position 41:20 41:23) x))))))
+    (expression-stmt (position 42:5 42:20)
+      (invocation (position 42:5 42:19) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:18) e1 (position 42:16 42:18)))))
+    (expression-stmt (position 43:5 43:20)
+      (invocation (position 43:5 43:19) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:18) e2 (position 43:16 43:18)))))
+    (expression-stmt (position 45:5 45:46)
+      (invocation (position 45:5 45:45) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (error-constructor-expr (position 45:16 45:44)
+          (user-defined-type (position 45:22 45:29) MyError (position 45:22 45:29)) (
+          (literal (position 45:30 45:33) m)) (
+          (named-arg (position 45:35 45:43) code (position 45:35 45:39)
+            (literal (position 45:42 45:43) 5)))))))
+    (expression-stmt (position 46:5 46:49)
+      (invocation (position 46:5 46:48) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (error-constructor-expr (position 46:16 46:47)
+          (user-defined-type (position 46:22 46:32) AliasError (position 46:22 46:32)) (
+          (literal (position 46:33 46:36) a)) (
+          (named-arg (position 46:38 46:46) code (position 46:38 46:42)
+            (literal (position 46:45 46:46) 1)))))))
+    (expression-stmt (position 47:5 47:52)
+      (invocation (position 47:5 47:51) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (error-constructor-expr (position 47:16 47:50)
+          (user-defined-type (position 47:22 47:35) ReadonlyError (position 47:22 47:35)) (
+          (literal (position 47:36 47:39) r)) (
+          (named-arg (position 47:41 47:49) code (position 47:41 47:45)
+            (literal (position 47:48 47:49) 2)))))))
+    (var-def (position 49:5 49:61)
+      (variable (position 49:5 49:61) list (position 49:19 49:23) (type
+        (array-type (position 49:5 49:18)
+          (union-type (position 49:6 49:15)
+            (value-type (position 49:6 49:9) any)
+            (error-type (position 49:10 49:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 49:26 49:60)
+          (simple-var-ref (position 49:27 49:29) e2 (position 49:27 49:29))
+          (error-constructor-expr (position 49:31 49:59)
+            (user-defined-type (position 49:37 49:44) MyError (position 49:37 49:44)) (
+            (literal (position 49:45 49:48) m)) (
+            (named-arg (position 49:50 49:58) code (position 49:50 49:54)
+              (literal (position 49:57 49:58) 5))))))))
+    (expression-stmt (position 50:5 50:36)
+      (invocation (position 50:5 50:35) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:34) lang.value (position 50:16 50:34) toBalString (position 50:21 50:32) (
+          (simple-var-ref (position 50:16 50:20) list (position 50:16 50:20)))))))
+    (expression-stmt (position 54:5 54:42)
+      (invocation (position 54:5 54:41) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (error-constructor-expr (position 54:16 54:40)
+          (user-defined-type (position 54:22 54:35) DistinctError (position 54:22 54:35)) (
+          (literal (position 54:36 54:39) d))))))
+    (expression-stmt (position 55:5 55:50)
+      (invocation (position 55:5 55:49) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (error-constructor-expr (position 55:16 55:48)
+          (user-defined-type (position 55:22 55:42) AliasOfDistinctError (position 55:22 55:42)) (
+          (literal (position 55:43 55:47) ad))))))
+    (expression-stmt (position 56:5 56:46)
+      (invocation (position 56:5 56:45) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (error-constructor-expr (position 56:16 56:44)
+          (user-defined-type (position 56:22 56:39) BothDistinctError (position 56:22 56:39)) (
+          (literal (position 56:40 56:43) b))))))
   )
 )

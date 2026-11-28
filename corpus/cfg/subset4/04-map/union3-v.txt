@@ -1,35 +1,37 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable foo (type
-        (union-type
-          (constrained-type
-            (builtin-ref-type map)
-            (union-type
-              (value-type int)
-              (value-type string)))
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal b))))))
-    (var-def
-      (variable a (type
-        (union-type
-          (value-type int)
-          (union-type
-            (value-type string)
-            (value-type null)))) (expr
-        (index-based-access
-          (simple-var-ref foo)
-          (literal a)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref a))))
+    (var-def (position 19:5 19:58)
+      (variable (position 19:5 19:58) foo (position 19:33 19:36) (type
+        (union-type (position 19:5 19:32)
+          (constrained-type (position 19:5 19:20)
+            (builtin-ref-type (position 19:5 19:20) map)
+            (union-type (position 19:9 19:19)
+              (value-type (position 19:9 19:12) int)
+              (value-type (position 19:13 19:19) string)))
+          (constrained-type (position 19:21 19:32)
+            (builtin-ref-type (position 19:21 19:32) map)
+            (value-type (position 19:25 19:31) string)))) (expr
+        (mapping-constructor-expr (position 19:39 19:57)
+          (key-value (position 19:40 19:46)
+            (key (position 19:40 19:43)
+              (literal (position 19:40 19:43) a))
+            (literal (position 19:45 19:46) 1))
+          (key-value (position 19:48 19:56)
+            (key (position 19:48 19:51)
+              (literal (position 19:48 19:51) b))
+            (literal (position 19:53 19:56) b))))))
+    (var-def (position 20:5 20:30)
+      (variable (position 20:5 20:30) a (position 20:17 20:18) (type
+        (union-type (position 20:5 20:16)
+          (value-type (position 20:5 20:8) int)
+          (union-type (position 20:9 20:16)
+            (value-type (position 20:9 20:15) string)
+            (value-type (position 20:15 20:16) null)))) (expr
+        (index-based-access (position 20:21 20:29)
+          (simple-var-ref (position 20:21 20:24) foo (position 20:21 20:24))
+          (literal (position 20:25 20:28) a)))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) a (position 21:16 21:17)))))
   )
 )

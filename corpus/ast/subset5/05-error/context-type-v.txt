@@ -1,46 +1,47 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Detail
-    (record-type
-      (field errA
-        (union-type
-          (user-defined-type ErrA)
-          (value-type null)))))
-  (type-definition ErrA
-    (error-type
-      (user-defined-type Detail)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable err0 (type
-          (user-defined-type ErrA)) (expr
-          (error-constructor-expr
-            (user-defined-type ErrA) (
-            (literal whoops)) (
-            (named-arg errA
-              (literal <nil>)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref err0))))
-      (var-def
-        (variable error1 (type
-          (user-defined-type ErrA)) (expr
-          (error-constructor-expr (
-            (literal Whoops)) (
-            (named-arg errA
-              (literal <nil>)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref error1))))
-      (var-def
-        (variable error2 (type
-          (user-defined-type ErrA)) (expr
-          (error-constructor-expr (
-            (literal Whoops)) (
-            (named-arg errA
-              (simple-var-ref error1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref error2)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Detail (position 19:6 19:12)
+    (record-type (position 19:13 21:3)
+      (field (position 20:5 20:16) errA
+        (union-type (position 20:5 20:10)
+          (user-defined-type (position 20:5 20:9) ErrA (position 20:5 20:9))
+          (value-type (position 20:9 20:10) null)))))
+  (type-definition (position 23:1 23:25) ErrA (position 23:6 23:10)
+    (error-type (position 23:11 23:24)
+      (user-defined-type (position 23:17 23:23) Detail (position 23:17 23:23))))
+  (function (position 25:1 32:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 32:2)
+      (var-def (position 26:5 26:49)
+        (variable (position 26:5 26:49) err0 (position 26:10 26:14) (type
+          (user-defined-type (position 26:5 26:9) ErrA (position 26:5 26:9))) (expr
+          (error-constructor-expr (position 26:17 26:48)
+            (user-defined-type (position 26:23 26:27) ErrA (position 26:23 26:27)) (
+            (literal (position 26:28 26:36) whoops)) (
+            (named-arg (position 26:38 26:47) errA (position 26:38 26:42)
+              (literal (position 26:45 26:47) <nil>)))))))
+      (expression-stmt (position 27:5 27:22)
+        (invocation (position 27:5 27:21) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:20) err0 (position 27:16 27:20)))))
+      (var-def (position 28:5 28:46)
+        (variable (position 28:5 28:46) error1 (position 28:10 28:16) (type
+          (user-defined-type (position 28:5 28:9) ErrA (position 28:5 28:9))) (expr
+          (error-constructor-expr (position 28:19 28:45) (
+            (literal (position 28:25 28:33) Whoops)) (
+            (named-arg (position 28:35 28:44) errA (position 28:35 28:39)
+              (literal (position 28:42 28:44) <nil>)))))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:22) error1 (position 29:16 29:22)))))
+      (var-def (position 30:5 30:50)
+        (variable (position 30:5 30:50) error2 (position 30:10 30:16) (type
+          (user-defined-type (position 30:5 30:9) ErrA (position 30:5 30:9))) (expr
+          (error-constructor-expr (position 30:19 30:49) (
+            (literal (position 30:25 30:33) Whoops)) (
+            (named-arg (position 30:35 30:48) errA (position 30:35 30:39)
+              (simple-var-ref (position 30:42 30:48) error1 (position 30:42 30:48))))))))
+      (expression-stmt (position 31:5 31:24)
+        (invocation (position 31:5 31:23) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:22) error2 (position 31:16 31:22))))))))

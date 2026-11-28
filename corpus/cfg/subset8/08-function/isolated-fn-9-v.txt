@@ -1,68 +1,68 @@
 (Bar
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access y
-          (simple-var-ref self))
-        (simple-var-ref y))
+      (assignment (position 36:9 36:20)
+        (field-based-access (position 36:9 36:15) y (position 36:14 36:15)
+          (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13)))
+        (simple-var-ref (position 36:18 36:19) y (position 36:18 36:19)))
     )
   )
   ($remote$getY
     (bb0 () ()
-      (return
-        (field-based-access y
-          (simple-var-ref self)))
+      (return (position 40:9 40:23)
+        (field-based-access (position 40:16 40:22) y (position 40:21 40:22)
+          (simple-var-ref (position 40:16 40:20) self (position 40:16 40:20))))
     )
   )
 )
 (Foo
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (simple-var-ref x))
+      (assignment (position 24:9 24:20)
+        (field-based-access (position 24:9 24:15) x (position 24:14 24:15)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19)))
     )
   )
   (getX
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref self)))
+      (return (position 28:9 28:23)
+        (field-based-access (position 28:16 28:22) x (position 28:21 28:22)
+          (simple-var-ref (position 28:16 28:20) self (position 28:16 28:20))))
     )
   )
 )
 (callMethod
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Foo)) (expr
-        (new (
-          (literal 10))))))
-    (return
-      (invocation getX expr:
-        (simple-var-ref f) ()))
+    (var-def (position 45:5 45:21)
+      (variable (position 45:5 45:21) f (position 45:9 45:10) (type
+        (user-defined-type (position 45:5 45:8) Foo (position 45:5 45:8))) (expr
+        (new (position 45:13 45:20) (
+          (literal (position 45:17 45:19) 10))))))
+    (return (position 46:5 46:21)
+      (invocation (position 46:12 46:20) getX (position 46:14 46:18) expr:
+        (simple-var-ref (position 46:12 46:13) f (position 46:12 46:13)) ()))
   )
 )
 (callRemoteMethod
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type Bar)) (expr
-        (new (
-          (literal 20))))))
-    (return
-      (remote-method-call getY expr:
-        (simple-var-ref b) ()))
+    (var-def (position 50:5 50:21)
+      (variable (position 50:5 50:21) b (position 50:9 50:10) (type
+        (user-defined-type (position 50:5 50:8) Bar (position 50:5 50:8))) (expr
+        (new (position 50:13 50:20) (
+          (literal (position 50:17 50:19) 20))))))
+    (return (position 51:5 51:22)
+      (remote-method-call (position 51:12 51:21) getY (position 51:15 51:19) expr:
+        (simple-var-ref (position 51:12 51:13) b (position 51:12 51:13)) ()))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation callMethod ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation callRemoteMethod ()))))
+    (expression-stmt (position 55:5 55:30)
+      (invocation (position 55:5 55:29) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (invocation (position 55:16 55:28) callMethod (position 55:16 55:26) ()))))
+    (expression-stmt (position 56:5 56:36)
+      (invocation (position 56:5 56:35) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:34) callRemoteMethod (position 56:16 56:32) ()))))
   )
 )

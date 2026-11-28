@@ -1,46 +1,55 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type boolean))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type string))))
-  (variable v (type
-    (value-type readonly)) (expr
-    (literal 1)))
-  (type-definition R
-    (record-type
-      (field f
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-test-expr is
-              (simple-var-ref v)
-              (object-type)))))))
-  (type-definition O
-    (object-type
-      (method-decl run (
-        (param p
-          (union-type
-            (user-defined-type A)
-            (user-defined-type B)))) (
-        (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (field-based-access f
-              (simple-var-ref r)))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 20:4) A (position 18:6 18:7)
+    (record-type (position 18:8 20:3)
+      (field (position 19:5 19:15) x
+        (value-type (position 19:5 19:12) boolean))))
+  (type-definition (position 22:1 24:4) B (position 22:6 22:7)
+    (record-type (position 22:8 24:3)
+      (field (position 23:5 23:14) x
+        (value-type (position 23:5 23:11) string))))
+  (variable (position 26:1 26:22) v (position 26:16 26:17) (type
+    (value-type (position 26:7 26:15) readonly)) (expr
+    (literal (position 26:20 26:21) 1)))
+  (type-definition (position 28:1 30:4) R (position 28:6 28:7)
+    (record-type (position 28:8 30:3)
+      (field (position 29:5 29:38) f
+        (union-type (position 29:5 29:8)
+          (user-defined-type (position 29:5 29:6) A (position 29:5 29:6))
+          (user-defined-type (position 29:7 29:8) B (position 29:7 29:8)))
+        (mapping-constructor-expr (position 29:13 29:37)
+          (key-value (position 29:14 29:36)
+            (key (position 29:14 29:15)
+              (literal (position 29:14 29:15) x))
+            (type-test-expr is (position 29:17 29:36)
+              (simple-var-ref (position 29:17 29:18) v (position 29:17 29:18))
+              (object-type (position 29:22 29:36))))))))
+  (type-definition (position 32:1 34:3) O (position 32:6 32:7)
+    (object-type (position 32:8 34:2)
+      (method-decl (position 33:5 33:39) run (
+        (param (position 33:18 33:37) p (position 33:22 33:23)
+          (union-type (position 33:18 33:21)
+            (user-defined-type (position 33:18 33:19) A (position 33:18 33:19))
+            (user-defined-type (position 33:20 33:21) B (position 33:20 33:21)))
+          (mapping-constructor-expr (position 33:26 33:37)
+            (key-value (position 33:27 33:36)
+              (key (position 33:27 33:28)
+                (literal (position 33:27 33:28) x))
+              (type-test-expr is (position 33:30 33:36)
+                (simple-var-ref (position 33:30 33:31) v (position 33:30 33:31))
+                (user-defined-type (position 33:35 33:36) R (position 33:35 33:36))))))) (
+        (value-type (position <built-in>) null)))))
+  (function (position 36:1 39:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 39:2)
+      (var-def (position 37:5 37:14)
+        (variable (position 37:5 37:14) r (position 37:7 37:8) (type
+          (user-defined-type (position 37:5 37:6) R (position 37:5 37:6))) (expr
+          (mapping-constructor-expr (position 37:11 37:13)))))
+      (expression-stmt (position 38:5 38:23)
+        (invocation (position 38:5 38:22) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (field-based-access (position 38:16 38:21) x (position 38:20 38:21)
+            (field-based-access (position 38:16 38:19) f (position 38:18 38:19)
+              (simple-var-ref (position 38:16 38:17) r (position 38:16 38:17))))))))))

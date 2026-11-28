@@ -1,110 +1,118 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition WithDefault
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int)
-        (invocation tracedDefault ()))))
-  (type-definition OptionalMember
-    (record-type
-      (field x
-        (value-type int))
-      (field y optional
-        (value-type int))))
-  (type-definition SourceX
-    (record-type
-      (field x
-        (value-type int))))
-  (type-definition SourceXY
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (function tracedDefault () (
-    (value-type int))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal default evaluated))))
-      (return
-        (literal 7))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable only (type
-          (user-defined-type SourceX)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))))))
-      (var-def
-        (variable filled (type
-          (user-defined-type WithDefault)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref only))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref filled))))
-      (var-def
-        (variable complete (type
-          (user-defined-type SourceXY)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 2))
-            (key-value
-              (literal y)
-              (literal 9))))))
-      (var-def
-        (variable supplied (type
-          (user-defined-type WithDefault)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref complete))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref supplied))))
-      (var-def
-        (variable present (type
-          (user-defined-type OptionalMember)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 3))
-            (key-value
-              (literal y)
-              (literal 4))))))
-      (var-def
-        (variable fromOptional (type
-          (user-defined-type WithDefault)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref present))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref fromOptional))))
-      (var-def
-        (variable absent (type
-          (user-defined-type OptionalMember)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 5))))))
-      (var-def
-        (variable defaulted (type
-          (user-defined-type WithDefault)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref absent))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref defaulted))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation tracedDefault ())))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 24:1 27:4) WithDefault (position 24:6 24:17)
+    (record-type (position 24:18 27:3)
+      (field (position 25:5 25:11) x
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:29) y
+        (value-type (position 26:5 26:8) int)
+        (invocation (position 26:13 26:28) tracedDefault (position 26:13 26:26) ()))))
+  (type-definition (position 29:1 32:4) OptionalMember (position 29:6 29:20)
+    (record-type (position 29:21 32:3)
+      (field (position 30:5 30:11) x
+        (value-type (position 30:5 30:8) int))
+      (field (position 31:5 31:12) y optional
+        (value-type (position 31:5 31:8) int))))
+  (type-definition (position 34:1 36:4) SourceX (position 34:6 34:13)
+    (record-type (position 34:14 36:3)
+      (field (position 35:5 35:11) x
+        (value-type (position 35:5 35:8) int))))
+  (type-definition (position 38:1 41:4) SourceXY (position 38:6 38:14)
+    (record-type (position 38:15 41:3)
+      (field (position 39:5 39:11) x
+        (value-type (position 39:5 39:8) int))
+      (field (position 40:5 40:11) y
+        (value-type (position 40:5 40:8) int))))
+  (function (position 19:1 22:2) tracedDefault (position 19:19 19:32) () (
+    (return-type-desc (position 19:43 19:46)
+      (value-type (position 19:43 19:46) int)))
+    (block-function-body (position 19:47 22:2)
+      (expression-stmt (position 20:5 20:37)
+        (invocation (position 20:5 20:36) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (literal (position 20:16 20:35) default evaluated))))
+      (return (position 21:5 21:14)
+        (literal (position 21:12 21:13) 7))))
+  (function (position 43:1 61:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 61:2)
+      (var-def (position 44:5 44:27)
+        (variable (position 44:5 44:27) only (position 44:13 44:17) (type
+          (user-defined-type (position 44:5 44:12) SourceX (position 44:5 44:12))) (expr
+          (mapping-constructor-expr (position 44:20 44:26)
+            (key-value (position 44:21 44:25)
+              (key (position 44:21 44:22)
+                (literal (position 44:21 44:22) x))
+              (literal (position 44:24 44:25) 1))))))
+      (var-def (position 45:5 45:36)
+        (variable (position 45:5 45:36) filled (position 45:17 45:23) (type
+          (user-defined-type (position 45:5 45:16) WithDefault (position 45:5 45:16))) (expr
+          (mapping-constructor-expr (position 45:26 45:35)
+            (mapping-spread-field (position 45:27 45:34)
+              (simple-var-ref (position 45:30 45:34) only (position 45:30 45:34)))))))
+      (expression-stmt (position 47:5 47:24)
+        (invocation (position 47:5 47:23) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:22) filled (position 47:16 47:22)))))
+      (var-def (position 49:5 49:38)
+        (variable (position 49:5 49:38) complete (position 49:14 49:22) (type
+          (user-defined-type (position 49:5 49:13) SourceXY (position 49:5 49:13))) (expr
+          (mapping-constructor-expr (position 49:25 49:37)
+            (key-value (position 49:26 49:30)
+              (key (position 49:26 49:27)
+                (literal (position 49:26 49:27) x))
+              (literal (position 49:29 49:30) 2))
+            (key-value (position 49:32 49:36)
+              (key (position 49:32 49:33)
+                (literal (position 49:32 49:33) y))
+              (literal (position 49:35 49:36) 9))))))
+      (var-def (position 50:5 50:42)
+        (variable (position 50:5 50:42) supplied (position 50:17 50:25) (type
+          (user-defined-type (position 50:5 50:16) WithDefault (position 50:5 50:16))) (expr
+          (mapping-constructor-expr (position 50:28 50:41)
+            (mapping-spread-field (position 50:29 50:40)
+              (simple-var-ref (position 50:32 50:40) complete (position 50:32 50:40)))))))
+      (expression-stmt (position 51:5 51:26)
+        (invocation (position 51:5 51:25) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (simple-var-ref (position 51:16 51:24) supplied (position 51:16 51:24)))))
+      (var-def (position 53:5 53:43)
+        (variable (position 53:5 53:43) present (position 53:20 53:27) (type
+          (user-defined-type (position 53:5 53:19) OptionalMember (position 53:5 53:19))) (expr
+          (mapping-constructor-expr (position 53:30 53:42)
+            (key-value (position 53:31 53:35)
+              (key (position 53:31 53:32)
+                (literal (position 53:31 53:32) x))
+              (literal (position 53:34 53:35) 3))
+            (key-value (position 53:37 53:41)
+              (key (position 53:37 53:38)
+                (literal (position 53:37 53:38) y))
+              (literal (position 53:40 53:41) 4))))))
+      (var-def (position 54:5 54:45)
+        (variable (position 54:5 54:45) fromOptional (position 54:17 54:29) (type
+          (user-defined-type (position 54:5 54:16) WithDefault (position 54:5 54:16))) (expr
+          (mapping-constructor-expr (position 54:32 54:44)
+            (mapping-spread-field (position 54:33 54:43)
+              (simple-var-ref (position 54:36 54:43) present (position 54:36 54:43)))))))
+      (expression-stmt (position 55:5 55:30)
+        (invocation (position 55:5 55:29) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (simple-var-ref (position 55:16 55:28) fromOptional (position 55:16 55:28)))))
+      (var-def (position 57:5 57:36)
+        (variable (position 57:5 57:36) absent (position 57:20 57:26) (type
+          (user-defined-type (position 57:5 57:19) OptionalMember (position 57:5 57:19))) (expr
+          (mapping-constructor-expr (position 57:29 57:35)
+            (key-value (position 57:30 57:34)
+              (key (position 57:30 57:31)
+                (literal (position 57:30 57:31) x))
+              (literal (position 57:33 57:34) 5))))))
+      (var-def (position 58:5 58:41)
+        (variable (position 58:5 58:41) defaulted (position 58:17 58:26) (type
+          (user-defined-type (position 58:5 58:16) WithDefault (position 58:5 58:16))) (expr
+          (mapping-constructor-expr (position 58:29 58:40)
+            (mapping-spread-field (position 58:30 58:39)
+              (simple-var-ref (position 58:33 58:39) absent (position 58:33 58:39)))))))
+      (expression-stmt (position 60:5 60:27)
+        (invocation (position 60:5 60:26) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (simple-var-ref (position 60:16 60:25) defaulted (position 60:16 60:25)))))))
+  (function (position 26:13 26:28) $default$0 (position 26:13 26:28) () ()
+    (block-function-body (position 26:13 26:28)
+      (return (position 26:13 26:28)
+        (invocation (position 26:13 26:28) tracedDefault (position 26:13 26:26) ())))))

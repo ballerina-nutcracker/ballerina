@@ -1,25 +1,25 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (value-type decimal)) (expr
-        (literal 99999999999999999999))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
-    (var-def
-      (variable dh (type
-        (value-type decimal)) (expr
-        (literal 4722366482869645213695))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref dh))))
-    (var-def
-      (variable dl (type
-        (value-type decimal)) (expr
-        (literal 1.000000000000000000000000000000000E+310))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref dl))))
+    (var-def (position 20:5 20:38)
+      (variable (position 20:5 20:38) d (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) decimal)) (expr
+        (literal (position 20:17 20:37) 99999999999999999999))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) d (position 21:16 21:17)))))
+    (var-def (position 22:5 22:39)
+      (variable (position 22:5 22:39) dh (position 22:13 22:15) (type
+        (value-type (position 22:5 22:12) decimal)) (expr
+        (literal (position 22:18 22:38) 4722366482869645213695))))
+    (expression-stmt (position 23:5 23:20)
+      (invocation (position 23:5 23:19) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:18) dh (position 23:16 23:18)))))
+    (var-def (position 24:5 24:329)
+      (variable (position 24:5 24:329) dl (position 24:13 24:15) (type
+        (value-type (position 24:5 24:12) decimal)) (expr
+        (literal (position 24:18 24:328) 1.000000000000000000000000000000000E+310))))
+    (expression-stmt (position 25:5 25:20)
+      (invocation (position 25:5 25:19) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:18) dl (position 25:16 25:18)))))
   )
 )

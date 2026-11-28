@@ -1,219 +1,229 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition OptionalY
-    (record-type
-      (field x
-        (value-type int))
-      (field y optional
-        (value-type int))))
-  (type-definition OpenPoint
-    (record-type
-      (field x
-        (value-type int))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) OptionalY (position 24:6 24:15)
+    (record-type (position 24:16 27:3)
+      (field (position 25:5 25:11) x
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:12) y optional
+        (value-type (position 26:5 26:8) int))))
+  (type-definition (position 29:1 32:4) OpenPoint (position 29:6 29:15)
+    (record-type (position 29:16 32:3)
+      (field (position 30:5 30:11) x
+        (value-type (position 30:5 30:8) int))
       (rest
-        (value-type string))))
-  (type-definition Inner
-    (record-type
-      (field v
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (var-def
-        (variable required (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref p))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (field-based-access x
-              (simple-var-ref required))
-            (field-based-access y
-              (simple-var-ref required))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref required)
-            (record-type
-              (field x
-                (value-type int))
-              (field y
-                (value-type int)))))))
-      (var-def
-        (variable optional (type
-          (user-defined-type OptionalY)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))))))
-      (var-def
-        (variable inferred (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref optional))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref inferred)
-            (record-type
-              (field x
-                (value-type int))
-              (field y optional
-                (value-type int)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref inferred)
-            (record-type
-              (field x
-                (value-type int))
-              (field y
-                (value-type int)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (simple-var-ref inferred) ()))))
-      (var-def
-        (variable openSrc (type
-          (user-defined-type OpenPoint)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal tag)
-              (literal t))))))
-      (var-def
-        (variable openInferred (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref openSrc))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref openInferred)
-            (record-type
-              (field x
-                (value-type int))
+        (value-type (position 31:5 31:11) string))))
+  (type-definition (position 34:1 36:4) Inner (position 34:6 34:11)
+    (record-type (position 34:12 36:3)
+      (field (position 35:5 35:11) v
+        (value-type (position 35:5 35:8) int))))
+  (function (position 38:1 72:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 72:2)
+      (var-def (position 39:5 39:28)
+        (variable (position 39:5 39:28) p (position 39:11 39:12) (type
+          (user-defined-type (position 39:5 39:10) Point (position 39:5 39:10))) (expr
+          (mapping-constructor-expr (position 39:15 39:27)
+            (key-value (position 39:16 39:20)
+              (key (position 39:16 39:17)
+                (literal (position 39:16 39:17) x))
+              (literal (position 39:19 39:20) 1))
+            (key-value (position 39:22 39:26)
+              (key (position 39:22 39:23)
+                (literal (position 39:22 39:23) y))
+              (literal (position 39:25 39:26) 2))))))
+      (var-def (position 40:5 40:27)
+        (variable (position 40:5 40:27) required (position 40:9 40:17) (expr
+          (mapping-constructor-expr (position 40:20 40:26)
+            (mapping-spread-field (position 40:21 40:25)
+              (simple-var-ref (position 40:24 40:25) p (position 40:24 40:25)))))))
+      (expression-stmt (position 41:5 41:41)
+        (invocation (position 41:5 41:40) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (binary-expr (position 41:16 41:39) +
+            (field-based-access (position 41:16 41:26) x (position 41:25 41:26)
+              (simple-var-ref (position 41:16 41:24) required (position 41:16 41:24)))
+            (field-based-access (position 41:29 41:39) y (position 41:38 41:39)
+              (simple-var-ref (position 41:29 41:37) required (position 41:29 41:37)))))))
+      (expression-stmt (position 42:5 42:56)
+        (invocation (position 42:5 42:55) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:54)
+            (simple-var-ref (position 42:16 42:24) required (position 42:16 42:24))
+            (record-type (position 42:28 42:54)
+              (field (position 42:38 42:44) x
+                (value-type (position 42:38 42:41) int))
+              (field (position 42:45 42:51) y
+                (value-type (position 42:45 42:48) int)))))))
+      (var-def (position 44:5 44:33)
+        (variable (position 44:5 44:33) optional (position 44:15 44:23) (type
+          (user-defined-type (position 44:5 44:14) OptionalY (position 44:5 44:14))) (expr
+          (mapping-constructor-expr (position 44:26 44:32)
+            (key-value (position 44:27 44:31)
+              (key (position 44:27 44:28)
+                (literal (position 44:27 44:28) x))
+              (literal (position 44:30 44:31) 1))))))
+      (var-def (position 45:5 45:34)
+        (variable (position 45:5 45:34) inferred (position 45:9 45:17) (expr
+          (mapping-constructor-expr (position 45:20 45:33)
+            (mapping-spread-field (position 45:21 45:32)
+              (simple-var-ref (position 45:24 45:32) optional (position 45:24 45:32)))))))
+      (expression-stmt (position 46:5 46:57)
+        (invocation (position 46:5 46:56) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:55)
+            (simple-var-ref (position 46:16 46:24) inferred (position 46:16 46:24))
+            (record-type (position 46:28 46:55)
+              (field (position 46:38 46:44) x
+                (value-type (position 46:38 46:41) int))
+              (field (position 46:45 46:52) y optional
+                (value-type (position 46:45 46:48) int)))))))
+      (expression-stmt (position 47:5 47:56)
+        (invocation (position 47:5 47:55) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (type-test-expr is (position 47:16 47:54)
+            (simple-var-ref (position 47:16 47:24) inferred (position 47:16 47:24))
+            (record-type (position 47:28 47:54)
+              (field (position 47:38 47:44) x
+                (value-type (position 47:38 47:41) int))
+              (field (position 47:45 47:51) y
+                (value-type (position 47:45 47:48) int)))))))
+      (expression-stmt (position 48:5 48:35)
+        (invocation (position 48:5 48:34) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (invocation (position 48:16 48:33) length (position 48:25 48:31) expr:
+            (simple-var-ref (position 48:16 48:24) inferred (position 48:16 48:24)) ()))))
+      (var-def (position 50:5 50:44)
+        (variable (position 50:5 50:44) openSrc (position 50:15 50:22) (type
+          (user-defined-type (position 50:5 50:14) OpenPoint (position 50:5 50:14))) (expr
+          (mapping-constructor-expr (position 50:25 50:43)
+            (key-value (position 50:26 50:30)
+              (key (position 50:26 50:27)
+                (literal (position 50:26 50:27) x))
+              (literal (position 50:29 50:30) 1))
+            (key-value (position 50:32 50:42)
+              (key (position 50:32 50:37)
+                (literal (position 50:32 50:37) tag))
+              (literal (position 50:39 50:42) t))))))
+      (var-def (position 51:5 51:37)
+        (variable (position 51:5 51:37) openInferred (position 51:9 51:21) (expr
+          (mapping-constructor-expr (position 51:24 51:36)
+            (mapping-spread-field (position 51:25 51:35)
+              (simple-var-ref (position 51:28 51:35) openSrc (position 51:28 51:35)))))))
+      (expression-stmt (position 52:5 52:64)
+        (invocation (position 52:5 52:63) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (type-test-expr is (position 52:16 52:62)
+            (simple-var-ref (position 52:16 52:28) openInferred (position 52:16 52:28))
+            (record-type (position 52:32 52:62)
+              (field (position 52:42 52:48) x
+                (value-type (position 52:42 52:45) int))
               (rest
-                (value-type string)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref openInferred)
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref openInferred))))
-      (var-def
-        (variable shared (type
-          (user-defined-type Inner)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal v)
-              (literal 1))))))
-      (var-def
-        (variable withNested (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal inner)
-              (simple-var-ref shared))
-            (mapping-spread-field
-              (simple-var-ref p))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access v
-            (field-based-access inner
-              (simple-var-ref withNested))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref withNested)
-            (record-type
-              (field inner
-                (user-defined-type Inner))
-              (field x
-                (value-type int))
-              (field y
-                (value-type int)))))))
-      (var-def
-        (variable extended (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref p))
-            (key-value
-              (literal z)
-              (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref extended)
-            (record-type
-              (field x
-                (value-type int))
-              (field y
-                (value-type int))
-              (field z
-                (value-type int)))))))
-      (var-def
-        (variable widened (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (simple-var-ref extended))))
-      (assignment
-        (index-based-access
-          (simple-var-ref widened)
-          (literal x))
-        (literal 10))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref widened))))
-      (var-def
-        (variable restSrc (type
-          (user-defined-type OpenPoint)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))))))
-      (var-def
-        (variable restInferred (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref restSrc))))))
-      (var-def
-        (variable restWidened (type
-          (constrained-type
-            (builtin-ref-type map)
-            (union-type
-              (value-type int)
-              (value-type string)))) (expr
-          (simple-var-ref restInferred))))
-      (assignment
-        (index-based-access
-          (simple-var-ref restWidened)
-          (literal tag))
-        (literal t))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref restWidened)))))))
+                (value-type (position 52:49 52:55) string)))))))
+      (expression-stmt (position 53:5 53:42)
+        (invocation (position 53:5 53:41) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (type-test-expr is (position 53:16 53:40)
+            (simple-var-ref (position 53:16 53:28) openInferred (position 53:16 53:28))
+            (constrained-type (position 53:32 53:40)
+              (builtin-ref-type (position 53:32 53:40) map)
+              (value-type (position 53:36 53:39) int))))))
+      (expression-stmt (position 54:5 54:30)
+        (invocation (position 54:5 54:29) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (simple-var-ref (position 54:16 54:28) openInferred (position 54:16 54:28)))))
+      (var-def (position 56:5 56:27)
+        (variable (position 56:5 56:27) shared (position 56:11 56:17) (type
+          (user-defined-type (position 56:5 56:10) Inner (position 56:5 56:10))) (expr
+          (mapping-constructor-expr (position 56:20 56:26)
+            (key-value (position 56:21 56:25)
+              (key (position 56:21 56:22)
+                (literal (position 56:21 56:22) v))
+              (literal (position 56:24 56:25) 1))))))
+      (var-def (position 57:5 57:44)
+        (variable (position 57:5 57:44) withNested (position 57:9 57:19) (expr
+          (mapping-constructor-expr (position 57:22 57:43)
+            (key-value (position 57:23 57:36)
+              (key (position 57:23 57:28)
+                (literal (position 57:23 57:28) inner))
+              (simple-var-ref (position 57:30 57:36) shared (position 57:30 57:36)))
+            (mapping-spread-field (position 57:38 57:42)
+              (simple-var-ref (position 57:41 57:42) p (position 57:41 57:42)))))))
+      (expression-stmt (position 58:5 58:36)
+        (invocation (position 58:5 58:35) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (field-based-access (position 58:16 58:34) v (position 58:33 58:34)
+            (field-based-access (position 58:16 58:32) inner (position 58:27 58:32)
+              (simple-var-ref (position 58:16 58:26) withNested (position 58:16 58:26)))))))
+      (expression-stmt (position 59:5 59:71)
+        (invocation (position 59:5 59:70) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (type-test-expr is (position 59:16 59:69)
+            (simple-var-ref (position 59:16 59:26) withNested (position 59:16 59:26))
+            (record-type (position 59:30 59:69)
+              (field (position 59:40 59:52) inner
+                (user-defined-type (position 59:40 59:45) Inner (position 59:40 59:45)))
+              (field (position 59:53 59:59) x
+                (value-type (position 59:53 59:56) int))
+              (field (position 59:60 59:66) y
+                (value-type (position 59:60 59:63) int)))))))
+      (var-def (position 61:5 61:33)
+        (variable (position 61:5 61:33) extended (position 61:9 61:17) (expr
+          (mapping-constructor-expr (position 61:20 61:32)
+            (mapping-spread-field (position 61:21 61:25)
+              (simple-var-ref (position 61:24 61:25) p (position 61:24 61:25)))
+            (key-value (position 61:27 61:31)
+              (key (position 61:27 61:28)
+                (literal (position 61:27 61:28) z))
+              (literal (position 61:30 61:31) 3))))))
+      (expression-stmt (position 62:5 62:63)
+        (invocation (position 62:5 62:62) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (type-test-expr is (position 62:16 62:61)
+            (simple-var-ref (position 62:16 62:24) extended (position 62:16 62:24))
+            (record-type (position 62:28 62:61)
+              (field (position 62:38 62:44) x
+                (value-type (position 62:38 62:41) int))
+              (field (position 62:45 62:51) y
+                (value-type (position 62:45 62:48) int))
+              (field (position 62:52 62:58) z
+                (value-type (position 62:52 62:55) int)))))))
+      (var-def (position 63:5 63:33)
+        (variable (position 63:5 63:33) widened (position 63:14 63:21) (type
+          (constrained-type (position 63:5 63:13)
+            (builtin-ref-type (position 63:5 63:13) map)
+            (value-type (position 63:9 63:12) int))) (expr
+          (simple-var-ref (position 63:24 63:32) extended (position 63:24 63:32)))))
+      (assignment (position 64:5 64:23)
+        (index-based-access (position 64:5 64:17)
+          (simple-var-ref (position 64:5 64:12) widened (position 64:5 64:12))
+          (literal (position 64:13 64:16) x))
+        (literal (position 64:20 64:22) 10))
+      (expression-stmt (position 65:5 65:25)
+        (invocation (position 65:5 65:24) io (position 65:5 65:7) println (position 65:8 65:15) (
+          (simple-var-ref (position 65:16 65:23) widened (position 65:16 65:23)))))
+      (var-def (position 67:5 67:32)
+        (variable (position 67:5 67:32) restSrc (position 67:15 67:22) (type
+          (user-defined-type (position 67:5 67:14) OpenPoint (position 67:5 67:14))) (expr
+          (mapping-constructor-expr (position 67:25 67:31)
+            (key-value (position 67:26 67:30)
+              (key (position 67:26 67:27)
+                (literal (position 67:26 67:27) x))
+              (literal (position 67:29 67:30) 1))))))
+      (var-def (position 68:5 68:37)
+        (variable (position 68:5 68:37) restInferred (position 68:9 68:21) (expr
+          (mapping-constructor-expr (position 68:24 68:36)
+            (mapping-spread-field (position 68:25 68:35)
+              (simple-var-ref (position 68:28 68:35) restSrc (position 68:28 68:35)))))))
+      (var-def (position 69:5 69:48)
+        (variable (position 69:5 69:48) restWidened (position 69:21 69:32) (type
+          (constrained-type (position 69:5 69:20)
+            (builtin-ref-type (position 69:5 69:20) map)
+            (union-type (position 69:9 69:19)
+              (value-type (position 69:9 69:12) int)
+              (value-type (position 69:13 69:19) string)))) (expr
+          (simple-var-ref (position 69:35 69:47) restInferred (position 69:35 69:47)))))
+      (assignment (position 70:5 70:30)
+        (index-based-access (position 70:5 70:23)
+          (simple-var-ref (position 70:5 70:16) restWidened (position 70:5 70:16))
+          (literal (position 70:17 70:22) tag))
+        (literal (position 70:26 70:29) t))
+      (expression-stmt (position 71:5 71:29)
+        (invocation (position 71:5 71:28) io (position 71:5 71:7) println (position 71:8 71:15) (
+          (simple-var-ref (position 71:16 71:27) restWidened (position 71:16 71:27))))))))

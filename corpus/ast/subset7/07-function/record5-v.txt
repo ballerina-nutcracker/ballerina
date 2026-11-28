@@ -1,203 +1,229 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition ArgTy
-    (union-type
-      (union-type
-        (value-type int)
-        (value-type float))
-      (value-type string)))
-  (type-definition BinaryInt
-    (function-type (
-      (user-defined-type ArgTy)
-      (user-defined-type ArgTy)) (
-      (user-defined-type ArgTy))))
-  (type-definition BinaryFloat
-    (function-type (
-      (user-defined-type ArgTy)
-      (user-defined-type ArgTy)) (
-      (user-defined-type ArgTy))))
-  (type-definition BinaryString
-    (function-type (
-      (user-defined-type ArgTy)
-      (user-defined-type ArgTy)) (
-      (user-defined-type ArgTy))))
-  (type-definition OpFn
-    (union-type
-      (union-type
-        (user-defined-type BinaryInt)
-        (user-defined-type BinaryFloat))
-      (user-defined-type BinaryString)))
-  (type-definition BinaryOp
-    (record-type
-      (field lhs
-        (user-defined-type ArgTy))
-      (field rhs
-        (user-defined-type ArgTy))
-      (field op
-        (user-defined-type OpFn))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable op (type
-          (user-defined-type BinaryOp)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal lhs)
-              (literal 1))
-            (key-value
-              (literal rhs)
-              (literal 2))
-            (key-value
-              (literal op)
-              (simple-var-ref foo))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exec (
-            (simple-var-ref op))))))
-      (assignment
-        (simple-var-ref op)
-        (mapping-constructor-expr
-          (key-value
-            (literal lhs)
-            (literal 1.0))
-          (key-value
-            (literal rhs)
-            (literal 2.0))
-          (key-value
-            (literal op)
-            (simple-var-ref bar))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exec (
-            (simple-var-ref op))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exec (
-            (mapping-constructor-expr
-              (key-value
-                (literal lhs)
-                (literal 1))
-              (key-value
-                (literal rhs)
-                (literal 2.0))
-              (key-value
-                (literal op)
-                (simple-var-ref foo))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exec (
-            (mapping-constructor-expr
-              (key-value
-                (literal lhs)
-                (literal a))
-              (key-value
-                (literal rhs)
-                (literal b))
-              (key-value
-                (literal op)
-                (simple-var-ref baz))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exec (
-            (mapping-constructor-expr
-              (key-value
-                (literal lhs)
-                (literal a))
-              (key-value
-                (literal rhs)
-                (literal 1))
-              (key-value
-                (literal op)
-                (simple-var-ref baz))))))))))
-  (function exec (
-    (variable op (type
-      (user-defined-type BinaryOp)))) (
-    (user-defined-type ArgTy))
-    (block-function-body
-      (var-def
-        (variable fn (type
-          (user-defined-type OpFn)) (expr
-          (field-based-access op
-            (simple-var-ref op)))))
-      (return
-        (invocation fn (
-          (field-based-access lhs
-            (simple-var-ref op))
-          (field-based-access rhs
-            (simple-var-ref op)))))))
-  (function foo (
-    (variable a (type
-      (user-defined-type ArgTy)))
-    (variable b (type
-      (user-defined-type ArgTy)))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (binary-expr &&
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type int))
-          (type-test-expr is
-            (simple-var-ref b)
-            (value-type int)))
-        (block-stmt
-          (return
-            (binary-expr +
-              (simple-var-ref a)
-              (simple-var-ref b)))) ())
-      (block-stmt
-        (return
-          (unary-expr -
-            (literal 1))))))
-  (function bar (
-    (variable a (type
-      (user-defined-type ArgTy)))
-    (variable b (type
-      (user-defined-type ArgTy)))) (
-    (value-type float))
-    (block-function-body
-      (if
-        (binary-expr &&
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type float))
-          (type-test-expr is
-            (simple-var-ref b)
-            (value-type float)))
-        (block-stmt
-          (return
-            (binary-expr +
-              (simple-var-ref a)
-              (simple-var-ref b)))) ())
-      (block-stmt
-        (return
-          (unary-expr -
-            (literal 1))))))
-  (function baz (
-    (variable a (type
-      (user-defined-type ArgTy)))
-    (variable b (type
-      (user-defined-type ArgTy)))) (
-    (union-type
-      (value-type string)
-      (value-type int)))
-    (block-function-body
-      (if
-        (binary-expr &&
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type string))
-          (type-test-expr is
-            (simple-var-ref b)
-            (value-type string)))
-        (block-stmt
-          (return
-            (binary-expr +
-              (simple-var-ref a)
-              (simple-var-ref b)))) ())
-      (block-stmt
-        (return
-          (unary-expr -
-            (literal 1)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 18:1 18:29) ArgTy (position 18:6 18:11)
+    (union-type (position 18:12 18:28)
+      (union-type (position 18:12 18:21)
+        (value-type (position 18:12 18:15) int)
+        (value-type (position 18:16 18:21) float))
+      (value-type (position 18:22 18:28) string)))
+  (type-definition (position 19:1 19:53) BinaryInt (position 19:6 19:15)
+    (function-type (position 19:16 19:52) (
+      (function-type-param (position 19:25 19:30)
+        (user-defined-type (position 19:25 19:30) ArgTy (position 19:25 19:30)))
+      (function-type-param (position 19:32 19:37)
+        (user-defined-type (position 19:32 19:37) ArgTy (position 19:32 19:37)))) (
+      (user-defined-type (position 19:47 19:52) ArgTy (position 19:47 19:52)))))
+  (type-definition (position 20:1 20:55) BinaryFloat (position 20:6 20:17)
+    (function-type (position 20:18 20:54) (
+      (function-type-param (position 20:27 20:32)
+        (user-defined-type (position 20:27 20:32) ArgTy (position 20:27 20:32)))
+      (function-type-param (position 20:34 20:39)
+        (user-defined-type (position 20:34 20:39) ArgTy (position 20:34 20:39)))) (
+      (user-defined-type (position 20:49 20:54) ArgTy (position 20:49 20:54)))))
+  (type-definition (position 21:1 21:56) BinaryString (position 21:6 21:18)
+    (function-type (position 21:19 21:55) (
+      (function-type-param (position 21:28 21:33)
+        (user-defined-type (position 21:28 21:33) ArgTy (position 21:28 21:33)))
+      (function-type-param (position 21:35 21:40)
+        (user-defined-type (position 21:35 21:40) ArgTy (position 21:35 21:40)))) (
+      (user-defined-type (position 21:50 21:55) ArgTy (position 21:50 21:55)))))
+  (type-definition (position 22:1 22:46) OpFn (position 22:6 22:10)
+    (union-type (position 22:11 22:45)
+      (union-type (position 22:11 22:32)
+        (user-defined-type (position 22:11 22:20) BinaryInt (position 22:11 22:20))
+        (user-defined-type (position 22:21 22:32) BinaryFloat (position 22:21 22:32)))
+      (user-defined-type (position 22:33 22:45) BinaryString (position 22:33 22:45))))
+  (type-definition (position 24:1 28:4) BinaryOp (position 24:6 24:14)
+    (record-type (position 24:15 28:3)
+      (field (position 25:5 25:15) lhs
+        (user-defined-type (position 25:5 25:10) ArgTy (position 25:5 25:10)))
+      (field (position 26:5 26:15) rhs
+        (user-defined-type (position 26:5 26:10) ArgTy (position 26:5 26:10)))
+      (field (position 27:5 27:13) op
+        (user-defined-type (position 27:5 27:9) OpFn (position 27:5 27:9)))))
+  (function (position 30:1 40:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 40:2)
+      (var-def (position 31:5 31:45)
+        (variable (position 31:5 31:45) op (position 31:14 31:16) (type
+          (user-defined-type (position 31:5 31:13) BinaryOp (position 31:5 31:13))) (expr
+          (mapping-constructor-expr (position 31:19 31:44)
+            (key-value (position 31:20 31:26)
+              (key (position 31:20 31:23)
+                (literal (position 31:20 31:23) lhs))
+              (literal (position 31:25 31:26) 1))
+            (key-value (position 31:28 31:34)
+              (key (position 31:28 31:31)
+                (literal (position 31:28 31:31) rhs))
+              (literal (position 31:33 31:34) 2))
+            (key-value (position 31:36 31:43)
+              (key (position 31:36 31:38)
+                (literal (position 31:36 31:38) op))
+              (simple-var-ref (position 31:40 31:43) foo (position 31:40 31:43)))))))
+      (expression-stmt (position 32:5 32:26)
+        (invocation (position 32:5 32:25) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:24) exec (position 32:16 32:20) (
+            (simple-var-ref (position 32:21 32:23) op (position 32:21 32:23)))))))
+      (assignment (position 34:5 34:40)
+        (simple-var-ref (position 34:5 34:7) op (position 34:5 34:7))
+        (mapping-constructor-expr (position 34:10 34:39)
+          (key-value (position 34:11 34:19)
+            (key (position 34:11 34:14)
+              (literal (position 34:11 34:14) lhs))
+            (literal (position 34:16 34:19) 1.0))
+          (key-value (position 34:21 34:29)
+            (key (position 34:21 34:24)
+              (literal (position 34:21 34:24) rhs))
+            (literal (position 34:26 34:29) 2.0))
+          (key-value (position 34:31 34:38)
+            (key (position 34:31 34:33)
+              (literal (position 34:31 34:33) op))
+            (simple-var-ref (position 34:35 34:38) bar (position 34:35 34:38)))))
+      (expression-stmt (position 35:5 35:26)
+        (invocation (position 35:5 35:25) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:24) exec (position 35:16 35:20) (
+            (simple-var-ref (position 35:21 35:23) op (position 35:21 35:23)))))))
+      (expression-stmt (position 37:5 37:51)
+        (invocation (position 37:5 37:50) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:49) exec (position 37:16 37:20) (
+            (mapping-constructor-expr (position 37:21 37:48)
+              (key-value (position 37:22 37:28)
+                (key (position 37:22 37:25)
+                  (literal (position 37:22 37:25) lhs))
+                (literal (position 37:27 37:28) 1))
+              (key-value (position 37:30 37:38)
+                (key (position 37:30 37:33)
+                  (literal (position 37:30 37:33) rhs))
+                (literal (position 37:35 37:38) 2.0))
+              (key-value (position 37:40 37:47)
+                (key (position 37:40 37:42)
+                  (literal (position 37:40 37:42) op))
+                (simple-var-ref (position 37:44 37:47) foo (position 37:44 37:47)))))))))
+      (expression-stmt (position 38:5 38:53)
+        (invocation (position 38:5 38:52) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:51) exec (position 38:16 38:20) (
+            (mapping-constructor-expr (position 38:21 38:50)
+              (key-value (position 38:22 38:30)
+                (key (position 38:22 38:25)
+                  (literal (position 38:22 38:25) lhs))
+                (literal (position 38:27 38:30) a))
+              (key-value (position 38:32 38:40)
+                (key (position 38:32 38:35)
+                  (literal (position 38:32 38:35) rhs))
+                (literal (position 38:37 38:40) b))
+              (key-value (position 38:42 38:49)
+                (key (position 38:42 38:44)
+                  (literal (position 38:42 38:44) op))
+                (simple-var-ref (position 38:46 38:49) baz (position 38:46 38:49)))))))))
+      (expression-stmt (position 39:5 39:51)
+        (invocation (position 39:5 39:50) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:49) exec (position 39:16 39:20) (
+            (mapping-constructor-expr (position 39:21 39:48)
+              (key-value (position 39:22 39:30)
+                (key (position 39:22 39:25)
+                  (literal (position 39:22 39:25) lhs))
+                (literal (position 39:27 39:30) a))
+              (key-value (position 39:32 39:38)
+                (key (position 39:32 39:35)
+                  (literal (position 39:32 39:35) rhs))
+                (literal (position 39:37 39:38) 1))
+              (key-value (position 39:40 39:47)
+                (key (position 39:40 39:42)
+                  (literal (position 39:40 39:42) op))
+                (simple-var-ref (position 39:44 39:47) baz (position 39:44 39:47)))))))))))
+  (function (position 42:1 45:2) exec (position 42:10 42:14) (
+    (variable (position 42:15 42:26) op (position 42:24 42:26) (type
+      (user-defined-type (position 42:15 42:23) BinaryOp (position 42:15 42:23))))) (
+    (return-type-desc (position 42:36 42:41)
+      (user-defined-type (position 42:36 42:41) ArgTy (position 42:36 42:41))))
+    (block-function-body (position 42:42 45:2)
+      (var-def (position 43:5 43:21)
+        (variable (position 43:5 43:21) fn (position 43:10 43:12) (type
+          (user-defined-type (position 43:5 43:9) OpFn (position 43:5 43:9))) (expr
+          (field-based-access (position 43:15 43:20) op (position 43:18 43:20)
+            (simple-var-ref (position 43:15 43:17) op (position 43:15 43:17))))))
+      (return (position 44:5 44:31)
+        (invocation (position 44:12 44:30) fn (position 44:12 44:14) (
+          (field-based-access (position 44:15 44:21) lhs (position 44:18 44:21)
+            (simple-var-ref (position 44:15 44:17) op (position 44:15 44:17)))
+          (field-based-access (position 44:23 44:29) rhs (position 44:26 44:29)
+            (simple-var-ref (position 44:23 44:25) op (position 44:23 44:25))))))))
+  (function (position 47:1 52:2) foo (position 47:10 47:13) (
+    (variable (position 47:14 47:21) a (position 47:20 47:21) (type
+      (user-defined-type (position 47:14 47:19) ArgTy (position 47:14 47:19))))
+    (variable (position 47:23 47:30) b (position 47:29 47:30) (type
+      (user-defined-type (position 47:23 47:28) ArgTy (position 47:23 47:28))))) (
+    (return-type-desc (position 47:40 47:43)
+      (value-type (position 47:40 47:43) int)))
+    (block-function-body (position 47:44 52:2)
+      (if (position 48:5 50:6)
+        (binary-expr (position 48:8 48:28) &&
+          (type-test-expr is (position 48:8 48:16)
+            (simple-var-ref (position 48:8 48:9) a (position 48:8 48:9))
+            (value-type (position 48:13 48:16) int))
+          (type-test-expr is (position 48:20 48:28)
+            (simple-var-ref (position 48:20 48:21) b (position 48:20 48:21))
+            (value-type (position 48:25 48:28) int)))
+        (block-stmt (position 48:29 50:6)
+          (return (position 49:9 49:22)
+            (binary-expr (position 49:16 49:21) +
+              (simple-var-ref (position 49:16 49:17) a (position 49:16 49:17))
+              (simple-var-ref (position 49:20 49:21) b (position 49:20 49:21))))) ())
+      (block-stmt (position 51:5 52:2)
+        (return (position 51:5 51:15)
+          (unary-expr (position 51:12 51:14) -
+            (literal (position 51:13 51:14) 1))))))
+  (function (position 54:1 59:2) bar (position 54:10 54:13) (
+    (variable (position 54:14 54:21) a (position 54:20 54:21) (type
+      (user-defined-type (position 54:14 54:19) ArgTy (position 54:14 54:19))))
+    (variable (position 54:23 54:30) b (position 54:29 54:30) (type
+      (user-defined-type (position 54:23 54:28) ArgTy (position 54:23 54:28))))) (
+    (return-type-desc (position 54:40 54:45)
+      (value-type (position 54:40 54:45) float)))
+    (block-function-body (position 54:46 59:2)
+      (if (position 55:5 57:6)
+        (binary-expr (position 55:8 55:32) &&
+          (type-test-expr is (position 55:8 55:18)
+            (simple-var-ref (position 55:8 55:9) a (position 55:8 55:9))
+            (value-type (position 55:13 55:18) float))
+          (type-test-expr is (position 55:22 55:32)
+            (simple-var-ref (position 55:22 55:23) b (position 55:22 55:23))
+            (value-type (position 55:27 55:32) float)))
+        (block-stmt (position 55:33 57:6)
+          (return (position 56:9 56:22)
+            (binary-expr (position 56:16 56:21) +
+              (simple-var-ref (position 56:16 56:17) a (position 56:16 56:17))
+              (simple-var-ref (position 56:20 56:21) b (position 56:20 56:21))))) ())
+      (block-stmt (position 58:5 59:2)
+        (return (position 58:5 58:15)
+          (unary-expr (position 58:12 58:14) -
+            (literal (position 58:13 58:14) 1))))))
+  (function (position 61:1 66:2) baz (position 61:10 61:13) (
+    (variable (position 61:14 61:21) a (position 61:20 61:21) (type
+      (user-defined-type (position 61:14 61:19) ArgTy (position 61:14 61:19))))
+    (variable (position 61:23 61:30) b (position 61:29 61:30) (type
+      (user-defined-type (position 61:23 61:28) ArgTy (position 61:23 61:28))))) (
+    (return-type-desc (position 61:40 61:50)
+      (union-type (position 61:40 61:50)
+        (value-type (position 61:40 61:46) string)
+        (value-type (position 61:47 61:50) int))))
+    (block-function-body (position 61:51 66:2)
+      (if (position 62:5 64:6)
+        (binary-expr (position 62:8 62:34) &&
+          (type-test-expr is (position 62:8 62:19)
+            (simple-var-ref (position 62:8 62:9) a (position 62:8 62:9))
+            (value-type (position 62:13 62:19) string))
+          (type-test-expr is (position 62:23 62:34)
+            (simple-var-ref (position 62:23 62:24) b (position 62:23 62:24))
+            (value-type (position 62:28 62:34) string)))
+        (block-stmt (position 62:35 64:6)
+          (return (position 63:9 63:22)
+            (binary-expr (position 63:16 63:21) +
+              (simple-var-ref (position 63:16 63:17) a (position 63:16 63:17))
+              (simple-var-ref (position 63:20 63:21) b (position 63:20 63:21))))) ())
+      (block-stmt (position 65:5 66:2)
+        (return (position 65:5 65:15)
+          (unary-expr (position 65:12 65:14) -
+            (literal (position 65:13 65:14) 1)))))))

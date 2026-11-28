@@ -1,17 +1,18 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (xmlns
-    (literal https:foo/bar) as bar)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (xmlns
-        (literal https:foo/baz) as bar)
-      (var-def
-        (variable f (type
-          (value-type xml)) (expr
-          (xml-element-literal bar:foo))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (xmlns (position 19:1 19:30)
+    (literal (position 19:7 19:22) https:foo/bar) as bar (position 19:26 19:29))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (xmlns (position 22:5 22:34)
+        (literal (position 22:11 22:26) https:foo/baz) as bar (position 22:30 22:33))
+      (var-def (position 23:5 23:39)
+        (variable (position 23:5 23:39) f (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (xml-element-literal (position 23:18 23:37) bar:foo))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) f (position 24:16 24:17))))))))

@@ -1,170 +1,175 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Counter
-    (variable n (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable current (type
-            (value-type int)) (expr
-            (field-based-access n
-              (simple-var-ref self)))))
-        (assignment
-          (field-based-access n
-            (simple-var-ref self))
-          (binary-expr +
-            (simple-var-ref current)
-            (literal 1)))
-        (if
-          (binary-expr >=
-            (simple-var-ref current)
-            (literal 3))
-          (block-stmt
-            (return
-              (literal <nil>))) ())
-        (block-stmt
-          (return
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (simple-var-ref current))))))))
-  (class-definition Doubler
-    (variable c (type
-      (user-defined-type Counter)) (expr
-      (new
-        (user-defined-type Counter) ())))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable r (type
-            (union-type
-              (record-type
-                (field value
-                  (value-type int)))
-              (value-type null))) (expr
-            (invocation next expr:
-              (field-based-access c
-                (simple-var-ref self)) ()))))
-        (if
-          (type-test-expr is
-            (simple-var-ref r)
-            (record-type
-              (field value
-                (value-type int))))
-          (block-stmt
-            (return
-              (mapping-constructor-expr
-                (key-value
-                  (literal value)
-                  (binary-expr *
-                    (field-based-access value
-                      (simple-var-ref r))
-                    (literal 2)))))) ())
-        (block-stmt
-          (return
-            (literal <nil>))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable doubled (type
-          (stream-type
-            (value-type int)
-            (value-type null))) (expr
-          (new (
-            (new
-              (user-defined-type Doubler) ()))))))
-      (var-def
-        (variable r1 (type
-          (union-type
-            (record-type
-              (field value
-                (value-type int)))
-            (value-type null))) (expr
-          (invocation next expr:
-            (simple-var-ref doubled) ()))))
-      (if
-        (type-test-expr is
-          (simple-var-ref r1)
-          (record-type
-            (field value
-              (value-type int))))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref r1)))))) ())
-      (block-stmt
-        (var-def
-          (variable r2 (type
-            (union-type
-              (record-type
-                (field value
-                  (value-type int)))
-              (value-type null))) (expr
-            (invocation next expr:
-              (simple-var-ref doubled) ()))))
-        (if
-          (type-test-expr is
-            (simple-var-ref r2)
-            (record-type
-              (field value
-                (value-type int))))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (field-based-access value
-                  (simple-var-ref r2)))))) ())
-        (block-stmt
-          (var-def
-            (variable r3 (type
-              (union-type
-                (record-type
-                  (field value
-                    (value-type int)))
-                (value-type null))) (expr
-              (invocation next expr:
-                (simple-var-ref doubled) ()))))
-          (if
-            (type-test-expr is
-              (simple-var-ref r3)
-              (record-type
-                (field value
-                  (value-type int))))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (field-based-access value
-                    (simple-var-ref r3)))))) ())
-          (block-stmt
-            (var-def
-              (variable r4 (type
-                (union-type
-                  (record-type
-                    (field value
-                      (value-type int)))
-                  (value-type null))) (expr
-                (invocation next expr:
-                  (simple-var-ref doubled) ()))))
-            (if
-              (type-test-expr is
-                (simple-var-ref r4)
-                (value-type null))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (literal done))))) ())
-            (block-stmt)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 30:2) Counter (position 19:7 19:14)
+    (variable (position 20:5 20:15) n (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)) (expr
+      (literal (position 20:13 20:14) 0)))
+    (function (position 22:5 29:6) next (position 22:30 22:34) () (
+      (return-type-desc (position 22:45 22:71)
+        (union-type (position 22:45 22:71)
+          (record-type (position 22:45 22:68)
+            (field (position 22:55 22:65) value
+              (value-type (position 22:55 22:58) int)))
+          (value-type (position 22:69 22:71) null))))
+      (block-function-body (position 22:72 29:6)
+        (var-def (position 23:9 23:30)
+          (variable (position 23:9 23:30) current (position 23:13 23:20) (type
+            (value-type (position 23:9 23:12) int)) (expr
+            (field-based-access (position 23:23 23:29) n (position 23:28 23:29)
+              (simple-var-ref (position 23:23 23:27) self (position 23:23 23:27))))))
+        (assignment (position 24:9 24:30)
+          (field-based-access (position 24:9 24:15) n (position 24:14 24:15)
+            (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+          (binary-expr (position 24:18 24:29) +
+            (simple-var-ref (position 24:18 24:25) current (position 24:18 24:25))
+            (literal (position 24:28 24:29) 1)))
+        (if (position 25:9 27:10)
+          (binary-expr (position 25:12 25:24) >=
+            (simple-var-ref (position 25:12 25:19) current (position 25:12 25:19))
+            (literal (position 25:23 25:24) 3))
+          (block-stmt (position 25:25 27:10)
+            (return (position 26:13 26:23)
+              (literal (position 26:20 26:22) <nil>))) ())
+        (block-stmt (position 28:9 29:6)
+          (return (position 28:9 28:33)
+            (mapping-constructor-expr (position 28:16 28:32)
+              (key-value (position 28:17 28:31)
+                (key (position 28:17 28:22)
+                  (literal (position 28:17 28:22) value))
+                (simple-var-ref (position 28:24 28:31) current (position 28:24 28:31)))))))))
+  (class-definition (position 32:1 42:2) Doubler (position 32:7 32:14)
+    (variable (position 33:5 33:31) c (position 33:13 33:14) (type
+      (user-defined-type (position 33:5 33:12) Counter (position 33:5 33:12))) (expr
+      (new (position 33:17 33:30)
+        (user-defined-type (position 33:21 33:28) Counter (position 33:21 33:28)) ())))
+    (function (position 35:5 41:6) next (position 35:30 35:34) () (
+      (return-type-desc (position 35:45 35:71)
+        (union-type (position 35:45 35:71)
+          (record-type (position 35:45 35:68)
+            (field (position 35:55 35:65) value
+              (value-type (position 35:55 35:58) int)))
+          (value-type (position 35:69 35:71) null))))
+      (block-function-body (position 35:72 41:6)
+        (var-def (position 36:9 36:54)
+          (variable (position 36:9 36:54) r (position 36:36 36:37) (type
+            (union-type (position 36:9 36:35)
+              (record-type (position 36:9 36:32)
+                (field (position 36:19 36:29) value
+                  (value-type (position 36:19 36:22) int)))
+              (value-type (position 36:33 36:35) null))) (expr
+            (invocation (position 36:40 36:53) next (position 36:47 36:51) expr:
+              (field-based-access (position 36:40 36:46) c (position 36:45 36:46)
+                (simple-var-ref (position 36:40 36:44) self (position 36:40 36:44))) ()))))
+        (if (position 37:9 39:10)
+          (type-test-expr is (position 37:12 37:40)
+            (simple-var-ref (position 37:12 37:13) r (position 37:12 37:13))
+            (record-type (position 37:17 37:40)
+              (field (position 37:27 37:37) value
+                (value-type (position 37:27 37:30) int))))
+          (block-stmt (position 37:41 39:10)
+            (return (position 38:13 38:41)
+              (mapping-constructor-expr (position 38:20 38:40)
+                (key-value (position 38:21 38:39)
+                  (key (position 38:21 38:26)
+                    (literal (position 38:21 38:26) value))
+                  (binary-expr (position 38:28 38:39) *
+                    (field-based-access (position 38:28 38:35) value (position 38:30 38:35)
+                      (simple-var-ref (position 38:28 38:29) r (position 38:28 38:29)))
+                    (literal (position 38:38 38:39) 2)))))) ())
+        (block-stmt (position 40:9 41:6)
+          (return (position 40:9 40:19)
+            (literal (position 40:16 40:18) <nil>))))))
+  (function (position 44:1 62:2) main (position 44:17 44:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:24 62:2)
+      (var-def (position 45:5 45:51)
+        (variable (position 45:5 45:51) doubled (position 45:21 45:28) (type
+          (stream-type (position 45:5 45:20)
+            (value-type (position 45:12 45:15) int)
+            (value-type (position 45:17 45:19) null))) (expr
+          (new (position 45:31 45:50) (
+            (new (position 45:36 45:49)
+              (user-defined-type (position 45:40 45:47) Doubler (position 45:40 45:47)) ()))))))
+      (var-def (position 46:5 46:52)
+        (variable (position 46:5 46:52) r1 (position 46:32 46:34) (type
+          (union-type (position 46:5 46:31)
+            (record-type (position 46:5 46:28)
+              (field (position 46:15 46:25) value
+                (value-type (position 46:15 46:18) int)))
+            (value-type (position 46:29 46:31) null))) (expr
+          (invocation (position 46:37 46:51) next (position 46:45 46:49) expr:
+            (simple-var-ref (position 46:37 46:44) doubled (position 46:37 46:44)) ()))))
+      (if (position 47:5 49:6)
+        (type-test-expr is (position 47:8 47:37)
+          (simple-var-ref (position 47:8 47:10) r1 (position 47:8 47:10))
+          (record-type (position 47:14 47:37)
+            (field (position 47:24 47:34) value
+              (value-type (position 47:24 47:27) int))))
+        (block-stmt (position 47:38 49:6)
+          (expression-stmt (position 48:9 48:30)
+            (invocation (position 48:9 48:29) io (position 48:9 48:11) println (position 48:12 48:19) (
+              (field-based-access (position 48:20 48:28) value (position 48:23 48:28)
+                (simple-var-ref (position 48:20 48:22) r1 (position 48:20 48:22))))))) ())
+      (block-stmt (position 50:5 62:2)
+        (var-def (position 50:5 50:52)
+          (variable (position 50:5 50:52) r2 (position 50:32 50:34) (type
+            (union-type (position 50:5 50:31)
+              (record-type (position 50:5 50:28)
+                (field (position 50:15 50:25) value
+                  (value-type (position 50:15 50:18) int)))
+              (value-type (position 50:29 50:31) null))) (expr
+            (invocation (position 50:37 50:51) next (position 50:45 50:49) expr:
+              (simple-var-ref (position 50:37 50:44) doubled (position 50:37 50:44)) ()))))
+        (if (position 51:5 53:6)
+          (type-test-expr is (position 51:8 51:37)
+            (simple-var-ref (position 51:8 51:10) r2 (position 51:8 51:10))
+            (record-type (position 51:14 51:37)
+              (field (position 51:24 51:34) value
+                (value-type (position 51:24 51:27) int))))
+          (block-stmt (position 51:38 53:6)
+            (expression-stmt (position 52:9 52:30)
+              (invocation (position 52:9 52:29) io (position 52:9 52:11) println (position 52:12 52:19) (
+                (field-based-access (position 52:20 52:28) value (position 52:23 52:28)
+                  (simple-var-ref (position 52:20 52:22) r2 (position 52:20 52:22))))))) ())
+        (block-stmt (position 54:5 62:2)
+          (var-def (position 54:5 54:52)
+            (variable (position 54:5 54:52) r3 (position 54:32 54:34) (type
+              (union-type (position 54:5 54:31)
+                (record-type (position 54:5 54:28)
+                  (field (position 54:15 54:25) value
+                    (value-type (position 54:15 54:18) int)))
+                (value-type (position 54:29 54:31) null))) (expr
+              (invocation (position 54:37 54:51) next (position 54:45 54:49) expr:
+                (simple-var-ref (position 54:37 54:44) doubled (position 54:37 54:44)) ()))))
+          (if (position 55:5 57:6)
+            (type-test-expr is (position 55:8 55:37)
+              (simple-var-ref (position 55:8 55:10) r3 (position 55:8 55:10))
+              (record-type (position 55:14 55:37)
+                (field (position 55:24 55:34) value
+                  (value-type (position 55:24 55:27) int))))
+            (block-stmt (position 55:38 57:6)
+              (expression-stmt (position 56:9 56:30)
+                (invocation (position 56:9 56:29) io (position 56:9 56:11) println (position 56:12 56:19) (
+                  (field-based-access (position 56:20 56:28) value (position 56:23 56:28)
+                    (simple-var-ref (position 56:20 56:22) r3 (position 56:20 56:22))))))) ())
+          (block-stmt (position 58:5 62:2)
+            (var-def (position 58:5 58:52)
+              (variable (position 58:5 58:52) r4 (position 58:32 58:34) (type
+                (union-type (position 58:5 58:31)
+                  (record-type (position 58:5 58:28)
+                    (field (position 58:15 58:25) value
+                      (value-type (position 58:15 58:18) int)))
+                  (value-type (position 58:29 58:31) null))) (expr
+                (invocation (position 58:37 58:51) next (position 58:45 58:49) expr:
+                  (simple-var-ref (position 58:37 58:44) doubled (position 58:37 58:44)) ()))))
+            (if (position 59:5 61:6)
+              (type-test-expr is (position 59:8 59:16)
+                (simple-var-ref (position 59:8 59:10) r4 (position 59:8 59:10))
+                (value-type (position 59:14 59:16) null))
+              (block-stmt (position 59:17 61:6)
+                (expression-stmt (position 60:9 60:28)
+                  (invocation (position 60:9 60:27) io (position 60:9 60:11) println (position 60:12 60:19) (
+                    (literal (position 60:20 60:26) done))))) ())
+            (block-stmt (position 59:5 62:2))))))))

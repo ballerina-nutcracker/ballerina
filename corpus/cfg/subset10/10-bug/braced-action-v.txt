@@ -1,141 +1,141 @@
 (Client
   ($remote$broken
     (bb0 () ()
-      (panic
-        (error-constructor-expr (
-          (literal remote panic))))
+      (panic (position 25:9 25:37)
+        (error-constructor-expr (position 25:15 25:36) (
+          (literal (position 25:21 25:35) remote panic))))
     )
   )
   ($remote$value
     (bb0 () ()
-      (return
-        (literal 7))
+      (return (position 21:9 21:18)
+        (literal (position 21:16 21:17) 7))
     )
   )
 )
 (helper
   (bb0 () ()
-    (return
-      (literal 5))
+    (return (position 30:5 30:14)
+      (literal (position 30:12 30:13) 5))
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable c (type
-        (user-defined-type Client)) (expr
-        (new ()))))
-    (var-def
-      (variable first (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation helper ())))))
-    (var-def
-      (variable trapped (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (trap-expr
-          (single-wait-action
-            (simple-var-ref first))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref trapped))))
-    (var-def
-      (variable second (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation helper ())))))
-    (var-def
-      (variable waited (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref second)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref waited))))
-    (var-def
-      (variable started (expr
-        (start-action
-          (invocation helper ())))))
-    (var-def
-      (variable startedValue (type
-        (value-type int)) (expr
-        (checked-expr
-          (single-wait-action
-            (simple-var-ref started))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref startedValue))))
-    (var-def
-      (variable remoteValue (type
-        (value-type int)) (expr
-        (remote-method-call value expr:
-          (simple-var-ref c) ()))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref remoteValue))))
-    (var-def
-      (variable third (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation helper ())))))
-    (var-def
-      (variable nested (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (trap-expr
-          (trap-expr
-            (single-wait-action
-              (simple-var-ref third)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nested))))
-    (var-def
-      (variable panicked (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (trap-expr
-          (remote-method-call broken expr:
-            (simple-var-ref c) ())))))
-    (type-test-expr is
-      (simple-var-ref panicked)
-      (error-type))
+    (var-def (position 34:5 34:20)
+      (variable (position 34:5 34:20) c (position 34:12 34:13) (type
+        (user-defined-type (position 34:5 34:11) Client (position 34:5 34:11))) (expr
+        (new (position 34:16 34:19) ()))))
+    (var-def (position 36:5 36:40)
+      (variable (position 36:5 36:40) first (position 36:17 36:22) (type
+        (constrained-type (position 36:5 36:16)
+          (builtin-ref-type (position 36:5 36:16) future)
+          (value-type (position 36:12 36:15) int))) (expr
+        (start-action (position 36:25 36:39)
+          (invocation (position 36:31 36:39) helper (position 36:31 36:37) ())))))
+    (var-def (position 37:5 37:43)
+      (variable (position 37:5 37:43) trapped (position 37:15 37:22) (type
+        (union-type (position 37:5 37:14)
+          (value-type (position 37:5 37:8) int)
+          (error-type (position 37:9 37:14)))) (expr
+        (trap-expr (position 37:25 37:42)
+          (single-wait-action (position 37:31 37:41)
+            (simple-var-ref (position 37:36 37:41) first (position 37:36 37:41)))))))
+    (expression-stmt (position 38:5 38:25)
+      (invocation (position 38:5 38:24) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:23) trapped (position 38:16 38:23)))))
+    (var-def (position 40:5 40:41)
+      (variable (position 40:5 40:41) second (position 40:17 40:23) (type
+        (constrained-type (position 40:5 40:16)
+          (builtin-ref-type (position 40:5 40:16) future)
+          (value-type (position 40:12 40:15) int))) (expr
+        (start-action (position 40:26 40:40)
+          (invocation (position 40:32 40:40) helper (position 40:32 40:38) ())))))
+    (var-def (position 41:5 41:38)
+      (variable (position 41:5 41:38) waited (position 41:15 41:21) (type
+        (union-type (position 41:5 41:14)
+          (value-type (position 41:5 41:8) int)
+          (error-type (position 41:9 41:14)))) (expr
+        (single-wait-action (position 41:25 41:36)
+          (simple-var-ref (position 41:30 41:36) second (position 41:30 41:36))))))
+    (expression-stmt (position 42:5 42:24)
+      (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:22) waited (position 42:16 42:22)))))
+    (var-def (position 44:5 44:36)
+      (variable (position 44:5 44:36) started (position 44:9 44:16) (expr
+        (start-action (position 44:20 44:34)
+          (invocation (position 44:26 44:34) helper (position 44:26 44:32) ())))))
+    (var-def (position 45:5 45:43)
+      (variable (position 45:5 45:43) startedValue (position 45:9 45:21) (type
+        (value-type (position 45:5 45:8) int)) (expr
+        (checked-expr (position 45:24 45:42)
+          (single-wait-action (position 45:30 45:42)
+            (simple-var-ref (position 45:35 45:42) started (position 45:35 45:42)))))))
+    (expression-stmt (position 46:5 46:30)
+      (invocation (position 46:5 46:29) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (simple-var-ref (position 46:16 46:28) startedValue (position 46:16 46:28)))))
+    (var-def (position 48:5 48:36)
+      (variable (position 48:5 48:36) remoteValue (position 48:9 48:20) (type
+        (value-type (position 48:5 48:8) int)) (expr
+        (remote-method-call (position 48:24 48:34) value (position 48:27 48:32) expr:
+          (simple-var-ref (position 48:24 48:25) c (position 48:24 48:25)) ()))))
+    (expression-stmt (position 49:5 49:29)
+      (invocation (position 49:5 49:28) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:27) remoteValue (position 49:16 49:27)))))
+    (var-def (position 51:5 51:40)
+      (variable (position 51:5 51:40) third (position 51:17 51:22) (type
+        (constrained-type (position 51:5 51:16)
+          (builtin-ref-type (position 51:5 51:16) future)
+          (value-type (position 51:12 51:15) int))) (expr
+        (start-action (position 51:25 51:39)
+          (invocation (position 51:31 51:39) helper (position 51:31 51:37) ())))))
+    (var-def (position 52:5 52:49)
+      (variable (position 52:5 52:49) nested (position 52:15 52:21) (type
+        (union-type (position 52:5 52:14)
+          (value-type (position 52:5 52:8) int)
+          (error-type (position 52:9 52:14)))) (expr
+        (trap-expr (position 52:24 52:48)
+          (trap-expr (position 52:30 52:47)
+            (single-wait-action (position 52:36 52:46)
+              (simple-var-ref (position 52:41 52:46) third (position 52:41 52:46))))))))
+    (expression-stmt (position 53:5 53:24)
+      (invocation (position 53:5 53:23) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:22) nested (position 53:16 53:22)))))
+    (var-def (position 55:5 55:45)
+      (variable (position 55:5 55:45) panicked (position 55:15 55:23) (type
+        (union-type (position 55:5 55:14)
+          (value-type (position 55:5 55:8) int)
+          (error-type (position 55:9 55:14)))) (expr
+        (trap-expr (position 55:26 55:44)
+          (remote-method-call (position 55:32 55:43) broken (position 55:35 55:41) expr:
+            (simple-var-ref (position 55:32 55:33) c (position 55:32 55:33)) ())))))
+    (type-test-expr is (position 56:8 56:25)
+      (simple-var-ref (position 56:8 56:16) panicked (position 56:8 56:16))
+      (error-type (position 56:20 56:25)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.error message (
-          (simple-var-ref panicked))))))
+    (expression-stmt (position 57:9 57:40)
+      (invocation (position 57:9 57:39) io (position 57:9 57:11) println (position 57:12 57:19) (
+        (invocation (position 57:20 57:38) lang.error (position 57:20 57:38) message (position 57:29 57:36) (
+          (simple-var-ref (position 57:20 57:28) panicked (position 57:20 57:28)))))))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable checked (type
-        (value-type int)) (expr
-        (checked-expr
-          (trap-expr
-            (remote-method-call value expr:
-              (simple-var-ref c) ()))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref checked))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr *
-          (group-expr
-            (binary-expr +
-              (literal 1)
-              (literal 2)))
-          (literal 3)))))
+    (var-def (position 60:5 60:45)
+      (variable (position 60:5 60:45) checked (position 60:9 60:16) (type
+        (value-type (position 60:5 60:8) int)) (expr
+        (checked-expr (position 60:19 60:44)
+          (trap-expr (position 60:26 60:43)
+            (remote-method-call (position 60:32 60:42) value (position 60:35 60:40) expr:
+              (simple-var-ref (position 60:32 60:33) c (position 60:32 60:33)) ()))))))
+    (expression-stmt (position 61:5 61:25)
+      (invocation (position 61:5 61:24) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (simple-var-ref (position 61:16 61:23) checked (position 61:16 61:23)))))
+    (expression-stmt (position 64:5 64:29)
+      (invocation (position 64:5 64:28) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (binary-expr (position 64:16 64:27) *
+          (group-expr (position 64:16 64:23)
+            (binary-expr (position 64:17 64:22) +
+              (literal (position 64:17 64:18) 1)
+              (literal (position 64:21 64:22) 2)))
+          (literal (position 64:26 64:27) 3)))))
   )
 )

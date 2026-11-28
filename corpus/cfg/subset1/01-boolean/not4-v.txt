@@ -1,31 +1,31 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printBoolean ()))
+    (expression-stmt (position 22:5 22:20)
+      (invocation (position 22:5 22:19) printBoolean (position 22:5 22:17) ()))
   )
 )
 (printBoolean
   (bb0 () (bb1)
-    (unary-expr !
-      (literal false))
+    (unary-expr (position 27:8 27:14) !
+      (literal (position 27:9 27:14) false))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 28:9 28:23)
+      (invocation (position 28:9 28:22) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (literal (position 28:20 28:21) 1))))
   )
   (bb2 (bb1) (bb3 bb4)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (literal false))))
-    (unary-expr !
-      (simple-var-ref b))
+    (var-def (position 30:5 30:23)
+      (variable (position 30:5 30:23) b (position 30:13 30:14) (type
+        (value-type (position 30:5 30:12) boolean)) (expr
+        (literal (position 30:17 30:22) false))))
+    (unary-expr (position 31:8 31:10) !
+      (simple-var-ref (position 31:9 31:10) b (position 31:9 31:10)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal 2))))
+    (expression-stmt (position 32:9 32:23)
+      (invocation (position 32:9 32:22) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (literal (position 32:20 32:21) 2))))
   )
   (bb4 (bb3 bb2) ())
 )

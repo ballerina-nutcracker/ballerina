@@ -1,30 +1,31 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Greeting
-    (finite-type
-      (literal hello world)))
-  (const GREETING () (
-    (string-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:29) Greeting (position 19:6 19:14)
+    (finite-type (position 19:15 19:28)
+      (literal (position 19:15 19:28) hello world)))
+  (const (position 21:1 21:44) GREETING (position 21:7 21:15) () (
+    (string-template-literal (position 21:18 21:43)
       (template-string "hello ")
-      (literal world)
+      (literal (position 21:34 21:41) world)
       (template-string ""))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable g (type
-          (user-defined-type Greeting)) (expr
-          (string-template-literal
+  (function (position 23:1 28:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 28:2)
+      (var-def (position 24:5 24:44)
+        (variable (position 24:5 24:44) g (position 24:14 24:15) (type
+          (user-defined-type (position 24:5 24:13) Greeting (position 24:5 24:13))) (expr
+          (string-template-literal (position 24:18 24:43)
             (template-string "hello ")
-            (literal world)
+            (literal (position 24:34 24:41) world)
             (template-string "")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref g))))
-      (assignment
-        (simple-var-ref g)
-        (simple-var-ref GREETING))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref GREETING)))))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) g (position 25:16 25:17)))))
+      (assignment (position 26:5 26:18)
+        (simple-var-ref (position 26:5 26:6) g (position 26:5 26:6))
+        (simple-var-ref (position 26:9 26:17) GREETING (position 26:9 26:17)))
+      (expression-stmt (position 27:5 27:26)
+        (invocation (position 27:5 27:25) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:24) GREETING (position 27:16 27:24))))))))

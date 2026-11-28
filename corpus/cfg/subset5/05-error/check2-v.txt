@@ -1,8 +1,8 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (checked-expr
-          (literal 1)))))
+    (expression-stmt (position 19:5 19:25)
+      (invocation (position 19:5 19:24) io (position 19:5 19:7) println (position 19:8 19:15) (
+        (checked-expr (position 19:16 19:23)
+          (literal (position 19:22 19:23) 1)))))
   )
 )

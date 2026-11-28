@@ -1,153 +1,153 @@
 (d
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal ))))
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Signed8))
+    (var-def (position 43:5 43:19)
+      (variable (position 43:5 43:19) s (position 43:12 43:13) (type
+        (value-type (position 43:5 43:11) string)) (expr
+        (literal (position 43:16 43:18) ))))
+    (type-test-expr is (position 44:8 44:24)
+      (simple-var-ref (position 44:8 44:9) n (position 44:8 44:9))
+      (user-defined-type (position 44:13 44:24) int (position 44:13 44:16) Signed8 (position 44:17 44:24)))
   )
   (bb1 (bb0) (bb2)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal s8))
+    (compound-assignment (position 45:9 45:19) +
+      (simple-var-ref (position 45:9 45:10) s (position 45:9 45:10))
+      (literal (position 45:14 45:18) s8))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Signed16))
+    (type-test-expr is (position 47:8 47:25)
+      (simple-var-ref (position 47:8 47:9) n (position 47:8 47:9))
+      (user-defined-type (position 47:13 47:25) int (position 47:13 47:16) Signed16 (position 47:17 47:25)))
   )
   (bb3 (bb2) (bb4)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal s16))
+    (compound-assignment (position 48:9 48:20) +
+      (simple-var-ref (position 48:9 48:10) s (position 48:9 48:10))
+      (literal (position 48:14 48:19) s16))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Signed32))
+    (type-test-expr is (position 50:8 50:25)
+      (simple-var-ref (position 50:8 50:9) n (position 50:8 50:9))
+      (user-defined-type (position 50:13 50:25) int (position 50:13 50:16) Signed32 (position 50:17 50:25)))
   )
   (bb5 (bb4) (bb6)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal s32))
+    (compound-assignment (position 51:9 51:20) +
+      (simple-var-ref (position 51:9 51:10) s (position 51:9 51:10))
+      (literal (position 51:14 51:19) s32))
   )
   (bb6 (bb5 bb4) (bb7 bb8)
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Unsigned8))
+    (type-test-expr is (position 53:8 53:26)
+      (simple-var-ref (position 53:8 53:9) n (position 53:8 53:9))
+      (user-defined-type (position 53:13 53:26) int (position 53:13 53:16) Unsigned8 (position 53:17 53:26)))
   )
   (bb7 (bb6) (bb8)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal u8))
+    (compound-assignment (position 54:9 54:19) +
+      (simple-var-ref (position 54:9 54:10) s (position 54:9 54:10))
+      (literal (position 54:14 54:18) u8))
   )
   (bb8 (bb7 bb6) (bb9 bb10)
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Unsigned16))
+    (type-test-expr is (position 56:8 56:27)
+      (simple-var-ref (position 56:8 56:9) n (position 56:8 56:9))
+      (user-defined-type (position 56:13 56:27) int (position 56:13 56:16) Unsigned16 (position 56:17 56:27)))
   )
   (bb9 (bb8) (bb10)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal u16))
+    (compound-assignment (position 57:9 57:20) +
+      (simple-var-ref (position 57:9 57:10) s (position 57:9 57:10))
+      (literal (position 57:14 57:19) u16))
   )
   (bb10 (bb9 bb8) (bb11 bb12)
-    (type-test-expr is
-      (simple-var-ref n)
-      (user-defined-type int Unsigned32))
+    (type-test-expr is (position 59:8 59:27)
+      (simple-var-ref (position 59:8 59:9) n (position 59:8 59:9))
+      (user-defined-type (position 59:13 59:27) int (position 59:13 59:16) Unsigned32 (position 59:17 59:27)))
   )
   (bb11 (bb10) (bb12)
-    (compound-assignment +
-      (simple-var-ref s)
-      (literal u32))
+    (compound-assignment (position 60:9 60:20) +
+      (simple-var-ref (position 60:9 60:10) s (position 60:9 60:10))
+      (literal (position 60:14 60:19) u32))
   )
   (bb12 (bb11 bb10) (bb13 bb14)
-    (binary-expr ==
-      (simple-var-ref s)
-      (literal ))
+    (binary-expr (position 62:8 62:15) ==
+      (simple-var-ref (position 62:8 62:9) s (position 62:8 62:9))
+      (literal (position 62:13 62:15) ))
   )
   (bb13 (bb12) (bb14)
-    (assignment
-      (simple-var-ref s)
-      (literal int))
+    (assignment (position 63:9 63:19)
+      (simple-var-ref (position 63:9 63:10) s (position 63:9 63:10))
+      (literal (position 63:13 63:18) int))
   )
   (bb14 (bb13 bb12) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref s))))
+    (expression-stmt (position 65:5 65:19)
+      (invocation (position 65:5 65:18) io (position 65:5 65:7) println (position 65:8 65:15) (
+        (simple-var-ref (position 65:16 65:17) s (position 65:16 65:17)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation d (
-        (literal 0))))
-    (expression-stmt
-      (invocation d (
-        (literal 1))))
-    (expression-stmt
-      (invocation d (
-        (literal 127))))
-    (expression-stmt
-      (invocation d (
-        (literal 128))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 1)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 127)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 128)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 129)))))
-    (expression-stmt
-      (invocation d (
-        (literal 255))))
-    (expression-stmt
-      (invocation d (
-        (literal 32767))))
-    (expression-stmt
-      (invocation d (
-        (literal 65535))))
-    (expression-stmt
-      (invocation d (
-        (literal 65536))))
-    (expression-stmt
-      (invocation d (
-        (literal 2147483647))))
-    (expression-stmt
-      (invocation d (
-        (literal 2147483648))))
-    (expression-stmt
-      (invocation d (
-        (literal 4294967295))))
-    (expression-stmt
-      (invocation d (
-        (literal 4294967296))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 32768)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 32769)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 2147483648)))))
-    (expression-stmt
-      (invocation d (
-        (unary-expr -
-          (literal 2147483649)))))
+    (expression-stmt (position 20:5 20:10)
+      (invocation (position 20:5 20:9) d (position 20:5 20:6) (
+        (literal (position 20:7 20:8) 0))))
+    (expression-stmt (position 21:5 21:10)
+      (invocation (position 21:5 21:9) d (position 21:5 21:6) (
+        (literal (position 21:7 21:8) 1))))
+    (expression-stmt (position 22:5 22:12)
+      (invocation (position 22:5 22:11) d (position 22:5 22:6) (
+        (literal (position 22:7 22:10) 127))))
+    (expression-stmt (position 23:5 23:12)
+      (invocation (position 23:5 23:11) d (position 23:5 23:6) (
+        (literal (position 23:7 23:10) 128))))
+    (expression-stmt (position 24:5 24:11)
+      (invocation (position 24:5 24:10) d (position 24:5 24:6) (
+        (unary-expr (position 24:7 24:9) -
+          (literal (position 24:8 24:9) 1)))))
+    (expression-stmt (position 25:5 25:13)
+      (invocation (position 25:5 25:12) d (position 25:5 25:6) (
+        (unary-expr (position 25:7 25:11) -
+          (literal (position 25:8 25:11) 127)))))
+    (expression-stmt (position 26:5 26:13)
+      (invocation (position 26:5 26:12) d (position 26:5 26:6) (
+        (unary-expr (position 26:7 26:11) -
+          (literal (position 26:8 26:11) 128)))))
+    (expression-stmt (position 27:5 27:13)
+      (invocation (position 27:5 27:12) d (position 27:5 27:6) (
+        (unary-expr (position 27:7 27:11) -
+          (literal (position 27:8 27:11) 129)))))
+    (expression-stmt (position 28:5 28:12)
+      (invocation (position 28:5 28:11) d (position 28:5 28:6) (
+        (literal (position 28:7 28:10) 255))))
+    (expression-stmt (position 29:5 29:15)
+      (invocation (position 29:5 29:14) d (position 29:5 29:6) (
+        (literal (position 29:7 29:13) 32767))))
+    (expression-stmt (position 30:5 30:15)
+      (invocation (position 30:5 30:14) d (position 30:5 30:6) (
+        (literal (position 30:7 30:13) 65535))))
+    (expression-stmt (position 31:5 31:16)
+      (invocation (position 31:5 31:15) d (position 31:5 31:6) (
+        (literal (position 31:7 31:14) 65536))))
+    (expression-stmt (position 32:5 32:19)
+      (invocation (position 32:5 32:18) d (position 32:5 32:6) (
+        (literal (position 32:7 32:17) 2147483647))))
+    (expression-stmt (position 33:5 33:19)
+      (invocation (position 33:5 33:18) d (position 33:5 33:6) (
+        (literal (position 33:7 33:17) 2147483648))))
+    (expression-stmt (position 34:5 34:19)
+      (invocation (position 34:5 34:18) d (position 34:5 34:6) (
+        (literal (position 34:7 34:17) 4294967295))))
+    (expression-stmt (position 35:5 35:20)
+      (invocation (position 35:5 35:19) d (position 35:5 35:6) (
+        (literal (position 35:7 35:18) 4294967296))))
+    (expression-stmt (position 36:5 36:16)
+      (invocation (position 36:5 36:15) d (position 36:5 36:6) (
+        (unary-expr (position 36:7 36:14) -
+          (literal (position 36:8 36:14) 32768)))))
+    (expression-stmt (position 37:5 37:16)
+      (invocation (position 37:5 37:15) d (position 37:5 37:6) (
+        (unary-expr (position 37:7 37:14) -
+          (literal (position 37:8 37:14) 32769)))))
+    (expression-stmt (position 38:5 38:20)
+      (invocation (position 38:5 38:19) d (position 38:5 38:6) (
+        (unary-expr (position 38:7 38:18) -
+          (literal (position 38:8 38:18) 2147483648)))))
+    (expression-stmt (position 39:5 39:20)
+      (invocation (position 39:5 39:19) d (position 39:5 39:6) (
+        (unary-expr (position 39:7 39:18) -
+          (literal (position 39:8 39:18) 2147483649)))))
   )
 )

@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 2)]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (expression-stmt
-      (invocation lang.array removeAll (
-        (simple-var-ref arr))))
+    (var-def (position 18:5 18:25)
+      (variable (position 18:5 18:25) arr (position 18:12 18:15) (type
+        (array-type (position 18:5 18:11)
+          (value-type (position 18:5 18:8) int) dimensions: 1 ([
+          (literal (position 18:9 18:10) 2)]))) (expr
+        (list-constructor-expr (position 18:18 18:24)
+          (literal (position 18:19 18:20) 1)
+          (literal (position 18:22 18:23) 2)))))
+    (expression-stmt (position 19:5 19:21)
+      (invocation (position 19:5 19:20) lang.array (position 19:5 19:20) removeAll (position 19:9 19:18) (
+        (simple-var-ref (position 19:5 19:8) arr (position 19:5 19:8)))))
   )
 )

@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (function-type () (
-          (value-type int)))) (expr
-        (simple-var-ref moduleLevelLambda))))
+    (var-def (position 23:9 23:55)
+      (variable (position 23:9 23:55) _ (position 23:33 23:34) (type
+        (function-type (position 23:9 23:32) () (
+          (value-type (position 23:29 23:32) int)))) (expr
+        (simple-var-ref (position 23:37 23:54) moduleLevelLambda (position 23:37 23:54)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (literal 50))
+    (return (position 18:5 18:15)
+      (literal (position 18:12 18:14) 50))
   )
 )

@@ -1,44 +1,45 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field value
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable rs (type
-          (array-type
-            (user-defined-type R) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (binary-expr ...
-          (literal 0)
-          (literal 9))
-        (block-stmt
-          (var-def
-            (variable f (type
-              (record-type
-                (field value
-                  (value-type int)
-                  (simple-var-ref i)))) (expr
-              (mapping-constructor-expr))))
-          (expression-stmt
-            (invocation push expr:
-              (simple-var-ref rs) (
-              (simple-var-ref f))))))
-      (foreach
-        (var-def
-          (variable r (type
-            (user-defined-type R))))
-        (simple-var-ref rs)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref r))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) R (position 19:6 19:7)
+    (record-type (position 19:8 21:3)
+      (field (position 20:5 20:15) value
+        (value-type (position 20:5 20:8) int))))
+  (function (position 23:1 41:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 41:2)
+      (var-def (position 24:5 24:17)
+        (variable (position 24:5 24:17) rs (position 24:9 24:11) (type
+          (array-type (position 24:5 24:8)
+            (user-defined-type (position 24:5 24:6) R (position 24:5 24:6)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 24:14 24:16)))))
+      (foreach (position 25:5 28:6)
+        (var-def (position 25:13 25:18)
+          (variable (position 25:13 25:18) i (position 25:17 25:18) (type
+            (value-type (position 25:13 25:16) int))))
+        (binary-expr (position 25:22 25:29) ...
+          (literal (position 25:22 25:23) 0)
+          (literal (position 25:28 25:29) 9))
+        (block-stmt (position 25:30 28:6)
+          (var-def (position 26:9 26:42)
+            (variable (position 26:9 26:42) f (position 26:35 26:36) (type
+              (record-type (position 26:9 26:34)
+                (field (position 26:18 26:32) value
+                  (value-type (position 26:18 26:21) int)
+                  (simple-var-ref (position 26:30 26:31) i (position 26:30 26:31))))) (expr
+              (mapping-constructor-expr (position 26:39 26:41)))))
+          (expression-stmt (position 27:9 27:20)
+            (invocation (position 27:9 27:19) push (position 27:12 27:16) expr:
+              (simple-var-ref (position 27:9 27:11) rs (position 27:9 27:11)) (
+              (simple-var-ref (position 27:17 27:18) f (position 27:17 27:18)))))))
+      (foreach (position 29:5 40:6)
+        (var-def (position 29:13 29:16)
+          (variable (position 29:13 29:16) r (position 29:15 29:16) (type
+            (user-defined-type (position 29:13 29:14) R (position 29:13 29:14)))))
+        (simple-var-ref (position 29:20 29:22) rs (position 29:20 29:22))
+        (block-stmt (position 29:23 40:6)
+          (expression-stmt (position 30:9 30:29)
+            (invocation (position 30:9 30:28) io (position 30:9 30:11) println (position 30:12 30:19) (
+              (field-based-access (position 30:20 30:27) value (position 30:22 30:27)
+                (simple-var-ref (position 30:20 30:21) r (position 30:20 30:21)))))))))))

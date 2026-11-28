@@ -1,69 +1,73 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition NumberIterator
-    (variable items (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))) (expr
-      (list-constructor-expr
-        (literal 1)
-        (literal 2)
-        (literal 3))))
-    (variable idx (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function next () (
-      (union-type
-        (record-type
-          (field value
-            (value-type int)))
-        (value-type null)))
-      (block-function-body
-        (if
-          (binary-expr >=
-            (field-based-access idx
-              (simple-var-ref self))
-            (literal 3))
-          (block-stmt
-            (return
-              (literal <nil>))) ())
-        (block-stmt
-          (var-def
-            (variable val (type
-              (value-type int)) (expr
-              (index-based-access
-                (field-based-access items
-                  (simple-var-ref self))
-                (field-based-access idx
-                  (simple-var-ref self))))))
-          (compound-assignment +
-            (field-based-access idx
-              (simple-var-ref self))
-            (literal 1))
-          (return
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (simple-var-ref val))))))))
-  (class-definition NumberGenerator
-    (function iterator () (
-      (user-defined-type NumberIterator))
-      (block-function-body
-        (return
-          (new ())))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable gen (type
-          (user-defined-type NumberGenerator)) (expr
-          (new ()))))
-      (foreach
-        (var-def
-          (variable val (type
-            (value-type int))))
-        (simple-var-ref gen)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref val)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 31:2) NumberIterator (position 19:7 19:21)
+    (variable (position 20:5 20:29) items (position 20:11 20:16) (type
+      (array-type (position 20:5 20:10)
+        (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 20:19 20:28)
+        (literal (position 20:20 20:21) 1)
+        (literal (position 20:23 20:24) 2)
+        (literal (position 20:26 20:27) 3))))
+    (variable (position 21:5 21:17) idx (position 21:9 21:12) (type
+      (value-type (position 21:5 21:8) int)) (expr
+      (literal (position 21:15 21:16) 0)))
+    (function (position 23:5 30:6) next (position 23:21 23:25) () (
+      (return-type-desc (position 23:36 23:58)
+        (union-type (position 23:36 23:58)
+          (record-type (position 23:36 23:57)
+            (field (position 23:45 23:55) value
+              (value-type (position 23:45 23:48) int)))
+          (value-type (position 23:57 23:58) null))))
+      (block-function-body (position 23:59 30:6)
+        (if (position 24:9 26:10)
+          (binary-expr (position 24:12 24:25) >=
+            (field-based-access (position 24:12 24:20) idx (position 24:17 24:20)
+              (simple-var-ref (position 24:12 24:16) self (position 24:12 24:16)))
+            (literal (position 24:24 24:25) 3))
+          (block-stmt (position 24:26 26:10)
+            (return (position 25:13 25:23)
+              (literal (position 25:20 25:22) <nil>))) ())
+        (block-stmt (position 27:9 30:6)
+          (var-def (position 27:9 27:40)
+            (variable (position 27:9 27:40) val (position 27:13 27:16) (type
+              (value-type (position 27:9 27:12) int)) (expr
+              (index-based-access (position 27:19 27:39)
+                (field-based-access (position 27:19 27:29) items (position 27:24 27:29)
+                  (simple-var-ref (position 27:19 27:23) self (position 27:19 27:23)))
+                (field-based-access (position 27:30 27:38) idx (position 27:35 27:38)
+                  (simple-var-ref (position 27:30 27:34) self (position 27:30 27:34)))))))
+          (compound-assignment (position 28:9 28:23) +
+            (field-based-access (position 28:9 28:17) idx (position 28:14 28:17)
+              (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)))
+            (literal (position 28:21 28:22) 1))
+          (return (position 29:9 29:29)
+            (mapping-constructor-expr (position 29:16 29:28)
+              (key-value (position 29:17 29:27)
+                (key (position 29:17 29:22)
+                  (literal (position 29:17 29:22) value))
+                (simple-var-ref (position 29:24 29:27) val (position 29:24 29:27)))))))))
+  (class-definition (position 33:1 38:2) NumberGenerator (position 33:7 33:22)
+    (function (position 35:5 37:6) iterator (position 35:21 35:29) () (
+      (return-type-desc (position 35:40 35:54)
+        (user-defined-type (position 35:40 35:54) NumberIterator (position 35:40 35:54))))
+      (block-function-body (position 35:55 37:6)
+        (return (position 36:9 36:20)
+          (new (position 36:16 36:19) ())))))
+  (function (position 40:1 47:2) main (position 40:17 40:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:24 47:2)
+      (var-def (position 41:5 41:31)
+        (variable (position 41:5 41:31) gen (position 41:21 41:24) (type
+          (user-defined-type (position 41:5 41:20) NumberGenerator (position 41:5 41:20))) (expr
+          (new (position 41:27 41:30) ()))))
+      (foreach (position 42:5 46:6)
+        (var-def (position 42:13 42:20)
+          (variable (position 42:13 42:20) val (position 42:17 42:20) (type
+            (value-type (position 42:13 42:16) int))))
+        (simple-var-ref (position 42:24 42:27) gen (position 42:24 42:27))
+        (block-stmt (position 42:28 46:6)
+          (expression-stmt (position 43:9 43:25)
+            (invocation (position 43:9 43:24) io (position 43:9 43:11) println (position 43:12 43:19) (
+              (simple-var-ref (position 43:20 43:23) val (position 43:20 43:23))))))))))

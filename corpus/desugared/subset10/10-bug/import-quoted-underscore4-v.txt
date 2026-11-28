@@ -1,9 +1,10 @@
-(package
-  (import-package ballerina io (as _))
-  (import-package ballerina log (as _))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation _ println (
-          (literal quoted alias preserved)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:27) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as _ (position 17:24 17:26)))
+  (import-package (position 18:1 18:27) ballerina (position 18:8 18:18) log (position 18:18 18:21) (as _ (position 18:25 18:26)))
+  (function (position 20:1 22:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 22:2)
+      (expression-stmt (position 21:5 21:42)
+        (invocation (position 21:5 21:41) _ (position 21:5 21:7) println (position 21:8 21:15) (
+          (literal (position 21:16 21:40) quoted alias preserved)))))))

@@ -1,190 +1,198 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation wildcardGuard (
-          (literal 1))))
-      (expression-stmt
-        (invocation wildcardGuardError (
-          (error-constructor-expr (
-            (literal e))))))
-      (expression-stmt
-        (invocation wildcardGuardError (
-          (literal 1))))
-      (expression-stmt
-        (invocation constGuard (
-          (literal a))))
-      (expression-stmt
-        (invocation constGuard (
-          (literal 5))))
-      (expression-stmt
-        (invocation intGuard (
-          (literal 1))))
-      (expression-stmt
-        (invocation intGuard (
-          (literal x))))
-      (expression-stmt
-        (invocation typeTestGuard (
-          (literal 1))))
-      (expression-stmt
-        (invocation sideEffectGuard (
-          (literal 1))))
-      (expression-stmt
-        (invocation sideEffectGuard (
-          (literal 2))))))
-  (function wildcardGuard (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (import-package (position unknown) ballerina (position 54:16 54:26) lang (position 54:16 54:26) string (position 54:16 54:26) (as lang.string (position 54:16 54:26)))
+  (function (position 20:1 32:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 32:2)
+      (expression-stmt (position 21:5 21:22)
+        (invocation (position 21:5 21:21) wildcardGuard (position 21:5 21:18) (
+          (literal (position 21:19 21:20) 1))))
+      (expression-stmt (position 22:5 22:36)
+        (invocation (position 22:5 22:35) wildcardGuardError (position 22:5 22:23) (
+          (error-constructor-expr (position 22:24 22:34) (
+            (literal (position 22:30 22:33) e))))))
+      (expression-stmt (position 23:5 23:27)
+        (invocation (position 23:5 23:26) wildcardGuardError (position 23:5 23:23) (
+          (literal (position 23:24 23:25) 1))))
+      (expression-stmt (position 24:5 24:21)
+        (invocation (position 24:5 24:20) constGuard (position 24:5 24:15) (
+          (literal (position 24:16 24:19) a))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) constGuard (position 25:5 25:15) (
+          (literal (position 25:16 25:17) 5))))
+      (expression-stmt (position 26:5 26:17)
+        (invocation (position 26:5 26:16) intGuard (position 26:5 26:13) (
+          (literal (position 26:14 26:15) 1))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) intGuard (position 27:5 27:13) (
+          (literal (position 27:14 27:17) x))))
+      (expression-stmt (position 28:5 28:22)
+        (invocation (position 28:5 28:21) typeTestGuard (position 28:5 28:18) (
+          (literal (position 28:19 28:20) 1))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) sideEffectGuard (position 29:5 29:20) (
+          (literal (position 29:21 29:22) 1))))
+      (expression-stmt (position 31:5 31:24)
+        (invocation (position 31:5 31:23) sideEffectGuard (position 31:5 31:20) (
+          (literal (position 31:21 31:22) 2))))))
+  (function (position 34:1 40:2) wildcardGuard (position 34:10 34:23) (
+    (variable (position 34:24 34:35) v (position 34:34 34:35) (type
+      (union-type (position 34:24 34:33)
+        (value-type (position 34:24 34:27) int)
+        (error-type (position 34:28 34:33)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:37 40:2)
+      (match (position 35:5 39:6)
+        (simple-var-ref (position 35:11 35:12) v (position 35:11 35:12))
+        (match-clause (position 36:9 38:10)
+          (wildcard-match-pattern (position 36:9 36:10))
           (match-guard
-            (binary-expr ==
-              (binary-expr +
-                (simple-var-ref v)
-                (literal 1))
-              (literal 2)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal one)))))))))
-  (function wildcardGuardError (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+            (binary-expr (position 36:14 36:24) ==
+              (binary-expr (position 36:14 36:19) +
+                (simple-var-ref (position 36:14 36:15) v (position 36:14 36:15))
+                (literal (position 36:18 36:19) 1))
+              (literal (position 36:23 36:24) 2)))
+          (block-stmt (position 36:28 38:10)
+            (expression-stmt (position 37:13 37:31)
+              (invocation (position 37:13 37:30) io (position 37:13 37:15) println (position 37:16 37:23) (
+                (literal (position 37:24 37:29) one)))))))))
+  (function (position 42:1 50:2) wildcardGuardError (position 42:10 42:28) (
+    (variable (position 42:29 42:40) v (position 42:39 42:40) (type
+      (union-type (position 42:29 42:38)
+        (value-type (position 42:29 42:32) int)
+        (error-type (position 42:33 42:38)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 42:42 50:2)
+      (match (position 43:5 48:6)
+        (simple-var-ref (position 43:11 43:12) v (position 43:11 43:12))
+        (match-clause (position 44:9 47:10)
+          (wildcard-match-pattern (position 44:9 44:10))
           (match-guard
-            (binary-expr ==
-              (binary-expr +
-                (simple-var-ref v)
-                (literal 1))
-              (literal 2)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal one))))
-            (return
-              (literal <nil>)))))
-      (expression-stmt
-        (invocation io println (
-          (literal no match))))))
-  (function constGuard (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (value-type string))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal a))
+            (binary-expr (position 44:14 44:24) ==
+              (binary-expr (position 44:14 44:19) +
+                (simple-var-ref (position 44:14 44:15) v (position 44:14 44:15))
+                (literal (position 44:18 44:19) 1))
+              (literal (position 44:23 44:24) 2)))
+          (block-stmt (position 44:28 47:10)
+            (expression-stmt (position 45:13 45:31)
+              (invocation (position 45:13 45:30) io (position 45:13 45:15) println (position 45:16 45:23) (
+                (literal (position 45:24 45:29) one))))
+            (return (position 46:13 46:20)
+              (literal (position 46:13 46:20) <nil>)))))
+      (expression-stmt (position 49:5 49:28)
+        (invocation (position 49:5 49:27) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (literal (position 49:16 49:26) no match))))))
+  (function (position 52:1 61:2) constGuard (position 52:10 52:20) (
+    (variable (position 52:21 52:33) v (position 52:32 52:33) (type
+      (union-type (position 52:21 52:31)
+        (value-type (position 52:21 52:24) int)
+        (value-type (position 52:25 52:31) string))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:35 61:2)
+      (match (position 53:5 60:6)
+        (simple-var-ref (position 53:11 53:12) v (position 53:11 53:12))
+        (match-clause (position 54:9 56:10)
+          (const-pattern (position 54:9 54:12)
+            (literal (position 54:9 54:12) a))
           (match-guard
-            (binary-expr ==
-              (invocation lang.string length (
-                (simple-var-ref v)))
-              (literal 1)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal a))))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal other)))))))))
-  (function intGuard (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (value-type string))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
+            (binary-expr (position 54:16 54:31) ==
+              (invocation (position 54:16 54:26) lang.string (position 54:16 54:26) length (position 54:18 54:24) (
+                (simple-var-ref (position 54:16 54:17) v (position 54:16 54:17))))
+              (literal (position 54:30 54:31) 1)))
+          (block-stmt (position 54:35 56:10)
+            (expression-stmt (position 55:13 55:29)
+              (invocation (position 55:13 55:28) io (position 55:13 55:15) println (position 55:16 55:23) (
+                (literal (position 55:24 55:27) a))))))
+        (match-clause (position 57:9 59:10)
+          (wildcard-match-pattern (position 57:9 57:10))
+          (block-stmt (position 57:14 59:10)
+            (expression-stmt (position 58:13 58:33)
+              (invocation (position 58:13 58:32) io (position 58:13 58:15) println (position 58:16 58:23) (
+                (literal (position 58:24 58:31) other)))))))))
+  (function (position 63:1 72:2) intGuard (position 63:10 63:18) (
+    (variable (position 63:19 63:31) v (position 63:30 63:31) (type
+      (union-type (position 63:19 63:29)
+        (value-type (position 63:19 63:22) int)
+        (value-type (position 63:23 63:29) string))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 63:33 72:2)
+      (match (position 64:5 71:6)
+        (simple-var-ref (position 64:11 64:12) v (position 64:11 64:12))
+        (match-clause (position 65:9 67:10)
+          (const-pattern (position 65:9 65:10)
+            (literal (position 65:9 65:10) 1))
           (match-guard
-            (binary-expr ==
-              (binary-expr +
-                (simple-var-ref v)
-                (literal 1))
-              (literal 2)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal one))))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal other)))))))))
-  (function typeTestGuard (
-    (variable v (type
-      (union-type
-        (value-type int)
-        (value-type string))))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (wildcard-match-pattern)
+            (binary-expr (position 65:14 65:24) ==
+              (binary-expr (position 65:14 65:19) +
+                (simple-var-ref (position 65:14 65:15) v (position 65:14 65:15))
+                (literal (position 65:18 65:19) 1))
+              (literal (position 65:23 65:24) 2)))
+          (block-stmt (position 65:28 67:10)
+            (expression-stmt (position 66:13 66:31)
+              (invocation (position 66:13 66:30) io (position 66:13 66:15) println (position 66:16 66:23) (
+                (literal (position 66:24 66:29) one))))))
+        (match-clause (position 68:9 70:10)
+          (wildcard-match-pattern (position 68:9 68:10))
+          (block-stmt (position 68:14 70:10)
+            (expression-stmt (position 69:13 69:33)
+              (invocation (position 69:13 69:32) io (position 69:13 69:15) println (position 69:16 69:23) (
+                (literal (position 69:24 69:31) other)))))))))
+  (function (position 74:1 80:2) typeTestGuard (position 74:10 74:23) (
+    (variable (position 74:24 74:36) v (position 74:35 74:36) (type
+      (union-type (position 74:24 74:34)
+        (value-type (position 74:24 74:27) int)
+        (value-type (position 74:28 74:34) string))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 74:38 80:2)
+      (match (position 75:5 79:6)
+        (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
+        (match-clause (position 76:9 78:10)
+          (wildcard-match-pattern (position 76:9 76:10))
           (match-guard
-            (type-test-expr is
-              (simple-var-ref v)
-              (value-type int)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (binary-expr +
-                  (simple-var-ref v)
-                  (literal 1))))))))))
-  (function sideEffectGuard (
-    (variable v (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (match
-        (simple-var-ref v)
-        (match-clause
-          (const-pattern
-            (literal 1))
+            (type-test-expr is (position 76:14 76:22)
+              (simple-var-ref (position 76:14 76:15) v (position 76:14 76:15))
+              (value-type (position 76:19 76:22) int)))
+          (block-stmt (position 76:26 78:10)
+            (expression-stmt (position 77:13 77:31)
+              (invocation (position 77:13 77:30) io (position 77:13 77:15) println (position 77:16 77:23) (
+                (binary-expr (position 77:24 77:29) +
+                  (simple-var-ref (position 77:24 77:25) v (position 77:24 77:25))
+                  (literal (position 77:28 77:29) 1))))))))))
+  (function (position 82:1 91:2) sideEffectGuard (position 82:10 82:25) (
+    (variable (position 82:26 82:31) v (position 82:30 82:31) (type
+      (value-type (position 82:26 82:29) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 82:33 91:2)
+      (match (position 83:5 90:6)
+        (simple-var-ref (position 83:11 83:12) v (position 83:11 83:12))
+        (match-clause (position 84:9 86:10)
+          (const-pattern (position 84:9 84:10)
+            (literal (position 84:9 84:10) 1))
           (match-guard
-            (invocation guard ()))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal one))))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal other)))))))))
-  (function guard () (
-    (value-type boolean))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal guard evaluated))))
-      (return
-        (literal true)))))
+            (invocation (position 84:14 84:21) guard (position 84:14 84:19) ()))
+          (block-stmt (position 84:25 86:10)
+            (expression-stmt (position 85:13 85:31)
+              (invocation (position 85:13 85:30) io (position 85:13 85:15) println (position 85:16 85:23) (
+                (literal (position 85:24 85:29) one))))))
+        (match-clause (position 87:9 89:10)
+          (wildcard-match-pattern (position 87:9 87:10))
+          (block-stmt (position 87:14 89:10)
+            (expression-stmt (position 88:13 88:33)
+              (invocation (position 88:13 88:32) io (position 88:13 88:15) println (position 88:16 88:23) (
+                (literal (position 88:24 88:31) other)))))))))
+  (function (position 93:1 96:2) guard (position 93:10 93:15) () (
+    (return-type-desc (position 93:26 93:33)
+      (value-type (position 93:26 93:33) boolean)))
+    (block-function-body (position 93:34 96:2)
+      (expression-stmt (position 94:5 94:35)
+        (invocation (position 94:5 94:34) io (position 94:5 94:7) println (position 94:8 94:15) (
+          (literal (position 94:16 94:33) guard evaluated))))
+      (return (position 95:5 95:17)
+        (literal (position 95:12 95:16) true)))))

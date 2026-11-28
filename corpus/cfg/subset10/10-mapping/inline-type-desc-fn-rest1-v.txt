@@ -1,103 +1,117 @@
 (main
   (bb0 () (bb1 bb4)
-    (var-def
-      (variable fn (type
-        (value-type any)) (expr
-        (simple-var-ref total))))
-    (var-def
-      (variable tested (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-test-expr is
-              (simple-var-ref fn)
-              (function-type (
-                (value-type int)
-                (value-type int)
-                (function-type-param rest
-                (value-type int))) (
-                (value-type int)))))))))
-    (var-def
-      (variable cast (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-conversion-expr
-              (simple-var-ref fn)
-              (function-type (
-                (value-type int)
-                (value-type int)
-                (function-type-param rest
-                (value-type int))) (
-                (value-type int)))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref tested))))
-    (type-test-expr is
-      (simple-var-ref cast)
-      (user-defined-type A))
+    (var-def (position 35:5 35:20)
+      (variable (position 35:5 35:20) fn (position 35:9 35:11) (type
+        (value-type (position 35:5 35:8) any)) (expr
+        (simple-var-ref (position 35:14 35:19) total (position 35:14 35:19)))))
+    (var-def (position 36:5 36:82)
+      (variable (position 36:5 36:82) tested (position 36:9 36:15) (type
+        (union-type (position 36:5 36:8)
+          (user-defined-type (position 36:5 36:6) A (position 36:5 36:6))
+          (user-defined-type (position 36:7 36:8) B (position 36:7 36:8)))) (expr
+        (mapping-constructor-expr (position 36:18 36:81)
+          (key-value (position 36:19 36:80)
+            (key (position 36:19 36:20)
+              (literal (position 36:19 36:20) x))
+            (type-test-expr is (position 36:22 36:80)
+              (simple-var-ref (position 36:22 36:24) fn (position 36:22 36:24))
+              (function-type (position 36:28 36:80) (
+                (function-type-param (position 36:38 36:43) a (position 36:42 36:43)
+                  (value-type (position 36:38 36:41) int))
+                (function-type-param (position 36:45 36:54) b (position 36:49 36:50)
+                  (value-type (position 36:45 36:48) int)
+                  (literal (position 36:53 36:54) 2))
+                (function-type-param (position 36:56 36:67) rest (position 36:63 36:67)
+                  (value-type (position 36:56 36:59) int))) (
+                (value-type (position 36:77 36:80) int)))))))))
+    (var-def (position 37:5 37:78)
+      (variable (position 37:5 37:78) cast (position 37:9 37:13) (type
+        (union-type (position 37:5 37:8)
+          (user-defined-type (position 37:5 37:6) A (position 37:5 37:6))
+          (user-defined-type (position 37:7 37:8) B (position 37:7 37:8)))) (expr
+        (mapping-constructor-expr (position 37:16 37:77)
+          (key-value (position 37:17 37:76)
+            (key (position 37:17 37:18)
+              (literal (position 37:17 37:18) x))
+            (type-conversion-expr (position 37:20 37:76)
+              (simple-var-ref (position 37:74 37:76) fn (position 37:74 37:76))
+              (function-type (position 37:21 37:73) (
+                (function-type-param (position 37:31 37:36) a (position 37:35 37:36)
+                  (value-type (position 37:31 37:34) int))
+                (function-type-param (position 37:38 37:47) b (position 37:42 37:43)
+                  (value-type (position 37:38 37:41) int)
+                  (literal (position 37:46 37:47) 2))
+                (function-type-param (position 37:49 37:60) rest (position 37:56 37:60)
+                  (value-type (position 37:49 37:52) int))) (
+                (value-type (position 37:70 37:73) int)))))))))
+    (expression-stmt (position 38:5 38:24)
+      (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:22) tested (position 38:16 38:22)))))
+    (type-test-expr is (position 39:8 39:17)
+      (simple-var-ref (position 39:8 39:12) cast (position 39:8 39:12))
+      (user-defined-type (position 39:16 39:17) A (position 39:16 39:17)))
   )
   (bb1 (bb0) (bb2 bb3)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type boolean)
-          (function-type (
-            (value-type int)
-            (value-type int)
-            (function-type-param rest
-            (value-type int))) (
-            (value-type int))))) (expr
-        (field-based-access x
-          (simple-var-ref cast)))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (function-type (
-        (value-type int)
-        (value-type int)
-        (function-type-param rest
-        (value-type int))) (
-        (value-type int))))
+    (var-def (position 40:9 40:81)
+      (variable (position 40:9 40:81) x (position 40:70 40:71) (type
+        (union-type (position 40:9 40:69)
+          (value-type (position 40:9 40:16) boolean)
+          (function-type (position 40:17 40:69) (
+            (function-type-param (position 40:27 40:32) a (position 40:31 40:32)
+              (value-type (position 40:27 40:30) int))
+            (function-type-param (position 40:34 40:43) b (position 40:38 40:39)
+              (value-type (position 40:34 40:37) int)
+              (literal (position 40:42 40:43) 2))
+            (function-type-param (position 40:45 40:56) rest (position 40:52 40:56)
+              (value-type (position 40:45 40:48) int))) (
+            (value-type (position 40:66 40:69) int))))) (expr
+        (field-based-access (position 40:74 40:80) x (position 40:79 40:80)
+          (simple-var-ref (position 40:74 40:78) cast (position 40:74 40:78))))))
+    (type-test-expr is (position 41:12 41:69)
+      (simple-var-ref (position 41:12 41:13) x (position 41:12 41:13))
+      (function-type (position 41:17 41:69) (
+        (function-type-param (position 41:27 41:32) a (position 41:31 41:32)
+          (value-type (position 41:27 41:30) int))
+        (function-type-param (position 41:34 41:43) b (position 41:38 41:39)
+          (value-type (position 41:34 41:37) int)
+          (literal (position 41:42 41:43) 2))
+        (function-type-param (position 41:45 41:56) rest (position 41:52 41:56)
+          (value-type (position 41:45 41:48) int))) (
+        (value-type (position 41:66 41:69) int))))
   )
   (bb2 (bb1) (bb3)
-    (expression-stmt
-      (invocation io println (
-        (invocation x (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
+    (expression-stmt (position 42:13 42:36)
+      (invocation (position 42:13 42:35) io (position 42:13 42:15) println (position 42:16 42:23) (
+        (invocation (position 42:24 42:34) x (position 42:24 42:25) (
+          (literal (position 42:26 42:27) 1)
+          (literal (position 42:29 42:30) 2)
+          (literal (position 42:32 42:33) 3))))))
   )
   (bb3 (bb2 bb1) (bb4))
   (bb4 (bb3 bb0) ())
 )
 (total
   (bb0 () (bb1)
-    (var-def
-      (variable sum (type
-        (value-type int)) (expr
-        (binary-expr +
-          (simple-var-ref a)
-          (simple-var-ref b)))))
+    (var-def (position 27:5 27:21)
+      (variable (position 27:5 27:21) sum (position 27:9 27:12) (type
+        (value-type (position 27:5 27:8) int)) (expr
+        (binary-expr (position 27:15 27:20) +
+          (simple-var-ref (position 27:15 27:16) a (position 27:15 27:16))
+          (simple-var-ref (position 27:19 27:20) b (position 27:19 27:20))))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref rest)
-    (var-def
-      (variable r (type
-        (value-type int))))
+    (simple-var-ref (position 28:22 28:26) rest (position 28:22 28:26))
+    (var-def (position 28:13 28:18)
+      (variable (position 28:13 28:18) r (position 28:17 28:18) (type
+        (value-type (position 28:13 28:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref sum)
-      (simple-var-ref r))
+    (compound-assignment (position 29:9 29:18) +
+      (simple-var-ref (position 29:9 29:12) sum (position 29:9 29:12))
+      (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17)))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref sum))
+    (return (position 31:5 31:16)
+      (simple-var-ref (position 31:12 31:15) sum (position 31:12 31:15)))
   )
 )

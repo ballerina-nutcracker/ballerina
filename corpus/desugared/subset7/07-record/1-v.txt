@@ -1,35 +1,37 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (record-type
-      (field value
-        (value-type int)
-        (literal 5))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Foo)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref f)
-            (literal value)))))
-      (var-def
-        (variable f2 (type
-          (user-defined-type Foo)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 10))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref f2)
-            (literal value)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Foo (position 19:6 19:9)
+    (record-type (position 19:10 21:3)
+      (field (position 20:5 20:19) value
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:17 20:18) 5))))
+  (function (position 23:1 28:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 28:2)
+      (var-def (position 24:5 24:16)
+        (variable (position 24:5 24:16) f (position 24:9 24:10) (type
+          (user-defined-type (position 24:5 24:8) Foo (position 24:5 24:8))) (expr
+          (mapping-constructor-expr (position 24:13 24:15)))))
+      (expression-stmt (position 25:5 25:25)
+        (invocation (position 25:5 25:24) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (index-based-access (position 25:16 25:23)
+            (simple-var-ref (position 25:16 25:17) f (position 25:16 25:17))
+            (literal (position 25:16 25:23) value)))))
+      (var-def (position 26:5 26:26)
+        (variable (position 26:5 26:26) f2 (position 26:9 26:11) (type
+          (user-defined-type (position 26:5 26:8) Foo (position 26:5 26:8))) (expr
+          (mapping-constructor-expr (position 26:14 26:25)
+            (key-value (position 26:15 26:24)
+              (key (position 26:15 26:20)
+                (literal (position 26:15 26:20) value))
+              (literal (position 26:22 26:24) 10))))))
+      (expression-stmt (position 27:5 27:26)
+        (invocation (position 27:5 27:25) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:24)
+            (simple-var-ref (position 27:16 27:18) f2 (position 27:16 27:18))
+            (literal (position 27:16 27:24) value)))))))
+  (function (position 20:17 20:18) $default$0 (position 20:17 20:18) () ()
+    (block-function-body (position 20:17 20:18)
+      (return (position 20:17 20:18)
+        (literal (position 20:17 20:18) 5)))))

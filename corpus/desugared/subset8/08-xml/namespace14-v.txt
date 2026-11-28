@@ -1,21 +1,22 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (xmlns
-        (literal https:foo/bar) as foo)
-      (if
-        (literal true)
-        (block-stmt
-          (xmlns
-            (literal https:foo/baz) as bar)
-          (var-def
-            (variable elem (type
-              (value-type xml)) (expr
-              (xml-element-literal foo:f
-                (xml-element-literal bar:x)))))
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref elem))))) ())
-      (block-stmt))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 26:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 26:2)
+      (xmlns (position 20:5 20:34)
+        (literal (position 20:11 20:26) https:foo/bar) as foo (position 20:30 20:33))
+      (if (position 21:5 25:6)
+        (literal (position 21:8 21:12) true)
+        (block-stmt (position 21:13 25:6)
+          (xmlns (position 22:9 22:38)
+            (literal (position 22:15 22:30) https:foo/baz) as bar (position 22:34 22:37))
+          (var-def (position 23:9 23:57)
+            (variable (position 23:9 23:57) elem (position 23:13 23:17) (type
+              (value-type (position 23:9 23:12) xml)) (expr
+              (xml-element-literal (position 23:25 23:55) foo:f
+                (xml-element-literal (position 23:32 23:47) bar:x)))))
+          (expression-stmt (position 24:9 24:26)
+            (invocation (position 24:9 24:25) io (position 24:9 24:11) println (position 24:12 24:19) (
+              (simple-var-ref (position 24:20 24:24) elem (position 24:20 24:24)))))) ())
+      (block-stmt (position 21:5 26:2)))))

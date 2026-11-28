@@ -1,39 +1,41 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function same (
-    (variable a (type
-      (value-type any)))
-    (variable b (type
-      (value-type any)))) (
-    (value-type boolean))
-    (expr-function-body
-      (binary-expr ===
-        (simple-var-ref a)
-        (simple-var-ref b))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable element (type
-          (intersection-type
-            (value-type readonly)
-            (value-type xml))) (expr
-          (xml-element-literal a
-            (xml-element-literal b)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation same (
-            (invocation clone expr:
-              (simple-var-ref element) ())
-            (simple-var-ref element))))))
-      (var-def
-        (variable widened (type
-          (value-type xml)) (expr
-          (simple-var-ref element))))
-      (expression-stmt
-        (invocation io println (
-          (invocation same (
-            (invocation clone expr:
-              (simple-var-ref widened) ())
-            (simple-var-ref element)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:56) same (position 19:10 19:14) (
+    (variable (position 19:15 19:20) a (position 19:19 19:20) (type
+      (value-type (position 19:15 19:18) any)))
+    (variable (position 19:22 19:27) b (position 19:26 19:27) (type
+      (value-type (position 19:22 19:25) any)))) (
+    (return-type-desc (position 19:37 19:44)
+      (value-type (position 19:37 19:44) boolean)))
+    (expr-function-body (position 19:45 19:56)
+      (binary-expr (position 19:48 19:55) ===
+        (simple-var-ref (position 19:48 19:49) a (position 19:48 19:49))
+        (simple-var-ref (position 19:54 19:55) b (position 19:54 19:55)))))
+  (function (position 21:1 26:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 26:2)
+      (var-def (position 22:5 22:48)
+        (variable (position 22:5 22:48) element (position 22:20 22:27) (type
+          (intersection-type (position 22:5 22:19)
+            (value-type (position 22:5 22:13) readonly)
+            (value-type (position 22:16 22:19) xml))) (expr
+          (xml-element-literal (position 22:35 22:46) a
+            (xml-element-literal (position 22:38 22:42) b)))))
+      (expression-stmt (position 23:5 23:48)
+        (invocation (position 23:5 23:47) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:46) same (position 23:16 23:20) (
+            (invocation (position 23:21 23:36) clone (position 23:29 23:34) expr:
+              (simple-var-ref (position 23:21 23:28) element (position 23:21 23:28)) ())
+            (simple-var-ref (position 23:38 23:45) element (position 23:38 23:45)))))))
+      (var-def (position 24:5 24:27)
+        (variable (position 24:5 24:27) widened (position 24:9 24:16) (type
+          (value-type (position 24:5 24:8) xml)) (expr
+          (simple-var-ref (position 24:19 24:26) element (position 24:19 24:26)))))
+      (expression-stmt (position 25:5 25:48)
+        (invocation (position 25:5 25:47) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:46) same (position 25:16 25:20) (
+            (invocation (position 25:21 25:36) clone (position 25:29 25:34) expr:
+              (simple-var-ref (position 25:21 25:28) widened (position 25:21 25:28)) ())
+            (simple-var-ref (position 25:38 25:45) element (position 25:38 25:45))))))))))

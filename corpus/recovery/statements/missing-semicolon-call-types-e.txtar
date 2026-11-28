@@ -23,23 +23,25 @@ function calls() returns string {
     return s; // @error missing semicolon of the previous line
 }
 -- ast --
-(package
-  (function f (
-    (variable a (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref a)))
-  (function calls () (
-    (value-type string))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (invocation f (
-            (literal 1))))))
-      (return
-        (simple-var-ref s)))))
+(package (position unknown)
+  (function (position 1:1 18:1) f (position 17:10 17:11) (
+    (variable (position 17:12 17:17) a (position 17:16 17:17) (type
+      (value-type (position 17:12 17:16) int)))) (
+    (return-type-desc (position 17:27 17:31)
+      (value-type (position 17:27 17:31) int)))
+    (expr-function-body (position 17:31 18:1)
+      (simple-var-ref (position 17:34 17:35) a (position 17:34 17:35))))
+  (function (position 18:1 24:1) calls (position 20:10 20:15) () (
+    (return-type-desc (position 20:26 20:33)
+      (value-type (position 20:26 20:33) string)))
+    (block-function-body (position 20:33 24:1)
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) s (position 21:12 21:14) (type
+          (value-type (position 21:1 21:12) string)) (expr
+          (invocation (position 21:16 22:1) f (position 21:16 21:17) (
+            (literal (position 21:18 21:19) 1))))))
+      (return (position 22:1 23:1)
+        (simple-var-ref (position 22:12 22:13) s (position 22:12 22:13))))))
 -- stderr --
 error[SEMANTIC_ERROR]: incompatible type: expected string, got int
   --> missing-semicolon-call-types-e.bal:21:16

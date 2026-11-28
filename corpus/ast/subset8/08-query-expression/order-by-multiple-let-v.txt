@@ -1,47 +1,48 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable nums (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 4)
-            (literal 1)
-            (literal 3)
-            (literal 2)
-            (literal 5)))))
-      (var-def
-        (variable result (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (query-expr
-            (from-clause
-              (var-def
-                (variable n))
-              (simple-var-ref nums))
-            (let-clause
-              (var-def
-                (variable bucket (type
-                  (value-type int)) (expr
-                  (binary-expr %
-                    (simple-var-ref n)
-                    (literal 2))))))
-            (order-by-clause
-              (order-key ascending
-                (simple-var-ref bucket)))
-            (limit-clause
-              (literal 4))
-            (order-by-clause
-              (order-key descending
-                (simple-var-ref bucket)))
-            (select-clause
-              (binary-expr +
-                (simple-var-ref n)
-                (simple-var-ref bucket)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 28:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 28:2)
+      (var-def (position 20:5 20:34)
+        (variable (position 20:5 20:34) nums (position 20:11 20:15) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:18 20:33)
+            (literal (position 20:19 20:20) 4)
+            (literal (position 20:22 20:23) 1)
+            (literal (position 20:25 20:26) 3)
+            (literal (position 20:28 20:29) 2)
+            (literal (position 20:31 20:32) 5)))))
+      (var-def (position 21:5 26:27)
+        (variable (position 21:5 26:27) result (position 21:11 21:17) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 21:20 26:26)
+            (from-clause (position 21:20 21:38)
+              (var-def (position 21:25 21:30)
+                (variable (position 21:25 21:30) n (position 21:29 21:30)))
+              (simple-var-ref (position 21:34 21:38) nums (position 21:34 21:38)))
+            (let-clause (position 22:9 22:31)
+              (var-def (position 22:13 22:31)
+                (variable (position 22:13 22:31) bucket (position 22:17 22:23) (type
+                  (value-type (position 22:13 22:16) int)) (expr
+                  (binary-expr (position 22:26 22:31) %
+                    (simple-var-ref (position 22:26 22:27) n (position 22:26 22:27))
+                    (literal (position 22:30 22:31) 2))))))
+            (order-by-clause (position 23:9 23:34)
+              (order-key (position 23:18 23:34) ascending
+                (simple-var-ref (position 23:18 23:24) bucket (position 23:18 23:24))))
+            (limit-clause (position 24:9 24:16)
+              (literal (position 24:15 24:16) 4))
+            (order-by-clause (position 25:9 25:35)
+              (order-key (position 25:18 25:35) descending
+                (simple-var-ref (position 25:18 25:24) bucket (position 25:18 25:24))))
+            (select-clause (position 26:9 26:26)
+              (binary-expr (position 26:16 26:26) +
+                (simple-var-ref (position 26:16 26:17) n (position 26:16 26:17))
+                (simple-var-ref (position 26:20 26:26) bucket (position 26:20 26:26))))))))
+      (expression-stmt (position 27:5 27:24)
+        (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:22) result (position 27:16 27:22))))))))

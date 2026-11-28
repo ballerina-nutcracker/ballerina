@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type byte)) (expr
-        (literal 255))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) x (position 20:10 20:11) (type
+        (value-type (position 20:5 20:9) byte)) (expr
+        (literal (position 20:14 20:18) 255))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) x (position 21:16 21:17)))))
   )
 )

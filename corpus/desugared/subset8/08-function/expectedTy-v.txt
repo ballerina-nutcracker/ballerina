@@ -1,44 +1,48 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition F1
-    (function-type (
-      (value-type float)) (
-      (value-type boolean))))
-  (type-definition F2
-    (function-type (
-      (value-type string)) (
-      (value-type boolean))))
-  (type-definition F
-    (intersection-type
-      (user-defined-type F1)
-      (user-defined-type F2)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (simple-var-ref foo))))
-      (var-def
-        (variable a (type
-          (value-type float)) (expr
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f (
-            (simple-var-ref a))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f (
-            (literal 1))))))))
-  (function foo (
-    (variable a (type
-      (union-type
-        (value-type float)
-        (value-type string))))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref a)
-          (value-type float))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:42) F1 (position 19:6 19:8)
+    (function-type (position 19:9 19:41) (
+      (function-type-param (position 19:19 19:24)
+        (value-type (position 19:19 19:24) float))) (
+      (value-type (position 19:34 19:41) boolean))))
+  (type-definition (position 21:1 21:43) F2 (position 21:6 21:8)
+    (function-type (position 21:9 21:42) (
+      (function-type-param (position 21:19 21:25)
+        (value-type (position 21:19 21:25) string))) (
+      (value-type (position 21:35 21:42) boolean))))
+  (type-definition (position 23:1 23:16) F (position 23:6 23:7)
+    (intersection-type (position 23:8 23:15)
+      (user-defined-type (position 23:8 23:10) F1 (position 23:8 23:10))
+      (user-defined-type (position 23:13 23:15) F2 (position 23:13 23:15))))
+  (function (position 25:1 30:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 30:2)
+      (var-def (position 26:5 26:15)
+        (variable (position 26:5 26:15) f (position 26:7 26:8) (type
+          (user-defined-type (position 26:5 26:6) F (position 26:5 26:6))) (expr
+          (simple-var-ref (position 26:11 26:14) foo (position 26:11 26:14)))))
+      (var-def (position 27:5 27:17)
+        (variable (position 27:5 27:17) a (position 27:11 27:12) (type
+          (value-type (position 27:5 27:10) float)) (expr
+          (literal (position 27:15 27:16) 1))))
+      (expression-stmt (position 28:5 28:22)
+        (invocation (position 28:5 28:21) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:20) f (position 28:16 28:17) (
+            (simple-var-ref (position 28:18 28:19) a (position 28:18 28:19)))))))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:20) f (position 29:16 29:17) (
+            (literal (position 29:18 29:19) 1))))))))
+  (function (position 32:1 34:2) foo (position 32:10 32:13) (
+    (variable (position 32:14 32:28) a (position 32:27 32:28) (type
+      (union-type (position 32:14 32:26)
+        (value-type (position 32:14 32:19) float)
+        (value-type (position 32:20 32:26) string))))) (
+    (return-type-desc (position 32:38 32:45)
+      (value-type (position 32:38 32:45) boolean)))
+    (block-function-body (position 32:46 34:2)
+      (return (position 33:5 33:23)
+        (type-test-expr is (position 33:12 33:22)
+          (simple-var-ref (position 33:12 33:13) a (position 33:12 33:13))
+          (value-type (position 33:17 33:22) float))))))

@@ -1,11 +1,12 @@
-(package
-  (import-package ballerina lang xml (as lang.xml))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.xml get (
-          (xml-element-literal a)
-          (unary-expr -
-            (literal 1))))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 17:9 17:27) lang (position 17:9 17:27) xml (position 17:9 17:27) (as lang.xml (position 17:9 17:27)))
+  (function (position 16:1 18:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 18:2)
+      (assignment (position 17:5 17:28)
+        (wildcard-binding-pattern (position 17:5 17:6))
+        (invocation (position 17:9 17:27) lang.xml (position 17:9 17:27) get (position 17:20 17:23) (
+          (xml-element-literal (position 17:14 17:18) a)
+          (unary-expr (position 17:24 17:26) -
+            (literal (position 17:25 17:26) 1))))))))

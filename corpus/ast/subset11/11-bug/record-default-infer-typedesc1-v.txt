@@ -1,32 +1,35 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang value (as value))
-  (type-definition Leaf
-    (record-type
-      (field v
-        (value-type string)
-        (literal y))
-      (field next
-        (union-type
-          (user-defined-type Leaf)
-          (value-type null))
-        (check-panicked-expr
-          (invocation value cloneWithType (
-            (mapping-constructor-expr
-              (key-value
-                (literal v)
-                (literal z))
-              (key-value
-                (literal next)
-                (literal <nil>)))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable l (type
-          (user-defined-type Leaf)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref l)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:29) ballerina (position 18:8 18:18) lang (position 18:18 18:22) value (position 18:23 18:28) (as value (position 18:23 18:28)))
+  (type-definition (position 20:1 23:4) Leaf (position 20:6 20:10)
+    (record-type (position 20:11 23:3)
+      (field (position 21:5 21:20) v
+        (value-type (position 21:5 21:11) string)
+        (literal (position 21:16 21:19) y))
+      (field (position 22:5 22:69) next
+        (union-type (position 22:5 22:10)
+          (user-defined-type (position 22:5 22:9) Leaf (position 22:5 22:9))
+          (value-type (position 22:9 22:10) null))
+        (check-panicked-expr (position 22:18 22:68)
+          (invocation (position 22:29 22:68) value (position 22:29 22:34) cloneWithType (position 22:35 22:48) (
+            (mapping-constructor-expr (position 22:49 22:67)
+              (key-value (position 22:50 22:56)
+                (key (position 22:50 22:51)
+                  (literal (position 22:50 22:51) v))
+                (literal (position 22:53 22:56) z))
+              (key-value (position 22:58 22:66)
+                (key (position 22:58 22:62)
+                  (literal (position 22:58 22:62) next))
+                (literal (position 22:64 22:66) <nil>)))))))))
+  (function (position 25:1 28:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 28:2)
+      (var-def (position 26:5 26:17)
+        (variable (position 26:5 26:17) l (position 26:10 26:11) (type
+          (user-defined-type (position 26:5 26:9) Leaf (position 26:5 26:9))) (expr
+          (mapping-constructor-expr (position 26:14 26:16)))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) l (position 27:16 27:17))))))))

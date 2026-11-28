@@ -1,60 +1,61 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))))
-      (var-def
-        (variable b (type
-          (value-type any)) (expr
-          (binary-expr ==
-            (simple-var-ref a)
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable c (type
-          (value-type any)) (expr
-          (binary-expr ==
-            (simple-var-ref a)
-            (list-constructor-expr
-              (literal 3)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c))))
-      (var-def
-        (variable d (type
-          (value-type any)) (expr
-          (binary-expr ==
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (list-constructor-expr
-              (literal 3)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref d))))
-      (var-def
-        (variable e (type
-          (value-type any)) (expr
-          (binary-expr ==
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))
-            (list-constructor-expr
-              (literal 1)
-              (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 29:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 29:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) a (position 20:11 20:12) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:15 20:21)
+            (literal (position 20:16 20:17) 1)
+            (literal (position 20:19 20:20) 2)))))
+      (var-def (position 21:5 21:25)
+        (variable (position 21:5 21:25) b (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) any)) (expr
+          (binary-expr (position 21:13 21:24) ==
+            (simple-var-ref (position 21:13 21:14) a (position 21:13 21:14))
+            (list-constructor-expr (position 21:18 21:24)
+              (literal (position 21:19 21:20) 1)
+              (literal (position 21:22 21:23) 2))))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) b (position 22:16 22:17)))))
+      (var-def (position 23:5 23:25)
+        (variable (position 23:5 23:25) c (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) any)) (expr
+          (binary-expr (position 23:13 23:24) ==
+            (simple-var-ref (position 23:13 23:14) a (position 23:13 23:14))
+            (list-constructor-expr (position 23:18 23:24)
+              (literal (position 23:19 23:20) 3)
+              (literal (position 23:22 23:23) 1))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) c (position 24:16 24:17)))))
+      (var-def (position 25:5 25:30)
+        (variable (position 25:5 25:30) d (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) any)) (expr
+          (binary-expr (position 25:13 25:29) ==
+            (list-constructor-expr (position 25:13 25:19)
+              (literal (position 25:14 25:15) 1)
+              (literal (position 25:17 25:18) 2))
+            (list-constructor-expr (position 25:23 25:29)
+              (literal (position 25:24 25:25) 3)
+              (literal (position 25:27 25:28) 1))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) d (position 26:16 26:17)))))
+      (var-def (position 27:5 27:30)
+        (variable (position 27:5 27:30) e (position 27:9 27:10) (type
+          (value-type (position 27:5 27:8) any)) (expr
+          (binary-expr (position 27:13 27:29) ==
+            (list-constructor-expr (position 27:13 27:19)
+              (literal (position 27:14 27:15) 1)
+              (literal (position 27:17 27:18) 2))
+            (list-constructor-expr (position 27:23 27:29)
+              (literal (position 27:24 27:25) 1)
+              (literal (position 27:27 27:28) 2))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) e (position 28:16 28:17))))))))

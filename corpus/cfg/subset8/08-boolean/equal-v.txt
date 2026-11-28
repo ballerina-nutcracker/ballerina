@@ -1,74 +1,74 @@
 (checkEquality
   (bb0 () ()
-    (return
-      (binary-expr ==
-        (simple-var-ref b1)
-        (simple-var-ref b2)))
+    (return (position 21:5 21:21)
+      (binary-expr (position 21:12 21:20) ==
+        (simple-var-ref (position 21:12 21:14) b1 (position 21:12 21:14))
+        (simple-var-ref (position 21:18 21:20) b2 (position 21:18 21:20))))
   )
 )
 (checkInEquality
   (bb0 () ()
-    (return
-      (binary-expr !=
-        (simple-var-ref b1)
-        (simple-var-ref b2)))
+    (return (position 25:5 25:21)
+      (binary-expr (position 25:12 25:20) !=
+        (simple-var-ref (position 25:12 25:14) b1 (position 25:12 25:14))
+        (simple-var-ref (position 25:18 25:20) b2 (position 25:18 25:20))))
   )
 )
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (invocation checkEquality (
-          (literal true)
-          (literal true))))))
-    (simple-var-ref b)
+    (var-def (position 29:5 29:43)
+      (variable (position 29:5 29:43) b (position 29:13 29:14) (type
+        (value-type (position 29:5 29:12) boolean)) (expr
+        (invocation (position 29:17 29:42) checkEquality (position 29:17 29:30) (
+          (literal (position 29:31 29:35) true)
+          (literal (position 29:37 29:41) true))))))
+    (simple-var-ref (position 30:8 30:9) b (position 30:8 30:9))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 4))))
+    (expression-stmt (position 31:9 31:23)
+      (invocation (position 31:9 31:22) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (literal (position 31:20 31:21) 4))))
   )
   (bb2 (bb1 bb3) (bb4 bb6)
-    (assignment
-      (simple-var-ref b)
-      (invocation checkEquality (
-        (literal false)
-        (literal false))))
-    (simple-var-ref b)
+    (assignment (position 36:5 36:37)
+      (simple-var-ref (position 36:5 36:6) b (position 36:5 36:6))
+      (invocation (position 36:9 36:36) checkEquality (position 36:9 36:22) (
+        (literal (position 36:23 36:28) false)
+        (literal (position 36:30 36:35) false))))
+    (simple-var-ref (position 37:8 37:9) b (position 37:8 37:9))
   )
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 5))))
+    (expression-stmt (position 34:9 34:23)
+      (invocation (position 34:9 34:22) io (position 34:9 34:11) println (position 34:12 34:19) (
+        (literal (position 34:20 34:21) 5))))
   )
   (bb4 (bb2) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal 6))))
+    (expression-stmt (position 38:9 38:23)
+      (invocation (position 38:9 38:22) io (position 38:9 38:11) println (position 38:12 38:19) (
+        (literal (position 38:20 38:21) 6))))
   )
   (bb5 (bb4 bb6) (bb7 bb9)
-    (assignment
-      (simple-var-ref b)
-      (invocation checkInEquality (
-        (literal true)
-        (literal true))))
-    (simple-var-ref b)
+    (assignment (position 43:5 43:37)
+      (simple-var-ref (position 43:5 43:6) b (position 43:5 43:6))
+      (invocation (position 43:9 43:36) checkInEquality (position 43:9 43:24) (
+        (literal (position 43:25 43:29) true)
+        (literal (position 43:31 43:35) true))))
+    (simple-var-ref (position 44:8 44:9) b (position 44:8 44:9))
   )
   (bb6 (bb2) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal 7))))
+    (expression-stmt (position 41:9 41:23)
+      (invocation (position 41:9 41:22) io (position 41:9 41:11) println (position 41:12 41:19) (
+        (literal (position 41:20 41:21) 7))))
   )
   (bb7 (bb5) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (literal 8))))
+    (expression-stmt (position 45:9 45:23)
+      (invocation (position 45:9 45:22) io (position 45:9 45:11) println (position 45:12 45:19) (
+        (literal (position 45:20 45:21) 8))))
   )
   (bb8 (bb7 bb9) ())
   (bb9 (bb5) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (literal 9))))
+    (expression-stmt (position 48:9 48:23)
+      (invocation (position 48:9 48:22) io (position 48:9 48:11) println (position 48:12 48:19) (
+        (literal (position 48:20 48:21) 9))))
   )
 )

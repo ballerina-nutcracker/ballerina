@@ -1,77 +1,77 @@
 (addTwo
   (bb0 () ()
-    (return
-      (unary-expr -
-        (unary-expr ~
-          (unary-expr -
-            (unary-expr ~
-              (simple-var-ref i))))))
+    (return (position 44:5 44:18)
+      (unary-expr (position 44:12 44:17) -
+        (unary-expr (position 44:13 44:17) ~
+          (unary-expr (position 44:14 44:17) -
+            (unary-expr (position 44:15 44:17) ~
+              (simple-var-ref (position 44:16 44:17) i (position 44:16 44:17)))))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
-    (expression-stmt
-      (invocation io println (
-        (unary-expr ~
-          (simple-var-ref i)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation twiddle (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (unary-expr ~
-          (invocation twiddle (
-            (literal 100)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.int toHexString (
-          (group-expr
-            (unary-expr ~
-              (literal 9223372036854775807))))))))
-    (expression-stmt
-      (invocation io println (
-        (unary-expr ~
-          (unary-expr -
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation minusTwo (
-          (literal 42))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation minusTwo (
-          (unary-expr -
-            (literal 98)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation addTwo (
-          (literal 42))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation addTwo (
-          (unary-expr -
-            (literal 98)))))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 0))))
+    (expression-stmt (position 22:5 22:20)
+      (invocation (position 22:5 22:19) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (unary-expr (position 22:16 22:18) ~
+          (simple-var-ref (position 22:17 22:18) i (position 22:17 22:18))))))
+    (expression-stmt (position 23:5 23:28)
+      (invocation (position 23:5 23:27) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:26) twiddle (position 23:16 23:23) (
+          (literal (position 23:24 23:25) 1))))))
+    (expression-stmt (position 24:5 24:31)
+      (invocation (position 24:5 24:30) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (unary-expr (position 24:16 24:29) ~
+          (invocation (position 24:17 24:29) twiddle (position 24:17 24:24) (
+            (literal (position 24:25 24:28) 100)))))))
+    (expression-stmt (position 25:5 25:53)
+      (invocation (position 25:5 25:52) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:51) lang.int (position 25:16 25:51) toHexString (position 25:38 25:49) (
+          (group-expr (position 25:16 25:37)
+            (unary-expr (position 25:17 25:36) ~
+              (literal (position 25:18 25:36) 9223372036854775807))))))))
+    (expression-stmt (position 26:5 26:21)
+      (invocation (position 26:5 26:20) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (unary-expr (position 26:16 26:19) ~
+          (unary-expr (position 26:17 26:19) -
+            (literal (position 26:18 26:19) 1))))))
+    (expression-stmt (position 28:5 28:30)
+      (invocation (position 28:5 28:29) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:28) minusTwo (position 28:16 28:24) (
+          (literal (position 28:25 28:27) 42))))))
+    (expression-stmt (position 29:5 29:31)
+      (invocation (position 29:5 29:30) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:29) minusTwo (position 29:16 29:24) (
+          (unary-expr (position 29:25 29:28) -
+            (literal (position 29:26 29:28) 98)))))))
+    (expression-stmt (position 31:5 31:28)
+      (invocation (position 31:5 31:27) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:26) addTwo (position 31:16 31:22) (
+          (literal (position 31:23 31:25) 42))))))
+    (expression-stmt (position 32:5 32:29)
+      (invocation (position 32:5 32:28) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:27) addTwo (position 32:16 32:22) (
+          (unary-expr (position 32:23 32:26) -
+            (literal (position 32:24 32:26) 98)))))))
   )
 )
 (minusTwo
   (bb0 () ()
-    (return
-      (unary-expr ~
-        (unary-expr -
-          (unary-expr ~
-            (unary-expr -
-              (simple-var-ref i))))))
+    (return (position 40:5 40:18)
+      (unary-expr (position 40:12 40:17) ~
+        (unary-expr (position 40:13 40:17) -
+          (unary-expr (position 40:14 40:17) ~
+            (unary-expr (position 40:15 40:17) -
+              (simple-var-ref (position 40:16 40:17) i (position 40:16 40:17)))))))
   )
 )
 (twiddle
   (bb0 () ()
-    (return
-      (unary-expr ~
-        (simple-var-ref i)))
+    (return (position 36:5 36:15)
+      (unary-expr (position 36:12 36:14) ~
+        (simple-var-ref (position 36:13 36:14) i (position 36:13 36:14))))
   )
 )

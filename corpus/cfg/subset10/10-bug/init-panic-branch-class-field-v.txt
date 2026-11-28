@@ -1,32 +1,32 @@
 (Holder
   (init
     (bb0 () (bb1 bb3)
-      (simple-var-ref flag)
+      (simple-var-ref (position 25:12 25:16) flag (position 25:12 25:16))
     )
     (bb1 (bb0) (bb2)
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (literal 4))
+      (assignment (position 26:13 26:24)
+        (field-based-access (position 26:13 26:19) x (position 26:18 26:19)
+          (simple-var-ref (position 26:13 26:17) self (position 26:13 26:17)))
+        (literal (position 26:22 26:23) 4))
     )
     (bb2 (bb1) ())
     (bb3 (bb0) ()
-      (panic
-        (error-constructor-expr (
-          (literal cannot initialize))))
+      (panic (position 28:13 28:46)
+        (error-constructor-expr (position 28:19 28:45) (
+          (literal (position 28:25 28:44) cannot initialize))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new (
-          (literal true))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access x
-          (simple-var-ref h)))))
+    (var-def (position 34:5 34:27)
+      (variable (position 34:5 34:27) h (position 34:12 34:13) (type
+        (user-defined-type (position 34:5 34:11) Holder (position 34:5 34:11))) (expr
+        (new (position 34:16 34:26) (
+          (literal (position 34:21 34:25) true))))))
+    (expression-stmt (position 35:5 35:21)
+      (invocation (position 35:5 35:20) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (field-based-access (position 35:16 35:19) x (position 35:18 35:19)
+          (simple-var-ref (position 35:16 35:17) h (position 35:16 35:17))))))
   )
 )

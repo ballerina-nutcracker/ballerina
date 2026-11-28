@@ -1,36 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (user-defined-type T)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal l1)
-            (literal c))
-          (key-value
-            (literal other)
-            (literal 3))))))
-    (var-def
-      (variable l1 (type
-        (finite-type
-          (literal c))) (expr
-        (index-based-access
-          (simple-var-ref a)
-          (literal l1)))))
-    (var-def
-      (variable l2 (type
-        (union-type
-          (finite-type
-            (literal 3))
-          (value-type null))) (expr
-        (index-based-access
-          (simple-var-ref a)
-          (literal other)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l1))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l2))))
+    (var-def (position 36:5 36:35)
+      (variable (position 36:5 36:35) a (position 36:7 36:8) (type
+        (user-defined-type (position 36:5 36:6) T (position 36:5 36:6))) (expr
+        (mapping-constructor-expr (position 36:11 36:34)
+          (key-value (position 36:13 36:20)
+            (key (position 36:13 36:15)
+              (literal (position 36:13 36:15) l1))
+            (literal (position 36:17 36:20) c))
+          (key-value (position 36:22 36:32)
+            (key (position 36:22 36:29)
+              (literal (position 36:22 36:29) other))
+            (literal (position 36:31 36:32) 3))))))
+    (var-def (position 37:5 37:22)
+      (variable (position 37:5 37:22) l1 (position 37:9 37:11) (type
+        (finite-type (position 37:5 37:8)
+          (literal (position 37:5 37:8) c))) (expr
+        (index-based-access (position 37:14 37:21)
+          (simple-var-ref (position 37:14 37:15) a (position 37:14 37:15))
+          (literal (position 37:16 37:20) l1)))))
+    (var-def (position 38:5 38:24)
+      (variable (position 38:5 38:24) l2 (position 38:8 38:10) (type
+        (union-type (position 38:5 38:7)
+          (finite-type (position 38:5 38:6)
+            (literal (position 38:5 38:6) 3))
+          (value-type (position 38:6 38:7) null))) (expr
+        (index-based-access (position 38:13 38:23)
+          (simple-var-ref (position 38:13 38:14) a (position 38:13 38:14))
+          (literal (position 38:15 38:22) other)))))
+    (expression-stmt (position 39:5 39:20)
+      (invocation (position 39:5 39:19) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:18) l1 (position 39:16 39:18)))))
+    (expression-stmt (position 40:5 40:20)
+      (invocation (position 40:5 40:19) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (simple-var-ref (position 40:16 40:18) l2 (position 40:16 40:18)))))
   )
 )

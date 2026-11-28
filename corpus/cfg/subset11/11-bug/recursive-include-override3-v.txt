@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (user-defined-type Node)) (expr
-        (new
-          (user-defined-type C) ()))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access next
-            (simple-var-ref n))
-          (value-type null)))))
+    (var-def (position 34:5 34:22)
+      (variable (position 34:5 34:22) n (position 34:10 34:11) (type
+        (user-defined-type (position 34:5 34:9) Node (position 34:5 34:9))) (expr
+        (new (position 34:14 34:21)
+          (user-defined-type (position 34:18 34:19) C (position 34:18 34:19)) ()))))
+    (expression-stmt (position 35:5 35:30)
+      (invocation (position 35:5 35:29) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (type-test-expr is (position 35:16 35:28)
+          (field-based-access (position 35:16 35:22) next (position 35:18 35:22)
+            (simple-var-ref (position 35:16 35:17) n (position 35:16 35:17)))
+          (value-type (position 35:26 35:28) null)))))
   )
 )

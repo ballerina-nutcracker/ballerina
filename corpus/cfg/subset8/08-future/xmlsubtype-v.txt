@@ -1,19 +1,19 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (user-defined-type XE)
-          (value-type null))) (expr
-        (literal <nil>))))
-    (binary-expr ==
-      (simple-var-ref x)
-      (literal <nil>))
+    (var-def (position 22:5 22:16)
+      (variable (position 22:5 22:16) x (position 22:9 22:10) (type
+        (union-type (position 22:5 22:8)
+          (user-defined-type (position 22:5 22:7) XE (position 22:5 22:7))
+          (value-type (position 22:7 22:8) null))) (expr
+        (literal (position 22:13 22:15) <nil>))))
+    (binary-expr (position 23:8 23:15) ==
+      (simple-var-ref (position 23:8 23:9) x (position 23:8 23:9))
+      (literal (position 23:13 23:15) <nil>))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal nil))))
+    (expression-stmt (position 24:9 24:27)
+      (invocation (position 24:9 24:26) io (position 24:9 24:11) println (position 24:12 24:19) (
+        (literal (position 24:20 24:25) nil))))
   )
   (bb2 (bb1 bb0) ())
 )

@@ -1,25 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal 0))))
-      (expression-stmt
-        (invocation io println (
-          (literal 1))))
-      (expression-stmt
-        (invocation io println (
-          (literal 9223372036854775807))))
-      (expression-stmt
-        (invocation io println (
-          (unary-expr -
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr -
-            (unary-expr -
-              (literal 9223372036854775807))
-            (literal 1))))))))
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 27:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 27:2)
+      (expression-stmt (position 22:3 22:17)
+        (invocation (position 22:3 22:16) io (position 22:3 22:5) println (position 22:6 22:13) (
+          (literal (position 22:14 22:15) 0))))
+      (expression-stmt (position 23:3 23:17)
+        (invocation (position 23:3 23:16) io (position 23:3 23:5) println (position 23:6 23:13) (
+          (literal (position 23:14 23:15) 1))))
+      (expression-stmt (position 24:3 24:35)
+        (invocation (position 24:3 24:34) io (position 24:3 24:5) println (position 24:6 24:13) (
+          (literal (position 24:14 24:33) 9223372036854775807))))
+      (expression-stmt (position 25:3 25:18)
+        (invocation (position 25:3 25:17) io (position 25:3 25:5) println (position 25:6 25:13) (
+          (unary-expr (position 25:14 25:16) -
+            (literal (position 25:15 25:16) 1)))))
+      (expression-stmt (position 26:3 26:40)
+        (invocation (position 26:3 26:39) io (position 26:3 26:5) println (position 26:6 26:13) (
+          (binary-expr (position 26:14 26:38) -
+            (unary-expr (position 26:14 26:34) -
+              (literal (position 26:15 26:34) 9223372036854775807))
+            (literal (position 26:37 26:38) 1))))))))

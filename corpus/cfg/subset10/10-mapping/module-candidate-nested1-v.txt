@@ -1,36 +1,37 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref g)
-            (literal 0))
-          (user-defined-type A)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref g)
-            (literal 1))
-          (user-defined-type B)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref h)
-          (user-defined-type C)))))
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (type-conversion-expr
-          (simple-var-ref h)
-          (user-defined-type C)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access y
-            (simple-var-ref c))
-          (tuple-type
-            (value-type string))))))
+    (expression-stmt (position 40:5 40:27)
+      (invocation (position 40:5 40:26) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (type-test-expr is (position 40:16 40:25)
+          (index-based-access (position 40:16 40:20)
+            (simple-var-ref (position 40:16 40:17) g (position 40:16 40:17))
+            (literal (position 40:18 40:19) 0))
+          (user-defined-type (position 40:24 40:25) A (position 40:24 40:25))))))
+    (expression-stmt (position 41:5 41:27)
+      (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (type-test-expr is (position 41:16 41:25)
+          (index-based-access (position 41:16 41:20)
+            (simple-var-ref (position 41:16 41:17) g (position 41:16 41:17))
+            (literal (position 41:18 41:19) 1))
+          (user-defined-type (position 41:24 41:25) B (position 41:24 41:25))))))
+    (expression-stmt (position 42:5 42:24)
+      (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (type-test-expr is (position 42:16 42:22)
+          (simple-var-ref (position 42:16 42:17) h (position 42:16 42:17))
+          (user-defined-type (position 42:21 42:22) C (position 42:21 42:22))))))
+    (var-def (position 43:5 43:16)
+      (variable (position 43:5 43:16) c (position 43:7 43:8) (type
+        (user-defined-type (position 43:5 43:6) C (position 43:5 43:6))) (expr
+        (type-conversion-expr (position 43:11 43:15)
+          (simple-var-ref (position 43:14 43:15) h (position 43:14 43:15))
+          (user-defined-type (position 43:12 43:13) C (position 43:12 43:13))))))
+    (expression-stmt (position 44:5 44:33)
+      (invocation (position 44:5 44:32) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (type-test-expr is (position 44:16 44:31)
+          (field-based-access (position 44:16 44:19) y (position 44:18 44:19)
+            (simple-var-ref (position 44:16 44:17) c (position 44:16 44:17)))
+          (tuple-type (position 44:23 44:31)
+            (member (position 44:24 44:30)
+              (value-type (position 44:24 44:30) string)))))))
   )
 )

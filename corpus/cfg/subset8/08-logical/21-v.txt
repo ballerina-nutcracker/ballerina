@@ -1,41 +1,41 @@
 (f
   (bb0 () (bb1 bb2)
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref x)
-        (value-type int))
-      (literal true))
+    (binary-expr (position 25:8 25:24) &&
+      (type-test-expr is (position 25:8 25:16)
+        (simple-var-ref (position 25:8 25:9) x (position 25:8 25:9))
+        (value-type (position 25:13 25:16) int))
+      (literal (position 25:20 25:24) true))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (literal 1)))
+    (var-def (position 26:9 26:19)
+      (variable (position 26:9 26:19) _ (position 26:13 26:14) (type
+        (value-type (position 26:9 26:12) int)) (expr
+        (simple-var-ref (position 26:17 26:18) x (position 26:17 26:18)))))
+    (return (position 27:9 27:22)
+      (binary-expr (position 27:16 27:21) +
+        (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17))
+        (literal (position 27:20 27:21) 1)))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type string)) (expr
-        (simple-var-ref x))))
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (literal  world)))
+    (var-def (position 30:9 30:22)
+      (variable (position 30:9 30:22) _ (position 30:16 30:17) (type
+        (value-type (position 30:9 30:15) string)) (expr
+        (simple-var-ref (position 30:20 30:21) x (position 30:20 30:21)))))
+    (return (position 31:9 31:29)
+      (binary-expr (position 31:16 31:28) +
+        (simple-var-ref (position 31:16 31:17) x (position 31:16 31:17))
+        (literal (position 31:20 31:28)  world)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (literal hello))))))
+    (expression-stmt (position 20:5 20:22)
+      (invocation (position 20:5 20:21) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:20) f (position 20:16 20:17) (
+          (literal (position 20:18 20:19) 1))))))
+    (expression-stmt (position 21:5 21:28)
+      (invocation (position 21:5 21:27) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:26) f (position 21:16 21:17) (
+          (literal (position 21:18 21:25) hello))))))
   )
 )

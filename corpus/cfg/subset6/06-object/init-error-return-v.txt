@@ -1,66 +1,66 @@
 (Bar
   (init
     (bb0 () (bb1 bb2)
-      (binary-expr <
-        (simple-var-ref v)
-        (literal 0))
+      (binary-expr (position 23:12 23:17) <
+        (simple-var-ref (position 23:12 23:13) v (position 23:12 23:13))
+        (literal (position 23:16 23:17) 0))
     )
     (bb1 (bb0) ()
-      (return
-        (error-constructor-expr (
-          (literal value must be non-negative))))
+      (return (position 24:13 24:56)
+        (error-constructor-expr (position 24:20 24:55) (
+          (literal (position 24:26 24:54) value must be non-negative))))
     )
     (bb2 (bb0) ()
-      (assignment
-        (field-based-access val
-          (simple-var-ref self))
-        (simple-var-ref v))
+      (assignment (position 26:9 26:22)
+        (field-based-access (position 26:9 26:17) val (position 26:14 26:17)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (simple-var-ref (position 26:20 26:21) v (position 26:20 26:21)))
     )
   )
   (getVal
     (bb0 () ()
-      (return
-        (field-based-access val
-          (simple-var-ref self)))
+      (return (position 30:9 30:25)
+        (field-based-access (position 30:16 30:24) val (position 30:21 30:24)
+          (simple-var-ref (position 30:16 30:20) self (position 30:16 30:20))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable r1 (type
-        (union-type
-          (user-defined-type Bar)
-          (error-type))) (expr
-        (new (
-          (literal 5))))))
-    (type-test-expr is
-      (simple-var-ref r1)
-      (user-defined-type Bar))
+    (var-def (position 35:5 35:28)
+      (variable (position 35:5 35:28) r1 (position 35:15 35:17) (type
+        (union-type (position 35:5 35:14)
+          (user-defined-type (position 35:5 35:8) Bar (position 35:5 35:8))
+          (error-type (position 35:9 35:14)))) (expr
+        (new (position 35:20 35:27) (
+          (literal (position 35:25 35:26) 5))))))
+    (type-test-expr is (position 36:8 36:17)
+      (simple-var-ref (position 36:8 36:10) r1 (position 36:8 36:10))
+      (user-defined-type (position 36:14 36:17) Bar (position 36:14 36:17)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation getVal expr:
-          (simple-var-ref r1) ()))))
+    (expression-stmt (position 37:9 37:33)
+      (invocation (position 37:9 37:32) io (position 37:9 37:11) println (position 37:12 37:19) (
+        (invocation (position 37:20 37:31) getVal (position 37:23 37:29) expr:
+          (simple-var-ref (position 37:20 37:22) r1 (position 37:20 37:22)) ()))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable r2 (type
-        (union-type
-          (user-defined-type Bar)
-          (error-type))) (expr
-        (new (
-          (unary-expr -
-            (literal 1)))))))
-    (type-test-expr is
-      (simple-var-ref r2)
-      (error-type))
+    (var-def (position 40:5 40:29)
+      (variable (position 40:5 40:29) r2 (position 40:15 40:17) (type
+        (union-type (position 40:5 40:14)
+          (user-defined-type (position 40:5 40:8) Bar (position 40:5 40:8))
+          (error-type (position 40:9 40:14)))) (expr
+        (new (position 40:20 40:28) (
+          (unary-expr (position 40:25 40:27) -
+            (literal (position 40:26 40:27) 1)))))))
+    (type-test-expr is (position 41:8 41:19)
+      (simple-var-ref (position 41:8 41:10) r2 (position 41:8 41:10))
+      (error-type (position 41:14 41:19)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r2))))
+    (expression-stmt (position 42:9 42:24)
+      (invocation (position 42:9 42:23) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (simple-var-ref (position 42:20 42:22) r2 (position 42:20 42:22)))))
   )
   (bb4 (bb3 bb2) ())
 )

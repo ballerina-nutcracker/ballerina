@@ -1,156 +1,156 @@
 (constGuard
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 53:11 53:12) v (position 53:11 53:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (binary-expr ==
-      (invocation lang.string length (
-        (simple-var-ref v)))
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (literal a))))
+    (binary-expr (position 54:16 54:31) ==
+      (invocation (position 54:16 54:26) lang.string (position 54:16 54:26) length (position 54:18 54:24) (
+        (simple-var-ref (position 54:16 54:17) v (position 54:16 54:17))))
+      (literal (position 54:30 54:31) 1))
+    (expression-stmt (position 55:13 55:29)
+      (invocation (position 55:13 55:28) io (position 55:13 55:15) println (position 55:16 55:23) (
+        (literal (position 55:24 55:27) a))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 58:13 58:33)
+      (invocation (position 58:13 58:32) io (position 58:13 58:15) println (position 58:16 58:23) (
+        (literal (position 58:24 58:31) other))))
   )
 )
 (guard
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal guard evaluated))))
-    (return
-      (literal true))
+    (expression-stmt (position 94:5 94:35)
+      (invocation (position 94:5 94:34) io (position 94:5 94:7) println (position 94:8 94:15) (
+        (literal (position 94:16 94:33) guard evaluated))))
+    (return (position 95:5 95:17)
+      (literal (position 95:12 95:16) true))
   )
 )
 (intGuard
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 64:11 64:12) v (position 64:11 64:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (binary-expr ==
-      (binary-expr +
-        (simple-var-ref v)
-        (literal 1))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (literal one))))
+    (binary-expr (position 65:14 65:24) ==
+      (binary-expr (position 65:14 65:19) +
+        (simple-var-ref (position 65:14 65:15) v (position 65:14 65:15))
+        (literal (position 65:18 65:19) 1))
+      (literal (position 65:23 65:24) 2))
+    (expression-stmt (position 66:13 66:31)
+      (invocation (position 66:13 66:30) io (position 66:13 66:15) println (position 66:16 66:23) (
+        (literal (position 66:24 66:29) one))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 69:13 69:33)
+      (invocation (position 69:13 69:32) io (position 69:13 69:15) println (position 69:16 69:23) (
+        (literal (position 69:24 69:31) other))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation wildcardGuard (
-        (literal 1))))
-    (expression-stmt
-      (invocation wildcardGuardError (
-        (error-constructor-expr (
-          (literal e))))))
-    (expression-stmt
-      (invocation wildcardGuardError (
-        (literal 1))))
-    (expression-stmt
-      (invocation constGuard (
-        (literal a))))
-    (expression-stmt
-      (invocation constGuard (
-        (literal 5))))
-    (expression-stmt
-      (invocation intGuard (
-        (literal 1))))
-    (expression-stmt
-      (invocation intGuard (
-        (literal x))))
-    (expression-stmt
-      (invocation typeTestGuard (
-        (literal 1))))
-    (expression-stmt
-      (invocation sideEffectGuard (
-        (literal 1))))
-    (expression-stmt
-      (invocation sideEffectGuard (
-        (literal 2))))
+    (expression-stmt (position 21:5 21:22)
+      (invocation (position 21:5 21:21) wildcardGuard (position 21:5 21:18) (
+        (literal (position 21:19 21:20) 1))))
+    (expression-stmt (position 22:5 22:36)
+      (invocation (position 22:5 22:35) wildcardGuardError (position 22:5 22:23) (
+        (error-constructor-expr (position 22:24 22:34) (
+          (literal (position 22:30 22:33) e))))))
+    (expression-stmt (position 23:5 23:27)
+      (invocation (position 23:5 23:26) wildcardGuardError (position 23:5 23:23) (
+        (literal (position 23:24 23:25) 1))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) constGuard (position 24:5 24:15) (
+        (literal (position 24:16 24:19) a))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) constGuard (position 25:5 25:15) (
+        (literal (position 25:16 25:17) 5))))
+    (expression-stmt (position 26:5 26:17)
+      (invocation (position 26:5 26:16) intGuard (position 26:5 26:13) (
+        (literal (position 26:14 26:15) 1))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) intGuard (position 27:5 27:13) (
+        (literal (position 27:14 27:17) x))))
+    (expression-stmt (position 28:5 28:22)
+      (invocation (position 28:5 28:21) typeTestGuard (position 28:5 28:18) (
+        (literal (position 28:19 28:20) 1))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) sideEffectGuard (position 29:5 29:20) (
+        (literal (position 29:21 29:22) 1))))
+    (expression-stmt (position 31:5 31:24)
+      (invocation (position 31:5 31:23) sideEffectGuard (position 31:5 31:20) (
+        (literal (position 31:21 31:22) 2))))
   )
 )
 (sideEffectGuard
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 83:11 83:12) v (position 83:11 83:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (invocation guard ())
-    (expression-stmt
-      (invocation io println (
-        (literal one))))
+    (invocation (position 84:14 84:21) guard (position 84:14 84:19) ())
+    (expression-stmt (position 85:13 85:31)
+      (invocation (position 85:13 85:30) io (position 85:13 85:15) println (position 85:16 85:23) (
+        (literal (position 85:24 85:29) one))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 88:13 88:33)
+      (invocation (position 88:13 88:32) io (position 88:13 88:15) println (position 88:16 88:23) (
+        (literal (position 88:24 88:31) other))))
   )
 )
 (typeTestGuard
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (type-test-expr is
-      (simple-var-ref v)
-      (value-type int))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref v)
-          (literal 1)))))
+    (type-test-expr is (position 76:14 76:22)
+      (simple-var-ref (position 76:14 76:15) v (position 76:14 76:15))
+      (value-type (position 76:19 76:22) int))
+    (expression-stmt (position 77:13 77:31)
+      (invocation (position 77:13 77:30) io (position 77:13 77:15) println (position 77:16 77:23) (
+        (binary-expr (position 77:24 77:29) +
+          (simple-var-ref (position 77:24 77:25) v (position 77:24 77:25))
+          (literal (position 77:28 77:29) 1)))))
   )
 )
 (wildcardGuard
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 35:11 35:12) v (position 35:11 35:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (binary-expr ==
-      (binary-expr +
-        (simple-var-ref v)
-        (literal 1))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (literal one))))
+    (binary-expr (position 36:14 36:24) ==
+      (binary-expr (position 36:14 36:19) +
+        (simple-var-ref (position 36:14 36:15) v (position 36:14 36:15))
+        (literal (position 36:18 36:19) 1))
+      (literal (position 36:23 36:24) 2))
+    (expression-stmt (position 37:13 37:31)
+      (invocation (position 37:13 37:30) io (position 37:13 37:15) println (position 37:16 37:23) (
+        (literal (position 37:24 37:29) one))))
   )
 )
 (wildcardGuardError
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 43:11 43:12) v (position 43:11 43:12))
   )
   (bb1 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal no match))))
+    (expression-stmt (position 49:5 49:28)
+      (invocation (position 49:5 49:27) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (literal (position 49:16 49:26) no match))))
   )
   (bb2 (bb0) ()
-    (binary-expr ==
-      (binary-expr +
-        (simple-var-ref v)
-        (literal 1))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (literal one))))
-    (return
-      (literal <nil>))
+    (binary-expr (position 44:14 44:24) ==
+      (binary-expr (position 44:14 44:19) +
+        (simple-var-ref (position 44:14 44:15) v (position 44:14 44:15))
+        (literal (position 44:18 44:19) 1))
+      (literal (position 44:23 44:24) 2))
+    (expression-stmt (position 45:13 45:31)
+      (invocation (position 45:13 45:30) io (position 45:13 45:15) println (position 45:16 45:23) (
+        (literal (position 45:24 45:29) one))))
+    (return (position 46:13 46:20)
+      (literal (position 46:13 46:20) <nil>))
   )
 )

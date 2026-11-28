@@ -67,7 +67,7 @@ func testASTGeneration(t *testing.T, testCase test_util.TestCase) {
 		t.Errorf("pipeline failed for %s: %v", testCase.InputPath, err)
 		return
 	}
-	prettyPrinter := ast.PrettyPrinter{}
+	prettyPrinter := ast.PrettyPrinter{DiagnosticEnv: cx.DiagnosticEnv()}
 	actualAST := prettyPrinter.Print(result.CompilationUnit)
 
 	// If update flag is set, update expected file

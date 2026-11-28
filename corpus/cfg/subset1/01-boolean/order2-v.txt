@@ -1,19 +1,19 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printComp ()))
+    (expression-stmt (position 22:5 22:17)
+      (invocation (position 22:5 22:16) printComp (position 22:5 22:14) ()))
   )
 )
 (printComp
   (bb0 () (bb1 bb2)
-    (binary-expr >
-      (literal true)
-      (literal false))
+    (binary-expr (position 26:8 26:20) >
+      (literal (position 26:8 26:12) true)
+      (literal (position 26:15 26:20) false))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 27:9 27:23)
+      (invocation (position 27:9 27:22) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (literal (position 27:20 27:21) 1))))
   )
   (bb2 (bb1 bb0) ())
 )

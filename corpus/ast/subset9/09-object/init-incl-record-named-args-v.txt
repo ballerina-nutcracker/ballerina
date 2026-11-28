@@ -1,62 +1,65 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Config
-    (record-type
-      (field path
-        (value-type string))
-      (field recursive
-        (value-type boolean)
-        (literal false))))
-  (class-definition public Listener
-    (variable path (type
-      (value-type string)))
-    (variable recursive (type
-      (value-type boolean)))
-    (function init (
-      (variable config (type
-        (user-defined-type Config)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (assignment
-          (field-based-access path
-            (simple-var-ref self))
-          (field-based-access path
-            (simple-var-ref config)))
-        (assignment
-          (field-based-access recursive
-            (simple-var-ref self))
-          (field-based-access recursive
-            (simple-var-ref config)))))
-    (function describe () (
-      (value-type string))
-      (block-function-body
-        (return
-          (string-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Config (position 19:13 19:19)
+    (record-type (position 19:20 22:3)
+      (field (position 20:5 20:17) path
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:31) recursive
+        (value-type (position 21:5 21:12) boolean)
+        (literal (position 21:25 21:30) false))))
+  (class-definition (position 24:1 36:2) public Listener (position 24:23 24:31)
+    (variable (position 25:5 25:31) path (position 25:26 25:30) (type
+      (value-type (position 25:19 25:25) string)))
+    (variable (position 26:5 26:37) recursive (position 26:27 26:36) (type
+      (value-type (position 26:19 26:26) boolean)))
+    (function (position 28:5 31:6) init (position 28:30 28:34) (
+      (variable (position 28:35 28:49) config (position 28:43 28:49) (type
+        (user-defined-type (position 28:36 28:42) Config (position 28:36 28:42))))) (
+      (return-type-desc (position 28:59 28:65)
+        (union-type (position 28:59 28:65)
+          (error-type (position 28:59 28:64))
+          (value-type (position 28:64 28:65) null))))
+      (block-function-body (position 28:66 31:6)
+        (assignment (position 29:9 29:33)
+          (field-based-access (position 29:9 29:18) path (position 29:14 29:18)
+            (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
+          (field-based-access (position 29:21 29:32) path (position 29:28 29:32)
+            (simple-var-ref (position 29:21 29:27) config (position 29:21 29:27))))
+        (assignment (position 30:9 30:43)
+          (field-based-access (position 30:9 30:23) recursive (position 30:14 30:23)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+          (field-based-access (position 30:26 30:42) recursive (position 30:33 30:42)
+            (simple-var-ref (position 30:26 30:32) config (position 30:26 30:32))))))
+    (function (position 33:5 35:6) describe (position 33:30 33:38) () (
+      (return-type-desc (position 33:49 33:55)
+        (value-type (position 33:49 33:55) string)))
+      (block-function-body (position 33:56 35:6)
+        (return (position 34:9 34:56)
+          (string-template-literal (position 34:16 34:55)
             (template-string "")
-            (field-based-access path
-              (simple-var-ref self))
+            (field-based-access (position 34:26 34:35) path (position 34:31 34:35)
+              (simple-var-ref (position 34:26 34:30) self (position 34:26 34:30)))
             (template-string ":")
-            (field-based-access recursive
-              (simple-var-ref self))
+            (field-based-access (position 34:39 34:53) recursive (position 34:44 34:53)
+              (simple-var-ref (position 34:39 34:43) self (position 34:39 34:43)))
             (template-string ""))))))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable instance (type
-          (user-defined-type Listener)) (expr
-          (checked-expr
-            (new (
-              (named-arg path
-                (literal /tmp))
-              (named-arg recursive
-                (literal true))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe expr:
-            (simple-var-ref instance) ())))))))
+  (function (position 38:1 41:2) main (position 38:17 38:21) () (
+    (return-type-desc (position 38:32 38:38)
+      (union-type (position 38:32 38:38)
+        (error-type (position 38:32 38:37))
+        (value-type (position 38:37 38:38) null))))
+    (block-function-body (position 38:39 41:2)
+      (var-def (position 39:5 39:69)
+        (variable (position 39:5 39:69) instance (position 39:14 39:22) (type
+          (user-defined-type (position 39:5 39:13) Listener (position 39:5 39:13))) (expr
+          (checked-expr (position 39:25 39:68)
+            (new (position 39:31 39:68) (
+              (named-arg (position 39:36 39:49) path (position 39:36 39:40)
+                (literal (position 39:43 39:49) /tmp))
+              (named-arg (position 39:51 39:67) recursive (position 39:51 39:60)
+                (literal (position 39:63 39:67) true))))))))
+      (expression-stmt (position 40:5 40:37)
+        (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:35) describe (position 40:25 40:33) expr:
+            (simple-var-ref (position 40:16 40:24) instance (position 40:16 40:24)) ())))))))

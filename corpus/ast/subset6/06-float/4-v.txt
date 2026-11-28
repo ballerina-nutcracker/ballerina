@@ -1,12 +1,13 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal 0.375))))
-      (expression-stmt
-        (invocation io println (
-          (literal 100.375f)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (expression-stmt (position 21:5 21:23)
+        (invocation (position 21:5 21:22) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (literal (position 21:16 21:21) 0.375))))
+      (expression-stmt (position 22:5 22:26)
+        (invocation (position 22:5 22:25) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (literal (position 22:16 22:24) 100.375f)))))))

@@ -1,146 +1,146 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromString (
-          (literal 12345))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref n))))
-    (var-def
-      (variable neg (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromString (
-          (literal -42))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref neg))))
-    (var-def
-      (variable invalid (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromString (
-          (literal not-a-number))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref invalid)
-          (error-type)))))
-    (var-def
-      (variable h (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal ff))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref h))))
-    (var-def
-      (variable negH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal -1a))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref negH))))
-    (var-def
-      (variable invalidHex (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal zz))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref invalidHex)
-          (error-type)))))
-    (var-def
-      (variable plusH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal +1a))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref plusH))))
-    (var-def
-      (variable minH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal -8000000000000000))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref minH))))
-    (var-def
-      (variable maxH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal 7fffffffffffffff))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref maxH))))
-    (var-def
-      (variable overflowH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal ffffffffffffffff))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref overflowH)
-          (error-type)))))
-    (var-def
-      (variable negOverflowH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal -8000000000000001))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref negOverflowH)
-          (error-type)))))
-    (var-def
-      (variable emptyH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal ))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref emptyH)
-          (error-type)))))
-    (var-def
-      (variable signOnlyH (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation int fromHexString (
-          (literal -))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref signOnlyH)
-          (error-type)))))
+    (var-def (position 20:5 20:43)
+      (variable (position 20:5 20:43) n (position 20:15 20:16) (type
+        (union-type (position 20:5 20:14)
+          (value-type (position 20:5 20:8) int)
+          (error-type (position 20:9 20:14)))) (expr
+        (invocation (position 20:19 20:42) int (position 20:19 20:22) fromString (position 20:23 20:33) (
+          (literal (position 20:34 20:41) 12345))))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:17) n (position 21:16 21:17)))))
+    (var-def (position 23:5 23:43)
+      (variable (position 23:5 23:43) neg (position 23:15 23:18) (type
+        (union-type (position 23:5 23:14)
+          (value-type (position 23:5 23:8) int)
+          (error-type (position 23:9 23:14)))) (expr
+        (invocation (position 23:21 23:42) int (position 23:21 23:24) fromString (position 23:25 23:35) (
+          (literal (position 23:36 23:41) -42))))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:19) neg (position 24:16 24:19)))))
+    (var-def (position 26:5 26:56)
+      (variable (position 26:5 26:56) invalid (position 26:15 26:22) (type
+        (union-type (position 26:5 26:14)
+          (value-type (position 26:5 26:8) int)
+          (error-type (position 26:9 26:14)))) (expr
+        (invocation (position 26:25 26:55) int (position 26:25 26:28) fromString (position 26:29 26:39) (
+          (literal (position 26:40 26:54) not-a-number))))))
+    (expression-stmt (position 27:5 27:34)
+      (invocation (position 27:5 27:33) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-test-expr is (position 27:16 27:32)
+          (simple-var-ref (position 27:16 27:23) invalid (position 27:16 27:23))
+          (error-type (position 27:27 27:32))))))
+    (var-def (position 29:5 29:43)
+      (variable (position 29:5 29:43) h (position 29:15 29:16) (type
+        (union-type (position 29:5 29:14)
+          (value-type (position 29:5 29:8) int)
+          (error-type (position 29:9 29:14)))) (expr
+        (invocation (position 29:19 29:42) int (position 29:19 29:22) fromHexString (position 29:23 29:36) (
+          (literal (position 29:37 29:41) ff))))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) h (position 30:16 30:17)))))
+    (var-def (position 32:5 32:47)
+      (variable (position 32:5 32:47) negH (position 32:15 32:19) (type
+        (union-type (position 32:5 32:14)
+          (value-type (position 32:5 32:8) int)
+          (error-type (position 32:9 32:14)))) (expr
+        (invocation (position 32:22 32:46) int (position 32:22 32:25) fromHexString (position 32:26 32:39) (
+          (literal (position 32:40 32:45) -1a))))))
+    (expression-stmt (position 33:5 33:22)
+      (invocation (position 33:5 33:21) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:20) negH (position 33:16 33:20)))))
+    (var-def (position 35:5 35:52)
+      (variable (position 35:5 35:52) invalidHex (position 35:15 35:25) (type
+        (union-type (position 35:5 35:14)
+          (value-type (position 35:5 35:8) int)
+          (error-type (position 35:9 35:14)))) (expr
+        (invocation (position 35:28 35:51) int (position 35:28 35:31) fromHexString (position 35:32 35:45) (
+          (literal (position 35:46 35:50) zz))))))
+    (expression-stmt (position 36:5 36:37)
+      (invocation (position 36:5 36:36) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:35)
+          (simple-var-ref (position 36:16 36:26) invalidHex (position 36:16 36:26))
+          (error-type (position 36:30 36:35))))))
+    (var-def (position 38:5 38:48)
+      (variable (position 38:5 38:48) plusH (position 38:15 38:20) (type
+        (union-type (position 38:5 38:14)
+          (value-type (position 38:5 38:8) int)
+          (error-type (position 38:9 38:14)))) (expr
+        (invocation (position 38:23 38:47) int (position 38:23 38:26) fromHexString (position 38:27 38:40) (
+          (literal (position 38:41 38:46) +1a))))))
+    (expression-stmt (position 39:5 39:23)
+      (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:21) plusH (position 39:16 39:21)))))
+    (var-def (position 41:5 41:61)
+      (variable (position 41:5 41:61) minH (position 41:15 41:19) (type
+        (union-type (position 41:5 41:14)
+          (value-type (position 41:5 41:8) int)
+          (error-type (position 41:9 41:14)))) (expr
+        (invocation (position 41:22 41:60) int (position 41:22 41:25) fromHexString (position 41:26 41:39) (
+          (literal (position 41:40 41:59) -8000000000000000))))))
+    (expression-stmt (position 42:5 42:22)
+      (invocation (position 42:5 42:21) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:20) minH (position 42:16 42:20)))))
+    (var-def (position 44:5 44:60)
+      (variable (position 44:5 44:60) maxH (position 44:15 44:19) (type
+        (union-type (position 44:5 44:14)
+          (value-type (position 44:5 44:8) int)
+          (error-type (position 44:9 44:14)))) (expr
+        (invocation (position 44:22 44:59) int (position 44:22 44:25) fromHexString (position 44:26 44:39) (
+          (literal (position 44:40 44:58) 7fffffffffffffff))))))
+    (expression-stmt (position 45:5 45:22)
+      (invocation (position 45:5 45:21) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (simple-var-ref (position 45:16 45:20) maxH (position 45:16 45:20)))))
+    (var-def (position 47:5 47:65)
+      (variable (position 47:5 47:65) overflowH (position 47:15 47:24) (type
+        (union-type (position 47:5 47:14)
+          (value-type (position 47:5 47:8) int)
+          (error-type (position 47:9 47:14)))) (expr
+        (invocation (position 47:27 47:64) int (position 47:27 47:30) fromHexString (position 47:31 47:44) (
+          (literal (position 47:45 47:63) ffffffffffffffff))))))
+    (expression-stmt (position 48:5 48:36)
+      (invocation (position 48:5 48:35) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:34)
+          (simple-var-ref (position 48:16 48:25) overflowH (position 48:16 48:25))
+          (error-type (position 48:29 48:34))))))
+    (var-def (position 50:5 50:69)
+      (variable (position 50:5 50:69) negOverflowH (position 50:15 50:27) (type
+        (union-type (position 50:5 50:14)
+          (value-type (position 50:5 50:8) int)
+          (error-type (position 50:9 50:14)))) (expr
+        (invocation (position 50:30 50:68) int (position 50:30 50:33) fromHexString (position 50:34 50:47) (
+          (literal (position 50:48 50:67) -8000000000000001))))))
+    (expression-stmt (position 51:5 51:39)
+      (invocation (position 51:5 51:38) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (type-test-expr is (position 51:16 51:37)
+          (simple-var-ref (position 51:16 51:28) negOverflowH (position 51:16 51:28))
+          (error-type (position 51:32 51:37))))))
+    (var-def (position 53:5 53:46)
+      (variable (position 53:5 53:46) emptyH (position 53:15 53:21) (type
+        (union-type (position 53:5 53:14)
+          (value-type (position 53:5 53:8) int)
+          (error-type (position 53:9 53:14)))) (expr
+        (invocation (position 53:24 53:45) int (position 53:24 53:27) fromHexString (position 53:28 53:41) (
+          (literal (position 53:42 53:44) ))))))
+    (expression-stmt (position 54:5 54:33)
+      (invocation (position 54:5 54:32) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (type-test-expr is (position 54:16 54:31)
+          (simple-var-ref (position 54:16 54:22) emptyH (position 54:16 54:22))
+          (error-type (position 54:26 54:31))))))
+    (var-def (position 56:5 56:50)
+      (variable (position 56:5 56:50) signOnlyH (position 56:15 56:24) (type
+        (union-type (position 56:5 56:14)
+          (value-type (position 56:5 56:8) int)
+          (error-type (position 56:9 56:14)))) (expr
+        (invocation (position 56:27 56:49) int (position 56:27 56:30) fromHexString (position 56:31 56:44) (
+          (literal (position 56:45 56:48) -))))))
+    (expression-stmt (position 57:5 57:36)
+      (invocation (position 57:5 57:35) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (type-test-expr is (position 57:16 57:34)
+          (simple-var-ref (position 57:16 57:25) signOnlyH (position 57:16 57:25))
+          (error-type (position 57:29 57:34))))))
   )
 )

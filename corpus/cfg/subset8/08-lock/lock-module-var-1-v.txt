@@ -1,22 +1,22 @@
 (inc
   (bb0 () ()
-    (assignment
-      (simple-var-ref counter)
-      (binary-expr +
-        (simple-var-ref counter)
-        (literal 1)))
+    (assignment (position 23:9 23:31)
+      (simple-var-ref (position 23:9 23:16) counter (position 23:9 23:16))
+      (binary-expr (position 23:19 23:30) +
+        (simple-var-ref (position 23:19 23:26) counter (position 23:19 23:26))
+        (literal (position 23:29 23:30) 1)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation inc ()))
-    (expression-stmt
-      (invocation inc ()))
-    (expression-stmt
-      (invocation inc ()))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref counter))))
+    (expression-stmt (position 28:5 28:11)
+      (invocation (position 28:5 28:10) inc (position 28:5 28:8) ()))
+    (expression-stmt (position 29:5 29:11)
+      (invocation (position 29:5 29:10) inc (position 29:5 29:8) ()))
+    (expression-stmt (position 30:5 30:11)
+      (invocation (position 30:5 30:10) inc (position 30:5 30:8) ()))
+    (expression-stmt (position 32:9 32:29)
+      (invocation (position 32:9 32:28) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (simple-var-ref (position 32:20 32:27) counter (position 32:20 32:27)))))
   )
 )

@@ -1,207 +1,211 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Detail
-    (record-type
-      (field code
-        (value-type int)
-        (literal 42))
-      (field reason
-        (value-type string)
-        (literal unknown))))
-  (type-definition DetailError
-    (error-type
-      (user-defined-type Detail)))
-  (type-definition InlineError
-    (error-type
-      (record-type
-        (field z
-          (value-type int)
-          (literal 3)))))
-  (function defaultCount () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 5))))
-  (type-definition ComputedDetail
-    (record-type
-      (field count
-        (value-type int)
-        (invocation defaultCount ()))))
-  (type-definition WideDetail
-    (record-type
-      (field x
-        (value-type int)
-        (literal 300))
-      (field label
-        (value-type string)
-        (literal ok))))
-  (type-definition IntDetail
-    (record-type
-      (field x
-        (value-type int))
-      (field label
-        (value-type string))))
-  (type-definition ByteDetail
-    (record-type
-      (field x
-        (value-type byte))
-      (field label
-        (value-type string))))
-  (type-definition IntersectedError
-    (error-type
-      (intersection-type
-        (user-defined-type WideDetail)
-        (user-defined-type IntDetail))))
-  (type-definition NarrowedError
-    (error-type
-      (intersection-type
-        (user-defined-type WideDetail)
-        (user-defined-type ByteDetail))))
-  (function inlineReturn () (
-    (error-type
-      (record-type
-        (field r
-          (value-type int)
-          (literal 10)))))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal ret))))))
-  (function inlineParam (
-    (variable e (type
-      (error-type
-        (record-type
-          (field p
-            (value-type int)
-            (literal 9))))))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable e1 (type
-          (user-defined-type DetailError)) (expr
-          (error-constructor-expr (
-            (literal explicit)) (
-            (named-arg code
-              (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e1))))
-      (var-def
-        (variable e2 (type
-          (user-defined-type DetailError)) (expr
-          (error-constructor-expr (
-            (literal defaulted))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e2))))
-      (var-def
-        (variable e3 (type
-          (user-defined-type DetailError)) (expr
-          (error-constructor-expr (
-            (literal all)) (
-            (named-arg code
-              (literal 2))
-            (named-arg reason
-              (literal bad)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e3))))
-      (var-def
-        (variable e4 (type
-          (error-type)) (expr
-          (error-constructor-expr
-            (user-defined-type DetailError) (
-            (literal typeRef)) (
-            (named-arg reason
-              (literal ref)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e4))))
-      (var-def
-        (variable e6 (type
-          (user-defined-type InlineError)) (expr
-          (error-constructor-expr (
-            (literal inlineDef))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e6))))
-      (var-def
-        (variable e7 (type
-          (error-type
-            (record-type
-              (field tag
-                (value-type string)
-                (literal local))))) (expr
-          (error-constructor-expr (
-            (literal inlineLocal))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e7))))
-      (var-def
-        (variable e8 (type
-          (error-type
-            (user-defined-type ComputedDetail))) (expr
-          (error-constructor-expr (
-            (literal computed)) (
-            (named-arg count
-              (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e8))))
-      (var-def
-        (variable e9 (type
-          (error-type
-            (user-defined-type ComputedDetail))) (expr
-          (error-constructor-expr (
-            (literal computed))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e9))))
-      (expression-stmt
-        (invocation io println (
-          (invocation inlineReturn ()))))
-      (expression-stmt
-        (invocation inlineParam (
-          (error-constructor-expr (
-            (literal param))))))
-      (var-def
-        (variable e11 (type
-          (user-defined-type IntersectedError)) (expr
-          (error-constructor-expr (
-            (literal intersected))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e11))))
-      (var-def
-        (variable e12 (type
-          (user-defined-type NarrowedError)) (expr
-          (error-constructor-expr (
-            (literal narrowed)) (
-            (named-arg x
-              (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e12))))
-      (var-def
-        (variable cause (type
-          (error-type)) (expr
-          (error-constructor-expr (
-            (literal cause))))))
-      (var-def
-        (variable e10 (type
-          (user-defined-type DetailError)) (expr
-          (error-constructor-expr (
-            (literal withCause)
-            (simple-var-ref cause)) (
-            (named-arg code
-              (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref e10)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Detail (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:19) code
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:16 20:18) 42))
+      (field (position 21:5 21:31) reason
+        (value-type (position 21:5 21:11) string)
+        (literal (position 21:21 21:30) unknown))))
+  (type-definition (position 24:1 24:32) DetailError (position 24:6 24:17)
+    (error-type (position 24:18 24:31)
+      (user-defined-type (position 24:24 24:30) Detail (position 24:24 24:30))))
+  (type-definition (position 26:1 26:49) InlineError (position 26:6 26:17)
+    (error-type (position 26:18 26:48)
+      (record-type (position 26:24 26:47)
+        (field (position 26:34 26:44) z
+          (value-type (position 26:34 26:37) int)
+          (literal (position 26:42 26:43) 3)))))
+  (function (position 28:1 30:2) defaultCount (position 28:19 28:31) () (
+    (return-type-desc (position 28:42 28:45)
+      (value-type (position 28:42 28:45) int)))
+    (block-function-body (position 28:46 30:2)
+      (return (position 29:5 29:14)
+        (literal (position 29:12 29:13) 5))))
+  (type-definition (position 32:1 34:4) ComputedDetail (position 32:6 32:20)
+    (record-type (position 32:21 34:3)
+      (field (position 33:5 33:32) count
+        (value-type (position 33:5 33:8) int)
+        (invocation (position 33:17 33:31) defaultCount (position 33:17 33:29) ()))))
+  (type-definition (position 36:1 36:64) WideDetail (position 36:6 36:16)
+    (record-type (position 36:17 36:63)
+      (field (position 36:27 36:39) x
+        (value-type (position 36:27 36:30) int)
+        (literal (position 36:35 36:38) 300))
+      (field (position 36:40 36:60) label
+        (value-type (position 36:40 36:46) string)
+        (literal (position 36:55 36:59) ok))))
+  (type-definition (position 38:1 38:50) IntDetail (position 38:6 38:15)
+    (record-type (position 38:16 38:49)
+      (field (position 38:26 38:32) x
+        (value-type (position 38:26 38:29) int))
+      (field (position 38:33 38:46) label
+        (value-type (position 38:33 38:39) string))))
+  (type-definition (position 40:1 40:52) ByteDetail (position 40:6 40:16)
+    (record-type (position 40:17 40:51)
+      (field (position 40:27 40:34) x
+        (value-type (position 40:27 40:31) byte))
+      (field (position 40:35 40:48) label
+        (value-type (position 40:35 40:41) string))))
+  (type-definition (position 42:1 42:53) IntersectedError (position 42:6 42:22)
+    (error-type (position 42:23 42:52)
+      (intersection-type (position 42:29 42:51)
+        (user-defined-type (position 42:29 42:39) WideDetail (position 42:29 42:39))
+        (user-defined-type (position 42:42 42:51) IntDetail (position 42:42 42:51)))))
+  (type-definition (position 44:1 44:51) NarrowedError (position 44:6 44:19)
+    (error-type (position 44:20 44:50)
+      (intersection-type (position 44:26 44:49)
+        (user-defined-type (position 44:26 44:36) WideDetail (position 44:26 44:36))
+        (user-defined-type (position 44:39 44:49) ByteDetail (position 44:39 44:49)))))
+  (function (position 46:1 48:2) inlineReturn (position 46:10 46:22) () (
+    (return-type-desc (position 46:33 46:64)
+      (error-type (position 46:33 46:64)
+        (record-type (position 46:39 46:63)
+          (field (position 46:49 46:60) r
+            (value-type (position 46:49 46:52) int)
+            (literal (position 46:57 46:59) 10))))))
+    (block-function-body (position 46:65 48:2)
+      (return (position 47:5 47:25)
+        (error-constructor-expr (position 47:12 47:24) (
+          (literal (position 47:18 47:23) ret))))))
+  (function (position 50:1 52:2) inlineParam (position 50:10 50:21) (
+    (variable (position 50:22 50:54) e (position 50:53 50:54) (type
+      (error-type (position 50:22 50:52)
+        (record-type (position 50:28 50:51)
+          (field (position 50:38 50:48) p
+            (value-type (position 50:38 50:41) int)
+            (literal (position 50:46 50:47) 9))))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 50:56 52:2)
+      (expression-stmt (position 51:5 51:19)
+        (invocation (position 51:5 51:18) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (simple-var-ref (position 51:16 51:17) e (position 51:16 51:17)))))))
+  (function (position 54:1 80:2) main (position 54:17 54:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 54:24 80:2)
+      (var-def (position 55:5 55:50)
+        (variable (position 55:5 55:50) e1 (position 55:17 55:19) (type
+          (user-defined-type (position 55:5 55:16) DetailError (position 55:5 55:16))) (expr
+          (error-constructor-expr (position 55:22 55:49) (
+            (literal (position 55:28 55:38) explicit)) (
+            (named-arg (position 55:40 55:48) code (position 55:40 55:44)
+              (literal (position 55:47 55:48) 1)))))))
+      (expression-stmt (position 56:5 56:20)
+        (invocation (position 56:5 56:19) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (simple-var-ref (position 56:16 56:18) e1 (position 56:16 56:18)))))
+      (var-def (position 57:5 57:41)
+        (variable (position 57:5 57:41) e2 (position 57:17 57:19) (type
+          (user-defined-type (position 57:5 57:16) DetailError (position 57:5 57:16))) (expr
+          (error-constructor-expr (position 57:22 57:40) (
+            (literal (position 57:28 57:39) defaulted))))))
+      (expression-stmt (position 58:5 58:20)
+        (invocation (position 58:5 58:19) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (simple-var-ref (position 58:16 58:18) e2 (position 58:16 58:18)))))
+      (var-def (position 59:5 59:61)
+        (variable (position 59:5 59:61) e3 (position 59:17 59:19) (type
+          (user-defined-type (position 59:5 59:16) DetailError (position 59:5 59:16))) (expr
+          (error-constructor-expr (position 59:22 59:60) (
+            (literal (position 59:28 59:33) all)) (
+            (named-arg (position 59:35 59:43) code (position 59:35 59:39)
+              (literal (position 59:42 59:43) 2))
+            (named-arg (position 59:45 59:59) reason (position 59:45 59:51)
+              (literal (position 59:54 59:59) bad)))))))
+      (expression-stmt (position 60:5 60:20)
+        (invocation (position 60:5 60:19) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (simple-var-ref (position 60:16 60:18) e3 (position 60:16 60:18)))))
+      (var-def (position 61:5 61:61)
+        (variable (position 61:5 61:61) e4 (position 61:11 61:13) (type
+          (error-type (position 61:5 61:10))) (expr
+          (error-constructor-expr (position 61:16 61:60)
+            (user-defined-type (position 61:22 61:33) DetailError (position 61:22 61:33)) (
+            (literal (position 61:34 61:43) typeRef)) (
+            (named-arg (position 61:45 61:59) reason (position 61:45 61:51)
+              (literal (position 61:54 61:59) ref)))))))
+      (expression-stmt (position 62:5 62:20)
+        (invocation (position 62:5 62:19) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (simple-var-ref (position 62:16 62:18) e4 (position 62:16 62:18)))))
+      (var-def (position 63:5 63:41)
+        (variable (position 63:5 63:41) e6 (position 63:17 63:19) (type
+          (user-defined-type (position 63:5 63:16) InlineError (position 63:5 63:16))) (expr
+          (error-constructor-expr (position 63:22 63:40) (
+            (literal (position 63:28 63:39) inlineDef))))))
+      (expression-stmt (position 64:5 64:20)
+        (invocation (position 64:5 64:19) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (simple-var-ref (position 64:16 64:18) e6 (position 64:16 64:18)))))
+      (var-def (position 65:5 65:73)
+        (variable (position 65:5 65:73) e7 (position 65:47 65:49) (type
+          (error-type (position 65:5 65:46)
+            (record-type (position 65:11 65:45)
+              (field (position 65:21 65:42) tag
+                (value-type (position 65:21 65:27) string)
+                (literal (position 65:34 65:41) local))))) (expr
+          (error-constructor-expr (position 65:52 65:72) (
+            (literal (position 65:58 65:71) inlineLocal))))))
+      (expression-stmt (position 66:5 66:20)
+        (invocation (position 66:5 66:19) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (simple-var-ref (position 66:16 66:18) e7 (position 66:16 66:18)))))
+      (var-def (position 67:5 67:61)
+        (variable (position 67:5 67:61) e8 (position 67:27 67:29) (type
+          (error-type (position 67:5 67:26)
+            (user-defined-type (position 67:11 67:25) ComputedDetail (position 67:11 67:25)))) (expr
+          (error-constructor-expr (position 67:32 67:60) (
+            (literal (position 67:38 67:48) computed)) (
+            (named-arg (position 67:50 67:59) count (position 67:50 67:55)
+              (literal (position 67:58 67:59) 1)))))))
+      (expression-stmt (position 68:5 68:20)
+        (invocation (position 68:5 68:19) io (position 68:5 68:7) println (position 68:8 68:15) (
+          (simple-var-ref (position 68:16 68:18) e8 (position 68:16 68:18)))))
+      (var-def (position 69:5 69:50)
+        (variable (position 69:5 69:50) e9 (position 69:27 69:29) (type
+          (error-type (position 69:5 69:26)
+            (user-defined-type (position 69:11 69:25) ComputedDetail (position 69:11 69:25)))) (expr
+          (error-constructor-expr (position 69:32 69:49) (
+            (literal (position 69:38 69:48) computed))))))
+      (expression-stmt (position 70:5 70:20)
+        (invocation (position 70:5 70:19) io (position 70:5 70:7) println (position 70:8 70:15) (
+          (simple-var-ref (position 70:16 70:18) e9 (position 70:16 70:18)))))
+      (expression-stmt (position 71:5 71:32)
+        (invocation (position 71:5 71:31) io (position 71:5 71:7) println (position 71:8 71:15) (
+          (invocation (position 71:16 71:30) inlineReturn (position 71:16 71:28) ()))))
+      (expression-stmt (position 72:5 72:33)
+        (invocation (position 72:5 72:32) inlineParam (position 72:5 72:16) (
+          (error-constructor-expr (position 72:17 72:31) (
+            (literal (position 72:23 72:30) param))))))
+      (var-def (position 73:5 73:49)
+        (variable (position 73:5 73:49) e11 (position 73:22 73:25) (type
+          (user-defined-type (position 73:5 73:21) IntersectedError (position 73:5 73:21))) (expr
+          (error-constructor-expr (position 73:28 73:48) (
+            (literal (position 73:34 73:47) intersected))))))
+      (expression-stmt (position 74:5 74:21)
+        (invocation (position 74:5 74:20) io (position 74:5 74:7) println (position 74:8 74:15) (
+          (simple-var-ref (position 74:16 74:19) e11 (position 74:16 74:19)))))
+      (var-def (position 75:5 75:50)
+        (variable (position 75:5 75:50) e12 (position 75:19 75:22) (type
+          (user-defined-type (position 75:5 75:18) NarrowedError (position 75:5 75:18))) (expr
+          (error-constructor-expr (position 75:25 75:49) (
+            (literal (position 75:31 75:41) narrowed)) (
+            (named-arg (position 75:43 75:48) x (position 75:43 75:44)
+              (literal (position 75:47 75:48) 1)))))))
+      (expression-stmt (position 76:5 76:21)
+        (invocation (position 76:5 76:20) io (position 76:5 76:7) println (position 76:8 76:15) (
+          (simple-var-ref (position 76:16 76:19) e12 (position 76:16 76:19)))))
+      (var-def (position 77:5 77:34)
+        (variable (position 77:5 77:34) cause (position 77:11 77:16) (type
+          (error-type (position 77:5 77:10))) (expr
+          (error-constructor-expr (position 77:19 77:33) (
+            (literal (position 77:25 77:32) cause))))))
+      (var-def (position 78:5 78:59)
+        (variable (position 78:5 78:59) e10 (position 78:17 78:20) (type
+          (user-defined-type (position 78:5 78:16) DetailError (position 78:5 78:16))) (expr
+          (error-constructor-expr (position 78:23 78:58) (
+            (literal (position 78:29 78:40) withCause)
+            (simple-var-ref (position 78:42 78:47) cause (position 78:42 78:47))) (
+            (named-arg (position 78:49 78:57) code (position 78:49 78:53)
+              (literal (position 78:56 78:57) 5)))))))
+      (expression-stmt (position 79:5 79:21)
+        (invocation (position 79:5 79:20) io (position 79:5 79:7) println (position 79:8 79:15) (
+          (simple-var-ref (position 79:16 79:19) e10 (position 79:16 79:19))))))))

@@ -22,22 +22,24 @@ function ignore() {
 }
 function valid() {}
 -- ast --
-(package
-  (function ignore () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (literal 1))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 2))))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref later))))
-  (function valid () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (function (position 1:1 22:1) ignore (position 17:10 17:16) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:19 22:1)
+      (var-def (position 18:1 19:1)
+        (variable (position 18:1 19:1) _ (position 18:9 18:11) (type
+          (value-type (position 18:1 18:9) int)) (expr
+          (literal (position 18:13 18:14) 1))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) later (position 19:9 19:15) (type
+          (value-type (position 19:1 19:9) int)) (expr
+          (literal (position 19:17 19:18) 2))))
+      (assignment (position 20:1 21:1)
+        (wildcard-binding-pattern (position 20:1 20:7))
+        (simple-var-ref (position 20:9 20:14) later (position 20:9 20:14)))))
+  (function (position 22:1 23:1) valid (position 22:10 22:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:18 23:1))))
 -- stderr --

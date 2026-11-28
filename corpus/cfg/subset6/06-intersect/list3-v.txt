@@ -1,29 +1,35 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable l (type
-        (intersection-type
-          (tuple-type
-            (value-type int)
-            (value-type int))
-          (tuple-type
-            (value-type int)
-            (union-type
-              (value-type int)
-              (value-type string))))) (expr
-        (list-constructor-expr
-          (literal 5)
-          (literal 6)))))
-    (type-test-expr is
-      (simple-var-ref l)
-      (tuple-type
-        (value-type int)
-        (value-type int)))
+    (var-def (position 19:5 19:47)
+      (variable (position 19:5 19:47) l (position 19:36 19:37) (type
+        (intersection-type (position 19:5 19:35)
+          (tuple-type (position 19:5 19:15)
+            (member (position 19:6 19:9)
+              (value-type (position 19:6 19:9) int))
+            (member (position 19:11 19:14)
+              (value-type (position 19:11 19:14) int)))
+          (tuple-type (position 19:18 19:35)
+            (member (position 19:19 19:22)
+              (value-type (position 19:19 19:22) int))
+            (member (position 19:24 19:34)
+              (union-type (position 19:24 19:34)
+                (value-type (position 19:24 19:27) int)
+                (value-type (position 19:28 19:34) string)))))) (expr
+        (list-constructor-expr (position 19:40 19:46)
+          (literal (position 19:41 19:42) 5)
+          (literal (position 19:44 19:45) 6)))))
+    (type-test-expr is (position 20:8 20:23)
+      (simple-var-ref (position 20:8 20:9) l (position 20:8 20:9))
+      (tuple-type (position 20:13 20:23)
+        (member (position 20:14 20:17)
+          (value-type (position 20:14 20:17) int))
+        (member (position 20:19 20:22)
+          (value-type (position 20:19 20:22) int))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal int, int))))
+    (expression-stmt (position 21:9 21:32)
+      (invocation (position 21:9 21:31) io (position 21:9 21:11) println (position 21:12 21:19) (
+        (literal (position 21:20 21:30) int, int))))
   )
   (bb2 (bb1) ())
 )

@@ -1,179 +1,192 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Config
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int)
-        (literal 2))))
-  (type-definition Calculator
-    (object-type
-      (method-decl add public (
-        (param x
-          (value-type int))
-        (param y
-          (value-type int))) (
-        (value-type int)))
-      (method-decl configured public (
-        (param config
-          (user-defined-type Config))) (
-        (value-type int)))))
-  (class-definition CalculatorImpl
-    (function add (
-      (variable x (type
-        (value-type int)))
-      (variable y (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr +
-            (simple-var-ref x)
-            (simple-var-ref y)))))
-    (function configured (
-      (variable config (type
-        (user-defined-type Config)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (binary-expr +
-            (field-based-access x
-              (simple-var-ref config))
-            (field-based-access y
-              (simple-var-ref config)))))))
-  (type-definition Node
-    (object-type
-      (method-decl next public () (
-        (union-type
-          (user-defined-type Node)
-          (value-type null))))
-      (method-decl value public (
-        (param fallback
-          (value-type int))) (
-        (value-type int)))))
-  (class-definition NodeImpl
-    (function next () (
-      (union-type
-        (user-defined-type Node)
-        (value-type null)))
-      (block-function-body
-        (return
-          (literal <nil>))))
-    (function value (
-      (variable fallback (type
-        (value-type int)) (expr
-        (literal 4)))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref fallback)))))
-  (variable moduleCalculator (type
-    (object-type
-      (method-decl add public (
-        (param x
-          (value-type int))
-        (param y
-          (value-type int))) (
-        (value-type int))))) (expr
-    (new
-      (user-defined-type CalculatorImpl) ())))
-  (function useInline (
-    (variable value (type
-      (object-type
-        (method-decl add public (
-          (param x
-            (value-type int))
-          (param y
-            (value-type int))) (
-          (value-type int))))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (invocation add expr:
-          (simple-var-ref value) (
-          (named-arg x
-            (literal 8)))))))
-  (function returnInline () (
-    (object-type
-      (method-decl add public (
-        (param x
-          (value-type int))
-        (param y
-          (value-type int))) (
-        (value-type int)))))
-    (block-function-body
-      (return
-        (new
-          (user-defined-type CalculatorImpl) ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable calculator (type
-          (user-defined-type Calculator)) (expr
-          (new
-            (user-defined-type CalculatorImpl) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add expr:
-            (simple-var-ref calculator) (
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add expr:
-            (simple-var-ref calculator) (
-            (named-arg y
-              (literal 5))
-            (named-arg x
-              (literal 4)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation configured expr:
-            (simple-var-ref calculator) (
-            (named-arg x
-              (literal 6)))))))
-      (var-def
-        (variable localCalculator (type
-          (object-type
-            (method-decl add public (
-              (param x
-                (value-type int))
-              (param y
-                (value-type int))) (
-              (value-type int))))) (expr
-          (simple-var-ref calculator))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add expr:
-            (simple-var-ref localCalculator) (
-            (named-arg x
-              (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add expr:
-            (simple-var-ref moduleCalculator) (
-            (literal 6))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation useInline (
-            (simple-var-ref calculator))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add expr:
-            (invocation returnInline ()) (
-            (named-arg y
-              (literal 4))
-            (named-arg x
-              (literal 7)))))))
-      (var-def
-        (variable node (type
-          (user-defined-type Node)) (expr
-          (new
-            (user-defined-type NodeImpl) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation value expr:
-            (simple-var-ref node) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Config (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:15) y
+        (value-type (position 21:5 21:8) int)
+        (literal (position 21:13 21:14) 2))))
+  (type-definition (position 24:1 27:3) Calculator (position 24:6 24:16)
+    (object-type (position 24:17 27:2)
+      (method-decl (position 25:5 25:55) add public (
+        (param (position 25:25 25:30) x (position 25:29 25:30)
+          (value-type (position 25:25 25:28) int))
+        (param (position 25:32 25:41) y (position 25:36 25:37)
+          (value-type (position 25:32 25:35) int)
+          (literal (position 25:40 25:41) 2))) (
+        (value-type (position 25:51 25:54) int)))
+      (method-decl (position 26:5 26:60) configured public (
+        (param (position 26:32 26:46) config (position 26:40 26:46)
+          (user-defined-type (position 26:33 26:39) Config (position 26:33 26:39)))) (
+        (value-type (position 26:56 26:59) int)))))
+  (class-definition (position 29:1 39:2) CalculatorImpl (position 29:7 29:21)
+    (function (position 32:5 34:6) add (position 32:21 32:24) (
+      (variable (position 32:25 32:30) x (position 32:29 32:30) (type
+        (value-type (position 32:25 32:28) int)))
+      (variable (position 32:32 32:41) y (position 32:36 32:37) (type
+        (value-type (position 32:32 32:35) int)) (expr
+        (literal (position 32:40 32:41) 2)))) (
+      (return-type-desc (position 32:51 32:54)
+        (value-type (position 32:51 32:54) int)))
+      (block-function-body (position 32:55 34:6)
+        (return (position 33:9 33:22)
+          (binary-expr (position 33:16 33:21) +
+            (simple-var-ref (position 33:16 33:17) x (position 33:16 33:17))
+            (simple-var-ref (position 33:20 33:21) y (position 33:20 33:21))))))
+    (function (position 36:5 38:6) configured (position 36:21 36:31) (
+      (variable (position 36:32 36:46) config (position 36:40 36:46) (type
+        (user-defined-type (position 36:33 36:39) Config (position 36:33 36:39))))) (
+      (return-type-desc (position 36:56 36:59)
+        (value-type (position 36:56 36:59) int)))
+      (block-function-body (position 36:60 38:6)
+        (return (position 37:9 37:36)
+          (binary-expr (position 37:16 37:35) +
+            (field-based-access (position 37:16 37:24) x (position 37:23 37:24)
+              (simple-var-ref (position 37:16 37:22) config (position 37:16 37:22)))
+            (field-based-access (position 37:27 37:35) y (position 37:34 37:35)
+              (simple-var-ref (position 37:27 37:33) config (position 37:27 37:33))))))))
+  (type-definition (position 41:1 44:3) Node (position 41:6 41:10)
+    (object-type (position 41:11 44:2)
+      (method-decl (position 43:5 43:42) next public () (
+        (union-type (position 43:36 43:41)
+          (user-defined-type (position 43:36 43:40) Node (position 43:36 43:40))
+          (value-type (position 43:40 43:41) null))))
+      (method-decl (position 42:5 42:57) value public (
+        (param (position 42:27 42:43) fallback (position 42:31 42:39)
+          (value-type (position 42:27 42:30) int)
+          (literal (position 42:42 42:43) 4))) (
+        (value-type (position 42:53 42:56) int)))))
+  (class-definition (position 46:1 54:2) NodeImpl (position 46:7 46:15)
+    (function (position 51:5 53:6) next (position 51:21 51:25) () (
+      (return-type-desc (position 51:36 51:41)
+        (union-type (position 51:36 51:41)
+          (user-defined-type (position 51:36 51:40) Node (position 51:36 51:40))
+          (value-type (position 51:40 51:41) null))))
+      (block-function-body (position 51:42 53:6)
+        (return (position 52:9 52:19)
+          (literal (position 52:16 52:18) <nil>))))
+    (function (position 47:5 49:6) value (position 47:21 47:26) (
+      (variable (position 47:27 47:43) fallback (position 47:31 47:39) (type
+        (value-type (position 47:27 47:30) int)) (expr
+        (literal (position 47:42 47:43) 4)))) (
+      (return-type-desc (position 47:53 47:56)
+        (value-type (position 47:53 47:56) int)))
+      (block-function-body (position 47:57 49:6)
+        (return (position 48:9 48:25)
+          (simple-var-ref (position 48:16 48:24) fallback (position 48:16 48:24))))))
+  (variable (position 56:1 58:43) moduleCalculator (position 58:3 58:19) (type
+    (object-type (position 56:1 58:2)
+      (method-decl (position 57:5 57:55) add public (
+        (param (position 57:25 57:30) x (position 57:29 57:30)
+          (value-type (position 57:25 57:28) int))
+        (param (position 57:32 57:41) y (position 57:36 57:37)
+          (value-type (position 57:32 57:35) int)
+          (literal (position 57:40 57:41) 2))) (
+        (value-type (position 57:51 57:54) int))))) (expr
+    (new (position 58:22 58:42)
+      (user-defined-type (position 58:26 58:40) CalculatorImpl (position 58:26 58:40)) ())))
+  (function (position 60:1 64:2) useInline (position 60:10 60:19) (
+    (variable (position 60:20 62:8) value (position 62:3 62:8) (type
+      (object-type (position 60:20 62:2)
+        (method-decl (position 61:5 61:55) add public (
+          (param (position 61:25 61:30) x (position 61:29 61:30)
+            (value-type (position 61:25 61:28) int))
+          (param (position 61:32 61:41) y (position 61:36 61:37)
+            (value-type (position 61:32 61:35) int)
+            (literal (position 61:40 61:41) 2))) (
+          (value-type (position 61:51 61:54) int))))))) (
+    (return-type-desc (position 62:18 62:21)
+      (value-type (position 62:18 62:21) int)))
+    (block-function-body (position 62:22 64:2)
+      (return (position 63:5 63:29)
+        (invocation (position 63:12 63:28) add (position 63:18 63:21) expr:
+          (simple-var-ref (position 63:12 63:17) value (position 63:12 63:17)) (
+          (named-arg (position 63:22 63:27) x (position 63:22 63:23)
+            (literal (position 63:26 63:27) 8)))))))
+  (function (position 66:1 70:2) returnInline (position 66:10 66:22) () (
+    (return-type-desc (position 66:33 68:2)
+      (object-type (position 66:33 68:2)
+        (method-decl (position 67:5 67:55) add public (
+          (param (position 67:25 67:30) x (position 67:29 67:30)
+            (value-type (position 67:25 67:28) int))
+          (param (position 67:32 67:41) y (position 67:36 67:37)
+            (value-type (position 67:32 67:35) int)
+            (literal (position 67:40 67:41) 2))) (
+          (value-type (position 67:51 67:54) int))))))
+    (block-function-body (position 68:3 70:2)
+      (return (position 69:5 69:33)
+        (new (position 69:12 69:32)
+          (user-defined-type (position 69:16 69:30) CalculatorImpl (position 69:16 69:30)) ()))))
+  (function (position 72:1 88:2) main (position 72:17 72:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 72:24 88:2)
+      (var-def (position 73:5 73:50)
+        (variable (position 73:5 73:50) calculator (position 73:16 73:26) (type
+          (user-defined-type (position 73:5 73:15) Calculator (position 73:5 73:15))) (expr
+          (new (position 73:29 73:49)
+            (user-defined-type (position 73:33 73:47) CalculatorImpl (position 73:33 73:47)) ()))))
+      (expression-stmt (position 74:5 74:35)
+        (invocation (position 74:5 74:34) io (position 74:5 74:7) println (position 74:8 74:15) (
+          (invocation (position 74:16 74:33) add (position 74:27 74:30) expr:
+            (simple-var-ref (position 74:16 74:26) calculator (position 74:16 74:26)) (
+            (literal (position 74:31 74:32) 3))))))
+      (expression-stmt (position 75:5 75:46)
+        (invocation (position 75:5 75:45) io (position 75:5 75:7) println (position 75:8 75:15) (
+          (invocation (position 75:16 75:44) add (position 75:27 75:30) expr:
+            (simple-var-ref (position 75:16 75:26) calculator (position 75:16 75:26)) (
+            (named-arg (position 75:31 75:36) y (position 75:31 75:32)
+              (literal (position 75:35 75:36) 5))
+            (named-arg (position 75:38 75:43) x (position 75:38 75:39)
+              (literal (position 75:42 75:43) 4)))))))
+      (expression-stmt (position 76:5 76:46)
+        (invocation (position 76:5 76:45) io (position 76:5 76:7) println (position 76:8 76:15) (
+          (invocation (position 76:16 76:44) configured (position 76:27 76:37) expr:
+            (simple-var-ref (position 76:16 76:26) calculator (position 76:16 76:26)) (
+            (named-arg (position 76:38 76:43) x (position 76:38 76:39)
+              (literal (position 76:42 76:43) 6)))))))
+      (var-def (position 78:5 80:36)
+        (variable (position 78:5 80:36) localCalculator (position 80:7 80:22) (type
+          (object-type (position 78:5 80:6)
+            (method-decl (position 79:9 79:59) add public (
+              (param (position 79:29 79:34) x (position 79:33 79:34)
+                (value-type (position 79:29 79:32) int))
+              (param (position 79:36 79:45) y (position 79:40 79:41)
+                (value-type (position 79:36 79:39) int)
+                (literal (position 79:44 79:45) 2))) (
+              (value-type (position 79:55 79:58) int))))) (expr
+          (simple-var-ref (position 80:25 80:35) calculator (position 80:25 80:35)))))
+      (expression-stmt (position 81:5 81:44)
+        (invocation (position 81:5 81:43) io (position 81:5 81:7) println (position 81:8 81:15) (
+          (invocation (position 81:16 81:42) add (position 81:32 81:35) expr:
+            (simple-var-ref (position 81:16 81:31) localCalculator (position 81:16 81:31)) (
+            (named-arg (position 81:36 81:41) x (position 81:36 81:37)
+              (literal (position 81:40 81:41) 5)))))))
+      (expression-stmt (position 82:5 82:41)
+        (invocation (position 82:5 82:40) io (position 82:5 82:7) println (position 82:8 82:15) (
+          (invocation (position 82:16 82:39) add (position 82:33 82:36) expr:
+            (simple-var-ref (position 82:16 82:32) moduleCalculator (position 82:16 82:32)) (
+            (literal (position 82:37 82:38) 6))))))
+      (expression-stmt (position 83:5 83:39)
+        (invocation (position 83:5 83:38) io (position 83:5 83:7) println (position 83:8 83:15) (
+          (invocation (position 83:16 83:37) useInline (position 83:16 83:25) (
+            (simple-var-ref (position 83:26 83:36) calculator (position 83:26 83:36)))))))
+      (expression-stmt (position 84:5 84:50)
+        (invocation (position 84:5 84:49) io (position 84:5 84:7) println (position 84:8 84:15) (
+          (invocation (position 84:16 84:48) add (position 84:31 84:34) expr:
+            (invocation (position 84:16 84:30) returnInline (position 84:16 84:28) ()) (
+            (named-arg (position 84:35 84:40) y (position 84:35 84:36)
+              (literal (position 84:39 84:40) 4))
+            (named-arg (position 84:42 84:47) x (position 84:42 84:43)
+              (literal (position 84:46 84:47) 7)))))))
+      (var-def (position 86:5 86:32)
+        (variable (position 86:5 86:32) node (position 86:10 86:14) (type
+          (user-defined-type (position 86:5 86:9) Node (position 86:5 86:9))) (expr
+          (new (position 86:17 86:31)
+            (user-defined-type (position 86:21 86:29) NodeImpl (position 86:21 86:29)) ()))))
+      (expression-stmt (position 87:5 87:30)
+        (invocation (position 87:5 87:29) io (position 87:5 87:7) println (position 87:8 87:15) (
+          (invocation (position 87:16 87:28) value (position 87:21 87:26) expr:
+            (simple-var-ref (position 87:16 87:20) node (position 87:16 87:20)) ())))))))

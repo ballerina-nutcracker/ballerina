@@ -1,79 +1,80 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (value-type float)) (expr
-          (literal 1.8446744073709552e+19))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref value)
-            (literal 18446744073709551616.0)))))
-      (var-def
-        (variable negative (type
-          (value-type float)) (expr
-          (unary-expr -
-            (literal 1.8446744073709552e+19)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref negative)
-            (unary-expr -
-              (literal 18446744073709551616.0))))))
-      (var-def
-        (variable maximum (type
-          (value-type int)) (expr
-          (literal 9223372036854775807))))
-      (var-def
-        (variable minimum (type
-          (value-type int)) (expr
-          (literal -9223372036854775808))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (binary-expr ==
-              (simple-var-ref maximum)
-              (literal 9223372036854775807))
-            (binary-expr ==
-              (simple-var-ref minimum)
-              (literal -9223372036854775808))))))
-      (var-def
-        (variable aboveMaximum (type
-          (value-type float)) (expr
-          (literal 9.223372036854776e+18))))
-      (var-def
-        (variable belowMinimum (type
-          (value-type float)) (expr
-          (unary-expr -
-            (literal 9.223372036854776e+18)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (binary-expr ==
-              (simple-var-ref aboveMaximum)
-              (literal 9223372036854775808.0))
-            (binary-expr ==
-              (simple-var-ref belowMinimum)
-              (unary-expr -
-                (literal 9223372036854775808.0)))))))
-      (var-def
-        (variable tie (type
-          (value-type float)) (expr
-          (literal 1.8446744073709552e+19))))
-      (var-def
-        (variable aboveTie (type
-          (value-type float)) (expr
-          (literal 1.8446744073709556e+19))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr &&
-            (binary-expr ==
-              (simple-var-ref tie)
-              (simple-var-ref value))
-            (binary-expr ==
-              (simple-var-ref aboveTie)
-              (literal 18446744073709555712.0)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 35:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 35:2)
+      (var-def (position 20:5 20:39)
+        (variable (position 20:5 20:39) value (position 20:11 20:16) (type
+          (value-type (position 20:5 20:10) float)) (expr
+          (literal (position 20:19 20:38) 1.8446744073709552e+19))))
+      (expression-stmt (position 21:5 21:49)
+        (invocation (position 21:5 21:48) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (binary-expr (position 21:16 21:47) ==
+            (simple-var-ref (position 21:16 21:21) value (position 21:16 21:21))
+            (literal (position 21:25 21:47) 18446744073709551616.0)))))
+      (var-def (position 22:5 22:43)
+        (variable (position 22:5 22:43) negative (position 22:11 22:19) (type
+          (value-type (position 22:5 22:10) float)) (expr
+          (unary-expr (position 22:22 22:42) -
+            (literal (position 22:23 22:42) 1.8446744073709552e+19)))))
+      (expression-stmt (position 23:5 23:53)
+        (invocation (position 23:5 23:52) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:51) ==
+            (simple-var-ref (position 23:16 23:24) negative (position 23:16 23:24))
+            (unary-expr (position 23:28 23:51) -
+              (literal (position 23:29 23:51) 18446744073709551616.0))))))
+      (var-def (position 25:5 25:38)
+        (variable (position 25:5 25:38) maximum (position 25:9 25:16) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (literal (position 25:19 25:37) 9223372036854775807))))
+      (var-def (position 26:5 26:39)
+        (variable (position 26:5 26:39) minimum (position 26:9 26:16) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (literal (position 26:19 26:38) -9223372036854775808))))
+      (expression-stmt (position 27:5 27:83)
+        (invocation (position 27:5 27:82) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (binary-expr (position 27:16 27:81) &&
+            (binary-expr (position 27:16 27:46) ==
+              (simple-var-ref (position 27:16 27:23) maximum (position 27:16 27:23))
+              (literal (position 27:27 27:46) 9223372036854775807))
+            (binary-expr (position 27:50 27:81) ==
+              (simple-var-ref (position 27:50 27:57) minimum (position 27:50 27:57))
+              (literal (position 27:61 27:81) -9223372036854775808))))))
+      (var-def (position 28:5 28:45)
+        (variable (position 28:5 28:45) aboveMaximum (position 28:11 28:23) (type
+          (value-type (position 28:5 28:10) float)) (expr
+          (literal (position 28:26 28:44) 9.223372036854776e+18))))
+      (var-def (position 29:5 29:46)
+        (variable (position 29:5 29:46) belowMinimum (position 29:11 29:23) (type
+          (value-type (position 29:5 29:10) float)) (expr
+          (unary-expr (position 29:26 29:45) -
+            (literal (position 29:27 29:45) 9.223372036854776e+18)))))
+      (expression-stmt (position 30:5 30:97)
+        (invocation (position 30:5 30:96) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (binary-expr (position 30:16 30:95) &&
+            (binary-expr (position 30:16 30:53) ==
+              (simple-var-ref (position 30:16 30:28) aboveMaximum (position 30:16 30:28))
+              (literal (position 30:32 30:53) 9223372036854775808.0))
+            (binary-expr (position 30:57 30:95) ==
+              (simple-var-ref (position 30:57 30:69) belowMinimum (position 30:57 30:69))
+              (unary-expr (position 30:73 30:95) -
+                (literal (position 30:74 30:95) 9223372036854775808.0)))))))
+      (var-def (position 32:5 32:37)
+        (variable (position 32:5 32:37) tie (position 32:11 32:14) (type
+          (value-type (position 32:5 32:10) float)) (expr
+          (literal (position 32:17 32:36) 1.8446744073709552e+19))))
+      (var-def (position 33:5 33:42)
+        (variable (position 33:5 33:42) aboveTie (position 33:11 33:19) (type
+          (value-type (position 33:5 33:10) float)) (expr
+          (literal (position 33:22 33:41) 1.8446744073709556e+19))))
+      (expression-stmt (position 34:5 34:68)
+        (invocation (position 34:5 34:67) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (binary-expr (position 34:16 34:66) &&
+            (binary-expr (position 34:16 34:28) ==
+              (simple-var-ref (position 34:16 34:19) tie (position 34:16 34:19))
+              (simple-var-ref (position 34:23 34:28) value (position 34:23 34:28)))
+            (binary-expr (position 34:32 34:66) ==
+              (simple-var-ref (position 34:32 34:40) aboveTie (position 34:32 34:40))
+              (literal (position 34:44 34:66) 18446744073709555712.0)))))))))

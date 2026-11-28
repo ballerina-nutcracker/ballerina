@@ -1,7 +1,7 @@
 (main
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal whoops))))
+    (panic (position 19:5 19:27)
+      (error-constructor-expr (position 19:11 19:26) (
+        (literal (position 19:17 19:25) whoops))))
   )
 )

@@ -39,7 +39,6 @@ type PrettyPrinter struct {
 	buffer                 strings.Builder
 	pendingNodeLocation    diagnostics.Location
 	hasPendingNodeLocation bool
-	ShowNodeLocations      bool
 	DiagnosticEnv          *diagnostics.DiagnosticEnv
 	// Fallback handles node types this printer doesn't know about (e.g.
 	// desugar-only nodes).
@@ -54,10 +53,8 @@ func (p *PrettyPrinter) Print(node BLangNode) string {
 func (p *PrettyPrinter) PrintInner(node BLangNode) {
 	previousLocation := p.pendingNodeLocation
 	previousHasLocation := p.hasPendingNodeLocation
-	if p.ShowNodeLocations {
-		p.pendingNodeLocation = node.GetPosition()
-		p.hasPendingNodeLocation = true
-	}
+	p.pendingNodeLocation = node.GetPosition()
+	p.hasPendingNodeLocation = true
 	defer func() {
 		p.pendingNodeLocation = previousLocation
 		p.hasPendingNodeLocation = previousHasLocation
@@ -248,6 +245,8 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printOnConflictClause(t)
 	case *BLangCollectClause:
 		p.printCollectClause(t)
+	case *BLangOnFailClause:
+		p.printOnFailClause(t)
 	case *BLangCheckedExpr:
 		p.printCheckedExpr(t)
 	case *BLangCheckPanickedExpr:
@@ -362,7 +361,7 @@ func (p *PrettyPrinter) printXMLNS(node *BLangXMLNS) {
 	}
 	if prefix := node.GetPrefix(); prefix != nil {
 		p.PrintString("as")
-		p.PrintString(printableIdentifierValue(prefix))
+		p.printIdentifier(prefix)
 	}
 	p.indentLevel--
 	p.EndNode()
@@ -382,18 +381,18 @@ func (p *PrettyPrinter) printCompoundAssignment(t *BLangCompoundAssignment) {
 func (p *PrettyPrinter) printImportPackage(node *BLangImportPackage) {
 	p.StartNode()
 	p.PrintString("import-package")
-	p.PrintString(node.OrgName.Value)
-	for _, pkgNameComp := range node.PkgNameComps {
-		p.PrintString(pkgNameComp.Value)
+	p.printIdentifier(node.OrgName)
+	for i := range node.PkgNameComps {
+		p.printIdentifier(&node.PkgNameComps[i])
 	}
 	if node.Alias != nil && node.Alias.Value != "" {
 		p.PrintString("(as")
-		p.PrintString(node.Alias.Value)
+		p.printIdentifier(node.Alias)
 		p.printSticky(")")
 	}
 	if node.Version != nil && node.Version.Value != "" {
 		p.PrintString("(version")
-		p.PrintString(node.Version.Value)
+		p.printIdentifier(node.Version)
 		p.printSticky(")")
 	}
 	p.EndNode()
@@ -515,15 +514,21 @@ func (p *PrettyPrinter) PrintString(str string) {
 	}
 	p.buffer.WriteString(str)
 	if p.hasPendingNodeLocation {
-		p.printPendingNodeLocation()
+		p.printPosition(p.pendingNodeLocation)
 		p.hasPendingNodeLocation = false
 	}
 	p.addSpaceBeforeNode = true
 }
 
-func (p *PrettyPrinter) printPendingNodeLocation() {
-	location := p.pendingNodeLocation
+// printPosition prints a location as a source range, as "unknown" for the zero location,
+// or as the registered file name for a location that has no source. A source location
+// whose offsets lie outside its document prints those offsets instead of a range.
+func (p *PrettyPrinter) printPosition(location diagnostics.Location) {
 	if diagnostics.LocationHasSource(location) {
+		if !p.DiagnosticEnv.OffsetsInSource(location) {
+			fmt.Fprintf(&p.buffer, " (position offsets %d %d)", location.StartOffset(), location.EndOffset())
+			return
+		}
 		fmt.Fprintf(&p.buffer, " (position %s)", p.sourceRange(location))
 		return
 	}
@@ -531,17 +536,29 @@ func (p *PrettyPrinter) printPendingNodeLocation() {
 		p.buffer.WriteString(" (position unknown)")
 		return
 	}
-	if p.DiagnosticEnv != nil {
-		fmt.Fprintf(&p.buffer, " (position %s)", p.DiagnosticEnv.FileName(location))
-		return
+	fmt.Fprintf(&p.buffer, " (position %s)", p.DiagnosticEnv.FileName(location))
+}
+
+// printInlineNode prints the text of a node that its parent renders itself, followed by
+// the node's position.
+func (p *PrettyPrinter) printInlineNode(text string, node BLangNode) {
+	p.PrintString(text)
+	p.printPosition(node.GetPosition())
+}
+
+func (p *PrettyPrinter) printIdentifier(identifier IdentifierNode) {
+	p.printInlineNode(printableIdentifierValue(identifier), identifier)
+}
+
+// printQualifiedIdentifier prints name, preceded by pkgAlias when the reference has one.
+func (p *PrettyPrinter) printQualifiedIdentifier(pkgAlias, name IdentifierNode) {
+	if pkgAlias != nil && printableIdentifierValue(pkgAlias) != "" {
+		p.printIdentifier(pkgAlias)
 	}
-	p.buffer.WriteString(" (position synthetic)")
+	p.printIdentifier(name)
 }
 
 func (p *PrettyPrinter) sourceRange(location diagnostics.Location) string {
-	if p.DiagnosticEnv == nil {
-		panic("DiagnosticEnv is required to print AST node locations")
-	}
 	return fmt.Sprintf(
 		"%d:%d %d:%d",
 		p.DiagnosticEnv.StartLine(location)+1,
@@ -581,8 +598,13 @@ func (p *PrettyPrinter) printAnnotationAttachments(node AnnotatableNode) {
 }
 
 func (p *PrettyPrinter) printReturnTypeDescriptor(node *BLangReturnTypeDescriptor) {
+	p.StartNode()
+	p.PrintString("return-type-desc")
+	p.indentLevel++
 	p.printAnnotationAttachments(node)
 	p.PrintInner(node.TypeDescriptor)
+	p.indentLevel--
+	p.EndNode()
 }
 
 func (p *PrettyPrinter) printTemplateExpr(node *BLangTemplateExpr) {
@@ -700,7 +722,8 @@ func (p *PrettyPrinter) printXMLStepMethodCallExtend(node *BLangXMLStepMethodCal
 	p.PrintString("xml-step-method-call-extend")
 	p.indentLevel++
 	if node.Invocation != nil {
-		p.PrintString(printableIdentifierValue(node.Invocation.Name))
+		p.printInlineNode("invocation", node.Invocation)
+		p.printIdentifier(node.Invocation.Name)
 		for _, arg := range node.Invocation.ArgExprs {
 			p.PrintInner(arg)
 		}
@@ -717,16 +740,16 @@ func (p *PrettyPrinter) printXMLNamePatterns(patterns []BLangAtomicNamePattern) 
 			p.PrintString("xml-name-pattern-wildcard")
 		case NamePatternKindIdentifier:
 			p.PrintString("xml-name-pattern-identifier")
-			p.PrintString(printableIdentifierValue(pattern.Identifier))
+			p.printIdentifier(pattern.Identifier)
 		case NamePatternKindQualifiedIdentifier:
 			p.PrintString("xml-name-pattern-qualified-identifier")
 			if pattern.NamespacePrefix != nil {
-				p.PrintString(printableIdentifierValue(pattern.NamespacePrefix))
+				p.printIdentifier(pattern.NamespacePrefix)
 			}
-			p.PrintString(printableIdentifierValue(pattern.Identifier))
+			p.printIdentifier(pattern.Identifier)
 		case NamePatternKindPrefix:
 			p.PrintString("xml-name-pattern-prefix-wildcard")
-			p.PrintString(printableIdentifierValue(pattern.NamespacePrefix))
+			p.printIdentifier(pattern.NamespacePrefix)
 		default:
 			panic("unsupported XML name pattern kind")
 		}
@@ -825,17 +848,7 @@ func (p *PrettyPrinter) printNumericLiteral(node *BLangNumericLiteral) {
 func (p *PrettyPrinter) printVarRef(node *BLangVarRef) {
 	p.StartNode()
 	p.PrintString("simple-var-ref")
-	variableName := printableIdentifierValue(node.VariableName)
-	if node.PkgAlias != nil {
-		pkgAlias := printableIdentifierValue(node.PkgAlias)
-		if pkgAlias != "" {
-			p.PrintString(pkgAlias + " " + variableName)
-		} else {
-			p.PrintString(variableName)
-		}
-	} else {
-		p.PrintString(variableName)
-	}
+	p.printQualifiedIdentifier(node.PkgAlias, node.VariableName)
 	p.EndNode()
 }
 
@@ -854,11 +867,7 @@ func (p *PrettyPrinter) printAnnotationReference(label string, pkgAlias, annotat
 	p.StartNode()
 	p.PrintString(label)
 	if annotationName != nil {
-		if pkgAlias != nil && printableIdentifierValue(pkgAlias) != "" {
-			p.PrintString(printableIdentifierValue(pkgAlias) + " " + printableIdentifierValue(annotationName))
-		} else {
-			p.PrintString(printableIdentifierValue(annotationName))
-		}
+		p.printQualifiedIdentifier(pkgAlias, annotationName)
 	}
 	p.indentLevel++
 	if expr != nil {
@@ -917,11 +926,7 @@ func (p *PrettyPrinter) printInvocation(node *BLangInvocation) {
 	p.PrintString("invocation")
 
 	// Print function name with optional package alias
-	if node.PkgAlias != nil && printableIdentifierValue(node.PkgAlias) != "" {
-		p.PrintString(printableIdentifierValue(node.PkgAlias) + " " + printableIdentifierValue(node.Name))
-	} else {
-		p.PrintString(printableIdentifierValue(node.Name))
-	}
+	p.printQualifiedIdentifier(node.PkgAlias, node.Name)
 
 	// Print expression for method calls if present
 	if node.Expr != nil {
@@ -947,7 +952,7 @@ func (p *PrettyPrinter) printInvocation(node *BLangInvocation) {
 
 func (p *PrettyPrinter) printResourcePathParamSegment(kind string, seg *BLangResourcePathSegment) {
 	p.StartNode()
-	p.PrintString(kind)
+	p.printInlineNode(kind, seg)
 	p.PrintString(seg.Name)
 	if seg.ParamType != nil {
 		p.indentLevel++
@@ -962,7 +967,7 @@ func (p *PrettyPrinter) printResourcePath(path []BLangResourcePathSegment) {
 		seg := &path[i]
 		switch seg.Kind {
 		case ResourcePathSegmentName:
-			p.PrintString("name:" + seg.Name)
+			p.printInlineNode("name:"+seg.Name, seg)
 		case ResourcePathSegmentParam:
 			p.printResourcePathParamSegment("param", seg)
 		case ResourcePathSegmentParamRest:
@@ -974,12 +979,15 @@ func (p *PrettyPrinter) printResourcePath(path []BLangResourcePathSegment) {
 func (p *PrettyPrinter) printResourceMethod(node *BLangResourceMethod) {
 	p.StartNode()
 	p.PrintString("resource-function")
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 	p.indentLevel++
 	p.printResourcePath(node.ResourcePath)
 	params := node.GetParameters()
 	for i := range params {
 		p.PrintInner(&params[i])
+	}
+	if node.RestParam != nil {
+		p.PrintInner(node.RestParam)
 	}
 	if node.GetReturnTypeDescriptor() != nil {
 		p.PrintInner(node.GetReturnTypeDescriptor())
@@ -1005,9 +1013,9 @@ func (p *PrettyPrinter) printClientResourceAccessAction(node *BLangClientResourc
 		seg := &node.Path[i]
 		switch seg.Kind {
 		case ResourceAccessSegmentName:
-			p.PrintString("name:" + seg.Name)
+			p.printInlineNode("name:"+seg.Name, seg)
 		case ResourceAccessSegmentComputed:
-			p.PrintString("computed:")
+			p.printInlineNode("computed:", seg)
 			p.PrintInner(seg.Expr)
 		}
 	}
@@ -1067,7 +1075,7 @@ func (p *PrettyPrinter) printMultipleWaitAction(node *BLangMultipleWaitAction) {
 func (p *PrettyPrinter) printRemoteMethodCallAction(node *BLangRemoteMethodCallAction) {
 	p.StartNode()
 	p.PrintString("remote-method-call")
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 
 	if node.Expr != nil {
 		p.PrintString("expr:")
@@ -1092,7 +1100,7 @@ func (p *PrettyPrinter) printRemoteMethodCallAction(node *BLangRemoteMethodCallA
 func (p *PrettyPrinter) printNamedArgsExpression(node *BLangNamedArgsExpression) {
 	p.StartNode()
 	p.PrintString("named-arg")
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 	p.indentLevel++
 	p.PrintInner(node.Expr.(BLangNode))
 	p.indentLevel--
@@ -1174,7 +1182,7 @@ func (p *PrettyPrinter) printBuiltInRefTypeNode(node *BLangBuiltInRefTypeNode) {
 func (p *PrettyPrinter) printVariable(node *BLangVariable) {
 	p.StartNode()
 	p.PrintString("variable")
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 	if node.TypeNode() != nil {
 		p.PrintString("(type")
 		p.indentLevel++
@@ -1189,6 +1197,9 @@ func (p *PrettyPrinter) printVariable(node *BLangVariable) {
 		p.indentLevel--
 		p.printSticky(")")
 	}
+	p.indentLevel++
+	p.printAnnotationAttachments(node)
+	p.indentLevel--
 	p.EndNode()
 }
 
@@ -1245,7 +1256,7 @@ func (p *PrettyPrinter) printFunction(node *BLangFunction) {
 	p.PrintString("function")
 
 	// Print function name
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 
 	// Print markdown documentation if present
 	if node.MarkdownDocumentationAttachment != nil {
@@ -1260,6 +1271,9 @@ func (p *PrettyPrinter) printFunction(node *BLangFunction) {
 	params := node.GetParameters()
 	for i := range params {
 		p.PrintInner(&params[i])
+	}
+	if node.RestParam != nil {
+		p.PrintInner(node.RestParam)
 	}
 	p.indentLevel--
 	p.printSticky(")")
@@ -1536,7 +1550,9 @@ func (p *PrettyPrinter) printWhile(node *BLangWhile) {
 	p.indentLevel++
 	p.PrintInner(node.Expr.(BLangNode))
 	p.PrintInner(&node.Body)
-	// OnFailClause handling can be added if needed in the future
+	if diagnostics.LocationHasSource(node.OnFailClause.GetPosition()) {
+		p.PrintInner(&node.OnFailClause)
+	}
 	p.indentLevel--
 	p.EndNode()
 }
@@ -1561,6 +1577,23 @@ func (p *PrettyPrinter) printForeach(node *BLangForeach) {
 		p.PrintInner(node.Collection.(BLangNode))
 	}
 	p.PrintInner(&node.Body)
+	if node.OnFailClause != nil && diagnostics.LocationHasSource(node.OnFailClause.GetPosition()) {
+		p.PrintInner(node.OnFailClause)
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printOnFailClause(node *BLangOnFailClause) {
+	p.StartNode()
+	p.PrintString("on-fail")
+	p.indentLevel++
+	if node.VariableDefinitionNode != nil {
+		p.PrintInner(node.VariableDefinitionNode)
+	}
+	if node.Body != nil {
+		p.PrintInner(node.Body)
+	}
 	p.indentLevel--
 	p.EndNode()
 }
@@ -1593,7 +1626,7 @@ func (p *PrettyPrinter) printArrayType(node *BLangArrayType) {
 func (p *PrettyPrinter) printConstant(node *BLangVariable) {
 	p.StartNode()
 	p.PrintString("const")
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 	if node.Flags().Has(model.FlagEnumMember) {
 		p.PrintString("enum-member")
 	}
@@ -1620,6 +1653,9 @@ func (p *PrettyPrinter) printConstant(node *BLangVariable) {
 		p.indentLevel--
 	}
 	p.printSticky(")")
+	p.indentLevel++
+	p.printAnnotationAttachments(node)
+	p.indentLevel--
 	p.EndNode()
 }
 
@@ -1698,7 +1734,7 @@ func (p *PrettyPrinter) printAnnotation(node *BLangAnnotation) {
 	p.StartNode()
 	p.PrintString("annotation")
 	if node.Name != nil {
-		p.PrintString(printableIdentifierValue(node.Name))
+		p.printIdentifier(node.Name)
 	}
 	if node.IsPublic() {
 		p.PrintString("public")
@@ -1763,7 +1799,12 @@ func (p *PrettyPrinter) printMappingKeyValueField(kv *BLangMappingKeyValueField)
 	}
 	p.indentLevel++
 	if kv.Key != nil && kv.Key.Expr != nil {
+		p.StartNode()
+		p.printInlineNode("key", kv.Key)
+		p.indentLevel++
 		p.PrintInner(kv.Key.Expr.(BLangNode))
+		p.indentLevel--
+		p.EndNode()
 	}
 	if kv.ValueExpr != nil {
 		p.PrintInner(kv.ValueExpr.(BLangNode))
@@ -1974,7 +2015,7 @@ func (p *PrettyPrinter) printMarkdownParameterDocumentation(node *BLangMarkdownP
 	// Print parameter name
 	if node.ParameterName != nil {
 		p.PrintString("(param-name")
-		p.PrintString(node.ParameterName.Value)
+		p.printIdentifier(node.ParameterName)
 		p.printSticky(")")
 	}
 
@@ -2120,7 +2161,7 @@ func (p *PrettyPrinter) printTypeDefinition(node *BLangTypeDefinition) {
 	p.StartNode()
 	p.PrintString("type-definition")
 	if node.Name != nil {
-		p.PrintString(printableIdentifierValue(node.Name))
+		p.printIdentifier(node.Name)
 	}
 	if node.IsEnum() {
 		p.PrintString("enum")
@@ -2139,8 +2180,15 @@ func (p *PrettyPrinter) printTupleTypeNode(node *BLangTupleTypeNode) {
 	p.StartNode()
 	p.PrintString("tuple-type")
 	p.indentLevel++
-	for _, member := range node.Members {
+	for i := range node.Members {
+		member := &node.Members[i]
+		p.StartNode()
+		p.printInlineNode("member", member)
+		p.indentLevel++
+		p.printAnnotationAttachments(member)
 		p.PrintInner(member.TypeDesc.(BLangNode))
+		p.indentLevel--
+		p.EndNode()
 	}
 	if node.Rest != nil {
 		p.PrintString("(rest")
@@ -2157,9 +2205,12 @@ func (p *PrettyPrinter) printRecordType(node *BLangRecordType) {
 	p.StartNode()
 	p.PrintString("record-type")
 	p.indentLevel++
+	for _, inclusion := range node.TypeInclusions {
+		p.PrintInner(inclusion.(BLangNode))
+	}
 	for name, field := range node.FieldPtrs() {
 		p.StartNode()
-		p.PrintString("field")
+		p.printInlineNode("field", field)
 		p.PrintString(name)
 		if field.IsReadonly() {
 			p.PrintString("readonly")
@@ -2250,15 +2301,23 @@ func (p *PrettyPrinter) printMethodDecl(node *BMethodDecl) {
 		p.indentLevel++
 		for _, param := range node.RequiredParams {
 			p.StartNode()
-			p.PrintString("param")
+			p.printInlineNode("param", param)
 			if param.Name != nil {
-				p.PrintString(printableIdentifierValue(param.Name))
+				p.printIdentifier(param.Name)
 			}
 			p.indentLevel++
 			p.PrintInner(param.TypeDesc.(BLangNode))
+			if param.InitExpr != nil {
+				p.PrintInner(param.InitExpr.(BLangNode))
+			}
 			p.indentLevel--
 			p.EndNode()
 		}
+		p.indentLevel--
+	}
+	if node.RestParam != nil {
+		p.indentLevel++
+		p.PrintInner(node.RestParam)
 		p.indentLevel--
 	}
 	p.printSticky(")")
@@ -2281,10 +2340,11 @@ func (p *PrettyPrinter) printFieldBaseAccess(node *BLangFieldBaseAccess) {
 		p.PrintString("field-based-access")
 	}
 	if node.PkgAlias != nil {
-		p.PrintString(printableIdentifierValue(node.PkgAlias) + ":" + printableIdentifierValue(node.Field))
-	} else {
-		p.PrintString(printableIdentifierValue(node.Field))
+		p.printIdentifier(node.PkgAlias)
+		p.printSticky(":")
+		p.addSpaceBeforeNode = false
 	}
+	p.printIdentifier(node.Field)
 	p.indentLevel++
 	p.PrintInner(node.Expr.(BLangNode))
 	p.indentLevel--
@@ -2312,14 +2372,8 @@ func (p *PrettyPrinter) printErrorConstructorExpr(node *BLangErrorConstructorExp
 	if len(node.NamedArgs) > 0 {
 		p.PrintString("(")
 		p.indentLevel++
-		for _, namedArg := range node.NamedArgs {
-			p.StartNode()
-			p.PrintString("named-arg")
-			p.PrintString(printableIdentifierValue(namedArg.Name))
-			p.indentLevel++
-			p.PrintInner(namedArg.Expr.(BLangNode))
-			p.indentLevel--
-			p.EndNode()
+		for i := range node.NamedArgs {
+			p.PrintInner(&node.NamedArgs[i])
 		}
 		p.indentLevel--
 		p.printSticky(")")
@@ -2365,7 +2419,7 @@ func (p *PrettyPrinter) printClassDefinition(node *BLangClassDefinition) {
 	if node.IsDistinct() {
 		p.PrintString("distinct")
 	}
-	p.PrintString(printableIdentifierValue(node.Name))
+	p.printIdentifier(node.Name)
 	p.indentLevel++
 	p.printAnnotationAttachments(node)
 	// Print fields
@@ -2412,7 +2466,7 @@ func (p *PrettyPrinter) printService(node *BLangService) {
 			p.PrintString("/")
 		} else {
 			for i := range node.AbsoluteResourcePath {
-				p.PrintString(node.AbsoluteResourcePath[i].Value)
+				p.printIdentifier(&node.AbsoluteResourcePath[i])
 			}
 		}
 		p.EndNode()
@@ -2425,6 +2479,7 @@ func (p *PrettyPrinter) printService(node *BLangService) {
 		p.PrintInner(expr.(BLangNode))
 	}
 	p.EndNode()
+	p.printAnnotationAttachments(node)
 	// Print the embedded class members.
 	for _, field := range node.Fields {
 		p.PrintInner(field)
@@ -2472,11 +2527,8 @@ func (p *PrettyPrinter) printFunctionType(node *BLangFunctionType) {
 	p.PrintString("(")
 	if len(node.RequiredParams) > 0 {
 		p.indentLevel++
-		for i := range node.RequiredParams {
-			param := node.RequiredParams[i]
-			if param.TypeDesc != nil {
-				p.PrintInner(param.TypeDesc.(BLangNode))
-			}
+		for _, param := range node.RequiredParams {
+			p.PrintInner(param)
 		}
 		p.indentLevel--
 	}
@@ -2511,11 +2563,16 @@ func (p *PrettyPrinter) printFunctionTypeParam(node *BLangFunctionTypeParam) {
 	p.StartNode()
 	p.PrintString("function-type-param")
 	if node.Name != nil {
-		p.PrintString(printableIdentifierValue(node.Name))
+		p.printIdentifier(node.Name)
 	}
+	p.indentLevel++
 	if node.TypeDesc != nil {
 		p.PrintInner(node.TypeDesc.(BLangNode))
 	}
+	if node.InitExpr != nil {
+		p.PrintInner(node.InitExpr.(BLangNode))
+	}
+	p.indentLevel--
 	p.EndNode()
 }
 
@@ -2523,11 +2580,7 @@ func (p *PrettyPrinter) printFunctionTypeParam(node *BLangFunctionTypeParam) {
 func (p *PrettyPrinter) printUserDefinedType(node *BLangUserDefinedType) {
 	p.StartNode()
 	p.PrintString("user-defined-type")
-	if node.PkgAlias.GetValue() != "" {
-		p.PrintString(node.PkgAlias.GetValue() + " " + node.TypeName.Value)
-	} else {
-		p.PrintString(node.TypeName.Value)
-	}
+	p.printQualifiedIdentifier(&node.PkgAlias, &node.TypeName)
 	p.EndNode()
 }
 

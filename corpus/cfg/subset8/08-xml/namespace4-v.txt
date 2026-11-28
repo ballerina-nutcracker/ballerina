@@ -1,36 +1,36 @@
 (baz
   (bb0 () ()
-    (xmlns
-      (literal https:foo/baz) as bar)
-    (var-def
-      (variable elem (type
-        (value-type xml)) (expr
-        (xml-element-literal bar:f
-          (xml-element-literal bar:x)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref elem))))
+    (xmlns (position 31:5 31:34)
+      (literal (position 31:11 31:26) https:foo/baz) as bar (position 31:30 31:33))
+    (var-def (position 32:5 32:53)
+      (variable (position 32:5 32:53) elem (position 32:9 32:13) (type
+        (value-type (position 32:5 32:8) xml)) (expr
+        (xml-element-literal (position 32:21 32:51) bar:f
+          (xml-element-literal (position 32:28 32:43) bar:x)))))
+    (expression-stmt (position 33:5 33:22)
+      (invocation (position 33:5 33:21) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:20) elem (position 33:16 33:20)))))
   )
 )
 (foo
   (bb0 () ()
-    (xmlns
-      (literal https:foo/bar) as bar)
-    (var-def
-      (variable elem (type
-        (value-type xml)) (expr
-        (xml-element-literal bar:f
-          (xml-element-literal bar:x)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref elem))))
+    (xmlns (position 25:5 25:34)
+      (literal (position 25:11 25:26) https:foo/bar) as bar (position 25:30 25:33))
+    (var-def (position 26:5 26:53)
+      (variable (position 26:5 26:53) elem (position 26:9 26:13) (type
+        (value-type (position 26:5 26:8) xml)) (expr
+        (xml-element-literal (position 26:21 26:51) bar:f
+          (xml-element-literal (position 26:28 26:43) bar:x)))))
+    (expression-stmt (position 27:5 27:22)
+      (invocation (position 27:5 27:21) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:20) elem (position 27:16 27:20)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo ()))
-    (expression-stmt
-      (invocation baz ()))
+    (expression-stmt (position 20:5 20:11)
+      (invocation (position 20:5 20:10) foo (position 20:5 20:8) ()))
+    (expression-stmt (position 21:5 21:11)
+      (invocation (position 21:5 21:10) baz (position 21:5 21:8) ()))
   )
 )

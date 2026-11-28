@@ -1,16 +1,16 @@
 (Foo
   (init
     (bb0 () ()
-      (panic
-        (error-constructor-expr (
-          (literal always))))
+      (panic (position 24:9 24:31)
+        (error-constructor-expr (position 24:15 24:30) (
+          (literal (position 24:21 24:29) always))))
     )
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal ok))))
+    (expression-stmt (position 29:5 29:22)
+      (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (literal (position 29:16 29:20) ok))))
   )
 )

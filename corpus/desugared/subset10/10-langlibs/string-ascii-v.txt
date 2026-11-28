@@ -1,85 +1,86 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang string (as lang.string))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (literal   Hello World  ))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string trim (
-            (simple-var-ref s))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toLowerAscii (
-            (invocation lang.string trim (
-              (simple-var-ref s))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string toUpperAscii (
-            (invocation lang.string trim (
-              (simple-var-ref s))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string substring (
-            (invocation lang.string trim (
-              (simple-var-ref s)))
-            (literal 0)
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation lang.string trim (
-                (simple-var-ref s))))))
-          (var-def
-            (variable $desugar$1 (expr
-              (literal 6))))
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation $default$2 (
-                (simple-var-ref $desugar$0)
-                (simple-var-ref $desugar$1))))))
-          (invocation lang.string substring (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$2)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal HELLO)
-            (literal hello))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal hello)
-            (literal HELLO))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal Hello)
-            (literal Hello))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal HELLO)
-            (literal world))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.string equalsIgnoreCaseAscii (
-            (literal HELLO)
-            (literal HELL))))))
-      (var-def
-        (variable nonAsciiEdges (type
-          (value-type string)) (expr
-          (literal   middle  ))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (invocation lang.string trim (
-              (simple-var-ref nonAsciiEdges)))
-            (simple-var-ref nonAsciiEdges))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 21:16 21:24) lang (position 21:16 21:24) string (position 21:16 21:24) (as lang.string (position 21:16 21:24)))
+  (function (position 19:1 37:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 37:2)
+      (var-def (position 20:5 20:34)
+        (variable (position 20:5 20:34) s (position 20:12 20:13) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (literal (position 20:16 20:33)   Hello World  ))))
+      (expression-stmt (position 21:5 21:26)
+        (invocation (position 21:5 21:25) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:24) lang.string (position 21:16 21:24) trim (position 21:18 21:22) (
+            (simple-var-ref (position 21:16 21:17) s (position 21:16 21:17)))))))
+      (expression-stmt (position 22:5 22:41)
+        (invocation (position 22:5 22:40) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:39) lang.string (position 22:16 22:39) toLowerAscii (position 22:25 22:37) (
+            (invocation (position 22:16 22:24) lang.string (position 22:16 22:24) trim (position 22:18 22:22) (
+              (simple-var-ref (position 22:16 22:17) s (position 22:16 22:17)))))))))
+      (expression-stmt (position 23:5 23:41)
+        (invocation (position 23:5 23:40) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:39) lang.string (position 23:16 23:39) toUpperAscii (position 23:25 23:37) (
+            (invocation (position 23:16 23:24) lang.string (position 23:16 23:24) trim (position 23:18 23:22) (
+              (simple-var-ref (position 23:16 23:17) s (position 23:16 23:17)))))))))
+      (expression-stmt (position 24:5 24:42)
+        (invocation (position 24:5 24:41) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:40) lang.string (position 24:16 24:40) substring (position 24:25 24:34) (
+            (invocation (position 24:16 24:24) lang.string (position 24:16 24:24) trim (position 24:18 24:22) (
+              (simple-var-ref (position 24:16 24:17) s (position 24:16 24:17))))
+            (literal (position 24:35 24:36) 0)
+            (literal (position 24:38 24:39) 5))))))
+      (expression-stmt (position 25:5 25:39)
+        (invocation (position 25:5 25:38) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (expression-thunk (position 25:16 25:37)
+          (var-def (position 25:16 25:24)
+            (variable (position 25:16 25:24) $desugar$0 (position <built-in>) (expr
+              (invocation (position 25:16 25:24) lang.string (position 25:16 25:24) trim (position 25:18 25:22) (
+                (simple-var-ref (position 25:16 25:17) s (position 25:16 25:17)))))))
+          (var-def (position 25:35 25:36)
+            (variable (position 25:35 25:36) $desugar$1 (position <built-in>) (expr
+              (literal (position 25:35 25:36) 6))))
+          (var-def (position 25:16 25:37)
+            (variable (position 25:16 25:37) $desugar$2 (position <built-in>) (expr
+              (invocation (position 25:16 25:37) $default$2 (position <built-in>) (
+                (simple-var-ref (position 25:16 25:24) $desugar$0 (position <built-in>))
+                (simple-var-ref (position 25:35 25:36) $desugar$1 (position <built-in>)))))))
+          (invocation (position 25:16 25:37) lang.string (position 25:16 25:37) substring (position 25:25 25:34) (
+            (simple-var-ref (position 25:16 25:24) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 25:35 25:36) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 25:16 25:37) $desugar$2 (position <built-in>))))))))
+      (expression-stmt (position 27:5 27:56)
+        (invocation (position 27:5 27:55) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:54) lang.string (position 27:16 27:54) equalsIgnoreCaseAscii (position 27:24 27:45) (
+            (literal (position 27:16 27:23) HELLO)
+            (literal (position 27:46 27:53) hello))))))
+      (expression-stmt (position 28:5 28:56)
+        (invocation (position 28:5 28:55) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:54) lang.string (position 28:16 28:54) equalsIgnoreCaseAscii (position 28:24 28:45) (
+            (literal (position 28:16 28:23) hello)
+            (literal (position 28:46 28:53) HELLO))))))
+      (expression-stmt (position 29:5 29:56)
+        (invocation (position 29:5 29:55) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:54) lang.string (position 29:16 29:54) equalsIgnoreCaseAscii (position 29:24 29:45) (
+            (literal (position 29:16 29:23) Hello)
+            (literal (position 29:46 29:53) Hello))))))
+      (expression-stmt (position 30:5 30:56)
+        (invocation (position 30:5 30:55) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:54) lang.string (position 30:16 30:54) equalsIgnoreCaseAscii (position 30:24 30:45) (
+            (literal (position 30:16 30:23) HELLO)
+            (literal (position 30:46 30:53) world))))))
+      (expression-stmt (position 31:5 31:55)
+        (invocation (position 31:5 31:54) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:53) lang.string (position 31:16 31:53) equalsIgnoreCaseAscii (position 31:24 31:45) (
+            (literal (position 31:16 31:23) HELLO)
+            (literal (position 31:46 31:52) HELL))))))
+      (var-def (position 35:5 35:55)
+        (variable (position 35:5 35:55) nonAsciiEdges (position 35:12 35:25) (type
+          (value-type (position 35:5 35:11) string)) (expr
+          (literal (position 35:28 35:54)   middle  ))))
+      (expression-stmt (position 36:5 36:55)
+        (invocation (position 36:5 36:54) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (binary-expr (position 36:16 36:53) ==
+            (invocation (position 36:16 36:36) lang.string (position 36:16 36:36) trim (position 36:30 36:34) (
+              (simple-var-ref (position 36:16 36:29) nonAsciiEdges (position 36:16 36:29))))
+            (simple-var-ref (position 36:40 36:53) nonAsciiEdges (position 36:40 36:53)))))))))

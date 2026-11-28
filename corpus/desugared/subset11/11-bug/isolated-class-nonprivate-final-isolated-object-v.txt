@@ -1,95 +1,97 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Counter
-    (object-type isolated
-      (method-decl next () (
-        (value-type int)))))
-  (class-definition SimpleCounter
-    (variable n (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal n))
-          (literal 0))))
-    (function next () (
-      (value-type int))
-      (block-function-body
-        (lock
-          (block-stmt
-            (compound-assignment +
-              (index-based-access
-                (simple-var-ref self)
-                (literal n))
-              (literal 1))
-            (return
-              (index-based-access
-                (simple-var-ref self)
-                (literal n))))))))
-  (class-definition Worker
-    (variable counter (type
-      (user-defined-type Counter)))
-    (variable other (type
-      (user-defined-type SimpleCounter)))
-    (variable mixed (type
-      (union-type
-        (user-defined-type Counter)
-        (intersection-type
-          (value-type readonly)
-          (array-type
-            (value-type int) dimensions: 1 ([]))))))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal counter))
-          (new
-            (user-defined-type SimpleCounter) ()))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal other))
-          (new ()))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal mixed))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable w (type
-          (user-defined-type Worker)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation next expr:
-            (index-based-access
-              (simple-var-ref w)
-              (literal counter)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation next expr:
-            (index-based-access
-              (simple-var-ref w)
-              (literal counter)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation next expr:
-            (index-based-access
-              (simple-var-ref w)
-              (literal other)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref w)
-              (literal mixed))
-            (array-type
-              (value-type int) dimensions: 1 ([])))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Counter (position 19:6 19:13)
+    (object-type (position 19:14 21:2) isolated
+      (method-decl (position 20:5 20:42) next () (
+        (value-type (position 20:38 20:41) int)))))
+  (class-definition (position 23:1 33:2) SimpleCounter (position 23:16 23:29)
+    (variable (position 25:5 25:23) n (position 25:17 25:18) (type
+      (value-type (position 25:13 25:16) int)))
+    (function (position 23:1 33:2) init (position <built-in>) () ()
+      (block-function-body (position 23:1 33:2)
+        (assignment (position 25:21 25:22)
+          (index-based-access (position 25:21 25:22)
+            (simple-var-ref (position 25:21 25:22) self (position <built-in>))
+            (literal (position 25:21 25:22) n))
+          (literal (position 25:21 25:22) 0))))
+    (function (position 27:5 32:6) next (position 27:23 27:27) () (
+      (return-type-desc (position 27:38 27:41)
+        (value-type (position 27:38 27:41) int)))
+      (block-function-body (position 27:42 32:6)
+        (lock (position 28:9 31:10)
+          (block-stmt (position 28:14 31:10)
+            (compound-assignment (position 29:13 29:25) +
+              (index-based-access (position 29:13 29:19)
+                (simple-var-ref (position 29:13 29:17) self (position 29:13 29:17))
+                (literal (position 29:13 29:19) n))
+              (literal (position 29:23 29:24) 1))
+            (return (position 30:13 30:27)
+              (index-based-access (position 30:20 30:26)
+                (simple-var-ref (position 30:20 30:24) self (position 30:20 30:24))
+                (literal (position 30:20 30:26) n))))))))
+  (class-definition (position 35:1 39:2) Worker (position 35:16 35:22)
+    (variable (position 36:5 36:49) counter (position 36:19 36:26) (type
+      (user-defined-type (position 36:11 36:18) Counter (position 36:11 36:18))))
+    (variable (position 37:5 37:44) other (position 37:32 37:37) (type
+      (user-defined-type (position 37:18 37:31) SimpleCounter (position 37:18 37:31))))
+    (variable (position 38:5 38:51) mixed (position 38:36 38:41) (type
+      (union-type (position 38:11 38:35)
+        (user-defined-type (position 38:11 38:18) Counter (position 38:11 38:18))
+        (intersection-type (position 38:19 38:35)
+          (value-type (position 38:19 38:27) readonly)
+          (array-type (position 38:30 38:35)
+            (value-type (position 38:30 38:33) int) dimensions: 1 ([]))))))
+    (function (position 35:1 39:2) init (position <built-in>) () ()
+      (block-function-body (position 35:1 39:2)
+        (assignment (position 36:29 36:48)
+          (index-based-access (position 36:29 36:48)
+            (simple-var-ref (position 36:29 36:48) self (position <built-in>))
+            (literal (position 36:29 36:48) counter))
+          (new (position 36:29 36:48)
+            (user-defined-type (position 36:33 36:46) SimpleCounter (position 36:33 36:46)) ()))
+        (assignment (position 37:40 37:43)
+          (index-based-access (position 37:40 37:43)
+            (simple-var-ref (position 37:40 37:43) self (position <built-in>))
+            (literal (position 37:40 37:43) other))
+          (new (position 37:40 37:43) ()))
+        (assignment (position 38:44 38:50)
+          (index-based-access (position 38:44 38:50)
+            (simple-var-ref (position 38:44 38:50) self (position <built-in>))
+            (literal (position 38:44 38:50) mixed))
+          (list-constructor-expr (position 38:44 38:50)
+            (literal (position 38:45 38:46) 1)
+            (literal (position 38:48 38:49) 2))))))
+  (function (position 41:1 47:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 47:2)
+      (var-def (position 42:5 42:20)
+        (variable (position 42:5 42:20) w (position 42:12 42:13) (type
+          (user-defined-type (position 42:5 42:11) Worker (position 42:5 42:11))) (expr
+          (new (position 42:16 42:19) ()))))
+      (expression-stmt (position 43:5 43:34)
+        (invocation (position 43:5 43:33) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:32) next (position 43:26 43:30) expr:
+            (index-based-access (position 43:16 43:25)
+              (simple-var-ref (position 43:16 43:17) w (position 43:16 43:17))
+              (literal (position 43:16 43:25) counter)) ()))))
+      (expression-stmt (position 44:5 44:34)
+        (invocation (position 44:5 44:33) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (invocation (position 44:16 44:32) next (position 44:26 44:30) expr:
+            (index-based-access (position 44:16 44:25)
+              (simple-var-ref (position 44:16 44:17) w (position 44:16 44:17))
+              (literal (position 44:16 44:25) counter)) ()))))
+      (expression-stmt (position 45:5 45:32)
+        (invocation (position 45:5 45:31) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (invocation (position 45:16 45:30) next (position 45:24 45:28) expr:
+            (index-based-access (position 45:16 45:23)
+              (simple-var-ref (position 45:16 45:17) w (position 45:16 45:17))
+              (literal (position 45:16 45:23) other)) ()))))
+      (expression-stmt (position 46:5 46:34)
+        (invocation (position 46:5 46:33) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:32)
+            (index-based-access (position 46:16 46:23)
+              (simple-var-ref (position 46:16 46:17) w (position 46:16 46:17))
+              (literal (position 46:16 46:23) mixed))
+            (array-type (position 46:27 46:32)
+              (value-type (position 46:27 46:30) int) dimensions: 1 ([])))))))))

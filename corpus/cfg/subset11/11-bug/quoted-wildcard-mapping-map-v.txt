@@ -1,23 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal _)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref value)
-          (literal _))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref value)
-          (literal '_))))))
+    (var-def (position 20:5 20:30)
+      (variable (position 20:5 20:30) value (position 20:14 20:19) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int))) (expr
+        (mapping-constructor-expr (position 20:22 20:29)
+          (key-value (position 20:23 20:28)
+            (key (position 20:23 20:25)
+              (literal (position 20:23 20:25) _))
+            (literal (position 20:27 20:28) 1))))))
+    (expression-stmt (position 21:5 21:35)
+      (invocation (position 21:5 21:34) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:33) lang.map (position 21:16 21:33) hasKey (position 21:22 21:28) (
+          (simple-var-ref (position 21:16 21:21) value (position 21:16 21:21))
+          (literal (position 21:29 21:32) _))))))
+    (expression-stmt (position 22:5 22:36)
+      (invocation (position 22:5 22:35) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:34) lang.map (position 22:16 22:34) hasKey (position 22:22 22:28) (
+          (simple-var-ref (position 22:16 22:21) value (position 22:16 22:21))
+          (literal (position 22:29 22:33) '_))))))
   )
 )

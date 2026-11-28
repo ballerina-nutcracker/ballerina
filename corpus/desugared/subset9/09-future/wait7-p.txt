@@ -1,46 +1,49 @@
-(package
-  (function delayed () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 7))))
-  (function crash () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal multiple wait panic))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable panicked (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation crash ())))))
-      (var-def
-        (variable delayedResult (type
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int))) (expr
-          (start-action
-            (invocation delayed ())))))
-      (var-def
-        (variable trapped (expr
-          (trap-expr
-            (multiple-wait-action panicked
-              (simple-var-ref panicked) delayedResult
-              (simple-var-ref delayedResult))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref trapped)
-          (error-type))
-        (block-stmt) ())
-      (block-stmt
-        (assignment
-          (wildcard-binding-pattern)
-          (check-panicked-expr
-            (single-wait-action
-              (simple-var-ref delayedResult))))))))
+(package (position unknown)
+  (function (position 16:1 18:2) delayed (position 16:10 16:17) () (
+    (return-type-desc (position 16:28 16:31)
+      (value-type (position 16:28 16:31) int)))
+    (block-function-body (position 16:32 18:2)
+      (return (position 17:5 17:14)
+        (literal (position 17:12 17:13) 7))))
+  (function (position 20:1 22:2) crash (position 20:10 20:15) () (
+    (return-type-desc (position 20:26 20:29)
+      (value-type (position 20:26 20:29) int)))
+    (block-function-body (position 20:30 22:2)
+      (panic (position 21:5 21:40)
+        (error-constructor-expr (position 21:11 21:39) (
+          (literal (position 21:17 21:38) multiple wait panic))))))
+  (function (position 24:1 31:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 31:2)
+      (var-def (position 25:5 25:42)
+        (variable (position 25:5 25:42) panicked (position 25:17 25:25) (type
+          (constrained-type (position 25:5 25:16)
+            (builtin-ref-type (position 25:5 25:16) future)
+            (value-type (position 25:12 25:15) int))) (expr
+          (start-action (position 25:28 25:41)
+            (invocation (position 25:34 25:41) crash (position 25:34 25:39) ())))))
+      (var-def (position 26:5 26:49)
+        (variable (position 26:5 26:49) delayedResult (position 26:17 26:30) (type
+          (constrained-type (position 26:5 26:16)
+            (builtin-ref-type (position 26:5 26:16) future)
+            (value-type (position 26:12 26:15) int))) (expr
+          (start-action (position 26:33 26:48)
+            (invocation (position 26:39 26:48) delayed (position 26:39 26:46) ())))))
+      (var-def (position 27:5 27:55)
+        (variable (position 27:5 27:55) trapped (position 27:9 27:16) (expr
+          (trap-expr (position 27:19 27:54)
+            (multiple-wait-action (position 27:24 27:54) panicked
+              (simple-var-ref (position 27:30 27:38) panicked (position 27:30 27:38)) delayedResult
+              (simple-var-ref (position 27:40 27:53) delayedResult (position 27:40 27:53)))))))
+      (if (position 28:5 29:6)
+        (type-test-expr is (position 28:8 28:24)
+          (simple-var-ref (position 28:8 28:15) trapped (position 28:8 28:15))
+          (error-type (position 28:19 28:24)))
+        (block-stmt (position 28:25 29:6)) ())
+      (block-stmt (position 30:5 31:2)
+        (assignment (position 30:5 30:39)
+          (wildcard-binding-pattern (position 30:5 30:6))
+          (check-panicked-expr (position 30:9 30:38)
+            (single-wait-action (position 30:20 30:38)
+              (simple-var-ref (position 30:25 30:38) delayedResult (position 30:25 30:38)))))))))

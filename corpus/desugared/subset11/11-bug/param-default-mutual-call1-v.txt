@@ -1,51 +1,54 @@
-(package
-  (import-package ballerina io (as io))
-  (function a (
-    (variable x (type
-      (value-type int)) (expr
-      (invocation b (
-        (literal 1)))))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref x)
-        (literal 1))))
-  (function b (
-    (variable y (type
-      (value-type int)) (expr
-      (invocation a (
-        (literal 2)))))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr *
-        (simple-var-ref y)
-        (literal 10))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$0 ()))))
-          (invocation a (
-            (simple-var-ref $desugar$0)))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$1 (expr
-              (invocation $default$1 ()))))
-          (invocation b (
-            (simple-var-ref $desugar$1)))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation b (
-          (literal 1))))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (invocation a (
-          (literal 2)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 19:47) a (position 19:10 19:11) (
+    (variable (position 19:12 19:24) x (position 19:16 19:17) (type
+      (value-type (position 19:12 19:15) int)) (expr
+      (invocation (position 19:20 19:24) b (position 19:20 19:21) (
+        (literal (position 19:22 19:23) 1)))))) (
+    (return-type-desc (position 19:34 19:37)
+      (value-type (position 19:34 19:37) int)))
+    (expr-function-body (position 19:38 19:47)
+      (binary-expr (position 19:41 19:46) +
+        (simple-var-ref (position 19:41 19:42) x (position 19:41 19:42))
+        (literal (position 19:45 19:46) 1))))
+  (function (position 21:1 21:48) b (position 21:10 21:11) (
+    (variable (position 21:12 21:24) y (position 21:16 21:17) (type
+      (value-type (position 21:12 21:15) int)) (expr
+      (invocation (position 21:20 21:24) a (position 21:20 21:21) (
+        (literal (position 21:22 21:23) 2)))))) (
+    (return-type-desc (position 21:34 21:37)
+      (value-type (position 21:34 21:37) int)))
+    (expr-function-body (position 21:38 21:48)
+      (binary-expr (position 21:41 21:47) *
+        (simple-var-ref (position 21:41 21:42) y (position 21:41 21:42))
+        (literal (position 21:45 21:47) 10))))
+  (function (position 23:1 26:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 26:2)
+      (expression-stmt (position 24:5 24:21)
+        (invocation (position 24:5 24:20) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (expression-thunk (position 24:16 24:19)
+          (var-def (position 24:16 24:19)
+            (variable (position 24:16 24:19) $desugar$0 (position <built-in>) (expr
+              (invocation (position 24:16 24:19) $default$0 (position <built-in>) ()))))
+          (invocation (position 24:16 24:19) a (position 24:16 24:17) (
+            (simple-var-ref (position 24:16 24:19) $desugar$0 (position <built-in>))))))))
+      (expression-stmt (position 25:5 25:21)
+        (invocation (position 25:5 25:20) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (expression-thunk (position 25:16 25:19)
+          (var-def (position 25:16 25:19)
+            (variable (position 25:16 25:19) $desugar$1 (position <built-in>) (expr
+              (invocation (position 25:16 25:19) $default$1 (position <built-in>) ()))))
+          (invocation (position 25:16 25:19) b (position 25:16 25:17) (
+            (simple-var-ref (position 25:16 25:19) $desugar$1 (position <built-in>))))))))))
+  (function (position 19:20 19:24) $default$0 (position 19:20 19:24) () ()
+    (block-function-body (position 19:20 19:24)
+      (return (position 19:20 19:24)
+        (invocation (position 19:20 19:24) b (position 19:20 19:21) (
+          (literal (position 19:22 19:23) 1))))))
+  (function (position 21:20 21:24) $default$1 (position 21:20 21:24) () ()
+    (block-function-body (position 21:20 21:24)
+      (return (position 21:20 21:24)
+        (invocation (position 21:20 21:24) a (position 21:20 21:21) (
+          (literal (position 21:22 21:23) 2)))))))

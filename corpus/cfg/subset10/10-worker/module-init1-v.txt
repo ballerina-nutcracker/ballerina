@@ -1,20 +1,21 @@
 (init
   (bb0 () ()
-    (named-worker reader (
-      (value-type int))
-      (block-function-body
-        (return
-          (simple-var-ref moduleValue))))
-    (var-def
-      (variable observed (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref reader)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref observed)
-          (invocation spin ())))))
+    (named-worker (position 36:5 38:6) reader (
+      (return-type-desc (position 36:27 36:30)
+        (value-type (position 36:27 36:30) int)))
+      (block-function-body (position 36:31 38:6)
+        (return (position 37:9 37:28)
+          (simple-var-ref (position 37:16 37:27) moduleValue (position 37:16 37:27)))))
+    (var-def (position 39:5 39:32)
+      (variable (position 39:5 39:32) observed (position 39:9 39:17) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (single-wait-action (position 39:20 39:31)
+          (simple-var-ref (position 39:25 39:31) reader (position 39:25 39:31))))))
+    (expression-stmt (position 40:5 40:36)
+      (invocation (position 40:5 40:35) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (binary-expr (position 40:16 40:34) ==
+          (simple-var-ref (position 40:16 40:24) observed (position 40:16 40:24))
+          (invocation (position 40:28 40:34) spin (position 40:28 40:32) ())))))
   )
 )
 (main
@@ -22,36 +23,36 @@
 )
 (spin
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable acc (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) i (position 20:9 20:10) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:13 20:14) 0))))
+    (var-def (position 21:5 21:17)
+      (variable (position 21:5 21:17) acc (position 21:9 21:12) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:15 21:16) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr <
-      (simple-var-ref i)
-      (literal 5000))
+    (binary-expr (position 22:11 22:19) <
+      (simple-var-ref (position 22:11 22:12) i (position 22:11 22:12))
+      (literal (position 22:15 22:19) 5000))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref acc)
-      (simple-var-ref i))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (compound-assignment (position 23:9 23:18) +
+      (simple-var-ref (position 23:9 23:12) acc (position 23:9 23:12))
+      (simple-var-ref (position 23:16 23:17) i (position 23:16 23:17)))
+    (compound-assignment (position 24:9 24:16) +
+      (simple-var-ref (position 24:9 24:10) i (position 24:9 24:10))
+      (literal (position 24:14 24:15) 1))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref acc))
+    (return (position 26:5 26:16)
+      (simple-var-ref (position 26:12 26:15) acc (position 26:12 26:15)))
   )
 )
 (worker reader
   (bb0 () ()
-    (return
-      (simple-var-ref moduleValue))
+    (return (position 37:9 37:28)
+      (simple-var-ref (position 37:16 37:27) moduleValue (position 37:16 37:27)))
   )
 )

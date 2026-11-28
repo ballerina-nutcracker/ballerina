@@ -1,12 +1,12 @@
 (f
   (bb0 () ()
-    (expression-stmt
-      (invocation f ()))
+    (expression-stmt (position 24:5 24:9)
+      (invocation (position 24:5 24:8) f (position 24:5 24:6) ()))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation f ()))
+    (expression-stmt (position 20:5 20:9)
+      (invocation (position 20:5 20:8) f (position 20:5 20:6) ()))
   )
 )

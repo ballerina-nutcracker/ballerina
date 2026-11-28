@@ -1,180 +1,198 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition ColouredPoint
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
-      (field colour
-        (value-type string))))
-  (type-definition MovePointFn
-    (function-type (
-      (user-defined-type Point)
-      (value-type int)
-      (value-type int)) (
-      (user-defined-type Point))))
-  (type-definition MoveColouredPointFn
-    (function-type (
-      (user-defined-type ColouredPoint)
-      (value-type int)
-      (value-type int)) (
-      (user-defined-type ColouredPoint))))
-  (type-definition MoveFn
-    (intersection-type
-      (user-defined-type MovePointFn)
-      (user-defined-type MoveColouredPointFn)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable fn (type
-          (user-defined-type MoveFn)) (expr
-          (simple-var-ref moveFn))))
-      (var-def
-        (variable cp (type
-          (user-defined-type ColouredPoint)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 10))
-            (key-value
-              (literal y)
-              (literal 20))
-            (key-value
-              (literal colour)
-              (literal red))))))
-      (var-def
-        (variable cp2 (type
-          (user-defined-type Point)) (expr
-          (invocation fn (
-            (simple-var-ref cp)
-            (literal 10)
-            (literal 20))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref cp2))))
-      (var-def
-        (variable p (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 10))
-            (key-value
-              (literal y)
-              (literal 20))))))
-      (var-def
-        (variable p2 (type
-          (user-defined-type Point)) (expr
-          (invocation fn (
-            (simple-var-ref p)
-            (literal 10)
-            (literal 20))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref p2))))))
-  (function moveFn (
-    (variable p (type
-      (user-defined-type Point)))
-    (variable dx (type
-      (value-type int)))
-    (variable dy (type
-      (value-type int)))) (
-    (user-defined-type ColouredPoint))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref p)
-          (user-defined-type ColouredPoint))
-        (block-stmt
-          (return
-            (invocation moveColoredPoint (
-              (simple-var-ref p)
-              (simple-var-ref dx)
-              (simple-var-ref dy))))) ())
-      (block-stmt
-        (var-def
-          (variable movedPoint (type
-            (user-defined-type Point)) (expr
-            (invocation movePoint (
-              (simple-var-ref p)
-              (simple-var-ref dx)
-              (simple-var-ref dy))))))
-        (return
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (field-based-access x
-                (simple-var-ref movedPoint)))
-            (key-value
-              (literal y)
-              (field-based-access y
-                (simple-var-ref movedPoint)))
-            (key-value
-              (literal colour)
-              (literal white)))))))
-  (function movePoint (
-    (variable p (type
-      (user-defined-type Point)))
-    (variable dx (type
-      (value-type int)))
-    (variable dy (type
-      (value-type int)))) (
-    (user-defined-type Point))
-    (block-function-body
-      (assignment
-        (field-based-access x
-          (simple-var-ref p))
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref p))
-          (simple-var-ref dx)))
-      (assignment
-        (field-based-access y
-          (simple-var-ref p))
-        (binary-expr +
-          (field-based-access y
-            (simple-var-ref p))
-          (simple-var-ref dy)))
-      (return
-        (simple-var-ref p))))
-  (function moveColoredPoint (
-    (variable p (type
-      (user-defined-type ColouredPoint)))
-    (variable dx (type
-      (value-type int)))
-    (variable dy (type
-      (value-type int)))) (
-    (user-defined-type ColouredPoint))
-    (block-function-body
-      (if
-        (binary-expr !=
-          (field-based-access colour
-            (simple-var-ref p))
-          (literal white))
-        (block-stmt
-          (assignment
-            (field-based-access x
-              (simple-var-ref p))
-            (binary-expr +
-              (field-based-access x
-                (simple-var-ref p))
-              (simple-var-ref dx)))
-          (assignment
-            (field-based-access y
-              (simple-var-ref p))
-            (binary-expr +
-              (field-based-access y
-                (simple-var-ref p))
-              (simple-var-ref dy)))) ())
-      (block-stmt
-        (return
-          (simple-var-ref p))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:3) Point (position 18:6 18:11)
+    (record-type (position 18:12 21:2)
+      (field (position 19:5 19:11) x
+        (value-type (position 19:5 19:8) int))
+      (field (position 20:5 20:11) y
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 27:3) ColouredPoint (position 23:6 23:19)
+    (record-type (position 23:20 27:2)
+      (field (position 24:5 24:11) x
+        (value-type (position 24:5 24:8) int))
+      (field (position 25:5 25:11) y
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:19) colour
+        (value-type (position 26:5 26:11) string))))
+  (type-definition (position 29:1 29:59) MovePointFn (position 29:6 29:17)
+    (function-type (position 29:18 29:58) (
+      (function-type-param (position 29:28 29:33)
+        (user-defined-type (position 29:28 29:33) Point (position 29:28 29:33)))
+      (function-type-param (position 29:35 29:38)
+        (value-type (position 29:35 29:38) int))
+      (function-type-param (position 29:40 29:43)
+        (value-type (position 29:40 29:43) int))) (
+      (user-defined-type (position 29:53 29:58) Point (position 29:53 29:58)))))
+  (type-definition (position 30:1 30:83) MoveColouredPointFn (position 30:6 30:25)
+    (function-type (position 30:26 30:82) (
+      (function-type-param (position 30:36 30:49)
+        (user-defined-type (position 30:36 30:49) ColouredPoint (position 30:36 30:49)))
+      (function-type-param (position 30:51 30:54)
+        (value-type (position 30:51 30:54) int))
+      (function-type-param (position 30:56 30:59)
+        (value-type (position 30:56 30:59) int))) (
+      (user-defined-type (position 30:69 30:82) ColouredPoint (position 30:69 30:82)))))
+  (type-definition (position 31:1 31:47) MoveFn (position 31:6 31:12)
+    (intersection-type (position 31:13 31:46)
+      (user-defined-type (position 31:13 31:24) MovePointFn (position 31:13 31:24))
+      (user-defined-type (position 31:27 31:46) MoveColouredPointFn (position 31:27 31:46))))
+  (function (position 33:1 41:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 41:2)
+      (var-def (position 34:5 34:24)
+        (variable (position 34:5 34:24) fn (position 34:12 34:14) (type
+          (user-defined-type (position 34:5 34:11) MoveFn (position 34:5 34:11))) (expr
+          (simple-var-ref (position 34:17 34:23) moveFn (position 34:17 34:23)))))
+      (var-def (position 35:5 35:54)
+        (variable (position 35:5 35:54) cp (position 35:19 35:21) (type
+          (user-defined-type (position 35:5 35:18) ColouredPoint (position 35:5 35:18))) (expr
+          (mapping-constructor-expr (position 35:24 35:53)
+            (key-value (position 35:25 35:30)
+              (key (position 35:25 35:26)
+                (literal (position 35:25 35:26) x))
+              (literal (position 35:28 35:30) 10))
+            (key-value (position 35:32 35:37)
+              (key (position 35:32 35:33)
+                (literal (position 35:32 35:33) y))
+              (literal (position 35:35 35:37) 20))
+            (key-value (position 35:39 35:52)
+              (key (position 35:39 35:45)
+                (literal (position 35:39 35:45) colour))
+              (literal (position 35:47 35:52) red))))))
+      (var-def (position 36:5 36:32)
+        (variable (position 36:5 36:32) cp2 (position 36:11 36:14) (type
+          (user-defined-type (position 36:5 36:10) Point (position 36:5 36:10))) (expr
+          (invocation (position 36:17 36:31) fn (position 36:17 36:19) (
+            (simple-var-ref (position 36:20 36:22) cp (position 36:20 36:22))
+            (literal (position 36:24 36:26) 10)
+            (literal (position 36:28 36:30) 20))))))
+      (expression-stmt (position 37:5 37:21)
+        (invocation (position 37:5 37:20) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:19) cp2 (position 37:16 37:19)))))
+      (var-def (position 38:5 38:30)
+        (variable (position 38:5 38:30) p (position 38:11 38:12) (type
+          (user-defined-type (position 38:5 38:10) Point (position 38:5 38:10))) (expr
+          (mapping-constructor-expr (position 38:15 38:29)
+            (key-value (position 38:16 38:21)
+              (key (position 38:16 38:17)
+                (literal (position 38:16 38:17) x))
+              (literal (position 38:19 38:21) 10))
+            (key-value (position 38:23 38:28)
+              (key (position 38:23 38:24)
+                (literal (position 38:23 38:24) y))
+              (literal (position 38:26 38:28) 20))))))
+      (var-def (position 39:5 39:30)
+        (variable (position 39:5 39:30) p2 (position 39:11 39:13) (type
+          (user-defined-type (position 39:5 39:10) Point (position 39:5 39:10))) (expr
+          (invocation (position 39:16 39:29) fn (position 39:16 39:18) (
+            (simple-var-ref (position 39:19 39:20) p (position 39:19 39:20))
+            (literal (position 39:22 39:24) 10)
+            (literal (position 39:26 39:28) 20))))))
+      (expression-stmt (position 40:5 40:20)
+        (invocation (position 40:5 40:19) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:18) p2 (position 40:16 40:18)))))))
+  (function (position 43:1 49:2) moveFn (position 43:10 43:16) (
+    (variable (position 43:17 43:24) p (position 43:23 43:24) (type
+      (user-defined-type (position 43:17 43:22) Point (position 43:17 43:22))))
+    (variable (position 43:26 43:32) dx (position 43:30 43:32) (type
+      (value-type (position 43:26 43:29) int)))
+    (variable (position 43:34 43:40) dy (position 43:38 43:40) (type
+      (value-type (position 43:34 43:37) int)))) (
+    (return-type-desc (position 43:50 43:63)
+      (user-defined-type (position 43:50 43:63) ColouredPoint (position 43:50 43:63))))
+    (block-function-body (position 43:64 49:2)
+      (if (position 44:5 46:6)
+        (type-test-expr is (position 44:8 44:26)
+          (simple-var-ref (position 44:8 44:9) p (position 44:8 44:9))
+          (user-defined-type (position 44:13 44:26) ColouredPoint (position 44:13 44:26)))
+        (block-stmt (position 44:27 46:6)
+          (return (position 45:9 45:44)
+            (invocation (position 45:16 45:43) moveColoredPoint (position 45:16 45:32) (
+              (simple-var-ref (position 45:33 45:34) p (position 45:33 45:34))
+              (simple-var-ref (position 45:36 45:38) dx (position 45:36 45:38))
+              (simple-var-ref (position 45:40 45:42) dy (position 45:40 45:42)))))) ())
+      (block-stmt (position 47:5 49:2)
+        (var-def (position 47:5 47:45)
+          (variable (position 47:5 47:45) movedPoint (position 47:11 47:21) (type
+            (user-defined-type (position 47:5 47:10) Point (position 47:5 47:10))) (expr
+            (invocation (position 47:24 47:44) movePoint (position 47:24 47:33) (
+              (simple-var-ref (position 47:34 47:35) p (position 47:34 47:35))
+              (simple-var-ref (position 47:37 47:39) dx (position 47:37 47:39))
+              (simple-var-ref (position 47:41 47:43) dy (position 47:41 47:43)))))))
+        (return (position 48:5 48:64)
+          (mapping-constructor-expr (position 48:12 48:63)
+            (key-value (position 48:13 48:28)
+              (key (position 48:13 48:14)
+                (literal (position 48:13 48:14) x))
+              (field-based-access (position 48:16 48:28) x (position 48:27 48:28)
+                (simple-var-ref (position 48:16 48:26) movedPoint (position 48:16 48:26))))
+            (key-value (position 48:30 48:45)
+              (key (position 48:30 48:31)
+                (literal (position 48:30 48:31) y))
+              (field-based-access (position 48:33 48:45) y (position 48:44 48:45)
+                (simple-var-ref (position 48:33 48:43) movedPoint (position 48:33 48:43))))
+            (key-value (position 48:47 48:62)
+              (key (position 48:47 48:53)
+                (literal (position 48:47 48:53) colour))
+              (literal (position 48:55 48:62) white)))))))
+  (function (position 51:1 55:2) movePoint (position 51:10 51:19) (
+    (variable (position 51:20 51:27) p (position 51:26 51:27) (type
+      (user-defined-type (position 51:20 51:25) Point (position 51:20 51:25))))
+    (variable (position 51:29 51:35) dx (position 51:33 51:35) (type
+      (value-type (position 51:29 51:32) int)))
+    (variable (position 51:37 51:43) dy (position 51:41 51:43) (type
+      (value-type (position 51:37 51:40) int)))) (
+    (return-type-desc (position 51:53 51:58)
+      (user-defined-type (position 51:53 51:58) Point (position 51:53 51:58))))
+    (block-function-body (position 51:59 55:2)
+      (assignment (position 52:5 52:20)
+        (field-based-access (position 52:5 52:8) x (position 52:7 52:8)
+          (simple-var-ref (position 52:5 52:6) p (position 52:5 52:6)))
+        (binary-expr (position 52:11 52:19) +
+          (field-based-access (position 52:11 52:14) x (position 52:13 52:14)
+            (simple-var-ref (position 52:11 52:12) p (position 52:11 52:12)))
+          (simple-var-ref (position 52:17 52:19) dx (position 52:17 52:19))))
+      (assignment (position 53:5 53:20)
+        (field-based-access (position 53:5 53:8) y (position 53:7 53:8)
+          (simple-var-ref (position 53:5 53:6) p (position 53:5 53:6)))
+        (binary-expr (position 53:11 53:19) +
+          (field-based-access (position 53:11 53:14) y (position 53:13 53:14)
+            (simple-var-ref (position 53:11 53:12) p (position 53:11 53:12)))
+          (simple-var-ref (position 53:17 53:19) dy (position 53:17 53:19))))
+      (return (position 54:5 54:14)
+        (simple-var-ref (position 54:12 54:13) p (position 54:12 54:13)))))
+  (function (position 57:1 63:2) moveColoredPoint (position 57:10 57:26) (
+    (variable (position 57:27 57:42) p (position 57:41 57:42) (type
+      (user-defined-type (position 57:27 57:40) ColouredPoint (position 57:27 57:40))))
+    (variable (position 57:44 57:50) dx (position 57:48 57:50) (type
+      (value-type (position 57:44 57:47) int)))
+    (variable (position 57:52 57:58) dy (position 57:56 57:58) (type
+      (value-type (position 57:52 57:55) int)))) (
+    (return-type-desc (position 57:68 57:81)
+      (user-defined-type (position 57:68 57:81) ColouredPoint (position 57:68 57:81))))
+    (block-function-body (position 57:82 63:2)
+      (if (position 58:5 61:6)
+        (binary-expr (position 58:8 58:27) !=
+          (field-based-access (position 58:8 58:16) colour (position 58:10 58:16)
+            (simple-var-ref (position 58:8 58:9) p (position 58:8 58:9)))
+          (literal (position 58:20 58:27) white))
+        (block-stmt (position 58:28 61:6)
+          (assignment (position 59:9 59:24)
+            (field-based-access (position 59:9 59:12) x (position 59:11 59:12)
+              (simple-var-ref (position 59:9 59:10) p (position 59:9 59:10)))
+            (binary-expr (position 59:15 59:23) +
+              (field-based-access (position 59:15 59:18) x (position 59:17 59:18)
+                (simple-var-ref (position 59:15 59:16) p (position 59:15 59:16)))
+              (simple-var-ref (position 59:21 59:23) dx (position 59:21 59:23))))
+          (assignment (position 60:9 60:24)
+            (field-based-access (position 60:9 60:12) y (position 60:11 60:12)
+              (simple-var-ref (position 60:9 60:10) p (position 60:9 60:10)))
+            (binary-expr (position 60:15 60:23) +
+              (field-based-access (position 60:15 60:18) y (position 60:17 60:18)
+                (simple-var-ref (position 60:15 60:16) p (position 60:15 60:16)))
+              (simple-var-ref (position 60:21 60:23) dy (position 60:21 60:23))))) ())
+      (block-stmt (position 62:5 63:2)
+        (return (position 62:5 62:14)
+          (simple-var-ref (position 62:12 62:13) p (position 62:12 62:13)))))))

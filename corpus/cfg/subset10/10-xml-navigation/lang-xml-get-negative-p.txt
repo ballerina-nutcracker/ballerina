@@ -1,10 +1,10 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.xml get (
-        (xml-element-literal a)
-        (unary-expr -
-          (literal 1)))))
+    (assignment (position 17:5 17:28)
+      (wildcard-binding-pattern (position 17:5 17:6))
+      (invocation (position 17:9 17:27) lang.xml (position 17:9 17:27) get (position 17:20 17:23) (
+        (xml-element-literal (position 17:14 17:18) a)
+        (unary-expr (position 17:24 17:26) -
+          (literal (position 17:25 17:26) 1)))))
   )
 )

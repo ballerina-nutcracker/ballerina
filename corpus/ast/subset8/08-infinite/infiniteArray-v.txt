@@ -1,16 +1,17 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Arr
-    (array-type
-      (user-defined-type Arr) dimensions: 1 ([])))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (user-defined-type Arr)) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:16) Arr (position 19:6 19:9)
+    (array-type (position 19:10 19:15)
+      (user-defined-type (position 19:10 19:13) Arr (position 19:10 19:13)) dimensions: 1 ([])))
+  (function (position 21:1 24:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 24:2)
+      (var-def (position 22:5 22:16)
+        (variable (position 22:5 22:16) a (position 22:9 22:10) (type
+          (user-defined-type (position 22:5 22:8) Arr (position 22:5 22:8))) (expr
+          (list-constructor-expr (position 22:13 22:15)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17))))))))

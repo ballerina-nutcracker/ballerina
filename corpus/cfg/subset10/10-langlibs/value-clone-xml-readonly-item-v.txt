@@ -1,75 +1,75 @@
 (firstItem
   (bb0 () (bb1)
-    (var-def
-      (variable items (type
-        (array-type
-          (value-type xml) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
+    (var-def (position 21:5 21:22)
+      (variable (position 21:5 21:22) items (position 21:11 21:16) (type
+        (array-type (position 21:5 21:10)
+          (value-type (position 21:5 21:8) xml) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 21:19 21:21)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref sequence)
-    (var-def
-      (variable item (type
-        (value-type xml))))
+    (simple-var-ref (position 22:25 22:33) sequence (position 22:25 22:33))
+    (var-def (position 22:13 22:21)
+      (variable (position 22:13 22:21) item (position 22:17 22:21) (type
+        (value-type (position 22:13 22:16) xml))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref items)
-        (simple-var-ref item))))
+    (expression-stmt (position 23:9 23:26)
+      (invocation (position 23:9 23:25) lang.array (position 23:9 23:25) push (position 23:15 23:19) (
+        (simple-var-ref (position 23:9 23:14) items (position 23:9 23:14))
+        (simple-var-ref (position 23:20 23:24) item (position 23:20 23:24)))))
   )
   (bb3 (bb1) ()
-    (return
-      (index-based-access
-        (simple-var-ref items)
-        (literal 0)))
+    (return (position 25:5 25:21)
+      (index-based-access (position 25:12 25:20)
+        (simple-var-ref (position 25:12 25:17) items (position 25:12 25:17))
+        (literal (position 25:18 25:19) 0)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable frozen (type
-        (intersection-type
-          (value-type readonly)
-          (value-type xml))) (expr
-        (xml-element-literal a))))
-    (var-def
-      (variable sequence (type
-        (value-type xml)) (expr
-        (binary-expr +
-          (simple-var-ref frozen)
-          (xml-element-literal b)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation same (
-          (invocation firstItem (
-            (simple-var-ref sequence)))
-          (simple-var-ref frozen))))))
-    (var-def
-      (variable sequenceClone (type
-        (value-type xml)) (expr
-        (invocation lang.value clone (
-          (simple-var-ref sequence))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation same (
-          (simple-var-ref sequenceClone)
-          (simple-var-ref sequence))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation same (
-          (invocation firstItem (
-            (simple-var-ref sequenceClone)))
-          (simple-var-ref frozen))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sequenceClone))))
+    (var-def (position 29:5 29:40)
+      (variable (position 29:5 29:40) frozen (position 29:20 29:26) (type
+        (intersection-type (position 29:5 29:19)
+          (value-type (position 29:5 29:13) readonly)
+          (value-type (position 29:16 29:19) xml))) (expr
+        (xml-element-literal (position 29:34 29:38) a))))
+    (var-def (position 30:5 30:40)
+      (variable (position 30:5 30:40) sequence (position 30:9 30:17) (type
+        (value-type (position 30:5 30:8) xml)) (expr
+        (binary-expr (position 30:20 30:39) +
+          (simple-var-ref (position 30:20 30:26) frozen (position 30:20 30:26))
+          (xml-element-literal (position 30:34 30:38) b)))))
+    (expression-stmt (position 31:5 31:51)
+      (invocation (position 31:5 31:50) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:49) same (position 31:16 31:20) (
+          (invocation (position 31:21 31:40) firstItem (position 31:21 31:30) (
+            (simple-var-ref (position 31:31 31:39) sequence (position 31:31 31:39))))
+          (simple-var-ref (position 31:42 31:48) frozen (position 31:42 31:48)))))))
+    (var-def (position 32:5 32:42)
+      (variable (position 32:5 32:42) sequenceClone (position 32:9 32:22) (type
+        (value-type (position 32:5 32:8) xml)) (expr
+        (invocation (position 32:25 32:41) lang.value (position 32:25 32:41) clone (position 32:34 32:39) (
+          (simple-var-ref (position 32:25 32:33) sequence (position 32:25 32:33)))))))
+    (expression-stmt (position 33:5 33:47)
+      (invocation (position 33:5 33:46) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:45) same (position 33:16 33:20) (
+          (simple-var-ref (position 33:21 33:34) sequenceClone (position 33:21 33:34))
+          (simple-var-ref (position 33:36 33:44) sequence (position 33:36 33:44)))))))
+    (expression-stmt (position 34:5 34:56)
+      (invocation (position 34:5 34:55) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:54) same (position 34:16 34:20) (
+          (invocation (position 34:21 34:45) firstItem (position 34:21 34:30) (
+            (simple-var-ref (position 34:31 34:44) sequenceClone (position 34:31 34:44))))
+          (simple-var-ref (position 34:47 34:53) frozen (position 34:47 34:53)))))))
+    (expression-stmt (position 35:5 35:31)
+      (invocation (position 35:5 35:30) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:29) sequenceClone (position 35:16 35:29)))))
   )
 )
 (same
   (bb0 () ()
-    (binary-expr ===
-      (simple-var-ref a)
-      (simple-var-ref b))
+    (binary-expr (position 18:48 18:55) ===
+      (simple-var-ref (position 18:48 18:49) a (position 18:48 18:49))
+      (simple-var-ref (position 18:54 18:55) b (position 18:54 18:55)))
   )
 )

@@ -1,14 +1,14 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation p (
-        (error-constructor-expr (
-          (literal help))))))
+    (expression-stmt (position 19:5 19:22)
+      (invocation (position 19:5 19:21) p (position 19:5 19:6) (
+        (error-constructor-expr (position 19:7 19:20) (
+          (literal (position 19:13 19:19) help))))))
   )
 )
 (p
   (bb0 () ()
-    (panic
-      (simple-var-ref e))
+    (panic (position 23:5 23:13)
+      (simple-var-ref (position 23:11 23:12) e (position 23:11 23:12)))
   )
 )

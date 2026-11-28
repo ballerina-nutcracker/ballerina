@@ -1,28 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (value-type byte)) (expr
-          (invocation foo (
-            (literal 1)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f))))))
-  (function foo (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type byte))
-    (block-function-body
-      (return
-        (type-conversion-expr
-          (group-expr
-            (binary-expr +
-              (simple-var-ref x)
-              (simple-var-ref y)))
-          (value-type byte))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:24)
+        (variable (position 21:5 21:24) f (position 21:10 21:11) (type
+          (value-type (position 21:5 21:9) byte)) (expr
+          (invocation (position 21:14 21:23) foo (position 21:14 21:17) (
+            (literal (position 21:18 21:19) 1)
+            (literal (position 21:21 21:22) 2))))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) f (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) foo (position 25:10 25:13) (
+    (variable (position 25:14 25:19) x (position 25:18 25:19) (type
+      (value-type (position 25:14 25:17) int)))
+    (variable (position 25:21 25:26) y (position 25:25 25:26) (type
+      (value-type (position 25:21 25:24) int)))) (
+    (return-type-desc (position 25:36 25:40)
+      (value-type (position 25:36 25:40) byte)))
+    (block-function-body (position 25:41 27:2)
+      (return (position 26:5 26:26)
+        (type-conversion-expr (position 26:12 26:25)
+          (group-expr (position 26:18 26:25)
+            (binary-expr (position 26:19 26:24) +
+              (simple-var-ref (position 26:19 26:20) x (position 26:19 26:20))
+              (simple-var-ref (position 26:23 26:24) y (position 26:23 26:24))))
+          (value-type (position 26:13 26:17) byte))))))

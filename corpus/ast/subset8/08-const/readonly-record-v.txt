@@ -1,51 +1,54 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type string))))
-  (const A (
-    (user-defined-type R)) (
-    (mapping-constructor-expr
-      (key-value
-        (literal x)
-        (literal 1))
-      (key-value
-        (literal y)
-        (literal two)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type any)) (expr
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (intersection-type
-              (value-type readonly)
-              (user-defined-type R))))))
-      (var-def
-        (variable r (type
-          (intersection-type
-            (value-type readonly)
-            (user-defined-type R))) (expr
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref A)
-            (user-defined-type R))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:14) y
+        (value-type (position 21:5 21:11) string))))
+  (const (position 24:1 24:30) A (position 24:9 24:10) (
+    (user-defined-type (position 24:7 24:8) R (position 24:7 24:8))) (
+    (mapping-constructor-expr (position 24:13 24:29)
+      (key-value (position 24:14 24:18)
+        (key (position 24:14 24:15)
+          (literal (position 24:14 24:15) x))
+        (literal (position 24:17 24:18) 1))
+      (key-value (position 24:20 24:28)
+        (key (position 24:20 24:21)
+          (literal (position 24:20 24:21) y))
+        (literal (position 24:23 24:28) two)))))
+  (function (position 26:1 33:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 33:2)
+      (var-def (position 27:5 27:15)
+        (variable (position 27:5 27:15) a (position 27:9 27:10) (type
+          (value-type (position 27:5 27:8) any)) (expr
+          (simple-var-ref (position 27:13 27:14) A (position 27:13 27:14)))))
+      (expression-stmt (position 28:5 28:31)
+        (invocation (position 28:5 28:30) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:29)
+            (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17))
+            (value-type (position 28:21 28:29) readonly)))))
+      (expression-stmt (position 29:5 29:35)
+        (invocation (position 29:5 29:34) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:33)
+            (simple-var-ref (position 29:16 29:17) a (position 29:16 29:17))
+            (intersection-type (position 29:21 29:33)
+              (value-type (position 29:21 29:29) readonly)
+              (user-defined-type (position 29:32 29:33) R (position 29:32 29:33)))))))
+      (var-def (position 30:5 30:24)
+        (variable (position 30:5 30:24) r (position 30:18 30:19) (type
+          (intersection-type (position 30:5 30:17)
+            (value-type (position 30:5 30:13) readonly)
+            (user-defined-type (position 30:16 30:17) R (position 30:16 30:17)))) (expr
+          (simple-var-ref (position 30:22 30:23) A (position 30:22 30:23)))))
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17)))))
+      (expression-stmt (position 32:5 32:24)
+        (invocation (position 32:5 32:23) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:22)
+            (simple-var-ref (position 32:16 32:17) A (position 32:16 32:17))
+            (user-defined-type (position 32:21 32:22) R (position 32:21 32:22)))))))))

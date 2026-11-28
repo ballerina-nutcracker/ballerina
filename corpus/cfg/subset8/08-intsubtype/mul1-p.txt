@@ -1,33 +1,33 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (user-defined-type int Unsigned32)) (expr
-        (literal 65535))))
-    (var-def
-      (variable b (type
-        (user-defined-type int Unsigned32)) (expr
-        (literal 65535))))
-    (var-def
-      (variable c (type
-        (user-defined-type int Unsigned32)) (expr
-        (literal 65535))))
-    (var-def
-      (variable d (type
-        (user-defined-type int Unsigned32)) (expr
-        (literal 65535))))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (binary-expr *
-          (binary-expr *
-            (binary-expr *
-              (simple-var-ref a)
-              (simple-var-ref b))
-            (simple-var-ref c))
-          (simple-var-ref d)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 20:5 20:30)
+      (variable (position 20:5 20:30) a (position 20:20 20:21) (type
+        (user-defined-type (position 20:5 20:19) int (position 20:5 20:8) Unsigned32 (position 20:9 20:19))) (expr
+        (literal (position 20:24 20:29) 65535))))
+    (var-def (position 21:5 21:30)
+      (variable (position 21:5 21:30) b (position 21:20 21:21) (type
+        (user-defined-type (position 21:5 21:19) int (position 21:5 21:8) Unsigned32 (position 21:9 21:19))) (expr
+        (literal (position 21:24 21:29) 65535))))
+    (var-def (position 22:5 22:30)
+      (variable (position 22:5 22:30) c (position 22:20 22:21) (type
+        (user-defined-type (position 22:5 22:19) int (position 22:5 22:8) Unsigned32 (position 22:9 22:19))) (expr
+        (literal (position 22:24 22:29) 65535))))
+    (var-def (position 23:5 23:30)
+      (variable (position 23:5 23:30) d (position 23:20 23:21) (type
+        (user-defined-type (position 23:5 23:19) int (position 23:5 23:8) Unsigned32 (position 23:9 23:19))) (expr
+        (literal (position 23:24 23:29) 65535))))
+    (var-def (position 24:5 24:27)
+      (variable (position 24:5 24:27) x (position 24:9 24:10) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (binary-expr (position 24:13 24:26) *
+          (binary-expr (position 24:13 24:22) *
+            (binary-expr (position 24:13 24:18) *
+              (simple-var-ref (position 24:13 24:14) a (position 24:13 24:14))
+              (simple-var-ref (position 24:17 24:18) b (position 24:17 24:18)))
+            (simple-var-ref (position 24:21 24:22) c (position 24:21 24:22)))
+          (simple-var-ref (position 24:25 24:26) d (position 24:25 24:26))))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17)))))
   )
 )

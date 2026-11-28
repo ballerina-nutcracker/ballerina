@@ -1,185 +1,186 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type float))) (expr
-          (mapping-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal a))
-        (literal 5))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal b))
-        (literal 6))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal c))
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref m)
-              (literal a))
-            (index-based-access
-              (simple-var-ref m)
-              (literal b))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (binary-expr +
-              (index-based-access
-                (simple-var-ref m)
-                (literal a))
-              (index-based-access
-                (simple-var-ref m)
-                (literal b)))
-            (index-based-access
-              (simple-var-ref m)
-              (literal c))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr -
-            (index-based-access
-              (simple-var-ref m)
-              (literal a))
-            (index-based-access
-              (simple-var-ref m)
-              (literal b))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr -
-            (binary-expr +
-              (index-based-access
-                (simple-var-ref m)
-                (literal a))
-              (index-based-access
-                (simple-var-ref m)
-                (literal b)))
-            (index-based-access
-              (simple-var-ref m)
-              (literal c))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr /
-            (index-based-access
-              (simple-var-ref m)
-              (literal b))
-            (index-based-access
-              (simple-var-ref m)
-              (literal c))))))
-      (var-def
-        (variable v5 (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (binary-expr /
-            (index-based-access
-              (simple-var-ref m)
-              (literal b))
-            (literal 3.0)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v5))))
-      (var-def
-        (variable v6 (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (unary-expr -
-            (index-based-access
-              (simple-var-ref m)
-              (literal a))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v6))))
-      (expression-stmt
-        (invocation io println (
-          (unary-expr -
-            (index-based-access
-              (simple-var-ref m)
-              (literal c))))))
-      (var-def
-        (variable d (type
-          (value-type float)) (expr
-          (literal 13.0))))
-      (var-def
-        (variable v7 (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref m)
-              (literal a))
-            (simple-var-ref d)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v7))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (binary-expr +
-              (binary-expr +
-                (index-based-access
-                  (simple-var-ref m)
-                  (literal a))
-                (index-based-access
-                  (simple-var-ref m)
-                  (literal b)))
-              (index-based-access
-                (simple-var-ref m)
-                (literal c)))
-            (simple-var-ref d)))))
-      (var-def
-        (variable e (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (var-def
-        (variable v8 (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (binary-expr +
-            (index-based-access
-              (simple-var-ref m)
-              (literal a))
-            (simple-var-ref e)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v8))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (binary-expr +
-              (binary-expr +
-                (binary-expr +
-                  (index-based-access
-                    (simple-var-ref m)
-                    (literal a))
-                  (index-based-access
-                    (simple-var-ref m)
-                    (literal b)))
-                (index-based-access
-                  (simple-var-ref m)
-                  (literal c)))
-              (simple-var-ref d))
-            (simple-var-ref e)))))
-      (expression-stmt
-        (invocation io println (
-          (unary-expr -
-            (index-based-access
-              (simple-var-ref m)
-              (literal a)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 53:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 53:2)
+      (var-def (position 20:5 20:23)
+        (variable (position 20:5 20:23) m (position 20:16 20:17) (type
+          (constrained-type (position 20:5 20:15)
+            (builtin-ref-type (position 20:5 20:15) map)
+            (value-type (position 20:9 20:14) float))) (expr
+          (mapping-constructor-expr (position 20:20 20:22)))))
+      (assignment (position 21:5 21:16)
+        (index-based-access (position 21:5 21:11)
+          (simple-var-ref (position 21:5 21:6) m (position 21:5 21:6))
+          (literal (position 21:7 21:10) a))
+        (literal (position 21:14 21:15) 5))
+      (assignment (position 22:5 22:16)
+        (index-based-access (position 22:5 22:11)
+          (simple-var-ref (position 22:5 22:6) m (position 22:5 22:6))
+          (literal (position 22:7 22:10) b))
+        (literal (position 22:14 22:15) 6))
+      (assignment (position 23:5 23:16)
+        (index-based-access (position 23:5 23:11)
+          (simple-var-ref (position 23:5 23:6) m (position 23:5 23:6))
+          (literal (position 23:7 23:10) c))
+        (literal (position 23:14 23:15) 1))
+      (expression-stmt (position 25:5 25:33)
+        (invocation (position 25:5 25:32) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (binary-expr (position 25:16 25:31) +
+            (index-based-access (position 25:16 25:22)
+              (simple-var-ref (position 25:16 25:17) m (position 25:16 25:17))
+              (literal (position 25:18 25:21) a))
+            (index-based-access (position 25:25 25:31)
+              (simple-var-ref (position 25:25 25:26) m (position 25:25 25:26))
+              (literal (position 25:27 25:30) b))))))
+      (expression-stmt (position 27:5 27:42)
+        (invocation (position 27:5 27:41) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (binary-expr (position 27:16 27:40) +
+            (binary-expr (position 27:16 27:31) +
+              (index-based-access (position 27:16 27:22)
+                (simple-var-ref (position 27:16 27:17) m (position 27:16 27:17))
+                (literal (position 27:18 27:21) a))
+              (index-based-access (position 27:25 27:31)
+                (simple-var-ref (position 27:25 27:26) m (position 27:25 27:26))
+                (literal (position 27:27 27:30) b)))
+            (index-based-access (position 27:34 27:40)
+              (simple-var-ref (position 27:34 27:35) m (position 27:34 27:35))
+              (literal (position 27:36 27:39) c))))))
+      (expression-stmt (position 29:5 29:33)
+        (invocation (position 29:5 29:32) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (binary-expr (position 29:16 29:31) -
+            (index-based-access (position 29:16 29:22)
+              (simple-var-ref (position 29:16 29:17) m (position 29:16 29:17))
+              (literal (position 29:18 29:21) a))
+            (index-based-access (position 29:25 29:31)
+              (simple-var-ref (position 29:25 29:26) m (position 29:25 29:26))
+              (literal (position 29:27 29:30) b))))))
+      (expression-stmt (position 31:5 31:42)
+        (invocation (position 31:5 31:41) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (binary-expr (position 31:16 31:40) -
+            (binary-expr (position 31:16 31:31) +
+              (index-based-access (position 31:16 31:22)
+                (simple-var-ref (position 31:16 31:17) m (position 31:16 31:17))
+                (literal (position 31:18 31:21) a))
+              (index-based-access (position 31:25 31:31)
+                (simple-var-ref (position 31:25 31:26) m (position 31:25 31:26))
+                (literal (position 31:27 31:30) b)))
+            (index-based-access (position 31:34 31:40)
+              (simple-var-ref (position 31:34 31:35) m (position 31:34 31:35))
+              (literal (position 31:36 31:39) c))))))
+      (expression-stmt (position 33:5 33:33)
+        (invocation (position 33:5 33:32) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (binary-expr (position 33:16 33:31) /
+            (index-based-access (position 33:16 33:22)
+              (simple-var-ref (position 33:16 33:17) m (position 33:16 33:17))
+              (literal (position 33:18 33:21) b))
+            (index-based-access (position 33:25 33:31)
+              (simple-var-ref (position 33:25 33:26) m (position 33:25 33:26))
+              (literal (position 33:27 33:30) c))))))
+      (var-def (position 35:5 35:30)
+        (variable (position 35:5 35:30) v5 (position 35:12 35:14) (type
+          (union-type (position 35:5 35:11)
+            (value-type (position 35:5 35:10) float)
+            (value-type (position 35:10 35:11) null))) (expr
+          (binary-expr (position 35:17 35:29) /
+            (index-based-access (position 35:17 35:23)
+              (simple-var-ref (position 35:17 35:18) m (position 35:17 35:18))
+              (literal (position 35:19 35:22) b))
+            (literal (position 35:26 35:29) 3.0)))))
+      (expression-stmt (position 36:5 36:20)
+        (invocation (position 36:5 36:19) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:18) v5 (position 36:16 36:18)))))
+      (var-def (position 38:5 38:25)
+        (variable (position 38:5 38:25) v6 (position 38:12 38:14) (type
+          (union-type (position 38:5 38:11)
+            (value-type (position 38:5 38:10) float)
+            (value-type (position 38:10 38:11) null))) (expr
+          (unary-expr (position 38:17 38:24) -
+            (index-based-access (position 38:18 38:24)
+              (simple-var-ref (position 38:18 38:19) m (position 38:18 38:19))
+              (literal (position 38:20 38:23) a))))))
+      (expression-stmt (position 39:5 39:20)
+        (invocation (position 39:5 39:19) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:18) v6 (position 39:16 39:18)))))
+      (expression-stmt (position 40:5 40:25)
+        (invocation (position 40:5 40:24) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (unary-expr (position 40:16 40:23) -
+            (index-based-access (position 40:17 40:23)
+              (simple-var-ref (position 40:17 40:18) m (position 40:17 40:18))
+              (literal (position 40:19 40:22) c))))))
+      (var-def (position 42:5 42:20)
+        (variable (position 42:5 42:20) d (position 42:11 42:12) (type
+          (value-type (position 42:5 42:10) float)) (expr
+          (literal (position 42:15 42:19) 13.0))))
+      (var-def (position 43:5 43:28)
+        (variable (position 43:5 43:28) v7 (position 43:12 43:14) (type
+          (union-type (position 43:5 43:11)
+            (value-type (position 43:5 43:10) float)
+            (value-type (position 43:10 43:11) null))) (expr
+          (binary-expr (position 43:17 43:27) +
+            (index-based-access (position 43:17 43:23)
+              (simple-var-ref (position 43:17 43:18) m (position 43:17 43:18))
+              (literal (position 43:19 43:22) a))
+            (simple-var-ref (position 43:26 43:27) d (position 43:26 43:27))))))
+      (expression-stmt (position 44:5 44:20)
+        (invocation (position 44:5 44:19) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:18) v7 (position 44:16 44:18)))))
+      (expression-stmt (position 45:5 45:46)
+        (invocation (position 45:5 45:45) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (binary-expr (position 45:16 45:44) +
+            (binary-expr (position 45:16 45:40) +
+              (binary-expr (position 45:16 45:31) +
+                (index-based-access (position 45:16 45:22)
+                  (simple-var-ref (position 45:16 45:17) m (position 45:16 45:17))
+                  (literal (position 45:18 45:21) a))
+                (index-based-access (position 45:25 45:31)
+                  (simple-var-ref (position 45:25 45:26) m (position 45:25 45:26))
+                  (literal (position 45:27 45:30) b)))
+              (index-based-access (position 45:34 45:40)
+                (simple-var-ref (position 45:34 45:35) m (position 45:34 45:35))
+                (literal (position 45:36 45:39) c)))
+            (simple-var-ref (position 45:43 45:44) d (position 45:43 45:44))))))
+      (var-def (position 47:5 47:19)
+        (variable (position 47:5 47:19) e (position 47:12 47:13) (type
+          (union-type (position 47:5 47:11)
+            (value-type (position 47:5 47:10) float)
+            (value-type (position 47:10 47:11) null))) (expr
+          (literal (position 47:16 47:18) <nil>))))
+      (var-def (position 48:5 48:28)
+        (variable (position 48:5 48:28) v8 (position 48:12 48:14) (type
+          (union-type (position 48:5 48:11)
+            (value-type (position 48:5 48:10) float)
+            (value-type (position 48:10 48:11) null))) (expr
+          (binary-expr (position 48:17 48:27) +
+            (index-based-access (position 48:17 48:23)
+              (simple-var-ref (position 48:17 48:18) m (position 48:17 48:18))
+              (literal (position 48:19 48:22) a))
+            (simple-var-ref (position 48:26 48:27) e (position 48:26 48:27))))))
+      (expression-stmt (position 49:5 49:20)
+        (invocation (position 49:5 49:19) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (simple-var-ref (position 49:16 49:18) v8 (position 49:16 49:18)))))
+      (expression-stmt (position 50:5 50:50)
+        (invocation (position 50:5 50:49) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (binary-expr (position 50:16 50:48) +
+            (binary-expr (position 50:16 50:44) +
+              (binary-expr (position 50:16 50:40) +
+                (binary-expr (position 50:16 50:31) +
+                  (index-based-access (position 50:16 50:22)
+                    (simple-var-ref (position 50:16 50:17) m (position 50:16 50:17))
+                    (literal (position 50:18 50:21) a))
+                  (index-based-access (position 50:25 50:31)
+                    (simple-var-ref (position 50:25 50:26) m (position 50:25 50:26))
+                    (literal (position 50:27 50:30) b)))
+                (index-based-access (position 50:34 50:40)
+                  (simple-var-ref (position 50:34 50:35) m (position 50:34 50:35))
+                  (literal (position 50:36 50:39) c)))
+              (simple-var-ref (position 50:43 50:44) d (position 50:43 50:44)))
+            (simple-var-ref (position 50:47 50:48) e (position 50:47 50:48))))))
+      (expression-stmt (position 52:5 52:25)
+        (invocation (position 52:5 52:24) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (unary-expr (position 52:16 52:23) -
+            (index-based-access (position 52:17 52:23)
+              (simple-var-ref (position 52:17 52:18) m (position 52:17 52:18))
+              (literal (position 52:19 52:22) a)))))))))

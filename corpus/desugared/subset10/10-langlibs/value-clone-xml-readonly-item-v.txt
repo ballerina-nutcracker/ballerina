@@ -1,98 +1,102 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (import-package ballerina lang value (as lang.value))
-  (import-package ballerina lang xml (as lang.xml))
-  (function same (
-    (variable a (type
-      (value-type any)))
-    (variable b (type
-      (value-type any)))) (
-    (value-type boolean))
-    (expr-function-body
-      (binary-expr ===
-        (simple-var-ref a)
-        (simple-var-ref b))))
-  (function firstItem (
-    (variable sequence (type
-      (value-type xml)))) (
-    (value-type xml))
-    (block-function-body
-      (var-def
-        (variable items (type
-          (array-type
-            (value-type xml) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable $desugar$0 (expr
-          (simple-var-ref sequence))))
-      (var-def
-        (variable $desugar$1 (expr
-          (invocation lang.xml iterator (
-            (simple-var-ref $desugar$0))))))
-      (while
-        (literal true)
-        (block-stmt
-          (var-def
-            (variable $desugar$3 (expr
-              (invocation next expr:
-                (simple-var-ref $desugar$1) ()))))
-          (if
-            (type-test-expr is
-              (simple-var-ref $desugar$3))
-            (block-stmt
-              (break)) ())
-          (var-def
-            (variable item (type
-              (value-type xml)) (expr
-              (index-based-access
-                (simple-var-ref $desugar$3)
-                (literal value)))))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref items)
-              (simple-var-ref item))))))
-      (return
-        (index-based-access
-          (simple-var-ref items)
-          (literal 0)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable frozen (type
-          (intersection-type
-            (value-type readonly)
-            (value-type xml))) (expr
-          (xml-element-literal a))))
-      (var-def
-        (variable sequence (type
-          (value-type xml)) (expr
-          (binary-expr +
-            (simple-var-ref frozen)
-            (xml-element-literal b)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation same (
-            (invocation firstItem (
-              (simple-var-ref sequence)))
-            (simple-var-ref frozen))))))
-      (var-def
-        (variable sequenceClone (type
-          (value-type xml)) (expr
-          (invocation lang.value clone (
-            (simple-var-ref sequence))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation same (
-            (simple-var-ref sequenceClone)
-            (simple-var-ref sequence))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation same (
-            (invocation firstItem (
-              (simple-var-ref sequenceClone)))
-            (simple-var-ref frozen))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref sequenceClone)))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 23:9 23:25) lang (position 23:9 23:25) array (position 23:9 23:25) (as lang.array (position 23:9 23:25)))
+  (import-package (position unknown) ballerina (position 32:25 32:41) lang (position 32:25 32:41) value (position 32:25 32:41) (as lang.value (position 32:25 32:41)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) xml (position unknown) (as lang.xml (position <built-in>)))
+  (function (position 18:1 18:56) same (position 18:10 18:14) (
+    (variable (position 18:15 18:20) a (position 18:19 18:20) (type
+      (value-type (position 18:15 18:18) any)))
+    (variable (position 18:22 18:27) b (position 18:26 18:27) (type
+      (value-type (position 18:22 18:25) any)))) (
+    (return-type-desc (position 18:37 18:44)
+      (value-type (position 18:37 18:44) boolean)))
+    (expr-function-body (position 18:45 18:56)
+      (binary-expr (position 18:48 18:55) ===
+        (simple-var-ref (position 18:48 18:49) a (position 18:48 18:49))
+        (simple-var-ref (position 18:54 18:55) b (position 18:54 18:55)))))
+  (function (position 20:1 26:2) firstItem (position 20:10 20:19) (
+    (variable (position 20:20 20:32) sequence (position 20:24 20:32) (type
+      (value-type (position 20:20 20:23) xml)))) (
+    (return-type-desc (position 20:42 20:45)
+      (value-type (position 20:42 20:45) xml)))
+    (block-function-body (position 20:46 26:2)
+      (var-def (position 21:5 21:22)
+        (variable (position 21:5 21:22) items (position 21:11 21:16) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) xml) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 21:19 21:21)))))
+      (var-def (position 22:25 22:33)
+        (variable (position 22:25 22:33) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 22:25 22:33) sequence (position 22:25 22:33)))))
+      (var-def (position 22:25 22:33)
+        (variable (position 22:25 22:33) $desugar$1 (position <built-in>) (expr
+          (invocation (position 22:25 22:33) lang.xml (position <built-in>) iterator (position <built-in>) (
+            (simple-var-ref (position 22:25 22:33) $desugar$0 (position <built-in>)))))))
+      (while (position 22:25 22:33)
+        (literal (position 22:25 22:33) true)
+        (block-stmt (position 22:34 24:6)
+          (var-def (position 22:25 22:33)
+            (variable (position 22:25 22:33) $desugar$3 (position <built-in>) (expr
+              (invocation (position 22:25 22:33) next (position <built-in>) expr:
+                (simple-var-ref (position 22:25 22:33) $desugar$1 (position <built-in>)) ()))))
+          (if (position 22:25 22:33)
+            (type-test-expr is (position 22:25 22:33)
+              (simple-var-ref (position 22:25 22:33) $desugar$3 (position <built-in>)))
+            (block-stmt (position 22:25 22:33)
+              (break (position 22:25 22:33))) ())
+          (var-def (position 22:13 22:21)
+            (variable (position 22:13 22:21) item (position 22:17 22:21) (type
+              (value-type (position 22:13 22:16) xml)) (expr
+              (index-based-access (position 22:25 22:33)
+                (simple-var-ref (position 22:25 22:33) $desugar$3 (position <built-in>))
+                (literal (position 22:25 22:33) value)))))
+          (expression-stmt (position 23:9 23:26)
+            (invocation (position 23:9 23:25) lang.array (position 23:9 23:25) push (position 23:15 23:19) (
+              (simple-var-ref (position 23:9 23:14) items (position 23:9 23:14))
+              (simple-var-ref (position 23:20 23:24) item (position 23:20 23:24))))))
+        (on-fail (position 22:25 22:33)))
+      (return (position 25:5 25:21)
+        (index-based-access (position 25:12 25:20)
+          (simple-var-ref (position 25:12 25:17) items (position 25:12 25:17))
+          (literal (position 25:18 25:19) 0)))))
+  (function (position 28:1 36:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 36:2)
+      (var-def (position 29:5 29:40)
+        (variable (position 29:5 29:40) frozen (position 29:20 29:26) (type
+          (intersection-type (position 29:5 29:19)
+            (value-type (position 29:5 29:13) readonly)
+            (value-type (position 29:16 29:19) xml))) (expr
+          (xml-element-literal (position 29:34 29:38) a))))
+      (var-def (position 30:5 30:40)
+        (variable (position 30:5 30:40) sequence (position 30:9 30:17) (type
+          (value-type (position 30:5 30:8) xml)) (expr
+          (binary-expr (position 30:20 30:39) +
+            (simple-var-ref (position 30:20 30:26) frozen (position 30:20 30:26))
+            (xml-element-literal (position 30:34 30:38) b)))))
+      (expression-stmt (position 31:5 31:51)
+        (invocation (position 31:5 31:50) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:49) same (position 31:16 31:20) (
+            (invocation (position 31:21 31:40) firstItem (position 31:21 31:30) (
+              (simple-var-ref (position 31:31 31:39) sequence (position 31:31 31:39))))
+            (simple-var-ref (position 31:42 31:48) frozen (position 31:42 31:48)))))))
+      (var-def (position 32:5 32:42)
+        (variable (position 32:5 32:42) sequenceClone (position 32:9 32:22) (type
+          (value-type (position 32:5 32:8) xml)) (expr
+          (invocation (position 32:25 32:41) lang.value (position 32:25 32:41) clone (position 32:34 32:39) (
+            (simple-var-ref (position 32:25 32:33) sequence (position 32:25 32:33)))))))
+      (expression-stmt (position 33:5 33:47)
+        (invocation (position 33:5 33:46) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:45) same (position 33:16 33:20) (
+            (simple-var-ref (position 33:21 33:34) sequenceClone (position 33:21 33:34))
+            (simple-var-ref (position 33:36 33:44) sequence (position 33:36 33:44)))))))
+      (expression-stmt (position 34:5 34:56)
+        (invocation (position 34:5 34:55) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:54) same (position 34:16 34:20) (
+            (invocation (position 34:21 34:45) firstItem (position 34:21 34:30) (
+              (simple-var-ref (position 34:31 34:44) sequenceClone (position 34:31 34:44))))
+            (simple-var-ref (position 34:47 34:53) frozen (position 34:47 34:53)))))))
+      (expression-stmt (position 35:5 35:31)
+        (invocation (position 35:5 35:30) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:29) sequenceClone (position 35:16 35:29))))))))

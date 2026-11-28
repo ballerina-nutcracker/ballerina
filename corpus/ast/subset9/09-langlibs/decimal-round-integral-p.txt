@@ -1,11 +1,12 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation round expr:
-          (group-expr
-            (literal 9.999999999999999999999999999999999E6144d)) (
-          (literal 0)))))))
+  (function (position 17:1 23:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 23:2)
+      (assignment (position 22:5 22:62)
+        (wildcard-binding-pattern (position 22:5 22:6))
+        (invocation (position 22:9 22:61) round (position 22:53 22:58) expr:
+          (group-expr (position 22:9 22:52)
+            (literal (position 22:10 22:51) 9.999999999999999999999999999999999E6144d)) (
+          (literal (position 22:59 22:60) 0)))))))

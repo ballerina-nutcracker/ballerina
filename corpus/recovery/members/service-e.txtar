@@ -34,57 +34,63 @@ class Surviving {
     function method() returns int => self.good;
 }
 -- ast --
-(package
-  (class-definition Surviving
-    (variable good (type
-      (value-type int)))
-    (function method () (
-      (value-type int))
-      (expr-function-body
-        (field-based-access good
-          (simple-var-ref self)))))
-  (service
+(package (position unknown)
+  (class-definition (position 31:1 35:1) Surviving (position 31:7 31:17)
+    (variable (position 32:1 33:1) good (position 32:9 32:13) (type
+      (value-type (position 32:1 32:9) int)))
+    (function (position 33:1 34:1) method (position 33:14 33:20) () (
+      (return-type-desc (position 33:31 33:35)
+        (value-type (position 33:31 33:35) int)))
+      (expr-function-body (position 33:35 34:1)
+        (field-based-access (position 33:38 33:47) good (position 33:43 33:47)
+          (simple-var-ref (position 33:38 33:42) self (position 33:38 33:42))))))
+  (service (position 1:1 30:1)
     (absolute-resource-path /)
     (on
-    (simple-var-ref endpoint))
-    (variable (bad-identifier) (type
-      (value-type int)))
-    (variable goodField (type
-      (value-type int)))
-    (function init (
-      (variable (bad-identifier) (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function useMembers () (
-      (value-type int))
-      (block-function-body
-        (expression-stmt
-          (invocation valid expr:
-            (simple-var-ref self) ()))
-        (return
-          (field-based-access goodField
-            (simple-var-ref self)))))
-    (function valid () (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable x (type
-            (value-type int)) (expr
-            (simple-var-ref (bad-identifier)))))
-        (var-def
-          (variable later (type
-            (value-type int)) (expr
-            (literal 2))))))
-    (resource-function get name:good
-      (value-type int)
-      (expr-function-body
-        (invocation useMembers expr:
-          (simple-var-ref self) ())))
-    (bad-top-level function (tokens ("resource" 21:5 21:13) ("function" 21:14 21:22) ("(" 21:31 21:32) ("int" 21:32 21:35) (")" 21:37 21:38) ("{" 21:39 21:40) ("}" 21:40 21:41))))
-  (function independent () (
-    (value-type null))
-    (block-function-body)))
+    (simple-var-ref (position 17:14 17:23) endpoint (position 17:14 17:23)))
+    (variable (position 18:1 19:1) (bad-identifier) (position 18:9 18:10) (type
+      (value-type (position 18:1 18:9) int)))
+    (variable (position 19:1 20:1) goodField (position 19:9 19:18) (type
+      (value-type (position 19:1 19:9) int)))
+    (function (position 22:1 23:1) init (position 22:14 22:18) (
+      (variable (position 22:19 22:24) (bad-identifier) (position 22:23 22:24) (type
+        (value-type (position 22:19 22:23) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 22:26 23:1)))
+    (function (position 24:1 28:1) useMembers (position 24:14 24:24) () (
+      (return-type-desc (position 24:35 24:39)
+        (value-type (position 24:35 24:39) int)))
+      (block-function-body (position 24:39 28:1)
+        (expression-stmt (position 25:1 26:1)
+          (invocation (position 25:1 25:21) valid (position 25:14 25:19) expr:
+            (simple-var-ref (position 25:1 25:13) self (position 25:1 25:13)) ()))
+        (return (position 26:1 27:1)
+          (field-based-access (position 26:16 26:30) goodField (position 26:21 26:30)
+            (simple-var-ref (position 26:16 26:20) self (position 26:16 26:20))))))
+    (function (position 23:1 24:1) valid (position 23:14 23:19) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 23:22 24:1)
+        (var-def (position 23:24 23:34)
+          (variable (position 23:24 23:34) x (position 23:28 23:30) (type
+            (value-type (position 23:24 23:28) int)) (expr
+            (simple-var-ref (position 23:32 23:32) (bad-identifier) (position 23:32 23:32)))))
+        (var-def (position 23:34 23:49)
+          (variable (position 23:34 23:49) later (position 23:38 23:44) (type
+            (value-type (position 23:34 23:38) int)) (expr
+            (literal (position 23:46 23:47) 2))))))
+    (resource-function (position 28:1 29:1) get (position 28:23 28:27) name:good (position 28:27 28:31)
+      (return-type-desc (position 28:42 28:46)
+        (value-type (position 28:42 28:46) int))
+      (expr-function-body (position 28:46 29:1)
+        (invocation (position 28:49 28:66) useMembers (position 28:54 28:64) expr:
+          (simple-var-ref (position 28:49 28:53) self (position 28:49 28:53)) ())))
+    (bad-top-level function (position 20:1 22:1) (tokens ("resource" 21:5 21:13) ("function" 21:14 21:22) ("(" 21:31 21:32) ("int" 21:32 21:35) (")" 21:37 21:38) ("{" 21:39 21:40) ("}" 21:40 21:41))))
+  (function (position 30:1 31:1) independent (position 30:10 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 31:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> service-e.bal:23:32

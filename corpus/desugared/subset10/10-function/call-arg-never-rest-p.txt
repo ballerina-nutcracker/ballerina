@@ -1,29 +1,34 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation count ()))))
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (invocation count (
-            (invocation neverReturn ()))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))))
-  (function neverReturn () (
-    (value-type never))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal never returns))))))
-  (function count () (
-    (value-type int))
-    (block-function-body
-      (return
-        (invocation lang.array length (
-          (simple-var-ref values)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 30:12 30:27) lang (position 30:12 30:27) array (position 30:12 30:27) (as lang.array (position 30:12 30:27)))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (expression-stmt (position 20:5 20:25)
+        (invocation (position 20:5 20:24) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (invocation (position 20:16 20:23) count (position 20:16 20:21) ()))))
+      (var-def (position 21:5 21:34)
+        (variable (position 21:5 21:34) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (invocation (position 21:13 21:33) count (position 21:13 21:18) (
+            (invocation (position 21:19 21:32) neverReturn (position 21:19 21:30) ()))))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) neverReturn (position 25:10 25:21) () (
+    (return-type-desc (position 25:32 25:37)
+      (value-type (position 25:32 25:37) never)))
+    (block-function-body (position 25:38 27:2)
+      (panic (position 26:5 26:34)
+        (error-constructor-expr (position 26:11 26:33) (
+          (literal (position 26:17 26:32) never returns))))))
+  (function (position 29:1 31:2) count (position 29:10 29:15) (
+    (variable (position 29:16 29:31) values (position 29:25 29:31) (type
+      (value-type (position 29:16 29:21) never)))) (
+    (return-type-desc (position 29:41 29:44)
+      (value-type (position 29:41 29:44) int)))
+    (block-function-body (position 29:45 31:2)
+      (return (position 30:5 30:28)
+        (invocation (position 30:12 30:27) lang.array (position 30:12 30:27) length (position 30:19 30:25) (
+          (simple-var-ref (position 30:12 30:18) values (position 30:12 30:18))))))))

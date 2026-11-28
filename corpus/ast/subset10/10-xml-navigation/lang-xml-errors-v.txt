@@ -1,1038 +1,1060 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable callbackCount (type
-    (value-type int)) (expr
-    (literal 0)))
-  (variable filterFailureCount (type
-    (value-type int)) (expr
-    (literal 0)))
-  (variable forEachFailureCount (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function failSecond (
-    (variable item (type
-      (union-type
-        (user-defined-type xml Element)
-        (user-defined-type xml Text))))) (
-    (value-type xml))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref callbackCount)
-        (literal 1))
-      (if
-        (binary-expr ==
-          (simple-var-ref callbackCount)
-          (literal 2))
-        (block-stmt
-          (panic
-            (error-constructor-expr (
-              (literal stop))))) ())
-      (block-stmt
-        (return
-          (simple-var-ref item)))))
-  (function failFilterSecond (
-    (variable item (type
-      (union-type
-        (user-defined-type xml Element)
-        (user-defined-type xml Text))))) (
-    (value-type boolean))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref item))
-      (compound-assignment +
-        (simple-var-ref filterFailureCount)
-        (literal 1))
-      (if
-        (binary-expr ==
-          (simple-var-ref filterFailureCount)
-          (literal 2))
-        (block-stmt
-          (panic
-            (error-constructor-expr (
-              (literal stop filter))))) ())
-      (block-stmt
-        (return
-          (literal true)))))
-  (function failForEachSecond (
-    (variable item (type
-      (union-type
-        (user-defined-type xml Element)
-        (user-defined-type xml Text))))) (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref item))
-      (compound-assignment +
-        (simple-var-ref forEachFailureCount)
-        (literal 1))
-      (if
-        (binary-expr ==
-          (simple-var-ref forEachFailureCount)
-          (literal 2))
-        (block-stmt
-          (panic
-            (error-constructor-expr (
-              (literal stop forEach))))) ())
-      (block-stmt)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable invalid (type
-          (array-type
-            (value-type string) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal <a>)
-            (literal <?xml version="1.0"?><a/>)
-            (literal <!DOCTYPE a><a/>)
-            (literal <?XmL bad?>)
-            (literal <p:a/>)
-            (literal <a xmlns:p=""/>)
-            (literal <a xmlns:xml="urn:bad"/>)))))
-      (foreach
-        (var-def
-          (variable xmlSource (type
-            (value-type string))))
-        (simple-var-ref invalid)
-        (block-stmt
-          (var-def
-            (variable result (type
-              (union-type
-                (value-type xml)
-                (error-type))) (expr
-              (invocation xml fromString (
-                (simple-var-ref xmlSource))))))
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (simple-var-ref result)
-                (error-type)))))))
-      (var-def
-        (variable parsed (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal <outer xmlns:p="urn:u" xmlns:q="urn:u"><p:child q:a="v"/></outer>)))))))
-      (var-def
-        (variable parsedEmpty (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal )))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (simple-var-ref parsedEmpty) ()))))
-      (var-def
-        (variable child (type
-          (user-defined-type xml Element)) (expr
-          (type-conversion-expr
-            (invocation get expr:
-              (invocation children expr:
-                (simple-var-ref parsed) ()) (
-              (literal 0)))
-            (user-defined-type xml Element)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref child))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getAttributes expr:
-            (simple-var-ref child) ()))))
-      (var-def
-        (variable a (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal <p:x xmlns:p="urn:u" xmlns:q="urn:u"/>)))))))
-      (var-def
-        (variable b (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal <q:x xmlns:p="urn:u" xmlns:q="urn:u"/>)))))))
-      (var-def
-        (variable c (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal <p:x xmlns:p="urn:v" xmlns:q="urn:v"/>)))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref a)
-            (simple-var-ref b)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref a)
-            (simple-var-ref c)))))
-      (var-def
-        (variable element (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal original)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable nameFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setName expr:
-              (simple-var-ref element) (
-              (literal {bad)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref nameFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getName expr:
-            (simple-var-ref element) ()))))
-      (var-def
-        (variable badAttrs (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal xmlns)
-              (literal urn:bad))))))
-      (var-def
-        (variable emptyChildren (type
-          (value-type xml)) (expr
-          (xml-sequence-literal))))
-      (var-def
-        (variable constructorFailure (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal x)
-              (simple-var-ref badAttrs)
-              (simple-var-ref emptyChildren)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref constructorFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref badAttrs))))
-      (var-def
-        (variable commentFailure (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Comment))) (expr
-          (trap-expr
-            (invocation xml createComment (
-              (literal bad--comment)))))))
-      (var-def
-        (variable piFailure (type
-          (union-type
-            (error-type)
-            (user-defined-type xml ProcessingInstruction))) (expr
-          (trap-expr
-            (invocation xml createProcessingInstruction (
-              (literal XML)
-              (literal bad)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref commentFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref piFailure)
-            (error-type)))))
-      (var-def
-        (variable callbackSource (type
-          (constrained-type
-            (builtin-ref-type xml)
-            (union-type
-              (user-defined-type xml Element)
-              (user-defined-type xml Text)))) (expr
-          (xml-sequence-literal
-            (xml-element-literal a)
-            (xml-text-literal text)
-            (xml-element-literal b)))))
-      (var-def
-        (variable callbackFailure (type
-          (union-type
-            (error-type)
-            (value-type xml))) (expr
-          (trap-expr
-            (invocation map expr:
-              (simple-var-ref callbackSource) (
-              (simple-var-ref failSecond)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref callbackFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref callbackCount))))
-      (var-def
-        (variable filterFailure (type
-          (union-type
-            (error-type)
-            (value-type xml))) (expr
-          (trap-expr
-            (invocation filter expr:
-              (simple-var-ref callbackSource) (
-              (simple-var-ref failFilterSecond)))))))
-      (var-def
-        (variable forEachFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation forEach expr:
-              (simple-var-ref callbackSource) (
-              (simple-var-ref failForEachSecond)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref filterFailure)
-            (error-type))
-          (literal :)
-          (simple-var-ref filterFailureCount))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref forEachFailure)
-            (error-type))
-          (literal :)
-          (simple-var-ref forEachFailureCount))))
-      (var-def
-        (variable shared (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal shared)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable left (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal left)
-            (mapping-constructor-expr)
-            (simple-var-ref shared))))))
-      (var-def
-        (variable right (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal right)
-            (mapping-constructor-expr)
-            (simple-var-ref shared))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref left)
-          (simple-var-ref right))))
-      (var-def
-        (variable indirectCycle (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setChildren expr:
-              (simple-var-ref shared) (
-              (simple-var-ref left)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref indirectCycle)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref shared))))
-      (var-def
-        (variable atomicParent (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal atomic)
-            (mapping-constructor-expr)
-            (xml-element-literal old))))))
-      (var-def
-        (variable directCycle (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setChildren expr:
-              (simple-var-ref atomicParent) (
-              (simple-var-ref atomicParent)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref directCycle)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref atomicParent))))
-      (var-def
-        (variable orderedBindings (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}p)
-              (literal urn:order))
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}q)
-              (literal urn:order))))))
-      (var-def
-        (variable inheritedName (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:order}x)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable inheritedRoot (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal root)
-            (simple-var-ref orderedBindings)
-            (simple-var-ref inheritedName))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inheritedRoot))))
-      (var-def
-        (variable localBinding (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}q)
-              (literal urn:order))))))
-      (var-def
-        (variable prunedChild (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:order}x)
-            (simple-var-ref localBinding)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable prunedRoot (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal root)
-            (simple-var-ref orderedBindings)
-            (simple-var-ref prunedChild))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref prunedRoot))))
-      (var-def
-        (variable defaultFirst (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}p)
-              (literal urn:default))
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}xmlns)
-              (literal urn:default))))))
-      (var-def
-        (variable defaultElement (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:default}x)
-            (simple-var-ref defaultFirst)
-            (xml-sequence-literal))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref defaultElement))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getAttributes expr:
-            (simple-var-ref defaultElement) ()))))
-      (var-def
-        (variable conflictingDefault (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}xmlns)
-              (literal urn:conflict))))))
-      (var-def
-        (variable defaultFailure (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal plain)
-              (simple-var-ref conflictingDefault)
-              (xml-sequence-literal)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref defaultFailure)
-            (error-type)))))
-      (var-def
-        (variable conflictingRename (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setName expr:
-              (simple-var-ref defaultElement) (
-              (literal plain)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref conflictingRename)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getName expr:
-            (simple-var-ref defaultElement) ()))))
-      (var-def
-        (variable malformedElementFilter (type
-          (union-type
-            (error-type)
-            (value-type xml))) (expr
-          (trap-expr
-            (invocation elements expr:
-              (group-expr
-                (xml-element-literal x)) (
-              (literal {bad)))))))
-      (var-def
-        (variable malformedChildFilter (type
-          (union-type
-            (error-type)
-            (value-type xml))) (expr
-          (trap-expr
-            (invocation elementChildren expr:
-              (group-expr
-                (xml-element-literal x
-                  (xml-element-literal y))) (
-              (literal {bad)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref malformedElementFilter)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref malformedChildFilter)
-            (error-type)))))
-      (var-def
-        (variable malformedName (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal {}x)
-              (mapping-constructor-expr)
-              (xml-sequence-literal)))))))
-      (var-def
-        (variable malformedBraceName (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal {urn:{u}x)
-              (mapping-constructor-expr)
-              (xml-sequence-literal)))))))
-      (var-def
-        (variable trailingComment (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Comment))) (expr
-          (trap-expr
-            (invocation xml createComment (
-              (literal bad-)))))))
-      (var-def
-        (variable malformedTarget (type
-          (union-type
-            (error-type)
-            (user-defined-type xml ProcessingInstruction))) (expr
-          (trap-expr
-            (invocation xml createProcessingInstruction (
-              (literal bad target)
-              (literal x)))))))
-      (var-def
-        (variable badText (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Text))) (expr
-          (trap-expr
-            (invocation xml createText (
-              (literal )))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref malformedName)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref malformedBraceName)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trailingComment)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref malformedTarget)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref badText)
-            (error-type)))))
-      (var-def
-        (variable collisionBinding (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}ns0)
-              (literal urn:occupied))))))
-      (var-def
-        (variable generatedAttribute (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {urn:generated}value)
-              (literal v))))))
-      (var-def
-        (variable generatedChild (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal child)
-            (simple-var-ref generatedAttribute)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable collisionRoot (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal root)
-            (simple-var-ref collisionBinding)
-            (invocation xml concat (
-              (simple-var-ref generatedChild)
-              (simple-var-ref generatedChild))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref collisionRoot))))
-      (var-def
-        (variable inheritedNs0 (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}p)
-              (literal urn:shared))))))
-      (var-def
-        (variable prunedNs0AndAttribute (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {urn:other}value)
-              (literal v))
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}ns0)
-              (literal urn:shared))))))
-      (var-def
-        (variable prunedCollisionChild (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:shared}child)
-            (simple-var-ref prunedNs0AndAttribute)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable prunedCollisionRoot (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal root)
-            (simple-var-ref inheritedNs0)
-            (simple-var-ref prunedCollisionChild))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref prunedCollisionRoot))))
-      (var-def
-        (variable defaultNamespace (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}xmlns)
-              (literal urn:reuse))))))
-      (var-def
-        (variable defaultChild (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:reuse}child)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (var-def
-        (variable defaultRoot (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal {urn:reuse}root)
-            (simple-var-ref defaultNamespace)
-            (simple-var-ref defaultChild))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref defaultRoot))))
-      (var-def
-        (variable reservedAndEscaped (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/XML/1998/namespace}lang)
-              (literal en))
-            (key-value
-              (literal plain)
-              (literal a&"b))))))
-      (var-def
-        (variable escaped (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal escaped)
-            (simple-var-ref reservedAndEscaped)
-            (invocation xml createText (
-              (literal x<&))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref escaped))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref escaped))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getAttributes expr:
-            (simple-var-ref escaped) ()))))
-      (var-def
-        (variable inheritedDefault (type
-          (value-type xml)) (expr
-          (check-panicked-expr
-            (invocation xml fromString (
-              (literal <root xmlns="urn:default-parent"><child/></root>)))))))
-      (var-def
-        (variable inheritedDefaultChild (type
-          (user-defined-type xml Element)) (expr
-          (type-conversion-expr
-            (invocation get expr:
-              (invocation getChildren expr:
-                (group-expr
-                  (type-conversion-expr
-                    (simple-var-ref inheritedDefault)
-                    (user-defined-type xml Element))) ()) (
-              (literal 0)))
-            (user-defined-type xml Element)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getName expr:
-            (simple-var-ref inheritedDefaultChild) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (invocation getAttributes expr:
-              (simple-var-ref inheritedDefaultChild) ()) ()))))
-      (var-def
-        (variable nonXMLWhitespace (type
-          (value-type string)) (expr
-          (literal  ))))
-      (var-def
-        (variable whitespaceValue (type
-          (value-type xml)) (expr
-          (xml-template-literal
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (variable (position 18:1 18:23) callbackCount (position 18:5 18:18) (type
+    (value-type (position 18:1 18:4) int)) (expr
+    (literal (position 18:21 18:22) 0)))
+  (variable (position 19:1 19:28) filterFailureCount (position 19:5 19:23) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:26 19:27) 0)))
+  (variable (position 20:1 20:29) forEachFailureCount (position 20:5 20:24) (type
+    (value-type (position 20:1 20:4) int)) (expr
+    (literal (position 20:27 20:28) 0)))
+  (function (position 22:1 28:2) failSecond (position 22:10 22:20) (
+    (variable (position 22:21 22:46) item (position 22:42 22:46) (type
+      (union-type (position 22:21 22:41)
+        (user-defined-type (position 22:21 22:32) xml (position 22:21 22:24) Element (position 22:25 22:32))
+        (user-defined-type (position 22:33 22:41) xml (position 22:33 22:36) Text (position 22:37 22:41)))))) (
+    (return-type-desc (position 22:56 22:59)
+      (value-type (position 22:56 22:59) xml)))
+    (block-function-body (position 22:60 28:2)
+      (compound-assignment (position 23:5 23:24) +
+        (simple-var-ref (position 23:5 23:18) callbackCount (position 23:5 23:18))
+        (literal (position 23:22 23:23) 1))
+      (if (position 24:5 26:6)
+        (binary-expr (position 24:8 24:26) ==
+          (simple-var-ref (position 24:8 24:21) callbackCount (position 24:8 24:21))
+          (literal (position 24:25 24:26) 2))
+        (block-stmt (position 24:27 26:6)
+          (panic (position 25:9 25:29)
+            (error-constructor-expr (position 25:15 25:28) (
+              (literal (position 25:21 25:27) stop))))) ())
+      (block-stmt (position 27:5 28:2)
+        (return (position 27:5 27:17)
+          (simple-var-ref (position 27:12 27:16) item (position 27:12 27:16))))))
+  (function (position 30:1 37:2) failFilterSecond (position 30:10 30:26) (
+    (variable (position 30:27 30:52) item (position 30:48 30:52) (type
+      (union-type (position 30:27 30:47)
+        (user-defined-type (position 30:27 30:38) xml (position 30:27 30:30) Element (position 30:31 30:38))
+        (user-defined-type (position 30:39 30:47) xml (position 30:39 30:42) Text (position 30:43 30:47)))))) (
+    (return-type-desc (position 30:62 30:69)
+      (value-type (position 30:62 30:69) boolean)))
+    (block-function-body (position 30:70 37:2)
+      (assignment (position 31:5 31:14)
+        (wildcard-binding-pattern (position 31:5 31:6))
+        (simple-var-ref (position 31:9 31:13) item (position 31:9 31:13)))
+      (compound-assignment (position 32:5 32:29) +
+        (simple-var-ref (position 32:5 32:23) filterFailureCount (position 32:5 32:23))
+        (literal (position 32:27 32:28) 1))
+      (if (position 33:5 35:6)
+        (binary-expr (position 33:8 33:31) ==
+          (simple-var-ref (position 33:8 33:26) filterFailureCount (position 33:8 33:26))
+          (literal (position 33:30 33:31) 2))
+        (block-stmt (position 33:32 35:6)
+          (panic (position 34:9 34:36)
+            (error-constructor-expr (position 34:15 34:35) (
+              (literal (position 34:21 34:34) stop filter))))) ())
+      (block-stmt (position 36:5 37:2)
+        (return (position 36:5 36:17)
+          (literal (position 36:12 36:16) true)))))
+  (function (position 39:1 45:2) failForEachSecond (position 39:10 39:27) (
+    (variable (position 39:28 39:53) item (position 39:49 39:53) (type
+      (union-type (position 39:28 39:48)
+        (user-defined-type (position 39:28 39:39) xml (position 39:28 39:31) Element (position 39:32 39:39))
+        (user-defined-type (position 39:40 39:48) xml (position 39:40 39:43) Text (position 39:44 39:48)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:55 45:2)
+      (assignment (position 40:5 40:14)
+        (wildcard-binding-pattern (position 40:5 40:6))
+        (simple-var-ref (position 40:9 40:13) item (position 40:9 40:13)))
+      (compound-assignment (position 41:5 41:30) +
+        (simple-var-ref (position 41:5 41:24) forEachFailureCount (position 41:5 41:24))
+        (literal (position 41:28 41:29) 1))
+      (if (position 42:5 44:6)
+        (binary-expr (position 42:8 42:32) ==
+          (simple-var-ref (position 42:8 42:27) forEachFailureCount (position 42:8 42:27))
+          (literal (position 42:31 42:32) 2))
+        (block-stmt (position 42:33 44:6)
+          (panic (position 43:9 43:37)
+            (error-constructor-expr (position 43:15 43:36) (
+              (literal (position 43:21 43:35) stop forEach))))) ())
+      (block-stmt (position 42:5 45:2))))
+  (function (position 47:1 231:118) main (position 47:17 47:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 47:24 231:118)
+      (var-def (position 48:5 49:85)
+        (variable (position 48:5 49:85) invalid (position 48:14 48:21) (type
+          (array-type (position 48:5 48:13)
+            (value-type (position 48:5 48:11) string) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 48:24 49:84)
+            (literal (position 48:25 48:30) <a>)
+            (literal (position 48:32 48:61) <?xml version="1.0"?><a/>)
+            (literal (position 48:63 48:81) <!DOCTYPE a><a/>)
+            (literal (position 49:9 49:22) <?XmL bad?>)
+            (literal (position 49:24 49:32) <p:a/>)
+            (literal (position 49:34 49:53) <a xmlns:p=""/>)
+            (literal (position 49:55 49:83) <a xmlns:xml="urn:bad"/>)))))
+      (foreach (position 50:5 59:6)
+        (var-def (position 50:13 50:29)
+          (variable (position 50:13 50:29) xmlSource (position 50:20 50:29) (type
+            (value-type (position 50:13 50:19) string))))
+        (simple-var-ref (position 50:33 50:40) invalid (position 50:33 50:40))
+        (block-stmt (position 50:41 59:6)
+          (var-def (position 51:9 51:54)
+            (variable (position 51:9 51:54) result (position 51:19 51:25) (type
+              (union-type (position 51:9 51:18)
+                (value-type (position 51:9 51:12) xml)
+                (error-type (position 51:13 51:18)))) (expr
+              (invocation (position 51:28 51:53) xml (position 51:28 51:31) fromString (position 51:32 51:42) (
+                (simple-var-ref (position 51:43 51:52) xmlSource (position 51:43 51:52)))))))
+          (expression-stmt (position 52:9 52:37)
+            (invocation (position 52:9 52:36) io (position 52:9 52:11) println (position 52:12 52:19) (
+              (type-test-expr is (position 52:20 52:35)
+                (simple-var-ref (position 52:20 52:26) result (position 52:20 52:26))
+                (error-type (position 52:30 52:35))))))))
+      (var-def (position 61:5 61:119)
+        (variable (position 61:5 61:119) parsed (position 61:9 61:15) (type
+          (value-type (position 61:5 61:8) xml)) (expr
+          (check-panicked-expr (position 61:18 61:118)
+            (invocation (position 61:29 61:118) xml (position 61:29 61:32) fromString (position 61:33 61:43) (
+              (literal (position 61:44 61:117) <outer xmlns:p="urn:u" xmlns:q="urn:u"><p:child q:a="v"/></outer>)))))))
+      (var-def (position 62:5 62:53)
+        (variable (position 62:5 62:53) parsedEmpty (position 62:9 62:20) (type
+          (value-type (position 62:5 62:8) xml)) (expr
+          (check-panicked-expr (position 62:23 62:52)
+            (invocation (position 62:34 62:52) xml (position 62:34 62:37) fromString (position 62:38 62:48) (
+              (literal (position 62:49 62:51) )))))))
+      (expression-stmt (position 63:5 63:38)
+        (invocation (position 63:5 63:37) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (invocation (position 63:16 63:36) length (position 63:28 63:34) expr:
+            (simple-var-ref (position 63:16 63:27) parsedEmpty (position 63:16 63:27)) ()))))
+      (var-def (position 64:5 64:63)
+        (variable (position 64:5 64:63) child (position 64:17 64:22) (type
+          (user-defined-type (position 64:5 64:16) xml (position 64:5 64:8) Element (position 64:9 64:16))) (expr
+          (type-conversion-expr (position 64:25 64:62)
+            (invocation (position 64:38 64:62) get (position 64:56 64:59) expr:
+              (invocation (position 64:38 64:55) children (position 64:45 64:53) expr:
+                (simple-var-ref (position 64:38 64:44) parsed (position 64:38 64:44)) ()) (
+              (literal (position 64:60 64:61) 0)))
+            (user-defined-type (position 64:26 64:37) xml (position 64:26 64:29) Element (position 64:30 64:37))))))
+      (expression-stmt (position 65:5 65:23)
+        (invocation (position 65:5 65:22) io (position 65:5 65:7) println (position 65:8 65:15) (
+          (simple-var-ref (position 65:16 65:21) child (position 65:16 65:21)))))
+      (expression-stmt (position 66:5 66:39)
+        (invocation (position 66:5 66:38) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (invocation (position 66:16 66:37) getAttributes (position 66:22 66:35) expr:
+            (simple-var-ref (position 66:16 66:21) child (position 66:16 66:21)) ()))))
+      (var-def (position 68:5 68:85)
+        (variable (position 68:5 68:85) a (position 68:9 68:10) (type
+          (value-type (position 68:5 68:8) xml)) (expr
+          (check-panicked-expr (position 68:13 68:84)
+            (invocation (position 68:24 68:84) xml (position 68:24 68:27) fromString (position 68:28 68:38) (
+              (literal (position 68:39 68:83) <p:x xmlns:p="urn:u" xmlns:q="urn:u"/>)))))))
+      (var-def (position 69:5 69:85)
+        (variable (position 69:5 69:85) b (position 69:9 69:10) (type
+          (value-type (position 69:5 69:8) xml)) (expr
+          (check-panicked-expr (position 69:13 69:84)
+            (invocation (position 69:24 69:84) xml (position 69:24 69:27) fromString (position 69:28 69:38) (
+              (literal (position 69:39 69:83) <q:x xmlns:p="urn:u" xmlns:q="urn:u"/>)))))))
+      (var-def (position 70:5 70:85)
+        (variable (position 70:5 70:85) c (position 70:9 70:10) (type
+          (value-type (position 70:5 70:8) xml)) (expr
+          (check-panicked-expr (position 70:13 70:84)
+            (invocation (position 70:24 70:84) xml (position 70:24 70:27) fromString (position 70:28 70:38) (
+              (literal (position 70:39 70:83) <p:x xmlns:p="urn:v" xmlns:q="urn:v"/>)))))))
+      (expression-stmt (position 71:5 71:24)
+        (invocation (position 71:5 71:23) io (position 71:5 71:7) println (position 71:8 71:15) (
+          (binary-expr (position 71:16 71:22) ==
+            (simple-var-ref (position 71:16 71:17) a (position 71:16 71:17))
+            (simple-var-ref (position 71:21 71:22) b (position 71:21 71:22))))))
+      (expression-stmt (position 72:5 72:24)
+        (invocation (position 72:5 72:23) io (position 72:5 72:7) println (position 72:8 72:15) (
+          (binary-expr (position 72:16 72:22) ==
+            (simple-var-ref (position 72:16 72:17) a (position 72:16 72:17))
+            (simple-var-ref (position 72:21 72:22) c (position 72:21 72:22))))))
+      (var-def (position 74:5 74:68)
+        (variable (position 74:5 74:68) element (position 74:17 74:24) (type
+          (user-defined-type (position 74:5 74:16) xml (position 74:5 74:8) Element (position 74:9 74:16))) (expr
+          (invocation (position 74:27 74:67) xml (position 74:27 74:30) createElement (position 74:31 74:44) (
+            (literal (position 74:45 74:55) original)
+            (mapping-constructor-expr (position 74:57 74:59))
+            (xml-sequence-literal (position 74:61 74:66)))))))
+      (var-def (position 75:5 75:55)
+        (variable (position 75:5 75:55) nameFailure (position 75:12 75:23) (type
+          (union-type (position 75:5 75:11)
+            (error-type (position 75:5 75:10))
+            (value-type (position 75:10 75:11) null))) (expr
+          (trap-expr (position 75:26 75:54)
+            (invocation (position 75:31 75:54) setName (position 75:39 75:46) expr:
+              (simple-var-ref (position 75:31 75:38) element (position 75:31 75:38)) (
+              (literal (position 75:47 75:53) {bad)))))))
+      (expression-stmt (position 76:5 76:38)
+        (invocation (position 76:5 76:37) io (position 76:5 76:7) println (position 76:8 76:15) (
+          (type-test-expr is (position 76:16 76:36)
+            (simple-var-ref (position 76:16 76:27) nameFailure (position 76:16 76:27))
+            (error-type (position 76:31 76:36))))))
+      (expression-stmt (position 77:5 77:35)
+        (invocation (position 77:5 77:34) io (position 77:5 77:7) println (position 77:8 77:15) (
+          (invocation (position 77:16 77:33) getName (position 77:24 77:31) expr:
+            (simple-var-ref (position 77:16 77:23) element (position 77:16 77:23)) ()))))
+      (var-def (position 79:5 79:49)
+        (variable (position 79:5 79:49) badAttrs (position 79:17 79:25) (type
+          (constrained-type (position 79:5 79:16)
+            (builtin-ref-type (position 79:5 79:16) map)
+            (value-type (position 79:9 79:15) string))) (expr
+          (mapping-constructor-expr (position 79:28 79:48)
+            (key-value (position 79:29 79:47)
+              (key (position 79:29 79:36)
+                (literal (position 79:29 79:36) xmlns))
+              (literal (position 79:38 79:47) urn:bad))))))
+      (var-def (position 80:5 80:31)
+        (variable (position 80:5 80:31) emptyChildren (position 80:9 80:22) (type
+          (value-type (position 80:5 80:8) xml)) (expr
+          (xml-sequence-literal (position 80:25 80:30)))))
+      (var-def (position 81:5 81:97)
+        (variable (position 81:5 81:97) constructorFailure (position 81:23 81:41) (type
+          (union-type (position 81:5 81:22)
+            (error-type (position 81:5 81:10))
+            (user-defined-type (position 81:11 81:22) xml (position 81:11 81:14) Element (position 81:15 81:22)))) (expr
+          (trap-expr (position 81:44 81:96)
+            (invocation (position 81:49 81:96) xml (position 81:49 81:52) createElement (position 81:53 81:66) (
+              (literal (position 81:67 81:70) x)
+              (simple-var-ref (position 81:72 81:80) badAttrs (position 81:72 81:80))
+              (simple-var-ref (position 81:82 81:95) emptyChildren (position 81:82 81:95))))))))
+      (expression-stmt (position 82:5 82:45)
+        (invocation (position 82:5 82:44) io (position 82:5 82:7) println (position 82:8 82:15) (
+          (type-test-expr is (position 82:16 82:43)
+            (simple-var-ref (position 82:16 82:34) constructorFailure (position 82:16 82:34))
+            (error-type (position 82:38 82:43))))))
+      (expression-stmt (position 83:5 83:26)
+        (invocation (position 83:5 83:25) io (position 83:5 83:7) println (position 83:8 83:15) (
+          (simple-var-ref (position 83:16 83:24) badAttrs (position 83:16 83:24)))))
+      (var-def (position 85:5 85:79)
+        (variable (position 85:5 85:79) commentFailure (position 85:23 85:37) (type
+          (union-type (position 85:5 85:22)
+            (error-type (position 85:5 85:10))
+            (user-defined-type (position 85:11 85:22) xml (position 85:11 85:14) Comment (position 85:15 85:22)))) (expr
+          (trap-expr (position 85:40 85:78)
+            (invocation (position 85:45 85:78) xml (position 85:45 85:48) createComment (position 85:49 85:62) (
+              (literal (position 85:63 85:77) bad--comment)))))))
+      (var-def (position 86:5 86:100)
+        (variable (position 86:5 86:100) piFailure (position 86:37 86:46) (type
+          (union-type (position 86:5 86:36)
+            (error-type (position 86:5 86:10))
+            (user-defined-type (position 86:11 86:36) xml (position 86:11 86:14) ProcessingInstruction (position 86:15 86:36)))) (expr
+          (trap-expr (position 86:49 86:99)
+            (invocation (position 86:54 86:99) xml (position 86:54 86:57) createProcessingInstruction (position 86:58 86:85) (
+              (literal (position 86:86 86:91) XML)
+              (literal (position 86:93 86:98) bad)))))))
+      (expression-stmt (position 87:5 87:41)
+        (invocation (position 87:5 87:40) io (position 87:5 87:7) println (position 87:8 87:15) (
+          (type-test-expr is (position 87:16 87:39)
+            (simple-var-ref (position 87:16 87:30) commentFailure (position 87:16 87:30))
+            (error-type (position 87:34 87:39))))))
+      (expression-stmt (position 88:5 88:36)
+        (invocation (position 88:5 88:35) io (position 88:5 88:7) println (position 88:8 88:15) (
+          (type-test-expr is (position 88:16 88:34)
+            (simple-var-ref (position 88:16 88:25) piFailure (position 88:16 88:25))
+            (error-type (position 88:29 88:34))))))
+      (var-def (position 90:5 90:67)
+        (variable (position 90:5 90:67) callbackSource (position 90:31 90:45) (type
+          (constrained-type (position 90:5 90:30)
+            (builtin-ref-type (position 90:5 90:30) xml)
+            (union-type (position 90:9 90:29)
+              (user-defined-type (position 90:9 90:20) xml (position 90:9 90:12) Element (position 90:13 90:20))
+              (user-defined-type (position 90:21 90:29) xml (position 90:21 90:24) Text (position 90:25 90:29))))) (expr
+          (xml-sequence-literal (position 90:48 90:66)
+            (xml-element-literal (position 90:53 90:57) a)
+            (xml-text-literal (position 90:57 90:61) text)
+            (xml-element-literal (position 90:61 90:65) b)))))
+      (var-def (position 91:5 91:69)
+        (variable (position 91:5 91:69) callbackFailure (position 91:15 91:30) (type
+          (union-type (position 91:5 91:14)
+            (error-type (position 91:5 91:10))
+            (value-type (position 91:11 91:14) xml))) (expr
+          (trap-expr (position 91:33 91:68)
+            (invocation (position 91:38 91:68) map (position 91:53 91:56) expr:
+              (simple-var-ref (position 91:38 91:52) callbackSource (position 91:38 91:52)) (
+              (simple-var-ref (position 91:57 91:67) failSecond (position 91:57 91:67))))))))
+      (expression-stmt (position 92:5 92:42)
+        (invocation (position 92:5 92:41) io (position 92:5 92:7) println (position 92:8 92:15) (
+          (type-test-expr is (position 92:16 92:40)
+            (simple-var-ref (position 92:16 92:31) callbackFailure (position 92:16 92:31))
+            (error-type (position 92:35 92:40))))))
+      (expression-stmt (position 93:5 93:31)
+        (invocation (position 93:5 93:30) io (position 93:5 93:7) println (position 93:8 93:15) (
+          (simple-var-ref (position 93:16 93:29) callbackCount (position 93:16 93:29)))))
+      (var-def (position 94:5 94:76)
+        (variable (position 94:5 94:76) filterFailure (position 94:15 94:28) (type
+          (union-type (position 94:5 94:14)
+            (error-type (position 94:5 94:10))
+            (value-type (position 94:11 94:14) xml))) (expr
+          (trap-expr (position 94:31 94:75)
+            (invocation (position 94:36 94:75) filter (position 94:51 94:57) expr:
+              (simple-var-ref (position 94:36 94:50) callbackSource (position 94:36 94:50)) (
+              (simple-var-ref (position 94:58 94:74) failFilterSecond (position 94:58 94:74))))))))
+      (var-def (position 95:5 95:76)
+        (variable (position 95:5 95:76) forEachFailure (position 95:12 95:26) (type
+          (union-type (position 95:5 95:11)
+            (error-type (position 95:5 95:10))
+            (value-type (position 95:10 95:11) null))) (expr
+          (trap-expr (position 95:29 95:75)
+            (invocation (position 95:34 95:75) forEach (position 95:49 95:56) expr:
+              (simple-var-ref (position 95:34 95:48) callbackSource (position 95:34 95:48)) (
+              (simple-var-ref (position 95:57 95:74) failForEachSecond (position 95:57 95:74))))))))
+      (expression-stmt (position 96:5 96:65)
+        (invocation (position 96:5 96:64) io (position 96:5 96:7) println (position 96:8 96:15) (
+          (type-test-expr is (position 96:16 96:38)
+            (simple-var-ref (position 96:16 96:29) filterFailure (position 96:16 96:29))
+            (error-type (position 96:33 96:38)))
+          (literal (position 96:40 96:43) :)
+          (simple-var-ref (position 96:45 96:63) filterFailureCount (position 96:45 96:63)))))
+      (expression-stmt (position 97:5 97:67)
+        (invocation (position 97:5 97:66) io (position 97:5 97:7) println (position 97:8 97:15) (
+          (type-test-expr is (position 97:16 97:39)
+            (simple-var-ref (position 97:16 97:30) forEachFailure (position 97:16 97:30))
+            (error-type (position 97:34 97:39)))
+          (literal (position 97:41 97:44) :)
+          (simple-var-ref (position 97:46 97:65) forEachFailureCount (position 97:46 97:65)))))
+      (var-def (position 99:5 99:65)
+        (variable (position 99:5 99:65) shared (position 99:17 99:23) (type
+          (user-defined-type (position 99:5 99:16) xml (position 99:5 99:8) Element (position 99:9 99:16))) (expr
+          (invocation (position 99:26 99:64) xml (position 99:26 99:29) createElement (position 99:30 99:43) (
+            (literal (position 99:44 99:52) shared)
+            (mapping-constructor-expr (position 99:54 99:56))
+            (xml-sequence-literal (position 99:58 99:63)))))))
+      (var-def (position 100:5 100:62)
+        (variable (position 100:5 100:62) left (position 100:17 100:21) (type
+          (user-defined-type (position 100:5 100:16) xml (position 100:5 100:8) Element (position 100:9 100:16))) (expr
+          (invocation (position 100:24 100:61) xml (position 100:24 100:27) createElement (position 100:28 100:41) (
+            (literal (position 100:42 100:48) left)
+            (mapping-constructor-expr (position 100:50 100:52))
+            (simple-var-ref (position 100:54 100:60) shared (position 100:54 100:60)))))))
+      (var-def (position 101:5 101:64)
+        (variable (position 101:5 101:64) right (position 101:17 101:22) (type
+          (user-defined-type (position 101:5 101:16) xml (position 101:5 101:8) Element (position 101:9 101:16))) (expr
+          (invocation (position 101:25 101:63) xml (position 101:25 101:28) createElement (position 101:29 101:42) (
+            (literal (position 101:43 101:50) right)
+            (mapping-constructor-expr (position 101:52 101:54))
+            (simple-var-ref (position 101:56 101:62) shared (position 101:56 101:62)))))))
+      (expression-stmt (position 102:5 102:29)
+        (invocation (position 102:5 102:28) io (position 102:5 102:7) println (position 102:8 102:15) (
+          (simple-var-ref (position 102:16 102:20) left (position 102:16 102:20))
+          (simple-var-ref (position 102:22 102:27) right (position 102:22 102:27)))))
+      (var-def (position 103:5 103:58)
+        (variable (position 103:5 103:58) indirectCycle (position 103:12 103:25) (type
+          (union-type (position 103:5 103:11)
+            (error-type (position 103:5 103:10))
+            (value-type (position 103:10 103:11) null))) (expr
+          (trap-expr (position 103:28 103:57)
+            (invocation (position 103:33 103:57) setChildren (position 103:40 103:51) expr:
+              (simple-var-ref (position 103:33 103:39) shared (position 103:33 103:39)) (
+              (simple-var-ref (position 103:52 103:56) left (position 103:52 103:56))))))))
+      (expression-stmt (position 104:5 104:40)
+        (invocation (position 104:5 104:39) io (position 104:5 104:7) println (position 104:8 104:15) (
+          (type-test-expr is (position 104:16 104:38)
+            (simple-var-ref (position 104:16 104:29) indirectCycle (position 104:16 104:29))
+            (error-type (position 104:33 104:38))))))
+      (expression-stmt (position 105:5 105:24)
+        (invocation (position 105:5 105:23) io (position 105:5 105:7) println (position 105:8 105:15) (
+          (simple-var-ref (position 105:16 105:22) shared (position 105:16 105:22)))))
+      (var-def (position 106:5 106:78)
+        (variable (position 106:5 106:78) atomicParent (position 106:17 106:29) (type
+          (user-defined-type (position 106:5 106:16) xml (position 106:5 106:8) Element (position 106:9 106:16))) (expr
+          (invocation (position 106:32 106:77) xml (position 106:32 106:35) createElement (position 106:36 106:49) (
+            (literal (position 106:50 106:58) atomic)
+            (mapping-constructor-expr (position 106:60 106:62))
+            (xml-element-literal (position 106:69 106:75) old))))))
+      (var-def (position 107:5 107:70)
+        (variable (position 107:5 107:70) directCycle (position 107:12 107:23) (type
+          (union-type (position 107:5 107:11)
+            (error-type (position 107:5 107:10))
+            (value-type (position 107:10 107:11) null))) (expr
+          (trap-expr (position 107:26 107:69)
+            (invocation (position 107:31 107:69) setChildren (position 107:44 107:55) expr:
+              (simple-var-ref (position 107:31 107:43) atomicParent (position 107:31 107:43)) (
+              (simple-var-ref (position 107:56 107:68) atomicParent (position 107:56 107:68))))))))
+      (expression-stmt (position 108:5 108:38)
+        (invocation (position 108:5 108:37) io (position 108:5 108:7) println (position 108:8 108:15) (
+          (type-test-expr is (position 108:16 108:36)
+            (simple-var-ref (position 108:16 108:27) directCycle (position 108:16 108:27))
+            (error-type (position 108:31 108:36))))))
+      (expression-stmt (position 109:5 109:30)
+        (invocation (position 109:5 109:29) io (position 109:5 109:7) println (position 109:8 109:15) (
+          (simple-var-ref (position 109:16 109:28) atomicParent (position 109:16 109:28)))))
+      (var-def (position 111:5 114:7)
+        (variable (position 111:5 114:7) orderedBindings (position 111:17 111:32) (type
+          (constrained-type (position 111:5 111:16)
+            (builtin-ref-type (position 111:5 111:16) map)
+            (value-type (position 111:9 111:15) string))) (expr
+          (mapping-constructor-expr (position 111:35 114:6)
+            (key-value (position 112:9 112:56)
+              (key (position 112:9 112:43)
+                (literal (position 112:9 112:43) {http://www.w3.org/2000/xmlns/}p))
+              (literal (position 112:45 112:56) urn:order))
+            (key-value (position 113:9 113:56)
+              (key (position 113:9 113:43)
+                (literal (position 113:9 113:43) {http://www.w3.org/2000/xmlns/}q))
+              (literal (position 113:45 113:56) urn:order))))))
+      (var-def (position 115:5 115:78)
+        (variable (position 115:5 115:78) inheritedName (position 115:17 115:30) (type
+          (user-defined-type (position 115:5 115:16) xml (position 115:5 115:8) Element (position 115:9 115:16))) (expr
+          (invocation (position 115:33 115:77) xml (position 115:33 115:36) createElement (position 115:37 115:50) (
+            (literal (position 115:51 115:65) {urn:order}x)
+            (mapping-constructor-expr (position 115:67 115:69))
+            (xml-sequence-literal (position 115:71 115:76)))))))
+      (var-def (position 116:5 116:91)
+        (variable (position 116:5 116:91) inheritedRoot (position 116:17 116:30) (type
+          (user-defined-type (position 116:5 116:16) xml (position 116:5 116:8) Element (position 116:9 116:16))) (expr
+          (invocation (position 116:33 116:90) xml (position 116:33 116:36) createElement (position 116:37 116:50) (
+            (literal (position 116:51 116:57) root)
+            (simple-var-ref (position 116:59 116:74) orderedBindings (position 116:59 116:74))
+            (simple-var-ref (position 116:76 116:89) inheritedName (position 116:76 116:89)))))))
+      (expression-stmt (position 117:5 117:31)
+        (invocation (position 117:5 117:30) io (position 117:5 117:7) println (position 117:8 117:15) (
+          (simple-var-ref (position 117:16 117:29) inheritedRoot (position 117:16 117:29)))))
+      (var-def (position 119:5 119:82)
+        (variable (position 119:5 119:82) localBinding (position 119:17 119:29) (type
+          (constrained-type (position 119:5 119:16)
+            (builtin-ref-type (position 119:5 119:16) map)
+            (value-type (position 119:9 119:15) string))) (expr
+          (mapping-constructor-expr (position 119:32 119:81)
+            (key-value (position 119:33 119:80)
+              (key (position 119:33 119:67)
+                (literal (position 119:33 119:67) {http://www.w3.org/2000/xmlns/}q))
+              (literal (position 119:69 119:80) urn:order))))))
+      (var-def (position 120:5 120:86)
+        (variable (position 120:5 120:86) prunedChild (position 120:17 120:28) (type
+          (user-defined-type (position 120:5 120:16) xml (position 120:5 120:8) Element (position 120:9 120:16))) (expr
+          (invocation (position 120:31 120:85) xml (position 120:31 120:34) createElement (position 120:35 120:48) (
+            (literal (position 120:49 120:63) {urn:order}x)
+            (simple-var-ref (position 120:65 120:77) localBinding (position 120:65 120:77))
+            (xml-sequence-literal (position 120:79 120:84)))))))
+      (var-def (position 121:5 121:86)
+        (variable (position 121:5 121:86) prunedRoot (position 121:17 121:27) (type
+          (user-defined-type (position 121:5 121:16) xml (position 121:5 121:8) Element (position 121:9 121:16))) (expr
+          (invocation (position 121:30 121:85) xml (position 121:30 121:33) createElement (position 121:34 121:47) (
+            (literal (position 121:48 121:54) root)
+            (simple-var-ref (position 121:56 121:71) orderedBindings (position 121:56 121:71))
+            (simple-var-ref (position 121:73 121:84) prunedChild (position 121:73 121:84)))))))
+      (expression-stmt (position 122:5 122:28)
+        (invocation (position 122:5 122:27) io (position 122:5 122:7) println (position 122:8 122:15) (
+          (simple-var-ref (position 122:16 122:26) prunedRoot (position 122:16 122:26)))))
+      (var-def (position 124:5 127:7)
+        (variable (position 124:5 127:7) defaultFirst (position 124:17 124:29) (type
+          (constrained-type (position 124:5 124:16)
+            (builtin-ref-type (position 124:5 124:16) map)
+            (value-type (position 124:9 124:15) string))) (expr
+          (mapping-constructor-expr (position 124:32 127:6)
+            (key-value (position 125:9 125:58)
+              (key (position 125:9 125:43)
+                (literal (position 125:9 125:43) {http://www.w3.org/2000/xmlns/}p))
+              (literal (position 125:45 125:58) urn:default))
+            (key-value (position 126:9 126:62)
+              (key (position 126:9 126:47)
+                (literal (position 126:9 126:47) {http://www.w3.org/2000/xmlns/}xmlns))
+              (literal (position 126:49 126:62) urn:default))))))
+      (var-def (position 128:5 128:91)
+        (variable (position 128:5 128:91) defaultElement (position 128:17 128:31) (type
+          (user-defined-type (position 128:5 128:16) xml (position 128:5 128:8) Element (position 128:9 128:16))) (expr
+          (invocation (position 128:34 128:90) xml (position 128:34 128:37) createElement (position 128:38 128:51) (
+            (literal (position 128:52 128:68) {urn:default}x)
+            (simple-var-ref (position 128:70 128:82) defaultFirst (position 128:70 128:82))
+            (xml-sequence-literal (position 128:84 128:89)))))))
+      (expression-stmt (position 129:5 129:32)
+        (invocation (position 129:5 129:31) io (position 129:5 129:7) println (position 129:8 129:15) (
+          (simple-var-ref (position 129:16 129:30) defaultElement (position 129:16 129:30)))))
+      (expression-stmt (position 130:5 130:48)
+        (invocation (position 130:5 130:47) io (position 130:5 130:7) println (position 130:8 130:15) (
+          (invocation (position 130:16 130:46) getAttributes (position 130:31 130:44) expr:
+            (simple-var-ref (position 130:16 130:30) defaultElement (position 130:16 130:30)) ()))))
+      (var-def (position 132:5 132:95)
+        (variable (position 132:5 132:95) conflictingDefault (position 132:17 132:35) (type
+          (constrained-type (position 132:5 132:16)
+            (builtin-ref-type (position 132:5 132:16) map)
+            (value-type (position 132:9 132:15) string))) (expr
+          (mapping-constructor-expr (position 132:38 132:94)
+            (key-value (position 132:39 132:93)
+              (key (position 132:39 132:77)
+                (literal (position 132:39 132:77) {http://www.w3.org/2000/xmlns/}xmlns))
+              (literal (position 132:79 132:93) urn:conflict))))))
+      (var-def (position 133:5 133:99)
+        (variable (position 133:5 133:99) defaultFailure (position 133:23 133:37) (type
+          (union-type (position 133:5 133:22)
+            (error-type (position 133:5 133:10))
+            (user-defined-type (position 133:11 133:22) xml (position 133:11 133:14) Element (position 133:15 133:22)))) (expr
+          (trap-expr (position 133:40 133:98)
+            (invocation (position 133:45 133:98) xml (position 133:45 133:48) createElement (position 133:49 133:62) (
+              (literal (position 133:63 133:70) plain)
+              (simple-var-ref (position 133:72 133:90) conflictingDefault (position 133:72 133:90))
+              (xml-sequence-literal (position 133:92 133:97))))))))
+      (expression-stmt (position 134:5 134:41)
+        (invocation (position 134:5 134:40) io (position 134:5 134:7) println (position 134:8 134:15) (
+          (type-test-expr is (position 134:16 134:39)
+            (simple-var-ref (position 134:16 134:30) defaultFailure (position 134:16 134:30))
+            (error-type (position 134:34 134:39))))))
+      (var-def (position 135:5 135:69)
+        (variable (position 135:5 135:69) conflictingRename (position 135:12 135:29) (type
+          (union-type (position 135:5 135:11)
+            (error-type (position 135:5 135:10))
+            (value-type (position 135:10 135:11) null))) (expr
+          (trap-expr (position 135:32 135:68)
+            (invocation (position 135:37 135:68) setName (position 135:52 135:59) expr:
+              (simple-var-ref (position 135:37 135:51) defaultElement (position 135:37 135:51)) (
+              (literal (position 135:60 135:67) plain)))))))
+      (expression-stmt (position 136:5 136:44)
+        (invocation (position 136:5 136:43) io (position 136:5 136:7) println (position 136:8 136:15) (
+          (type-test-expr is (position 136:16 136:42)
+            (simple-var-ref (position 136:16 136:33) conflictingRename (position 136:16 136:33))
+            (error-type (position 136:37 136:42))))))
+      (expression-stmt (position 137:5 137:42)
+        (invocation (position 137:5 137:41) io (position 137:5 137:7) println (position 137:8 137:15) (
+          (invocation (position 137:16 137:40) getName (position 137:31 137:38) expr:
+            (simple-var-ref (position 137:16 137:30) defaultElement (position 137:16 137:30)) ()))))
+      (var-def (position 139:5 139:75)
+        (variable (position 139:5 139:75) malformedElementFilter (position 139:15 139:37) (type
+          (union-type (position 139:5 139:14)
+            (error-type (position 139:5 139:10))
+            (value-type (position 139:11 139:14) xml))) (expr
+          (trap-expr (position 139:40 139:74)
+            (invocation (position 139:45 139:74) elements (position 139:58 139:66) expr:
+              (group-expr (position 139:45 139:57)
+                (xml-element-literal (position 139:51 139:55) x)) (
+              (literal (position 139:67 139:73) {bad)))))))
+      (var-def (position 140:5 140:87)
+        (variable (position 140:5 140:87) malformedChildFilter (position 140:15 140:35) (type
+          (union-type (position 140:5 140:14)
+            (error-type (position 140:5 140:10))
+            (value-type (position 140:11 140:14) xml))) (expr
+          (trap-expr (position 140:38 140:86)
+            (invocation (position 140:43 140:86) elementChildren (position 140:63 140:78) expr:
+              (group-expr (position 140:43 140:62)
+                (xml-element-literal (position 140:49 140:60) x
+                  (xml-element-literal (position 140:52 140:56) y))) (
+              (literal (position 140:79 140:85) {bad)))))))
+      (expression-stmt (position 141:5 141:49)
+        (invocation (position 141:5 141:48) io (position 141:5 141:7) println (position 141:8 141:15) (
+          (type-test-expr is (position 141:16 141:47)
+            (simple-var-ref (position 141:16 141:38) malformedElementFilter (position 141:16 141:38))
+            (error-type (position 141:42 141:47))))))
+      (expression-stmt (position 142:5 142:47)
+        (invocation (position 142:5 142:46) io (position 142:5 142:7) println (position 142:8 142:15) (
+          (type-test-expr is (position 142:16 142:45)
+            (simple-var-ref (position 142:16 142:36) malformedChildFilter (position 142:16 142:36))
+            (error-type (position 142:40 142:45))))))
+      (var-def (position 144:5 144:80)
+        (variable (position 144:5 144:80) malformedName (position 144:23 144:36) (type
+          (union-type (position 144:5 144:22)
+            (error-type (position 144:5 144:10))
+            (user-defined-type (position 144:11 144:22) xml (position 144:11 144:14) Element (position 144:15 144:22)))) (expr
+          (trap-expr (position 144:39 144:79)
+            (invocation (position 144:44 144:79) xml (position 144:44 144:47) createElement (position 144:48 144:61) (
+              (literal (position 144:62 144:67) {}x)
+              (mapping-constructor-expr (position 144:69 144:71))
+              (xml-sequence-literal (position 144:73 144:78))))))))
+      (var-def (position 145:5 145:91)
+        (variable (position 145:5 145:91) malformedBraceName (position 145:23 145:41) (type
+          (union-type (position 145:5 145:22)
+            (error-type (position 145:5 145:10))
+            (user-defined-type (position 145:11 145:22) xml (position 145:11 145:14) Element (position 145:15 145:22)))) (expr
+          (trap-expr (position 145:44 145:90)
+            (invocation (position 145:49 145:90) xml (position 145:49 145:52) createElement (position 145:53 145:66) (
+              (literal (position 145:67 145:78) {urn:{u}x)
+              (mapping-constructor-expr (position 145:80 145:82))
+              (xml-sequence-literal (position 145:84 145:89))))))))
+      (var-def (position 146:5 146:72)
+        (variable (position 146:5 146:72) trailingComment (position 146:23 146:38) (type
+          (union-type (position 146:5 146:22)
+            (error-type (position 146:5 146:10))
+            (user-defined-type (position 146:11 146:22) xml (position 146:11 146:14) Comment (position 146:15 146:22)))) (expr
+          (trap-expr (position 146:41 146:71)
+            (invocation (position 146:46 146:71) xml (position 146:46 146:49) createComment (position 146:50 146:63) (
+              (literal (position 146:64 146:70) bad-)))))))
+      (var-def (position 147:5 147:111)
+        (variable (position 147:5 147:111) malformedTarget (position 147:37 147:52) (type
+          (union-type (position 147:5 147:36)
+            (error-type (position 147:5 147:10))
+            (user-defined-type (position 147:11 147:36) xml (position 147:11 147:14) ProcessingInstruction (position 147:15 147:36)))) (expr
+          (trap-expr (position 147:55 147:110)
+            (invocation (position 147:60 147:110) xml (position 147:60 147:63) createProcessingInstruction (position 147:64 147:91) (
+              (literal (position 147:92 147:104) bad target)
+              (literal (position 147:106 147:109) x)))))))
+      (var-def (position 148:5 148:59)
+        (variable (position 148:5 148:59) badText (position 148:20 148:27) (type
+          (union-type (position 148:5 148:19)
+            (error-type (position 148:5 148:10))
+            (user-defined-type (position 148:11 148:19) xml (position 148:11 148:14) Text (position 148:15 148:19)))) (expr
+          (trap-expr (position 148:30 148:58)
+            (invocation (position 148:35 148:58) xml (position 148:35 148:38) createText (position 148:39 148:49) (
+              (literal (position 148:50 148:57) )))))))
+      (expression-stmt (position 149:5 149:40)
+        (invocation (position 149:5 149:39) io (position 149:5 149:7) println (position 149:8 149:15) (
+          (type-test-expr is (position 149:16 149:38)
+            (simple-var-ref (position 149:16 149:29) malformedName (position 149:16 149:29))
+            (error-type (position 149:33 149:38))))))
+      (expression-stmt (position 150:5 150:45)
+        (invocation (position 150:5 150:44) io (position 150:5 150:7) println (position 150:8 150:15) (
+          (type-test-expr is (position 150:16 150:43)
+            (simple-var-ref (position 150:16 150:34) malformedBraceName (position 150:16 150:34))
+            (error-type (position 150:38 150:43))))))
+      (expression-stmt (position 151:5 151:42)
+        (invocation (position 151:5 151:41) io (position 151:5 151:7) println (position 151:8 151:15) (
+          (type-test-expr is (position 151:16 151:40)
+            (simple-var-ref (position 151:16 151:31) trailingComment (position 151:16 151:31))
+            (error-type (position 151:35 151:40))))))
+      (expression-stmt (position 152:5 152:42)
+        (invocation (position 152:5 152:41) io (position 152:5 152:7) println (position 152:8 152:15) (
+          (type-test-expr is (position 152:16 152:40)
+            (simple-var-ref (position 152:16 152:31) malformedTarget (position 152:16 152:31))
+            (error-type (position 152:35 152:40))))))
+      (expression-stmt (position 153:5 153:34)
+        (invocation (position 153:5 153:33) io (position 153:5 153:7) println (position 153:8 153:15) (
+          (type-test-expr is (position 153:16 153:32)
+            (simple-var-ref (position 153:16 153:23) badText (position 153:16 153:23))
+            (error-type (position 153:27 153:32))))))
+      (var-def (position 155:5 155:91)
+        (variable (position 155:5 155:91) collisionBinding (position 155:17 155:33) (type
+          (constrained-type (position 155:5 155:16)
+            (builtin-ref-type (position 155:5 155:16) map)
+            (value-type (position 155:9 155:15) string))) (expr
+          (mapping-constructor-expr (position 155:36 155:90)
+            (key-value (position 155:37 155:89)
+              (key (position 155:37 155:73)
+                (literal (position 155:37 155:73) {http://www.w3.org/2000/xmlns/}ns0))
+              (literal (position 155:75 155:89) urn:occupied))))))
+      (var-def (position 156:5 156:68)
+        (variable (position 156:5 156:68) generatedAttribute (position 156:17 156:35) (type
+          (constrained-type (position 156:5 156:16)
+            (builtin-ref-type (position 156:5 156:16) map)
+            (value-type (position 156:9 156:15) string))) (expr
+          (mapping-constructor-expr (position 156:38 156:67)
+            (key-value (position 156:39 156:66)
+              (key (position 156:39 156:61)
+                (literal (position 156:39 156:61) {urn:generated}value))
+              (literal (position 156:63 156:66) v))))))
+      (var-def (position 157:5 157:88)
+        (variable (position 157:5 157:88) generatedChild (position 157:17 157:31) (type
+          (user-defined-type (position 157:5 157:16) xml (position 157:5 157:8) Element (position 157:9 157:16))) (expr
+          (invocation (position 157:34 157:87) xml (position 157:34 157:37) createElement (position 157:38 157:51) (
+            (literal (position 157:52 157:59) child)
+            (simple-var-ref (position 157:61 157:79) generatedAttribute (position 157:61 157:79))
+            (xml-sequence-literal (position 157:81 157:86)))))))
+      (var-def (position 158:5 159:53)
+        (variable (position 158:5 159:53) collisionRoot (position 158:17 158:30) (type
+          (user-defined-type (position 158:5 158:16) xml (position 158:5 158:8) Element (position 158:9 158:16))) (expr
+          (invocation (position 158:33 159:52) xml (position 158:33 158:36) createElement (position 158:37 158:50) (
+            (literal (position 158:51 158:57) root)
+            (simple-var-ref (position 158:59 158:75) collisionBinding (position 158:59 158:75))
+            (invocation (position 159:9 159:51) xml (position 159:9 159:12) concat (position 159:13 159:19) (
+              (simple-var-ref (position 159:20 159:34) generatedChild (position 159:20 159:34))
+              (simple-var-ref (position 159:36 159:50) generatedChild (position 159:36 159:50)))))))))
+      (expression-stmt (position 160:5 160:31)
+        (invocation (position 160:5 160:30) io (position 160:5 160:7) println (position 160:8 160:15) (
+          (simple-var-ref (position 160:16 160:29) collisionRoot (position 160:16 160:29)))))
+      (var-def (position 163:5 163:83)
+        (variable (position 163:5 163:83) inheritedNs0 (position 163:17 163:29) (type
+          (constrained-type (position 163:5 163:16)
+            (builtin-ref-type (position 163:5 163:16) map)
+            (value-type (position 163:9 163:15) string))) (expr
+          (mapping-constructor-expr (position 163:32 163:82)
+            (key-value (position 163:33 163:81)
+              (key (position 163:33 163:67)
+                (literal (position 163:33 163:67) {http://www.w3.org/2000/xmlns/}p))
+              (literal (position 163:69 163:81) urn:shared))))))
+      (var-def (position 164:5 167:7)
+        (variable (position 164:5 167:7) prunedNs0AndAttribute (position 164:17 164:38) (type
+          (constrained-type (position 164:5 164:16)
+            (builtin-ref-type (position 164:5 164:16) map)
+            (value-type (position 164:9 164:15) string))) (expr
+          (mapping-constructor-expr (position 164:41 167:6)
+            (key-value (position 165:9 165:32)
+              (key (position 165:9 165:27)
+                (literal (position 165:9 165:27) {urn:other}value))
+              (literal (position 165:29 165:32) v))
+            (key-value (position 166:9 166:59)
+              (key (position 166:9 166:45)
+                (literal (position 166:9 166:45) {http://www.w3.org/2000/xmlns/}ns0))
+              (literal (position 166:47 166:59) urn:shared))))))
+      (var-def (position 168:5 168:109)
+        (variable (position 168:5 168:109) prunedCollisionChild (position 168:17 168:37) (type
+          (user-defined-type (position 168:5 168:16) xml (position 168:5 168:8) Element (position 168:9 168:16))) (expr
+          (invocation (position 168:40 168:108) xml (position 168:40 168:43) createElement (position 168:44 168:57) (
+            (literal (position 168:58 168:77) {urn:shared}child)
+            (simple-var-ref (position 168:79 168:100) prunedNs0AndAttribute (position 168:79 168:100))
+            (xml-sequence-literal (position 168:102 168:107)))))))
+      (var-def (position 169:5 169:101)
+        (variable (position 169:5 169:101) prunedCollisionRoot (position 169:17 169:36) (type
+          (user-defined-type (position 169:5 169:16) xml (position 169:5 169:8) Element (position 169:9 169:16))) (expr
+          (invocation (position 169:39 169:100) xml (position 169:39 169:42) createElement (position 169:43 169:56) (
+            (literal (position 169:57 169:63) root)
+            (simple-var-ref (position 169:65 169:77) inheritedNs0 (position 169:65 169:77))
+            (simple-var-ref (position 169:79 169:99) prunedCollisionChild (position 169:79 169:99)))))))
+      (expression-stmt (position 170:5 170:37)
+        (invocation (position 170:5 170:36) io (position 170:5 170:7) println (position 170:8 170:15) (
+          (simple-var-ref (position 170:16 170:35) prunedCollisionRoot (position 170:16 170:35)))))
+      (var-def (position 172:5 172:90)
+        (variable (position 172:5 172:90) defaultNamespace (position 172:17 172:33) (type
+          (constrained-type (position 172:5 172:16)
+            (builtin-ref-type (position 172:5 172:16) map)
+            (value-type (position 172:9 172:15) string))) (expr
+          (mapping-constructor-expr (position 172:36 172:89)
+            (key-value (position 172:37 172:88)
+              (key (position 172:37 172:75)
+                (literal (position 172:37 172:75) {http://www.w3.org/2000/xmlns/}xmlns))
+              (literal (position 172:77 172:88) urn:reuse))))))
+      (var-def (position 173:5 173:81)
+        (variable (position 173:5 173:81) defaultChild (position 173:17 173:29) (type
+          (user-defined-type (position 173:5 173:16) xml (position 173:5 173:8) Element (position 173:9 173:16))) (expr
+          (invocation (position 173:32 173:80) xml (position 173:32 173:35) createElement (position 173:36 173:49) (
+            (literal (position 173:50 173:68) {urn:reuse}child)
+            (mapping-constructor-expr (position 173:70 173:72))
+            (xml-sequence-literal (position 173:74 173:79)))))))
+      (var-def (position 174:5 174:100)
+        (variable (position 174:5 174:100) defaultRoot (position 174:17 174:28) (type
+          (user-defined-type (position 174:5 174:16) xml (position 174:5 174:8) Element (position 174:9 174:16))) (expr
+          (invocation (position 174:31 174:99) xml (position 174:31 174:34) createElement (position 174:35 174:48) (
+            (literal (position 174:49 174:66) {urn:reuse}root)
+            (simple-var-ref (position 174:68 174:84) defaultNamespace (position 174:68 174:84))
+            (simple-var-ref (position 174:86 174:98) defaultChild (position 174:86 174:98)))))))
+      (expression-stmt (position 175:5 175:29)
+        (invocation (position 175:5 175:28) io (position 175:5 175:7) println (position 175:8 175:15) (
+          (simple-var-ref (position 175:16 175:27) defaultRoot (position 175:16 175:27)))))
+      (var-def (position 176:5 179:7)
+        (variable (position 176:5 179:7) reservedAndEscaped (position 176:17 176:35) (type
+          (constrained-type (position 176:5 176:16)
+            (builtin-ref-type (position 176:5 176:16) map)
+            (value-type (position 176:9 176:15) string))) (expr
+          (mapping-constructor-expr (position 176:38 179:6)
+            (key-value (position 177:9 177:59)
+              (key (position 177:9 177:53)
+                (literal (position 177:9 177:53) {http://www.w3.org/XML/1998/namespace}lang))
+              (literal (position 177:55 177:59) en))
+            (key-value (position 178:9 178:25)
+              (key (position 178:9 178:16)
+                (literal (position 178:9 178:16) plain))
+              (literal (position 178:18 178:25) a&"b))))))
+      (var-def (position 180:5 180:99)
+        (variable (position 180:5 180:99) escaped (position 180:17 180:24) (type
+          (user-defined-type (position 180:5 180:16) xml (position 180:5 180:8) Element (position 180:9 180:16))) (expr
+          (invocation (position 180:27 180:98) xml (position 180:27 180:30) createElement (position 180:31 180:44) (
+            (literal (position 180:45 180:54) escaped)
+            (simple-var-ref (position 180:56 180:74) reservedAndEscaped (position 180:56 180:74))
+            (invocation (position 180:76 180:97) xml (position 180:76 180:79) createText (position 180:80 180:90) (
+              (literal (position 180:91 180:96) x<&))))))))
+      (expression-stmt (position 181:5 181:25)
+        (invocation (position 181:5 181:24) io (position 181:5 181:7) println (position 181:8 181:15) (
+          (simple-var-ref (position 181:16 181:23) escaped (position 181:16 181:23)))))
+      (expression-stmt (position 182:5 182:25)
+        (invocation (position 182:5 182:24) io (position 182:5 182:7) println (position 182:8 182:15) (
+          (simple-var-ref (position 182:16 182:23) escaped (position 182:16 182:23)))))
+      (expression-stmt (position 183:5 183:41)
+        (invocation (position 183:5 183:40) io (position 183:5 183:7) println (position 183:8 183:15) (
+          (invocation (position 183:16 183:39) getAttributes (position 183:24 183:37) expr:
+            (simple-var-ref (position 183:16 183:23) escaped (position 183:16 183:23)) ()))))
+      (var-def (position 185:5 185:108)
+        (variable (position 185:5 185:108) inheritedDefault (position 185:9 185:25) (type
+          (value-type (position 185:5 185:8) xml)) (expr
+          (check-panicked-expr (position 185:28 185:107)
+            (invocation (position 185:39 185:107) xml (position 185:39 185:42) fromString (position 185:43 185:53) (
+              (literal (position 185:54 185:106) <root xmlns="urn:default-parent"><child/></root>)))))))
+      (var-def (position 186:5 186:107)
+        (variable (position 186:5 186:107) inheritedDefaultChild (position 186:17 186:38) (type
+          (user-defined-type (position 186:5 186:16) xml (position 186:5 186:8) Element (position 186:9 186:16))) (expr
+          (type-conversion-expr (position 186:41 186:106)
+            (invocation (position 186:54 186:106) get (position 186:100 186:103) expr:
+              (invocation (position 186:54 186:99) getChildren (position 186:86 186:97) expr:
+                (group-expr (position 186:54 186:85)
+                  (type-conversion-expr (position 186:55 186:84)
+                    (simple-var-ref (position 186:68 186:84) inheritedDefault (position 186:68 186:84))
+                    (user-defined-type (position 186:56 186:67) xml (position 186:56 186:59) Element (position 186:60 186:67)))) ()) (
+              (literal (position 186:104 186:105) 0)))
+            (user-defined-type (position 186:42 186:53) xml (position 186:42 186:45) Element (position 186:46 186:53))))))
+      (expression-stmt (position 187:5 187:49)
+        (invocation (position 187:5 187:48) io (position 187:5 187:7) println (position 187:8 187:15) (
+          (invocation (position 187:16 187:47) getName (position 187:38 187:45) expr:
+            (simple-var-ref (position 187:16 187:37) inheritedDefaultChild (position 187:16 187:37)) ()))))
+      (expression-stmt (position 188:5 188:64)
+        (invocation (position 188:5 188:63) io (position 188:5 188:7) println (position 188:8 188:15) (
+          (invocation (position 188:16 188:62) length (position 188:54 188:60) expr:
+            (invocation (position 188:16 188:53) getAttributes (position 188:38 188:51) expr:
+              (simple-var-ref (position 188:16 188:37) inheritedDefaultChild (position 188:16 188:37)) ()) ()))))
+      (var-def (position 190:5 190:40)
+        (variable (position 190:5 190:40) nonXMLWhitespace (position 190:12 190:28) (type
+          (value-type (position 190:5 190:11) string)) (expr
+          (literal (position 190:31 190:39)  ))))
+      (var-def (position 191:5 191:55)
+        (variable (position 191:5 191:55) whitespaceValue (position 191:9 191:24) (type
+          (value-type (position 191:5 191:8) xml)) (expr
+          (xml-template-literal (position 191:27 191:54)
             (template-string " ")
             (xml-template-content-insertion
-              (simple-var-ref nonXMLWhitespace))
+              (simple-var-ref (position 191:35 191:51) nonXMLWhitespace (position 191:35 191:51)))
             (template-string " ")))))
-      (var-def
-        (variable strippedWhitespace (type
-          (value-type xml)) (expr
-          (invocation strip expr:
-            (simple-var-ref whitespaceValue) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (simple-var-ref strippedWhitespace) ()))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (invocation data expr:
-              (simple-var-ref strippedWhitespace) ())
-            (binary-expr +
-              (binary-expr +
-                (literal  )
-                (simple-var-ref nonXMLWhitespace))
-              (literal  ))))))
-      (var-def
-        (variable badXMLBinding (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}xml)
-              (literal urn:not-xml))))))
-      (var-def
-        (variable badXMLNSBinding (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal {http://www.w3.org/2000/xmlns/}xmlns)
-              (literal http://www.w3.org/2000/xmlns/))))))
-      (var-def
-        (variable badXMLBindingResult (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal x)
-              (simple-var-ref badXMLBinding)
-              (xml-sequence-literal)))))))
-      (var-def
-        (variable badXMLNSBindingResult (type
-          (union-type
-            (error-type)
-            (user-defined-type xml Element))) (expr
-          (trap-expr
-            (invocation xml createElement (
-              (literal x)
-              (simple-var-ref badXMLNSBinding)
-              (xml-sequence-literal)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref badXMLBindingResult)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref badXMLNSBindingResult)
-            (error-type)))))
-      (var-def
-        (variable emptyInsertion (type
-          (value-type string)) (expr
-          (literal ))))
-      (var-def
-        (variable readonlyValue (type
-          (value-type xml)) (expr
-          (xml-template-literal
+      (var-def (position 192:5 192:54)
+        (variable (position 192:5 192:54) strippedWhitespace (position 192:9 192:27) (type
+          (value-type (position 192:5 192:8) xml)) (expr
+          (invocation (position 192:30 192:53) strip (position 192:46 192:51) expr:
+            (simple-var-ref (position 192:30 192:45) whitespaceValue (position 192:30 192:45)) ()))))
+      (expression-stmt (position 193:5 193:45)
+        (invocation (position 193:5 193:44) io (position 193:5 193:7) println (position 193:8 193:15) (
+          (invocation (position 193:16 193:43) length (position 193:35 193:41) expr:
+            (simple-var-ref (position 193:16 193:34) strippedWhitespace (position 193:16 193:34)) ()))))
+      (expression-stmt (position 194:5 194:75)
+        (invocation (position 194:5 194:74) io (position 194:5 194:7) println (position 194:8 194:15) (
+          (binary-expr (position 194:16 194:73) ==
+            (invocation (position 194:16 194:41) data (position 194:35 194:39) expr:
+              (simple-var-ref (position 194:16 194:34) strippedWhitespace (position 194:16 194:34)) ())
+            (binary-expr (position 194:45 194:73) +
+              (binary-expr (position 194:45 194:67) +
+                (literal (position 194:45 194:48)  )
+                (simple-var-ref (position 194:51 194:67) nonXMLWhitespace (position 194:51 194:67)))
+              (literal (position 194:70 194:73)  ))))))
+      (var-def (position 196:5 198:7)
+        (variable (position 196:5 198:7) badXMLBinding (position 196:17 196:30) (type
+          (constrained-type (position 196:5 196:16)
+            (builtin-ref-type (position 196:5 196:16) map)
+            (value-type (position 196:9 196:15) string))) (expr
+          (mapping-constructor-expr (position 196:33 198:6)
+            (key-value (position 197:9 197:60)
+              (key (position 197:9 197:45)
+                (literal (position 197:9 197:45) {http://www.w3.org/2000/xmlns/}xml))
+              (literal (position 197:47 197:60) urn:not-xml))))))
+      (var-def (position 199:5 201:7)
+        (variable (position 199:5 201:7) badXMLNSBinding (position 199:17 199:32) (type
+          (constrained-type (position 199:5 199:16)
+            (builtin-ref-type (position 199:5 199:16) map)
+            (value-type (position 199:9 199:15) string))) (expr
+          (mapping-constructor-expr (position 199:35 201:6)
+            (key-value (position 200:9 200:80)
+              (key (position 200:9 200:47)
+                (literal (position 200:9 200:47) {http://www.w3.org/2000/xmlns/}xmlns))
+              (literal (position 200:49 200:80) http://www.w3.org/2000/xmlns/))))))
+      (var-def (position 202:5 202:95)
+        (variable (position 202:5 202:95) badXMLBindingResult (position 202:23 202:42) (type
+          (union-type (position 202:5 202:22)
+            (error-type (position 202:5 202:10))
+            (user-defined-type (position 202:11 202:22) xml (position 202:11 202:14) Element (position 202:15 202:22)))) (expr
+          (trap-expr (position 202:45 202:94)
+            (invocation (position 202:50 202:94) xml (position 202:50 202:53) createElement (position 202:54 202:67) (
+              (literal (position 202:68 202:71) x)
+              (simple-var-ref (position 202:73 202:86) badXMLBinding (position 202:73 202:86))
+              (xml-sequence-literal (position 202:88 202:93))))))))
+      (var-def (position 203:5 203:99)
+        (variable (position 203:5 203:99) badXMLNSBindingResult (position 203:23 203:44) (type
+          (union-type (position 203:5 203:22)
+            (error-type (position 203:5 203:10))
+            (user-defined-type (position 203:11 203:22) xml (position 203:11 203:14) Element (position 203:15 203:22)))) (expr
+          (trap-expr (position 203:47 203:98)
+            (invocation (position 203:52 203:98) xml (position 203:52 203:55) createElement (position 203:56 203:69) (
+              (literal (position 203:70 203:73) x)
+              (simple-var-ref (position 203:75 203:90) badXMLNSBinding (position 203:75 203:90))
+              (xml-sequence-literal (position 203:92 203:97))))))))
+      (expression-stmt (position 204:5 204:46)
+        (invocation (position 204:5 204:45) io (position 204:5 204:7) println (position 204:8 204:15) (
+          (type-test-expr is (position 204:16 204:44)
+            (simple-var-ref (position 204:16 204:35) badXMLBindingResult (position 204:16 204:35))
+            (error-type (position 204:39 204:44))))))
+      (expression-stmt (position 205:5 205:48)
+        (invocation (position 205:5 205:47) io (position 205:5 205:7) println (position 205:8 205:15) (
+          (type-test-expr is (position 205:16 205:46)
+            (simple-var-ref (position 205:16 205:37) badXMLNSBindingResult (position 205:16 205:37))
+            (error-type (position 205:41 205:46))))))
+      (var-def (position 207:5 207:32)
+        (variable (position 207:5 207:32) emptyInsertion (position 207:12 207:26) (type
+          (value-type (position 207:5 207:11) string)) (expr
+          (literal (position 207:29 207:31) ))))
+      (var-def (position 208:5 208:78)
+        (variable (position 208:5 208:78) readonlyValue (position 208:9 208:22) (type
+          (value-type (position 208:5 208:8) xml)) (expr
+          (xml-template-literal (position 208:25 208:77)
             (template-string "<readonly><child/>")
             (xml-template-content-insertion
-              (simple-var-ref emptyInsertion))
+              (simple-var-ref (position 208:50 208:64) emptyInsertion (position 208:50 208:64)))
             (template-string "</readonly>")))))
-      (var-def
-        (variable readonlyElement (type
-          (intersection-type
-            (user-defined-type xml Element)
-            (value-type readonly))) (expr
-          (type-conversion-expr
-            (simple-var-ref readonlyValue)
-            (intersection-type
-              (user-defined-type xml Element)
-              (value-type readonly))))))
-      (var-def
-        (variable readonlyChild (type
-          (intersection-type
-            (user-defined-type xml Element)
-            (value-type readonly))) (expr
-          (type-conversion-expr
-            (invocation get expr:
-              (invocation getChildren expr:
-                (simple-var-ref readonlyElement) ()) (
-              (literal 0)))
-            (intersection-type
-              (user-defined-type xml Element)
-              (value-type readonly))))))
-      (var-def
-        (variable readonlyNameFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setName expr:
-              (simple-var-ref readonlyElement) (
-              (literal changed)))))))
-      (var-def
-        (variable readonlyChildFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setChildren expr:
-              (simple-var-ref readonlyElement) (
-              (literal changed)))))))
-      (var-def
-        (variable nestedReadonlyFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setName expr:
-              (simple-var-ref readonlyChild) (
-              (literal changed)))))))
-      (var-def
-        (variable readonlyAttributes (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type string))) (expr
-          (invocation getAttributes expr:
-            (simple-var-ref readonlyElement) ()))))
-      (var-def
-        (variable readonlyAttributeFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setAttribute (
-              (simple-var-ref readonlyAttributes)
-              (literal safe)
-              (literal yes)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref readonlyNameFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref readonlyAttributeFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref readonlyChildFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref nestedReadonlyFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref readonlyElement))))
-      (var-def
-        (variable readonlyReachability (type
-          (value-type xml)) (expr
-          (xml-template-literal
+      (var-def (position 209:5 209:84)
+        (variable (position 209:5 209:84) readonlyElement (position 209:28 209:43) (type
+          (intersection-type (position 209:5 209:27)
+            (user-defined-type (position 209:5 209:16) xml (position 209:5 209:8) Element (position 209:9 209:16))
+            (value-type (position 209:19 209:27) readonly))) (expr
+          (type-conversion-expr (position 209:46 209:83)
+            (simple-var-ref (position 209:70 209:83) readonlyValue (position 209:70 209:83))
+            (intersection-type (position 209:47 209:69)
+              (user-defined-type (position 209:47 209:58) xml (position 209:47 209:50) Element (position 209:51 209:58))
+              (value-type (position 209:61 209:69) readonly))))))
+      (var-def (position 210:5 210:105)
+        (variable (position 210:5 210:105) readonlyChild (position 210:28 210:41) (type
+          (intersection-type (position 210:5 210:27)
+            (user-defined-type (position 210:5 210:16) xml (position 210:5 210:8) Element (position 210:9 210:16))
+            (value-type (position 210:19 210:27) readonly))) (expr
+          (type-conversion-expr (position 210:44 210:104)
+            (invocation (position 210:68 210:104) get (position 210:98 210:101) expr:
+              (invocation (position 210:68 210:97) getChildren (position 210:84 210:95) expr:
+                (simple-var-ref (position 210:68 210:83) readonlyElement (position 210:68 210:83)) ()) (
+              (literal (position 210:102 210:103) 0)))
+            (intersection-type (position 210:45 210:67)
+              (user-defined-type (position 210:45 210:56) xml (position 210:45 210:48) Element (position 210:49 210:56))
+              (value-type (position 210:59 210:67) readonly))))))
+      (var-def (position 211:5 211:74)
+        (variable (position 211:5 211:74) readonlyNameFailure (position 211:12 211:31) (type
+          (union-type (position 211:5 211:11)
+            (error-type (position 211:5 211:10))
+            (value-type (position 211:10 211:11) null))) (expr
+          (trap-expr (position 211:34 211:73)
+            (invocation (position 211:39 211:73) setName (position 211:55 211:62) expr:
+              (simple-var-ref (position 211:39 211:54) readonlyElement (position 211:39 211:54)) (
+              (literal (position 211:63 211:72) changed)))))))
+      (var-def (position 212:5 212:79)
+        (variable (position 212:5 212:79) readonlyChildFailure (position 212:12 212:32) (type
+          (union-type (position 212:5 212:11)
+            (error-type (position 212:5 212:10))
+            (value-type (position 212:10 212:11) null))) (expr
+          (trap-expr (position 212:35 212:78)
+            (invocation (position 212:40 212:78) setChildren (position 212:56 212:67) expr:
+              (simple-var-ref (position 212:40 212:55) readonlyElement (position 212:40 212:55)) (
+              (literal (position 212:68 212:77) changed)))))))
+      (var-def (position 213:5 213:74)
+        (variable (position 213:5 213:74) nestedReadonlyFailure (position 213:12 213:33) (type
+          (union-type (position 213:5 213:11)
+            (error-type (position 213:5 213:10))
+            (value-type (position 213:10 213:11) null))) (expr
+          (trap-expr (position 213:36 213:73)
+            (invocation (position 213:41 213:73) setName (position 213:55 213:62) expr:
+              (simple-var-ref (position 213:41 213:54) readonlyChild (position 213:41 213:54)) (
+              (literal (position 213:63 213:72) changed)))))))
+      (var-def (position 214:5 214:70)
+        (variable (position 214:5 214:70) readonlyAttributes (position 214:17 214:35) (type
+          (constrained-type (position 214:5 214:16)
+            (builtin-ref-type (position 214:5 214:16) map)
+            (value-type (position 214:9 214:15) string))) (expr
+          (invocation (position 214:38 214:69) getAttributes (position 214:54 214:67) expr:
+            (simple-var-ref (position 214:38 214:53) readonlyElement (position 214:38 214:53)) ()))))
+      (var-def (position 215:5 215:92)
+        (variable (position 215:5 215:92) readonlyAttributeFailure (position 215:12 215:36) (type
+          (union-type (position 215:5 215:11)
+            (error-type (position 215:5 215:10))
+            (value-type (position 215:10 215:11) null))) (expr
+          (trap-expr (position 215:39 215:91)
+            (invocation (position 215:44 215:91) setAttribute (position 215:44 215:56) (
+              (simple-var-ref (position 215:57 215:75) readonlyAttributes (position 215:57 215:75))
+              (literal (position 215:77 215:83) safe)
+              (literal (position 215:85 215:90) yes)))))))
+      (expression-stmt (position 216:5 216:46)
+        (invocation (position 216:5 216:45) io (position 216:5 216:7) println (position 216:8 216:15) (
+          (type-test-expr is (position 216:16 216:44)
+            (simple-var-ref (position 216:16 216:35) readonlyNameFailure (position 216:16 216:35))
+            (error-type (position 216:39 216:44))))))
+      (expression-stmt (position 217:5 217:51)
+        (invocation (position 217:5 217:50) io (position 217:5 217:7) println (position 217:8 217:15) (
+          (type-test-expr is (position 217:16 217:49)
+            (simple-var-ref (position 217:16 217:40) readonlyAttributeFailure (position 217:16 217:40))
+            (error-type (position 217:44 217:49))))))
+      (expression-stmt (position 218:5 218:47)
+        (invocation (position 218:5 218:46) io (position 218:5 218:7) println (position 218:8 218:15) (
+          (type-test-expr is (position 218:16 218:45)
+            (simple-var-ref (position 218:16 218:36) readonlyChildFailure (position 218:16 218:36))
+            (error-type (position 218:40 218:45))))))
+      (expression-stmt (position 219:5 219:48)
+        (invocation (position 219:5 219:47) io (position 219:5 219:7) println (position 219:8 219:15) (
+          (type-test-expr is (position 219:16 219:46)
+            (simple-var-ref (position 219:16 219:37) nestedReadonlyFailure (position 219:16 219:37))
+            (error-type (position 219:41 219:46))))))
+      (expression-stmt (position 220:5 220:33)
+        (invocation (position 220:5 220:32) io (position 220:5 220:7) println (position 220:8 220:15) (
+          (simple-var-ref (position 220:16 220:31) readonlyElement (position 220:16 220:31)))))
+      (var-def (position 222:5 222:122)
+        (variable (position 222:5 222:122) readonlyReachability (position 222:9 222:29) (type
+          (value-type (position 222:5 222:8) xml)) (expr
+          (xml-template-literal (position 222:32 222:121)
             (template-string "<p:wrapper xmlns:p=\"urn:readonly\" id=\"reachable\"><nested/>")
             (xml-template-content-insertion
-              (simple-var-ref emptyInsertion))
+              (simple-var-ref (position 222:93 222:107) emptyInsertion (position 222:93 222:107)))
             (template-string "</p:wrapper>")))))
-      (var-def
-        (variable reachableRoot (type
-          (intersection-type
-            (user-defined-type xml Element)
-            (value-type readonly))) (expr
-          (type-conversion-expr
-            (simple-var-ref readonlyReachability)
-            (intersection-type
-              (user-defined-type xml Element)
-              (value-type readonly))))))
-      (var-def
-        (variable reachableChild (type
-          (intersection-type
-            (user-defined-type xml Element)
-            (value-type readonly))) (expr
-          (type-conversion-expr
-            (invocation get expr:
-              (invocation getChildren expr:
-                (simple-var-ref reachableRoot) ()) (
-              (literal 0)))
-            (intersection-type
-              (user-defined-type xml Element)
-              (value-type readonly))))))
-      (var-def
-        (variable reachableNameFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setName expr:
-              (simple-var-ref reachableRoot) (
-              (literal changed)))))))
-      (var-def
-        (variable reachableChildrenFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setChildren expr:
-              (simple-var-ref reachableChild) (
-              (literal changed)))))))
-      (var-def
-        (variable reachableAttributeFailure (type
-          (union-type
-            (error-type)
-            (value-type null))) (expr
-          (trap-expr
-            (invocation setAttribute (
-              (invocation getAttributes expr:
-                (simple-var-ref reachableRoot) ())
-              (literal id)
-              (literal changed)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref reachableNameFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref reachableAttributeFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref reachableChildrenFailure)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref readonlyReachability))))))
-  (function setAttribute (
-    (variable attributes (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type string))))
-    (variable name (type
-      (value-type string)))
-    (variable value (type
-      (value-type string)))) (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref attributes)
-          (simple-var-ref name))
-        (simple-var-ref value)))))
+      (var-def (position 223:1 223:85)
+        (variable (position 223:1 223:85) reachableRoot (position 223:24 223:37) (type
+          (intersection-type (position 223:1 223:23)
+            (user-defined-type (position 223:1 223:12) xml (position 223:1 223:4) Element (position 223:5 223:12))
+            (value-type (position 223:15 223:23) readonly))) (expr
+          (type-conversion-expr (position 223:40 223:84)
+            (simple-var-ref (position 223:64 223:84) readonlyReachability (position 223:64 223:84))
+            (intersection-type (position 223:41 223:63)
+              (user-defined-type (position 223:41 223:52) xml (position 223:41 223:44) Element (position 223:45 223:52))
+              (value-type (position 223:55 223:63) readonly))))))
+      (var-def (position 224:1 224:100)
+        (variable (position 224:1 224:100) reachableChild (position 224:24 224:38) (type
+          (intersection-type (position 224:1 224:23)
+            (user-defined-type (position 224:1 224:12) xml (position 224:1 224:4) Element (position 224:5 224:12))
+            (value-type (position 224:15 224:23) readonly))) (expr
+          (type-conversion-expr (position 224:41 224:99)
+            (invocation (position 224:65 224:99) get (position 224:93 224:96) expr:
+              (invocation (position 224:65 224:92) getChildren (position 224:79 224:90) expr:
+                (simple-var-ref (position 224:65 224:78) reachableRoot (position 224:65 224:78)) ()) (
+              (literal (position 224:97 224:98) 0)))
+            (intersection-type (position 224:42 224:64)
+              (user-defined-type (position 224:42 224:53) xml (position 224:42 224:45) Element (position 224:46 224:53))
+              (value-type (position 224:56 224:64) readonly))))))
+      (var-def (position 225:1 225:69)
+        (variable (position 225:1 225:69) reachableNameFailure (position 225:8 225:28) (type
+          (union-type (position 225:1 225:7)
+            (error-type (position 225:1 225:6))
+            (value-type (position 225:6 225:7) null))) (expr
+          (trap-expr (position 225:31 225:68)
+            (invocation (position 225:36 225:68) setName (position 225:50 225:57) expr:
+              (simple-var-ref (position 225:36 225:49) reachableRoot (position 225:36 225:49)) (
+              (literal (position 225:58 225:67) changed)))))))
+      (var-def (position 226:1 226:78)
+        (variable (position 226:1 226:78) reachableChildrenFailure (position 226:8 226:32) (type
+          (union-type (position 226:1 226:7)
+            (error-type (position 226:1 226:6))
+            (value-type (position 226:6 226:7) null))) (expr
+          (trap-expr (position 226:35 226:77)
+            (invocation (position 226:40 226:77) setChildren (position 226:55 226:66) expr:
+              (simple-var-ref (position 226:40 226:54) reachableChild (position 226:40 226:54)) (
+              (literal (position 226:67 226:76) changed)))))))
+      (var-def (position 227:1 227:102)
+        (variable (position 227:1 227:102) reachableAttributeFailure (position 227:8 227:33) (type
+          (union-type (position 227:1 227:7)
+            (error-type (position 227:1 227:6))
+            (value-type (position 227:6 227:7) null))) (expr
+          (trap-expr (position 227:36 227:101)
+            (invocation (position 227:41 227:101) setAttribute (position 227:41 227:53) (
+              (invocation (position 227:54 227:83) getAttributes (position 227:68 227:81) expr:
+                (simple-var-ref (position 227:54 227:67) reachableRoot (position 227:54 227:67)) ())
+              (literal (position 227:85 227:89) id)
+              (literal (position 227:91 227:100) changed)))))))
+      (expression-stmt (position 228:1 228:43)
+        (invocation (position 228:1 228:42) io (position 228:1 228:3) println (position 228:4 228:11) (
+          (type-test-expr is (position 228:12 228:41)
+            (simple-var-ref (position 228:12 228:32) reachableNameFailure (position 228:12 228:32))
+            (error-type (position 228:36 228:41))))))
+      (expression-stmt (position 229:1 229:48)
+        (invocation (position 229:1 229:47) io (position 229:1 229:3) println (position 229:4 229:11) (
+          (type-test-expr is (position 229:12 229:46)
+            (simple-var-ref (position 229:12 229:37) reachableAttributeFailure (position 229:12 229:37))
+            (error-type (position 229:41 229:46))))))
+      (expression-stmt (position 230:1 230:47)
+        (invocation (position 230:1 230:46) io (position 230:1 230:3) println (position 230:4 230:11) (
+          (type-test-expr is (position 230:12 230:45)
+            (simple-var-ref (position 230:12 230:36) reachableChildrenFailure (position 230:12 230:36))
+            (error-type (position 230:40 230:45))))))
+      (expression-stmt (position 231:1 231:34)
+        (invocation (position 231:1 231:33) io (position 231:1 231:3) println (position 231:4 231:11) (
+          (simple-var-ref (position 231:12 231:32) readonlyReachability (position 231:12 231:32)))))))
+  (function (position 231:120 235:28) setAttribute (position 234:6 234:18) (
+    (variable (position 234:19 234:41) attributes (position 234:31 234:41) (type
+      (constrained-type (position 234:19 234:30)
+        (builtin-ref-type (position 234:19 234:30) map)
+        (value-type (position 234:23 234:29) string))))
+    (variable (position 234:43 234:54) name (position 234:50 234:54) (type
+      (value-type (position 234:43 234:49) string)))
+    (variable (position 234:56 234:68) value (position 234:63 234:68) (type
+      (value-type (position 234:56 234:62) string)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 234:70 235:28)
+      (assignment (position 235:1 235:26)
+        (index-based-access (position 235:1 235:17)
+          (simple-var-ref (position 235:1 235:11) attributes (position 235:1 235:11))
+          (simple-var-ref (position 235:12 235:16) name (position 235:12 235:16)))
+        (simple-var-ref (position 235:20 235:25) value (position 235:20 235:25))))))

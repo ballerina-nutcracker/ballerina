@@ -1,34 +1,38 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Inc
-    (record-type
-      (field next
-        (union-type
-          (record-type)
-          (value-type null)))))
-  (type-definition Node
-    (record-type
-      (field next
-        (union-type
-          (user-defined-type Node)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (user-defined-type Node)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal next)
-              (mapping-constructor-expr
-                (key-value
-                  (literal next)
-                  (literal <nil>))))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref n)
-              (literal next))
-            (user-defined-type Node))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Inc (position 19:6 19:9)
+    (record-type (position 19:10 21:3)
+      (field (position 20:5 20:21) next
+        (union-type (position 20:5 20:15)
+          (record-type (position 20:5 20:14))
+          (value-type (position 20:14 20:15) null)))))
+  (type-definition (position 23:1 26:4) Node (position 23:6 23:10)
+    (record-type (position 23:11 26:3)
+      (user-defined-type (position 24:6 24:9) Inc (position 24:6 24:9))
+      (field (position 25:5 25:16) next
+        (union-type (position 25:5 25:10)
+          (user-defined-type (position 25:5 25:9) Node (position 25:5 25:9))
+          (value-type (position 25:9 25:10) null)))))
+  (function (position 28:1 31:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 31:2)
+      (var-def (position 29:5 29:33)
+        (variable (position 29:5 29:33) n (position 29:10 29:11) (type
+          (user-defined-type (position 29:5 29:9) Node (position 29:5 29:9))) (expr
+          (mapping-constructor-expr (position 29:14 29:32)
+            (key-value (position 29:15 29:31)
+              (key (position 29:15 29:19)
+                (literal (position 29:15 29:19) next))
+              (mapping-constructor-expr (position 29:21 29:31)
+                (key-value (position 29:22 29:30)
+                  (key (position 29:22 29:26)
+                    (literal (position 29:22 29:26) next))
+                  (literal (position 29:28 29:30) <nil>))))))))
+      (expression-stmt (position 30:5 30:32)
+        (invocation (position 30:5 30:31) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (type-test-expr is (position 30:16 30:30)
+            (index-based-access (position 30:16 30:22)
+              (simple-var-ref (position 30:16 30:17) n (position 30:16 30:17))
+              (literal (position 30:16 30:22) next))
+            (user-defined-type (position 30:26 30:30) Node (position 30:26 30:30)))))))))

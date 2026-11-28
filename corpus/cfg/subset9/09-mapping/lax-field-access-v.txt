@@ -1,388 +1,403 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable j (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (mapping-constructor-expr
-              (key-value
-                (literal b)
-                (literal 3))))
-          (key-value
-            (literal presentNil)
-            (literal <nil>))))))
-    (var-def
-      (variable required (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access a
-          (simple-var-ref j)))))
-    (type-test-expr is
-      (simple-var-ref required)
-      (builtin-ref-type json))
+    (var-def (position 54:5 54:42)
+      (variable (position 54:5 54:42) j (position 54:10 54:11) (type
+        (builtin-ref-type (position 54:5 54:9) json)) (expr
+        (mapping-constructor-expr (position 54:14 54:41)
+          (key-value (position 54:15 54:24)
+            (key (position 54:15 54:16)
+              (literal (position 54:15 54:16) a))
+            (mapping-constructor-expr (position 54:18 54:24)
+              (key-value (position 54:19 54:23)
+                (key (position 54:19 54:20)
+                  (literal (position 54:19 54:20) b))
+                (literal (position 54:22 54:23) 3))))
+          (key-value (position 54:26 54:40)
+            (key (position 54:26 54:36)
+              (literal (position 54:26 54:36) presentNil))
+            (literal (position 54:38 54:40) <nil>))))))
+    (var-def (position 56:5 56:31)
+      (variable (position 56:5 56:31) required (position 56:16 56:24) (type
+        (union-type (position 56:5 56:15)
+          (builtin-ref-type (position 56:5 56:9) json)
+          (error-type (position 56:10 56:15)))) (expr
+        (field-based-access (position 56:27 56:30) a (position 56:29 56:30)
+          (simple-var-ref (position 56:27 56:28) j (position 56:27 56:28))))))
+    (type-test-expr is (position 57:8 57:24)
+      (simple-var-ref (position 57:8 57:16) required (position 57:8 57:16))
+      (builtin-ref-type (position 57:20 57:24) json))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref required))))
+    (expression-stmt (position 58:9 58:30)
+      (invocation (position 58:9 58:29) io (position 58:9 58:11) println (position 58:12 58:19) (
+        (simple-var-ref (position 58:20 58:28) required (position 58:20 58:28)))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable nested (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access b
-          (field-based-access a
-            (simple-var-ref j))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nested))))
-    (var-def
-      (variable parenthesized (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access b
-          (field-based-access a
-            (simple-var-ref j))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref parenthesized))))
-    (var-def
-      (variable outerMap (type
-        (constrained-type
-          (builtin-ref-type map)
-          (builtin-ref-type json))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (mapping-constructor-expr
-              (key-value
-                (literal b)
-                (literal 4))))))))
-    (var-def
-      (variable nestedMap (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access b
-          (field-based-access a
-            (simple-var-ref outerMap))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nestedMap))))
-    (var-def
-      (variable getMap (type
-        (constrained-type
-          (builtin-ref-type map)
-          (union-type
-            (value-type int)
-            (value-type null)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal present)
-            (literal 7))
-          (key-value
-            (literal nilValue)
-            (literal <nil>))))))
-    (var-def
-      (variable getPresent (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation map get (
-          (simple-var-ref getMap)
-          (literal present))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref getPresent))))
-    (var-def
-      (variable getNil (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type null))
-          (error-type))) (expr
-        (trap-expr
-          (invocation lang.map get (
-            (simple-var-ref getMap)
-            (literal nilValue)))))))
-    (type-test-expr is
-      (simple-var-ref getNil)
-      (value-type null))
+    (var-def (position 61:5 61:31)
+      (variable (position 61:5 61:31) nested (position 61:16 61:22) (type
+        (union-type (position 61:5 61:15)
+          (builtin-ref-type (position 61:5 61:9) json)
+          (error-type (position 61:10 61:15)))) (expr
+        (field-based-access (position 61:25 61:30) b (position 61:29 61:30)
+          (field-based-access (position 61:25 61:28) a (position 61:27 61:28)
+            (simple-var-ref (position 61:25 61:26) j (position 61:25 61:26)))))))
+    (expression-stmt (position 62:5 62:24)
+      (invocation (position 62:5 62:23) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (simple-var-ref (position 62:16 62:22) nested (position 62:16 62:22)))))
+    (var-def (position 64:5 64:40)
+      (variable (position 64:5 64:40) parenthesized (position 64:16 64:29) (type
+        (union-type (position 64:5 64:15)
+          (builtin-ref-type (position 64:5 64:9) json)
+          (error-type (position 64:10 64:15)))) (expr
+        (field-based-access (position 64:32 64:39) b (position 64:38 64:39)
+          (field-based-access (position 64:33 64:36) a (position 64:35 64:36)
+            (simple-var-ref (position 64:33 64:34) j (position 64:33 64:34)))))))
+    (expression-stmt (position 65:5 65:31)
+      (invocation (position 65:5 65:30) io (position 65:5 65:7) println (position 65:8 65:15) (
+        (simple-var-ref (position 65:16 65:29) parenthesized (position 65:16 65:29)))))
+    (var-def (position 67:5 67:38)
+      (variable (position 67:5 67:38) outerMap (position 67:15 67:23) (type
+        (constrained-type (position 67:5 67:14)
+          (builtin-ref-type (position 67:5 67:14) map)
+          (builtin-ref-type (position 67:9 67:13) json))) (expr
+        (mapping-constructor-expr (position 67:26 67:37)
+          (key-value (position 67:27 67:36)
+            (key (position 67:27 67:28)
+              (literal (position 67:27 67:28) a))
+            (mapping-constructor-expr (position 67:30 67:36)
+              (key-value (position 67:31 67:35)
+                (key (position 67:31 67:32)
+                  (literal (position 67:31 67:32) b))
+                (literal (position 67:34 67:35) 4))))))))
+    (var-def (position 68:5 68:41)
+      (variable (position 68:5 68:41) nestedMap (position 68:16 68:25) (type
+        (union-type (position 68:5 68:15)
+          (builtin-ref-type (position 68:5 68:9) json)
+          (error-type (position 68:10 68:15)))) (expr
+        (field-based-access (position 68:28 68:40) b (position 68:39 68:40)
+          (field-based-access (position 68:28 68:38) a (position 68:37 68:38)
+            (simple-var-ref (position 68:28 68:36) outerMap (position 68:28 68:36)))))))
+    (expression-stmt (position 69:5 69:27)
+      (invocation (position 69:5 69:26) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (simple-var-ref (position 69:16 69:25) nestedMap (position 69:16 69:25)))))
+    (var-def (position 71:5 71:51)
+      (variable (position 71:5 71:51) getMap (position 71:15 71:21) (type
+        (constrained-type (position 71:5 71:14)
+          (builtin-ref-type (position 71:5 71:14) map)
+          (union-type (position 71:9 71:13)
+            (value-type (position 71:9 71:12) int)
+            (value-type (position 71:12 71:13) null)))) (expr
+        (mapping-constructor-expr (position 71:24 71:50)
+          (key-value (position 71:25 71:35)
+            (key (position 71:25 71:32)
+              (literal (position 71:25 71:32) present))
+            (literal (position 71:34 71:35) 7))
+          (key-value (position 71:37 71:49)
+            (key (position 71:37 71:45)
+              (literal (position 71:37 71:45) nilValue))
+            (literal (position 71:47 71:49) <nil>))))))
+    (var-def (position 72:5 72:50)
+      (variable (position 72:5 72:50) getPresent (position 72:10 72:20) (type
+        (union-type (position 72:5 72:9)
+          (value-type (position 72:5 72:8) int)
+          (value-type (position 72:8 72:9) null))) (expr
+        (invocation (position 72:23 72:49) map (position 72:23 72:26) get (position 72:27 72:30) (
+          (simple-var-ref (position 72:31 72:37) getMap (position 72:31 72:37))
+          (literal (position 72:39 72:48) present))))))
+    (expression-stmt (position 73:5 73:28)
+      (invocation (position 73:5 73:27) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (simple-var-ref (position 73:16 73:26) getPresent (position 73:16 73:26)))))
+    (var-def (position 74:5 74:53)
+      (variable (position 74:5 74:53) getNil (position 74:16 74:22) (type
+        (union-type (position 74:5 74:15)
+          (union-type (position 74:5 74:9)
+            (value-type (position 74:5 74:8) int)
+            (value-type (position 74:8 74:9) null))
+          (error-type (position 74:10 74:15)))) (expr
+        (trap-expr (position 74:25 74:52)
+          (invocation (position 74:30 74:52) lang.map (position 74:30 74:52) get (position 74:37 74:40) (
+            (simple-var-ref (position 74:30 74:36) getMap (position 74:30 74:36))
+            (literal (position 74:41 74:51) nilValue)))))))
+    (type-test-expr is (position 75:8 75:20)
+      (simple-var-ref (position 75:8 75:14) getNil (position 75:8 75:14))
+      (value-type (position 75:18 75:20) null))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal map get present nil))))
+    (expression-stmt (position 76:9 76:43)
+      (invocation (position 76:9 76:42) io (position 76:9 76:11) println (position 76:12 76:19) (
+        (literal (position 76:20 76:41) map get present nil))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (var-def
-      (variable getMissing (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type null))
-          (error-type))) (expr
-        (trap-expr
-          (invocation lang.map get (
-            (simple-var-ref getMap)
-            (literal missing)))))))
-    (type-test-expr is
-      (simple-var-ref getMissing)
-      (error-type))
+    (var-def (position 78:5 78:56)
+      (variable (position 78:5 78:56) getMissing (position 78:16 78:26) (type
+        (union-type (position 78:5 78:15)
+          (union-type (position 78:5 78:9)
+            (value-type (position 78:5 78:8) int)
+            (value-type (position 78:8 78:9) null))
+          (error-type (position 78:10 78:15)))) (expr
+        (trap-expr (position 78:29 78:55)
+          (invocation (position 78:34 78:55) lang.map (position 78:34 78:55) get (position 78:41 78:44) (
+            (simple-var-ref (position 78:34 78:40) getMap (position 78:34 78:40))
+            (literal (position 78:45 78:54) missing)))))))
+    (type-test-expr is (position 79:8 79:27)
+      (simple-var-ref (position 79:8 79:18) getMissing (position 79:8 79:18))
+      (error-type (position 79:22 79:27)))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (literal map get missing error))))
+    (expression-stmt (position 80:9 80:45)
+      (invocation (position 80:9 80:44) io (position 80:9 80:11) println (position 80:12 80:19) (
+        (literal (position 80:20 80:43) map get missing error))))
   )
   (bb6 (bb5 bb4) (bb7 bb8)
-    (var-def
-      (variable optionalPresent (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (optional-field-based-access a
-          (simple-var-ref j)))))
-    (type-test-expr is
-      (simple-var-ref optionalPresent)
-      (builtin-ref-type json))
+    (var-def (position 83:5 83:39)
+      (variable (position 83:5 83:39) optionalPresent (position 83:16 83:31) (type
+        (union-type (position 83:5 83:15)
+          (builtin-ref-type (position 83:5 83:9) json)
+          (error-type (position 83:10 83:15)))) (expr
+        (optional-field-based-access (position 83:34 83:38) a (position 83:37 83:38)
+          (simple-var-ref (position 83:34 83:35) j (position 83:34 83:35))))))
+    (type-test-expr is (position 84:8 84:31)
+      (simple-var-ref (position 84:8 84:23) optionalPresent (position 84:8 84:23))
+      (builtin-ref-type (position 84:27 84:31) json))
   )
   (bb7 (bb6) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref optionalPresent))))
+    (expression-stmt (position 85:9 85:37)
+      (invocation (position 85:9 85:36) io (position 85:9 85:11) println (position 85:12 85:19) (
+        (simple-var-ref (position 85:20 85:35) optionalPresent (position 85:20 85:35)))))
   )
   (bb8 (bb7 bb6) (bb9 bb10)
-    (expression-stmt
-      (invocation printError (
-        (literal required missing)
-        (field-based-access missing
-          (simple-var-ref j)))))
-    (expression-stmt
-      (invocation printNil (
-        (literal optional missing)
-        (optional-field-based-access missing
-          (simple-var-ref j)))))
-    (var-def
-      (variable presentNil (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access presentNil
-          (simple-var-ref j)))))
-    (type-test-expr is
-      (simple-var-ref presentNil)
-      (value-type null))
+    (expression-stmt (position 88:5 88:47)
+      (invocation (position 88:5 88:46) printError (position 88:5 88:15) (
+        (literal (position 88:16 88:34) required missing)
+        (field-based-access (position 88:36 88:45) missing (position 88:38 88:45)
+          (simple-var-ref (position 88:36 88:37) j (position 88:36 88:37))))))
+    (expression-stmt (position 89:5 89:46)
+      (invocation (position 89:5 89:45) printNil (position 89:5 89:13) (
+        (literal (position 89:14 89:32) optional missing)
+        (optional-field-based-access (position 89:34 89:44) missing (position 89:37 89:44)
+          (simple-var-ref (position 89:34 89:35) j (position 89:34 89:35))))))
+    (var-def (position 91:5 91:42)
+      (variable (position 91:5 91:42) presentNil (position 91:16 91:26) (type
+        (union-type (position 91:5 91:15)
+          (builtin-ref-type (position 91:5 91:9) json)
+          (error-type (position 91:10 91:15)))) (expr
+        (field-based-access (position 91:29 91:41) presentNil (position 91:31 91:41)
+          (simple-var-ref (position 91:29 91:30) j (position 91:29 91:30))))))
+    (type-test-expr is (position 92:8 92:24)
+      (simple-var-ref (position 92:8 92:18) presentNil (position 92:8 92:18))
+      (value-type (position 92:22 92:24) null))
   )
   (bb9 (bb8) (bb10)
-    (expression-stmt
-      (invocation io println (
-        (literal required present nil))))
+    (expression-stmt (position 93:9 93:44)
+      (invocation (position 93:9 93:43) io (position 93:9 93:11) println (position 93:12 93:19) (
+        (literal (position 93:20 93:42) required present nil))))
   )
   (bb10 (bb9 bb8) (bb11 bb12)
-    (type-test-expr is
-      (field-based-access absent
-        (simple-var-ref j))
-      (error-type))
+    (type-test-expr is (position 95:8 95:25)
+      (field-based-access (position 95:8 95:16) absent (position 95:10 95:16)
+        (simple-var-ref (position 95:8 95:9) j (position 95:8 95:9)))
+      (error-type (position 95:20 95:25)))
   )
   (bb11 (bb10) (bb12)
-    (expression-stmt
-      (invocation io println (
-        (literal required absent differs))))
+    (expression-stmt (position 96:9 96:47)
+      (invocation (position 96:9 96:46) io (position 96:9 96:11) println (position 96:12 96:19) (
+        (literal (position 96:20 96:45) required absent differs))))
   )
   (bb12 (bb11 bb10) ()
-    (var-def
-      (variable nilReceiver (type
-        (builtin-ref-type json)) (expr
-        (literal <nil>))))
-    (expression-stmt
-      (invocation printError (
-        (literal required nil receiver)
-        (field-based-access value
-          (simple-var-ref nilReceiver)))))
-    (expression-stmt
-      (invocation printNil (
-        (literal optional nil receiver)
-        (optional-field-based-access value
-          (simple-var-ref nilReceiver)))))
-    (var-def
-      (variable scalarReceiver (type
-        (builtin-ref-type json)) (expr
-        (literal 1))))
-    (expression-stmt
-      (invocation printError (
-        (literal required non-mapping receiver)
-        (field-based-access value
-          (simple-var-ref scalarReceiver)))))
-    (expression-stmt
-      (invocation printError (
-        (literal optional non-mapping receiver)
-        (optional-field-based-access value
-          (simple-var-ref scalarReceiver)))))
-    (expression-stmt
-      (invocation printError (
-        (literal propagated earlier error)
-        (field-based-access next
-          (field-based-access missing
-            (simple-var-ref j))))))
-    (var-def
-      (variable openJSON (type
-        (user-defined-type OpenJSONRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal required)
-            (literal 1))
-          (key-value
-            (literal nested)
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (literal 12))))))))
-    (var-def
-      (variable openJSONRequired (type
-        (builtin-ref-type json)) (expr
-        (field-based-access required
-          (simple-var-ref openJSON)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref openJSONRequired))))
-    (var-def
-      (variable openJSONMap (type
-        (constrained-type
-          (builtin-ref-type map)
-          (builtin-ref-type json))) (expr
-        (simple-var-ref openJSON))))
-    (var-def
-      (variable openJSONValue (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access value
-          (field-based-access nested
-            (simple-var-ref openJSONMap))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref openJSONValue))))
-    (var-def
-      (variable evaluatedOnce (type
-        (union-type
-          (builtin-ref-type json)
-          (error-type))) (expr
-        (field-based-access value
-          (invocation receiver ())))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref evaluatedOnce))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref evaluations))))
-    (var-def
-      (variable user (type
-        (builtin-ref-type json)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Tharmigan))
-          (key-value
-            (literal age)
-            (literal 30))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access name
-          (simple-var-ref user)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access age
-          (simple-var-ref user)))))
-    (expression-stmt
-      (invocation strictAccesses ()))
+    (var-def (position 99:5 99:27)
+      (variable (position 99:5 99:27) nilReceiver (position 99:10 99:21) (type
+        (builtin-ref-type (position 99:5 99:9) json)) (expr
+        (literal (position 99:24 99:26) <nil>))))
+    (expression-stmt (position 100:5 100:60)
+      (invocation (position 100:5 100:59) printError (position 100:5 100:15) (
+        (literal (position 100:16 100:39) required nil receiver)
+        (field-based-access (position 100:41 100:58) value (position 100:53 100:58)
+          (simple-var-ref (position 100:41 100:52) nilReceiver (position 100:41 100:52))))))
+    (expression-stmt (position 101:5 101:59)
+      (invocation (position 101:5 101:58) printNil (position 101:5 101:13) (
+        (literal (position 101:14 101:37) optional nil receiver)
+        (optional-field-based-access (position 101:39 101:57) value (position 101:52 101:57)
+          (simple-var-ref (position 101:39 101:50) nilReceiver (position 101:39 101:50))))))
+    (var-def (position 103:5 103:29)
+      (variable (position 103:5 103:29) scalarReceiver (position 103:10 103:24) (type
+        (builtin-ref-type (position 103:5 103:9) json)) (expr
+        (literal (position 103:27 103:28) 1))))
+    (expression-stmt (position 104:5 104:71)
+      (invocation (position 104:5 104:70) printError (position 104:5 104:15) (
+        (literal (position 104:16 104:47) required non-mapping receiver)
+        (field-based-access (position 104:49 104:69) value (position 104:64 104:69)
+          (simple-var-ref (position 104:49 104:63) scalarReceiver (position 104:49 104:63))))))
+    (expression-stmt (position 105:5 105:72)
+      (invocation (position 105:5 105:71) printError (position 105:5 105:15) (
+        (literal (position 105:16 105:47) optional non-mapping receiver)
+        (optional-field-based-access (position 105:49 105:70) value (position 105:65 105:70)
+          (simple-var-ref (position 105:49 105:63) scalarReceiver (position 105:49 105:63))))))
+    (expression-stmt (position 107:5 107:60)
+      (invocation (position 107:5 107:59) printError (position 107:5 107:15) (
+        (literal (position 107:16 107:42) propagated earlier error)
+        (field-based-access (position 107:44 107:58) next (position 107:54 107:58)
+          (field-based-access (position 107:44 107:53) missing (position 107:46 107:53)
+            (simple-var-ref (position 107:44 107:45) j (position 107:44 107:45)))))))
+    (var-def (position 109:5 109:68)
+      (variable (position 109:5 109:68) openJSON (position 109:20 109:28) (type
+        (user-defined-type (position 109:5 109:19) OpenJSONRecord (position 109:5 109:19))) (expr
+        (mapping-constructor-expr (position 109:31 109:67)
+          (key-value (position 109:32 109:43)
+            (key (position 109:32 109:40)
+              (literal (position 109:32 109:40) required))
+            (literal (position 109:42 109:43) 1))
+          (key-value (position 109:45 109:66)
+            (key (position 109:45 109:53)
+              (literal (position 109:45 109:53) nested))
+            (mapping-constructor-expr (position 109:55 109:66)
+              (key-value (position 109:56 109:65)
+                (key (position 109:56 109:61)
+                  (literal (position 109:56 109:61) value))
+                (literal (position 109:63 109:65) 12))))))))
+    (var-def (position 110:5 110:47)
+      (variable (position 110:5 110:47) openJSONRequired (position 110:10 110:26) (type
+        (builtin-ref-type (position 110:5 110:9) json)) (expr
+        (field-based-access (position 110:29 110:46) required (position 110:38 110:46)
+          (simple-var-ref (position 110:29 110:37) openJSON (position 110:29 110:37))))))
+    (expression-stmt (position 111:5 111:34)
+      (invocation (position 111:5 111:33) io (position 111:5 111:7) println (position 111:8 111:15) (
+        (simple-var-ref (position 111:16 111:32) openJSONRequired (position 111:16 111:32)))))
+    (var-def (position 112:5 112:38)
+      (variable (position 112:5 112:38) openJSONMap (position 112:15 112:26) (type
+        (constrained-type (position 112:5 112:14)
+          (builtin-ref-type (position 112:5 112:14) map)
+          (builtin-ref-type (position 112:9 112:13) json))) (expr
+        (simple-var-ref (position 112:29 112:37) openJSON (position 112:29 112:37)))))
+    (var-def (position 113:5 113:57)
+      (variable (position 113:5 113:57) openJSONValue (position 113:16 113:29) (type
+        (union-type (position 113:5 113:15)
+          (builtin-ref-type (position 113:5 113:9) json)
+          (error-type (position 113:10 113:15)))) (expr
+        (field-based-access (position 113:32 113:56) value (position 113:51 113:56)
+          (field-based-access (position 113:32 113:50) nested (position 113:44 113:50)
+            (simple-var-ref (position 113:32 113:43) openJSONMap (position 113:32 113:43)))))))
+    (expression-stmt (position 114:5 114:31)
+      (invocation (position 114:5 114:30) io (position 114:5 114:7) println (position 114:8 114:15) (
+        (simple-var-ref (position 114:16 114:29) openJSONValue (position 114:16 114:29)))))
+    (var-def (position 116:5 116:49)
+      (variable (position 116:5 116:49) evaluatedOnce (position 116:16 116:29) (type
+        (union-type (position 116:5 116:15)
+          (builtin-ref-type (position 116:5 116:9) json)
+          (error-type (position 116:10 116:15)))) (expr
+        (field-based-access (position 116:32 116:48) value (position 116:43 116:48)
+          (invocation (position 116:32 116:42) receiver (position 116:32 116:40) ())))))
+    (expression-stmt (position 117:5 117:31)
+      (invocation (position 117:5 117:30) io (position 117:5 117:7) println (position 117:8 117:15) (
+        (simple-var-ref (position 117:16 117:29) evaluatedOnce (position 117:16 117:29)))))
+    (expression-stmt (position 118:5 118:29)
+      (invocation (position 118:5 118:28) io (position 118:5 118:7) println (position 118:8 118:15) (
+        (simple-var-ref (position 118:16 118:27) evaluations (position 118:16 118:27)))))
+    (var-def (position 120:5 123:7)
+      (variable (position 120:5 123:7) user (position 120:10 120:14) (type
+        (builtin-ref-type (position 120:5 120:9) json)) (expr
+        (mapping-constructor-expr (position 120:17 123:6)
+          (key-value (position 121:9 121:26)
+            (key (position 121:9 121:13)
+              (literal (position 121:9 121:13) name))
+            (literal (position 121:15 121:26) Tharmigan))
+          (key-value (position 122:9 122:16)
+            (key (position 122:9 122:12)
+              (literal (position 122:9 122:12) age))
+            (literal (position 122:14 122:16) 30))))))
+    (expression-stmt (position 124:5 124:27)
+      (invocation (position 124:5 124:26) io (position 124:5 124:7) println (position 124:8 124:15) (
+        (field-based-access (position 124:16 124:25) name (position 124:21 124:25)
+          (simple-var-ref (position 124:16 124:20) user (position 124:16 124:20))))))
+    (expression-stmt (position 125:5 125:26)
+      (invocation (position 125:5 125:25) io (position 125:5 125:7) println (position 125:8 125:15) (
+        (field-based-access (position 125:16 125:24) age (position 125:21 125:24)
+          (simple-var-ref (position 125:16 125:20) user (position 125:16 125:20))))))
+    (expression-stmt (position 127:5 127:22)
+      (invocation (position 127:5 127:21) strictAccesses (position 127:5 127:19) ()))
   )
 )
 (printError
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref value)
-      (error-type))
+    (type-test-expr is (position 28:8 28:22)
+      (simple-var-ref (position 28:8 28:13) value (position 28:8 28:13))
+      (error-type (position 28:17 28:22)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref label))))
+    (expression-stmt (position 29:9 29:27)
+      (invocation (position 29:9 29:26) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (simple-var-ref (position 29:20 29:25) label (position 29:20 29:25)))))
   )
   (bb2 (bb1 bb0) ())
 )
 (printNil
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref value)
-      (value-type null))
+    (type-test-expr is (position 34:8 34:19)
+      (simple-var-ref (position 34:8 34:13) value (position 34:8 34:13))
+      (value-type (position 34:17 34:19) null))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref label))))
+    (expression-stmt (position 35:9 35:27)
+      (invocation (position 35:9 35:26) io (position 35:9 35:11) println (position 35:12 35:19) (
+        (simple-var-ref (position 35:20 35:25) label (position 35:20 35:25)))))
   )
   (bb2 (bb1 bb0) ())
 )
 (receiver
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref evaluations)
-      (literal 1))
-    (return
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (literal 42))))
+    (compound-assignment (position 23:5 23:22) +
+      (simple-var-ref (position 23:5 23:16) evaluations (position 23:5 23:16))
+      (literal (position 23:20 23:21) 1))
+    (return (position 24:5 24:24)
+      (mapping-constructor-expr (position 24:12 24:23)
+        (key-value (position 24:13 24:22)
+          (key (position 24:13 24:18)
+            (literal (position 24:13 24:18) value))
+          (literal (position 24:20 24:22) 42))))
   )
 )
 (strictAccesses
   (bb0 () ()
-    (var-def
-      (variable rec (type
-        (record-type
-          (field value
-            (value-type int)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 8))))))
-    (var-def
-      (variable recordValue (type
-        (value-type int)) (expr
-        (field-based-access value
-          (simple-var-ref rec)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref recordValue))))
-    (var-def
-      (variable counter (type
-        (user-defined-type Counter)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref counter)))))
-    (var-def
-      (variable openRecord (type
-        (user-defined-type OpenRecord)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal fixed)
-            (literal 10))))))
-    (assignment
-      (field-based-access fixed
-        (simple-var-ref openRecord))
-      (literal 11))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access fixed
-          (simple-var-ref openRecord)))))
+    (var-def (position 131:5 131:46)
+      (variable (position 131:5 131:46) rec (position 131:29 131:32) (type
+        (record-type (position 131:5 131:28)
+          (field (position 131:15 131:25) value
+            (value-type (position 131:15 131:18) int)))) (expr
+        (mapping-constructor-expr (position 131:35 131:45)
+          (key-value (position 131:36 131:44)
+            (key (position 131:36 131:41)
+              (literal (position 131:36 131:41) value))
+            (literal (position 131:43 131:44) 8))))))
+    (var-def (position 132:5 132:33)
+      (variable (position 132:5 132:33) recordValue (position 132:9 132:20) (type
+        (value-type (position 132:5 132:8) int)) (expr
+        (field-based-access (position 132:23 132:32) value (position 132:27 132:32)
+          (simple-var-ref (position 132:23 132:26) rec (position 132:23 132:26))))))
+    (expression-stmt (position 133:5 133:29)
+      (invocation (position 133:5 133:28) io (position 133:5 133:7) println (position 133:8 133:15) (
+        (simple-var-ref (position 133:16 133:27) recordValue (position 133:16 133:27)))))
+    (var-def (position 135:5 135:27)
+      (variable (position 135:5 135:27) counter (position 135:13 135:20) (type
+        (user-defined-type (position 135:5 135:12) Counter (position 135:5 135:12))) (expr
+        (new (position 135:23 135:26) ()))))
+    (expression-stmt (position 136:5 136:31)
+      (invocation (position 136:5 136:30) io (position 136:5 136:7) println (position 136:8 136:15) (
+        (field-based-access (position 136:16 136:29) value (position 136:24 136:29)
+          (simple-var-ref (position 136:16 136:23) counter (position 136:16 136:23))))))
+    (var-def (position 138:5 138:41)
+      (variable (position 138:5 138:41) openRecord (position 138:16 138:26) (type
+        (user-defined-type (position 138:5 138:15) OpenRecord (position 138:5 138:15))) (expr
+        (mapping-constructor-expr (position 138:29 138:40)
+          (key-value (position 138:30 138:39)
+            (key (position 138:30 138:35)
+              (literal (position 138:30 138:35) fixed))
+            (literal (position 138:37 138:39) 10))))))
+    (assignment (position 139:5 139:27)
+      (field-based-access (position 139:5 139:21) fixed (position 139:16 139:21)
+        (simple-var-ref (position 139:5 139:15) openRecord (position 139:5 139:15)))
+      (literal (position 139:24 139:26) 11))
+    (expression-stmt (position 140:5 140:34)
+      (invocation (position 140:5 140:33) io (position 140:5 140:7) println (position 140:8 140:15) (
+        (field-based-access (position 140:16 140:32) fixed (position 140:27 140:32)
+          (simple-var-ref (position 140:16 140:26) openRecord (position 140:16 140:26))))))
   )
 )

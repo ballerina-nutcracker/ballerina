@@ -1,29 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (import-package ballerina lang object (as object))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (union-type
-            (user-defined-type object Iterable)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type null)))))
-      (var-def
-        (variable r (expr
-          (invocation lang.__internal createIntRange (
-            (literal 1)
-            (literal 3)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref r)
-            (user-defined-type object Iterable))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position 18:1 18:31) ballerina (position 18:8 18:18) lang (position 18:18 18:22) object (position 18:23 18:30) (as object (position 18:23 18:30)))
+  (function (position 23:1 28:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 28:2)
+      (var-def (position 24:5 24:30)
+        (variable (position 24:5 24:30) x (position 24:23 24:24) (type
+          (union-type (position 24:5 24:22)
+            (user-defined-type (position 24:5 24:21) object (position 24:5 24:12) Iterable (position 24:13 24:21))
+            (value-type (position 24:21 24:22) null))) (expr
+          (literal (position 24:27 24:29) <nil>))))
+      (expression-stmt (position 25:5 25:25)
+        (invocation (position 25:5 25:24) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:23)
+            (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17))
+            (value-type (position 25:21 25:23) null)))))
+      (var-def (position 26:5 26:21)
+        (variable (position 26:5 26:21) r (position 26:9 26:10) (expr
+          (invocation (position 26:13 26:20) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+            (literal (position 26:13 26:14) 1)
+            (literal (position 26:19 26:20) 3)
+            (literal (position 26:13 26:20) false))))))
+      (expression-stmt (position 27:5 27:39)
+        (invocation (position 27:5 27:38) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:37)
+            (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17))
+            (user-defined-type (position 27:21 27:37) object (position 27:21 27:28) Iterable (position 27:29 27:37)))))))))

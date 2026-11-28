@@ -1,46 +1,47 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 1))))
-    (var-def
-      (variable setter (type
-        (function-type () (
-          (value-type null)))) (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type null))
-            (block-function-body
-              (assignment
-                (simple-var-ref x)
-                (literal changed))))))))
-    (expression-stmt
-      (invocation setter ()))
-    (var-def
-      (variable copy (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (simple-var-ref x))))
-    (type-test-expr is
-      (simple-var-ref copy)
-      (value-type string))
+    (var-def (position 22:5 22:22)
+      (variable (position 22:5 22:22) x (position 22:16 22:17) (type
+        (union-type (position 22:5 22:15)
+          (value-type (position 22:5 22:8) int)
+          (value-type (position 22:9 22:15) string))) (expr
+        (literal (position 22:20 22:21) 1))))
+    (var-def (position 23:5 25:7)
+      (variable (position 23:5 25:7) setter (position 23:17 23:23) (type
+        (function-type (position 23:5 23:16) () (
+          (value-type (position <built-in>) null)))) (expr
+        (lambda (position 23:26 25:6)
+          (function (position 23:26 25:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position <built-in>)
+              (value-type (position <built-in>) null)))
+            (block-function-body (position 23:38 25:6)
+              (assignment (position 24:9 24:23)
+                (simple-var-ref (position 24:9 24:10) x (position 24:9 24:10))
+                (literal (position 24:13 24:22) changed))))))))
+    (expression-stmt (position 26:5 26:14)
+      (invocation (position 26:5 26:13) setter (position 26:5 26:11) ()))
+    (var-def (position 27:5 27:25)
+      (variable (position 27:5 27:25) copy (position 27:16 27:20) (type
+        (union-type (position 27:5 27:15)
+          (value-type (position 27:5 27:8) int)
+          (value-type (position 27:9 27:15) string))) (expr
+        (simple-var-ref (position 27:23 27:24) x (position 27:23 27:24)))))
+    (type-test-expr is (position 28:8 28:22)
+      (simple-var-ref (position 28:8 28:12) copy (position 28:8 28:12))
+      (value-type (position 28:16 28:22) string))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.string length (
-          (simple-var-ref copy))))))
+    (expression-stmt (position 29:9 29:35)
+      (invocation (position 29:9 29:34) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (invocation (position 29:20 29:33) lang.string (position 29:20 29:33) length (position 29:25 29:31) (
+          (simple-var-ref (position 29:20 29:24) copy (position 29:20 29:24)))))))
   )
   (bb2 (bb1 bb0) ())
 )
 ($anonFunc$_0
   (bb0 () ()
-    (assignment
-      (simple-var-ref x)
-      (literal changed))
+    (assignment (position 24:9 24:23)
+      (simple-var-ref (position 24:9 24:10) x (position 24:9 24:10))
+      (literal (position 24:13 24:22) changed))
   )
 )

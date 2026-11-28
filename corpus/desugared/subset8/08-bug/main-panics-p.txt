@@ -1,7 +1,8 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal main panic)))))))
+(package (position unknown)
+  (function (position 17:1 19:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 19:2)
+      (panic (position 18:5 18:31)
+        (error-constructor-expr (position 18:11 18:30) (
+          (literal (position 18:17 18:29) main panic)))))))

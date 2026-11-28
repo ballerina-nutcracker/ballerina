@@ -1,22 +1,22 @@
 (main
   (bb0 () (bb2 bb3 bb1)
-    (var-def
-      (variable a (type
-        (value-type int)) (expr
-        (literal 3))))
-    (simple-var-ref a)
+    (var-def (position 19:5 19:15)
+      (variable (position 19:5 19:15) a (position 19:9 19:10) (type
+        (value-type (position 19:5 19:8) int)) (expr
+        (literal (position 19:13 19:14) 3))))
+    (simple-var-ref (position 20:11 20:12) a (position 20:11 20:12))
   )
   (bb1 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal reachable))))
+    (expression-stmt (position 28:5 28:29)
+      (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (literal (position 28:16 28:27) reachable))))
   )
   (bb2 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 22:13 22:20)
+      (literal (position 22:13 22:20) <nil>))
   )
   (bb3 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 25:13 25:20)
+      (literal (position 25:13 25:20) <nil>))
   )
 )

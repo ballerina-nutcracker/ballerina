@@ -1,56 +1,56 @@
 (intOrErr
   (bb0 () ()
-    (return
-      (literal 5))
+    (return (position 24:5 24:14)
+      (literal (position 24:12 24:13) 5))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref doubled))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inferred))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref widened))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref fl)
-        (literal  )
-        (simple-var-ref dc)
-        (literal  )
-        (simple-var-ref bt)
-        (literal  )
-        (simple-var-ref s8))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref ro)
-        (literal  )
-        (simple-var-ref mi)
-        (literal  )
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref ie)
-        (literal  )
-        (simple-var-ref ns)
-        (literal  )
-        (simple-var-ref checked)
-        (literal  )
-        (invocation fn ())
-        (literal  )
-        (simple-var-ref tup))))
+    (expression-stmt (position 49:5 49:25)
+      (invocation (position 49:5 49:24) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:23) doubled (position 49:16 49:23)))))
+    (expression-stmt (position 50:5 50:26)
+      (invocation (position 50:5 50:25) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (simple-var-ref (position 50:16 50:24) inferred (position 50:16 50:24)))))
+    (expression-stmt (position 51:5 51:25)
+      (invocation (position 51:5 51:24) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (simple-var-ref (position 51:16 51:23) widened (position 51:16 51:23)))))
+    (expression-stmt (position 52:5 52:47)
+      (invocation (position 52:5 52:46) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (simple-var-ref (position 52:16 52:18) fl (position 52:16 52:18))
+        (literal (position 52:20 52:23)  )
+        (simple-var-ref (position 52:25 52:27) dc (position 52:25 52:27))
+        (literal (position 52:29 52:32)  )
+        (simple-var-ref (position 52:34 52:36) bt (position 52:34 52:36))
+        (literal (position 52:38 52:41)  )
+        (simple-var-ref (position 52:43 52:45) s8 (position 52:43 52:45)))))
+    (expression-stmt (position 53:5 53:37)
+      (invocation (position 53:5 53:36) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:18) ro (position 53:16 53:18))
+        (literal (position 53:20 53:23)  )
+        (simple-var-ref (position 53:25 53:27) mi (position 53:25 53:27))
+        (literal (position 53:29 53:32)  )
+        (simple-var-ref (position 53:34 53:35) r (position 53:34 53:35)))))
+    (expression-stmt (position 54:5 54:64)
+      (invocation (position 54:5 54:63) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:18) ie (position 54:16 54:18))
+        (literal (position 54:20 54:23)  )
+        (simple-var-ref (position 54:25 54:27) ns (position 54:25 54:27))
+        (literal (position 54:29 54:32)  )
+        (simple-var-ref (position 54:34 54:41) checked (position 54:34 54:41))
+        (literal (position 54:43 54:46)  )
+        (invocation (position 54:48 54:52) fn (position 54:48 54:50) ())
+        (literal (position 54:54 54:57)  )
+        (simple-var-ref (position 54:59 54:62) tup (position 54:59 54:62)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (binary-expr +
-        (invocation lang.map get (
-          (simple-var-ref mi)
-          (literal a)))
-        (literal 1)))
+    (return (position 44:5 44:28)
+      (binary-expr (position 44:12 44:27) +
+        (invocation (position 44:12 44:23) lang.map (position 44:12 44:23) get (position 44:15 44:18) (
+          (simple-var-ref (position 44:12 44:14) mi (position 44:12 44:14))
+          (literal (position 44:19 44:22) a)))
+        (literal (position 44:26 44:27) 1)))
   )
 )

@@ -1,29 +1,29 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable v1 (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 42)))))
-    (var-def
-      (variable v2 (type
-        (user-defined-type ISA)) (expr
-        (simple-var-ref v1))))
-    (type-test-expr is
-      (simple-var-ref v2)
-      (user-defined-type IBA))
+    (var-def (position 24:5 24:21)
+      (variable (position 24:5 24:21) v1 (position 24:11 24:13) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:16 24:20)
+          (literal (position 24:17 24:19) 42)))))
+    (var-def (position 25:5 25:17)
+      (variable (position 25:5 25:17) v2 (position 25:9 25:11) (type
+        (user-defined-type (position 25:5 25:8) ISA (position 25:5 25:8))) (expr
+        (simple-var-ref (position 25:14 25:16) v1 (position 25:14 25:16)))))
+    (type-test-expr is (position 26:8 26:17)
+      (simple-var-ref (position 26:8 26:10) v2 (position 26:8 26:10))
+      (user-defined-type (position 26:14 26:17) IBA (position 26:14 26:17)))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (index-based-access
-          (simple-var-ref v2)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (var-def (position 27:9 27:23)
+      (variable (position 27:9 27:23) i (position 27:13 27:14) (type
+        (value-type (position 27:9 27:12) int)) (expr
+        (index-based-access (position 27:17 27:22)
+          (simple-var-ref (position 27:17 27:19) v2 (position 27:17 27:19))
+          (literal (position 27:20 27:21) 0)))))
+    (expression-stmt (position 28:9 28:23)
+      (invocation (position 28:9 28:22) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (simple-var-ref (position 28:20 28:21) i (position 28:20 28:21)))))
   )
   (bb2 (bb1 bb0) ())
 )

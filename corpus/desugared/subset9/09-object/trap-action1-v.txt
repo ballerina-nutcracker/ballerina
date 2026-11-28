@@ -1,157 +1,164 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang error (as lang.error))
-  (class-definition Client
-    (function init () ()
-      (block-function-body))
-    (function $remote$broken () (
-      (value-type int))
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal remote panic))))))
-    (function $remote$returnError (
-      (variable failure (type
-        (error-type)))) (
-      (union-type
-        (value-type int)
-        (error-type)))
-      (block-function-body
-        (return
-          (simple-var-ref failure))))
-    (function $remote$value () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1))))
-    (resource-function get name:albums
-      (value-type int)
-      (block-function-body
-        (return
-          (literal 1))))
-    (resource-function get name:broken
-      (value-type int)
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal resource panic))))))
-    (resource-function get name:failure
-      (variable failure (type
-        (error-type)))
-      (union-type
-        (value-type int)
-        (error-type))
-      (block-function-body
-        (return
-          (simple-var-ref failure)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (user-defined-type Client)) (expr
-          (new ()))))
-      (var-def
-        (variable remoteValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (remote-method-call value expr:
-              (simple-var-ref c) ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref remoteValue))))
-      (var-def
-        (variable resourceValue (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (client-resource-access get expr:
-              (simple-var-ref c) name:albums)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref resourceValue))))
-      (var-def
-        (variable remotePanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (remote-method-call broken expr:
-              (simple-var-ref c) ())))))
-      (if
-        (type-test-expr is
-          (simple-var-ref remotePanic)
-          (error-type))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (invocation lang.error message (
-                (simple-var-ref remotePanic))))))) ())
-      (block-stmt
-        (var-def
-          (variable resourcePanic (type
-            (union-type
-              (value-type int)
-              (error-type))) (expr
-            (trap-expr
-              (client-resource-access get expr:
-                (simple-var-ref c) name:broken)))))
-        (if
-          (type-test-expr is
-            (simple-var-ref resourcePanic)
-            (error-type))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (invocation lang.error message (
-                  (simple-var-ref resourcePanic))))))) ())
-        (block-stmt
-          (var-def
-            (variable failure (type
-              (error-type)) (expr
-              (error-constructor-expr (
-                (literal returned error))))))
-          (var-def
-            (variable remoteError (expr
-              (trap-expr
-                (remote-method-call returnError expr:
-                  (simple-var-ref c) (
-                  (simple-var-ref failure)))))))
-          (expression-stmt
-            (invocation io println (
-              (binary-expr ===
-                (simple-var-ref remoteError)
-                (simple-var-ref failure)))))
-          (var-def
-            (variable resourceError (expr
-              (trap-expr
-                (client-resource-access get expr:
-                  (simple-var-ref c) name:failure
-                  (simple-var-ref failure))))))
-          (expression-stmt
-            (invocation io println (
-              (binary-expr ===
-                (simple-var-ref resourceError)
-                (simple-var-ref failure)))))
-          (var-def
-            (variable nested (expr
-              (trap-expr
-                (trap-expr
-                  (remote-method-call broken expr:
-                    (simple-var-ref c) ()))))))
-          (if
-            (type-test-expr is
-              (simple-var-ref nested)
-              (error-type))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (invocation lang.error message (
-                    (simple-var-ref nested))))))) ())
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal continued))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 54:20 54:41) lang (position 54:20 54:41) error (position 54:20 54:41) (as lang.error (position 54:20 54:41)))
+  (class-definition (position 19:1 43:2) Client (position 19:14 19:20)
+    (function (position 19:1 43:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 43:2)))
+    (function (position 28:5 30:6) $remote$broken (position 28:21 28:27) () (
+      (return-type-desc (position 28:38 28:41)
+        (value-type (position 28:38 28:41) int)))
+      (block-function-body (position 28:42 30:6)
+        (panic (position 29:9 29:37)
+          (error-constructor-expr (position 29:15 29:36) (
+            (literal (position 29:21 29:35) remote panic))))))
+    (function (position 36:5 38:6) $remote$returnError (position 36:21 36:32) (
+      (variable (position 36:33 36:46) failure (position 36:39 36:46) (type
+        (error-type (position 36:33 36:38))))) (
+      (return-type-desc (position 36:56 36:65)
+        (union-type (position 36:56 36:65)
+          (value-type (position 36:56 36:59) int)
+          (error-type (position 36:60 36:65)))))
+      (block-function-body (position 36:66 38:6)
+        (return (position 37:9 37:24)
+          (simple-var-ref (position 37:16 37:23) failure (position 37:16 37:23)))))
+    (function (position 20:5 22:6) $remote$value (position 20:21 20:26) () (
+      (return-type-desc (position 20:37 20:40)
+        (value-type (position 20:37 20:40) int)))
+      (block-function-body (position 20:41 22:6)
+        (return (position 21:9 21:18)
+          (literal (position 21:16 21:17) 1))))
+    (resource-function (position 24:5 26:6) get (position 24:23 24:26) name:albums (position 24:27 24:33)
+      (return-type-desc (position 24:44 24:47)
+        (value-type (position 24:44 24:47) int))
+      (block-function-body (position 24:48 26:6)
+        (return (position 25:9 25:18)
+          (literal (position 25:16 25:17) 1))))
+    (resource-function (position 32:5 34:6) get (position 32:23 32:26) name:broken (position 32:27 32:33)
+      (return-type-desc (position 32:44 32:47)
+        (value-type (position 32:44 32:47) int))
+      (block-function-body (position 32:48 34:6)
+        (panic (position 33:9 33:39)
+          (error-constructor-expr (position 33:15 33:38) (
+            (literal (position 33:21 33:37) resource panic))))))
+    (resource-function (position 40:5 42:6) get (position 40:23 40:26) name:failure (position 40:27 40:34)
+      (variable (position 40:35 40:48) failure (position 40:41 40:48) (type
+        (error-type (position 40:35 40:40))))
+      (return-type-desc (position 40:58 40:67)
+        (union-type (position 40:58 40:67)
+          (value-type (position 40:58 40:61) int)
+          (error-type (position 40:62 40:67))))
+      (block-function-body (position 40:68 42:6)
+        (return (position 41:9 41:24)
+          (simple-var-ref (position 41:16 41:23) failure (position 41:16 41:23))))))
+  (function (position 45:1 72:2) main (position 45:17 45:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 45:24 72:2)
+      (var-def (position 46:5 46:20)
+        (variable (position 46:5 46:20) c (position 46:12 46:13) (type
+          (user-defined-type (position 46:5 46:11) Client (position 46:5 46:11))) (expr
+          (new (position 46:16 46:19) ()))))
+      (var-def (position 47:5 47:45)
+        (variable (position 47:5 47:45) remoteValue (position 47:15 47:26) (type
+          (union-type (position 47:5 47:14)
+            (value-type (position 47:5 47:8) int)
+            (error-type (position 47:9 47:14)))) (expr
+          (trap-expr (position 47:29 47:44)
+            (remote-method-call (position 47:34 47:44) value (position 47:37 47:42) expr:
+              (simple-var-ref (position 47:34 47:35) c (position 47:34 47:35)) ())))))
+      (expression-stmt (position 48:5 48:29)
+        (invocation (position 48:5 48:28) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (simple-var-ref (position 48:16 48:27) remoteValue (position 48:16 48:27)))))
+      (var-def (position 49:5 49:47)
+        (variable (position 49:5 49:47) resourceValue (position 49:15 49:28) (type
+          (union-type (position 49:5 49:14)
+            (value-type (position 49:5 49:8) int)
+            (error-type (position 49:9 49:14)))) (expr
+          (trap-expr (position 49:31 49:46)
+            (client-resource-access (position 49:36 49:46) get expr:
+              (simple-var-ref (position 49:36 49:37) c (position 49:36 49:37)) name:albums (position 49:40 49:46))))))
+      (expression-stmt (position 50:5 50:31)
+        (invocation (position 50:5 50:30) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:29) resourceValue (position 50:16 50:29)))))
+      (var-def (position 52:5 52:46)
+        (variable (position 52:5 52:46) remotePanic (position 52:15 52:26) (type
+          (union-type (position 52:5 52:14)
+            (value-type (position 52:5 52:8) int)
+            (error-type (position 52:9 52:14)))) (expr
+          (trap-expr (position 52:29 52:45)
+            (remote-method-call (position 52:34 52:45) broken (position 52:37 52:43) expr:
+              (simple-var-ref (position 52:34 52:35) c (position 52:34 52:35)) ())))))
+      (if (position 53:5 55:6)
+        (type-test-expr is (position 53:8 53:28)
+          (simple-var-ref (position 53:8 53:19) remotePanic (position 53:8 53:19))
+          (error-type (position 53:23 53:28)))
+        (block-stmt (position 53:29 55:6)
+          (expression-stmt (position 54:9 54:43)
+            (invocation (position 54:9 54:42) io (position 54:9 54:11) println (position 54:12 54:19) (
+              (invocation (position 54:20 54:41) lang.error (position 54:20 54:41) message (position 54:32 54:39) (
+                (simple-var-ref (position 54:20 54:31) remotePanic (position 54:20 54:31)))))))) ())
+      (block-stmt (position 56:5 72:2)
+        (var-def (position 56:5 56:47)
+          (variable (position 56:5 56:47) resourcePanic (position 56:15 56:28) (type
+            (union-type (position 56:5 56:14)
+              (value-type (position 56:5 56:8) int)
+              (error-type (position 56:9 56:14)))) (expr
+            (trap-expr (position 56:31 56:46)
+              (client-resource-access (position 56:36 56:46) get expr:
+                (simple-var-ref (position 56:36 56:37) c (position 56:36 56:37)) name:broken (position 56:40 56:46))))))
+        (if (position 57:5 59:6)
+          (type-test-expr is (position 57:8 57:30)
+            (simple-var-ref (position 57:8 57:21) resourcePanic (position 57:8 57:21))
+            (error-type (position 57:25 57:30)))
+          (block-stmt (position 57:31 59:6)
+            (expression-stmt (position 58:9 58:45)
+              (invocation (position 58:9 58:44) io (position 58:9 58:11) println (position 58:12 58:19) (
+                (invocation (position 58:20 58:43) lang.error (position 58:20 58:43) message (position 58:34 58:41) (
+                  (simple-var-ref (position 58:20 58:33) resourcePanic (position 58:20 58:33)))))))) ())
+        (block-stmt (position 61:5 72:2)
+          (var-def (position 61:5 61:45)
+            (variable (position 61:5 61:45) failure (position 61:11 61:18) (type
+              (error-type (position 61:5 61:10))) (expr
+              (error-constructor-expr (position 61:21 61:44) (
+                (literal (position 61:27 61:43) returned error))))))
+          (var-def (position 62:5 62:52)
+            (variable (position 62:5 62:52) remoteError (position 62:9 62:20) (expr
+              (trap-expr (position 62:23 62:51)
+                (remote-method-call (position 62:28 62:51) returnError (position 62:31 62:42) expr:
+                  (simple-var-ref (position 62:28 62:29) c (position 62:28 62:29)) (
+                  (simple-var-ref (position 62:43 62:50) failure (position 62:43 62:50))))))))
+          (expression-stmt (position 63:5 63:41)
+            (invocation (position 63:5 63:40) io (position 63:5 63:7) println (position 63:8 63:15) (
+              (binary-expr (position 63:16 63:39) ===
+                (simple-var-ref (position 63:16 63:27) remoteError (position 63:16 63:27))
+                (simple-var-ref (position 63:32 63:39) failure (position 63:32 63:39))))))
+          (var-def (position 64:5 64:55)
+            (variable (position 64:5 64:55) resourceError (position 64:9 64:22) (expr
+              (trap-expr (position 64:25 64:54)
+                (client-resource-access (position 64:30 64:54) get expr:
+                  (simple-var-ref (position 64:30 64:31) c (position 64:30 64:31)) name:failure (position 64:34 64:41)
+                  (simple-var-ref (position 64:46 64:53) failure (position 64:46 64:53)))))))
+          (expression-stmt (position 65:5 65:43)
+            (invocation (position 65:5 65:42) io (position 65:5 65:7) println (position 65:8 65:15) (
+              (binary-expr (position 65:16 65:41) ===
+                (simple-var-ref (position 65:16 65:29) resourceError (position 65:16 65:29))
+                (simple-var-ref (position 65:34 65:41) failure (position 65:34 65:41))))))
+          (var-def (position 67:5 67:40)
+            (variable (position 67:5 67:40) nested (position 67:9 67:15) (expr
+              (trap-expr (position 67:18 67:39)
+                (trap-expr (position 67:23 67:39)
+                  (remote-method-call (position 67:28 67:39) broken (position 67:31 67:37) expr:
+                    (simple-var-ref (position 67:28 67:29) c (position 67:28 67:29)) ()))))))
+          (if (position 68:5 70:6)
+            (type-test-expr is (position 68:8 68:23)
+              (simple-var-ref (position 68:8 68:14) nested (position 68:8 68:14))
+              (error-type (position 68:18 68:23)))
+            (block-stmt (position 68:24 70:6)
+              (expression-stmt (position 69:9 69:38)
+                (invocation (position 69:9 69:37) io (position 69:9 69:11) println (position 69:12 69:19) (
+                  (invocation (position 69:20 69:36) lang.error (position 69:20 69:36) message (position 69:27 69:34) (
+                    (simple-var-ref (position 69:20 69:26) nested (position 69:20 69:26)))))))) ())
+          (block-stmt (position 71:5 72:2)
+            (expression-stmt (position 71:5 71:29)
+              (invocation (position 71:5 71:28) io (position 71:5 71:7) println (position 71:8 71:15) (
+                (literal (position 71:16 71:27) continued))))))))))

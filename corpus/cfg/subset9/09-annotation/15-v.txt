@@ -1,71 +1,71 @@
 (Counter
   (add
     (bb0 () (bb1)
-      (compound-assignment +
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref amount))
+      (compound-assignment (position 44:9 44:30) +
+        (field-based-access (position 44:9 44:19) value (position 44:14 44:19)
+          (simple-var-ref (position 44:9 44:13) self (position 44:9 44:13)))
+        (simple-var-ref (position 44:23 44:29) amount (position 44:23 44:29)))
     )
     (bb1 (bb0 bb2) (bb2 bb3)
-      (simple-var-ref extras)
-      (var-def
-        (variable extra (type
-          (value-type int))))
+      (simple-var-ref (position 45:30 45:36) extras (position 45:30 45:36))
+      (var-def (position 45:17 45:26)
+        (variable (position 45:17 45:26) extra (position 45:21 45:26) (type
+          (value-type (position 45:17 45:20) int))))
     )
     (bb2 (bb1) (bb1)
-      (compound-assignment +
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref extra))
+      (compound-assignment (position 46:13 46:33) +
+        (field-based-access (position 46:13 46:23) value (position 46:18 46:23)
+          (simple-var-ref (position 46:13 46:17) self (position 46:13 46:17)))
+        (simple-var-ref (position 46:27 46:32) extra (position 46:27 46:32)))
     )
     (bb3 (bb1) ()
-      (return
-        (field-based-access value
-          (simple-var-ref self)))
+      (return (position 48:9 48:27)
+        (field-based-access (position 48:16 48:26) value (position 48:21 48:26)
+          (simple-var-ref (position 48:16 48:20) self (position 48:16 48:20))))
     )
   )
 )
 (MetadataClient
   (MetadataClient.$resource$get$0
     (bb0 () ()
-      (return
-        (literal 1))
+      (return (position 69:9 69:18)
+        (literal (position 69:16 69:17) 1))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable counter (type
-        (user-defined-type Counter)) (expr
-        (new ()))))
-    (var-def
-      (variable result (type
-        (user-defined-type Result)) (expr
-        (invocation add expr:
-          (simple-var-ref counter) (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
-    (var-def
-      (variable serviceInfo (type
-        (union-type
-          (user-defined-type Meta)
-          (value-type null))) (expr
-        (annot-access-expr serviceMeta
-          (simple-var-ref MetadataService)))))
-    (type-test-expr is
-      (simple-var-ref serviceInfo)
-      (user-defined-type Meta))
+    (var-def (position 78:5 78:27)
+      (variable (position 78:5 78:27) counter (position 78:13 78:20) (type
+        (user-defined-type (position 78:5 78:12) Counter (position 78:5 78:12))) (expr
+        (new (position 78:23 78:26) ()))))
+    (var-def (position 79:5 79:42)
+      (variable (position 79:5 79:42) result (position 79:12 79:18) (type
+        (user-defined-type (position 79:5 79:11) Result (position 79:5 79:11))) (expr
+        (invocation (position 79:21 79:41) add (position 79:29 79:32) expr:
+          (simple-var-ref (position 79:21 79:28) counter (position 79:21 79:28)) (
+          (literal (position 79:33 79:34) 1)
+          (literal (position 79:36 79:37) 2)
+          (literal (position 79:39 79:40) 3))))))
+    (expression-stmt (position 80:5 80:24)
+      (invocation (position 80:5 80:23) io (position 80:5 80:7) println (position 80:8 80:15) (
+        (simple-var-ref (position 80:16 80:22) result (position 80:16 80:22)))))
+    (var-def (position 82:5 82:54)
+      (variable (position 82:5 82:54) serviceInfo (position 82:11 82:22) (type
+        (union-type (position 82:5 82:10)
+          (user-defined-type (position 82:5 82:9) Meta (position 82:5 82:9))
+          (value-type (position 82:9 82:10) null))) (expr
+        (annot-access-expr (position 82:25 82:53) serviceMeta (position 82:42 82:53)
+          (simple-var-ref (position 82:25 82:40) MetadataService (position 82:25 82:40))))))
+    (type-test-expr is (position 83:8 83:27)
+      (simple-var-ref (position 83:8 83:19) serviceInfo (position 83:8 83:19))
+      (user-defined-type (position 83:23 83:27) Meta (position 83:23 83:27)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access name
-          (simple-var-ref serviceInfo)))))
+    (expression-stmt (position 84:9 84:38)
+      (invocation (position 84:9 84:37) io (position 84:9 84:11) println (position 84:12 84:19) (
+        (field-based-access (position 84:20 84:36) name (position 84:32 84:36)
+          (simple-var-ref (position 84:20 84:31) serviceInfo (position 84:20 84:31))))))
   )
   (bb2 (bb1 bb0) ())
 )

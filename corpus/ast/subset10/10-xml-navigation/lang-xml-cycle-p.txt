@@ -1,16 +1,17 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable parent (type
-          (user-defined-type xml Element)) (expr
-          (invocation xml createElement (
-            (literal parent)
-            (mapping-constructor-expr)
-            (xml-sequence-literal))))))
-      (expression-stmt
-        (invocation setChildren expr:
-          (simple-var-ref parent) (
-          (simple-var-ref parent)))))))
+  (function (position 16:1 19:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 19:2)
+      (var-def (position 17:5 17:65)
+        (variable (position 17:5 17:65) parent (position 17:17 17:23) (type
+          (user-defined-type (position 17:5 17:16) xml (position 17:5 17:8) Element (position 17:9 17:16))) (expr
+          (invocation (position 17:26 17:64) xml (position 17:26 17:29) createElement (position 17:30 17:43) (
+            (literal (position 17:44 17:52) parent)
+            (mapping-constructor-expr (position 17:54 17:56))
+            (xml-sequence-literal (position 17:58 17:63)))))))
+      (expression-stmt (position 18:5 18:32)
+        (invocation (position 18:5 18:31) setChildren (position 18:12 18:23) expr:
+          (simple-var-ref (position 18:5 18:11) parent (position 18:5 18:11)) (
+          (simple-var-ref (position 18:24 18:30) parent (position 18:24 18:30))))))))

@@ -1,34 +1,36 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition Holder
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable flag (type
-        (value-type boolean)))) (
-      (value-type null))
-      (block-function-body
-        (if
-          (simple-var-ref flag)
-          (block-stmt
-            (assignment
-              (field-based-access x
-                (simple-var-ref self))
-              (literal 4))) (
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal cannot initialize))))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable h (type
-          (user-defined-type Holder)) (expr
-          (new (
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref h))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 21:1 31:2) Holder (position 21:7 21:13)
+    (variable (position 22:5 22:17) x (position 22:15 22:16) (type
+      (value-type (position 22:11 22:14) int)))
+    (function (position 24:5 30:6) init (position 24:14 24:18) (
+      (variable (position 24:19 24:31) flag (position 24:27 24:31) (type
+        (value-type (position 24:19 24:26) boolean)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:33 30:6)
+        (if (position 25:9 29:10)
+          (simple-var-ref (position 25:12 25:16) flag (position 25:12 25:16))
+          (block-stmt (position 25:17 27:10)
+            (assignment (position 26:13 26:24)
+              (field-based-access (position 26:13 26:19) x (position 26:18 26:19)
+                (simple-var-ref (position 26:13 26:17) self (position 26:13 26:17)))
+              (literal (position 26:22 26:23) 4))) (
+          (block-stmt (position 27:16 29:10)
+            (panic (position 28:13 28:46)
+              (error-constructor-expr (position 28:19 28:45) (
+                (literal (position 28:25 28:44) cannot initialize))))))))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 36:2)
+      (var-def (position 34:5 34:27)
+        (variable (position 34:5 34:27) h (position 34:12 34:13) (type
+          (user-defined-type (position 34:5 34:11) Holder (position 34:5 34:11))) (expr
+          (new (position 34:16 34:26) (
+            (literal (position 34:21 34:25) true))))))
+      (expression-stmt (position 35:5 35:21)
+        (invocation (position 35:5 35:20) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (field-based-access (position 35:16 35:19) x (position 35:18 35:19)
+            (simple-var-ref (position 35:16 35:17) h (position 35:16 35:17)))))))))

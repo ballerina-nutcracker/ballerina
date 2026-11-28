@@ -1,42 +1,44 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b1 (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation f (
-          (simple-var-ref b1))))))
-  (function f (
-    (variable a (type
-      (array-type
-        (value-type any) dimensions: 1 ([]))))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (value-type byte)) (expr
-          (literal 2))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 0))
-        (simple-var-ref b))
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (literal 4))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 1))
-        (simple-var-ref i))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 2))
-        (literal hello)))))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:20)
+        (variable (position 18:5 18:20) b1 (position 18:12 18:14) (type
+          (array-type (position 18:5 18:11)
+            (value-type (position 18:5 18:9) byte) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 18:17 18:19)))))
+      (expression-stmt (position 19:5 19:11)
+        (invocation (position 19:5 19:10) f (position 19:5 19:6) (
+          (simple-var-ref (position 19:7 19:9) b1 (position 19:7 19:9)))))))
+  (function (position 22:1 30:2) f (position 22:10 22:11) (
+    (variable (position 22:12 22:19) a (position 22:18 22:19) (type
+      (array-type (position 22:12 22:17)
+        (value-type (position 22:12 22:15) any) dimensions: 1 ([]))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:21 30:2)
+      (var-def (position 23:5 23:16)
+        (variable (position 23:5 23:16) b (position 23:10 23:11) (type
+          (value-type (position 23:5 23:9) byte)) (expr
+          (literal (position 23:14 23:15) 2))))
+      (assignment (position 24:5 24:14)
+        (index-based-access (position 24:5 24:9)
+          (simple-var-ref (position 24:5 24:6) a (position 24:5 24:6))
+          (literal (position 24:7 24:8) 0))
+        (simple-var-ref (position 24:12 24:13) b (position 24:12 24:13)))
+      (var-def (position 26:5 26:15)
+        (variable (position 26:5 26:15) i (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (literal (position 26:13 26:14) 4))))
+      (assignment (position 27:5 27:14)
+        (index-based-access (position 27:5 27:9)
+          (simple-var-ref (position 27:5 27:6) a (position 27:5 27:6))
+          (literal (position 27:7 27:8) 1))
+        (simple-var-ref (position 27:12 27:13) i (position 27:12 27:13)))
+      (assignment (position 29:5 29:20)
+        (index-based-access (position 29:5 29:9)
+          (simple-var-ref (position 29:5 29:6) a (position 29:5 29:6))
+          (literal (position 29:7 29:8) 2))
+        (literal (position 29:12 29:19) hello)))))

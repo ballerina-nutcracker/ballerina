@@ -1,22 +1,24 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Point)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 44))
-          (key-value
-            (literal y)
-            (literal 88))))))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (field-based-access x
-          (simple-var-ref p)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 25:5 25:30)
+      (variable (position 25:5 25:30) p (position 25:11 25:12) (type
+        (user-defined-type (position 25:5 25:10) Point (position 25:5 25:10))) (expr
+        (mapping-constructor-expr (position 25:15 25:29)
+          (key-value (position 25:16 25:21)
+            (key (position 25:16 25:17)
+              (literal (position 25:16 25:17) x))
+            (literal (position 25:19 25:21) 44))
+          (key-value (position 25:23 25:28)
+            (key (position 25:23 25:24)
+              (literal (position 25:23 25:24) y))
+            (literal (position 25:26 25:28) 88))))))
+    (var-def (position 26:5 26:17)
+      (variable (position 26:5 26:17) x (position 26:9 26:10) (type
+        (value-type (position 26:5 26:8) int)) (expr
+        (field-based-access (position 26:13 26:16) x (position 26:15 26:16)
+          (simple-var-ref (position 26:13 26:14) p (position 26:13 26:14))))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) x (position 27:16 27:17)))))
   )
 )

@@ -1,58 +1,60 @@
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable ns (type
-        (user-defined-type SN)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal str))
-          (key-value
-            (literal y)
-            (literal 3))))))
-    (var-def
-      (variable u (type
-        (user-defined-type U)) (expr
-        (simple-var-ref ns))))
-    (type-test-expr is
-      (simple-var-ref u)
-      (user-defined-type NN))
+    (var-def (position 47:5 47:30)
+      (variable (position 47:5 47:30) ns (position 47:8 47:10) (type
+        (user-defined-type (position 47:5 47:7) SN (position 47:5 47:7))) (expr
+        (mapping-constructor-expr (position 47:13 47:29)
+          (key-value (position 47:14 47:22)
+            (key (position 47:14 47:15)
+              (literal (position 47:14 47:15) x))
+            (literal (position 47:17 47:22) str))
+          (key-value (position 47:24 47:28)
+            (key (position 47:24 47:25)
+              (literal (position 47:24 47:25) y))
+            (literal (position 47:27 47:28) 3))))))
+    (var-def (position 48:5 48:14)
+      (variable (position 48:5 48:14) u (position 48:7 48:8) (type
+        (user-defined-type (position 48:5 48:6) U (position 48:5 48:6))) (expr
+        (simple-var-ref (position 48:11 48:13) ns (position 48:11 48:13)))))
+    (type-test-expr is (position 50:8 50:15)
+      (simple-var-ref (position 50:8 50:9) u (position 50:8 50:9))
+      (user-defined-type (position 50:13 50:15) NN (position 50:13 50:15)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal NN))))
+    (expression-stmt (position 51:9 51:26)
+      (invocation (position 51:9 51:25) io (position 51:9 51:11) println (position 51:12 51:19) (
+        (literal (position 51:20 51:24) NN))))
   )
   (bb2 (bb1 bb5) ())
   (bb3 (bb0) (bb4 bb6)
-    (type-test-expr is
-      (simple-var-ref u)
-      (user-defined-type SS))
+    (type-test-expr is (position 52:15 52:22)
+      (simple-var-ref (position 52:15 52:16) u (position 52:15 52:16))
+      (user-defined-type (position 52:20 52:22) SS (position 52:20 52:22)))
   )
   (bb4 (bb3) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal SS))))
+    (expression-stmt (position 53:9 53:26)
+      (invocation (position 53:9 53:25) io (position 53:9 53:11) println (position 53:12 53:19) (
+        (literal (position 53:20 53:24) SS))))
   )
   (bb5 (bb4 bb8) (bb2))
   (bb6 (bb3) (bb7 bb9)
-    (type-test-expr is
-      (simple-var-ref u)
-      (user-defined-type NS))
+    (type-test-expr is (position 54:15 54:22)
+      (simple-var-ref (position 54:15 54:16) u (position 54:15 54:16))
+      (user-defined-type (position 54:20 54:22) NS (position 54:20 54:22)))
   )
   (bb7 (bb6) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (literal NS))))
+    (expression-stmt (position 55:9 55:26)
+      (invocation (position 55:9 55:25) io (position 55:9 55:11) println (position 55:12 55:19) (
+        (literal (position 55:20 55:24) NS))))
   )
   (bb8 (bb7 bb9) (bb5))
   (bb9 (bb6) (bb8)
-    (var-def
-      (variable _ (type
-        (user-defined-type SN)) (expr
-        (simple-var-ref u))))
-    (expression-stmt
-      (invocation io println (
-        (literal SN))))
+    (var-def (position 57:9 57:18)
+      (variable (position 57:9 57:18) _ (position 57:12 57:13) (type
+        (user-defined-type (position 57:9 57:11) SN (position 57:9 57:11))) (expr
+        (simple-var-ref (position 57:16 57:17) u (position 57:16 57:17)))))
+    (expression-stmt (position 58:9 58:26)
+      (invocation (position 58:9 58:25) io (position 58:9 58:11) println (position 58:12 58:19) (
+        (literal (position 58:20 58:24) SN))))
   )
 )

@@ -1,31 +1,32 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable d (type
-          (value-type decimal)) (expr
-          (literal 100))))
-      (var-def
-        (variable i (type
-          (value-type int)) (expr
-          (type-conversion-expr
-            (simple-var-ref d)
-            (value-type int)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref i))))
-      (var-def
-        (variable d2 (type
-          (value-type decimal)) (expr
-          (literal 1.5))))
-      (var-def
-        (variable i2 (type
-          (value-type int)) (expr
-          (type-conversion-expr
-            (simple-var-ref d2)
-            (value-type int)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref i2)))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 28:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 28:2)
+      (var-def (position 21:5 21:22)
+        (variable (position 21:5 21:22) d (position 21:13 21:14) (type
+          (value-type (position 21:5 21:12) decimal)) (expr
+          (literal (position 21:17 21:21) 100))))
+      (var-def (position 22:5 22:20)
+        (variable (position 22:5 22:20) i (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) int)) (expr
+          (type-conversion-expr (position 22:13 22:19)
+            (simple-var-ref (position 22:18 22:19) d (position 22:18 22:19))
+            (value-type (position 22:14 22:17) int)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) i (position 23:16 23:17)))))
+      (var-def (position 25:5 25:22)
+        (variable (position 25:5 25:22) d2 (position 25:13 25:15) (type
+          (value-type (position 25:5 25:12) decimal)) (expr
+          (literal (position 25:18 25:21) 1.5))))
+      (var-def (position 26:5 26:22)
+        (variable (position 26:5 26:22) i2 (position 26:9 26:11) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (type-conversion-expr (position 26:14 26:21)
+            (simple-var-ref (position 26:19 26:21) d2 (position 26:19 26:21))
+            (value-type (position 26:15 26:18) int)))))
+      (expression-stmt (position 27:5 27:20)
+        (invocation (position 27:5 27:19) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:18) i2 (position 27:16 27:18))))))))

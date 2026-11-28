@@ -1,30 +1,30 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 19:5 19:15)
+      (variable (position 19:5 19:15) i (position 19:9 19:10) (type
+        (value-type (position 19:5 19:8) int)) (expr
+        (literal (position 19:13 19:14) 0))))
   )
   (bb1 (bb0 bb5) (bb2)
-    (literal true)
+    (literal (position 20:11 20:15) true)
   )
   (bb2 (bb1) (bb4 bb5)
-    (assignment
-      (simple-var-ref i)
-      (binary-expr +
-        (simple-var-ref i)
-        (literal 1)))
-    (binary-expr >
-      (simple-var-ref i)
-      (literal 10))
+    (assignment (position 21:9 21:19)
+      (simple-var-ref (position 21:9 21:10) i (position 21:9 21:10))
+      (binary-expr (position 21:13 21:18) +
+        (simple-var-ref (position 21:13 21:14) i (position 21:13 21:14))
+        (literal (position 21:17 21:18) 1)))
+    (binary-expr (position 22:12 22:18) >
+      (simple-var-ref (position 22:12 22:13) i (position 22:12 22:13))
+      (literal (position 22:16 22:18) 10))
   )
   (bb3 (bb4) ()
-    (expression-stmt
-      (invocation io println (
-        (literal Done))))
+    (expression-stmt (position 26:5 26:24)
+      (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (literal (position 26:16 26:22) Done))))
   )
   (bb4 (bb2) (bb3)
-    (break)
+    (break (position 23:13 23:19))
   )
   (bb5 (bb2) (bb1))
 )

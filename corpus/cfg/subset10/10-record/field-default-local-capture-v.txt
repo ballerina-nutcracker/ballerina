@@ -1,145 +1,147 @@
 (captureFromNestedBlock
   (bb0 () (bb1 bb2)
-    (binary-expr >
-      (simple-var-ref base)
-      (literal 0))
+    (binary-expr (position 34:8 34:16) >
+      (simple-var-ref (position 34:8 34:12) base (position 34:8 34:12))
+      (literal (position 34:15 34:16) 0))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable inner (type
-        (value-type int)) (expr
-        (literal 100))))
-    (var-def
-      (variable rec (type
-        (record-type
-          (field value
-            (value-type int)
-            (binary-expr +
-              (simple-var-ref inner)
-              (simple-var-ref base))))) (expr
-        (mapping-constructor-expr))))
-    (return
-      (field-based-access value
-        (simple-var-ref rec)))
+    (var-def (position 35:9 35:31)
+      (variable (position 35:9 35:31) inner (position 35:19 35:24) (type
+        (value-type (position 35:15 35:18) int)) (expr
+        (literal (position 35:27 35:30) 100))))
+    (var-def (position 36:9 36:55)
+      (variable (position 36:9 36:55) rec (position 36:46 36:49) (type
+        (record-type (position 36:9 36:45)
+          (field (position 36:18 36:43) value
+            (value-type (position 36:18 36:21) int)
+            (binary-expr (position 36:30 36:42) +
+              (simple-var-ref (position 36:30 36:35) inner (position 36:30 36:35))
+              (simple-var-ref (position 36:38 36:42) base (position 36:38 36:42)))))) (expr
+        (mapping-constructor-expr (position 36:52 36:54)))))
+    (return (position 37:9 37:26)
+      (field-based-access (position 37:16 37:25) value (position 37:20 37:25)
+        (simple-var-ref (position 37:16 37:19) rec (position 37:16 37:19))))
   )
   (bb2 (bb0) ()
-    (return
-      (literal 0))
+    (return (position 39:5 39:14)
+      (literal (position 39:12 39:13) 0))
   )
 )
 (captureInLambda
   (bb0 () ()
-    (var-def
-      (variable outerVal (type
-        (value-type int)) (expr
-        (literal 7))))
-    (var-def
-      (variable fn (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable inner (type
-                  (value-type int)) (expr
-                  (literal 5))))
-              (var-def
-                (variable rec (type
-                  (record-type
-                    (field value
-                      (value-type int)
-                      (binary-expr +
-                        (simple-var-ref outerVal)
-                        (simple-var-ref inner))))) (expr
-                  (mapping-constructor-expr))))
-              (return
-                (field-based-access value
-                  (simple-var-ref rec)))))))))
-    (return
-      (invocation fn ()))
+    (var-def (position 43:5 43:28)
+      (variable (position 43:5 43:28) outerVal (position 43:15 43:23) (type
+        (value-type (position 43:11 43:14) int)) (expr
+        (literal (position 43:26 43:27) 7))))
+    (var-def (position 44:5 48:7)
+      (variable (position 44:5 48:7) fn (position 44:9 44:11) (expr
+        (lambda (position 44:14 48:6)
+          (function (position 44:14 48:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 44:33 44:36)
+              (value-type (position 44:33 44:36) int)))
+            (block-function-body (position 44:37 48:6)
+              (var-def (position 45:9 45:29)
+                (variable (position 45:9 45:29) inner (position 45:19 45:24) (type
+                  (value-type (position 45:15 45:18) int)) (expr
+                  (literal (position 45:27 45:28) 5))))
+              (var-def (position 46:9 46:59)
+                (variable (position 46:9 46:59) rec (position 46:50 46:53) (type
+                  (record-type (position 46:9 46:49)
+                    (field (position 46:18 46:47) value
+                      (value-type (position 46:18 46:21) int)
+                      (binary-expr (position 46:30 46:46) +
+                        (simple-var-ref (position 46:30 46:38) outerVal (position 46:30 46:38))
+                        (simple-var-ref (position 46:41 46:46) inner (position 46:41 46:46)))))) (expr
+                  (mapping-constructor-expr (position 46:56 46:58)))))
+              (return (position 47:9 47:26)
+                (field-based-access (position 47:16 47:25) value (position 47:20 47:25)
+                  (simple-var-ref (position 47:16 47:19) rec (position 47:16 47:19))))))))))
+    (return (position 49:5 49:17)
+      (invocation (position 49:12 49:16) fn (position 49:12 49:14) ()))
   )
 )
 (captureLocal
   (bb0 () ()
-    (var-def
-      (variable offset (type
-        (value-type int)) (expr
-        (literal 20))))
-    (var-def
-      (variable person (type
-        (record-type
-          (field name
-            (value-type string))
-          (field age
-            (value-type int)
-            (simple-var-ref offset)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Pubudu))))))
-    (return
-      (field-based-access age
-        (simple-var-ref person)))
+    (var-def (position 22:5 22:27)
+      (variable (position 22:5 22:27) offset (position 22:15 22:21) (type
+        (value-type (position 22:11 22:14) int)) (expr
+        (literal (position 22:24 22:26) 20))))
+    (var-def (position 23:5 23:73)
+      (variable (position 23:5 23:73) person (position 23:47 23:53) (type
+        (record-type (position 23:5 23:46)
+          (field (position 23:14 23:26) name
+            (value-type (position 23:14 23:20) string))
+          (field (position 23:27 23:44) age
+            (value-type (position 23:27 23:30) int)
+            (simple-var-ref (position 23:37 23:43) offset (position 23:37 23:43))))) (expr
+        (mapping-constructor-expr (position 23:56 23:72)
+          (key-value (position 23:57 23:71)
+            (key (position 23:57 23:61)
+              (literal (position 23:57 23:61) name))
+            (literal (position 23:63 23:71) Pubudu))))))
+    (return (position 24:5 24:23)
+      (field-based-access (position 24:12 24:22) age (position 24:19 24:22)
+        (simple-var-ref (position 24:12 24:18) person (position 24:12 24:18))))
   )
 )
 (captureParam
   (bb0 () ()
-    (var-def
-      (variable offset (type
-        (value-type int)) (expr
-        (literal 20))))
-    (var-def
-      (variable sum (type
-        (record-type
-          (field total
-            (value-type int)
-            (binary-expr +
-              (simple-var-ref base)
-              (simple-var-ref offset))))) (expr
-        (mapping-constructor-expr))))
-    (return
-      (field-based-access total
-        (simple-var-ref sum)))
+    (var-def (position 28:5 28:27)
+      (variable (position 28:5 28:27) offset (position 28:15 28:21) (type
+        (value-type (position 28:11 28:14) int)) (expr
+        (literal (position 28:24 28:26) 20))))
+    (var-def (position 29:5 29:52)
+      (variable (position 29:5 29:52) sum (position 29:43 29:46) (type
+        (record-type (position 29:5 29:42)
+          (field (position 29:14 29:40) total
+            (value-type (position 29:14 29:17) int)
+            (binary-expr (position 29:26 29:39) +
+              (simple-var-ref (position 29:26 29:30) base (position 29:26 29:30))
+              (simple-var-ref (position 29:33 29:39) offset (position 29:33 29:39)))))) (expr
+        (mapping-constructor-expr (position 29:49 29:51)))))
+    (return (position 30:5 30:22)
+      (field-based-access (position 30:12 30:21) total (position 30:16 30:21)
+        (simple-var-ref (position 30:12 30:15) sum (position 30:12 30:15))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref offset))))
-    (expression-stmt
-      (invocation io println (
-        (invocation captureLocal ()))))
-    (expression-stmt
-      (invocation io println (
-        (invocation captureParam (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation captureFromNestedBlock (
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation captureInLambda ()))))
+    (expression-stmt (position 53:5 53:24)
+      (invocation (position 53:5 53:23) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:22) offset (position 53:16 53:22)))))
+    (expression-stmt (position 54:5 54:32)
+      (invocation (position 54:5 54:31) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (invocation (position 54:16 54:30) captureLocal (position 54:16 54:28) ()))))
+    (expression-stmt (position 55:5 55:33)
+      (invocation (position 55:5 55:32) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (invocation (position 55:16 55:31) captureParam (position 55:16 55:28) (
+          (literal (position 55:29 55:30) 5))))))
+    (expression-stmt (position 56:5 56:43)
+      (invocation (position 56:5 56:42) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:41) captureFromNestedBlock (position 56:16 56:38) (
+          (literal (position 56:39 56:40) 2))))))
+    (expression-stmt (position 57:5 57:35)
+      (invocation (position 57:5 57:34) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (invocation (position 57:16 57:33) captureInLambda (position 57:16 57:31) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (var-def
-      (variable inner (type
-        (value-type int)) (expr
-        (literal 5))))
-    (var-def
-      (variable rec (type
-        (record-type
-          (field value
-            (value-type int)
-            (binary-expr +
-              (simple-var-ref outerVal)
-              (simple-var-ref inner))))) (expr
-        (mapping-constructor-expr))))
-    (return
-      (field-based-access value
-        (simple-var-ref rec)))
+    (var-def (position 45:9 45:29)
+      (variable (position 45:9 45:29) inner (position 45:19 45:24) (type
+        (value-type (position 45:15 45:18) int)) (expr
+        (literal (position 45:27 45:28) 5))))
+    (var-def (position 46:9 46:59)
+      (variable (position 46:9 46:59) rec (position 46:50 46:53) (type
+        (record-type (position 46:9 46:49)
+          (field (position 46:18 46:47) value
+            (value-type (position 46:18 46:21) int)
+            (binary-expr (position 46:30 46:46) +
+              (simple-var-ref (position 46:30 46:38) outerVal (position 46:30 46:38))
+              (simple-var-ref (position 46:41 46:46) inner (position 46:41 46:46)))))) (expr
+        (mapping-constructor-expr (position 46:56 46:58)))))
+    (return (position 47:9 47:26)
+      (field-based-access (position 47:16 47:25) value (position 47:20 47:25)
+        (simple-var-ref (position 47:16 47:19) rec (position 47:16 47:19))))
   )
 )

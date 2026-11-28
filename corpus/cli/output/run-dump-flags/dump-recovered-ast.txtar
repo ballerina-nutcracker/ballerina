@@ -2,42 +2,45 @@
 -- stderr --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon recovered-ast 0.0.0)
-  (variable (position 1:1 18:1) (bad-identifier) (type
-    (user-defined-type (position 1:1 17:4) foo)))
-  (function (position 21:1 27:1) add
+  (variable (position 1:1 18:1) (bad-identifier) (position 17:4 17:4) (type
+    (user-defined-type (position 1:1 17:4) foo (position 1:1 17:4))))
+  (function (position 21:1 27:1) add (position 21:10 21:13)
     (md-doc (position 18:1 20:1)
       (doc-lines
         (md-doc-line (position 18:1 20:1) "Adds two numbers."))) (
-    (variable (position 21:14 21:19) a (type
+    (variable (position 21:14 21:19) a (position 21:18 21:19) (type
       (value-type (position 21:14 21:18) int)))
-    (variable (position 21:21 21:26) b (type
+    (variable (position 21:21 21:26) b (position 21:25 21:26) (type
       (value-type (position 21:21 21:25) int)))) (
-    (value-type (position 21:36 21:40) int))
+    (return-type-desc (position 21:36 21:40)
+      (value-type (position 21:36 21:40) int)))
     (block-function-body (position 21:40 27:1)
       (if (position 22:1 25:1)
         (binary-expr (position 22:8 22:14) >
-          (simple-var-ref (position 22:8 22:10) a)
-          (simple-var-ref (position 22:12 22:14) b))
+          (simple-var-ref (position 22:8 22:10) a (position 22:8 22:10))
+          (simple-var-ref (position 22:12 22:14) b (position 22:12 22:14)))
         (block-stmt (position 22:14 25:1)
           (return (position 23:1 24:1)
-            (simple-var-ref (position 23:16 23:17) a))) ())
+            (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17)))) ())
       (block-stmt (position 25:1 27:1)
         (return (position 25:1 26:1)
           (binary-expr (position 25:12 25:17) +
-            (simple-var-ref (position 25:12 25:14) a)
-            (simple-var-ref (position 25:16 25:17) b)))))
-    (annotation-attachment (position 20:1 21:1) display
+            (simple-var-ref (position 25:12 25:14) a (position 25:12 25:14))
+            (simple-var-ref (position 25:16 25:17) b (position 25:16 25:17))))))
+    (annotation-attachment (position 20:1 21:1) display (position 20:2 20:10)
       (mapping-constructor-expr (position 20:10 21:1)
         (key-value (position 20:11 20:23)
-          (literal (position 20:11 20:16) label)
+          (key (position 20:11 20:16)
+            (literal (position 20:11 20:16) label))
           (literal (position 20:18 20:23) add)))))
-  (function (position 27:1 31:1) main () (
-    (value-type (position <built-in>) null))
+  (function (position 27:1 31:1) main (position 28:10 28:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
     (block-function-body (position 28:17 31:1)
       (var-def (position 29:1 30:1)
-        (variable (position 29:1 30:1) x (type
+        (variable (position 29:1 30:1) x (position 29:9 29:11) (type
           (value-type (position 29:1 29:9) int)) (expr
-          (simple-var-ref (position 29:13 29:13) (bad-identifier)))))))
+          (simple-var-ref (position 29:13 29:13) (bad-identifier) (position 29:13 29:13)))))))
   (bad-top-level trailing-tokens (position 31:1 31:81)))
 error[SYNTAX_ERROR]: missing identifier
   --> recovered-ast.bal:17:4

@@ -1,222 +1,234 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Outer
-    (record-type
-      (field s
-        (value-type string)
-        (literal outer))))
-  (type-definition SecondOuter
-    (record-type
-      (field n
-        (value-type int)
-        (literal 1))))
-  (class-definition Counter
-    (function localDefault () (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable local (type
-            (record-type
-              (field m
-                (value-type int)
-                (literal 7)))) (expr
-            (mapping-constructor-expr))))
-        (return
-          (field-based-access m
-            (simple-var-ref local)))))
-    (function paramDefault (
-      (variable rec (type
-        (record-type
-          (field k
-            (value-type int)
-            (literal 3)))))) (
-      (value-type int))
-      (block-function-body
-        (return
-          (field-based-access k
-            (simple-var-ref rec))))))
-  (function requiredRecordParam (
-    (variable rec (type
-      (record-type
-        (field v
-          (value-type string)
-          (literal required)))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (field-based-access v
-          (simple-var-ref rec)))))
-  (function defaultableRecordParam (
-    (variable rec (type
-      (record-type
-        (field w
-          (value-type int)
-          (literal 11)))) (expr
-      (mapping-constructor-expr)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (field-based-access w
-          (simple-var-ref rec)))))
-  (function multipleRecordParams (
-    (variable a (type
-      (record-type
-        (field x
-          (value-type string)
-          (literal first)))))
-    (variable b (type
-      (record-type
-        (field y
-          (value-type string)
-          (literal second)))))) (
-    (value-type string))
-    (block-function-body
-      (return
-        (binary-expr +
-          (binary-expr +
-            (field-based-access x
-              (simple-var-ref a))
-            (literal -))
-          (field-based-access y
-            (simple-var-ref b))))))
-  (function firstLocal () (
-    (value-type string))
-    (block-function-body
-      (var-def
-        (variable local (type
-          (record-type
-            (field t
-              (value-type string)
-              (literal local)))) (expr
-          (mapping-constructor-expr))))
-      (return
-        (field-based-access t
-          (simple-var-ref local)))))
-  (function secondLocal () (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable local (type
-          (record-type
-            (field u
-              (value-type int)
-              (literal 42)))) (expr
-          (mapping-constructor-expr))))
-      (return
-        (field-based-access u
-          (simple-var-ref local)))))
-  (function lambdaDefaults () (
-    (value-type string))
-    (block-function-body
-      (var-def
-        (variable parent (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type string))
-              (block-function-body
-                (var-def
-                  (variable parentRecord (type
-                    (record-type
-                      (field p
-                        (value-type string)
-                        (literal parent)))) (expr
-                    (mapping-constructor-expr))))
-                (var-def
-                  (variable nested (expr
-                    (lambda
-                      (function $anonFunc$_1 () (
-                        (value-type string))
-                        (block-function-body
-                          (var-def
-                            (variable nestedRecord (type
-                              (record-type
-                                (field q
-                                  (value-type string)
-                                  (literal nested)))) (expr
-                              (mapping-constructor-expr))))
-                          (return
-                            (field-based-access q
-                              (simple-var-ref nestedRecord)))))))))
-                (var-def
-                  (variable sibling (expr
-                    (lambda
-                      (function $anonFunc$_2 () (
-                        (value-type string))
-                        (block-function-body
-                          (var-def
-                            (variable siblingRecord (type
-                              (record-type
-                                (field r
-                                  (value-type string)
-                                  (literal sibling)))) (expr
-                              (mapping-constructor-expr))))
-                          (return
-                            (field-based-access r
-                              (simple-var-ref siblingRecord)))))))))
-                (return
-                  (binary-expr +
-                    (binary-expr +
-                      (binary-expr +
-                        (binary-expr +
-                          (field-based-access p
-                            (simple-var-ref parentRecord))
-                          (literal -))
-                        (invocation nested ()))
-                      (literal -))
-                    (invocation sibling ())))))))))
-      (return
-        (invocation parent ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable o (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access s
-            (simple-var-ref o)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation firstLocal ()))))
-      (var-def
-        (variable so (type
-          (user-defined-type SecondOuter)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access n
-            (simple-var-ref so)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation secondLocal ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lambdaDefaults ()))))
-      (var-def
-        (variable c (type
-          (user-defined-type Counter)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation localDefault expr:
-            (simple-var-ref c) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation paramDefault expr:
-            (simple-var-ref c) (
-            (mapping-constructor-expr))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation requiredRecordParam (
-            (mapping-constructor-expr))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation defaultableRecordParam ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation multipleRecordParams (
-            (mapping-constructor-expr)
-            (mapping-constructor-expr)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Outer (position 19:6 19:11)
+    (record-type (position 19:12 21:3)
+      (field (position 20:5 20:24) s
+        (value-type (position 20:5 20:11) string)
+        (literal (position 20:16 20:23) outer))))
+  (type-definition (position 23:1 25:4) SecondOuter (position 23:6 23:17)
+    (record-type (position 23:18 25:3)
+      (field (position 24:5 24:15) n
+        (value-type (position 24:5 24:8) int)
+        (literal (position 24:13 24:14) 1))))
+  (class-definition (position 27:1 36:2) Counter (position 27:7 27:14)
+    (function (position 28:5 31:6) localDefault (position 28:14 28:26) () (
+      (return-type-desc (position 28:37 28:40)
+        (value-type (position 28:37 28:40) int)))
+      (block-function-body (position 28:41 31:6)
+        (var-def (position 29:9 29:42)
+          (variable (position 29:9 29:42) local (position 29:31 29:36) (type
+            (record-type (position 29:9 29:30)
+              (field (position 29:18 29:28) m
+                (value-type (position 29:18 29:21) int)
+                (literal (position 29:26 29:27) 7)))) (expr
+            (mapping-constructor-expr (position 29:39 29:41)))))
+        (return (position 30:9 30:24)
+          (field-based-access (position 30:16 30:23) m (position 30:22 30:23)
+            (simple-var-ref (position 30:16 30:21) local (position 30:16 30:21))))))
+    (function (position 33:5 35:6) paramDefault (position 33:14 33:26) (
+      (variable (position 33:27 33:52) rec (position 33:49 33:52) (type
+        (record-type (position 33:27 33:48)
+          (field (position 33:36 33:46) k
+            (value-type (position 33:36 33:39) int)
+            (literal (position 33:44 33:45) 3)))))) (
+      (return-type-desc (position 33:62 33:65)
+        (value-type (position 33:62 33:65) int)))
+      (block-function-body (position 33:66 35:6)
+        (return (position 34:9 34:22)
+          (field-based-access (position 34:16 34:21) k (position 34:20 34:21)
+            (simple-var-ref (position 34:16 34:19) rec (position 34:16 34:19)))))))
+  (function (position 38:1 40:2) requiredRecordParam (position 38:10 38:29) (
+    (variable (position 38:30 38:67) rec (position 38:64 38:67) (type
+      (record-type (position 38:30 38:63)
+        (field (position 38:39 38:61) v
+          (value-type (position 38:39 38:45) string)
+          (literal (position 38:50 38:60) required)))))) (
+    (return-type-desc (position 38:77 38:83)
+      (value-type (position 38:77 38:83) string)))
+    (block-function-body (position 38:84 40:2)
+      (return (position 39:5 39:18)
+        (field-based-access (position 39:12 39:17) v (position 39:16 39:17)
+          (simple-var-ref (position 39:12 39:15) rec (position 39:12 39:15))))))
+  (function (position 42:1 44:2) defaultableRecordParam (position 42:10 42:32) (
+    (variable (position 42:33 42:64) rec (position 42:56 42:59) (type
+      (record-type (position 42:33 42:55)
+        (field (position 42:42 42:53) w
+          (value-type (position 42:42 42:45) int)
+          (literal (position 42:50 42:52) 11)))) (expr
+      (mapping-constructor-expr (position 42:62 42:64))))) (
+    (return-type-desc (position 42:74 42:77)
+      (value-type (position 42:74 42:77) int)))
+    (block-function-body (position 42:78 44:2)
+      (return (position 43:5 43:18)
+        (field-based-access (position 43:12 43:17) w (position 43:16 43:17)
+          (simple-var-ref (position 43:12 43:15) rec (position 43:12 43:15))))))
+  (function (position 46:1 49:2) multipleRecordParams (position 46:10 46:30) (
+    (variable (position 46:31 46:63) a (position 46:62 46:63) (type
+      (record-type (position 46:31 46:61)
+        (field (position 46:40 46:59) x
+          (value-type (position 46:40 46:46) string)
+          (literal (position 46:51 46:58) first)))))
+    (variable (position 47:9 47:42) b (position 47:41 47:42) (type
+      (record-type (position 47:9 47:40)
+        (field (position 47:18 47:38) y
+          (value-type (position 47:18 47:24) string)
+          (literal (position 47:29 47:37) second)))))) (
+    (return-type-desc (position 47:52 47:58)
+      (value-type (position 47:52 47:58) string)))
+    (block-function-body (position 47:59 49:2)
+      (return (position 48:5 48:28)
+        (binary-expr (position 48:12 48:27) +
+          (binary-expr (position 48:12 48:21) +
+            (field-based-access (position 48:12 48:15) x (position 48:14 48:15)
+              (simple-var-ref (position 48:12 48:13) a (position 48:12 48:13)))
+            (literal (position 48:18 48:21) -))
+          (field-based-access (position 48:24 48:27) y (position 48:26 48:27)
+            (simple-var-ref (position 48:24 48:25) b (position 48:24 48:25)))))))
+  (function (position 51:1 54:2) firstLocal (position 51:10 51:20) () (
+    (return-type-desc (position 51:31 51:37)
+      (value-type (position 51:31 51:37) string)))
+    (block-function-body (position 51:38 54:2)
+      (var-def (position 52:5 52:47)
+        (variable (position 52:5 52:47) local (position 52:36 52:41) (type
+          (record-type (position 52:5 52:35)
+            (field (position 52:14 52:33) t
+              (value-type (position 52:14 52:20) string)
+              (literal (position 52:25 52:32) local)))) (expr
+          (mapping-constructor-expr (position 52:44 52:46)))))
+      (return (position 53:5 53:20)
+        (field-based-access (position 53:12 53:19) t (position 53:18 53:19)
+          (simple-var-ref (position 53:12 53:17) local (position 53:12 53:17))))))
+  (function (position 56:1 59:2) secondLocal (position 56:10 56:21) () (
+    (return-type-desc (position 56:32 56:35)
+      (value-type (position 56:32 56:35) int)))
+    (block-function-body (position 56:36 59:2)
+      (var-def (position 57:5 57:39)
+        (variable (position 57:5 57:39) local (position 57:28 57:33) (type
+          (record-type (position 57:5 57:27)
+            (field (position 57:14 57:25) u
+              (value-type (position 57:14 57:17) int)
+              (literal (position 57:22 57:24) 42)))) (expr
+          (mapping-constructor-expr (position 57:36 57:38)))))
+      (return (position 58:5 58:20)
+        (field-based-access (position 58:12 58:19) u (position 58:18 58:19)
+          (simple-var-ref (position 58:12 58:17) local (position 58:12 58:17))))))
+  (function (position 61:1 75:2) lambdaDefaults (position 61:10 61:24) () (
+    (return-type-desc (position 61:35 61:41)
+      (value-type (position 61:35 61:41) string)))
+    (block-function-body (position 61:42 75:2)
+      (var-def (position 62:5 73:7)
+        (variable (position 62:5 73:7) parent (position 62:9 62:15) (expr
+          (lambda (position 62:18 73:6)
+            (function (position 62:18 73:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 62:37 62:43)
+                (value-type (position 62:37 62:43) string)))
+              (block-function-body (position 62:44 73:6)
+                (var-def (position 63:9 63:59)
+                  (variable (position 63:9 63:59) parentRecord (position 63:41 63:53) (type
+                    (record-type (position 63:9 63:40)
+                      (field (position 63:18 63:38) p
+                        (value-type (position 63:18 63:24) string)
+                        (literal (position 63:29 63:37) parent)))) (expr
+                    (mapping-constructor-expr (position 63:56 63:58)))))
+                (var-def (position 64:9 67:11)
+                  (variable (position 64:9 67:11) nested (position 64:13 64:19) (expr
+                    (lambda (position 64:22 67:10)
+                      (function (position 64:22 67:10) $anonFunc$_1 (position <built-in>) () (
+                        (return-type-desc (position 64:41 64:47)
+                          (value-type (position 64:41 64:47) string)))
+                        (block-function-body (position 64:48 67:10)
+                          (var-def (position 65:13 65:63)
+                            (variable (position 65:13 65:63) nestedRecord (position 65:45 65:57) (type
+                              (record-type (position 65:13 65:44)
+                                (field (position 65:22 65:42) q
+                                  (value-type (position 65:22 65:28) string)
+                                  (literal (position 65:33 65:41) nested)))) (expr
+                              (mapping-constructor-expr (position 65:60 65:62)))))
+                          (return (position 66:13 66:35)
+                            (field-based-access (position 66:20 66:34) q (position 66:33 66:34)
+                              (simple-var-ref (position 66:20 66:32) nestedRecord (position 66:20 66:32))))))))))
+                (var-def (position 68:9 71:11)
+                  (variable (position 68:9 71:11) sibling (position 68:13 68:20) (expr
+                    (lambda (position 68:23 71:10)
+                      (function (position 68:23 71:10) $anonFunc$_2 (position <built-in>) () (
+                        (return-type-desc (position 68:42 68:48)
+                          (value-type (position 68:42 68:48) string)))
+                        (block-function-body (position 68:49 71:10)
+                          (var-def (position 69:13 69:65)
+                            (variable (position 69:13 69:65) siblingRecord (position 69:46 69:59) (type
+                              (record-type (position 69:13 69:45)
+                                (field (position 69:22 69:43) r
+                                  (value-type (position 69:22 69:28) string)
+                                  (literal (position 69:33 69:42) sibling)))) (expr
+                              (mapping-constructor-expr (position 69:62 69:64)))))
+                          (return (position 70:13 70:36)
+                            (field-based-access (position 70:20 70:35) r (position 70:34 70:35)
+                              (simple-var-ref (position 70:20 70:33) siblingRecord (position 70:20 70:33))))))))))
+                (return (position 72:9 72:66)
+                  (binary-expr (position 72:16 72:65) +
+                    (binary-expr (position 72:16 72:53) +
+                      (binary-expr (position 72:16 72:47) +
+                        (binary-expr (position 72:16 72:36) +
+                          (field-based-access (position 72:16 72:30) p (position 72:29 72:30)
+                            (simple-var-ref (position 72:16 72:28) parentRecord (position 72:16 72:28)))
+                          (literal (position 72:33 72:36) -))
+                        (invocation (position 72:39 72:47) nested (position 72:39 72:45) ()))
+                      (literal (position 72:50 72:53) -))
+                    (invocation (position 72:56 72:65) sibling (position 72:56 72:63) ())))))))))
+      (return (position 74:5 74:21)
+        (invocation (position 74:12 74:20) parent (position 74:12 74:18) ()))))
+  (function (position 77:1 95:2) main (position 77:17 77:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 77:24 95:2)
+      (var-def (position 78:5 78:18)
+        (variable (position 78:5 78:18) o (position 78:11 78:12) (type
+          (user-defined-type (position 78:5 78:10) Outer (position 78:5 78:10))) (expr
+          (mapping-constructor-expr (position 78:15 78:17)))))
+      (expression-stmt (position 79:5 79:21)
+        (invocation (position 79:5 79:20) io (position 79:5 79:7) println (position 79:8 79:15) (
+          (field-based-access (position 79:16 79:19) s (position 79:18 79:19)
+            (simple-var-ref (position 79:16 79:17) o (position 79:16 79:17))))))
+      (expression-stmt (position 80:5 80:30)
+        (invocation (position 80:5 80:29) io (position 80:5 80:7) println (position 80:8 80:15) (
+          (invocation (position 80:16 80:28) firstLocal (position 80:16 80:26) ()))))
+      (var-def (position 82:5 82:25)
+        (variable (position 82:5 82:25) so (position 82:17 82:19) (type
+          (user-defined-type (position 82:5 82:16) SecondOuter (position 82:5 82:16))) (expr
+          (mapping-constructor-expr (position 82:22 82:24)))))
+      (expression-stmt (position 83:5 83:22)
+        (invocation (position 83:5 83:21) io (position 83:5 83:7) println (position 83:8 83:15) (
+          (field-based-access (position 83:16 83:20) n (position 83:19 83:20)
+            (simple-var-ref (position 83:16 83:18) so (position 83:16 83:18))))))
+      (expression-stmt (position 84:5 84:31)
+        (invocation (position 84:5 84:30) io (position 84:5 84:7) println (position 84:8 84:15) (
+          (invocation (position 84:16 84:29) secondLocal (position 84:16 84:27) ()))))
+      (expression-stmt (position 86:5 86:34)
+        (invocation (position 86:5 86:33) io (position 86:5 86:7) println (position 86:8 86:15) (
+          (invocation (position 86:16 86:32) lambdaDefaults (position 86:16 86:30) ()))))
+      (var-def (position 88:5 88:21)
+        (variable (position 88:5 88:21) c (position 88:13 88:14) (type
+          (user-defined-type (position 88:5 88:12) Counter (position 88:5 88:12))) (expr
+          (new (position 88:17 88:20) ()))))
+      (expression-stmt (position 89:5 89:34)
+        (invocation (position 89:5 89:33) io (position 89:5 89:7) println (position 89:8 89:15) (
+          (invocation (position 89:16 89:32) localDefault (position 89:18 89:30) expr:
+            (simple-var-ref (position 89:16 89:17) c (position 89:16 89:17)) ()))))
+      (expression-stmt (position 90:5 90:36)
+        (invocation (position 90:5 90:35) io (position 90:5 90:7) println (position 90:8 90:15) (
+          (invocation (position 90:16 90:34) paramDefault (position 90:18 90:30) expr:
+            (simple-var-ref (position 90:16 90:17) c (position 90:16 90:17)) (
+            (mapping-constructor-expr (position 90:31 90:33)))))))
+      (expression-stmt (position 92:5 92:41)
+        (invocation (position 92:5 92:40) io (position 92:5 92:7) println (position 92:8 92:15) (
+          (invocation (position 92:16 92:39) requiredRecordParam (position 92:16 92:35) (
+            (mapping-constructor-expr (position 92:36 92:38)))))))
+      (expression-stmt (position 93:5 93:42)
+        (invocation (position 93:5 93:41) io (position 93:5 93:7) println (position 93:8 93:15) (
+          (invocation (position 93:16 93:40) defaultableRecordParam (position 93:16 93:38) ()))))
+      (expression-stmt (position 94:5 94:46)
+        (invocation (position 94:5 94:45) io (position 94:5 94:7) println (position 94:8 94:15) (
+          (invocation (position 94:16 94:44) multipleRecordParams (position 94:16 94:36) (
+            (mapping-constructor-expr (position 94:37 94:39))
+            (mapping-constructor-expr (position 94:41 94:43))))))))))

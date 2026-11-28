@@ -1,10 +1,10 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.xml slice (
-        (xml-element-literal a)
-        (literal 0)
-        (literal 2))))
+    (assignment (position 17:5 17:32)
+      (wildcard-binding-pattern (position 17:5 17:6))
+      (invocation (position 17:9 17:31) lang.xml (position 17:9 17:31) slice (position 17:20 17:25) (
+        (xml-element-literal (position 17:14 17:18) a)
+        (literal (position 17:26 17:27) 0)
+        (literal (position 17:29 17:30) 2))))
   )
 )

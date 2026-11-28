@@ -1,29 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Named
-    (record-type
-      (field value
-        (value-type int)
-        (ternary-expr
-          (literal true)
-          (literal 10)
-          (literal 20)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable named (type
-          (user-defined-type Named)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref named)
-            (literal value)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (ternary-expr
-          (literal true)
-          (literal 10)
-          (literal 20))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Named (position 19:6 19:11)
+    (record-type (position 19:12 21:3)
+      (field (position 20:5 20:32) value
+        (value-type (position 20:5 20:8) int)
+        (ternary-expr (position 20:17 20:31)
+          (literal (position 20:17 20:21) true)
+          (literal (position 20:24 20:26) 10)
+          (literal (position 20:29 20:31) 20)))))
+  (function (position 23:1 26:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 26:2)
+      (var-def (position 24:5 24:22)
+        (variable (position 24:5 24:22) named (position 24:11 24:16) (type
+          (user-defined-type (position 24:5 24:10) Named (position 24:5 24:10))) (expr
+          (mapping-constructor-expr (position 24:19 24:21)))))
+      (expression-stmt (position 25:5 25:29)
+        (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (index-based-access (position 25:16 25:27)
+            (simple-var-ref (position 25:16 25:21) named (position 25:16 25:21))
+            (literal (position 25:16 25:27) value)))))))
+  (function (position 20:17 20:31) $default$0 (position 20:17 20:31) () ()
+    (block-function-body (position 20:17 20:31)
+      (return (position 20:17 20:31)
+        (ternary-expr (position 20:17 20:31)
+          (literal (position 20:17 20:21) true)
+          (literal (position 20:24 20:26) 10)
+          (literal (position 20:29 20:31) 20))))))

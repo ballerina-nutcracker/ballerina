@@ -1,36 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type string))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 1))
-          (key-value
-            (literal b)
-            (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref m)
-          (literal a))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref m)
-          (literal z))))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.map remove (
-        (simple-var-ref m)
-        (literal a))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref m)
-          (literal a))))))
+    (var-def (position 20:5 20:42)
+      (variable (position 20:5 20:42) m (position 20:17 20:18) (type
+        (constrained-type (position 20:5 20:16)
+          (builtin-ref-type (position 20:5 20:16) map)
+          (value-type (position 20:9 20:15) string))) (expr
+        (mapping-constructor-expr (position 20:21 20:41)
+          (key-value (position 20:22 20:30)
+            (key (position 20:22 20:25)
+              (literal (position 20:22 20:25) a))
+            (literal (position 20:27 20:30) 1))
+          (key-value (position 20:32 20:40)
+            (key (position 20:32 20:35)
+              (literal (position 20:32 20:35) b))
+            (literal (position 20:37 20:40) 2))))))
+    (expression-stmt (position 21:5 21:31)
+      (invocation (position 21:5 21:30) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:29) lang.map (position 21:16 21:29) hasKey (position 21:18 21:24) (
+          (simple-var-ref (position 21:16 21:17) m (position 21:16 21:17))
+          (literal (position 21:25 21:28) a))))))
+    (expression-stmt (position 22:5 22:31)
+      (invocation (position 22:5 22:30) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:29) lang.map (position 22:16 22:29) hasKey (position 22:18 22:24) (
+          (simple-var-ref (position 22:16 22:17) m (position 22:16 22:17))
+          (literal (position 22:25 22:28) z))))))
+    (assignment (position 24:5 24:23)
+      (wildcard-binding-pattern (position 24:5 24:6))
+      (invocation (position 24:9 24:22) lang.map (position 24:9 24:22) remove (position 24:11 24:17) (
+        (simple-var-ref (position 24:9 24:10) m (position 24:9 24:10))
+        (literal (position 24:18 24:21) a))))
+    (expression-stmt (position 25:5 25:31)
+      (invocation (position 25:5 25:30) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:29) lang.map (position 25:16 25:29) hasKey (position 25:18 25:24) (
+          (simple-var-ref (position 25:16 25:17) m (position 25:16 25:17))
+          (literal (position 25:25 25:28) a))))))
   )
 )

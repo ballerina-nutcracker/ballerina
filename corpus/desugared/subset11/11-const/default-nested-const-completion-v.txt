@@ -1,60 +1,63 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Outer
-    (record-type
-      (field inner
-        (user-defined-type Inner)
-        (mapping-constructor-expr))))
-  (type-definition Inner
-    (record-type
-      (field port
-        (value-type int)
-        (field-based-access port
-          (literal {"host":"h","port":8080})))))
-  (type-definition Config
-    (record-type
-      (field host
-        (value-type string))
-      (field port
-        (value-type int)
-        (literal 8080))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable o (type
-          (user-defined-type Outer)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref o))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (literal {"host":"h","port":8080})
-            (literal port)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (literal {"host":"h","port":8080})
-            (mapping-constructor-expr
-              (key-value
-                (literal host)
-                (literal h))
-              (key-value
-                (literal port)
-                (literal 8080)))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (index-based-access
-          (literal {"host":"h","port":8080})
-          (literal port)))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal 8080)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 21:1 23:4) Outer (position 21:6 21:11)
+    (record-type (position 21:12 23:3)
+      (field (position 22:5 22:22) inner
+        (user-defined-type (position 22:5 22:10) Inner (position 22:5 22:10))
+        (mapping-constructor-expr (position 22:19 22:21)))))
+  (type-definition (position 25:1 27:4) Inner (position 25:6 25:11)
+    (record-type (position 25:12 27:3)
+      (field (position 26:5 26:28) port
+        (value-type (position 26:5 26:8) int)
+        (field-based-access (position 26:16 26:27) port (position 26:23 26:27)
+          (literal (position 26:16 26:22) {"host":"h","port":8080})))))
+  (type-definition (position 31:1 34:4) Config (position 31:6 31:12)
+    (record-type (position 31:13 34:3)
+      (field (position 32:5 32:17) host
+        (value-type (position 32:5 32:11) string))
+      (field (position 33:5 33:21) port
+        (value-type (position 33:5 33:8) int)
+        (literal (position 33:16 33:20) 8080))))
+  (function (position 36:1 41:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 41:2)
+      (var-def (position 37:5 37:18)
+        (variable (position 37:5 37:18) o (position 37:11 37:12) (type
+          (user-defined-type (position 37:5 37:10) Outer (position 37:5 37:10))) (expr
+          (mapping-constructor-expr (position 37:15 37:17)))))
+      (expression-stmt (position 38:5 38:19)
+        (invocation (position 38:5 38:18) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:17) o (position 38:16 38:17)))))
+      (expression-stmt (position 39:5 39:29)
+        (invocation (position 39:5 39:28) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (index-based-access (position 39:16 39:27)
+            (literal (position 39:16 39:22) {"host":"h","port":8080})
+            (literal (position 39:16 39:27) port)))))
+      (expression-stmt (position 40:5 40:51)
+        (invocation (position 40:5 40:50) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (binary-expr (position 40:16 40:49) ==
+            (literal (position 40:16 40:22) {"host":"h","port":8080})
+            (mapping-constructor-expr (position 40:26 40:49)
+              (key-value (position 40:27 40:36)
+                (key (position 40:27 40:31)
+                  (literal (position 40:27 40:31) host))
+                (literal (position 40:33 40:36) h))
+              (key-value (position 40:38 40:48)
+                (key (position 40:38 40:42)
+                  (literal (position 40:38 40:42) port))
+                (literal (position 40:44 40:48) 8080)))))))))
+  (function (position 22:19 22:21) $default$0 (position 22:19 22:21) () ()
+    (block-function-body (position 22:19 22:21)
+      (return (position 22:19 22:21)
+        (mapping-constructor-expr (position 22:19 22:21)))))
+  (function (position 26:16 26:27) $default$1 (position 26:16 26:27) () ()
+    (block-function-body (position 26:16 26:27)
+      (return (position 26:16 26:27)
+        (index-based-access (position 26:16 26:27)
+          (literal (position 26:16 26:22) {"host":"h","port":8080})
+          (literal (position 26:16 26:27) port)))))
+  (function (position 33:16 33:20) $default$2 (position 33:16 33:20) () ()
+    (block-function-body (position 33:16 33:20)
+      (return (position 33:16 33:20)
+        (literal (position 33:16 33:20) 8080)))))

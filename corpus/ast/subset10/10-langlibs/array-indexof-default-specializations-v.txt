@@ -1,44 +1,45 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable ints (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 2)))))
-      (var-def
-        (variable strings (type
-          (array-type
-            (value-type string) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal a)
-            (literal b)
-            (literal c)
-            (literal b)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref ints) (
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref ints) (
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref strings) (
-            (literal b))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation indexOf expr:
-            (simple-var-ref strings) (
-            (literal c)))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 24:1 32:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 32:2)
+      (var-def (position 25:5 25:31)
+        (variable (position 25:5 25:31) ints (position 25:11 25:15) (type
+          (array-type (position 25:5 25:10)
+            (value-type (position 25:5 25:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 25:18 25:30)
+            (literal (position 25:19 25:20) 1)
+            (literal (position 25:22 25:23) 2)
+            (literal (position 25:25 25:26) 3)
+            (literal (position 25:28 25:29) 2)))))
+      (var-def (position 26:5 26:45)
+        (variable (position 26:5 26:45) strings (position 26:14 26:21) (type
+          (array-type (position 26:5 26:13)
+            (value-type (position 26:5 26:11) string) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 26:24 26:44)
+            (literal (position 26:25 26:28) a)
+            (literal (position 26:30 26:33) b)
+            (literal (position 26:35 26:38) c)
+            (literal (position 26:40 26:43) b)))))
+      (expression-stmt (position 28:5 28:33)
+        (invocation (position 28:5 28:32) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:31) indexOf (position 28:21 28:28) expr:
+            (simple-var-ref (position 28:16 28:20) ints (position 28:16 28:20)) (
+            (literal (position 28:29 28:30) 2))))))
+      (expression-stmt (position 29:5 29:33)
+        (invocation (position 29:5 29:32) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:31) indexOf (position 29:21 29:28) expr:
+            (simple-var-ref (position 29:16 29:20) ints (position 29:16 29:20)) (
+            (literal (position 29:29 29:30) 3))))))
+      (expression-stmt (position 30:5 30:38)
+        (invocation (position 30:5 30:37) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:36) indexOf (position 30:24 30:31) expr:
+            (simple-var-ref (position 30:16 30:23) strings (position 30:16 30:23)) (
+            (literal (position 30:32 30:35) b))))))
+      (expression-stmt (position 31:5 31:38)
+        (invocation (position 31:5 31:37) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:36) indexOf (position 31:24 31:31) expr:
+            (simple-var-ref (position 31:16 31:23) strings (position 31:16 31:23)) (
+            (literal (position 31:32 31:35) c)))))))))

@@ -1,171 +1,171 @@
 (add
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref first)
-        (simple-var-ref second)))
+    (return (position 32:5 32:27)
+      (binary-expr (position 32:12 32:26) +
+        (simple-var-ref (position 32:12 32:17) first (position 32:12 32:17))
+        (simple-var-ref (position 32:20 32:26) second (position 32:20 32:26))))
   )
 )
 (argument
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref count)
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref count))))
-    (return
-      (simple-var-ref count))
+    (compound-assignment (position 21:5 21:16) +
+      (simple-var-ref (position 21:5 21:10) count (position 21:5 21:10))
+      (literal (position 21:14 21:15) 1))
+    (expression-stmt (position 22:5 22:23)
+      (invocation (position 22:5 22:22) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:21) count (position 22:16 22:21)))))
+    (return (position 23:5 23:18)
+      (simple-var-ref (position 23:12 23:17) count (position 23:12 23:17)))
   )
 )
 (combine
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal 1000))))
-    (return
-      (binary-expr +
-        (binary-expr *
-          (simple-var-ref first)
-          (literal 10))
-        (simple-var-ref second)))
+    (expression-stmt (position 27:5 27:22)
+      (invocation (position 27:5 27:21) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (literal (position 27:16 27:20) 1000))))
+    (return (position 28:5 28:32)
+      (binary-expr (position 28:12 28:31) +
+        (binary-expr (position 28:12 28:22) *
+          (simple-var-ref (position 28:12 28:17) first (position 28:12 28:17))
+          (literal (position 28:20 28:22) 10))
+        (simple-var-ref (position 28:25 28:31) second (position 28:25 28:31))))
   )
 )
 (crash
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal started))))
+    (panic (position 44:5 44:28)
+      (error-constructor-expr (position 44:11 44:27) (
+        (literal (position 44:17 44:26) started))))
   )
 )
 (failure
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal bad))))
+    (return (position 36:5 36:25)
+      (error-constructor-expr (position 36:12 36:24) (
+        (literal (position 36:18 36:23) bad))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable ordered (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action
-          (invocation combine (
-            (invocation argument ())
-            (invocation argument ())))))))
-    (expression-stmt
-      (invocation io println (
-        (literal 99))))
-    (var-def
-      (variable orderedResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref ordered)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref orderedResult))))
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action isolated
-          (invocation add (
-            (literal 20)
-            (literal 22)))))))
-    (var-def
-      (variable first (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref f)))))
-    (var-def
-      (variable second (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref f)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref first))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref second))))
-    (var-def
-      (variable errorFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (error-type))) (expr
-        (start-action isolated
-          (invocation failure ())))))
-    (var-def
-      (variable errorResult (type
-        (error-type)) (expr
-        (single-wait-action
-          (simple-var-ref errorFuture)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.error message (
-          (simple-var-ref errorResult))))))
-    (var-def
-      (variable unionFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (union-type
-            (value-type int)
-            (error-type)))) (expr
-        (start-action isolated
-          (invocation unionFailure ())))))
-    (var-def
-      (variable unionResult (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (single-wait-action
-          (simple-var-ref unionFuture)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref unionResult)
-          (error-type)))))
-    (var-def
-      (variable panicFuture (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type null))) (expr
-        (start-action isolated
-          (invocation crash ())))))
-    (var-def
-      (variable trappedFirst (expr
-        (trap-expr
-          (single-wait-action
-            (simple-var-ref panicFuture))))))
-    (var-def
-      (variable trappedSecond (expr
-        (trap-expr
-          (single-wait-action
-            (simple-var-ref panicFuture))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref trappedFirst)
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref trappedSecond))))
+    (var-def (position 48:5 48:65)
+      (variable (position 48:5 48:65) ordered (position 48:17 48:24) (type
+        (constrained-type (position 48:5 48:16)
+          (builtin-ref-type (position 48:5 48:16) future)
+          (value-type (position 48:12 48:15) int))) (expr
+        (start-action (position 48:27 48:64)
+          (invocation (position 48:33 48:64) combine (position 48:33 48:40) (
+            (invocation (position 48:41 48:51) argument (position 48:41 48:49) ())
+            (invocation (position 48:53 48:63) argument (position 48:53 48:61) ())))))))
+    (expression-stmt (position 51:5 51:20)
+      (invocation (position 51:5 51:19) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (literal (position 51:16 51:18) 99))))
+    (var-def (position 54:5 54:44)
+      (variable (position 54:5 54:44) orderedResult (position 54:15 54:28) (type
+        (union-type (position 54:5 54:14)
+          (value-type (position 54:5 54:8) int)
+          (error-type (position 54:9 54:14)))) (expr
+        (single-wait-action (position 54:31 54:43)
+          (simple-var-ref (position 54:36 54:43) ordered (position 54:36 54:43))))))
+    (expression-stmt (position 55:5 55:31)
+      (invocation (position 55:5 55:30) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (simple-var-ref (position 55:16 55:29) orderedResult (position 55:16 55:29)))))
+    (var-def (position 57:5 57:39)
+      (variable (position 57:5 57:39) f (position 57:17 57:18) (type
+        (constrained-type (position 57:5 57:16)
+          (builtin-ref-type (position 57:5 57:16) future)
+          (value-type (position 57:12 57:15) int))) (expr
+        (start-action (position 57:21 57:38) isolated
+          (invocation (position 57:27 57:38) add (position 57:27 57:30) (
+            (literal (position 57:31 57:33) 20)
+            (literal (position 57:35 57:37) 22)))))))
+    (var-def (position 58:5 58:30)
+      (variable (position 58:5 58:30) first (position 58:15 58:20) (type
+        (union-type (position 58:5 58:14)
+          (value-type (position 58:5 58:8) int)
+          (error-type (position 58:9 58:14)))) (expr
+        (single-wait-action (position 58:23 58:29)
+          (simple-var-ref (position 58:28 58:29) f (position 58:28 58:29))))))
+    (var-def (position 59:5 59:31)
+      (variable (position 59:5 59:31) second (position 59:15 59:21) (type
+        (union-type (position 59:5 59:14)
+          (value-type (position 59:5 59:8) int)
+          (error-type (position 59:9 59:14)))) (expr
+        (single-wait-action (position 59:24 59:30)
+          (simple-var-ref (position 59:29 59:30) f (position 59:29 59:30))))))
+    (expression-stmt (position 60:5 60:23)
+      (invocation (position 60:5 60:22) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (simple-var-ref (position 60:16 60:21) first (position 60:16 60:21)))))
+    (expression-stmt (position 61:5 61:24)
+      (invocation (position 61:5 61:23) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (simple-var-ref (position 61:16 61:22) second (position 61:16 61:22)))))
+    (var-def (position 63:5 63:49)
+      (variable (position 63:5 63:49) errorFuture (position 63:19 63:30) (type
+        (constrained-type (position 63:5 63:18)
+          (builtin-ref-type (position 63:5 63:18) future)
+          (error-type (position 63:12 63:17)))) (expr
+        (start-action (position 63:33 63:48) isolated
+          (invocation (position 63:39 63:48) failure (position 63:39 63:46) ())))))
+    (var-def (position 64:5 64:42)
+      (variable (position 64:5 64:42) errorResult (position 64:11 64:22) (type
+        (error-type (position 64:5 64:10))) (expr
+        (single-wait-action (position 64:25 64:41)
+          (simple-var-ref (position 64:30 64:41) errorFuture (position 64:30 64:41))))))
+    (expression-stmt (position 65:5 65:39)
+      (invocation (position 65:5 65:38) io (position 65:5 65:7) println (position 65:8 65:15) (
+        (invocation (position 65:16 65:37) lang.error (position 65:16 65:37) message (position 65:28 65:35) (
+          (simple-var-ref (position 65:16 65:27) errorResult (position 65:16 65:27)))))))
+    (var-def (position 67:5 67:58)
+      (variable (position 67:5 67:58) unionFuture (position 67:23 67:34) (type
+        (constrained-type (position 67:5 67:22)
+          (builtin-ref-type (position 67:5 67:22) future)
+          (union-type (position 67:12 67:21)
+            (value-type (position 67:12 67:15) int)
+            (error-type (position 67:16 67:21))))) (expr
+        (start-action (position 67:37 67:57) isolated
+          (invocation (position 67:43 67:57) unionFailure (position 67:43 67:55) ())))))
+    (var-def (position 68:5 68:46)
+      (variable (position 68:5 68:46) unionResult (position 68:15 68:26) (type
+        (union-type (position 68:5 68:14)
+          (value-type (position 68:5 68:8) int)
+          (error-type (position 68:9 68:14)))) (expr
+        (single-wait-action (position 68:29 68:45)
+          (simple-var-ref (position 68:34 68:45) unionFuture (position 68:34 68:45))))))
+    (expression-stmt (position 69:5 69:38)
+      (invocation (position 69:5 69:37) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (type-test-expr is (position 69:16 69:36)
+          (simple-var-ref (position 69:16 69:27) unionResult (position 69:16 69:27))
+          (error-type (position 69:31 69:36))))))
+    (var-def (position 71:5 71:44)
+      (variable (position 71:5 71:44) panicFuture (position 71:16 71:27) (type
+        (constrained-type (position 71:5 71:15)
+          (builtin-ref-type (position 71:5 71:15) future)
+          (value-type (position 71:12 71:14) null))) (expr
+        (start-action (position 71:30 71:43) isolated
+          (invocation (position 71:36 71:43) crash (position 71:36 71:41) ())))))
+    (var-def (position 72:5 72:46)
+      (variable (position 72:5 72:46) trappedFirst (position 72:9 72:21) (expr
+        (trap-expr (position 72:24 72:45)
+          (single-wait-action (position 72:29 72:45)
+            (simple-var-ref (position 72:34 72:45) panicFuture (position 72:34 72:45)))))))
+    (var-def (position 73:5 73:47)
+      (variable (position 73:5 73:47) trappedSecond (position 73:9 73:22) (expr
+        (trap-expr (position 73:25 73:46)
+          (single-wait-action (position 73:30 73:46)
+            (simple-var-ref (position 73:35 73:46) panicFuture (position 73:35 73:46)))))))
+    (expression-stmt (position 74:5 74:39)
+      (invocation (position 74:5 74:38) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (type-test-expr is (position 74:16 74:37)
+          (simple-var-ref (position 74:16 74:28) trappedFirst (position 74:16 74:28))
+          (error-type (position 74:32 74:37))))))
+    (expression-stmt (position 75:5 75:31)
+      (invocation (position 75:5 75:30) io (position 75:5 75:7) println (position 75:8 75:15) (
+        (simple-var-ref (position 75:16 75:29) trappedSecond (position 75:16 75:29)))))
   )
 )
 (unionFailure
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (literal union bad))))
+    (return (position 40:5 40:31)
+      (error-constructor-expr (position 40:12 40:30) (
+        (literal (position 40:18 40:29) union bad))))
   )
 )

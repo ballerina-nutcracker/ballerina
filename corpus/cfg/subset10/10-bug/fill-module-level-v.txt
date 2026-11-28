@@ -1,25 +1,25 @@
 (main
   (bb0 () ()
-    (assignment
-      (index-based-access
-        (field-based-access m
-          (simple-var-ref g))
-        (literal k))
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref g))))
-    (assignment
-      (index-based-access
-        (index-based-access
-          (index-based-access
-            (simple-var-ref gm)
-            (literal a))
-          (literal m))
-        (literal k))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref gm))))
+    (assignment (position 28:5 28:18)
+      (index-based-access (position 28:5 28:13)
+        (field-based-access (position 28:5 28:8) m (position 28:7 28:8)
+          (simple-var-ref (position 28:5 28:6) g (position 28:5 28:6)))
+        (literal (position 28:9 28:12) k))
+      (literal (position 28:16 28:17) 1))
+    (expression-stmt (position 29:5 29:19)
+      (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:17) g (position 29:16 29:17)))))
+    (assignment (position 31:5 31:27)
+      (index-based-access (position 31:5 31:22)
+        (index-based-access (position 31:5 31:17)
+          (index-based-access (position 31:5 31:12)
+            (simple-var-ref (position 31:5 31:7) gm (position 31:5 31:7))
+            (literal (position 31:8 31:11) a))
+          (literal (position 31:13 31:16) m))
+        (literal (position 31:18 31:21) k))
+      (literal (position 31:25 31:26) 2))
+    (expression-stmt (position 32:5 32:20)
+      (invocation (position 32:5 32:19) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:18) gm (position 32:16 32:18)))))
   )
 )

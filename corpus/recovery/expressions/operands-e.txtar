@@ -23,39 +23,41 @@ function operands() {
 }
 function valid() returns int => 4;
 -- ast --
-(package
-  (function operands () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable unary (type
-          (value-type int)) (expr
-          (unary-expr -
-            (simple-var-ref (bad-identifier))))))
-      (var-def
-        (variable binary (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (simple-var-ref (bad-identifier))))))
-      (var-def
-        (variable nested (type
-          (value-type int)) (expr
-          (group-expr
-            (binary-expr +
-              (literal 1)
-              (group-expr
-                (binary-expr *
-                  (literal 2)
-                  (simple-var-ref (bad-identifier)))))))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 3))))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 4))))
+(package (position unknown)
+  (function (position 1:1 23:1) operands (position 17:10 17:18) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:21 23:1)
+      (var-def (position 18:1 19:1)
+        (variable (position 18:1 19:1) unary (position 18:9 18:15) (type
+          (value-type (position 18:1 18:9) int)) (expr
+          (unary-expr (position 18:17 18:18) -
+            (simple-var-ref (position 18:18 18:18) (bad-identifier) (position 18:18 18:18))))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) binary (position 19:9 19:16) (type
+          (value-type (position 19:1 19:9) int)) (expr
+          (binary-expr (position 19:18 19:21) +
+            (literal (position 19:18 19:20) 1)
+            (simple-var-ref (position 19:21 19:21) (bad-identifier) (position 19:21 19:21))))))
+      (var-def (position 20:1 21:1)
+        (variable (position 20:1 21:1) nested (position 20:9 20:16) (type
+          (value-type (position 20:1 20:9) int)) (expr
+          (group-expr (position 20:18 20:29)
+            (binary-expr (position 20:19 20:28) +
+              (literal (position 20:19 20:21) 1)
+              (group-expr (position 20:23 20:28)
+                (binary-expr (position 20:24 20:27) *
+                  (literal (position 20:24 20:26) 2)
+                  (simple-var-ref (position 20:27 20:27) (bad-identifier) (position 20:27 20:27)))))))))
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) later (position 21:9 21:15) (type
+          (value-type (position 21:1 21:9) int)) (expr
+          (literal (position 21:17 21:18) 3))))))
+  (function (position 23:1 24:1) valid (position 23:10 23:15) () (
+    (return-type-desc (position 23:26 23:30)
+      (value-type (position 23:26 23:30) int)))
+    (expr-function-body (position 23:30 24:1)
+      (literal (position 23:33 23:34) 4))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> operands-e.bal:18:18

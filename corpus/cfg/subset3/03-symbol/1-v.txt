@@ -1,17 +1,17 @@
 (foo
   (bb0 () ()
-    (var-def
-      (variable foo (type
-        (value-type int)) (expr
-        (literal 5))))
-    (return
-      (simple-var-ref foo))
+    (var-def (position 23:5 23:17)
+      (variable (position 23:5 23:17) foo (position 23:9 23:12) (type
+        (value-type (position 23:5 23:8) int)) (expr
+        (literal (position 23:15 23:16) 5))))
+    (return (position 24:5 24:16)
+      (simple-var-ref (position 24:12 24:15) foo (position 24:12 24:15)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation foo ()))))
+    (expression-stmt (position 19:5 19:23)
+      (invocation (position 19:5 19:22) io (position 19:5 19:7) println (position 19:8 19:15) (
+        (invocation (position 19:16 19:21) foo (position 19:16 19:19) ()))))
   )
 )

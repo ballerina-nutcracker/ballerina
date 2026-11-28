@@ -1,52 +1,53 @@
 (Counter
   (next
     (bb0 () ()
-      (compound-assignment +
-        (field-based-access n
-          (simple-var-ref self))
-        (literal 1))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (field-based-access n
-              (simple-var-ref self)))))
+      (compound-assignment (position 23:9 23:21) +
+        (field-based-access (position 23:9 23:15) n (position 23:14 23:15)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (literal (position 23:19 23:20) 1))
+      (return (position 24:9 24:32)
+        (mapping-constructor-expr (position 24:16 24:31)
+          (key-value (position 24:17 24:30)
+            (key (position 24:17 24:22)
+              (literal (position 24:17 24:22) value))
+            (field-based-access (position 24:24 24:30) n (position 24:29 24:30)
+              (simple-var-ref (position 24:24 24:28) self (position 24:24 24:28))))))
     )
   )
 )
 (Naturals
   (iterator
     (bb0 () ()
-      (return
-        (new ()))
+      (return (position 32:9 32:20)
+        (new (position 32:16 32:19) ()))
     )
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable naturals (type
-        (user-defined-type Naturals)) (expr
-        (new ()))))
+    (var-def (position 37:5 37:29)
+      (variable (position 37:5 37:29) naturals (position 37:14 37:22) (type
+        (user-defined-type (position 37:5 37:13) Naturals (position 37:5 37:13))) (expr
+        (new (position 37:25 37:28) ()))))
   )
   (bb1 (bb0 bb5) (bb2 bb3)
-    (simple-var-ref naturals)
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (simple-var-ref (position 38:22 38:30) naturals (position 38:22 38:30))
+    (var-def (position 38:13 38:18)
+      (variable (position 38:13 38:18) i (position 38:17 38:18) (type
+        (value-type (position 38:13 38:16) int))))
   )
   (bb2 (bb1) (bb4 bb5)
-    (binary-expr >
-      (simple-var-ref i)
-      (literal 3))
+    (binary-expr (position 39:12 39:17) >
+      (simple-var-ref (position 39:12 39:13) i (position 39:12 39:13))
+      (literal (position 39:16 39:17) 3))
   )
   (bb3 (bb1 bb4) ())
   (bb4 (bb2) (bb3)
-    (break)
+    (break (position 40:13 40:19))
   )
   (bb5 (bb2) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (expression-stmt (position 42:9 42:23)
+      (invocation (position 42:9 42:22) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (simple-var-ref (position 42:20 42:21) i (position 42:20 42:21)))))
   )
 )

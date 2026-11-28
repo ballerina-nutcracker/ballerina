@@ -1,34 +1,36 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1.5))
-          (key-value
-            (literal n)
-            (literal 5))))))
-    (compound-assignment +
-      (index-based-access
-        (simple-var-ref r)
-        (literal x))
-      (literal 1))
-    (compound-assignment -
-      (index-based-access
-        (simple-var-ref r)
-        (literal n))
-      (literal 2))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref r)
-          (literal x)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref r)
-          (literal n)))))
+    (var-def (position 25:5 25:26)
+      (variable (position 25:5 25:26) r (position 25:7 25:8) (type
+        (user-defined-type (position 25:5 25:6) R (position 25:5 25:6))) (expr
+        (mapping-constructor-expr (position 25:11 25:25)
+          (key-value (position 25:12 25:18)
+            (key (position 25:12 25:13)
+              (literal (position 25:12 25:13) x))
+            (literal (position 25:15 25:18) 1.5))
+          (key-value (position 25:20 25:24)
+            (key (position 25:20 25:21)
+              (literal (position 25:20 25:21) n))
+            (literal (position 25:23 25:24) 5))))))
+    (compound-assignment (position 26:5 26:17) +
+      (index-based-access (position 26:5 26:11)
+        (simple-var-ref (position 26:5 26:6) r (position 26:5 26:6))
+        (literal (position 26:7 26:10) x))
+      (literal (position 26:15 26:16) 1))
+    (compound-assignment (position 27:5 27:17) -
+      (index-based-access (position 27:5 27:11)
+        (simple-var-ref (position 27:5 27:6) r (position 27:5 27:6))
+        (literal (position 27:7 27:10) n))
+      (literal (position 27:15 27:16) 2))
+    (expression-stmt (position 28:5 28:24)
+      (invocation (position 28:5 28:23) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (index-based-access (position 28:16 28:22)
+          (simple-var-ref (position 28:16 28:17) r (position 28:16 28:17))
+          (literal (position 28:18 28:21) x)))))
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (index-based-access (position 29:16 29:22)
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))
+          (literal (position 29:18 29:21) n)))))
   )
 )

@@ -1,30 +1,32 @@
 (isQ
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (user-defined-type Q)))
+    (return (position 36:5 36:19)
+      (type-test-expr is (position 36:12 36:18)
+        (simple-var-ref (position 36:12 36:13) v (position 36:12 36:13))
+        (user-defined-type (position 36:17 36:18) Q (position 36:17 36:18))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type P)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 5))
-          (key-value
-            (literal y)
-            (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref p))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isQ (
-          (field-based-access next
-            (simple-var-ref p)))))))
+    (var-def (position 40:5 40:24)
+      (variable (position 40:5 40:24) p (position 40:7 40:8) (type
+        (user-defined-type (position 40:5 40:6) P (position 40:5 40:6))) (expr
+        (mapping-constructor-expr (position 40:11 40:23)
+          (key-value (position 40:12 40:16)
+            (key (position 40:12 40:13)
+              (literal (position 40:12 40:13) x))
+            (literal (position 40:15 40:16) 5))
+          (key-value (position 40:18 40:22)
+            (key (position 40:18 40:19)
+              (literal (position 40:18 40:19) y))
+            (literal (position 40:21 40:22) 0))))))
+    (expression-stmt (position 41:5 41:19)
+      (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:17) p (position 41:16 41:17)))))
+    (expression-stmt (position 42:5 42:29)
+      (invocation (position 42:5 42:28) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:27) isQ (position 42:16 42:19) (
+          (field-based-access (position 42:20 42:26) next (position 42:22 42:26)
+            (simple-var-ref (position 42:20 42:21) p (position 42:20 42:21))))))))
   )
 )

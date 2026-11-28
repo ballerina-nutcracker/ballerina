@@ -1,20 +1,20 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable moduleScoped (type
-        (value-type xml)) (expr
-        (xml-element-literal _:a))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref moduleScoped))))
-    (xmlns
-      (literal urn:local) as _)
-    (var-def
-      (variable localScoped (type
-        (value-type xml)) (expr
-        (xml-element-literal _:b))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref localScoped))))
+    (var-def (position 21:5 21:37)
+      (variable (position 21:5 21:37) moduleScoped (position 21:9 21:21) (type
+        (value-type (position 21:5 21:8) xml)) (expr
+        (xml-element-literal (position 21:29 21:35) _:a))))
+    (expression-stmt (position 22:5 22:30)
+      (invocation (position 22:5 22:29) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:28) moduleScoped (position 22:16 22:28)))))
+    (xmlns (position 24:5 24:29)
+      (literal (position 24:11 24:22) urn:local) as _ (position 24:26 24:28))
+    (var-def (position 25:5 25:36)
+      (variable (position 25:5 25:36) localScoped (position 25:9 25:20) (type
+        (value-type (position 25:5 25:8) xml)) (expr
+        (xml-element-literal (position 25:28 25:34) _:b))))
+    (expression-stmt (position 26:5 26:29)
+      (invocation (position 26:5 26:28) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:27) localScoped (position 26:16 26:27)))))
   )
 )
