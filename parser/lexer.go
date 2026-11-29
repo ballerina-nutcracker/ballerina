@@ -20,7 +20,6 @@ import (
 	"slices"
 	"unicode"
 
-	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
@@ -61,8 +60,6 @@ type lexerContext struct {
 	// become skipped tokens in the leading minutiae of the next token.
 	invalidTokens []readerRange
 	diagnostics   []lexerDiagnostic
-	// tokenDiagnostics are the diagnostics given to the last token made, for --dump-tokens.
-	tokenDiagnostics []lexerDiagnostic
 	// seed, when present, is the token whose leading minutiae and diagnostics the first token
 	// takes (see Builder.WithLeadingOf).
 	seed cst.TransientNode
@@ -73,7 +70,6 @@ type readerRange struct{ start, end int }
 // lexerDiagnostic is a diagnostic the lexer reports on the next token it returns.
 type lexerDiagnostic struct {
 	code diagnostics.DiagnosticCode
-	args []any
 }
 
 func newLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader, builder *cst.Builder) *lexer {
@@ -96,7 +92,6 @@ func (l *lexer) reset(reader text.CharReader, offsets offsetMap) {
 	l.context.leadingStart = -1
 	l.context.invalidTokens = l.context.invalidTokens[:0]
 	l.context.diagnostics = l.context.diagnostics[:0]
-	l.context.tokenDiagnostics = l.context.tokenDiagnostics[:0]
 	l.context.seed = cst.TransientNode{}
 }
 
@@ -152,9 +147,7 @@ func (l *lexer) NextToken() cst.TransientNode {
 		l.processLeadingTrivia()
 		token = l.readToken()
 	}
-	token = l.addLexerDiagnostics(token)
-	debugcommon.DebugWriteLazy(debugcommon.DUMP_TOKENS, func() string { return tokenSexpr(l.builder, token, l.context.tokenDiagnostics) })
-	return token
+	return l.addLexerDiagnostics(token)
 }
 
 // startLeadingMinutiae marks the current offset as the start of the next token's leading
@@ -168,22 +161,10 @@ func (l *lexer) startLeadingMinutiae() {
 // addLexerDiagnostics adds the pending lexer diagnostics to token.
 func (l *lexer) addLexerDiagnostics(token cst.TransientNode) cst.TransientNode {
 	for _, d := range l.context.diagnostics {
-		token = l.addDiagnostic(token, d)
+		token = l.builder.AddDiagnostic(token, d.code)
 	}
 	l.context.diagnostics = l.context.diagnostics[:0]
 	return token
-}
-
-func (l *lexer) addDiagnostic(token cst.TransientNode, d lexerDiagnostic) cst.TransientNode {
-	l.context.tokenDiagnostics = append(l.context.tokenDiagnostics, d)
-	// The arguments serve only the token dump; the diagnostic keeps the discarded token's range.
-	var discarded []cst.TransientNode
-	for _, arg := range d.args {
-		if t, ok := arg.(cst.TransientNode); ok {
-			discarded = append(discarded, t)
-		}
-	}
-	return l.builder.AddDiagnostic(token, d.code, discarded...)
 }
 
 func (l *lexer) readToken() cst.TransientNode {
@@ -295,7 +276,7 @@ func (l *lexer) readToken() cst.TransientNode {
 		} else {
 			invalidToken := l.processInvalidToken()
 			token = l.NextToken()
-			token = l.addDiagnostic(token, lexerDiagnostic{code: &common.ERROR_INVALID_TOKEN, args: []any{invalidToken}})
+			token = l.builder.AddDiagnostic(token, &common.ERROR_INVALID_TOKEN, invalidToken)
 		}
 	}
 	return token
@@ -437,9 +418,8 @@ func hexDigitValue(c byte) int {
 	}
 }
 
-func (l *lexer) reportInvalidEscapeSequence(nextChar rune) {
-	escapeSequence := string(nextChar)
-	l.reportLexerError(common.ERROR_INVALID_ESCAPE_SEQUENCE, escapeSequence)
+func (l *lexer) reportInvalidEscapeSequence() {
+	l.reportLexerError(common.ERROR_INVALID_ESCAPE_SEQUENCE)
 }
 
 func isValidQuotedIdentifierEscapeChar(c rune) bool {
@@ -475,7 +455,7 @@ func (l *lexer) processIdentifierEnd() {
 		switch nextChar {
 		case newline, carriageReturn, tab:
 			reader.Advance()
-			l.reportLexerError(common.ERROR_INVALID_ESCAPE_SEQUENCE, "")
+			l.reportLexerError(common.ERROR_INVALID_ESCAPE_SEQUENCE)
 		case 'u':
 			// NumericEscape
 			if reader.PeekN(2) == openBrace {
@@ -486,7 +466,7 @@ func (l *lexer) processIdentifierEnd() {
 			continue
 		default:
 			if !isValidQuotedIdentifierEscapeChar(nextChar) {
-				l.reportInvalidEscapeSequence(nextChar)
+				l.reportInvalidEscapeSequence()
 			}
 			reader.AdvanceN(2)
 			continue
@@ -870,8 +850,8 @@ func (l *lexer) processExponent(isHex bool) cst.TransientNode {
 	}
 }
 
-func (l *lexer) reportLexerError(errorCode common.DiagnosticErrorCode, args ...any) {
-	l.context.diagnostics = append(l.context.diagnostics, lexerDiagnostic{code: &errorCode, args: args})
+func (l *lexer) reportLexerError(errorCode common.DiagnosticErrorCode) {
+	l.context.diagnostics = append(l.context.diagnostics, lexerDiagnostic{code: &errorCode})
 }
 
 func (l *lexer) isDecimalNumberFollowedIdentifier() bool {
@@ -1203,7 +1183,7 @@ func (l *lexer) processStringLiteral() cst.TransientNode {
 				}
 				continue
 			default:
-				l.reportInvalidEscapeSequence(reader.PeekN(1))
+				l.reportInvalidEscapeSequence()
 				reader.Advance()
 				continue
 			}
@@ -1308,7 +1288,6 @@ func (l *lexer) tokenAt(kind cst.SyntaxKind, textStart, textEnd, trailingEnd int
 	}
 	l.context.leadingStart = -1
 	l.context.invalidTokens = l.context.invalidTokens[:0]
-	l.context.tokenDiagnostics = l.context.tokenDiagnostics[:0]
 	if l.context.seed.IsPresent() {
 		token = l.builder.WithLeadingOf(token, l.context.seed)
 		l.context.seed = cst.TransientNode{}
@@ -1550,7 +1529,7 @@ func (l *lexer) readPromptToken() cst.TransientNode {
 
 		if nextChar == backslash {
 			if nextNextChar != closeBrace && nextNextChar != backslash {
-				l.reportInvalidEscapeSequence(reader.PeekN(1))
+				l.reportInvalidEscapeSequence()
 			}
 			reader.Advance()
 		}

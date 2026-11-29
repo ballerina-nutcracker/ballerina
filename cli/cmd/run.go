@@ -41,7 +41,6 @@ import (
 )
 
 var runOpts struct {
-	dumpTokens       bool
 	dumpST           bool
 	dumpAST          bool
 	dumpRecoveredAST bool
@@ -87,7 +86,6 @@ var runCmd = &cobra.Command{
 }
 
 func init() {
-	runCmd.Flags().BoolVar(&runOpts.dumpTokens, "dump-tokens", false, "Dump lexer tokens")
 	runCmd.Flags().BoolVar(&runOpts.dumpST, "dump-st", false, "Dump syntax tree")
 	runCmd.Flags().BoolVar(&runOpts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	runCmd.Flags().BoolVar(&runOpts.dumpRecoveredAST, "dump-recovered-ast", false, "Dump recovered abstract syntax tree")
@@ -157,7 +155,6 @@ func compileAndRun(
 		WithDumpCFG(runOpts.dumpCFG).
 		WithDumpDesugaredAST(runOpts.dumpDesugaredAST).
 		WithDumpCFGFormat(projects.ParseCFGFormat(runOpts.format)).
-		WithDumpTokens(runOpts.dumpTokens).
 		WithDumpST(runOpts.dumpST).
 		WithTraceRecovery(runOpts.traceRecovery).
 		WithTargetDir(targetDirOverride).
@@ -171,9 +168,6 @@ func compileAndRun(
 
 	flags := uint16(0)
 
-	if buildOpts.DumpTokens() {
-		flags |= debugcommon.DUMP_TOKENS
-	}
 	if buildOpts.DumpST() {
 		flags |= debugcommon.DUMP_ST
 	}

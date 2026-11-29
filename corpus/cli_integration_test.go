@@ -210,7 +210,6 @@ func testBalRunDumpFlags(t *testing.T, cli *balCLI) {
 	}{
 		{"dump-bir", "--dump-bir", "dump-bir.txtar", singleBal},
 		{"dump-st", "--dump-st", "dump-st.txtar", singleBal},
-		{"dump-tokens", "--dump-tokens", "dump-tokens.txtar", singleBal},
 		{"dump-ast", "--dump-ast", "dump-ast.txtar", singleBal},
 		{"dump-recovered-ast", "--dump-recovered-ast", "dump-recovered-ast.txtar", recoveryBal},
 		{"dump-recovered-ast-missing-int-literal", "--dump-recovered-ast", "dump-recovered-ast-missing-int-literal.txtar", missingIntLiteralBal},
@@ -468,11 +467,6 @@ func testBalPackCorpus(t *testing.T, cli *balCLI) {
 		{
 			// These all just check that a debug flag doesn't break an
 			// otherwise-successful pack, so they share basic.txtar.
-			name:  "pack-with-dump-tokens",
-			args:  []string{"pack", basicProject, "--dump-tokens"},
-			txtar: "basic.txtar",
-		},
-		{
 			name:  "pack-with-dump-st",
 			args:  []string{"pack", basicProject, "--dump-st"},
 			txtar: "basic.txtar",
@@ -484,7 +478,7 @@ func testBalPackCorpus(t *testing.T, cli *balCLI) {
 		},
 		{
 			name:  "pack-with-log-file",
-			args:  []string{"pack", basicProject, "--dump-tokens", "--log-file={{TMPDIR}}/bal.log"},
+			args:  []string{"pack", basicProject, "--dump-st", "--log-file={{TMPDIR}}/bal.log"},
 			txtar: "basic.txtar",
 		},
 		{
@@ -2651,13 +2645,8 @@ func testBalBuildScenarios(t *testing.T, cli *balCLI) {
 			txtar: "malformed-manifest.txtar",
 		},
 		{
-			// These four scenarios all just check that a debug flag doesn't
+			// These three scenarios all just check that a debug flag doesn't
 			// break an otherwise-successful build, so they share one txtar.
-			name:  "build-with-dump-tokens",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens"},
-			txtar: "build-debug-flag-success.txtar",
-		},
-		{
 			name:  "build-with-dump-st",
 			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st"},
 			txtar: "build-debug-flag-success.txtar",
@@ -2669,14 +2658,14 @@ func testBalBuildScenarios(t *testing.T, cli *balCLI) {
 		},
 		{
 			name:  "build-with-log-file",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens", "--log-file={{TMPDIR}}/bal.log"},
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st", "--log-file={{TMPDIR}}/bal.log"},
 			txtar: "build-debug-flag-success.txtar",
 		},
 		{
 			// os.Create doesn't create parent directories, so a --log-file
 			// under a nonexistent subdirectory of the fresh TMPDIR fails.
 			name:  "build-log-file-blocked",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens", "--log-file={{TMPDIR}}/nonexistent-subdir/bal.log"},
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st", "--log-file={{TMPDIR}}/nonexistent-subdir/bal.log"},
 			txtar: "build-log-file-blocked.txtar",
 		},
 	}

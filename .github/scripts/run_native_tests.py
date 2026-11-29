@@ -16,7 +16,7 @@ from typing import NamedTuple
 
 MAX_PARALLEL = 3
 DEBUG_TAG = "debug"
-SKIP_PATTERN = "TestParseCorpusFiles|TestJBalUnitTests|TestJBalUnitBIRTests"
+SKIP_PATTERN = "TestJBalUnitBIRTests"
 TIMEOUT = "2h"
 PROFILE_LINE_PATTERN = re.compile(
     r"^(.+):([0-9]+\.[0-9]+,[0-9]+\.[0-9]+\s+[0-9]+\s+[0-9]+)$"

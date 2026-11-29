@@ -133,7 +133,6 @@ type CompilationOptions struct {
 	dumpDesugaredAST              optionalBool
 	dumpGraph                     optionalBool
 	dumpRawGraphs                 optionalBool
-	dumpTokens                    optionalBool
 	dumpST                        optionalBool
 	listConflictedClasses         optionalBool
 	sticky                        optionalBool
@@ -278,11 +277,6 @@ func (c CompilationOptions) OptimizeDependencyCompilation() bool {
 	return c.optimizeDependencyCompilation.valueOr(false)
 }
 
-// DumpTokens returns whether lexer token dumping is enabled.
-func (c CompilationOptions) DumpTokens() bool {
-	return c.dumpTokens.valueOr(false)
-}
-
 // DumpST returns whether syntax tree dumping is enabled.
 func (c CompilationOptions) DumpST() bool {
 	return c.dumpST.valueOr(false)
@@ -332,7 +326,6 @@ func (c CompilationOptions) AcceptTheirs(theirs CompilationOptions) CompilationO
 		dumpDesugaredAST:              acceptOptionalBool(c.dumpDesugaredAST, theirs.dumpDesugaredAST),
 		dumpGraph:                     acceptOptionalBool(c.dumpGraph, theirs.dumpGraph),
 		dumpRawGraphs:                 acceptOptionalBool(c.dumpRawGraphs, theirs.dumpRawGraphs),
-		dumpTokens:                    acceptOptionalBool(c.dumpTokens, theirs.dumpTokens),
 		dumpST:                        acceptOptionalBool(c.dumpST, theirs.dumpST),
 		listConflictedClasses:         acceptOptionalBool(c.listConflictedClasses, theirs.listConflictedClasses),
 		sticky:                        acceptOptionalBool(c.sticky, theirs.sticky),
@@ -523,12 +516,6 @@ func (b *CompilationOptionsBuilder) WithRemoteManagement(value bool) *Compilatio
 // WithOptimizeDependencyCompilation sets dependency compilation optimization flag.
 func (b *CompilationOptionsBuilder) WithOptimizeDependencyCompilation(value bool) *CompilationOptionsBuilder {
 	b.options.optimizeDependencyCompilation = optionalBoolOf(value)
-	return b
-}
-
-// WithDumpTokens sets lexer token dumping flag.
-func (b *CompilationOptionsBuilder) WithDumpTokens(value bool) *CompilationOptionsBuilder {
-	b.options.dumpTokens = optionalBoolOf(value)
 	return b
 }
 

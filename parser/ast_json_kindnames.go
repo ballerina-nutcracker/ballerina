@@ -20,11 +20,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ballerina-nutcracker/ballerina/st"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 )
 
 // kindName returns the generated constant name for a SyntaxKind (matching Java enum.name()).
-func kindName(kind st.SyntaxKind) string {
+func kindName(kind cst.SyntaxKind) string {
 	name := kind.String()
 	if strings.HasPrefix(name, "SyntaxKind(") {
 		return fmt.Sprintf("UNKNOWN_KIND_%d", kind)

@@ -42,9 +42,9 @@ echo "All compiler-tools built successfully!"
 echo "Executables are available in the root directory:"
 echo "  - ./tree-gen"
 
-# Generate test data files (corpus and parser/testdata JSON files)
+# Refresh the golden files of every module
 echo ""
-echo "Generating test data files..."
+echo "Refreshing golden files..."
 make update-testdata
-echo "✓ Test data files generated"
+echo "✓ Golden files refreshed"
 
