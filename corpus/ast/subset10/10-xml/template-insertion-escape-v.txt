@@ -1,10 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (function (position 19:1 34:4) main (position 19:17 19:21) () (
+  (function (position 19:1 35:2) main (position 19:17 19:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 19:24 34:4)
+    (block-function-body (position 19:24 35:2)
       (var-def (position 20:5 20:23)
         (variable (position 20:5 20:23) v (position 20:12 20:13) (type
           (value-type (position 20:5 20:11) string)) (expr
@@ -24,65 +24,65 @@
         (variable (position 24:5 24:43) q (position 24:12 24:13) (type
           (value-type (position 24:5 24:11) string)) (expr
           (literal (position 24:16 24:42) say "hi" & 'bye' <now>))))
-      (var-def (position 25:5 25:40)
-        (variable (position 25:5 25:40) f (position 25:9 25:10) (type
+      (var-def (position 25:5 25:42)
+        (variable (position 25:5 25:42) f (position 25:9 25:10) (type
           (value-type (position 25:5 25:8) xml)) (expr
-          (xml-template-literal (position 25:13 25:39)
+          (xml-template-literal (position 25:13 25:41)
             (template-string "<e a='")
             (xml-template-attribute-insertion
               (simple-var-ref (position 25:26 25:27) q (position 25:26 25:27)))
             (template-string "' b=\"")
             (xml-template-attribute-insertion
-              (simple-var-ref (position 25:34 25:35) q (position 25:34 25:35)))
+              (simple-var-ref (position 25:35 25:36) q (position 25:35 25:36)))
             (template-string "\"/>")))))
-      (expression-stmt (position 26:3 26:17)
-        (invocation (position 26:3 26:16) io (position 26:3 26:5) println (position 26:6 26:13) (
-          (simple-var-ref (position 26:14 26:15) f (position 26:14 26:15)))))
-      (var-def (position 28:3 28:33)
-        (variable (position 28:3 28:33) ws (position 28:10 28:12) (type
-          (value-type (position 28:3 28:9) string)) (expr
-          (literal (position 28:15 28:32) a	b
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) f (position 26:16 26:17)))))
+      (var-def (position 28:5 28:35)
+        (variable (position 28:5 28:35) ws (position 28:12 28:14) (type
+          (value-type (position 28:5 28:11) string)) (expr
+          (literal (position 28:17 28:34) a	b
 cd
 e))))
-      (var-def (position 29:3 29:48)
-        (variable (position 29:3 29:48) g (position 29:7 29:8) (type
-          (value-type (position 29:3 29:6) xml)) (expr
-          (xml-template-literal (position 29:11 29:47)
+      (var-def (position 29:5 29:52)
+        (variable (position 29:5 29:52) g (position 29:9 29:10) (type
+          (value-type (position 29:5 29:8) xml)) (expr
+          (xml-template-literal (position 29:13 29:51)
             (template-string "<e a='")
             (xml-template-attribute-insertion
-              (simple-var-ref (position 29:24 29:26) ws (position 29:24 29:26)))
+              (simple-var-ref (position 29:26 29:28) ws (position 29:26 29:28)))
             (template-string "' b=\"")
             (xml-template-attribute-insertion
-              (simple-var-ref (position 29:33 29:35) ws (position 29:33 29:35)))
+              (simple-var-ref (position 29:36 29:38) ws (position 29:36 29:38)))
             (template-string "\">")
             (xml-template-content-insertion
-              (simple-var-ref (position 29:39 29:41) ws (position 29:39 29:41)))
+              (simple-var-ref (position 29:43 29:45) ws (position 29:43 29:45)))
             (template-string "</e>")))))
-      (if (position 30:1 34:2)
-        (type-test-expr is (position 30:4 30:20)
-          (simple-var-ref (position 30:4 30:5) g (position 30:4 30:5))
-          (user-defined-type (position 30:9 30:20) xml (position 30:9 30:12) Element (position 30:13 30:20)))
-        (block-stmt (position 30:21 34:2)
-          (expression-stmt (position 31:5 31:46)
-            (invocation (position 31:5 31:45) io (position 31:5 31:7) println (position 31:8 31:15) (
-              (binary-expr (position 31:16 31:44) ==
-                (index-based-access (position 31:16 31:38)
-                  (invocation (position 31:16 31:33) getAttributes (position 31:18 31:31) expr:
-                    (simple-var-ref (position 31:16 31:17) g (position 31:16 31:17)) ())
-                  (literal (position 31:34 31:37) a))
-                (simple-var-ref (position 31:42 31:44) ws (position 31:42 31:44))))))
-          (expression-stmt (position 32:5 32:46)
-            (invocation (position 32:5 32:45) io (position 32:5 32:7) println (position 32:8 32:15) (
-              (binary-expr (position 32:16 32:44) ==
-                (index-based-access (position 32:16 32:38)
-                  (invocation (position 32:16 32:33) getAttributes (position 32:18 32:31) expr:
-                    (simple-var-ref (position 32:16 32:17) g (position 32:16 32:17)) ())
-                  (literal (position 32:34 32:37) b))
-                (simple-var-ref (position 32:42 32:44) ws (position 32:42 32:44))))))
-          (expression-stmt (position 33:5 33:32)
-            (invocation (position 33:5 33:31) io (position 33:5 33:7) println (position 33:8 33:15) (
-              (binary-expr (position 33:16 33:30) ==
-                (invocation (position 33:16 33:24) data (position 33:18 33:22) expr:
-                  (simple-var-ref (position 33:16 33:17) g (position 33:16 33:17)) ())
-                (simple-var-ref (position 33:28 33:30) ws (position 33:28 33:30))))))) ())
-      (block-stmt (position 30:1 34:4)))))
+      (if (position 30:5 34:6)
+        (type-test-expr is (position 30:8 30:24)
+          (simple-var-ref (position 30:8 30:9) g (position 30:8 30:9))
+          (user-defined-type (position 30:13 30:24) xml (position 30:13 30:16) Element (position 30:17 30:24)))
+        (block-stmt (position 30:25 34:6)
+          (expression-stmt (position 31:9 31:50)
+            (invocation (position 31:9 31:49) io (position 31:9 31:11) println (position 31:12 31:19) (
+              (binary-expr (position 31:20 31:48) ==
+                (index-based-access (position 31:20 31:42)
+                  (invocation (position 31:20 31:37) getAttributes (position 31:22 31:35) expr:
+                    (simple-var-ref (position 31:20 31:21) g (position 31:20 31:21)) ())
+                  (literal (position 31:38 31:41) a))
+                (simple-var-ref (position 31:46 31:48) ws (position 31:46 31:48))))))
+          (expression-stmt (position 32:9 32:50)
+            (invocation (position 32:9 32:49) io (position 32:9 32:11) println (position 32:12 32:19) (
+              (binary-expr (position 32:20 32:48) ==
+                (index-based-access (position 32:20 32:42)
+                  (invocation (position 32:20 32:37) getAttributes (position 32:22 32:35) expr:
+                    (simple-var-ref (position 32:20 32:21) g (position 32:20 32:21)) ())
+                  (literal (position 32:38 32:41) b))
+                (simple-var-ref (position 32:46 32:48) ws (position 32:46 32:48))))))
+          (expression-stmt (position 33:9 33:36)
+            (invocation (position 33:9 33:35) io (position 33:9 33:11) println (position 33:12 33:19) (
+              (binary-expr (position 33:20 33:34) ==
+                (invocation (position 33:20 33:28) data (position 33:22 33:26) expr:
+                  (simple-var-ref (position 33:20 33:21) g (position 33:20 33:21)) ())
+                (simple-var-ref (position 33:32 33:34) ws (position 33:32 33:34))))))) ())
+      (block-stmt (position 30:5 35:2)))))

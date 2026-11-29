@@ -21,10 +21,14 @@ The tool is invoked via `go generate` directives and accepts the following flags
 - `-kinds`: Go file declaring the `SyntaxKind` constants (required for "kind-alias")
 
 The "cst" type generates `cst/accessors_gen.go` (node types, `TypeOf`, the `Get*` accessors and the
-Builder constructors) and, as its util output, `parser/legacy_convert_gen.go`. The generator rejects a
-kind claimed by two nodes, other than the shared kind of the two field binding pattern shapes. The
-"kind-alias" type generates `st/kind_alias.go`, which re-exports the kinds of the `cst` package.
-Outputs of both types are formatted with gofmt.
+Builder constructors and getters). The generator rejects a kind claimed by two nodes, other than the
+shared kind of the two field binding pattern shapes. The "kind-alias" type generates
+`st/kind_alias.go`, which re-exports the kinds of the `cst` package. Outputs of both types are
+formatted with gofmt.
+
+A node marked `"parserOnly": true` in `nodes.json` is one the parser builds but that never reaches a
+finished tree. The "cst" type generates its node type, constructor and Builder getters, but no `Get*`
+accessors; the other types leave it out.
 
 ## Configuration Format
 

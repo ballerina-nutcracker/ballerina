@@ -4,10 +4,10 @@ error[SEMANTIC_ERROR]: undefined XML namespace prefix 'bar'
   --> namespace8-e.bal:19:18
    |
 19 |     xml _ = xml `<bar:f foo="ff"><bar:x></bar:x></bar:f>`; // @error
-   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 error[SEMANTIC_ERROR]: undefined XML namespace prefix 'bar'
-  --> namespace8-e.bal:19:32
+  --> namespace8-e.bal:19:34
    |
 19 |     xml _ = xml `<bar:f foo="ff"><bar:x></bar:x></bar:f>`; // @error
-   |                                ^^^^^^^^^^^^^^^
+   |                                  ^^^^^^^^^^^^^^^

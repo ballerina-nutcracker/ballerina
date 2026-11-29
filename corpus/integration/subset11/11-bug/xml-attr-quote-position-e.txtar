@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Unknown symbol: y
+  --> xml-attr-quote-position-e.bal:19:1
+   |
+19 | y = x; // @error
+   | ^

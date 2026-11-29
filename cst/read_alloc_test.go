@@ -51,8 +51,8 @@ func readNode(u *cst.Unit, n cst.Node) int {
 	sum += strict.StartOffset + strict.EndOffset + full.StartOffset + full.EndOffset + u.Position(n)
 	if n.HasDiagnostics() {
 		for _, diagnostic := range u.Diagnostics(n) {
-			if diagnostic.HasRange {
-				sum += diagnostic.Range.StartOffset
+			if diagnostic.HasRange() {
+				sum += diagnostic.Range().StartOffset
 			}
 		}
 		if site, ok := u.DeepestDiagnosticSite(n); ok {

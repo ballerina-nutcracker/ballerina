@@ -19,73 +19,88 @@
 package parser
 
 import (
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 type xmlParser struct {
 	abstractParser
-	interpolationExprs []st.STNode
+	interpolationExprs []cst.TransientNode
 	interpIdx          int
 }
 
-func newXMLParser(tokenReader *tokenReader, interpolationExprs []st.STNode) *xmlParser {
+func newXMLParser(tokenReader *tokenReader) *xmlParser {
 	p := &xmlParser{
 		tokenReader:          tokenReader,
 		invalidNodeInfoStack: make([]invalidNodeInfo, 0),
-		insertedToken:        nil,
-		interpolationExprs:   interpolationExprs,
+		insertedToken:        cst.TransientNode{},
+		builder:              tokenReader.builder,
 	}
 	errorHandler := newXMLParserErrorHandlerFromTokenReader(tokenReader)
 	p.errorHandler = &errorHandler
 	return p
 }
 
-func (p *xmlParser) Parse() st.STNode {
+// reset prepares the parser to parse the XML content of another template, read by its token
+// reader, whose interpolations are interpolationExprs.
+func (p *xmlParser) reset(interpolationExprs []cst.TransientNode) {
+	p.tokenReader.reset()
+	p.invalidNodeInfoStack = p.invalidNodeInfoStack[:0]
+	p.insertedToken = cst.TransientNode{}
+	p.interpolationExprs = interpolationExprs
+	p.interpIdx = 0
+	handler := p.errorHandler.(*xmlParserErrorHandler)
+	handler.resetState()
+	handler.Self.(*xmlParserErrorHandler).resetState()
+}
+
+func (p *xmlParser) Parse() cst.TransientNode {
 	return p.parseXMLContent(false)
 }
 
-func (p *xmlParser) parseXMLContent(isInXMLElement bool) st.STNode {
-	items := make([]st.STNode, 0)
+func (p *xmlParser) parseXMLContent(isInXMLElement bool) cst.TransientNode {
+	items := p.builder.Scratch()
 	nextToken := p.peek()
 	for !p.isEndOfXMLContent(nextToken.Kind(), isInXMLElement) {
 		contentItem := p.parseXMLContentItem()
 		items = append(items, contentItem)
 		nextToken = p.peek()
 	}
-	return st.CreateNodeList(items...)
+	itemsList := p.builder.List(items)
+	p.builder.Release(items)
+	return itemsList
 }
 
-func (p *xmlParser) isEndOfXMLContent(kind st.SyntaxKind, isInXMLElement bool) bool {
+func (p *xmlParser) isEndOfXMLContent(kind cst.SyntaxKind, isInXMLElement bool) bool {
 	switch kind {
-	case st.EOF_TOKEN, st.BACKTICK_TOKEN:
+	case cst.EOF_TOKEN, cst.BACKTICK_TOKEN:
 		return true
-	case st.LT_TOKEN:
+	case cst.LT_TOKEN:
 		nextNextKind := p.getNextNextToken().Kind()
-		return isInXMLElement && (nextNextKind == st.SLASH_TOKEN || nextNextKind == st.LT_TOKEN)
+		return isInXMLElement && (nextNextKind == cst.SLASH_TOKEN || nextNextKind == cst.LT_TOKEN)
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLContentItem() st.STNode {
+func (p *xmlParser) parseXMLContentItem() cst.TransientNode {
 	switch p.peek().Kind() {
-	case st.LT_TOKEN:
+	case cst.LT_TOKEN:
 		return p.parseXMLElement()
-	case st.XML_COMMENT_START_TOKEN:
+	case cst.XML_COMMENT_START_TOKEN:
 		return p.parseXMLComment()
-	case st.XML_PI_START_TOKEN:
+	case cst.XML_PI_START_TOKEN:
 		return p.parseXMLPI()
-	case st.INTERPOLATION_START_TOKEN:
+	case cst.INTERPOLATION_START_TOKEN:
 		return p.parseInterpolation()
-	case st.XML_CDATA_START_TOKEN:
+	case cst.XML_CDATA_START_TOKEN:
 		return p.parseXMLCdataSection()
 	default:
 		return p.parseXMLText()
 	}
 }
 
-func (p *xmlParser) parseInterpolation() st.STNode {
+func (p *xmlParser) parseInterpolation() cst.TransientNode {
 	// Consume the synthetic INTERPOLATION_START_TOKEN ("${") and CLOSE_BRACE_TOKEN ("}")
 	// emitted around the placeholder, and pull the pre-parsed expression off the queue.
 	p.consume()
@@ -95,30 +110,30 @@ func (p *xmlParser) parseInterpolation() st.STNode {
 	return expr
 }
 
-func (p *xmlParser) parseXMLElement() st.STNode {
+func (p *xmlParser) parseXMLElement() cst.TransientNode {
 	startTag := p.parseXMLElementStartOrEmptyTag()
-	if startTag.Kind() == st.XML_EMPTY_ELEMENT {
+	if startTag.Kind() == cst.XML_EMPTY_ELEMENT {
 		return startTag
 	}
 
 	content := p.parseXMLContent(true)
 	endTag := p.parseXMLElementEndTag()
-	return st.CreateXMLElementNode(startTag, content, endTag)
+	return p.builder.CreateXMLElementNode(startTag, content, endTag)
 }
 
-func (p *xmlParser) parseXMLElementStartOrEmptyTag() st.STNode {
+func (p *xmlParser) parseXMLElementStartOrEmptyTag() cst.TransientNode {
 	p.startContext(common.PARSER_RULE_CONTEXT_XML_START_OR_EMPTY_TAG)
 	tagOpen := p.parseLTToken()
 	name := p.parseXMLNCName()
 
 	p.startContext(common.PARSER_RULE_CONTEXT_XML_ATTRIBUTES)
-	attributes := make([]st.STNode, 0)
+	attributes := make([]cst.TransientNode, 0)
 	nextToken := p.peek()
 	for !p.isEndOfXMLAttributes(nextToken.Kind()) {
 		attribute := p.parseXMLAttribute()
-		if attribute.Kind() == st.INTERPOLATION {
+		if attribute.Kind() == cst.INTERPOLATION {
 			if len(attributes) == 0 {
-				name = st.CloneWithTrailingInvalidNodeMinutiae(name, attribute,
+				name = p.builder.WithTrailingSkipped(name, attribute,
 					&common.ERROR_INTERPOLATION_IS_NOT_ALLOWED_WITHIN_ELEMENT_TAGS)
 			} else {
 				attributes = p.updateLastNodeInListWithInvalidNode(attributes, attribute,
@@ -131,77 +146,77 @@ func (p *xmlParser) parseXMLElementStartOrEmptyTag() st.STNode {
 	}
 	p.endContext()
 
-	xmlAttributes := st.CreateNodeList(attributes...)
+	xmlAttributes := p.builder.List(attributes)
 	return p.parseXMLElementTagEnd(tagOpen, name, xmlAttributes)
 }
 
-func (p *xmlParser) parseXMLElementTagEnd(tagOpen st.STNode, name st.STNode, attributes st.STNode) st.STNode {
+func (p *xmlParser) parseXMLElementTagEnd(tagOpen cst.TransientNode, name cst.TransientNode, attributes cst.TransientNode) cst.TransientNode {
 	return p.parseXMLElementTagEndWithKind(p.peek().Kind(), tagOpen, name, attributes)
 }
 
-func (p *xmlParser) parseXMLElementTagEndWithKind(nextTokenKind st.SyntaxKind, tagOpen st.STNode, name st.STNode, attributes st.STNode) st.STNode {
+func (p *xmlParser) parseXMLElementTagEndWithKind(nextTokenKind cst.SyntaxKind, tagOpen cst.TransientNode, name cst.TransientNode, attributes cst.TransientNode) cst.TransientNode {
 	switch nextTokenKind {
-	case st.SLASH_TOKEN:
+	case cst.SLASH_TOKEN:
 		slash := p.parseSlashTokenForXML()
 		tagClose := p.parseGTToken()
 		p.endContext()
-		return st.CreateXMLEmptyElementNode(tagOpen, name, attributes, slash, tagClose)
-	case st.GT_TOKEN:
+		return p.builder.CreateXMLEmptyElementNode(tagOpen, name, attributes, slash, tagClose)
+	case cst.GT_TOKEN:
 		tagClose := p.parseGTToken()
 		p.endContext()
-		return st.CreateXMLStartTagNode(tagOpen, name, attributes, tagClose)
+		return p.builder.CreateXMLStartTagNode(tagOpen, name, attributes, tagClose)
 	default:
 		sol := p.recover(p.peek(), common.PARSER_RULE_CONTEXT_XML_START_OR_EMPTY_TAG_END, false)
 		return p.parseXMLElementTagEndWithKind(sol.TokenKind, tagOpen, name, attributes)
 	}
 }
 
-func (p *xmlParser) parseSlashTokenForXML() st.STNode {
+func (p *xmlParser) parseSlashTokenForXML() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.SLASH_TOKEN {
+	if token.Kind() == cst.SLASH_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_SLASH, false)
 	return p.parseSlashTokenForXML()
 }
 
-func (p *xmlParser) parseXMLElementEndTag() st.STNode {
+func (p *xmlParser) parseXMLElementEndTag() cst.TransientNode {
 	p.startContext(common.PARSER_RULE_CONTEXT_XML_END_TAG)
 	tagOpen := p.parseLTToken()
 	slash := p.parseSlashTokenForXML()
 	name := p.parseXMLNCName()
 	tagClose := p.parseGTToken()
 	p.endContext()
-	return st.CreateXMLEndTagNode(tagOpen, slash, name, tagClose)
+	return p.builder.CreateXMLEndTagNode(tagOpen, slash, name, tagClose)
 }
 
-func (p *xmlParser) parseLTToken() st.STNode {
+func (p *xmlParser) parseLTToken() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.LT_TOKEN {
+	if token.Kind() == cst.LT_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_LT_TOKEN, false)
 	return p.parseLTToken()
 }
 
-func (p *xmlParser) parseGTToken() st.STNode {
+func (p *xmlParser) parseGTToken() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.GT_TOKEN {
+	if token.Kind() == cst.GT_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_GT_TOKEN, false)
 	return p.parseGTToken()
 }
 
-func (p *xmlParser) parseXMLNCName() st.STNode {
+func (p *xmlParser) parseXMLNCName() cst.TransientNode {
 	token := p.peek()
 	switch token.Kind() {
-	case st.IDENTIFIER_TOKEN:
+	case cst.IDENTIFIER_TOKEN:
 		return p.parseXMLQualifiedIdentifier(p.consume())
-	case st.INTERPOLATION_START_TOKEN:
+	case cst.INTERPOLATION_START_TOKEN:
 		interpolation := p.parseInterpolation()
 		xmlNCName := p.parseXMLNCName()
-		return st.CloneWithLeadingInvalidNodeMinutiae(xmlNCName, interpolation,
+		return p.builder.WithLeadingSkipped(xmlNCName, interpolation,
 			&common.ERROR_INTERPOLATION_IS_NOT_ALLOWED_FOR_XML_TAG_NAMES)
 	default:
 		p.recover(token, common.PARSER_RULE_CONTEXT_XML_NAME, false)
@@ -209,241 +224,244 @@ func (p *xmlParser) parseXMLNCName() st.STNode {
 	}
 }
 
-func (p *xmlParser) parseXMLQualifiedIdentifier(identifier st.STNode) st.STNode {
+func (p *xmlParser) parseXMLQualifiedIdentifier(identifier cst.TransientNode) cst.TransientNode {
 	nextToken := p.peekN(1)
-	if nextToken.Kind() != st.COLON_TOKEN {
-		return st.CreateXMLSimpleNameNode(identifier)
+	if nextToken.Kind() != cst.COLON_TOKEN {
+		return p.builder.CreateXMLSimpleNameNode(identifier)
 	}
 
 	nextNextToken := p.peekN(2)
-	if nextNextToken.Kind() == st.IDENTIFIER_TOKEN {
+	if nextNextToken.Kind() == cst.IDENTIFIER_TOKEN {
 		colon := p.consume()
-		varOrFuncName := st.CreateXMLSimpleNameNode(p.consume())
-		identifier = st.CreateXMLSimpleNameNode(identifier)
-		return st.CreateXMLQualifiedNameNode(identifier, colon, varOrFuncName)
+		varOrFuncName := p.builder.CreateXMLSimpleNameNode(p.consume())
+		identifier = p.builder.CreateXMLSimpleNameNode(identifier)
+		return p.builder.CreateXMLQualifiedNameNode(identifier, colon, varOrFuncName)
 	}
 	p.addInvalidTokenToNextToken(p.errorHandler.ConsumeInvalidToken())
 	return p.parseXMLQualifiedIdentifier(identifier)
 }
 
-func (p *xmlParser) isEndOfXMLAttributes(kind st.SyntaxKind) bool {
+func (p *xmlParser) isEndOfXMLAttributes(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.EOF_TOKEN,
-		st.BACKTICK_TOKEN,
-		st.GT_TOKEN,
-		st.LT_TOKEN,
-		st.SLASH_TOKEN,
-		st.XML_COMMENT_START_TOKEN,
-		st.XML_PI_START_TOKEN,
-		st.XML_CDATA_START_TOKEN:
+	case cst.EOF_TOKEN,
+		cst.BACKTICK_TOKEN,
+		cst.GT_TOKEN,
+		cst.LT_TOKEN,
+		cst.SLASH_TOKEN,
+		cst.XML_COMMENT_START_TOKEN,
+		cst.XML_PI_START_TOKEN,
+		cst.XML_CDATA_START_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLAttribute() st.STNode {
-	if p.peek().Kind() == st.INTERPOLATION_START_TOKEN {
+func (p *xmlParser) parseXMLAttribute() cst.TransientNode {
+	if p.peek().Kind() == cst.INTERPOLATION_START_TOKEN {
 		return p.parseInterpolation()
 	}
 	attributeName := p.parseXMLNCName()
 	equalToken := p.parseAssignOpForXML()
 	value := p.parseAttributeValue()
-	return st.CreateXMLAttributeNode(attributeName, equalToken, value)
+	return p.builder.CreateXMLAttributeNode(attributeName, equalToken, value)
 }
 
-func (p *xmlParser) parseAssignOpForXML() st.STNode {
+func (p *xmlParser) parseAssignOpForXML() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.EQUAL_TOKEN {
+	if token.Kind() == cst.EQUAL_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_ASSIGN_OP, false)
 	return p.parseAssignOpForXML()
 }
 
-func (p *xmlParser) parseAttributeValue() st.STNode {
+func (p *xmlParser) parseAttributeValue() cst.TransientNode {
 	startQuote := p.parseXMLStartQuote(common.PARSER_RULE_CONTEXT_XML_QUOTE_START)
-	items := make([]st.STNode, 0)
+	items := p.builder.Scratch()
 	nextToken := p.peek()
 	for !p.isEndOfXMLAttributeValue(nextToken.Kind()) {
 		contentItem := p.parseXMLCharacterSet()
 		items = append(items, contentItem)
 		nextToken = p.peek()
 	}
-	value := st.CreateNodeList(items...)
+	value := p.builder.List(items)
+	p.builder.Release(items)
 	endQuote := p.parseXMLStartQuote(common.PARSER_RULE_CONTEXT_XML_QUOTE_END)
-	return st.CreateXMLAttributeValue(startQuote, value, endQuote)
+	return p.builder.CreateXMLAttributeValue(startQuote, value, endQuote)
 }
 
-func (p *xmlParser) parseXMLStartQuote(ctx common.ParserRuleContext) st.STNode {
+func (p *xmlParser) parseXMLStartQuote(ctx common.ParserRuleContext) cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.DOUBLE_QUOTE_TOKEN || token.Kind() == st.SINGLE_QUOTE_TOKEN {
+	if token.Kind() == cst.DOUBLE_QUOTE_TOKEN || token.Kind() == cst.SINGLE_QUOTE_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, ctx, false)
 	return p.parseXMLStartQuote(ctx)
 }
 
-func (p *xmlParser) isEndOfXMLAttributeValue(kind st.SyntaxKind) bool {
+func (p *xmlParser) isEndOfXMLAttributeValue(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.EOF_TOKEN,
-		st.BACKTICK_TOKEN,
-		st.LT_TOKEN,
-		st.GT_TOKEN,
-		st.DOUBLE_QUOTE_TOKEN,
-		st.SINGLE_QUOTE_TOKEN,
-		st.IDENTIFIER_TOKEN:
+	case cst.EOF_TOKEN,
+		cst.BACKTICK_TOKEN,
+		cst.LT_TOKEN,
+		cst.GT_TOKEN,
+		cst.DOUBLE_QUOTE_TOKEN,
+		cst.SINGLE_QUOTE_TOKEN,
+		cst.IDENTIFIER_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLText() st.STNode {
+func (p *xmlParser) parseXMLText() cst.TransientNode {
 	switch p.peek().Kind() {
-	case st.INTERPOLATION_START_TOKEN, st.EOF_TOKEN, st.BACKTICK_TOKEN, st.LT_TOKEN:
-		return nil
+	case cst.INTERPOLATION_START_TOKEN, cst.EOF_TOKEN, cst.BACKTICK_TOKEN, cst.LT_TOKEN:
+		return cst.TransientNode{}
 	default:
 		content := p.parseCharData()
-		return st.CreateXMLTextNode(content)
+		return p.builder.CreateXMLTextNode(content)
 	}
 }
 
-func (p *xmlParser) parseCharData() st.STNode {
+func (p *xmlParser) parseCharData() cst.TransientNode {
 	token := p.consume()
-	if token.Kind() != st.XML_TEXT_CONTENT {
-		return st.CreateLiteralValueTokenWithDiagnostics(st.XML_TEXT_CONTENT, token.Text(),
-			token.LeadingMinutiae(), token.TrailingMinutiae(), token.Diagnostics())
+	if token.Kind() != cst.XML_TEXT_CONTENT {
+		return p.builder.WithoutDiagnostics(p.builder.Rekind(token, cst.XML_TEXT_CONTENT))
 	}
 	return token
 }
 
-func (p *xmlParser) parseXMLComment() st.STNode {
+func (p *xmlParser) parseXMLComment() cst.TransientNode {
 	commentStart := p.parseXMLCommentStart()
-	items := make([]st.STNode, 0)
+	items := p.builder.Scratch()
 	nextToken := p.peek()
 	for !p.isEndOfXMLComment(nextToken.Kind()) {
 		contentItem := p.parseXMLCharacterSet()
 		items = append(items, contentItem)
 		nextToken = p.peek()
 	}
-	content := st.CreateNodeList(items...)
+	content := p.builder.List(items)
+	p.builder.Release(items)
 	commentEnd := p.parseXMLCommentEnd()
-	return st.CreateXMLComment(commentStart, content, commentEnd)
+	return p.builder.CreateXMLComment(commentStart, content, commentEnd)
 }
 
-func (p *xmlParser) parseXMLCommentStart() st.STNode {
+func (p *xmlParser) parseXMLCommentStart() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.XML_COMMENT_START_TOKEN {
+	if token.Kind() == cst.XML_COMMENT_START_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_XML_COMMENT_START, false)
 	return p.parseXMLCommentStart()
 }
 
-func (p *xmlParser) parseXMLCommentEnd() st.STNode {
+func (p *xmlParser) parseXMLCommentEnd() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.XML_COMMENT_END_TOKEN {
+	if token.Kind() == cst.XML_COMMENT_END_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_XML_COMMENT_END, false)
 	return p.parseXMLCommentEnd()
 }
 
-func (p *xmlParser) isEndOfXMLComment(kind st.SyntaxKind) bool {
+func (p *xmlParser) isEndOfXMLComment(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.EOF_TOKEN, st.BACKTICK_TOKEN, st.LT_TOKEN, st.GT_TOKEN, st.XML_COMMENT_END_TOKEN:
+	case cst.EOF_TOKEN, cst.BACKTICK_TOKEN, cst.LT_TOKEN, cst.GT_TOKEN, cst.XML_COMMENT_END_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLCdataSection() st.STNode {
+func (p *xmlParser) parseXMLCdataSection() cst.TransientNode {
 	cdataStart := p.consume()
-	items := make([]st.STNode, 0)
+	items := p.builder.Scratch()
 	nextToken := p.peek()
 	for !p.isEndOfXMLCdata(nextToken.Kind()) {
 		contentItem := p.parseXMLCharacterSet()
 		items = append(items, contentItem)
 		nextToken = p.peek()
 	}
-	content := st.CreateNodeList(items...)
+	content := p.builder.List(items)
+	p.builder.Release(items)
 	cdataEnd := p.parseXMLCdataEnd()
-	return st.CreateXMLCDATANode(cdataStart, content, cdataEnd)
+	return p.builder.CreateXMLCDATANode(cdataStart, content, cdataEnd)
 }
 
-func (p *xmlParser) isEndOfXMLCdata(kind st.SyntaxKind) bool {
+func (p *xmlParser) isEndOfXMLCdata(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.EOF_TOKEN, st.BACKTICK_TOKEN, st.XML_CDATA_END_TOKEN:
+	case cst.EOF_TOKEN, cst.BACKTICK_TOKEN, cst.XML_CDATA_END_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLCdataEnd() st.STNode {
+func (p *xmlParser) parseXMLCdataEnd() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.XML_CDATA_END_TOKEN {
+	if token.Kind() == cst.XML_CDATA_END_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_XML_CDATA_END, false)
 	return p.parseXMLCdataEnd()
 }
 
-func (p *xmlParser) parseXMLPI() st.STNode {
+func (p *xmlParser) parseXMLPI() cst.TransientNode {
 	p.startContext(common.PARSER_RULE_CONTEXT_XML_PI)
 	piStart := p.parseXMLPIStart()
 	target := p.parseXMLNCName()
 
-	items := make([]st.STNode, 0)
+	items := p.builder.Scratch()
 	nextToken := p.peek()
 	for !p.isEndOfXMLPI(nextToken.Kind()) {
 		contentItem := p.parseXMLCharacterSet()
 		items = append(items, contentItem)
 		nextToken = p.peek()
 	}
-	data := st.CreateNodeList(items...)
+	data := p.builder.List(items)
+	p.builder.Release(items)
 	piEnd := p.parseXMLPIEnd()
 	p.endContext()
-	return st.CreateXMLProcessingInstruction(piStart, target, data, piEnd)
+	return p.builder.CreateXMLProcessingInstruction(piStart, target, data, piEnd)
 }
 
-func (p *xmlParser) parseXMLPIStart() st.STNode {
+func (p *xmlParser) parseXMLPIStart() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.XML_PI_START_TOKEN {
+	if token.Kind() == cst.XML_PI_START_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_XML_PI_START, false)
 	return p.parseXMLPIStart()
 }
 
-func (p *xmlParser) parseXMLPIEnd() st.STNode {
+func (p *xmlParser) parseXMLPIEnd() cst.TransientNode {
 	token := p.peek()
-	if token.Kind() == st.XML_PI_END_TOKEN {
+	if token.Kind() == cst.XML_PI_END_TOKEN {
 		return p.consume()
 	}
 	p.recover(token, common.PARSER_RULE_CONTEXT_XML_PI_END, false)
 	return p.parseXMLPIEnd()
 }
 
-func (p *xmlParser) isEndOfXMLPI(kind st.SyntaxKind) bool {
+func (p *xmlParser) isEndOfXMLPI(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.EOF_TOKEN, st.BACKTICK_TOKEN, st.LT_TOKEN, st.GT_TOKEN, st.XML_PI_END_TOKEN:
+	case cst.EOF_TOKEN, cst.BACKTICK_TOKEN, cst.LT_TOKEN, cst.GT_TOKEN, cst.XML_PI_END_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (p *xmlParser) parseXMLCharacterSet() st.STNode {
+func (p *xmlParser) parseXMLCharacterSet() cst.TransientNode {
 	switch p.peek().Kind() {
-	case st.XML_TEXT_CONTENT:
+	case cst.XML_TEXT_CONTENT:
 		return p.consume()
-	case st.INTERPOLATION_START_TOKEN:
+	case cst.INTERPOLATION_START_TOKEN:
 		return p.parseInterpolation()
 	default:
 		p.internalError("xmlParser.parseXMLCharacterSet: unexpected token")
-		return st.CreateEmptyNode()
+		return cst.TransientNode{}
 	}
 }
