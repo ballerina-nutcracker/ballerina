@@ -59,7 +59,6 @@ type testCmdOptions struct {
 	sticky        bool
 	targetDir     string
 
-	dumpTokens    bool
 	dumpST        bool
 	dumpAST       bool
 	dumpCFG       bool
@@ -100,7 +99,6 @@ func createTestCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&opts.offline, "offline", false, "Resolve dependencies offline")
 	cmd.Flags().BoolVar(&opts.sticky, "sticky", false, "Stick to exact versions locked (if exists)")
 	cmd.Flags().StringVar(&opts.targetDir, "target-dir", "", "Target directory path")
-	cmd.Flags().BoolVar(&opts.dumpTokens, "dump-tokens", false, "Dump lexer tokens")
 	cmd.Flags().BoolVar(&opts.dumpST, "dump-st", false, "Dump syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpCFG, "dump-cfg", false, "Dump control flow graph")
@@ -160,15 +158,11 @@ func runTest(cmd *cobra.Command, args []string, opts *testCmdOptions) error {
 		WithDumpBIR(opts.dumpBIR).
 		WithDumpCFG(opts.dumpCFG).
 		WithDumpCFGFormat(projects.ParseCFGFormat(opts.format)).
-		WithDumpTokens(opts.dumpTokens).
 		WithDumpST(opts.dumpST).
 		WithTraceRecovery(opts.traceRecovery).
 		Build()
 
 	debugFlags := uint16(0)
-	if buildOpts.DumpTokens() {
-		debugFlags |= debugcommon.DUMP_TOKENS
-	}
 	if buildOpts.DumpST() {
 		debugFlags |= debugcommon.DUMP_ST
 	}

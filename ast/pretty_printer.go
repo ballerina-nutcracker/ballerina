@@ -521,14 +521,9 @@ func (p *PrettyPrinter) PrintString(str string) {
 }
 
 // printPosition prints a location as a source range, as "unknown" for the zero location,
-// or as the registered file name for a location that has no source. A source location
-// whose offsets lie outside its document prints those offsets instead of a range.
+// or as the registered file name for a location that has no source.
 func (p *PrettyPrinter) printPosition(location diagnostics.Location) {
 	if diagnostics.LocationHasSource(location) {
-		if !p.DiagnosticEnv.OffsetsInSource(location) {
-			fmt.Fprintf(&p.buffer, " (position offsets %d %d)", location.StartOffset(), location.EndOffset())
-			return
-		}
 		fmt.Fprintf(&p.buffer, " (position %s)", p.sourceRange(location))
 		return
 	}

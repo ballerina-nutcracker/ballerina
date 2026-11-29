@@ -133,13 +133,13 @@ test-wasm:
 		case "$$dir" in */compiler-tools/*) continue ;; esac; \
 		packages="$$(cd "$$dir" && go list ./... | sed -e '/^github.com\/ballerina-nutcracker\/ballerina\/compiler-tools\//d' -e '/^github.com\/ballerina-nutcracker\/ballerina\/corpus$$/d' -e '/^github.com\/ballerina-nutcracker\/ballerina\/cli\/internal\/nativerunner$$/d' -e '/^github.com\/ballerina-nutcracker\/ballerina\/cli\/internal\/splice$$/d')"; \
 		if [[ -n "$$packages" ]]; then \
-			go test -p=1 -skip 'TestParseCorpusFiles|TestJBalUnitTests|TestJBalUnitBIRTests' -timeout 30m $$packages -exec="$$wasm_exec"; \
+			go test -p=1 -skip 'TestJBalUnitBIRTests' -timeout 30m $$packages -exec="$$wasm_exec"; \
 		fi; \
 	done < <($(LIST_WORKSPACE_MODULES))
 
 test-wasm-corpus-light:
 	@wasm_exec="$$(go env GOROOT)/lib/wasm/go_js_wasm_exec"; \
-	go test -p=1 -skip '^(TestParseCorpusFiles|TestJBalUnitTests|TestJBalUnitBIRTests|TestIntegration|TestBIRSerializationRoundtrip)$$' -timeout 30m ./corpus -exec="$$wasm_exec"
+	go test -p=1 -skip '^(TestJBalUnitBIRTests|TestIntegration|TestBIRSerializationRoundtrip)$$' -timeout 30m ./corpus -exec="$$wasm_exec"
 
 test-wasm-corpus-integration:
 	@set -euo pipefail; \

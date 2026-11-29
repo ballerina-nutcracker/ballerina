@@ -224,8 +224,8 @@ type (
 		Name          string
 		Scope         model.Scope
 		packageID     *model.PackageID
-		// IsTest mirrors st.SyntaxTree.IsTest: true if built from a tests/
-		// directory. Used by nodebuilder to set model.FlagTestable.
+		// IsTest is true if built from a tests/ directory. Used by nodebuilder
+		// to set model.FlagTestable.
 		IsTest bool
 	}
 

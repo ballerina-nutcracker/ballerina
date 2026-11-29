@@ -262,11 +262,11 @@ class RenderMarkdownTest(unittest.TestCase):
             "| --- | --- | --- | --- | --- |\n"
             f"| sniff-Linux-1 | `{CORPUS}` | `TestA/x-v.bal` | 42 | "
             "Replay: `go test -count=1 -shuffle=42 -timeout 2h "
-            f"-skip 'TestParseCorpusFiles\\|TestJBalUnitTests\\|TestJBalUnitBIRTests' {CORPUS}`<br>"
+            f"-skip TestJBalUnitBIRTests {CORPUS}`<br>"
             f"Isolate: `go test -count=1 -shuffle=42 -run '^TestA$/^x-v\\.bal$' {CORPUS}` |\n"
             f"| sniff-Linux-1 | `{CORPUS}` | `TestB` | 42 | "
             "Replay: `go test -count=1 -shuffle=42 -timeout 2h "
-            f"-skip 'TestParseCorpusFiles\\|TestJBalUnitTests\\|TestJBalUnitBIRTests' {CORPUS}`<br>"
+            f"-skip TestJBalUnitBIRTests {CORPUS}`<br>"
             f"Isolate: `go test -count=1 -shuffle=42 -run '^TestB$' {CORPUS}` |\n",
         )
 
@@ -283,7 +283,7 @@ class RenderMarkdownTest(unittest.TestCase):
         self.assertIn(
             f"| sniff-Linux-2 | `{CORPUS}` | (panic) | 3 | "
             "`go test -count=1 -shuffle=3 -timeout 2h "
-            f"-skip 'TestParseCorpusFiles\\|TestJBalUnitTests\\|TestJBalUnitBIRTests' {CORPUS}` |\n",
+            f"-skip TestJBalUnitBIRTests {CORPUS}` |\n",
             body,
         )
         self.assertIn("| sniff-Linux-3 | - | (no failing test found in the log) | - | - |\n", body)
