@@ -59,16 +59,23 @@ func TypeOf(kind SyntaxKind) NodeType {
 		return TypeNone
 	}
 }
-{{range .CSTNodes}}{{$n := .}}{{range .Attributes}}
+{{range .CSTNodes}}{{$n := .}}{{if not .ParserOnly}}{{range .Attributes}}
 // Get{{$n.Short}}{{.Name}} returns slot {{.Index}} of a {{$n.Name}}.
 func Get{{$n.Short}}{{.Name}}(u *Unit, n Node) Node {
-	checkType(n, {{$n.TypeConst}})
+	assertType(n, {{$n.TypeConst}})
 	return u.child(n, {{.Index}})
 }
-{{end}}{{end}}
+{{end}}{{end}}{{end}}
 {{- range .CSTNodes}}
 // {{.Constructor}} creates a {{.Name}}.
 func (b *Builder) {{.Constructor}}({{if not .Kind}}kind SyntaxKind, {{end}}{{range $i, $p := .Params}}{{if $i}}, {{end}}{{$p.Name}}{{end}} TransientNode) TransientNode {
 	return b.node({{if .Kind}}{{.Kind}}{{else}}kind{{end}}, {{.TypeConst}}{{range .Params}}, {{.Name}}{{end}})
 }
 {{end}}
+{{- range .CSTNodes}}{{$n := .}}{{range .Attributes}}
+// {{$n.Short}}{{.Name}} returns slot {{.Index}} of a transient {{$n.Name}}.
+func (b *Builder) {{$n.Short}}{{.Name}}(n TransientNode) TransientNode {
+	assertBuilderType(n, {{$n.TypeConst}})
+	return b.child(n, {{.Index}})
+}
+{{end}}{{end}}

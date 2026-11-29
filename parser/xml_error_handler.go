@@ -19,8 +19,8 @@
 package parser
 
 import (
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 var (
@@ -92,46 +92,46 @@ func (p *xmlParserErrorHandler) SeekMatch(currentCtx common.ParserRuleContext, l
 		nextToken := p.tokenReader.PeekN(lookahead)
 
 		// Skip interpolation head + close brace so any underlying token lines up with the rule.
-		if nextToken.Kind() == st.INTERPOLATION_START_TOKEN {
+		if nextToken.Kind() == cst.INTERPOLATION_START_TOKEN {
 			lookahead += 2
 			nextToken = p.tokenReader.PeekN(lookahead)
 		}
 
 		switch currentCtx {
 		case common.PARSER_RULE_CONTEXT_EOF:
-			hasMatch = nextToken.Kind() == st.EOF_TOKEN
+			hasMatch = nextToken.Kind() == cst.EOF_TOKEN
 		case common.PARSER_RULE_CONTEXT_LT_TOKEN:
-			hasMatch = nextToken.Kind() == st.LT_TOKEN
+			hasMatch = nextToken.Kind() == cst.LT_TOKEN
 		case common.PARSER_RULE_CONTEXT_GT_TOKEN:
-			hasMatch = nextToken.Kind() == st.GT_TOKEN
+			hasMatch = nextToken.Kind() == cst.GT_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_NAME:
-			hasMatch = nextToken.Kind() == st.IDENTIFIER_TOKEN
+			hasMatch = nextToken.Kind() == cst.IDENTIFIER_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_TEXT:
-			hasMatch = nextToken.Kind() == st.XML_TEXT
+			hasMatch = nextToken.Kind() == cst.XML_TEXT
 		case common.PARSER_RULE_CONTEXT_SLASH:
-			hasMatch = nextToken.Kind() == st.SLASH_TOKEN
+			hasMatch = nextToken.Kind() == cst.SLASH_TOKEN
 		case common.PARSER_RULE_CONTEXT_ASSIGN_OP:
-			hasMatch = nextToken.Kind() == st.EQUAL_TOKEN
+			hasMatch = nextToken.Kind() == cst.EQUAL_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_COMMENT_START:
-			hasMatch = nextToken.Kind() == st.XML_COMMENT_START_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_COMMENT_START_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_COMMENT_CONTENT,
 			common.PARSER_RULE_CONTEXT_XML_ATTRIBUTE_VALUE_TEXT,
 			common.PARSER_RULE_CONTEXT_XML_PI_DATA,
 			common.PARSER_RULE_CONTEXT_XML_CDATA_CONTENT:
-			hasMatch = nextToken.Kind() == st.XML_TEXT_CONTENT
+			hasMatch = nextToken.Kind() == cst.XML_TEXT_CONTENT
 		case common.PARSER_RULE_CONTEXT_XML_COMMENT_END:
-			hasMatch = nextToken.Kind() == st.XML_COMMENT_END_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_COMMENT_END_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_PI_START:
-			hasMatch = nextToken.Kind() == st.XML_PI_START_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_PI_START_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_PI_END:
-			hasMatch = nextToken.Kind() == st.XML_PI_END_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_PI_END_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_QUOTE_START,
 			common.PARSER_RULE_CONTEXT_XML_QUOTE_END:
-			hasMatch = nextToken.Kind() == st.DOUBLE_QUOTE_TOKEN || nextToken.Kind() == st.SINGLE_QUOTE_TOKEN
+			hasMatch = nextToken.Kind() == cst.DOUBLE_QUOTE_TOKEN || nextToken.Kind() == cst.SINGLE_QUOTE_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_CDATA_START:
-			hasMatch = nextToken.Kind() == st.XML_CDATA_START_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_CDATA_START_TOKEN
 		case common.PARSER_RULE_CONTEXT_XML_CDATA_END:
-			hasMatch = nextToken.Kind() == st.XML_CDATA_END_TOKEN
+			hasMatch = nextToken.Kind() == cst.XML_CDATA_END_TOKEN
 		default:
 			if p.HasAlternativePaths(currentCtx) {
 				result := p.seekMatchInAlternativePaths(currentCtx, lookahead, currentDepth, matchingRulesCount, isEntryPoint)
@@ -274,50 +274,50 @@ func (p *xmlParserErrorHandler) GetInsertSolution(ctx common.ParserRuleContext) 
 	return newSolutionWithDepth(actionInsert, ctx, kind, ctx.String(), -1)
 }
 
-func (p *xmlParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRuleContext) st.SyntaxKind {
+func (p *xmlParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRuleContext) cst.SyntaxKind {
 	switch ctx {
 	case common.PARSER_RULE_CONTEXT_EOF:
-		return st.EOF_TOKEN
+		return cst.EOF_TOKEN
 	case common.PARSER_RULE_CONTEXT_LT_TOKEN,
 		common.PARSER_RULE_CONTEXT_XML_START_OR_EMPTY_TAG,
 		common.PARSER_RULE_CONTEXT_XML_END_TAG:
-		return st.LT_TOKEN
+		return cst.LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_GT_TOKEN:
-		return st.GT_TOKEN
+		return cst.GT_TOKEN
 	case common.PARSER_RULE_CONTEXT_SLASH:
-		return st.SLASH_TOKEN
+		return cst.SLASH_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_KEYWORD:
-		return st.XML_KEYWORD
+		return cst.XML_KEYWORD
 	case common.PARSER_RULE_CONTEXT_XML_NAME:
-		return st.IDENTIFIER_TOKEN
+		return cst.IDENTIFIER_TOKEN
 	case common.PARSER_RULE_CONTEXT_ASSIGN_OP:
-		return st.EQUAL_TOKEN
+		return cst.EQUAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_START_OR_EMPTY_TAG_END,
 		common.PARSER_RULE_CONTEXT_XML_ATTRIBUTES:
-		return st.GT_TOKEN
+		return cst.GT_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_CONTENT,
 		common.PARSER_RULE_CONTEXT_XML_TEXT:
-		return st.BACKTICK_TOKEN
+		return cst.BACKTICK_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_COMMENT_START:
-		return st.XML_COMMENT_START_TOKEN
+		return cst.XML_COMMENT_START_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_COMMENT_CONTENT:
-		return st.XML_TEXT_CONTENT
+		return cst.XML_TEXT_CONTENT
 	case common.PARSER_RULE_CONTEXT_XML_COMMENT_END:
-		return st.XML_COMMENT_END_TOKEN
+		return cst.XML_COMMENT_END_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_PI,
 		common.PARSER_RULE_CONTEXT_XML_PI_START:
-		return st.XML_PI_START_TOKEN
+		return cst.XML_PI_START_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_PI_END:
-		return st.XML_PI_END_TOKEN
+		return cst.XML_PI_END_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_PI_DATA:
-		return st.XML_TEXT_CONTENT
+		return cst.XML_TEXT_CONTENT
 	case common.PARSER_RULE_CONTEXT_XML_QUOTE_END,
 		common.PARSER_RULE_CONTEXT_XML_QUOTE_START:
-		return st.DOUBLE_QUOTE_TOKEN
+		return cst.DOUBLE_QUOTE_TOKEN
 	case common.PARSER_RULE_CONTEXT_XML_CDATA_END:
-		return st.XML_CDATA_END_TOKEN
+		return cst.XML_CDATA_END_TOKEN
 	}
-	return st.NONE
+	return cst.NONE
 }
 
 var (

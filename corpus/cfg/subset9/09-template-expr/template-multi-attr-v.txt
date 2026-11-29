@@ -12,25 +12,25 @@
       (variable (position 22:5 22:16) n (position 22:9 22:10) (type
         (value-type (position 22:5 22:8) int)) (expr
         (literal (position 22:13 22:15) 42))))
-    (var-def (position 23:5 23:65)
-      (variable (position 23:5 23:65) x (position 23:9 23:10) (type
+    (var-def (position 23:5 23:71)
+      (variable (position 23:5 23:71) x (position 23:9 23:10) (type
         (value-type (position 23:5 23:8) xml)) (expr
-        (xml-template-literal (position 23:13 23:64)
+        (xml-template-literal (position 23:13 23:70)
           (template-string "<elem first=\"")
           (xml-template-attribute-insertion
-            (simple-var-ref (position 23:32 23:33) a (position 23:32 23:33)))
+            (simple-var-ref (position 23:33 23:34) a (position 23:33 23:34)))
           (template-string "-")
           (xml-template-attribute-insertion
-            (simple-var-ref (position 23:37 23:38) b (position 23:37 23:38)))
+            (simple-var-ref (position 23:38 23:39) b (position 23:38 23:39)))
           (template-string "\" n=\"")
           (xml-template-attribute-insertion
-            (simple-var-ref (position 23:44 23:45) n (position 23:44 23:45)))
+            (simple-var-ref (position 23:47 23:48) n (position 23:47 23:48)))
           (template-string "\" mixed=\"lit-")
           (xml-template-attribute-insertion
-            (simple-var-ref (position 23:59 23:60) a (position 23:59 23:60)))
+            (simple-var-ref (position 23:64 23:65) a (position 23:64 23:65)))
           (template-string "\"/>")))))
-    (expression-stmt (position 23:70 24:13)
-      (invocation (position 23:70 24:12) io (position 23:70 24:1) println (position 24:2 24:9) (
-        (simple-var-ref (position 24:10 24:11) x (position 24:10 24:11)))))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))))
   )
 )
