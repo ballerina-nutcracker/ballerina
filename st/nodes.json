@@ -5118,5 +5118,31 @@
         "type": "Token"
       }
     ]
+  },
+  {
+    "name": "AmbiguousCollectionNode",
+    "base": "Node",
+    "kinds": [
+      "BRACKETED_LIST",
+      "TUPLE_TYPE_DESC_OR_LIST_CONST",
+      "LIST_BP_OR_LIST_CONSTRUCTOR",
+      "MAPPING_BP_OR_MAPPING_CONSTRUCTOR"
+    ],
+    "parserOnly": true,
+    "attributes": [
+      {
+        "name": "collectionStartToken",
+        "type": "Token"
+      },
+      {
+        "name": "members",
+        "type": "Node",
+        "occurrences": "MULTIPLE"
+      },
+      {
+        "name": "collectionEndToken",
+        "type": "Token"
+      }
+    ]
   }
 ]

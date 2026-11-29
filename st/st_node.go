@@ -183,12 +183,6 @@ func (n *STInvalidNodeMinutiae) CreateFacade(position int, parent NonTerminalNod
 	panic("unsupported operation")
 }
 
-// InvalidNode returns the skipped node the minutia holds: an INVALID_TOKEN_MINUTIAE_NODE whose
-// only child is the skipped token.
-func (n *STInvalidNodeMinutiae) InvalidNode() STNode {
-	return n.invalidNode
-}
-
 func (n *STInvalidTokenMinutiaeNode) BucketCount() int {
 	return 1
 }
@@ -906,12 +900,6 @@ func (s *STNodeList) BucketCount() int {
 
 func (s STNodeDiagnostic) DiagnosticCode() diagnostics.DiagnosticCode {
 	return s.code
-}
-
-// Args returns the arguments of the diagnostic. An argument that is an STNode names a node
-// the diagnostic refers to.
-func (s STNodeDiagnostic) Args() []any {
-	return s.args
 }
 
 // Modification methods

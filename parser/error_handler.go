@@ -23,8 +23,8 @@ import (
 	"strings"
 
 	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 func logRecoveredPanic(location string, recovered any) {
@@ -38,33 +38,33 @@ func logRecoveredPanic(location string, recovered any) {
 // String formatting helpers for error recovery tracing
 // ============================================================================
 
-func formatSTToken(token st.STToken) string {
-	if token == nil {
+func formatSTToken(builder *cst.Builder, token cst.TransientNode) string {
+	if !token.IsPresent() {
 		return "nil"
 	}
 	kindStr := token.Kind().StrValue()
 	if kindStr == "" {
 		// For tokens without StrValue (like IDENTIFIER_TOKEN), use a descriptive name
 		switch token.Kind() {
-		case st.IDENTIFIER_TOKEN:
+		case cst.IDENTIFIER_TOKEN:
 			kindStr = "IDENTIFIER_TOKEN"
-		case st.STRING_LITERAL_TOKEN:
+		case cst.STRING_LITERAL_TOKEN:
 			kindStr = "STRING_LITERAL_TOKEN"
-		case st.DECIMAL_INTEGER_LITERAL_TOKEN:
+		case cst.DECIMAL_INTEGER_LITERAL_TOKEN:
 			kindStr = "DECIMAL_INTEGER_LITERAL_TOKEN"
-		case st.HEX_INTEGER_LITERAL_TOKEN:
+		case cst.HEX_INTEGER_LITERAL_TOKEN:
 			kindStr = "HEX_INTEGER_LITERAL_TOKEN"
-		case st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN:
+		case cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN:
 			kindStr = "DECIMAL_FLOATING_POINT_LITERAL_TOKEN"
-		case st.HEX_FLOATING_POINT_LITERAL_TOKEN:
+		case cst.HEX_FLOATING_POINT_LITERAL_TOKEN:
 			kindStr = "HEX_FLOATING_POINT_LITERAL_TOKEN"
-		case st.INVALID_TOKEN:
+		case cst.INVALID_TOKEN:
 			kindStr = "INVALID_TOKEN"
 		default:
 			kindStr = fmt.Sprintf("TOKEN_%d", token.Kind().Tag())
 		}
 	}
-	return fmt.Sprintf("%s:%s", kindStr, token.Text())
+	return fmt.Sprintf("%s:%s", kindStr, builder.Text(token))
 }
 
 func formatSolution(sol *solution) string {
@@ -126,16 +126,41 @@ func formatResultValue(result recoveryResult) string {
 // ============================================================================
 
 type solution struct {
-	Ctx           common.ParserRuleContext
-	Action        action
-	TokenText     string
-	TokenKind     st.SyntaxKind
-	RecoveredNode st.STNode
-	RemovedToken  st.STToken
-	Depth         int
+	Ctx       common.ParserRuleContext
+	Action    action
+	TokenText string
+	TokenKind cst.SyntaxKind
+	Depth     int
+	// nodes is set only on a solution that is applied. Recovery builds many candidate solutions
+	// and applies few, so the nodes are kept out of the candidates.
+	nodes *solutionNodes
 }
 
-func newSolutionWithDepth(action action, ctx common.ParserRuleContext, tokenKind st.SyntaxKind, tokenText string, depth int) *solution {
+// solutionNodes holds the nodes of an applied solution: the token it removed, and the token it
+// inserted or the token after the removed one.
+type solutionNodes struct {
+	recoveredNode, removedToken cst.TransientNode
+}
+
+// RecoveredNode returns the token an applied solution inserted, or the token after the one it
+// removed; it returns the zero TransientNode for a solution that was not applied.
+func (s *solution) RecoveredNode() cst.TransientNode {
+	if s.nodes == nil {
+		return cst.TransientNode{}
+	}
+	return s.nodes.recoveredNode
+}
+
+// RemovedToken returns the token an applied solution removed; it returns the zero TransientNode for a
+// solution that removed none.
+func (s *solution) RemovedToken() cst.TransientNode {
+	if s.nodes == nil {
+		return cst.TransientNode{}
+	}
+	return s.nodes.removedToken
+}
+
+func newSolutionWithDepth(action action, ctx common.ParserRuleContext, tokenKind cst.SyntaxKind, tokenText string, depth int) *solution {
 	return &solution{
 		Action:    action,
 		Ctx:       ctx,
@@ -253,6 +278,13 @@ func newAbstractParserErrorHandlerBase(tokenReader *tokenReader) *abstractParser
 	}
 }
 
+// resetState clears the context stack and the recovery state, for parsing another input.
+func (b *abstractParserErrorHandlerBase) resetState() {
+	b.ctxStack = b.ctxStack[:0]
+	b.previousTokenIndex = -1
+	b.itterCount = 0
+}
+
 // Getter/setter implementations for AbstractParserErrorHandlerBase
 
 func (b *abstractParserErrorHandlerBase) GetTokenReader() *tokenReader {
@@ -301,12 +333,12 @@ type abstractParserErrorHandler interface {
 	HasAlternativePaths(context common.ParserRuleContext) bool
 	SeekMatch(context common.ParserRuleContext, lookahead int, currentDepth int, isEntryPoint bool) *recoveryResult
 	GetNextRule(context common.ParserRuleContext, nextLookahead int) common.ParserRuleContext
-	GetExpectedTokenKind(context common.ParserRuleContext) st.SyntaxKind
+	GetExpectedTokenKind(context common.ParserRuleContext) cst.SyntaxKind
 	GetInsertSolution(context common.ParserRuleContext) *solution
 
 	// Default/concrete methods (implemented in AbstractParserErrorHandlerMethods)
-	Recover(currentCtx common.ParserRuleContext, nextToken st.STToken, isCompletion bool) *solution
-	ConsumeInvalidToken() st.STToken
+	Recover(currentCtx common.ParserRuleContext, nextToken cst.TransientNode, isCompletion bool) *solution
+	ConsumeInvalidToken() cst.TransientNode
 	StartContext(context common.ParserRuleContext)
 	EndContext()
 	SwitchContext(context common.ParserRuleContext)
@@ -328,13 +360,13 @@ func (m *abstractParserErrorHandlerMethods) internalError(message string) {
 	m.Self.GetTokenReader().internalError(message)
 }
 
-func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRuleContext, nextToken st.STToken, isCompletion bool) (result *solution) {
+func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRuleContext, nextToken cst.TransientNode, isCompletion bool) (result *solution) {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
-		return fmt.Sprintf("(Recover start %s %s %s)", currentCtx.String(), formatSTToken(nextToken), formatBool(isCompletion))
+		return fmt.Sprintf("(Recover start %s %s %s)", currentCtx.String(), formatSTToken(m.Self.GetTokenReader().builder, nextToken), formatBool(isCompletion))
 	})
 	defer func() {
 		debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
-			return fmt.Sprintf("(Recover end (%s %s %s) %s)", currentCtx.String(), formatSTToken(nextToken), formatBool(isCompletion), formatSolution(result))
+			return fmt.Sprintf("(Recover end (%s %s %s) %s)", currentCtx.String(), formatSTToken(m.Self.GetTokenReader().builder, nextToken), formatBool(isCompletion), formatSolution(result))
 		})
 	}()
 
@@ -368,9 +400,9 @@ func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRule
 	return m.getFailSafeSolution(currentCtx, nextToken)
 }
 
-func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.ParserRuleContext, nextToken st.STToken) *solution {
+func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.ParserRuleContext, nextToken cst.TransientNode) *solution {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
-		return fmt.Sprintf("(getResolution start %s %s)", currentCtx.String(), formatSTToken(nextToken))
+		return fmt.Sprintf("(getResolution start %s %s)", currentCtx.String(), formatSTToken(m.Self.GetTokenReader().builder, nextToken))
 	})
 	bestMatch := m.seekMatchStart(currentCtx)
 	m.validateSolution(bestMatch, currentCtx, nextToken)
@@ -381,19 +413,19 @@ func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.Pars
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) getFailSafeSolution(currentCtx common.ParserRuleContext, nextToken st.STToken) *solution {
-	sol := newSolutionWithDepth(actionRemove, currentCtx, nextToken.Kind(), nextToken.Text(), -1)
-	sol.RemovedToken = m.Self.ConsumeInvalidToken()
+func (m *abstractParserErrorHandlerMethods) getFailSafeSolution(currentCtx common.ParserRuleContext, nextToken cst.TransientNode) *solution {
+	sol := newSolutionWithDepth(actionRemove, currentCtx, nextToken.Kind(), m.Self.GetTokenReader().builder.Text(nextToken), -1)
+	sol.nodes = &solutionNodes{removedToken: m.Self.ConsumeInvalidToken()}
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recoveryResult, currentCtx common.ParserRuleContext, nextToken st.STNode) {
+func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recoveryResult, currentCtx common.ParserRuleContext, nextToken cst.TransientNode) {
 	sol := bestMatch.solution
 	if (sol == nil) || (sol.Action == actionRemove) {
 		return
 	}
-	if (sol.Action == actionKeep) && (nextToken.Kind() == st.DOCUMENTATION_STRING) {
-		bestMatch.solution = newSolutionWithDepth(actionRemove, currentCtx, st.DOCUMENTATION_STRING, currentCtx.String(), -1)
+	if (sol.Action == actionKeep) && (nextToken.Kind() == cst.DOCUMENTATION_STRING) {
+		bestMatch.solution = newSolutionWithDepth(actionRemove, currentCtx, cst.DOCUMENTATION_STRING, currentCtx.String(), -1)
 	}
 	if (sol.Action != actionInsert) || (bestMatch.fixesSize() < 2) {
 		return
@@ -406,7 +438,7 @@ func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recovery
 	}
 }
 
-func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserRuleContext, nextToken st.STToken) *solution {
+func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserRuleContext, nextToken cst.TransientNode) *solution {
 	tempCtxStack := m.Self.GetCtxStack()
 	m.Self.SetCtxStack(m.getCtxStackSnapshot())
 	var sol *solution
@@ -429,10 +461,12 @@ func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserR
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) ConsumeInvalidToken() (result st.STToken) {
+func (m *abstractParserErrorHandlerMethods) ConsumeInvalidToken() (result cst.TransientNode) {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string { return "(ConsumeInvalidToken start)" })
 	defer func() {
-		debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string { return fmt.Sprintf("(ConsumeInvalidToken end %s)", formatSTToken(result)) })
+		debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
+			return fmt.Sprintf("(ConsumeInvalidToken end %s)", formatSTToken(m.Self.GetTokenReader().builder, result))
+		})
 	}()
 	return m.Self.GetTokenReader().Read()
 }
@@ -440,18 +474,18 @@ func (m *abstractParserErrorHandlerMethods) ConsumeInvalidToken() (result st.STT
 func (m *abstractParserErrorHandlerMethods) applyFix(fix *solution) {
 	switch fix.Action {
 	case actionRemove:
-		fix.RemovedToken = m.Self.ConsumeInvalidToken()
-		fix.RecoveredNode = m.Self.GetTokenReader().Peek()
+		removed := m.Self.ConsumeInvalidToken()
+		fix.nodes = &solutionNodes{removedToken: removed, recoveredNode: m.Self.GetTokenReader().Peek()}
 		fix.TokenKind = m.Self.GetTokenReader().Peek().Kind()
 	case actionInsert:
-		fix.RecoveredNode = m.handleMissingToken(fix)
+		fix.nodes = &solutionNodes{recoveredNode: m.handleMissingToken(fix)}
 	case actionKeep:
 		// No fix to apply.
 	}
 }
 
-func (m *abstractParserErrorHandlerMethods) handleMissingToken(fix *solution) st.STNode {
-	return st.CreateMissingTokenWithDiagnostics(fix.TokenKind, fix.Ctx.GetErrorCode())
+func (m *abstractParserErrorHandlerMethods) handleMissingToken(fix *solution) cst.TransientNode {
+	return m.Self.GetTokenReader().builder.AddDiagnostic(m.Self.GetTokenReader().builder.MissingToken(fix.TokenKind), fix.Ctx.GetErrorCode())
 }
 
 func (m *abstractParserErrorHandlerMethods) getCtxStackSnapshot() []common.ParserRuleContext {
@@ -478,7 +512,7 @@ func (m *abstractParserErrorHandlerMethods) seekMatchStart(currentCtx common.Par
 					return
 				}
 				bestMatch = newResult(make([]*solution, 0), lookaheadLimit-1)
-				bestMatch.solution = newSolutionWithDepth(actionRemove, currentCtx, st.SyntaxKind(0), currentCtx.String(), -1)
+				bestMatch.solution = newSolutionWithDepth(actionRemove, currentCtx, cst.SyntaxKind(0), currentCtx.String(), -1)
 			}
 		}()
 		bestMatch = m.seekMatchInSubTree(currentCtx, 1, 0, true)
@@ -706,7 +740,7 @@ func (m *abstractParserErrorHandlerMethods) fixAndContinueCore(currentCtx common
 			fixedPathResult = insertionResult
 		} else {
 			token := m.Self.GetTokenReader().PeekN(lookahead)
-			action = newSolutionWithDepth(actionRemove, currentCtx, token.Kind(), token.Text(), currentDepth)
+			action = newSolutionWithDepth(actionRemove, currentCtx, token.Kind(), m.Self.GetTokenReader().builder.Text(token), currentDepth)
 			deletionResult.pushFix(action)
 			fixedPathResult = deletionResult
 		}
@@ -716,7 +750,7 @@ func (m *abstractParserErrorHandlerMethods) fixAndContinueCore(currentCtx common
 		fixedPathResult = insertionResult
 	} else {
 		token := m.Self.GetTokenReader().PeekN(lookahead)
-		action = newSolutionWithDepth(actionRemove, currentCtx, token.Kind(), token.Text(), currentDepth)
+		action = newSolutionWithDepth(actionRemove, currentCtx, token.Kind(), m.Self.GetTokenReader().builder.Text(token), currentDepth)
 		deletionResult.pushFix(action)
 		fixedPathResult = deletionResult
 	}
@@ -987,20 +1021,20 @@ func newBallerinaParserErrorHandlerFromTokenReader(tokenReader *tokenReader) bal
 func (b *ballerinaParserErrorHandler) isEndOfObjectTypeNode(nextLookahead int) bool {
 	nextToken := b.tokenReader.PeekN(nextLookahead)
 	switch nextToken.Kind() {
-	case st.CLOSE_BRACE_TOKEN,
-		st.EOF_TOKEN,
-		st.CLOSE_BRACE_PIPE_TOKEN,
-		st.TYPE_KEYWORD,
-		st.SERVICE_KEYWORD:
+	case cst.CLOSE_BRACE_TOKEN,
+		cst.EOF_TOKEN,
+		cst.CLOSE_BRACE_PIPE_TOKEN,
+		cst.TYPE_KEYWORD,
+		cst.SERVICE_KEYWORD:
 		return true
 	default:
 		nextNextToken := b.tokenReader.PeekN(nextLookahead + 1)
 		switch nextNextToken.Kind() {
-		case st.CLOSE_BRACE_TOKEN,
-			st.EOF_TOKEN,
-			st.CLOSE_BRACE_PIPE_TOKEN,
-			st.TYPE_KEYWORD,
-			st.SERVICE_KEYWORD:
+		case cst.CLOSE_BRACE_TOKEN,
+			cst.EOF_TOKEN,
+			cst.CLOSE_BRACE_PIPE_TOKEN,
+			cst.TYPE_KEYWORD,
+			cst.SERVICE_KEYWORD:
 			return true
 		default:
 			return false
@@ -1026,7 +1060,7 @@ func (b *ballerinaParserErrorHandler) SeekMatch(currentCtx common.ParserRuleCont
 		nextToken := b.tokenReader.PeekN(lookahead)
 		switch currentCtx {
 		case common.PARSER_RULE_CONTEXT_EOF:
-			hasMatch = (nextToken.Kind() == st.EOF_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.EOF_TOKEN)
 		case common.PARSER_RULE_CONTEXT_FUNC_NAME,
 			common.PARSER_RULE_CONTEXT_CLASS_NAME,
 			common.PARSER_RULE_CONTEXT_VARIABLE_NAME,
@@ -1052,181 +1086,181 @@ func (b *ballerinaParserErrorHandler) SeekMatch(currentCtx common.ParserRuleCont
 			common.PARSER_RULE_CONTEXT_MODULE_ENUM_NAME,
 			common.PARSER_RULE_CONTEXT_ENUM_MEMBER_NAME,
 			common.PARSER_RULE_CONTEXT_NAMED_ARG_BINDING_PATTERN:
-			hasMatch = (nextToken.Kind() == st.IDENTIFIER_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.IDENTIFIER_TOKEN)
 		case common.PARSER_RULE_CONTEXT_IMPORT_PREFIX:
-			hasMatch = ((nextToken.Kind() == st.IDENTIFIER_TOKEN) || isPredeclaredPrefix(nextToken.Kind()))
+			hasMatch = ((nextToken.Kind() == cst.IDENTIFIER_TOKEN) || isPredeclaredPrefix(nextToken.Kind()))
 		case common.PARSER_RULE_CONTEXT_QUALIFIED_IDENTIFIER_PREDECLARED_PREFIX:
 			hasMatch = isPredeclaredPrefix(nextToken.Kind())
 		case common.PARSER_RULE_CONTEXT_OPEN_PARENTHESIS,
 			common.PARSER_RULE_CONTEXT_PARENTHESISED_TYPE_DESC_START,
 			common.PARSER_RULE_CONTEXT_ARG_LIST_OPEN_PAREN:
-			hasMatch = (nextToken.Kind() == st.OPEN_PAREN_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.OPEN_PAREN_TOKEN)
 		case common.PARSER_RULE_CONTEXT_CLOSE_PARENTHESIS,
 			common.PARSER_RULE_CONTEXT_ARG_LIST_CLOSE_PAREN:
-			hasMatch = (nextToken.Kind() == st.CLOSE_PAREN_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.CLOSE_PAREN_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SIMPLE_TYPE_DESCRIPTOR:
-			hasMatch = (((isSimpleType(nextToken.Kind()) || (nextToken.Kind() == st.ERROR_KEYWORD)) || (nextToken.Kind() == st.STREAM_KEYWORD)) || (nextToken.Kind() == st.TYPEDESC_KEYWORD))
+			hasMatch = (((isSimpleType(nextToken.Kind()) || (nextToken.Kind() == cst.ERROR_KEYWORD)) || (nextToken.Kind() == cst.STREAM_KEYWORD)) || (nextToken.Kind() == cst.TYPEDESC_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_OPEN_BRACE:
-			hasMatch = (nextToken.Kind() == st.OPEN_BRACE_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.OPEN_BRACE_TOKEN)
 		case common.PARSER_RULE_CONTEXT_CLOSE_BRACE:
-			hasMatch = (nextToken.Kind() == st.CLOSE_BRACE_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.CLOSE_BRACE_TOKEN)
 		case common.PARSER_RULE_CONTEXT_ASSIGN_OP:
-			hasMatch = (nextToken.Kind() == st.EQUAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.EQUAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SEMICOLON:
-			hasMatch = (nextToken.Kind() == st.SEMICOLON_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.SEMICOLON_TOKEN)
 		case common.PARSER_RULE_CONTEXT_BINARY_OPERATOR:
 			hasMatch = b.isBinaryOperator(nextToken)
 		case common.PARSER_RULE_CONTEXT_COMMA,
 			common.PARSER_RULE_CONTEXT_ERROR_MESSAGE_BINDING_PATTERN_END_COMMA,
 			common.PARSER_RULE_CONTEXT_ERROR_MESSAGE_MATCH_PATTERN_END_COMMA:
-			hasMatch = (nextToken.Kind() == st.COMMA_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.COMMA_TOKEN)
 		case common.PARSER_RULE_CONTEXT_CLOSED_RECORD_BODY_END:
-			hasMatch = (nextToken.Kind() == st.CLOSE_BRACE_PIPE_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.CLOSE_BRACE_PIPE_TOKEN)
 		case common.PARSER_RULE_CONTEXT_CLOSED_RECORD_BODY_START:
-			hasMatch = (nextToken.Kind() == st.OPEN_BRACE_PIPE_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.OPEN_BRACE_PIPE_TOKEN)
 		case common.PARSER_RULE_CONTEXT_ELLIPSIS:
-			hasMatch = (nextToken.Kind() == st.ELLIPSIS_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.ELLIPSIS_TOKEN)
 		case common.PARSER_RULE_CONTEXT_QUESTION_MARK:
-			hasMatch = (nextToken.Kind() == st.QUESTION_MARK_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.QUESTION_MARK_TOKEN)
 		case common.PARSER_RULE_CONTEXT_FIRST_OBJECT_CONS_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_SECOND_OBJECT_CONS_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_FIRST_OBJECT_TYPE_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_SECOND_OBJECT_TYPE_QUALIFIER:
-			hasMatch = (((nextToken.Kind() == st.CLIENT_KEYWORD) || (nextToken.Kind() == st.ISOLATED_KEYWORD)) || (nextToken.Kind() == st.SERVICE_KEYWORD))
+			hasMatch = (((nextToken.Kind() == cst.CLIENT_KEYWORD) || (nextToken.Kind() == cst.ISOLATED_KEYWORD)) || (nextToken.Kind() == cst.SERVICE_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_FIRST_CLASS_TYPE_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_SECOND_CLASS_TYPE_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_THIRD_CLASS_TYPE_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_FOURTH_CLASS_TYPE_QUALIFIER:
-			hasMatch = (((((nextToken.Kind() == st.DISTINCT_KEYWORD) || (nextToken.Kind() == st.CLIENT_KEYWORD)) || (nextToken.Kind() == st.READONLY_KEYWORD)) || (nextToken.Kind() == st.ISOLATED_KEYWORD)) || (nextToken.Kind() == st.SERVICE_KEYWORD))
+			hasMatch = (((((nextToken.Kind() == cst.DISTINCT_KEYWORD) || (nextToken.Kind() == cst.CLIENT_KEYWORD)) || (nextToken.Kind() == cst.READONLY_KEYWORD)) || (nextToken.Kind() == cst.ISOLATED_KEYWORD)) || (nextToken.Kind() == cst.SERVICE_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_OPEN_BRACKET,
 			common.PARSER_RULE_CONTEXT_TUPLE_TYPE_DESC_START:
-			hasMatch = (nextToken.Kind() == st.OPEN_BRACKET_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.OPEN_BRACKET_TOKEN)
 		case common.PARSER_RULE_CONTEXT_CLOSE_BRACKET:
-			hasMatch = (nextToken.Kind() == st.CLOSE_BRACKET_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.CLOSE_BRACKET_TOKEN)
 		case common.PARSER_RULE_CONTEXT_DOT, common.PARSER_RULE_CONTEXT_METHOD_CALL_DOT:
-			hasMatch = (nextToken.Kind() == st.DOT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.DOT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_BOOLEAN_LITERAL:
-			hasMatch = ((nextToken.Kind() == st.TRUE_KEYWORD) || (nextToken.Kind() == st.FALSE_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.TRUE_KEYWORD) || (nextToken.Kind() == cst.FALSE_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_DECIMAL_INTEGER_LITERAL_TOKEN:
-			hasMatch = (nextToken.Kind() == st.DECIMAL_INTEGER_LITERAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.DECIMAL_INTEGER_LITERAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SLASH,
 			common.PARSER_RULE_CONTEXT_ABSOLUTE_PATH_SINGLE_SLASH,
 			common.PARSER_RULE_CONTEXT_RESOURCE_METHOD_CALL_SLASH_TOKEN:
-			hasMatch = (nextToken.Kind() == st.SLASH_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.SLASH_TOKEN)
 		case common.PARSER_RULE_CONTEXT_BASIC_LITERAL:
 			hasMatch = b.isBasicLiteral(nextToken.Kind())
 		case common.PARSER_RULE_CONTEXT_COLON,
 			common.PARSER_RULE_CONTEXT_VAR_REF_COLON,
 			common.PARSER_RULE_CONTEXT_TYPE_REF_COLON:
-			hasMatch = (nextToken.Kind() == st.COLON_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.COLON_TOKEN)
 		case common.PARSER_RULE_CONTEXT_STRING_LITERAL_TOKEN:
-			hasMatch = (nextToken.Kind() == st.STRING_LITERAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.STRING_LITERAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_UNARY_OPERATOR:
 			hasMatch = b.isUnaryOperator(nextToken)
 		case common.PARSER_RULE_CONTEXT_HEX_INTEGER_LITERAL_TOKEN:
-			hasMatch = (nextToken.Kind() == st.HEX_INTEGER_LITERAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.HEX_INTEGER_LITERAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_AT:
-			hasMatch = (nextToken.Kind() == st.AT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.AT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_RIGHT_ARROW:
-			hasMatch = (nextToken.Kind() == st.RIGHT_ARROW_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.RIGHT_ARROW_TOKEN)
 		case common.PARSER_RULE_CONTEXT_PARAMETERIZED_TYPE:
 			hasMatch = isParameterizedTypeToken(nextToken.Kind())
 		case common.PARSER_RULE_CONTEXT_LT,
 			common.PARSER_RULE_CONTEXT_STREAM_TYPE_PARAM_START_TOKEN,
 			common.PARSER_RULE_CONTEXT_INFERRED_TYPEDESC_DEFAULT_START_LT:
-			hasMatch = (nextToken.Kind() == st.LT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.LT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_GT,
 			common.PARSER_RULE_CONTEXT_INFERRED_TYPEDESC_DEFAULT_END_GT:
-			hasMatch = (nextToken.Kind() == st.GT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.GT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_FIELD_IDENT:
-			hasMatch = (nextToken.Kind() == st.FIELD_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.FIELD_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_FUNCTION_IDENT:
-			hasMatch = (nextToken.Kind() == st.FUNCTION_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.FUNCTION_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_IDENT_AFTER_OBJECT_IDENT:
-			hasMatch = ((nextToken.Kind() == st.FUNCTION_KEYWORD) || (nextToken.Kind() == st.FIELD_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.FUNCTION_KEYWORD) || (nextToken.Kind() == cst.FIELD_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_SINGLE_KEYWORD_ATTACH_POINT_IDENT:
 			hasMatch = b.isSingleKeywordAttachPointIdent(nextToken.Kind())
 		case common.PARSER_RULE_CONTEXT_OBJECT_IDENT:
-			hasMatch = (nextToken.Kind() == st.OBJECT_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.OBJECT_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_RECORD_IDENT:
-			hasMatch = (nextToken.Kind() == st.RECORD_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.RECORD_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_SERVICE_IDENT:
-			hasMatch = (nextToken.Kind() == st.SERVICE_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.SERVICE_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_REMOTE_IDENT:
-			hasMatch = (nextToken.Kind() == st.REMOTE_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.REMOTE_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_DECIMAL_FLOATING_POINT_LITERAL_TOKEN:
-			hasMatch = (nextToken.Kind() == st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_HEX_FLOATING_POINT_LITERAL_TOKEN:
-			hasMatch = (nextToken.Kind() == st.HEX_FLOATING_POINT_LITERAL_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.HEX_FLOATING_POINT_LITERAL_TOKEN)
 		case common.PARSER_RULE_CONTEXT_PIPE:
-			hasMatch = (nextToken.Kind() == st.PIPE_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.PIPE_TOKEN)
 		case common.PARSER_RULE_CONTEXT_TEMPLATE_START, common.PARSER_RULE_CONTEXT_TEMPLATE_END:
-			hasMatch = (nextToken.Kind() == st.BACKTICK_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.BACKTICK_TOKEN)
 		case common.PARSER_RULE_CONTEXT_ASTERISK:
-			hasMatch = (nextToken.Kind() == st.ASTERISK_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.ASTERISK_TOKEN)
 		case common.PARSER_RULE_CONTEXT_BITWISE_AND_OPERATOR:
-			hasMatch = (nextToken.Kind() == st.BITWISE_AND_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.BITWISE_AND_TOKEN)
 		case common.PARSER_RULE_CONTEXT_EXPR_FUNC_BODY_START,
 			common.PARSER_RULE_CONTEXT_RIGHT_DOUBLE_ARROW:
-			hasMatch = (nextToken.Kind() == st.RIGHT_DOUBLE_ARROW_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.RIGHT_DOUBLE_ARROW_TOKEN)
 		case common.PARSER_RULE_CONTEXT_PLUS_TOKEN:
-			hasMatch = (nextToken.Kind() == st.PLUS_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.PLUS_TOKEN)
 		case common.PARSER_RULE_CONTEXT_MINUS_TOKEN:
-			hasMatch = (nextToken.Kind() == st.MINUS_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.MINUS_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SIGNED_INT_OR_FLOAT_RHS:
 			hasMatch = isIntOrFloat(nextToken)
 		case common.PARSER_RULE_CONTEXT_SYNC_SEND_TOKEN:
-			hasMatch = (nextToken.Kind() == st.SYNC_SEND_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.SYNC_SEND_TOKEN)
 		case common.PARSER_RULE_CONTEXT_PEER_WORKER_NAME:
-			hasMatch = ((nextToken.Kind() == st.FUNCTION_KEYWORD) || (nextToken.Kind() == st.IDENTIFIER_TOKEN))
+			hasMatch = ((nextToken.Kind() == cst.FUNCTION_KEYWORD) || (nextToken.Kind() == cst.IDENTIFIER_TOKEN))
 		case common.PARSER_RULE_CONTEXT_LEFT_ARROW_TOKEN:
-			hasMatch = (nextToken.Kind() == st.LEFT_ARROW_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.LEFT_ARROW_TOKEN)
 		case common.PARSER_RULE_CONTEXT_ANNOT_CHAINING_TOKEN:
-			hasMatch = (nextToken.Kind() == st.ANNOT_CHAINING_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.ANNOT_CHAINING_TOKEN)
 		case common.PARSER_RULE_CONTEXT_OPTIONAL_CHAINING_TOKEN:
-			hasMatch = (nextToken.Kind() == st.OPTIONAL_CHAINING_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.OPTIONAL_CHAINING_TOKEN)
 		case common.PARSER_RULE_CONTEXT_TRANSACTIONAL_KEYWORD:
-			hasMatch = (nextToken.Kind() == st.TRANSACTIONAL_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.TRANSACTIONAL_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_SERVICE_DECL_QUALIFIER:
-			hasMatch = (nextToken.Kind() == st.ISOLATED_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.ISOLATED_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_UNION_OR_INTERSECTION_TOKEN:
-			hasMatch = ((nextToken.Kind() == st.PIPE_TOKEN) || (nextToken.Kind() == st.BITWISE_AND_TOKEN))
+			hasMatch = ((nextToken.Kind() == cst.PIPE_TOKEN) || (nextToken.Kind() == cst.BITWISE_AND_TOKEN))
 		case common.PARSER_RULE_CONTEXT_DOT_LT_TOKEN:
-			hasMatch = (nextToken.Kind() == st.DOT_LT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.DOT_LT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SLASH_LT_TOKEN:
-			hasMatch = (nextToken.Kind() == st.SLASH_LT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.SLASH_LT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN:
-			hasMatch = (nextToken.Kind() == st.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN)
 		case common.PARSER_RULE_CONTEXT_SLASH_ASTERISK_TOKEN:
-			hasMatch = (nextToken.Kind() == st.SLASH_ASTERISK_TOKEN)
+			hasMatch = (nextToken.Kind() == cst.SLASH_ASTERISK_TOKEN)
 		case common.PARSER_RULE_CONTEXT_KEY_KEYWORD:
-			hasMatch = ((nextToken.Kind() == st.KEY_KEYWORD) || isKeyKeyword(nextToken))
+			hasMatch = ((nextToken.Kind() == cst.KEY_KEYWORD) || isKeyKeyword(b.tokenReader.builder, nextToken))
 		case common.PARSER_RULE_CONTEXT_NATURAL_KEYWORD:
-			hasMatch = ((nextToken.Kind() == st.NATURAL_KEYWORD) || isNaturalKeyword(nextToken))
+			hasMatch = ((nextToken.Kind() == cst.NATURAL_KEYWORD) || isNaturalKeyword(b.tokenReader.builder, nextToken))
 		case common.PARSER_RULE_CONTEXT_VAR_KEYWORD:
-			hasMatch = (nextToken.Kind() == st.VAR_KEYWORD)
+			hasMatch = (nextToken.Kind() == cst.VAR_KEYWORD)
 		case common.PARSER_RULE_CONTEXT_ORDER_DIRECTION:
-			hasMatch = ((nextToken.Kind() == st.ASCENDING_KEYWORD) || (nextToken.Kind() == st.DESCENDING_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.ASCENDING_KEYWORD) || (nextToken.Kind() == cst.DESCENDING_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_OBJECT_MEMBER_VISIBILITY_QUAL:
-			hasMatch = ((nextToken.Kind() == st.PRIVATE_KEYWORD) || (nextToken.Kind() == st.PUBLIC_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.PRIVATE_KEYWORD) || (nextToken.Kind() == cst.PUBLIC_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_OBJECT_METHOD_FIRST_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_OBJECT_METHOD_SECOND_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_OBJECT_METHOD_THIRD_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_OBJECT_METHOD_FOURTH_QUALIFIER:
-			hasMatch = ((((nextToken.Kind() == st.ISOLATED_KEYWORD) || (nextToken.Kind() == st.TRANSACTIONAL_KEYWORD)) || (nextToken.Kind() == st.REMOTE_KEYWORD)) || (nextToken.Kind() == st.RESOURCE_KEYWORD))
+			hasMatch = ((((nextToken.Kind() == cst.ISOLATED_KEYWORD) || (nextToken.Kind() == cst.TRANSACTIONAL_KEYWORD)) || (nextToken.Kind() == cst.REMOTE_KEYWORD)) || (nextToken.Kind() == cst.RESOURCE_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_FUNC_DEF_FIRST_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_FUNC_DEF_SECOND_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_FUNC_TYPE_FIRST_QUALIFIER,
 			common.PARSER_RULE_CONTEXT_FUNC_TYPE_SECOND_QUALIFIER:
-			hasMatch = ((nextToken.Kind() == st.ISOLATED_KEYWORD) || (nextToken.Kind() == st.TRANSACTIONAL_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.ISOLATED_KEYWORD) || (nextToken.Kind() == cst.TRANSACTIONAL_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_MODULE_VAR_FIRST_QUAL,
 			common.PARSER_RULE_CONTEXT_MODULE_VAR_SECOND_QUAL,
 			common.PARSER_RULE_CONTEXT_MODULE_VAR_THIRD_QUAL:
-			hasMatch = (((nextToken.Kind() == st.FINAL_KEYWORD) || (nextToken.Kind() == st.ISOLATED_KEYWORD)) || (nextToken.Kind() == st.CONFIGURABLE_KEYWORD))
+			hasMatch = (((nextToken.Kind() == cst.FINAL_KEYWORD) || (nextToken.Kind() == cst.ISOLATED_KEYWORD)) || (nextToken.Kind() == cst.CONFIGURABLE_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_COMPOUND_BINARY_OPERATOR:
 			hasMatch = isCompoundBinaryOperator(nextToken.Kind())
 		case common.PARSER_RULE_CONTEXT_IS_KEYWORD:
-			hasMatch = ((nextToken.Kind() == st.IS_KEYWORD) || (nextToken.Kind() == st.NOT_IS_KEYWORD))
+			hasMatch = ((nextToken.Kind() == cst.IS_KEYWORD) || (nextToken.Kind() == cst.NOT_IS_KEYWORD))
 		case common.PARSER_RULE_CONTEXT_VARIABLE_REF,
 			common.PARSER_RULE_CONTEXT_TYPE_REFERENCE_IN_TYPE_INCLUSION,
 			common.PARSER_RULE_CONTEXT_TYPE_REFERENCE,
@@ -1250,7 +1284,7 @@ func (b *ballerinaParserErrorHandler) SeekMatch(currentCtx common.ParserRuleCont
 		default:
 			if b.isKeyword(currentCtx) {
 				expectedTokenKind := b.getExpectedKeywordKind(currentCtx)
-				hasMatch = ((nextToken.Kind() == expectedTokenKind) || isKeywordMatch(expectedTokenKind, nextToken))
+				hasMatch = ((nextToken.Kind() == expectedTokenKind) || isKeywordMatch(b.tokenReader.builder, expectedTokenKind, nextToken))
 				break
 			}
 			if b.HasAlternativePaths(currentCtx) {
@@ -1273,12 +1307,12 @@ func (b *ballerinaParserErrorHandler) SeekMatch(currentCtx common.ParserRuleCont
 		currentCtx = b.GetNextRule(currentCtx, lookahead)
 	}
 	result = newResult(make([]*solution, 0), matchingRulesCount)
-	result.solution = newSolutionWithDepth(actionKeep, currentCtx, st.NONE, currentCtx.String(), -1)
+	result.solution = newSolutionWithDepth(actionKeep, currentCtx, cst.NONE, currentCtx.String(), -1)
 	return result
 }
 
 func (b *ballerinaParserErrorHandler) getNextLookahead(lookahead int) int {
-	for b.tokenReader.PeekN(lookahead).Kind() == st.DOCUMENTATION_STRING {
+	for b.tokenReader.PeekN(lookahead).Kind() == cst.DOCUMENTATION_STRING {
 		lookahead++
 	}
 	return lookahead
@@ -2663,10 +2697,10 @@ func (b *ballerinaParserErrorHandler) seekMatchInExprRelatedAlternativePaths(cur
 
 func (b *ballerinaParserErrorHandler) seekInStatements(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, currentMatches int, isEntryPoint bool) recoveryResult {
 	nextToken := b.tokenReader.PeekN(lookahead)
-	if nextToken.Kind() == st.SEMICOLON_TOKEN {
+	if nextToken.Kind() == cst.SEMICOLON_TOKEN {
 		result := b.seekMatchInSubTree(common.PARSER_RULE_CONTEXT_STATEMENT, lookahead+1, currentDepth+1,
 			isEntryPoint)
-		result.pushFix(newSolutionWithDepth(actionRemove, currentCtx, nextToken.Kind(), nextToken.Text(), currentDepth))
+		result.pushFix(newSolutionWithDepth(actionRemove, currentCtx, nextToken.Kind(), b.tokenReader.builder.Text(nextToken), currentDepth))
 		return *b.getFinalResult(currentMatches, result)
 	}
 	return *b.seekInAlternativesPaths(lookahead, currentDepth, currentMatches, statements, isEntryPoint)
@@ -2675,17 +2709,17 @@ func (b *ballerinaParserErrorHandler) seekInStatements(currentCtx common.ParserR
 func (b *ballerinaParserErrorHandler) seekInAccessExpression(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, currentMatches int, isEntryPoint bool) recoveryResult {
 	nextToken := b.tokenReader.PeekN(lookahead)
 	currentDepth++
-	if nextToken.Kind() != st.IDENTIFIER_TOKEN {
+	if nextToken.Kind() != cst.IDENTIFIER_TOKEN {
 		return *b.fixAndContinue(currentCtx, lookahead, currentDepth, currentMatches, isEntryPoint)
 	}
 	var nextContext common.ParserRuleContext
 	nextNextToken := b.tokenReader.PeekN(lookahead + 1)
 	switch nextNextToken.Kind() {
-	case st.OPEN_PAREN_TOKEN:
+	case cst.OPEN_PAREN_TOKEN:
 		nextContext = common.PARSER_RULE_CONTEXT_OPEN_PARENTHESIS
-	case st.DOT_TOKEN:
+	case cst.DOT_TOKEN:
 		nextContext = common.PARSER_RULE_CONTEXT_DOT
-	case st.OPEN_BRACKET_TOKEN:
+	case cst.OPEN_BRACKET_TOKEN:
 		nextContext = common.PARSER_RULE_CONTEXT_MEMBER_ACCESS_KEY_EXPR
 	default:
 		nextContext = b.getNextRuleForExpr()
@@ -2764,7 +2798,7 @@ func (b *ballerinaParserErrorHandler) seekMatchInExpressionRhs(lookahead int, cu
 	} else if (parentCtx == common.PARSER_RULE_CONTEXT_SELECT_CLAUSE) || (parentCtx == common.PARSER_RULE_CONTEXT_COLLECT_CLAUSE) {
 		nextToken := b.tokenReader.PeekN(lookahead)
 		switch nextToken.Kind() {
-		case st.ON_KEYWORD, st.CONFLICT_KEYWORD:
+		case cst.ON_KEYWORD, cst.CONFLICT_KEYWORD:
 			nextContext = common.PARSER_RULE_CONTEXT_ON_CONFLICT_CLAUSE
 		default:
 			nextContext = common.PARSER_RULE_CONTEXT_QUERY_EXPRESSION_END
@@ -2806,7 +2840,7 @@ func (b *ballerinaParserErrorHandler) modifyAlternativesWithArgListStart(alterna
 func (b *ballerinaParserErrorHandler) GetNextRule(currentCtx common.ParserRuleContext, nextLookahead int) common.ParserRuleContext {
 	b.startContextIfRequired(currentCtx)
 	var parentCtx common.ParserRuleContext
-	var nextToken st.STToken
+	var nextToken cst.TransientNode
 	switch currentCtx {
 	case common.PARSER_RULE_CONTEXT_EOF:
 		return common.PARSER_RULE_CONTEXT_EOF
@@ -2883,7 +2917,7 @@ func (b *ballerinaParserErrorHandler) GetNextRule(currentCtx common.ParserRuleCo
 	case common.PARSER_RULE_CONTEXT_CLOSED_RECORD_BODY_END:
 		b.EndContext()
 		nextToken = b.tokenReader.PeekN(nextLookahead)
-		if nextToken.Kind() == st.EOF_TOKEN {
+		if nextToken.Kind() == cst.EOF_TOKEN {
 			return common.PARSER_RULE_CONTEXT_EOF
 		}
 		return common.PARSER_RULE_CONTEXT_TYPE_DESC_RHS
@@ -3045,7 +3079,7 @@ func (b *ballerinaParserErrorHandler) GetNextRule(currentCtx common.ParserRuleCo
 	case common.PARSER_RULE_CONTEXT_QUALIFIED_IDENTIFIER_START_IDENTIFIER,
 		common.PARSER_RULE_CONTEXT_XML_ATOMIC_NAME_IDENTIFIER:
 		nextToken = b.tokenReader.PeekN(nextLookahead)
-		if nextToken.Kind() == st.COLON_TOKEN {
+		if nextToken.Kind() == cst.COLON_TOKEN {
 			return common.PARSER_RULE_CONTEXT_COLON
 		}
 		fallthrough
@@ -3697,7 +3731,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForKeywords(currentCtx common.P
 		case common.PARSER_RULE_CONTEXT_QUERY_EXPRESSION:
 			nextToken := b.tokenReader.PeekN(nextLookahead)
 			nextNextToken := b.tokenReader.PeekN(nextLookahead + 1)
-			if isEndOfLetVarDeclarations(nextToken, nextNextToken) {
+			if isEndOfLetVarDeclarations(b.tokenReader.builder, nextToken, nextNextToken) {
 				return common.PARSER_RULE_CONTEXT_LET_CLAUSE_END
 			}
 			return common.PARSER_RULE_CONTEXT_LET_CLAUSE_LET_VAR_DECL
@@ -4372,7 +4406,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForEqualOp() common.ParserRuleC
 
 func (b *ballerinaParserErrorHandler) getNextRuleForCloseBrace(nextLookahead int) common.ParserRuleContext {
 	parentCtx := b.GetParentContext()
-	var nextToken st.STToken
+	var nextToken cst.TransientNode
 	switch parentCtx {
 	case common.PARSER_RULE_CONTEXT_FUNC_BODY_BLOCK:
 		b.EndContext()
@@ -4429,7 +4463,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForCloseBrace(nextLookahead int
 			if parentCtx == common.PARSER_RULE_CONTEXT_FORK_STMT {
 				nextToken = b.tokenReader.PeekN(nextLookahead)
 				switch nextToken.Kind() {
-				case st.CLOSE_BRACE_TOKEN:
+				case cst.CLOSE_BRACE_TOKEN:
 					return common.PARSER_RULE_CONTEXT_CLOSE_BRACE
 				default:
 					return common.PARSER_RULE_CONTEXT_REGULAR_COMPOUND_STMT_RHS
@@ -4513,7 +4547,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForCloseBraceInFuncBody() commo
 func (b *ballerinaParserErrorHandler) getNextRuleForAnnotationEnd(nextLookahead int) common.ParserRuleContext {
 	var parentCtx common.ParserRuleContext
 	var nextToken = b.tokenReader.PeekN(nextLookahead)
-	if nextToken.Kind() == st.AT_TOKEN {
+	if nextToken.Kind() == cst.AT_TOKEN {
 		return common.PARSER_RULE_CONTEXT_AT
 	}
 	b.EndContext()
@@ -4636,7 +4670,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForVarName() common.ParserRuleC
 }
 
 func (b *ballerinaParserErrorHandler) getNextRuleForSemicolon(nextLookahead int) common.ParserRuleContext {
-	var nextToken st.STToken
+	var nextToken cst.TransientNode
 	parentCtx := b.GetParentContext()
 	if parentCtx == common.PARSER_RULE_CONTEXT_EXTERNAL_FUNC_BODY {
 		b.EndContext()
@@ -4690,7 +4724,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForSemicolon(nextLookahead int)
 	} else if parentCtx == common.PARSER_RULE_CONTEXT_IMPORT_DECL {
 		b.EndContext()
 		nextToken = b.tokenReader.PeekN(nextLookahead)
-		if nextToken.Kind() == st.EOF_TOKEN {
+		if nextToken.Kind() == cst.EOF_TOKEN {
 			return common.PARSER_RULE_CONTEXT_EOF
 		}
 		return common.PARSER_RULE_CONTEXT_TOP_LEVEL_NODE
@@ -4698,14 +4732,14 @@ func (b *ballerinaParserErrorHandler) getNextRuleForSemicolon(nextLookahead int)
 		b.EndContext()
 		b.EndContext()
 		nextToken = b.tokenReader.PeekN(nextLookahead)
-		if nextToken.Kind() == st.EOF_TOKEN {
+		if nextToken.Kind() == cst.EOF_TOKEN {
 			return common.PARSER_RULE_CONTEXT_EOF
 		}
 		return common.PARSER_RULE_CONTEXT_TOP_LEVEL_NODE
 	} else if (parentCtx == common.PARSER_RULE_CONTEXT_FUNC_DEF) || (parentCtx == common.PARSER_RULE_CONTEXT_FUNC_DEF_OR_FUNC_TYPE) {
 		b.EndContext()
 		nextToken = b.tokenReader.PeekN(nextLookahead)
-		if nextToken.Kind() == st.EOF_TOKEN {
+		if nextToken.Kind() == cst.EOF_TOKEN {
 			return common.PARSER_RULE_CONTEXT_EOF
 		}
 		return b.getNextRuleForSemicolon(nextLookahead)
@@ -5193,34 +5227,34 @@ func (b *ballerinaParserErrorHandler) isStatement(parentCtx common.ParserRuleCon
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isBinaryOperator(token st.STToken) bool {
+func (b *ballerinaParserErrorHandler) isBinaryOperator(token cst.TransientNode) bool {
 	switch token.Kind() {
-	case st.PLUS_TOKEN,
-		st.MINUS_TOKEN,
-		st.SLASH_TOKEN,
-		st.ASTERISK_TOKEN,
-		st.GT_TOKEN,
-		st.LT_TOKEN,
-		st.DOUBLE_EQUAL_TOKEN,
-		st.TRIPPLE_EQUAL_TOKEN,
-		st.LT_EQUAL_TOKEN,
-		st.GT_EQUAL_TOKEN,
-		st.NOT_EQUAL_TOKEN,
-		st.NOT_DOUBLE_EQUAL_TOKEN,
-		st.BITWISE_AND_TOKEN,
-		st.BITWISE_XOR_TOKEN,
-		st.PIPE_TOKEN,
-		st.LOGICAL_AND_TOKEN,
-		st.LOGICAL_OR_TOKEN,
-		st.DOUBLE_LT_TOKEN,
-		st.DOUBLE_GT_TOKEN,
-		st.TRIPPLE_GT_TOKEN,
-		st.ELLIPSIS_TOKEN,
-		st.DOUBLE_DOT_LT_TOKEN,
-		st.ELVIS_TOKEN:
+	case cst.PLUS_TOKEN,
+		cst.MINUS_TOKEN,
+		cst.SLASH_TOKEN,
+		cst.ASTERISK_TOKEN,
+		cst.GT_TOKEN,
+		cst.LT_TOKEN,
+		cst.DOUBLE_EQUAL_TOKEN,
+		cst.TRIPPLE_EQUAL_TOKEN,
+		cst.LT_EQUAL_TOKEN,
+		cst.GT_EQUAL_TOKEN,
+		cst.NOT_EQUAL_TOKEN,
+		cst.NOT_DOUBLE_EQUAL_TOKEN,
+		cst.BITWISE_AND_TOKEN,
+		cst.BITWISE_XOR_TOKEN,
+		cst.PIPE_TOKEN,
+		cst.LOGICAL_AND_TOKEN,
+		cst.LOGICAL_OR_TOKEN,
+		cst.DOUBLE_LT_TOKEN,
+		cst.DOUBLE_GT_TOKEN,
+		cst.TRIPPLE_GT_TOKEN,
+		cst.ELLIPSIS_TOKEN,
+		cst.DOUBLE_DOT_LT_TOKEN,
+		cst.ELVIS_TOKEN:
 		return true
-	case st.RIGHT_ARROW_TOKEN,
-		st.RIGHT_DOUBLE_ARROW_TOKEN:
+	case cst.RIGHT_ARROW_TOKEN,
+		cst.RIGHT_DOUBLE_ARROW_TOKEN:
 		return true
 	default:
 		return false
@@ -5238,7 +5272,7 @@ func (b *ballerinaParserErrorHandler) isParameter(ctx common.ParserRuleContext) 
 
 func (b *ballerinaParserErrorHandler) GetInsertSolution(ctx common.ParserRuleContext) *solution {
 	kind := b.GetExpectedTokenKind(ctx)
-	if kind != st.NONE {
+	if kind != cst.NONE {
 		return newSolutionWithDepth(actionInsert, ctx, kind, ctx.String(), -1)
 	}
 	if b.HasAlternativePaths(ctx) {
@@ -5249,19 +5283,19 @@ func (b *ballerinaParserErrorHandler) GetInsertSolution(ctx common.ParserRuleCon
 	return b.GetInsertSolution(ctx)
 }
 
-func (b *ballerinaParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRuleContext) st.SyntaxKind {
+func (b *ballerinaParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRuleContext) cst.SyntaxKind {
 	switch ctx {
 	case common.PARSER_RULE_CONTEXT_EXTERNAL_FUNC_BODY:
-		return st.EQUAL_TOKEN
+		return cst.EQUAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_FUNC_BODY_BLOCK:
-		return st.OPEN_BRACE_TOKEN
+		return cst.OPEN_BRACE_TOKEN
 	case common.PARSER_RULE_CONTEXT_FUNC_DEF,
 		common.PARSER_RULE_CONTEXT_FUNC_DEF_OR_FUNC_TYPE,
 		common.PARSER_RULE_CONTEXT_FUNC_TYPE_DESC,
 		common.PARSER_RULE_CONTEXT_FUNC_TYPE_DESC_OR_ANON_FUNC:
-		return st.FUNCTION_KEYWORD
+		return cst.FUNCTION_KEYWORD
 	case common.PARSER_RULE_CONTEXT_SIMPLE_TYPE_DESCRIPTOR:
-		return st.ANY_KEYWORD
+		return cst.ANY_KEYWORD
 	case common.PARSER_RULE_CONTEXT_REQUIRED_PARAM,
 		common.PARSER_RULE_CONTEXT_VAR_DECL_STMT,
 		common.PARSER_RULE_CONTEXT_ASSIGNMENT_OR_VAR_DECL_STMT,
@@ -5311,328 +5345,328 @@ func (b *ballerinaParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRule
 		common.PARSER_RULE_CONTEXT_PATH_SEGMENT_IDENT,
 		common.PARSER_RULE_CONTEXT_TYPE_DESCRIPTOR,
 		common.PARSER_RULE_CONTEXT_NAMED_ARG_BINDING_PATTERN:
-		return st.IDENTIFIER_TOKEN
+		return cst.IDENTIFIER_TOKEN
 	case common.PARSER_RULE_CONTEXT_DECIMAL_INTEGER_LITERAL_TOKEN,
 		common.PARSER_RULE_CONTEXT_SIGNED_INT_OR_FLOAT_RHS:
-		return st.DECIMAL_INTEGER_LITERAL_TOKEN
+		return cst.DECIMAL_INTEGER_LITERAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_STRING_LITERAL_TOKEN:
-		return st.STRING_LITERAL_TOKEN
+		return cst.STRING_LITERAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_OPTIONAL_TYPE_DESCRIPTOR:
-		return st.OPTIONAL_TYPE_DESC
+		return cst.OPTIONAL_TYPE_DESC
 	case common.PARSER_RULE_CONTEXT_ARRAY_TYPE_DESCRIPTOR:
-		return st.ARRAY_TYPE_DESC
+		return cst.ARRAY_TYPE_DESC
 	case common.PARSER_RULE_CONTEXT_HEX_INTEGER_LITERAL_TOKEN:
-		return st.HEX_INTEGER_LITERAL_TOKEN
+		return cst.HEX_INTEGER_LITERAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_OBJECT_FIELD_RHS:
-		return st.SEMICOLON_TOKEN
+		return cst.SEMICOLON_TOKEN
 	case common.PARSER_RULE_CONTEXT_DECIMAL_FLOATING_POINT_LITERAL_TOKEN:
-		return st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN
+		return cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_HEX_FLOATING_POINT_LITERAL_TOKEN:
-		return st.HEX_FLOATING_POINT_LITERAL_TOKEN
+		return cst.HEX_FLOATING_POINT_LITERAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_STATEMENT, common.PARSER_RULE_CONTEXT_STATEMENT_WITHOUT_ANNOTS:
-		return st.CLOSE_BRACE_TOKEN
+		return cst.CLOSE_BRACE_TOKEN
 	case common.PARSER_RULE_CONTEXT_ERROR_MATCH_PATTERN, common.PARSER_RULE_CONTEXT_NIL_LITERAL:
-		return st.OPEN_PAREN_TOKEN
+		return cst.OPEN_PAREN_TOKEN
 	default:
 		return b.getExpectedSeperatorTokenKind(ctx)
 	}
 }
 
-func (b *ballerinaParserErrorHandler) getExpectedSeperatorTokenKind(ctx common.ParserRuleContext) st.SyntaxKind {
+func (b *ballerinaParserErrorHandler) getExpectedSeperatorTokenKind(ctx common.ParserRuleContext) cst.SyntaxKind {
 	switch ctx {
 	case common.PARSER_RULE_CONTEXT_BITWISE_AND_OPERATOR:
-		return st.BITWISE_AND_TOKEN
+		return cst.BITWISE_AND_TOKEN
 	case common.PARSER_RULE_CONTEXT_EQUAL_OR_RIGHT_ARROW, common.PARSER_RULE_CONTEXT_ASSIGN_OP:
-		return st.EQUAL_TOKEN
+		return cst.EQUAL_TOKEN
 	case common.PARSER_RULE_CONTEXT_EOF:
-		return st.EOF_TOKEN
+		return cst.EOF_TOKEN
 	case common.PARSER_RULE_CONTEXT_BINARY_OPERATOR:
-		return st.PLUS_TOKEN
+		return cst.PLUS_TOKEN
 	case common.PARSER_RULE_CONTEXT_CLOSE_BRACE:
-		return st.CLOSE_BRACE_TOKEN
+		return cst.CLOSE_BRACE_TOKEN
 	case common.PARSER_RULE_CONTEXT_CLOSE_PARENTHESIS,
 		common.PARSER_RULE_CONTEXT_ARG_LIST_CLOSE_PAREN:
-		return st.CLOSE_PAREN_TOKEN
+		return cst.CLOSE_PAREN_TOKEN
 	case common.PARSER_RULE_CONTEXT_COMMA,
 		common.PARSER_RULE_CONTEXT_ERROR_MESSAGE_BINDING_PATTERN_END_COMMA,
 		common.PARSER_RULE_CONTEXT_ERROR_MESSAGE_MATCH_PATTERN_END_COMMA:
-		return st.COMMA_TOKEN
+		return cst.COMMA_TOKEN
 	case common.PARSER_RULE_CONTEXT_OPEN_BRACE:
-		return st.OPEN_BRACE_TOKEN
+		return cst.OPEN_BRACE_TOKEN
 	case common.PARSER_RULE_CONTEXT_OPEN_PARENTHESIS,
 		common.PARSER_RULE_CONTEXT_ARG_LIST_OPEN_PAREN,
 		common.PARSER_RULE_CONTEXT_PARENTHESISED_TYPE_DESC_START:
-		return st.OPEN_PAREN_TOKEN
+		return cst.OPEN_PAREN_TOKEN
 	case common.PARSER_RULE_CONTEXT_SEMICOLON:
-		return st.SEMICOLON_TOKEN
+		return cst.SEMICOLON_TOKEN
 	case common.PARSER_RULE_CONTEXT_ASTERISK:
-		return st.ASTERISK_TOKEN
+		return cst.ASTERISK_TOKEN
 	case common.PARSER_RULE_CONTEXT_CLOSED_RECORD_BODY_END:
-		return st.CLOSE_BRACE_PIPE_TOKEN
+		return cst.CLOSE_BRACE_PIPE_TOKEN
 	case common.PARSER_RULE_CONTEXT_CLOSED_RECORD_BODY_START:
-		return st.OPEN_BRACE_PIPE_TOKEN
+		return cst.OPEN_BRACE_PIPE_TOKEN
 	case common.PARSER_RULE_CONTEXT_ELLIPSIS:
-		return st.ELLIPSIS_TOKEN
+		return cst.ELLIPSIS_TOKEN
 	case common.PARSER_RULE_CONTEXT_QUESTION_MARK:
-		return st.QUESTION_MARK_TOKEN
+		return cst.QUESTION_MARK_TOKEN
 	case common.PARSER_RULE_CONTEXT_CLOSE_BRACKET:
-		return st.CLOSE_BRACKET_TOKEN
+		return cst.CLOSE_BRACKET_TOKEN
 	case common.PARSER_RULE_CONTEXT_DOT, common.PARSER_RULE_CONTEXT_METHOD_CALL_DOT:
-		return st.DOT_TOKEN
+		return cst.DOT_TOKEN
 	case common.PARSER_RULE_CONTEXT_OPEN_BRACKET, common.PARSER_RULE_CONTEXT_TUPLE_TYPE_DESC_START:
-		return st.OPEN_BRACKET_TOKEN
+		return cst.OPEN_BRACKET_TOKEN
 	case common.PARSER_RULE_CONTEXT_SLASH,
 		common.PARSER_RULE_CONTEXT_ABSOLUTE_PATH_SINGLE_SLASH,
 		common.PARSER_RULE_CONTEXT_RESOURCE_METHOD_CALL_SLASH_TOKEN:
-		return st.SLASH_TOKEN
+		return cst.SLASH_TOKEN
 	case common.PARSER_RULE_CONTEXT_COLON, common.PARSER_RULE_CONTEXT_TYPE_REF_COLON, common.PARSER_RULE_CONTEXT_VAR_REF_COLON:
-		return st.COLON_TOKEN
+		return cst.COLON_TOKEN
 	case common.PARSER_RULE_CONTEXT_UNARY_OPERATOR,
 		common.PARSER_RULE_CONTEXT_COMPOUND_BINARY_OPERATOR,
 		common.PARSER_RULE_CONTEXT_UNARY_EXPRESSION,
 		common.PARSER_RULE_CONTEXT_EXPRESSION_RHS:
-		return st.PLUS_TOKEN
+		return cst.PLUS_TOKEN
 	case common.PARSER_RULE_CONTEXT_AT:
-		return st.AT_TOKEN
+		return cst.AT_TOKEN
 	case common.PARSER_RULE_CONTEXT_RIGHT_ARROW:
-		return st.RIGHT_ARROW_TOKEN
+		return cst.RIGHT_ARROW_TOKEN
 	case common.PARSER_RULE_CONTEXT_GT, common.PARSER_RULE_CONTEXT_INFERRED_TYPEDESC_DEFAULT_END_GT:
-		return st.GT_TOKEN
+		return cst.GT_TOKEN
 	case common.PARSER_RULE_CONTEXT_LT,
 		common.PARSER_RULE_CONTEXT_STREAM_TYPE_PARAM_START_TOKEN,
 		common.PARSER_RULE_CONTEXT_INFERRED_TYPEDESC_DEFAULT_START_LT:
-		return st.LT_TOKEN
+		return cst.LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_SYNC_SEND_TOKEN:
-		return st.SYNC_SEND_TOKEN
+		return cst.SYNC_SEND_TOKEN
 	case common.PARSER_RULE_CONTEXT_ANNOT_CHAINING_TOKEN:
-		return st.ANNOT_CHAINING_TOKEN
+		return cst.ANNOT_CHAINING_TOKEN
 	case common.PARSER_RULE_CONTEXT_OPTIONAL_CHAINING_TOKEN:
-		return st.OPTIONAL_CHAINING_TOKEN
+		return cst.OPTIONAL_CHAINING_TOKEN
 	case common.PARSER_RULE_CONTEXT_DOT_LT_TOKEN:
-		return st.DOT_LT_TOKEN
+		return cst.DOT_LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_SLASH_LT_TOKEN:
-		return st.SLASH_LT_TOKEN
+		return cst.SLASH_LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN:
-		return st.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN
+		return cst.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_SLASH_ASTERISK_TOKEN:
-		return st.SLASH_ASTERISK_TOKEN
+		return cst.SLASH_ASTERISK_TOKEN
 	case common.PARSER_RULE_CONTEXT_PLUS_TOKEN:
-		return st.PLUS_TOKEN
+		return cst.PLUS_TOKEN
 	case common.PARSER_RULE_CONTEXT_MINUS_TOKEN:
-		return st.MINUS_TOKEN
+		return cst.MINUS_TOKEN
 	case common.PARSER_RULE_CONTEXT_LEFT_ARROW_TOKEN:
-		return st.LEFT_ARROW_TOKEN
+		return cst.LEFT_ARROW_TOKEN
 	case common.PARSER_RULE_CONTEXT_TEMPLATE_END, common.PARSER_RULE_CONTEXT_TEMPLATE_START:
-		return st.BACKTICK_TOKEN
+		return cst.BACKTICK_TOKEN
 	case common.PARSER_RULE_CONTEXT_LT_TOKEN:
-		return st.LT_TOKEN
+		return cst.LT_TOKEN
 	case common.PARSER_RULE_CONTEXT_GT_TOKEN:
-		return st.GT_TOKEN
+		return cst.GT_TOKEN
 	case common.PARSER_RULE_CONTEXT_INTERPOLATION_START_TOKEN:
-		return st.INTERPOLATION_START_TOKEN
+		return cst.INTERPOLATION_START_TOKEN
 	case common.PARSER_RULE_CONTEXT_EXPR_FUNC_BODY_START,
 		common.PARSER_RULE_CONTEXT_RIGHT_DOUBLE_ARROW:
-		return st.RIGHT_DOUBLE_ARROW_TOKEN
+		return cst.RIGHT_DOUBLE_ARROW_TOKEN
 	default:
 		return b.getExpectedKeywordKind(ctx)
 	}
 }
 
-func (b *ballerinaParserErrorHandler) getExpectedKeywordKind(ctx common.ParserRuleContext) st.SyntaxKind {
+func (b *ballerinaParserErrorHandler) getExpectedKeywordKind(ctx common.ParserRuleContext) cst.SyntaxKind {
 	switch ctx {
 	case common.PARSER_RULE_CONTEXT_EXTERNAL_KEYWORD:
-		return st.EXTERNAL_KEYWORD
+		return cst.EXTERNAL_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FUNCTION_KEYWORD,
 		common.PARSER_RULE_CONTEXT_IDENT_AFTER_OBJECT_IDENT,
 		common.PARSER_RULE_CONTEXT_FUNCTION_IDENT,
 		common.PARSER_RULE_CONTEXT_OPTIONAL_PEER_WORKER,
 		common.PARSER_RULE_CONTEXT_DEFAULT_WORKER_NAME_IN_ASYNC_SEND:
-		return st.FUNCTION_KEYWORD
+		return cst.FUNCTION_KEYWORD
 	case common.PARSER_RULE_CONTEXT_RETURNS_KEYWORD:
-		return st.RETURNS_KEYWORD
+		return cst.RETURNS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_PUBLIC_KEYWORD:
-		return st.PUBLIC_KEYWORD
+		return cst.PUBLIC_KEYWORD
 	case common.PARSER_RULE_CONTEXT_RECORD_FIELD,
 		common.PARSER_RULE_CONTEXT_RECORD_KEYWORD,
 		common.PARSER_RULE_CONTEXT_RECORD_IDENT:
-		return st.RECORD_KEYWORD
+		return cst.RECORD_KEYWORD
 	case common.PARSER_RULE_CONTEXT_TYPE_KEYWORD,
 		common.PARSER_RULE_CONTEXT_SINGLE_KEYWORD_ATTACH_POINT_IDENT:
-		return st.TYPE_KEYWORD
+		return cst.TYPE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_OBJECT_KEYWORD,
 		common.PARSER_RULE_CONTEXT_OBJECT_IDENT,
 		common.PARSER_RULE_CONTEXT_OBJECT_TYPE_DESCRIPTOR:
-		return st.OBJECT_KEYWORD
+		return cst.OBJECT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_PRIVATE_KEYWORD:
-		return st.PRIVATE_KEYWORD
+		return cst.PRIVATE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_REMOTE_IDENT:
-		return st.REMOTE_KEYWORD
+		return cst.REMOTE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ABSTRACT_KEYWORD:
-		return st.ABSTRACT_KEYWORD
+		return cst.ABSTRACT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CLIENT_KEYWORD:
-		return st.CLIENT_KEYWORD
+		return cst.CLIENT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_IF_KEYWORD:
-		return st.IF_KEYWORD
+		return cst.IF_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ELSE_KEYWORD:
-		return st.ELSE_KEYWORD
+		return cst.ELSE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_WHILE_KEYWORD:
-		return st.WHILE_KEYWORD
+		return cst.WHILE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CHECKING_KEYWORD:
-		return st.CHECK_KEYWORD
+		return cst.CHECK_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FAIL_KEYWORD:
-		return st.FAIL_KEYWORD
+		return cst.FAIL_KEYWORD
 	case common.PARSER_RULE_CONTEXT_AS_KEYWORD:
-		return st.AS_KEYWORD
+		return cst.AS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_BOOLEAN_LITERAL:
-		return st.TRUE_KEYWORD
+		return cst.TRUE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_IMPORT_KEYWORD:
-		return st.IMPORT_KEYWORD
+		return cst.IMPORT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ON_KEYWORD:
-		return st.ON_KEYWORD
+		return cst.ON_KEYWORD
 	case common.PARSER_RULE_CONTEXT_PANIC_KEYWORD:
-		return st.PANIC_KEYWORD
+		return cst.PANIC_KEYWORD
 	case common.PARSER_RULE_CONTEXT_RETURN_KEYWORD:
-		return st.RETURN_KEYWORD
+		return cst.RETURN_KEYWORD
 	case common.PARSER_RULE_CONTEXT_SERVICE_KEYWORD, common.PARSER_RULE_CONTEXT_SERVICE_IDENT:
-		return st.SERVICE_KEYWORD
+		return cst.SERVICE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_BREAK_KEYWORD:
-		return st.BREAK_KEYWORD
+		return cst.BREAK_KEYWORD
 	case common.PARSER_RULE_CONTEXT_LISTENER_KEYWORD:
-		return st.LISTENER_KEYWORD
+		return cst.LISTENER_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CONTINUE_KEYWORD:
-		return st.CONTINUE_KEYWORD
+		return cst.CONTINUE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CONST_KEYWORD:
-		return st.CONST_KEYWORD
+		return cst.CONST_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FINAL_KEYWORD:
-		return st.FINAL_KEYWORD
+		return cst.FINAL_KEYWORD
 	case common.PARSER_RULE_CONTEXT_IS_KEYWORD:
-		return st.IS_KEYWORD
+		return cst.IS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_TYPEOF_KEYWORD:
-		return st.TYPEOF_KEYWORD
+		return cst.TYPEOF_KEYWORD
 	case common.PARSER_RULE_CONTEXT_MAP_KEYWORD, common.PARSER_RULE_CONTEXT_MAP_TYPE_DESCRIPTOR:
-		return st.MAP_KEYWORD
+		return cst.MAP_KEYWORD
 	case common.PARSER_RULE_CONTEXT_PARAMETERIZED_TYPE,
 		common.PARSER_RULE_CONTEXT_ERROR_KEYWORD,
 		common.PARSER_RULE_CONTEXT_ERROR_BINDING_PATTERN:
-		return st.ERROR_KEYWORD
+		return cst.ERROR_KEYWORD
 	case common.PARSER_RULE_CONTEXT_NULL_KEYWORD:
-		return st.NULL_KEYWORD
+		return cst.NULL_KEYWORD
 	case common.PARSER_RULE_CONTEXT_LOCK_KEYWORD:
-		return st.LOCK_KEYWORD
+		return cst.LOCK_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ANNOTATION_KEYWORD:
-		return st.ANNOTATION_KEYWORD
+		return cst.ANNOTATION_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FIELD_IDENT:
-		return st.FIELD_KEYWORD
+		return cst.FIELD_KEYWORD
 	case common.PARSER_RULE_CONTEXT_XMLNS_KEYWORD,
 		common.PARSER_RULE_CONTEXT_XML_NAMESPACE_DECLARATION:
-		return st.XMLNS_KEYWORD
+		return cst.XMLNS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_SOURCE_KEYWORD:
-		return st.SOURCE_KEYWORD
+		return cst.SOURCE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_START_KEYWORD:
-		return st.START_KEYWORD
+		return cst.START_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FLUSH_KEYWORD:
-		return st.FLUSH_KEYWORD
+		return cst.FLUSH_KEYWORD
 	case common.PARSER_RULE_CONTEXT_WAIT_KEYWORD:
-		return st.WAIT_KEYWORD
+		return cst.WAIT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_TRANSACTION_KEYWORD:
-		return st.TRANSACTION_KEYWORD
+		return cst.TRANSACTION_KEYWORD
 	case common.PARSER_RULE_CONTEXT_TRANSACTIONAL_KEYWORD:
-		return st.TRANSACTIONAL_KEYWORD
+		return cst.TRANSACTIONAL_KEYWORD
 	case common.PARSER_RULE_CONTEXT_COMMIT_KEYWORD:
-		return st.COMMIT_KEYWORD
+		return cst.COMMIT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_RETRY_KEYWORD:
-		return st.RETRY_KEYWORD
+		return cst.RETRY_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ROLLBACK_KEYWORD:
-		return st.ROLLBACK_KEYWORD
+		return cst.ROLLBACK_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ENUM_KEYWORD:
-		return st.ENUM_KEYWORD
+		return cst.ENUM_KEYWORD
 	case common.PARSER_RULE_CONTEXT_MATCH_KEYWORD:
-		return st.MATCH_KEYWORD
+		return cst.MATCH_KEYWORD
 	case common.PARSER_RULE_CONTEXT_NEW_KEYWORD:
-		return st.NEW_KEYWORD
+		return cst.NEW_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FORK_KEYWORD:
-		return st.FORK_KEYWORD
+		return cst.FORK_KEYWORD
 	case common.PARSER_RULE_CONTEXT_NAMED_WORKER_DECL, common.PARSER_RULE_CONTEXT_WORKER_KEYWORD:
-		return st.WORKER_KEYWORD
+		return cst.WORKER_KEYWORD
 	case common.PARSER_RULE_CONTEXT_TRAP_KEYWORD:
-		return st.TRAP_KEYWORD
+		return cst.TRAP_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FOREACH_KEYWORD:
-		return st.FOREACH_KEYWORD
+		return cst.FOREACH_KEYWORD
 	case common.PARSER_RULE_CONTEXT_IN_KEYWORD:
-		return st.IN_KEYWORD
+		return cst.IN_KEYWORD
 	case common.PARSER_RULE_CONTEXT_PIPE, common.PARSER_RULE_CONTEXT_UNION_OR_INTERSECTION_TOKEN:
-		return st.PIPE_TOKEN
+		return cst.PIPE_TOKEN
 	case common.PARSER_RULE_CONTEXT_TABLE_KEYWORD:
-		return st.TABLE_KEYWORD
+		return cst.TABLE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_KEY_KEYWORD:
-		return st.KEY_KEYWORD
+		return cst.KEY_KEYWORD
 	case common.PARSER_RULE_CONTEXT_STREAM_KEYWORD:
-		return st.STREAM_KEYWORD
+		return cst.STREAM_KEYWORD
 	case common.PARSER_RULE_CONTEXT_LET_KEYWORD:
-		return st.LET_KEYWORD
+		return cst.LET_KEYWORD
 	case common.PARSER_RULE_CONTEXT_XML_KEYWORD:
-		return st.XML_KEYWORD
+		return cst.XML_KEYWORD
 	case common.PARSER_RULE_CONTEXT_RE_KEYWORD:
-		return st.RE_KEYWORD
+		return cst.RE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_STRING_KEYWORD:
-		return st.STRING_KEYWORD
+		return cst.STRING_KEYWORD
 	case common.PARSER_RULE_CONTEXT_BASE16_KEYWORD:
-		return st.BASE16_KEYWORD
+		return cst.BASE16_KEYWORD
 	case common.PARSER_RULE_CONTEXT_BASE64_KEYWORD:
-		return st.BASE64_KEYWORD
+		return cst.BASE64_KEYWORD
 	case common.PARSER_RULE_CONTEXT_SELECT_KEYWORD:
-		return st.SELECT_KEYWORD
+		return cst.SELECT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_WHERE_KEYWORD:
-		return st.WHERE_KEYWORD
+		return cst.WHERE_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FROM_KEYWORD:
-		return st.FROM_KEYWORD
+		return cst.FROM_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ORDER_KEYWORD:
-		return st.ORDER_KEYWORD
+		return cst.ORDER_KEYWORD
 	case common.PARSER_RULE_CONTEXT_GROUP_KEYWORD:
-		return st.GROUP_KEYWORD
+		return cst.GROUP_KEYWORD
 	case common.PARSER_RULE_CONTEXT_BY_KEYWORD:
-		return st.BY_KEYWORD
+		return cst.BY_KEYWORD
 	case common.PARSER_RULE_CONTEXT_ORDER_DIRECTION:
-		return st.ASCENDING_KEYWORD
+		return cst.ASCENDING_KEYWORD
 	case common.PARSER_RULE_CONTEXT_DO_KEYWORD:
-		return st.DO_KEYWORD
+		return cst.DO_KEYWORD
 	case common.PARSER_RULE_CONTEXT_DISTINCT_KEYWORD:
-		return st.DISTINCT_KEYWORD
+		return cst.DISTINCT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_VAR_KEYWORD:
-		return st.VAR_KEYWORD
+		return cst.VAR_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CONFLICT_KEYWORD:
-		return st.CONFLICT_KEYWORD
+		return cst.CONFLICT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_LIMIT_KEYWORD:
-		return st.LIMIT_KEYWORD
+		return cst.LIMIT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_EQUALS_KEYWORD:
-		return st.EQUALS_KEYWORD
+		return cst.EQUALS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_JOIN_KEYWORD:
-		return st.JOIN_KEYWORD
+		return cst.JOIN_KEYWORD
 	case common.PARSER_RULE_CONTEXT_OUTER_KEYWORD:
-		return st.OUTER_KEYWORD
+		return cst.OUTER_KEYWORD
 	case common.PARSER_RULE_CONTEXT_CLASS_KEYWORD:
-		return st.CLASS_KEYWORD
+		return cst.CLASS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_COLLECT_KEYWORD:
-		return st.COLLECT_KEYWORD
+		return cst.COLLECT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_NATURAL_KEYWORD:
-		return st.NATURAL_KEYWORD
+		return cst.NATURAL_KEYWORD
 	default:
 		return b.getExpectedQualifierKind(ctx)
 	}
 }
 
-func (b *ballerinaParserErrorHandler) getExpectedQualifierKind(ctx common.ParserRuleContext) st.SyntaxKind {
+func (b *ballerinaParserErrorHandler) getExpectedQualifierKind(ctx common.ParserRuleContext) cst.SyntaxKind {
 	switch ctx {
 	case common.PARSER_RULE_CONTEXT_FIRST_OBJECT_CONS_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_SECOND_OBJECT_CONS_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_FIRST_OBJECT_TYPE_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_SECOND_OBJECT_TYPE_QUALIFIER:
-		return st.OBJECT_KEYWORD
+		return cst.OBJECT_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FIRST_CLASS_TYPE_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_SECOND_CLASS_TYPE_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_THIRD_CLASS_TYPE_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_FOURTH_CLASS_TYPE_QUALIFIER:
-		return st.CLASS_KEYWORD
+		return cst.CLASS_KEYWORD
 	case common.PARSER_RULE_CONTEXT_FUNC_DEF_FIRST_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_FUNC_DEF_SECOND_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_FUNC_TYPE_FIRST_QUALIFIER,
@@ -5641,61 +5675,61 @@ func (b *ballerinaParserErrorHandler) getExpectedQualifierKind(ctx common.Parser
 		common.PARSER_RULE_CONTEXT_OBJECT_METHOD_SECOND_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_OBJECT_METHOD_THIRD_QUALIFIER,
 		common.PARSER_RULE_CONTEXT_OBJECT_METHOD_FOURTH_QUALIFIER:
-		return st.FUNCTION_KEYWORD
+		return cst.FUNCTION_KEYWORD
 	case common.PARSER_RULE_CONTEXT_MODULE_VAR_FIRST_QUAL,
 		common.PARSER_RULE_CONTEXT_MODULE_VAR_SECOND_QUAL,
 		common.PARSER_RULE_CONTEXT_MODULE_VAR_THIRD_QUAL,
 		common.PARSER_RULE_CONTEXT_OBJECT_MEMBER_VISIBILITY_QUAL:
-		return st.IDENTIFIER_TOKEN
+		return cst.IDENTIFIER_TOKEN
 	case common.PARSER_RULE_CONTEXT_SERVICE_DECL_QUALIFIER:
-		return st.SERVICE_KEYWORD
+		return cst.SERVICE_KEYWORD
 	default:
-		return st.NONE
+		return cst.NONE
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isBasicLiteral(kind st.SyntaxKind) bool {
+func (b *ballerinaParserErrorHandler) isBasicLiteral(kind cst.SyntaxKind) bool {
 	switch kind {
-	case st.DECIMAL_INTEGER_LITERAL_TOKEN,
-		st.HEX_INTEGER_LITERAL_TOKEN,
-		st.STRING_LITERAL_TOKEN,
-		st.TRUE_KEYWORD,
-		st.FALSE_KEYWORD,
-		st.NULL_KEYWORD,
-		st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN,
-		st.HEX_FLOATING_POINT_LITERAL_TOKEN:
+	case cst.DECIMAL_INTEGER_LITERAL_TOKEN,
+		cst.HEX_INTEGER_LITERAL_TOKEN,
+		cst.STRING_LITERAL_TOKEN,
+		cst.TRUE_KEYWORD,
+		cst.FALSE_KEYWORD,
+		cst.NULL_KEYWORD,
+		cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN,
+		cst.HEX_FLOATING_POINT_LITERAL_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isUnaryOperator(token st.STToken) bool {
+func (b *ballerinaParserErrorHandler) isUnaryOperator(token cst.TransientNode) bool {
 	switch token.Kind() {
-	case st.PLUS_TOKEN,
-		st.MINUS_TOKEN,
-		st.NEGATION_TOKEN,
-		st.EXCLAMATION_MARK_TOKEN:
+	case cst.PLUS_TOKEN,
+		cst.MINUS_TOKEN,
+		cst.NEGATION_TOKEN,
+		cst.EXCLAMATION_MARK_TOKEN:
 		return true
 	default:
 		return false
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isSingleKeywordAttachPointIdent(tokenKind st.SyntaxKind) bool {
+func (b *ballerinaParserErrorHandler) isSingleKeywordAttachPointIdent(tokenKind cst.SyntaxKind) bool {
 	switch tokenKind {
-	case st.ANNOTATION_KEYWORD,
-		st.EXTERNAL_KEYWORD,
-		st.VAR_KEYWORD,
-		st.CONST_KEYWORD,
-		st.LISTENER_KEYWORD,
-		st.WORKER_KEYWORD,
-		st.TYPE_KEYWORD,
-		st.FUNCTION_KEYWORD,
-		st.PARAMETER_KEYWORD,
-		st.RETURN_KEYWORD,
-		st.FIELD_KEYWORD,
-		st.CLASS_KEYWORD:
+	case cst.ANNOTATION_KEYWORD,
+		cst.EXTERNAL_KEYWORD,
+		cst.VAR_KEYWORD,
+		cst.CONST_KEYWORD,
+		cst.LISTENER_KEYWORD,
+		cst.WORKER_KEYWORD,
+		cst.TYPE_KEYWORD,
+		cst.FUNCTION_KEYWORD,
+		cst.PARAMETER_KEYWORD,
+		cst.RETURN_KEYWORD,
+		cst.FIELD_KEYWORD,
+		cst.CLASS_KEYWORD:
 		return true
 	default:
 		return false
