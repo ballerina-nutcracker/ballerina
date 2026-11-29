@@ -837,7 +837,7 @@ public isolated client class Client {
     #            Unsupported fields (`circuitBreaker`, `retryConfig`, `cookieConfig`, etc.)
     #            are not available in this implementation
     # + return - `()` on success, or an `error` if initialisation fails
-    public isolated function init(string url, ClientConfiguration config = {}) returns error? {
+    public isolated function init(string url, *ClientConfiguration config) returns error? {
         return self.initNative(url, config);
     }
 
