@@ -29,11 +29,11 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/bir"
 	"github.com/ballerina-nutcracker/ballerina/birgen"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/desugar"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/nodebuilder"
 	"github.com/ballerina-nutcracker/ballerina/semantics"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -262,7 +262,7 @@ func parseModule(moduleCtx *moduleContext) {
 	// A single-file project has no tests/ dir — its one file plays both
 	// roles, so its functions must be testable too.
 	treatSourceAsTestable := includeTestTrees && moduleCtx.project.Kind() == ProjectKindSingleFile
-	syntaxTrees := parseDocumentsParallel(
+	documents := parseDocumentsParallel(
 		compilerCtx,
 		moduleCtx.srcDocIDs,
 		moduleCtx.srcDocContextMap,
@@ -272,13 +272,13 @@ func parseModule(moduleCtx *moduleContext) {
 		treatSourceAsTestable,
 	)
 
-	if compilerCtx.HasDiagnostics() || len(syntaxTrees) == 0 {
+	if compilerCtx.HasDiagnostics() || len(documents) == 0 {
 		return
 	}
 
 	// Build compilation units from syntax trees.
 	compilationOptions := moduleCtx.project.BuildOptions().CompilationOptions()
-	compilationUnits := buildCompilationUnits(compilerCtx, pkgID, syntaxTrees, compilationOptions)
+	compilationUnits := buildCompilationUnits(compilerCtx, pkgID, documents, compilationOptions)
 	moduleCtx.explicitImports = collectExplicitImports(compilationUnits, moduleCtx.moduleDescriptor.Org().Value())
 
 	if compilerCtx.HasErrors() {
@@ -454,6 +454,12 @@ func collectExplicitImports(compilationUnits []*ast.BLangCompilationUnit, defaul
 	return imports
 }
 
+// parsedDocument is the syntax tree of one document, with whether its functions are testable.
+type parsedDocument struct {
+	unit   *cst.Unit
+	isTest bool
+}
+
 // parseDocumentsParallel parses source and test documents in parallel,
 // returning test trees too only when includeTestTrees is set (otherwise
 // test docs are still parsed for diagnostics, but their trees are dropped).
@@ -465,11 +471,11 @@ func parseDocumentsParallel(
 	testDocContextMap map[DocumentID]*documentContext,
 	includeTestTrees bool,
 	treatSourceAsTestable bool,
-) []*st.SyntaxTree {
+) []parsedDocument {
 	var wg sync.WaitGroup
 
 	// One slot per document so results stay in document order.
-	treesBySlot := make([]*st.SyntaxTree, len(srcDocIDs))
+	treesBySlot := make([]*cst.Unit, len(srcDocIDs))
 	for i, docID := range srcDocIDs {
 		docCtx := srcDocContextMap[docID]
 		if docCtx == nil {
@@ -479,16 +485,12 @@ func parseDocumentsParallel(
 		wg.Add(1)
 		go func(dc *documentContext, slot int) {
 			defer wg.Done()
-			tree := dc.parse(compilerCtx)
-			if tree != nil {
-				tree.IsTest = treatSourceAsTestable
-			}
-			treesBySlot[slot] = tree
+			treesBySlot[slot] = dc.parse(compilerCtx)
 		}(docCtx, i)
 	}
 
 	// Parse test documents - only collect syntax trees if requested
-	testTreesBySlot := make([]*st.SyntaxTree, len(testDocIDs))
+	testTreesBySlot := make([]*cst.Unit, len(testDocIDs))
 	for i, docID := range testDocIDs {
 		docCtx := testDocContextMap[docID]
 		if docCtx == nil {
@@ -499,8 +501,7 @@ func parseDocumentsParallel(
 		go func(dc *documentContext, slot int) {
 			defer wg.Done()
 			tree := dc.parse(compilerCtx)
-			if includeTestTrees && tree != nil {
-				tree.IsTest = true
+			if includeTestTrees {
 				testTreesBySlot[slot] = tree
 			}
 		}(docCtx, i)
@@ -508,34 +509,34 @@ func parseDocumentsParallel(
 
 	wg.Wait()
 
-	syntaxTrees := make([]*st.SyntaxTree, 0, len(treesBySlot)+len(testTreesBySlot))
+	documents := make([]parsedDocument, 0, len(treesBySlot)+len(testTreesBySlot))
 	for _, tree := range treesBySlot {
 		if tree != nil {
-			syntaxTrees = append(syntaxTrees, tree)
+			documents = append(documents, parsedDocument{unit: tree, isTest: treatSourceAsTestable})
 		}
 	}
 	for _, tree := range testTreesBySlot {
 		if tree != nil {
-			syntaxTrees = append(syntaxTrees, tree)
+			documents = append(documents, parsedDocument{unit: tree, isTest: true})
 		}
 	}
-	return syntaxTrees
+	return documents
 }
 
-func buildCompilationUnits(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTrees []*st.SyntaxTree, compilationOptions CompilationOptions) []*ast.BLangCompilationUnit {
+func buildCompilationUnits(cx *context.CompilerContext, pkgID *model.PackageID, documents []parsedDocument, compilationOptions CompilationOptions) []*ast.BLangCompilationUnit {
 	dumpRecoveredAST := compilationOptions.DumpRecoveredAST()
 	dumpAST := compilationOptions.DumpAST() || dumpRecoveredAST
 	prettyPrinter := ast.PrettyPrinter{DiagnosticEnv: cx.DiagnosticEnv()}
 
-	compilationUnits := make([]*ast.BLangCompilationUnit, 0, len(syntaxTrees))
-	for _, st := range syntaxTrees {
+	compilationUnits := make([]*ast.BLangCompilationUnit, 0, len(documents))
+	for _, document := range documents {
 		var cu *ast.BLangCompilationUnit
 		if dumpRecoveredAST {
-			cu = nodebuilder.GetRecoveredCompilationUnit(cx, pkgID, st)
+			cu = nodebuilder.GetRecoveredCompilationUnit(cx, pkgID, document.unit)
 		} else {
-			cu = nodebuilder.GetCompilationUnit(cx, pkgID, st)
+			cu = nodebuilder.GetCompilationUnit(cx, pkgID, document.unit)
 		}
-		cu.IsTest = st.IsTest
+		cu.IsTest = document.isTest
 		if dumpAST {
 			fmt.Fprintln(os.Stderr, prettyPrinter.Print(cu))
 		}

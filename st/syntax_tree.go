@@ -16,6 +16,8 @@
 
 package st
 
+//go:generate ../tree-gen -config nodes.json -type kind-alias -kinds ../cst/kind.go -template ../compiler-tools/tree-gen/templates/kind-alias.go.tmpl -output kind_alias.go
+
 import (
 	"iter"
 

@@ -24,6 +24,7 @@ import (
 
 	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
 	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
@@ -14639,8 +14640,25 @@ func (b *ballerinaParser) isSpecialMethodName(token st.STToken) bool {
 }
 
 // GetSyntaxTree parses content into a syntax tree, attributing it to fileName
-// (used for diagnostics and the syntax tree's text document).
-func GetSyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*st.SyntaxTree, error) {
+// (used for diagnostics and the syntax tree's source).
+func GetSyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*cst.Unit, error) {
+	tree, err := getLegacySyntaxTree(ctx, fileName, content)
+	if err != nil {
+		return nil, err
+	}
+	return convertLegacySyntaxTree(tree), nil
+}
+
+// GetLegacySyntaxTree parses content into a pointer-based syntax tree, attributing it to
+// fileName (used for diagnostics and the syntax tree's text document).
+//
+//funcusage:test-hook the comparison test parses through the legacy path until slice 4
+//shallow:allow the exported entry for tests; production code calls the unexported implementation
+func GetLegacySyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*st.SyntaxTree, error) {
+	return getLegacySyntaxTree(ctx, fileName, content)
+}
+
+func getLegacySyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*st.SyntaxTree, error) {
 	span := ctx.StartNamedSpan("Parse", fileName)
 	defer span.End()
 	textDocument := text.TextDocumentFromText(content)

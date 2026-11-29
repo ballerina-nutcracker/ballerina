@@ -12,6 +12,7 @@ require (
 	github.com/ballerina-nutcracker/ballerina/common v0.7.0
 	github.com/ballerina-nutcracker/ballerina/compilerplugin v0.7.0
 	github.com/ballerina-nutcracker/ballerina/context v0.7.0
+	github.com/ballerina-nutcracker/ballerina/cst v0.7.0
 	github.com/ballerina-nutcracker/ballerina/desugar v0.7.0
 	github.com/ballerina-nutcracker/ballerina/lib v0.7.0
 	github.com/ballerina-nutcracker/ballerina/model v0.7.0
@@ -22,7 +23,6 @@ require (
 	github.com/ballerina-nutcracker/ballerina/runtime v0.7.0
 	github.com/ballerina-nutcracker/ballerina/semantics v0.7.0
 	github.com/ballerina-nutcracker/ballerina/semtypes v0.7.0
-	github.com/ballerina-nutcracker/ballerina/st v0.7.0
 	github.com/ballerina-nutcracker/ballerina/tools v0.7.0
 	github.com/ballerina-nutcracker/ballerina/values v0.7.0
 	github.com/go-asn1-ber/asn1-ber v1.5.8-0.20250403174932-29230038a667
