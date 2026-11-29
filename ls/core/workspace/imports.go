@@ -19,9 +19,9 @@ import (
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 type importKey struct {
@@ -38,32 +38,31 @@ func parseImportSet(content string) (map[importKey]struct{}, bool) {
 	return importSet(tree), true
 }
 
-func importSet(tree *st.SyntaxTree) map[importKey]struct{} {
+func importSet(unit *cst.Unit) map[importKey]struct{} {
 	set := make(map[importKey]struct{})
-	modulePart, ok := tree.RootNode.(*st.ModulePart)
-	if !ok {
-		return set
-	}
-	imports := modulePart.Imports()
-	for i := 0; i < imports.Size(); i++ {
-		decl := imports.Get(i)
+	imports := cst.GetModulePartImports(unit, unit.Root())
+	for decl := range unit.Elements(imports) {
 		if decl.HasDiagnostics() {
 			continue
 		}
-		set[importKeyOf(decl)] = struct{}{}
+		set[importKeyOf(unit, decl)] = struct{}{}
 	}
 	return set
 }
 
-func importKeyOf(decl *st.ImportDeclarationNode) importKey {
+func importKeyOf(unit *cst.Unit, decl cst.Node) importKey {
 	var key importKey
-	if org := decl.OrgName(); org != nil && org.OrgName() != nil {
-		key.org = unquoted(org.OrgName().Text())
+	if org := cst.GetImportDeclarationOrgName(unit, decl); org.IsPresent() {
+		if orgName := cst.GetImportOrgNameOrgName(unit, org); orgName.IsPresent() {
+			key.org = unquoted(unit.Text(orgName))
+		}
 	}
 	var parts []string
-	moduleName := decl.ModuleName()
-	for ident := range moduleName.Iterator() {
-		parts = append(parts, unquoted(ident.Text()))
+	for ident := range unit.Elements(cst.GetImportDeclarationModuleName(unit, decl)) {
+		// The dots between the identifiers are elements of the list too.
+		if ident.Kind() == cst.IDENTIFIER_TOKEN {
+			parts = append(parts, unquoted(unit.Text(ident)))
+		}
 	}
 	key.module = strings.Join(parts, ".")
 	return key

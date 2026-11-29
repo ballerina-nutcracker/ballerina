@@ -14,6 +14,7 @@ require (
 	github.com/ballerina-nutcracker/ballerina/compilerplugin v0.7.0
 	github.com/ballerina-nutcracker/ballerina/compilerpluginregistry v0.7.0
 	github.com/ballerina-nutcracker/ballerina/context v0.7.0
+	github.com/ballerina-nutcracker/ballerina/cst v0.7.0
 	github.com/ballerina-nutcracker/ballerina/desugar v0.7.0
 	github.com/ballerina-nutcracker/ballerina/lib v0.7.0
 	github.com/ballerina-nutcracker/ballerina/model v0.7.0
@@ -21,7 +22,6 @@ require (
 	github.com/ballerina-nutcracker/ballerina/parser v0.7.0
 	github.com/ballerina-nutcracker/ballerina/semantics v0.7.0
 	github.com/ballerina-nutcracker/ballerina/semtypes v0.7.0
-	github.com/ballerina-nutcracker/ballerina/st v0.7.0
 	github.com/ballerina-nutcracker/ballerina/tools v0.7.0
 	golang.org/x/tools v0.44.0
 )

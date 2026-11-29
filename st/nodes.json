@@ -2,6 +2,7 @@
   {
     "name": "ModulePart",
     "base": "Node",
+    "constructor": "CreateModulePartNode",
     "kind": "MODULE_PART",
     "attributes": [
       {
@@ -28,6 +29,12 @@
   {
     "name": "FunctionDefinition",
     "base": "ModuleMemberDeclarationNode",
+    "kinds": [
+      "FUNCTION_DEFINITION",
+      "OBJECT_METHOD_DEFINITION",
+      "RESOURCE_ACCESSOR_DEFINITION"
+    ],
+    "constructor": "CreateFunctionDefinitionNode",
     "attributes": [
       {
         "name": "metadata",
@@ -259,7 +266,7 @@
     "kind": "COMPOUND_ASSIGNMENT_STATEMENT",
     "attributes": [
       {
-        "name": "onExpression",
+        "name": "lhsExpression",
         "type": "ExpressionNode"
       },
       {
@@ -372,6 +379,11 @@
   {
     "name": "ExpressionStatementNode",
     "base": "StatementNode",
+    "kinds": [
+      "ACTION_STATEMENT",
+      "CALL_STATEMENT",
+      "INVALID_EXPRESSION_STATEMENT"
+    ],
     "attributes": [
       {
         "name": "expression",
@@ -636,6 +648,9 @@
   {
     "name": "BinaryExpressionNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "BINARY_EXPRESSION"
+    ],
     "attributes": [
       {
         "name": "lhsExpr",
@@ -654,6 +669,10 @@
   {
     "name": "BracedExpressionNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "BRACED_ACTION",
+      "BRACED_EXPRESSION"
+    ],
     "attributes": [
       {
         "name": "openParen",
@@ -672,6 +691,10 @@
   {
     "name": "CheckExpressionNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "CHECK_ACTION",
+      "CHECK_EXPRESSION"
+    ],
     "attributes": [
       {
         "name": "checkKeyword",
@@ -1823,6 +1846,13 @@
   {
     "name": "BasicLiteralNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "ASTERISK_LITERAL",
+      "BOOLEAN_LITERAL",
+      "NULL_LITERAL",
+      "NUMERIC_LITERAL",
+      "STRING_LITERAL"
+    ],
     "attributes": [
       {
         "name": "literalToken",
@@ -1873,6 +1903,21 @@
   {
     "name": "BuiltinSimpleNameReferenceNode",
     "base": "NameReferenceNode",
+    "kinds": [
+      "ANYDATA_TYPE_DESC",
+      "ANY_TYPE_DESC",
+      "BOOLEAN_TYPE_DESC",
+      "BYTE_TYPE_DESC",
+      "DECIMAL_TYPE_DESC",
+      "FLOAT_TYPE_DESC",
+      "HANDLE_TYPE_DESC",
+      "INT_TYPE_DESC",
+      "JSON_TYPE_DESC",
+      "NEVER_TYPE_DESC",
+      "READONLY_TYPE_DESC",
+      "STRING_TYPE_DESC",
+      "VAR_TYPE_DESC"
+    ],
     "attributes": [
       {
         "name": "name",
@@ -1883,6 +1928,10 @@
   {
     "name": "TrapExpressionNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "TRAP_ACTION",
+      "TRAP_EXPRESSION"
+    ],
     "attributes": [
       {
         "name": "trapKeyword",
@@ -2122,6 +2171,12 @@
   {
     "name": "TemplateExpressionNode",
     "base": "ExpressionNode",
+    "kinds": [
+      "RAW_TEMPLATE_EXPRESSION",
+      "REGEX_TEMPLATE_EXPRESSION",
+      "STRING_TEMPLATE_EXPRESSION",
+      "XML_TEMPLATE_EXPRESSION"
+    ],
     "attributes": [
       {
         "name": "type",
@@ -2796,7 +2851,7 @@
         "type": "Token"
       },
       {
-        "name": "lhsExpression",
+        "name": "onExpression",
         "type": "ExpressionNode"
       },
       {
@@ -3041,6 +3096,10 @@
   {
     "name": "MethodDeclarationNode",
     "base": "Node",
+    "kinds": [
+      "METHOD_DECLARATION",
+      "RESOURCE_ACCESSOR_DECLARATION"
+    ],
     "attributes": [
       {
         "name": "metadata",
@@ -4091,6 +4150,11 @@
   {
     "name": "MarkdownDocumentationLineNode",
     "base": "DocumentationNode",
+    "kinds": [
+      "MARKDOWN_DEPRECATION_DOCUMENTATION_LINE",
+      "MARKDOWN_DOCUMENTATION_LINE",
+      "MARKDOWN_REFERENCE_DOCUMENTATION_LINE"
+    ],
     "attributes": [
       {
         "name": "hashToken",
@@ -4106,6 +4170,10 @@
   {
     "name": "MarkdownParameterDocumentationLineNode",
     "base": "DocumentationNode",
+    "kinds": [
+      "MARKDOWN_PARAMETER_DOCUMENTATION_LINE",
+      "MARKDOWN_RETURN_PARAMETER_DOCUMENTATION_LINE"
+    ],
     "attributes": [
       {
         "name": "hashToken",
@@ -4395,6 +4463,10 @@
   {
     "name": "ResourcePathParameterNode",
     "base": "Node",
+    "kinds": [
+      "RESOURCE_PATH_REST_PARAM",
+      "RESOURCE_PATH_SEGMENT_PARAM"
+    ],
     "attributes": [
       {
         "name": "openBracketToken",
@@ -4468,6 +4540,12 @@
   {
     "name": "ParameterizedTypeDescriptorNode",
     "base": "TypeDescriptorNode",
+    "kinds": [
+      "ERROR_TYPE_DESC",
+      "FUTURE_TYPE_DESC",
+      "TYPEDESC_TYPE_DESC",
+      "XML_TYPE_DESC"
+    ],
     "attributes": [
       {
         "name": "keywordToken",

@@ -7,6 +7,7 @@ Follow [the coding-style guide](doc/guides/CODING_STYLE.md) when adding or editi
 ### Review criteria
 
 - Use one discriminator for dispatch: concrete type or semantic kind/tag. Flag a type-switch fallback that dispatches on kind/tag, and the converse. A concrete type assertion inside an explicit tag case is fine when needed to access that case's data.
+- Reading the syntax tree (`cst.Node`, `cst.Unit`, generated `Get*` accessors, iterators) must not allocate. Flag any read path that allocates, and any new read API that is not covered by `cst/read_alloc_test.go`.
 
 ## Scripts
 

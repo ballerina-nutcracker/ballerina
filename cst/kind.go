@@ -14,11 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Package st declares types used to represent Syntax Tree for Ballerina source.
-package st
+// Package cst holds the flat concrete syntax tree of a Ballerina source file: one array of
+// fixed-size entries per file, built by the parser and read through generated accessors.
+package cst
 
 //go:generate go run golang.org/x/tools/cmd/stringer@v0.44.0 -type=SyntaxKind -output=syntaxkind_string.go
+//go:generate go run addlicense.go -- syntaxkind_string.go
 
+// SyntaxKind is the kind of a token, node or list of the syntax tree.
 type SyntaxKind uint16
 
 const (
@@ -753,6 +756,8 @@ var syntaxKind = []string{
 	"const",
 }
 
+// StrValue returns the fixed text of a keyword, separator, operator or documentation reference
+// kind, and "" for any other kind.
 func (sk SyntaxKind) StrValue() string {
 	if sk > CONST_DOC_REFERENCE_TOKEN {
 		return ""
@@ -760,6 +765,7 @@ func (sk SyntaxKind) StrValue() string {
 	return syntaxKind[sk]
 }
 
+// Tag returns the kind's tag in the legacy tree's numbering, which groups kinds by category.
 func (sk SyntaxKind) Tag() int {
 	switch {
 	case sk >= PUBLIC_KEYWORD && sk < IMPORT_KEYWORD:
@@ -820,6 +826,8 @@ func (sk SyntaxKind) Tag() int {
 	panic("Unexpected syntax kind")
 }
 
+// CompareTo returns a negative number, zero or a positive number as sk is before, the same as or
+// after other in declaration order.
 func (sk SyntaxKind) CompareTo(other SyntaxKind) int {
 	return int(sk) - int(other)
 }
