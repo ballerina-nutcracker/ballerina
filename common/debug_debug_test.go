@@ -51,7 +51,7 @@ func TestWithSuppressedDebugOverlapping(t *testing.T) {
 	flags, writer := activeDebugFlags(), activeDebugWriter()
 	t.Cleanup(func() { InitDebug(flags, writer) })
 	var output bytes.Buffer
-	InitDebug(DUMP_TOKENS, &output)
+	InitDebug(DUMP_ST, &output)
 
 	firstReady, finishFirst := make(chan struct{}), make(chan struct{})
 	firstDone := make(chan any, 1)
@@ -81,9 +81,9 @@ func TestWithSuppressedDebugOverlapping(t *testing.T) {
 	close(finishFirst)
 	recovered := <-firstDone
 	flagsWhileSecondActive := activeDebugFlags()
-	enabledWhileSecondActive := debugEnabled(DUMP_TOKENS)
+	enabledWhileSecondActive := debugEnabled(DUMP_ST)
 	calledWhileSecondActive := false
-	DebugWriteLazy(DUMP_TOKENS, func() string {
+	DebugWriteLazy(DUMP_ST, func() string {
 		calledWhileSecondActive = true
 		return "suppressed"
 	})
@@ -99,10 +99,10 @@ func TestWithSuppressedDebugOverlapping(t *testing.T) {
 	if flagsWhileSecondActive != 0 || enabledWhileSecondActive || calledWhileSecondActive {
 		t.Error("debug output became enabled while the second suppression was active")
 	}
-	if got := activeDebugFlags(); got != DUMP_TOKENS {
-		t.Errorf("restored flags = %d, want %d", got, DUMP_TOKENS)
+	if got := activeDebugFlags(); got != DUMP_ST {
+		t.Errorf("restored flags = %d, want %d", got, DUMP_ST)
 	}
-	DebugWriteLazy(DUMP_TOKENS, func() string { return "restored" })
+	DebugWriteLazy(DUMP_ST, func() string { return "restored" })
 	if got := output.String(); got != "restored\n" {
 		t.Errorf("debug output = %q, want restored newline", got)
 	}
