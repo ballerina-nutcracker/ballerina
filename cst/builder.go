@@ -19,9 +19,7 @@ package cst
 import (
 	"fmt"
 	"math"
-	"math/bits"
-
-	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
+	"slices"
 )
 
 // TransientNode is a token, node or list that the lexer and parser hold while they build the
@@ -29,18 +27,24 @@ import (
 // there when its parent is created. A value read back from a stored entry, through a Builder
 // getter or ListAt, is a TransientNode too. The zero TransientNode is an absent slot.
 type TransientNode struct {
-	kind  SyntaxKind
-	bits  uint16
-	a     uint32 // node or list: index of the first stored child
+	kind SyntaxKind
+	bits uint16
+	// a is, for a node, the index of its first present child; for a list, the index of its first
+	// element. A token does not use it: its widths are leading and trailing.
+	a     uint32
 	count uint32 // list: number of elements
 	// start and end are the strict range; fullStart and fullEnd the range with minutiae. All
 	// four are unset while the node is zero-full: its position comes from its neighbours.
 	start, end         uint32
 	fullStart, fullEnd uint32
 	leading, trailing  uint32 // token: minutiae widths, skipped tokens included
-	diags              int32  // head of the own pending diagnostics, plus one; 0 when none
-	skipped            int32  // token: head of the pending skipped tokens, plus one; 0 when none
-	text               int32  // token: index of its explicit text in Builder.texts, plus one
+	diags              int32  // newest of the own pending diagnostics, plus one; 0 when none
+	skipped            int32  // token: index of its skippedLists, plus one; 0 when none
+	// id is one more than the index of the stored entry this value was read back from. It is 0
+	// for a value that is not a copy of a stored entry: one just built (Token, Create*), or one
+	// modified after it was read (AddDiagnostic, Rekind, WithLeadingSkipped, ...). Replace
+	// finds its target by it.
+	id uint32
 }
 
 // Kind returns the kind of a transient node, or NONE for the zero TransientNode.
@@ -94,20 +98,34 @@ func (n TransientNode) isZeroFull() bool {
 	return n.bits&bitZeroFull != 0
 }
 
-// pendingDiagnostic is a diagnostic of a node that may not be stored yet, in a list per node.
+// pendingDiagnostic is a diagnostic of a node that may not be stored yet, in a list per node. A
+// list is its newest record, and each record links to the one added before it: appending adds one
+// record, and lists share their older records, which never change.
 type pendingDiagnostic struct {
 	diagnostic Diagnostic
-	next       int32
+	prev       int32
 }
 
-// pendingSkipped is a skipped token in the list of the token it is attached to.
+// pendingSkipped is a skipped token in a list of the token it is attached to.
 type pendingSkipped struct {
 	kind       SyntaxKind
 	trailing   bool
 	start, end uint32
-	diags      int32
-	next       int32
+	// fullStart and fullEnd extend the text range by the token's own minutiae.
+	fullStart, fullEnd uint32
+	// flagged is set when the token had diagnostics before it was skipped, its own or those of
+	// the skipped tokens in its minutiae, which become records of their own.
+	flagged bool
+	diags   int32
+	// next links the record to the one after it in a leading list, or to the one before it in a
+	// trailing list.
+	next int32
 }
+
+// skippedLists holds the pending skipped tokens of a token: lead links its leading records oldest
+// first and trail its trailing records newest first, so that adding records on either side adds
+// only them. Lists share their records, which never change once linked.
+type skippedLists struct{ lead, trail int32 }
 
 // Builder builds the Unit of one source file.
 type Builder struct {
@@ -120,14 +138,24 @@ type Builder struct {
 
 	pendingDiags   []pendingDiagnostic
 	pendingSkipped []pendingSkipped
-	texts          []string
+	skippedSets    []skippedLists
 
 	// The side rows of stored entries, by entry index, in the order they were stored.
 	storedDiags   []storedRow
 	storedSkipped []storedRow
-	storedTexts   []storedRow
+	// extents holds, by entry index, the full range of each stored node or list that covers a
+	// source byte, so that a read of the entry does not descend to its first and last tokens.
+	// Other indexes hold zero values. The unit does not keep it.
+	extents []extent
+
+	// free holds the slices returned by Release, for Scratch to hand out again.
+	free [][]TransientNode
 }
 
+// extent is the full range of a stored node or list.
+type extent struct{ fullStart, fullEnd uint32 }
+
+// storedRow is a side row of a stored entry. Each table is sorted by id, with one row per id.
 type storedRow struct {
 	id   uint32
 	head int32
@@ -136,7 +164,7 @@ type storedRow struct {
 // NewBuilder returns a builder for the syntax tree of source, registered as fileName.
 func NewBuilder(fileName, source string) *Builder {
 	if len(source) > math.MaxUint32 {
-		panic(fmt.Sprintf("cst: %s is 4 GiB or larger; offsets are 32-bit", fileName))
+		panic(fmt.Sprintf("cst: %s is 4 GiB or larger; offsets are 32-bit", fileName)) //nolint:forbidigo // a precondition: 32-bit offsets cannot address such a source, and no caller can recover
 	}
 	return &Builder{fileName: fileName, source: source}
 }
@@ -146,31 +174,15 @@ func (b *Builder) Token(kind SyntaxKind, start, end, leadingWidth, trailingWidth
 	n := TransientNode{
 		kind:      kind,
 		bits:      bitValid,
-		start:     uint32(start),
-		end:       uint32(end),
-		fullStart: uint32(start - leadingWidth),
-		fullEnd:   uint32(end + trailingWidth),
-		leading:   uint32(leadingWidth),
-		trailing:  uint32(trailingWidth),
+		start:     sourceOffset(start),
+		end:       sourceOffset(end),
+		fullStart: sourceOffset(start - leadingWidth),
+		fullEnd:   sourceOffset(end + trailingWidth),
+		leading:   sourceOffset(leadingWidth),
+		trailing:  sourceOffset(trailingWidth),
 	}
 	if n.fullStart == n.fullEnd {
 		n.bits |= bitZeroFull
-	}
-	return n
-}
-
-// LegacyToken is Token for parser.ConvertLegacySyntaxTree only, and is removed with it: a
-// source-text token keeps text as its explicit text, because legacy offsets can drift from the
-// source, and the token is missing when missing is set.
-func (b *Builder) LegacyToken(kind SyntaxKind, text string, missing bool, start, end, leadingWidth, trailingWidth int) TransientNode {
-	n := b.Token(kind, start, end, leadingWidth, trailingWidth)
-	if missing {
-		n.bits |= bitMissing
-		return n
-	}
-	if kind.StrValue() == "" {
-		b.texts = append(b.texts, text)
-		n.text = int32(len(b.texts))
 	}
 	return n
 }
@@ -182,20 +194,20 @@ func (b *Builder) MissingToken(kind SyntaxKind) TransientNode {
 
 // List returns a list of elements. It copies them; the caller may reuse the slice.
 func (b *Builder) List(elements []TransientNode) TransientNode {
-	n := TransientNode{kind: LIST, bits: bitValid, a: uint32(len(b.entries)), count: uint32(len(elements))}
+	n := TransientNode{kind: LIST, bits: bitValid, a: tableIndex(len(b.entries)), count: tableIndex(len(elements))}
 	b.storeBlock(&n, elements)
 	return n
 }
 
 // EmptyList returns a list with no elements.
 func (b *Builder) EmptyList() TransientNode {
-	return TransientNode{kind: LIST, bits: bitValid | bitZeroFull, a: uint32(len(b.entries))}
+	return TransientNode{kind: LIST, bits: bitValid | bitZeroFull, a: tableIndex(len(b.entries))}
 }
 
 // node returns a node of kind with the given slots; slots past the end are absent.
 func (b *Builder) node(kind SyntaxKind, typ NodeType, slots ...TransientNode) TransientNode {
-	checkKind(kind, typ)
-	n := TransientNode{kind: kind, bits: bitValid, a: uint32(len(b.entries))}
+	assertKind(kind, typ)
+	n := TransientNode{kind: kind, bits: bitValid, a: tableIndex(len(b.entries))}
 	for i, slot := range slots {
 		if slot.IsPresent() {
 			n.bits |= 1 << i
@@ -258,7 +270,7 @@ func (n *TransientNode) childCount() uint32 {
 	if n.kind == LIST {
 		return n.count
 	}
-	return uint32(bits.OnesCount16(n.bits & slotMask))
+	return slotCount(n.bits & slotMask)
 }
 
 func (b *Builder) positionStored(first, count, offset uint32) {
@@ -275,14 +287,19 @@ func (b *Builder) positionStored(first, count, offset uint32) {
 			e.end = offset
 		default:
 			e.end = offset
-			b.positionStored(e.a, uint32(bits.OnesCount16(e.bits&slotMask)), offset)
+			b.positionStored(e.a, slotCount(e.bits&slotMask), offset)
 		}
 	}
 }
 
 // store appends n as an entry and records its side rows under its index.
 func (b *Builder) store(n TransientNode) {
-	id := uint32(len(b.entries))
+	b.entries = append(b.entries, entry{})
+	b.storeAt(tableIndex(len(b.entries)-1), n)
+}
+
+// storeAt writes n as entry id and records its side rows under id.
+func (b *Builder) storeAt(id uint32, n TransientNode) {
 	e := entry{kind: n.kind, bits: n.bits, a: n.a, start: n.start, end: n.end}
 	switch {
 	case n.kind == LIST:
@@ -295,173 +312,18 @@ func (b *Builder) store(n TransientNode) {
 			}
 			b.widths[id] = tokenWidths{leading: n.leading, trailing: n.trailing}
 		} else {
+			delete(b.widths, id)
 			e.a = n.leading<<trailingBits | n.trailing
 		}
-		if n.skipped != 0 {
-			b.storedSkipped = append(b.storedSkipped, storedRow{id: id, head: n.skipped})
+	}
+	b.entries[id] = e
+	if !isTokenKind(n.kind) && !n.isZeroFull() {
+		for len(b.extents) <= int(id) {
+			b.extents = append(b.extents, extent{})
 		}
-		if n.text != 0 {
-			b.storedTexts = append(b.storedTexts, storedRow{id: id, head: n.text})
-		}
+		b.extents[id] = extent{fullStart: n.fullStart, fullEnd: n.fullEnd}
 	}
-	if n.diags != 0 {
-		b.storedDiags = append(b.storedDiags, storedRow{id: id, head: n.diags})
-	}
-	b.entries = append(b.entries, e)
-}
-
-// AddDiagnostic adds a diagnostic to a transient node and returns the updated node. An argument that
-// is a TransientNode is the discarded token the diagnostic names: its text range becomes the
-// diagnostic's Range instead of an argument.
-func (b *Builder) AddDiagnostic(n TransientNode, code diagnostics.DiagnosticCode, args ...any) TransientNode {
-	n.diags = b.appendDiagnostic(n.diags, newDiagnostic(code, args))
-	n.bits |= bitOwnDiag | bitSubtreeDiag
-	return n
-}
-
-func newDiagnostic(code diagnostics.DiagnosticCode, args []any) Diagnostic {
-	d := Diagnostic{Code: code}
-	for _, arg := range args {
-		token, ok := arg.(TransientNode)
-		if !ok {
-			d.Args = append(d.Args, arg)
-			continue
-		}
-		if !d.HasRange {
-			d.Range = TextRange{StartOffset: int(token.start), EndOffset: int(token.end)}
-			d.HasRange = true
-		}
-	}
-	return d
-}
-
-// appendDiagnostic appends d to the pending list whose head is head and returns the head.
-func (b *Builder) appendDiagnostic(head int32, d Diagnostic) int32 {
-	b.pendingDiags = append(b.pendingDiags, pendingDiagnostic{diagnostic: d})
-	added := int32(len(b.pendingDiags))
-	if head == 0 {
-		return added
-	}
-	tail := head
-	for b.pendingDiags[tail-1].next != 0 {
-		tail = b.pendingDiags[tail-1].next
-	}
-	b.pendingDiags[tail-1].next = added
-	return head
-}
-
-// WithLeadingSkipped attaches the tokens of skipped, a node the parser discarded, to the
-// leading minutiae of token n, before those already there: each token becomes a skipped-token
-// record, missing tokens are dropped, and a diagnostic with code, when it is not nil, goes on
-// the first record only. The width of skipped is added to the leading width of n.
-func (b *Builder) WithLeadingSkipped(n, skipped TransientNode, code diagnostics.DiagnosticCode, args ...any) TransientNode {
-	return b.withSkipped(n, skipped, false, code, args)
-}
-
-// WithTrailingSkipped is WithLeadingSkipped for the trailing minutiae, after the records
-// already there.
-func (b *Builder) WithTrailingSkipped(n, skipped TransientNode, code diagnostics.DiagnosticCode, args ...any) TransientNode {
-	return b.withSkipped(n, skipped, true, code, args)
-}
-
-func (b *Builder) withSkipped(n, skipped TransientNode, trailing bool, code diagnostics.DiagnosticCode, args []any) TransientNode {
-	if !n.IsToken() {
-		panic(fmt.Sprintf("cst: attaching skipped tokens to a non-token host (%s) is not implemented yet", n.kind))
-	}
-	head, tail, own := b.skippedRecords(skipped, trailing)
-	if own != 0 && code != nil {
-		b.pendingSkipped[own-1].diags = b.appendDiagnostic(b.pendingSkipped[own-1].diags, newDiagnostic(code, args))
-	}
-	for r := head; r != 0; r = b.pendingSkipped[r-1].next {
-		if b.pendingSkipped[r-1].diags != 0 {
-			n.bits |= bitSubtreeDiag
-		}
-	}
-	if head != 0 {
-		n.bits |= bitSkipped
-		if trailing {
-			n.skipped = b.concatSkipped(n.skipped, head)
-		} else {
-			// Leading records come first, so new leading records go before every record.
-			b.pendingSkipped[tail-1].next = n.skipped
-			n.skipped = head
-		}
-	}
-	width := uint32(0)
-	if skipped.IsPresent() && !skipped.isZeroFull() {
-		width = skipped.fullEnd - skipped.fullStart
-	}
-	if width == 0 {
-		return n
-	}
-	if n.isZeroFull() {
-		n.bits &^= bitZeroFull
-		if trailing {
-			n.start, n.end = skipped.fullStart, skipped.fullStart
-		} else {
-			n.start, n.end = skipped.fullEnd, skipped.fullEnd
-		}
-		n.fullStart, n.fullEnd = n.start, n.end
-	}
-	if trailing {
-		n.trailing += width
-		n.fullEnd += width
-	} else {
-		n.leading += width
-		n.fullStart -= width
-	}
-	return n
-}
-
-// skippedRecords returns the list of records for the tokens of skipped, in source order, and
-// the record of skipped itself, which is 0 when skipped is missing.
-func (b *Builder) skippedRecords(skipped TransientNode, trailing bool) (head, tail, own int32) {
-	if !skipped.IsPresent() {
-		return 0, 0, 0
-	}
-	if !isTokenKind(skipped.kind) {
-		panic(fmt.Sprintf("cst: skipping a non-token node (%s) is not implemented yet", skipped.kind))
-	}
-	// The token's own skipped tokens come along, around it, as minutiae of the host.
-	var before, after int32
-	for r := skipped.skipped; r != 0; {
-		next := b.pendingSkipped[r-1].next
-		b.pendingSkipped[r-1].next = 0
-		b.pendingSkipped[r-1].trailing = trailing
-		if b.pendingSkipped[r-1].start < skipped.start {
-			before = b.concatSkipped(before, r)
-		} else {
-			after = b.concatSkipped(after, r)
-		}
-		r = next
-	}
-	head = before
-	if !skipped.IsMissing() {
-		b.pendingSkipped = append(b.pendingSkipped, pendingSkipped{
-			kind: skipped.kind, trailing: trailing, start: skipped.start, end: skipped.end, diags: skipped.diags,
-		})
-		own = int32(len(b.pendingSkipped))
-		head = b.concatSkipped(head, own)
-	}
-	head = b.concatSkipped(head, after)
-	tail = head
-	for tail != 0 && b.pendingSkipped[tail-1].next != 0 {
-		tail = b.pendingSkipped[tail-1].next
-	}
-	return head, tail, own
-}
-
-// concatSkipped appends the list second to the list first and returns its head.
-func (b *Builder) concatSkipped(first, second int32) int32 {
-	if first == 0 {
-		return second
-	}
-	tail := first
-	for b.pendingSkipped[tail-1].next != 0 {
-		tail = b.pendingSkipped[tail-1].next
-	}
-	b.pendingSkipped[tail-1].next = second
-	return first
+	b.setRows(id, n)
 }
 
 // Finish stores root and returns the unit, whose tables are trimmed to their lengths. The builder
@@ -477,12 +339,6 @@ func (b *Builder) Finish(root TransientNode) *Unit {
 		entries:  exactCopy(b.entries),
 		widths:   b.widths,
 	}
-	if len(b.storedTexts) != 0 {
-		u.texts = make([]string, len(b.entries))
-		for _, row := range b.storedTexts {
-			u.texts[row.id] = b.texts[row.head-1]
-		}
-	}
 	if len(b.storedDiags) != 0 {
 		u.diagRuns = make(map[uint32]span, len(b.storedDiags))
 		for _, row := range b.storedDiags {
@@ -492,15 +348,15 @@ func (b *Builder) Finish(root TransientNode) *Unit {
 	if len(b.storedSkipped) != 0 {
 		u.skippedRuns = make(map[uint32]span, len(b.storedSkipped))
 		for _, row := range b.storedSkipped {
-			start := uint32(len(u.skipped))
-			for r := row.head; r != 0; r = b.pendingSkipped[r-1].next {
+			start := tableIndex(len(u.skipped))
+			b.eachSkipped(row.head, true, true, func(r int32) {
 				p := b.pendingSkipped[r-1]
 				u.skipped = append(u.skipped, skippedToken{
 					kind: p.kind, trailing: p.trailing, start: p.start, end: p.end,
-					diags: b.compactDiagnostics(u, p.diags),
+					fullStart: p.fullStart, fullEnd: p.fullEnd, flagged: p.flagged, diags: b.compactDiagnostics(u, p.diags),
 				})
-			}
-			u.skippedRuns[row.id] = span{start: start, len: uint32(len(u.skipped)) - start}
+			})
+			u.skippedRuns[row.id] = span{start: start, len: tableIndex(len(u.skipped)) - start}
 		}
 	}
 	u.diags = exactCopy(u.diags)
@@ -520,11 +376,13 @@ func exactCopy[T any](s []T) []T {
 	return exact
 }
 
-// compactDiagnostics copies a pending list into one run of the unit's diagnostic table.
-func (b *Builder) compactDiagnostics(u *Unit, head int32) span {
-	start := uint32(len(u.diags))
-	for d := head; d != 0; d = b.pendingDiags[d-1].next {
+// compactDiagnostics copies a pending list into one run of the unit's diagnostic table, oldest
+// first.
+func (b *Builder) compactDiagnostics(u *Unit, newest int32) span {
+	start := tableIndex(len(u.diags))
+	for d := newest; d != 0; d = b.pendingDiags[d-1].prev {
 		u.diags = append(u.diags, b.pendingDiags[d-1].diagnostic)
 	}
-	return span{start: start, len: uint32(len(u.diags)) - start}
+	slices.Reverse(u.diags[start:])
+	return span{start: start, len: tableIndex(len(u.diags)) - start}
 }

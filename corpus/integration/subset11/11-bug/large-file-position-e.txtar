@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Unknown symbol: y
+   --> large-file-position-e.bal:723:5
+    |
+723 |     y = filler(); // @error
+    |     ^

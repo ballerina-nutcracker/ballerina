@@ -2,15 +2,15 @@
   (bb0 () ()
     (xmlns (position 20:5 20:34)
       (literal (position 20:11 20:26) https:foo/bar) as bar (position 20:30 20:33))
-    (var-def (position 21:5 21:64)
-      (variable (position 21:5 21:64) elem (position 21:9 21:13) (type
+    (var-def (position 21:5 21:66)
+      (variable (position 21:5 21:66) elem (position 21:9 21:13) (type
         (value-type (position 21:5 21:8) xml)) (expr
-        (xml-element-literal (position 21:21 21:62) bar:f
-          (xml-element-literal (position 21:28 21:54) bar:x
-            (xml-attribute (position 21:35 21:45) bar:ff
-              (literal (position 21:42 21:45) fff)))))))
-    (expression-stmt (position 22:3 22:20)
-      (invocation (position 22:3 22:19) io (position 22:3 22:5) println (position 22:6 22:13) (
-        (simple-var-ref (position 22:14 22:18) elem (position 22:14 22:18)))))
+        (xml-element-literal (position 21:21 21:64) bar:f
+          (xml-element-literal (position 21:28 21:56) bar:x
+            (xml-attribute (position 21:35 21:47) bar:ff
+              (literal (position 21:42 21:47) fff)))))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:20) elem (position 22:16 22:20)))))
   )
 )

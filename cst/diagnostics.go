@@ -24,10 +24,29 @@ import (
 
 // Diagnostic is a syntax diagnostic the parser attached to a node, token or skipped token.
 type Diagnostic struct {
-	Code     diagnostics.DiagnosticCode
-	Args     []any
-	Range    TextRange // set when HasRange
-	HasRange bool      // the diagnostic names a discarded token; Range is that token's text range
+	code diagnostics.DiagnosticCode
+	// rng is the text range of the token the parser discarded, when the diagnostic names one.
+	// Otherwise both offsets are noRangeOffset, which no source offset can be.
+	rng TextRange
+}
+
+// noRangeOffset is both offsets of the range of a diagnostic that names no discarded token.
+const noRangeOffset = -1
+
+// Code returns the diagnostic's code.
+func (d Diagnostic) Code() diagnostics.DiagnosticCode {
+	return d.code
+}
+
+// HasRange reports whether the diagnostic names a token the parser discarded.
+func (d Diagnostic) HasRange() bool {
+	return d.rng.StartOffset >= 0
+}
+
+// Range returns the text range of the token the parser discarded. It is valid only when HasRange
+// reports true.
+func (d Diagnostic) Range() TextRange {
+	return d.rng
 }
 
 // Diagnostics returns the node's own diagnostics.

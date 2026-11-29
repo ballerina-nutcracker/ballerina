@@ -37,10 +37,15 @@ FRONTEND = (
 DATA = ("ast", "st", "bir", "model")
 SEMANTICS = ("semantics",)
 FRONTEND_MODULES = (*FRONTEND, *SEMANTICS)
+# The flat syntax tree: the frontend tier plus no globals and integer-overflow conversions (gosec
+# G115). It is not a strict module: its generated accessors are a uniform API, kept even where
+# nothing uses them yet.
+CST = ("cst",)
+CST_EXTRA = frozenset(("gochecknoglobals", "gosec"))
 STRICT = ("semtypes", "common", "decimal", "prettyprint", "runtime", "values")
 # Strict modules that keep their existing panic ban on top of the Strict baseline.
 STRICT_NO_PANIC = ("decimal",)
-NO_PANIC = (*FRONTEND_MODULES, *STRICT_NO_PANIC)
+NO_PANIC = (*FRONTEND_MODULES, *CST, *STRICT_NO_PANIC)
 STRICT_AND_ABOVE = (*STRICT, *DATA, *FRONTEND_MODULES)
 
 
@@ -112,7 +117,7 @@ def check_configs(root: Path) -> list[str]:
     errors = []
     enabled_cache = {}
     probe_cache = {}
-    for module in STRICT_AND_ABOVE:
+    for module in (*STRICT_AND_ABOVE, *CST):
         directory = root / module
         config = directory / ".golangci.yml"
         if config.is_symlink() and not config.exists():
@@ -128,6 +133,8 @@ def check_configs(root: Path) -> list[str]:
             expected = BASELINE
             if module in SEMANTICS:
                 expected = expected | {"gochecknoglobals"}
+            if module in CST:
+                expected = expected | CST_EXTRA
             if module in NO_PANIC:
                 expected = expected | {"forbidigo"}
             enabled = enabled_cache[config]
@@ -136,9 +143,10 @@ def check_configs(root: Path) -> list[str]:
                 errors.append(f"{module}: missing linters: {', '.join(sorted(missing))}")
             # Panic-allowed tiers are minimums: an extra panic ban there is accepted, not probed.
             if module in NO_PANIC and expected <= enabled:
-                key = (config, module in SEMANTICS)
+                globals_banned = module in SEMANTICS or module in CST
+                key = (config, globals_banned)
                 if key not in probe_cache:
-                    probe_cache[key] = restriction_probe(config, semantics=module in SEMANTICS)
+                    probe_cache[key] = restriction_probe(config, semantics=globals_banned)
                 errors.extend(f"{module}: {error}" for error in probe_cache[key])
         except (OSError, ValueError, KeyError, RuntimeError) as error:
             errors.append(f"{module}: cannot check lint config: {error}")

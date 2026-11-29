@@ -1,166 +1,166 @@
 (main
   (bb0 () ()
-    (var-def (position 20:5 20:61)
-      (variable (position 20:5 20:61) e1 (position 20:9 20:11) (type
+    (var-def (position 20:5 20:65)
+      (variable (position 20:5 20:65) e1 (position 20:9 20:11) (type
         (value-type (position 20:5 20:8) xml)) (expr
-        (xml-element-literal (position 20:19 20:59) a
-          (xml-attribute (position 20:22 20:25) x
-            (literal (position 20:24 20:25) 1))
-          (xml-element-literal (position 20:40 20:55) p:b
-            (xml-text-literal (position 20:45 20:49) text))))))
-    (var-def (position 21:1 21:57)
-      (variable (position 21:1 21:57) e2 (position 21:5 21:7) (type
-        (value-type (position 21:1 21:4) xml)) (expr
-        (xml-element-literal (position 21:15 21:55) a
-          (xml-attribute (position 21:18 21:21) x
-            (literal (position 21:20 21:21) 1))
-          (xml-element-literal (position 21:36 21:51) p:b
-            (xml-text-literal (position 21:41 21:45) text))))))
-    (var-def (position 21:62 22:9)
-      (variable (position 21:62 22:9) e3 (position 22:1 22:3) (type
-        (value-type (position 21:62 21:65) xml)) (expr
-        (simple-var-ref (position 22:6 22:8) e1 (position 22:6 22:8)))))
-    (var-def (position 22:14 23:53)
-      (variable (position 22:14 23:53) e4 (position 23:1 23:3) (type
-        (value-type (position 22:14 22:17) xml)) (expr
-        (xml-element-literal (position 23:11 23:51) a
-          (xml-attribute (position 23:14 23:17) x
-            (literal (position 23:16 23:17) 2))
-          (xml-element-literal (position 23:32 23:47) p:b
-            (xml-text-literal (position 23:37 23:41) text))))))
-    (expression-stmt (position 23:59 25:14)
-      (invocation (position 23:59 25:13) io (position 23:59 23:61) println (position 23:62 25:3) (
-        (binary-expr (position 25:4 25:12) ==
-          (simple-var-ref (position 25:4 25:6) e1 (position 25:4 25:6))
-          (simple-var-ref (position 25:10 25:12) e2 (position 25:10 25:12))))))
-    (expression-stmt (position 25:35 26:14)
-      (invocation (position 25:35 26:13) io (position 25:35 25:37) println (position 25:38 26:3) (
-        (binary-expr (position 26:4 26:12) ==
-          (simple-var-ref (position 26:4 26:6) e1 (position 26:4 26:6))
-          (simple-var-ref (position 26:10 26:12) e4 (position 26:10 26:12))))))
-    (expression-stmt (position 26:36 27:15)
-      (invocation (position 26:36 27:14) io (position 26:36 26:38) println (position 26:39 27:3) (
-        (binary-expr (position 27:4 27:13) ===
-          (simple-var-ref (position 27:4 27:6) e1 (position 27:4 27:6))
-          (simple-var-ref (position 27:11 27:13) e3 (position 27:11 27:13))))))
-    (expression-stmt (position 27:36 28:15)
-      (invocation (position 27:36 28:14) io (position 27:36 27:38) println (position 27:39 28:3) (
-        (binary-expr (position 28:4 28:13) ===
-          (simple-var-ref (position 28:4 28:6) e1 (position 28:4 28:6))
-          (simple-var-ref (position 28:11 28:13) e2 (position 28:11 28:13))))))
-    (var-def (position 28:38 30:17)
-      (variable (position 28:38 30:17) c1 (position 28:42 28:44) (type
-        (value-type (position 28:38 28:41) xml)) (expr
-        (xml-comment-literal (position 30:7 30:15) x))))
-    (var-def (position 30:22 31:17)
-      (variable (position 30:22 31:17) c2 (position 30:26 30:28) (type
-        (value-type (position 30:22 30:25) xml)) (expr
-        (xml-comment-literal (position 31:7 31:15) x))))
-    (var-def (position 31:22 32:5)
-      (variable (position 31:22 32:5) c3 (position 31:26 31:28) (type
-        (value-type (position 31:22 31:25) xml)) (expr
-        (simple-var-ref (position 32:2 32:4) c1 (position 32:2 32:4)))))
-    (expression-stmt (position 32:10 33:14)
-      (invocation (position 32:10 33:13) io (position 32:10 32:12) println (position 32:13 33:3) (
-        (binary-expr (position 33:4 33:12) ==
-          (simple-var-ref (position 33:4 33:6) c1 (position 33:4 33:6))
-          (simple-var-ref (position 33:10 33:12) c2 (position 33:10 33:12))))))
-    (expression-stmt (position 33:35 34:15)
-      (invocation (position 33:35 34:14) io (position 33:35 33:37) println (position 33:38 34:3) (
-        (binary-expr (position 34:4 34:13) ===
-          (simple-var-ref (position 34:4 34:6) c1 (position 34:4 34:6))
-          (simple-var-ref (position 34:11 34:13) c3 (position 34:11 34:13))))))
-    (expression-stmt (position 34:36 35:15)
-      (invocation (position 34:36 35:14) io (position 34:36 34:38) println (position 34:39 35:3) (
-        (binary-expr (position 35:4 35:13) ===
-          (simple-var-ref (position 35:4 35:6) c1 (position 35:4 35:6))
-          (simple-var-ref (position 35:11 35:13) c2 (position 35:11 35:13))))))
-    (var-def (position 35:38 37:19)
-      (variable (position 35:38 37:19) p1 (position 35:42 35:44) (type
-        (value-type (position 35:38 35:41) xml)) (expr
-        (xml-pi-literal (position 37:7 37:17) p data))))
-    (var-def (position 37:24 38:19)
-      (variable (position 37:24 38:19) p2 (position 37:28 37:30) (type
-        (value-type (position 37:24 37:27) xml)) (expr
-        (xml-pi-literal (position 38:7 38:17) p data))))
-    (var-def (position 38:24 39:5)
-      (variable (position 38:24 39:5) p3 (position 38:28 38:30) (type
-        (value-type (position 38:24 38:27) xml)) (expr
-        (simple-var-ref (position 39:2 39:4) p1 (position 39:2 39:4)))))
-    (expression-stmt (position 39:10 40:14)
-      (invocation (position 39:10 40:13) io (position 39:10 39:12) println (position 39:13 40:3) (
-        (binary-expr (position 40:4 40:12) ==
-          (simple-var-ref (position 40:4 40:6) p1 (position 40:4 40:6))
-          (simple-var-ref (position 40:10 40:12) p2 (position 40:10 40:12))))))
-    (expression-stmt (position 40:35 41:15)
-      (invocation (position 40:35 41:14) io (position 40:35 40:37) println (position 40:38 41:3) (
-        (binary-expr (position 41:4 41:13) ===
-          (simple-var-ref (position 41:4 41:6) p1 (position 41:4 41:6))
-          (simple-var-ref (position 41:11 41:13) p3 (position 41:11 41:13))))))
-    (expression-stmt (position 41:36 42:15)
-      (invocation (position 41:36 42:14) io (position 41:36 41:38) println (position 41:39 42:3) (
-        (binary-expr (position 42:4 42:13) ===
-          (simple-var-ref (position 42:4 42:6) p1 (position 42:4 42:6))
-          (simple-var-ref (position 42:11 42:13) p2 (position 42:11 42:13))))))
-    (var-def (position 42:38 44:14)
-      (variable (position 42:38 44:14) t1 (position 42:42 42:44) (type
-        (value-type (position 42:38 42:41) xml)) (expr
-        (xml-text-literal (position 44:7 44:12) hello))))
-    (var-def (position 44:19 45:14)
-      (variable (position 44:19 45:14) t2 (position 44:23 44:25) (type
-        (value-type (position 44:19 44:22) xml)) (expr
-        (xml-text-literal (position 45:7 45:12) hello))))
-    (var-def (position 45:19 46:14)
-      (variable (position 45:19 46:14) t3 (position 45:23 45:25) (type
-        (value-type (position 45:19 45:22) xml)) (expr
-        (xml-text-literal (position 46:7 46:12) world))))
-    (expression-stmt (position 46:19 47:14)
-      (invocation (position 46:19 47:13) io (position 46:19 46:21) println (position 46:22 47:3) (
-        (binary-expr (position 47:4 47:12) ==
-          (simple-var-ref (position 47:4 47:6) t1 (position 47:4 47:6))
-          (simple-var-ref (position 47:10 47:12) t2 (position 47:10 47:12))))))
-    (expression-stmt (position 47:35 48:15)
-      (invocation (position 47:35 48:14) io (position 47:35 47:37) println (position 47:38 48:3) (
-        (binary-expr (position 48:4 48:13) ===
-          (simple-var-ref (position 48:4 48:6) t1 (position 48:4 48:6))
-          (simple-var-ref (position 48:11 48:13) t2 (position 48:11 48:13))))))
-    (expression-stmt (position 48:36 49:14)
-      (invocation (position 48:36 49:13) io (position 48:36 48:38) println (position 48:39 49:3) (
-        (binary-expr (position 49:4 49:12) ==
-          (simple-var-ref (position 49:4 49:6) t1 (position 49:4 49:6))
-          (simple-var-ref (position 49:10 49:12) t3 (position 49:10 49:12))))))
-    (var-def (position 49:37 51:18)
-      (variable (position 49:37 51:18) s1 (position 49:41 49:43) (type
-        (value-type (position 49:37 49:40) xml)) (expr
-        (xml-sequence-literal (position 51:2 51:17)
-          (xml-element-literal (position 51:7 51:11) a)
-          (xml-text-literal (position 51:11 51:16) hello)))))
-    (var-def (position 51:23 52:18)
-      (variable (position 51:23 52:18) s2 (position 51:27 51:29) (type
-        (value-type (position 51:23 51:26) xml)) (expr
-        (xml-sequence-literal (position 52:2 52:17)
-          (xml-element-literal (position 52:7 52:11) a)
-          (xml-text-literal (position 52:11 52:16) hello)))))
-    (var-def (position 52:23 53:18)
-      (variable (position 52:23 53:18) s3 (position 52:27 52:29) (type
-        (value-type (position 52:23 52:26) xml)) (expr
-        (xml-sequence-literal (position 53:2 53:17)
-          (xml-element-literal (position 53:7 53:11) a)
-          (xml-text-literal (position 53:11 53:16) world)))))
-    (expression-stmt (position 53:23 54:14)
-      (invocation (position 53:23 54:13) io (position 53:23 53:25) println (position 53:26 54:3) (
-        (binary-expr (position 54:4 54:12) ==
-          (simple-var-ref (position 54:4 54:6) s1 (position 54:4 54:6))
-          (simple-var-ref (position 54:10 54:12) s2 (position 54:10 54:12))))))
-    (expression-stmt (position 54:35 55:15)
-      (invocation (position 54:35 55:14) io (position 54:35 54:37) println (position 54:38 55:3) (
-        (binary-expr (position 55:4 55:13) ===
-          (simple-var-ref (position 55:4 55:6) s1 (position 55:4 55:6))
-          (simple-var-ref (position 55:11 55:13) s2 (position 55:11 55:13))))))
-    (expression-stmt (position 55:37 56:14)
-      (invocation (position 55:37 56:13) io (position 55:37 55:39) println (position 55:40 56:3) (
-        (binary-expr (position 56:4 56:12) ==
-          (simple-var-ref (position 56:4 56:6) s1 (position 56:4 56:6))
-          (simple-var-ref (position 56:10 56:12) s3 (position 56:10 56:12))))))
+        (xml-element-literal (position 20:19 20:63) a
+          (xml-attribute (position 20:22 20:27) x
+            (literal (position 20:24 20:27) 1))
+          (xml-element-literal (position 20:44 20:59) p:b
+            (xml-text-literal (position 20:49 20:53) text))))))
+    (var-def (position 21:5 21:65)
+      (variable (position 21:5 21:65) e2 (position 21:9 21:11) (type
+        (value-type (position 21:5 21:8) xml)) (expr
+        (xml-element-literal (position 21:19 21:63) a
+          (xml-attribute (position 21:22 21:27) x
+            (literal (position 21:24 21:27) 1))
+          (xml-element-literal (position 21:44 21:59) p:b
+            (xml-text-literal (position 21:49 21:53) text))))))
+    (var-def (position 22:5 22:17)
+      (variable (position 22:5 22:17) e3 (position 22:9 22:11) (type
+        (value-type (position 22:5 22:8) xml)) (expr
+        (simple-var-ref (position 22:14 22:16) e1 (position 22:14 22:16)))))
+    (var-def (position 23:5 23:65)
+      (variable (position 23:5 23:65) e4 (position 23:9 23:11) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (xml-element-literal (position 23:19 23:63) a
+          (xml-attribute (position 23:22 23:27) x
+            (literal (position 23:24 23:27) 2))
+          (xml-element-literal (position 23:44 23:59) p:b
+            (xml-text-literal (position 23:49 23:53) text))))))
+    (expression-stmt (position 25:5 25:26)
+      (invocation (position 25:5 25:25) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:24) ==
+          (simple-var-ref (position 25:16 25:18) e1 (position 25:16 25:18))
+          (simple-var-ref (position 25:22 25:24) e2 (position 25:22 25:24))))))
+    (expression-stmt (position 26:5 26:26)
+      (invocation (position 26:5 26:25) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:24) ==
+          (simple-var-ref (position 26:16 26:18) e1 (position 26:16 26:18))
+          (simple-var-ref (position 26:22 26:24) e4 (position 26:22 26:24))))))
+    (expression-stmt (position 27:5 27:27)
+      (invocation (position 27:5 27:26) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:25) ===
+          (simple-var-ref (position 27:16 27:18) e1 (position 27:16 27:18))
+          (simple-var-ref (position 27:23 27:25) e3 (position 27:23 27:25))))))
+    (expression-stmt (position 28:5 28:27)
+      (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:25) ===
+          (simple-var-ref (position 28:16 28:18) e1 (position 28:16 28:18))
+          (simple-var-ref (position 28:23 28:25) e2 (position 28:23 28:25))))))
+    (var-def (position 30:5 30:29)
+      (variable (position 30:5 30:29) c1 (position 30:9 30:11) (type
+        (value-type (position 30:5 30:8) xml)) (expr
+        (xml-comment-literal (position 30:19 30:27) x))))
+    (var-def (position 31:5 31:29)
+      (variable (position 31:5 31:29) c2 (position 31:9 31:11) (type
+        (value-type (position 31:5 31:8) xml)) (expr
+        (xml-comment-literal (position 31:19 31:27) x))))
+    (var-def (position 32:5 32:17)
+      (variable (position 32:5 32:17) c3 (position 32:9 32:11) (type
+        (value-type (position 32:5 32:8) xml)) (expr
+        (simple-var-ref (position 32:14 32:16) c1 (position 32:14 32:16)))))
+    (expression-stmt (position 33:5 33:26)
+      (invocation (position 33:5 33:25) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (binary-expr (position 33:16 33:24) ==
+          (simple-var-ref (position 33:16 33:18) c1 (position 33:16 33:18))
+          (simple-var-ref (position 33:22 33:24) c2 (position 33:22 33:24))))))
+    (expression-stmt (position 34:5 34:27)
+      (invocation (position 34:5 34:26) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (binary-expr (position 34:16 34:25) ===
+          (simple-var-ref (position 34:16 34:18) c1 (position 34:16 34:18))
+          (simple-var-ref (position 34:23 34:25) c3 (position 34:23 34:25))))))
+    (expression-stmt (position 35:5 35:27)
+      (invocation (position 35:5 35:26) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (binary-expr (position 35:16 35:25) ===
+          (simple-var-ref (position 35:16 35:18) c1 (position 35:16 35:18))
+          (simple-var-ref (position 35:23 35:25) c2 (position 35:23 35:25))))))
+    (var-def (position 37:5 37:31)
+      (variable (position 37:5 37:31) p1 (position 37:9 37:11) (type
+        (value-type (position 37:5 37:8) xml)) (expr
+        (xml-pi-literal (position 37:19 37:29) p data))))
+    (var-def (position 38:5 38:31)
+      (variable (position 38:5 38:31) p2 (position 38:9 38:11) (type
+        (value-type (position 38:5 38:8) xml)) (expr
+        (xml-pi-literal (position 38:19 38:29) p data))))
+    (var-def (position 39:5 39:17)
+      (variable (position 39:5 39:17) p3 (position 39:9 39:11) (type
+        (value-type (position 39:5 39:8) xml)) (expr
+        (simple-var-ref (position 39:14 39:16) p1 (position 39:14 39:16)))))
+    (expression-stmt (position 40:5 40:26)
+      (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (binary-expr (position 40:16 40:24) ==
+          (simple-var-ref (position 40:16 40:18) p1 (position 40:16 40:18))
+          (simple-var-ref (position 40:22 40:24) p2 (position 40:22 40:24))))))
+    (expression-stmt (position 41:5 41:27)
+      (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (binary-expr (position 41:16 41:25) ===
+          (simple-var-ref (position 41:16 41:18) p1 (position 41:16 41:18))
+          (simple-var-ref (position 41:23 41:25) p3 (position 41:23 41:25))))))
+    (expression-stmt (position 42:5 42:27)
+      (invocation (position 42:5 42:26) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (binary-expr (position 42:16 42:25) ===
+          (simple-var-ref (position 42:16 42:18) p1 (position 42:16 42:18))
+          (simple-var-ref (position 42:23 42:25) p2 (position 42:23 42:25))))))
+    (var-def (position 44:5 44:26)
+      (variable (position 44:5 44:26) t1 (position 44:9 44:11) (type
+        (value-type (position 44:5 44:8) xml)) (expr
+        (xml-text-literal (position 44:19 44:24) hello))))
+    (var-def (position 45:5 45:26)
+      (variable (position 45:5 45:26) t2 (position 45:9 45:11) (type
+        (value-type (position 45:5 45:8) xml)) (expr
+        (xml-text-literal (position 45:19 45:24) hello))))
+    (var-def (position 46:5 46:26)
+      (variable (position 46:5 46:26) t3 (position 46:9 46:11) (type
+        (value-type (position 46:5 46:8) xml)) (expr
+        (xml-text-literal (position 46:19 46:24) world))))
+    (expression-stmt (position 47:5 47:26)
+      (invocation (position 47:5 47:25) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (binary-expr (position 47:16 47:24) ==
+          (simple-var-ref (position 47:16 47:18) t1 (position 47:16 47:18))
+          (simple-var-ref (position 47:22 47:24) t2 (position 47:22 47:24))))))
+    (expression-stmt (position 48:5 48:27)
+      (invocation (position 48:5 48:26) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (binary-expr (position 48:16 48:25) ===
+          (simple-var-ref (position 48:16 48:18) t1 (position 48:16 48:18))
+          (simple-var-ref (position 48:23 48:25) t2 (position 48:23 48:25))))))
+    (expression-stmt (position 49:5 49:26)
+      (invocation (position 49:5 49:25) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (binary-expr (position 49:16 49:24) ==
+          (simple-var-ref (position 49:16 49:18) t1 (position 49:16 49:18))
+          (simple-var-ref (position 49:22 49:24) t3 (position 49:22 49:24))))))
+    (var-def (position 51:5 51:30)
+      (variable (position 51:5 51:30) s1 (position 51:9 51:11) (type
+        (value-type (position 51:5 51:8) xml)) (expr
+        (xml-sequence-literal (position 51:14 51:29)
+          (xml-element-literal (position 51:19 51:23) a)
+          (xml-text-literal (position 51:23 51:28) hello)))))
+    (var-def (position 52:5 52:30)
+      (variable (position 52:5 52:30) s2 (position 52:9 52:11) (type
+        (value-type (position 52:5 52:8) xml)) (expr
+        (xml-sequence-literal (position 52:14 52:29)
+          (xml-element-literal (position 52:19 52:23) a)
+          (xml-text-literal (position 52:23 52:28) hello)))))
+    (var-def (position 53:5 53:30)
+      (variable (position 53:5 53:30) s3 (position 53:9 53:11) (type
+        (value-type (position 53:5 53:8) xml)) (expr
+        (xml-sequence-literal (position 53:14 53:29)
+          (xml-element-literal (position 53:19 53:23) a)
+          (xml-text-literal (position 53:23 53:28) world)))))
+    (expression-stmt (position 54:5 54:26)
+      (invocation (position 54:5 54:25) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (binary-expr (position 54:16 54:24) ==
+          (simple-var-ref (position 54:16 54:18) s1 (position 54:16 54:18))
+          (simple-var-ref (position 54:22 54:24) s2 (position 54:22 54:24))))))
+    (expression-stmt (position 55:5 55:27)
+      (invocation (position 55:5 55:26) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (binary-expr (position 55:16 55:25) ===
+          (simple-var-ref (position 55:16 55:18) s1 (position 55:16 55:18))
+          (simple-var-ref (position 55:23 55:25) s2 (position 55:23 55:25))))))
+    (expression-stmt (position 56:5 56:26)
+      (invocation (position 56:5 56:25) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (binary-expr (position 56:16 56:24) ==
+          (simple-var-ref (position 56:16 56:18) s1 (position 56:16 56:18))
+          (simple-var-ref (position 56:22 56:24) s3 (position 56:22 56:24))))))
   )
 )

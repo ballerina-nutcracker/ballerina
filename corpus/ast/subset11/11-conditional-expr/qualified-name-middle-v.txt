@@ -1,0 +1,50 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 21:1 30:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 30:2)
+      (var-def (position 22:5 22:22)
+        (variable (position 22:5 22:22) c (position 22:13 22:14) (type
+          (value-type (position 22:5 22:12) boolean)) (expr
+          (literal (position 22:17 22:21) true))))
+      (var-def (position 23:5 23:23)
+        (variable (position 23:5 23:23) d (position 23:13 23:14) (type
+          (value-type (position 23:5 23:12) boolean)) (expr
+          (literal (position 23:17 23:22) false))))
+      (var-def (position 24:5 24:15)
+        (variable (position 24:5 24:15) a (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (literal (position 24:13 24:14) 1))))
+      (var-def (position 25:5 25:15)
+        (variable (position 25:5 25:15) b (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) int)) (expr
+          (literal (position 25:13 25:14) 2))))
+      (var-def (position 26:5 26:15)
+        (variable (position 26:5 26:15) e (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (literal (position 26:13 26:14) 3))))
+      (expression-stmt (position 27:5 27:25)
+        (invocation (position 27:5 27:24) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (ternary-expr (position 27:16 27:23)
+            (simple-var-ref (position 27:16 27:17) c (position 27:16 27:17))
+            (simple-var-ref (position 27:20 27:21) a (position 27:20 27:21))
+            (simple-var-ref (position 27:22 27:23) b (position 27:22 27:23))))))
+      (expression-stmt (position 28:5 28:29)
+        (invocation (position 28:5 28:28) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (ternary-expr (position 28:16 28:27)
+            (simple-var-ref (position 28:16 28:17) d (position 28:16 28:17))
+            (simple-var-ref (position 28:20 28:21) a (position 28:20 28:21))
+            (binary-expr (position 28:22 28:27) +
+              (simple-var-ref (position 28:22 28:23) b (position 28:22 28:23))
+              (simple-var-ref (position 28:26 28:27) e (position 28:26 28:27)))))))
+      (expression-stmt (position 29:5 29:31)
+        (invocation (position 29:5 29:30) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (ternary-expr (position 29:16 29:29)
+            (simple-var-ref (position 29:16 29:17) c (position 29:16 29:17))
+            (ternary-expr (position 29:20 29:27)
+              (simple-var-ref (position 29:20 29:21) d (position 29:20 29:21))
+              (simple-var-ref (position 29:24 29:25) a (position 29:24 29:25))
+              (simple-var-ref (position 29:26 29:27) b (position 29:26 29:27)))
+            (simple-var-ref (position 29:28 29:29) e (position 29:28 29:29)))))))))

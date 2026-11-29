@@ -24,6 +24,9 @@ package cst
 // SyntaxKind is the kind of a token, node or list of the syntax tree.
 type SyntaxKind uint16
 
+// The syntax kinds, in groups: keywords, separators, operators, other tokens and minutiae, then
+// node kinds, and last EOF_TOKEN, LIST and NONE. A kind up to INVALID_TOKEN, and EOF_TOKEN, is
+// a token kind.
 const (
 	PUBLIC_KEYWORD SyntaxKind = iota
 	PRIVATE_KEYWORD
@@ -107,6 +110,7 @@ const (
 	NATURAL_KEYWORD
 
 	// Type keywords
+
 	INT_KEYWORD
 	BYTE_KEYWORD
 	FLOAT_KEYWORD
@@ -130,11 +134,13 @@ const (
 	FAIL_KEYWORD
 
 	// Contextual keywords
+
 	RE_KEYWORD // Any kind above this is considered as a keyword
 	GROUP_KEYWORD
 	COLLECT_KEYWORD
 
 	// Separators
+
 	OPEN_BRACE_TOKEN
 	CLOSE_BRACE_TOKEN
 	OPEN_PAREN_TOKEN
@@ -157,6 +163,7 @@ const (
 	TRIPLE_BACKTICK_TOKEN
 
 	// Operators
+
 	EQUAL_TOKEN
 	DOUBLE_EQUAL_TOKEN
 	TRIPPLE_EQUAL_TOKEN
@@ -206,6 +213,7 @@ const (
 	ESCAPED_MINUS_TOKEN
 
 	// Documentation reference types
+
 	TYPE_DOC_REFERENCE_TOKEN
 	SERVICE_DOC_REFERENCE_TOKEN
 	VARIABLE_DOC_REFERENCE_TOKEN
@@ -217,6 +225,7 @@ const (
 	CONST_DOC_REFERENCE_TOKEN
 
 	// Literal tokens
+
 	IDENTIFIER_TOKEN
 	STRING_LITERAL_TOKEN
 	DECIMAL_INTEGER_LITERAL_TOKEN
@@ -228,6 +237,7 @@ const (
 	PROMPT_CONTENT
 
 	// Documentation
+
 	DOCUMENTATION_DESCRIPTION
 	PARAMETER_NAME
 	CODE_CONTENT
@@ -235,20 +245,24 @@ const (
 	DOCUMENTATION_STRING
 
 	// Other
+
 	INVALID_TOKEN
 
 	//-----------------------------------------------non-terminal-kinds-----------------------------------------------
 
 	// Minutiae kinds
+
 	WHITESPACE_MINUTIAE
 	END_OF_LINE_MINUTIAE
 	COMMENT_MINUTIAE
 	INVALID_NODE_MINUTIAE
 
 	// Invalid nodes
+
 	INVALID_TOKEN_MINUTIAE_NODE
 
 	// module-level declarations
+
 	IMPORT_DECLARATION
 	FUNCTION_DEFINITION
 	TYPE_DEFINITION
@@ -262,6 +276,7 @@ const (
 	CLASS_DEFINITION
 
 	// Statements
+
 	BLOCK_STATEMENT
 	LOCAL_VAR_DECL
 	ASSIGNMENT_STATEMENT
@@ -290,6 +305,7 @@ const (
 	FAIL_STATEMENT
 
 	// Expressions
+
 	BINARY_EXPRESSION
 	BRACED_EXPRESSION
 	FUNCTION_CALL
@@ -341,6 +357,7 @@ const (
 	NATURAL_EXPRESSION
 
 	// Type descriptors
+
 	TYPE_DESC
 	RECORD_TYPE_DESC
 	OBJECT_TYPE_DESC
@@ -378,6 +395,7 @@ const (
 	FUTURE_TYPE_DESC
 
 	// Actions
+
 	REMOTE_METHOD_CALL_ACTION
 	BRACED_ACTION
 	CHECK_ACTION
@@ -393,6 +411,7 @@ const (
 	CLIENT_RESOURCE_ACCESS_ACTION
 
 	// Other
+
 	RETURN_TYPE_DESCRIPTOR
 	REQUIRED_PARAM
 	DEFAULTABLE_PARAM
@@ -491,6 +510,7 @@ const (
 	RECEIVE_FIELD
 
 	// XML
+
 	XML_ELEMENT
 	XML_EMPTY_ELEMENT
 	XML_TEXT
@@ -506,6 +526,7 @@ const (
 	XML_CDATA
 
 	// Reg Exp
+
 	RE_SEQUENCE
 	RE_ATOM_QUANTIFIER
 	RE_ASSERTION
@@ -545,6 +566,7 @@ const (
 	DIGIT
 
 	// Documentation
+
 	MARKDOWN_DOCUMENTATION
 	MARKDOWN_DOCUMENTATION_LINE
 	MARKDOWN_REFERENCE_DOCUMENTATION_LINE
@@ -563,6 +585,7 @@ const (
 	NONE
 )
 
+//nolint:gochecknoglobals // a read-only table indexed by kind; a local would be rebuilt on every StrValue call
 var syntaxKind = []string{
 	"public",
 	"private",
@@ -823,7 +846,7 @@ func (sk SyntaxKind) Tag() int {
 	case sk == NONE:
 		return 0
 	}
-	panic("Unexpected syntax kind")
+	panic("cst: unexpected syntax kind") //nolint:forbidigo // unreachable: every SyntaxKind falls in one of the cases above
 }
 
 // CompareTo returns a negative number, zero or a positive number as sk is before, the same as or
