@@ -115,7 +115,7 @@ func (dl *documentationLexer) processIdentifierEnd() {
 		switch nextChar {
 		case newline, carriageReturn, tab:
 			reader.Advance()
-			dl.reportLexerError(common.WARNING_INVALID_ESCAPE_SEQUENCE, "")
+			dl.reportLexerError(common.WARNING_INVALID_ESCAPE_SEQUENCE)
 		case 'u':
 			// NumericEscape
 			if reader.PeekN(2) == openBrace {
@@ -303,8 +303,8 @@ func (dl *documentationLexer) getCodeLineStartHashToken() cst.TransientNode {
 	return dl.tokenAt(cst.HASH_TOKEN, textStart, textEnd, dl.reader.Offset())
 }
 
-func (dl *documentationLexer) reportLexerError(code common.DiagnosticWarningCode, args ...any) {
-	dl.context.diagnostics = append(dl.context.diagnostics, lexerDiagnostic{code: &code, args: args})
+func (dl *documentationLexer) reportLexerError(code common.DiagnosticWarningCode) {
+	dl.context.diagnostics = append(dl.context.diagnostics, lexerDiagnostic{code: &code})
 }
 
 func (dl *documentationLexer) readDocLineStartHashToken() cst.TransientNode {

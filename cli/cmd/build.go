@@ -46,7 +46,6 @@ const nativeStubName = "balrt-native"
 var RuntimeStubPath = ""
 
 type buildOptions struct {
-	dumpTokens       bool
 	dumpST           bool
 	dumpAST          bool
 	dumpRecoveredAST bool
@@ -85,7 +84,6 @@ func createBuildCmd() *cobra.Command {
 			return runBuild(cmd, args, opts)
 		},
 	}
-	cmd.Flags().BoolVar(&opts.dumpTokens, "dump-tokens", false, "Dump lexer tokens")
 	cmd.Flags().BoolVar(&opts.dumpST, "dump-st", false, "Dump syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpRecoveredAST, "dump-recovered-ast", false, "Dump recovered abstract syntax tree")
@@ -130,7 +128,6 @@ func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 		WithDumpCFG(opts.dumpCFG).
 		WithDumpDesugaredAST(opts.dumpDesugaredAST).
 		WithDumpCFGFormat(projects.ParseCFGFormat(opts.format)).
-		WithDumpTokens(opts.dumpTokens).
 		WithDumpST(opts.dumpST).
 		WithTraceRecovery(opts.traceRecovery).
 		WithTargetDir(targetDirOverride).
@@ -148,9 +145,6 @@ func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 	}
 
 	debugFlags := uint16(0)
-	if buildOpts.DumpTokens() {
-		debugFlags |= debugcommon.DUMP_TOKENS
-	}
 	if buildOpts.DumpST() {
 		debugFlags |= debugcommon.DUMP_ST
 	}

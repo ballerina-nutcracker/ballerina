@@ -27,8 +27,6 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/parser/legacy"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
@@ -14305,15 +14303,6 @@ func GetSyntaxTree(ctx *context.CompilerContext, fileName string, content string
 		return out
 	})
 	return unit, nil
-}
-
-// GetLegacySyntaxTree parses content into a pointer-based syntax tree with the frozen legacy
-// parser, attributing it to fileName (used for diagnostics and the syntax tree's text document).
-//
-//funcusage:test-hook the comparison test parses through the legacy path until slice 4
-//shallow:allow the exported entry for tests
-func GetLegacySyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*st.SyntaxTree, error) {
-	return legacy.GetSyntaxTree(ctx, fileName, content)
 }
 
 // getSimpleNameRefNode returns a name reference to identifier: for a builtin type name, a builtin

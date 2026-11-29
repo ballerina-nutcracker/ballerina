@@ -70,19 +70,6 @@ func TestMinutiaeWidthsBeyondTheirFieldsAreKept(t *testing.T) {
 	}
 }
 
-// TestHeldTokenWidthIsItsTextWidth checks TransientNode.Width: the width of the text, without minutiae,
-// and 0 for a token that covers no source byte.
-func TestHeldTokenWidthIsItsTextWidth(t *testing.T) {
-	t.Parallel()
-	b := NewBuilder("width.bal", "  abc ")
-	if got := b.Token(IDENTIFIER_TOKEN, 2, 5, 2, 1).Width(); got != 3 {
-		t.Errorf("Width = %d, want 3", got)
-	}
-	if got := b.MissingToken(IDENTIFIER_TOKEN).Width(); got != 0 {
-		t.Errorf("missing token: Width = %d, want 0", got)
-	}
-}
-
 // TestReadsOfAbsentNodesAreEmpty checks that every read of the zero Node or TransientNode returns the
 // zero value: an absent child reads as nothing, not as entry 0.
 func TestReadsOfAbsentNodesAreEmpty(t *testing.T) {
@@ -261,8 +248,8 @@ func TestMergeOfMissingTokensCoversNothing(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("merge.bal", "a")
 	merged := b.Merge(DOUBLE_GT_TOKEN, b.MissingToken(GT_TOKEN), b.MissingToken(GT_TOKEN))
-	if got := merged.Width(); got != 0 {
-		t.Errorf("Width = %d, want 0", got)
+	if got := b.TextRange(merged); got.StartOffset != got.EndOffset {
+		t.Errorf("TextRange = %v, want an empty range", got)
 	}
 	u := finish(b, tok(b, 0, 1), merged)
 	if got, want := u.TextRangeWithMinutiae(members(u)[1]), (TextRange{1, 1}); got != want {
