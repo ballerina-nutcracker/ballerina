@@ -16,7 +16,7 @@
 
 package cst
 
-//go:generate ../tree-gen -config ../st/nodes.json -type cst -template ../compiler-tools/tree-gen/templates/cst-accessors.go.tmpl -output accessors_gen.go
+//go:generate ../tree-gen -config nodes.json -template ../compiler-tools/tree-gen/templates/cst-accessors.go.tmpl -output accessors_gen.go
 
 import (
 	"iter"
