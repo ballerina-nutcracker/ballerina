@@ -20,6 +20,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"go/format"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,11 +36,13 @@ type Attribute struct {
 }
 
 type NodeDef struct {
-	Name       string      `json:"name"`
-	Base       string      `json:"base"`
-	Kind       string      `json:"kind"`
-	IsAbstract bool        `json:"isAbstract,omitempty"`
-	Attributes []Attribute `json:"attributes"`
+	Name        string      `json:"name"`
+	Base        string      `json:"base"`
+	Kind        string      `json:"kind"`
+	Kinds       []string    `json:"kinds,omitempty"`       // every kind of a node whose kind is a constructor argument
+	Constructor string      `json:"constructor,omitempty"` // constructor name when it is not "Create" + name
+	IsAbstract  bool        `json:"isAbstract,omitempty"`
+	Attributes  []Attribute `json:"attributes"`
 }
 
 func main() {
@@ -50,6 +53,7 @@ func main() {
 		outputPath       = flag.String("output", "", "Output file path")
 		utilTemplatePath = flag.String("util-template", "", "Path to util template file (optional)")
 		utilOutputPath   = flag.String("util-output", "", "Util output file path (optional)")
+		kindsPath        = flag.String("kinds", "", "Go file declaring the SyntaxKind constants (kind-alias only)")
 	)
 	flag.Parse()
 
@@ -59,8 +63,15 @@ func main() {
 		os.Exit(1)
 	}
 
-	if *nodeType != "st-node" && *nodeType != "node" {
-		fmt.Fprintln(os.Stderr, "Error: type must be 'st-node' or 'node'")
+	switch *nodeType {
+	case "st-node", "node", "cst":
+	case "kind-alias":
+		if *kindsPath == "" {
+			fmt.Fprintln(os.Stderr, "Error: kind-alias requires -kinds")
+			os.Exit(1)
+		}
+	default:
+		fmt.Fprintln(os.Stderr, "Error: type must be 'st-node', 'node', 'cst' or 'kind-alias'")
 		os.Exit(1)
 	}
 
@@ -90,6 +101,27 @@ func main() {
 		"Nodes":         nodes,
 		"NodeType":      *nodeType,
 		"AbstractTypes": abstractTypes,
+	}
+	switch *nodeType {
+	case "cst":
+		cst, err := cstNodes(nodes)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+			os.Exit(1)
+		}
+		data["CSTNodes"] = cst
+		maxSlots := 0
+		for _, node := range cst {
+			maxSlots = max(maxSlots, len(node.Attributes))
+		}
+		data["MaxSlots"] = maxSlots
+	case "kind-alias":
+		kinds, err := syntaxKinds(*kindsPath)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error reading kinds: %v\n", err)
+			os.Exit(1)
+		}
+		data["Kinds"] = kinds
 	}
 
 	// Generate main file
@@ -138,6 +170,15 @@ func generateFile(templatePath, outputPath string, data map[string]interface{}) 
 		return fmt.Errorf("executing template: %w", err)
 	}
 
+	content := []byte(output.String())
+	if nodeType, _ := data["NodeType"].(string); nodeType == "cst" || nodeType == "kind-alias" {
+		formatted, err := format.Source(content)
+		if err != nil {
+			return fmt.Errorf("formatting output: %w", err)
+		}
+		content = formatted
+	}
+
 	// Create output directory if needed
 	outputDir := filepath.Dir(outputPath)
 	if err := os.MkdirAll(outputDir, 0755); err != nil {
@@ -145,7 +186,7 @@ func generateFile(templatePath, outputPath string, data map[string]interface{}) 
 	}
 
 	// Write output file
-	if err := os.WriteFile(outputPath, []byte(output.String()), 0644); err != nil {
+	if err := os.WriteFile(outputPath, content, 0644); err != nil {
 		return fmt.Errorf("writing output file: %w", err)
 	}
 

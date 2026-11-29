@@ -13,11 +13,18 @@ cd compiler-tools/tree-gen && go build -o ../../tree-gen
 The tool is invoked via `go generate` directives and accepts the following flags:
 
 - `-config`: Path to JSON configuration file (required)
-- `-type`: Node type ("st-node" or "node") (required)
+- `-type`: Node type ("st-node", "node", "cst" or "kind-alias") (required)
 - `-template`: Path to Go template file for main node definitions (required)
 - `-output`: Output file path for main node definitions (required)
 - `-util-template`: Path to Go template file for utility functions (optional)
 - `-util-output`: Output file path for utility functions (optional)
+- `-kinds`: Go file declaring the `SyntaxKind` constants (required for "kind-alias")
+
+The "cst" type generates `cst/accessors_gen.go` (node types, `TypeOf`, the `Get*` accessors and the
+Builder constructors) and, as its util output, `parser/legacy_convert_gen.go`. The generator rejects a
+kind claimed by two nodes, other than the shared kind of the two field binding pattern shapes. The
+"kind-alias" type generates `st/kind_alias.go`, which re-exports the kinds of the `cst` package.
+Outputs of both types are formatted with gofmt.
 
 ## Configuration Format
 
