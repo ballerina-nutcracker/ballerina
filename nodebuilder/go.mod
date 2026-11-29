@@ -9,6 +9,7 @@ require (
 	github.com/ballerina-nutcracker/ballerina/ast v0.7.0
 	github.com/ballerina-nutcracker/ballerina/common v0.7.0
 	github.com/ballerina-nutcracker/ballerina/context v0.7.0
+	github.com/ballerina-nutcracker/ballerina/cst v0.7.0
 	github.com/ballerina-nutcracker/ballerina/model v0.7.0
 	github.com/ballerina-nutcracker/ballerina/parser v0.7.0
 	github.com/ballerina-nutcracker/ballerina/semtypes v0.7.0
