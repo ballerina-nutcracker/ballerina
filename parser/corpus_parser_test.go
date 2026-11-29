@@ -25,10 +25,9 @@ import (
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
-	"github.com/ballerina-nutcracker/ballerina/tools/text"
 
 	"github.com/sergi/go-diff/diffmatchpatch"
 )
@@ -153,20 +152,17 @@ func parseFile(t *testing.T, testCase test_util.TestCase) {
 	}
 
 	source := string(content)
-	reader := text.CharReaderFromText(source)
 	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	ctx := context.NewCompilerContext(env)
-	ctx.DiagnosticEnv().RegisterFile(testCase.InputPath, text.TextDocumentFromText(source))
+	unit, err := GetSyntaxTree(ctx, testCase.InputPath, source)
+	if err != nil {
+		t.Fatalf("parsing: %v", err)
+	}
 
-	lexer := newLexer(ctx, testCase.InputPath, reader)
-
-	tokenReader := createTokenReader(ctx, testCase.InputPath, lexer)
-
-	ballerinaParser := newBallerinaParserFromTokenReader(tokenReader)
-
-	ast := ballerinaParser.Parse()
-
-	actualJSON := st.GenerateJSON(ast, kindName)
+	actualJSON, err := cst.GenerateJSON(unit, kindName)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	normalizedJSON := normalizeJSON(actualJSON)
 

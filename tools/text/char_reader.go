@@ -31,6 +31,10 @@ type CharReader interface {
 	Mark()
 	GetMarkedChars() string
 	IsEOF() bool
+	// Offset returns the byte offset of the next character.
+	Offset() int
+	// MarkedOffset returns the byte offset at which Mark was last called.
+	MarkedOffset() int
 }
 
 // charReaderImpl is the concrete implementation of CharReader.
@@ -105,6 +109,14 @@ func (cr *charReaderImpl) Mark() {
 
 func (cr charReaderImpl) GetMarkedChars() string {
 	return cr.charBuffer[cr.lexemeStartPos:cr.offset]
+}
+
+func (cr charReaderImpl) Offset() int {
+	return cr.offset
+}
+
+func (cr charReaderImpl) MarkedOffset() int {
+	return cr.lexemeStartPos
 }
 
 func (cr charReaderImpl) IsEOF() bool {

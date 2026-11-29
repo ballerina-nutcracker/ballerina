@@ -257,6 +257,7 @@ const (
 	TypeMemberTypeDescriptorNode
 	TypeReceiveFieldNode
 	TypeNaturalExpressionNode
+	TypeAmbiguousCollectionNode
 )
 
 // nodeTypes maps each node kind to its node type.
@@ -526,6 +527,10 @@ var nodeTypes = [NONE + 1]NodeType{
 	MEMBER_TYPE_DESC:                                  TypeMemberTypeDescriptorNode,
 	RECEIVE_FIELD:                                     TypeReceiveFieldNode,
 	NATURAL_EXPRESSION:                                TypeNaturalExpressionNode,
+	BRACKETED_LIST:                                    TypeAmbiguousCollectionNode,
+	TUPLE_TYPE_DESC_OR_LIST_CONST:                     TypeAmbiguousCollectionNode,
+	LIST_BP_OR_LIST_CONSTRUCTOR:                       TypeAmbiguousCollectionNode,
+	MAPPING_BP_OR_MAPPING_CONSTRUCTOR:                 TypeAmbiguousCollectionNode,
 }
 
 // slotCounts maps each node kind to the number of child slots of its node type.
@@ -795,6 +800,10 @@ var slotCounts = [NONE + 1]uint8{
 	MEMBER_TYPE_DESC:                                  2,
 	RECEIVE_FIELD:                                     3,
 	NATURAL_EXPRESSION:                                6,
+	BRACKETED_LIST:                                    3,
+	TUPLE_TYPE_DESC_OR_LIST_CONST:                     3,
+	LIST_BP_OR_LIST_CONSTRUCTOR:                       3,
+	MAPPING_BP_OR_MAPPING_CONSTRUCTOR:                 3,
 }
 
 // TypeOf returns the node type of kind: TypeToken for a token kind, TypeList for LIST and
@@ -814,4645 +823,4645 @@ func TypeOf(kind SyntaxKind) NodeType {
 
 // GetModulePartImports returns slot 0 of a ModulePart.
 func GetModulePartImports(u *Unit, n Node) Node {
-	checkType(n, TypeModulePart)
+	assertType(n, TypeModulePart)
 	return u.child(n, 0)
 }
 
 // GetModulePartMembers returns slot 1 of a ModulePart.
 func GetModulePartMembers(u *Unit, n Node) Node {
-	checkType(n, TypeModulePart)
+	assertType(n, TypeModulePart)
 	return u.child(n, 1)
 }
 
 // GetModulePartEofToken returns slot 2 of a ModulePart.
 func GetModulePartEofToken(u *Unit, n Node) Node {
-	checkType(n, TypeModulePart)
+	assertType(n, TypeModulePart)
 	return u.child(n, 2)
 }
 
 // GetFunctionDefinitionMetadata returns slot 0 of a FunctionDefinition.
 func GetFunctionDefinitionMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 0)
 }
 
 // GetFunctionDefinitionQualifierList returns slot 1 of a FunctionDefinition.
 func GetFunctionDefinitionQualifierList(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 1)
 }
 
 // GetFunctionDefinitionFunctionKeyword returns slot 2 of a FunctionDefinition.
 func GetFunctionDefinitionFunctionKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 2)
 }
 
 // GetFunctionDefinitionFunctionName returns slot 3 of a FunctionDefinition.
 func GetFunctionDefinitionFunctionName(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 3)
 }
 
 // GetFunctionDefinitionRelativeResourcePath returns slot 4 of a FunctionDefinition.
 func GetFunctionDefinitionRelativeResourcePath(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 4)
 }
 
 // GetFunctionDefinitionFunctionSignature returns slot 5 of a FunctionDefinition.
 func GetFunctionDefinitionFunctionSignature(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 5)
 }
 
 // GetFunctionDefinitionFunctionBody returns slot 6 of a FunctionDefinition.
 func GetFunctionDefinitionFunctionBody(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionDefinition)
+	assertType(n, TypeFunctionDefinition)
 	return u.child(n, 6)
 }
 
 // GetImportDeclarationImportKeyword returns slot 0 of a ImportDeclarationNode.
 func GetImportDeclarationImportKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeImportDeclarationNode)
+	assertType(n, TypeImportDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetImportDeclarationOrgName returns slot 1 of a ImportDeclarationNode.
 func GetImportDeclarationOrgName(u *Unit, n Node) Node {
-	checkType(n, TypeImportDeclarationNode)
+	assertType(n, TypeImportDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetImportDeclarationModuleName returns slot 2 of a ImportDeclarationNode.
 func GetImportDeclarationModuleName(u *Unit, n Node) Node {
-	checkType(n, TypeImportDeclarationNode)
+	assertType(n, TypeImportDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetImportDeclarationPrefix returns slot 3 of a ImportDeclarationNode.
 func GetImportDeclarationPrefix(u *Unit, n Node) Node {
-	checkType(n, TypeImportDeclarationNode)
+	assertType(n, TypeImportDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetImportDeclarationSemicolon returns slot 4 of a ImportDeclarationNode.
 func GetImportDeclarationSemicolon(u *Unit, n Node) Node {
-	checkType(n, TypeImportDeclarationNode)
+	assertType(n, TypeImportDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetListenerDeclarationMetadata returns slot 0 of a ListenerDeclarationNode.
 func GetListenerDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetListenerDeclarationVisibilityQualifier returns slot 1 of a ListenerDeclarationNode.
 func GetListenerDeclarationVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetListenerDeclarationListenerKeyword returns slot 2 of a ListenerDeclarationNode.
 func GetListenerDeclarationListenerKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetListenerDeclarationTypeDescriptor returns slot 3 of a ListenerDeclarationNode.
 func GetListenerDeclarationTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetListenerDeclarationVariableName returns slot 4 of a ListenerDeclarationNode.
 func GetListenerDeclarationVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetListenerDeclarationEqualsToken returns slot 5 of a ListenerDeclarationNode.
 func GetListenerDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetListenerDeclarationInitializer returns slot 6 of a ListenerDeclarationNode.
 func GetListenerDeclarationInitializer(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetListenerDeclarationSemicolonToken returns slot 7 of a ListenerDeclarationNode.
 func GetListenerDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeListenerDeclarationNode)
+	assertType(n, TypeListenerDeclarationNode)
 	return u.child(n, 7)
 }
 
 // GetTypeDefinitionMetadata returns slot 0 of a TypeDefinitionNode.
 func GetTypeDefinitionMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 0)
 }
 
 // GetTypeDefinitionVisibilityQualifier returns slot 1 of a TypeDefinitionNode.
 func GetTypeDefinitionVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 1)
 }
 
 // GetTypeDefinitionTypeKeyword returns slot 2 of a TypeDefinitionNode.
 func GetTypeDefinitionTypeKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 2)
 }
 
 // GetTypeDefinitionTypeName returns slot 3 of a TypeDefinitionNode.
 func GetTypeDefinitionTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 3)
 }
 
 // GetTypeDefinitionTypeDescriptor returns slot 4 of a TypeDefinitionNode.
 func GetTypeDefinitionTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 4)
 }
 
 // GetTypeDefinitionSemicolonToken returns slot 5 of a TypeDefinitionNode.
 func GetTypeDefinitionSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeDefinitionNode)
+	assertType(n, TypeTypeDefinitionNode)
 	return u.child(n, 5)
 }
 
 // GetServiceDeclarationMetadata returns slot 0 of a ServiceDeclarationNode.
 func GetServiceDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetServiceDeclarationQualifiers returns slot 1 of a ServiceDeclarationNode.
 func GetServiceDeclarationQualifiers(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetServiceDeclarationServiceKeyword returns slot 2 of a ServiceDeclarationNode.
 func GetServiceDeclarationServiceKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetServiceDeclarationTypeDescriptor returns slot 3 of a ServiceDeclarationNode.
 func GetServiceDeclarationTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetServiceDeclarationAbsoluteResourcePath returns slot 4 of a ServiceDeclarationNode.
 func GetServiceDeclarationAbsoluteResourcePath(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetServiceDeclarationOnKeyword returns slot 5 of a ServiceDeclarationNode.
 func GetServiceDeclarationOnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetServiceDeclarationExpressions returns slot 6 of a ServiceDeclarationNode.
 func GetServiceDeclarationExpressions(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetServiceDeclarationOpenBraceToken returns slot 7 of a ServiceDeclarationNode.
 func GetServiceDeclarationOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 7)
 }
 
 // GetServiceDeclarationMembers returns slot 8 of a ServiceDeclarationNode.
 func GetServiceDeclarationMembers(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 8)
 }
 
 // GetServiceDeclarationCloseBraceToken returns slot 9 of a ServiceDeclarationNode.
 func GetServiceDeclarationCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 9)
 }
 
 // GetServiceDeclarationSemicolonToken returns slot 10 of a ServiceDeclarationNode.
 func GetServiceDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeServiceDeclarationNode)
+	assertType(n, TypeServiceDeclarationNode)
 	return u.child(n, 10)
 }
 
 // GetAssignmentStatementVarRef returns slot 0 of a AssignmentStatementNode.
 func GetAssignmentStatementVarRef(u *Unit, n Node) Node {
-	checkType(n, TypeAssignmentStatementNode)
+	assertType(n, TypeAssignmentStatementNode)
 	return u.child(n, 0)
 }
 
 // GetAssignmentStatementEqualsToken returns slot 1 of a AssignmentStatementNode.
 func GetAssignmentStatementEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeAssignmentStatementNode)
+	assertType(n, TypeAssignmentStatementNode)
 	return u.child(n, 1)
 }
 
 // GetAssignmentStatementExpression returns slot 2 of a AssignmentStatementNode.
 func GetAssignmentStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypeAssignmentStatementNode)
+	assertType(n, TypeAssignmentStatementNode)
 	return u.child(n, 2)
 }
 
 // GetAssignmentStatementSemicolonToken returns slot 3 of a AssignmentStatementNode.
 func GetAssignmentStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeAssignmentStatementNode)
+	assertType(n, TypeAssignmentStatementNode)
 	return u.child(n, 3)
 }
 
 // GetCompoundAssignmentStatementLhsExpression returns slot 0 of a CompoundAssignmentStatementNode.
 func GetCompoundAssignmentStatementLhsExpression(u *Unit, n Node) Node {
-	checkType(n, TypeCompoundAssignmentStatementNode)
+	assertType(n, TypeCompoundAssignmentStatementNode)
 	return u.child(n, 0)
 }
 
 // GetCompoundAssignmentStatementBinaryOperator returns slot 1 of a CompoundAssignmentStatementNode.
 func GetCompoundAssignmentStatementBinaryOperator(u *Unit, n Node) Node {
-	checkType(n, TypeCompoundAssignmentStatementNode)
+	assertType(n, TypeCompoundAssignmentStatementNode)
 	return u.child(n, 1)
 }
 
 // GetCompoundAssignmentStatementEqualsToken returns slot 2 of a CompoundAssignmentStatementNode.
 func GetCompoundAssignmentStatementEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeCompoundAssignmentStatementNode)
+	assertType(n, TypeCompoundAssignmentStatementNode)
 	return u.child(n, 2)
 }
 
 // GetCompoundAssignmentStatementRhsExpression returns slot 3 of a CompoundAssignmentStatementNode.
 func GetCompoundAssignmentStatementRhsExpression(u *Unit, n Node) Node {
-	checkType(n, TypeCompoundAssignmentStatementNode)
+	assertType(n, TypeCompoundAssignmentStatementNode)
 	return u.child(n, 3)
 }
 
 // GetCompoundAssignmentStatementSemicolonToken returns slot 4 of a CompoundAssignmentStatementNode.
 func GetCompoundAssignmentStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeCompoundAssignmentStatementNode)
+	assertType(n, TypeCompoundAssignmentStatementNode)
 	return u.child(n, 4)
 }
 
 // GetVariableDeclarationAnnotations returns slot 0 of a VariableDeclarationNode.
 func GetVariableDeclarationAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetVariableDeclarationFinalKeyword returns slot 1 of a VariableDeclarationNode.
 func GetVariableDeclarationFinalKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetVariableDeclarationTypedBindingPattern returns slot 2 of a VariableDeclarationNode.
 func GetVariableDeclarationTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetVariableDeclarationEqualsToken returns slot 3 of a VariableDeclarationNode.
 func GetVariableDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetVariableDeclarationInitializer returns slot 4 of a VariableDeclarationNode.
 func GetVariableDeclarationInitializer(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetVariableDeclarationSemicolonToken returns slot 5 of a VariableDeclarationNode.
 func GetVariableDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeVariableDeclarationNode)
+	assertType(n, TypeVariableDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetBlockStatementOpenBraceToken returns slot 0 of a BlockStatementNode.
 func GetBlockStatementOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeBlockStatementNode)
+	assertType(n, TypeBlockStatementNode)
 	return u.child(n, 0)
 }
 
 // GetBlockStatementStatements returns slot 1 of a BlockStatementNode.
 func GetBlockStatementStatements(u *Unit, n Node) Node {
-	checkType(n, TypeBlockStatementNode)
+	assertType(n, TypeBlockStatementNode)
 	return u.child(n, 1)
 }
 
 // GetBlockStatementCloseBraceToken returns slot 2 of a BlockStatementNode.
 func GetBlockStatementCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeBlockStatementNode)
+	assertType(n, TypeBlockStatementNode)
 	return u.child(n, 2)
 }
 
 // GetBreakStatementBreakToken returns slot 0 of a BreakStatementNode.
 func GetBreakStatementBreakToken(u *Unit, n Node) Node {
-	checkType(n, TypeBreakStatementNode)
+	assertType(n, TypeBreakStatementNode)
 	return u.child(n, 0)
 }
 
 // GetBreakStatementSemicolonToken returns slot 1 of a BreakStatementNode.
 func GetBreakStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeBreakStatementNode)
+	assertType(n, TypeBreakStatementNode)
 	return u.child(n, 1)
 }
 
 // GetFailStatementFailKeyword returns slot 0 of a FailStatementNode.
 func GetFailStatementFailKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFailStatementNode)
+	assertType(n, TypeFailStatementNode)
 	return u.child(n, 0)
 }
 
 // GetFailStatementExpression returns slot 1 of a FailStatementNode.
 func GetFailStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypeFailStatementNode)
+	assertType(n, TypeFailStatementNode)
 	return u.child(n, 1)
 }
 
 // GetFailStatementSemicolonToken returns slot 2 of a FailStatementNode.
 func GetFailStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeFailStatementNode)
+	assertType(n, TypeFailStatementNode)
 	return u.child(n, 2)
 }
 
 // GetExpressionStatementExpression returns slot 0 of a ExpressionStatementNode.
 func GetExpressionStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypeExpressionStatementNode)
+	assertType(n, TypeExpressionStatementNode)
 	return u.child(n, 0)
 }
 
 // GetExpressionStatementSemicolonToken returns slot 1 of a ExpressionStatementNode.
 func GetExpressionStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeExpressionStatementNode)
+	assertType(n, TypeExpressionStatementNode)
 	return u.child(n, 1)
 }
 
 // GetContinueStatementContinueToken returns slot 0 of a ContinueStatementNode.
 func GetContinueStatementContinueToken(u *Unit, n Node) Node {
-	checkType(n, TypeContinueStatementNode)
+	assertType(n, TypeContinueStatementNode)
 	return u.child(n, 0)
 }
 
 // GetContinueStatementSemicolonToken returns slot 1 of a ContinueStatementNode.
 func GetContinueStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeContinueStatementNode)
+	assertType(n, TypeContinueStatementNode)
 	return u.child(n, 1)
 }
 
 // GetExternalFunctionBodyEqualsToken returns slot 0 of a ExternalFunctionBodyNode.
 func GetExternalFunctionBodyEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeExternalFunctionBodyNode)
+	assertType(n, TypeExternalFunctionBodyNode)
 	return u.child(n, 0)
 }
 
 // GetExternalFunctionBodyAnnotations returns slot 1 of a ExternalFunctionBodyNode.
 func GetExternalFunctionBodyAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeExternalFunctionBodyNode)
+	assertType(n, TypeExternalFunctionBodyNode)
 	return u.child(n, 1)
 }
 
 // GetExternalFunctionBodyExternalKeyword returns slot 2 of a ExternalFunctionBodyNode.
 func GetExternalFunctionBodyExternalKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeExternalFunctionBodyNode)
+	assertType(n, TypeExternalFunctionBodyNode)
 	return u.child(n, 2)
 }
 
 // GetExternalFunctionBodySemicolonToken returns slot 3 of a ExternalFunctionBodyNode.
 func GetExternalFunctionBodySemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeExternalFunctionBodyNode)
+	assertType(n, TypeExternalFunctionBodyNode)
 	return u.child(n, 3)
 }
 
 // GetIfElseStatementIfKeyword returns slot 0 of a IfElseStatementNode.
 func GetIfElseStatementIfKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeIfElseStatementNode)
+	assertType(n, TypeIfElseStatementNode)
 	return u.child(n, 0)
 }
 
 // GetIfElseStatementCondition returns slot 1 of a IfElseStatementNode.
 func GetIfElseStatementCondition(u *Unit, n Node) Node {
-	checkType(n, TypeIfElseStatementNode)
+	assertType(n, TypeIfElseStatementNode)
 	return u.child(n, 1)
 }
 
 // GetIfElseStatementIfBody returns slot 2 of a IfElseStatementNode.
 func GetIfElseStatementIfBody(u *Unit, n Node) Node {
-	checkType(n, TypeIfElseStatementNode)
+	assertType(n, TypeIfElseStatementNode)
 	return u.child(n, 2)
 }
 
 // GetIfElseStatementElseBody returns slot 3 of a IfElseStatementNode.
 func GetIfElseStatementElseBody(u *Unit, n Node) Node {
-	checkType(n, TypeIfElseStatementNode)
+	assertType(n, TypeIfElseStatementNode)
 	return u.child(n, 3)
 }
 
 // GetElseBlockElseKeyword returns slot 0 of a ElseBlockNode.
 func GetElseBlockElseKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeElseBlockNode)
+	assertType(n, TypeElseBlockNode)
 	return u.child(n, 0)
 }
 
 // GetElseBlockElseBody returns slot 1 of a ElseBlockNode.
 func GetElseBlockElseBody(u *Unit, n Node) Node {
-	checkType(n, TypeElseBlockNode)
+	assertType(n, TypeElseBlockNode)
 	return u.child(n, 1)
 }
 
 // GetWhileStatementWhileKeyword returns slot 0 of a WhileStatementNode.
 func GetWhileStatementWhileKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeWhileStatementNode)
+	assertType(n, TypeWhileStatementNode)
 	return u.child(n, 0)
 }
 
 // GetWhileStatementCondition returns slot 1 of a WhileStatementNode.
 func GetWhileStatementCondition(u *Unit, n Node) Node {
-	checkType(n, TypeWhileStatementNode)
+	assertType(n, TypeWhileStatementNode)
 	return u.child(n, 1)
 }
 
 // GetWhileStatementWhileBody returns slot 2 of a WhileStatementNode.
 func GetWhileStatementWhileBody(u *Unit, n Node) Node {
-	checkType(n, TypeWhileStatementNode)
+	assertType(n, TypeWhileStatementNode)
 	return u.child(n, 2)
 }
 
 // GetWhileStatementOnFailClause returns slot 3 of a WhileStatementNode.
 func GetWhileStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeWhileStatementNode)
+	assertType(n, TypeWhileStatementNode)
 	return u.child(n, 3)
 }
 
 // GetPanicStatementPanicKeyword returns slot 0 of a PanicStatementNode.
 func GetPanicStatementPanicKeyword(u *Unit, n Node) Node {
-	checkType(n, TypePanicStatementNode)
+	assertType(n, TypePanicStatementNode)
 	return u.child(n, 0)
 }
 
 // GetPanicStatementExpression returns slot 1 of a PanicStatementNode.
 func GetPanicStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypePanicStatementNode)
+	assertType(n, TypePanicStatementNode)
 	return u.child(n, 1)
 }
 
 // GetPanicStatementSemicolonToken returns slot 2 of a PanicStatementNode.
 func GetPanicStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypePanicStatementNode)
+	assertType(n, TypePanicStatementNode)
 	return u.child(n, 2)
 }
 
 // GetReturnStatementReturnKeyword returns slot 0 of a ReturnStatementNode.
 func GetReturnStatementReturnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeReturnStatementNode)
+	assertType(n, TypeReturnStatementNode)
 	return u.child(n, 0)
 }
 
 // GetReturnStatementExpression returns slot 1 of a ReturnStatementNode.
 func GetReturnStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypeReturnStatementNode)
+	assertType(n, TypeReturnStatementNode)
 	return u.child(n, 1)
 }
 
 // GetReturnStatementSemicolonToken returns slot 2 of a ReturnStatementNode.
 func GetReturnStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeReturnStatementNode)
+	assertType(n, TypeReturnStatementNode)
 	return u.child(n, 2)
 }
 
 // GetLocalTypeDefinitionStatementAnnotations returns slot 0 of a LocalTypeDefinitionStatementNode.
 func GetLocalTypeDefinitionStatementAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeLocalTypeDefinitionStatementNode)
+	assertType(n, TypeLocalTypeDefinitionStatementNode)
 	return u.child(n, 0)
 }
 
 // GetLocalTypeDefinitionStatementTypeKeyword returns slot 1 of a LocalTypeDefinitionStatementNode.
 func GetLocalTypeDefinitionStatementTypeKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLocalTypeDefinitionStatementNode)
+	assertType(n, TypeLocalTypeDefinitionStatementNode)
 	return u.child(n, 1)
 }
 
 // GetLocalTypeDefinitionStatementTypeName returns slot 2 of a LocalTypeDefinitionStatementNode.
 func GetLocalTypeDefinitionStatementTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeLocalTypeDefinitionStatementNode)
+	assertType(n, TypeLocalTypeDefinitionStatementNode)
 	return u.child(n, 2)
 }
 
 // GetLocalTypeDefinitionStatementTypeDescriptor returns slot 3 of a LocalTypeDefinitionStatementNode.
 func GetLocalTypeDefinitionStatementTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeLocalTypeDefinitionStatementNode)
+	assertType(n, TypeLocalTypeDefinitionStatementNode)
 	return u.child(n, 3)
 }
 
 // GetLocalTypeDefinitionStatementSemicolonToken returns slot 4 of a LocalTypeDefinitionStatementNode.
 func GetLocalTypeDefinitionStatementSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeLocalTypeDefinitionStatementNode)
+	assertType(n, TypeLocalTypeDefinitionStatementNode)
 	return u.child(n, 4)
 }
 
 // GetLockStatementLockKeyword returns slot 0 of a LockStatementNode.
 func GetLockStatementLockKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLockStatementNode)
+	assertType(n, TypeLockStatementNode)
 	return u.child(n, 0)
 }
 
 // GetLockStatementBlockStatement returns slot 1 of a LockStatementNode.
 func GetLockStatementBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeLockStatementNode)
+	assertType(n, TypeLockStatementNode)
 	return u.child(n, 1)
 }
 
 // GetLockStatementOnFailClause returns slot 2 of a LockStatementNode.
 func GetLockStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeLockStatementNode)
+	assertType(n, TypeLockStatementNode)
 	return u.child(n, 2)
 }
 
 // GetForkStatementForkKeyword returns slot 0 of a ForkStatementNode.
 func GetForkStatementForkKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeForkStatementNode)
+	assertType(n, TypeForkStatementNode)
 	return u.child(n, 0)
 }
 
 // GetForkStatementOpenBraceToken returns slot 1 of a ForkStatementNode.
 func GetForkStatementOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeForkStatementNode)
+	assertType(n, TypeForkStatementNode)
 	return u.child(n, 1)
 }
 
 // GetForkStatementNamedWorkerDeclarations returns slot 2 of a ForkStatementNode.
 func GetForkStatementNamedWorkerDeclarations(u *Unit, n Node) Node {
-	checkType(n, TypeForkStatementNode)
+	assertType(n, TypeForkStatementNode)
 	return u.child(n, 2)
 }
 
 // GetForkStatementCloseBraceToken returns slot 3 of a ForkStatementNode.
 func GetForkStatementCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeForkStatementNode)
+	assertType(n, TypeForkStatementNode)
 	return u.child(n, 3)
 }
 
 // GetForEachStatementForEachKeyword returns slot 0 of a ForEachStatementNode.
 func GetForEachStatementForEachKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 0)
 }
 
 // GetForEachStatementTypedBindingPattern returns slot 1 of a ForEachStatementNode.
 func GetForEachStatementTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 1)
 }
 
 // GetForEachStatementInKeyword returns slot 2 of a ForEachStatementNode.
 func GetForEachStatementInKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 2)
 }
 
 // GetForEachStatementActionOrExpressionNode returns slot 3 of a ForEachStatementNode.
 func GetForEachStatementActionOrExpressionNode(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 3)
 }
 
 // GetForEachStatementBlockStatement returns slot 4 of a ForEachStatementNode.
 func GetForEachStatementBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 4)
 }
 
 // GetForEachStatementOnFailClause returns slot 5 of a ForEachStatementNode.
 func GetForEachStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeForEachStatementNode)
+	assertType(n, TypeForEachStatementNode)
 	return u.child(n, 5)
 }
 
 // GetBinaryExpressionLhsExpr returns slot 0 of a BinaryExpressionNode.
 func GetBinaryExpressionLhsExpr(u *Unit, n Node) Node {
-	checkType(n, TypeBinaryExpressionNode)
+	assertType(n, TypeBinaryExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetBinaryExpressionOperator returns slot 1 of a BinaryExpressionNode.
 func GetBinaryExpressionOperator(u *Unit, n Node) Node {
-	checkType(n, TypeBinaryExpressionNode)
+	assertType(n, TypeBinaryExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetBinaryExpressionRhsExpr returns slot 2 of a BinaryExpressionNode.
 func GetBinaryExpressionRhsExpr(u *Unit, n Node) Node {
-	checkType(n, TypeBinaryExpressionNode)
+	assertType(n, TypeBinaryExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetBracedExpressionOpenParen returns slot 0 of a BracedExpressionNode.
 func GetBracedExpressionOpenParen(u *Unit, n Node) Node {
-	checkType(n, TypeBracedExpressionNode)
+	assertType(n, TypeBracedExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetBracedExpressionExpression returns slot 1 of a BracedExpressionNode.
 func GetBracedExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeBracedExpressionNode)
+	assertType(n, TypeBracedExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetBracedExpressionCloseParen returns slot 2 of a BracedExpressionNode.
 func GetBracedExpressionCloseParen(u *Unit, n Node) Node {
-	checkType(n, TypeBracedExpressionNode)
+	assertType(n, TypeBracedExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetCheckExpressionCheckKeyword returns slot 0 of a CheckExpressionNode.
 func GetCheckExpressionCheckKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeCheckExpressionNode)
+	assertType(n, TypeCheckExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetCheckExpressionExpression returns slot 1 of a CheckExpressionNode.
 func GetCheckExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeCheckExpressionNode)
+	assertType(n, TypeCheckExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetFieldAccessExpressionExpression returns slot 0 of a FieldAccessExpressionNode.
 func GetFieldAccessExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeFieldAccessExpressionNode)
+	assertType(n, TypeFieldAccessExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetFieldAccessExpressionDotToken returns slot 1 of a FieldAccessExpressionNode.
 func GetFieldAccessExpressionDotToken(u *Unit, n Node) Node {
-	checkType(n, TypeFieldAccessExpressionNode)
+	assertType(n, TypeFieldAccessExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetFieldAccessExpressionFieldName returns slot 2 of a FieldAccessExpressionNode.
 func GetFieldAccessExpressionFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeFieldAccessExpressionNode)
+	assertType(n, TypeFieldAccessExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetFunctionCallExpressionFunctionName returns slot 0 of a FunctionCallExpressionNode.
 func GetFunctionCallExpressionFunctionName(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionCallExpressionNode)
+	assertType(n, TypeFunctionCallExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetFunctionCallExpressionOpenParenToken returns slot 1 of a FunctionCallExpressionNode.
 func GetFunctionCallExpressionOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionCallExpressionNode)
+	assertType(n, TypeFunctionCallExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetFunctionCallExpressionArguments returns slot 2 of a FunctionCallExpressionNode.
 func GetFunctionCallExpressionArguments(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionCallExpressionNode)
+	assertType(n, TypeFunctionCallExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetFunctionCallExpressionCloseParenToken returns slot 3 of a FunctionCallExpressionNode.
 func GetFunctionCallExpressionCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionCallExpressionNode)
+	assertType(n, TypeFunctionCallExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetMethodCallExpressionExpression returns slot 0 of a MethodCallExpressionNode.
 func GetMethodCallExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetMethodCallExpressionDotToken returns slot 1 of a MethodCallExpressionNode.
 func GetMethodCallExpressionDotToken(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetMethodCallExpressionMethodName returns slot 2 of a MethodCallExpressionNode.
 func GetMethodCallExpressionMethodName(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetMethodCallExpressionOpenParenToken returns slot 3 of a MethodCallExpressionNode.
 func GetMethodCallExpressionOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetMethodCallExpressionArguments returns slot 4 of a MethodCallExpressionNode.
 func GetMethodCallExpressionArguments(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetMethodCallExpressionCloseParenToken returns slot 5 of a MethodCallExpressionNode.
 func GetMethodCallExpressionCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeMethodCallExpressionNode)
+	assertType(n, TypeMethodCallExpressionNode)
 	return u.child(n, 5)
 }
 
 // GetMappingConstructorExpressionOpenBrace returns slot 0 of a MappingConstructorExpressionNode.
 func GetMappingConstructorExpressionOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMappingConstructorExpressionNode)
+	assertType(n, TypeMappingConstructorExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetMappingConstructorExpressionFields returns slot 1 of a MappingConstructorExpressionNode.
 func GetMappingConstructorExpressionFields(u *Unit, n Node) Node {
-	checkType(n, TypeMappingConstructorExpressionNode)
+	assertType(n, TypeMappingConstructorExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetMappingConstructorExpressionCloseBrace returns slot 2 of a MappingConstructorExpressionNode.
 func GetMappingConstructorExpressionCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMappingConstructorExpressionNode)
+	assertType(n, TypeMappingConstructorExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetIndexedExpressionContainerExpression returns slot 0 of a IndexedExpressionNode.
 func GetIndexedExpressionContainerExpression(u *Unit, n Node) Node {
-	checkType(n, TypeIndexedExpressionNode)
+	assertType(n, TypeIndexedExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetIndexedExpressionOpenBracket returns slot 1 of a IndexedExpressionNode.
 func GetIndexedExpressionOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeIndexedExpressionNode)
+	assertType(n, TypeIndexedExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetIndexedExpressionKeyExpression returns slot 2 of a IndexedExpressionNode.
 func GetIndexedExpressionKeyExpression(u *Unit, n Node) Node {
-	checkType(n, TypeIndexedExpressionNode)
+	assertType(n, TypeIndexedExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetIndexedExpressionCloseBracket returns slot 3 of a IndexedExpressionNode.
 func GetIndexedExpressionCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeIndexedExpressionNode)
+	assertType(n, TypeIndexedExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetTypeofExpressionTypeofKeyword returns slot 0 of a TypeofExpressionNode.
 func GetTypeofExpressionTypeofKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTypeofExpressionNode)
+	assertType(n, TypeTypeofExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTypeofExpressionExpression returns slot 1 of a TypeofExpressionNode.
 func GetTypeofExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeTypeofExpressionNode)
+	assertType(n, TypeTypeofExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetUnaryExpressionUnaryOperator returns slot 0 of a UnaryExpressionNode.
 func GetUnaryExpressionUnaryOperator(u *Unit, n Node) Node {
-	checkType(n, TypeUnaryExpressionNode)
+	assertType(n, TypeUnaryExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetUnaryExpressionExpression returns slot 1 of a UnaryExpressionNode.
 func GetUnaryExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeUnaryExpressionNode)
+	assertType(n, TypeUnaryExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetComputedNameFieldOpenBracket returns slot 0 of a ComputedNameFieldNode.
 func GetComputedNameFieldOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeComputedNameFieldNode)
+	assertType(n, TypeComputedNameFieldNode)
 	return u.child(n, 0)
 }
 
 // GetComputedNameFieldFieldNameExpr returns slot 1 of a ComputedNameFieldNode.
 func GetComputedNameFieldFieldNameExpr(u *Unit, n Node) Node {
-	checkType(n, TypeComputedNameFieldNode)
+	assertType(n, TypeComputedNameFieldNode)
 	return u.child(n, 1)
 }
 
 // GetComputedNameFieldCloseBracket returns slot 2 of a ComputedNameFieldNode.
 func GetComputedNameFieldCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeComputedNameFieldNode)
+	assertType(n, TypeComputedNameFieldNode)
 	return u.child(n, 2)
 }
 
 // GetComputedNameFieldColonToken returns slot 3 of a ComputedNameFieldNode.
 func GetComputedNameFieldColonToken(u *Unit, n Node) Node {
-	checkType(n, TypeComputedNameFieldNode)
+	assertType(n, TypeComputedNameFieldNode)
 	return u.child(n, 3)
 }
 
 // GetComputedNameFieldValueExpr returns slot 4 of a ComputedNameFieldNode.
 func GetComputedNameFieldValueExpr(u *Unit, n Node) Node {
-	checkType(n, TypeComputedNameFieldNode)
+	assertType(n, TypeComputedNameFieldNode)
 	return u.child(n, 4)
 }
 
 // GetConstantDeclarationMetadata returns slot 0 of a ConstantDeclarationNode.
 func GetConstantDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetConstantDeclarationVisibilityQualifier returns slot 1 of a ConstantDeclarationNode.
 func GetConstantDeclarationVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetConstantDeclarationConstKeyword returns slot 2 of a ConstantDeclarationNode.
 func GetConstantDeclarationConstKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetConstantDeclarationTypeDescriptor returns slot 3 of a ConstantDeclarationNode.
 func GetConstantDeclarationTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetConstantDeclarationVariableName returns slot 4 of a ConstantDeclarationNode.
 func GetConstantDeclarationVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetConstantDeclarationEqualsToken returns slot 5 of a ConstantDeclarationNode.
 func GetConstantDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetConstantDeclarationInitializer returns slot 6 of a ConstantDeclarationNode.
 func GetConstantDeclarationInitializer(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetConstantDeclarationSemicolonToken returns slot 7 of a ConstantDeclarationNode.
 func GetConstantDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeConstantDeclarationNode)
+	assertType(n, TypeConstantDeclarationNode)
 	return u.child(n, 7)
 }
 
 // GetDefaultableParameterAnnotations returns slot 0 of a DefaultableParameterNode.
 func GetDefaultableParameterAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeDefaultableParameterNode)
+	assertType(n, TypeDefaultableParameterNode)
 	return u.child(n, 0)
 }
 
 // GetDefaultableParameterTypeName returns slot 1 of a DefaultableParameterNode.
 func GetDefaultableParameterTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeDefaultableParameterNode)
+	assertType(n, TypeDefaultableParameterNode)
 	return u.child(n, 1)
 }
 
 // GetDefaultableParameterParamName returns slot 2 of a DefaultableParameterNode.
 func GetDefaultableParameterParamName(u *Unit, n Node) Node {
-	checkType(n, TypeDefaultableParameterNode)
+	assertType(n, TypeDefaultableParameterNode)
 	return u.child(n, 2)
 }
 
 // GetDefaultableParameterEqualsToken returns slot 3 of a DefaultableParameterNode.
 func GetDefaultableParameterEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeDefaultableParameterNode)
+	assertType(n, TypeDefaultableParameterNode)
 	return u.child(n, 3)
 }
 
 // GetDefaultableParameterExpression returns slot 4 of a DefaultableParameterNode.
 func GetDefaultableParameterExpression(u *Unit, n Node) Node {
-	checkType(n, TypeDefaultableParameterNode)
+	assertType(n, TypeDefaultableParameterNode)
 	return u.child(n, 4)
 }
 
 // GetRequiredParameterAnnotations returns slot 0 of a RequiredParameterNode.
 func GetRequiredParameterAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeRequiredParameterNode)
+	assertType(n, TypeRequiredParameterNode)
 	return u.child(n, 0)
 }
 
 // GetRequiredParameterTypeName returns slot 1 of a RequiredParameterNode.
 func GetRequiredParameterTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeRequiredParameterNode)
+	assertType(n, TypeRequiredParameterNode)
 	return u.child(n, 1)
 }
 
 // GetRequiredParameterParamName returns slot 2 of a RequiredParameterNode.
 func GetRequiredParameterParamName(u *Unit, n Node) Node {
-	checkType(n, TypeRequiredParameterNode)
+	assertType(n, TypeRequiredParameterNode)
 	return u.child(n, 2)
 }
 
 // GetIncludedRecordParameterAnnotations returns slot 0 of a IncludedRecordParameterNode.
 func GetIncludedRecordParameterAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeIncludedRecordParameterNode)
+	assertType(n, TypeIncludedRecordParameterNode)
 	return u.child(n, 0)
 }
 
 // GetIncludedRecordParameterAsteriskToken returns slot 1 of a IncludedRecordParameterNode.
 func GetIncludedRecordParameterAsteriskToken(u *Unit, n Node) Node {
-	checkType(n, TypeIncludedRecordParameterNode)
+	assertType(n, TypeIncludedRecordParameterNode)
 	return u.child(n, 1)
 }
 
 // GetIncludedRecordParameterTypeName returns slot 2 of a IncludedRecordParameterNode.
 func GetIncludedRecordParameterTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeIncludedRecordParameterNode)
+	assertType(n, TypeIncludedRecordParameterNode)
 	return u.child(n, 2)
 }
 
 // GetIncludedRecordParameterParamName returns slot 3 of a IncludedRecordParameterNode.
 func GetIncludedRecordParameterParamName(u *Unit, n Node) Node {
-	checkType(n, TypeIncludedRecordParameterNode)
+	assertType(n, TypeIncludedRecordParameterNode)
 	return u.child(n, 3)
 }
 
 // GetRestParameterAnnotations returns slot 0 of a RestParameterNode.
 func GetRestParameterAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeRestParameterNode)
+	assertType(n, TypeRestParameterNode)
 	return u.child(n, 0)
 }
 
 // GetRestParameterTypeName returns slot 1 of a RestParameterNode.
 func GetRestParameterTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeRestParameterNode)
+	assertType(n, TypeRestParameterNode)
 	return u.child(n, 1)
 }
 
 // GetRestParameterEllipsisToken returns slot 2 of a RestParameterNode.
 func GetRestParameterEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeRestParameterNode)
+	assertType(n, TypeRestParameterNode)
 	return u.child(n, 2)
 }
 
 // GetRestParameterParamName returns slot 3 of a RestParameterNode.
 func GetRestParameterParamName(u *Unit, n Node) Node {
-	checkType(n, TypeRestParameterNode)
+	assertType(n, TypeRestParameterNode)
 	return u.child(n, 3)
 }
 
 // GetImportOrgNameOrgName returns slot 0 of a ImportOrgNameNode.
 func GetImportOrgNameOrgName(u *Unit, n Node) Node {
-	checkType(n, TypeImportOrgNameNode)
+	assertType(n, TypeImportOrgNameNode)
 	return u.child(n, 0)
 }
 
 // GetImportOrgNameSlashToken returns slot 1 of a ImportOrgNameNode.
 func GetImportOrgNameSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeImportOrgNameNode)
+	assertType(n, TypeImportOrgNameNode)
 	return u.child(n, 1)
 }
 
 // GetImportPrefixAsKeyword returns slot 0 of a ImportPrefixNode.
 func GetImportPrefixAsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeImportPrefixNode)
+	assertType(n, TypeImportPrefixNode)
 	return u.child(n, 0)
 }
 
 // GetImportPrefixPrefix returns slot 1 of a ImportPrefixNode.
 func GetImportPrefixPrefix(u *Unit, n Node) Node {
-	checkType(n, TypeImportPrefixNode)
+	assertType(n, TypeImportPrefixNode)
 	return u.child(n, 1)
 }
 
 // GetSpecificFieldReadonlyKeyword returns slot 0 of a SpecificFieldNode.
 func GetSpecificFieldReadonlyKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeSpecificFieldNode)
+	assertType(n, TypeSpecificFieldNode)
 	return u.child(n, 0)
 }
 
 // GetSpecificFieldFieldName returns slot 1 of a SpecificFieldNode.
 func GetSpecificFieldFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeSpecificFieldNode)
+	assertType(n, TypeSpecificFieldNode)
 	return u.child(n, 1)
 }
 
 // GetSpecificFieldColon returns slot 2 of a SpecificFieldNode.
 func GetSpecificFieldColon(u *Unit, n Node) Node {
-	checkType(n, TypeSpecificFieldNode)
+	assertType(n, TypeSpecificFieldNode)
 	return u.child(n, 2)
 }
 
 // GetSpecificFieldValueExpr returns slot 3 of a SpecificFieldNode.
 func GetSpecificFieldValueExpr(u *Unit, n Node) Node {
-	checkType(n, TypeSpecificFieldNode)
+	assertType(n, TypeSpecificFieldNode)
 	return u.child(n, 3)
 }
 
 // GetSpreadFieldEllipsis returns slot 0 of a SpreadFieldNode.
 func GetSpreadFieldEllipsis(u *Unit, n Node) Node {
-	checkType(n, TypeSpreadFieldNode)
+	assertType(n, TypeSpreadFieldNode)
 	return u.child(n, 0)
 }
 
 // GetSpreadFieldValueExpr returns slot 1 of a SpreadFieldNode.
 func GetSpreadFieldValueExpr(u *Unit, n Node) Node {
-	checkType(n, TypeSpreadFieldNode)
+	assertType(n, TypeSpreadFieldNode)
 	return u.child(n, 1)
 }
 
 // GetNamedArgumentArgumentName returns slot 0 of a NamedArgumentNode.
 func GetNamedArgumentArgumentName(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgumentNode)
+	assertType(n, TypeNamedArgumentNode)
 	return u.child(n, 0)
 }
 
 // GetNamedArgumentEqualsToken returns slot 1 of a NamedArgumentNode.
 func GetNamedArgumentEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgumentNode)
+	assertType(n, TypeNamedArgumentNode)
 	return u.child(n, 1)
 }
 
 // GetNamedArgumentExpression returns slot 2 of a NamedArgumentNode.
 func GetNamedArgumentExpression(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgumentNode)
+	assertType(n, TypeNamedArgumentNode)
 	return u.child(n, 2)
 }
 
 // GetPositionalArgumentExpression returns slot 0 of a PositionalArgumentNode.
 func GetPositionalArgumentExpression(u *Unit, n Node) Node {
-	checkType(n, TypePositionalArgumentNode)
+	assertType(n, TypePositionalArgumentNode)
 	return u.child(n, 0)
 }
 
 // GetRestArgumentEllipsis returns slot 0 of a RestArgumentNode.
 func GetRestArgumentEllipsis(u *Unit, n Node) Node {
-	checkType(n, TypeRestArgumentNode)
+	assertType(n, TypeRestArgumentNode)
 	return u.child(n, 0)
 }
 
 // GetRestArgumentExpression returns slot 1 of a RestArgumentNode.
 func GetRestArgumentExpression(u *Unit, n Node) Node {
-	checkType(n, TypeRestArgumentNode)
+	assertType(n, TypeRestArgumentNode)
 	return u.child(n, 1)
 }
 
 // GetInferredTypedescDefaultLtToken returns slot 0 of a InferredTypedescDefaultNode.
 func GetInferredTypedescDefaultLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeInferredTypedescDefaultNode)
+	assertType(n, TypeInferredTypedescDefaultNode)
 	return u.child(n, 0)
 }
 
 // GetInferredTypedescDefaultGtToken returns slot 1 of a InferredTypedescDefaultNode.
 func GetInferredTypedescDefaultGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeInferredTypedescDefaultNode)
+	assertType(n, TypeInferredTypedescDefaultNode)
 	return u.child(n, 1)
 }
 
 // GetObjectTypeDescriptorObjectTypeQualifiers returns slot 0 of a ObjectTypeDescriptorNode.
 func GetObjectTypeDescriptorObjectTypeQualifiers(u *Unit, n Node) Node {
-	checkType(n, TypeObjectTypeDescriptorNode)
+	assertType(n, TypeObjectTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetObjectTypeDescriptorObjectKeyword returns slot 1 of a ObjectTypeDescriptorNode.
 func GetObjectTypeDescriptorObjectKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeObjectTypeDescriptorNode)
+	assertType(n, TypeObjectTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetObjectTypeDescriptorOpenBrace returns slot 2 of a ObjectTypeDescriptorNode.
 func GetObjectTypeDescriptorOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeObjectTypeDescriptorNode)
+	assertType(n, TypeObjectTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetObjectTypeDescriptorMembers returns slot 3 of a ObjectTypeDescriptorNode.
 func GetObjectTypeDescriptorMembers(u *Unit, n Node) Node {
-	checkType(n, TypeObjectTypeDescriptorNode)
+	assertType(n, TypeObjectTypeDescriptorNode)
 	return u.child(n, 3)
 }
 
 // GetObjectTypeDescriptorCloseBrace returns slot 4 of a ObjectTypeDescriptorNode.
 func GetObjectTypeDescriptorCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeObjectTypeDescriptorNode)
+	assertType(n, TypeObjectTypeDescriptorNode)
 	return u.child(n, 4)
 }
 
 // GetObjectConstructorExpressionAnnotations returns slot 0 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetObjectConstructorExpressionObjectTypeQualifiers returns slot 1 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionObjectTypeQualifiers(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetObjectConstructorExpressionObjectKeyword returns slot 2 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionObjectKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetObjectConstructorExpressionTypeReference returns slot 3 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionTypeReference(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetObjectConstructorExpressionOpenBraceToken returns slot 4 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetObjectConstructorExpressionMembers returns slot 5 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionMembers(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 5)
 }
 
 // GetObjectConstructorExpressionCloseBraceToken returns slot 6 of a ObjectConstructorExpressionNode.
 func GetObjectConstructorExpressionCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeObjectConstructorExpressionNode)
+	assertType(n, TypeObjectConstructorExpressionNode)
 	return u.child(n, 6)
 }
 
 // GetRecordTypeDescriptorRecordKeyword returns slot 0 of a RecordTypeDescriptorNode.
 func GetRecordTypeDescriptorRecordKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeRecordTypeDescriptorNode)
+	assertType(n, TypeRecordTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetRecordTypeDescriptorBodyStartDelimiter returns slot 1 of a RecordTypeDescriptorNode.
 func GetRecordTypeDescriptorBodyStartDelimiter(u *Unit, n Node) Node {
-	checkType(n, TypeRecordTypeDescriptorNode)
+	assertType(n, TypeRecordTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetRecordTypeDescriptorFields returns slot 2 of a RecordTypeDescriptorNode.
 func GetRecordTypeDescriptorFields(u *Unit, n Node) Node {
-	checkType(n, TypeRecordTypeDescriptorNode)
+	assertType(n, TypeRecordTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetRecordTypeDescriptorRecordRestDescriptor returns slot 3 of a RecordTypeDescriptorNode.
 func GetRecordTypeDescriptorRecordRestDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeRecordTypeDescriptorNode)
+	assertType(n, TypeRecordTypeDescriptorNode)
 	return u.child(n, 3)
 }
 
 // GetRecordTypeDescriptorBodyEndDelimiter returns slot 4 of a RecordTypeDescriptorNode.
 func GetRecordTypeDescriptorBodyEndDelimiter(u *Unit, n Node) Node {
-	checkType(n, TypeRecordTypeDescriptorNode)
+	assertType(n, TypeRecordTypeDescriptorNode)
 	return u.child(n, 4)
 }
 
 // GetReturnTypeDescriptorReturnsKeyword returns slot 0 of a ReturnTypeDescriptorNode.
 func GetReturnTypeDescriptorReturnsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeReturnTypeDescriptorNode)
+	assertType(n, TypeReturnTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetReturnTypeDescriptorAnnotations returns slot 1 of a ReturnTypeDescriptorNode.
 func GetReturnTypeDescriptorAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeReturnTypeDescriptorNode)
+	assertType(n, TypeReturnTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetReturnTypeDescriptorType returns slot 2 of a ReturnTypeDescriptorNode.
 func GetReturnTypeDescriptorType(u *Unit, n Node) Node {
-	checkType(n, TypeReturnTypeDescriptorNode)
+	assertType(n, TypeReturnTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetNilTypeDescriptorOpenParenToken returns slot 0 of a NilTypeDescriptorNode.
 func GetNilTypeDescriptorOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeNilTypeDescriptorNode)
+	assertType(n, TypeNilTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetNilTypeDescriptorCloseParenToken returns slot 1 of a NilTypeDescriptorNode.
 func GetNilTypeDescriptorCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeNilTypeDescriptorNode)
+	assertType(n, TypeNilTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetOptionalTypeDescriptorTypeDescriptor returns slot 0 of a OptionalTypeDescriptorNode.
 func GetOptionalTypeDescriptorTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeOptionalTypeDescriptorNode)
+	assertType(n, TypeOptionalTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetOptionalTypeDescriptorQuestionMarkToken returns slot 1 of a OptionalTypeDescriptorNode.
 func GetOptionalTypeDescriptorQuestionMarkToken(u *Unit, n Node) Node {
-	checkType(n, TypeOptionalTypeDescriptorNode)
+	assertType(n, TypeOptionalTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetObjectFieldMetadata returns slot 0 of a ObjectFieldNode.
 func GetObjectFieldMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 0)
 }
 
 // GetObjectFieldVisibilityQualifier returns slot 1 of a ObjectFieldNode.
 func GetObjectFieldVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 1)
 }
 
 // GetObjectFieldQualifierList returns slot 2 of a ObjectFieldNode.
 func GetObjectFieldQualifierList(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 2)
 }
 
 // GetObjectFieldTypeName returns slot 3 of a ObjectFieldNode.
 func GetObjectFieldTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 3)
 }
 
 // GetObjectFieldFieldName returns slot 4 of a ObjectFieldNode.
 func GetObjectFieldFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 4)
 }
 
 // GetObjectFieldEqualsToken returns slot 5 of a ObjectFieldNode.
 func GetObjectFieldEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 5)
 }
 
 // GetObjectFieldExpression returns slot 6 of a ObjectFieldNode.
 func GetObjectFieldExpression(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 6)
 }
 
 // GetObjectFieldSemicolonToken returns slot 7 of a ObjectFieldNode.
 func GetObjectFieldSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeObjectFieldNode)
+	assertType(n, TypeObjectFieldNode)
 	return u.child(n, 7)
 }
 
 // GetRecordFieldMetadata returns slot 0 of a RecordFieldNode.
 func GetRecordFieldMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 0)
 }
 
 // GetRecordFieldReadonlyKeyword returns slot 1 of a RecordFieldNode.
 func GetRecordFieldReadonlyKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 1)
 }
 
 // GetRecordFieldTypeName returns slot 2 of a RecordFieldNode.
 func GetRecordFieldTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 2)
 }
 
 // GetRecordFieldFieldName returns slot 3 of a RecordFieldNode.
 func GetRecordFieldFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 3)
 }
 
 // GetRecordFieldQuestionMarkToken returns slot 4 of a RecordFieldNode.
 func GetRecordFieldQuestionMarkToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 4)
 }
 
 // GetRecordFieldSemicolonToken returns slot 5 of a RecordFieldNode.
 func GetRecordFieldSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldNode)
+	assertType(n, TypeRecordFieldNode)
 	return u.child(n, 5)
 }
 
 // GetRecordFieldWithDefaultValueMetadata returns slot 0 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 0)
 }
 
 // GetRecordFieldWithDefaultValueReadonlyKeyword returns slot 1 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueReadonlyKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 1)
 }
 
 // GetRecordFieldWithDefaultValueTypeName returns slot 2 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 2)
 }
 
 // GetRecordFieldWithDefaultValueFieldName returns slot 3 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 3)
 }
 
 // GetRecordFieldWithDefaultValueEqualsToken returns slot 4 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 4)
 }
 
 // GetRecordFieldWithDefaultValueExpression returns slot 5 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueExpression(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 5)
 }
 
 // GetRecordFieldWithDefaultValueSemicolonToken returns slot 6 of a RecordFieldWithDefaultValueNode.
 func GetRecordFieldWithDefaultValueSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordFieldWithDefaultValueNode)
+	assertType(n, TypeRecordFieldWithDefaultValueNode)
 	return u.child(n, 6)
 }
 
 // GetRecordRestDescriptorTypeName returns slot 0 of a RecordRestDescriptorNode.
 func GetRecordRestDescriptorTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeRecordRestDescriptorNode)
+	assertType(n, TypeRecordRestDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetRecordRestDescriptorEllipsisToken returns slot 1 of a RecordRestDescriptorNode.
 func GetRecordRestDescriptorEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordRestDescriptorNode)
+	assertType(n, TypeRecordRestDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetRecordRestDescriptorSemicolonToken returns slot 2 of a RecordRestDescriptorNode.
 func GetRecordRestDescriptorSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeRecordRestDescriptorNode)
+	assertType(n, TypeRecordRestDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetTypeReferenceAsteriskToken returns slot 0 of a TypeReferenceNode.
 func GetTypeReferenceAsteriskToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeReferenceNode)
+	assertType(n, TypeTypeReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetTypeReferenceTypeName returns slot 1 of a TypeReferenceNode.
 func GetTypeReferenceTypeName(u *Unit, n Node) Node {
-	checkType(n, TypeTypeReferenceNode)
+	assertType(n, TypeTypeReferenceNode)
 	return u.child(n, 1)
 }
 
 // GetTypeReferenceSemicolonToken returns slot 2 of a TypeReferenceNode.
 func GetTypeReferenceSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeReferenceNode)
+	assertType(n, TypeTypeReferenceNode)
 	return u.child(n, 2)
 }
 
 // GetAnnotationAtToken returns slot 0 of a AnnotationNode.
 func GetAnnotationAtToken(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationNode)
+	assertType(n, TypeAnnotationNode)
 	return u.child(n, 0)
 }
 
 // GetAnnotationAnnotReference returns slot 1 of a AnnotationNode.
 func GetAnnotationAnnotReference(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationNode)
+	assertType(n, TypeAnnotationNode)
 	return u.child(n, 1)
 }
 
 // GetAnnotationAnnotValue returns slot 2 of a AnnotationNode.
 func GetAnnotationAnnotValue(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationNode)
+	assertType(n, TypeAnnotationNode)
 	return u.child(n, 2)
 }
 
 // GetMetadataDocumentationString returns slot 0 of a MetadataNode.
 func GetMetadataDocumentationString(u *Unit, n Node) Node {
-	checkType(n, TypeMetadataNode)
+	assertType(n, TypeMetadataNode)
 	return u.child(n, 0)
 }
 
 // GetMetadataAnnotations returns slot 1 of a MetadataNode.
 func GetMetadataAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeMetadataNode)
+	assertType(n, TypeMetadataNode)
 	return u.child(n, 1)
 }
 
 // GetModuleVariableDeclarationMetadata returns slot 0 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetModuleVariableDeclarationVisibilityQualifier returns slot 1 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetModuleVariableDeclarationQualifiers returns slot 2 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationQualifiers(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetModuleVariableDeclarationTypedBindingPattern returns slot 3 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetModuleVariableDeclarationEqualsToken returns slot 4 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetModuleVariableDeclarationInitializer returns slot 5 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationInitializer(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetModuleVariableDeclarationSemicolonToken returns slot 6 of a ModuleVariableDeclarationNode.
 func GetModuleVariableDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeModuleVariableDeclarationNode)
+	assertType(n, TypeModuleVariableDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetTypeTestExpressionExpression returns slot 0 of a TypeTestExpressionNode.
 func GetTypeTestExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeTypeTestExpressionNode)
+	assertType(n, TypeTypeTestExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTypeTestExpressionIsKeyword returns slot 1 of a TypeTestExpressionNode.
 func GetTypeTestExpressionIsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTypeTestExpressionNode)
+	assertType(n, TypeTypeTestExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetTypeTestExpressionTypeDescriptor returns slot 2 of a TypeTestExpressionNode.
 func GetTypeTestExpressionTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeTypeTestExpressionNode)
+	assertType(n, TypeTypeTestExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetRemoteMethodCallActionExpression returns slot 0 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 0)
 }
 
 // GetRemoteMethodCallActionRightArrowToken returns slot 1 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionRightArrowToken(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 1)
 }
 
 // GetRemoteMethodCallActionMethodName returns slot 2 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionMethodName(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 2)
 }
 
 // GetRemoteMethodCallActionOpenParenToken returns slot 3 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 3)
 }
 
 // GetRemoteMethodCallActionArguments returns slot 4 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionArguments(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 4)
 }
 
 // GetRemoteMethodCallActionCloseParenToken returns slot 5 of a RemoteMethodCallActionNode.
 func GetRemoteMethodCallActionCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeRemoteMethodCallActionNode)
+	assertType(n, TypeRemoteMethodCallActionNode)
 	return u.child(n, 5)
 }
 
 // GetMapTypeDescriptorMapKeywordToken returns slot 0 of a MapTypeDescriptorNode.
 func GetMapTypeDescriptorMapKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeMapTypeDescriptorNode)
+	assertType(n, TypeMapTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetMapTypeDescriptorMapTypeParamsNode returns slot 1 of a MapTypeDescriptorNode.
 func GetMapTypeDescriptorMapTypeParamsNode(u *Unit, n Node) Node {
-	checkType(n, TypeMapTypeDescriptorNode)
+	assertType(n, TypeMapTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetNilLiteralOpenParenToken returns slot 0 of a NilLiteralNode.
 func GetNilLiteralOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeNilLiteralNode)
+	assertType(n, TypeNilLiteralNode)
 	return u.child(n, 0)
 }
 
 // GetNilLiteralCloseParenToken returns slot 1 of a NilLiteralNode.
 func GetNilLiteralCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeNilLiteralNode)
+	assertType(n, TypeNilLiteralNode)
 	return u.child(n, 1)
 }
 
 // GetAnnotationDeclarationMetadata returns slot 0 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetAnnotationDeclarationVisibilityQualifier returns slot 1 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetAnnotationDeclarationConstKeyword returns slot 2 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationConstKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetAnnotationDeclarationAnnotationKeyword returns slot 3 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationAnnotationKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetAnnotationDeclarationTypeDescriptor returns slot 4 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetAnnotationDeclarationAnnotationTag returns slot 5 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationAnnotationTag(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetAnnotationDeclarationOnKeyword returns slot 6 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationOnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetAnnotationDeclarationAttachPoints returns slot 7 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationAttachPoints(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 7)
 }
 
 // GetAnnotationDeclarationSemicolonToken returns slot 8 of a AnnotationDeclarationNode.
 func GetAnnotationDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationDeclarationNode)
+	assertType(n, TypeAnnotationDeclarationNode)
 	return u.child(n, 8)
 }
 
 // GetAnnotationAttachPointSourceKeyword returns slot 0 of a AnnotationAttachPointNode.
 func GetAnnotationAttachPointSourceKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationAttachPointNode)
+	assertType(n, TypeAnnotationAttachPointNode)
 	return u.child(n, 0)
 }
 
 // GetAnnotationAttachPointIdentifiers returns slot 1 of a AnnotationAttachPointNode.
 func GetAnnotationAttachPointIdentifiers(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotationAttachPointNode)
+	assertType(n, TypeAnnotationAttachPointNode)
 	return u.child(n, 1)
 }
 
 // GetXMLNamespaceDeclarationXmlnsKeyword returns slot 0 of a XMLNamespaceDeclarationNode.
 func GetXMLNamespaceDeclarationXmlnsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamespaceDeclarationNode)
+	assertType(n, TypeXMLNamespaceDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetXMLNamespaceDeclarationNamespaceuri returns slot 1 of a XMLNamespaceDeclarationNode.
 func GetXMLNamespaceDeclarationNamespaceuri(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamespaceDeclarationNode)
+	assertType(n, TypeXMLNamespaceDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetXMLNamespaceDeclarationAsKeyword returns slot 2 of a XMLNamespaceDeclarationNode.
 func GetXMLNamespaceDeclarationAsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamespaceDeclarationNode)
+	assertType(n, TypeXMLNamespaceDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetXMLNamespaceDeclarationNamespacePrefix returns slot 3 of a XMLNamespaceDeclarationNode.
 func GetXMLNamespaceDeclarationNamespacePrefix(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamespaceDeclarationNode)
+	assertType(n, TypeXMLNamespaceDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetXMLNamespaceDeclarationSemicolonToken returns slot 4 of a XMLNamespaceDeclarationNode.
 func GetXMLNamespaceDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamespaceDeclarationNode)
+	assertType(n, TypeXMLNamespaceDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetModuleXMLNamespaceDeclarationXmlnsKeyword returns slot 0 of a ModuleXMLNamespaceDeclarationNode.
 func GetModuleXMLNamespaceDeclarationXmlnsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeModuleXMLNamespaceDeclarationNode)
+	assertType(n, TypeModuleXMLNamespaceDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetModuleXMLNamespaceDeclarationNamespaceuri returns slot 1 of a ModuleXMLNamespaceDeclarationNode.
 func GetModuleXMLNamespaceDeclarationNamespaceuri(u *Unit, n Node) Node {
-	checkType(n, TypeModuleXMLNamespaceDeclarationNode)
+	assertType(n, TypeModuleXMLNamespaceDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetModuleXMLNamespaceDeclarationAsKeyword returns slot 2 of a ModuleXMLNamespaceDeclarationNode.
 func GetModuleXMLNamespaceDeclarationAsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeModuleXMLNamespaceDeclarationNode)
+	assertType(n, TypeModuleXMLNamespaceDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetModuleXMLNamespaceDeclarationNamespacePrefix returns slot 3 of a ModuleXMLNamespaceDeclarationNode.
 func GetModuleXMLNamespaceDeclarationNamespacePrefix(u *Unit, n Node) Node {
-	checkType(n, TypeModuleXMLNamespaceDeclarationNode)
+	assertType(n, TypeModuleXMLNamespaceDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetModuleXMLNamespaceDeclarationSemicolonToken returns slot 4 of a ModuleXMLNamespaceDeclarationNode.
 func GetModuleXMLNamespaceDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeModuleXMLNamespaceDeclarationNode)
+	assertType(n, TypeModuleXMLNamespaceDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetFunctionBodyBlockOpenBraceToken returns slot 0 of a FunctionBodyBlockNode.
 func GetFunctionBodyBlockOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionBodyBlockNode)
+	assertType(n, TypeFunctionBodyBlockNode)
 	return u.child(n, 0)
 }
 
 // GetFunctionBodyBlockNamedWorkerDeclarator returns slot 1 of a FunctionBodyBlockNode.
 func GetFunctionBodyBlockNamedWorkerDeclarator(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionBodyBlockNode)
+	assertType(n, TypeFunctionBodyBlockNode)
 	return u.child(n, 1)
 }
 
 // GetFunctionBodyBlockStatements returns slot 2 of a FunctionBodyBlockNode.
 func GetFunctionBodyBlockStatements(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionBodyBlockNode)
+	assertType(n, TypeFunctionBodyBlockNode)
 	return u.child(n, 2)
 }
 
 // GetFunctionBodyBlockCloseBraceToken returns slot 3 of a FunctionBodyBlockNode.
 func GetFunctionBodyBlockCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionBodyBlockNode)
+	assertType(n, TypeFunctionBodyBlockNode)
 	return u.child(n, 3)
 }
 
 // GetFunctionBodyBlockSemicolonToken returns slot 4 of a FunctionBodyBlockNode.
 func GetFunctionBodyBlockSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionBodyBlockNode)
+	assertType(n, TypeFunctionBodyBlockNode)
 	return u.child(n, 4)
 }
 
 // GetNamedWorkerDeclarationAnnotations returns slot 0 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetNamedWorkerDeclarationTransactionalKeyword returns slot 1 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationTransactionalKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetNamedWorkerDeclarationWorkerKeyword returns slot 2 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationWorkerKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetNamedWorkerDeclarationWorkerName returns slot 3 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationWorkerName(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetNamedWorkerDeclarationReturnTypeDesc returns slot 4 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationReturnTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetNamedWorkerDeclarationWorkerBody returns slot 5 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationWorkerBody(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetNamedWorkerDeclarationOnFailClause returns slot 6 of a NamedWorkerDeclarationNode.
 func GetNamedWorkerDeclarationOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarationNode)
+	assertType(n, TypeNamedWorkerDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetNamedWorkerDeclaratorWorkerInitStatements returns slot 0 of a NamedWorkerDeclarator.
 func GetNamedWorkerDeclaratorWorkerInitStatements(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarator)
+	assertType(n, TypeNamedWorkerDeclarator)
 	return u.child(n, 0)
 }
 
 // GetNamedWorkerDeclaratorNamedWorkerDeclarations returns slot 1 of a NamedWorkerDeclarator.
 func GetNamedWorkerDeclaratorNamedWorkerDeclarations(u *Unit, n Node) Node {
-	checkType(n, TypeNamedWorkerDeclarator)
+	assertType(n, TypeNamedWorkerDeclarator)
 	return u.child(n, 1)
 }
 
 // GetBasicLiteralLiteralToken returns slot 0 of a BasicLiteralNode.
 func GetBasicLiteralLiteralToken(u *Unit, n Node) Node {
-	checkType(n, TypeBasicLiteralNode)
+	assertType(n, TypeBasicLiteralNode)
 	return u.child(n, 0)
 }
 
 // GetSimpleNameReferenceName returns slot 0 of a SimpleNameReferenceNode.
 func GetSimpleNameReferenceName(u *Unit, n Node) Node {
-	checkType(n, TypeSimpleNameReferenceNode)
+	assertType(n, TypeSimpleNameReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetQualifiedNameReferenceModulePrefix returns slot 0 of a QualifiedNameReferenceNode.
 func GetQualifiedNameReferenceModulePrefix(u *Unit, n Node) Node {
-	checkType(n, TypeQualifiedNameReferenceNode)
+	assertType(n, TypeQualifiedNameReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetQualifiedNameReferenceColon returns slot 1 of a QualifiedNameReferenceNode.
 func GetQualifiedNameReferenceColon(u *Unit, n Node) Node {
-	checkType(n, TypeQualifiedNameReferenceNode)
+	assertType(n, TypeQualifiedNameReferenceNode)
 	return u.child(n, 1)
 }
 
 // GetQualifiedNameReferenceIdentifier returns slot 2 of a QualifiedNameReferenceNode.
 func GetQualifiedNameReferenceIdentifier(u *Unit, n Node) Node {
-	checkType(n, TypeQualifiedNameReferenceNode)
+	assertType(n, TypeQualifiedNameReferenceNode)
 	return u.child(n, 2)
 }
 
 // GetBuiltinSimpleNameReferenceName returns slot 0 of a BuiltinSimpleNameReferenceNode.
 func GetBuiltinSimpleNameReferenceName(u *Unit, n Node) Node {
-	checkType(n, TypeBuiltinSimpleNameReferenceNode)
+	assertType(n, TypeBuiltinSimpleNameReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetTrapExpressionTrapKeyword returns slot 0 of a TrapExpressionNode.
 func GetTrapExpressionTrapKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTrapExpressionNode)
+	assertType(n, TypeTrapExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTrapExpressionExpression returns slot 1 of a TrapExpressionNode.
 func GetTrapExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeTrapExpressionNode)
+	assertType(n, TypeTrapExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetListConstructorExpressionOpenBracket returns slot 0 of a ListConstructorExpressionNode.
 func GetListConstructorExpressionOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListConstructorExpressionNode)
+	assertType(n, TypeListConstructorExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetListConstructorExpressionExpressions returns slot 1 of a ListConstructorExpressionNode.
 func GetListConstructorExpressionExpressions(u *Unit, n Node) Node {
-	checkType(n, TypeListConstructorExpressionNode)
+	assertType(n, TypeListConstructorExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetListConstructorExpressionCloseBracket returns slot 2 of a ListConstructorExpressionNode.
 func GetListConstructorExpressionCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListConstructorExpressionNode)
+	assertType(n, TypeListConstructorExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetTypeCastExpressionLtToken returns slot 0 of a TypeCastExpressionNode.
 func GetTypeCastExpressionLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastExpressionNode)
+	assertType(n, TypeTypeCastExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTypeCastExpressionTypeCastParam returns slot 1 of a TypeCastExpressionNode.
 func GetTypeCastExpressionTypeCastParam(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastExpressionNode)
+	assertType(n, TypeTypeCastExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetTypeCastExpressionGtToken returns slot 2 of a TypeCastExpressionNode.
 func GetTypeCastExpressionGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastExpressionNode)
+	assertType(n, TypeTypeCastExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetTypeCastExpressionExpression returns slot 3 of a TypeCastExpressionNode.
 func GetTypeCastExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastExpressionNode)
+	assertType(n, TypeTypeCastExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetTypeCastParamAnnotations returns slot 0 of a TypeCastParamNode.
 func GetTypeCastParamAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastParamNode)
+	assertType(n, TypeTypeCastParamNode)
 	return u.child(n, 0)
 }
 
 // GetTypeCastParamType returns slot 1 of a TypeCastParamNode.
 func GetTypeCastParamType(u *Unit, n Node) Node {
-	checkType(n, TypeTypeCastParamNode)
+	assertType(n, TypeTypeCastParamNode)
 	return u.child(n, 1)
 }
 
 // GetUnionTypeDescriptorLeftTypeDesc returns slot 0 of a UnionTypeDescriptorNode.
 func GetUnionTypeDescriptorLeftTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeUnionTypeDescriptorNode)
+	assertType(n, TypeUnionTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetUnionTypeDescriptorPipeToken returns slot 1 of a UnionTypeDescriptorNode.
 func GetUnionTypeDescriptorPipeToken(u *Unit, n Node) Node {
-	checkType(n, TypeUnionTypeDescriptorNode)
+	assertType(n, TypeUnionTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetUnionTypeDescriptorRightTypeDesc returns slot 2 of a UnionTypeDescriptorNode.
 func GetUnionTypeDescriptorRightTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeUnionTypeDescriptorNode)
+	assertType(n, TypeUnionTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetTableConstructorExpressionTableKeyword returns slot 0 of a TableConstructorExpressionNode.
 func GetTableConstructorExpressionTableKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTableConstructorExpressionNode)
+	assertType(n, TypeTableConstructorExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTableConstructorExpressionKeySpecifier returns slot 1 of a TableConstructorExpressionNode.
 func GetTableConstructorExpressionKeySpecifier(u *Unit, n Node) Node {
-	checkType(n, TypeTableConstructorExpressionNode)
+	assertType(n, TypeTableConstructorExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetTableConstructorExpressionOpenBracket returns slot 2 of a TableConstructorExpressionNode.
 func GetTableConstructorExpressionOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeTableConstructorExpressionNode)
+	assertType(n, TypeTableConstructorExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetTableConstructorExpressionRows returns slot 3 of a TableConstructorExpressionNode.
 func GetTableConstructorExpressionRows(u *Unit, n Node) Node {
-	checkType(n, TypeTableConstructorExpressionNode)
+	assertType(n, TypeTableConstructorExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetTableConstructorExpressionCloseBracket returns slot 4 of a TableConstructorExpressionNode.
 func GetTableConstructorExpressionCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeTableConstructorExpressionNode)
+	assertType(n, TypeTableConstructorExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetKeySpecifierKeyKeyword returns slot 0 of a KeySpecifierNode.
 func GetKeySpecifierKeyKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeKeySpecifierNode)
+	assertType(n, TypeKeySpecifierNode)
 	return u.child(n, 0)
 }
 
 // GetKeySpecifierOpenParenToken returns slot 1 of a KeySpecifierNode.
 func GetKeySpecifierOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeKeySpecifierNode)
+	assertType(n, TypeKeySpecifierNode)
 	return u.child(n, 1)
 }
 
 // GetKeySpecifierFieldNames returns slot 2 of a KeySpecifierNode.
 func GetKeySpecifierFieldNames(u *Unit, n Node) Node {
-	checkType(n, TypeKeySpecifierNode)
+	assertType(n, TypeKeySpecifierNode)
 	return u.child(n, 2)
 }
 
 // GetKeySpecifierCloseParenToken returns slot 3 of a KeySpecifierNode.
 func GetKeySpecifierCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeKeySpecifierNode)
+	assertType(n, TypeKeySpecifierNode)
 	return u.child(n, 3)
 }
 
 // GetStreamTypeDescriptorStreamKeywordToken returns slot 0 of a StreamTypeDescriptorNode.
 func GetStreamTypeDescriptorStreamKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeDescriptorNode)
+	assertType(n, TypeStreamTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetStreamTypeDescriptorStreamTypeParamsNode returns slot 1 of a StreamTypeDescriptorNode.
 func GetStreamTypeDescriptorStreamTypeParamsNode(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeDescriptorNode)
+	assertType(n, TypeStreamTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetStreamTypeParamsLtToken returns slot 0 of a StreamTypeParamsNode.
 func GetStreamTypeParamsLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeParamsNode)
+	assertType(n, TypeStreamTypeParamsNode)
 	return u.child(n, 0)
 }
 
 // GetStreamTypeParamsLeftTypeDescNode returns slot 1 of a StreamTypeParamsNode.
 func GetStreamTypeParamsLeftTypeDescNode(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeParamsNode)
+	assertType(n, TypeStreamTypeParamsNode)
 	return u.child(n, 1)
 }
 
 // GetStreamTypeParamsCommaToken returns slot 2 of a StreamTypeParamsNode.
 func GetStreamTypeParamsCommaToken(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeParamsNode)
+	assertType(n, TypeStreamTypeParamsNode)
 	return u.child(n, 2)
 }
 
 // GetStreamTypeParamsRightTypeDescNode returns slot 3 of a StreamTypeParamsNode.
 func GetStreamTypeParamsRightTypeDescNode(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeParamsNode)
+	assertType(n, TypeStreamTypeParamsNode)
 	return u.child(n, 3)
 }
 
 // GetStreamTypeParamsGtToken returns slot 4 of a StreamTypeParamsNode.
 func GetStreamTypeParamsGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeStreamTypeParamsNode)
+	assertType(n, TypeStreamTypeParamsNode)
 	return u.child(n, 4)
 }
 
 // GetLetExpressionLetKeyword returns slot 0 of a LetExpressionNode.
 func GetLetExpressionLetKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLetExpressionNode)
+	assertType(n, TypeLetExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetLetExpressionLetVarDeclarations returns slot 1 of a LetExpressionNode.
 func GetLetExpressionLetVarDeclarations(u *Unit, n Node) Node {
-	checkType(n, TypeLetExpressionNode)
+	assertType(n, TypeLetExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetLetExpressionInKeyword returns slot 2 of a LetExpressionNode.
 func GetLetExpressionInKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLetExpressionNode)
+	assertType(n, TypeLetExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetLetExpressionExpression returns slot 3 of a LetExpressionNode.
 func GetLetExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeLetExpressionNode)
+	assertType(n, TypeLetExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetLetVariableDeclarationAnnotations returns slot 0 of a LetVariableDeclarationNode.
 func GetLetVariableDeclarationAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeLetVariableDeclarationNode)
+	assertType(n, TypeLetVariableDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetLetVariableDeclarationTypedBindingPattern returns slot 1 of a LetVariableDeclarationNode.
 func GetLetVariableDeclarationTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeLetVariableDeclarationNode)
+	assertType(n, TypeLetVariableDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetLetVariableDeclarationEqualsToken returns slot 2 of a LetVariableDeclarationNode.
 func GetLetVariableDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeLetVariableDeclarationNode)
+	assertType(n, TypeLetVariableDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetLetVariableDeclarationExpression returns slot 3 of a LetVariableDeclarationNode.
 func GetLetVariableDeclarationExpression(u *Unit, n Node) Node {
-	checkType(n, TypeLetVariableDeclarationNode)
+	assertType(n, TypeLetVariableDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetTemplateExpressionType returns slot 0 of a TemplateExpressionNode.
 func GetTemplateExpressionType(u *Unit, n Node) Node {
-	checkType(n, TypeTemplateExpressionNode)
+	assertType(n, TypeTemplateExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetTemplateExpressionStartBacktick returns slot 1 of a TemplateExpressionNode.
 func GetTemplateExpressionStartBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeTemplateExpressionNode)
+	assertType(n, TypeTemplateExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetTemplateExpressionContent returns slot 2 of a TemplateExpressionNode.
 func GetTemplateExpressionContent(u *Unit, n Node) Node {
-	checkType(n, TypeTemplateExpressionNode)
+	assertType(n, TypeTemplateExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetTemplateExpressionEndBacktick returns slot 3 of a TemplateExpressionNode.
 func GetTemplateExpressionEndBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeTemplateExpressionNode)
+	assertType(n, TypeTemplateExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetXMLElementStartTag returns slot 0 of a XMLElementNode.
 func GetXMLElementStartTag(u *Unit, n Node) Node {
-	checkType(n, TypeXMLElementNode)
+	assertType(n, TypeXMLElementNode)
 	return u.child(n, 0)
 }
 
 // GetXMLElementContent returns slot 1 of a XMLElementNode.
 func GetXMLElementContent(u *Unit, n Node) Node {
-	checkType(n, TypeXMLElementNode)
+	assertType(n, TypeXMLElementNode)
 	return u.child(n, 1)
 }
 
 // GetXMLElementEndTag returns slot 2 of a XMLElementNode.
 func GetXMLElementEndTag(u *Unit, n Node) Node {
-	checkType(n, TypeXMLElementNode)
+	assertType(n, TypeXMLElementNode)
 	return u.child(n, 2)
 }
 
 // GetXMLStartTagLtToken returns slot 0 of a XMLStartTagNode.
 func GetXMLStartTagLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStartTagNode)
+	assertType(n, TypeXMLStartTagNode)
 	return u.child(n, 0)
 }
 
 // GetXMLStartTagName returns slot 1 of a XMLStartTagNode.
 func GetXMLStartTagName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStartTagNode)
+	assertType(n, TypeXMLStartTagNode)
 	return u.child(n, 1)
 }
 
 // GetXMLStartTagAttributes returns slot 2 of a XMLStartTagNode.
 func GetXMLStartTagAttributes(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStartTagNode)
+	assertType(n, TypeXMLStartTagNode)
 	return u.child(n, 2)
 }
 
 // GetXMLStartTagGtToken returns slot 3 of a XMLStartTagNode.
 func GetXMLStartTagGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStartTagNode)
+	assertType(n, TypeXMLStartTagNode)
 	return u.child(n, 3)
 }
 
 // GetXMLEndTagLtToken returns slot 0 of a XMLEndTagNode.
 func GetXMLEndTagLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEndTagNode)
+	assertType(n, TypeXMLEndTagNode)
 	return u.child(n, 0)
 }
 
 // GetXMLEndTagSlashToken returns slot 1 of a XMLEndTagNode.
 func GetXMLEndTagSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEndTagNode)
+	assertType(n, TypeXMLEndTagNode)
 	return u.child(n, 1)
 }
 
 // GetXMLEndTagName returns slot 2 of a XMLEndTagNode.
 func GetXMLEndTagName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEndTagNode)
+	assertType(n, TypeXMLEndTagNode)
 	return u.child(n, 2)
 }
 
 // GetXMLEndTagGtToken returns slot 3 of a XMLEndTagNode.
 func GetXMLEndTagGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEndTagNode)
+	assertType(n, TypeXMLEndTagNode)
 	return u.child(n, 3)
 }
 
 // GetXMLSimpleNameName returns slot 0 of a XMLSimpleNameNode.
 func GetXMLSimpleNameName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLSimpleNameNode)
+	assertType(n, TypeXMLSimpleNameNode)
 	return u.child(n, 0)
 }
 
 // GetXMLQualifiedNamePrefix returns slot 0 of a XMLQualifiedNameNode.
 func GetXMLQualifiedNamePrefix(u *Unit, n Node) Node {
-	checkType(n, TypeXMLQualifiedNameNode)
+	assertType(n, TypeXMLQualifiedNameNode)
 	return u.child(n, 0)
 }
 
 // GetXMLQualifiedNameColon returns slot 1 of a XMLQualifiedNameNode.
 func GetXMLQualifiedNameColon(u *Unit, n Node) Node {
-	checkType(n, TypeXMLQualifiedNameNode)
+	assertType(n, TypeXMLQualifiedNameNode)
 	return u.child(n, 1)
 }
 
 // GetXMLQualifiedNameName returns slot 2 of a XMLQualifiedNameNode.
 func GetXMLQualifiedNameName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLQualifiedNameNode)
+	assertType(n, TypeXMLQualifiedNameNode)
 	return u.child(n, 2)
 }
 
 // GetXMLEmptyElementLtToken returns slot 0 of a XMLEmptyElementNode.
 func GetXMLEmptyElementLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEmptyElementNode)
+	assertType(n, TypeXMLEmptyElementNode)
 	return u.child(n, 0)
 }
 
 // GetXMLEmptyElementName returns slot 1 of a XMLEmptyElementNode.
 func GetXMLEmptyElementName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEmptyElementNode)
+	assertType(n, TypeXMLEmptyElementNode)
 	return u.child(n, 1)
 }
 
 // GetXMLEmptyElementAttributes returns slot 2 of a XMLEmptyElementNode.
 func GetXMLEmptyElementAttributes(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEmptyElementNode)
+	assertType(n, TypeXMLEmptyElementNode)
 	return u.child(n, 2)
 }
 
 // GetXMLEmptyElementSlashToken returns slot 3 of a XMLEmptyElementNode.
 func GetXMLEmptyElementSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEmptyElementNode)
+	assertType(n, TypeXMLEmptyElementNode)
 	return u.child(n, 3)
 }
 
 // GetXMLEmptyElementGtToken returns slot 4 of a XMLEmptyElementNode.
 func GetXMLEmptyElementGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLEmptyElementNode)
+	assertType(n, TypeXMLEmptyElementNode)
 	return u.child(n, 4)
 }
 
 // GetInterpolationInterpolationStartToken returns slot 0 of a InterpolationNode.
 func GetInterpolationInterpolationStartToken(u *Unit, n Node) Node {
-	checkType(n, TypeInterpolationNode)
+	assertType(n, TypeInterpolationNode)
 	return u.child(n, 0)
 }
 
 // GetInterpolationExpression returns slot 1 of a InterpolationNode.
 func GetInterpolationExpression(u *Unit, n Node) Node {
-	checkType(n, TypeInterpolationNode)
+	assertType(n, TypeInterpolationNode)
 	return u.child(n, 1)
 }
 
 // GetInterpolationInterpolationEndToken returns slot 2 of a InterpolationNode.
 func GetInterpolationInterpolationEndToken(u *Unit, n Node) Node {
-	checkType(n, TypeInterpolationNode)
+	assertType(n, TypeInterpolationNode)
 	return u.child(n, 2)
 }
 
 // GetXMLTextContent returns slot 0 of a XMLTextNode.
 func GetXMLTextContent(u *Unit, n Node) Node {
-	checkType(n, TypeXMLTextNode)
+	assertType(n, TypeXMLTextNode)
 	return u.child(n, 0)
 }
 
 // GetXMLAttributeAttributeName returns slot 0 of a XMLAttributeNode.
 func GetXMLAttributeAttributeName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeNode)
+	assertType(n, TypeXMLAttributeNode)
 	return u.child(n, 0)
 }
 
 // GetXMLAttributeEqualToken returns slot 1 of a XMLAttributeNode.
 func GetXMLAttributeEqualToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeNode)
+	assertType(n, TypeXMLAttributeNode)
 	return u.child(n, 1)
 }
 
 // GetXMLAttributeValue returns slot 2 of a XMLAttributeNode.
 func GetXMLAttributeValue(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeNode)
+	assertType(n, TypeXMLAttributeNode)
 	return u.child(n, 2)
 }
 
 // GetXMLAttributeValueStartQuote returns slot 0 of a XMLAttributeValue.
 func GetXMLAttributeValueStartQuote(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeValue)
+	assertType(n, TypeXMLAttributeValue)
 	return u.child(n, 0)
 }
 
 // GetXMLAttributeValueValue returns slot 1 of a XMLAttributeValue.
 func GetXMLAttributeValueValue(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeValue)
+	assertType(n, TypeXMLAttributeValue)
 	return u.child(n, 1)
 }
 
 // GetXMLAttributeValueEndQuote returns slot 2 of a XMLAttributeValue.
 func GetXMLAttributeValueEndQuote(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAttributeValue)
+	assertType(n, TypeXMLAttributeValue)
 	return u.child(n, 2)
 }
 
 // GetXMLCommentCommentStart returns slot 0 of a XMLComment.
 func GetXMLCommentCommentStart(u *Unit, n Node) Node {
-	checkType(n, TypeXMLComment)
+	assertType(n, TypeXMLComment)
 	return u.child(n, 0)
 }
 
 // GetXMLCommentContent returns slot 1 of a XMLComment.
 func GetXMLCommentContent(u *Unit, n Node) Node {
-	checkType(n, TypeXMLComment)
+	assertType(n, TypeXMLComment)
 	return u.child(n, 1)
 }
 
 // GetXMLCommentCommentEnd returns slot 2 of a XMLComment.
 func GetXMLCommentCommentEnd(u *Unit, n Node) Node {
-	checkType(n, TypeXMLComment)
+	assertType(n, TypeXMLComment)
 	return u.child(n, 2)
 }
 
 // GetXMLCDATACdataStart returns slot 0 of a XMLCDATANode.
 func GetXMLCDATACdataStart(u *Unit, n Node) Node {
-	checkType(n, TypeXMLCDATANode)
+	assertType(n, TypeXMLCDATANode)
 	return u.child(n, 0)
 }
 
 // GetXMLCDATAContent returns slot 1 of a XMLCDATANode.
 func GetXMLCDATAContent(u *Unit, n Node) Node {
-	checkType(n, TypeXMLCDATANode)
+	assertType(n, TypeXMLCDATANode)
 	return u.child(n, 1)
 }
 
 // GetXMLCDATACdataEnd returns slot 2 of a XMLCDATANode.
 func GetXMLCDATACdataEnd(u *Unit, n Node) Node {
-	checkType(n, TypeXMLCDATANode)
+	assertType(n, TypeXMLCDATANode)
 	return u.child(n, 2)
 }
 
 // GetXMLProcessingInstructionPiStart returns slot 0 of a XMLProcessingInstruction.
 func GetXMLProcessingInstructionPiStart(u *Unit, n Node) Node {
-	checkType(n, TypeXMLProcessingInstruction)
+	assertType(n, TypeXMLProcessingInstruction)
 	return u.child(n, 0)
 }
 
 // GetXMLProcessingInstructionTarget returns slot 1 of a XMLProcessingInstruction.
 func GetXMLProcessingInstructionTarget(u *Unit, n Node) Node {
-	checkType(n, TypeXMLProcessingInstruction)
+	assertType(n, TypeXMLProcessingInstruction)
 	return u.child(n, 1)
 }
 
 // GetXMLProcessingInstructionData returns slot 2 of a XMLProcessingInstruction.
 func GetXMLProcessingInstructionData(u *Unit, n Node) Node {
-	checkType(n, TypeXMLProcessingInstruction)
+	assertType(n, TypeXMLProcessingInstruction)
 	return u.child(n, 2)
 }
 
 // GetXMLProcessingInstructionPiEnd returns slot 3 of a XMLProcessingInstruction.
 func GetXMLProcessingInstructionPiEnd(u *Unit, n Node) Node {
-	checkType(n, TypeXMLProcessingInstruction)
+	assertType(n, TypeXMLProcessingInstruction)
 	return u.child(n, 3)
 }
 
 // GetTableTypeDescriptorTableKeywordToken returns slot 0 of a TableTypeDescriptorNode.
 func GetTableTypeDescriptorTableKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeTableTypeDescriptorNode)
+	assertType(n, TypeTableTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetTableTypeDescriptorRowTypeParameterNode returns slot 1 of a TableTypeDescriptorNode.
 func GetTableTypeDescriptorRowTypeParameterNode(u *Unit, n Node) Node {
-	checkType(n, TypeTableTypeDescriptorNode)
+	assertType(n, TypeTableTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetTableTypeDescriptorKeyConstraintNode returns slot 2 of a TableTypeDescriptorNode.
 func GetTableTypeDescriptorKeyConstraintNode(u *Unit, n Node) Node {
-	checkType(n, TypeTableTypeDescriptorNode)
+	assertType(n, TypeTableTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetTypeParameterLtToken returns slot 0 of a TypeParameterNode.
 func GetTypeParameterLtToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeParameterNode)
+	assertType(n, TypeTypeParameterNode)
 	return u.child(n, 0)
 }
 
 // GetTypeParameterTypeNode returns slot 1 of a TypeParameterNode.
 func GetTypeParameterTypeNode(u *Unit, n Node) Node {
-	checkType(n, TypeTypeParameterNode)
+	assertType(n, TypeTypeParameterNode)
 	return u.child(n, 1)
 }
 
 // GetTypeParameterGtToken returns slot 2 of a TypeParameterNode.
 func GetTypeParameterGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeTypeParameterNode)
+	assertType(n, TypeTypeParameterNode)
 	return u.child(n, 2)
 }
 
 // GetKeyTypeConstraintKeyKeywordToken returns slot 0 of a KeyTypeConstraintNode.
 func GetKeyTypeConstraintKeyKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeKeyTypeConstraintNode)
+	assertType(n, TypeKeyTypeConstraintNode)
 	return u.child(n, 0)
 }
 
 // GetKeyTypeConstraintTypeParameterNode returns slot 1 of a KeyTypeConstraintNode.
 func GetKeyTypeConstraintTypeParameterNode(u *Unit, n Node) Node {
-	checkType(n, TypeKeyTypeConstraintNode)
+	assertType(n, TypeKeyTypeConstraintNode)
 	return u.child(n, 1)
 }
 
 // GetFunctionTypeDescriptorQualifierList returns slot 0 of a FunctionTypeDescriptorNode.
 func GetFunctionTypeDescriptorQualifierList(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionTypeDescriptorNode)
+	assertType(n, TypeFunctionTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetFunctionTypeDescriptorFunctionKeyword returns slot 1 of a FunctionTypeDescriptorNode.
 func GetFunctionTypeDescriptorFunctionKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionTypeDescriptorNode)
+	assertType(n, TypeFunctionTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetFunctionTypeDescriptorFunctionSignature returns slot 2 of a FunctionTypeDescriptorNode.
 func GetFunctionTypeDescriptorFunctionSignature(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionTypeDescriptorNode)
+	assertType(n, TypeFunctionTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetFunctionSignatureOpenParenToken returns slot 0 of a FunctionSignatureNode.
 func GetFunctionSignatureOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionSignatureNode)
+	assertType(n, TypeFunctionSignatureNode)
 	return u.child(n, 0)
 }
 
 // GetFunctionSignatureParameters returns slot 1 of a FunctionSignatureNode.
 func GetFunctionSignatureParameters(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionSignatureNode)
+	assertType(n, TypeFunctionSignatureNode)
 	return u.child(n, 1)
 }
 
 // GetFunctionSignatureCloseParenToken returns slot 2 of a FunctionSignatureNode.
 func GetFunctionSignatureCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionSignatureNode)
+	assertType(n, TypeFunctionSignatureNode)
 	return u.child(n, 2)
 }
 
 // GetFunctionSignatureReturnTypeDesc returns slot 3 of a FunctionSignatureNode.
 func GetFunctionSignatureReturnTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeFunctionSignatureNode)
+	assertType(n, TypeFunctionSignatureNode)
 	return u.child(n, 3)
 }
 
 // GetExplicitAnonymousFunctionExpressionAnnotations returns slot 0 of a ExplicitAnonymousFunctionExpressionNode.
 func GetExplicitAnonymousFunctionExpressionAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeExplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetExplicitAnonymousFunctionExpressionQualifierList returns slot 1 of a ExplicitAnonymousFunctionExpressionNode.
 func GetExplicitAnonymousFunctionExpressionQualifierList(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeExplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetExplicitAnonymousFunctionExpressionFunctionKeyword returns slot 2 of a ExplicitAnonymousFunctionExpressionNode.
 func GetExplicitAnonymousFunctionExpressionFunctionKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeExplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetExplicitAnonymousFunctionExpressionFunctionSignature returns slot 3 of a ExplicitAnonymousFunctionExpressionNode.
 func GetExplicitAnonymousFunctionExpressionFunctionSignature(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeExplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetExplicitAnonymousFunctionExpressionFunctionBody returns slot 4 of a ExplicitAnonymousFunctionExpressionNode.
 func GetExplicitAnonymousFunctionExpressionFunctionBody(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeExplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetExpressionFunctionBodyRightDoubleArrow returns slot 0 of a ExpressionFunctionBodyNode.
 func GetExpressionFunctionBodyRightDoubleArrow(u *Unit, n Node) Node {
-	checkType(n, TypeExpressionFunctionBodyNode)
+	assertType(n, TypeExpressionFunctionBodyNode)
 	return u.child(n, 0)
 }
 
 // GetExpressionFunctionBodyExpression returns slot 1 of a ExpressionFunctionBodyNode.
 func GetExpressionFunctionBodyExpression(u *Unit, n Node) Node {
-	checkType(n, TypeExpressionFunctionBodyNode)
+	assertType(n, TypeExpressionFunctionBodyNode)
 	return u.child(n, 1)
 }
 
 // GetExpressionFunctionBodySemicolon returns slot 2 of a ExpressionFunctionBodyNode.
 func GetExpressionFunctionBodySemicolon(u *Unit, n Node) Node {
-	checkType(n, TypeExpressionFunctionBodyNode)
+	assertType(n, TypeExpressionFunctionBodyNode)
 	return u.child(n, 2)
 }
 
 // GetTupleTypeDescriptorOpenBracketToken returns slot 0 of a TupleTypeDescriptorNode.
 func GetTupleTypeDescriptorOpenBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeTupleTypeDescriptorNode)
+	assertType(n, TypeTupleTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetTupleTypeDescriptorMemberTypeDesc returns slot 1 of a TupleTypeDescriptorNode.
 func GetTupleTypeDescriptorMemberTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeTupleTypeDescriptorNode)
+	assertType(n, TypeTupleTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetTupleTypeDescriptorCloseBracketToken returns slot 2 of a TupleTypeDescriptorNode.
 func GetTupleTypeDescriptorCloseBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeTupleTypeDescriptorNode)
+	assertType(n, TypeTupleTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetParenthesisedTypeDescriptorOpenParenToken returns slot 0 of a ParenthesisedTypeDescriptorNode.
 func GetParenthesisedTypeDescriptorOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesisedTypeDescriptorNode)
+	assertType(n, TypeParenthesisedTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetParenthesisedTypeDescriptorTypedesc returns slot 1 of a ParenthesisedTypeDescriptorNode.
 func GetParenthesisedTypeDescriptorTypedesc(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesisedTypeDescriptorNode)
+	assertType(n, TypeParenthesisedTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetParenthesisedTypeDescriptorCloseParenToken returns slot 2 of a ParenthesisedTypeDescriptorNode.
 func GetParenthesisedTypeDescriptorCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesisedTypeDescriptorNode)
+	assertType(n, TypeParenthesisedTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetExplicitNewExpressionNewKeyword returns slot 0 of a ExplicitNewExpressionNode.
 func GetExplicitNewExpressionNewKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitNewExpressionNode)
+	assertType(n, TypeExplicitNewExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetExplicitNewExpressionTypeDescriptor returns slot 1 of a ExplicitNewExpressionNode.
 func GetExplicitNewExpressionTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitNewExpressionNode)
+	assertType(n, TypeExplicitNewExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetExplicitNewExpressionParenthesizedArgList returns slot 2 of a ExplicitNewExpressionNode.
 func GetExplicitNewExpressionParenthesizedArgList(u *Unit, n Node) Node {
-	checkType(n, TypeExplicitNewExpressionNode)
+	assertType(n, TypeExplicitNewExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetImplicitNewExpressionNewKeyword returns slot 0 of a ImplicitNewExpressionNode.
 func GetImplicitNewExpressionNewKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitNewExpressionNode)
+	assertType(n, TypeImplicitNewExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetImplicitNewExpressionParenthesizedArgList returns slot 1 of a ImplicitNewExpressionNode.
 func GetImplicitNewExpressionParenthesizedArgList(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitNewExpressionNode)
+	assertType(n, TypeImplicitNewExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetParenthesizedArgListOpenParenToken returns slot 0 of a ParenthesizedArgList.
 func GetParenthesizedArgListOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesizedArgList)
+	assertType(n, TypeParenthesizedArgList)
 	return u.child(n, 0)
 }
 
 // GetParenthesizedArgListArguments returns slot 1 of a ParenthesizedArgList.
 func GetParenthesizedArgListArguments(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesizedArgList)
+	assertType(n, TypeParenthesizedArgList)
 	return u.child(n, 1)
 }
 
 // GetParenthesizedArgListCloseParenToken returns slot 2 of a ParenthesizedArgList.
 func GetParenthesizedArgListCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeParenthesizedArgList)
+	assertType(n, TypeParenthesizedArgList)
 	return u.child(n, 2)
 }
 
 // GetQueryConstructTypeKeyword returns slot 0 of a QueryConstructTypeNode.
 func GetQueryConstructTypeKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeQueryConstructTypeNode)
+	assertType(n, TypeQueryConstructTypeNode)
 	return u.child(n, 0)
 }
 
 // GetQueryConstructTypeKeySpecifier returns slot 1 of a QueryConstructTypeNode.
 func GetQueryConstructTypeKeySpecifier(u *Unit, n Node) Node {
-	checkType(n, TypeQueryConstructTypeNode)
+	assertType(n, TypeQueryConstructTypeNode)
 	return u.child(n, 1)
 }
 
 // GetFromClauseFromKeyword returns slot 0 of a FromClauseNode.
 func GetFromClauseFromKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFromClauseNode)
+	assertType(n, TypeFromClauseNode)
 	return u.child(n, 0)
 }
 
 // GetFromClauseTypedBindingPattern returns slot 1 of a FromClauseNode.
 func GetFromClauseTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeFromClauseNode)
+	assertType(n, TypeFromClauseNode)
 	return u.child(n, 1)
 }
 
 // GetFromClauseInKeyword returns slot 2 of a FromClauseNode.
 func GetFromClauseInKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFromClauseNode)
+	assertType(n, TypeFromClauseNode)
 	return u.child(n, 2)
 }
 
 // GetFromClauseExpression returns slot 3 of a FromClauseNode.
 func GetFromClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeFromClauseNode)
+	assertType(n, TypeFromClauseNode)
 	return u.child(n, 3)
 }
 
 // GetWhereClauseWhereKeyword returns slot 0 of a WhereClauseNode.
 func GetWhereClauseWhereKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeWhereClauseNode)
+	assertType(n, TypeWhereClauseNode)
 	return u.child(n, 0)
 }
 
 // GetWhereClauseExpression returns slot 1 of a WhereClauseNode.
 func GetWhereClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeWhereClauseNode)
+	assertType(n, TypeWhereClauseNode)
 	return u.child(n, 1)
 }
 
 // GetLetClauseLetKeyword returns slot 0 of a LetClauseNode.
 func GetLetClauseLetKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLetClauseNode)
+	assertType(n, TypeLetClauseNode)
 	return u.child(n, 0)
 }
 
 // GetLetClauseLetVarDeclarations returns slot 1 of a LetClauseNode.
 func GetLetClauseLetVarDeclarations(u *Unit, n Node) Node {
-	checkType(n, TypeLetClauseNode)
+	assertType(n, TypeLetClauseNode)
 	return u.child(n, 1)
 }
 
 // GetJoinClauseOuterKeyword returns slot 0 of a JoinClauseNode.
 func GetJoinClauseOuterKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 0)
 }
 
 // GetJoinClauseJoinKeyword returns slot 1 of a JoinClauseNode.
 func GetJoinClauseJoinKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 1)
 }
 
 // GetJoinClauseTypedBindingPattern returns slot 2 of a JoinClauseNode.
 func GetJoinClauseTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 2)
 }
 
 // GetJoinClauseInKeyword returns slot 3 of a JoinClauseNode.
 func GetJoinClauseInKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 3)
 }
 
 // GetJoinClauseExpression returns slot 4 of a JoinClauseNode.
 func GetJoinClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 4)
 }
 
 // GetJoinClauseJoinOnCondition returns slot 5 of a JoinClauseNode.
 func GetJoinClauseJoinOnCondition(u *Unit, n Node) Node {
-	checkType(n, TypeJoinClauseNode)
+	assertType(n, TypeJoinClauseNode)
 	return u.child(n, 5)
 }
 
 // GetOnClauseOnKeyword returns slot 0 of a OnClauseNode.
 func GetOnClauseOnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnClauseNode)
+	assertType(n, TypeOnClauseNode)
 	return u.child(n, 0)
 }
 
 // GetOnClauseOnExpression returns slot 1 of a OnClauseNode.
 func GetOnClauseOnExpression(u *Unit, n Node) Node {
-	checkType(n, TypeOnClauseNode)
+	assertType(n, TypeOnClauseNode)
 	return u.child(n, 1)
 }
 
 // GetOnClauseEqualsKeyword returns slot 2 of a OnClauseNode.
 func GetOnClauseEqualsKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnClauseNode)
+	assertType(n, TypeOnClauseNode)
 	return u.child(n, 2)
 }
 
 // GetOnClauseEqualsExpression returns slot 3 of a OnClauseNode.
 func GetOnClauseEqualsExpression(u *Unit, n Node) Node {
-	checkType(n, TypeOnClauseNode)
+	assertType(n, TypeOnClauseNode)
 	return u.child(n, 3)
 }
 
 // GetLimitClauseLimitKeyword returns slot 0 of a LimitClauseNode.
 func GetLimitClauseLimitKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeLimitClauseNode)
+	assertType(n, TypeLimitClauseNode)
 	return u.child(n, 0)
 }
 
 // GetLimitClauseExpression returns slot 1 of a LimitClauseNode.
 func GetLimitClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeLimitClauseNode)
+	assertType(n, TypeLimitClauseNode)
 	return u.child(n, 1)
 }
 
 // GetOnConflictClauseOnKeyword returns slot 0 of a OnConflictClauseNode.
 func GetOnConflictClauseOnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnConflictClauseNode)
+	assertType(n, TypeOnConflictClauseNode)
 	return u.child(n, 0)
 }
 
 // GetOnConflictClauseConflictKeyword returns slot 1 of a OnConflictClauseNode.
 func GetOnConflictClauseConflictKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnConflictClauseNode)
+	assertType(n, TypeOnConflictClauseNode)
 	return u.child(n, 1)
 }
 
 // GetOnConflictClauseExpression returns slot 2 of a OnConflictClauseNode.
 func GetOnConflictClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeOnConflictClauseNode)
+	assertType(n, TypeOnConflictClauseNode)
 	return u.child(n, 2)
 }
 
 // GetQueryPipelineFromClause returns slot 0 of a QueryPipelineNode.
 func GetQueryPipelineFromClause(u *Unit, n Node) Node {
-	checkType(n, TypeQueryPipelineNode)
+	assertType(n, TypeQueryPipelineNode)
 	return u.child(n, 0)
 }
 
 // GetQueryPipelineIntermediateClauses returns slot 1 of a QueryPipelineNode.
 func GetQueryPipelineIntermediateClauses(u *Unit, n Node) Node {
-	checkType(n, TypeQueryPipelineNode)
+	assertType(n, TypeQueryPipelineNode)
 	return u.child(n, 1)
 }
 
 // GetSelectClauseSelectKeyword returns slot 0 of a SelectClauseNode.
 func GetSelectClauseSelectKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeSelectClauseNode)
+	assertType(n, TypeSelectClauseNode)
 	return u.child(n, 0)
 }
 
 // GetSelectClauseExpression returns slot 1 of a SelectClauseNode.
 func GetSelectClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeSelectClauseNode)
+	assertType(n, TypeSelectClauseNode)
 	return u.child(n, 1)
 }
 
 // GetCollectClauseCollectKeyword returns slot 0 of a CollectClauseNode.
 func GetCollectClauseCollectKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeCollectClauseNode)
+	assertType(n, TypeCollectClauseNode)
 	return u.child(n, 0)
 }
 
 // GetCollectClauseExpression returns slot 1 of a CollectClauseNode.
 func GetCollectClauseExpression(u *Unit, n Node) Node {
-	checkType(n, TypeCollectClauseNode)
+	assertType(n, TypeCollectClauseNode)
 	return u.child(n, 1)
 }
 
 // GetQueryExpressionQueryConstructType returns slot 0 of a QueryExpressionNode.
 func GetQueryExpressionQueryConstructType(u *Unit, n Node) Node {
-	checkType(n, TypeQueryExpressionNode)
+	assertType(n, TypeQueryExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetQueryExpressionQueryPipeline returns slot 1 of a QueryExpressionNode.
 func GetQueryExpressionQueryPipeline(u *Unit, n Node) Node {
-	checkType(n, TypeQueryExpressionNode)
+	assertType(n, TypeQueryExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetQueryExpressionResultClause returns slot 2 of a QueryExpressionNode.
 func GetQueryExpressionResultClause(u *Unit, n Node) Node {
-	checkType(n, TypeQueryExpressionNode)
+	assertType(n, TypeQueryExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetQueryExpressionOnConflictClause returns slot 3 of a QueryExpressionNode.
 func GetQueryExpressionOnConflictClause(u *Unit, n Node) Node {
-	checkType(n, TypeQueryExpressionNode)
+	assertType(n, TypeQueryExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetQueryActionQueryPipeline returns slot 0 of a QueryActionNode.
 func GetQueryActionQueryPipeline(u *Unit, n Node) Node {
-	checkType(n, TypeQueryActionNode)
+	assertType(n, TypeQueryActionNode)
 	return u.child(n, 0)
 }
 
 // GetQueryActionDoKeyword returns slot 1 of a QueryActionNode.
 func GetQueryActionDoKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeQueryActionNode)
+	assertType(n, TypeQueryActionNode)
 	return u.child(n, 1)
 }
 
 // GetQueryActionBlockStatement returns slot 2 of a QueryActionNode.
 func GetQueryActionBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeQueryActionNode)
+	assertType(n, TypeQueryActionNode)
 	return u.child(n, 2)
 }
 
 // GetIntersectionTypeDescriptorLeftTypeDesc returns slot 0 of a IntersectionTypeDescriptorNode.
 func GetIntersectionTypeDescriptorLeftTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeIntersectionTypeDescriptorNode)
+	assertType(n, TypeIntersectionTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetIntersectionTypeDescriptorBitwiseAndToken returns slot 1 of a IntersectionTypeDescriptorNode.
 func GetIntersectionTypeDescriptorBitwiseAndToken(u *Unit, n Node) Node {
-	checkType(n, TypeIntersectionTypeDescriptorNode)
+	assertType(n, TypeIntersectionTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetIntersectionTypeDescriptorRightTypeDesc returns slot 2 of a IntersectionTypeDescriptorNode.
 func GetIntersectionTypeDescriptorRightTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeIntersectionTypeDescriptorNode)
+	assertType(n, TypeIntersectionTypeDescriptorNode)
 	return u.child(n, 2)
 }
 
 // GetImplicitAnonymousFunctionParametersOpenParenToken returns slot 0 of a ImplicitAnonymousFunctionParameters.
 func GetImplicitAnonymousFunctionParametersOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionParameters)
+	assertType(n, TypeImplicitAnonymousFunctionParameters)
 	return u.child(n, 0)
 }
 
 // GetImplicitAnonymousFunctionParametersParameters returns slot 1 of a ImplicitAnonymousFunctionParameters.
 func GetImplicitAnonymousFunctionParametersParameters(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionParameters)
+	assertType(n, TypeImplicitAnonymousFunctionParameters)
 	return u.child(n, 1)
 }
 
 // GetImplicitAnonymousFunctionParametersCloseParenToken returns slot 2 of a ImplicitAnonymousFunctionParameters.
 func GetImplicitAnonymousFunctionParametersCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionParameters)
+	assertType(n, TypeImplicitAnonymousFunctionParameters)
 	return u.child(n, 2)
 }
 
 // GetImplicitAnonymousFunctionExpressionParams returns slot 0 of a ImplicitAnonymousFunctionExpressionNode.
 func GetImplicitAnonymousFunctionExpressionParams(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeImplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetImplicitAnonymousFunctionExpressionRightDoubleArrow returns slot 1 of a ImplicitAnonymousFunctionExpressionNode.
 func GetImplicitAnonymousFunctionExpressionRightDoubleArrow(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeImplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetImplicitAnonymousFunctionExpressionExpression returns slot 2 of a ImplicitAnonymousFunctionExpressionNode.
 func GetImplicitAnonymousFunctionExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	assertType(n, TypeImplicitAnonymousFunctionExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetStartActionAnnotations returns slot 0 of a StartActionNode.
 func GetStartActionAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeStartActionNode)
+	assertType(n, TypeStartActionNode)
 	return u.child(n, 0)
 }
 
 // GetStartActionStartKeyword returns slot 1 of a StartActionNode.
 func GetStartActionStartKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeStartActionNode)
+	assertType(n, TypeStartActionNode)
 	return u.child(n, 1)
 }
 
 // GetStartActionExpression returns slot 2 of a StartActionNode.
 func GetStartActionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeStartActionNode)
+	assertType(n, TypeStartActionNode)
 	return u.child(n, 2)
 }
 
 // GetFlushActionFlushKeyword returns slot 0 of a FlushActionNode.
 func GetFlushActionFlushKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeFlushActionNode)
+	assertType(n, TypeFlushActionNode)
 	return u.child(n, 0)
 }
 
 // GetFlushActionPeerWorker returns slot 1 of a FlushActionNode.
 func GetFlushActionPeerWorker(u *Unit, n Node) Node {
-	checkType(n, TypeFlushActionNode)
+	assertType(n, TypeFlushActionNode)
 	return u.child(n, 1)
 }
 
 // GetSingletonTypeDescriptorSimpleContExprNode returns slot 0 of a SingletonTypeDescriptorNode.
 func GetSingletonTypeDescriptorSimpleContExprNode(u *Unit, n Node) Node {
-	checkType(n, TypeSingletonTypeDescriptorNode)
+	assertType(n, TypeSingletonTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetMethodDeclarationMetadata returns slot 0 of a MethodDeclarationNode.
 func GetMethodDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetMethodDeclarationQualifierList returns slot 1 of a MethodDeclarationNode.
 func GetMethodDeclarationQualifierList(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetMethodDeclarationFunctionKeyword returns slot 2 of a MethodDeclarationNode.
 func GetMethodDeclarationFunctionKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetMethodDeclarationMethodName returns slot 3 of a MethodDeclarationNode.
 func GetMethodDeclarationMethodName(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetMethodDeclarationRelativeResourcePath returns slot 4 of a MethodDeclarationNode.
 func GetMethodDeclarationRelativeResourcePath(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetMethodDeclarationMethodSignature returns slot 5 of a MethodDeclarationNode.
 func GetMethodDeclarationMethodSignature(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetMethodDeclarationSemicolon returns slot 6 of a MethodDeclarationNode.
 func GetMethodDeclarationSemicolon(u *Unit, n Node) Node {
-	checkType(n, TypeMethodDeclarationNode)
+	assertType(n, TypeMethodDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetTypedBindingPatternTypeDescriptor returns slot 0 of a TypedBindingPatternNode.
 func GetTypedBindingPatternTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeTypedBindingPatternNode)
+	assertType(n, TypeTypedBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetTypedBindingPatternBindingPattern returns slot 1 of a TypedBindingPatternNode.
 func GetTypedBindingPatternBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeTypedBindingPatternNode)
+	assertType(n, TypeTypedBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetCaptureBindingPatternVariableName returns slot 0 of a CaptureBindingPatternNode.
 func GetCaptureBindingPatternVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeCaptureBindingPatternNode)
+	assertType(n, TypeCaptureBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetWildcardBindingPatternUnderscoreToken returns slot 0 of a WildcardBindingPatternNode.
 func GetWildcardBindingPatternUnderscoreToken(u *Unit, n Node) Node {
-	checkType(n, TypeWildcardBindingPatternNode)
+	assertType(n, TypeWildcardBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetListBindingPatternOpenBracket returns slot 0 of a ListBindingPatternNode.
 func GetListBindingPatternOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListBindingPatternNode)
+	assertType(n, TypeListBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetListBindingPatternBindingPatterns returns slot 1 of a ListBindingPatternNode.
 func GetListBindingPatternBindingPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeListBindingPatternNode)
+	assertType(n, TypeListBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetListBindingPatternCloseBracket returns slot 2 of a ListBindingPatternNode.
 func GetListBindingPatternCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListBindingPatternNode)
+	assertType(n, TypeListBindingPatternNode)
 	return u.child(n, 2)
 }
 
 // GetMappingBindingPatternOpenBrace returns slot 0 of a MappingBindingPatternNode.
 func GetMappingBindingPatternOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMappingBindingPatternNode)
+	assertType(n, TypeMappingBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetMappingBindingPatternFieldBindingPatterns returns slot 1 of a MappingBindingPatternNode.
 func GetMappingBindingPatternFieldBindingPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeMappingBindingPatternNode)
+	assertType(n, TypeMappingBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetMappingBindingPatternCloseBrace returns slot 2 of a MappingBindingPatternNode.
 func GetMappingBindingPatternCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMappingBindingPatternNode)
+	assertType(n, TypeMappingBindingPatternNode)
 	return u.child(n, 2)
 }
 
 // GetFieldBindingPatternFullVariableName returns slot 0 of a FieldBindingPatternFullNode.
 func GetFieldBindingPatternFullVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeFieldBindingPatternFullNode)
+	assertType(n, TypeFieldBindingPatternFullNode)
 	return u.child(n, 0)
 }
 
 // GetFieldBindingPatternFullColon returns slot 1 of a FieldBindingPatternFullNode.
 func GetFieldBindingPatternFullColon(u *Unit, n Node) Node {
-	checkType(n, TypeFieldBindingPatternFullNode)
+	assertType(n, TypeFieldBindingPatternFullNode)
 	return u.child(n, 1)
 }
 
 // GetFieldBindingPatternFullBindingPattern returns slot 2 of a FieldBindingPatternFullNode.
 func GetFieldBindingPatternFullBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeFieldBindingPatternFullNode)
+	assertType(n, TypeFieldBindingPatternFullNode)
 	return u.child(n, 2)
 }
 
 // GetFieldBindingPatternVarnameVariableName returns slot 0 of a FieldBindingPatternVarnameNode.
 func GetFieldBindingPatternVarnameVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeFieldBindingPatternFullNode)
+	assertType(n, TypeFieldBindingPatternFullNode)
 	return u.child(n, 0)
 }
 
 // GetRestBindingPatternEllipsisToken returns slot 0 of a RestBindingPatternNode.
 func GetRestBindingPatternEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeRestBindingPatternNode)
+	assertType(n, TypeRestBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetRestBindingPatternVariableName returns slot 1 of a RestBindingPatternNode.
 func GetRestBindingPatternVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeRestBindingPatternNode)
+	assertType(n, TypeRestBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetErrorBindingPatternErrorKeyword returns slot 0 of a ErrorBindingPatternNode.
 func GetErrorBindingPatternErrorKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeErrorBindingPatternNode)
+	assertType(n, TypeErrorBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetErrorBindingPatternTypeReference returns slot 1 of a ErrorBindingPatternNode.
 func GetErrorBindingPatternTypeReference(u *Unit, n Node) Node {
-	checkType(n, TypeErrorBindingPatternNode)
+	assertType(n, TypeErrorBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetErrorBindingPatternOpenParenthesis returns slot 2 of a ErrorBindingPatternNode.
 func GetErrorBindingPatternOpenParenthesis(u *Unit, n Node) Node {
-	checkType(n, TypeErrorBindingPatternNode)
+	assertType(n, TypeErrorBindingPatternNode)
 	return u.child(n, 2)
 }
 
 // GetErrorBindingPatternArgListBindingPatterns returns slot 3 of a ErrorBindingPatternNode.
 func GetErrorBindingPatternArgListBindingPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeErrorBindingPatternNode)
+	assertType(n, TypeErrorBindingPatternNode)
 	return u.child(n, 3)
 }
 
 // GetErrorBindingPatternCloseParenthesis returns slot 4 of a ErrorBindingPatternNode.
 func GetErrorBindingPatternCloseParenthesis(u *Unit, n Node) Node {
-	checkType(n, TypeErrorBindingPatternNode)
+	assertType(n, TypeErrorBindingPatternNode)
 	return u.child(n, 4)
 }
 
 // GetNamedArgBindingPatternArgName returns slot 0 of a NamedArgBindingPatternNode.
 func GetNamedArgBindingPatternArgName(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgBindingPatternNode)
+	assertType(n, TypeNamedArgBindingPatternNode)
 	return u.child(n, 0)
 }
 
 // GetNamedArgBindingPatternEqualsToken returns slot 1 of a NamedArgBindingPatternNode.
 func GetNamedArgBindingPatternEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgBindingPatternNode)
+	assertType(n, TypeNamedArgBindingPatternNode)
 	return u.child(n, 1)
 }
 
 // GetNamedArgBindingPatternBindingPattern returns slot 2 of a NamedArgBindingPatternNode.
 func GetNamedArgBindingPatternBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgBindingPatternNode)
+	assertType(n, TypeNamedArgBindingPatternNode)
 	return u.child(n, 2)
 }
 
 // GetAsyncSendActionExpression returns slot 0 of a AsyncSendActionNode.
 func GetAsyncSendActionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeAsyncSendActionNode)
+	assertType(n, TypeAsyncSendActionNode)
 	return u.child(n, 0)
 }
 
 // GetAsyncSendActionRightArrowToken returns slot 1 of a AsyncSendActionNode.
 func GetAsyncSendActionRightArrowToken(u *Unit, n Node) Node {
-	checkType(n, TypeAsyncSendActionNode)
+	assertType(n, TypeAsyncSendActionNode)
 	return u.child(n, 1)
 }
 
 // GetAsyncSendActionPeerWorker returns slot 2 of a AsyncSendActionNode.
 func GetAsyncSendActionPeerWorker(u *Unit, n Node) Node {
-	checkType(n, TypeAsyncSendActionNode)
+	assertType(n, TypeAsyncSendActionNode)
 	return u.child(n, 2)
 }
 
 // GetSyncSendActionExpression returns slot 0 of a SyncSendActionNode.
 func GetSyncSendActionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeSyncSendActionNode)
+	assertType(n, TypeSyncSendActionNode)
 	return u.child(n, 0)
 }
 
 // GetSyncSendActionSyncSendToken returns slot 1 of a SyncSendActionNode.
 func GetSyncSendActionSyncSendToken(u *Unit, n Node) Node {
-	checkType(n, TypeSyncSendActionNode)
+	assertType(n, TypeSyncSendActionNode)
 	return u.child(n, 1)
 }
 
 // GetSyncSendActionPeerWorker returns slot 2 of a SyncSendActionNode.
 func GetSyncSendActionPeerWorker(u *Unit, n Node) Node {
-	checkType(n, TypeSyncSendActionNode)
+	assertType(n, TypeSyncSendActionNode)
 	return u.child(n, 2)
 }
 
 // GetReceiveActionLeftArrow returns slot 0 of a ReceiveActionNode.
 func GetReceiveActionLeftArrow(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveActionNode)
+	assertType(n, TypeReceiveActionNode)
 	return u.child(n, 0)
 }
 
 // GetReceiveActionReceiveWorkers returns slot 1 of a ReceiveActionNode.
 func GetReceiveActionReceiveWorkers(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveActionNode)
+	assertType(n, TypeReceiveActionNode)
 	return u.child(n, 1)
 }
 
 // GetReceiveFieldsOpenBrace returns slot 0 of a ReceiveFieldsNode.
 func GetReceiveFieldsOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldsNode)
+	assertType(n, TypeReceiveFieldsNode)
 	return u.child(n, 0)
 }
 
 // GetReceiveFieldsReceiveFields returns slot 1 of a ReceiveFieldsNode.
 func GetReceiveFieldsReceiveFields(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldsNode)
+	assertType(n, TypeReceiveFieldsNode)
 	return u.child(n, 1)
 }
 
 // GetReceiveFieldsCloseBrace returns slot 2 of a ReceiveFieldsNode.
 func GetReceiveFieldsCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldsNode)
+	assertType(n, TypeReceiveFieldsNode)
 	return u.child(n, 2)
 }
 
 // GetAlternateReceiveWorkers returns slot 0 of a AlternateReceiveNode.
 func GetAlternateReceiveWorkers(u *Unit, n Node) Node {
-	checkType(n, TypeAlternateReceiveNode)
+	assertType(n, TypeAlternateReceiveNode)
 	return u.child(n, 0)
 }
 
 // GetRestDescriptorTypeDescriptor returns slot 0 of a RestDescriptorNode.
 func GetRestDescriptorTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeRestDescriptorNode)
+	assertType(n, TypeRestDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetRestDescriptorEllipsisToken returns slot 1 of a RestDescriptorNode.
 func GetRestDescriptorEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeRestDescriptorNode)
+	assertType(n, TypeRestDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetDoubleGTTokenOpenGTToken returns slot 0 of a DoubleGTTokenNode.
 func GetDoubleGTTokenOpenGTToken(u *Unit, n Node) Node {
-	checkType(n, TypeDoubleGTTokenNode)
+	assertType(n, TypeDoubleGTTokenNode)
 	return u.child(n, 0)
 }
 
 // GetDoubleGTTokenEndGTToken returns slot 1 of a DoubleGTTokenNode.
 func GetDoubleGTTokenEndGTToken(u *Unit, n Node) Node {
-	checkType(n, TypeDoubleGTTokenNode)
+	assertType(n, TypeDoubleGTTokenNode)
 	return u.child(n, 1)
 }
 
 // GetTrippleGTTokenOpenGTToken returns slot 0 of a TrippleGTTokenNode.
 func GetTrippleGTTokenOpenGTToken(u *Unit, n Node) Node {
-	checkType(n, TypeTrippleGTTokenNode)
+	assertType(n, TypeTrippleGTTokenNode)
 	return u.child(n, 0)
 }
 
 // GetTrippleGTTokenMiddleGTToken returns slot 1 of a TrippleGTTokenNode.
 func GetTrippleGTTokenMiddleGTToken(u *Unit, n Node) Node {
-	checkType(n, TypeTrippleGTTokenNode)
+	assertType(n, TypeTrippleGTTokenNode)
 	return u.child(n, 1)
 }
 
 // GetTrippleGTTokenEndGTToken returns slot 2 of a TrippleGTTokenNode.
 func GetTrippleGTTokenEndGTToken(u *Unit, n Node) Node {
-	checkType(n, TypeTrippleGTTokenNode)
+	assertType(n, TypeTrippleGTTokenNode)
 	return u.child(n, 2)
 }
 
 // GetWaitActionWaitKeyword returns slot 0 of a WaitActionNode.
 func GetWaitActionWaitKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeWaitActionNode)
+	assertType(n, TypeWaitActionNode)
 	return u.child(n, 0)
 }
 
 // GetWaitActionWaitFutureExpr returns slot 1 of a WaitActionNode.
 func GetWaitActionWaitFutureExpr(u *Unit, n Node) Node {
-	checkType(n, TypeWaitActionNode)
+	assertType(n, TypeWaitActionNode)
 	return u.child(n, 1)
 }
 
 // GetWaitFieldsListOpenBrace returns slot 0 of a WaitFieldsListNode.
 func GetWaitFieldsListOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldsListNode)
+	assertType(n, TypeWaitFieldsListNode)
 	return u.child(n, 0)
 }
 
 // GetWaitFieldsListWaitFields returns slot 1 of a WaitFieldsListNode.
 func GetWaitFieldsListWaitFields(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldsListNode)
+	assertType(n, TypeWaitFieldsListNode)
 	return u.child(n, 1)
 }
 
 // GetWaitFieldsListCloseBrace returns slot 2 of a WaitFieldsListNode.
 func GetWaitFieldsListCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldsListNode)
+	assertType(n, TypeWaitFieldsListNode)
 	return u.child(n, 2)
 }
 
 // GetWaitFieldFieldName returns slot 0 of a WaitFieldNode.
 func GetWaitFieldFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldNode)
+	assertType(n, TypeWaitFieldNode)
 	return u.child(n, 0)
 }
 
 // GetWaitFieldColon returns slot 1 of a WaitFieldNode.
 func GetWaitFieldColon(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldNode)
+	assertType(n, TypeWaitFieldNode)
 	return u.child(n, 1)
 }
 
 // GetWaitFieldWaitFutureExpr returns slot 2 of a WaitFieldNode.
 func GetWaitFieldWaitFutureExpr(u *Unit, n Node) Node {
-	checkType(n, TypeWaitFieldNode)
+	assertType(n, TypeWaitFieldNode)
 	return u.child(n, 2)
 }
 
 // GetAnnotAccessExpressionExpression returns slot 0 of a AnnotAccessExpressionNode.
 func GetAnnotAccessExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotAccessExpressionNode)
+	assertType(n, TypeAnnotAccessExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetAnnotAccessExpressionAnnotChainingToken returns slot 1 of a AnnotAccessExpressionNode.
 func GetAnnotAccessExpressionAnnotChainingToken(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotAccessExpressionNode)
+	assertType(n, TypeAnnotAccessExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetAnnotAccessExpressionAnnotTagReference returns slot 2 of a AnnotAccessExpressionNode.
 func GetAnnotAccessExpressionAnnotTagReference(u *Unit, n Node) Node {
-	checkType(n, TypeAnnotAccessExpressionNode)
+	assertType(n, TypeAnnotAccessExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetOptionalFieldAccessExpressionExpression returns slot 0 of a OptionalFieldAccessExpressionNode.
 func GetOptionalFieldAccessExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeOptionalFieldAccessExpressionNode)
+	assertType(n, TypeOptionalFieldAccessExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetOptionalFieldAccessExpressionOptionalChainingToken returns slot 1 of a OptionalFieldAccessExpressionNode.
 func GetOptionalFieldAccessExpressionOptionalChainingToken(u *Unit, n Node) Node {
-	checkType(n, TypeOptionalFieldAccessExpressionNode)
+	assertType(n, TypeOptionalFieldAccessExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetOptionalFieldAccessExpressionFieldName returns slot 2 of a OptionalFieldAccessExpressionNode.
 func GetOptionalFieldAccessExpressionFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeOptionalFieldAccessExpressionNode)
+	assertType(n, TypeOptionalFieldAccessExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetConditionalExpressionLhsExpression returns slot 0 of a ConditionalExpressionNode.
 func GetConditionalExpressionLhsExpression(u *Unit, n Node) Node {
-	checkType(n, TypeConditionalExpressionNode)
+	assertType(n, TypeConditionalExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetConditionalExpressionQuestionMarkToken returns slot 1 of a ConditionalExpressionNode.
 func GetConditionalExpressionQuestionMarkToken(u *Unit, n Node) Node {
-	checkType(n, TypeConditionalExpressionNode)
+	assertType(n, TypeConditionalExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetConditionalExpressionMiddleExpression returns slot 2 of a ConditionalExpressionNode.
 func GetConditionalExpressionMiddleExpression(u *Unit, n Node) Node {
-	checkType(n, TypeConditionalExpressionNode)
+	assertType(n, TypeConditionalExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetConditionalExpressionColonToken returns slot 3 of a ConditionalExpressionNode.
 func GetConditionalExpressionColonToken(u *Unit, n Node) Node {
-	checkType(n, TypeConditionalExpressionNode)
+	assertType(n, TypeConditionalExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetConditionalExpressionEndExpression returns slot 4 of a ConditionalExpressionNode.
 func GetConditionalExpressionEndExpression(u *Unit, n Node) Node {
-	checkType(n, TypeConditionalExpressionNode)
+	assertType(n, TypeConditionalExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetEnumDeclarationMetadata returns slot 0 of a EnumDeclarationNode.
 func GetEnumDeclarationMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetEnumDeclarationQualifier returns slot 1 of a EnumDeclarationNode.
 func GetEnumDeclarationQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetEnumDeclarationEnumKeywordToken returns slot 2 of a EnumDeclarationNode.
 func GetEnumDeclarationEnumKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetEnumDeclarationIdentifier returns slot 3 of a EnumDeclarationNode.
 func GetEnumDeclarationIdentifier(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetEnumDeclarationOpenBraceToken returns slot 4 of a EnumDeclarationNode.
 func GetEnumDeclarationOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 4)
 }
 
 // GetEnumDeclarationEnumMemberList returns slot 5 of a EnumDeclarationNode.
 func GetEnumDeclarationEnumMemberList(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 5)
 }
 
 // GetEnumDeclarationCloseBraceToken returns slot 6 of a EnumDeclarationNode.
 func GetEnumDeclarationCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 6)
 }
 
 // GetEnumDeclarationSemicolonToken returns slot 7 of a EnumDeclarationNode.
 func GetEnumDeclarationSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeEnumDeclarationNode)
+	assertType(n, TypeEnumDeclarationNode)
 	return u.child(n, 7)
 }
 
 // GetEnumMemberMetadata returns slot 0 of a EnumMemberNode.
 func GetEnumMemberMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeEnumMemberNode)
+	assertType(n, TypeEnumMemberNode)
 	return u.child(n, 0)
 }
 
 // GetEnumMemberIdentifier returns slot 1 of a EnumMemberNode.
 func GetEnumMemberIdentifier(u *Unit, n Node) Node {
-	checkType(n, TypeEnumMemberNode)
+	assertType(n, TypeEnumMemberNode)
 	return u.child(n, 1)
 }
 
 // GetEnumMemberEqualToken returns slot 2 of a EnumMemberNode.
 func GetEnumMemberEqualToken(u *Unit, n Node) Node {
-	checkType(n, TypeEnumMemberNode)
+	assertType(n, TypeEnumMemberNode)
 	return u.child(n, 2)
 }
 
 // GetEnumMemberConstExprNode returns slot 3 of a EnumMemberNode.
 func GetEnumMemberConstExprNode(u *Unit, n Node) Node {
-	checkType(n, TypeEnumMemberNode)
+	assertType(n, TypeEnumMemberNode)
 	return u.child(n, 3)
 }
 
 // GetArrayTypeDescriptorMemberTypeDesc returns slot 0 of a ArrayTypeDescriptorNode.
 func GetArrayTypeDescriptorMemberTypeDesc(u *Unit, n Node) Node {
-	checkType(n, TypeArrayTypeDescriptorNode)
+	assertType(n, TypeArrayTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetArrayTypeDescriptorDimensions returns slot 1 of a ArrayTypeDescriptorNode.
 func GetArrayTypeDescriptorDimensions(u *Unit, n Node) Node {
-	checkType(n, TypeArrayTypeDescriptorNode)
+	assertType(n, TypeArrayTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetArrayDimensionOpenBracket returns slot 0 of a ArrayDimensionNode.
 func GetArrayDimensionOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeArrayDimensionNode)
+	assertType(n, TypeArrayDimensionNode)
 	return u.child(n, 0)
 }
 
 // GetArrayDimensionArrayLength returns slot 1 of a ArrayDimensionNode.
 func GetArrayDimensionArrayLength(u *Unit, n Node) Node {
-	checkType(n, TypeArrayDimensionNode)
+	assertType(n, TypeArrayDimensionNode)
 	return u.child(n, 1)
 }
 
 // GetArrayDimensionCloseBracket returns slot 2 of a ArrayDimensionNode.
 func GetArrayDimensionCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeArrayDimensionNode)
+	assertType(n, TypeArrayDimensionNode)
 	return u.child(n, 2)
 }
 
 // GetTransactionStatementTransactionKeyword returns slot 0 of a TransactionStatementNode.
 func GetTransactionStatementTransactionKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTransactionStatementNode)
+	assertType(n, TypeTransactionStatementNode)
 	return u.child(n, 0)
 }
 
 // GetTransactionStatementBlockStatement returns slot 1 of a TransactionStatementNode.
 func GetTransactionStatementBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeTransactionStatementNode)
+	assertType(n, TypeTransactionStatementNode)
 	return u.child(n, 1)
 }
 
 // GetTransactionStatementOnFailClause returns slot 2 of a TransactionStatementNode.
 func GetTransactionStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeTransactionStatementNode)
+	assertType(n, TypeTransactionStatementNode)
 	return u.child(n, 2)
 }
 
 // GetRollbackStatementRollbackKeyword returns slot 0 of a RollbackStatementNode.
 func GetRollbackStatementRollbackKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeRollbackStatementNode)
+	assertType(n, TypeRollbackStatementNode)
 	return u.child(n, 0)
 }
 
 // GetRollbackStatementExpression returns slot 1 of a RollbackStatementNode.
 func GetRollbackStatementExpression(u *Unit, n Node) Node {
-	checkType(n, TypeRollbackStatementNode)
+	assertType(n, TypeRollbackStatementNode)
 	return u.child(n, 1)
 }
 
 // GetRollbackStatementSemicolon returns slot 2 of a RollbackStatementNode.
 func GetRollbackStatementSemicolon(u *Unit, n Node) Node {
-	checkType(n, TypeRollbackStatementNode)
+	assertType(n, TypeRollbackStatementNode)
 	return u.child(n, 2)
 }
 
 // GetRetryStatementRetryKeyword returns slot 0 of a RetryStatementNode.
 func GetRetryStatementRetryKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeRetryStatementNode)
+	assertType(n, TypeRetryStatementNode)
 	return u.child(n, 0)
 }
 
 // GetRetryStatementTypeParameter returns slot 1 of a RetryStatementNode.
 func GetRetryStatementTypeParameter(u *Unit, n Node) Node {
-	checkType(n, TypeRetryStatementNode)
+	assertType(n, TypeRetryStatementNode)
 	return u.child(n, 1)
 }
 
 // GetRetryStatementArguments returns slot 2 of a RetryStatementNode.
 func GetRetryStatementArguments(u *Unit, n Node) Node {
-	checkType(n, TypeRetryStatementNode)
+	assertType(n, TypeRetryStatementNode)
 	return u.child(n, 2)
 }
 
 // GetRetryStatementRetryBody returns slot 3 of a RetryStatementNode.
 func GetRetryStatementRetryBody(u *Unit, n Node) Node {
-	checkType(n, TypeRetryStatementNode)
+	assertType(n, TypeRetryStatementNode)
 	return u.child(n, 3)
 }
 
 // GetRetryStatementOnFailClause returns slot 4 of a RetryStatementNode.
 func GetRetryStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeRetryStatementNode)
+	assertType(n, TypeRetryStatementNode)
 	return u.child(n, 4)
 }
 
 // GetCommitActionCommitKeyword returns slot 0 of a CommitActionNode.
 func GetCommitActionCommitKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeCommitActionNode)
+	assertType(n, TypeCommitActionNode)
 	return u.child(n, 0)
 }
 
 // GetTransactionalExpressionTransactionalKeyword returns slot 0 of a TransactionalExpressionNode.
 func GetTransactionalExpressionTransactionalKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeTransactionalExpressionNode)
+	assertType(n, TypeTransactionalExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetByteArrayLiteralType returns slot 0 of a ByteArrayLiteralNode.
 func GetByteArrayLiteralType(u *Unit, n Node) Node {
-	checkType(n, TypeByteArrayLiteralNode)
+	assertType(n, TypeByteArrayLiteralNode)
 	return u.child(n, 0)
 }
 
 // GetByteArrayLiteralStartBacktick returns slot 1 of a ByteArrayLiteralNode.
 func GetByteArrayLiteralStartBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeByteArrayLiteralNode)
+	assertType(n, TypeByteArrayLiteralNode)
 	return u.child(n, 1)
 }
 
 // GetByteArrayLiteralContent returns slot 2 of a ByteArrayLiteralNode.
 func GetByteArrayLiteralContent(u *Unit, n Node) Node {
-	checkType(n, TypeByteArrayLiteralNode)
+	assertType(n, TypeByteArrayLiteralNode)
 	return u.child(n, 2)
 }
 
 // GetByteArrayLiteralEndBacktick returns slot 3 of a ByteArrayLiteralNode.
 func GetByteArrayLiteralEndBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeByteArrayLiteralNode)
+	assertType(n, TypeByteArrayLiteralNode)
 	return u.child(n, 3)
 }
 
 // GetXMLFilterExpressionExpression returns slot 0 of a XMLFilterExpressionNode.
 func GetXMLFilterExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeXMLFilterExpressionNode)
+	assertType(n, TypeXMLFilterExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetXMLFilterExpressionXmlPatternChain returns slot 1 of a XMLFilterExpressionNode.
 func GetXMLFilterExpressionXmlPatternChain(u *Unit, n Node) Node {
-	checkType(n, TypeXMLFilterExpressionNode)
+	assertType(n, TypeXMLFilterExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetXMLStepExpressionExpression returns slot 0 of a XMLStepExpressionNode.
 func GetXMLStepExpressionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepExpressionNode)
+	assertType(n, TypeXMLStepExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetXMLStepExpressionXmlStepStart returns slot 1 of a XMLStepExpressionNode.
 func GetXMLStepExpressionXmlStepStart(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepExpressionNode)
+	assertType(n, TypeXMLStepExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetXMLStepExpressionXmlStepExtend returns slot 2 of a XMLStepExpressionNode.
 func GetXMLStepExpressionXmlStepExtend(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepExpressionNode)
+	assertType(n, TypeXMLStepExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetXMLNamePatternChainingStartToken returns slot 0 of a XMLNamePatternChainingNode.
 func GetXMLNamePatternChainingStartToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamePatternChainingNode)
+	assertType(n, TypeXMLNamePatternChainingNode)
 	return u.child(n, 0)
 }
 
 // GetXMLNamePatternChainingXmlNamePattern returns slot 1 of a XMLNamePatternChainingNode.
 func GetXMLNamePatternChainingXmlNamePattern(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamePatternChainingNode)
+	assertType(n, TypeXMLNamePatternChainingNode)
 	return u.child(n, 1)
 }
 
 // GetXMLNamePatternChainingGtToken returns slot 2 of a XMLNamePatternChainingNode.
 func GetXMLNamePatternChainingGtToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLNamePatternChainingNode)
+	assertType(n, TypeXMLNamePatternChainingNode)
 	return u.child(n, 2)
 }
 
 // GetXMLStepIndexedExtendOpenBracket returns slot 0 of a XMLStepIndexedExtendNode.
 func GetXMLStepIndexedExtendOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepIndexedExtendNode)
+	assertType(n, TypeXMLStepIndexedExtendNode)
 	return u.child(n, 0)
 }
 
 // GetXMLStepIndexedExtendExpression returns slot 1 of a XMLStepIndexedExtendNode.
 func GetXMLStepIndexedExtendExpression(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepIndexedExtendNode)
+	assertType(n, TypeXMLStepIndexedExtendNode)
 	return u.child(n, 1)
 }
 
 // GetXMLStepIndexedExtendCloseBracket returns slot 2 of a XMLStepIndexedExtendNode.
 func GetXMLStepIndexedExtendCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepIndexedExtendNode)
+	assertType(n, TypeXMLStepIndexedExtendNode)
 	return u.child(n, 2)
 }
 
 // GetXMLStepMethodCallExtendDotToken returns slot 0 of a XMLStepMethodCallExtendNode.
 func GetXMLStepMethodCallExtendDotToken(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepMethodCallExtendNode)
+	assertType(n, TypeXMLStepMethodCallExtendNode)
 	return u.child(n, 0)
 }
 
 // GetXMLStepMethodCallExtendMethodName returns slot 1 of a XMLStepMethodCallExtendNode.
 func GetXMLStepMethodCallExtendMethodName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepMethodCallExtendNode)
+	assertType(n, TypeXMLStepMethodCallExtendNode)
 	return u.child(n, 1)
 }
 
 // GetXMLStepMethodCallExtendParenthesizedArgList returns slot 2 of a XMLStepMethodCallExtendNode.
 func GetXMLStepMethodCallExtendParenthesizedArgList(u *Unit, n Node) Node {
-	checkType(n, TypeXMLStepMethodCallExtendNode)
+	assertType(n, TypeXMLStepMethodCallExtendNode)
 	return u.child(n, 2)
 }
 
 // GetXMLAtomicNamePatternPrefix returns slot 0 of a XMLAtomicNamePatternNode.
 func GetXMLAtomicNamePatternPrefix(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAtomicNamePatternNode)
+	assertType(n, TypeXMLAtomicNamePatternNode)
 	return u.child(n, 0)
 }
 
 // GetXMLAtomicNamePatternColon returns slot 1 of a XMLAtomicNamePatternNode.
 func GetXMLAtomicNamePatternColon(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAtomicNamePatternNode)
+	assertType(n, TypeXMLAtomicNamePatternNode)
 	return u.child(n, 1)
 }
 
 // GetXMLAtomicNamePatternName returns slot 2 of a XMLAtomicNamePatternNode.
 func GetXMLAtomicNamePatternName(u *Unit, n Node) Node {
-	checkType(n, TypeXMLAtomicNamePatternNode)
+	assertType(n, TypeXMLAtomicNamePatternNode)
 	return u.child(n, 2)
 }
 
 // GetTypeReferenceTypeDescTypeRef returns slot 0 of a TypeReferenceTypeDescNode.
 func GetTypeReferenceTypeDescTypeRef(u *Unit, n Node) Node {
-	checkType(n, TypeTypeReferenceTypeDescNode)
+	assertType(n, TypeTypeReferenceTypeDescNode)
 	return u.child(n, 0)
 }
 
 // GetMatchStatementMatchKeyword returns slot 0 of a MatchStatementNode.
 func GetMatchStatementMatchKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 0)
 }
 
 // GetMatchStatementCondition returns slot 1 of a MatchStatementNode.
 func GetMatchStatementCondition(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 1)
 }
 
 // GetMatchStatementOpenBrace returns slot 2 of a MatchStatementNode.
 func GetMatchStatementOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 2)
 }
 
 // GetMatchStatementMatchClauses returns slot 3 of a MatchStatementNode.
 func GetMatchStatementMatchClauses(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 3)
 }
 
 // GetMatchStatementCloseBrace returns slot 4 of a MatchStatementNode.
 func GetMatchStatementCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 4)
 }
 
 // GetMatchStatementOnFailClause returns slot 5 of a MatchStatementNode.
 func GetMatchStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeMatchStatementNode)
+	assertType(n, TypeMatchStatementNode)
 	return u.child(n, 5)
 }
 
 // GetMatchClauseMatchPatterns returns slot 0 of a MatchClauseNode.
 func GetMatchClauseMatchPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeMatchClauseNode)
+	assertType(n, TypeMatchClauseNode)
 	return u.child(n, 0)
 }
 
 // GetMatchClauseMatchGuard returns slot 1 of a MatchClauseNode.
 func GetMatchClauseMatchGuard(u *Unit, n Node) Node {
-	checkType(n, TypeMatchClauseNode)
+	assertType(n, TypeMatchClauseNode)
 	return u.child(n, 1)
 }
 
 // GetMatchClauseRightDoubleArrow returns slot 2 of a MatchClauseNode.
 func GetMatchClauseRightDoubleArrow(u *Unit, n Node) Node {
-	checkType(n, TypeMatchClauseNode)
+	assertType(n, TypeMatchClauseNode)
 	return u.child(n, 2)
 }
 
 // GetMatchClauseBlockStatement returns slot 3 of a MatchClauseNode.
 func GetMatchClauseBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeMatchClauseNode)
+	assertType(n, TypeMatchClauseNode)
 	return u.child(n, 3)
 }
 
 // GetMatchGuardIfKeyword returns slot 0 of a MatchGuardNode.
 func GetMatchGuardIfKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeMatchGuardNode)
+	assertType(n, TypeMatchGuardNode)
 	return u.child(n, 0)
 }
 
 // GetMatchGuardExpression returns slot 1 of a MatchGuardNode.
 func GetMatchGuardExpression(u *Unit, n Node) Node {
-	checkType(n, TypeMatchGuardNode)
+	assertType(n, TypeMatchGuardNode)
 	return u.child(n, 1)
 }
 
 // GetDistinctTypeDescriptorDistinctKeyword returns slot 0 of a DistinctTypeDescriptorNode.
 func GetDistinctTypeDescriptorDistinctKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeDistinctTypeDescriptorNode)
+	assertType(n, TypeDistinctTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetDistinctTypeDescriptorTypeDescriptor returns slot 1 of a DistinctTypeDescriptorNode.
 func GetDistinctTypeDescriptorTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeDistinctTypeDescriptorNode)
+	assertType(n, TypeDistinctTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetListMatchPatternOpenBracket returns slot 0 of a ListMatchPatternNode.
 func GetListMatchPatternOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListMatchPatternNode)
+	assertType(n, TypeListMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetListMatchPatternMatchPatterns returns slot 1 of a ListMatchPatternNode.
 func GetListMatchPatternMatchPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeListMatchPatternNode)
+	assertType(n, TypeListMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetListMatchPatternCloseBracket returns slot 2 of a ListMatchPatternNode.
 func GetListMatchPatternCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeListMatchPatternNode)
+	assertType(n, TypeListMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetRestMatchPatternEllipsisToken returns slot 0 of a RestMatchPatternNode.
 func GetRestMatchPatternEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeRestMatchPatternNode)
+	assertType(n, TypeRestMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetRestMatchPatternVarKeywordToken returns slot 1 of a RestMatchPatternNode.
 func GetRestMatchPatternVarKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeRestMatchPatternNode)
+	assertType(n, TypeRestMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetRestMatchPatternVariableName returns slot 2 of a RestMatchPatternNode.
 func GetRestMatchPatternVariableName(u *Unit, n Node) Node {
-	checkType(n, TypeRestMatchPatternNode)
+	assertType(n, TypeRestMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetMappingMatchPatternOpenBraceToken returns slot 0 of a MappingMatchPatternNode.
 func GetMappingMatchPatternOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeMappingMatchPatternNode)
+	assertType(n, TypeMappingMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetMappingMatchPatternFieldMatchPatterns returns slot 1 of a MappingMatchPatternNode.
 func GetMappingMatchPatternFieldMatchPatterns(u *Unit, n Node) Node {
-	checkType(n, TypeMappingMatchPatternNode)
+	assertType(n, TypeMappingMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetMappingMatchPatternCloseBraceToken returns slot 2 of a MappingMatchPatternNode.
 func GetMappingMatchPatternCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeMappingMatchPatternNode)
+	assertType(n, TypeMappingMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetFieldMatchPatternFieldNameNode returns slot 0 of a FieldMatchPatternNode.
 func GetFieldMatchPatternFieldNameNode(u *Unit, n Node) Node {
-	checkType(n, TypeFieldMatchPatternNode)
+	assertType(n, TypeFieldMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetFieldMatchPatternColonToken returns slot 1 of a FieldMatchPatternNode.
 func GetFieldMatchPatternColonToken(u *Unit, n Node) Node {
-	checkType(n, TypeFieldMatchPatternNode)
+	assertType(n, TypeFieldMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetFieldMatchPatternMatchPattern returns slot 2 of a FieldMatchPatternNode.
 func GetFieldMatchPatternMatchPattern(u *Unit, n Node) Node {
-	checkType(n, TypeFieldMatchPatternNode)
+	assertType(n, TypeFieldMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetErrorMatchPatternErrorKeyword returns slot 0 of a ErrorMatchPatternNode.
 func GetErrorMatchPatternErrorKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeErrorMatchPatternNode)
+	assertType(n, TypeErrorMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetErrorMatchPatternTypeReference returns slot 1 of a ErrorMatchPatternNode.
 func GetErrorMatchPatternTypeReference(u *Unit, n Node) Node {
-	checkType(n, TypeErrorMatchPatternNode)
+	assertType(n, TypeErrorMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetErrorMatchPatternOpenParenthesisToken returns slot 2 of a ErrorMatchPatternNode.
 func GetErrorMatchPatternOpenParenthesisToken(u *Unit, n Node) Node {
-	checkType(n, TypeErrorMatchPatternNode)
+	assertType(n, TypeErrorMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetErrorMatchPatternArgListMatchPatternNode returns slot 3 of a ErrorMatchPatternNode.
 func GetErrorMatchPatternArgListMatchPatternNode(u *Unit, n Node) Node {
-	checkType(n, TypeErrorMatchPatternNode)
+	assertType(n, TypeErrorMatchPatternNode)
 	return u.child(n, 3)
 }
 
 // GetErrorMatchPatternCloseParenthesisToken returns slot 4 of a ErrorMatchPatternNode.
 func GetErrorMatchPatternCloseParenthesisToken(u *Unit, n Node) Node {
-	checkType(n, TypeErrorMatchPatternNode)
+	assertType(n, TypeErrorMatchPatternNode)
 	return u.child(n, 4)
 }
 
 // GetNamedArgMatchPatternIdentifier returns slot 0 of a NamedArgMatchPatternNode.
 func GetNamedArgMatchPatternIdentifier(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgMatchPatternNode)
+	assertType(n, TypeNamedArgMatchPatternNode)
 	return u.child(n, 0)
 }
 
 // GetNamedArgMatchPatternEqualToken returns slot 1 of a NamedArgMatchPatternNode.
 func GetNamedArgMatchPatternEqualToken(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgMatchPatternNode)
+	assertType(n, TypeNamedArgMatchPatternNode)
 	return u.child(n, 1)
 }
 
 // GetNamedArgMatchPatternMatchPattern returns slot 2 of a NamedArgMatchPatternNode.
 func GetNamedArgMatchPatternMatchPattern(u *Unit, n Node) Node {
-	checkType(n, TypeNamedArgMatchPatternNode)
+	assertType(n, TypeNamedArgMatchPatternNode)
 	return u.child(n, 2)
 }
 
 // GetMarkdownDocumentationDocumentationLines returns slot 0 of a MarkdownDocumentationNode.
 func GetMarkdownDocumentationDocumentationLines(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownDocumentationNode)
+	assertType(n, TypeMarkdownDocumentationNode)
 	return u.child(n, 0)
 }
 
 // GetMarkdownDocumentationLineHashToken returns slot 0 of a MarkdownDocumentationLineNode.
 func GetMarkdownDocumentationLineHashToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownDocumentationLineNode)
+	assertType(n, TypeMarkdownDocumentationLineNode)
 	return u.child(n, 0)
 }
 
 // GetMarkdownDocumentationLineDocumentElements returns slot 1 of a MarkdownDocumentationLineNode.
 func GetMarkdownDocumentationLineDocumentElements(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownDocumentationLineNode)
+	assertType(n, TypeMarkdownDocumentationLineNode)
 	return u.child(n, 1)
 }
 
 // GetMarkdownParameterDocumentationLineHashToken returns slot 0 of a MarkdownParameterDocumentationLineNode.
 func GetMarkdownParameterDocumentationLineHashToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownParameterDocumentationLineNode)
+	assertType(n, TypeMarkdownParameterDocumentationLineNode)
 	return u.child(n, 0)
 }
 
 // GetMarkdownParameterDocumentationLinePlusToken returns slot 1 of a MarkdownParameterDocumentationLineNode.
 func GetMarkdownParameterDocumentationLinePlusToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownParameterDocumentationLineNode)
+	assertType(n, TypeMarkdownParameterDocumentationLineNode)
 	return u.child(n, 1)
 }
 
 // GetMarkdownParameterDocumentationLineParameterName returns slot 2 of a MarkdownParameterDocumentationLineNode.
 func GetMarkdownParameterDocumentationLineParameterName(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownParameterDocumentationLineNode)
+	assertType(n, TypeMarkdownParameterDocumentationLineNode)
 	return u.child(n, 2)
 }
 
 // GetMarkdownParameterDocumentationLineMinusToken returns slot 3 of a MarkdownParameterDocumentationLineNode.
 func GetMarkdownParameterDocumentationLineMinusToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownParameterDocumentationLineNode)
+	assertType(n, TypeMarkdownParameterDocumentationLineNode)
 	return u.child(n, 3)
 }
 
 // GetMarkdownParameterDocumentationLineDocumentElements returns slot 4 of a MarkdownParameterDocumentationLineNode.
 func GetMarkdownParameterDocumentationLineDocumentElements(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownParameterDocumentationLineNode)
+	assertType(n, TypeMarkdownParameterDocumentationLineNode)
 	return u.child(n, 4)
 }
 
 // GetBallerinaNameReferenceReferenceType returns slot 0 of a BallerinaNameReferenceNode.
 func GetBallerinaNameReferenceReferenceType(u *Unit, n Node) Node {
-	checkType(n, TypeBallerinaNameReferenceNode)
+	assertType(n, TypeBallerinaNameReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetBallerinaNameReferenceStartBacktick returns slot 1 of a BallerinaNameReferenceNode.
 func GetBallerinaNameReferenceStartBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeBallerinaNameReferenceNode)
+	assertType(n, TypeBallerinaNameReferenceNode)
 	return u.child(n, 1)
 }
 
 // GetBallerinaNameReferenceNameReference returns slot 2 of a BallerinaNameReferenceNode.
 func GetBallerinaNameReferenceNameReference(u *Unit, n Node) Node {
-	checkType(n, TypeBallerinaNameReferenceNode)
+	assertType(n, TypeBallerinaNameReferenceNode)
 	return u.child(n, 2)
 }
 
 // GetBallerinaNameReferenceEndBacktick returns slot 3 of a BallerinaNameReferenceNode.
 func GetBallerinaNameReferenceEndBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeBallerinaNameReferenceNode)
+	assertType(n, TypeBallerinaNameReferenceNode)
 	return u.child(n, 3)
 }
 
 // GetInlineCodeReferenceStartBacktick returns slot 0 of a InlineCodeReferenceNode.
 func GetInlineCodeReferenceStartBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeInlineCodeReferenceNode)
+	assertType(n, TypeInlineCodeReferenceNode)
 	return u.child(n, 0)
 }
 
 // GetInlineCodeReferenceCodeReference returns slot 1 of a InlineCodeReferenceNode.
 func GetInlineCodeReferenceCodeReference(u *Unit, n Node) Node {
-	checkType(n, TypeInlineCodeReferenceNode)
+	assertType(n, TypeInlineCodeReferenceNode)
 	return u.child(n, 1)
 }
 
 // GetInlineCodeReferenceEndBacktick returns slot 2 of a InlineCodeReferenceNode.
 func GetInlineCodeReferenceEndBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeInlineCodeReferenceNode)
+	assertType(n, TypeInlineCodeReferenceNode)
 	return u.child(n, 2)
 }
 
 // GetMarkdownCodeBlockStartLineHashToken returns slot 0 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockStartLineHashToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 0)
 }
 
 // GetMarkdownCodeBlockStartBacktick returns slot 1 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockStartBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 1)
 }
 
 // GetMarkdownCodeBlockLangAttribute returns slot 2 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockLangAttribute(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 2)
 }
 
 // GetMarkdownCodeBlockCodeLines returns slot 3 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockCodeLines(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 3)
 }
 
 // GetMarkdownCodeBlockEndLineHashToken returns slot 4 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockEndLineHashToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 4)
 }
 
 // GetMarkdownCodeBlockEndBacktick returns slot 5 of a MarkdownCodeBlockNode.
 func GetMarkdownCodeBlockEndBacktick(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeBlockNode)
+	assertType(n, TypeMarkdownCodeBlockNode)
 	return u.child(n, 5)
 }
 
 // GetMarkdownCodeLineHashToken returns slot 0 of a MarkdownCodeLineNode.
 func GetMarkdownCodeLineHashToken(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeLineNode)
+	assertType(n, TypeMarkdownCodeLineNode)
 	return u.child(n, 0)
 }
 
 // GetMarkdownCodeLineCodeDescription returns slot 1 of a MarkdownCodeLineNode.
 func GetMarkdownCodeLineCodeDescription(u *Unit, n Node) Node {
-	checkType(n, TypeMarkdownCodeLineNode)
+	assertType(n, TypeMarkdownCodeLineNode)
 	return u.child(n, 1)
 }
 
 // GetOrderByClauseOrderKeyword returns slot 0 of a OrderByClauseNode.
 func GetOrderByClauseOrderKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOrderByClauseNode)
+	assertType(n, TypeOrderByClauseNode)
 	return u.child(n, 0)
 }
 
 // GetOrderByClauseByKeyword returns slot 1 of a OrderByClauseNode.
 func GetOrderByClauseByKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOrderByClauseNode)
+	assertType(n, TypeOrderByClauseNode)
 	return u.child(n, 1)
 }
 
 // GetOrderByClauseOrderKey returns slot 2 of a OrderByClauseNode.
 func GetOrderByClauseOrderKey(u *Unit, n Node) Node {
-	checkType(n, TypeOrderByClauseNode)
+	assertType(n, TypeOrderByClauseNode)
 	return u.child(n, 2)
 }
 
 // GetOrderKeyExpression returns slot 0 of a OrderKeyNode.
 func GetOrderKeyExpression(u *Unit, n Node) Node {
-	checkType(n, TypeOrderKeyNode)
+	assertType(n, TypeOrderKeyNode)
 	return u.child(n, 0)
 }
 
 // GetOrderKeyOrderDirection returns slot 1 of a OrderKeyNode.
 func GetOrderKeyOrderDirection(u *Unit, n Node) Node {
-	checkType(n, TypeOrderKeyNode)
+	assertType(n, TypeOrderKeyNode)
 	return u.child(n, 1)
 }
 
 // GetGroupByClauseGroupKeyword returns slot 0 of a GroupByClauseNode.
 func GetGroupByClauseGroupKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeGroupByClauseNode)
+	assertType(n, TypeGroupByClauseNode)
 	return u.child(n, 0)
 }
 
 // GetGroupByClauseByKeyword returns slot 1 of a GroupByClauseNode.
 func GetGroupByClauseByKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeGroupByClauseNode)
+	assertType(n, TypeGroupByClauseNode)
 	return u.child(n, 1)
 }
 
 // GetGroupByClauseGroupingKey returns slot 2 of a GroupByClauseNode.
 func GetGroupByClauseGroupingKey(u *Unit, n Node) Node {
-	checkType(n, TypeGroupByClauseNode)
+	assertType(n, TypeGroupByClauseNode)
 	return u.child(n, 2)
 }
 
 // GetGroupingKeyVarDeclarationTypeDescriptor returns slot 0 of a GroupingKeyVarDeclarationNode.
 func GetGroupingKeyVarDeclarationTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeGroupingKeyVarDeclarationNode)
+	assertType(n, TypeGroupingKeyVarDeclarationNode)
 	return u.child(n, 0)
 }
 
 // GetGroupingKeyVarDeclarationSimpleBindingPattern returns slot 1 of a GroupingKeyVarDeclarationNode.
 func GetGroupingKeyVarDeclarationSimpleBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeGroupingKeyVarDeclarationNode)
+	assertType(n, TypeGroupingKeyVarDeclarationNode)
 	return u.child(n, 1)
 }
 
 // GetGroupingKeyVarDeclarationEqualsToken returns slot 2 of a GroupingKeyVarDeclarationNode.
 func GetGroupingKeyVarDeclarationEqualsToken(u *Unit, n Node) Node {
-	checkType(n, TypeGroupingKeyVarDeclarationNode)
+	assertType(n, TypeGroupingKeyVarDeclarationNode)
 	return u.child(n, 2)
 }
 
 // GetGroupingKeyVarDeclarationExpression returns slot 3 of a GroupingKeyVarDeclarationNode.
 func GetGroupingKeyVarDeclarationExpression(u *Unit, n Node) Node {
-	checkType(n, TypeGroupingKeyVarDeclarationNode)
+	assertType(n, TypeGroupingKeyVarDeclarationNode)
 	return u.child(n, 3)
 }
 
 // GetOnFailClauseOnKeyword returns slot 0 of a OnFailClauseNode.
 func GetOnFailClauseOnKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnFailClauseNode)
+	assertType(n, TypeOnFailClauseNode)
 	return u.child(n, 0)
 }
 
 // GetOnFailClauseFailKeyword returns slot 1 of a OnFailClauseNode.
 func GetOnFailClauseFailKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeOnFailClauseNode)
+	assertType(n, TypeOnFailClauseNode)
 	return u.child(n, 1)
 }
 
 // GetOnFailClauseTypedBindingPattern returns slot 2 of a OnFailClauseNode.
 func GetOnFailClauseTypedBindingPattern(u *Unit, n Node) Node {
-	checkType(n, TypeOnFailClauseNode)
+	assertType(n, TypeOnFailClauseNode)
 	return u.child(n, 2)
 }
 
 // GetOnFailClauseBlockStatement returns slot 3 of a OnFailClauseNode.
 func GetOnFailClauseBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeOnFailClauseNode)
+	assertType(n, TypeOnFailClauseNode)
 	return u.child(n, 3)
 }
 
 // GetDoStatementDoKeyword returns slot 0 of a DoStatementNode.
 func GetDoStatementDoKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeDoStatementNode)
+	assertType(n, TypeDoStatementNode)
 	return u.child(n, 0)
 }
 
 // GetDoStatementBlockStatement returns slot 1 of a DoStatementNode.
 func GetDoStatementBlockStatement(u *Unit, n Node) Node {
-	checkType(n, TypeDoStatementNode)
+	assertType(n, TypeDoStatementNode)
 	return u.child(n, 1)
 }
 
 // GetDoStatementOnFailClause returns slot 2 of a DoStatementNode.
 func GetDoStatementOnFailClause(u *Unit, n Node) Node {
-	checkType(n, TypeDoStatementNode)
+	assertType(n, TypeDoStatementNode)
 	return u.child(n, 2)
 }
 
 // GetClassDefinitionMetadata returns slot 0 of a ClassDefinitionNode.
 func GetClassDefinitionMetadata(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 0)
 }
 
 // GetClassDefinitionVisibilityQualifier returns slot 1 of a ClassDefinitionNode.
 func GetClassDefinitionVisibilityQualifier(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 1)
 }
 
 // GetClassDefinitionClassTypeQualifiers returns slot 2 of a ClassDefinitionNode.
 func GetClassDefinitionClassTypeQualifiers(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 2)
 }
 
 // GetClassDefinitionClassKeyword returns slot 3 of a ClassDefinitionNode.
 func GetClassDefinitionClassKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 3)
 }
 
 // GetClassDefinitionClassName returns slot 4 of a ClassDefinitionNode.
 func GetClassDefinitionClassName(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 4)
 }
 
 // GetClassDefinitionOpenBrace returns slot 5 of a ClassDefinitionNode.
 func GetClassDefinitionOpenBrace(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 5)
 }
 
 // GetClassDefinitionMembers returns slot 6 of a ClassDefinitionNode.
 func GetClassDefinitionMembers(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 6)
 }
 
 // GetClassDefinitionCloseBrace returns slot 7 of a ClassDefinitionNode.
 func GetClassDefinitionCloseBrace(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 7)
 }
 
 // GetClassDefinitionSemicolonToken returns slot 8 of a ClassDefinitionNode.
 func GetClassDefinitionSemicolonToken(u *Unit, n Node) Node {
-	checkType(n, TypeClassDefinitionNode)
+	assertType(n, TypeClassDefinitionNode)
 	return u.child(n, 8)
 }
 
 // GetResourcePathParameterOpenBracketToken returns slot 0 of a ResourcePathParameterNode.
 func GetResourcePathParameterOpenBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 0)
 }
 
 // GetResourcePathParameterAnnotations returns slot 1 of a ResourcePathParameterNode.
 func GetResourcePathParameterAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 1)
 }
 
 // GetResourcePathParameterTypeDescriptor returns slot 2 of a ResourcePathParameterNode.
 func GetResourcePathParameterTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 2)
 }
 
 // GetResourcePathParameterEllipsisToken returns slot 3 of a ResourcePathParameterNode.
 func GetResourcePathParameterEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 3)
 }
 
 // GetResourcePathParameterParamName returns slot 4 of a ResourcePathParameterNode.
 func GetResourcePathParameterParamName(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 4)
 }
 
 // GetResourcePathParameterCloseBracketToken returns slot 5 of a ResourcePathParameterNode.
 func GetResourcePathParameterCloseBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourcePathParameterNode)
+	assertType(n, TypeResourcePathParameterNode)
 	return u.child(n, 5)
 }
 
 // GetRequiredExpressionQuestionMarkToken returns slot 0 of a RequiredExpressionNode.
 func GetRequiredExpressionQuestionMarkToken(u *Unit, n Node) Node {
-	checkType(n, TypeRequiredExpressionNode)
+	assertType(n, TypeRequiredExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetErrorConstructorExpressionErrorKeyword returns slot 0 of a ErrorConstructorExpressionNode.
 func GetErrorConstructorExpressionErrorKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeErrorConstructorExpressionNode)
+	assertType(n, TypeErrorConstructorExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetErrorConstructorExpressionTypeReference returns slot 1 of a ErrorConstructorExpressionNode.
 func GetErrorConstructorExpressionTypeReference(u *Unit, n Node) Node {
-	checkType(n, TypeErrorConstructorExpressionNode)
+	assertType(n, TypeErrorConstructorExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetErrorConstructorExpressionOpenParenToken returns slot 2 of a ErrorConstructorExpressionNode.
 func GetErrorConstructorExpressionOpenParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeErrorConstructorExpressionNode)
+	assertType(n, TypeErrorConstructorExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetErrorConstructorExpressionArguments returns slot 3 of a ErrorConstructorExpressionNode.
 func GetErrorConstructorExpressionArguments(u *Unit, n Node) Node {
-	checkType(n, TypeErrorConstructorExpressionNode)
+	assertType(n, TypeErrorConstructorExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetErrorConstructorExpressionCloseParenToken returns slot 4 of a ErrorConstructorExpressionNode.
 func GetErrorConstructorExpressionCloseParenToken(u *Unit, n Node) Node {
-	checkType(n, TypeErrorConstructorExpressionNode)
+	assertType(n, TypeErrorConstructorExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetParameterizedTypeDescriptorKeywordToken returns slot 0 of a ParameterizedTypeDescriptorNode.
 func GetParameterizedTypeDescriptorKeywordToken(u *Unit, n Node) Node {
-	checkType(n, TypeParameterizedTypeDescriptorNode)
+	assertType(n, TypeParameterizedTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetParameterizedTypeDescriptorTypeParamNode returns slot 1 of a ParameterizedTypeDescriptorNode.
 func GetParameterizedTypeDescriptorTypeParamNode(u *Unit, n Node) Node {
-	checkType(n, TypeParameterizedTypeDescriptorNode)
+	assertType(n, TypeParameterizedTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetSpreadMemberEllipsis returns slot 0 of a SpreadMemberNode.
 func GetSpreadMemberEllipsis(u *Unit, n Node) Node {
-	checkType(n, TypeSpreadMemberNode)
+	assertType(n, TypeSpreadMemberNode)
 	return u.child(n, 0)
 }
 
 // GetSpreadMemberExpression returns slot 1 of a SpreadMemberNode.
 func GetSpreadMemberExpression(u *Unit, n Node) Node {
-	checkType(n, TypeSpreadMemberNode)
+	assertType(n, TypeSpreadMemberNode)
 	return u.child(n, 1)
 }
 
 // GetClientResourceAccessActionExpression returns slot 0 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionExpression(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 0)
 }
 
 // GetClientResourceAccessActionRightArrowToken returns slot 1 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionRightArrowToken(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 1)
 }
 
 // GetClientResourceAccessActionSlashToken returns slot 2 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 2)
 }
 
 // GetClientResourceAccessActionResourceAccessPath returns slot 3 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionResourceAccessPath(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 3)
 }
 
 // GetClientResourceAccessActionDotToken returns slot 4 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionDotToken(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 4)
 }
 
 // GetClientResourceAccessActionMethodName returns slot 5 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionMethodName(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 5)
 }
 
 // GetClientResourceAccessActionArguments returns slot 6 of a ClientResourceAccessActionNode.
 func GetClientResourceAccessActionArguments(u *Unit, n Node) Node {
-	checkType(n, TypeClientResourceAccessActionNode)
+	assertType(n, TypeClientResourceAccessActionNode)
 	return u.child(n, 6)
 }
 
 // GetComputedResourceAccessSegmentOpenBracketToken returns slot 0 of a ComputedResourceAccessSegmentNode.
 func GetComputedResourceAccessSegmentOpenBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeComputedResourceAccessSegmentNode)
+	assertType(n, TypeComputedResourceAccessSegmentNode)
 	return u.child(n, 0)
 }
 
 // GetComputedResourceAccessSegmentExpression returns slot 1 of a ComputedResourceAccessSegmentNode.
 func GetComputedResourceAccessSegmentExpression(u *Unit, n Node) Node {
-	checkType(n, TypeComputedResourceAccessSegmentNode)
+	assertType(n, TypeComputedResourceAccessSegmentNode)
 	return u.child(n, 1)
 }
 
 // GetComputedResourceAccessSegmentCloseBracketToken returns slot 2 of a ComputedResourceAccessSegmentNode.
 func GetComputedResourceAccessSegmentCloseBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeComputedResourceAccessSegmentNode)
+	assertType(n, TypeComputedResourceAccessSegmentNode)
 	return u.child(n, 2)
 }
 
 // GetResourceAccessRestSegmentOpenBracketToken returns slot 0 of a ResourceAccessRestSegmentNode.
 func GetResourceAccessRestSegmentOpenBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourceAccessRestSegmentNode)
+	assertType(n, TypeResourceAccessRestSegmentNode)
 	return u.child(n, 0)
 }
 
 // GetResourceAccessRestSegmentEllipsisToken returns slot 1 of a ResourceAccessRestSegmentNode.
 func GetResourceAccessRestSegmentEllipsisToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourceAccessRestSegmentNode)
+	assertType(n, TypeResourceAccessRestSegmentNode)
 	return u.child(n, 1)
 }
 
 // GetResourceAccessRestSegmentExpression returns slot 2 of a ResourceAccessRestSegmentNode.
 func GetResourceAccessRestSegmentExpression(u *Unit, n Node) Node {
-	checkType(n, TypeResourceAccessRestSegmentNode)
+	assertType(n, TypeResourceAccessRestSegmentNode)
 	return u.child(n, 2)
 }
 
 // GetResourceAccessRestSegmentCloseBracketToken returns slot 3 of a ResourceAccessRestSegmentNode.
 func GetResourceAccessRestSegmentCloseBracketToken(u *Unit, n Node) Node {
-	checkType(n, TypeResourceAccessRestSegmentNode)
+	assertType(n, TypeResourceAccessRestSegmentNode)
 	return u.child(n, 3)
 }
 
 // GetReSequenceReTerm returns slot 0 of a ReSequenceNode.
 func GetReSequenceReTerm(u *Unit, n Node) Node {
-	checkType(n, TypeReSequenceNode)
+	assertType(n, TypeReSequenceNode)
 	return u.child(n, 0)
 }
 
 // GetReAtomQuantifierReAtom returns slot 0 of a ReAtomQuantifierNode.
 func GetReAtomQuantifierReAtom(u *Unit, n Node) Node {
-	checkType(n, TypeReAtomQuantifierNode)
+	assertType(n, TypeReAtomQuantifierNode)
 	return u.child(n, 0)
 }
 
 // GetReAtomQuantifierReQuantifier returns slot 1 of a ReAtomQuantifierNode.
 func GetReAtomQuantifierReQuantifier(u *Unit, n Node) Node {
-	checkType(n, TypeReAtomQuantifierNode)
+	assertType(n, TypeReAtomQuantifierNode)
 	return u.child(n, 1)
 }
 
 // GetReAtomCharOrEscapeReAtomCharOrEscape returns slot 0 of a ReAtomCharOrEscapeNode.
 func GetReAtomCharOrEscapeReAtomCharOrEscape(u *Unit, n Node) Node {
-	checkType(n, TypeReAtomCharOrEscapeNode)
+	assertType(n, TypeReAtomCharOrEscapeNode)
 	return u.child(n, 0)
 }
 
 // GetReQuoteEscapeSlashToken returns slot 0 of a ReQuoteEscapeNode.
 func GetReQuoteEscapeSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeReQuoteEscapeNode)
+	assertType(n, TypeReQuoteEscapeNode)
 	return u.child(n, 0)
 }
 
 // GetReQuoteEscapeReSyntaxChar returns slot 1 of a ReQuoteEscapeNode.
 func GetReQuoteEscapeReSyntaxChar(u *Unit, n Node) Node {
-	checkType(n, TypeReQuoteEscapeNode)
+	assertType(n, TypeReQuoteEscapeNode)
 	return u.child(n, 1)
 }
 
 // GetReSimpleCharClassEscapeSlashToken returns slot 0 of a ReSimpleCharClassEscapeNode.
 func GetReSimpleCharClassEscapeSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeReSimpleCharClassEscapeNode)
+	assertType(n, TypeReSimpleCharClassEscapeNode)
 	return u.child(n, 0)
 }
 
 // GetReSimpleCharClassEscapeReSimpleCharClassCode returns slot 1 of a ReSimpleCharClassEscapeNode.
 func GetReSimpleCharClassEscapeReSimpleCharClassCode(u *Unit, n Node) Node {
-	checkType(n, TypeReSimpleCharClassEscapeNode)
+	assertType(n, TypeReSimpleCharClassEscapeNode)
 	return u.child(n, 1)
 }
 
 // GetReUnicodePropertyEscapeSlashToken returns slot 0 of a ReUnicodePropertyEscapeNode.
 func GetReUnicodePropertyEscapeSlashToken(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodePropertyEscapeNode)
+	assertType(n, TypeReUnicodePropertyEscapeNode)
 	return u.child(n, 0)
 }
 
 // GetReUnicodePropertyEscapeProperty returns slot 1 of a ReUnicodePropertyEscapeNode.
 func GetReUnicodePropertyEscapeProperty(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodePropertyEscapeNode)
+	assertType(n, TypeReUnicodePropertyEscapeNode)
 	return u.child(n, 1)
 }
 
 // GetReUnicodePropertyEscapeOpenBraceToken returns slot 2 of a ReUnicodePropertyEscapeNode.
 func GetReUnicodePropertyEscapeOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodePropertyEscapeNode)
+	assertType(n, TypeReUnicodePropertyEscapeNode)
 	return u.child(n, 2)
 }
 
 // GetReUnicodePropertyEscapeReUnicodeProperty returns slot 3 of a ReUnicodePropertyEscapeNode.
 func GetReUnicodePropertyEscapeReUnicodeProperty(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodePropertyEscapeNode)
+	assertType(n, TypeReUnicodePropertyEscapeNode)
 	return u.child(n, 3)
 }
 
 // GetReUnicodePropertyEscapeCloseBraceToken returns slot 4 of a ReUnicodePropertyEscapeNode.
 func GetReUnicodePropertyEscapeCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodePropertyEscapeNode)
+	assertType(n, TypeReUnicodePropertyEscapeNode)
 	return u.child(n, 4)
 }
 
 // GetReUnicodeScriptScriptStart returns slot 0 of a ReUnicodeScriptNode.
 func GetReUnicodeScriptScriptStart(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodeScriptNode)
+	assertType(n, TypeReUnicodeScriptNode)
 	return u.child(n, 0)
 }
 
 // GetReUnicodeScriptReUnicodePropertyValue returns slot 1 of a ReUnicodeScriptNode.
 func GetReUnicodeScriptReUnicodePropertyValue(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodeScriptNode)
+	assertType(n, TypeReUnicodeScriptNode)
 	return u.child(n, 1)
 }
 
 // GetReUnicodeGeneralCategoryCategoryStart returns slot 0 of a ReUnicodeGeneralCategoryNode.
 func GetReUnicodeGeneralCategoryCategoryStart(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodeGeneralCategoryNode)
+	assertType(n, TypeReUnicodeGeneralCategoryNode)
 	return u.child(n, 0)
 }
 
 // GetReUnicodeGeneralCategoryReUnicodeGeneralCategoryName returns slot 1 of a ReUnicodeGeneralCategoryNode.
 func GetReUnicodeGeneralCategoryReUnicodeGeneralCategoryName(u *Unit, n Node) Node {
-	checkType(n, TypeReUnicodeGeneralCategoryNode)
+	assertType(n, TypeReUnicodeGeneralCategoryNode)
 	return u.child(n, 1)
 }
 
 // GetReCharacterClassOpenBracket returns slot 0 of a ReCharacterClassNode.
 func GetReCharacterClassOpenBracket(u *Unit, n Node) Node {
-	checkType(n, TypeReCharacterClassNode)
+	assertType(n, TypeReCharacterClassNode)
 	return u.child(n, 0)
 }
 
 // GetReCharacterClassNegation returns slot 1 of a ReCharacterClassNode.
 func GetReCharacterClassNegation(u *Unit, n Node) Node {
-	checkType(n, TypeReCharacterClassNode)
+	assertType(n, TypeReCharacterClassNode)
 	return u.child(n, 1)
 }
 
 // GetReCharacterClassReCharSet returns slot 2 of a ReCharacterClassNode.
 func GetReCharacterClassReCharSet(u *Unit, n Node) Node {
-	checkType(n, TypeReCharacterClassNode)
+	assertType(n, TypeReCharacterClassNode)
 	return u.child(n, 2)
 }
 
 // GetReCharacterClassCloseBracket returns slot 3 of a ReCharacterClassNode.
 func GetReCharacterClassCloseBracket(u *Unit, n Node) Node {
-	checkType(n, TypeReCharacterClassNode)
+	assertType(n, TypeReCharacterClassNode)
 	return u.child(n, 3)
 }
 
 // GetReCharSetRangeWithReCharSetReCharSetRange returns slot 0 of a ReCharSetRangeWithReCharSetNode.
 func GetReCharSetRangeWithReCharSetReCharSetRange(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeWithReCharSetNode)
+	assertType(n, TypeReCharSetRangeWithReCharSetNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetRangeWithReCharSetReCharSet returns slot 1 of a ReCharSetRangeWithReCharSetNode.
 func GetReCharSetRangeWithReCharSetReCharSet(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeWithReCharSetNode)
+	assertType(n, TypeReCharSetRangeWithReCharSetNode)
 	return u.child(n, 1)
 }
 
 // GetReCharSetRangeLhsReCharSetAtom returns slot 0 of a ReCharSetRangeNode.
 func GetReCharSetRangeLhsReCharSetAtom(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNode)
+	assertType(n, TypeReCharSetRangeNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetRangeMinusToken returns slot 1 of a ReCharSetRangeNode.
 func GetReCharSetRangeMinusToken(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNode)
+	assertType(n, TypeReCharSetRangeNode)
 	return u.child(n, 1)
 }
 
 // GetReCharSetRangeRhsReCharSetAtom returns slot 2 of a ReCharSetRangeNode.
 func GetReCharSetRangeRhsReCharSetAtom(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNode)
+	assertType(n, TypeReCharSetRangeNode)
 	return u.child(n, 2)
 }
 
 // GetReCharSetAtomWithReCharSetNoDashReCharSetAtom returns slot 0 of a ReCharSetAtomWithReCharSetNoDashNode.
 func GetReCharSetAtomWithReCharSetNoDashReCharSetAtom(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
+	assertType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetAtomWithReCharSetNoDashReCharSetNoDash returns slot 1 of a ReCharSetAtomWithReCharSetNoDashNode.
 func GetReCharSetAtomWithReCharSetNoDashReCharSetNoDash(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
+	assertType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
 	return u.child(n, 1)
 }
 
 // GetReCharSetRangeNoDashWithReCharSetReCharSetRangeNoDash returns slot 0 of a ReCharSetRangeNoDashWithReCharSetNode.
 func GetReCharSetRangeNoDashWithReCharSetReCharSetRangeNoDash(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
+	assertType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetRangeNoDashWithReCharSetReCharSet returns slot 1 of a ReCharSetRangeNoDashWithReCharSetNode.
 func GetReCharSetRangeNoDashWithReCharSetReCharSet(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
+	assertType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
 	return u.child(n, 1)
 }
 
 // GetReCharSetRangeNoDashReCharSetAtomNoDash returns slot 0 of a ReCharSetRangeNoDashNode.
 func GetReCharSetRangeNoDashReCharSetAtomNoDash(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNoDashNode)
+	assertType(n, TypeReCharSetRangeNoDashNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetRangeNoDashMinusToken returns slot 1 of a ReCharSetRangeNoDashNode.
 func GetReCharSetRangeNoDashMinusToken(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNoDashNode)
+	assertType(n, TypeReCharSetRangeNoDashNode)
 	return u.child(n, 1)
 }
 
 // GetReCharSetRangeNoDashReCharSetAtom returns slot 2 of a ReCharSetRangeNoDashNode.
 func GetReCharSetRangeNoDashReCharSetAtom(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetRangeNoDashNode)
+	assertType(n, TypeReCharSetRangeNoDashNode)
 	return u.child(n, 2)
 }
 
 // GetReCharSetAtomNoDashWithReCharSetNoDashReCharSetAtomNoDash returns slot 0 of a ReCharSetAtomNoDashWithReCharSetNoDashNode.
 func GetReCharSetAtomNoDashWithReCharSetNoDashReCharSetAtomNoDash(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
+	assertType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
 	return u.child(n, 0)
 }
 
 // GetReCharSetAtomNoDashWithReCharSetNoDashReCharSetNoDash returns slot 1 of a ReCharSetAtomNoDashWithReCharSetNoDashNode.
 func GetReCharSetAtomNoDashWithReCharSetNoDashReCharSetNoDash(u *Unit, n Node) Node {
-	checkType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
+	assertType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
 	return u.child(n, 1)
 }
 
 // GetReCapturingGroupsOpenParenthesis returns slot 0 of a ReCapturingGroupsNode.
 func GetReCapturingGroupsOpenParenthesis(u *Unit, n Node) Node {
-	checkType(n, TypeReCapturingGroupsNode)
+	assertType(n, TypeReCapturingGroupsNode)
 	return u.child(n, 0)
 }
 
 // GetReCapturingGroupsReFlagExpression returns slot 1 of a ReCapturingGroupsNode.
 func GetReCapturingGroupsReFlagExpression(u *Unit, n Node) Node {
-	checkType(n, TypeReCapturingGroupsNode)
+	assertType(n, TypeReCapturingGroupsNode)
 	return u.child(n, 1)
 }
 
 // GetReCapturingGroupsReSequences returns slot 2 of a ReCapturingGroupsNode.
 func GetReCapturingGroupsReSequences(u *Unit, n Node) Node {
-	checkType(n, TypeReCapturingGroupsNode)
+	assertType(n, TypeReCapturingGroupsNode)
 	return u.child(n, 2)
 }
 
 // GetReCapturingGroupsCloseParenthesis returns slot 3 of a ReCapturingGroupsNode.
 func GetReCapturingGroupsCloseParenthesis(u *Unit, n Node) Node {
-	checkType(n, TypeReCapturingGroupsNode)
+	assertType(n, TypeReCapturingGroupsNode)
 	return u.child(n, 3)
 }
 
 // GetReFlagExpressionQuestionMark returns slot 0 of a ReFlagExpressionNode.
 func GetReFlagExpressionQuestionMark(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagExpressionNode)
+	assertType(n, TypeReFlagExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetReFlagExpressionReFlagsOnOff returns slot 1 of a ReFlagExpressionNode.
 func GetReFlagExpressionReFlagsOnOff(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagExpressionNode)
+	assertType(n, TypeReFlagExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetReFlagExpressionColon returns slot 2 of a ReFlagExpressionNode.
 func GetReFlagExpressionColon(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagExpressionNode)
+	assertType(n, TypeReFlagExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetReFlagsOnOffLhsReFlags returns slot 0 of a ReFlagsOnOffNode.
 func GetReFlagsOnOffLhsReFlags(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagsOnOffNode)
+	assertType(n, TypeReFlagsOnOffNode)
 	return u.child(n, 0)
 }
 
 // GetReFlagsOnOffMinusToken returns slot 1 of a ReFlagsOnOffNode.
 func GetReFlagsOnOffMinusToken(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagsOnOffNode)
+	assertType(n, TypeReFlagsOnOffNode)
 	return u.child(n, 1)
 }
 
 // GetReFlagsOnOffRhsReFlags returns slot 2 of a ReFlagsOnOffNode.
 func GetReFlagsOnOffRhsReFlags(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagsOnOffNode)
+	assertType(n, TypeReFlagsOnOffNode)
 	return u.child(n, 2)
 }
 
 // GetReFlagsReFlag returns slot 0 of a ReFlagsNode.
 func GetReFlagsReFlag(u *Unit, n Node) Node {
-	checkType(n, TypeReFlagsNode)
+	assertType(n, TypeReFlagsNode)
 	return u.child(n, 0)
 }
 
 // GetReAssertionReAssertion returns slot 0 of a ReAssertionNode.
 func GetReAssertionReAssertion(u *Unit, n Node) Node {
-	checkType(n, TypeReAssertionNode)
+	assertType(n, TypeReAssertionNode)
 	return u.child(n, 0)
 }
 
 // GetReQuantifierReBaseQuantifier returns slot 0 of a ReQuantifierNode.
 func GetReQuantifierReBaseQuantifier(u *Unit, n Node) Node {
-	checkType(n, TypeReQuantifierNode)
+	assertType(n, TypeReQuantifierNode)
 	return u.child(n, 0)
 }
 
 // GetReQuantifierNonGreedyChar returns slot 1 of a ReQuantifierNode.
 func GetReQuantifierNonGreedyChar(u *Unit, n Node) Node {
-	checkType(n, TypeReQuantifierNode)
+	assertType(n, TypeReQuantifierNode)
 	return u.child(n, 1)
 }
 
 // GetReBracedQuantifierOpenBraceToken returns slot 0 of a ReBracedQuantifierNode.
 func GetReBracedQuantifierOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeReBracedQuantifierNode)
+	assertType(n, TypeReBracedQuantifierNode)
 	return u.child(n, 0)
 }
 
 // GetReBracedQuantifierLeastTimesMatchedDigit returns slot 1 of a ReBracedQuantifierNode.
 func GetReBracedQuantifierLeastTimesMatchedDigit(u *Unit, n Node) Node {
-	checkType(n, TypeReBracedQuantifierNode)
+	assertType(n, TypeReBracedQuantifierNode)
 	return u.child(n, 1)
 }
 
 // GetReBracedQuantifierCommaToken returns slot 2 of a ReBracedQuantifierNode.
 func GetReBracedQuantifierCommaToken(u *Unit, n Node) Node {
-	checkType(n, TypeReBracedQuantifierNode)
+	assertType(n, TypeReBracedQuantifierNode)
 	return u.child(n, 2)
 }
 
 // GetReBracedQuantifierMostTimesMatchedDigit returns slot 3 of a ReBracedQuantifierNode.
 func GetReBracedQuantifierMostTimesMatchedDigit(u *Unit, n Node) Node {
-	checkType(n, TypeReBracedQuantifierNode)
+	assertType(n, TypeReBracedQuantifierNode)
 	return u.child(n, 3)
 }
 
 // GetReBracedQuantifierCloseBraceToken returns slot 4 of a ReBracedQuantifierNode.
 func GetReBracedQuantifierCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeReBracedQuantifierNode)
+	assertType(n, TypeReBracedQuantifierNode)
 	return u.child(n, 4)
 }
 
 // GetMemberTypeDescriptorAnnotations returns slot 0 of a MemberTypeDescriptorNode.
 func GetMemberTypeDescriptorAnnotations(u *Unit, n Node) Node {
-	checkType(n, TypeMemberTypeDescriptorNode)
+	assertType(n, TypeMemberTypeDescriptorNode)
 	return u.child(n, 0)
 }
 
 // GetMemberTypeDescriptorTypeDescriptor returns slot 1 of a MemberTypeDescriptorNode.
 func GetMemberTypeDescriptorTypeDescriptor(u *Unit, n Node) Node {
-	checkType(n, TypeMemberTypeDescriptorNode)
+	assertType(n, TypeMemberTypeDescriptorNode)
 	return u.child(n, 1)
 }
 
 // GetReceiveFieldFieldName returns slot 0 of a ReceiveFieldNode.
 func GetReceiveFieldFieldName(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldNode)
+	assertType(n, TypeReceiveFieldNode)
 	return u.child(n, 0)
 }
 
 // GetReceiveFieldColon returns slot 1 of a ReceiveFieldNode.
 func GetReceiveFieldColon(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldNode)
+	assertType(n, TypeReceiveFieldNode)
 	return u.child(n, 1)
 }
 
 // GetReceiveFieldPeerWorker returns slot 2 of a ReceiveFieldNode.
 func GetReceiveFieldPeerWorker(u *Unit, n Node) Node {
-	checkType(n, TypeReceiveFieldNode)
+	assertType(n, TypeReceiveFieldNode)
 	return u.child(n, 2)
 }
 
 // GetNaturalExpressionConstKeyword returns slot 0 of a NaturalExpressionNode.
 func GetNaturalExpressionConstKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 0)
 }
 
 // GetNaturalExpressionNaturalKeyword returns slot 1 of a NaturalExpressionNode.
 func GetNaturalExpressionNaturalKeyword(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 1)
 }
 
 // GetNaturalExpressionParenthesizedArgList returns slot 2 of a NaturalExpressionNode.
 func GetNaturalExpressionParenthesizedArgList(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 2)
 }
 
 // GetNaturalExpressionOpenBraceToken returns slot 3 of a NaturalExpressionNode.
 func GetNaturalExpressionOpenBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 3)
 }
 
 // GetNaturalExpressionPrompt returns slot 4 of a NaturalExpressionNode.
 func GetNaturalExpressionPrompt(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 4)
 }
 
 // GetNaturalExpressionCloseBraceToken returns slot 5 of a NaturalExpressionNode.
 func GetNaturalExpressionCloseBraceToken(u *Unit, n Node) Node {
-	checkType(n, TypeNaturalExpressionNode)
+	assertType(n, TypeNaturalExpressionNode)
 	return u.child(n, 5)
 }
 
@@ -6614,4 +6623,4671 @@ func (b *Builder) CreateReceiveFieldNode(fieldName, colon, peerWorker TransientN
 // CreateNaturalExpressionNode creates a NaturalExpressionNode.
 func (b *Builder) CreateNaturalExpressionNode(constKeyword, naturalKeyword, parenthesizedArgList, openBraceToken, prompt, closeBraceToken TransientNode) TransientNode {
 	return b.node(NATURAL_EXPRESSION, TypeNaturalExpressionNode, constKeyword, naturalKeyword, parenthesizedArgList, openBraceToken, prompt, closeBraceToken)
+}
+
+// CreateAmbiguousCollectionNode creates a AmbiguousCollectionNode.
+func (b *Builder) CreateAmbiguousCollectionNode(kind SyntaxKind, collectionStartToken, members, collectionEndToken TransientNode) TransientNode {
+	return b.node(kind, TypeAmbiguousCollectionNode, collectionStartToken, members, collectionEndToken)
+}
+
+// ModulePartImports returns slot 0 of a transient ModulePart.
+func (b *Builder) ModulePartImports(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModulePart)
+	return b.child(n, 0)
+}
+
+// ModulePartMembers returns slot 1 of a transient ModulePart.
+func (b *Builder) ModulePartMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModulePart)
+	return b.child(n, 1)
+}
+
+// ModulePartEofToken returns slot 2 of a transient ModulePart.
+func (b *Builder) ModulePartEofToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModulePart)
+	return b.child(n, 2)
+}
+
+// FunctionDefinitionMetadata returns slot 0 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 0)
+}
+
+// FunctionDefinitionQualifierList returns slot 1 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionQualifierList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 1)
+}
+
+// FunctionDefinitionFunctionKeyword returns slot 2 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionFunctionKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 2)
+}
+
+// FunctionDefinitionFunctionName returns slot 3 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionFunctionName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 3)
+}
+
+// FunctionDefinitionRelativeResourcePath returns slot 4 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionRelativeResourcePath(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 4)
+}
+
+// FunctionDefinitionFunctionSignature returns slot 5 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionFunctionSignature(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 5)
+}
+
+// FunctionDefinitionFunctionBody returns slot 6 of a transient FunctionDefinition.
+func (b *Builder) FunctionDefinitionFunctionBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionDefinition)
+	return b.child(n, 6)
+}
+
+// ImportDeclarationImportKeyword returns slot 0 of a transient ImportDeclarationNode.
+func (b *Builder) ImportDeclarationImportKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ImportDeclarationOrgName returns slot 1 of a transient ImportDeclarationNode.
+func (b *Builder) ImportDeclarationOrgName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ImportDeclarationModuleName returns slot 2 of a transient ImportDeclarationNode.
+func (b *Builder) ImportDeclarationModuleName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ImportDeclarationPrefix returns slot 3 of a transient ImportDeclarationNode.
+func (b *Builder) ImportDeclarationPrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ImportDeclarationSemicolon returns slot 4 of a transient ImportDeclarationNode.
+func (b *Builder) ImportDeclarationSemicolon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ListenerDeclarationMetadata returns slot 0 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ListenerDeclarationVisibilityQualifier returns slot 1 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ListenerDeclarationListenerKeyword returns slot 2 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationListenerKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ListenerDeclarationTypeDescriptor returns slot 3 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ListenerDeclarationVariableName returns slot 4 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ListenerDeclarationEqualsToken returns slot 5 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 5)
+}
+
+// ListenerDeclarationInitializer returns slot 6 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationInitializer(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 6)
+}
+
+// ListenerDeclarationSemicolonToken returns slot 7 of a transient ListenerDeclarationNode.
+func (b *Builder) ListenerDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListenerDeclarationNode)
+	return b.child(n, 7)
+}
+
+// TypeDefinitionMetadata returns slot 0 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 0)
+}
+
+// TypeDefinitionVisibilityQualifier returns slot 1 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 1)
+}
+
+// TypeDefinitionTypeKeyword returns slot 2 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionTypeKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 2)
+}
+
+// TypeDefinitionTypeName returns slot 3 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 3)
+}
+
+// TypeDefinitionTypeDescriptor returns slot 4 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 4)
+}
+
+// TypeDefinitionSemicolonToken returns slot 5 of a transient TypeDefinitionNode.
+func (b *Builder) TypeDefinitionSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeDefinitionNode)
+	return b.child(n, 5)
+}
+
+// ServiceDeclarationMetadata returns slot 0 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ServiceDeclarationQualifiers returns slot 1 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationQualifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ServiceDeclarationServiceKeyword returns slot 2 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationServiceKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ServiceDeclarationTypeDescriptor returns slot 3 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ServiceDeclarationAbsoluteResourcePath returns slot 4 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationAbsoluteResourcePath(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ServiceDeclarationOnKeyword returns slot 5 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationOnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 5)
+}
+
+// ServiceDeclarationExpressions returns slot 6 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationExpressions(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 6)
+}
+
+// ServiceDeclarationOpenBraceToken returns slot 7 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 7)
+}
+
+// ServiceDeclarationMembers returns slot 8 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 8)
+}
+
+// ServiceDeclarationCloseBraceToken returns slot 9 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 9)
+}
+
+// ServiceDeclarationSemicolonToken returns slot 10 of a transient ServiceDeclarationNode.
+func (b *Builder) ServiceDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeServiceDeclarationNode)
+	return b.child(n, 10)
+}
+
+// AssignmentStatementVarRef returns slot 0 of a transient AssignmentStatementNode.
+func (b *Builder) AssignmentStatementVarRef(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAssignmentStatementNode)
+	return b.child(n, 0)
+}
+
+// AssignmentStatementEqualsToken returns slot 1 of a transient AssignmentStatementNode.
+func (b *Builder) AssignmentStatementEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAssignmentStatementNode)
+	return b.child(n, 1)
+}
+
+// AssignmentStatementExpression returns slot 2 of a transient AssignmentStatementNode.
+func (b *Builder) AssignmentStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAssignmentStatementNode)
+	return b.child(n, 2)
+}
+
+// AssignmentStatementSemicolonToken returns slot 3 of a transient AssignmentStatementNode.
+func (b *Builder) AssignmentStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAssignmentStatementNode)
+	return b.child(n, 3)
+}
+
+// CompoundAssignmentStatementLhsExpression returns slot 0 of a transient CompoundAssignmentStatementNode.
+func (b *Builder) CompoundAssignmentStatementLhsExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCompoundAssignmentStatementNode)
+	return b.child(n, 0)
+}
+
+// CompoundAssignmentStatementBinaryOperator returns slot 1 of a transient CompoundAssignmentStatementNode.
+func (b *Builder) CompoundAssignmentStatementBinaryOperator(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCompoundAssignmentStatementNode)
+	return b.child(n, 1)
+}
+
+// CompoundAssignmentStatementEqualsToken returns slot 2 of a transient CompoundAssignmentStatementNode.
+func (b *Builder) CompoundAssignmentStatementEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCompoundAssignmentStatementNode)
+	return b.child(n, 2)
+}
+
+// CompoundAssignmentStatementRhsExpression returns slot 3 of a transient CompoundAssignmentStatementNode.
+func (b *Builder) CompoundAssignmentStatementRhsExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCompoundAssignmentStatementNode)
+	return b.child(n, 3)
+}
+
+// CompoundAssignmentStatementSemicolonToken returns slot 4 of a transient CompoundAssignmentStatementNode.
+func (b *Builder) CompoundAssignmentStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCompoundAssignmentStatementNode)
+	return b.child(n, 4)
+}
+
+// VariableDeclarationAnnotations returns slot 0 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 0)
+}
+
+// VariableDeclarationFinalKeyword returns slot 1 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationFinalKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 1)
+}
+
+// VariableDeclarationTypedBindingPattern returns slot 2 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 2)
+}
+
+// VariableDeclarationEqualsToken returns slot 3 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 3)
+}
+
+// VariableDeclarationInitializer returns slot 4 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationInitializer(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 4)
+}
+
+// VariableDeclarationSemicolonToken returns slot 5 of a transient VariableDeclarationNode.
+func (b *Builder) VariableDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeVariableDeclarationNode)
+	return b.child(n, 5)
+}
+
+// BlockStatementOpenBraceToken returns slot 0 of a transient BlockStatementNode.
+func (b *Builder) BlockStatementOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBlockStatementNode)
+	return b.child(n, 0)
+}
+
+// BlockStatementStatements returns slot 1 of a transient BlockStatementNode.
+func (b *Builder) BlockStatementStatements(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBlockStatementNode)
+	return b.child(n, 1)
+}
+
+// BlockStatementCloseBraceToken returns slot 2 of a transient BlockStatementNode.
+func (b *Builder) BlockStatementCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBlockStatementNode)
+	return b.child(n, 2)
+}
+
+// BreakStatementBreakToken returns slot 0 of a transient BreakStatementNode.
+func (b *Builder) BreakStatementBreakToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBreakStatementNode)
+	return b.child(n, 0)
+}
+
+// BreakStatementSemicolonToken returns slot 1 of a transient BreakStatementNode.
+func (b *Builder) BreakStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBreakStatementNode)
+	return b.child(n, 1)
+}
+
+// FailStatementFailKeyword returns slot 0 of a transient FailStatementNode.
+func (b *Builder) FailStatementFailKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFailStatementNode)
+	return b.child(n, 0)
+}
+
+// FailStatementExpression returns slot 1 of a transient FailStatementNode.
+func (b *Builder) FailStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFailStatementNode)
+	return b.child(n, 1)
+}
+
+// FailStatementSemicolonToken returns slot 2 of a transient FailStatementNode.
+func (b *Builder) FailStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFailStatementNode)
+	return b.child(n, 2)
+}
+
+// ExpressionStatementExpression returns slot 0 of a transient ExpressionStatementNode.
+func (b *Builder) ExpressionStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExpressionStatementNode)
+	return b.child(n, 0)
+}
+
+// ExpressionStatementSemicolonToken returns slot 1 of a transient ExpressionStatementNode.
+func (b *Builder) ExpressionStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExpressionStatementNode)
+	return b.child(n, 1)
+}
+
+// ContinueStatementContinueToken returns slot 0 of a transient ContinueStatementNode.
+func (b *Builder) ContinueStatementContinueToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeContinueStatementNode)
+	return b.child(n, 0)
+}
+
+// ContinueStatementSemicolonToken returns slot 1 of a transient ContinueStatementNode.
+func (b *Builder) ContinueStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeContinueStatementNode)
+	return b.child(n, 1)
+}
+
+// ExternalFunctionBodyEqualsToken returns slot 0 of a transient ExternalFunctionBodyNode.
+func (b *Builder) ExternalFunctionBodyEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExternalFunctionBodyNode)
+	return b.child(n, 0)
+}
+
+// ExternalFunctionBodyAnnotations returns slot 1 of a transient ExternalFunctionBodyNode.
+func (b *Builder) ExternalFunctionBodyAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExternalFunctionBodyNode)
+	return b.child(n, 1)
+}
+
+// ExternalFunctionBodyExternalKeyword returns slot 2 of a transient ExternalFunctionBodyNode.
+func (b *Builder) ExternalFunctionBodyExternalKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExternalFunctionBodyNode)
+	return b.child(n, 2)
+}
+
+// ExternalFunctionBodySemicolonToken returns slot 3 of a transient ExternalFunctionBodyNode.
+func (b *Builder) ExternalFunctionBodySemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExternalFunctionBodyNode)
+	return b.child(n, 3)
+}
+
+// IfElseStatementIfKeyword returns slot 0 of a transient IfElseStatementNode.
+func (b *Builder) IfElseStatementIfKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIfElseStatementNode)
+	return b.child(n, 0)
+}
+
+// IfElseStatementCondition returns slot 1 of a transient IfElseStatementNode.
+func (b *Builder) IfElseStatementCondition(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIfElseStatementNode)
+	return b.child(n, 1)
+}
+
+// IfElseStatementIfBody returns slot 2 of a transient IfElseStatementNode.
+func (b *Builder) IfElseStatementIfBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIfElseStatementNode)
+	return b.child(n, 2)
+}
+
+// IfElseStatementElseBody returns slot 3 of a transient IfElseStatementNode.
+func (b *Builder) IfElseStatementElseBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIfElseStatementNode)
+	return b.child(n, 3)
+}
+
+// ElseBlockElseKeyword returns slot 0 of a transient ElseBlockNode.
+func (b *Builder) ElseBlockElseKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeElseBlockNode)
+	return b.child(n, 0)
+}
+
+// ElseBlockElseBody returns slot 1 of a transient ElseBlockNode.
+func (b *Builder) ElseBlockElseBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeElseBlockNode)
+	return b.child(n, 1)
+}
+
+// WhileStatementWhileKeyword returns slot 0 of a transient WhileStatementNode.
+func (b *Builder) WhileStatementWhileKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhileStatementNode)
+	return b.child(n, 0)
+}
+
+// WhileStatementCondition returns slot 1 of a transient WhileStatementNode.
+func (b *Builder) WhileStatementCondition(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhileStatementNode)
+	return b.child(n, 1)
+}
+
+// WhileStatementWhileBody returns slot 2 of a transient WhileStatementNode.
+func (b *Builder) WhileStatementWhileBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhileStatementNode)
+	return b.child(n, 2)
+}
+
+// WhileStatementOnFailClause returns slot 3 of a transient WhileStatementNode.
+func (b *Builder) WhileStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhileStatementNode)
+	return b.child(n, 3)
+}
+
+// PanicStatementPanicKeyword returns slot 0 of a transient PanicStatementNode.
+func (b *Builder) PanicStatementPanicKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypePanicStatementNode)
+	return b.child(n, 0)
+}
+
+// PanicStatementExpression returns slot 1 of a transient PanicStatementNode.
+func (b *Builder) PanicStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypePanicStatementNode)
+	return b.child(n, 1)
+}
+
+// PanicStatementSemicolonToken returns slot 2 of a transient PanicStatementNode.
+func (b *Builder) PanicStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypePanicStatementNode)
+	return b.child(n, 2)
+}
+
+// ReturnStatementReturnKeyword returns slot 0 of a transient ReturnStatementNode.
+func (b *Builder) ReturnStatementReturnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnStatementNode)
+	return b.child(n, 0)
+}
+
+// ReturnStatementExpression returns slot 1 of a transient ReturnStatementNode.
+func (b *Builder) ReturnStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnStatementNode)
+	return b.child(n, 1)
+}
+
+// ReturnStatementSemicolonToken returns slot 2 of a transient ReturnStatementNode.
+func (b *Builder) ReturnStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnStatementNode)
+	return b.child(n, 2)
+}
+
+// LocalTypeDefinitionStatementAnnotations returns slot 0 of a transient LocalTypeDefinitionStatementNode.
+func (b *Builder) LocalTypeDefinitionStatementAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLocalTypeDefinitionStatementNode)
+	return b.child(n, 0)
+}
+
+// LocalTypeDefinitionStatementTypeKeyword returns slot 1 of a transient LocalTypeDefinitionStatementNode.
+func (b *Builder) LocalTypeDefinitionStatementTypeKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLocalTypeDefinitionStatementNode)
+	return b.child(n, 1)
+}
+
+// LocalTypeDefinitionStatementTypeName returns slot 2 of a transient LocalTypeDefinitionStatementNode.
+func (b *Builder) LocalTypeDefinitionStatementTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLocalTypeDefinitionStatementNode)
+	return b.child(n, 2)
+}
+
+// LocalTypeDefinitionStatementTypeDescriptor returns slot 3 of a transient LocalTypeDefinitionStatementNode.
+func (b *Builder) LocalTypeDefinitionStatementTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLocalTypeDefinitionStatementNode)
+	return b.child(n, 3)
+}
+
+// LocalTypeDefinitionStatementSemicolonToken returns slot 4 of a transient LocalTypeDefinitionStatementNode.
+func (b *Builder) LocalTypeDefinitionStatementSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLocalTypeDefinitionStatementNode)
+	return b.child(n, 4)
+}
+
+// LockStatementLockKeyword returns slot 0 of a transient LockStatementNode.
+func (b *Builder) LockStatementLockKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLockStatementNode)
+	return b.child(n, 0)
+}
+
+// LockStatementBlockStatement returns slot 1 of a transient LockStatementNode.
+func (b *Builder) LockStatementBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLockStatementNode)
+	return b.child(n, 1)
+}
+
+// LockStatementOnFailClause returns slot 2 of a transient LockStatementNode.
+func (b *Builder) LockStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLockStatementNode)
+	return b.child(n, 2)
+}
+
+// ForkStatementForkKeyword returns slot 0 of a transient ForkStatementNode.
+func (b *Builder) ForkStatementForkKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForkStatementNode)
+	return b.child(n, 0)
+}
+
+// ForkStatementOpenBraceToken returns slot 1 of a transient ForkStatementNode.
+func (b *Builder) ForkStatementOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForkStatementNode)
+	return b.child(n, 1)
+}
+
+// ForkStatementNamedWorkerDeclarations returns slot 2 of a transient ForkStatementNode.
+func (b *Builder) ForkStatementNamedWorkerDeclarations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForkStatementNode)
+	return b.child(n, 2)
+}
+
+// ForkStatementCloseBraceToken returns slot 3 of a transient ForkStatementNode.
+func (b *Builder) ForkStatementCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForkStatementNode)
+	return b.child(n, 3)
+}
+
+// ForEachStatementForEachKeyword returns slot 0 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementForEachKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 0)
+}
+
+// ForEachStatementTypedBindingPattern returns slot 1 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 1)
+}
+
+// ForEachStatementInKeyword returns slot 2 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementInKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 2)
+}
+
+// ForEachStatementActionOrExpressionNode returns slot 3 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementActionOrExpressionNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 3)
+}
+
+// ForEachStatementBlockStatement returns slot 4 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 4)
+}
+
+// ForEachStatementOnFailClause returns slot 5 of a transient ForEachStatementNode.
+func (b *Builder) ForEachStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeForEachStatementNode)
+	return b.child(n, 5)
+}
+
+// BinaryExpressionLhsExpr returns slot 0 of a transient BinaryExpressionNode.
+func (b *Builder) BinaryExpressionLhsExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBinaryExpressionNode)
+	return b.child(n, 0)
+}
+
+// BinaryExpressionOperator returns slot 1 of a transient BinaryExpressionNode.
+func (b *Builder) BinaryExpressionOperator(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBinaryExpressionNode)
+	return b.child(n, 1)
+}
+
+// BinaryExpressionRhsExpr returns slot 2 of a transient BinaryExpressionNode.
+func (b *Builder) BinaryExpressionRhsExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBinaryExpressionNode)
+	return b.child(n, 2)
+}
+
+// BracedExpressionOpenParen returns slot 0 of a transient BracedExpressionNode.
+func (b *Builder) BracedExpressionOpenParen(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBracedExpressionNode)
+	return b.child(n, 0)
+}
+
+// BracedExpressionExpression returns slot 1 of a transient BracedExpressionNode.
+func (b *Builder) BracedExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBracedExpressionNode)
+	return b.child(n, 1)
+}
+
+// BracedExpressionCloseParen returns slot 2 of a transient BracedExpressionNode.
+func (b *Builder) BracedExpressionCloseParen(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBracedExpressionNode)
+	return b.child(n, 2)
+}
+
+// CheckExpressionCheckKeyword returns slot 0 of a transient CheckExpressionNode.
+func (b *Builder) CheckExpressionCheckKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCheckExpressionNode)
+	return b.child(n, 0)
+}
+
+// CheckExpressionExpression returns slot 1 of a transient CheckExpressionNode.
+func (b *Builder) CheckExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCheckExpressionNode)
+	return b.child(n, 1)
+}
+
+// FieldAccessExpressionExpression returns slot 0 of a transient FieldAccessExpressionNode.
+func (b *Builder) FieldAccessExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldAccessExpressionNode)
+	return b.child(n, 0)
+}
+
+// FieldAccessExpressionDotToken returns slot 1 of a transient FieldAccessExpressionNode.
+func (b *Builder) FieldAccessExpressionDotToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldAccessExpressionNode)
+	return b.child(n, 1)
+}
+
+// FieldAccessExpressionFieldName returns slot 2 of a transient FieldAccessExpressionNode.
+func (b *Builder) FieldAccessExpressionFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldAccessExpressionNode)
+	return b.child(n, 2)
+}
+
+// FunctionCallExpressionFunctionName returns slot 0 of a transient FunctionCallExpressionNode.
+func (b *Builder) FunctionCallExpressionFunctionName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionCallExpressionNode)
+	return b.child(n, 0)
+}
+
+// FunctionCallExpressionOpenParenToken returns slot 1 of a transient FunctionCallExpressionNode.
+func (b *Builder) FunctionCallExpressionOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionCallExpressionNode)
+	return b.child(n, 1)
+}
+
+// FunctionCallExpressionArguments returns slot 2 of a transient FunctionCallExpressionNode.
+func (b *Builder) FunctionCallExpressionArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionCallExpressionNode)
+	return b.child(n, 2)
+}
+
+// FunctionCallExpressionCloseParenToken returns slot 3 of a transient FunctionCallExpressionNode.
+func (b *Builder) FunctionCallExpressionCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionCallExpressionNode)
+	return b.child(n, 3)
+}
+
+// MethodCallExpressionExpression returns slot 0 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 0)
+}
+
+// MethodCallExpressionDotToken returns slot 1 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionDotToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 1)
+}
+
+// MethodCallExpressionMethodName returns slot 2 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionMethodName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 2)
+}
+
+// MethodCallExpressionOpenParenToken returns slot 3 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 3)
+}
+
+// MethodCallExpressionArguments returns slot 4 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 4)
+}
+
+// MethodCallExpressionCloseParenToken returns slot 5 of a transient MethodCallExpressionNode.
+func (b *Builder) MethodCallExpressionCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodCallExpressionNode)
+	return b.child(n, 5)
+}
+
+// MappingConstructorExpressionOpenBrace returns slot 0 of a transient MappingConstructorExpressionNode.
+func (b *Builder) MappingConstructorExpressionOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingConstructorExpressionNode)
+	return b.child(n, 0)
+}
+
+// MappingConstructorExpressionFields returns slot 1 of a transient MappingConstructorExpressionNode.
+func (b *Builder) MappingConstructorExpressionFields(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingConstructorExpressionNode)
+	return b.child(n, 1)
+}
+
+// MappingConstructorExpressionCloseBrace returns slot 2 of a transient MappingConstructorExpressionNode.
+func (b *Builder) MappingConstructorExpressionCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingConstructorExpressionNode)
+	return b.child(n, 2)
+}
+
+// IndexedExpressionContainerExpression returns slot 0 of a transient IndexedExpressionNode.
+func (b *Builder) IndexedExpressionContainerExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIndexedExpressionNode)
+	return b.child(n, 0)
+}
+
+// IndexedExpressionOpenBracket returns slot 1 of a transient IndexedExpressionNode.
+func (b *Builder) IndexedExpressionOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIndexedExpressionNode)
+	return b.child(n, 1)
+}
+
+// IndexedExpressionKeyExpression returns slot 2 of a transient IndexedExpressionNode.
+func (b *Builder) IndexedExpressionKeyExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIndexedExpressionNode)
+	return b.child(n, 2)
+}
+
+// IndexedExpressionCloseBracket returns slot 3 of a transient IndexedExpressionNode.
+func (b *Builder) IndexedExpressionCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIndexedExpressionNode)
+	return b.child(n, 3)
+}
+
+// TypeofExpressionTypeofKeyword returns slot 0 of a transient TypeofExpressionNode.
+func (b *Builder) TypeofExpressionTypeofKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeofExpressionNode)
+	return b.child(n, 0)
+}
+
+// TypeofExpressionExpression returns slot 1 of a transient TypeofExpressionNode.
+func (b *Builder) TypeofExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeofExpressionNode)
+	return b.child(n, 1)
+}
+
+// UnaryExpressionUnaryOperator returns slot 0 of a transient UnaryExpressionNode.
+func (b *Builder) UnaryExpressionUnaryOperator(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeUnaryExpressionNode)
+	return b.child(n, 0)
+}
+
+// UnaryExpressionExpression returns slot 1 of a transient UnaryExpressionNode.
+func (b *Builder) UnaryExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeUnaryExpressionNode)
+	return b.child(n, 1)
+}
+
+// ComputedNameFieldOpenBracket returns slot 0 of a transient ComputedNameFieldNode.
+func (b *Builder) ComputedNameFieldOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedNameFieldNode)
+	return b.child(n, 0)
+}
+
+// ComputedNameFieldFieldNameExpr returns slot 1 of a transient ComputedNameFieldNode.
+func (b *Builder) ComputedNameFieldFieldNameExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedNameFieldNode)
+	return b.child(n, 1)
+}
+
+// ComputedNameFieldCloseBracket returns slot 2 of a transient ComputedNameFieldNode.
+func (b *Builder) ComputedNameFieldCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedNameFieldNode)
+	return b.child(n, 2)
+}
+
+// ComputedNameFieldColonToken returns slot 3 of a transient ComputedNameFieldNode.
+func (b *Builder) ComputedNameFieldColonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedNameFieldNode)
+	return b.child(n, 3)
+}
+
+// ComputedNameFieldValueExpr returns slot 4 of a transient ComputedNameFieldNode.
+func (b *Builder) ComputedNameFieldValueExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedNameFieldNode)
+	return b.child(n, 4)
+}
+
+// ConstantDeclarationMetadata returns slot 0 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ConstantDeclarationVisibilityQualifier returns slot 1 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ConstantDeclarationConstKeyword returns slot 2 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationConstKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ConstantDeclarationTypeDescriptor returns slot 3 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ConstantDeclarationVariableName returns slot 4 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ConstantDeclarationEqualsToken returns slot 5 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 5)
+}
+
+// ConstantDeclarationInitializer returns slot 6 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationInitializer(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 6)
+}
+
+// ConstantDeclarationSemicolonToken returns slot 7 of a transient ConstantDeclarationNode.
+func (b *Builder) ConstantDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConstantDeclarationNode)
+	return b.child(n, 7)
+}
+
+// DefaultableParameterAnnotations returns slot 0 of a transient DefaultableParameterNode.
+func (b *Builder) DefaultableParameterAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDefaultableParameterNode)
+	return b.child(n, 0)
+}
+
+// DefaultableParameterTypeName returns slot 1 of a transient DefaultableParameterNode.
+func (b *Builder) DefaultableParameterTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDefaultableParameterNode)
+	return b.child(n, 1)
+}
+
+// DefaultableParameterParamName returns slot 2 of a transient DefaultableParameterNode.
+func (b *Builder) DefaultableParameterParamName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDefaultableParameterNode)
+	return b.child(n, 2)
+}
+
+// DefaultableParameterEqualsToken returns slot 3 of a transient DefaultableParameterNode.
+func (b *Builder) DefaultableParameterEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDefaultableParameterNode)
+	return b.child(n, 3)
+}
+
+// DefaultableParameterExpression returns slot 4 of a transient DefaultableParameterNode.
+func (b *Builder) DefaultableParameterExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDefaultableParameterNode)
+	return b.child(n, 4)
+}
+
+// RequiredParameterAnnotations returns slot 0 of a transient RequiredParameterNode.
+func (b *Builder) RequiredParameterAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRequiredParameterNode)
+	return b.child(n, 0)
+}
+
+// RequiredParameterTypeName returns slot 1 of a transient RequiredParameterNode.
+func (b *Builder) RequiredParameterTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRequiredParameterNode)
+	return b.child(n, 1)
+}
+
+// RequiredParameterParamName returns slot 2 of a transient RequiredParameterNode.
+func (b *Builder) RequiredParameterParamName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRequiredParameterNode)
+	return b.child(n, 2)
+}
+
+// IncludedRecordParameterAnnotations returns slot 0 of a transient IncludedRecordParameterNode.
+func (b *Builder) IncludedRecordParameterAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIncludedRecordParameterNode)
+	return b.child(n, 0)
+}
+
+// IncludedRecordParameterAsteriskToken returns slot 1 of a transient IncludedRecordParameterNode.
+func (b *Builder) IncludedRecordParameterAsteriskToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIncludedRecordParameterNode)
+	return b.child(n, 1)
+}
+
+// IncludedRecordParameterTypeName returns slot 2 of a transient IncludedRecordParameterNode.
+func (b *Builder) IncludedRecordParameterTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIncludedRecordParameterNode)
+	return b.child(n, 2)
+}
+
+// IncludedRecordParameterParamName returns slot 3 of a transient IncludedRecordParameterNode.
+func (b *Builder) IncludedRecordParameterParamName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIncludedRecordParameterNode)
+	return b.child(n, 3)
+}
+
+// RestParameterAnnotations returns slot 0 of a transient RestParameterNode.
+func (b *Builder) RestParameterAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestParameterNode)
+	return b.child(n, 0)
+}
+
+// RestParameterTypeName returns slot 1 of a transient RestParameterNode.
+func (b *Builder) RestParameterTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestParameterNode)
+	return b.child(n, 1)
+}
+
+// RestParameterEllipsisToken returns slot 2 of a transient RestParameterNode.
+func (b *Builder) RestParameterEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestParameterNode)
+	return b.child(n, 2)
+}
+
+// RestParameterParamName returns slot 3 of a transient RestParameterNode.
+func (b *Builder) RestParameterParamName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestParameterNode)
+	return b.child(n, 3)
+}
+
+// ImportOrgNameOrgName returns slot 0 of a transient ImportOrgNameNode.
+func (b *Builder) ImportOrgNameOrgName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportOrgNameNode)
+	return b.child(n, 0)
+}
+
+// ImportOrgNameSlashToken returns slot 1 of a transient ImportOrgNameNode.
+func (b *Builder) ImportOrgNameSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportOrgNameNode)
+	return b.child(n, 1)
+}
+
+// ImportPrefixAsKeyword returns slot 0 of a transient ImportPrefixNode.
+func (b *Builder) ImportPrefixAsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportPrefixNode)
+	return b.child(n, 0)
+}
+
+// ImportPrefixPrefix returns slot 1 of a transient ImportPrefixNode.
+func (b *Builder) ImportPrefixPrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImportPrefixNode)
+	return b.child(n, 1)
+}
+
+// SpecificFieldReadonlyKeyword returns slot 0 of a transient SpecificFieldNode.
+func (b *Builder) SpecificFieldReadonlyKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpecificFieldNode)
+	return b.child(n, 0)
+}
+
+// SpecificFieldFieldName returns slot 1 of a transient SpecificFieldNode.
+func (b *Builder) SpecificFieldFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpecificFieldNode)
+	return b.child(n, 1)
+}
+
+// SpecificFieldColon returns slot 2 of a transient SpecificFieldNode.
+func (b *Builder) SpecificFieldColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpecificFieldNode)
+	return b.child(n, 2)
+}
+
+// SpecificFieldValueExpr returns slot 3 of a transient SpecificFieldNode.
+func (b *Builder) SpecificFieldValueExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpecificFieldNode)
+	return b.child(n, 3)
+}
+
+// SpreadFieldEllipsis returns slot 0 of a transient SpreadFieldNode.
+func (b *Builder) SpreadFieldEllipsis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpreadFieldNode)
+	return b.child(n, 0)
+}
+
+// SpreadFieldValueExpr returns slot 1 of a transient SpreadFieldNode.
+func (b *Builder) SpreadFieldValueExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpreadFieldNode)
+	return b.child(n, 1)
+}
+
+// NamedArgumentArgumentName returns slot 0 of a transient NamedArgumentNode.
+func (b *Builder) NamedArgumentArgumentName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgumentNode)
+	return b.child(n, 0)
+}
+
+// NamedArgumentEqualsToken returns slot 1 of a transient NamedArgumentNode.
+func (b *Builder) NamedArgumentEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgumentNode)
+	return b.child(n, 1)
+}
+
+// NamedArgumentExpression returns slot 2 of a transient NamedArgumentNode.
+func (b *Builder) NamedArgumentExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgumentNode)
+	return b.child(n, 2)
+}
+
+// PositionalArgumentExpression returns slot 0 of a transient PositionalArgumentNode.
+func (b *Builder) PositionalArgumentExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypePositionalArgumentNode)
+	return b.child(n, 0)
+}
+
+// RestArgumentEllipsis returns slot 0 of a transient RestArgumentNode.
+func (b *Builder) RestArgumentEllipsis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestArgumentNode)
+	return b.child(n, 0)
+}
+
+// RestArgumentExpression returns slot 1 of a transient RestArgumentNode.
+func (b *Builder) RestArgumentExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestArgumentNode)
+	return b.child(n, 1)
+}
+
+// InferredTypedescDefaultLtToken returns slot 0 of a transient InferredTypedescDefaultNode.
+func (b *Builder) InferredTypedescDefaultLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInferredTypedescDefaultNode)
+	return b.child(n, 0)
+}
+
+// InferredTypedescDefaultGtToken returns slot 1 of a transient InferredTypedescDefaultNode.
+func (b *Builder) InferredTypedescDefaultGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInferredTypedescDefaultNode)
+	return b.child(n, 1)
+}
+
+// ObjectTypeDescriptorObjectTypeQualifiers returns slot 0 of a transient ObjectTypeDescriptorNode.
+func (b *Builder) ObjectTypeDescriptorObjectTypeQualifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// ObjectTypeDescriptorObjectKeyword returns slot 1 of a transient ObjectTypeDescriptorNode.
+func (b *Builder) ObjectTypeDescriptorObjectKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ObjectTypeDescriptorOpenBrace returns slot 2 of a transient ObjectTypeDescriptorNode.
+func (b *Builder) ObjectTypeDescriptorOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// ObjectTypeDescriptorMembers returns slot 3 of a transient ObjectTypeDescriptorNode.
+func (b *Builder) ObjectTypeDescriptorMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectTypeDescriptorNode)
+	return b.child(n, 3)
+}
+
+// ObjectTypeDescriptorCloseBrace returns slot 4 of a transient ObjectTypeDescriptorNode.
+func (b *Builder) ObjectTypeDescriptorCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectTypeDescriptorNode)
+	return b.child(n, 4)
+}
+
+// ObjectConstructorExpressionAnnotations returns slot 0 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 0)
+}
+
+// ObjectConstructorExpressionObjectTypeQualifiers returns slot 1 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionObjectTypeQualifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 1)
+}
+
+// ObjectConstructorExpressionObjectKeyword returns slot 2 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionObjectKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 2)
+}
+
+// ObjectConstructorExpressionTypeReference returns slot 3 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionTypeReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 3)
+}
+
+// ObjectConstructorExpressionOpenBraceToken returns slot 4 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 4)
+}
+
+// ObjectConstructorExpressionMembers returns slot 5 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 5)
+}
+
+// ObjectConstructorExpressionCloseBraceToken returns slot 6 of a transient ObjectConstructorExpressionNode.
+func (b *Builder) ObjectConstructorExpressionCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectConstructorExpressionNode)
+	return b.child(n, 6)
+}
+
+// RecordTypeDescriptorRecordKeyword returns slot 0 of a transient RecordTypeDescriptorNode.
+func (b *Builder) RecordTypeDescriptorRecordKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// RecordTypeDescriptorBodyStartDelimiter returns slot 1 of a transient RecordTypeDescriptorNode.
+func (b *Builder) RecordTypeDescriptorBodyStartDelimiter(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// RecordTypeDescriptorFields returns slot 2 of a transient RecordTypeDescriptorNode.
+func (b *Builder) RecordTypeDescriptorFields(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// RecordTypeDescriptorRecordRestDescriptor returns slot 3 of a transient RecordTypeDescriptorNode.
+func (b *Builder) RecordTypeDescriptorRecordRestDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordTypeDescriptorNode)
+	return b.child(n, 3)
+}
+
+// RecordTypeDescriptorBodyEndDelimiter returns slot 4 of a transient RecordTypeDescriptorNode.
+func (b *Builder) RecordTypeDescriptorBodyEndDelimiter(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordTypeDescriptorNode)
+	return b.child(n, 4)
+}
+
+// ReturnTypeDescriptorReturnsKeyword returns slot 0 of a transient ReturnTypeDescriptorNode.
+func (b *Builder) ReturnTypeDescriptorReturnsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// ReturnTypeDescriptorAnnotations returns slot 1 of a transient ReturnTypeDescriptorNode.
+func (b *Builder) ReturnTypeDescriptorAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ReturnTypeDescriptorType returns slot 2 of a transient ReturnTypeDescriptorNode.
+func (b *Builder) ReturnTypeDescriptorType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReturnTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// NilTypeDescriptorOpenParenToken returns slot 0 of a transient NilTypeDescriptorNode.
+func (b *Builder) NilTypeDescriptorOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNilTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// NilTypeDescriptorCloseParenToken returns slot 1 of a transient NilTypeDescriptorNode.
+func (b *Builder) NilTypeDescriptorCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNilTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// OptionalTypeDescriptorTypeDescriptor returns slot 0 of a transient OptionalTypeDescriptorNode.
+func (b *Builder) OptionalTypeDescriptorTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOptionalTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// OptionalTypeDescriptorQuestionMarkToken returns slot 1 of a transient OptionalTypeDescriptorNode.
+func (b *Builder) OptionalTypeDescriptorQuestionMarkToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOptionalTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ObjectFieldMetadata returns slot 0 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 0)
+}
+
+// ObjectFieldVisibilityQualifier returns slot 1 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 1)
+}
+
+// ObjectFieldQualifierList returns slot 2 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldQualifierList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 2)
+}
+
+// ObjectFieldTypeName returns slot 3 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 3)
+}
+
+// ObjectFieldFieldName returns slot 4 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 4)
+}
+
+// ObjectFieldEqualsToken returns slot 5 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 5)
+}
+
+// ObjectFieldExpression returns slot 6 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 6)
+}
+
+// ObjectFieldSemicolonToken returns slot 7 of a transient ObjectFieldNode.
+func (b *Builder) ObjectFieldSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeObjectFieldNode)
+	return b.child(n, 7)
+}
+
+// RecordFieldMetadata returns slot 0 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 0)
+}
+
+// RecordFieldReadonlyKeyword returns slot 1 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldReadonlyKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 1)
+}
+
+// RecordFieldTypeName returns slot 2 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 2)
+}
+
+// RecordFieldFieldName returns slot 3 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 3)
+}
+
+// RecordFieldQuestionMarkToken returns slot 4 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldQuestionMarkToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 4)
+}
+
+// RecordFieldSemicolonToken returns slot 5 of a transient RecordFieldNode.
+func (b *Builder) RecordFieldSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldNode)
+	return b.child(n, 5)
+}
+
+// RecordFieldWithDefaultValueMetadata returns slot 0 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 0)
+}
+
+// RecordFieldWithDefaultValueReadonlyKeyword returns slot 1 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueReadonlyKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 1)
+}
+
+// RecordFieldWithDefaultValueTypeName returns slot 2 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 2)
+}
+
+// RecordFieldWithDefaultValueFieldName returns slot 3 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 3)
+}
+
+// RecordFieldWithDefaultValueEqualsToken returns slot 4 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 4)
+}
+
+// RecordFieldWithDefaultValueExpression returns slot 5 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 5)
+}
+
+// RecordFieldWithDefaultValueSemicolonToken returns slot 6 of a transient RecordFieldWithDefaultValueNode.
+func (b *Builder) RecordFieldWithDefaultValueSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordFieldWithDefaultValueNode)
+	return b.child(n, 6)
+}
+
+// RecordRestDescriptorTypeName returns slot 0 of a transient RecordRestDescriptorNode.
+func (b *Builder) RecordRestDescriptorTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordRestDescriptorNode)
+	return b.child(n, 0)
+}
+
+// RecordRestDescriptorEllipsisToken returns slot 1 of a transient RecordRestDescriptorNode.
+func (b *Builder) RecordRestDescriptorEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordRestDescriptorNode)
+	return b.child(n, 1)
+}
+
+// RecordRestDescriptorSemicolonToken returns slot 2 of a transient RecordRestDescriptorNode.
+func (b *Builder) RecordRestDescriptorSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRecordRestDescriptorNode)
+	return b.child(n, 2)
+}
+
+// TypeReferenceAsteriskToken returns slot 0 of a transient TypeReferenceNode.
+func (b *Builder) TypeReferenceAsteriskToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeReferenceNode)
+	return b.child(n, 0)
+}
+
+// TypeReferenceTypeName returns slot 1 of a transient TypeReferenceNode.
+func (b *Builder) TypeReferenceTypeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeReferenceNode)
+	return b.child(n, 1)
+}
+
+// TypeReferenceSemicolonToken returns slot 2 of a transient TypeReferenceNode.
+func (b *Builder) TypeReferenceSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeReferenceNode)
+	return b.child(n, 2)
+}
+
+// AnnotationAtToken returns slot 0 of a transient AnnotationNode.
+func (b *Builder) AnnotationAtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationNode)
+	return b.child(n, 0)
+}
+
+// AnnotationAnnotReference returns slot 1 of a transient AnnotationNode.
+func (b *Builder) AnnotationAnnotReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationNode)
+	return b.child(n, 1)
+}
+
+// AnnotationAnnotValue returns slot 2 of a transient AnnotationNode.
+func (b *Builder) AnnotationAnnotValue(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationNode)
+	return b.child(n, 2)
+}
+
+// MetadataDocumentationString returns slot 0 of a transient MetadataNode.
+func (b *Builder) MetadataDocumentationString(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMetadataNode)
+	return b.child(n, 0)
+}
+
+// MetadataAnnotations returns slot 1 of a transient MetadataNode.
+func (b *Builder) MetadataAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMetadataNode)
+	return b.child(n, 1)
+}
+
+// ModuleVariableDeclarationMetadata returns slot 0 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ModuleVariableDeclarationVisibilityQualifier returns slot 1 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ModuleVariableDeclarationQualifiers returns slot 2 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationQualifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ModuleVariableDeclarationTypedBindingPattern returns slot 3 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ModuleVariableDeclarationEqualsToken returns slot 4 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ModuleVariableDeclarationInitializer returns slot 5 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationInitializer(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 5)
+}
+
+// ModuleVariableDeclarationSemicolonToken returns slot 6 of a transient ModuleVariableDeclarationNode.
+func (b *Builder) ModuleVariableDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleVariableDeclarationNode)
+	return b.child(n, 6)
+}
+
+// TypeTestExpressionExpression returns slot 0 of a transient TypeTestExpressionNode.
+func (b *Builder) TypeTestExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeTestExpressionNode)
+	return b.child(n, 0)
+}
+
+// TypeTestExpressionIsKeyword returns slot 1 of a transient TypeTestExpressionNode.
+func (b *Builder) TypeTestExpressionIsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeTestExpressionNode)
+	return b.child(n, 1)
+}
+
+// TypeTestExpressionTypeDescriptor returns slot 2 of a transient TypeTestExpressionNode.
+func (b *Builder) TypeTestExpressionTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeTestExpressionNode)
+	return b.child(n, 2)
+}
+
+// RemoteMethodCallActionExpression returns slot 0 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 0)
+}
+
+// RemoteMethodCallActionRightArrowToken returns slot 1 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionRightArrowToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 1)
+}
+
+// RemoteMethodCallActionMethodName returns slot 2 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionMethodName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 2)
+}
+
+// RemoteMethodCallActionOpenParenToken returns slot 3 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 3)
+}
+
+// RemoteMethodCallActionArguments returns slot 4 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 4)
+}
+
+// RemoteMethodCallActionCloseParenToken returns slot 5 of a transient RemoteMethodCallActionNode.
+func (b *Builder) RemoteMethodCallActionCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRemoteMethodCallActionNode)
+	return b.child(n, 5)
+}
+
+// MapTypeDescriptorMapKeywordToken returns slot 0 of a transient MapTypeDescriptorNode.
+func (b *Builder) MapTypeDescriptorMapKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMapTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// MapTypeDescriptorMapTypeParamsNode returns slot 1 of a transient MapTypeDescriptorNode.
+func (b *Builder) MapTypeDescriptorMapTypeParamsNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMapTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// NilLiteralOpenParenToken returns slot 0 of a transient NilLiteralNode.
+func (b *Builder) NilLiteralOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNilLiteralNode)
+	return b.child(n, 0)
+}
+
+// NilLiteralCloseParenToken returns slot 1 of a transient NilLiteralNode.
+func (b *Builder) NilLiteralCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNilLiteralNode)
+	return b.child(n, 1)
+}
+
+// AnnotationDeclarationMetadata returns slot 0 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 0)
+}
+
+// AnnotationDeclarationVisibilityQualifier returns slot 1 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 1)
+}
+
+// AnnotationDeclarationConstKeyword returns slot 2 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationConstKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 2)
+}
+
+// AnnotationDeclarationAnnotationKeyword returns slot 3 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationAnnotationKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 3)
+}
+
+// AnnotationDeclarationTypeDescriptor returns slot 4 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 4)
+}
+
+// AnnotationDeclarationAnnotationTag returns slot 5 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationAnnotationTag(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 5)
+}
+
+// AnnotationDeclarationOnKeyword returns slot 6 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationOnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 6)
+}
+
+// AnnotationDeclarationAttachPoints returns slot 7 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationAttachPoints(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 7)
+}
+
+// AnnotationDeclarationSemicolonToken returns slot 8 of a transient AnnotationDeclarationNode.
+func (b *Builder) AnnotationDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationDeclarationNode)
+	return b.child(n, 8)
+}
+
+// AnnotationAttachPointSourceKeyword returns slot 0 of a transient AnnotationAttachPointNode.
+func (b *Builder) AnnotationAttachPointSourceKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationAttachPointNode)
+	return b.child(n, 0)
+}
+
+// AnnotationAttachPointIdentifiers returns slot 1 of a transient AnnotationAttachPointNode.
+func (b *Builder) AnnotationAttachPointIdentifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotationAttachPointNode)
+	return b.child(n, 1)
+}
+
+// XMLNamespaceDeclarationXmlnsKeyword returns slot 0 of a transient XMLNamespaceDeclarationNode.
+func (b *Builder) XMLNamespaceDeclarationXmlnsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamespaceDeclarationNode)
+	return b.child(n, 0)
+}
+
+// XMLNamespaceDeclarationNamespaceuri returns slot 1 of a transient XMLNamespaceDeclarationNode.
+func (b *Builder) XMLNamespaceDeclarationNamespaceuri(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamespaceDeclarationNode)
+	return b.child(n, 1)
+}
+
+// XMLNamespaceDeclarationAsKeyword returns slot 2 of a transient XMLNamespaceDeclarationNode.
+func (b *Builder) XMLNamespaceDeclarationAsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamespaceDeclarationNode)
+	return b.child(n, 2)
+}
+
+// XMLNamespaceDeclarationNamespacePrefix returns slot 3 of a transient XMLNamespaceDeclarationNode.
+func (b *Builder) XMLNamespaceDeclarationNamespacePrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamespaceDeclarationNode)
+	return b.child(n, 3)
+}
+
+// XMLNamespaceDeclarationSemicolonToken returns slot 4 of a transient XMLNamespaceDeclarationNode.
+func (b *Builder) XMLNamespaceDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamespaceDeclarationNode)
+	return b.child(n, 4)
+}
+
+// ModuleXMLNamespaceDeclarationXmlnsKeyword returns slot 0 of a transient ModuleXMLNamespaceDeclarationNode.
+func (b *Builder) ModuleXMLNamespaceDeclarationXmlnsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleXMLNamespaceDeclarationNode)
+	return b.child(n, 0)
+}
+
+// ModuleXMLNamespaceDeclarationNamespaceuri returns slot 1 of a transient ModuleXMLNamespaceDeclarationNode.
+func (b *Builder) ModuleXMLNamespaceDeclarationNamespaceuri(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleXMLNamespaceDeclarationNode)
+	return b.child(n, 1)
+}
+
+// ModuleXMLNamespaceDeclarationAsKeyword returns slot 2 of a transient ModuleXMLNamespaceDeclarationNode.
+func (b *Builder) ModuleXMLNamespaceDeclarationAsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleXMLNamespaceDeclarationNode)
+	return b.child(n, 2)
+}
+
+// ModuleXMLNamespaceDeclarationNamespacePrefix returns slot 3 of a transient ModuleXMLNamespaceDeclarationNode.
+func (b *Builder) ModuleXMLNamespaceDeclarationNamespacePrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleXMLNamespaceDeclarationNode)
+	return b.child(n, 3)
+}
+
+// ModuleXMLNamespaceDeclarationSemicolonToken returns slot 4 of a transient ModuleXMLNamespaceDeclarationNode.
+func (b *Builder) ModuleXMLNamespaceDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeModuleXMLNamespaceDeclarationNode)
+	return b.child(n, 4)
+}
+
+// FunctionBodyBlockOpenBraceToken returns slot 0 of a transient FunctionBodyBlockNode.
+func (b *Builder) FunctionBodyBlockOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionBodyBlockNode)
+	return b.child(n, 0)
+}
+
+// FunctionBodyBlockNamedWorkerDeclarator returns slot 1 of a transient FunctionBodyBlockNode.
+func (b *Builder) FunctionBodyBlockNamedWorkerDeclarator(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionBodyBlockNode)
+	return b.child(n, 1)
+}
+
+// FunctionBodyBlockStatements returns slot 2 of a transient FunctionBodyBlockNode.
+func (b *Builder) FunctionBodyBlockStatements(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionBodyBlockNode)
+	return b.child(n, 2)
+}
+
+// FunctionBodyBlockCloseBraceToken returns slot 3 of a transient FunctionBodyBlockNode.
+func (b *Builder) FunctionBodyBlockCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionBodyBlockNode)
+	return b.child(n, 3)
+}
+
+// FunctionBodyBlockSemicolonToken returns slot 4 of a transient FunctionBodyBlockNode.
+func (b *Builder) FunctionBodyBlockSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionBodyBlockNode)
+	return b.child(n, 4)
+}
+
+// NamedWorkerDeclarationAnnotations returns slot 0 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 0)
+}
+
+// NamedWorkerDeclarationTransactionalKeyword returns slot 1 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationTransactionalKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 1)
+}
+
+// NamedWorkerDeclarationWorkerKeyword returns slot 2 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationWorkerKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 2)
+}
+
+// NamedWorkerDeclarationWorkerName returns slot 3 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationWorkerName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 3)
+}
+
+// NamedWorkerDeclarationReturnTypeDesc returns slot 4 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationReturnTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 4)
+}
+
+// NamedWorkerDeclarationWorkerBody returns slot 5 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationWorkerBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 5)
+}
+
+// NamedWorkerDeclarationOnFailClause returns slot 6 of a transient NamedWorkerDeclarationNode.
+func (b *Builder) NamedWorkerDeclarationOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarationNode)
+	return b.child(n, 6)
+}
+
+// NamedWorkerDeclaratorWorkerInitStatements returns slot 0 of a transient NamedWorkerDeclarator.
+func (b *Builder) NamedWorkerDeclaratorWorkerInitStatements(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarator)
+	return b.child(n, 0)
+}
+
+// NamedWorkerDeclaratorNamedWorkerDeclarations returns slot 1 of a transient NamedWorkerDeclarator.
+func (b *Builder) NamedWorkerDeclaratorNamedWorkerDeclarations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedWorkerDeclarator)
+	return b.child(n, 1)
+}
+
+// BasicLiteralLiteralToken returns slot 0 of a transient BasicLiteralNode.
+func (b *Builder) BasicLiteralLiteralToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBasicLiteralNode)
+	return b.child(n, 0)
+}
+
+// SimpleNameReferenceName returns slot 0 of a transient SimpleNameReferenceNode.
+func (b *Builder) SimpleNameReferenceName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSimpleNameReferenceNode)
+	return b.child(n, 0)
+}
+
+// QualifiedNameReferenceModulePrefix returns slot 0 of a transient QualifiedNameReferenceNode.
+func (b *Builder) QualifiedNameReferenceModulePrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQualifiedNameReferenceNode)
+	return b.child(n, 0)
+}
+
+// QualifiedNameReferenceColon returns slot 1 of a transient QualifiedNameReferenceNode.
+func (b *Builder) QualifiedNameReferenceColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQualifiedNameReferenceNode)
+	return b.child(n, 1)
+}
+
+// QualifiedNameReferenceIdentifier returns slot 2 of a transient QualifiedNameReferenceNode.
+func (b *Builder) QualifiedNameReferenceIdentifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQualifiedNameReferenceNode)
+	return b.child(n, 2)
+}
+
+// BuiltinSimpleNameReferenceName returns slot 0 of a transient BuiltinSimpleNameReferenceNode.
+func (b *Builder) BuiltinSimpleNameReferenceName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBuiltinSimpleNameReferenceNode)
+	return b.child(n, 0)
+}
+
+// TrapExpressionTrapKeyword returns slot 0 of a transient TrapExpressionNode.
+func (b *Builder) TrapExpressionTrapKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTrapExpressionNode)
+	return b.child(n, 0)
+}
+
+// TrapExpressionExpression returns slot 1 of a transient TrapExpressionNode.
+func (b *Builder) TrapExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTrapExpressionNode)
+	return b.child(n, 1)
+}
+
+// ListConstructorExpressionOpenBracket returns slot 0 of a transient ListConstructorExpressionNode.
+func (b *Builder) ListConstructorExpressionOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListConstructorExpressionNode)
+	return b.child(n, 0)
+}
+
+// ListConstructorExpressionExpressions returns slot 1 of a transient ListConstructorExpressionNode.
+func (b *Builder) ListConstructorExpressionExpressions(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListConstructorExpressionNode)
+	return b.child(n, 1)
+}
+
+// ListConstructorExpressionCloseBracket returns slot 2 of a transient ListConstructorExpressionNode.
+func (b *Builder) ListConstructorExpressionCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListConstructorExpressionNode)
+	return b.child(n, 2)
+}
+
+// TypeCastExpressionLtToken returns slot 0 of a transient TypeCastExpressionNode.
+func (b *Builder) TypeCastExpressionLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastExpressionNode)
+	return b.child(n, 0)
+}
+
+// TypeCastExpressionTypeCastParam returns slot 1 of a transient TypeCastExpressionNode.
+func (b *Builder) TypeCastExpressionTypeCastParam(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastExpressionNode)
+	return b.child(n, 1)
+}
+
+// TypeCastExpressionGtToken returns slot 2 of a transient TypeCastExpressionNode.
+func (b *Builder) TypeCastExpressionGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastExpressionNode)
+	return b.child(n, 2)
+}
+
+// TypeCastExpressionExpression returns slot 3 of a transient TypeCastExpressionNode.
+func (b *Builder) TypeCastExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastExpressionNode)
+	return b.child(n, 3)
+}
+
+// TypeCastParamAnnotations returns slot 0 of a transient TypeCastParamNode.
+func (b *Builder) TypeCastParamAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastParamNode)
+	return b.child(n, 0)
+}
+
+// TypeCastParamType returns slot 1 of a transient TypeCastParamNode.
+func (b *Builder) TypeCastParamType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeCastParamNode)
+	return b.child(n, 1)
+}
+
+// UnionTypeDescriptorLeftTypeDesc returns slot 0 of a transient UnionTypeDescriptorNode.
+func (b *Builder) UnionTypeDescriptorLeftTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeUnionTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// UnionTypeDescriptorPipeToken returns slot 1 of a transient UnionTypeDescriptorNode.
+func (b *Builder) UnionTypeDescriptorPipeToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeUnionTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// UnionTypeDescriptorRightTypeDesc returns slot 2 of a transient UnionTypeDescriptorNode.
+func (b *Builder) UnionTypeDescriptorRightTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeUnionTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// TableConstructorExpressionTableKeyword returns slot 0 of a transient TableConstructorExpressionNode.
+func (b *Builder) TableConstructorExpressionTableKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableConstructorExpressionNode)
+	return b.child(n, 0)
+}
+
+// TableConstructorExpressionKeySpecifier returns slot 1 of a transient TableConstructorExpressionNode.
+func (b *Builder) TableConstructorExpressionKeySpecifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableConstructorExpressionNode)
+	return b.child(n, 1)
+}
+
+// TableConstructorExpressionOpenBracket returns slot 2 of a transient TableConstructorExpressionNode.
+func (b *Builder) TableConstructorExpressionOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableConstructorExpressionNode)
+	return b.child(n, 2)
+}
+
+// TableConstructorExpressionRows returns slot 3 of a transient TableConstructorExpressionNode.
+func (b *Builder) TableConstructorExpressionRows(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableConstructorExpressionNode)
+	return b.child(n, 3)
+}
+
+// TableConstructorExpressionCloseBracket returns slot 4 of a transient TableConstructorExpressionNode.
+func (b *Builder) TableConstructorExpressionCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableConstructorExpressionNode)
+	return b.child(n, 4)
+}
+
+// KeySpecifierKeyKeyword returns slot 0 of a transient KeySpecifierNode.
+func (b *Builder) KeySpecifierKeyKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeySpecifierNode)
+	return b.child(n, 0)
+}
+
+// KeySpecifierOpenParenToken returns slot 1 of a transient KeySpecifierNode.
+func (b *Builder) KeySpecifierOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeySpecifierNode)
+	return b.child(n, 1)
+}
+
+// KeySpecifierFieldNames returns slot 2 of a transient KeySpecifierNode.
+func (b *Builder) KeySpecifierFieldNames(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeySpecifierNode)
+	return b.child(n, 2)
+}
+
+// KeySpecifierCloseParenToken returns slot 3 of a transient KeySpecifierNode.
+func (b *Builder) KeySpecifierCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeySpecifierNode)
+	return b.child(n, 3)
+}
+
+// StreamTypeDescriptorStreamKeywordToken returns slot 0 of a transient StreamTypeDescriptorNode.
+func (b *Builder) StreamTypeDescriptorStreamKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// StreamTypeDescriptorStreamTypeParamsNode returns slot 1 of a transient StreamTypeDescriptorNode.
+func (b *Builder) StreamTypeDescriptorStreamTypeParamsNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// StreamTypeParamsLtToken returns slot 0 of a transient StreamTypeParamsNode.
+func (b *Builder) StreamTypeParamsLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeParamsNode)
+	return b.child(n, 0)
+}
+
+// StreamTypeParamsLeftTypeDescNode returns slot 1 of a transient StreamTypeParamsNode.
+func (b *Builder) StreamTypeParamsLeftTypeDescNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeParamsNode)
+	return b.child(n, 1)
+}
+
+// StreamTypeParamsCommaToken returns slot 2 of a transient StreamTypeParamsNode.
+func (b *Builder) StreamTypeParamsCommaToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeParamsNode)
+	return b.child(n, 2)
+}
+
+// StreamTypeParamsRightTypeDescNode returns slot 3 of a transient StreamTypeParamsNode.
+func (b *Builder) StreamTypeParamsRightTypeDescNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeParamsNode)
+	return b.child(n, 3)
+}
+
+// StreamTypeParamsGtToken returns slot 4 of a transient StreamTypeParamsNode.
+func (b *Builder) StreamTypeParamsGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStreamTypeParamsNode)
+	return b.child(n, 4)
+}
+
+// LetExpressionLetKeyword returns slot 0 of a transient LetExpressionNode.
+func (b *Builder) LetExpressionLetKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetExpressionNode)
+	return b.child(n, 0)
+}
+
+// LetExpressionLetVarDeclarations returns slot 1 of a transient LetExpressionNode.
+func (b *Builder) LetExpressionLetVarDeclarations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetExpressionNode)
+	return b.child(n, 1)
+}
+
+// LetExpressionInKeyword returns slot 2 of a transient LetExpressionNode.
+func (b *Builder) LetExpressionInKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetExpressionNode)
+	return b.child(n, 2)
+}
+
+// LetExpressionExpression returns slot 3 of a transient LetExpressionNode.
+func (b *Builder) LetExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetExpressionNode)
+	return b.child(n, 3)
+}
+
+// LetVariableDeclarationAnnotations returns slot 0 of a transient LetVariableDeclarationNode.
+func (b *Builder) LetVariableDeclarationAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetVariableDeclarationNode)
+	return b.child(n, 0)
+}
+
+// LetVariableDeclarationTypedBindingPattern returns slot 1 of a transient LetVariableDeclarationNode.
+func (b *Builder) LetVariableDeclarationTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetVariableDeclarationNode)
+	return b.child(n, 1)
+}
+
+// LetVariableDeclarationEqualsToken returns slot 2 of a transient LetVariableDeclarationNode.
+func (b *Builder) LetVariableDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetVariableDeclarationNode)
+	return b.child(n, 2)
+}
+
+// LetVariableDeclarationExpression returns slot 3 of a transient LetVariableDeclarationNode.
+func (b *Builder) LetVariableDeclarationExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetVariableDeclarationNode)
+	return b.child(n, 3)
+}
+
+// TemplateExpressionType returns slot 0 of a transient TemplateExpressionNode.
+func (b *Builder) TemplateExpressionType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTemplateExpressionNode)
+	return b.child(n, 0)
+}
+
+// TemplateExpressionStartBacktick returns slot 1 of a transient TemplateExpressionNode.
+func (b *Builder) TemplateExpressionStartBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTemplateExpressionNode)
+	return b.child(n, 1)
+}
+
+// TemplateExpressionContent returns slot 2 of a transient TemplateExpressionNode.
+func (b *Builder) TemplateExpressionContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTemplateExpressionNode)
+	return b.child(n, 2)
+}
+
+// TemplateExpressionEndBacktick returns slot 3 of a transient TemplateExpressionNode.
+func (b *Builder) TemplateExpressionEndBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTemplateExpressionNode)
+	return b.child(n, 3)
+}
+
+// XMLElementStartTag returns slot 0 of a transient XMLElementNode.
+func (b *Builder) XMLElementStartTag(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLElementNode)
+	return b.child(n, 0)
+}
+
+// XMLElementContent returns slot 1 of a transient XMLElementNode.
+func (b *Builder) XMLElementContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLElementNode)
+	return b.child(n, 1)
+}
+
+// XMLElementEndTag returns slot 2 of a transient XMLElementNode.
+func (b *Builder) XMLElementEndTag(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLElementNode)
+	return b.child(n, 2)
+}
+
+// XMLStartTagLtToken returns slot 0 of a transient XMLStartTagNode.
+func (b *Builder) XMLStartTagLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStartTagNode)
+	return b.child(n, 0)
+}
+
+// XMLStartTagName returns slot 1 of a transient XMLStartTagNode.
+func (b *Builder) XMLStartTagName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStartTagNode)
+	return b.child(n, 1)
+}
+
+// XMLStartTagAttributes returns slot 2 of a transient XMLStartTagNode.
+func (b *Builder) XMLStartTagAttributes(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStartTagNode)
+	return b.child(n, 2)
+}
+
+// XMLStartTagGtToken returns slot 3 of a transient XMLStartTagNode.
+func (b *Builder) XMLStartTagGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStartTagNode)
+	return b.child(n, 3)
+}
+
+// XMLEndTagLtToken returns slot 0 of a transient XMLEndTagNode.
+func (b *Builder) XMLEndTagLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEndTagNode)
+	return b.child(n, 0)
+}
+
+// XMLEndTagSlashToken returns slot 1 of a transient XMLEndTagNode.
+func (b *Builder) XMLEndTagSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEndTagNode)
+	return b.child(n, 1)
+}
+
+// XMLEndTagName returns slot 2 of a transient XMLEndTagNode.
+func (b *Builder) XMLEndTagName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEndTagNode)
+	return b.child(n, 2)
+}
+
+// XMLEndTagGtToken returns slot 3 of a transient XMLEndTagNode.
+func (b *Builder) XMLEndTagGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEndTagNode)
+	return b.child(n, 3)
+}
+
+// XMLSimpleNameName returns slot 0 of a transient XMLSimpleNameNode.
+func (b *Builder) XMLSimpleNameName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLSimpleNameNode)
+	return b.child(n, 0)
+}
+
+// XMLQualifiedNamePrefix returns slot 0 of a transient XMLQualifiedNameNode.
+func (b *Builder) XMLQualifiedNamePrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLQualifiedNameNode)
+	return b.child(n, 0)
+}
+
+// XMLQualifiedNameColon returns slot 1 of a transient XMLQualifiedNameNode.
+func (b *Builder) XMLQualifiedNameColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLQualifiedNameNode)
+	return b.child(n, 1)
+}
+
+// XMLQualifiedNameName returns slot 2 of a transient XMLQualifiedNameNode.
+func (b *Builder) XMLQualifiedNameName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLQualifiedNameNode)
+	return b.child(n, 2)
+}
+
+// XMLEmptyElementLtToken returns slot 0 of a transient XMLEmptyElementNode.
+func (b *Builder) XMLEmptyElementLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEmptyElementNode)
+	return b.child(n, 0)
+}
+
+// XMLEmptyElementName returns slot 1 of a transient XMLEmptyElementNode.
+func (b *Builder) XMLEmptyElementName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEmptyElementNode)
+	return b.child(n, 1)
+}
+
+// XMLEmptyElementAttributes returns slot 2 of a transient XMLEmptyElementNode.
+func (b *Builder) XMLEmptyElementAttributes(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEmptyElementNode)
+	return b.child(n, 2)
+}
+
+// XMLEmptyElementSlashToken returns slot 3 of a transient XMLEmptyElementNode.
+func (b *Builder) XMLEmptyElementSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEmptyElementNode)
+	return b.child(n, 3)
+}
+
+// XMLEmptyElementGtToken returns slot 4 of a transient XMLEmptyElementNode.
+func (b *Builder) XMLEmptyElementGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLEmptyElementNode)
+	return b.child(n, 4)
+}
+
+// InterpolationInterpolationStartToken returns slot 0 of a transient InterpolationNode.
+func (b *Builder) InterpolationInterpolationStartToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInterpolationNode)
+	return b.child(n, 0)
+}
+
+// InterpolationExpression returns slot 1 of a transient InterpolationNode.
+func (b *Builder) InterpolationExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInterpolationNode)
+	return b.child(n, 1)
+}
+
+// InterpolationInterpolationEndToken returns slot 2 of a transient InterpolationNode.
+func (b *Builder) InterpolationInterpolationEndToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInterpolationNode)
+	return b.child(n, 2)
+}
+
+// XMLTextContent returns slot 0 of a transient XMLTextNode.
+func (b *Builder) XMLTextContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLTextNode)
+	return b.child(n, 0)
+}
+
+// XMLAttributeAttributeName returns slot 0 of a transient XMLAttributeNode.
+func (b *Builder) XMLAttributeAttributeName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeNode)
+	return b.child(n, 0)
+}
+
+// XMLAttributeEqualToken returns slot 1 of a transient XMLAttributeNode.
+func (b *Builder) XMLAttributeEqualToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeNode)
+	return b.child(n, 1)
+}
+
+// XMLAttributeValue returns slot 2 of a transient XMLAttributeNode.
+func (b *Builder) XMLAttributeValue(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeNode)
+	return b.child(n, 2)
+}
+
+// XMLAttributeValueStartQuote returns slot 0 of a transient XMLAttributeValue.
+func (b *Builder) XMLAttributeValueStartQuote(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeValue)
+	return b.child(n, 0)
+}
+
+// XMLAttributeValueValue returns slot 1 of a transient XMLAttributeValue.
+func (b *Builder) XMLAttributeValueValue(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeValue)
+	return b.child(n, 1)
+}
+
+// XMLAttributeValueEndQuote returns slot 2 of a transient XMLAttributeValue.
+func (b *Builder) XMLAttributeValueEndQuote(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAttributeValue)
+	return b.child(n, 2)
+}
+
+// XMLCommentCommentStart returns slot 0 of a transient XMLComment.
+func (b *Builder) XMLCommentCommentStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLComment)
+	return b.child(n, 0)
+}
+
+// XMLCommentContent returns slot 1 of a transient XMLComment.
+func (b *Builder) XMLCommentContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLComment)
+	return b.child(n, 1)
+}
+
+// XMLCommentCommentEnd returns slot 2 of a transient XMLComment.
+func (b *Builder) XMLCommentCommentEnd(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLComment)
+	return b.child(n, 2)
+}
+
+// XMLCDATACdataStart returns slot 0 of a transient XMLCDATANode.
+func (b *Builder) XMLCDATACdataStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLCDATANode)
+	return b.child(n, 0)
+}
+
+// XMLCDATAContent returns slot 1 of a transient XMLCDATANode.
+func (b *Builder) XMLCDATAContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLCDATANode)
+	return b.child(n, 1)
+}
+
+// XMLCDATACdataEnd returns slot 2 of a transient XMLCDATANode.
+func (b *Builder) XMLCDATACdataEnd(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLCDATANode)
+	return b.child(n, 2)
+}
+
+// XMLProcessingInstructionPiStart returns slot 0 of a transient XMLProcessingInstruction.
+func (b *Builder) XMLProcessingInstructionPiStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLProcessingInstruction)
+	return b.child(n, 0)
+}
+
+// XMLProcessingInstructionTarget returns slot 1 of a transient XMLProcessingInstruction.
+func (b *Builder) XMLProcessingInstructionTarget(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLProcessingInstruction)
+	return b.child(n, 1)
+}
+
+// XMLProcessingInstructionData returns slot 2 of a transient XMLProcessingInstruction.
+func (b *Builder) XMLProcessingInstructionData(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLProcessingInstruction)
+	return b.child(n, 2)
+}
+
+// XMLProcessingInstructionPiEnd returns slot 3 of a transient XMLProcessingInstruction.
+func (b *Builder) XMLProcessingInstructionPiEnd(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLProcessingInstruction)
+	return b.child(n, 3)
+}
+
+// TableTypeDescriptorTableKeywordToken returns slot 0 of a transient TableTypeDescriptorNode.
+func (b *Builder) TableTypeDescriptorTableKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// TableTypeDescriptorRowTypeParameterNode returns slot 1 of a transient TableTypeDescriptorNode.
+func (b *Builder) TableTypeDescriptorRowTypeParameterNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// TableTypeDescriptorKeyConstraintNode returns slot 2 of a transient TableTypeDescriptorNode.
+func (b *Builder) TableTypeDescriptorKeyConstraintNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTableTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// TypeParameterLtToken returns slot 0 of a transient TypeParameterNode.
+func (b *Builder) TypeParameterLtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeParameterNode)
+	return b.child(n, 0)
+}
+
+// TypeParameterTypeNode returns slot 1 of a transient TypeParameterNode.
+func (b *Builder) TypeParameterTypeNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeParameterNode)
+	return b.child(n, 1)
+}
+
+// TypeParameterGtToken returns slot 2 of a transient TypeParameterNode.
+func (b *Builder) TypeParameterGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeParameterNode)
+	return b.child(n, 2)
+}
+
+// KeyTypeConstraintKeyKeywordToken returns slot 0 of a transient KeyTypeConstraintNode.
+func (b *Builder) KeyTypeConstraintKeyKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeyTypeConstraintNode)
+	return b.child(n, 0)
+}
+
+// KeyTypeConstraintTypeParameterNode returns slot 1 of a transient KeyTypeConstraintNode.
+func (b *Builder) KeyTypeConstraintTypeParameterNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeKeyTypeConstraintNode)
+	return b.child(n, 1)
+}
+
+// FunctionTypeDescriptorQualifierList returns slot 0 of a transient FunctionTypeDescriptorNode.
+func (b *Builder) FunctionTypeDescriptorQualifierList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// FunctionTypeDescriptorFunctionKeyword returns slot 1 of a transient FunctionTypeDescriptorNode.
+func (b *Builder) FunctionTypeDescriptorFunctionKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// FunctionTypeDescriptorFunctionSignature returns slot 2 of a transient FunctionTypeDescriptorNode.
+func (b *Builder) FunctionTypeDescriptorFunctionSignature(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// FunctionSignatureOpenParenToken returns slot 0 of a transient FunctionSignatureNode.
+func (b *Builder) FunctionSignatureOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionSignatureNode)
+	return b.child(n, 0)
+}
+
+// FunctionSignatureParameters returns slot 1 of a transient FunctionSignatureNode.
+func (b *Builder) FunctionSignatureParameters(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionSignatureNode)
+	return b.child(n, 1)
+}
+
+// FunctionSignatureCloseParenToken returns slot 2 of a transient FunctionSignatureNode.
+func (b *Builder) FunctionSignatureCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionSignatureNode)
+	return b.child(n, 2)
+}
+
+// FunctionSignatureReturnTypeDesc returns slot 3 of a transient FunctionSignatureNode.
+func (b *Builder) FunctionSignatureReturnTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFunctionSignatureNode)
+	return b.child(n, 3)
+}
+
+// ExplicitAnonymousFunctionExpressionAnnotations returns slot 0 of a transient ExplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ExplicitAnonymousFunctionExpressionAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 0)
+}
+
+// ExplicitAnonymousFunctionExpressionQualifierList returns slot 1 of a transient ExplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ExplicitAnonymousFunctionExpressionQualifierList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 1)
+}
+
+// ExplicitAnonymousFunctionExpressionFunctionKeyword returns slot 2 of a transient ExplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ExplicitAnonymousFunctionExpressionFunctionKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 2)
+}
+
+// ExplicitAnonymousFunctionExpressionFunctionSignature returns slot 3 of a transient ExplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ExplicitAnonymousFunctionExpressionFunctionSignature(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 3)
+}
+
+// ExplicitAnonymousFunctionExpressionFunctionBody returns slot 4 of a transient ExplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ExplicitAnonymousFunctionExpressionFunctionBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 4)
+}
+
+// ExpressionFunctionBodyRightDoubleArrow returns slot 0 of a transient ExpressionFunctionBodyNode.
+func (b *Builder) ExpressionFunctionBodyRightDoubleArrow(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExpressionFunctionBodyNode)
+	return b.child(n, 0)
+}
+
+// ExpressionFunctionBodyExpression returns slot 1 of a transient ExpressionFunctionBodyNode.
+func (b *Builder) ExpressionFunctionBodyExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExpressionFunctionBodyNode)
+	return b.child(n, 1)
+}
+
+// ExpressionFunctionBodySemicolon returns slot 2 of a transient ExpressionFunctionBodyNode.
+func (b *Builder) ExpressionFunctionBodySemicolon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExpressionFunctionBodyNode)
+	return b.child(n, 2)
+}
+
+// TupleTypeDescriptorOpenBracketToken returns slot 0 of a transient TupleTypeDescriptorNode.
+func (b *Builder) TupleTypeDescriptorOpenBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTupleTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// TupleTypeDescriptorMemberTypeDesc returns slot 1 of a transient TupleTypeDescriptorNode.
+func (b *Builder) TupleTypeDescriptorMemberTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTupleTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// TupleTypeDescriptorCloseBracketToken returns slot 2 of a transient TupleTypeDescriptorNode.
+func (b *Builder) TupleTypeDescriptorCloseBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTupleTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// ParenthesisedTypeDescriptorOpenParenToken returns slot 0 of a transient ParenthesisedTypeDescriptorNode.
+func (b *Builder) ParenthesisedTypeDescriptorOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesisedTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// ParenthesisedTypeDescriptorTypedesc returns slot 1 of a transient ParenthesisedTypeDescriptorNode.
+func (b *Builder) ParenthesisedTypeDescriptorTypedesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesisedTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ParenthesisedTypeDescriptorCloseParenToken returns slot 2 of a transient ParenthesisedTypeDescriptorNode.
+func (b *Builder) ParenthesisedTypeDescriptorCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesisedTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// ExplicitNewExpressionNewKeyword returns slot 0 of a transient ExplicitNewExpressionNode.
+func (b *Builder) ExplicitNewExpressionNewKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitNewExpressionNode)
+	return b.child(n, 0)
+}
+
+// ExplicitNewExpressionTypeDescriptor returns slot 1 of a transient ExplicitNewExpressionNode.
+func (b *Builder) ExplicitNewExpressionTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitNewExpressionNode)
+	return b.child(n, 1)
+}
+
+// ExplicitNewExpressionParenthesizedArgList returns slot 2 of a transient ExplicitNewExpressionNode.
+func (b *Builder) ExplicitNewExpressionParenthesizedArgList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeExplicitNewExpressionNode)
+	return b.child(n, 2)
+}
+
+// ImplicitNewExpressionNewKeyword returns slot 0 of a transient ImplicitNewExpressionNode.
+func (b *Builder) ImplicitNewExpressionNewKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitNewExpressionNode)
+	return b.child(n, 0)
+}
+
+// ImplicitNewExpressionParenthesizedArgList returns slot 1 of a transient ImplicitNewExpressionNode.
+func (b *Builder) ImplicitNewExpressionParenthesizedArgList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitNewExpressionNode)
+	return b.child(n, 1)
+}
+
+// ParenthesizedArgListOpenParenToken returns slot 0 of a transient ParenthesizedArgList.
+func (b *Builder) ParenthesizedArgListOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesizedArgList)
+	return b.child(n, 0)
+}
+
+// ParenthesizedArgListArguments returns slot 1 of a transient ParenthesizedArgList.
+func (b *Builder) ParenthesizedArgListArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesizedArgList)
+	return b.child(n, 1)
+}
+
+// ParenthesizedArgListCloseParenToken returns slot 2 of a transient ParenthesizedArgList.
+func (b *Builder) ParenthesizedArgListCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParenthesizedArgList)
+	return b.child(n, 2)
+}
+
+// QueryConstructTypeKeyword returns slot 0 of a transient QueryConstructTypeNode.
+func (b *Builder) QueryConstructTypeKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryConstructTypeNode)
+	return b.child(n, 0)
+}
+
+// QueryConstructTypeKeySpecifier returns slot 1 of a transient QueryConstructTypeNode.
+func (b *Builder) QueryConstructTypeKeySpecifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryConstructTypeNode)
+	return b.child(n, 1)
+}
+
+// FromClauseFromKeyword returns slot 0 of a transient FromClauseNode.
+func (b *Builder) FromClauseFromKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFromClauseNode)
+	return b.child(n, 0)
+}
+
+// FromClauseTypedBindingPattern returns slot 1 of a transient FromClauseNode.
+func (b *Builder) FromClauseTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFromClauseNode)
+	return b.child(n, 1)
+}
+
+// FromClauseInKeyword returns slot 2 of a transient FromClauseNode.
+func (b *Builder) FromClauseInKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFromClauseNode)
+	return b.child(n, 2)
+}
+
+// FromClauseExpression returns slot 3 of a transient FromClauseNode.
+func (b *Builder) FromClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFromClauseNode)
+	return b.child(n, 3)
+}
+
+// WhereClauseWhereKeyword returns slot 0 of a transient WhereClauseNode.
+func (b *Builder) WhereClauseWhereKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhereClauseNode)
+	return b.child(n, 0)
+}
+
+// WhereClauseExpression returns slot 1 of a transient WhereClauseNode.
+func (b *Builder) WhereClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWhereClauseNode)
+	return b.child(n, 1)
+}
+
+// LetClauseLetKeyword returns slot 0 of a transient LetClauseNode.
+func (b *Builder) LetClauseLetKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetClauseNode)
+	return b.child(n, 0)
+}
+
+// LetClauseLetVarDeclarations returns slot 1 of a transient LetClauseNode.
+func (b *Builder) LetClauseLetVarDeclarations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLetClauseNode)
+	return b.child(n, 1)
+}
+
+// JoinClauseOuterKeyword returns slot 0 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseOuterKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 0)
+}
+
+// JoinClauseJoinKeyword returns slot 1 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseJoinKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 1)
+}
+
+// JoinClauseTypedBindingPattern returns slot 2 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 2)
+}
+
+// JoinClauseInKeyword returns slot 3 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseInKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 3)
+}
+
+// JoinClauseExpression returns slot 4 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 4)
+}
+
+// JoinClauseJoinOnCondition returns slot 5 of a transient JoinClauseNode.
+func (b *Builder) JoinClauseJoinOnCondition(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeJoinClauseNode)
+	return b.child(n, 5)
+}
+
+// OnClauseOnKeyword returns slot 0 of a transient OnClauseNode.
+func (b *Builder) OnClauseOnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnClauseNode)
+	return b.child(n, 0)
+}
+
+// OnClauseOnExpression returns slot 1 of a transient OnClauseNode.
+func (b *Builder) OnClauseOnExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnClauseNode)
+	return b.child(n, 1)
+}
+
+// OnClauseEqualsKeyword returns slot 2 of a transient OnClauseNode.
+func (b *Builder) OnClauseEqualsKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnClauseNode)
+	return b.child(n, 2)
+}
+
+// OnClauseEqualsExpression returns slot 3 of a transient OnClauseNode.
+func (b *Builder) OnClauseEqualsExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnClauseNode)
+	return b.child(n, 3)
+}
+
+// LimitClauseLimitKeyword returns slot 0 of a transient LimitClauseNode.
+func (b *Builder) LimitClauseLimitKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLimitClauseNode)
+	return b.child(n, 0)
+}
+
+// LimitClauseExpression returns slot 1 of a transient LimitClauseNode.
+func (b *Builder) LimitClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeLimitClauseNode)
+	return b.child(n, 1)
+}
+
+// OnConflictClauseOnKeyword returns slot 0 of a transient OnConflictClauseNode.
+func (b *Builder) OnConflictClauseOnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnConflictClauseNode)
+	return b.child(n, 0)
+}
+
+// OnConflictClauseConflictKeyword returns slot 1 of a transient OnConflictClauseNode.
+func (b *Builder) OnConflictClauseConflictKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnConflictClauseNode)
+	return b.child(n, 1)
+}
+
+// OnConflictClauseExpression returns slot 2 of a transient OnConflictClauseNode.
+func (b *Builder) OnConflictClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnConflictClauseNode)
+	return b.child(n, 2)
+}
+
+// QueryPipelineFromClause returns slot 0 of a transient QueryPipelineNode.
+func (b *Builder) QueryPipelineFromClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryPipelineNode)
+	return b.child(n, 0)
+}
+
+// QueryPipelineIntermediateClauses returns slot 1 of a transient QueryPipelineNode.
+func (b *Builder) QueryPipelineIntermediateClauses(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryPipelineNode)
+	return b.child(n, 1)
+}
+
+// SelectClauseSelectKeyword returns slot 0 of a transient SelectClauseNode.
+func (b *Builder) SelectClauseSelectKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSelectClauseNode)
+	return b.child(n, 0)
+}
+
+// SelectClauseExpression returns slot 1 of a transient SelectClauseNode.
+func (b *Builder) SelectClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSelectClauseNode)
+	return b.child(n, 1)
+}
+
+// CollectClauseCollectKeyword returns slot 0 of a transient CollectClauseNode.
+func (b *Builder) CollectClauseCollectKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCollectClauseNode)
+	return b.child(n, 0)
+}
+
+// CollectClauseExpression returns slot 1 of a transient CollectClauseNode.
+func (b *Builder) CollectClauseExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCollectClauseNode)
+	return b.child(n, 1)
+}
+
+// QueryExpressionQueryConstructType returns slot 0 of a transient QueryExpressionNode.
+func (b *Builder) QueryExpressionQueryConstructType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryExpressionNode)
+	return b.child(n, 0)
+}
+
+// QueryExpressionQueryPipeline returns slot 1 of a transient QueryExpressionNode.
+func (b *Builder) QueryExpressionQueryPipeline(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryExpressionNode)
+	return b.child(n, 1)
+}
+
+// QueryExpressionResultClause returns slot 2 of a transient QueryExpressionNode.
+func (b *Builder) QueryExpressionResultClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryExpressionNode)
+	return b.child(n, 2)
+}
+
+// QueryExpressionOnConflictClause returns slot 3 of a transient QueryExpressionNode.
+func (b *Builder) QueryExpressionOnConflictClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryExpressionNode)
+	return b.child(n, 3)
+}
+
+// QueryActionQueryPipeline returns slot 0 of a transient QueryActionNode.
+func (b *Builder) QueryActionQueryPipeline(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryActionNode)
+	return b.child(n, 0)
+}
+
+// QueryActionDoKeyword returns slot 1 of a transient QueryActionNode.
+func (b *Builder) QueryActionDoKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryActionNode)
+	return b.child(n, 1)
+}
+
+// QueryActionBlockStatement returns slot 2 of a transient QueryActionNode.
+func (b *Builder) QueryActionBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeQueryActionNode)
+	return b.child(n, 2)
+}
+
+// IntersectionTypeDescriptorLeftTypeDesc returns slot 0 of a transient IntersectionTypeDescriptorNode.
+func (b *Builder) IntersectionTypeDescriptorLeftTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIntersectionTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// IntersectionTypeDescriptorBitwiseAndToken returns slot 1 of a transient IntersectionTypeDescriptorNode.
+func (b *Builder) IntersectionTypeDescriptorBitwiseAndToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIntersectionTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// IntersectionTypeDescriptorRightTypeDesc returns slot 2 of a transient IntersectionTypeDescriptorNode.
+func (b *Builder) IntersectionTypeDescriptorRightTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeIntersectionTypeDescriptorNode)
+	return b.child(n, 2)
+}
+
+// ImplicitAnonymousFunctionParametersOpenParenToken returns slot 0 of a transient ImplicitAnonymousFunctionParameters.
+func (b *Builder) ImplicitAnonymousFunctionParametersOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionParameters)
+	return b.child(n, 0)
+}
+
+// ImplicitAnonymousFunctionParametersParameters returns slot 1 of a transient ImplicitAnonymousFunctionParameters.
+func (b *Builder) ImplicitAnonymousFunctionParametersParameters(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionParameters)
+	return b.child(n, 1)
+}
+
+// ImplicitAnonymousFunctionParametersCloseParenToken returns slot 2 of a transient ImplicitAnonymousFunctionParameters.
+func (b *Builder) ImplicitAnonymousFunctionParametersCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionParameters)
+	return b.child(n, 2)
+}
+
+// ImplicitAnonymousFunctionExpressionParams returns slot 0 of a transient ImplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ImplicitAnonymousFunctionExpressionParams(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 0)
+}
+
+// ImplicitAnonymousFunctionExpressionRightDoubleArrow returns slot 1 of a transient ImplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ImplicitAnonymousFunctionExpressionRightDoubleArrow(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 1)
+}
+
+// ImplicitAnonymousFunctionExpressionExpression returns slot 2 of a transient ImplicitAnonymousFunctionExpressionNode.
+func (b *Builder) ImplicitAnonymousFunctionExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeImplicitAnonymousFunctionExpressionNode)
+	return b.child(n, 2)
+}
+
+// StartActionAnnotations returns slot 0 of a transient StartActionNode.
+func (b *Builder) StartActionAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStartActionNode)
+	return b.child(n, 0)
+}
+
+// StartActionStartKeyword returns slot 1 of a transient StartActionNode.
+func (b *Builder) StartActionStartKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStartActionNode)
+	return b.child(n, 1)
+}
+
+// StartActionExpression returns slot 2 of a transient StartActionNode.
+func (b *Builder) StartActionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeStartActionNode)
+	return b.child(n, 2)
+}
+
+// FlushActionFlushKeyword returns slot 0 of a transient FlushActionNode.
+func (b *Builder) FlushActionFlushKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFlushActionNode)
+	return b.child(n, 0)
+}
+
+// FlushActionPeerWorker returns slot 1 of a transient FlushActionNode.
+func (b *Builder) FlushActionPeerWorker(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFlushActionNode)
+	return b.child(n, 1)
+}
+
+// SingletonTypeDescriptorSimpleContExprNode returns slot 0 of a transient SingletonTypeDescriptorNode.
+func (b *Builder) SingletonTypeDescriptorSimpleContExprNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSingletonTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// MethodDeclarationMetadata returns slot 0 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 0)
+}
+
+// MethodDeclarationQualifierList returns slot 1 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationQualifierList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 1)
+}
+
+// MethodDeclarationFunctionKeyword returns slot 2 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationFunctionKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 2)
+}
+
+// MethodDeclarationMethodName returns slot 3 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationMethodName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 3)
+}
+
+// MethodDeclarationRelativeResourcePath returns slot 4 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationRelativeResourcePath(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 4)
+}
+
+// MethodDeclarationMethodSignature returns slot 5 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationMethodSignature(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 5)
+}
+
+// MethodDeclarationSemicolon returns slot 6 of a transient MethodDeclarationNode.
+func (b *Builder) MethodDeclarationSemicolon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMethodDeclarationNode)
+	return b.child(n, 6)
+}
+
+// TypedBindingPatternTypeDescriptor returns slot 0 of a transient TypedBindingPatternNode.
+func (b *Builder) TypedBindingPatternTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypedBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// TypedBindingPatternBindingPattern returns slot 1 of a transient TypedBindingPatternNode.
+func (b *Builder) TypedBindingPatternBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypedBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// CaptureBindingPatternVariableName returns slot 0 of a transient CaptureBindingPatternNode.
+func (b *Builder) CaptureBindingPatternVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCaptureBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// WildcardBindingPatternUnderscoreToken returns slot 0 of a transient WildcardBindingPatternNode.
+func (b *Builder) WildcardBindingPatternUnderscoreToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWildcardBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// ListBindingPatternOpenBracket returns slot 0 of a transient ListBindingPatternNode.
+func (b *Builder) ListBindingPatternOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// ListBindingPatternBindingPatterns returns slot 1 of a transient ListBindingPatternNode.
+func (b *Builder) ListBindingPatternBindingPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// ListBindingPatternCloseBracket returns slot 2 of a transient ListBindingPatternNode.
+func (b *Builder) ListBindingPatternCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListBindingPatternNode)
+	return b.child(n, 2)
+}
+
+// MappingBindingPatternOpenBrace returns slot 0 of a transient MappingBindingPatternNode.
+func (b *Builder) MappingBindingPatternOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// MappingBindingPatternFieldBindingPatterns returns slot 1 of a transient MappingBindingPatternNode.
+func (b *Builder) MappingBindingPatternFieldBindingPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// MappingBindingPatternCloseBrace returns slot 2 of a transient MappingBindingPatternNode.
+func (b *Builder) MappingBindingPatternCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingBindingPatternNode)
+	return b.child(n, 2)
+}
+
+// FieldBindingPatternFullVariableName returns slot 0 of a transient FieldBindingPatternFullNode.
+func (b *Builder) FieldBindingPatternFullVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldBindingPatternFullNode)
+	return b.child(n, 0)
+}
+
+// FieldBindingPatternFullColon returns slot 1 of a transient FieldBindingPatternFullNode.
+func (b *Builder) FieldBindingPatternFullColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldBindingPatternFullNode)
+	return b.child(n, 1)
+}
+
+// FieldBindingPatternFullBindingPattern returns slot 2 of a transient FieldBindingPatternFullNode.
+func (b *Builder) FieldBindingPatternFullBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldBindingPatternFullNode)
+	return b.child(n, 2)
+}
+
+// FieldBindingPatternVarnameVariableName returns slot 0 of a transient FieldBindingPatternVarnameNode.
+func (b *Builder) FieldBindingPatternVarnameVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldBindingPatternFullNode)
+	return b.child(n, 0)
+}
+
+// RestBindingPatternEllipsisToken returns slot 0 of a transient RestBindingPatternNode.
+func (b *Builder) RestBindingPatternEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// RestBindingPatternVariableName returns slot 1 of a transient RestBindingPatternNode.
+func (b *Builder) RestBindingPatternVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// ErrorBindingPatternErrorKeyword returns slot 0 of a transient ErrorBindingPatternNode.
+func (b *Builder) ErrorBindingPatternErrorKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// ErrorBindingPatternTypeReference returns slot 1 of a transient ErrorBindingPatternNode.
+func (b *Builder) ErrorBindingPatternTypeReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// ErrorBindingPatternOpenParenthesis returns slot 2 of a transient ErrorBindingPatternNode.
+func (b *Builder) ErrorBindingPatternOpenParenthesis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorBindingPatternNode)
+	return b.child(n, 2)
+}
+
+// ErrorBindingPatternArgListBindingPatterns returns slot 3 of a transient ErrorBindingPatternNode.
+func (b *Builder) ErrorBindingPatternArgListBindingPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorBindingPatternNode)
+	return b.child(n, 3)
+}
+
+// ErrorBindingPatternCloseParenthesis returns slot 4 of a transient ErrorBindingPatternNode.
+func (b *Builder) ErrorBindingPatternCloseParenthesis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorBindingPatternNode)
+	return b.child(n, 4)
+}
+
+// NamedArgBindingPatternArgName returns slot 0 of a transient NamedArgBindingPatternNode.
+func (b *Builder) NamedArgBindingPatternArgName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgBindingPatternNode)
+	return b.child(n, 0)
+}
+
+// NamedArgBindingPatternEqualsToken returns slot 1 of a transient NamedArgBindingPatternNode.
+func (b *Builder) NamedArgBindingPatternEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgBindingPatternNode)
+	return b.child(n, 1)
+}
+
+// NamedArgBindingPatternBindingPattern returns slot 2 of a transient NamedArgBindingPatternNode.
+func (b *Builder) NamedArgBindingPatternBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgBindingPatternNode)
+	return b.child(n, 2)
+}
+
+// AsyncSendActionExpression returns slot 0 of a transient AsyncSendActionNode.
+func (b *Builder) AsyncSendActionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAsyncSendActionNode)
+	return b.child(n, 0)
+}
+
+// AsyncSendActionRightArrowToken returns slot 1 of a transient AsyncSendActionNode.
+func (b *Builder) AsyncSendActionRightArrowToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAsyncSendActionNode)
+	return b.child(n, 1)
+}
+
+// AsyncSendActionPeerWorker returns slot 2 of a transient AsyncSendActionNode.
+func (b *Builder) AsyncSendActionPeerWorker(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAsyncSendActionNode)
+	return b.child(n, 2)
+}
+
+// SyncSendActionExpression returns slot 0 of a transient SyncSendActionNode.
+func (b *Builder) SyncSendActionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSyncSendActionNode)
+	return b.child(n, 0)
+}
+
+// SyncSendActionSyncSendToken returns slot 1 of a transient SyncSendActionNode.
+func (b *Builder) SyncSendActionSyncSendToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSyncSendActionNode)
+	return b.child(n, 1)
+}
+
+// SyncSendActionPeerWorker returns slot 2 of a transient SyncSendActionNode.
+func (b *Builder) SyncSendActionPeerWorker(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSyncSendActionNode)
+	return b.child(n, 2)
+}
+
+// ReceiveActionLeftArrow returns slot 0 of a transient ReceiveActionNode.
+func (b *Builder) ReceiveActionLeftArrow(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveActionNode)
+	return b.child(n, 0)
+}
+
+// ReceiveActionReceiveWorkers returns slot 1 of a transient ReceiveActionNode.
+func (b *Builder) ReceiveActionReceiveWorkers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveActionNode)
+	return b.child(n, 1)
+}
+
+// ReceiveFieldsOpenBrace returns slot 0 of a transient ReceiveFieldsNode.
+func (b *Builder) ReceiveFieldsOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldsNode)
+	return b.child(n, 0)
+}
+
+// ReceiveFieldsReceiveFields returns slot 1 of a transient ReceiveFieldsNode.
+func (b *Builder) ReceiveFieldsReceiveFields(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldsNode)
+	return b.child(n, 1)
+}
+
+// ReceiveFieldsCloseBrace returns slot 2 of a transient ReceiveFieldsNode.
+func (b *Builder) ReceiveFieldsCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldsNode)
+	return b.child(n, 2)
+}
+
+// AlternateReceiveWorkers returns slot 0 of a transient AlternateReceiveNode.
+func (b *Builder) AlternateReceiveWorkers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAlternateReceiveNode)
+	return b.child(n, 0)
+}
+
+// RestDescriptorTypeDescriptor returns slot 0 of a transient RestDescriptorNode.
+func (b *Builder) RestDescriptorTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestDescriptorNode)
+	return b.child(n, 0)
+}
+
+// RestDescriptorEllipsisToken returns slot 1 of a transient RestDescriptorNode.
+func (b *Builder) RestDescriptorEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestDescriptorNode)
+	return b.child(n, 1)
+}
+
+// DoubleGTTokenOpenGTToken returns slot 0 of a transient DoubleGTTokenNode.
+func (b *Builder) DoubleGTTokenOpenGTToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDoubleGTTokenNode)
+	return b.child(n, 0)
+}
+
+// DoubleGTTokenEndGTToken returns slot 1 of a transient DoubleGTTokenNode.
+func (b *Builder) DoubleGTTokenEndGTToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDoubleGTTokenNode)
+	return b.child(n, 1)
+}
+
+// TrippleGTTokenOpenGTToken returns slot 0 of a transient TrippleGTTokenNode.
+func (b *Builder) TrippleGTTokenOpenGTToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTrippleGTTokenNode)
+	return b.child(n, 0)
+}
+
+// TrippleGTTokenMiddleGTToken returns slot 1 of a transient TrippleGTTokenNode.
+func (b *Builder) TrippleGTTokenMiddleGTToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTrippleGTTokenNode)
+	return b.child(n, 1)
+}
+
+// TrippleGTTokenEndGTToken returns slot 2 of a transient TrippleGTTokenNode.
+func (b *Builder) TrippleGTTokenEndGTToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTrippleGTTokenNode)
+	return b.child(n, 2)
+}
+
+// WaitActionWaitKeyword returns slot 0 of a transient WaitActionNode.
+func (b *Builder) WaitActionWaitKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitActionNode)
+	return b.child(n, 0)
+}
+
+// WaitActionWaitFutureExpr returns slot 1 of a transient WaitActionNode.
+func (b *Builder) WaitActionWaitFutureExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitActionNode)
+	return b.child(n, 1)
+}
+
+// WaitFieldsListOpenBrace returns slot 0 of a transient WaitFieldsListNode.
+func (b *Builder) WaitFieldsListOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldsListNode)
+	return b.child(n, 0)
+}
+
+// WaitFieldsListWaitFields returns slot 1 of a transient WaitFieldsListNode.
+func (b *Builder) WaitFieldsListWaitFields(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldsListNode)
+	return b.child(n, 1)
+}
+
+// WaitFieldsListCloseBrace returns slot 2 of a transient WaitFieldsListNode.
+func (b *Builder) WaitFieldsListCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldsListNode)
+	return b.child(n, 2)
+}
+
+// WaitFieldFieldName returns slot 0 of a transient WaitFieldNode.
+func (b *Builder) WaitFieldFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldNode)
+	return b.child(n, 0)
+}
+
+// WaitFieldColon returns slot 1 of a transient WaitFieldNode.
+func (b *Builder) WaitFieldColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldNode)
+	return b.child(n, 1)
+}
+
+// WaitFieldWaitFutureExpr returns slot 2 of a transient WaitFieldNode.
+func (b *Builder) WaitFieldWaitFutureExpr(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeWaitFieldNode)
+	return b.child(n, 2)
+}
+
+// AnnotAccessExpressionExpression returns slot 0 of a transient AnnotAccessExpressionNode.
+func (b *Builder) AnnotAccessExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotAccessExpressionNode)
+	return b.child(n, 0)
+}
+
+// AnnotAccessExpressionAnnotChainingToken returns slot 1 of a transient AnnotAccessExpressionNode.
+func (b *Builder) AnnotAccessExpressionAnnotChainingToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotAccessExpressionNode)
+	return b.child(n, 1)
+}
+
+// AnnotAccessExpressionAnnotTagReference returns slot 2 of a transient AnnotAccessExpressionNode.
+func (b *Builder) AnnotAccessExpressionAnnotTagReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAnnotAccessExpressionNode)
+	return b.child(n, 2)
+}
+
+// OptionalFieldAccessExpressionExpression returns slot 0 of a transient OptionalFieldAccessExpressionNode.
+func (b *Builder) OptionalFieldAccessExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOptionalFieldAccessExpressionNode)
+	return b.child(n, 0)
+}
+
+// OptionalFieldAccessExpressionOptionalChainingToken returns slot 1 of a transient OptionalFieldAccessExpressionNode.
+func (b *Builder) OptionalFieldAccessExpressionOptionalChainingToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOptionalFieldAccessExpressionNode)
+	return b.child(n, 1)
+}
+
+// OptionalFieldAccessExpressionFieldName returns slot 2 of a transient OptionalFieldAccessExpressionNode.
+func (b *Builder) OptionalFieldAccessExpressionFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOptionalFieldAccessExpressionNode)
+	return b.child(n, 2)
+}
+
+// ConditionalExpressionLhsExpression returns slot 0 of a transient ConditionalExpressionNode.
+func (b *Builder) ConditionalExpressionLhsExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConditionalExpressionNode)
+	return b.child(n, 0)
+}
+
+// ConditionalExpressionQuestionMarkToken returns slot 1 of a transient ConditionalExpressionNode.
+func (b *Builder) ConditionalExpressionQuestionMarkToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConditionalExpressionNode)
+	return b.child(n, 1)
+}
+
+// ConditionalExpressionMiddleExpression returns slot 2 of a transient ConditionalExpressionNode.
+func (b *Builder) ConditionalExpressionMiddleExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConditionalExpressionNode)
+	return b.child(n, 2)
+}
+
+// ConditionalExpressionColonToken returns slot 3 of a transient ConditionalExpressionNode.
+func (b *Builder) ConditionalExpressionColonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConditionalExpressionNode)
+	return b.child(n, 3)
+}
+
+// ConditionalExpressionEndExpression returns slot 4 of a transient ConditionalExpressionNode.
+func (b *Builder) ConditionalExpressionEndExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeConditionalExpressionNode)
+	return b.child(n, 4)
+}
+
+// EnumDeclarationMetadata returns slot 0 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 0)
+}
+
+// EnumDeclarationQualifier returns slot 1 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 1)
+}
+
+// EnumDeclarationEnumKeywordToken returns slot 2 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationEnumKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 2)
+}
+
+// EnumDeclarationIdentifier returns slot 3 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationIdentifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 3)
+}
+
+// EnumDeclarationOpenBraceToken returns slot 4 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 4)
+}
+
+// EnumDeclarationEnumMemberList returns slot 5 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationEnumMemberList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 5)
+}
+
+// EnumDeclarationCloseBraceToken returns slot 6 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 6)
+}
+
+// EnumDeclarationSemicolonToken returns slot 7 of a transient EnumDeclarationNode.
+func (b *Builder) EnumDeclarationSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumDeclarationNode)
+	return b.child(n, 7)
+}
+
+// EnumMemberMetadata returns slot 0 of a transient EnumMemberNode.
+func (b *Builder) EnumMemberMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumMemberNode)
+	return b.child(n, 0)
+}
+
+// EnumMemberIdentifier returns slot 1 of a transient EnumMemberNode.
+func (b *Builder) EnumMemberIdentifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumMemberNode)
+	return b.child(n, 1)
+}
+
+// EnumMemberEqualToken returns slot 2 of a transient EnumMemberNode.
+func (b *Builder) EnumMemberEqualToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumMemberNode)
+	return b.child(n, 2)
+}
+
+// EnumMemberConstExprNode returns slot 3 of a transient EnumMemberNode.
+func (b *Builder) EnumMemberConstExprNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeEnumMemberNode)
+	return b.child(n, 3)
+}
+
+// ArrayTypeDescriptorMemberTypeDesc returns slot 0 of a transient ArrayTypeDescriptorNode.
+func (b *Builder) ArrayTypeDescriptorMemberTypeDesc(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeArrayTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// ArrayTypeDescriptorDimensions returns slot 1 of a transient ArrayTypeDescriptorNode.
+func (b *Builder) ArrayTypeDescriptorDimensions(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeArrayTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ArrayDimensionOpenBracket returns slot 0 of a transient ArrayDimensionNode.
+func (b *Builder) ArrayDimensionOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeArrayDimensionNode)
+	return b.child(n, 0)
+}
+
+// ArrayDimensionArrayLength returns slot 1 of a transient ArrayDimensionNode.
+func (b *Builder) ArrayDimensionArrayLength(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeArrayDimensionNode)
+	return b.child(n, 1)
+}
+
+// ArrayDimensionCloseBracket returns slot 2 of a transient ArrayDimensionNode.
+func (b *Builder) ArrayDimensionCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeArrayDimensionNode)
+	return b.child(n, 2)
+}
+
+// TransactionStatementTransactionKeyword returns slot 0 of a transient TransactionStatementNode.
+func (b *Builder) TransactionStatementTransactionKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTransactionStatementNode)
+	return b.child(n, 0)
+}
+
+// TransactionStatementBlockStatement returns slot 1 of a transient TransactionStatementNode.
+func (b *Builder) TransactionStatementBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTransactionStatementNode)
+	return b.child(n, 1)
+}
+
+// TransactionStatementOnFailClause returns slot 2 of a transient TransactionStatementNode.
+func (b *Builder) TransactionStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTransactionStatementNode)
+	return b.child(n, 2)
+}
+
+// RollbackStatementRollbackKeyword returns slot 0 of a transient RollbackStatementNode.
+func (b *Builder) RollbackStatementRollbackKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRollbackStatementNode)
+	return b.child(n, 0)
+}
+
+// RollbackStatementExpression returns slot 1 of a transient RollbackStatementNode.
+func (b *Builder) RollbackStatementExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRollbackStatementNode)
+	return b.child(n, 1)
+}
+
+// RollbackStatementSemicolon returns slot 2 of a transient RollbackStatementNode.
+func (b *Builder) RollbackStatementSemicolon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRollbackStatementNode)
+	return b.child(n, 2)
+}
+
+// RetryStatementRetryKeyword returns slot 0 of a transient RetryStatementNode.
+func (b *Builder) RetryStatementRetryKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRetryStatementNode)
+	return b.child(n, 0)
+}
+
+// RetryStatementTypeParameter returns slot 1 of a transient RetryStatementNode.
+func (b *Builder) RetryStatementTypeParameter(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRetryStatementNode)
+	return b.child(n, 1)
+}
+
+// RetryStatementArguments returns slot 2 of a transient RetryStatementNode.
+func (b *Builder) RetryStatementArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRetryStatementNode)
+	return b.child(n, 2)
+}
+
+// RetryStatementRetryBody returns slot 3 of a transient RetryStatementNode.
+func (b *Builder) RetryStatementRetryBody(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRetryStatementNode)
+	return b.child(n, 3)
+}
+
+// RetryStatementOnFailClause returns slot 4 of a transient RetryStatementNode.
+func (b *Builder) RetryStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRetryStatementNode)
+	return b.child(n, 4)
+}
+
+// CommitActionCommitKeyword returns slot 0 of a transient CommitActionNode.
+func (b *Builder) CommitActionCommitKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeCommitActionNode)
+	return b.child(n, 0)
+}
+
+// TransactionalExpressionTransactionalKeyword returns slot 0 of a transient TransactionalExpressionNode.
+func (b *Builder) TransactionalExpressionTransactionalKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTransactionalExpressionNode)
+	return b.child(n, 0)
+}
+
+// ByteArrayLiteralType returns slot 0 of a transient ByteArrayLiteralNode.
+func (b *Builder) ByteArrayLiteralType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeByteArrayLiteralNode)
+	return b.child(n, 0)
+}
+
+// ByteArrayLiteralStartBacktick returns slot 1 of a transient ByteArrayLiteralNode.
+func (b *Builder) ByteArrayLiteralStartBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeByteArrayLiteralNode)
+	return b.child(n, 1)
+}
+
+// ByteArrayLiteralContent returns slot 2 of a transient ByteArrayLiteralNode.
+func (b *Builder) ByteArrayLiteralContent(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeByteArrayLiteralNode)
+	return b.child(n, 2)
+}
+
+// ByteArrayLiteralEndBacktick returns slot 3 of a transient ByteArrayLiteralNode.
+func (b *Builder) ByteArrayLiteralEndBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeByteArrayLiteralNode)
+	return b.child(n, 3)
+}
+
+// XMLFilterExpressionExpression returns slot 0 of a transient XMLFilterExpressionNode.
+func (b *Builder) XMLFilterExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLFilterExpressionNode)
+	return b.child(n, 0)
+}
+
+// XMLFilterExpressionXmlPatternChain returns slot 1 of a transient XMLFilterExpressionNode.
+func (b *Builder) XMLFilterExpressionXmlPatternChain(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLFilterExpressionNode)
+	return b.child(n, 1)
+}
+
+// XMLStepExpressionExpression returns slot 0 of a transient XMLStepExpressionNode.
+func (b *Builder) XMLStepExpressionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepExpressionNode)
+	return b.child(n, 0)
+}
+
+// XMLStepExpressionXmlStepStart returns slot 1 of a transient XMLStepExpressionNode.
+func (b *Builder) XMLStepExpressionXmlStepStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepExpressionNode)
+	return b.child(n, 1)
+}
+
+// XMLStepExpressionXmlStepExtend returns slot 2 of a transient XMLStepExpressionNode.
+func (b *Builder) XMLStepExpressionXmlStepExtend(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepExpressionNode)
+	return b.child(n, 2)
+}
+
+// XMLNamePatternChainingStartToken returns slot 0 of a transient XMLNamePatternChainingNode.
+func (b *Builder) XMLNamePatternChainingStartToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamePatternChainingNode)
+	return b.child(n, 0)
+}
+
+// XMLNamePatternChainingXmlNamePattern returns slot 1 of a transient XMLNamePatternChainingNode.
+func (b *Builder) XMLNamePatternChainingXmlNamePattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamePatternChainingNode)
+	return b.child(n, 1)
+}
+
+// XMLNamePatternChainingGtToken returns slot 2 of a transient XMLNamePatternChainingNode.
+func (b *Builder) XMLNamePatternChainingGtToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLNamePatternChainingNode)
+	return b.child(n, 2)
+}
+
+// XMLStepIndexedExtendOpenBracket returns slot 0 of a transient XMLStepIndexedExtendNode.
+func (b *Builder) XMLStepIndexedExtendOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepIndexedExtendNode)
+	return b.child(n, 0)
+}
+
+// XMLStepIndexedExtendExpression returns slot 1 of a transient XMLStepIndexedExtendNode.
+func (b *Builder) XMLStepIndexedExtendExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepIndexedExtendNode)
+	return b.child(n, 1)
+}
+
+// XMLStepIndexedExtendCloseBracket returns slot 2 of a transient XMLStepIndexedExtendNode.
+func (b *Builder) XMLStepIndexedExtendCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepIndexedExtendNode)
+	return b.child(n, 2)
+}
+
+// XMLStepMethodCallExtendDotToken returns slot 0 of a transient XMLStepMethodCallExtendNode.
+func (b *Builder) XMLStepMethodCallExtendDotToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepMethodCallExtendNode)
+	return b.child(n, 0)
+}
+
+// XMLStepMethodCallExtendMethodName returns slot 1 of a transient XMLStepMethodCallExtendNode.
+func (b *Builder) XMLStepMethodCallExtendMethodName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepMethodCallExtendNode)
+	return b.child(n, 1)
+}
+
+// XMLStepMethodCallExtendParenthesizedArgList returns slot 2 of a transient XMLStepMethodCallExtendNode.
+func (b *Builder) XMLStepMethodCallExtendParenthesizedArgList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLStepMethodCallExtendNode)
+	return b.child(n, 2)
+}
+
+// XMLAtomicNamePatternPrefix returns slot 0 of a transient XMLAtomicNamePatternNode.
+func (b *Builder) XMLAtomicNamePatternPrefix(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAtomicNamePatternNode)
+	return b.child(n, 0)
+}
+
+// XMLAtomicNamePatternColon returns slot 1 of a transient XMLAtomicNamePatternNode.
+func (b *Builder) XMLAtomicNamePatternColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAtomicNamePatternNode)
+	return b.child(n, 1)
+}
+
+// XMLAtomicNamePatternName returns slot 2 of a transient XMLAtomicNamePatternNode.
+func (b *Builder) XMLAtomicNamePatternName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeXMLAtomicNamePatternNode)
+	return b.child(n, 2)
+}
+
+// TypeReferenceTypeDescTypeRef returns slot 0 of a transient TypeReferenceTypeDescNode.
+func (b *Builder) TypeReferenceTypeDescTypeRef(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeTypeReferenceTypeDescNode)
+	return b.child(n, 0)
+}
+
+// MatchStatementMatchKeyword returns slot 0 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementMatchKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 0)
+}
+
+// MatchStatementCondition returns slot 1 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementCondition(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 1)
+}
+
+// MatchStatementOpenBrace returns slot 2 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 2)
+}
+
+// MatchStatementMatchClauses returns slot 3 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementMatchClauses(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 3)
+}
+
+// MatchStatementCloseBrace returns slot 4 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 4)
+}
+
+// MatchStatementOnFailClause returns slot 5 of a transient MatchStatementNode.
+func (b *Builder) MatchStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchStatementNode)
+	return b.child(n, 5)
+}
+
+// MatchClauseMatchPatterns returns slot 0 of a transient MatchClauseNode.
+func (b *Builder) MatchClauseMatchPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchClauseNode)
+	return b.child(n, 0)
+}
+
+// MatchClauseMatchGuard returns slot 1 of a transient MatchClauseNode.
+func (b *Builder) MatchClauseMatchGuard(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchClauseNode)
+	return b.child(n, 1)
+}
+
+// MatchClauseRightDoubleArrow returns slot 2 of a transient MatchClauseNode.
+func (b *Builder) MatchClauseRightDoubleArrow(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchClauseNode)
+	return b.child(n, 2)
+}
+
+// MatchClauseBlockStatement returns slot 3 of a transient MatchClauseNode.
+func (b *Builder) MatchClauseBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchClauseNode)
+	return b.child(n, 3)
+}
+
+// MatchGuardIfKeyword returns slot 0 of a transient MatchGuardNode.
+func (b *Builder) MatchGuardIfKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchGuardNode)
+	return b.child(n, 0)
+}
+
+// MatchGuardExpression returns slot 1 of a transient MatchGuardNode.
+func (b *Builder) MatchGuardExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMatchGuardNode)
+	return b.child(n, 1)
+}
+
+// DistinctTypeDescriptorDistinctKeyword returns slot 0 of a transient DistinctTypeDescriptorNode.
+func (b *Builder) DistinctTypeDescriptorDistinctKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDistinctTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// DistinctTypeDescriptorTypeDescriptor returns slot 1 of a transient DistinctTypeDescriptorNode.
+func (b *Builder) DistinctTypeDescriptorTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDistinctTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ListMatchPatternOpenBracket returns slot 0 of a transient ListMatchPatternNode.
+func (b *Builder) ListMatchPatternOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// ListMatchPatternMatchPatterns returns slot 1 of a transient ListMatchPatternNode.
+func (b *Builder) ListMatchPatternMatchPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// ListMatchPatternCloseBracket returns slot 2 of a transient ListMatchPatternNode.
+func (b *Builder) ListMatchPatternCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeListMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// RestMatchPatternEllipsisToken returns slot 0 of a transient RestMatchPatternNode.
+func (b *Builder) RestMatchPatternEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// RestMatchPatternVarKeywordToken returns slot 1 of a transient RestMatchPatternNode.
+func (b *Builder) RestMatchPatternVarKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// RestMatchPatternVariableName returns slot 2 of a transient RestMatchPatternNode.
+func (b *Builder) RestMatchPatternVariableName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRestMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// MappingMatchPatternOpenBraceToken returns slot 0 of a transient MappingMatchPatternNode.
+func (b *Builder) MappingMatchPatternOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// MappingMatchPatternFieldMatchPatterns returns slot 1 of a transient MappingMatchPatternNode.
+func (b *Builder) MappingMatchPatternFieldMatchPatterns(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// MappingMatchPatternCloseBraceToken returns slot 2 of a transient MappingMatchPatternNode.
+func (b *Builder) MappingMatchPatternCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMappingMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// FieldMatchPatternFieldNameNode returns slot 0 of a transient FieldMatchPatternNode.
+func (b *Builder) FieldMatchPatternFieldNameNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// FieldMatchPatternColonToken returns slot 1 of a transient FieldMatchPatternNode.
+func (b *Builder) FieldMatchPatternColonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// FieldMatchPatternMatchPattern returns slot 2 of a transient FieldMatchPatternNode.
+func (b *Builder) FieldMatchPatternMatchPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeFieldMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// ErrorMatchPatternErrorKeyword returns slot 0 of a transient ErrorMatchPatternNode.
+func (b *Builder) ErrorMatchPatternErrorKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// ErrorMatchPatternTypeReference returns slot 1 of a transient ErrorMatchPatternNode.
+func (b *Builder) ErrorMatchPatternTypeReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// ErrorMatchPatternOpenParenthesisToken returns slot 2 of a transient ErrorMatchPatternNode.
+func (b *Builder) ErrorMatchPatternOpenParenthesisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// ErrorMatchPatternArgListMatchPatternNode returns slot 3 of a transient ErrorMatchPatternNode.
+func (b *Builder) ErrorMatchPatternArgListMatchPatternNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorMatchPatternNode)
+	return b.child(n, 3)
+}
+
+// ErrorMatchPatternCloseParenthesisToken returns slot 4 of a transient ErrorMatchPatternNode.
+func (b *Builder) ErrorMatchPatternCloseParenthesisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorMatchPatternNode)
+	return b.child(n, 4)
+}
+
+// NamedArgMatchPatternIdentifier returns slot 0 of a transient NamedArgMatchPatternNode.
+func (b *Builder) NamedArgMatchPatternIdentifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgMatchPatternNode)
+	return b.child(n, 0)
+}
+
+// NamedArgMatchPatternEqualToken returns slot 1 of a transient NamedArgMatchPatternNode.
+func (b *Builder) NamedArgMatchPatternEqualToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgMatchPatternNode)
+	return b.child(n, 1)
+}
+
+// NamedArgMatchPatternMatchPattern returns slot 2 of a transient NamedArgMatchPatternNode.
+func (b *Builder) NamedArgMatchPatternMatchPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNamedArgMatchPatternNode)
+	return b.child(n, 2)
+}
+
+// MarkdownDocumentationDocumentationLines returns slot 0 of a transient MarkdownDocumentationNode.
+func (b *Builder) MarkdownDocumentationDocumentationLines(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownDocumentationNode)
+	return b.child(n, 0)
+}
+
+// MarkdownDocumentationLineHashToken returns slot 0 of a transient MarkdownDocumentationLineNode.
+func (b *Builder) MarkdownDocumentationLineHashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownDocumentationLineNode)
+	return b.child(n, 0)
+}
+
+// MarkdownDocumentationLineDocumentElements returns slot 1 of a transient MarkdownDocumentationLineNode.
+func (b *Builder) MarkdownDocumentationLineDocumentElements(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownDocumentationLineNode)
+	return b.child(n, 1)
+}
+
+// MarkdownParameterDocumentationLineHashToken returns slot 0 of a transient MarkdownParameterDocumentationLineNode.
+func (b *Builder) MarkdownParameterDocumentationLineHashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownParameterDocumentationLineNode)
+	return b.child(n, 0)
+}
+
+// MarkdownParameterDocumentationLinePlusToken returns slot 1 of a transient MarkdownParameterDocumentationLineNode.
+func (b *Builder) MarkdownParameterDocumentationLinePlusToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownParameterDocumentationLineNode)
+	return b.child(n, 1)
+}
+
+// MarkdownParameterDocumentationLineParameterName returns slot 2 of a transient MarkdownParameterDocumentationLineNode.
+func (b *Builder) MarkdownParameterDocumentationLineParameterName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownParameterDocumentationLineNode)
+	return b.child(n, 2)
+}
+
+// MarkdownParameterDocumentationLineMinusToken returns slot 3 of a transient MarkdownParameterDocumentationLineNode.
+func (b *Builder) MarkdownParameterDocumentationLineMinusToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownParameterDocumentationLineNode)
+	return b.child(n, 3)
+}
+
+// MarkdownParameterDocumentationLineDocumentElements returns slot 4 of a transient MarkdownParameterDocumentationLineNode.
+func (b *Builder) MarkdownParameterDocumentationLineDocumentElements(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownParameterDocumentationLineNode)
+	return b.child(n, 4)
+}
+
+// BallerinaNameReferenceReferenceType returns slot 0 of a transient BallerinaNameReferenceNode.
+func (b *Builder) BallerinaNameReferenceReferenceType(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBallerinaNameReferenceNode)
+	return b.child(n, 0)
+}
+
+// BallerinaNameReferenceStartBacktick returns slot 1 of a transient BallerinaNameReferenceNode.
+func (b *Builder) BallerinaNameReferenceStartBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBallerinaNameReferenceNode)
+	return b.child(n, 1)
+}
+
+// BallerinaNameReferenceNameReference returns slot 2 of a transient BallerinaNameReferenceNode.
+func (b *Builder) BallerinaNameReferenceNameReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBallerinaNameReferenceNode)
+	return b.child(n, 2)
+}
+
+// BallerinaNameReferenceEndBacktick returns slot 3 of a transient BallerinaNameReferenceNode.
+func (b *Builder) BallerinaNameReferenceEndBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeBallerinaNameReferenceNode)
+	return b.child(n, 3)
+}
+
+// InlineCodeReferenceStartBacktick returns slot 0 of a transient InlineCodeReferenceNode.
+func (b *Builder) InlineCodeReferenceStartBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInlineCodeReferenceNode)
+	return b.child(n, 0)
+}
+
+// InlineCodeReferenceCodeReference returns slot 1 of a transient InlineCodeReferenceNode.
+func (b *Builder) InlineCodeReferenceCodeReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInlineCodeReferenceNode)
+	return b.child(n, 1)
+}
+
+// InlineCodeReferenceEndBacktick returns slot 2 of a transient InlineCodeReferenceNode.
+func (b *Builder) InlineCodeReferenceEndBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeInlineCodeReferenceNode)
+	return b.child(n, 2)
+}
+
+// MarkdownCodeBlockStartLineHashToken returns slot 0 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockStartLineHashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 0)
+}
+
+// MarkdownCodeBlockStartBacktick returns slot 1 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockStartBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 1)
+}
+
+// MarkdownCodeBlockLangAttribute returns slot 2 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockLangAttribute(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 2)
+}
+
+// MarkdownCodeBlockCodeLines returns slot 3 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockCodeLines(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 3)
+}
+
+// MarkdownCodeBlockEndLineHashToken returns slot 4 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockEndLineHashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 4)
+}
+
+// MarkdownCodeBlockEndBacktick returns slot 5 of a transient MarkdownCodeBlockNode.
+func (b *Builder) MarkdownCodeBlockEndBacktick(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeBlockNode)
+	return b.child(n, 5)
+}
+
+// MarkdownCodeLineHashToken returns slot 0 of a transient MarkdownCodeLineNode.
+func (b *Builder) MarkdownCodeLineHashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeLineNode)
+	return b.child(n, 0)
+}
+
+// MarkdownCodeLineCodeDescription returns slot 1 of a transient MarkdownCodeLineNode.
+func (b *Builder) MarkdownCodeLineCodeDescription(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMarkdownCodeLineNode)
+	return b.child(n, 1)
+}
+
+// OrderByClauseOrderKeyword returns slot 0 of a transient OrderByClauseNode.
+func (b *Builder) OrderByClauseOrderKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOrderByClauseNode)
+	return b.child(n, 0)
+}
+
+// OrderByClauseByKeyword returns slot 1 of a transient OrderByClauseNode.
+func (b *Builder) OrderByClauseByKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOrderByClauseNode)
+	return b.child(n, 1)
+}
+
+// OrderByClauseOrderKey returns slot 2 of a transient OrderByClauseNode.
+func (b *Builder) OrderByClauseOrderKey(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOrderByClauseNode)
+	return b.child(n, 2)
+}
+
+// OrderKeyExpression returns slot 0 of a transient OrderKeyNode.
+func (b *Builder) OrderKeyExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOrderKeyNode)
+	return b.child(n, 0)
+}
+
+// OrderKeyOrderDirection returns slot 1 of a transient OrderKeyNode.
+func (b *Builder) OrderKeyOrderDirection(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOrderKeyNode)
+	return b.child(n, 1)
+}
+
+// GroupByClauseGroupKeyword returns slot 0 of a transient GroupByClauseNode.
+func (b *Builder) GroupByClauseGroupKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupByClauseNode)
+	return b.child(n, 0)
+}
+
+// GroupByClauseByKeyword returns slot 1 of a transient GroupByClauseNode.
+func (b *Builder) GroupByClauseByKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupByClauseNode)
+	return b.child(n, 1)
+}
+
+// GroupByClauseGroupingKey returns slot 2 of a transient GroupByClauseNode.
+func (b *Builder) GroupByClauseGroupingKey(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupByClauseNode)
+	return b.child(n, 2)
+}
+
+// GroupingKeyVarDeclarationTypeDescriptor returns slot 0 of a transient GroupingKeyVarDeclarationNode.
+func (b *Builder) GroupingKeyVarDeclarationTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupingKeyVarDeclarationNode)
+	return b.child(n, 0)
+}
+
+// GroupingKeyVarDeclarationSimpleBindingPattern returns slot 1 of a transient GroupingKeyVarDeclarationNode.
+func (b *Builder) GroupingKeyVarDeclarationSimpleBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupingKeyVarDeclarationNode)
+	return b.child(n, 1)
+}
+
+// GroupingKeyVarDeclarationEqualsToken returns slot 2 of a transient GroupingKeyVarDeclarationNode.
+func (b *Builder) GroupingKeyVarDeclarationEqualsToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupingKeyVarDeclarationNode)
+	return b.child(n, 2)
+}
+
+// GroupingKeyVarDeclarationExpression returns slot 3 of a transient GroupingKeyVarDeclarationNode.
+func (b *Builder) GroupingKeyVarDeclarationExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeGroupingKeyVarDeclarationNode)
+	return b.child(n, 3)
+}
+
+// OnFailClauseOnKeyword returns slot 0 of a transient OnFailClauseNode.
+func (b *Builder) OnFailClauseOnKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnFailClauseNode)
+	return b.child(n, 0)
+}
+
+// OnFailClauseFailKeyword returns slot 1 of a transient OnFailClauseNode.
+func (b *Builder) OnFailClauseFailKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnFailClauseNode)
+	return b.child(n, 1)
+}
+
+// OnFailClauseTypedBindingPattern returns slot 2 of a transient OnFailClauseNode.
+func (b *Builder) OnFailClauseTypedBindingPattern(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnFailClauseNode)
+	return b.child(n, 2)
+}
+
+// OnFailClauseBlockStatement returns slot 3 of a transient OnFailClauseNode.
+func (b *Builder) OnFailClauseBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeOnFailClauseNode)
+	return b.child(n, 3)
+}
+
+// DoStatementDoKeyword returns slot 0 of a transient DoStatementNode.
+func (b *Builder) DoStatementDoKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDoStatementNode)
+	return b.child(n, 0)
+}
+
+// DoStatementBlockStatement returns slot 1 of a transient DoStatementNode.
+func (b *Builder) DoStatementBlockStatement(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDoStatementNode)
+	return b.child(n, 1)
+}
+
+// DoStatementOnFailClause returns slot 2 of a transient DoStatementNode.
+func (b *Builder) DoStatementOnFailClause(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeDoStatementNode)
+	return b.child(n, 2)
+}
+
+// ClassDefinitionMetadata returns slot 0 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionMetadata(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 0)
+}
+
+// ClassDefinitionVisibilityQualifier returns slot 1 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionVisibilityQualifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 1)
+}
+
+// ClassDefinitionClassTypeQualifiers returns slot 2 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionClassTypeQualifiers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 2)
+}
+
+// ClassDefinitionClassKeyword returns slot 3 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionClassKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 3)
+}
+
+// ClassDefinitionClassName returns slot 4 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionClassName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 4)
+}
+
+// ClassDefinitionOpenBrace returns slot 5 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionOpenBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 5)
+}
+
+// ClassDefinitionMembers returns slot 6 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 6)
+}
+
+// ClassDefinitionCloseBrace returns slot 7 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionCloseBrace(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 7)
+}
+
+// ClassDefinitionSemicolonToken returns slot 8 of a transient ClassDefinitionNode.
+func (b *Builder) ClassDefinitionSemicolonToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClassDefinitionNode)
+	return b.child(n, 8)
+}
+
+// ResourcePathParameterOpenBracketToken returns slot 0 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterOpenBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 0)
+}
+
+// ResourcePathParameterAnnotations returns slot 1 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 1)
+}
+
+// ResourcePathParameterTypeDescriptor returns slot 2 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 2)
+}
+
+// ResourcePathParameterEllipsisToken returns slot 3 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 3)
+}
+
+// ResourcePathParameterParamName returns slot 4 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterParamName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 4)
+}
+
+// ResourcePathParameterCloseBracketToken returns slot 5 of a transient ResourcePathParameterNode.
+func (b *Builder) ResourcePathParameterCloseBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourcePathParameterNode)
+	return b.child(n, 5)
+}
+
+// RequiredExpressionQuestionMarkToken returns slot 0 of a transient RequiredExpressionNode.
+func (b *Builder) RequiredExpressionQuestionMarkToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeRequiredExpressionNode)
+	return b.child(n, 0)
+}
+
+// ErrorConstructorExpressionErrorKeyword returns slot 0 of a transient ErrorConstructorExpressionNode.
+func (b *Builder) ErrorConstructorExpressionErrorKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorConstructorExpressionNode)
+	return b.child(n, 0)
+}
+
+// ErrorConstructorExpressionTypeReference returns slot 1 of a transient ErrorConstructorExpressionNode.
+func (b *Builder) ErrorConstructorExpressionTypeReference(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorConstructorExpressionNode)
+	return b.child(n, 1)
+}
+
+// ErrorConstructorExpressionOpenParenToken returns slot 2 of a transient ErrorConstructorExpressionNode.
+func (b *Builder) ErrorConstructorExpressionOpenParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorConstructorExpressionNode)
+	return b.child(n, 2)
+}
+
+// ErrorConstructorExpressionArguments returns slot 3 of a transient ErrorConstructorExpressionNode.
+func (b *Builder) ErrorConstructorExpressionArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorConstructorExpressionNode)
+	return b.child(n, 3)
+}
+
+// ErrorConstructorExpressionCloseParenToken returns slot 4 of a transient ErrorConstructorExpressionNode.
+func (b *Builder) ErrorConstructorExpressionCloseParenToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeErrorConstructorExpressionNode)
+	return b.child(n, 4)
+}
+
+// ParameterizedTypeDescriptorKeywordToken returns slot 0 of a transient ParameterizedTypeDescriptorNode.
+func (b *Builder) ParameterizedTypeDescriptorKeywordToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParameterizedTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// ParameterizedTypeDescriptorTypeParamNode returns slot 1 of a transient ParameterizedTypeDescriptorNode.
+func (b *Builder) ParameterizedTypeDescriptorTypeParamNode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeParameterizedTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// SpreadMemberEllipsis returns slot 0 of a transient SpreadMemberNode.
+func (b *Builder) SpreadMemberEllipsis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpreadMemberNode)
+	return b.child(n, 0)
+}
+
+// SpreadMemberExpression returns slot 1 of a transient SpreadMemberNode.
+func (b *Builder) SpreadMemberExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeSpreadMemberNode)
+	return b.child(n, 1)
+}
+
+// ClientResourceAccessActionExpression returns slot 0 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 0)
+}
+
+// ClientResourceAccessActionRightArrowToken returns slot 1 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionRightArrowToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 1)
+}
+
+// ClientResourceAccessActionSlashToken returns slot 2 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 2)
+}
+
+// ClientResourceAccessActionResourceAccessPath returns slot 3 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionResourceAccessPath(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 3)
+}
+
+// ClientResourceAccessActionDotToken returns slot 4 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionDotToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 4)
+}
+
+// ClientResourceAccessActionMethodName returns slot 5 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionMethodName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 5)
+}
+
+// ClientResourceAccessActionArguments returns slot 6 of a transient ClientResourceAccessActionNode.
+func (b *Builder) ClientResourceAccessActionArguments(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeClientResourceAccessActionNode)
+	return b.child(n, 6)
+}
+
+// ComputedResourceAccessSegmentOpenBracketToken returns slot 0 of a transient ComputedResourceAccessSegmentNode.
+func (b *Builder) ComputedResourceAccessSegmentOpenBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedResourceAccessSegmentNode)
+	return b.child(n, 0)
+}
+
+// ComputedResourceAccessSegmentExpression returns slot 1 of a transient ComputedResourceAccessSegmentNode.
+func (b *Builder) ComputedResourceAccessSegmentExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedResourceAccessSegmentNode)
+	return b.child(n, 1)
+}
+
+// ComputedResourceAccessSegmentCloseBracketToken returns slot 2 of a transient ComputedResourceAccessSegmentNode.
+func (b *Builder) ComputedResourceAccessSegmentCloseBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeComputedResourceAccessSegmentNode)
+	return b.child(n, 2)
+}
+
+// ResourceAccessRestSegmentOpenBracketToken returns slot 0 of a transient ResourceAccessRestSegmentNode.
+func (b *Builder) ResourceAccessRestSegmentOpenBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourceAccessRestSegmentNode)
+	return b.child(n, 0)
+}
+
+// ResourceAccessRestSegmentEllipsisToken returns slot 1 of a transient ResourceAccessRestSegmentNode.
+func (b *Builder) ResourceAccessRestSegmentEllipsisToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourceAccessRestSegmentNode)
+	return b.child(n, 1)
+}
+
+// ResourceAccessRestSegmentExpression returns slot 2 of a transient ResourceAccessRestSegmentNode.
+func (b *Builder) ResourceAccessRestSegmentExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourceAccessRestSegmentNode)
+	return b.child(n, 2)
+}
+
+// ResourceAccessRestSegmentCloseBracketToken returns slot 3 of a transient ResourceAccessRestSegmentNode.
+func (b *Builder) ResourceAccessRestSegmentCloseBracketToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeResourceAccessRestSegmentNode)
+	return b.child(n, 3)
+}
+
+// ReSequenceReTerm returns slot 0 of a transient ReSequenceNode.
+func (b *Builder) ReSequenceReTerm(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReSequenceNode)
+	return b.child(n, 0)
+}
+
+// ReAtomQuantifierReAtom returns slot 0 of a transient ReAtomQuantifierNode.
+func (b *Builder) ReAtomQuantifierReAtom(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReAtomQuantifierNode)
+	return b.child(n, 0)
+}
+
+// ReAtomQuantifierReQuantifier returns slot 1 of a transient ReAtomQuantifierNode.
+func (b *Builder) ReAtomQuantifierReQuantifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReAtomQuantifierNode)
+	return b.child(n, 1)
+}
+
+// ReAtomCharOrEscapeReAtomCharOrEscape returns slot 0 of a transient ReAtomCharOrEscapeNode.
+func (b *Builder) ReAtomCharOrEscapeReAtomCharOrEscape(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReAtomCharOrEscapeNode)
+	return b.child(n, 0)
+}
+
+// ReQuoteEscapeSlashToken returns slot 0 of a transient ReQuoteEscapeNode.
+func (b *Builder) ReQuoteEscapeSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReQuoteEscapeNode)
+	return b.child(n, 0)
+}
+
+// ReQuoteEscapeReSyntaxChar returns slot 1 of a transient ReQuoteEscapeNode.
+func (b *Builder) ReQuoteEscapeReSyntaxChar(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReQuoteEscapeNode)
+	return b.child(n, 1)
+}
+
+// ReSimpleCharClassEscapeSlashToken returns slot 0 of a transient ReSimpleCharClassEscapeNode.
+func (b *Builder) ReSimpleCharClassEscapeSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReSimpleCharClassEscapeNode)
+	return b.child(n, 0)
+}
+
+// ReSimpleCharClassEscapeReSimpleCharClassCode returns slot 1 of a transient ReSimpleCharClassEscapeNode.
+func (b *Builder) ReSimpleCharClassEscapeReSimpleCharClassCode(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReSimpleCharClassEscapeNode)
+	return b.child(n, 1)
+}
+
+// ReUnicodePropertyEscapeSlashToken returns slot 0 of a transient ReUnicodePropertyEscapeNode.
+func (b *Builder) ReUnicodePropertyEscapeSlashToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodePropertyEscapeNode)
+	return b.child(n, 0)
+}
+
+// ReUnicodePropertyEscapeProperty returns slot 1 of a transient ReUnicodePropertyEscapeNode.
+func (b *Builder) ReUnicodePropertyEscapeProperty(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodePropertyEscapeNode)
+	return b.child(n, 1)
+}
+
+// ReUnicodePropertyEscapeOpenBraceToken returns slot 2 of a transient ReUnicodePropertyEscapeNode.
+func (b *Builder) ReUnicodePropertyEscapeOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodePropertyEscapeNode)
+	return b.child(n, 2)
+}
+
+// ReUnicodePropertyEscapeReUnicodeProperty returns slot 3 of a transient ReUnicodePropertyEscapeNode.
+func (b *Builder) ReUnicodePropertyEscapeReUnicodeProperty(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodePropertyEscapeNode)
+	return b.child(n, 3)
+}
+
+// ReUnicodePropertyEscapeCloseBraceToken returns slot 4 of a transient ReUnicodePropertyEscapeNode.
+func (b *Builder) ReUnicodePropertyEscapeCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodePropertyEscapeNode)
+	return b.child(n, 4)
+}
+
+// ReUnicodeScriptScriptStart returns slot 0 of a transient ReUnicodeScriptNode.
+func (b *Builder) ReUnicodeScriptScriptStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodeScriptNode)
+	return b.child(n, 0)
+}
+
+// ReUnicodeScriptReUnicodePropertyValue returns slot 1 of a transient ReUnicodeScriptNode.
+func (b *Builder) ReUnicodeScriptReUnicodePropertyValue(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodeScriptNode)
+	return b.child(n, 1)
+}
+
+// ReUnicodeGeneralCategoryCategoryStart returns slot 0 of a transient ReUnicodeGeneralCategoryNode.
+func (b *Builder) ReUnicodeGeneralCategoryCategoryStart(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodeGeneralCategoryNode)
+	return b.child(n, 0)
+}
+
+// ReUnicodeGeneralCategoryReUnicodeGeneralCategoryName returns slot 1 of a transient ReUnicodeGeneralCategoryNode.
+func (b *Builder) ReUnicodeGeneralCategoryReUnicodeGeneralCategoryName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReUnicodeGeneralCategoryNode)
+	return b.child(n, 1)
+}
+
+// ReCharacterClassOpenBracket returns slot 0 of a transient ReCharacterClassNode.
+func (b *Builder) ReCharacterClassOpenBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharacterClassNode)
+	return b.child(n, 0)
+}
+
+// ReCharacterClassNegation returns slot 1 of a transient ReCharacterClassNode.
+func (b *Builder) ReCharacterClassNegation(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharacterClassNode)
+	return b.child(n, 1)
+}
+
+// ReCharacterClassReCharSet returns slot 2 of a transient ReCharacterClassNode.
+func (b *Builder) ReCharacterClassReCharSet(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharacterClassNode)
+	return b.child(n, 2)
+}
+
+// ReCharacterClassCloseBracket returns slot 3 of a transient ReCharacterClassNode.
+func (b *Builder) ReCharacterClassCloseBracket(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharacterClassNode)
+	return b.child(n, 3)
+}
+
+// ReCharSetRangeWithReCharSetReCharSetRange returns slot 0 of a transient ReCharSetRangeWithReCharSetNode.
+func (b *Builder) ReCharSetRangeWithReCharSetReCharSetRange(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeWithReCharSetNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetRangeWithReCharSetReCharSet returns slot 1 of a transient ReCharSetRangeWithReCharSetNode.
+func (b *Builder) ReCharSetRangeWithReCharSetReCharSet(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeWithReCharSetNode)
+	return b.child(n, 1)
+}
+
+// ReCharSetRangeLhsReCharSetAtom returns slot 0 of a transient ReCharSetRangeNode.
+func (b *Builder) ReCharSetRangeLhsReCharSetAtom(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetRangeMinusToken returns slot 1 of a transient ReCharSetRangeNode.
+func (b *Builder) ReCharSetRangeMinusToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNode)
+	return b.child(n, 1)
+}
+
+// ReCharSetRangeRhsReCharSetAtom returns slot 2 of a transient ReCharSetRangeNode.
+func (b *Builder) ReCharSetRangeRhsReCharSetAtom(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNode)
+	return b.child(n, 2)
+}
+
+// ReCharSetAtomWithReCharSetNoDashReCharSetAtom returns slot 0 of a transient ReCharSetAtomWithReCharSetNoDashNode.
+func (b *Builder) ReCharSetAtomWithReCharSetNoDashReCharSetAtom(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetAtomWithReCharSetNoDashReCharSetNoDash returns slot 1 of a transient ReCharSetAtomWithReCharSetNoDashNode.
+func (b *Builder) ReCharSetAtomWithReCharSetNoDashReCharSetNoDash(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetAtomWithReCharSetNoDashNode)
+	return b.child(n, 1)
+}
+
+// ReCharSetRangeNoDashWithReCharSetReCharSetRangeNoDash returns slot 0 of a transient ReCharSetRangeNoDashWithReCharSetNode.
+func (b *Builder) ReCharSetRangeNoDashWithReCharSetReCharSetRangeNoDash(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetRangeNoDashWithReCharSetReCharSet returns slot 1 of a transient ReCharSetRangeNoDashWithReCharSetNode.
+func (b *Builder) ReCharSetRangeNoDashWithReCharSetReCharSet(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNoDashWithReCharSetNode)
+	return b.child(n, 1)
+}
+
+// ReCharSetRangeNoDashReCharSetAtomNoDash returns slot 0 of a transient ReCharSetRangeNoDashNode.
+func (b *Builder) ReCharSetRangeNoDashReCharSetAtomNoDash(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNoDashNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetRangeNoDashMinusToken returns slot 1 of a transient ReCharSetRangeNoDashNode.
+func (b *Builder) ReCharSetRangeNoDashMinusToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNoDashNode)
+	return b.child(n, 1)
+}
+
+// ReCharSetRangeNoDashReCharSetAtom returns slot 2 of a transient ReCharSetRangeNoDashNode.
+func (b *Builder) ReCharSetRangeNoDashReCharSetAtom(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetRangeNoDashNode)
+	return b.child(n, 2)
+}
+
+// ReCharSetAtomNoDashWithReCharSetNoDashReCharSetAtomNoDash returns slot 0 of a transient ReCharSetAtomNoDashWithReCharSetNoDashNode.
+func (b *Builder) ReCharSetAtomNoDashWithReCharSetNoDashReCharSetAtomNoDash(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
+	return b.child(n, 0)
+}
+
+// ReCharSetAtomNoDashWithReCharSetNoDashReCharSetNoDash returns slot 1 of a transient ReCharSetAtomNoDashWithReCharSetNoDashNode.
+func (b *Builder) ReCharSetAtomNoDashWithReCharSetNoDashReCharSetNoDash(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCharSetAtomNoDashWithReCharSetNoDashNode)
+	return b.child(n, 1)
+}
+
+// ReCapturingGroupsOpenParenthesis returns slot 0 of a transient ReCapturingGroupsNode.
+func (b *Builder) ReCapturingGroupsOpenParenthesis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCapturingGroupsNode)
+	return b.child(n, 0)
+}
+
+// ReCapturingGroupsReFlagExpression returns slot 1 of a transient ReCapturingGroupsNode.
+func (b *Builder) ReCapturingGroupsReFlagExpression(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCapturingGroupsNode)
+	return b.child(n, 1)
+}
+
+// ReCapturingGroupsReSequences returns slot 2 of a transient ReCapturingGroupsNode.
+func (b *Builder) ReCapturingGroupsReSequences(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCapturingGroupsNode)
+	return b.child(n, 2)
+}
+
+// ReCapturingGroupsCloseParenthesis returns slot 3 of a transient ReCapturingGroupsNode.
+func (b *Builder) ReCapturingGroupsCloseParenthesis(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReCapturingGroupsNode)
+	return b.child(n, 3)
+}
+
+// ReFlagExpressionQuestionMark returns slot 0 of a transient ReFlagExpressionNode.
+func (b *Builder) ReFlagExpressionQuestionMark(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagExpressionNode)
+	return b.child(n, 0)
+}
+
+// ReFlagExpressionReFlagsOnOff returns slot 1 of a transient ReFlagExpressionNode.
+func (b *Builder) ReFlagExpressionReFlagsOnOff(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagExpressionNode)
+	return b.child(n, 1)
+}
+
+// ReFlagExpressionColon returns slot 2 of a transient ReFlagExpressionNode.
+func (b *Builder) ReFlagExpressionColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagExpressionNode)
+	return b.child(n, 2)
+}
+
+// ReFlagsOnOffLhsReFlags returns slot 0 of a transient ReFlagsOnOffNode.
+func (b *Builder) ReFlagsOnOffLhsReFlags(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagsOnOffNode)
+	return b.child(n, 0)
+}
+
+// ReFlagsOnOffMinusToken returns slot 1 of a transient ReFlagsOnOffNode.
+func (b *Builder) ReFlagsOnOffMinusToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagsOnOffNode)
+	return b.child(n, 1)
+}
+
+// ReFlagsOnOffRhsReFlags returns slot 2 of a transient ReFlagsOnOffNode.
+func (b *Builder) ReFlagsOnOffRhsReFlags(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagsOnOffNode)
+	return b.child(n, 2)
+}
+
+// ReFlagsReFlag returns slot 0 of a transient ReFlagsNode.
+func (b *Builder) ReFlagsReFlag(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReFlagsNode)
+	return b.child(n, 0)
+}
+
+// ReAssertionReAssertion returns slot 0 of a transient ReAssertionNode.
+func (b *Builder) ReAssertionReAssertion(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReAssertionNode)
+	return b.child(n, 0)
+}
+
+// ReQuantifierReBaseQuantifier returns slot 0 of a transient ReQuantifierNode.
+func (b *Builder) ReQuantifierReBaseQuantifier(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReQuantifierNode)
+	return b.child(n, 0)
+}
+
+// ReQuantifierNonGreedyChar returns slot 1 of a transient ReQuantifierNode.
+func (b *Builder) ReQuantifierNonGreedyChar(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReQuantifierNode)
+	return b.child(n, 1)
+}
+
+// ReBracedQuantifierOpenBraceToken returns slot 0 of a transient ReBracedQuantifierNode.
+func (b *Builder) ReBracedQuantifierOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReBracedQuantifierNode)
+	return b.child(n, 0)
+}
+
+// ReBracedQuantifierLeastTimesMatchedDigit returns slot 1 of a transient ReBracedQuantifierNode.
+func (b *Builder) ReBracedQuantifierLeastTimesMatchedDigit(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReBracedQuantifierNode)
+	return b.child(n, 1)
+}
+
+// ReBracedQuantifierCommaToken returns slot 2 of a transient ReBracedQuantifierNode.
+func (b *Builder) ReBracedQuantifierCommaToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReBracedQuantifierNode)
+	return b.child(n, 2)
+}
+
+// ReBracedQuantifierMostTimesMatchedDigit returns slot 3 of a transient ReBracedQuantifierNode.
+func (b *Builder) ReBracedQuantifierMostTimesMatchedDigit(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReBracedQuantifierNode)
+	return b.child(n, 3)
+}
+
+// ReBracedQuantifierCloseBraceToken returns slot 4 of a transient ReBracedQuantifierNode.
+func (b *Builder) ReBracedQuantifierCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReBracedQuantifierNode)
+	return b.child(n, 4)
+}
+
+// MemberTypeDescriptorAnnotations returns slot 0 of a transient MemberTypeDescriptorNode.
+func (b *Builder) MemberTypeDescriptorAnnotations(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMemberTypeDescriptorNode)
+	return b.child(n, 0)
+}
+
+// MemberTypeDescriptorTypeDescriptor returns slot 1 of a transient MemberTypeDescriptorNode.
+func (b *Builder) MemberTypeDescriptorTypeDescriptor(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeMemberTypeDescriptorNode)
+	return b.child(n, 1)
+}
+
+// ReceiveFieldFieldName returns slot 0 of a transient ReceiveFieldNode.
+func (b *Builder) ReceiveFieldFieldName(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldNode)
+	return b.child(n, 0)
+}
+
+// ReceiveFieldColon returns slot 1 of a transient ReceiveFieldNode.
+func (b *Builder) ReceiveFieldColon(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldNode)
+	return b.child(n, 1)
+}
+
+// ReceiveFieldPeerWorker returns slot 2 of a transient ReceiveFieldNode.
+func (b *Builder) ReceiveFieldPeerWorker(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeReceiveFieldNode)
+	return b.child(n, 2)
+}
+
+// NaturalExpressionConstKeyword returns slot 0 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionConstKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 0)
+}
+
+// NaturalExpressionNaturalKeyword returns slot 1 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionNaturalKeyword(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 1)
+}
+
+// NaturalExpressionParenthesizedArgList returns slot 2 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionParenthesizedArgList(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 2)
+}
+
+// NaturalExpressionOpenBraceToken returns slot 3 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionOpenBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 3)
+}
+
+// NaturalExpressionPrompt returns slot 4 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionPrompt(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 4)
+}
+
+// NaturalExpressionCloseBraceToken returns slot 5 of a transient NaturalExpressionNode.
+func (b *Builder) NaturalExpressionCloseBraceToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeNaturalExpressionNode)
+	return b.child(n, 5)
+}
+
+// AmbiguousCollectionCollectionStartToken returns slot 0 of a transient AmbiguousCollectionNode.
+func (b *Builder) AmbiguousCollectionCollectionStartToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAmbiguousCollectionNode)
+	return b.child(n, 0)
+}
+
+// AmbiguousCollectionMembers returns slot 1 of a transient AmbiguousCollectionNode.
+func (b *Builder) AmbiguousCollectionMembers(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAmbiguousCollectionNode)
+	return b.child(n, 1)
+}
+
+// AmbiguousCollectionCollectionEndToken returns slot 2 of a transient AmbiguousCollectionNode.
+func (b *Builder) AmbiguousCollectionCollectionEndToken(n TransientNode) TransientNode {
+	assertBuilderType(n, TypeAmbiguousCollectionNode)
+	return b.child(n, 2)
 }

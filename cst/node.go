@@ -16,10 +16,11 @@
 
 package cst
 
-//go:generate ../tree-gen -config ../st/nodes.json -type cst -template ../compiler-tools/tree-gen/templates/cst-accessors.go.tmpl -output accessors_gen.go -util-template ../compiler-tools/tree-gen/templates/legacy-convert.go.tmpl -util-output ../parser/legacy_convert_gen.go
+//go:generate ../tree-gen -config ../st/nodes.json -type cst -template ../compiler-tools/tree-gen/templates/cst-accessors.go.tmpl -output accessors_gen.go
 
 import (
 	"iter"
+	"math"
 	"math/bits"
 	"strings"
 )
@@ -133,9 +134,6 @@ type Unit struct {
 	fileName string
 	source   string
 	entries  []entry
-	// texts holds, by entry index, the text of each source-text token of a unit converted from
-	// a legacy tree, whose offsets can drift from the source; it is nil for other units.
-	texts []string
 	// widths holds the minutiae widths of tokens whose widths do not fit entry.a.
 	widths      map[uint32]tokenWidths
 	diags       []Diagnostic
@@ -154,7 +152,12 @@ type skippedToken struct {
 	kind       SyntaxKind
 	trailing   bool // in the host's trailing minutiae; leading otherwise
 	start, end uint32
-	diags      span
+	// fullStart and fullEnd extend the text range by the token's own minutiae, which the host's
+	// minutiae hold around it.
+	fullStart, fullEnd uint32
+	// flagged is set when the token had diagnostics before it was skipped (see pendingSkipped).
+	flagged bool
+	diags   span
 }
 
 func (u *Unit) node(id uint32) Node {
@@ -164,7 +167,7 @@ func (u *Unit) node(id uint32) Node {
 
 // Root returns the MODULE_PART node of the unit.
 func (u *Unit) Root() Node {
-	return u.node(uint32(len(u.entries) - 1))
+	return u.node(tableIndex(len(u.entries) - 1))
 }
 
 // FileName returns the name the file is registered under in the DiagnosticEnv.
@@ -185,9 +188,6 @@ func (u *Unit) Text(token Node) string {
 	}
 	if fixed := token.kind.StrValue(); fixed != "" || token.bits&bitMissing != 0 {
 		return fixed
-	}
-	if u.texts != nil {
-		return u.texts[token.id]
 	}
 	e := &u.entries[token.id]
 	return u.source[e.start:e.end]
@@ -253,7 +253,7 @@ func (u *Unit) childCount(n Node) uint32 {
 	if n.kind == LIST {
 		return u.entries[n.id].end
 	}
-	return uint32(bits.OnesCount16(n.bits & slotMask))
+	return slotCount(n.bits & slotMask)
 }
 
 func (u *Unit) firstNonZeroFull(first, count uint32) Node {
@@ -262,7 +262,7 @@ func (u *Unit) firstNonZeroFull(first, count uint32) Node {
 			return u.node(id)
 		}
 	}
-	panic("cst: no child covers a source byte")
+	panic("cst: no child covers a source byte") //nolint:forbidigo // unreachable: called only for an entry that covers a source byte, so one of its children does
 }
 
 func (u *Unit) lastNonZeroFull(first, count uint32) Node {
@@ -271,7 +271,7 @@ func (u *Unit) lastNonZeroFull(first, count uint32) Node {
 			return u.node(id - 1)
 		}
 	}
-	panic("cst: no child covers a source byte")
+	panic("cst: no child covers a source byte") //nolint:forbidigo // unreachable: called only for an entry that covers a source byte, so one of its children does
 }
 
 func (u *Unit) minutiaeWidths(token Node) (leading, trailing uint32) {
@@ -317,7 +317,7 @@ func (u *Unit) Len(list Node) int {
 
 // At returns element i of a list.
 func (u *Unit) At(list Node, i int) Node {
-	return u.node(list.a + uint32(i))
+	return u.node(list.a + tableIndex(i))
 }
 
 // Elements yields every element of a list, separators included.
@@ -368,5 +368,35 @@ func (u *Unit) child(n Node, i int) Node {
 	if n.bits&bit == 0 {
 		return Node{}
 	}
-	return u.node(n.a + uint32(bits.OnesCount16(n.bits&(bit-1))))
+	return u.node(n.a + slotCount(n.bits&(bit-1)))
+}
+
+// slotCount returns the number of bits set in mask: at most 16, so the conversion cannot overflow.
+func slotCount(mask uint16) uint32 {
+	return uint32(bits.OnesCount16(mask)) //nolint:gosec // OnesCount16 returns at most 16
+}
+
+// sourceOffset converts an offset into, or a width within, the source of a builder, which
+// NewBuilder keeps below 4 GiB.
+func sourceOffset(i int) uint32 {
+	return uint32(i) //nolint:gosec // bounded by the source length, which NewBuilder checks against 4 GiB
+}
+
+// tableIndex converts the length of, or an index into, one of the tables of a builder or a unit. A
+// table cannot reach 2^32 records: each record stands for a token, a node or an edit of the
+// parser over a source below 4 GiB, and the records would need far more memory than the process has.
+func tableIndex(i int) uint32 {
+	if i < 0 || i > math.MaxUint32 {
+		panic("cst: table index out of the 32-bit range") //nolint:forbidigo // unreachable: see the comment above
+	}
+	return uint32(i)
+}
+
+// recordRef converts the length of a pending-record table into a record reference, one more than
+// the record's index. The tables are bounded as tableIndex explains, here below 2^31.
+func recordRef(n int) int32 {
+	if n <= 0 || n > math.MaxInt32 {
+		panic("cst: record reference out of the 31-bit range") //nolint:forbidigo // unreachable: see tableIndex
+	}
+	return int32(n)
 }

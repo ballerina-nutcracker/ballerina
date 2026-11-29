@@ -42,6 +42,7 @@ type NodeDef struct {
 	Kinds       []string    `json:"kinds,omitempty"`       // every kind of a node whose kind is a constructor argument
 	Constructor string      `json:"constructor,omitempty"` // constructor name when it is not "Create" + name
 	IsAbstract  bool        `json:"isAbstract,omitempty"`
+	ParserOnly  bool        `json:"parserOnly,omitempty"` // a node the parser builds that never reaches a finished tree
 	Attributes  []Attribute `json:"attributes"`
 }
 
@@ -88,6 +89,10 @@ func main() {
 		os.Exit(1)
 	}
 
+	if *nodeType != "cst" {
+		nodes = withoutParserOnly(nodes)
+	}
+
 	// Create set of abstract type names
 	abstractTypes := make(map[string]bool)
 	for _, node := range nodes {
@@ -110,11 +115,6 @@ func main() {
 			os.Exit(1)
 		}
 		data["CSTNodes"] = cst
-		maxSlots := 0
-		for _, node := range cst {
-			maxSlots = max(maxSlots, len(node.Attributes))
-		}
-		data["MaxSlots"] = maxSlots
 	case "kind-alias":
 		kinds, err := syntaxKinds(*kindsPath)
 		if err != nil {
@@ -139,6 +139,17 @@ func main() {
 		}
 		fmt.Printf("Successfully generated: %s\n", *utilOutputPath)
 	}
+}
+
+// withoutParserOnly drops the nodes only the cst parser builds, which the st outputs predate.
+func withoutParserOnly(nodes []NodeDef) []NodeDef {
+	kept := make([]NodeDef, 0, len(nodes))
+	for _, node := range nodes {
+		if !node.ParserOnly {
+			kept = append(kept, node)
+		}
+	}
+	return kept
 }
 
 func generateFile(templatePath, outputPath string, data map[string]interface{}) error {
