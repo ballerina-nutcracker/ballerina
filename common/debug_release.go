@@ -21,8 +21,7 @@ package common
 import "io"
 
 const (
-	DUMP_TOKENS uint16 = 1 << iota
-	DUMP_ST
+	DUMP_ST uint16 = 1 << iota
 	DEBUG_ERROR_RECOVERY
 )
 

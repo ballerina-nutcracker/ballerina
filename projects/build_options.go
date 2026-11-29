@@ -222,12 +222,6 @@ func (b BuildOptions) DumpRawGraphs() bool {
 	return b.compilationOptions.DumpRawGraphs()
 }
 
-// DumpTokens returns whether lexer token dumping is enabled.
-// Delegated to CompilationOptions.
-func (b BuildOptions) DumpTokens() bool {
-	return b.compilationOptions.DumpTokens()
-}
-
 // DumpST returns whether syntax tree dumping is enabled.
 // Delegated to CompilationOptions.
 func (b BuildOptions) DumpST() bool {
@@ -442,13 +436,6 @@ func (b *BuildOptionsBuilder) WithDumpGraph(value bool) *BuildOptionsBuilder {
 // Delegates to CompilationOptionsBuilder.
 func (b *BuildOptionsBuilder) WithDumpRawGraphs(value bool) *BuildOptionsBuilder {
 	b.compilationOptionsBuilder.WithDumpRawGraphs(value)
-	return b
-}
-
-// WithDumpTokens sets whether lexer token dumping is enabled.
-// Delegates to CompilationOptionsBuilder.
-func (b *BuildOptionsBuilder) WithDumpTokens(value bool) *BuildOptionsBuilder {
-	b.compilationOptionsBuilder.WithDumpTokens(value)
 	return b
 }
 

@@ -75,14 +75,6 @@ func (n TransientNode) HasDiagnostics() bool {
 	return n.bits&bitSubtreeDiag != 0
 }
 
-// Width returns the width of the text, without minutiae.
-func (n TransientNode) Width() int {
-	if n.isZeroFull() {
-		return 0
-	}
-	return int(n.end - n.start)
-}
-
 // LeadingWidth returns, for a token, the bytes of its leading minutiae, skipped tokens included.
 func (n TransientNode) LeadingWidth() int {
 	return int(n.leading)

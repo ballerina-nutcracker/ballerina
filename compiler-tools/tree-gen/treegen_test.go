@@ -36,38 +36,32 @@ type treeGenCLI struct {
 	coverDir string
 }
 
+// TestGenerateFile checks that generateFile writes the formatted template output.
+// It is a Go test because tree-gen is developer tooling that no Ballerina program reaches.
 func TestGenerateFile(t *testing.T) {
 	t.Parallel()
 	tests := []generateCase{
 		{
-			name:            "writes output",
-			templateContent: "Hello {{.NodeType}}",
+			name:            "writes formatted output",
+			templateContent: "package p\nconst   N = {{.N}}\n",
 			templatePath:    "template.tmpl",
 			outputPath:      "out.go",
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": map[string]bool{}},
-			wantOutput:      "Hello node",
-		},
-		{
-			name:            "title and isAbstract funcs",
-			templateContent: `{{title ""}}|{{title "abc"}}|{{isAbstract "A"}}|{{isAbstract "B"}}`,
-			templatePath:    "template.tmpl",
-			outputPath:      "out.txt",
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": map[string]bool{"A": true}},
-			wantOutput:      "|Abc|true|false",
+			data:            map[string]interface{}{"N": 1},
+			wantOutput:      "package p\n\nconst N = 1\n",
 		},
 		{
 			name:            "creates nested output directory",
-			templateContent: "ok",
+			templateContent: "package p\n",
 			templatePath:    "template.tmpl",
 			outputPath:      filepath.Join("nested", "deep", "out.go"),
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": map[string]bool{}},
-			wantOutput:      "ok",
+			data:            map[string]interface{}{},
+			wantOutput:      "package p\n",
 		},
 		{
 			name:            "missing template",
 			templatePath:    "missing.tmpl",
 			outputPath:      "out.go",
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": map[string]bool{}},
+			data:            map[string]interface{}{},
 			wantErrContains: "loading template",
 		},
 		{
@@ -75,16 +69,8 @@ func TestGenerateFile(t *testing.T) {
 			templateContent: `{{template "nonexistent" .}}`,
 			templatePath:    "template.tmpl",
 			outputPath:      "out.go",
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": map[string]bool{}},
+			data:            map[string]interface{}{},
 			wantErrContains: "executing template",
-		},
-		{
-			name:            "isAbstract wrong map type",
-			templateContent: `{{isAbstract "X"}}`,
-			templatePath:    "template.tmpl",
-			outputPath:      "out.txt",
-			data:            map[string]interface{}{"NodeType": "node", "AbstractTypes": "not-a-map"},
-			wantOutput:      "false",
 		},
 	}
 	for _, tc := range tests {
@@ -96,21 +82,22 @@ func TestGenerateFile(t *testing.T) {
 	}
 }
 
+// TestCLI checks tree-gen's flags and config handling.
+// It is a Go test because tree-gen is developer tooling that no Ballerina program reaches.
 func TestCLI(t *testing.T) {
 	t.Parallel()
 	cli := newTreeGenCLI(t, moduleDir(t))
 	tests := []cliCase{
 		{
-			name: "generates main output",
+			name: "generates output",
 			files: map[string]string{
 				"nodes.json":    `[{"name":"N","kind":"K","attributes":[]}]`,
-				"template.tmpl": `{{range .Nodes}}{{.Name}}{{end}}`,
-				"want/gen.go":   "N",
+				"template.tmpl": "package p\n{{range .CSTNodes}}const {{.TypeConst}} = 0\n{{end}}",
+				"want/gen.go":   "package p\n\nconst TypeN = 0\n",
 				"stdout-marker": "Successfully generated",
 			},
 			args: []string{
 				"-config", "@nodes.json",
-				"-type", "node",
 				"-template", "@template.tmpl",
 				"-output", "@gen.go",
 			},
@@ -118,52 +105,21 @@ func TestCLI(t *testing.T) {
 			wantFiles:         map[string]string{"gen.go": "@want/gen.go"},
 		},
 		{
-			name: "generates with util",
-			files: map[string]string{
-				"nodes.json":   `[]`,
-				"main.tmpl":    `main`,
-				"util.tmpl":    `util`,
-				"want/main.go": "main",
-				"want/util.go": "util",
-			},
-			args: []string{
-				"-config", "@nodes.json",
-				"-type", "st-node",
-				"-template", "@main.tmpl",
-				"-output", "@main.go",
-				"-util-template", "@util.tmpl",
-				"-util-output", "@util.go",
-			},
-			wantFiles: map[string]string{"main.go": "@want/main.go", "util.go": "@want/util.go"},
-		},
-		{
 			name: "missing required flags",
 			files: map[string]string{
 				"nodes.json":    `[{"name":"N","kind":"K","attributes":[]}]`,
-				"template.tmpl": `{{range .Nodes}}{{.Name}}{{end}}`,
+				"template.tmpl": "package p\n",
 			},
 			args: []string{
 				"-config", "@nodes.json",
-				"-type", "node",
 				"-template", "@template.tmpl",
 			},
-			wantErrContains: "all flags required (config, type, template, output)",
-		},
-		{
-			name: "invalid node type",
-			args: []string{
-				"-config", "@x",
-				"-type", "other",
-				"-template", "@y",
-				"-output", "@z",
-			},
-			wantErrContains: "type must be",
+			wantErrContains: "all flags required (config, template, output)",
 		},
 		{
 			name: "missing config",
 			args: []string{
 				"-config", "@nope.json",
-				"-type", "node",
 				"-template", "@y",
 				"-output", "@z",
 			},
@@ -177,7 +133,6 @@ func TestCLI(t *testing.T) {
 			},
 			args: []string{
 				"-config", "@bad.json",
-				"-type", "node",
 				"-template", "@t.tmpl",
 				"-output", "@out.go",
 			},

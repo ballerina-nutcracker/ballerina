@@ -10,7 +10,7 @@ Source becomes BIR in five phases:
 
 | Phase | Directory | What happens |
 | --- | --- | --- |
-| Parse | [`parser/`](../../parser/), [`st/`](../../st/) | `parser/` lexes and parses, with error recovery; `st/` is the syntax-tree node types. |
+| Parse | [`parser/`](../../parser/), [`cst/`](../../cst/) | `parser/` lexes and parses, with error recovery; `cst/` is the flat concrete syntax tree it builds. |
 | AST | [`nodebuilder/`](../../nodebuilder/), [`ast/`](../../ast/) | `nodebuilder/` lowers the syntax tree to `ast/` nodes. `ast/` stores `SemType` fields; it does not resolve types. |
 | Symbols, types & analysis | [`semantics/`](../../semantics/) | Symbol resolution, type resolution, semantic analysis, CFG construction and analysis. Uses `semtypes/` and `values/`. |
 | Desugar | [`desugar/`](../../desugar/) | Syntactic sugar lowered to core constructs; uses `values/` for compile-time constants |
@@ -57,7 +57,7 @@ The runtime maps Ballerina concurrency onto Go as follows:
 
 [`values/`](../../values/) is the representation of Ballerina values (lists, maps, XML, objects, errors, streams). `runtime/` and `runtime/extern` use it at execute time. `semantics/` and `desugar/` also use it for compile-time constants, and `birgen/` when building type descriptors.
 
-[`semtypes/`](../../semtypes/) is the structural type system. `semantics/` uses it to **resolve** types. `desugar/`, `birgen/`, `runtime/`, and `values/` query it afterward (subtype checks, attaching types). [`parser/`](../../parser/) and [`st/`](../../st/) are syntax only. Stages share [`context/`](../../context/) for environment and diagnostics.
+[`semtypes/`](../../semtypes/) is the structural type system. `semantics/` uses it to **resolve** types. `desugar/`, `birgen/`, `runtime/`, and `values/` query it afterward (subtype checks, attaching types). [`parser/`](../../parser/) and [`cst/`](../../cst/) are syntax only. Stages share [`context/`](../../context/) for environment and diagnostics.
 
 ## Library
 
@@ -89,8 +89,8 @@ PAL exists so a non-native host can be swapped in. This repo’s implementation 
 | [`decimal/`](../../decimal/) | Ballerina `decimal` (IEEE 754 decimal128) used by `semtypes/` and `values/` |
 | [`common/`](../../common/) | TOML parser, virtual filesystem, and shared helpers |
 | [`context/`](../../context/) | Compiler context and environment shared across stages |
-| [`st/`](../../st/) | Syntax-tree node types produced by `parser/` |
-| [`nodebuilder/`](../../nodebuilder/) | Lowers `st/` to `ast/` |
+| [`cst/`](../../cst/) | Flat concrete syntax tree produced by `parser/`, with generated node accessors |
+| [`nodebuilder/`](../../nodebuilder/) | Lowers `cst/` to `ast/` |
 | [`birgen/`](../../birgen/) | BIR generation from the desugared AST |
 | [`tools/diagnostics/`](../../tools/diagnostics/) | Errors and warnings surfaced by every stage |
 | [`corpus/`](../../corpus/) | Ballerina test sources and per-stage golden files |

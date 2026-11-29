@@ -120,12 +120,12 @@ func (c *PackageCompilation) compileModulesInternal() {
 		// Phase 1a: Parse, AST build. No cross-module dependency, so this runs
 		// concurrently across the whole package regardless of topological order.
 		//
-		// Exception: --dump-tokens/--dump-st/--dump-ast/--dump-recovered-ast write straight
+		// Exception: --dump-st/--dump-ast/--dump-recovered-ast write straight
 		// to stderr with no ordering between modules, so concurrent parsing would interleave
 		// dumped output nondeterministically. Parse sequentially when any is set instead.
 		opts := c.compilationOptions
 		runPerModule(c.packageResolution.topologicallySortedModuleList,
-			!opts.DumpTokens() && !opts.DumpST() && !opts.DumpAST() && !opts.DumpRecoveredAST(),
+			!opts.DumpST() && !opts.DumpAST() && !opts.DumpRecoveredAST(),
 			parseModule)
 
 		// Phase 1b: import, symbol, and top-level type resolution. Sequential, since a
