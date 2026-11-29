@@ -16,6 +16,7 @@ use (
 	./compilerplugin
 	./compilerpluginregistry
 	./context
+	./cst
 	./decimal
 	./desugar
 	./lib
@@ -52,6 +53,8 @@ replace github.com/ballerina-nutcracker/ballerina/compilerplugin v0.7.0 => ./com
 replace github.com/ballerina-nutcracker/ballerina/compilerpluginregistry v0.7.0 => ./compilerpluginregistry
 
 replace github.com/ballerina-nutcracker/ballerina/context v0.7.0 => ./context
+
+replace github.com/ballerina-nutcracker/ballerina/cst v0.7.0 => ./cst
 
 replace github.com/ballerina-nutcracker/ballerina/decimal v0.7.0 => ./decimal
 

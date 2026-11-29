@@ -22,8 +22,8 @@ import (
 
 	common "github.com/ballerina-nutcracker/ballerina/common"
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
 
@@ -36,7 +36,7 @@ type documentContext struct {
 	disableSyntaxTree bool
 
 	// Lazy-loaded with sync.Once
-	syntaxTree     *st.SyntaxTree
+	syntaxTree     *cst.Unit
 	textDocument   text.TextDocument
 	syntaxTreeOnce sync.Once
 	textDocOnce    sync.Once
@@ -75,9 +75,9 @@ func (d *documentContext) registrationKey() string {
 	return d.diagKeyPrefix + d.name
 }
 
-// parseContent parses the content string and returns a SyntaxTree.
-func (d *documentContext) parseContent(cx *compilercontext.CompilerContext, content string) *st.SyntaxTree {
-	var syntaxTree *st.SyntaxTree
+// parseContent parses the content string and returns its syntax tree.
+func (d *documentContext) parseContent(cx *compilercontext.CompilerContext, content string) *cst.Unit {
+	var syntaxTree *cst.Unit
 	parse := func() {
 		syntaxTree, _ = parser.GetSyntaxTree(cx, d.registrationKey(), content)
 	}
@@ -92,7 +92,7 @@ func (d *documentContext) parseContent(cx *compilercontext.CompilerContext, cont
 // parse parses the document and returns the syntax tree.
 // Uses lazy loading with sync.Once for memoization when disableSyntaxTree is false.
 // When disableSyntaxTree is true, parsing happens on every call (no caching).
-func (d *documentContext) parse(cx *compilercontext.CompilerContext) *st.SyntaxTree {
+func (d *documentContext) parse(cx *compilercontext.CompilerContext) *cst.Unit {
 	if d.disableSyntaxTree {
 		// Parse every time without caching
 		return d.parseContent(cx, d.content())
@@ -144,26 +144,15 @@ func (d *documentContext) duplicate() *documentContext {
 }
 
 func (d *documentContext) moduleLoadRequests(cx *compilercontext.CompilerContext) []*moduleLoadRequest {
-	syntaxTree := d.parse(cx)
-	if syntaxTree == nil {
-		return nil
-	}
-
-	rootNode := syntaxTree.RootNode
-	if rootNode == nil {
-		return nil
-	}
-
-	modulePart, ok := rootNode.(*st.ModulePart)
-	if !ok {
+	unit := d.parse(cx)
+	if unit == nil {
 		return nil
 	}
 
 	var requests []*moduleLoadRequest
-	imports := modulePart.Imports()
-	for i := 0; i < imports.Size(); i++ {
-		importDecl := imports.Get(i)
-		request := extractModuleLoadRequest(importDecl)
+	imports := cst.GetModulePartImports(unit, unit.Root())
+	for importDecl := range unit.Elements(imports) {
+		request := extractModuleLoadRequest(unit, importDecl)
 		if request != nil {
 			requests = append(requests, request)
 		}
@@ -171,14 +160,13 @@ func (d *documentContext) moduleLoadRequests(cx *compilercontext.CompilerContext
 	return requests
 }
 
-func extractModuleLoadRequest(importDecl *st.ImportDeclarationNode) *moduleLoadRequest {
+func extractModuleLoadRequest(unit *cst.Unit, importDecl cst.Node) *moduleLoadRequest {
 	// Get organization name (optional)
 	var orgName *PackageOrg
-	if importDecl.OrgName() != nil {
-		orgNameNode := importDecl.OrgName()
-		if orgNameNode.OrgName() != nil {
+	if orgNameNode := cst.GetImportDeclarationOrgName(unit, importDecl); orgNameNode.IsPresent() {
+		if orgNameToken := cst.GetImportOrgNameOrgName(unit, orgNameNode); orgNameToken.IsPresent() {
 			// Handle quoted identifiers - strip the leading ' character
-			text := orgNameNode.OrgName().Text()
+			text := unit.Text(orgNameToken)
 			if len(text) > 0 && text[0] == '\'' {
 				text = text[1:]
 			}
@@ -187,13 +175,14 @@ func extractModuleLoadRequest(importDecl *st.ImportDeclarationNode) *moduleLoadR
 		}
 	}
 
-	// Build module name by joining identifiers with "."
-	// Use Iterator which filters out separator tokens (dots)
-	moduleNameList := importDecl.ModuleName()
+	// Build module name by joining the identifiers, skipping the dot separators.
 	var moduleNameParts []string
-	for ident := range moduleNameList.Iterator() {
+	for ident := range unit.Elements(cst.GetImportDeclarationModuleName(unit, importDecl)) {
+		if ident.Kind() != cst.IDENTIFIER_TOKEN {
+			continue
+		}
 		// Handle quoted identifiers - strip the leading ' character
-		text := ident.Text()
+		text := unit.Text(ident)
 		if len(text) > 0 && text[0] == '\'' {
 			text = text[1:]
 		}
