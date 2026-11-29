@@ -21,16 +21,16 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
 type recoveryPointCase struct {
 	name    string
 	source  string
-	recover func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node)
+	recover func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node)
 	check   func(ast.Node) bool
 }
 
@@ -43,8 +43,8 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "top-level",
 			source: "// leading comment\nfunction f() returns int $ { return 1; }",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				node := findSTNode[*st.FunctionDefinition](t, root)
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				node := findNode(t, n.unit, root, cst.TypeFunctionDefinition)
 				return n.transformTopLevel(node), node
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadTopLevelNode); return ok },
@@ -52,8 +52,8 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "statement",
 			source: "function f() {\n    break $;\n}",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				node := findSTNode[*st.BreakStatementNode](t, root)
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				node := findNode(t, n.unit, root, cst.TypeBreakStatementNode)
 				return n.transformStatement(node), node
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadStmt); return ok },
@@ -61,8 +61,8 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "expression",
 			source: "function f() {\n    int x =\n        (1 + 2 $);\n}",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				node := findSTNode[*st.BracedExpressionNode](t, root)
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				node := findNode(t, n.unit, root, cst.TypeBracedExpressionNode)
 				return n.transformExpr(node), node
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadExprOrAction); return ok },
@@ -70,8 +70,8 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "action or expression",
 			source: "function f() {\n    int x =\n        (1 + 2 $);\n}",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				node := findSTNode[*st.BracedExpressionNode](t, root)
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				node := findNode(t, n.unit, root, cst.TypeBracedExpressionNode)
 				return n.transformActionOrExpr(node), node
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadExprOrAction); return ok },
@@ -79,8 +79,8 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "type",
 			source: "function f((int $) a) { }",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				node := findSTNode[*st.ParenthesisedTypeDescriptorNode](t, root)
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				node := findNode(t, n.unit, root, cst.TypeParenthesisedTypeDescriptorNode)
 				return n.transformType(node), node
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadTypeNode); return ok },
@@ -88,80 +88,79 @@ func TestRecoveryPointsProduceBadNodes(t *testing.T) {
 		{
 			name:   "identifier",
 			source: "function f() { int = 1; }",
-			recover: func(t *testing.T, n *nodeBuilder, root st.Node) (ast.Node, st.Node) {
-				token := findSTNode[*st.CaptureBindingPatternNode](t, root).VariableName()
+			recover: func(t *testing.T, n *nodeBuilder, root cst.Node) (ast.Node, cst.Node) {
+				token := cst.GetCaptureBindingPatternVariableName(n.unit, findNode(t, n.unit, root, cst.TypeCaptureBindingPatternNode))
 				return n.transformIdentifier(token), token
 			},
 			check: func(node ast.Node) bool { _, ok := node.(*ast.BLangBadIdentifier); return ok },
 		},
 	}
 	for _, testCase := range cases {
-		ranges := map[string]rangeFn{"strict": st.Node.TextRange}
+		ranges := map[string]bool{"strict": false}
 		if testCase.name == "identifier" {
-			ranges["recovered"] = st.Node.TextRangeWithMinutiae
+			ranges["recovered"] = true
 		}
-		for rangeName, rangeOf := range ranges {
+		for rangeName, withMinutiae := range ranges {
 			t.Run(testCase.name+"/"+rangeName, func(t *testing.T) {
 				t.Parallel()
-				builder, syntaxTree := newTestNodeBuilder(t, testCase.source, rangeOf)
-				bad, failing := testCase.recover(t, builder, syntaxTree.RootNode)
+				builder := newTestNodeBuilder(t, testCase.source, withMinutiae)
+				bad, failing := testCase.recover(t, builder, builder.unit.Root())
 				if bad == nil || !testCase.check(bad) {
 					t.Fatalf("recovery point returned %T", bad)
 				}
 				if len(builder.cx.Diagnostics()) == 0 {
 					t.Fatal("recovery point did not report the failure")
 				}
-				expected := rangeOf(failing)
+				expected := builder.rangeOf(failing)
 				assertLocationOffsets(t, bad.GetPosition(), expected.StartOffset, expected.EndOffset)
 			})
 		}
 	}
 }
 
-func parseTestSourceWithContext(t *testing.T, source string) (*context.CompilerContext, *st.SyntaxTree) {
+func parseTestSourceWithContext(t *testing.T, source string) (*context.CompilerContext, *cst.Unit) {
 	t.Helper()
 	cx := context.NewCompilerContext(context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff))
-	syntaxTree, err := parser.GetSyntaxTree(cx, "test.bal", source)
+	unit, err := parser.GetSyntaxTree(cx, "test.bal", source)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return cx, syntaxTree
+	return cx, unit
 }
 
-func newTestNodeBuilder(t *testing.T, source string, rangeOf rangeFn) (*nodeBuilder, *st.SyntaxTree) {
+func newTestNodeBuilder(t *testing.T, source string, withMinutiae bool) *nodeBuilder {
 	t.Helper()
-	cx, syntaxTree := parseTestSourceWithContext(t, source)
-	return newNodeBuilder(cx, cx.GetDefaultPackage(), rangeOf), syntaxTree
+	cx, unit := parseTestSourceWithContext(t, source)
+	return newNodeBuilder(cx, cx.GetDefaultPackage(), unit, withMinutiae)
 }
 
-func findSTNode[T st.Node](t *testing.T, root st.Node) T {
+// findNode returns the first node of node type typ under root, in tree order.
+func findNode(t *testing.T, u *cst.Unit, root cst.Node, typ cst.NodeType) cst.Node {
 	t.Helper()
-	found, ok := searchSTNode[T](root)
+	found, ok := searchNode(u, root, typ)
 	if !ok {
-		var zero T
-		t.Fatalf("no %T in the syntax tree", zero)
+		t.Fatalf("no node of node type %d in the syntax tree", typ)
 	}
 	return found
 }
 
-func searchSTNode[T st.Node](node st.Node) (T, bool) {
-	var zero T
-	if typed, ok := node.(T); ok {
-		return typed, true
+func searchNode(u *cst.Unit, node cst.Node, typ cst.NodeType) (cst.Node, bool) {
+	if !node.IsPresent() || node.IsToken() {
+		return cst.Node{}, false
 	}
-	nonTerminal, ok := node.(st.NonTerminalNode)
-	if !ok {
-		return zero, false
+	if cst.TypeOf(node.Kind()) == typ {
+		return node, true
 	}
-	for child := range nonTerminal.ChildNodes() {
-		if child == nil {
-			continue
-		}
-		if found, ok := searchSTNode[T](child); ok {
+	children := u.Slots(node)
+	if node.IsList() {
+		children = u.Elements(node)
+	}
+	for child := range children {
+		if found, ok := searchNode(u, child, typ); ok {
 			return found, true
 		}
 	}
-	return zero, false
+	return cst.Node{}, false
 }
 
 func assertLocationOffsets(t *testing.T, location diagnostics.Location, start, end int) {

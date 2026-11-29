@@ -29,13 +29,13 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/nodebuilder"
 	"github.com/ballerina-nutcracker/ballerina/parser"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/semantics"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
 	"github.com/ballerina-nutcracker/ballerina/test_util/langlib"
 	"github.com/ballerina-nutcracker/ballerina/test_util/testharness"
@@ -316,7 +316,7 @@ func runRecoveryPipeline(env *context.CompilerEnvironment, cx *context.CompilerC
 	result := &testphases.PipelineResult{}
 	phases := recoveryPhases{cx: cx, completed: testphases.PhaseParse - 1}
 	cx.DiagnosticEnv().RegisterFile(inputPath, text.NewStringTextDocument(content))
-	var syntaxTree *st.SyntaxTree
+	var syntaxTree *cst.Unit
 	if err := phases.run(testphases.PhaseParse, func() error {
 		var err error
 		syntaxTree, err = parser.GetSyntaxTree(cx, inputPath, content)
