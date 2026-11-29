@@ -17,7 +17,6 @@
 package main
 
 import (
-	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -97,27 +96,7 @@ func TestCSTNodesRejects(t *testing.T) {
 	}
 }
 
-// TestSyntaxKinds checks that syntaxKinds reads the SyntaxKind constants of a Go file.
-// It is a Go test because tree-gen is developer tooling that no Ballerina program reaches.
-func TestSyntaxKinds(t *testing.T) {
-	t.Parallel()
-	dir := t.TempDir()
-	path := filepath.Join(dir, "kind.go")
-	mustWriteFile(t, path, "package k\n\ntype SyntaxKind uint16\n\nconst X = 1\n\nconst (\n\tA SyntaxKind = iota\n\tB\n\t_\n\n\tC\n)\n")
-	got, err := syntaxKinds(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !slices.Equal(got, []string{"A", "B", "C"}) {
-		t.Fatalf("got %v", got)
-	}
-	mustWriteFile(t, path, "package k\n\nconst X = 1\n")
-	if _, err := syntaxKinds(path); err == nil {
-		t.Fatal("expected an error for a file without SyntaxKind constants")
-	}
-}
-
-// TestCSTCLI runs tree-gen with the cst and kind-alias output types.
+// TestCSTCLI runs tree-gen on cst templates.
 // It is a Go test because tree-gen is developer tooling that no Ballerina program reaches.
 func TestCSTCLI(t *testing.T) {
 	t.Parallel()
@@ -130,7 +109,7 @@ func TestCSTCLI(t *testing.T) {
 				"t.tmpl":      "package p\n{{range .CSTNodes}}const   {{.TypeConst}}={{len .Attributes}}{{end}}\n",
 				"want/gen.go": "package p\n\nconst TypeIfNode = 1\n",
 			},
-			args:      []string{"-config", "@nodes.json", "-type", "cst", "-template", "@t.tmpl", "-output", "@gen.go"},
+			args:      []string{"-config", "@nodes.json", "-template", "@t.tmpl", "-output", "@gen.go"},
 			wantFiles: map[string]string{"gen.go": "@want/gen.go"},
 		},
 		{
@@ -139,7 +118,7 @@ func TestCSTCLI(t *testing.T) {
 				"nodes.json": `[]`,
 				"t.tmpl":     "not go",
 			},
-			args:            []string{"-config", "@nodes.json", "-type", "cst", "-template", "@t.tmpl", "-output", "@gen.go"},
+			args:            []string{"-config", "@nodes.json", "-template", "@t.tmpl", "-output", "@gen.go"},
 			wantErrContains: "formatting output",
 		},
 		{
@@ -148,43 +127,8 @@ func TestCSTCLI(t *testing.T) {
 				"nodes.json": `[{"name":"A","kind":"K"},{"name":"B","kind":"K"}]`,
 				"t.tmpl":     "package p",
 			},
-			args:            []string{"-config", "@nodes.json", "-type", "cst", "-template", "@t.tmpl", "-output", "@gen.go"},
+			args:            []string{"-config", "@nodes.json", "-template", "@t.tmpl", "-output", "@gen.go"},
 			wantErrContains: "claimed by A and B",
-		},
-		{
-			name: "st outputs leave out parser-only nodes",
-			files: map[string]string{
-				"nodes.json":  `[{"name":"IfNode","kind":"IF"},{"name":"AmbiguousNode","kinds":["C"],"parserOnly":true}]`,
-				"t.tmpl":      "{{range .Nodes}}{{.Name}}\n{{end}}",
-				"want/gen.go": "IfNode\n",
-			},
-			args:      []string{"-config", "@nodes.json", "-type", "st-node", "-template", "@t.tmpl", "-output", "@gen.go"},
-			wantFiles: map[string]string{"gen.go": "@want/gen.go"},
-		},
-		{
-			name: "kind-alias lists the kinds",
-			files: map[string]string{
-				"nodes.json":  `[]`,
-				"kind.go":     "package k\n\ntype SyntaxKind uint16\n\nconst (\n\tA SyntaxKind = iota\n\tB\n)\n",
-				"t.tmpl":      "package p\n{{range .Kinds}}const {{.}} = 0\n{{end}}",
-				"want/gen.go": "package p\n\nconst A = 0\nconst B = 0\n",
-			},
-			args:      []string{"-config", "@nodes.json", "-type", "kind-alias", "-kinds", "@kind.go", "-template", "@t.tmpl", "-output", "@gen.go"},
-			wantFiles: map[string]string{"gen.go": "@want/gen.go"},
-		},
-		{
-			name:            "kind-alias requires kinds",
-			args:            []string{"-config", "@x", "-type", "kind-alias", "-template", "@y", "-output", "@z"},
-			wantErrContains: "kind-alias requires -kinds",
-		},
-		{
-			name: "kind-alias reports an unreadable kinds file",
-			files: map[string]string{
-				"nodes.json": `[]`,
-				"t.tmpl":     "package p",
-			},
-			args:            []string{"-config", "@nodes.json", "-type", "kind-alias", "-kinds", "@missing.go", "-template", "@t.tmpl", "-output", "@gen.go"},
-			wantErrContains: "Error reading kinds",
 		},
 	}
 	for _, tc := range tests {

@@ -213,7 +213,7 @@ class CheckLintConfigsTest(unittest.TestCase):
             "sys.stdout", new_callable=StringIO
         ) as output, patch.object(policy, "check_configs") as check:
             self.assertEqual(policy.main(), 0)
-        self.assertCountEqual(output.getvalue().split(), ["ast", "st", "bir", "model"])
+        self.assertCountEqual(output.getvalue().split(), ["ast", "bir", "model"])
         check.assert_not_called()
 
     def test_strict_module_list_covers_every_restricted_tier(self):

@@ -156,8 +156,6 @@ func outputDirAndExt(basePath string, kind test_util.TestKind) (string, string) 
 	switch kind {
 	case test_util.AST:
 		return filepath.Join(basePath, "ast"), ".txt"
-	case test_util.Parser:
-		return filepath.Join(basePath, "parser"), ".json"
 	case test_util.BIR:
 		return filepath.Join(basePath, "bir"), ".txt"
 	case test_util.CFG:

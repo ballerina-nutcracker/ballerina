@@ -35,7 +35,6 @@ const balaSubdir = "bala"
 // packOptions holds CLI flag values for `bal pack`. Kept structurally identical
 // to runOpts so the two commands share the same compile-observability surface.
 type packOptions struct {
-	dumpTokens       bool
 	dumpST           bool
 	dumpAST          bool
 	dumpRecoveredAST bool
@@ -73,7 +72,6 @@ func createPackCmd() *cobra.Command {
 			return runPack(cmd, args, opts)
 		},
 	}
-	cmd.Flags().BoolVar(&opts.dumpTokens, "dump-tokens", false, "Dump lexer tokens")
 	cmd.Flags().BoolVar(&opts.dumpST, "dump-st", false, "Dump syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpRecoveredAST, "dump-recovered-ast", false, "Dump recovered abstract syntax tree")
@@ -117,7 +115,6 @@ func runPack(cmd *cobra.Command, args []string, opts *packOptions) error {
 		WithDumpCFG(opts.dumpCFG).
 		WithDumpDesugaredAST(opts.dumpDesugaredAST).
 		WithDumpCFGFormat(projects.ParseCFGFormat(opts.format)).
-		WithDumpTokens(opts.dumpTokens).
 		WithDumpST(opts.dumpST).
 		WithTraceRecovery(opts.traceRecovery).
 		WithTargetDir(targetDirOverride).
@@ -135,9 +132,6 @@ func runPack(cmd *cobra.Command, args []string, opts *packOptions) error {
 	}
 
 	debugFlags := uint16(0)
-	if buildOpts.DumpTokens() {
-		debugFlags |= debugcommon.DUMP_TOKENS
-	}
 	if buildOpts.DumpST() {
 		debugFlags |= debugcommon.DUMP_ST
 	}

@@ -113,12 +113,12 @@ func (l *xmlLexer) getXMLSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
 
 func (l *xmlLexer) getXMLSyntaxTokenChecked(kind cst.SyntaxKind, allowLeadingWS, allowTrailingWS bool) cst.TransientNode {
 	if !allowLeadingWS && l.hasLeadingMinutiae() {
-		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE, kindStringValue(kind))
+		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE)
 	}
 	textStart, textEnd := l.reader.MarkedOffset(), l.reader.Offset()
 	l.processXMLTrivia(false)
 	if !allowTrailingWS && l.reader.Offset() != textEnd {
-		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_AFTER, kindStringValue(kind))
+		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_AFTER)
 	}
 	return l.tokenAt(kind, textStart, textEnd, l.reader.Offset())
 }
@@ -147,7 +147,7 @@ func (l *xmlLexer) getXMLText() cst.TransientNode {
 
 func (l *xmlLexer) getXMLNameToken(allowLeadingWS bool) cst.TransientNode {
 	if !allowLeadingWS && l.hasLeadingMinutiae() {
-		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE, l.getLexeme())
+		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE)
 	}
 	return l.xmlToken(cst.IDENTIFIER_TOKEN, true)
 }
@@ -287,7 +287,7 @@ func (l *xmlLexer) processXMLName(startChar rune, allowLeadingWS bool) cst.Trans
 		reader.Advance()
 	}
 	if !isValid {
-		l.reportLexerError(common.ERROR_INVALID_XML_NAME, l.getLexeme())
+		l.reportLexerError(common.ERROR_INVALID_XML_NAME)
 	}
 	return l.getXMLNameToken(allowLeadingWS)
 }
@@ -380,7 +380,7 @@ scan:
 			continue
 		case lt:
 			reader.Advance()
-			l.reportLexerError(common.ERROR_INVALID_CHARACTER_IN_XML_ATTRIBUTE_VALUE, string(lt))
+			l.reportLexerError(common.ERROR_INVALID_CHARACTER_IN_XML_ATTRIBUTE_VALUE)
 			continue
 		case dollar:
 			if reader.PeekN(1) == openBrace {
@@ -637,23 +637,3 @@ scan:
 
 // kindStringValue maps a SyntaxKind to its source-text representation for diagnostic messages.
 // Mirrors Java SyntaxKind.stringValue() for the small set of kinds used in XML diagnostic args.
-func kindStringValue(kind cst.SyntaxKind) string {
-	switch kind {
-	case cst.LT_TOKEN:
-		return "<"
-	case cst.GT_TOKEN:
-		return ">"
-	case cst.SLASH_TOKEN:
-		return "/"
-	case cst.COLON_TOKEN:
-		return ":"
-	case cst.EQUAL_TOKEN:
-		return "="
-	case cst.DOUBLE_QUOTE_TOKEN:
-		return "\""
-	case cst.SINGLE_QUOTE_TOKEN:
-		return "'"
-	default:
-		return ""
-	}
-}

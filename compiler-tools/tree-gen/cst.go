@@ -18,8 +18,6 @@ package main
 
 import (
 	"fmt"
-	"go/ast"
-	"go/parser"
 	"go/token"
 	"slices"
 	"strings"
@@ -143,39 +141,4 @@ func paramName(name string) string {
 		return name + "Node"
 	}
 	return name
-}
-
-// syntaxKinds returns, in declaration order, the names of the SyntaxKind constants declared in
-// the Go file at path.
-func syntaxKinds(path string) ([]string, error) {
-	file, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)
-	if err != nil {
-		return nil, err
-	}
-	var kinds []string
-	for _, decl := range file.Decls {
-		gen, ok := decl.(*ast.GenDecl)
-		if !ok || gen.Tok != token.CONST {
-			continue
-		}
-		inBlock := false
-		for _, spec := range gen.Specs {
-			value := spec.(*ast.ValueSpec)
-			if ident, ok := value.Type.(*ast.Ident); ok {
-				inBlock = ident.Name == "SyntaxKind"
-			}
-			if !inBlock {
-				continue
-			}
-			for _, name := range value.Names {
-				if name.Name != "_" {
-					kinds = append(kinds, name.Name)
-				}
-			}
-		}
-	}
-	if len(kinds) == 0 {
-		return nil, fmt.Errorf("no SyntaxKind constants in %s", path)
-	}
-	return kinds, nil
 }

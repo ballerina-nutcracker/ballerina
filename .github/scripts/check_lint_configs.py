@@ -34,7 +34,7 @@ BASELINE = frozenset(
 FRONTEND = (
     "birgen", "desugar", "nodebuilder", "parser", "context",
 )
-DATA = ("ast", "st", "bir", "model")
+DATA = ("ast", "bir", "model")
 SEMANTICS = ("semantics",)
 FRONTEND_MODULES = (*FRONTEND, *SEMANTICS)
 # The flat syntax tree: the frontend tier plus no globals and integer-overflow conversions (gosec

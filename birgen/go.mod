@@ -27,7 +27,6 @@ require (
 	github.com/ballerina-nutcracker/ballerina/prettyprint v0.7.0 // indirect
 	github.com/ballerina-nutcracker/ballerina/runtime v0.7.0 // indirect
 	github.com/ballerina-nutcracker/ballerina/semantics v0.7.0 // indirect
-	github.com/ballerina-nutcracker/ballerina/st v0.7.0 // indirect
 	github.com/cockroachdb/apd/v3 v3.2.3 // indirect
 	golang.org/x/tools v0.44.0 // indirect
 )
