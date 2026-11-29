@@ -77,9 +77,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 	}
 	runtime.RegisterExternClassDef(rt, listenerClassDef)
 
-	// Default lambdas for the optional config/name parameters (both default to ()).
-	runtime.RegisterExternFunction(rt, orgName, moduleName, "$Listener.init$default$1",
-		func(_ *extern.Context, _ []values.BalValue) (values.BalValue, error) { return nil, nil })
+	// Default lambda for the optional attach name parameter (defaults to ()).
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "$Listener.attach$default$1",
 		func(_ *extern.Context, _ []values.BalValue) (values.BalValue, error) { return nil, nil })
 
@@ -94,37 +92,34 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 				timeout:     60 * time.Second,
 				httpVersion: "2.0",
 			}
-			if len(args) > 2 {
-				if cfg, ok := args[2].(*values.Map); ok {
-					if v, ok := cfg.Get("host"); ok {
-						if s, ok := v.(string); ok && s != "" {
-							state.host = s
-						}
+			cfg := args[2].(*values.Map)
+			if v, ok := cfg.Get("host"); ok {
+				if s, ok := v.(string); ok && s != "" {
+					state.host = s
+				}
+			}
+			if v, ok := cfg.Get("timeout"); ok {
+				if d, ok := v.(*decimal.Decimal); ok {
+					state.timeout = decimalToDuration(d)
+				}
+			}
+			if v, ok := cfg.Get("httpVersion"); ok {
+				if s, ok := v.(string); ok && s != "" {
+					state.httpVersion = s
+				}
+			}
+			if state.httpVersion == "1.0" {
+				msg := "warning [ballerina/http]: HTTP/1.0 is not supported by the Go HTTP runtime; falling back to HTTP/1.1\n"
+				_, _ = rt.Platform().IO.Stderr([]byte(msg))
+				state.httpVersion = "1.1"
+			}
+			if v, ok := cfg.Get("secureSocket"); ok {
+				if ssMap, ok := v.(*values.Map); ok {
+					tlsCfg, err := buildListenerTLSConfig(ssMap, rt.Platform().FS)
+					if err != nil {
+						return values.NewErrorWithMessage("Listener.init secureSocket: " + err.Error()), nil
 					}
-					if v, ok := cfg.Get("timeout"); ok {
-						if d, ok := v.(*decimal.Decimal); ok {
-							state.timeout = decimalToDuration(d)
-						}
-					}
-					if v, ok := cfg.Get("httpVersion"); ok {
-						if s, ok := v.(string); ok && s != "" {
-							state.httpVersion = s
-						}
-					}
-					if state.httpVersion == "1.0" {
-						msg := "warning [ballerina/http]: HTTP/1.0 is not supported by the Go HTTP runtime; falling back to HTTP/1.1\n"
-						_, _ = rt.Platform().IO.Stderr([]byte(msg))
-						state.httpVersion = "1.1"
-					}
-					if v, ok := cfg.Get("secureSocket"); ok {
-						if ssMap, ok := v.(*values.Map); ok {
-							tlsCfg, err := buildListenerTLSConfig(ssMap, rt.Platform().FS)
-							if err != nil {
-								return values.NewErrorWithMessage("Listener.init secureSocket: " + err.Error()), nil
-							}
-							state.tlsCfg = tlsCfg
-						}
-					}
+					state.tlsCfg = tlsCfg
 				}
 			}
 			self.Put("$state", state)

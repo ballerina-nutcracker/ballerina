@@ -751,13 +751,14 @@ public isolated class Listener {
     # Initialises the HTTP listener on the specified port.
     #
     # + port - The TCP port to listen on
-    # + config - Optional listener configuration (host, timeout, TLS)
+    # + config - Listener configuration (host, timeout, TLS), passed as a record or as named
+    #            arguments
     # + return - `()` on success, or an `error` if initialisation fails
-    public isolated function init(int port, ListenerConfiguration? config = ()) returns error? {
+    public isolated function init(int port, *ListenerConfiguration config) returns error? {
         return self.initNative(port, config);
     }
 
-    private isolated function initNative(int port, ListenerConfiguration? config) returns error? = external;
+    private isolated function initNative(int port, ListenerConfiguration config) returns error? = external;
 
     # Attaches a service to this listener.
     #
