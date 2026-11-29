@@ -41,13 +41,17 @@ func TestCSTNodes(t *testing.T) {
 		{Name: "Literal", Kinds: []string{"A", "B"}, Constructor: "CreateLiteralNode", Attributes: attrs("token")},
 		{Name: "FieldBindingPatternFullNode", Kind: "FIELD_BINDING_PATTERN", Attributes: attrs("name", "colon", "pattern")},
 		{Name: "FieldBindingPatternVarnameNode", Kind: "FIELD_BINDING_PATTERN", Attributes: attrs("name")},
+		{Name: "AmbiguousNode", Kinds: []string{"C"}, ParserOnly: true, Attributes: attrs("start")},
 	}
 	got, err := cstNodes(nodes)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 4 {
-		t.Fatalf("got %d nodes, want 4 (abstract nodes are left out)", len(got))
+	if len(got) != 5 {
+		t.Fatalf("got %d nodes, want 5 (abstract nodes are left out)", len(got))
+	}
+	if !got[4].ParserOnly || got[0].ParserOnly {
+		t.Errorf("parserOnly is not carried to the node table: %+v %+v", got[0], got[4])
 	}
 	ifNode := got[0]
 	if ifNode.Short != "If" || ifNode.TypeConst != "TypeIfNode" || ifNode.Constructor != "CreateIfNode" ||
@@ -123,8 +127,8 @@ func TestCSTCLI(t *testing.T) {
 			name: "cst output is formatted",
 			files: map[string]string{
 				"nodes.json":  `[{"name":"IfNode","kind":"IF","attributes":[{"name":"keyword"}]}]`,
-				"t.tmpl":      "package p\n{{range .CSTNodes}}const   {{.TypeConst}}={{len .Attributes}}{{end}}\nconst max={{.MaxSlots}}\n",
-				"want/gen.go": "package p\n\nconst TypeIfNode = 1\nconst max = 1\n",
+				"t.tmpl":      "package p\n{{range .CSTNodes}}const   {{.TypeConst}}={{len .Attributes}}{{end}}\n",
+				"want/gen.go": "package p\n\nconst TypeIfNode = 1\n",
 			},
 			args:      []string{"-config", "@nodes.json", "-type", "cst", "-template", "@t.tmpl", "-output", "@gen.go"},
 			wantFiles: map[string]string{"gen.go": "@want/gen.go"},
@@ -146,6 +150,16 @@ func TestCSTCLI(t *testing.T) {
 			},
 			args:            []string{"-config", "@nodes.json", "-type", "cst", "-template", "@t.tmpl", "-output", "@gen.go"},
 			wantErrContains: "claimed by A and B",
+		},
+		{
+			name: "st outputs leave out parser-only nodes",
+			files: map[string]string{
+				"nodes.json":  `[{"name":"IfNode","kind":"IF"},{"name":"AmbiguousNode","kinds":["C"],"parserOnly":true}]`,
+				"t.tmpl":      "{{range .Nodes}}{{.Name}}\n{{end}}",
+				"want/gen.go": "IfNode\n",
+			},
+			args:      []string{"-config", "@nodes.json", "-type", "st-node", "-template", "@t.tmpl", "-output", "@gen.go"},
+			wantFiles: map[string]string{"gen.go": "@want/gen.go"},
 		},
 		{
 			name: "kind-alias lists the kinds",

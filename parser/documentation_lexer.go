@@ -20,9 +20,8 @@ import (
 	"strings"
 
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
-	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
 
@@ -33,19 +32,26 @@ type documentationLexer struct {
 	previousBacktickMode parserMode
 }
 
-func newDocumentationLexer(ctx *compilercontext.CompilerContext, fileName string, charReader text.CharReader, leadingTriviaList []st.STNode, diagnostics []st.STNodeDiagnostic) *documentationLexer {
-	lexer := newLexer(ctx, fileName, charReader)
-	lexer.context.leadingTriviaList = leadingTriviaList
-	lexer.context.diagnostics = diagnostics
-	lexer.StartMode(parserModeDocLineStartHash)
+func newDocumentationLexer(ctx *compilercontext.CompilerContext, fileName string, builder *cst.Builder) *documentationLexer {
 	return &documentationLexer{
-		lexer:                lexer,
+		lexer:                newLexer(ctx, fileName, nil, builder),
 		previousBacktickMode: parserModeDefaultMode,
 	}
 }
 
-func (dl *documentationLexer) NextToken() st.STToken {
-	var token st.STToken
+// reset makes the lexer read the text of documentation, a documentation string token whose text
+// is at the source range r. The first token takes the leading minutiae and the diagnostics of
+// documentation.
+func (dl *documentationLexer) reset(reader text.CharReader, documentation cst.TransientNode, r cst.TextRange) {
+	dl.lexer.reset(reader, offsetMap{segments: []offsetSegment{{reader: 0, source: r.StartOffset, end: r.EndOffset}}})
+	dl.context.seed = documentation
+	dl.previousBacktickMode = parserModeDefaultMode
+	dl.StartMode(parserModeDocLineStartHash)
+}
+
+func (dl *documentationLexer) NextToken() cst.TransientNode {
+	dl.startLeadingMinutiae()
+	var token cst.TransientNode
 	switch dl.context.mode {
 	case parserModeDocLineStartHash:
 		dl.processLeadingTrivia()
@@ -74,14 +80,10 @@ func (dl *documentationLexer) NextToken() st.STToken {
 		token = dl.readCodeLineStartHashToken()
 	default:
 		dl.reader.Mark()
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 
-	if len(dl.context.diagnostics) > 0 {
-		token = st.AddSyntaxDiagnostics(token, dl.context.diagnostics)
-		dl.context.diagnostics = nil
-	}
-	return token
+	return dl.addLexerDiagnostics(token)
 }
 
 func (dl *documentationLexer) peek() rune {
@@ -153,36 +155,36 @@ func (dl *documentationLexer) processNumericEscape() {
 }
 
 func (dl *documentationLexer) processLeadingTrivia() {
-	dl.processSyntaxTrivia(&dl.context.leadingTriviaList, true)
+	dl.processSyntaxTrivia(true)
 }
 
-func (dl *documentationLexer) processTrailingTrivia() st.STNode {
-	triviaList := make([]st.STNode, 0, initialTriviaCapacity)
-	dl.processSyntaxTrivia(&triviaList, false)
-	return st.CreateNodeList(triviaList...)
-}
-
-func (dl *documentationLexer) processSyntaxTrivia(triviaList *[]st.STNode, isLeading bool) {
+// processSyntaxTrivia reads whitespace and ends of line; trailing trivia ends after the first end
+// of line. It reports whether the last trivia read is an end of line.
+func (dl *documentationLexer) processSyntaxTrivia(isLeading bool) bool {
 	reader := dl.reader
+	endOfLine := false
 	for !reader.IsEOF() {
 		reader.Mark()
 		c := reader.Peek()
 		switch c {
 		case space, tab, formFeed:
-			*triviaList = append(*triviaList, dl.processWhitespaces())
+			dl.processWhitespaces()
+			endOfLine = false
 		case carriageReturn, newline:
-			*triviaList = append(*triviaList, dl.processEndOfLine())
+			dl.processEndOfLine()
+			endOfLine = true
 			if isLeading {
 				continue
 			}
-			return
+			return endOfLine
 		default:
-			return
+			return endOfLine
 		}
 	}
+	return endOfLine
 }
 
-func (dl *documentationLexer) processWhitespaces() st.STNode {
+func (dl *documentationLexer) processWhitespaces() {
 	reader := dl.reader
 	for !reader.IsEOF() {
 		c := reader.Peek()
@@ -195,179 +197,133 @@ func (dl *documentationLexer) processWhitespaces() st.STNode {
 		}
 		break
 	}
-	return st.CreateMinutiae(st.WHITESPACE_MINUTIAE, dl.getLexeme())
 }
 
-func (dl *documentationLexer) processEndOfLine() st.STNode {
+func (dl *documentationLexer) processEndOfLine() {
 	reader := dl.reader
 	c := reader.Peek()
 	switch c {
 	case newline:
 		reader.Advance()
-		return st.CreateMinutiae(st.END_OF_LINE_MINUTIAE, dl.getLexeme())
 	case carriageReturn:
 		reader.Advance()
 		if reader.Peek() == newline {
 			reader.Advance()
 		}
-		return st.CreateMinutiae(st.END_OF_LINE_MINUTIAE, dl.getLexeme())
 	default:
 		dl.internalError("unreachable")
-		return st.CreateEmptyNode()
 	}
 }
 
-func (dl *documentationLexer) getLiteral(tokenKind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-	lexeme := dl.getLexeme()
-	trailingTrivia := dl.processTrailingTrivia()
-	return st.CreateLiteralValueTokenWithDiagnostics(tokenKind, lexeme, leadingTrivia, trailingTrivia, nil)
-}
-
-func (dl *documentationLexer) getDocSyntaxToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-	trailingTrivia := dl.processTrailingTrivia()
-	dl.checkAndTerminateCurrentMode(trailingTrivia)
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
-}
-
-func (dl *documentationLexer) getDocLiteralToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-	lexeme := dl.getLexeme()
-	trailingTrivia := dl.processTrailingTrivia()
-	dl.checkAndTerminateCurrentMode(trailingTrivia)
-	return st.CreateLiteralValueTokenWithDiagnostics(kind, lexeme, leadingTrivia, trailingTrivia, nil)
-}
-
-func (dl *documentationLexer) getDocIdentifierToken() st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-	lexeme := dl.getLexeme()
-	return st.CreateIdentifierToken(lexeme, leadingTrivia, st.CreateEmptyNodeList())
-}
-
-func (dl *documentationLexer) getDocSyntaxTokenWithoutTrivia(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-
-	var trailingTrivia st.STNode
-	triviaList := make([]st.STNode, 0, 1)
-
-	nextChar := dl.peek()
-	if nextChar == newline || nextChar == carriageReturn {
-		dl.reader.Mark()
-		triviaList = append(triviaList, dl.processEndOfLine())
+// docToken returns a token of kind whose text is the marked lexeme, with the pending leading
+// minutiae and the trailing trivia that follows it. When endModeAtEndOfLine is set and that
+// trivia ends with an end of line, the current mode ends.
+func (dl *documentationLexer) docToken(kind cst.SyntaxKind, endModeAtEndOfLine bool) cst.TransientNode {
+	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
+	if dl.processSyntaxTrivia(false) && endModeAtEndOfLine {
 		dl.EndMode()
 	}
-
-	trailingTrivia = st.CreateNodeList(triviaList...)
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+	return dl.tokenAt(kind, textStart, textEnd, dl.reader.Offset())
 }
 
-func (dl *documentationLexer) getDocLiteralWithoutTrivia(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
-	lexeme := dl.getLexeme()
+func (dl *documentationLexer) getLiteral(tokenKind cst.SyntaxKind) cst.TransientNode {
+	return dl.docToken(tokenKind, false)
+}
 
-	var trailingTrivia st.STNode
-	triviaList := make([]st.STNode, 0, 1)
+func (dl *documentationLexer) getDocSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
+	return dl.docToken(kind, true)
+}
 
+func (dl *documentationLexer) getDocLiteralToken(kind cst.SyntaxKind) cst.TransientNode {
+	return dl.docToken(kind, true)
+}
+
+func (dl *documentationLexer) getDocIdentifierToken() cst.TransientNode {
+	return dl.markedToken(cst.IDENTIFIER_TOKEN, false)
+}
+
+// getTokenWithEndOfLine returns a token of kind whose text is the marked lexeme and whose
+// trailing trivia is the end of line that follows it, if any; it reports whether there is one.
+func (dl *documentationLexer) getTokenWithEndOfLine(kind cst.SyntaxKind) (cst.TransientNode, bool) {
+	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
 	nextChar := dl.peek()
-	if nextChar == newline || nextChar == carriageReturn {
+	endOfLine := nextChar == newline || nextChar == carriageReturn
+	if endOfLine {
 		dl.reader.Mark()
-		triviaList = append(triviaList, dl.processEndOfLine())
+		dl.processEndOfLine()
+	}
+	return dl.tokenAt(kind, textStart, textEnd, dl.reader.Offset()), endOfLine
+}
+
+func (dl *documentationLexer) getDocSyntaxTokenWithoutTrivia(kind cst.SyntaxKind) cst.TransientNode {
+	token, endOfLine := dl.getTokenWithEndOfLine(kind)
+	if endOfLine {
 		dl.EndMode()
 	}
-
-	trailingTrivia = st.CreateNodeList(triviaList...)
-	return st.CreateLiteralValueTokenWithDiagnostics(kind, lexeme, leadingTrivia, trailingTrivia, nil)
+	return token
 }
 
-func (dl *documentationLexer) getCodeStartBacktickToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
+func (dl *documentationLexer) getDocLiteralWithoutTrivia(kind cst.SyntaxKind) cst.TransientNode {
+	return dl.getDocSyntaxTokenWithoutTrivia(kind)
+}
 
-	var trailingTrivia st.STNode
-	triviaList := make([]st.STNode, 0, 1)
-
-	nextChar := dl.peek()
-	if nextChar == newline || nextChar == carriageReturn {
-		dl.reader.Mark()
-		triviaList = append(triviaList, dl.processEndOfLine())
+func (dl *documentationLexer) getCodeStartBacktickToken(kind cst.SyntaxKind) cst.TransientNode {
+	token, endOfLine := dl.getTokenWithEndOfLine(kind)
+	if endOfLine {
 		dl.previousBacktickMode = dl.context.mode
 		dl.SwitchMode(parserModeDocCodeLineStartHash)
 	}
-
-	trailingTrivia = st.CreateNodeList(triviaList...)
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+	return token
 }
 
-func (dl *documentationLexer) getCodeLineStartHashToken() st.STToken {
-	leadingTrivia := dl.getLeadingTrivia()
+func (dl *documentationLexer) getCodeLineStartHashToken() cst.TransientNode {
+	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
 
 	// Trivia for # in a code line can only have following 3 cases.
 	// single whitespace char, newline or single whitespace char followed by a newline
-	var trailingTrivia st.STNode
-	triviaList := make([]st.STNode, 0, 2)
-
 	nextChar := dl.peek()
 	switch nextChar {
 	case space, tab, formFeed:
 		dl.reader.Mark()
 		dl.reader.Advance()
-		singleWhitespace := st.CreateMinutiae(st.WHITESPACE_MINUTIAE, dl.getLexeme())
-		triviaList = append(triviaList, singleWhitespace)
 
 		nextChar = dl.peek()
 		if nextChar == newline || nextChar == carriageReturn {
 			dl.reader.Mark()
-			triviaList = append(triviaList, dl.processEndOfLine())
+			dl.processEndOfLine()
 		} else {
 			dl.SwitchMode(dl.previousBacktickMode)
 		}
 	case carriageReturn, newline:
 		dl.reader.Mark()
-		triviaList = append(triviaList, dl.processEndOfLine())
+		dl.processEndOfLine()
 	default:
 		dl.SwitchMode(dl.previousBacktickMode)
 	}
-
-	trailingTrivia = st.CreateNodeList(triviaList...)
-	return st.CreateTokenWithDiagnostics(st.HASH_TOKEN, leadingTrivia, trailingTrivia, nil)
-}
-
-func (dl *documentationLexer) checkAndTerminateCurrentMode(trailingTrivia st.STNode) {
-	bucketCount := trailingTrivia.BucketCount()
-	if bucketCount > 0 && trailingTrivia.ChildInBucket(bucketCount-1).Kind() == st.END_OF_LINE_MINUTIAE {
-		dl.EndMode()
-	}
-}
-
-func (dl *documentationLexer) getLeadingTrivia() st.STNode {
-	trivia := st.CreateNodeList(dl.context.leadingTriviaList...)
-	dl.context.leadingTriviaList = make([]st.STNode, 0, initialTriviaCapacity)
-	return trivia
+	return dl.tokenAt(cst.HASH_TOKEN, textStart, textEnd, dl.reader.Offset())
 }
 
 func (dl *documentationLexer) reportLexerError(code common.DiagnosticWarningCode, args ...any) {
-	var diagnosticCode diagnostics.DiagnosticCode = &code
-	diagnostic := st.CreateDiagnostic(diagnosticCode, args...)
-	dl.context.diagnostics = append(dl.context.diagnostics, diagnostic)
+	dl.context.diagnostics = append(dl.context.diagnostics, lexerDiagnostic{code: &code, args: args})
 }
 
-func (dl *documentationLexer) readDocLineStartHashToken() st.STToken {
+func (dl *documentationLexer) readDocLineStartHashToken() cst.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := dl.peek()
 	if nextChar == hash {
 		dl.reader.Advance()
 		dl.StartMode(parserModeDocLineDifferentiator)
-		return dl.getDocSyntaxToken(st.HASH_TOKEN)
+		return dl.getDocSyntaxToken(cst.HASH_TOKEN)
 	}
 
-	return dl.getDocSyntaxToken(st.EOF_TOKEN)
+	return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 }
 
-func (dl *documentationLexer) readDocLineDifferentiatorToken() st.STToken {
+func (dl *documentationLexer) readDocLineDifferentiatorToken() cst.TransientNode {
 	c := dl.peek()
 	switch c {
 	case plus:
@@ -386,25 +342,25 @@ func (dl *documentationLexer) readDocLineDifferentiatorToken() st.STToken {
 	}
 }
 
-func (dl *documentationLexer) processPlusToken() st.STToken {
+func (dl *documentationLexer) processPlusToken() cst.TransientNode {
 	dl.reader.Advance() // Advance for +
 	dl.SwitchMode(parserModeDocParameter)
-	return dl.getDocSyntaxToken(st.PLUS_TOKEN)
+	return dl.getDocSyntaxToken(cst.PLUS_TOKEN)
 }
 
-func (dl *documentationLexer) processDoubleOrTripleBacktickToken() st.STToken {
+func (dl *documentationLexer) processDoubleOrTripleBacktickToken() cst.TransientNode {
 	dl.reader.AdvanceN(2) // Advance for two backticks
 	if dl.peek() == backtick {
 		dl.reader.Advance()
 		dl.SwitchMode(parserModeDocTripleBacktickContent)
-		return dl.getCodeStartBacktickToken(st.TRIPLE_BACKTICK_TOKEN)
+		return dl.getCodeStartBacktickToken(cst.TRIPLE_BACKTICK_TOKEN)
 	} else {
 		dl.SwitchMode(parserModeDocDoubleBacktickContent)
-		return dl.getCodeStartBacktickToken(st.DOUBLE_BACKTICK_TOKEN)
+		return dl.getCodeStartBacktickToken(cst.DOUBLE_BACKTICK_TOKEN)
 	}
 }
 
-func (dl *documentationLexer) processDeprecationLiteralToken() st.STToken {
+func (dl *documentationLexer) processDeprecationLiteralToken() cst.TransientNode {
 	lookAheadCount := 1
 	lookAheadChar := dl.reader.PeekN(lookAheadCount)
 
@@ -430,13 +386,13 @@ func (dl *documentationLexer) processDeprecationLiteralToken() st.STToken {
 	dl.reader.Advance()
 	dl.reader.AdvanceN(whitespaceCount)
 	dl.reader.AdvanceN(10)
-	return dl.getDocLiteralWithoutTrivia(st.DEPRECATION_LITERAL)
+	return dl.getDocLiteralWithoutTrivia(cst.DEPRECATION_LITERAL)
 }
 
-func (dl *documentationLexer) readDocInternalToken() st.STToken {
+func (dl *documentationLexer) readDocInternalToken() cst.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := dl.peek()
@@ -445,19 +401,19 @@ func (dl *documentationLexer) readDocInternalToken() st.STToken {
 		nextChar = dl.peek()
 		if nextChar != backtick {
 			dl.SwitchMode(parserModeDocSingleBacktickContent)
-			return dl.getDocSyntaxTokenWithoutTrivia(st.BACKTICK_TOKEN)
+			return dl.getDocSyntaxTokenWithoutTrivia(cst.BACKTICK_TOKEN)
 		}
 
 		dl.reader.Advance()
 		nextChar = dl.peek()
 		if nextChar != backtick {
 			dl.SwitchMode(parserModeDocDoubleBacktickContent)
-			return dl.getCodeStartBacktickToken(st.DOUBLE_BACKTICK_TOKEN)
+			return dl.getCodeStartBacktickToken(cst.DOUBLE_BACKTICK_TOKEN)
 		}
 
 		dl.reader.Advance()
 		dl.SwitchMode(parserModeDocTripleBacktickContent)
-		return dl.getCodeStartBacktickToken(st.TRIPLE_BACKTICK_TOKEN)
+		return dl.getCodeStartBacktickToken(cst.TRIPLE_BACKTICK_TOKEN)
 	}
 
 	for !dl.reader.IsEOF() {
@@ -484,7 +440,7 @@ func (dl *documentationLexer) readDocInternalToken() st.STToken {
 	if dl.getLexeme() == "" {
 		return dl.readDocReferenceTypeToken()
 	}
-	return dl.getLiteral(st.DOCUMENTATION_DESCRIPTION)
+	return dl.getLiteral(cst.DOCUMENTATION_DESCRIPTION)
 }
 
 func (dl *documentationLexer) processDocumentationReference(nextChar rune) bool {
@@ -522,7 +478,7 @@ func (dl *documentationLexer) processDocumentationReference(nextChar rune) bool 
 	}
 }
 
-func (dl *documentationLexer) readDocParameterToken() st.STToken {
+func (dl *documentationLexer) readDocParameterToken() cst.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if dl.isPossibleIdentifierStart(nextChar) {
@@ -531,11 +487,11 @@ func (dl *documentationLexer) readDocParameterToken() st.STToken {
 		}
 
 		dl.processIdentifierEnd()
-		var token st.STToken
+		var token cst.TransientNode
 		if dl.getLexeme() == returnKeyword {
-			token = dl.getDocSyntaxToken(st.RETURN_KEYWORD)
+			token = dl.getDocSyntaxToken(cst.RETURN_KEYWORD)
 		} else {
-			token = dl.getDocLiteralToken(st.PARAMETER_NAME)
+			token = dl.getDocLiteralToken(cst.PARAMETER_NAME)
 		}
 		// If the parameter name is not followed by a minus token switch the mode.
 		// However, if the parameter name ends with a newline DOC_PARAMETER mode is already ended.
@@ -547,20 +503,20 @@ func (dl *documentationLexer) readDocParameterToken() st.STToken {
 	} else if nextChar == minus {
 		dl.reader.Advance()
 		dl.SwitchMode(parserModeDocInternal)
-		return dl.getDocSyntaxToken(st.MINUS_TOKEN)
+		return dl.getDocSyntaxToken(cst.MINUS_TOKEN)
 	} else {
 		dl.SwitchMode(parserModeDocInternal)
 		return dl.readDocInternalToken()
 	}
 }
 
-func (dl *documentationLexer) readDocReferenceTypeToken() st.STToken {
+func (dl *documentationLexer) readDocReferenceTypeToken() cst.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if nextChar == backtick {
 		dl.reader.Advance()
 		dl.SwitchMode(parserModeDocSingleBacktickContent)
-		return dl.getDocSyntaxTokenWithoutTrivia(st.BACKTICK_TOKEN)
+		return dl.getDocSyntaxTokenWithoutTrivia(cst.BACKTICK_TOKEN)
 	}
 
 	for isIdentifierInitialChar(dl.peek()) {
@@ -569,33 +525,33 @@ func (dl *documentationLexer) readDocReferenceTypeToken() st.STToken {
 	return dl.processReferenceType()
 }
 
-func (dl *documentationLexer) processReferenceType() st.STToken {
+func (dl *documentationLexer) processReferenceType() cst.TransientNode {
 	tokenText := dl.getLexeme()
 	switch tokenText {
 	case typeKeyword:
-		return dl.getDocSyntaxToken(st.TYPE_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.TYPE_DOC_REFERENCE_TOKEN)
 	case service:
-		return dl.getDocSyntaxToken(st.SERVICE_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.SERVICE_DOC_REFERENCE_TOKEN)
 	case variable:
-		return dl.getDocSyntaxToken(st.VARIABLE_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.VARIABLE_DOC_REFERENCE_TOKEN)
 	case varKeyword:
-		return dl.getDocSyntaxToken(st.VAR_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.VAR_DOC_REFERENCE_TOKEN)
 	case annotation:
-		return dl.getDocSyntaxToken(st.ANNOTATION_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.ANNOTATION_DOC_REFERENCE_TOKEN)
 	case module:
-		return dl.getDocSyntaxToken(st.MODULE_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.MODULE_DOC_REFERENCE_TOKEN)
 	case function:
-		return dl.getDocSyntaxToken(st.FUNCTION_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.FUNCTION_DOC_REFERENCE_TOKEN)
 	case parameter:
-		return dl.getDocSyntaxToken(st.PARAMETER_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.PARAMETER_DOC_REFERENCE_TOKEN)
 	case constKeyword:
-		return dl.getDocSyntaxToken(st.CONST_DOC_REFERENCE_TOKEN)
+		return dl.getDocSyntaxToken(cst.CONST_DOC_REFERENCE_TOKEN)
 	default:
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 }
 
-func (dl *documentationLexer) readSingleBacktickContentToken() st.STToken {
+func (dl *documentationLexer) readSingleBacktickContentToken() cst.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if nextChar == backslash {
@@ -607,15 +563,15 @@ func (dl *documentationLexer) readSingleBacktickContentToken() st.STToken {
 	switch nextChar {
 	case backtick:
 		dl.SwitchMode(parserModeDocInternal)
-		return dl.getDocSyntaxTokenWithoutTrivia(st.BACKTICK_TOKEN)
+		return dl.getDocSyntaxTokenWithoutTrivia(cst.BACKTICK_TOKEN)
 	case dot:
-		return dl.getDocSyntaxToken(st.DOT_TOKEN)
+		return dl.getDocSyntaxToken(cst.DOT_TOKEN)
 	case colon:
-		return dl.getDocSyntaxToken(st.COLON_TOKEN)
+		return dl.getDocSyntaxToken(cst.COLON_TOKEN)
 	case openParanthesis:
-		return dl.getDocSyntaxToken(st.OPEN_PAREN_TOKEN)
+		return dl.getDocSyntaxToken(cst.OPEN_PAREN_TOKEN)
 	case closeParanthesis:
-		return dl.getDocSyntaxToken(st.CLOSE_PAREN_TOKEN)
+		return dl.getDocSyntaxToken(cst.CLOSE_PAREN_TOKEN)
 	default:
 		if dl.isPossibleIdentifierStart(nextChar) {
 			dl.processIdentifierEnd()
@@ -623,7 +579,7 @@ func (dl *documentationLexer) readSingleBacktickContentToken() st.STToken {
 		}
 
 		dl.processInvalidChars()
-		return dl.getDocLiteralToken(st.CODE_CONTENT)
+		return dl.getDocLiteralToken(cst.CODE_CONTENT)
 	}
 }
 
@@ -641,10 +597,10 @@ func (dl *documentationLexer) processInvalidChars() {
 	}
 }
 
-func (dl *documentationLexer) readCodeContent(backtickCount int) st.STToken {
+func (dl *documentationLexer) readCodeContent(backtickCount int) cst.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := dl.peek()
@@ -674,7 +630,7 @@ func (dl *documentationLexer) readCodeContent(backtickCount int) st.STToken {
 		// We only reach here for ``<empty_code>`` and ```<empty_code>```
 		return dl.readCodeReferenceEndToken()
 	}
-	return dl.getLiteral(st.CODE_CONTENT)
+	return dl.getLiteral(cst.CODE_CONTENT)
 }
 
 func (dl *documentationLexer) getBackticksCount() int {
@@ -685,7 +641,7 @@ func (dl *documentationLexer) getBackticksCount() int {
 	return count
 }
 
-func (dl *documentationLexer) readCodeReferenceEndToken() st.STToken {
+func (dl *documentationLexer) readCodeReferenceEndToken() cst.TransientNode {
 	dl.SwitchMode(parserModeDocInternal)
 	if dl.peek() == backtick {
 		dl.reader.Advance()
@@ -693,24 +649,24 @@ func (dl *documentationLexer) readCodeReferenceEndToken() st.STToken {
 			dl.reader.Advance()
 			if dl.peek() == backtick {
 				dl.reader.Advance()
-				return dl.getDocSyntaxTokenWithoutTrivia(st.TRIPLE_BACKTICK_TOKEN)
+				return dl.getDocSyntaxTokenWithoutTrivia(cst.TRIPLE_BACKTICK_TOKEN)
 			} else {
-				return dl.getDocSyntaxTokenWithoutTrivia(st.DOUBLE_BACKTICK_TOKEN)
+				return dl.getDocSyntaxTokenWithoutTrivia(cst.DOUBLE_BACKTICK_TOKEN)
 			}
 		}
 	}
-	return dl.getDocSyntaxToken(st.EOF_TOKEN)
+	return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 }
 
-func (dl *documentationLexer) readCodeLineStartHashToken() st.STToken {
+func (dl *documentationLexer) readCodeLineStartHashToken() cst.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
-		return dl.getDocSyntaxToken(st.EOF_TOKEN)
+		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 	}
 	nextChar := dl.peek()
 	if nextChar == hash {
 		dl.reader.Advance()
 		return dl.getCodeLineStartHashToken()
 	}
-	return dl.getDocSyntaxToken(st.EOF_TOKEN)
+	return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 }

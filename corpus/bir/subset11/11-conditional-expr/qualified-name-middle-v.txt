@@ -1,0 +1,75 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad true
+    c = %1;
+    %3 = ConstantLoad false
+    d = %3;
+    %5 = ConstantLoad 1
+    a = %5;
+    %7 = ConstantLoad 2
+    b = %7;
+    %9 = ConstantLoad 3
+    e = %9;
+    c ? bb1 : bb2;
+  }
+  bb1 {
+    %11 = a;
+    GOTO bb3;
+  }
+  bb2 {
+    %11 = b;
+    GOTO bb3;
+  }
+  bb3 {
+    %12 = %11;
+    %13 = println(%12) -> bb4;
+  }
+  bb4 {
+    d ? bb5 : bb6;
+  }
+  bb5 {
+    %14 = a;
+    GOTO bb7;
+  }
+  bb6 {
+    %16 = b;
+    %17 = e;
+    %15 = + %16 %17;
+    %14 = %15;
+    GOTO bb7;
+  }
+  bb7 {
+    %18 = %14;
+    %19 = println(%18) -> bb8;
+  }
+  bb8 {
+    c ? bb9 : bb10;
+  }
+  bb9 {
+    d ? bb12 : bb13;
+  }
+  bb10 {
+    %20 = e;
+    GOTO bb11;
+  }
+  bb11 {
+    %22 = %20;
+    %23 = println(%22) -> bb15;
+  }
+  bb12 {
+    %21 = a;
+    GOTO bb14;
+  }
+  bb13 {
+    %21 = b;
+    GOTO bb14;
+  }
+  bb14 {
+    %20 = %21;
+    GOTO bb11;
+  }
+  bb15 {
+    return;
+  }
+}

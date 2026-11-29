@@ -3,22 +3,22 @@
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (xmlns (position 19:1 19:39)
     (literal (position 19:7 19:33) https://example.com/attr) as p (position 19:37 19:38))
-  (function (position 21:1 24:95) main (position 21:17 21:21) () (
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 21:24 24:95)
+    (block-function-body (position 21:24 25:2)
       (var-def (position 22:5 22:27)
         (variable (position 22:5 22:27) body (position 22:12 22:16) (type
           (value-type (position 22:5 22:11) string)) (expr
           (literal (position 22:19 22:26) hello))))
-      (var-def (position 23:5 23:49)
-        (variable (position 23:5 23:49) x (position 23:9 23:10) (type
+      (var-def (position 23:5 23:51)
+        (variable (position 23:5 23:51) x (position 23:9 23:10) (type
           (value-type (position 23:5 23:8) xml)) (expr
-          (xml-template-literal (position 23:13 23:48)
+          (xml-template-literal (position 23:13 23:50)
             (template-string "<root xmlns:p=\"https://example.com/attr\" p:name=\"v\">")
-            (invocation (position 23:35 23:39) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
-              (simple-var-ref (position 23:35 23:39) body (position 23:35 23:39))))
+            (invocation (position 23:37 23:41) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 23:37 23:41) body (position 23:37 23:41))))
             (template-string "</root>")))))
-      (expression-stmt (position 24:3 24:17)
-        (invocation (position 24:3 24:16) io (position 24:3 24:5) println (position 24:6 24:13) (
-          (simple-var-ref (position 24:14 24:15) x (position 24:14 24:15))))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))))))))

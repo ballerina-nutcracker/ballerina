@@ -943,92 +943,92 @@
     (expression-stmt (position 220:5 220:33)
       (invocation (position 220:5 220:32) io (position 220:5 220:7) println (position 220:8 220:15) (
         (simple-var-ref (position 220:16 220:31) readonlyElement (position 220:16 220:31)))))
-    (var-def (position 222:5 222:122)
-      (variable (position 222:5 222:122) readonlyReachability (position 222:9 222:29) (type
+    (var-def (position 222:5 222:126)
+      (variable (position 222:5 222:126) readonlyReachability (position 222:9 222:29) (type
         (value-type (position 222:5 222:8) xml)) (expr
-        (xml-template-literal (position 222:32 222:121)
+        (xml-template-literal (position 222:32 222:125)
           (template-string "<p:wrapper xmlns:p=\"urn:readonly\" id=\"reachable\"><nested/>")
           (xml-template-content-insertion
-            (simple-var-ref (position 222:93 222:107) emptyInsertion (position 222:93 222:107)))
+            (simple-var-ref (position 222:97 222:111) emptyInsertion (position 222:97 222:111)))
           (template-string "</p:wrapper>")))))
-    (var-def (position 223:1 223:85)
-      (variable (position 223:1 223:85) reachableRoot (position 223:24 223:37) (type
-        (intersection-type (position 223:1 223:23)
-          (user-defined-type (position 223:1 223:12) xml (position 223:1 223:4) Element (position 223:5 223:12))
-          (value-type (position 223:15 223:23) readonly))) (expr
-        (type-conversion-expr (position 223:40 223:84)
-          (simple-var-ref (position 223:64 223:84) readonlyReachability (position 223:64 223:84))
-          (intersection-type (position 223:41 223:63)
-            (user-defined-type (position 223:41 223:52) xml (position 223:41 223:44) Element (position 223:45 223:52))
-            (value-type (position 223:55 223:63) readonly))))))
-    (var-def (position 224:1 224:100)
-      (variable (position 224:1 224:100) reachableChild (position 224:24 224:38) (type
-        (intersection-type (position 224:1 224:23)
-          (user-defined-type (position 224:1 224:12) xml (position 224:1 224:4) Element (position 224:5 224:12))
-          (value-type (position 224:15 224:23) readonly))) (expr
-        (type-conversion-expr (position 224:41 224:99)
-          (invocation (position 224:65 224:99) lang.xml (position 224:65 224:99) get (position 224:93 224:96) (
-            (invocation (position 224:65 224:92) lang.xml (position 224:65 224:92) getChildren (position 224:79 224:90) (
-              (simple-var-ref (position 224:65 224:78) reachableRoot (position 224:65 224:78))))
-            (literal (position 224:97 224:98) 0)))
-          (intersection-type (position 224:42 224:64)
-            (user-defined-type (position 224:42 224:53) xml (position 224:42 224:45) Element (position 224:46 224:53))
-            (value-type (position 224:56 224:64) readonly))))))
-    (var-def (position 225:1 225:69)
-      (variable (position 225:1 225:69) reachableNameFailure (position 225:8 225:28) (type
-        (union-type (position 225:1 225:7)
-          (error-type (position 225:1 225:6))
-          (value-type (position 225:6 225:7) null))) (expr
-        (trap-expr (position 225:31 225:68)
-          (invocation (position 225:36 225:68) lang.xml (position 225:36 225:68) setName (position 225:50 225:57) (
-            (simple-var-ref (position 225:36 225:49) reachableRoot (position 225:36 225:49))
-            (literal (position 225:58 225:67) changed)))))))
-    (var-def (position 226:1 226:78)
-      (variable (position 226:1 226:78) reachableChildrenFailure (position 226:8 226:32) (type
-        (union-type (position 226:1 226:7)
-          (error-type (position 226:1 226:6))
-          (value-type (position 226:6 226:7) null))) (expr
-        (trap-expr (position 226:35 226:77)
-          (invocation (position 226:40 226:77) lang.xml (position 226:40 226:77) setChildren (position 226:55 226:66) (
-            (simple-var-ref (position 226:40 226:54) reachableChild (position 226:40 226:54))
-            (literal (position 226:67 226:76) changed)))))))
-    (var-def (position 227:1 227:102)
-      (variable (position 227:1 227:102) reachableAttributeFailure (position 227:8 227:33) (type
-        (union-type (position 227:1 227:7)
-          (error-type (position 227:1 227:6))
-          (value-type (position 227:6 227:7) null))) (expr
-        (trap-expr (position 227:36 227:101)
-          (invocation (position 227:41 227:101) setAttribute (position 227:41 227:53) (
-            (invocation (position 227:54 227:83) lang.xml (position 227:54 227:83) getAttributes (position 227:68 227:81) (
-              (simple-var-ref (position 227:54 227:67) reachableRoot (position 227:54 227:67))))
-            (literal (position 227:85 227:89) id)
-            (literal (position 227:91 227:100) changed)))))))
-    (expression-stmt (position 228:1 228:43)
-      (invocation (position 228:1 228:42) io (position 228:1 228:3) println (position 228:4 228:11) (
-        (type-test-expr is (position 228:12 228:41)
-          (simple-var-ref (position 228:12 228:32) reachableNameFailure (position 228:12 228:32))
-          (error-type (position 228:36 228:41))))))
-    (expression-stmt (position 229:1 229:48)
-      (invocation (position 229:1 229:47) io (position 229:1 229:3) println (position 229:4 229:11) (
-        (type-test-expr is (position 229:12 229:46)
-          (simple-var-ref (position 229:12 229:37) reachableAttributeFailure (position 229:12 229:37))
-          (error-type (position 229:41 229:46))))))
-    (expression-stmt (position 230:1 230:47)
-      (invocation (position 230:1 230:46) io (position 230:1 230:3) println (position 230:4 230:11) (
-        (type-test-expr is (position 230:12 230:45)
-          (simple-var-ref (position 230:12 230:36) reachableChildrenFailure (position 230:12 230:36))
-          (error-type (position 230:40 230:45))))))
-    (expression-stmt (position 231:1 231:34)
-      (invocation (position 231:1 231:33) io (position 231:1 231:3) println (position 231:4 231:11) (
-        (simple-var-ref (position 231:12 231:32) readonlyReachability (position 231:12 231:32)))))
+    (var-def (position 223:5 223:89)
+      (variable (position 223:5 223:89) reachableRoot (position 223:28 223:41) (type
+        (intersection-type (position 223:5 223:27)
+          (user-defined-type (position 223:5 223:16) xml (position 223:5 223:8) Element (position 223:9 223:16))
+          (value-type (position 223:19 223:27) readonly))) (expr
+        (type-conversion-expr (position 223:44 223:88)
+          (simple-var-ref (position 223:68 223:88) readonlyReachability (position 223:68 223:88))
+          (intersection-type (position 223:45 223:67)
+            (user-defined-type (position 223:45 223:56) xml (position 223:45 223:48) Element (position 223:49 223:56))
+            (value-type (position 223:59 223:67) readonly))))))
+    (var-def (position 224:5 224:104)
+      (variable (position 224:5 224:104) reachableChild (position 224:28 224:42) (type
+        (intersection-type (position 224:5 224:27)
+          (user-defined-type (position 224:5 224:16) xml (position 224:5 224:8) Element (position 224:9 224:16))
+          (value-type (position 224:19 224:27) readonly))) (expr
+        (type-conversion-expr (position 224:45 224:103)
+          (invocation (position 224:69 224:103) lang.xml (position 224:69 224:103) get (position 224:97 224:100) (
+            (invocation (position 224:69 224:96) lang.xml (position 224:69 224:96) getChildren (position 224:83 224:94) (
+              (simple-var-ref (position 224:69 224:82) reachableRoot (position 224:69 224:82))))
+            (literal (position 224:101 224:102) 0)))
+          (intersection-type (position 224:46 224:68)
+            (user-defined-type (position 224:46 224:57) xml (position 224:46 224:49) Element (position 224:50 224:57))
+            (value-type (position 224:60 224:68) readonly))))))
+    (var-def (position 225:5 225:73)
+      (variable (position 225:5 225:73) reachableNameFailure (position 225:12 225:32) (type
+        (union-type (position 225:5 225:11)
+          (error-type (position 225:5 225:10))
+          (value-type (position 225:10 225:11) null))) (expr
+        (trap-expr (position 225:35 225:72)
+          (invocation (position 225:40 225:72) lang.xml (position 225:40 225:72) setName (position 225:54 225:61) (
+            (simple-var-ref (position 225:40 225:53) reachableRoot (position 225:40 225:53))
+            (literal (position 225:62 225:71) changed)))))))
+    (var-def (position 226:5 226:82)
+      (variable (position 226:5 226:82) reachableChildrenFailure (position 226:12 226:36) (type
+        (union-type (position 226:5 226:11)
+          (error-type (position 226:5 226:10))
+          (value-type (position 226:10 226:11) null))) (expr
+        (trap-expr (position 226:39 226:81)
+          (invocation (position 226:44 226:81) lang.xml (position 226:44 226:81) setChildren (position 226:59 226:70) (
+            (simple-var-ref (position 226:44 226:58) reachableChild (position 226:44 226:58))
+            (literal (position 226:71 226:80) changed)))))))
+    (var-def (position 227:5 227:106)
+      (variable (position 227:5 227:106) reachableAttributeFailure (position 227:12 227:37) (type
+        (union-type (position 227:5 227:11)
+          (error-type (position 227:5 227:10))
+          (value-type (position 227:10 227:11) null))) (expr
+        (trap-expr (position 227:40 227:105)
+          (invocation (position 227:45 227:105) setAttribute (position 227:45 227:57) (
+            (invocation (position 227:58 227:87) lang.xml (position 227:58 227:87) getAttributes (position 227:72 227:85) (
+              (simple-var-ref (position 227:58 227:71) reachableRoot (position 227:58 227:71))))
+            (literal (position 227:89 227:93) id)
+            (literal (position 227:95 227:104) changed)))))))
+    (expression-stmt (position 228:5 228:47)
+      (invocation (position 228:5 228:46) io (position 228:5 228:7) println (position 228:8 228:15) (
+        (type-test-expr is (position 228:16 228:45)
+          (simple-var-ref (position 228:16 228:36) reachableNameFailure (position 228:16 228:36))
+          (error-type (position 228:40 228:45))))))
+    (expression-stmt (position 229:5 229:52)
+      (invocation (position 229:5 229:51) io (position 229:5 229:7) println (position 229:8 229:15) (
+        (type-test-expr is (position 229:16 229:50)
+          (simple-var-ref (position 229:16 229:41) reachableAttributeFailure (position 229:16 229:41))
+          (error-type (position 229:45 229:50))))))
+    (expression-stmt (position 230:5 230:51)
+      (invocation (position 230:5 230:50) io (position 230:5 230:7) println (position 230:8 230:15) (
+        (type-test-expr is (position 230:16 230:49)
+          (simple-var-ref (position 230:16 230:40) reachableChildrenFailure (position 230:16 230:40))
+          (error-type (position 230:44 230:49))))))
+    (expression-stmt (position 231:5 231:38)
+      (invocation (position 231:5 231:37) io (position 231:5 231:7) println (position 231:8 231:15) (
+        (simple-var-ref (position 231:16 231:36) readonlyReachability (position 231:16 231:36)))))
   )
 )
 (setAttribute
   (bb0 () ()
-    (assignment (position 235:1 235:26)
-      (index-based-access (position 235:1 235:17)
-        (simple-var-ref (position 235:1 235:11) attributes (position 235:1 235:11))
-        (simple-var-ref (position 235:12 235:16) name (position 235:12 235:16)))
-      (simple-var-ref (position 235:20 235:25) value (position 235:20 235:25)))
+    (assignment (position 235:5 235:30)
+      (index-based-access (position 235:5 235:21)
+        (simple-var-ref (position 235:5 235:15) attributes (position 235:5 235:15))
+        (simple-var-ref (position 235:16 235:20) name (position 235:16 235:20)))
+      (simple-var-ref (position 235:24 235:29) value (position 235:24 235:29)))
   )
 )

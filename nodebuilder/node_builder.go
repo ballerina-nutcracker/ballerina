@@ -73,8 +73,8 @@ func (n *nodeBuilder) unimplemented(message string, node cst.Node) {
 			found = true
 			for _, diagnostic := range site.Diagnostics {
 				textRange := site.Range
-				if diagnostic.HasRange {
-					textRange = diagnostic.Range
+				if diagnostic.HasRange() {
+					textRange = diagnostic.Range()
 				}
 				location := diagnostics.NewLocation(n.de(), n.unit.FileName(), textRange.StartOffset, textRange.EndOffset)
 				n.cx.SyntaxError(diagnosticMessage(diagnostic), location)
@@ -611,7 +611,7 @@ func (n *nodeBuilder) createBLangModulePrefixIdentifier(token cst.Node) (ast.BLa
 }
 
 func diagnosticMessage(diagnostic cst.Diagnostic) string {
-	return strings.ReplaceAll(strings.TrimPrefix(diagnostic.Code.MessageKey(), "error."), ".", " ")
+	return strings.ReplaceAll(strings.TrimPrefix(diagnostic.Code().MessageKey(), "error."), ".", " ")
 }
 
 func (n *nodeBuilder) getPosition(node cst.Node) diagnostics.Location {

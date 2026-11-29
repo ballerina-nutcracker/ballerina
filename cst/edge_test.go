@@ -49,7 +49,7 @@ func diagnosticCount(u *Unit, n Node) int {
 }
 
 // TestMinutiaeWidthsBeyondTheirFieldsAreKept checks that a token whose trailing minutiae do not fit
-// the entry's 12-bit field keeps its full width.
+// the entry's 12-bit field keeps its full width, read back from the unit and from the builder.
 func TestMinutiaeWidthsBeyondTheirFieldsAreKept(t *testing.T) {
 	t.Parallel()
 	const spaces = 5000
@@ -57,6 +57,9 @@ func TestMinutiaeWidthsBeyondTheirFieldsAreKept(t *testing.T) {
 	b := NewBuilder("wide.bal", source)
 	a := b.Token(IDENTIFIER_TOKEN, 0, 1, 0, spaces+1)
 	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, a, b.MissingToken(PLUS_TOKEN), tok(b, spaces+2, spaces+3))
+	if got := b.BinaryExpressionLhsExpr(binary).TrailingWidth(); got != spaces+1 {
+		t.Errorf("held token: trailing width %d, want %d", got, spaces+1)
+	}
 	u := finish(b, binary)
 	lhs := GetBinaryExpressionLhsExpr(u, members(u)[0])
 	if got, want := u.TextRangeWithMinutiae(lhs), (TextRange{0, spaces + 2}); got != want {
@@ -85,6 +88,12 @@ func TestHeldTokenWidthIsItsTextWidth(t *testing.T) {
 func TestReadsOfAbsentNodesAreEmpty(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("absent.bal", "a")
+	if got := b.Text(TransientNode{}); got != "" {
+		t.Errorf("Builder.Text = %q", got)
+	}
+	if got := b.SourceText(TransientNode{}); got != "" {
+		t.Errorf("Builder.SourceText = %q", got)
+	}
 	u := finish(b, tok(b, 0, 1))
 	var absent Node
 	if got := u.Text(absent); got != "" {
@@ -150,6 +159,82 @@ func TestIteratorsStopWhenTheLoopBreaks(t *testing.T) {
 	}
 }
 
+// TestWithoutDiagnosticsOnANodeKeepsItsDescendants checks that dropping a node's own diagnostics
+// keeps the diagnostic flag its descendants give it.
+func TestWithoutDiagnosticsOnANodeKeepsItsDescendants(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("node.bal", "a+b")
+	lhs := b.AddDiagnostic(tok(b, 0, 1), testCode{})
+	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, lhs, b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	binary = b.AddDiagnostic(binary, testCode{})
+	binary = b.WithoutDiagnostics(binary)
+	if !binary.HasDiagnostics() {
+		t.Fatal("the node lost the diagnostic flag of its child")
+	}
+	u := finish(b, binary)
+	if got := diagnosticCount(u, members(u)[0]); got != 1 {
+		t.Errorf("%d diagnostics under the node, want only the child's", got)
+	}
+}
+
+// TestReplaceOutsideRootReturnsRoot checks that Replace returns root unchanged when target is not
+// one of its descendants.
+func TestReplaceOutsideRootReturnsRoot(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("outside.bal", "a+b c")
+	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 0, 1), b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	other := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 4, 5), b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
+	target := b.BinaryExpressionLhsExpr(other)
+	if got := b.Replace(binary, target, b.MissingToken(IDENTIFIER_TOKEN)); got != binary {
+		t.Errorf("Replace changed a root that does not hold the target")
+	}
+	u := finish(b, binary, other)
+	if got := u.Text(GetBinaryExpressionLhsExpr(u, members(u)[1])); got != "c" {
+		t.Errorf("the target outside root was overwritten: its text is %q", got)
+	}
+}
+
+// TestReplaceByAMissingTokenEmptiesTheRange checks that replacing the only child that covers
+// source bytes leaves the holder with an empty range at the position the child had, and that the
+// holder keeps the diagnostic flag of the replaced child.
+func TestReplaceByAMissingTokenEmptiesTheRange(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("empty.bal", "x a")
+	lhs := b.AddDiagnostic(tok(b, 2, 3), testCode{})
+	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, lhs, b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
+	binary = b.Replace(binary, b.BinaryExpressionLhsExpr(binary), b.MissingToken(IDENTIFIER_TOKEN))
+	if got := b.TextRange(binary); got != (TextRange{}) {
+		t.Errorf("held node: TextRange = %v, want empty", got)
+	}
+	u := finish(b, tok(b, 0, 1), binary)
+	node := members(u)[1]
+	if got, want := u.TextRange(node), (TextRange{1, 1}); got != want {
+		t.Errorf("TextRange = %v, want %v", got, want)
+	}
+	if !node.HasDiagnostics() {
+		t.Error("the holder lost the diagnostic flag of the replaced child")
+	}
+	if _, ok := u.DeepestDiagnosticSite(node); ok {
+		t.Error("DeepestDiagnosticSite finds a site, but no diagnostic is left under the node")
+	}
+}
+
+// TestWithLeadingOfGivesAMissingTokenAPosition checks that a missing token that takes the leading
+// minutiae of a discarded token sits right after those minutiae.
+func TestWithLeadingOfGivesAMissingTokenAPosition(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("seed.bal", "  `")
+	from := b.Token(BACKTICK_TOKEN, 2, 3, 2, 0)
+	token := b.WithLeadingOf(b.MissingToken(IDENTIFIER_TOKEN), from)
+	if got := token.LeadingWidth(); got != 2 {
+		t.Errorf("LeadingWidth = %d, want 2", got)
+	}
+	u := finish(b, token)
+	if got, want := u.TextRangeWithMinutiae(members(u)[0]), (TextRange{0, 2}); got != want {
+		t.Errorf("TextRangeWithMinutiae = %v, want %v", got, want)
+	}
+}
+
 type unitNode struct {
 	u *Unit
 	n Node
@@ -168,4 +253,37 @@ func b2skippedSites(t *testing.T) unitNode {
 		t.Fatalf("the token has %d diagnostics, want 2", got)
 	}
 	return unitNode{u, n}
+}
+
+// TestMergeOfMissingTokensCoversNothing checks that merging two missing tokens gives a token that
+// covers no source byte, positioned where its parent puts it.
+func TestMergeOfMissingTokensCoversNothing(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("merge.bal", "a")
+	merged := b.Merge(DOUBLE_GT_TOKEN, b.MissingToken(GT_TOKEN), b.MissingToken(GT_TOKEN))
+	if got := merged.Width(); got != 0 {
+		t.Errorf("Width = %d, want 0", got)
+	}
+	u := finish(b, tok(b, 0, 1), merged)
+	if got, want := u.TextRangeWithMinutiae(members(u)[1]), (TextRange{1, 1}); got != want {
+		t.Errorf("TextRangeWithMinutiae = %v, want %v", got, want)
+	}
+}
+
+// TestReplaceByANodeWithDiagnosticsKeepsThem checks that a replacement with its own diagnostic,
+// stored at an entry before others that have diagnostics, keeps that diagnostic in the unit.
+func TestReplaceByANodeWithDiagnosticsKeepsThem(t *testing.T) {
+	t.Parallel()
+	b := NewBuilder("rows.bal", "a+b c")
+	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 0, 1), b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	later := b.AddDiagnostic(tok(b, 4, 5), testCode{})
+	later = b.CreateBinaryExpressionNode(BINARY_EXPRESSION, later, b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
+	binary = b.Replace(binary, b.BinaryExpressionLhsExpr(binary), b.AddDiagnostic(tok(b, 0, 1), testCode{}))
+	u := finish(b, binary, later)
+	if got := diagnosticCount(u, members(u)[0]); got != 1 {
+		t.Errorf("the replaced node has %d diagnostics, want 1", got)
+	}
+	if got := diagnosticCount(u, members(u)[1]); got != 1 {
+		t.Errorf("the later node has %d diagnostics, want 1", got)
+	}
 }

@@ -20,8 +20,8 @@ package parser
 
 import (
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
 
@@ -30,14 +30,19 @@ type xmlLexer struct {
 	*lexer
 }
 
-func newXMLLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader) *xmlLexer {
-	inner := newLexer(ctx, fileName, reader)
-	inner.StartMode(parserModeXmlContent)
-	return &xmlLexer{lexer: inner}
+func newXMLLexer(ctx *compilercontext.CompilerContext, fileName string, builder *cst.Builder) *xmlLexer {
+	return &xmlLexer{lexer: newLexer(ctx, fileName, nil, builder)}
 }
 
-func (l *xmlLexer) NextToken() st.STToken {
-	var token st.STToken
+// reset makes the lexer read the XML content reader, whose offsets offsets maps to the source.
+func (l *xmlLexer) reset(reader text.CharReader, offsets offsetMap) {
+	l.lexer.reset(reader, offsets)
+	l.StartMode(parserModeXmlContent)
+}
+
+func (l *xmlLexer) NextToken() cst.TransientNode {
+	l.startLeadingMinutiae()
+	var token cst.TransientNode
 	switch l.context.mode {
 	case parserModeXmlContent:
 		token = l.readTokenInXMLContent()
@@ -70,38 +75,28 @@ func (l *xmlLexer) NextToken() st.STToken {
 		token = l.readTokenInXMLCommentOrCDATA(true)
 	default:
 		l.internalError("xmlLexer.NextToken: unexpected parser mode")
-		return failedToken()
+		return failedToken(l.builder)
 	}
 
-	if len(l.context.diagnostics) > 0 {
-		token = st.AddSyntaxDiagnostics(token, l.context.diagnostics)
-		l.context.diagnostics = nil
-	}
-	return token
+	return l.addLexerDiagnostics(token)
 }
 
 // XML trivia: whitespace and end-of-line only. No `//` comments.
 
 func (l *xmlLexer) processLeadingXMLTrivia() {
-	l.processXMLTrivia(&l.context.leadingTriviaList, true)
+	l.processXMLTrivia(true)
 }
 
-func (l *xmlLexer) processTrailingXMLTrivia() st.STNode {
-	triviaList := make([]st.STNode, 0, initialTriviaCapacity)
-	l.processXMLTrivia(&triviaList, false)
-	return st.CreateNodeList(triviaList...)
-}
-
-func (l *xmlLexer) processXMLTrivia(triviaList *[]st.STNode, isLeading bool) {
+func (l *xmlLexer) processXMLTrivia(isLeading bool) {
 	reader := l.reader
 	for !reader.IsEOF() {
 		reader.Mark()
 		c := reader.Peek()
 		switch c {
 		case space, tab, formFeed:
-			*triviaList = append(*triviaList, l.processWhitespaces())
+			l.processWhitespaces()
 		case carriageReturn, newline:
-			*triviaList = append(*triviaList, l.processEndOfLine())
+			l.processEndOfLine()
 			if isLeading {
 				continue
 			}
@@ -112,63 +107,63 @@ func (l *xmlLexer) processXMLTrivia(triviaList *[]st.STNode, isLeading bool) {
 	}
 }
 
-func (l *xmlLexer) getXMLSyntaxToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	trailingTrivia := l.processTrailingXMLTrivia()
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+func (l *xmlLexer) getXMLSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
+	return l.xmlToken(kind, true)
 }
 
-func (l *xmlLexer) getXMLSyntaxTokenChecked(kind st.SyntaxKind, allowLeadingWS, allowTrailingWS bool) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	if !allowLeadingWS && leadingTrivia.BucketCount() != 0 {
+func (l *xmlLexer) getXMLSyntaxTokenChecked(kind cst.SyntaxKind, allowLeadingWS, allowTrailingWS bool) cst.TransientNode {
+	if !allowLeadingWS && l.hasLeadingMinutiae() {
 		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE, kindStringValue(kind))
 	}
-	trailingTrivia := l.processTrailingXMLTrivia()
-	if !allowTrailingWS && trailingTrivia.BucketCount() != 0 {
+	textStart, textEnd := l.reader.MarkedOffset(), l.reader.Offset()
+	l.processXMLTrivia(false)
+	if !allowTrailingWS && l.reader.Offset() != textEnd {
 		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_AFTER, kindStringValue(kind))
 	}
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+	return l.tokenAt(kind, textStart, textEnd, l.reader.Offset())
 }
 
-func (l *xmlLexer) getXMLSyntaxTokenWithoutTrailingWS(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	trailingTrivia := st.CreateEmptyNodeList()
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+func (l *xmlLexer) getXMLSyntaxTokenWithoutTrailingWS(kind cst.SyntaxKind) cst.TransientNode {
+	return l.xmlToken(kind, false)
 }
 
-func (l *xmlLexer) getXMLLiteralValueToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	lexeme := l.getLexeme()
-	trailingTrivia := l.processTrailingXMLTrivia()
-	return st.CreateLiteralValueTokenWithDiagnostics(kind, lexeme, leadingTrivia, trailingTrivia, nil)
+func (l *xmlLexer) getXMLLiteralValueToken(kind cst.SyntaxKind) cst.TransientNode {
+	return l.xmlToken(kind, true)
 }
 
-func (l *xmlLexer) getXMLText() st.STToken {
-	return l.getXMLLiteralValueToken(st.XML_TEXT_CONTENT)
-}
-
-func (l *xmlLexer) getXMLNameToken(allowLeadingWS bool) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	lexeme := l.getLexeme()
-	if !allowLeadingWS && leadingTrivia.BucketCount() != 0 {
-		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE, lexeme)
+// xmlToken returns a token of kind whose text is the marked lexeme, with the pending leading
+// minutiae and, when withTrailing is set, the XML trivia that follows it.
+func (l *xmlLexer) xmlToken(kind cst.SyntaxKind, withTrailing bool) cst.TransientNode {
+	textStart, textEnd := l.reader.MarkedOffset(), l.reader.Offset()
+	if withTrailing {
+		l.processXMLTrivia(false)
 	}
-	trailingTrivia := l.processTrailingXMLTrivia()
-	return st.CreateIdentifierToken(lexeme, leadingTrivia, trailingTrivia)
+	return l.tokenAt(kind, textStart, textEnd, l.reader.Offset())
+}
+
+func (l *xmlLexer) getXMLText() cst.TransientNode {
+	return l.getXMLLiteralValueToken(cst.XML_TEXT_CONTENT)
+}
+
+func (l *xmlLexer) getXMLNameToken(allowLeadingWS bool) cst.TransientNode {
+	if !allowLeadingWS && l.hasLeadingMinutiae() {
+		l.reportLexerError(common.ERROR_INVALID_WHITESPACE_BEFORE, l.getLexeme())
+	}
+	return l.xmlToken(cst.IDENTIFIER_TOKEN, true)
 }
 
 // INTERPOLATION mode
 
-func (l *xmlLexer) readTokenInXMLInterpolation() st.STToken {
+func (l *xmlLexer) readTokenInXMLInterpolation() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 	if reader.Peek() == closeBrace {
 		l.EndMode()
 		reader.Advance()
-		return l.getXMLSyntaxTokenWithoutTrailingWS(st.CLOSE_BRACE_TOKEN)
+		return l.getXMLSyntaxTokenWithoutTrailingWS(cst.CLOSE_BRACE_TOKEN)
 	}
 	// Interpolation body should be empty (already substituted to `${}`). Fall back.
 	l.EndMode()
@@ -177,11 +172,11 @@ func (l *xmlLexer) readTokenInXMLInterpolation() st.STToken {
 
 // XML_CONTENT mode
 
-func (l *xmlLexer) readTokenInXMLContent() st.STToken {
+func (l *xmlLexer) readTokenInXMLContent() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
@@ -197,28 +192,28 @@ func (l *xmlLexer) readTokenInXMLContent() st.STToken {
 			if reader.PeekN(1) == minus && reader.PeekN(2) == minus {
 				reader.AdvanceN(3)
 				l.StartMode(parserModeXmlComment)
-				return l.getXMLSyntaxTokenWithoutTrailingWS(st.XML_COMMENT_START_TOKEN)
+				return l.getXMLSyntaxTokenWithoutTrailingWS(cst.XML_COMMENT_START_TOKEN)
 			}
 			if l.isCDATAStart() {
 				reader.AdvanceN(8)
 				l.StartMode(parserModeXmlCdataSection)
-				return l.getXMLSyntaxTokenWithoutTrailingWS(st.XML_CDATA_START_TOKEN)
+				return l.getXMLSyntaxTokenWithoutTrailingWS(cst.XML_CDATA_START_TOKEN)
 			}
 		case questionMark:
 			reader.Advance()
 			l.StartMode(parserModeXmlPi)
-			return l.getXMLSyntaxTokenWithoutTrailingWS(st.XML_PI_START_TOKEN)
+			return l.getXMLSyntaxTokenWithoutTrailingWS(cst.XML_PI_START_TOKEN)
 		case slash:
 			l.StartMode(parserModeXmlElementEndTag)
-			return l.getXMLSyntaxTokenChecked(st.LT_TOKEN, false, false)
+			return l.getXMLSyntaxTokenChecked(cst.LT_TOKEN, false, false)
 		}
 		l.StartMode(parserModeXmlElementStartTag)
-		return l.getXMLSyntaxTokenChecked(st.LT_TOKEN, false, false)
+		return l.getXMLSyntaxTokenChecked(cst.LT_TOKEN, false, false)
 	case dollar:
 		if reader.PeekN(1) == openBrace {
 			l.StartMode(parserModeInterpolation)
 			reader.AdvanceN(2)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	}
 
@@ -239,11 +234,11 @@ func (l *xmlLexer) isCDATAStart() bool {
 
 // XML_ELEMENT modes
 
-func (l *xmlLexer) readTokenInXMLElement(isStartTag bool) st.STToken {
+func (l *xmlLexer) readTokenInXMLElement(isStartTag bool) cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	c := reader.Peek()
@@ -261,18 +256,18 @@ func (l *xmlLexer) readTokenInXMLElement(isStartTag bool) st.STToken {
 			l.StartMode(parserModeXmlContent)
 		}
 		reader.Advance()
-		return l.getXMLSyntaxTokenWithoutTrailingWS(st.GT_TOKEN)
+		return l.getXMLSyntaxTokenWithoutTrailingWS(cst.GT_TOKEN)
 	case slash:
 		reader.Advance()
-		return l.getXMLSyntaxTokenChecked(st.SLASH_TOKEN, isStartTag, false)
+		return l.getXMLSyntaxTokenChecked(cst.SLASH_TOKEN, isStartTag, false)
 	case colon:
 		reader.Advance()
-		return l.getXMLSyntaxTokenChecked(st.COLON_TOKEN, false, false)
+		return l.getXMLSyntaxTokenChecked(cst.COLON_TOKEN, false, false)
 	case dollar:
 		if reader.PeekN(1) == openBrace {
 			reader.AdvanceN(2)
 			l.StartMode(parserModeInterpolation)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	case backtick:
 		l.EndMode()
@@ -285,7 +280,7 @@ func (l *xmlLexer) readTokenInXMLElement(isStartTag bool) st.STToken {
 	return tagName
 }
 
-func (l *xmlLexer) processXMLName(startChar rune, allowLeadingWS bool) st.STToken {
+func (l *xmlLexer) processXMLName(startChar rune, allowLeadingWS bool) cst.TransientNode {
 	reader := l.reader
 	isValid := isXMLNCNameStart(startChar)
 	for !reader.IsEOF() && isXMLNCName(reader.Peek()) {
@@ -299,11 +294,11 @@ func (l *xmlLexer) processXMLName(startChar rune, allowLeadingWS bool) st.STToke
 
 // XML_ATTRIBUTES mode
 
-func (l *xmlLexer) readTokenInXMLAttributes(isStartTag bool) st.STToken {
+func (l *xmlLexer) readTokenInXMLAttributes(isStartTag bool) cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
@@ -313,24 +308,24 @@ func (l *xmlLexer) readTokenInXMLAttributes(isStartTag bool) st.STToken {
 		return l.readTokenInXMLElement(isStartTag)
 	case colon:
 		reader.Advance()
-		return l.getXMLSyntaxTokenChecked(st.COLON_TOKEN, false, false)
+		return l.getXMLSyntaxTokenChecked(cst.COLON_TOKEN, false, false)
 	case dollar:
 		if reader.PeekN(1) == openBrace {
 			reader.AdvanceN(2)
 			l.StartMode(parserModeInterpolation)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	case equal:
 		reader.Advance()
-		return l.getXMLSyntaxTokenChecked(st.EQUAL_TOKEN, true, true)
+		return l.getXMLSyntaxTokenChecked(cst.EQUAL_TOKEN, true, true)
 	case doubleQuote:
 		reader.Advance()
 		l.StartMode(parserModeXmlDoubleQuotedString)
-		return l.getXMLSyntaxTokenChecked(st.DOUBLE_QUOTE_TOKEN, false, false)
+		return l.getXMLSyntaxTokenChecked(cst.DOUBLE_QUOTE_TOKEN, false, false)
 	case singleQuote:
 		reader.Advance()
 		l.StartMode(parserModeXmlSingleQuotedString)
-		return l.getXMLSyntaxTokenChecked(st.SINGLE_QUOTE_TOKEN, false, false)
+		return l.getXMLSyntaxTokenChecked(cst.SINGLE_QUOTE_TOKEN, false, false)
 	}
 
 	reader.Advance()
@@ -339,19 +334,19 @@ func (l *xmlLexer) readTokenInXMLAttributes(isStartTag bool) st.STToken {
 
 // XML quoted string modes
 
-func (l *xmlLexer) processXMLDoubleQuotedString() st.STToken {
-	return l.processXMLQuotedString(doubleQuote, st.DOUBLE_QUOTE_TOKEN)
+func (l *xmlLexer) processXMLDoubleQuotedString() cst.TransientNode {
+	return l.processXMLQuotedString(doubleQuote, cst.DOUBLE_QUOTE_TOKEN)
 }
 
-func (l *xmlLexer) processXMLSingleQuotedString() st.STToken {
-	return l.processXMLQuotedString(singleQuote, st.SINGLE_QUOTE_TOKEN)
+func (l *xmlLexer) processXMLSingleQuotedString() cst.TransientNode {
+	return l.processXMLQuotedString(singleQuote, cst.SINGLE_QUOTE_TOKEN)
 }
 
-func (l *xmlLexer) processXMLQuotedString(startingQuote rune, startQuoteKind st.SyntaxKind) st.STToken {
+func (l *xmlLexer) processXMLQuotedString(startingQuote rune, startQuoteKind cst.SyntaxKind) cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
@@ -366,7 +361,7 @@ func (l *xmlLexer) processXMLQuotedString(startingQuote rune, startQuoteKind st.
 		if reader.PeekN(1) == openBrace {
 			reader.AdvanceN(2)
 			l.StartMode(parserModeInterpolation)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	}
 
@@ -462,11 +457,11 @@ func (l *xmlLexer) processXMLEntityRef() {
 
 // XML_TEXT mode
 
-func (l *xmlLexer) readTokenInXMLText() st.STToken {
+func (l *xmlLexer) readTokenInXMLText() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 scan:
@@ -497,11 +492,11 @@ scan:
 
 // XML_COMMENT and XML_CDATA_SECTION modes
 
-func (l *xmlLexer) readTokenInXMLCommentOrCDATA(isCdata bool) st.STToken {
+func (l *xmlLexer) readTokenInXMLCommentOrCDATA(isCdata bool) cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	switch reader.Peek() {
@@ -510,7 +505,7 @@ func (l *xmlLexer) readTokenInXMLCommentOrCDATA(isCdata bool) st.STToken {
 			if reader.PeekN(2) == gt {
 				reader.AdvanceN(3)
 				l.EndMode()
-				return l.getXMLSyntaxTokenWithoutTrailingWS(st.XML_COMMENT_END_TOKEN)
+				return l.getXMLSyntaxTokenWithoutTrailingWS(cst.XML_COMMENT_END_TOKEN)
 			}
 			reader.Advance()
 			l.reportLexerError(common.ERROR_DOUBLE_HYPHEN_NOT_ALLOWED_WITHIN_XML_COMMENT)
@@ -519,13 +514,13 @@ func (l *xmlLexer) readTokenInXMLCommentOrCDATA(isCdata bool) st.STToken {
 		if reader.PeekN(1) == openBrace {
 			reader.AdvanceN(2)
 			l.StartMode(parserModeInterpolation)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	case closeBracket:
 		if isCdata && reader.PeekN(1) == closeBracket && reader.PeekN(2) == gt {
 			reader.AdvanceN(3)
 			l.EndMode()
-			return l.getXMLSyntaxTokenWithoutTrailingWS(st.XML_CDATA_END_TOKEN)
+			return l.getXMLSyntaxTokenWithoutTrailingWS(cst.XML_CDATA_END_TOKEN)
 		}
 	}
 
@@ -565,11 +560,11 @@ scan:
 
 // XML_PI mode
 
-func (l *xmlLexer) readTokenInXMLPI() st.STToken {
+func (l *xmlLexer) readTokenInXMLPI() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
@@ -578,7 +573,7 @@ func (l *xmlLexer) readTokenInXMLPI() st.STToken {
 		if reader.PeekN(1) == gt {
 			reader.AdvanceN(2)
 			l.EndMode()
-			return l.getXMLSyntaxToken(st.XML_PI_END_TOKEN)
+			return l.getXMLSyntaxToken(cst.XML_PI_END_TOKEN)
 		}
 	case backtick:
 		l.EndMode()
@@ -593,11 +588,11 @@ func (l *xmlLexer) readTokenInXMLPI() st.STToken {
 
 // XML_PI_DATA mode
 
-func (l *xmlLexer) readTokenInXMLPIData() st.STToken {
+func (l *xmlLexer) readTokenInXMLPIData() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getXMLSyntaxToken(st.EOF_TOKEN)
+		return l.getXMLSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	switch reader.Peek() {
@@ -605,14 +600,14 @@ func (l *xmlLexer) readTokenInXMLPIData() st.STToken {
 		if reader.PeekN(1) == openBrace {
 			reader.AdvanceN(2)
 			l.StartMode(parserModeInterpolation)
-			return l.getXMLSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getXMLSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 	case questionMark:
 		if reader.PeekN(1) == gt {
 			reader.AdvanceN(2)
 			l.EndMode()
 			l.EndMode()
-			return l.getXMLSyntaxToken(st.XML_PI_END_TOKEN)
+			return l.getXMLSyntaxToken(cst.XML_PI_END_TOKEN)
 		}
 	}
 
@@ -642,21 +637,21 @@ scan:
 
 // kindStringValue maps a SyntaxKind to its source-text representation for diagnostic messages.
 // Mirrors Java SyntaxKind.stringValue() for the small set of kinds used in XML diagnostic args.
-func kindStringValue(kind st.SyntaxKind) string {
+func kindStringValue(kind cst.SyntaxKind) string {
 	switch kind {
-	case st.LT_TOKEN:
+	case cst.LT_TOKEN:
 		return "<"
-	case st.GT_TOKEN:
+	case cst.GT_TOKEN:
 		return ">"
-	case st.SLASH_TOKEN:
+	case cst.SLASH_TOKEN:
 		return "/"
-	case st.COLON_TOKEN:
+	case cst.COLON_TOKEN:
 		return ":"
-	case st.EQUAL_TOKEN:
+	case cst.EQUAL_TOKEN:
 		return "="
-	case st.DOUBLE_QUOTE_TOKEN:
+	case cst.DOUBLE_QUOTE_TOKEN:
 		return "\""
-	case st.SINGLE_QUOTE_TOKEN:
+	case cst.SINGLE_QUOTE_TOKEN:
 		return "'"
 	default:
 		return ""

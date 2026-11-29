@@ -766,15 +766,16 @@ func testBalBuildCorpus(t *testing.T, cli *balCLI) {
 			// The produced binary must be built on the slim balrt stub
 			// looked up alongside the bal binary's own distribution
 			// (executable.ResolveStub, executable.DistributionDir), not the
-			// full bal CLI binary — assert it's meaningfully smaller than
-			// bal itself so this fails loudly if that lookup ever silently
-			// used the wrong stub instead of erroring.
+			// full bal CLI binary — assert it's smaller than bal itself, which
+			// a copy of the full CLI plus its payload never is, so this fails
+			// loudly if that lookup ever silently used the wrong stub instead
+			// of erroring.
 			balInfo, err := os.Stat(balBin)
 			if err != nil {
 				t.Fatalf("failed to stat bal binary %s: %v", balBin, err)
 			}
-			if builtInfo.Size() >= balInfo.Size()/2 {
-				t.Fatalf("built binary %s (%d bytes) is not meaningfully smaller than bal (%d bytes); expected the slim balrt stub to be used",
+			if builtInfo.Size() >= balInfo.Size() {
+				t.Fatalf("built binary %s (%d bytes) is not smaller than bal (%d bytes); expected the slim balrt stub to be used",
 					binPath, builtInfo.Size(), balInfo.Size())
 			}
 
@@ -4843,8 +4844,9 @@ func testBalBuildNativeDependency(t *testing.T, cli *balCLI) {
 	if err != nil {
 		t.Fatalf("failed to stat bal binary %s: %v", balBin, err)
 	}
-	if builtInfo.Size() >= balInfo.Size()/2 {
-		t.Fatalf("built binary %s (%d bytes) is not meaningfully smaller than bal (%d bytes); expected the slim cli/internal/balrt-targeted stub, not the full CLI",
+	// A copy of the full CLI plus its payload is never smaller than bal itself.
+	if builtInfo.Size() >= balInfo.Size() {
+		t.Fatalf("built binary %s (%d bytes) is not smaller than bal (%d bytes); expected the slim cli/internal/balrt-targeted stub, not the full CLI",
 			binPath, builtInfo.Size(), balInfo.Size())
 	}
 

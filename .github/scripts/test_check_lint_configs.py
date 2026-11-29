@@ -165,12 +165,18 @@ class CheckLintConfigsTest(unittest.TestCase):
         self.baseline.write_text("baseline", encoding="utf-8")
         self.semantics = self.root / "semantics.yml"
         self.semantics.write_text("semantics", encoding="utf-8")
+        self.cst = self.root / "cst.yml"
+        self.cst.write_text("cst", encoding="utf-8")
         for module in policy.FRONTEND_MODULES:
             directory = self.root / module
             directory.mkdir()
             (directory / ".golangci.yml").symlink_to(
                 self.semantics if module in policy.SEMANTICS else self.frontend
             )
+        for module in policy.CST:
+            directory = self.root / module
+            directory.mkdir()
+            (directory / ".golangci.yml").symlink_to(self.cst)
         for module in policy.DATA:
             directory = self.root / module
             directory.mkdir()
@@ -185,10 +191,12 @@ class CheckLintConfigsTest(unittest.TestCase):
     def enabled(self, arguments, cwd):
         config = Path(arguments[-1])
         enabled = set(policy.BASELINE)
-        if config in (self.frontend, self.semantics, self.strict_no_panic):
+        if config in (self.frontend, self.semantics, self.cst, self.strict_no_panic):
             enabled.add("forbidigo")
         if config == self.semantics:
             enabled.add("gochecknoglobals")
+        if config == self.cst:
+            enabled |= policy.CST_EXTRA
         return {"Enabled": [{"name": name} for name in enabled]}
 
     def check(self):
@@ -219,10 +227,11 @@ class CheckLintConfigsTest(unittest.TestCase):
         )
         self.assertIn("semtypes", output.getvalue().split())
         self.assertIn("semantics", output.getvalue().split())
+        self.assertNotIn("cst", output.getvalue().split())
         check.assert_not_called()
 
     def test_tier_assignments_are_disjoint(self):
-        modules = (*policy.FRONTEND_MODULES, *policy.DATA, *policy.STRICT)
+        modules = (*policy.FRONTEND_MODULES, *policy.DATA, *policy.STRICT, *policy.CST)
         self.assertEqual(len(modules), len(set(modules)))
         self.assertIn("semantics", policy.SEMANTICS)
 
@@ -266,9 +275,9 @@ class CheckLintConfigsTest(unittest.TestCase):
         ) as probe:
             self.assertEqual(policy.check_configs(self.root), [])
         probed = {call.args[0] for call in probe.call_args_list}
-        self.assertEqual(probed, {self.frontend, self.semantics, self.strict_no_panic})
+        self.assertEqual(probed, {self.frontend, self.semantics, self.cst, self.strict_no_panic})
 
-    def test_globals_are_required_only_for_semantics(self):
+    def test_globals_are_required_only_for_semantics_and_cst(self):
         original = self.enabled
 
         def without_globals(arguments, cwd):
@@ -279,7 +288,26 @@ class CheckLintConfigsTest(unittest.TestCase):
             return report
 
         with patch.object(self, "enabled", side_effect=without_globals):
-            self.assertEqual(self.check(), ["semantics: missing linters: gochecknoglobals"])
+            self.assertEqual(
+                self.check(),
+                [
+                    "semantics: missing linters: gochecknoglobals",
+                    "cst: missing linters: gochecknoglobals",
+                ],
+            )
+
+    def test_cst_requires_overflow_linter(self):
+        original = self.enabled
+
+        def without(arguments, cwd):
+            report = original(arguments, cwd)
+            report["Enabled"] = [
+                item for item in report["Enabled"] if item["name"] != "gosec"
+            ]
+            return report
+
+        with patch.object(self, "enabled", side_effect=without):
+            self.assertEqual(self.check(), ["cst: missing linters: gosec"])
 
     def test_missing_baseline_linter_is_rejected(self):
         original = self.enabled
@@ -334,6 +362,7 @@ class CheckLintConfigsTest(unittest.TestCase):
         self.assertIn("parser: panic rule is ineffective", errors)
         self.assertIn("decimal: panic rule is ineffective", errors)
         self.assertIn("semantics: panic rule is ineffective", errors)
+        self.assertIn("cst: panic rule is ineffective", errors)
         self.assertNotIn("ast: panic rule is ineffective", errors)
 
     def test_invalid_config_is_a_failure(self):

@@ -17,12 +17,13 @@
 package parser
 
 import (
+	"slices"
 	"unicode"
 
 	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
-	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
@@ -32,10 +33,8 @@ import (
 
 // FIXME: get rid of repeated l.reader references in ai code
 
-const initialTriviaCapacity = 1
-
 type tokenLexer interface {
-	NextToken() st.STToken
+	NextToken() cst.TransientNode
 	StartMode(mode parserMode)
 	SwitchMode(mode parserMode)
 	EndMode()
@@ -45,25 +44,60 @@ type tokenLexer interface {
 // TODO: introduce diagnostic context with flags and a channel
 type lexer struct {
 	reader   text.CharReader
+	builder  *cst.Builder
+	offsets  offsetMap
 	context  lexerContext
 	ctx      *compilercontext.CompilerContext
 	location diagnostics.Location
 }
 
 type lexerContext struct {
-	mode              parserMode
-	modeStack         []parserMode
-	leadingTriviaList []st.STNode
-	diagnostics       []st.STNodeDiagnostic
+	mode      parserMode
+	modeStack []parserMode
+	// leadingStart is the reader offset where the leading minutiae of the next token start, or -1
+	// before the next token is read.
+	leadingStart int
+	// invalidTokens are the reader ranges of the characters skipped since leadingStart, which
+	// become skipped tokens in the leading minutiae of the next token.
+	invalidTokens []readerRange
+	diagnostics   []lexerDiagnostic
+	// tokenDiagnostics are the diagnostics given to the last token made, for --dump-tokens.
+	tokenDiagnostics []lexerDiagnostic
+	// seed, when present, is the token whose leading minutiae and diagnostics the first token
+	// takes (see Builder.WithLeadingOf).
+	seed cst.TransientNode
 }
 
-func newLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader) *lexer {
+type readerRange struct{ start, end int }
+
+// lexerDiagnostic is a diagnostic the lexer reports on the next token it returns.
+type lexerDiagnostic struct {
+	code diagnostics.DiagnosticCode
+	args []any
+}
+
+func newLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader, builder *cst.Builder) *lexer {
 	return &lexer{
 		reader:   reader,
-		context:  lexerContext{},
+		builder:  builder,
+		context:  lexerContext{leadingStart: -1},
 		ctx:      ctx,
 		location: diagnostics.NewLocation(ctx.DiagnosticEnv(), fileName, 0, 0),
 	}
+}
+
+// reset makes the lexer read reader, whose offsets offsets maps to the source, from the default
+// mode.
+func (l *lexer) reset(reader text.CharReader, offsets offsetMap) {
+	l.reader = reader
+	l.offsets = offsets
+	l.context.mode = parserModeDefaultMode
+	l.context.modeStack = l.context.modeStack[:0]
+	l.context.leadingStart = -1
+	l.context.invalidTokens = l.context.invalidTokens[:0]
+	l.context.diagnostics = l.context.diagnostics[:0]
+	l.context.tokenDiagnostics = l.context.tokenDiagnostics[:0]
+	l.context.seed = cst.TransientNode{}
 }
 
 func (l *lexer) internalError(message string) {
@@ -98,8 +132,9 @@ func (l *lexer) GetCurrentMode() parserMode {
 	return l.context.mode
 }
 
-func (l *lexer) NextToken() st.STToken {
-	var token st.STToken
+func (l *lexer) NextToken() cst.TransientNode {
+	l.startLeadingMinutiae()
+	var token cst.TransientNode
 	switch l.context.mode {
 	case parserModeTemplate:
 		token = l.readTemplateToken()
@@ -117,19 +152,45 @@ func (l *lexer) NextToken() st.STToken {
 		l.processLeadingTrivia()
 		token = l.readToken()
 	}
-	if len(l.context.diagnostics) > 0 {
-		token = st.AddSyntaxDiagnostics(token, l.context.diagnostics)
-		l.context.diagnostics = nil
-	}
-	debugcommon.DebugWriteLazy(debugcommon.DUMP_TOKENS, func() string { return st.ToSexpr(token) })
+	token = l.addLexerDiagnostics(token)
+	debugcommon.DebugWriteLazy(debugcommon.DUMP_TOKENS, func() string { return tokenSexpr(l.builder, token, l.context.tokenDiagnostics) })
 	return token
 }
 
-func (l *lexer) readToken() st.STToken {
+// startLeadingMinutiae marks the current offset as the start of the next token's leading
+// minutiae, unless characters before it are already pending for that token.
+func (l *lexer) startLeadingMinutiae() {
+	if l.context.leadingStart < 0 {
+		l.context.leadingStart = l.reader.Offset()
+	}
+}
+
+// addLexerDiagnostics adds the pending lexer diagnostics to token.
+func (l *lexer) addLexerDiagnostics(token cst.TransientNode) cst.TransientNode {
+	for _, d := range l.context.diagnostics {
+		token = l.addDiagnostic(token, d)
+	}
+	l.context.diagnostics = l.context.diagnostics[:0]
+	return token
+}
+
+func (l *lexer) addDiagnostic(token cst.TransientNode, d lexerDiagnostic) cst.TransientNode {
+	l.context.tokenDiagnostics = append(l.context.tokenDiagnostics, d)
+	// The arguments serve only the token dump; the diagnostic keeps the discarded token's range.
+	var discarded []cst.TransientNode
+	for _, arg := range d.args {
+		if t, ok := arg.(cst.TransientNode); ok {
+			discarded = append(discarded, t)
+		}
+	}
+	return l.builder.AddDiagnostic(token, d.code, discarded...)
+}
+
+func (l *lexer) readToken() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getSyntaxToken(st.EOF_TOKEN)
+		return l.getSyntaxToken(cst.EOF_TOKEN)
 	}
 	c := reader.Peek()
 	if c == backslash {
@@ -137,73 +198,73 @@ func (l *lexer) readToken() st.STToken {
 		return l.getIdentifierToken()
 	}
 	reader.Advance()
-	var token st.STToken
+	var token cst.TransientNode
 	switch c {
 	case colon:
-		token = l.getSyntaxToken(st.COLON_TOKEN)
+		token = l.getSyntaxToken(cst.COLON_TOKEN)
 	case semicolon:
-		token = l.getSyntaxToken(st.SEMICOLON_TOKEN)
+		token = l.getSyntaxToken(cst.SEMICOLON_TOKEN)
 	case dot:
 		token = l.processDot()
 	case comma:
-		token = l.getSyntaxToken(st.COMMA_TOKEN)
+		token = l.getSyntaxToken(cst.COMMA_TOKEN)
 	case openParanthesis:
-		token = l.getSyntaxToken(st.OPEN_PAREN_TOKEN)
+		token = l.getSyntaxToken(cst.OPEN_PAREN_TOKEN)
 	case closeParanthesis:
-		token = l.getSyntaxToken(st.CLOSE_PAREN_TOKEN)
+		token = l.getSyntaxToken(cst.CLOSE_PAREN_TOKEN)
 	case openBrace:
 		if reader.Peek() == pipe {
 			reader.Advance()
-			token = l.getSyntaxToken(st.OPEN_BRACE_PIPE_TOKEN)
+			token = l.getSyntaxToken(cst.OPEN_BRACE_PIPE_TOKEN)
 		} else {
-			token = l.getSyntaxToken(st.OPEN_BRACE_TOKEN)
+			token = l.getSyntaxToken(cst.OPEN_BRACE_TOKEN)
 		}
 	case closeBrace:
-		token = l.getSyntaxToken(st.CLOSE_BRACE_TOKEN)
+		token = l.getSyntaxToken(cst.CLOSE_BRACE_TOKEN)
 	case openBracket:
-		token = l.getSyntaxToken(st.OPEN_BRACKET_TOKEN)
+		token = l.getSyntaxToken(cst.OPEN_BRACKET_TOKEN)
 	case closeBracket:
-		token = l.getSyntaxToken(st.CLOSE_BRACKET_TOKEN)
+		token = l.getSyntaxToken(cst.CLOSE_BRACKET_TOKEN)
 	case pipe:
 		token = l.processPipeOperator()
 	case questionMark:
 		if reader.Peek() == dot && reader.PeekN(1) != dot {
 			reader.Advance()
-			token = l.getSyntaxToken(st.OPTIONAL_CHAINING_TOKEN)
+			token = l.getSyntaxToken(cst.OPTIONAL_CHAINING_TOKEN)
 		} else if reader.Peek() == colon {
 			reader.Advance()
-			token = l.getSyntaxToken(st.ELVIS_TOKEN)
+			token = l.getSyntaxToken(cst.ELVIS_TOKEN)
 		} else {
-			token = l.getSyntaxToken(st.QUESTION_MARK_TOKEN)
+			token = l.getSyntaxToken(cst.QUESTION_MARK_TOKEN)
 		}
 	case doubleQuote:
 		token = l.processStringLiteral()
 	case hash:
 		token = l.processDocumentationString()
 	case at:
-		token = l.getSyntaxToken(st.AT_TOKEN)
+		token = l.getSyntaxToken(cst.AT_TOKEN)
 	case equal:
 		token = l.processEqualOperator()
 	case plus:
-		token = l.getSyntaxToken(st.PLUS_TOKEN)
+		token = l.getSyntaxToken(cst.PLUS_TOKEN)
 	case minus:
 		if reader.Peek() == gt {
 			reader.Advance()
 			if reader.Peek() == gt {
 				reader.Advance()
-				token = l.getSyntaxToken(st.SYNC_SEND_TOKEN)
+				token = l.getSyntaxToken(cst.SYNC_SEND_TOKEN)
 			} else {
-				token = l.getSyntaxToken(st.RIGHT_ARROW_TOKEN)
+				token = l.getSyntaxToken(cst.RIGHT_ARROW_TOKEN)
 			}
 		} else {
-			token = l.getSyntaxToken(st.MINUS_TOKEN)
+			token = l.getSyntaxToken(cst.MINUS_TOKEN)
 		}
 	case asterisk:
-		token = l.getSyntaxToken(st.ASTERISK_TOKEN)
+		token = l.getSyntaxToken(cst.ASTERISK_TOKEN)
 	case slash:
 		token = l.processSlashToken()
 	case percent:
-		token = l.getSyntaxToken(st.PERCENT_TOKEN)
+		token = l.getSyntaxToken(cst.PERCENT_TOKEN)
 	case lt:
 		token = l.processTokenStartWithLt()
 	case gt:
@@ -213,14 +274,14 @@ func (l *lexer) readToken() st.STToken {
 	case bitwiseAnd:
 		if reader.Peek() == bitwiseAnd {
 			reader.Advance()
-			token = l.getSyntaxToken(st.LOGICAL_AND_TOKEN)
+			token = l.getSyntaxToken(cst.LOGICAL_AND_TOKEN)
 		} else {
-			token = l.getSyntaxToken(st.BITWISE_AND_TOKEN)
+			token = l.getSyntaxToken(cst.BITWISE_AND_TOKEN)
 		}
 	case bitwiseXor:
-		token = l.getSyntaxToken(st.BITWISE_XOR_TOKEN)
+		token = l.getSyntaxToken(cst.BITWISE_XOR_TOKEN)
 	case negation:
-		token = l.getSyntaxToken(st.NEGATION_TOKEN)
+		token = l.getSyntaxToken(cst.NEGATION_TOKEN)
 	case backtick:
 		l.StartMode(parserModeTemplate)
 		token = l.getBacktickToken()
@@ -234,23 +295,21 @@ func (l *lexer) readToken() st.STToken {
 		} else {
 			invalidToken := l.processInvalidToken()
 			token = l.NextToken()
-			f := st.CreateDiagnostic(&common.ERROR_INVALID_TOKEN, invalidToken)
-			token = st.AddSyntaxDiagnostic(token, f)
+			token = l.addDiagnostic(token, lexerDiagnostic{code: &common.ERROR_INVALID_TOKEN, args: []any{invalidToken}})
 		}
 	}
 	return token
 }
 
-func (l *lexer) processInvalidToken() st.STToken {
+func (l *lexer) processInvalidToken() cst.TransientNode {
 	reader := l.reader
 	for !l.isEndOfInvalidToken() {
 		reader.Advance()
 	}
-	tokenText := l.getLexeme()
-	invalidToken := st.CreateInvalidToken(tokenText)
-	invalidNodeMinutiae := st.CreateInvalidNodeMinutiae(invalidToken)
-	l.context.leadingTriviaList = append(l.context.leadingTriviaList, invalidNodeMinutiae)
-	return invalidToken
+	r := readerRange{start: reader.MarkedOffset(), end: reader.Offset()}
+	l.context.invalidTokens = append(l.context.invalidTokens, r)
+	start, end := l.offsets.source(r.start), l.offsets.source(r.end)
+	return l.builder.Token(cst.INVALID_TOKEN, start, end, 0, 0)
 }
 
 func (l *lexer) getLexeme() string {
@@ -436,207 +495,207 @@ func (l *lexer) processIdentifierEnd() {
 	}
 }
 
-func (l *lexer) processIdentifierOrKeyword() st.STToken {
+func (l *lexer) processIdentifierOrKeyword() cst.TransientNode {
 	l.processUnquotedIdentifier()
 	tokenText := l.getLexeme()
 	switch tokenText {
 	case intKeyword:
-		return l.getSyntaxToken(st.INT_KEYWORD)
+		return l.getSyntaxToken(cst.INT_KEYWORD)
 	case float:
-		return l.getSyntaxToken(st.FLOAT_KEYWORD)
+		return l.getSyntaxToken(cst.FLOAT_KEYWORD)
 	case stringKeyword:
-		return l.getSyntaxToken(st.STRING_KEYWORD)
+		return l.getSyntaxToken(cst.STRING_KEYWORD)
 	case boolean:
-		return l.getSyntaxToken(st.BOOLEAN_KEYWORD)
+		return l.getSyntaxToken(cst.BOOLEAN_KEYWORD)
 	case decimal:
-		return l.getSyntaxToken(st.DECIMAL_KEYWORD)
+		return l.getSyntaxToken(cst.DECIMAL_KEYWORD)
 	case xml:
-		return l.getSyntaxToken(st.XML_KEYWORD)
+		return l.getSyntaxToken(cst.XML_KEYWORD)
 	case jsonKeyword:
-		return l.getSyntaxToken(st.JSON_KEYWORD)
+		return l.getSyntaxToken(cst.JSON_KEYWORD)
 	case handle:
-		return l.getSyntaxToken(st.HANDLE_KEYWORD)
+		return l.getSyntaxToken(cst.HANDLE_KEYWORD)
 	case anyKeyword:
-		return l.getSyntaxToken(st.ANY_KEYWORD)
+		return l.getSyntaxToken(cst.ANY_KEYWORD)
 	case anydata:
-		return l.getSyntaxToken(st.ANYDATA_KEYWORD)
+		return l.getSyntaxToken(cst.ANYDATA_KEYWORD)
 	case never:
-		return l.getSyntaxToken(st.NEVER_KEYWORD)
+		return l.getSyntaxToken(cst.NEVER_KEYWORD)
 	case byteKeyword:
-		return l.getSyntaxToken(st.BYTE_KEYWORD)
+		return l.getSyntaxToken(cst.BYTE_KEYWORD)
 
 	// Keywords
 	case public:
-		return l.getSyntaxToken(st.PUBLIC_KEYWORD)
+		return l.getSyntaxToken(cst.PUBLIC_KEYWORD)
 	case private:
-		return l.getSyntaxToken(st.PRIVATE_KEYWORD)
+		return l.getSyntaxToken(cst.PRIVATE_KEYWORD)
 	case function:
-		return l.getSyntaxToken(st.FUNCTION_KEYWORD)
+		return l.getSyntaxToken(cst.FUNCTION_KEYWORD)
 	case returnKeyword:
-		return l.getSyntaxToken(st.RETURN_KEYWORD)
+		return l.getSyntaxToken(cst.RETURN_KEYWORD)
 	case returns:
-		return l.getSyntaxToken(st.RETURNS_KEYWORD)
+		return l.getSyntaxToken(cst.RETURNS_KEYWORD)
 	case external:
-		return l.getSyntaxToken(st.EXTERNAL_KEYWORD)
+		return l.getSyntaxToken(cst.EXTERNAL_KEYWORD)
 	case typeKeyword:
-		return l.getSyntaxToken(st.TYPE_KEYWORD)
+		return l.getSyntaxToken(cst.TYPE_KEYWORD)
 	case record:
-		return l.getSyntaxToken(st.RECORD_KEYWORD)
+		return l.getSyntaxToken(cst.RECORD_KEYWORD)
 	case object:
-		return l.getSyntaxToken(st.OBJECT_KEYWORD)
+		return l.getSyntaxToken(cst.OBJECT_KEYWORD)
 	case remote:
-		return l.getSyntaxToken(st.REMOTE_KEYWORD)
+		return l.getSyntaxToken(cst.REMOTE_KEYWORD)
 	case abstract:
-		return l.getSyntaxToken(st.ABSTRACT_KEYWORD)
+		return l.getSyntaxToken(cst.ABSTRACT_KEYWORD)
 	case client:
-		return l.getSyntaxToken(st.CLIENT_KEYWORD)
+		return l.getSyntaxToken(cst.CLIENT_KEYWORD)
 	case ifKeyword:
-		return l.getSyntaxToken(st.IF_KEYWORD)
+		return l.getSyntaxToken(cst.IF_KEYWORD)
 	case elseKeyword:
-		return l.getSyntaxToken(st.ELSE_KEYWORD)
+		return l.getSyntaxToken(cst.ELSE_KEYWORD)
 	case while:
-		return l.getSyntaxToken(st.WHILE_KEYWORD)
+		return l.getSyntaxToken(cst.WHILE_KEYWORD)
 	case trueKeyword:
-		return l.getSyntaxToken(st.TRUE_KEYWORD)
+		return l.getSyntaxToken(cst.TRUE_KEYWORD)
 	case falseKeyword:
-		return l.getSyntaxToken(st.FALSE_KEYWORD)
+		return l.getSyntaxToken(cst.FALSE_KEYWORD)
 	case check:
-		return l.getSyntaxToken(st.CHECK_KEYWORD)
+		return l.getSyntaxToken(cst.CHECK_KEYWORD)
 	case fail:
-		return l.getSyntaxToken(st.FAIL_KEYWORD)
+		return l.getSyntaxToken(cst.FAIL_KEYWORD)
 	case checkpanic:
-		return l.getSyntaxToken(st.CHECKPANIC_KEYWORD)
+		return l.getSyntaxToken(cst.CHECKPANIC_KEYWORD)
 	case continueKeyword:
-		return l.getSyntaxToken(st.CONTINUE_KEYWORD)
+		return l.getSyntaxToken(cst.CONTINUE_KEYWORD)
 	case breakKeyword:
-		return l.getSyntaxToken(st.BREAK_KEYWORD)
+		return l.getSyntaxToken(cst.BREAK_KEYWORD)
 	case panicKeyword:
-		return l.getSyntaxToken(st.PANIC_KEYWORD)
+		return l.getSyntaxToken(cst.PANIC_KEYWORD)
 	case importKeyword:
-		return l.getSyntaxToken(st.IMPORT_KEYWORD)
+		return l.getSyntaxToken(cst.IMPORT_KEYWORD)
 	case as:
-		return l.getSyntaxToken(st.AS_KEYWORD)
+		return l.getSyntaxToken(cst.AS_KEYWORD)
 	case service:
-		return l.getSyntaxToken(st.SERVICE_KEYWORD)
+		return l.getSyntaxToken(cst.SERVICE_KEYWORD)
 	case on:
-		return l.getSyntaxToken(st.ON_KEYWORD)
+		return l.getSyntaxToken(cst.ON_KEYWORD)
 	case resource:
-		return l.getSyntaxToken(st.RESOURCE_KEYWORD)
+		return l.getSyntaxToken(cst.RESOURCE_KEYWORD)
 	case listener:
-		return l.getSyntaxToken(st.LISTENER_KEYWORD)
+		return l.getSyntaxToken(cst.LISTENER_KEYWORD)
 	case constKeyword:
-		return l.getSyntaxToken(st.CONST_KEYWORD)
+		return l.getSyntaxToken(cst.CONST_KEYWORD)
 	case final:
-		return l.getSyntaxToken(st.FINAL_KEYWORD)
+		return l.getSyntaxToken(cst.FINAL_KEYWORD)
 	case typeof:
-		return l.getSyntaxToken(st.TYPEOF_KEYWORD)
+		return l.getSyntaxToken(cst.TYPEOF_KEYWORD)
 	case is:
-		return l.getSyntaxToken(st.IS_KEYWORD)
+		return l.getSyntaxToken(cst.IS_KEYWORD)
 	case null:
-		return l.getSyntaxToken(st.NULL_KEYWORD)
+		return l.getSyntaxToken(cst.NULL_KEYWORD)
 	case lock:
-		return l.getSyntaxToken(st.LOCK_KEYWORD)
+		return l.getSyntaxToken(cst.LOCK_KEYWORD)
 	case annotation:
-		return l.getSyntaxToken(st.ANNOTATION_KEYWORD)
+		return l.getSyntaxToken(cst.ANNOTATION_KEYWORD)
 	case source:
-		return l.getSyntaxToken(st.SOURCE_KEYWORD)
+		return l.getSyntaxToken(cst.SOURCE_KEYWORD)
 	case varKeyword:
-		return l.getSyntaxToken(st.VAR_KEYWORD)
+		return l.getSyntaxToken(cst.VAR_KEYWORD)
 	case worker:
-		return l.getSyntaxToken(st.WORKER_KEYWORD)
+		return l.getSyntaxToken(cst.WORKER_KEYWORD)
 	case parameter:
-		return l.getSyntaxToken(st.PARAMETER_KEYWORD)
+		return l.getSyntaxToken(cst.PARAMETER_KEYWORD)
 	case field:
-		return l.getSyntaxToken(st.FIELD_KEYWORD)
+		return l.getSyntaxToken(cst.FIELD_KEYWORD)
 	case isolated:
-		return l.getSyntaxToken(st.ISOLATED_KEYWORD)
+		return l.getSyntaxToken(cst.ISOLATED_KEYWORD)
 	case xmlns:
-		return l.getSyntaxToken(st.XMLNS_KEYWORD)
+		return l.getSyntaxToken(cst.XMLNS_KEYWORD)
 	case fork:
-		return l.getSyntaxToken(st.FORK_KEYWORD)
+		return l.getSyntaxToken(cst.FORK_KEYWORD)
 	case mapKeyword:
-		return l.getSyntaxToken(st.MAP_KEYWORD)
+		return l.getSyntaxToken(cst.MAP_KEYWORD)
 	case future:
-		return l.getSyntaxToken(st.FUTURE_KEYWORD)
+		return l.getSyntaxToken(cst.FUTURE_KEYWORD)
 	case typedesc:
-		return l.getSyntaxToken(st.TYPEDESC_KEYWORD)
+		return l.getSyntaxToken(cst.TYPEDESC_KEYWORD)
 	case trap:
-		return l.getSyntaxToken(st.TRAP_KEYWORD)
+		return l.getSyntaxToken(cst.TRAP_KEYWORD)
 	case in:
-		return l.getSyntaxToken(st.IN_KEYWORD)
+		return l.getSyntaxToken(cst.IN_KEYWORD)
 	case foreach:
-		return l.getSyntaxToken(st.FOREACH_KEYWORD)
+		return l.getSyntaxToken(cst.FOREACH_KEYWORD)
 	case table:
-		return l.getSyntaxToken(st.TABLE_KEYWORD)
+		return l.getSyntaxToken(cst.TABLE_KEYWORD)
 	case errorKeyword:
-		return l.getSyntaxToken(st.ERROR_KEYWORD)
+		return l.getSyntaxToken(cst.ERROR_KEYWORD)
 	case let:
-		return l.getSyntaxToken(st.LET_KEYWORD)
+		return l.getSyntaxToken(cst.LET_KEYWORD)
 	case stream:
-		return l.getSyntaxToken(st.STREAM_KEYWORD)
+		return l.getSyntaxToken(cst.STREAM_KEYWORD)
 	case newKeyword:
-		return l.getSyntaxToken(st.NEW_KEYWORD)
+		return l.getSyntaxToken(cst.NEW_KEYWORD)
 	case readonly:
-		return l.getSyntaxToken(st.READONLY_KEYWORD)
+		return l.getSyntaxToken(cst.READONLY_KEYWORD)
 	case distinct:
-		return l.getSyntaxToken(st.DISTINCT_KEYWORD)
+		return l.getSyntaxToken(cst.DISTINCT_KEYWORD)
 	case from:
-		return l.getSyntaxToken(st.FROM_KEYWORD)
+		return l.getSyntaxToken(cst.FROM_KEYWORD)
 	case start:
-		return l.getSyntaxToken(st.START_KEYWORD)
+		return l.getSyntaxToken(cst.START_KEYWORD)
 	case flush:
-		return l.getSyntaxToken(st.FLUSH_KEYWORD)
+		return l.getSyntaxToken(cst.FLUSH_KEYWORD)
 	case wait:
-		return l.getSyntaxToken(st.WAIT_KEYWORD)
+		return l.getSyntaxToken(cst.WAIT_KEYWORD)
 	case do:
-		return l.getSyntaxToken(st.DO_KEYWORD)
+		return l.getSyntaxToken(cst.DO_KEYWORD)
 	case transaction:
-		return l.getSyntaxToken(st.TRANSACTION_KEYWORD)
+		return l.getSyntaxToken(cst.TRANSACTION_KEYWORD)
 	case commit:
-		return l.getSyntaxToken(st.COMMIT_KEYWORD)
+		return l.getSyntaxToken(cst.COMMIT_KEYWORD)
 	case retry:
-		return l.getSyntaxToken(st.RETRY_KEYWORD)
+		return l.getSyntaxToken(cst.RETRY_KEYWORD)
 	case rollback:
-		return l.getSyntaxToken(st.ROLLBACK_KEYWORD)
+		return l.getSyntaxToken(cst.ROLLBACK_KEYWORD)
 	case transactional:
-		return l.getSyntaxToken(st.TRANSACTIONAL_KEYWORD)
+		return l.getSyntaxToken(cst.TRANSACTIONAL_KEYWORD)
 	case enum:
-		return l.getSyntaxToken(st.ENUM_KEYWORD)
+		return l.getSyntaxToken(cst.ENUM_KEYWORD)
 	case base16Keyword:
-		return l.getSyntaxToken(st.BASE16_KEYWORD)
+		return l.getSyntaxToken(cst.BASE16_KEYWORD)
 	case base64Keyword:
-		return l.getSyntaxToken(st.BASE64_KEYWORD)
+		return l.getSyntaxToken(cst.BASE64_KEYWORD)
 	case match:
-		return l.getSyntaxToken(st.MATCH_KEYWORD)
+		return l.getSyntaxToken(cst.MATCH_KEYWORD)
 	case conflict:
-		return l.getSyntaxToken(st.CONFLICT_KEYWORD)
+		return l.getSyntaxToken(cst.CONFLICT_KEYWORD)
 	case class:
-		return l.getSyntaxToken(st.CLASS_KEYWORD)
+		return l.getSyntaxToken(cst.CLASS_KEYWORD)
 	case configurable:
-		return l.getSyntaxToken(st.CONFIGURABLE_KEYWORD)
+		return l.getSyntaxToken(cst.CONFIGURABLE_KEYWORD)
 	case where:
-		return l.getSyntaxToken(st.WHERE_KEYWORD)
+		return l.getSyntaxToken(cst.WHERE_KEYWORD)
 	case selectKeyword:
-		return l.getSyntaxToken(st.SELECT_KEYWORD)
+		return l.getSyntaxToken(cst.SELECT_KEYWORD)
 	case limit:
-		return l.getSyntaxToken(st.LIMIT_KEYWORD)
+		return l.getSyntaxToken(cst.LIMIT_KEYWORD)
 	case outer:
-		return l.getSyntaxToken(st.OUTER_KEYWORD)
+		return l.getSyntaxToken(cst.OUTER_KEYWORD)
 	case equals:
-		return l.getSyntaxToken(st.EQUALS_KEYWORD)
+		return l.getSyntaxToken(cst.EQUALS_KEYWORD)
 	case order:
-		return l.getSyntaxToken(st.ORDER_KEYWORD)
+		return l.getSyntaxToken(cst.ORDER_KEYWORD)
 	case by:
-		return l.getSyntaxToken(st.BY_KEYWORD)
+		return l.getSyntaxToken(cst.BY_KEYWORD)
 	case ascending:
-		return l.getSyntaxToken(st.ASCENDING_KEYWORD)
+		return l.getSyntaxToken(cst.ASCENDING_KEYWORD)
 	case descending:
-		return l.getSyntaxToken(st.DESCENDING_KEYWORD)
+		return l.getSyntaxToken(cst.DESCENDING_KEYWORD)
 	case join:
-		return l.getSyntaxToken(st.JOIN_KEYWORD)
+		return l.getSyntaxToken(cst.JOIN_KEYWORD)
 	case re:
 		if l.getNextNonWhiteSpaceOrNonCommentChar() == backtick {
-			return l.getSyntaxToken(st.RE_KEYWORD)
+			return l.getSyntaxToken(cst.RE_KEYWORD)
 		}
 		return l.getIdentifierToken()
 	default:
@@ -685,7 +744,7 @@ func (l *lexer) skipComment(lookaheadCount int) int {
 	return lookaheadCount
 }
 
-func (l *lexer) processNumericLiteral(startChar rune) st.STToken {
+func (l *lexer) processNumericLiteral(startChar rune) cst.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	if l.isHexIndicator(startChar, nextChar) {
@@ -733,17 +792,14 @@ func (l *lexer) processNumericLiteral(startChar rune) st.STToken {
 		l.reportLexerError(common.ERROR_LEADING_ZEROS_IN_NUMERIC_LITERALS)
 	}
 
-	return l.getLiteral(st.DECIMAL_INTEGER_LITERAL_TOKEN)
+	return l.getLiteral(cst.DECIMAL_INTEGER_LITERAL_TOKEN)
 }
 
-func (l *lexer) getLiteral(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	lexeme := l.getLexeme()
-	trailingTrivia := l.processTrailingTrivia()
-	return st.CreateLiteralValueTokenWithDiagnostics(kind, lexeme, leadingTrivia, trailingTrivia, nil)
+func (l *lexer) getLiteral(kind cst.SyntaxKind) cst.TransientNode {
+	return l.markedToken(kind, true)
 }
 
-func (l *lexer) processDecimalFloatLiteral() st.STToken {
+func (l *lexer) processDecimalFloatLiteral() cst.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 
@@ -771,16 +827,16 @@ func (l *lexer) processDecimalFloatLiteral() st.STToken {
 	case 'f', 'F', 'd', 'D':
 		return l.parseFloatingPointTypeSuffix()
 	default:
-		return l.getLiteral(st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
+		return l.getLiteral(cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
 	}
 }
 
-func (l *lexer) parseFloatingPointTypeSuffix() st.STToken {
+func (l *lexer) parseFloatingPointTypeSuffix() cst.TransientNode {
 	l.reader.Advance()
-	return l.getLiteral(st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
+	return l.getLiteral(cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
 }
 
-func (l *lexer) processExponent(isHex bool) st.STToken {
+func (l *lexer) processExponent(isHex bool) cst.TransientNode {
 	// Advance reader as exponent indicator is already validated
 	reader := l.reader
 	reader.Advance()
@@ -803,20 +859,19 @@ func (l *lexer) processExponent(isHex bool) st.STToken {
 	}
 
 	if isHex {
-		return l.getLiteral(st.HEX_FLOATING_POINT_LITERAL_TOKEN)
+		return l.getLiteral(cst.HEX_FLOATING_POINT_LITERAL_TOKEN)
 	}
 
 	switch nextChar {
 	case 'f', 'F', 'd', 'D':
 		return l.parseFloatingPointTypeSuffix()
 	default:
-		return l.getLiteral(st.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
+		return l.getLiteral(cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
 	}
 }
 
 func (l *lexer) reportLexerError(errorCode common.DiagnosticErrorCode, args ...any) {
-	diagnostic := st.CreateDiagnostic(&errorCode, args...)
-	l.context.diagnostics = append(l.context.diagnostics, diagnostic)
+	l.context.diagnostics = append(l.context.diagnostics, lexerDiagnostic{code: &errorCode, args: args})
 }
 
 func (l *lexer) isDecimalNumberFollowedIdentifier() bool {
@@ -888,7 +943,7 @@ func (l *lexer) isHexIntFollowedIdentifier() bool {
 	return isIdentifierFollowingChar(lookaheadChar)
 }
 
-func (l *lexer) processHexLiteral() st.STToken {
+func (l *lexer) processHexLiteral() cst.TransientNode {
 	reader := l.reader
 	reader.Advance() // advance for "x" or "X"
 	containsHexDigit := false
@@ -932,23 +987,23 @@ func (l *lexer) processHexLiteral() st.STToken {
 		return l.getHexIntegerLiteral()
 	}
 
-	return l.getLiteral(st.HEX_FLOATING_POINT_LITERAL_TOKEN)
+	return l.getLiteral(cst.HEX_FLOATING_POINT_LITERAL_TOKEN)
 }
 
-func (l *lexer) getHexIntegerLiteral() st.STToken {
+func (l *lexer) getHexIntegerLiteral() cst.TransientNode {
 	lexeme := l.getLexeme()
 	if lexeme == "0x" || lexeme == "0X" {
 		l.reportLexerError(common.ERROR_MISSING_HEX_NUMBER_AFTER_HEX_INDICATOR)
 	}
 
-	return l.getLiteral(st.HEX_INTEGER_LITERAL_TOKEN)
+	return l.getLiteral(cst.HEX_INTEGER_LITERAL_TOKEN)
 }
 
 func (l *lexer) isHexIndicator(startChar rune, nextChar rune) bool {
 	return startChar == '0' && (nextChar == 'x' || nextChar == 'X')
 }
 
-func (l *lexer) processQuotedIdentifier() st.STToken {
+func (l *lexer) processQuotedIdentifier() cst.TransientNode {
 	l.processIdentifierEnd()
 	if string(singleQuote) == l.getLexeme() {
 		l.reportLexerError(common.ERROR_INCOMPLETE_QUOTED_IDENTIFIER)
@@ -956,16 +1011,14 @@ func (l *lexer) processQuotedIdentifier() st.STToken {
 	return l.getIdentifierToken()
 }
 
-func (l *lexer) getBacktickToken() st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
+func (l *lexer) getBacktickToken() cst.TransientNode {
 	// Trivia after the back-tick including whitespace belongs to the content of the back-tick.
 	// Therefore, do not process trailing trivia for starting back-tick. We reach here only for
 	// starting back-tick. Ending back-tick is processed by the template mode.
-	trailingTrivia := st.CreateEmptyNodeList()
-	return st.CreateTokenWithDiagnostics(st.BACKTICK_TOKEN, leadingTrivia, trailingTrivia, nil)
+	return l.markedToken(cst.BACKTICK_TOKEN, false)
 }
 
-func (l *lexer) processExclamationMarkOperator() st.STToken {
+func (l *lexer) processExclamationMarkOperator() cst.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
@@ -973,18 +1026,18 @@ func (l *lexer) processExclamationMarkOperator() st.STToken {
 		if reader.Peek() == equal {
 			// this is '!=='
 			reader.Advance()
-			return l.getSyntaxToken(st.NOT_DOUBLE_EQUAL_TOKEN)
+			return l.getSyntaxToken(cst.NOT_DOUBLE_EQUAL_TOKEN)
 		}
 		// this is '!='
-		return l.getSyntaxToken(st.NOT_EQUAL_TOKEN)
+		return l.getSyntaxToken(cst.NOT_EQUAL_TOKEN)
 	default:
 		// this is '!is'
 		if l.isNotIsToken() {
 			reader.AdvanceN(2)
-			return l.getSyntaxToken(st.NOT_IS_KEYWORD)
+			return l.getSyntaxToken(cst.NOT_IS_KEYWORD)
 		}
 		// this is '!'
-		return l.getSyntaxToken(st.EXCLAMATION_MARK_TOKEN)
+		return l.getSyntaxToken(cst.EXCLAMATION_MARK_TOKEN)
 	}
 }
 
@@ -994,15 +1047,15 @@ func (l *lexer) isNotIsToken() bool {
 		(!isIdentifierFollowingChar(reader.PeekN(2)) && reader.PeekN(2) != backslash)
 }
 
-func (l *lexer) processTokenStartWithGt() st.STToken {
+func (l *lexer) processTokenStartWithGt() cst.TransientNode {
 	reader := l.reader
 	if reader.Peek() == equal {
 		reader.Advance()
-		return l.getSyntaxToken(st.GT_EQUAL_TOKEN)
+		return l.getSyntaxToken(cst.GT_EQUAL_TOKEN)
 	}
 
 	if reader.Peek() != gt {
-		return l.getSyntaxToken(st.GT_TOKEN)
+		return l.getSyntaxToken(cst.GT_TOKEN)
 	}
 
 	nextChar := reader.PeekN(1)
@@ -1011,58 +1064,58 @@ func (l *lexer) processTokenStartWithGt() st.STToken {
 		if reader.PeekN(2) == equal {
 			// ">>>="
 			reader.AdvanceN(2)
-			return l.getSyntaxToken(st.TRIPPLE_GT_TOKEN)
+			return l.getSyntaxToken(cst.TRIPPLE_GT_TOKEN)
 		}
-		return l.getSyntaxToken(st.GT_TOKEN)
+		return l.getSyntaxToken(cst.GT_TOKEN)
 	case equal:
 		// ">>="
 		reader.AdvanceN(1)
-		return l.getSyntaxToken(st.DOUBLE_GT_TOKEN)
+		return l.getSyntaxToken(cst.DOUBLE_GT_TOKEN)
 	default:
-		return l.getSyntaxToken(st.GT_TOKEN)
+		return l.getSyntaxToken(cst.GT_TOKEN)
 	}
 }
 
-func (l *lexer) processTokenStartWithLt() st.STToken {
+func (l *lexer) processTokenStartWithLt() cst.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
 		reader.Advance()
-		return l.getSyntaxToken(st.LT_EQUAL_TOKEN)
+		return l.getSyntaxToken(cst.LT_EQUAL_TOKEN)
 	case minus:
 		nextNextChar := reader.PeekN(1)
 		if unicode.IsDigit(nextNextChar) {
-			return l.getSyntaxToken(st.LT_TOKEN)
+			return l.getSyntaxToken(cst.LT_TOKEN)
 		}
 		reader.Advance()
-		return l.getSyntaxToken(st.LEFT_ARROW_TOKEN)
+		return l.getSyntaxToken(cst.LEFT_ARROW_TOKEN)
 	case lt:
 		reader.Advance()
-		return l.getSyntaxToken(st.DOUBLE_LT_TOKEN)
+		return l.getSyntaxToken(cst.DOUBLE_LT_TOKEN)
 	default:
-		return l.getSyntaxToken(st.LT_TOKEN)
+		return l.getSyntaxToken(cst.LT_TOKEN)
 	}
 }
 
-func (l *lexer) processSlashToken() st.STToken {
+func (l *lexer) processSlashToken() cst.TransientNode {
 	// check for the second char
 	reader := l.reader
 	if reader.Peek() != asterisk {
-		return l.getSyntaxToken(st.SLASH_TOKEN)
+		return l.getSyntaxToken(cst.SLASH_TOKEN)
 	}
 
 	reader.Advance()
 	if reader.Peek() != asterisk {
-		return l.getSyntaxToken(st.SLASH_ASTERISK_TOKEN)
+		return l.getSyntaxToken(cst.SLASH_ASTERISK_TOKEN)
 	} else if reader.PeekN(1) == slash && reader.PeekN(2) == lt {
 		reader.AdvanceN(3)
-		return l.getSyntaxToken(st.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN)
+		return l.getSyntaxToken(cst.DOUBLE_SLASH_DOUBLE_ASTERISK_LT_TOKEN)
 	} else {
-		return l.getSyntaxToken(st.SLASH_ASTERISK_TOKEN)
+		return l.getSyntaxToken(cst.SLASH_ASTERISK_TOKEN)
 	}
 }
 
-func (l *lexer) processEqualOperator() st.STToken {
+func (l *lexer) processEqualOperator() cst.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
@@ -1070,21 +1123,21 @@ func (l *lexer) processEqualOperator() st.STToken {
 		if reader.Peek() == equal {
 			// this is '==='
 			reader.Advance()
-			return l.getSyntaxToken(st.TRIPPLE_EQUAL_TOKEN)
+			return l.getSyntaxToken(cst.TRIPPLE_EQUAL_TOKEN)
 		}
 		// this is '=='
-		return l.getSyntaxToken(st.DOUBLE_EQUAL_TOKEN)
+		return l.getSyntaxToken(cst.DOUBLE_EQUAL_TOKEN)
 	case gt:
 		// this is '=>'
 		reader.Advance()
-		return l.getSyntaxToken(st.RIGHT_DOUBLE_ARROW_TOKEN)
+		return l.getSyntaxToken(cst.RIGHT_DOUBLE_ARROW_TOKEN)
 	default:
 		// this is '='
-		return l.getSyntaxToken(st.EQUAL_TOKEN)
+		return l.getSyntaxToken(cst.EQUAL_TOKEN)
 	}
 }
 
-func (l *lexer) processDocumentationString() st.STToken {
+func (l *lexer) processDocumentationString() cst.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	for !reader.IsEOF() {
@@ -1123,13 +1176,10 @@ func (l *lexer) processDocumentationString() st.STToken {
 		break
 	}
 
-	leadingTrivia := l.getLeadingTrivia()
-	lexeme := l.getLexeme()
-	trailingTrivia := st.CreateEmptyNodeList() // No trailing trivia
-	return st.CreateLiteralValueTokenWithDiagnostics(st.DOCUMENTATION_STRING, lexeme, leadingTrivia, trailingTrivia, nil)
+	return l.markedToken(cst.DOCUMENTATION_STRING, false) // No trailing trivia
 }
 
-func (l *lexer) processStringLiteral() st.STToken {
+func (l *lexer) processStringLiteral() cst.TransientNode {
 	reader := l.reader
 	var nextChar rune
 	for !reader.IsEOF() {
@@ -1164,24 +1214,24 @@ func (l *lexer) processStringLiteral() st.STToken {
 		break
 	}
 
-	return l.getLiteral(st.STRING_LITERAL_TOKEN)
+	return l.getLiteral(cst.STRING_LITERAL_TOKEN)
 }
 
-func (l *lexer) processPipeOperator() st.STToken {
+func (l *lexer) processPipeOperator() cst.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case closeBrace:
 		reader.Advance()
-		return l.getSyntaxToken(st.CLOSE_BRACE_PIPE_TOKEN)
+		return l.getSyntaxToken(cst.CLOSE_BRACE_PIPE_TOKEN)
 	case pipe:
 		reader.Advance()
-		return l.getSyntaxToken(st.LOGICAL_OR_TOKEN)
+		return l.getSyntaxToken(cst.LOGICAL_OR_TOKEN)
 	default:
-		return l.getSyntaxToken(st.PIPE_TOKEN)
+		return l.getSyntaxToken(cst.PIPE_TOKEN)
 	}
 }
 
-func (l *lexer) processDot() st.STToken {
+func (l *lexer) processDot() cst.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	switch nextChar {
@@ -1190,72 +1240,105 @@ func (l *lexer) processDot() st.STToken {
 		switch nextNextChar {
 		case dot:
 			reader.AdvanceN(2)
-			return l.getSyntaxToken(st.ELLIPSIS_TOKEN)
+			return l.getSyntaxToken(cst.ELLIPSIS_TOKEN)
 		case lt:
 			reader.AdvanceN(2)
-			return l.getSyntaxToken(st.DOUBLE_DOT_LT_TOKEN)
+			return l.getSyntaxToken(cst.DOUBLE_DOT_LT_TOKEN)
 		}
 	case at:
 		reader.Advance()
-		return l.getSyntaxToken(st.ANNOT_CHAINING_TOKEN)
+		return l.getSyntaxToken(cst.ANNOT_CHAINING_TOKEN)
 	case lt:
 		reader.Advance()
-		return l.getSyntaxToken(st.DOT_LT_TOKEN)
+		return l.getSyntaxToken(cst.DOT_LT_TOKEN)
 	}
 
 	if l.context.mode != parserModeImportMode && unicode.IsDigit(nextChar) {
 		return l.processDecimalFloatLiteral()
 	}
-	return l.getSyntaxToken(st.DOT_TOKEN)
+	return l.getSyntaxToken(cst.DOT_TOKEN)
 }
 
-func (l *lexer) getIdentifierToken() st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	lexeme := l.getLexeme()
-	trailingTrivia := l.processTrailingTrivia()
-	return st.CreateIdentifierToken(lexeme, leadingTrivia, trailingTrivia)
+func (l *lexer) getIdentifierToken() cst.TransientNode {
+	return l.markedToken(cst.IDENTIFIER_TOKEN, true)
 }
 
 func (l *lexer) processUnquotedIdentifier() {
 	l.processIdentifierEnd()
 }
 
-func (l *lexer) getSyntaxToken(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	trailingTrivia := l.processTrailingTrivia()
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+func (l *lexer) getSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
+	return l.markedToken(kind, true)
 }
 
-func (l *lexer) getLeadingTrivia() st.STNode {
-	trivia := st.CreateNodeList(l.context.leadingTriviaList...)
-	l.context.leadingTriviaList = make([]st.STNode, 0, initialTriviaCapacity)
-	return trivia
+// markedToken returns a token of kind whose text is the marked lexeme, with the pending leading
+// minutiae and, when withTrailing is set, the trailing minutiae that follow it.
+func (l *lexer) markedToken(kind cst.SyntaxKind, withTrailing bool) cst.TransientNode {
+	textStart, textEnd := l.reader.MarkedOffset(), l.reader.Offset()
+	if withTrailing {
+		l.processSyntaxTrivia(false)
+	}
+	return l.tokenAt(kind, textStart, textEnd, l.reader.Offset())
 }
 
-func (l *lexer) processTrailingTrivia() st.STNode {
-	triviaList := make([]st.STNode, 0, initialTriviaCapacity)
-	l.processSyntaxTrivia(&triviaList, false)
-	result := st.CreateNodeList(triviaList...)
-	return result
+// tokenAt returns a token of kind whose text is at the reader range [textStart, textEnd) and
+// whose trailing minutiae end at trailingEnd. Its leading minutiae run from the pending leading
+// start; the characters skipped there become its leading skipped tokens.
+func (l *lexer) tokenAt(kind cst.SyntaxKind, textStart, textEnd, trailingEnd int) cst.TransientNode {
+	leadingStart := l.context.leadingStart
+	if leadingStart < 0 {
+		leadingStart = textStart
+	}
+	start, end := l.offsets.source(textStart), l.offsets.source(textEnd)
+	invalid := l.context.invalidTokens
+	leadingEnd := leadingStart
+	if len(invalid) > 0 {
+		leadingEnd = invalid[len(invalid)-1].end
+	}
+	token := l.builder.Token(kind, start, end, start-l.offsets.source(leadingEnd), l.offsets.source(trailingEnd)-end)
+	for i, r := range slices.Backward(invalid) {
+		before := leadingStart
+		if i > 0 {
+			before = invalid[i-1].end
+		}
+		skippedStart := l.offsets.source(r.start)
+		skipped := l.builder.Token(cst.INVALID_TOKEN, skippedStart, l.offsets.source(r.end),
+			skippedStart-l.offsets.source(before), 0)
+		token = l.builder.WithLeadingSkipped(token, skipped, nil)
+	}
+	l.context.leadingStart = -1
+	l.context.invalidTokens = l.context.invalidTokens[:0]
+	l.context.tokenDiagnostics = l.context.tokenDiagnostics[:0]
+	if l.context.seed.IsPresent() {
+		token = l.builder.WithLeadingOf(token, l.context.seed)
+		l.context.seed = cst.TransientNode{}
+	}
+	return token
 }
 
-func (l *lexer) processSyntaxTrivia(triviaList *[]st.STNode, isLeading bool) {
+// hasLeadingMinutiae reports whether the token whose lexeme is marked has leading minutiae.
+func (l *lexer) hasLeadingMinutiae() bool {
+	return len(l.context.invalidTokens) > 0 ||
+		(l.context.leadingStart >= 0 && l.context.leadingStart < l.reader.MarkedOffset())
+}
+
+func (l *lexer) processSyntaxTrivia(isLeading bool) {
 	reader := l.reader
 	for !reader.IsEOF() {
 		reader.Mark()
 		c := reader.Peek()
 		switch c {
 		case space, tab, formFeed:
-			*triviaList = append(*triviaList, l.processWhitespaces())
+			l.processWhitespaces()
 		case carriageReturn, newline:
-			*triviaList = append(*triviaList, l.processEndOfLine())
+			l.processEndOfLine()
 			if isLeading {
 				break
 			}
 			return
 		case slash:
 			if reader.PeekN(1) == slash {
-				*triviaList = append(*triviaList, l.processComment())
+				l.processComment()
 				break
 			}
 			return
@@ -1265,7 +1348,7 @@ func (l *lexer) processSyntaxTrivia(triviaList *[]st.STNode, isLeading bool) {
 	}
 }
 
-func (l *lexer) processComment() st.STNode {
+func (l *lexer) processComment() {
 	reader := l.reader
 	reader.AdvanceN(2)
 	nextToken := reader.Peek()
@@ -1279,29 +1362,25 @@ func (l *lexer) processComment() st.STNode {
 		}
 		break
 	}
-	return st.CreateMinutiae(st.COMMENT_MINUTIAE, l.getLexeme())
 }
 
-func (l *lexer) processEndOfLine() st.STNode {
+func (l *lexer) processEndOfLine() {
 	reader := l.reader
 	c := reader.Peek()
 	switch c {
 	case newline:
 		reader.Advance()
-		return st.CreateMinutiae(st.END_OF_LINE_MINUTIAE, l.getLexeme())
 	case carriageReturn:
 		reader.Advance()
 		if reader.Peek() == newline {
 			reader.Advance()
 		}
-		return st.CreateMinutiae(st.END_OF_LINE_MINUTIAE, l.getLexeme())
 	default:
 		l.internalError("unreachable")
-		return st.CreateEmptyNode()
 	}
 }
 
-func (l *lexer) processWhitespaces() st.STNode {
+func (l *lexer) processWhitespaces() {
 	reader := l.reader
 	for !reader.IsEOF() {
 		c := reader.Peek()
@@ -1313,10 +1392,9 @@ func (l *lexer) processWhitespaces() st.STNode {
 		}
 		break
 	}
-	return st.CreateMinutiae(st.WHITESPACE_MINUTIAE, l.getLexeme())
 }
 
-func (l *lexer) readTokenInBracedContentInInterpolation() st.STToken {
+func (l *lexer) readTokenInBracedContentInInterpolation() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	nextChar := reader.Peek()
@@ -1340,7 +1418,7 @@ func (l *lexer) readTokenInBracedContentInInterpolation() st.STToken {
 	return l.readToken()
 }
 
-func (l *lexer) readTokenInInterpolation() st.STToken {
+func (l *lexer) readTokenInInterpolation() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	nextChar := reader.Peek()
@@ -1357,7 +1435,7 @@ func (l *lexer) readTokenInInterpolation() st.STToken {
 		// then end of the interpolation.
 		l.EndMode()
 		reader.Advance()
-		return l.getSyntaxTokenWithoutTrailingTrivia(st.CLOSE_BRACE_TOKEN)
+		return l.getSyntaxTokenWithoutTrailingTrivia(cst.CLOSE_BRACE_TOKEN)
 	case backtick:
 		// If we are inside the interpolation, that means its no longer XML
 		// mode, but in the default mode. Hence treat the back-tick in the
@@ -1369,22 +1447,20 @@ func (l *lexer) readTokenInInterpolation() st.STToken {
 	}
 }
 
-func (l *lexer) getSyntaxTokenWithoutTrailingTrivia(kind st.SyntaxKind) st.STToken {
-	leadingTrivia := l.getLeadingTrivia()
-	trailingTrivia := st.CreateEmptyNodeList()
-	return st.CreateTokenWithDiagnostics(kind, leadingTrivia, trailingTrivia, nil)
+func (l *lexer) getSyntaxTokenWithoutTrailingTrivia(kind cst.SyntaxKind) cst.TransientNode {
+	return l.markedToken(kind, false)
 }
 
 func (l *lexer) processLeadingTrivia() {
-	l.processSyntaxTrivia(&l.context.leadingTriviaList, true)
+	l.processSyntaxTrivia(true)
 }
 
-func (l *lexer) readRegExpTemplateToken() st.STToken {
+func (l *lexer) readRegExpTemplateToken() cst.TransientNode {
 	reader := l.reader
 	shouldProcessInterpolations := true
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getSyntaxToken(st.EOF_TOKEN)
+		return l.getSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
@@ -1392,14 +1468,14 @@ func (l *lexer) readRegExpTemplateToken() st.STToken {
 	case backtick:
 		reader.Advance()
 		l.EndMode()
-		return l.getSyntaxToken(st.BACKTICK_TOKEN)
+		return l.getSyntaxToken(cst.BACKTICK_TOKEN)
 	case dollar:
 		if reader.PeekN(1) == openBrace {
 			// Switch to interpolation mode. Then the next token will be read in that mode.
 			l.StartMode(parserModeInterpolation)
 			reader.AdvanceN(2)
 
-			return l.getSyntaxToken(st.INTERPOLATION_START_TOKEN)
+			return l.getSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 		}
 		fallthrough
 	default:
@@ -1438,21 +1514,21 @@ func (l *lexer) readRegExpTemplateToken() st.STToken {
 			break
 		}
 	}
-	return l.getLiteral(st.TEMPLATE_STRING)
+	return l.getLiteral(cst.TEMPLATE_STRING)
 }
 
-func (l *lexer) readPromptToken() st.STToken {
+func (l *lexer) readPromptToken() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getSyntaxToken(st.EOF_TOKEN)
+		return l.getSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
 	if nextChar == closeBrace {
 		reader.Advance()
 		l.EndMode()
-		return l.getSyntaxToken(st.CLOSE_BRACE_TOKEN)
+		return l.getSyntaxToken(cst.CLOSE_BRACE_TOKEN)
 	}
 
 	if nextChar == dollar && reader.PeekN(1) == openBrace {
@@ -1460,7 +1536,7 @@ func (l *lexer) readPromptToken() st.STToken {
 		l.StartMode(parserModeInterpolation)
 		reader.AdvanceN(2)
 
-		return l.getSyntaxToken(st.INTERPOLATION_START_TOKEN)
+		return l.getSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 	}
 
 	for !reader.IsEOF() {
@@ -1480,21 +1556,21 @@ func (l *lexer) readPromptToken() st.STToken {
 		}
 	}
 
-	return l.getLiteral(st.PROMPT_CONTENT)
+	return l.getLiteral(cst.PROMPT_CONTENT)
 }
 
-func (l *lexer) readTemplateToken() st.STToken {
+func (l *lexer) readTemplateToken() cst.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
-		return l.getSyntaxToken(st.EOF_TOKEN)
+		return l.getSyntaxToken(cst.EOF_TOKEN)
 	}
 
 	nextChar := reader.Peek()
 	if nextChar == backtick {
 		reader.Advance()
 		l.EndMode()
-		return l.getSyntaxToken(st.BACKTICK_TOKEN)
+		return l.getSyntaxToken(cst.BACKTICK_TOKEN)
 	}
 
 	if nextChar == dollar && reader.PeekN(1) == openBrace {
@@ -1502,7 +1578,7 @@ func (l *lexer) readTemplateToken() st.STToken {
 		l.StartMode(parserModeInterpolation)
 		reader.AdvanceN(2)
 
-		return l.getSyntaxToken(st.INTERPOLATION_START_TOKEN)
+		return l.getSyntaxToken(cst.INTERPOLATION_START_TOKEN)
 	}
 
 	for !reader.IsEOF() {
@@ -1514,7 +1590,7 @@ func (l *lexer) readTemplateToken() st.STToken {
 		}
 	}
 
-	return l.getLiteral(st.TEMPLATE_STRING)
+	return l.getLiteral(cst.TEMPLATE_STRING)
 }
 
 type parserMode uint8

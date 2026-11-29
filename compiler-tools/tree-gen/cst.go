@@ -38,6 +38,7 @@ type cstNode struct {
 	Short       string     // Name without a trailing "Node", used in accessor names
 	TypeConst   string     // the NodeType constant TypeOf returns for its kinds
 	OwnType     bool       // whether TypeConst is declared for this node
+	ParserOnly  bool       // never in a finished unit, so it has no Unit accessors
 	Constructor string     // name of the Builder method that creates it
 	Kind        string     // the fixed kind, empty when the kind is a constructor argument
 	Kinds       []string   // every kind of the node
@@ -110,6 +111,7 @@ func cstNodes(nodes []NodeDef) ([]cstNode, error) {
 			Constructor: constructor,
 			Kind:        node.Kind,
 			Kinds:       kinds,
+			ParserOnly:  node.ParserOnly,
 		}
 		for i, attr := range node.Attributes {
 			cn.Attributes = append(cn.Attributes, cstAttr{Name: upperFirst(attr.Name), Index: i})
