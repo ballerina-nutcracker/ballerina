@@ -1,0 +1,6 @@
+-- stdout --
+named
+true
+positional
+defaults
+-- stderr --
