@@ -10,7 +10,7 @@ Source becomes BIR in five phases:
 
 | Phase | Directory | What happens |
 | --- | --- | --- |
-| Parse | [`parser/`](../../parser/), [`cst/`](../../cst/) | `parser/` lexes and parses, with error recovery; `cst/` is the flat concrete syntax tree it builds. |
+| Parse | [`parser/`](../../parser/), [`cst/`](../../cst/) | `parser/` lexes and parses, with error recovery; `cst/` is the flat concrete syntax tree it builds. See [Parser design](PARSER_DESIGN.md). |
 | AST | [`nodebuilder/`](../../nodebuilder/), [`ast/`](../../ast/) | `nodebuilder/` lowers the syntax tree to `ast/` nodes. `ast/` stores `SemType` fields; it does not resolve types. |
 | Symbols, types & analysis | [`semantics/`](../../semantics/) | Symbol resolution, type resolution, semantic analysis, CFG construction and analysis. Uses `semtypes/` and `values/`. |
 | Desugar | [`desugar/`](../../desugar/) | Syntactic sugar lowered to core constructs; uses `values/` for compile-time constants |
