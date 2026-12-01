@@ -1,0 +1,13 @@
+-- stdout --
+<a xmlns="urn:u"><b xmlns=""/></a>
+<b xmlns=""/>
+b
+{"{http://www.w3.org/2000/xmlns/}xmlns":""}
+true
+<a xmlns="urn:u"><b xmlns=""><c/></b></a>
+<c/>
+<b xmlns=""/>
+b
+<b xmlns=""><c/></b>
+b
+-- stderr --
