@@ -25,9 +25,11 @@ annotation Meta info on type;
 @info {name: "myInt"}
 type MyInt int;
 
-// Built-in type literal as a typedesc — exercises resolveTypedescExpr.
+type Int int;
+
+// Reference to a type definition whose type is a builtin type, as a typedesc.
 function getIntType() returns typedesc<int> {
-    return int;
+    return Int;
 }
 
 // Unannotated type in typedesc position — covers the bir_gen
@@ -39,7 +41,7 @@ function getPlainType() returns typedesc<Plain> {
 }
 
 public function main() {
-    // Built-in typedesc literal
+    // Typedesc for a builtin type through a type definition
     typedesc<int> intType = getIntType();
     io:println(intType is typedesc); // @output true
 

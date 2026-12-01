@@ -1,360 +1,346 @@
 (main
   (bb0 () ()
-    (var-def (position 39:5 39:22)
-      (variable (position 39:5 39:22) i (position 39:13 39:14) (type
-        (value-type (position 39:5 39:12) anydata)) (expr
-        (literal (position 39:17 39:21) 1234))))
-    (var-def (position 40:5 40:44)
-      (variable (position 40:5 40:44) f (position 40:11 40:12) (type
-        (value-type (position 40:5 40:10) float)) (expr
-        (checked-expr (position 40:15 40:43)
-          (invocation (position 40:21 40:43) lang.value (position 40:21 40:43) cloneWithType (position 40:23 40:36) (
-            (simple-var-ref (position 40:21 40:22) i (position 40:21 40:22))
-            (typedesc-expr (position 40:37 40:42)
-              (value-type (position 40:37 40:42) float))))))))
-    (expression-stmt (position 41:5 41:19)
-      (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
-        (simple-var-ref (position 41:16 41:17) f (position 41:16 41:17)))))
-    (var-def (position 44:5 44:25)
-      (variable (position 44:5 44:25) fv (position 44:13 44:15) (type
-        (value-type (position 44:5 44:12) anydata)) (expr
-        (literal (position 44:18 44:24) 1234.6))))
-    (var-def (position 45:5 45:42)
-      (variable (position 45:5 45:42) iv (position 45:9 45:11) (type
-        (value-type (position 45:5 45:8) int)) (expr
-        (checked-expr (position 45:14 45:41)
-          (invocation (position 45:20 45:41) lang.value (position 45:20 45:41) cloneWithType (position 45:23 45:36) (
-            (simple-var-ref (position 45:20 45:22) fv (position 45:20 45:22))
-            (typedesc-expr (position 45:37 45:40)
-              (value-type (position 45:37 45:40) int))))))))
-    (expression-stmt (position 46:5 46:20)
-      (invocation (position 46:5 46:19) io (position 46:5 46:7) println (position 46:8 46:15) (
-        (simple-var-ref (position 46:16 46:18) iv (position 46:16 46:18)))))
-    (var-def (position 49:5 49:24)
-      (variable (position 49:5 49:24) half (position 49:13 49:17) (type
-        (value-type (position 49:5 49:12) anydata)) (expr
-        (literal (position 49:20 49:23) 2.5))))
-    (var-def (position 50:5 50:49)
-      (variable (position 50:5 50:49) halfInt (position 50:9 50:16) (type
-        (value-type (position 50:5 50:8) int)) (expr
-        (checked-expr (position 50:19 50:48)
-          (invocation (position 50:25 50:48) lang.value (position 50:25 50:48) cloneWithType (position 50:30 50:43) (
-            (simple-var-ref (position 50:25 50:29) half (position 50:25 50:29))
-            (typedesc-expr (position 50:44 50:47)
-              (value-type (position 50:44 50:47) int))))))))
-    (expression-stmt (position 51:5 51:25)
-      (invocation (position 51:5 51:24) io (position 51:5 51:7) println (position 51:8 51:15) (
-        (simple-var-ref (position 51:16 51:23) halfInt (position 51:16 51:23)))))
-    (var-def (position 54:5 54:20)
-      (variable (position 54:5 54:20) di (position 54:13 54:15) (type
-        (value-type (position 54:5 54:12) anydata)) (expr
-        (literal (position 54:18 54:19) 7))))
-    (var-def (position 55:5 55:49)
-      (variable (position 55:5 55:49) d (position 55:13 55:14) (type
-        (value-type (position 55:5 55:12) decimal)) (expr
-        (checked-expr (position 55:17 55:48)
-          (invocation (position 55:23 55:48) lang.value (position 55:23 55:48) cloneWithType (position 55:26 55:39) (
-            (simple-var-ref (position 55:23 55:25) di (position 55:23 55:25))
-            (typedesc-expr (position 55:40 55:47)
-              (value-type (position 55:40 55:47) decimal))))))))
-    (expression-stmt (position 56:5 56:19)
-      (invocation (position 56:5 56:18) io (position 56:5 56:7) println (position 56:8 56:15) (
-        (simple-var-ref (position 56:16 56:17) d (position 56:16 56:17)))))
-    (var-def (position 59:5 59:23)
-      (variable (position 59:5 59:23) fdv (position 59:13 59:16) (type
-        (value-type (position 59:5 59:12) anydata)) (expr
-        (literal (position 59:19 59:22) 1.5))))
-    (var-def (position 60:5 60:51)
-      (variable (position 60:5 60:51) fd (position 60:13 60:15) (type
-        (value-type (position 60:5 60:12) decimal)) (expr
-        (checked-expr (position 60:18 60:50)
-          (invocation (position 60:24 60:50) lang.value (position 60:24 60:50) cloneWithType (position 60:28 60:41) (
-            (simple-var-ref (position 60:24 60:27) fdv (position 60:24 60:27))
-            (typedesc-expr (position 60:42 60:49)
-              (value-type (position 60:42 60:49) decimal))))))))
-    (expression-stmt (position 61:5 61:20)
-      (invocation (position 61:5 61:19) io (position 61:5 61:7) println (position 61:8 61:15) (
-        (simple-var-ref (position 61:16 61:18) fd (position 61:16 61:18)))))
-    (var-def (position 64:5 64:30)
-      (variable (position 64:5 64:30) decVal (position 64:13 64:19) (type
-        (value-type (position 64:5 64:12) decimal)) (expr
-        (literal (position 64:22 64:29) 12.3456))))
-    (var-def (position 65:5 65:29)
-      (variable (position 65:5 65:29) decAny (position 65:13 65:19) (type
-        (value-type (position 65:5 65:12) anydata)) (expr
-        (simple-var-ref (position 65:22 65:28) decVal (position 65:22 65:28)))))
-    (var-def (position 66:5 66:51)
-      (variable (position 66:5 66:51) fromDec (position 66:9 66:16) (type
-        (value-type (position 66:5 66:8) int)) (expr
-        (checked-expr (position 66:19 66:50)
-          (invocation (position 66:25 66:50) lang.value (position 66:25 66:50) cloneWithType (position 66:32 66:45) (
-            (simple-var-ref (position 66:25 66:31) decAny (position 66:25 66:31))
-            (typedesc-expr (position 66:46 66:49)
-              (value-type (position 66:46 66:49) int))))))))
-    (expression-stmt (position 67:5 67:25)
-      (invocation (position 67:5 67:24) io (position 67:5 67:7) println (position 67:8 67:15) (
-        (simple-var-ref (position 67:16 67:23) fromDec (position 67:16 67:23)))))
-    (var-def (position 70:5 70:24)
-      (variable (position 70:5 70:24) decF (position 70:13 70:17) (type
-        (value-type (position 70:5 70:12) decimal)) (expr
-        (literal (position 70:20 70:23) 3.5))))
-    (var-def (position 71:5 71:28)
-      (variable (position 71:5 71:28) decFAny (position 71:13 71:20) (type
-        (value-type (position 71:5 71:12) anydata)) (expr
-        (simple-var-ref (position 71:23 71:27) decF (position 71:23 71:27)))))
-    (var-def (position 72:5 72:61)
-      (variable (position 72:5 72:61) floatFromDec (position 72:11 72:23) (type
-        (value-type (position 72:5 72:10) float)) (expr
-        (checked-expr (position 72:26 72:60)
-          (invocation (position 72:32 72:60) lang.value (position 72:32 72:60) cloneWithType (position 72:40 72:53) (
-            (simple-var-ref (position 72:32 72:39) decFAny (position 72:32 72:39))
-            (typedesc-expr (position 72:54 72:59)
-              (value-type (position 72:54 72:59) float))))))))
-    (expression-stmt (position 73:5 73:30)
-      (invocation (position 73:5 73:29) io (position 73:5 73:7) println (position 73:8 73:15) (
-        (simple-var-ref (position 73:16 73:28) floatFromDec (position 73:16 73:28)))))
-    (var-def (position 76:5 76:22)
-      (variable (position 76:5 76:22) bv (position 76:13 76:15) (type
-        (value-type (position 76:5 76:12) anydata)) (expr
-        (literal (position 76:18 76:21) 200))))
-    (var-def (position 77:5 77:43)
-      (variable (position 77:5 77:43) b (position 77:10 77:11) (type
-        (value-type (position 77:5 77:9) byte)) (expr
-        (checked-expr (position 77:14 77:42)
-          (invocation (position 77:20 77:42) lang.value (position 77:20 77:42) cloneWithType (position 77:23 77:36) (
-            (simple-var-ref (position 77:20 77:22) bv (position 77:20 77:22))
-            (typedesc-expr (position 77:37 77:41)
-              (value-type (position 77:37 77:41) byte))))))))
-    (expression-stmt (position 78:5 78:19)
-      (invocation (position 78:5 78:18) io (position 78:5 78:7) println (position 78:8 78:15) (
-        (simple-var-ref (position 78:16 78:17) b (position 78:16 78:17)))))
-    (var-def (position 81:5 81:25)
-      (variable (position 81:5 81:25) fbv (position 81:13 81:16) (type
-        (value-type (position 81:5 81:12) anydata)) (expr
-        (literal (position 81:19 81:24) 200))))
-    (var-def (position 82:5 82:45)
-      (variable (position 82:5 82:45) fb (position 82:10 82:12) (type
-        (value-type (position 82:5 82:9) byte)) (expr
-        (checked-expr (position 82:15 82:44)
-          (invocation (position 82:21 82:44) lang.value (position 82:21 82:44) cloneWithType (position 82:25 82:38) (
-            (simple-var-ref (position 82:21 82:24) fbv (position 82:21 82:24))
-            (typedesc-expr (position 82:39 82:43)
-              (value-type (position 82:39 82:43) byte))))))))
-    (expression-stmt (position 83:5 83:20)
-      (invocation (position 83:5 83:19) io (position 83:5 83:7) println (position 83:8 83:15) (
-        (simple-var-ref (position 83:16 83:18) fb (position 83:16 83:18)))))
-    (var-def (position 86:5 86:28)
-      (variable (position 86:5 86:28) decByte (position 86:13 86:20) (type
-        (value-type (position 86:5 86:12) decimal)) (expr
-        (literal (position 86:23 86:27) 42.9))))
-    (var-def (position 87:5 87:34)
-      (variable (position 87:5 87:34) decByteAny (position 87:13 87:23) (type
-        (value-type (position 87:5 87:12) anydata)) (expr
-        (simple-var-ref (position 87:26 87:33) decByte (position 87:26 87:33)))))
-    (var-def (position 88:5 88:53)
-      (variable (position 88:5 88:53) dby (position 88:10 88:13) (type
-        (value-type (position 88:5 88:9) byte)) (expr
-        (checked-expr (position 88:16 88:52)
-          (invocation (position 88:22 88:52) lang.value (position 88:22 88:52) cloneWithType (position 88:33 88:46) (
-            (simple-var-ref (position 88:22 88:32) decByteAny (position 88:22 88:32))
-            (typedesc-expr (position 88:47 88:51)
-              (value-type (position 88:47 88:51) byte))))))))
-    (expression-stmt (position 89:5 89:21)
-      (invocation (position 89:5 89:20) io (position 89:5 89:7) println (position 89:8 89:15) (
-        (simple-var-ref (position 89:16 89:19) dby (position 89:16 89:19)))))
-    (var-def (position 92:5 92:30)
-      (variable (position 92:5 92:30) ints (position 92:13 92:17) (type
-        (value-type (position 92:5 92:12) anydata)) (expr
-        (list-constructor-expr (position 92:20 92:29)
-          (literal (position 92:21 92:22) 1)
-          (literal (position 92:24 92:25) 2)
-          (literal (position 92:27 92:28) 3)))))
-    (var-def (position 93:5 93:58)
-      (variable (position 93:5 93:58) fa (position 93:16 93:18) (type
-        (user-defined-type (position 93:5 93:15) FloatArray (position 93:5 93:15))) (expr
-        (checked-expr (position 93:21 93:57)
-          (invocation (position 93:27 93:57) lang.value (position 93:27 93:57) cloneWithType (position 93:32 93:45) (
-            (simple-var-ref (position 93:27 93:31) ints (position 93:27 93:31))
-            (simple-var-ref (position 93:46 93:56) FloatArray (position 93:46 93:56))))))))
-    (expression-stmt (position 94:5 94:20)
-      (invocation (position 94:5 94:19) io (position 94:5 94:7) println (position 94:8 94:15) (
-        (simple-var-ref (position 94:16 94:18) fa (position 94:16 94:18)))))
-    (var-def (position 97:5 97:62)
-      (variable (position 97:5 97:62) da (position 97:18 97:20) (type
-        (user-defined-type (position 97:5 97:17) DecimalArray (position 97:5 97:17))) (expr
-        (checked-expr (position 97:23 97:61)
-          (invocation (position 97:29 97:61) lang.value (position 97:29 97:61) cloneWithType (position 97:34 97:47) (
-            (simple-var-ref (position 97:29 97:33) ints (position 97:29 97:33))
-            (simple-var-ref (position 97:48 97:60) DecimalArray (position 97:48 97:60))))))))
-    (expression-stmt (position 98:5 98:20)
-      (invocation (position 98:5 98:19) io (position 98:5 98:7) println (position 98:8 98:15) (
-        (simple-var-ref (position 98:16 98:18) da (position 98:16 98:18)))))
-    (var-def (position 101:5 101:38)
-      (variable (position 101:5 101:38) floats (position 101:13 101:19) (type
-        (value-type (position 101:5 101:12) anydata)) (expr
-        (list-constructor-expr (position 101:22 101:37)
-          (literal (position 101:23 101:26) 1)
-          (literal (position 101:28 101:31) 2)
-          (literal (position 101:33 101:36) 3)))))
-    (var-def (position 102:5 102:56)
-      (variable (position 102:5 102:56) ia (position 102:14 102:16) (type
-        (user-defined-type (position 102:5 102:13) IntArray (position 102:5 102:13))) (expr
-        (checked-expr (position 102:19 102:55)
-          (invocation (position 102:25 102:55) lang.value (position 102:25 102:55) cloneWithType (position 102:32 102:45) (
-            (simple-var-ref (position 102:25 102:31) floats (position 102:25 102:31))
-            (simple-var-ref (position 102:46 102:54) IntArray (position 102:46 102:54))))))))
-    (expression-stmt (position 103:5 103:20)
-      (invocation (position 103:5 103:19) io (position 103:5 103:7) println (position 103:8 103:15) (
-        (simple-var-ref (position 103:16 103:18) ia (position 103:16 103:18)))))
-    (var-def (position 106:5 106:46)
-      (variable (position 106:5 106:46) floatBytes (position 106:13 106:23) (type
-        (value-type (position 106:5 106:12) anydata)) (expr
-        (list-constructor-expr (position 106:26 106:45)
-          (literal (position 106:27 106:30) 1)
-          (literal (position 106:32 106:37) 200)
-          (literal (position 106:39 106:44) 255)))))
-    (var-def (position 107:5 107:62)
-      (variable (position 107:5 107:62) ba (position 107:15 107:17) (type
-        (user-defined-type (position 107:5 107:14) ByteArray (position 107:5 107:14))) (expr
-        (checked-expr (position 107:20 107:61)
-          (invocation (position 107:26 107:61) lang.value (position 107:26 107:61) cloneWithType (position 107:37 107:50) (
-            (simple-var-ref (position 107:26 107:36) floatBytes (position 107:26 107:36))
-            (simple-var-ref (position 107:51 107:60) ByteArray (position 107:51 107:60))))))))
-    (expression-stmt (position 108:5 108:20)
-      (invocation (position 108:5 108:19) io (position 108:5 108:7) println (position 108:8 108:15) (
-        (simple-var-ref (position 108:16 108:18) ba (position 108:16 108:18)))))
-    (var-def (position 112:5 112:40)
-      (variable (position 112:5 112:40) decArr (position 112:15 112:21) (type
-        (array-type (position 112:5 112:14)
-          (value-type (position 112:5 112:12) decimal) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 112:24 112:39)
-          (literal (position 112:25 112:28) 1.6)
-          (literal (position 112:30 112:33) 2.5)
-          (literal (position 112:35 112:38) 3.5)))))
-    (var-def (position 113:5 113:32)
-      (variable (position 113:5 113:32) decArrAny (position 113:13 113:22) (type
-        (value-type (position 113:5 113:12) anydata)) (expr
-        (simple-var-ref (position 113:25 113:31) decArr (position 113:25 113:31)))))
-    (var-def (position 114:5 114:67)
-      (variable (position 114:5 114:67) fromDecArr (position 114:14 114:24) (type
-        (user-defined-type (position 114:5 114:13) IntArray (position 114:5 114:13))) (expr
-        (checked-expr (position 114:27 114:66)
-          (invocation (position 114:33 114:66) lang.value (position 114:33 114:66) cloneWithType (position 114:43 114:56) (
-            (simple-var-ref (position 114:33 114:42) decArrAny (position 114:33 114:42))
-            (simple-var-ref (position 114:57 114:65) IntArray (position 114:57 114:65))))))))
-    (expression-stmt (position 115:5 115:28)
-      (invocation (position 115:5 115:27) io (position 115:5 115:7) println (position 115:8 115:15) (
-        (simple-var-ref (position 115:16 115:26) fromDecArr (position 115:16 115:26)))))
-    (var-def (position 118:5 118:35)
-      (variable (position 118:5 118:35) mf (position 118:13 118:15) (type
-        (value-type (position 118:5 118:12) anydata)) (expr
-        (mapping-constructor-expr (position 118:18 118:34)
-          (key-value (position 118:19 118:25)
-            (key (position 118:19 118:20)
-              (literal (position 118:19 118:20) a))
-            (literal (position 118:22 118:25) 1.2))
-          (key-value (position 118:27 118:33)
-            (key (position 118:27 118:28)
-              (literal (position 118:27 118:28) b))
-            (literal (position 118:30 118:33) 2.7))))))
-    (var-def (position 119:5 119:48)
-      (variable (position 119:5 119:48) mi (position 119:12 119:14) (type
-        (user-defined-type (position 119:5 119:11) IntMap (position 119:5 119:11))) (expr
-        (checked-expr (position 119:17 119:47)
-          (invocation (position 119:23 119:47) lang.value (position 119:23 119:47) cloneWithType (position 119:26 119:39) (
-            (simple-var-ref (position 119:23 119:25) mf (position 119:23 119:25))
-            (simple-var-ref (position 119:40 119:46) IntMap (position 119:40 119:46))))))))
-    (expression-stmt (position 120:5 120:20)
-      (invocation (position 120:5 120:19) io (position 120:5 120:7) println (position 120:8 120:15) (
-        (simple-var-ref (position 120:16 120:18) mi (position 120:16 120:18)))))
-    (var-def (position 123:5 123:46)
-      (variable (position 123:5 123:46) r (position 123:13 123:14) (type
-        (value-type (position 123:5 123:12) anydata)) (expr
-        (mapping-constructor-expr (position 123:17 123:45)
-          (key-value (position 123:18 123:23)
-            (key (position 123:18 123:19)
-              (literal (position 123:18 123:19) a))
-            (literal (position 123:21 123:23) 21))
-          (key-value (position 123:25 123:35)
-            (key (position 123:25 123:26)
-              (literal (position 123:25 123:26) b))
-            (literal (position 123:28 123:35) Alice))
-          (key-value (position 123:37 123:44)
-            (key (position 123:37 123:38)
-              (literal (position 123:37 123:38) c))
-            (literal (position 123:40 123:44) 1000))))))
-    (var-def (position 124:5 124:51)
-      (variable (position 124:5 124:51) fr (position 124:14 124:16) (type
-        (user-defined-type (position 124:5 124:13) FloatRec (position 124:5 124:13))) (expr
-        (checked-expr (position 124:19 124:50)
-          (invocation (position 124:25 124:50) lang.value (position 124:25 124:50) cloneWithType (position 124:27 124:40) (
-            (simple-var-ref (position 124:25 124:26) r (position 124:25 124:26))
-            (simple-var-ref (position 124:41 124:49) FloatRec (position 124:41 124:49))))))))
-    (expression-stmt (position 125:5 125:20)
-      (invocation (position 125:5 125:19) io (position 125:5 125:7) println (position 125:8 125:15) (
-        (simple-var-ref (position 125:16 125:18) fr (position 125:16 125:18)))))
-    (var-def (position 128:5 128:24)
-      (variable (position 128:5 128:24) over (position 128:13 128:17) (type
-        (value-type (position 128:5 128:12) anydata)) (expr
-        (literal (position 128:20 128:23) 256))))
-    (expression-stmt (position 129:5 129:51)
-      (invocation (position 129:5 129:50) io (position 129:5 129:7) println (position 129:8 129:15) (
-        (type-test-expr is (position 129:16 129:49)
-          (invocation (position 129:16 129:40) lang.value (position 129:16 129:40) cloneWithType (position 129:21 129:34) (
-            (simple-var-ref (position 129:16 129:20) over (position 129:16 129:20))
-            (typedesc-expr (position 129:35 129:39)
-              (value-type (position 129:35 129:39) byte))))
-          (error-type (position 129:44 129:49))))))
-    (var-def (position 131:5 131:22)
-      (variable (position 131:5 131:22) neg (position 131:13 131:16) (type
+    (var-def (position 42:5 42:22)
+      (variable (position 42:5 42:22) i (position 42:13 42:14) (type
+        (value-type (position 42:5 42:12) anydata)) (expr
+        (literal (position 42:17 42:21) 1234))))
+    (var-def (position 43:5 43:39)
+      (variable (position 43:5 43:39) f (position 43:11 43:12) (type
+        (value-type (position 43:5 43:10) float)) (expr
+        (checked-expr (position 43:15 43:38)
+          (invocation (position 43:21 43:38) lang.value (position 43:21 43:38) cloneWithType (position 43:23 43:36) (
+            (simple-var-ref (position 43:21 43:22) i (position 43:21 43:22))
+            (typedesc-expr (position 43:21 43:38))))))))
+    (expression-stmt (position 44:5 44:19)
+      (invocation (position 44:5 44:18) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (simple-var-ref (position 44:16 44:17) f (position 44:16 44:17)))))
+    (var-def (position 47:5 47:25)
+      (variable (position 47:5 47:25) fv (position 47:13 47:15) (type
+        (value-type (position 47:5 47:12) anydata)) (expr
+        (literal (position 47:18 47:24) 1234.6))))
+    (var-def (position 48:5 48:39)
+      (variable (position 48:5 48:39) iv (position 48:9 48:11) (type
+        (value-type (position 48:5 48:8) int)) (expr
+        (checked-expr (position 48:14 48:38)
+          (invocation (position 48:20 48:38) lang.value (position 48:20 48:38) cloneWithType (position 48:23 48:36) (
+            (simple-var-ref (position 48:20 48:22) fv (position 48:20 48:22))
+            (typedesc-expr (position 48:20 48:38))))))))
+    (expression-stmt (position 49:5 49:20)
+      (invocation (position 49:5 49:19) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:18) iv (position 49:16 49:18)))))
+    (var-def (position 52:5 52:24)
+      (variable (position 52:5 52:24) half (position 52:13 52:17) (type
+        (value-type (position 52:5 52:12) anydata)) (expr
+        (literal (position 52:20 52:23) 2.5))))
+    (var-def (position 53:5 53:46)
+      (variable (position 53:5 53:46) halfInt (position 53:9 53:16) (type
+        (value-type (position 53:5 53:8) int)) (expr
+        (checked-expr (position 53:19 53:45)
+          (invocation (position 53:25 53:45) lang.value (position 53:25 53:45) cloneWithType (position 53:30 53:43) (
+            (simple-var-ref (position 53:25 53:29) half (position 53:25 53:29))
+            (typedesc-expr (position 53:25 53:45))))))))
+    (expression-stmt (position 54:5 54:25)
+      (invocation (position 54:5 54:24) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:23) halfInt (position 54:16 54:23)))))
+    (var-def (position 57:5 57:20)
+      (variable (position 57:5 57:20) di (position 57:13 57:15) (type
+        (value-type (position 57:5 57:12) anydata)) (expr
+        (literal (position 57:18 57:19) 7))))
+    (var-def (position 58:5 58:42)
+      (variable (position 58:5 58:42) d (position 58:13 58:14) (type
+        (value-type (position 58:5 58:12) decimal)) (expr
+        (checked-expr (position 58:17 58:41)
+          (invocation (position 58:23 58:41) lang.value (position 58:23 58:41) cloneWithType (position 58:26 58:39) (
+            (simple-var-ref (position 58:23 58:25) di (position 58:23 58:25))
+            (typedesc-expr (position 58:23 58:41))))))))
+    (expression-stmt (position 59:5 59:19)
+      (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (simple-var-ref (position 59:16 59:17) d (position 59:16 59:17)))))
+    (var-def (position 62:5 62:23)
+      (variable (position 62:5 62:23) fdv (position 62:13 62:16) (type
+        (value-type (position 62:5 62:12) anydata)) (expr
+        (literal (position 62:19 62:22) 1.5))))
+    (var-def (position 63:5 63:44)
+      (variable (position 63:5 63:44) fd (position 63:13 63:15) (type
+        (value-type (position 63:5 63:12) decimal)) (expr
+        (checked-expr (position 63:18 63:43)
+          (invocation (position 63:24 63:43) lang.value (position 63:24 63:43) cloneWithType (position 63:28 63:41) (
+            (simple-var-ref (position 63:24 63:27) fdv (position 63:24 63:27))
+            (typedesc-expr (position 63:24 63:43))))))))
+    (expression-stmt (position 64:5 64:20)
+      (invocation (position 64:5 64:19) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (simple-var-ref (position 64:16 64:18) fd (position 64:16 64:18)))))
+    (var-def (position 67:5 67:30)
+      (variable (position 67:5 67:30) decVal (position 67:13 67:19) (type
+        (value-type (position 67:5 67:12) decimal)) (expr
+        (literal (position 67:22 67:29) 12.3456))))
+    (var-def (position 68:5 68:29)
+      (variable (position 68:5 68:29) decAny (position 68:13 68:19) (type
+        (value-type (position 68:5 68:12) anydata)) (expr
+        (simple-var-ref (position 68:22 68:28) decVal (position 68:22 68:28)))))
+    (var-def (position 69:5 69:48)
+      (variable (position 69:5 69:48) fromDec (position 69:9 69:16) (type
+        (value-type (position 69:5 69:8) int)) (expr
+        (checked-expr (position 69:19 69:47)
+          (invocation (position 69:25 69:47) lang.value (position 69:25 69:47) cloneWithType (position 69:32 69:45) (
+            (simple-var-ref (position 69:25 69:31) decAny (position 69:25 69:31))
+            (typedesc-expr (position 69:25 69:47))))))))
+    (expression-stmt (position 70:5 70:25)
+      (invocation (position 70:5 70:24) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (simple-var-ref (position 70:16 70:23) fromDec (position 70:16 70:23)))))
+    (var-def (position 73:5 73:24)
+      (variable (position 73:5 73:24) decF (position 73:13 73:17) (type
+        (value-type (position 73:5 73:12) decimal)) (expr
+        (literal (position 73:20 73:23) 3.5))))
+    (var-def (position 74:5 74:28)
+      (variable (position 74:5 74:28) decFAny (position 74:13 74:20) (type
+        (value-type (position 74:5 74:12) anydata)) (expr
+        (simple-var-ref (position 74:23 74:27) decF (position 74:23 74:27)))))
+    (var-def (position 75:5 75:56)
+      (variable (position 75:5 75:56) floatFromDec (position 75:11 75:23) (type
+        (value-type (position 75:5 75:10) float)) (expr
+        (checked-expr (position 75:26 75:55)
+          (invocation (position 75:32 75:55) lang.value (position 75:32 75:55) cloneWithType (position 75:40 75:53) (
+            (simple-var-ref (position 75:32 75:39) decFAny (position 75:32 75:39))
+            (typedesc-expr (position 75:32 75:55))))))))
+    (expression-stmt (position 76:5 76:30)
+      (invocation (position 76:5 76:29) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (simple-var-ref (position 76:16 76:28) floatFromDec (position 76:16 76:28)))))
+    (var-def (position 79:5 79:22)
+      (variable (position 79:5 79:22) bv (position 79:13 79:15) (type
+        (value-type (position 79:5 79:12) anydata)) (expr
+        (literal (position 79:18 79:21) 200))))
+    (var-def (position 80:5 80:39)
+      (variable (position 80:5 80:39) b (position 80:10 80:11) (type
+        (value-type (position 80:5 80:9) byte)) (expr
+        (checked-expr (position 80:14 80:38)
+          (invocation (position 80:20 80:38) lang.value (position 80:20 80:38) cloneWithType (position 80:23 80:36) (
+            (simple-var-ref (position 80:20 80:22) bv (position 80:20 80:22))
+            (typedesc-expr (position 80:20 80:38))))))))
+    (expression-stmt (position 81:5 81:19)
+      (invocation (position 81:5 81:18) io (position 81:5 81:7) println (position 81:8 81:15) (
+        (simple-var-ref (position 81:16 81:17) b (position 81:16 81:17)))))
+    (var-def (position 84:5 84:25)
+      (variable (position 84:5 84:25) fbv (position 84:13 84:16) (type
+        (value-type (position 84:5 84:12) anydata)) (expr
+        (literal (position 84:19 84:24) 200))))
+    (var-def (position 85:5 85:41)
+      (variable (position 85:5 85:41) fb (position 85:10 85:12) (type
+        (value-type (position 85:5 85:9) byte)) (expr
+        (checked-expr (position 85:15 85:40)
+          (invocation (position 85:21 85:40) lang.value (position 85:21 85:40) cloneWithType (position 85:25 85:38) (
+            (simple-var-ref (position 85:21 85:24) fbv (position 85:21 85:24))
+            (typedesc-expr (position 85:21 85:40))))))))
+    (expression-stmt (position 86:5 86:20)
+      (invocation (position 86:5 86:19) io (position 86:5 86:7) println (position 86:8 86:15) (
+        (simple-var-ref (position 86:16 86:18) fb (position 86:16 86:18)))))
+    (var-def (position 89:5 89:28)
+      (variable (position 89:5 89:28) decByte (position 89:13 89:20) (type
+        (value-type (position 89:5 89:12) decimal)) (expr
+        (literal (position 89:23 89:27) 42.9))))
+    (var-def (position 90:5 90:34)
+      (variable (position 90:5 90:34) decByteAny (position 90:13 90:23) (type
+        (value-type (position 90:5 90:12) anydata)) (expr
+        (simple-var-ref (position 90:26 90:33) decByte (position 90:26 90:33)))))
+    (var-def (position 91:5 91:49)
+      (variable (position 91:5 91:49) dby (position 91:10 91:13) (type
+        (value-type (position 91:5 91:9) byte)) (expr
+        (checked-expr (position 91:16 91:48)
+          (invocation (position 91:22 91:48) lang.value (position 91:22 91:48) cloneWithType (position 91:33 91:46) (
+            (simple-var-ref (position 91:22 91:32) decByteAny (position 91:22 91:32))
+            (typedesc-expr (position 91:22 91:48))))))))
+    (expression-stmt (position 92:5 92:21)
+      (invocation (position 92:5 92:20) io (position 92:5 92:7) println (position 92:8 92:15) (
+        (simple-var-ref (position 92:16 92:19) dby (position 92:16 92:19)))))
+    (var-def (position 95:5 95:30)
+      (variable (position 95:5 95:30) ints (position 95:13 95:17) (type
+        (value-type (position 95:5 95:12) anydata)) (expr
+        (list-constructor-expr (position 95:20 95:29)
+          (literal (position 95:21 95:22) 1)
+          (literal (position 95:24 95:25) 2)
+          (literal (position 95:27 95:28) 3)))))
+    (var-def (position 96:5 96:58)
+      (variable (position 96:5 96:58) fa (position 96:16 96:18) (type
+        (user-defined-type (position 96:5 96:15) FloatArray (position 96:5 96:15))) (expr
+        (checked-expr (position 96:21 96:57)
+          (invocation (position 96:27 96:57) lang.value (position 96:27 96:57) cloneWithType (position 96:32 96:45) (
+            (simple-var-ref (position 96:27 96:31) ints (position 96:27 96:31))
+            (simple-var-ref (position 96:46 96:56) FloatArray (position 96:46 96:56))))))))
+    (expression-stmt (position 97:5 97:20)
+      (invocation (position 97:5 97:19) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (simple-var-ref (position 97:16 97:18) fa (position 97:16 97:18)))))
+    (var-def (position 100:5 100:62)
+      (variable (position 100:5 100:62) da (position 100:18 100:20) (type
+        (user-defined-type (position 100:5 100:17) DecimalArray (position 100:5 100:17))) (expr
+        (checked-expr (position 100:23 100:61)
+          (invocation (position 100:29 100:61) lang.value (position 100:29 100:61) cloneWithType (position 100:34 100:47) (
+            (simple-var-ref (position 100:29 100:33) ints (position 100:29 100:33))
+            (simple-var-ref (position 100:48 100:60) DecimalArray (position 100:48 100:60))))))))
+    (expression-stmt (position 101:5 101:20)
+      (invocation (position 101:5 101:19) io (position 101:5 101:7) println (position 101:8 101:15) (
+        (simple-var-ref (position 101:16 101:18) da (position 101:16 101:18)))))
+    (var-def (position 104:5 104:38)
+      (variable (position 104:5 104:38) floats (position 104:13 104:19) (type
+        (value-type (position 104:5 104:12) anydata)) (expr
+        (list-constructor-expr (position 104:22 104:37)
+          (literal (position 104:23 104:26) 1)
+          (literal (position 104:28 104:31) 2)
+          (literal (position 104:33 104:36) 3)))))
+    (var-def (position 105:5 105:56)
+      (variable (position 105:5 105:56) ia (position 105:14 105:16) (type
+        (user-defined-type (position 105:5 105:13) IntArray (position 105:5 105:13))) (expr
+        (checked-expr (position 105:19 105:55)
+          (invocation (position 105:25 105:55) lang.value (position 105:25 105:55) cloneWithType (position 105:32 105:45) (
+            (simple-var-ref (position 105:25 105:31) floats (position 105:25 105:31))
+            (simple-var-ref (position 105:46 105:54) IntArray (position 105:46 105:54))))))))
+    (expression-stmt (position 106:5 106:20)
+      (invocation (position 106:5 106:19) io (position 106:5 106:7) println (position 106:8 106:15) (
+        (simple-var-ref (position 106:16 106:18) ia (position 106:16 106:18)))))
+    (var-def (position 109:5 109:46)
+      (variable (position 109:5 109:46) floatBytes (position 109:13 109:23) (type
+        (value-type (position 109:5 109:12) anydata)) (expr
+        (list-constructor-expr (position 109:26 109:45)
+          (literal (position 109:27 109:30) 1)
+          (literal (position 109:32 109:37) 200)
+          (literal (position 109:39 109:44) 255)))))
+    (var-def (position 110:5 110:62)
+      (variable (position 110:5 110:62) ba (position 110:15 110:17) (type
+        (user-defined-type (position 110:5 110:14) ByteArray (position 110:5 110:14))) (expr
+        (checked-expr (position 110:20 110:61)
+          (invocation (position 110:26 110:61) lang.value (position 110:26 110:61) cloneWithType (position 110:37 110:50) (
+            (simple-var-ref (position 110:26 110:36) floatBytes (position 110:26 110:36))
+            (simple-var-ref (position 110:51 110:60) ByteArray (position 110:51 110:60))))))))
+    (expression-stmt (position 111:5 111:20)
+      (invocation (position 111:5 111:19) io (position 111:5 111:7) println (position 111:8 111:15) (
+        (simple-var-ref (position 111:16 111:18) ba (position 111:16 111:18)))))
+    (var-def (position 115:5 115:40)
+      (variable (position 115:5 115:40) decArr (position 115:15 115:21) (type
+        (array-type (position 115:5 115:14)
+          (value-type (position 115:5 115:12) decimal) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 115:24 115:39)
+          (literal (position 115:25 115:28) 1.6)
+          (literal (position 115:30 115:33) 2.5)
+          (literal (position 115:35 115:38) 3.5)))))
+    (var-def (position 116:5 116:32)
+      (variable (position 116:5 116:32) decArrAny (position 116:13 116:22) (type
+        (value-type (position 116:5 116:12) anydata)) (expr
+        (simple-var-ref (position 116:25 116:31) decArr (position 116:25 116:31)))))
+    (var-def (position 117:5 117:67)
+      (variable (position 117:5 117:67) fromDecArr (position 117:14 117:24) (type
+        (user-defined-type (position 117:5 117:13) IntArray (position 117:5 117:13))) (expr
+        (checked-expr (position 117:27 117:66)
+          (invocation (position 117:33 117:66) lang.value (position 117:33 117:66) cloneWithType (position 117:43 117:56) (
+            (simple-var-ref (position 117:33 117:42) decArrAny (position 117:33 117:42))
+            (simple-var-ref (position 117:57 117:65) IntArray (position 117:57 117:65))))))))
+    (expression-stmt (position 118:5 118:28)
+      (invocation (position 118:5 118:27) io (position 118:5 118:7) println (position 118:8 118:15) (
+        (simple-var-ref (position 118:16 118:26) fromDecArr (position 118:16 118:26)))))
+    (var-def (position 121:5 121:35)
+      (variable (position 121:5 121:35) mf (position 121:13 121:15) (type
+        (value-type (position 121:5 121:12) anydata)) (expr
+        (mapping-constructor-expr (position 121:18 121:34)
+          (key-value (position 121:19 121:25)
+            (key (position 121:19 121:20)
+              (literal (position 121:19 121:20) a))
+            (literal (position 121:22 121:25) 1.2))
+          (key-value (position 121:27 121:33)
+            (key (position 121:27 121:28)
+              (literal (position 121:27 121:28) b))
+            (literal (position 121:30 121:33) 2.7))))))
+    (var-def (position 122:5 122:48)
+      (variable (position 122:5 122:48) mi (position 122:12 122:14) (type
+        (user-defined-type (position 122:5 122:11) IntMap (position 122:5 122:11))) (expr
+        (checked-expr (position 122:17 122:47)
+          (invocation (position 122:23 122:47) lang.value (position 122:23 122:47) cloneWithType (position 122:26 122:39) (
+            (simple-var-ref (position 122:23 122:25) mf (position 122:23 122:25))
+            (simple-var-ref (position 122:40 122:46) IntMap (position 122:40 122:46))))))))
+    (expression-stmt (position 123:5 123:20)
+      (invocation (position 123:5 123:19) io (position 123:5 123:7) println (position 123:8 123:15) (
+        (simple-var-ref (position 123:16 123:18) mi (position 123:16 123:18)))))
+    (var-def (position 126:5 126:46)
+      (variable (position 126:5 126:46) r (position 126:13 126:14) (type
+        (value-type (position 126:5 126:12) anydata)) (expr
+        (mapping-constructor-expr (position 126:17 126:45)
+          (key-value (position 126:18 126:23)
+            (key (position 126:18 126:19)
+              (literal (position 126:18 126:19) a))
+            (literal (position 126:21 126:23) 21))
+          (key-value (position 126:25 126:35)
+            (key (position 126:25 126:26)
+              (literal (position 126:25 126:26) b))
+            (literal (position 126:28 126:35) Alice))
+          (key-value (position 126:37 126:44)
+            (key (position 126:37 126:38)
+              (literal (position 126:37 126:38) c))
+            (literal (position 126:40 126:44) 1000))))))
+    (var-def (position 127:5 127:51)
+      (variable (position 127:5 127:51) fr (position 127:14 127:16) (type
+        (user-defined-type (position 127:5 127:13) FloatRec (position 127:5 127:13))) (expr
+        (checked-expr (position 127:19 127:50)
+          (invocation (position 127:25 127:50) lang.value (position 127:25 127:50) cloneWithType (position 127:27 127:40) (
+            (simple-var-ref (position 127:25 127:26) r (position 127:25 127:26))
+            (simple-var-ref (position 127:41 127:49) FloatRec (position 127:41 127:49))))))))
+    (expression-stmt (position 128:5 128:20)
+      (invocation (position 128:5 128:19) io (position 128:5 128:7) println (position 128:8 128:15) (
+        (simple-var-ref (position 128:16 128:18) fr (position 128:16 128:18)))))
+    (var-def (position 131:5 131:24)
+      (variable (position 131:5 131:24) over (position 131:13 131:17) (type
         (value-type (position 131:5 131:12) anydata)) (expr
-        (unary-expr (position 131:19 131:21) -
-          (literal (position 131:20 131:21) 1)))))
-    (expression-stmt (position 132:5 132:50)
-      (invocation (position 132:5 132:49) io (position 132:5 132:7) println (position 132:8 132:15) (
-        (type-test-expr is (position 132:16 132:48)
-          (invocation (position 132:16 132:39) lang.value (position 132:16 132:39) cloneWithType (position 132:20 132:33) (
-            (simple-var-ref (position 132:16 132:19) neg (position 132:16 132:19))
-            (typedesc-expr (position 132:34 132:38)
-              (value-type (position 132:34 132:38) byte))))
-          (error-type (position 132:43 132:48))))))
-    (var-def (position 134:5 134:25)
-      (variable (position 134:5 134:25) nan (position 134:11 134:14) (type
-        (value-type (position 134:5 134:10) float)) (expr
-        (binary-expr (position 134:17 134:24) /
-          (literal (position 134:17 134:20) 0)
-          (literal (position 134:21 134:24) 0)))))
-    (var-def (position 135:5 135:26)
-      (variable (position 135:5 135:26) nanAny (position 135:13 135:19) (type
-        (value-type (position 135:5 135:12) anydata)) (expr
-        (simple-var-ref (position 135:22 135:25) nan (position 135:22 135:25)))))
-    (expression-stmt (position 136:5 136:52)
-      (invocation (position 136:5 136:51) io (position 136:5 136:7) println (position 136:8 136:15) (
-        (type-test-expr is (position 136:16 136:50)
-          (invocation (position 136:16 136:41) lang.value (position 136:16 136:41) cloneWithType (position 136:23 136:36) (
-            (simple-var-ref (position 136:16 136:22) nanAny (position 136:16 136:22))
-            (typedesc-expr (position 136:37 136:40)
-              (value-type (position 136:37 136:40) int))))
-          (error-type (position 136:45 136:50))))))
-    (var-def (position 138:5 138:25)
-      (variable (position 138:5 138:25) inf (position 138:11 138:14) (type
-        (value-type (position 138:5 138:10) float)) (expr
-        (binary-expr (position 138:17 138:24) /
-          (literal (position 138:17 138:20) 1)
-          (literal (position 138:21 138:24) 0)))))
-    (var-def (position 139:5 139:26)
-      (variable (position 139:5 139:26) infAny (position 139:13 139:19) (type
-        (value-type (position 139:5 139:12) anydata)) (expr
-        (simple-var-ref (position 139:22 139:25) inf (position 139:22 139:25)))))
-    (expression-stmt (position 140:5 140:52)
-      (invocation (position 140:5 140:51) io (position 140:5 140:7) println (position 140:8 140:15) (
-        (type-test-expr is (position 140:16 140:50)
-          (invocation (position 140:16 140:41) lang.value (position 140:16 140:41) cloneWithType (position 140:23 140:36) (
-            (simple-var-ref (position 140:16 140:22) infAny (position 140:16 140:22))
-            (typedesc-expr (position 140:37 140:40)
-              (value-type (position 140:37 140:40) int))))
-          (error-type (position 140:45 140:50))))))
-    (return (position 142:5 142:12)
-      (literal (position 142:5 142:12) <nil>))
+        (literal (position 131:20 131:23) 256))))
+    (expression-stmt (position 132:5 132:51)
+      (invocation (position 132:5 132:50) io (position 132:5 132:7) println (position 132:8 132:15) (
+        (type-test-expr is (position 132:16 132:49)
+          (invocation (position 132:16 132:40) lang.value (position 132:16 132:40) cloneWithType (position 132:21 132:34) (
+            (simple-var-ref (position 132:16 132:20) over (position 132:16 132:20))
+            (simple-var-ref (position 132:35 132:39) Byte (position 132:35 132:39))))
+          (error-type (position 132:44 132:49))))))
+    (var-def (position 134:5 134:22)
+      (variable (position 134:5 134:22) neg (position 134:13 134:16) (type
+        (value-type (position 134:5 134:12) anydata)) (expr
+        (unary-expr (position 134:19 134:21) -
+          (literal (position 134:20 134:21) 1)))))
+    (expression-stmt (position 135:5 135:50)
+      (invocation (position 135:5 135:49) io (position 135:5 135:7) println (position 135:8 135:15) (
+        (type-test-expr is (position 135:16 135:48)
+          (invocation (position 135:16 135:39) lang.value (position 135:16 135:39) cloneWithType (position 135:20 135:33) (
+            (simple-var-ref (position 135:16 135:19) neg (position 135:16 135:19))
+            (simple-var-ref (position 135:34 135:38) Byte (position 135:34 135:38))))
+          (error-type (position 135:43 135:48))))))
+    (var-def (position 137:5 137:25)
+      (variable (position 137:5 137:25) nan (position 137:11 137:14) (type
+        (value-type (position 137:5 137:10) float)) (expr
+        (binary-expr (position 137:17 137:24) /
+          (literal (position 137:17 137:20) 0)
+          (literal (position 137:21 137:24) 0)))))
+    (var-def (position 138:5 138:26)
+      (variable (position 138:5 138:26) nanAny (position 138:13 138:19) (type
+        (value-type (position 138:5 138:12) anydata)) (expr
+        (simple-var-ref (position 138:22 138:25) nan (position 138:22 138:25)))))
+    (expression-stmt (position 139:5 139:52)
+      (invocation (position 139:5 139:51) io (position 139:5 139:7) println (position 139:8 139:15) (
+        (type-test-expr is (position 139:16 139:50)
+          (invocation (position 139:16 139:41) lang.value (position 139:16 139:41) cloneWithType (position 139:23 139:36) (
+            (simple-var-ref (position 139:16 139:22) nanAny (position 139:16 139:22))
+            (simple-var-ref (position 139:37 139:40) Int (position 139:37 139:40))))
+          (error-type (position 139:45 139:50))))))
+    (var-def (position 141:5 141:25)
+      (variable (position 141:5 141:25) inf (position 141:11 141:14) (type
+        (value-type (position 141:5 141:10) float)) (expr
+        (binary-expr (position 141:17 141:24) /
+          (literal (position 141:17 141:20) 1)
+          (literal (position 141:21 141:24) 0)))))
+    (var-def (position 142:5 142:26)
+      (variable (position 142:5 142:26) infAny (position 142:13 142:19) (type
+        (value-type (position 142:5 142:12) anydata)) (expr
+        (simple-var-ref (position 142:22 142:25) inf (position 142:22 142:25)))))
+    (expression-stmt (position 143:5 143:52)
+      (invocation (position 143:5 143:51) io (position 143:5 143:7) println (position 143:8 143:15) (
+        (type-test-expr is (position 143:16 143:50)
+          (invocation (position 143:16 143:41) lang.value (position 143:16 143:41) cloneWithType (position 143:23 143:36) (
+            (simple-var-ref (position 143:16 143:22) infAny (position 143:16 143:22))
+            (simple-var-ref (position 143:37 143:40) Int (position 143:37 143:40))))
+          (error-type (position 143:45 143:50))))))
+    (return (position 145:5 145:12)
+      (literal (position 145:5 145:12) <nil>))
   )
 )

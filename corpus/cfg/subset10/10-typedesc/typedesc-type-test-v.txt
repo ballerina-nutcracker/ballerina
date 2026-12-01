@@ -1,193 +1,191 @@
 (main
   (bb0 () ()
-    (var-def (position 33:5 33:28)
-      (variable (position 33:5 33:28) ti (position 33:19 33:21) (type
-        (constrained-type (position 33:5 33:18)
-          (value-type (position 33:5 33:18) typedesc)
-          (value-type (position 33:14 33:17) int))) (expr
-        (typedesc-expr (position 33:24 33:27)
-          (value-type (position 33:24 33:27) int)))))
-    (var-def (position 34:5 34:24)
-      (variable (position 34:5 34:24) tt (position 34:17 34:19) (type
-        (constrained-type (position 34:5 34:16)
-          (value-type (position 34:5 34:16) typedesc)
-          (user-defined-type (position 34:14 34:15) T (position 34:14 34:15)))) (expr
-        (simple-var-ref (position 34:22 34:23) T (position 34:22 34:23)))))
-    (var-def (position 35:5 35:32)
-      (variable (position 35:5 35:32) ta (position 35:23 35:25) (type
-        (constrained-type (position 35:5 35:22)
-          (value-type (position 35:5 35:22) typedesc)
-          (value-type (position 35:14 35:21) anydata))) (expr
-        (typedesc-expr (position 35:28 35:31)
-          (value-type (position 35:28 35:31) int)))))
-    (var-def (position 36:5 36:40)
-      (variable (position 36:5 36:40) tu (position 36:23 36:25) (type
-        (constrained-type (position 36:5 36:22)
-          (value-type (position 36:5 36:22) typedesc)
-          (value-type (position 36:14 36:21) anydata))) (expr
-        (simple-var-ref (position 36:28 36:39) IntOrString (position 36:28 36:39)))))
-    (expression-stmt (position 38:5 38:37)
-      (invocation (position 38:5 38:36) io (position 38:5 38:7) println (position 38:8 38:15) (
-        (type-test-expr is (position 38:16 38:35)
-          (simple-var-ref (position 38:16 38:18) ti (position 38:16 38:18))
-          (constrained-type (position 38:22 38:35)
-            (value-type (position 38:22 38:35) typedesc)
-            (value-type (position 38:31 38:34) int))))))
-    (expression-stmt (position 39:5 39:41)
-      (invocation (position 39:5 39:40) io (position 39:5 39:7) println (position 39:8 39:15) (
-        (type-test-expr is (position 39:16 39:39)
-          (simple-var-ref (position 39:16 39:18) ti (position 39:16 39:18))
-          (constrained-type (position 39:22 39:39)
-            (value-type (position 39:22 39:39) typedesc)
-            (value-type (position 39:31 39:38) anydata))))))
-    (expression-stmt (position 40:5 40:44)
-      (invocation (position 40:5 40:43) io (position 40:5 40:7) println (position 40:8 40:15) (
-        (type-test-expr is (position 40:16 40:42)
+    (var-def (position 35:5 35:28)
+      (variable (position 35:5 35:28) ti (position 35:19 35:21) (type
+        (constrained-type (position 35:5 35:18)
+          (value-type (position 35:5 35:18) typedesc)
+          (value-type (position 35:14 35:17) int))) (expr
+        (simple-var-ref (position 35:24 35:27) Int (position 35:24 35:27)))))
+    (var-def (position 36:5 36:24)
+      (variable (position 36:5 36:24) tt (position 36:17 36:19) (type
+        (constrained-type (position 36:5 36:16)
+          (value-type (position 36:5 36:16) typedesc)
+          (user-defined-type (position 36:14 36:15) T (position 36:14 36:15)))) (expr
+        (simple-var-ref (position 36:22 36:23) T (position 36:22 36:23)))))
+    (var-def (position 37:5 37:32)
+      (variable (position 37:5 37:32) ta (position 37:23 37:25) (type
+        (constrained-type (position 37:5 37:22)
+          (value-type (position 37:5 37:22) typedesc)
+          (value-type (position 37:14 37:21) anydata))) (expr
+        (simple-var-ref (position 37:28 37:31) Int (position 37:28 37:31)))))
+    (var-def (position 38:5 38:40)
+      (variable (position 38:5 38:40) tu (position 38:23 38:25) (type
+        (constrained-type (position 38:5 38:22)
+          (value-type (position 38:5 38:22) typedesc)
+          (value-type (position 38:14 38:21) anydata))) (expr
+        (simple-var-ref (position 38:28 38:39) IntOrString (position 38:28 38:39)))))
+    (expression-stmt (position 40:5 40:37)
+      (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (type-test-expr is (position 40:16 40:35)
           (simple-var-ref (position 40:16 40:18) ti (position 40:16 40:18))
-          (constrained-type (position 40:22 40:42)
-            (value-type (position 40:22 40:42) typedesc)
-            (union-type (position 40:31 40:41)
-              (value-type (position 40:31 40:34) int)
-              (value-type (position 40:35 40:41) string)))))))
-    (expression-stmt (position 41:5 41:32)
-      (invocation (position 41:5 41:31) io (position 41:5 41:7) println (position 41:8 41:15) (
-        (type-test-expr is (position 41:16 41:30)
+          (constrained-type (position 40:22 40:35)
+            (value-type (position 40:22 40:35) typedesc)
+            (value-type (position 40:31 40:34) int))))))
+    (expression-stmt (position 41:5 41:41)
+      (invocation (position 41:5 41:40) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (type-test-expr is (position 41:16 41:39)
           (simple-var-ref (position 41:16 41:18) ti (position 41:16 41:18))
-          (value-type (position 41:22 41:30) typedesc)))))
-    (expression-stmt (position 42:5 42:40)
-      (invocation (position 42:5 42:39) io (position 42:5 42:7) println (position 42:8 42:15) (
-        (type-test-expr is (position 42:16 42:38)
+          (constrained-type (position 41:22 41:39)
+            (value-type (position 41:22 41:39) typedesc)
+            (value-type (position 41:31 41:38) anydata))))))
+    (expression-stmt (position 42:5 42:44)
+      (invocation (position 42:5 42:43) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (type-test-expr is (position 42:16 42:42)
           (simple-var-ref (position 42:16 42:18) ti (position 42:16 42:18))
-          (constrained-type (position 42:22 42:38)
-            (value-type (position 42:22 42:38) typedesc)
-            (value-type (position 42:31 42:37) string))))))
-    (expression-stmt (position 43:5 43:37)
-      (invocation (position 43:5 43:36) io (position 43:5 43:7) println (position 43:8 43:15) (
-        (type-test-expr is (position 43:16 43:35)
-          (simple-var-ref (position 43:16 43:18) ta (position 43:16 43:18))
-          (constrained-type (position 43:22 43:35)
-            (value-type (position 43:22 43:35) typedesc)
-            (value-type (position 43:31 43:34) int))))))
+          (constrained-type (position 42:22 42:42)
+            (value-type (position 42:22 42:42) typedesc)
+            (union-type (position 42:31 42:41)
+              (value-type (position 42:31 42:34) int)
+              (value-type (position 42:35 42:41) string)))))))
+    (expression-stmt (position 43:5 43:32)
+      (invocation (position 43:5 43:31) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (type-test-expr is (position 43:16 43:30)
+          (simple-var-ref (position 43:16 43:18) ti (position 43:16 43:18))
+          (value-type (position 43:22 43:30) typedesc)))))
     (expression-stmt (position 44:5 44:40)
       (invocation (position 44:5 44:39) io (position 44:5 44:7) println (position 44:8 44:15) (
         (type-test-expr is (position 44:16 44:38)
-          (simple-var-ref (position 44:16 44:18) ta (position 44:16 44:18))
+          (simple-var-ref (position 44:16 44:18) ti (position 44:16 44:18))
           (constrained-type (position 44:22 44:38)
             (value-type (position 44:22 44:38) typedesc)
             (value-type (position 44:31 44:37) string))))))
-    (expression-stmt (position 45:5 45:35)
-      (invocation (position 45:5 45:34) io (position 45:5 45:7) println (position 45:8 45:15) (
-        (type-test-expr is (position 45:16 45:33)
-          (simple-var-ref (position 45:16 45:18) tt (position 45:16 45:18))
-          (constrained-type (position 45:22 45:33)
-            (value-type (position 45:22 45:33) typedesc)
-            (user-defined-type (position 45:31 45:32) T (position 45:31 45:32)))))))
-    (expression-stmt (position 46:5 46:53)
-      (invocation (position 46:5 46:52) io (position 46:5 46:7) println (position 46:8 46:15) (
-        (type-test-expr is (position 46:16 46:51)
-          (simple-var-ref (position 46:16 46:18) tt (position 46:16 46:18))
-          (constrained-type (position 46:22 46:51)
-            (value-type (position 46:22 46:51) typedesc)
-            (record-type (position 46:31 46:50)
-              (field (position 46:41 46:47) v
-                (value-type (position 46:41 46:44) int))))))))
-    (expression-stmt (position 47:5 47:56)
-      (invocation (position 47:5 47:55) io (position 47:5 47:7) println (position 47:8 47:15) (
-        (type-test-expr is (position 47:16 47:54)
+    (expression-stmt (position 45:5 45:37)
+      (invocation (position 45:5 45:36) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (type-test-expr is (position 45:16 45:35)
+          (simple-var-ref (position 45:16 45:18) ta (position 45:16 45:18))
+          (constrained-type (position 45:22 45:35)
+            (value-type (position 45:22 45:35) typedesc)
+            (value-type (position 45:31 45:34) int))))))
+    (expression-stmt (position 46:5 46:40)
+      (invocation (position 46:5 46:39) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (type-test-expr is (position 46:16 46:38)
+          (simple-var-ref (position 46:16 46:18) ta (position 46:16 46:18))
+          (constrained-type (position 46:22 46:38)
+            (value-type (position 46:22 46:38) typedesc)
+            (value-type (position 46:31 46:37) string))))))
+    (expression-stmt (position 47:5 47:35)
+      (invocation (position 47:5 47:34) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (type-test-expr is (position 47:16 47:33)
           (simple-var-ref (position 47:16 47:18) tt (position 47:16 47:18))
-          (constrained-type (position 47:22 47:54)
-            (value-type (position 47:22 47:54) typedesc)
-            (record-type (position 47:31 47:53)
-              (field (position 47:41 47:50) v
-                (value-type (position 47:41 47:47) string))))))))
-    (expression-stmt (position 48:5 48:37)
-      (invocation (position 48:5 48:36) io (position 48:5 48:7) println (position 48:8 48:15) (
-        (type-test-expr is (position 48:16 48:35)
-          (simple-var-ref (position 48:16 48:18) tu (position 48:16 48:18))
-          (constrained-type (position 48:22 48:35)
-            (value-type (position 48:22 48:35) typedesc)
-            (value-type (position 48:31 48:34) int))))))
-    (expression-stmt (position 49:5 49:45)
-      (invocation (position 49:5 49:44) io (position 49:5 49:7) println (position 49:8 49:15) (
-        (type-test-expr is (position 49:16 49:43)
-          (simple-var-ref (position 49:16 49:18) tu (position 49:16 49:18))
-          (constrained-type (position 49:22 49:43)
-            (value-type (position 49:22 49:43) typedesc)
-            (user-defined-type (position 49:31 49:42) IntOrString (position 49:31 49:42)))))))
-    (var-def (position 51:5 51:30)
-      (variable (position 51:5 51:30) tn (position 51:20 51:22) (type
-        (constrained-type (position 51:5 51:19)
-          (value-type (position 51:5 51:19) typedesc)
-          (user-defined-type (position 51:14 51:18) Node (position 51:14 51:18)))) (expr
-        (simple-var-ref (position 51:25 51:29) Node (position 51:25 51:29)))))
-    (expression-stmt (position 52:5 52:38)
-      (invocation (position 52:5 52:37) io (position 52:5 52:7) println (position 52:8 52:15) (
-        (type-test-expr is (position 52:16 52:36)
-          (simple-var-ref (position 52:16 52:18) tn (position 52:16 52:18))
-          (constrained-type (position 52:22 52:36)
-            (value-type (position 52:22 52:36) typedesc)
-            (user-defined-type (position 52:31 52:35) Node (position 52:31 52:35)))))))
-    (expression-stmt (position 53:5 53:37)
-      (invocation (position 53:5 53:36) io (position 53:5 53:7) println (position 53:8 53:15) (
-        (type-test-expr is (position 53:16 53:35)
-          (simple-var-ref (position 53:16 53:18) tn (position 53:16 53:18))
-          (constrained-type (position 53:22 53:35)
-            (value-type (position 53:22 53:35) typedesc)
-            (value-type (position 53:31 53:34) int))))))
-    (var-def (position 55:5 55:29)
-      (variable (position 55:5 55:29) tf (position 55:19 55:21) (type
-        (constrained-type (position 55:5 55:18)
-          (value-type (position 55:5 55:18) typedesc)
-          (value-type (position 55:14 55:17) int))) (expr
-        (simple-var-ref (position 55:24 55:28) Five (position 55:24 55:28)))))
-    (expression-stmt (position 56:5 56:35)
-      (invocation (position 56:5 56:34) io (position 56:5 56:7) println (position 56:8 56:15) (
-        (type-test-expr is (position 56:16 56:33)
-          (simple-var-ref (position 56:16 56:18) tf (position 56:16 56:18))
-          (constrained-type (position 56:22 56:33)
-            (value-type (position 56:22 56:33) typedesc)
-            (finite-type (position 56:31 56:32)
-              (literal (position 56:31 56:32) 5)))))))
-    (expression-stmt (position 57:5 57:35)
-      (invocation (position 57:5 57:34) io (position 57:5 57:7) println (position 57:8 57:15) (
-        (type-test-expr is (position 57:16 57:33)
-          (simple-var-ref (position 57:16 57:18) tf (position 57:16 57:18))
-          (constrained-type (position 57:22 57:33)
-            (value-type (position 57:22 57:33) typedesc)
-            (finite-type (position 57:31 57:32)
-              (literal (position 57:31 57:32) 6)))))))
-    (var-def (position 59:5 59:16)
-      (variable (position 59:5 59:16) a (position 59:9 59:10) (type
-        (value-type (position 59:5 59:8) any)) (expr
-        (simple-var-ref (position 59:13 59:15) ti (position 59:13 59:15)))))
-    (expression-stmt (position 60:5 60:36)
-      (invocation (position 60:5 60:35) io (position 60:5 60:7) println (position 60:8 60:15) (
-        (type-test-expr is (position 60:16 60:34)
-          (simple-var-ref (position 60:16 60:17) a (position 60:16 60:17))
-          (constrained-type (position 60:21 60:34)
-            (value-type (position 60:21 60:34) typedesc)
-            (value-type (position 60:30 60:33) int))))))
-    (expression-stmt (position 61:5 61:31)
-      (invocation (position 61:5 61:30) io (position 61:5 61:7) println (position 61:8 61:15) (
-        (type-test-expr is (position 61:16 61:29)
-          (simple-var-ref (position 61:16 61:17) a (position 61:16 61:17))
-          (value-type (position 61:21 61:29) readonly)))))
-    (var-def (position 63:5 63:48)
-      (variable (position 63:5 63:48) narrowed (position 63:19 63:27) (type
-        (constrained-type (position 63:5 63:18)
-          (value-type (position 63:5 63:18) typedesc)
-          (value-type (position 63:14 63:17) int))) (expr
-        (type-conversion-expr (position 63:30 63:47)
-          (simple-var-ref (position 63:45 63:47) ta (position 63:45 63:47))
-          (constrained-type (position 63:31 63:44)
-            (value-type (position 63:31 63:44) typedesc)
-            (value-type (position 63:40 63:43) int))))))
-    (expression-stmt (position 64:5 64:43)
-      (invocation (position 64:5 64:42) io (position 64:5 64:7) println (position 64:8 64:15) (
-        (type-test-expr is (position 64:16 64:41)
-          (simple-var-ref (position 64:16 64:24) narrowed (position 64:16 64:24))
-          (constrained-type (position 64:28 64:41)
-            (value-type (position 64:28 64:41) typedesc)
-            (value-type (position 64:37 64:40) int))))))
+          (constrained-type (position 47:22 47:33)
+            (value-type (position 47:22 47:33) typedesc)
+            (user-defined-type (position 47:31 47:32) T (position 47:31 47:32)))))))
+    (expression-stmt (position 48:5 48:53)
+      (invocation (position 48:5 48:52) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:51)
+          (simple-var-ref (position 48:16 48:18) tt (position 48:16 48:18))
+          (constrained-type (position 48:22 48:51)
+            (value-type (position 48:22 48:51) typedesc)
+            (record-type (position 48:31 48:50)
+              (field (position 48:41 48:47) v
+                (value-type (position 48:41 48:44) int))))))))
+    (expression-stmt (position 49:5 49:56)
+      (invocation (position 49:5 49:55) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (type-test-expr is (position 49:16 49:54)
+          (simple-var-ref (position 49:16 49:18) tt (position 49:16 49:18))
+          (constrained-type (position 49:22 49:54)
+            (value-type (position 49:22 49:54) typedesc)
+            (record-type (position 49:31 49:53)
+              (field (position 49:41 49:50) v
+                (value-type (position 49:41 49:47) string))))))))
+    (expression-stmt (position 50:5 50:37)
+      (invocation (position 50:5 50:36) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (type-test-expr is (position 50:16 50:35)
+          (simple-var-ref (position 50:16 50:18) tu (position 50:16 50:18))
+          (constrained-type (position 50:22 50:35)
+            (value-type (position 50:22 50:35) typedesc)
+            (value-type (position 50:31 50:34) int))))))
+    (expression-stmt (position 51:5 51:45)
+      (invocation (position 51:5 51:44) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (type-test-expr is (position 51:16 51:43)
+          (simple-var-ref (position 51:16 51:18) tu (position 51:16 51:18))
+          (constrained-type (position 51:22 51:43)
+            (value-type (position 51:22 51:43) typedesc)
+            (user-defined-type (position 51:31 51:42) IntOrString (position 51:31 51:42)))))))
+    (var-def (position 53:5 53:30)
+      (variable (position 53:5 53:30) tn (position 53:20 53:22) (type
+        (constrained-type (position 53:5 53:19)
+          (value-type (position 53:5 53:19) typedesc)
+          (user-defined-type (position 53:14 53:18) Node (position 53:14 53:18)))) (expr
+        (simple-var-ref (position 53:25 53:29) Node (position 53:25 53:29)))))
+    (expression-stmt (position 54:5 54:38)
+      (invocation (position 54:5 54:37) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (type-test-expr is (position 54:16 54:36)
+          (simple-var-ref (position 54:16 54:18) tn (position 54:16 54:18))
+          (constrained-type (position 54:22 54:36)
+            (value-type (position 54:22 54:36) typedesc)
+            (user-defined-type (position 54:31 54:35) Node (position 54:31 54:35)))))))
+    (expression-stmt (position 55:5 55:37)
+      (invocation (position 55:5 55:36) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (type-test-expr is (position 55:16 55:35)
+          (simple-var-ref (position 55:16 55:18) tn (position 55:16 55:18))
+          (constrained-type (position 55:22 55:35)
+            (value-type (position 55:22 55:35) typedesc)
+            (value-type (position 55:31 55:34) int))))))
+    (var-def (position 57:5 57:29)
+      (variable (position 57:5 57:29) tf (position 57:19 57:21) (type
+        (constrained-type (position 57:5 57:18)
+          (value-type (position 57:5 57:18) typedesc)
+          (value-type (position 57:14 57:17) int))) (expr
+        (simple-var-ref (position 57:24 57:28) Five (position 57:24 57:28)))))
+    (expression-stmt (position 58:5 58:35)
+      (invocation (position 58:5 58:34) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (type-test-expr is (position 58:16 58:33)
+          (simple-var-ref (position 58:16 58:18) tf (position 58:16 58:18))
+          (constrained-type (position 58:22 58:33)
+            (value-type (position 58:22 58:33) typedesc)
+            (finite-type (position 58:31 58:32)
+              (literal (position 58:31 58:32) 5)))))))
+    (expression-stmt (position 59:5 59:35)
+      (invocation (position 59:5 59:34) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (type-test-expr is (position 59:16 59:33)
+          (simple-var-ref (position 59:16 59:18) tf (position 59:16 59:18))
+          (constrained-type (position 59:22 59:33)
+            (value-type (position 59:22 59:33) typedesc)
+            (finite-type (position 59:31 59:32)
+              (literal (position 59:31 59:32) 6)))))))
+    (var-def (position 61:5 61:16)
+      (variable (position 61:5 61:16) a (position 61:9 61:10) (type
+        (value-type (position 61:5 61:8) any)) (expr
+        (simple-var-ref (position 61:13 61:15) ti (position 61:13 61:15)))))
+    (expression-stmt (position 62:5 62:36)
+      (invocation (position 62:5 62:35) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (type-test-expr is (position 62:16 62:34)
+          (simple-var-ref (position 62:16 62:17) a (position 62:16 62:17))
+          (constrained-type (position 62:21 62:34)
+            (value-type (position 62:21 62:34) typedesc)
+            (value-type (position 62:30 62:33) int))))))
+    (expression-stmt (position 63:5 63:31)
+      (invocation (position 63:5 63:30) io (position 63:5 63:7) println (position 63:8 63:15) (
+        (type-test-expr is (position 63:16 63:29)
+          (simple-var-ref (position 63:16 63:17) a (position 63:16 63:17))
+          (value-type (position 63:21 63:29) readonly)))))
+    (var-def (position 65:5 65:48)
+      (variable (position 65:5 65:48) narrowed (position 65:19 65:27) (type
+        (constrained-type (position 65:5 65:18)
+          (value-type (position 65:5 65:18) typedesc)
+          (value-type (position 65:14 65:17) int))) (expr
+        (type-conversion-expr (position 65:30 65:47)
+          (simple-var-ref (position 65:45 65:47) ta (position 65:45 65:47))
+          (constrained-type (position 65:31 65:44)
+            (value-type (position 65:31 65:44) typedesc)
+            (value-type (position 65:40 65:43) int))))))
+    (expression-stmt (position 66:5 66:43)
+      (invocation (position 66:5 66:42) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (type-test-expr is (position 66:16 66:41)
+          (simple-var-ref (position 66:16 66:24) narrowed (position 66:16 66:24))
+          (constrained-type (position 66:28 66:41)
+            (value-type (position 66:28 66:41) typedesc)
+            (value-type (position 66:37 66:40) int))))))
   )
 )

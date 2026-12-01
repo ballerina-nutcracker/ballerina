@@ -1,7 +1,7 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: incompatible type: expected int, got typedesc<int>
-  --> typedesc-expr-e.bal:18:14
+  --> typedesc-expr-e.bal:20:14
    |
-18 |     int td = int; // @error
+20 |     int td = Int; // @error
    |              ^^^

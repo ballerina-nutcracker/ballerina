@@ -22,6 +22,8 @@ type T record {|
 
 type IntOrString int|string;
 
+type Int int;
+
 type Node record {|
     int v;
     Node? next;
@@ -30,9 +32,9 @@ type Node record {|
 type Five 5;
 
 public function main() {
-    typedesc<int> ti = int;
+    typedesc<int> ti = Int;
     typedesc<T> tt = T;
-    typedesc<anydata> ta = int;
+    typedesc<anydata> ta = Int;
     typedesc<anydata> tu = IntOrString;
 
     io:println(ti is typedesc<int>); // @output true

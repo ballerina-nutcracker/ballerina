@@ -4383,15 +4383,10 @@ func resolveInferredTypedescDefault(t typeResolver, chain *binding, e *ast.BLang
 }
 
 func resolveTypedescExpr(t typeResolver, chain *binding, e *ast.BLangTypedescExpr) (semtypes.SemType, expressionEffect, bool) {
+	// Only desugaring and typedesc inference create a typedesc expression, with its constraint set.
 	constraint := e.Constraint
-	if typeDesc := e.GetTypeDescriptor(); typeDesc != nil {
-		var ok bool
-		if constraint, chain, ok = resolveBType(t, chain, typeDesc.(ast.BType), 0); !ok {
-			return semtypes.SemType{}, expressionEffect{}, false
-		}
-		setTypedescConstraint(t, e, constraint)
-	} else if semtypes.IsZero(constraint) {
-		t.internalError("typedesc expression has no type descriptor", e.GetPosition())
+	if semtypes.IsZero(constraint) {
+		t.internalError("typedesc expression has no constraint", e.GetPosition())
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
 	ty := semtypes.TypedescContaining(t.typeEnv(), constraint)

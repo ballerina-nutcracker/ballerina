@@ -2,30 +2,29 @@
 )
 (explicitTypedesc
   (bb0 () ()
-    (return (position 24:5 24:27)
-      (invocation (position 24:12 24:26) baz (position 24:12 24:15) (
-        (literal (position 24:16 24:17) 1)
-        (typedesc-expr (position 24:19 24:25)
-          (value-type (position 24:19 24:25) string)))))
+    (return (position 26:5 26:24)
+      (invocation (position 26:12 26:23) baz (position 26:12 26:15) (
+        (literal (position 26:16 26:17) 1)
+        (simple-var-ref (position 26:19 26:22) Str (position 26:19 26:22)))))
   )
 )
 (inferredTypedesc
   (bb0 () ()
-    (var-def (position 28:5 28:24)
-      (variable (position 28:5 28:24) value (position 28:9 28:14) (type
-        (value-type (position 28:5 28:8) int)) (expr
-        (invocation (position 28:17 28:23) baz (position 28:17 28:20) (
-          (literal (position 28:21 28:22) 2)
-          (typedesc-expr (position 28:17 28:23)))))))
-    (return (position 29:5 29:18)
-      (simple-var-ref (position 29:12 29:17) value (position 29:12 29:17)))
+    (var-def (position 30:5 30:24)
+      (variable (position 30:5 30:24) value (position 30:9 30:14) (type
+        (value-type (position 30:5 30:8) int)) (expr
+        (invocation (position 30:17 30:23) baz (position 30:17 30:20) (
+          (literal (position 30:21 30:22) 2)
+          (typedesc-expr (position 30:17 30:23)))))))
+    (return (position 31:5 31:18)
+      (simple-var-ref (position 31:12 31:17) value (position 31:12 31:17)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt (position 33:5 33:28)
-      (invocation (position 33:5 33:27) io (position 33:5 33:7) println (position 33:8 33:15) (
-        (literal (position 33:16 33:26) declared))))
+    (expression-stmt (position 35:5 35:28)
+      (invocation (position 35:5 35:27) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (literal (position 35:16 35:26) declared))))
   )
 )
 (untyped

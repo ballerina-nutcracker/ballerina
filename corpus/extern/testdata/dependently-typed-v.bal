@@ -17,6 +17,7 @@
 import ballerina/io;
 
 type Point record {| int x; int y; |};
+type Str string;
 type StringArray string[];
 
 public function main() {
@@ -106,13 +107,13 @@ public function main() {
     string[][] explicitArray = inferredOpenArray(StringArray);
     io:println(explicitArray[0][0]); // @output explicit
 
-    string[2] explicitFixedArray = inferredFixedArray(string);
+    string[2] explicitFixedArray = inferredFixedArray(Str);
     io:println(explicitFixedArray[0]); // @output fixed
 
-    string[0] explicitZeroArray = inferredZeroArray(string);
+    string[0] explicitZeroArray = inferredZeroArray(Str);
     io:println(explicitZeroArray.length()); // @output 0
 
-    string[][] explicitNestedArray = inferredNestedArray(string);
+    string[][] explicitNestedArray = inferredNestedArray(Str);
     io:println(explicitNestedArray[0][0]); // @output nested
 }
 

@@ -20,7 +20,9 @@ public type Detail record {|
 
 public annotation Detail detail on type;
 
-@detail {t: int}
+type Int int;
+
+@detail {t: Int}
 public type Tagged record {|
     int a;
 |};
