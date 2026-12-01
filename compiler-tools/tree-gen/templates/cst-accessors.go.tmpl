@@ -18,6 +18,8 @@
 
 package cst
 
+import "github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
+
 // NodeType is the concrete node shape of a kind: one constant per node of nodes.json, plus
 // tokens, lists and kinds that are no node.
 type NodeType uint8
@@ -49,7 +51,7 @@ var slotCounts = [NONE + 1]uint8{
 // TypeNone for NONE and for kinds that are no node of the tree.
 func TypeOf(kind SyntaxKind) NodeType {
 	switch {
-	case isTokenKind(kind):
+	case raw.IsTokenKind(kind):
 		return TypeToken
 	case kind == LIST:
 		return TypeList
@@ -66,16 +68,3 @@ func Get{{$n.Short}}{{.Name}}(u *Unit, n Node) Node {
 	return u.child(n, {{.Index}})
 }
 {{end}}{{end}}{{end}}
-{{- range .CSTNodes}}
-// {{.Constructor}} creates a {{.Name}}.
-func (b *Builder) {{.Constructor}}({{if not .Kind}}kind SyntaxKind, {{end}}{{range $i, $p := .Params}}{{if $i}}, {{end}}{{$p.Name}}{{end}} TransientNode) TransientNode {
-	return b.node({{if .Kind}}{{.Kind}}{{else}}kind{{end}}, {{.TypeConst}}{{range .Params}}, {{.Name}}{{end}})
-}
-{{end}}
-{{- range .CSTNodes}}{{$n := .}}{{range .Attributes}}
-// {{$n.Short}}{{.Name}} returns slot {{.Index}} of a transient {{$n.Name}}.
-func (b *Builder) {{$n.Short}}{{.Name}}(n TransientNode) TransientNode {
-	assertBuilderType(n, {{$n.TypeConst}})
-	return b.child(n, {{.Index}})
-}
-{{end}}{{end}}
