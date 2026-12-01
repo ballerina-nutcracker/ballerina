@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get foo() returns int }, got client object { public resource function get foo() returns string }
+  --> resource-path-class2-e.bal:29:11
+   |
+29 |     T t = d; // @error
+   |           ^
