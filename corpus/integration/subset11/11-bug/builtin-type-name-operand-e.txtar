@@ -1,0 +1,49 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:25:31
+   |
+25 |     typedesc<anydata> _ = c ? int : a; // @error
+   |                               ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:26:35
+   |
+26 |     typedesc<anydata> _ = c ? a : string; // @error
+   |                                   ^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:27:31
+   |
+27 |     typedesc<anydata> _ = c ? int : string; // @error
+   |                               ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:27:37
+   |
+27 |     typedesc<anydata> _ = c ? int : string; // @error
+   |                                     ^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:28:31
+   |
+28 |     typedesc<anydata> _ = c ? int:string; // @error
+   |                               ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:28:35
+   |
+28 |     typedesc<anydata> _ = c ? int:string; // @error
+   |                                   ^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:29:31
+   |
+29 |     typedesc<anydata> _ = c ? boolean:decimal; // @error
+   |                               ^^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-operand-e.bal:29:39
+   |
+29 |     typedesc<anydata> _ = c ? boolean:decimal; // @error
+   |                                       ^^^^^^^

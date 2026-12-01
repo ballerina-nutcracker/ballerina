@@ -490,11 +490,6 @@ func validateLambdaFunction(cx scope.Context, e *ast.BLangLambdaFunction, expect
 }
 
 func validateTypedescExpr(cx scope.Context, e *ast.BLangTypedescExpr, expected semtypes.SemType) (scope.Facts, bool) {
-	if td := e.GetTypeDescriptor(); td != nil {
-		if !dispatchTypeDesc(cx, td) {
-			return scope.NoFacts, false
-		}
-	}
 	f := scope.FactsOfType(cx, e)
 	if !validateResolvedType(cx, e, expected) {
 		return f, false

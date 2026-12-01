@@ -193,7 +193,7 @@ Every accessor except `head` binds the response payload exactly as its remote co
 
 ```ballerina
 Album album = check c->/albums/[42];                       // bound from the JSON body
-string text = check c->/albums/[42](targetType = string);  // explicit target
+Album explicit = check c->/albums/[42](targetType = Album);  // explicit target
 http:Response raw = check c->/albums/[42];                 // the raw response
 ```
 

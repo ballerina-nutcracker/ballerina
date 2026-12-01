@@ -1279,24 +1279,12 @@ func generateMultipleWaitAction(ctx context, curBB *bir.BIRBasicBlock, action *a
 
 func typedescExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangTypedescExpr) (expressionEffect, bool) {
 	resultOperand := ctx.addTempVar(expr.Type())
-	td := newTypeDescValue(ctx, expr.Constraint, expr.GetTypeDescriptor())
+	td := values.NewTypeDescWithFieldAnnotations(ctx.typeEnv(), expr.Constraint, nil, nil)
 	curBB.Instructions = append(curBB.Instructions, bir.NewConstantLoad(resultOperand, td, ctx.function().loc(expr.GetPosition())))
 	return expressionEffect{
 		result: resultOperand,
 		block:  curBB,
 	}, true
-}
-
-// newTypeDescValue builds the runtime typedesc for constraint, carrying the
-// annotations the compiler environment holds for the type it denotes. Only a
-// reference to a named type can carry annotations.
-func newTypeDescValue(ctx context, constraint semtypes.SemType, typeDesc ast.TypeDescriptor) *values.TypeDesc {
-	udt, ok := typeDesc.(*ast.BLangUserDefinedType)
-	if !ok || !ast.SymbolIsSet(udt) {
-		return values.NewTypeDescWithFieldAnnotations(ctx.typeEnv(), constraint, nil, nil)
-	}
-	symRef := udt.Symbol()
-	return values.NewTypeDescWithFieldAnnotations(ctx.typeEnv(), constraint, ctx.compilerContext().SymbolAnnotationValues(symRef), ctx.compilerContext().RecordFieldAnnotationValues(symRef))
 }
 
 func annotAccessExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangAnnotAccessExpr) (expressionEffect, bool) {

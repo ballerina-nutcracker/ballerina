@@ -15,30 +15,33 @@
 // specific language governing permissions and limitations
 // under the License.
 
+type Int int;
+
 function probe() {
-    typedesc<int> t = int;
+    typedesc<int> t = Int;
     _ = t.@missing; // @error undefined annotation must not panic
 }
 -- ast --
 (package (position unknown)
-  (function (position 1:1 21:1) probe (position 17:10 17:15) () (
+  (type-definition (position 1:1 18:1) Int (position 17:6 17:10)
+    (value-type (position 17:10 17:13) int))
+  (function (position 18:1 23:1) probe (position 19:10 19:15) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 17:18 21:1)
-      (var-def (position 18:1 19:1)
-        (variable (position 18:1 19:1) t (position 18:19 18:21) (type
-          (constrained-type (position 18:1 18:19)
-            (value-type (position 18:1 18:19) typedesc)
-            (value-type (position 18:14 18:17) int))) (expr
-          (typedesc-expr (position 18:23 18:26)
-            (value-type (position 18:23 18:26) int)))))
-      (assignment (position 19:1 20:1)
-        (wildcard-binding-pattern (position 19:1 19:7))
-        (annot-access-expr (position 19:9 19:19) missing (position 19:12 19:19)
-          (simple-var-ref (position 19:9 19:10) t (position 19:9 19:10)))))))
+    (block-function-body (position 19:18 23:1)
+      (var-def (position 20:1 21:1)
+        (variable (position 20:1 21:1) t (position 20:19 20:21) (type
+          (constrained-type (position 20:1 20:19)
+            (value-type (position 20:1 20:19) typedesc)
+            (value-type (position 20:14 20:17) int))) (expr
+          (simple-var-ref (position 20:23 20:26) Int (position 20:23 20:26)))))
+      (assignment (position 21:1 22:1)
+        (wildcard-binding-pattern (position 21:1 21:7))
+        (annot-access-expr (position 21:9 21:19) missing (position 21:12 21:19)
+          (simple-var-ref (position 21:9 21:10) t (position 21:9 21:10)))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown annotation: missing
-  --> undefined-annotation-access-e.bal:19:9
+  --> undefined-annotation-access-e.bal:21:9
    |
-19 |     _ = t.@missing; // @error undefined annotation must not panic
+21 |     _ = t.@missing; // @error undefined annotation must not panic
    |         ^^^^^^^^^^

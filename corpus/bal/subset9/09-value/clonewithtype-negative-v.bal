@@ -16,6 +16,8 @@
 
 import ballerina/io;
 
+type Bool boolean;
+
 type Person record {|
     string name;
     int age;
@@ -36,7 +38,7 @@ type IntArray int[];
 public function main() returns error? {
     // string cannot convert to boolean
     anydata badBool = "true";
-    io:println(badBool.cloneWithType(boolean) is error); // @output true
+    io:println(badBool.cloneWithType(Bool) is error); // @output true
 
     // int array cannot convert to string array
     anydata badArr = [1, 2, 3];

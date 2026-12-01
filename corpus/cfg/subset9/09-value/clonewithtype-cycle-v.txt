@@ -15,16 +15,15 @@
         (simple-var-ref (position 23:5 23:6) m (position 23:5 23:6))
         (literal (position 23:7 23:13) self))
       (simple-var-ref (position 23:17 23:23) cyclic (position 23:17 23:23)))
-    (var-def (position 24:5 24:59)
-      (variable (position 24:5 24:59) r1 (position 24:19 24:21) (type
+    (var-def (position 24:5 24:52)
+      (variable (position 24:5 24:52) r1 (position 24:19 24:21) (type
         (union-type (position 24:5 24:18)
           (value-type (position 24:5 24:12) anydata)
           (error-type (position 24:13 24:18)))) (expr
-        (trap-expr (position 24:24 24:58)
-          (invocation (position 24:29 24:58) lang.value (position 24:29 24:58) cloneWithType (position 24:36 24:49) (
+        (trap-expr (position 24:24 24:51)
+          (invocation (position 24:29 24:51) lang.value (position 24:29 24:51) cloneWithType (position 24:36 24:49) (
             (simple-var-ref (position 24:29 24:35) cyclic (position 24:29 24:35))
-            (typedesc-expr (position 24:50 24:57)
-              (value-type (position 24:50 24:57) anydata))))))))
+            (typedesc-expr (position 24:29 24:51))))))))
     (expression-stmt (position 25:5 25:29)
       (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
         (type-test-expr is (position 25:16 25:27)
@@ -43,16 +42,15 @@
       (invocation (position 30:5 30:24) lang.array (position 30:5 30:24) push (position 30:9 30:13) (
         (simple-var-ref (position 30:5 30:8) arr (position 30:5 30:8))
         (simple-var-ref (position 30:14 30:23) cyclicArr (position 30:14 30:23)))))
-    (var-def (position 31:5 31:62)
-      (variable (position 31:5 31:62) r2 (position 31:19 31:21) (type
+    (var-def (position 31:5 31:55)
+      (variable (position 31:5 31:55) r2 (position 31:19 31:21) (type
         (union-type (position 31:5 31:18)
           (value-type (position 31:5 31:12) anydata)
           (error-type (position 31:13 31:18)))) (expr
-        (trap-expr (position 31:24 31:61)
-          (invocation (position 31:29 31:61) lang.value (position 31:29 31:61) cloneWithType (position 31:39 31:52) (
+        (trap-expr (position 31:24 31:54)
+          (invocation (position 31:29 31:54) lang.value (position 31:29 31:54) cloneWithType (position 31:39 31:52) (
             (simple-var-ref (position 31:29 31:38) cyclicArr (position 31:29 31:38))
-            (typedesc-expr (position 31:53 31:60)
-              (value-type (position 31:53 31:60) anydata))))))))
+            (typedesc-expr (position 31:29 31:54))))))))
     (expression-stmt (position 32:5 32:29)
       (invocation (position 32:5 32:28) io (position 32:5 32:7) println (position 32:8 32:15) (
         (type-test-expr is (position 32:16 32:27)
@@ -88,16 +86,15 @@
         (simple-var-ref (position 40:5 40:7) m2 (position 40:5 40:7))
         (literal (position 40:8 40:14) prev))
       (simple-var-ref (position 40:18 40:20) c1 (position 40:18 40:20)))
-    (var-def (position 41:5 41:55)
-      (variable (position 41:5 41:55) r3 (position 41:19 41:21) (type
+    (var-def (position 41:5 41:48)
+      (variable (position 41:5 41:48) r3 (position 41:19 41:21) (type
         (union-type (position 41:5 41:18)
           (value-type (position 41:5 41:12) anydata)
           (error-type (position 41:13 41:18)))) (expr
-        (trap-expr (position 41:24 41:54)
-          (invocation (position 41:29 41:54) lang.value (position 41:29 41:54) cloneWithType (position 41:32 41:45) (
+        (trap-expr (position 41:24 41:47)
+          (invocation (position 41:29 41:47) lang.value (position 41:29 41:47) cloneWithType (position 41:32 41:45) (
             (simple-var-ref (position 41:29 41:31) c1 (position 41:29 41:31))
-            (typedesc-expr (position 41:46 41:53)
-              (value-type (position 41:46 41:53) anydata))))))))
+            (typedesc-expr (position 41:29 41:47))))))))
     (expression-stmt (position 42:5 42:29)
       (invocation (position 42:5 42:28) io (position 42:5 42:7) println (position 42:8 42:15) (
         (type-test-expr is (position 42:16 42:27)
@@ -125,16 +122,15 @@
             (key (position 46:31 46:32)
               (literal (position 46:31 46:32) b))
             (simple-var-ref (position 46:34 46:40) shared (position 46:34 46:40)))))))
-    (var-def (position 47:5 47:56)
-      (variable (position 47:5 47:56) r4 (position 47:19 47:21) (type
+    (var-def (position 47:5 47:49)
+      (variable (position 47:5 47:49) r4 (position 47:19 47:21) (type
         (union-type (position 47:5 47:18)
           (value-type (position 47:5 47:12) anydata)
           (error-type (position 47:13 47:18)))) (expr
-        (trap-expr (position 47:24 47:55)
-          (invocation (position 47:29 47:55) lang.value (position 47:29 47:55) cloneWithType (position 47:33 47:46) (
+        (trap-expr (position 47:24 47:48)
+          (invocation (position 47:29 47:48) lang.value (position 47:29 47:48) cloneWithType (position 47:33 47:46) (
             (simple-var-ref (position 47:29 47:32) dag (position 47:29 47:32))
-            (typedesc-expr (position 47:47 47:54)
-              (value-type (position 47:47 47:54) anydata))))))))
+            (typedesc-expr (position 47:29 47:48))))))))
     (expression-stmt (position 48:5 48:29)
       (invocation (position 48:5 48:28) io (position 48:5 48:7) println (position 48:8 48:15) (
         (type-test-expr is (position 48:16 48:27)

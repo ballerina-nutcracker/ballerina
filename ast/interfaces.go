@@ -184,11 +184,6 @@ type GroupExpressionNode interface {
 	GetExpression() BLangExpression
 }
 
-type TypedescExpressionNode interface {
-	BLangExpression
-	GetTypeDescriptor() TypeDescriptor
-}
-
 type NamedArgNode interface {
 	BLangExpression
 	GetName() IdentifierNode

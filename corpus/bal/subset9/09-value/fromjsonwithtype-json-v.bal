@@ -19,34 +19,34 @@ import ballerina/io;
 public function main() returns error? {
     // scalar primitives to json.
     json strJson = "hello";
-    json strOut = check strJson.fromJsonWithType(json);
+    json strOut = check strJson.fromJsonWithType();
     io:println(strOut); // @output hello
 
     json intJson = 42;
-    json intOut = check intJson.fromJsonWithType(json);
+    json intOut = check intJson.fromJsonWithType();
     io:println(intOut); // @output 42
 
     json boolJson = true;
-    json boolOut = check boolJson.fromJsonWithType(json);
+    json boolOut = check boolJson.fromJsonWithType();
     io:println(boolOut); // @output true
 
     // json array to json (including null elements).
     json arr = [1, (), 3];
-    json arrOut = check arr.fromJsonWithType(json);
+    json arrOut = check arr.fromJsonWithType();
     io:println(arrOut); // @output [1,null,3]
 
     // json map to json.
     json m = {"a": 1, "b": ()};
-    json mapOut = check m.fromJsonWithType(json);
+    json mapOut = check m.fromJsonWithType();
     io:println(mapOut); // @output {"a":1,"b":null}
 
     // nested json to json.
     json nested = [[1, 2], [3, 4]];
-    json nestedOut = check nested.fromJsonWithType(json);
+    json nestedOut = check nested.fromJsonWithType();
     io:println(nestedOut); // @output [[1,2],[3,4]]
 
     json rec = {"items": [1, 2], "meta": {"n": 2}};
-    json recOut = check rec.fromJsonWithType(json);
+    json recOut = check rec.fromJsonWithType();
     io:println(recOut); // @output {"items":[1,2],"meta":{"n":2}}
     return;
 }
