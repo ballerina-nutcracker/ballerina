@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> remote-method-decl-default1-e.bal:26:43
+   |
+26 |     isolated remote function post(int x = count); // @error access of mutable variable
+   |                                           ^^^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> remote-method-decl-default1-e.bal:25:34
+   |
+25 |     remote function send(int x = "a"); // @error incompatible default value for parameter 'x'
+   |                                  ^^^
+
+error[SEMANTIC_ERROR]: invocation of a non-isolated function
+  --> remote-method-decl-default1-e.bal:27:42
+   |
+27 |     remote isolated function put(int x = next()); // @error invocation of a non-isolated function
+   |                                          ^^^^^^

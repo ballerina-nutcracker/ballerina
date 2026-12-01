@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> method-decl-default-isolated2-e.bal:21:40
+   |
+21 |     public isolated function n(int x = count); // @error access of mutable variable
+   |                                        ^^^^^

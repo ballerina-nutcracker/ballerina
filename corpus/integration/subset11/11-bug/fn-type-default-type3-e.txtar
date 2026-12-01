@@ -1,0 +1,61 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:18:23
+   |
+18 |     function (int x = "a") f; // @error incompatible default value for parameter 'x'
+   |                       ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:21:36
+   |
+21 | type N function (function (int x = "a") f); // @error incompatible default value for parameter 'x'
+   |                                    ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:24:23
+   |
+24 |     function (int x = "a") f; // @error incompatible default value for parameter 'x'
+   |                       ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:25:34
+   |
+25 |     function m(function (int x = "a") f); // @error incompatible default value for parameter 'x'
+   |                                  ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:29:23
+   |
+29 |     function (int x = "a")? f = (); // @error incompatible default value for parameter 'x'
+   |                       ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:32:34
+   |
+32 | function apply(function (int x = "a") f) { // @error incompatible default value for parameter 'x'
+   |                                  ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:36:44
+   |
+36 | function make() returns (function (int x = "a"))? { // @error incompatible default value for parameter 'x'
+   |                                            ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:42:23
+   |
+42 |     function (int x = "a")? f = (); // @error incompatible default value for parameter 'x'
+   |                       ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:43:40
+   |
+43 |     boolean b = v is function (int x = "a"); // @error incompatible default value for parameter 'x'
+   |                                        ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type3-e.bal:44:41
+   |
+44 |     var g = function (function (int x = "a") h) { // @error incompatible default value for parameter 'x'
+   |                                         ^^^

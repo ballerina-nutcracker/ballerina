@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible default value for parameter
+  --> fn-type-default-type1-e.bal:19:24
+   |
+19 | type G function (int = "a"); // @error incompatible default value for parameter
+   |                        ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type1-e.bal:17:26
+   |
+17 | type F function (int x = "a"); // @error incompatible default value for parameter 'x'
+   |                          ^^^
