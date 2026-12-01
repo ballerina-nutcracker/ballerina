@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid capture of mutable variable in isolated lambda
+  --> fn-type-default-isolated-capture1-e.bal:20:49
+   |
+20 |     boolean b = v is isolated function (int x = count); // @error invalid capture of mutable variable
+   |                                                 ^^^^^

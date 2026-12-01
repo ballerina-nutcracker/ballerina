@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> method-decl-default-isolated1-e.bal:24:33
+   |
+24 |     isolated function m(int x = count); // @error access of mutable variable
+   |                                 ^^^^^
+
+error[SEMANTIC_ERROR]: invocation of a non-isolated function
+  --> method-decl-default-isolated1-e.bal:25:33
+   |
+25 |     isolated function n(int x = next()); // @error invocation of a non-isolated function
+   |                                 ^^^^^^

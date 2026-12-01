@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> method-decl-default-type2-e.bal:18:33
+   |
+18 |     isolated function m(int x = "a"); // @error incompatible default value for parameter 'x'
+   |                                 ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> method-decl-default-type2-e.bal:21:44
+   |
+21 | function apply(object { function m(int x = "a"); } o) { // @error incompatible default value for parameter 'x'
+   |                                            ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> method-decl-default-type2-e.bal:27:50
+   |
+27 |     boolean b = v is object { function m(int x = "a"); }; // @error incompatible default value for parameter 'x'
+   |                                                  ^^^
