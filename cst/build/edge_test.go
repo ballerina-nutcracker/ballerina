@@ -14,12 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+package build
 
 import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/ballerina-nutcracker/ballerina/cst"
 )
 
 // The tests in this file check edges of the Unit and Builder contracts that the parser reaches
@@ -28,19 +30,24 @@ import (
 
 // tok returns an identifier token for the word of source at [start, end), with no minutiae.
 func tok(b *Builder, start, end int) TransientNode {
-	return b.Token(IDENTIFIER_TOKEN, start, end, 0, 0)
+	return b.Token(cst.IDENTIFIER_TOKEN, start, end, 0, 0)
 }
 
 // finish wraps members in a module part with a missing EOF token and finishes the unit.
-func finish(b *Builder, members ...TransientNode) *Unit {
-	return b.Finish(b.CreateModulePartNode(b.EmptyList(), b.List(members), b.MissingToken(EOF_TOKEN)))
+func finish(b *Builder, members ...TransientNode) *cst.Unit {
+	return b.Finish(b.CreateModulePartNode(b.EmptyList(), b.List(members), b.MissingToken(cst.EOF_TOKEN)))
 }
 
-func members(u *Unit) []Node {
-	return slices.Collect(u.Elements(GetModulePartMembers(u, u.Root())))
+// textRange returns the text range [start, end).
+func textRange(start, end int) cst.TextRange {
+	return cst.TextRange{StartOffset: start, EndOffset: end}
 }
 
-func diagnosticCount(u *Unit, n Node) int {
+func members(u *cst.Unit) []cst.Node {
+	return slices.Collect(u.Elements(cst.GetModulePartMembers(u, u.Root())))
+}
+
+func diagnosticCount(u *cst.Unit, n cst.Node) int {
 	count := 0
 	for site := range u.DiagnosticSites(n) {
 		count += len(site.Diagnostics)
@@ -55,14 +62,14 @@ func TestMinutiaeWidthsBeyondTheirFieldsAreKept(t *testing.T) {
 	const spaces = 5000
 	source := "a" + strings.Repeat(" ", spaces) + "\nb"
 	b := NewBuilder("wide.bal", source)
-	a := b.Token(IDENTIFIER_TOKEN, 0, 1, 0, spaces+1)
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, a, b.MissingToken(PLUS_TOKEN), tok(b, spaces+2, spaces+3))
+	a := b.Token(cst.IDENTIFIER_TOKEN, 0, 1, 0, spaces+1)
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, a, b.MissingToken(cst.PLUS_TOKEN), tok(b, spaces+2, spaces+3))
 	if got := b.BinaryExpressionLhsExpr(binary).TrailingWidth(); got != spaces+1 {
 		t.Errorf("held token: trailing width %d, want %d", got, spaces+1)
 	}
 	u := finish(b, binary)
-	lhs := GetBinaryExpressionLhsExpr(u, members(u)[0])
-	if got, want := u.TextRangeWithMinutiae(lhs), (TextRange{0, spaces + 2}); got != want {
+	lhs := cst.GetBinaryExpressionLhsExpr(u, members(u)[0])
+	if got, want := u.TextRangeWithMinutiae(lhs), textRange(0, spaces+2); got != want {
 		t.Errorf("TextRangeWithMinutiae = %v, want %v", got, want)
 	}
 	if got, want := u.SourceText(lhs), source[:spaces+2]; got != want {
@@ -82,14 +89,14 @@ func TestReadsOfAbsentNodesAreEmpty(t *testing.T) {
 		t.Errorf("Builder.SourceText = %q", got)
 	}
 	u := finish(b, tok(b, 0, 1))
-	var absent Node
+	var absent cst.Node
 	if got := u.Text(absent); got != "" {
 		t.Errorf("Text = %q", got)
 	}
-	if got := u.TextRange(absent); got != (TextRange{}) {
+	if got := u.TextRange(absent); got != (cst.TextRange{}) {
 		t.Errorf("TextRange = %v", got)
 	}
-	if got := u.TextRangeWithMinutiae(absent); got != (TextRange{}) {
+	if got := u.TextRangeWithMinutiae(absent); got != (cst.TextRange{}) {
 		t.Errorf("TextRangeWithMinutiae = %v", got)
 	}
 	if got := u.SourceText(absent); got != "" {
@@ -114,10 +121,10 @@ func TestIteratorsStopWhenTheLoopBreaks(t *testing.T) {
 	b := NewBuilder("break.bal", source)
 	lhs := b.AddDiagnostic(tok(b, 0, 1), testCode{})
 	rhs := b.AddDiagnostic(tok(b, 2, 3), testCode{})
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, lhs, b.Token(PLUS_TOKEN, 1, 2, 0, 0), rhs)
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, lhs, b.Token(cst.PLUS_TOKEN, 1, 2, 0, 0), rhs)
 	other := b.AddDiagnostic(tok(b, 4, 5), testCode{})
 	u := finish(b, binary, other)
-	for _, root := range []Node{members(u)[0], u.Root()} {
+	for _, root := range []cst.Node{members(u)[0], u.Root()} {
 		visited := 0
 		for range u.DiagnosticSites(root) {
 			visited++
@@ -152,7 +159,7 @@ func TestWithoutDiagnosticsOnANodeKeepsItsDescendants(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("node.bal", "a+b")
 	lhs := b.AddDiagnostic(tok(b, 0, 1), testCode{})
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, lhs, b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, lhs, b.Token(cst.PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
 	binary = b.AddDiagnostic(binary, testCode{})
 	binary = b.WithoutDiagnostics(binary)
 	if !binary.HasDiagnostics() {
@@ -169,14 +176,14 @@ func TestWithoutDiagnosticsOnANodeKeepsItsDescendants(t *testing.T) {
 func TestReplaceOutsideRootReturnsRoot(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("outside.bal", "a+b c")
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 0, 1), b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
-	other := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 4, 5), b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, tok(b, 0, 1), b.Token(cst.PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	other := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, tok(b, 4, 5), b.MissingToken(cst.PLUS_TOKEN), b.MissingToken(cst.IDENTIFIER_TOKEN))
 	target := b.BinaryExpressionLhsExpr(other)
-	if got := b.Replace(binary, target, b.MissingToken(IDENTIFIER_TOKEN)); got != binary {
+	if got := b.Replace(binary, target, b.MissingToken(cst.IDENTIFIER_TOKEN)); got != binary {
 		t.Errorf("Replace changed a root that does not hold the target")
 	}
 	u := finish(b, binary, other)
-	if got := u.Text(GetBinaryExpressionLhsExpr(u, members(u)[1])); got != "c" {
+	if got := u.Text(cst.GetBinaryExpressionLhsExpr(u, members(u)[1])); got != "c" {
 		t.Errorf("the target outside root was overwritten: its text is %q", got)
 	}
 }
@@ -188,14 +195,14 @@ func TestReplaceByAMissingTokenEmptiesTheRange(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("empty.bal", "x a")
 	lhs := b.AddDiagnostic(tok(b, 2, 3), testCode{})
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, lhs, b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
-	binary = b.Replace(binary, b.BinaryExpressionLhsExpr(binary), b.MissingToken(IDENTIFIER_TOKEN))
-	if got := b.TextRange(binary); got != (TextRange{}) {
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, lhs, b.MissingToken(cst.PLUS_TOKEN), b.MissingToken(cst.IDENTIFIER_TOKEN))
+	binary = b.Replace(binary, b.BinaryExpressionLhsExpr(binary), b.MissingToken(cst.IDENTIFIER_TOKEN))
+	if got := b.TextRange(binary); got != (cst.TextRange{}) {
 		t.Errorf("held node: TextRange = %v, want empty", got)
 	}
 	u := finish(b, tok(b, 0, 1), binary)
 	node := members(u)[1]
-	if got, want := u.TextRange(node), (TextRange{1, 1}); got != want {
+	if got, want := u.TextRange(node), textRange(1, 1); got != want {
 		t.Errorf("TextRange = %v, want %v", got, want)
 	}
 	if !node.HasDiagnostics() {
@@ -211,20 +218,20 @@ func TestReplaceByAMissingTokenEmptiesTheRange(t *testing.T) {
 func TestWithLeadingOfGivesAMissingTokenAPosition(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("seed.bal", "  `")
-	from := b.Token(BACKTICK_TOKEN, 2, 3, 2, 0)
-	token := b.WithLeadingOf(b.MissingToken(IDENTIFIER_TOKEN), from)
+	from := b.Token(cst.BACKTICK_TOKEN, 2, 3, 2, 0)
+	token := b.WithLeadingOf(b.MissingToken(cst.IDENTIFIER_TOKEN), from)
 	if got := token.LeadingWidth(); got != 2 {
 		t.Errorf("LeadingWidth = %d, want 2", got)
 	}
 	u := finish(b, token)
-	if got, want := u.TextRangeWithMinutiae(members(u)[0]), (TextRange{0, 2}); got != want {
+	if got, want := u.TextRangeWithMinutiae(members(u)[0]), textRange(0, 2); got != want {
 		t.Errorf("TextRangeWithMinutiae = %v, want %v", got, want)
 	}
 }
 
 type unitNode struct {
-	u *Unit
-	n Node
+	u *cst.Unit
+	n cst.Node
 }
 
 // b2skippedSites returns a token without diagnostics of its own and two skipped tokens that have
@@ -232,8 +239,8 @@ type unitNode struct {
 func b2skippedSites(t *testing.T) unitNode {
 	t.Helper()
 	b := NewBuilder("skipped.bal", "$ % a")
-	host := b.WithLeadingSkipped(tok(b, 4, 5), b.Token(INVALID_TOKEN, 2, 3, 0, 1), testCode{})
-	host = b.WithLeadingSkipped(host, b.Token(INVALID_TOKEN, 0, 1, 0, 1), testCode{})
+	host := b.WithLeadingSkipped(tok(b, 4, 5), b.Token(cst.INVALID_TOKEN, 2, 3, 0, 1), testCode{})
+	host = b.WithLeadingSkipped(host, b.Token(cst.INVALID_TOKEN, 0, 1, 0, 1), testCode{})
 	u := finish(b, host)
 	n := members(u)[0]
 	if got := diagnosticCount(u, n); got != 2 {
@@ -247,12 +254,12 @@ func b2skippedSites(t *testing.T) unitNode {
 func TestMergeOfMissingTokensCoversNothing(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("merge.bal", "a")
-	merged := b.Merge(DOUBLE_GT_TOKEN, b.MissingToken(GT_TOKEN), b.MissingToken(GT_TOKEN))
+	merged := b.Merge(cst.DOUBLE_GT_TOKEN, b.MissingToken(cst.GT_TOKEN), b.MissingToken(cst.GT_TOKEN))
 	if got := b.TextRange(merged); got.StartOffset != got.EndOffset {
 		t.Errorf("TextRange = %v, want an empty range", got)
 	}
 	u := finish(b, tok(b, 0, 1), merged)
-	if got, want := u.TextRangeWithMinutiae(members(u)[1]), (TextRange{1, 1}); got != want {
+	if got, want := u.TextRangeWithMinutiae(members(u)[1]), textRange(1, 1); got != want {
 		t.Errorf("TextRangeWithMinutiae = %v, want %v", got, want)
 	}
 }
@@ -262,9 +269,9 @@ func TestMergeOfMissingTokensCoversNothing(t *testing.T) {
 func TestReplaceByANodeWithDiagnosticsKeepsThem(t *testing.T) {
 	t.Parallel()
 	b := NewBuilder("rows.bal", "a+b c")
-	binary := b.CreateBinaryExpressionNode(BINARY_EXPRESSION, tok(b, 0, 1), b.Token(PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
+	binary := b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, tok(b, 0, 1), b.Token(cst.PLUS_TOKEN, 1, 2, 0, 0), tok(b, 2, 3))
 	later := b.AddDiagnostic(tok(b, 4, 5), testCode{})
-	later = b.CreateBinaryExpressionNode(BINARY_EXPRESSION, later, b.MissingToken(PLUS_TOKEN), b.MissingToken(IDENTIFIER_TOKEN))
+	later = b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, later, b.MissingToken(cst.PLUS_TOKEN), b.MissingToken(cst.IDENTIFIER_TOKEN))
 	binary = b.Replace(binary, b.BinaryExpressionLhsExpr(binary), b.AddDiagnostic(tok(b, 0, 1), testCode{}))
 	u := finish(b, binary, later)
 	if got := diagnosticCount(u, members(u)[0]); got != 1 {

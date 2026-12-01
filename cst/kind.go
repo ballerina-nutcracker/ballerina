@@ -15,7 +15,9 @@
 // under the License.
 
 // Package cst holds the flat concrete syntax tree of a Ballerina source file: one array of
-// fixed-size entries per file, built by the parser and read through generated accessors.
+// fixed-size entries per file, built by the parser and read through generated accessors. Only the
+// parser builds a Unit, through package cst/build, which a depguard rule denies to every other
+// package; the storage format is in cst/internal/raw, which only packages under cst can import.
 package cst
 
 //go:generate go run golang.org/x/tools/cmd/stringer@v0.44.0 -type=SyntaxKind -output=syntaxkind_string.go

@@ -21,6 +21,7 @@ import (
 
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/build"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
 )
@@ -32,7 +33,7 @@ type documentationLexer struct {
 	previousBacktickMode parserMode
 }
 
-func newDocumentationLexer(ctx *compilercontext.CompilerContext, fileName string, builder *cst.Builder) *documentationLexer {
+func newDocumentationLexer(ctx *compilercontext.CompilerContext, fileName string, builder *build.Builder) *documentationLexer {
 	return &documentationLexer{
 		lexer:                newLexer(ctx, fileName, nil, builder),
 		previousBacktickMode: parserModeDefaultMode,
@@ -42,16 +43,16 @@ func newDocumentationLexer(ctx *compilercontext.CompilerContext, fileName string
 // reset makes the lexer read the text of documentation, a documentation string token whose text
 // is at the source range r. The first token takes the leading minutiae and the diagnostics of
 // documentation.
-func (dl *documentationLexer) reset(reader text.CharReader, documentation cst.TransientNode, r cst.TextRange) {
+func (dl *documentationLexer) reset(reader text.CharReader, documentation build.TransientNode, r cst.TextRange) {
 	dl.lexer.reset(reader, offsetMap{segments: []offsetSegment{{reader: 0, source: r.StartOffset, end: r.EndOffset}}})
 	dl.context.seed = documentation
 	dl.previousBacktickMode = parserModeDefaultMode
 	dl.StartMode(parserModeDocLineStartHash)
 }
 
-func (dl *documentationLexer) NextToken() cst.TransientNode {
+func (dl *documentationLexer) NextToken() build.TransientNode {
 	dl.startLeadingMinutiae()
-	var token cst.TransientNode
+	var token build.TransientNode
 	switch dl.context.mode {
 	case parserModeDocLineStartHash:
 		dl.processLeadingTrivia()
@@ -218,7 +219,7 @@ func (dl *documentationLexer) processEndOfLine() {
 // docToken returns a token of kind whose text is the marked lexeme, with the pending leading
 // minutiae and the trailing trivia that follows it. When endModeAtEndOfLine is set and that
 // trivia ends with an end of line, the current mode ends.
-func (dl *documentationLexer) docToken(kind cst.SyntaxKind, endModeAtEndOfLine bool) cst.TransientNode {
+func (dl *documentationLexer) docToken(kind cst.SyntaxKind, endModeAtEndOfLine bool) build.TransientNode {
 	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
 	if dl.processSyntaxTrivia(false) && endModeAtEndOfLine {
 		dl.EndMode()
@@ -226,25 +227,25 @@ func (dl *documentationLexer) docToken(kind cst.SyntaxKind, endModeAtEndOfLine b
 	return dl.tokenAt(kind, textStart, textEnd, dl.reader.Offset())
 }
 
-func (dl *documentationLexer) getLiteral(tokenKind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getLiteral(tokenKind cst.SyntaxKind) build.TransientNode {
 	return dl.docToken(tokenKind, false)
 }
 
-func (dl *documentationLexer) getDocSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getDocSyntaxToken(kind cst.SyntaxKind) build.TransientNode {
 	return dl.docToken(kind, true)
 }
 
-func (dl *documentationLexer) getDocLiteralToken(kind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getDocLiteralToken(kind cst.SyntaxKind) build.TransientNode {
 	return dl.docToken(kind, true)
 }
 
-func (dl *documentationLexer) getDocIdentifierToken() cst.TransientNode {
+func (dl *documentationLexer) getDocIdentifierToken() build.TransientNode {
 	return dl.markedToken(cst.IDENTIFIER_TOKEN, false)
 }
 
 // getTokenWithEndOfLine returns a token of kind whose text is the marked lexeme and whose
 // trailing trivia is the end of line that follows it, if any; it reports whether there is one.
-func (dl *documentationLexer) getTokenWithEndOfLine(kind cst.SyntaxKind) (cst.TransientNode, bool) {
+func (dl *documentationLexer) getTokenWithEndOfLine(kind cst.SyntaxKind) (build.TransientNode, bool) {
 	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
 	nextChar := dl.peek()
 	endOfLine := nextChar == newline || nextChar == carriageReturn
@@ -255,7 +256,7 @@ func (dl *documentationLexer) getTokenWithEndOfLine(kind cst.SyntaxKind) (cst.Tr
 	return dl.tokenAt(kind, textStart, textEnd, dl.reader.Offset()), endOfLine
 }
 
-func (dl *documentationLexer) getDocSyntaxTokenWithoutTrivia(kind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getDocSyntaxTokenWithoutTrivia(kind cst.SyntaxKind) build.TransientNode {
 	token, endOfLine := dl.getTokenWithEndOfLine(kind)
 	if endOfLine {
 		dl.EndMode()
@@ -263,11 +264,11 @@ func (dl *documentationLexer) getDocSyntaxTokenWithoutTrivia(kind cst.SyntaxKind
 	return token
 }
 
-func (dl *documentationLexer) getDocLiteralWithoutTrivia(kind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getDocLiteralWithoutTrivia(kind cst.SyntaxKind) build.TransientNode {
 	return dl.getDocSyntaxTokenWithoutTrivia(kind)
 }
 
-func (dl *documentationLexer) getCodeStartBacktickToken(kind cst.SyntaxKind) cst.TransientNode {
+func (dl *documentationLexer) getCodeStartBacktickToken(kind cst.SyntaxKind) build.TransientNode {
 	token, endOfLine := dl.getTokenWithEndOfLine(kind)
 	if endOfLine {
 		dl.previousBacktickMode = dl.context.mode
@@ -276,7 +277,7 @@ func (dl *documentationLexer) getCodeStartBacktickToken(kind cst.SyntaxKind) cst
 	return token
 }
 
-func (dl *documentationLexer) getCodeLineStartHashToken() cst.TransientNode {
+func (dl *documentationLexer) getCodeLineStartHashToken() build.TransientNode {
 	textStart, textEnd := dl.reader.MarkedOffset(), dl.reader.Offset()
 
 	// Trivia for # in a code line can only have following 3 cases.
@@ -307,7 +308,7 @@ func (dl *documentationLexer) reportLexerError(code common.DiagnosticWarningCode
 	dl.context.diagnostics = append(dl.context.diagnostics, lexerDiagnostic{code: &code})
 }
 
-func (dl *documentationLexer) readDocLineStartHashToken() cst.TransientNode {
+func (dl *documentationLexer) readDocLineStartHashToken() build.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
 		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
@@ -323,7 +324,7 @@ func (dl *documentationLexer) readDocLineStartHashToken() cst.TransientNode {
 	return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 }
 
-func (dl *documentationLexer) readDocLineDifferentiatorToken() cst.TransientNode {
+func (dl *documentationLexer) readDocLineDifferentiatorToken() build.TransientNode {
 	c := dl.peek()
 	switch c {
 	case plus:
@@ -342,13 +343,13 @@ func (dl *documentationLexer) readDocLineDifferentiatorToken() cst.TransientNode
 	}
 }
 
-func (dl *documentationLexer) processPlusToken() cst.TransientNode {
+func (dl *documentationLexer) processPlusToken() build.TransientNode {
 	dl.reader.Advance() // Advance for +
 	dl.SwitchMode(parserModeDocParameter)
 	return dl.getDocSyntaxToken(cst.PLUS_TOKEN)
 }
 
-func (dl *documentationLexer) processDoubleOrTripleBacktickToken() cst.TransientNode {
+func (dl *documentationLexer) processDoubleOrTripleBacktickToken() build.TransientNode {
 	dl.reader.AdvanceN(2) // Advance for two backticks
 	if dl.peek() == backtick {
 		dl.reader.Advance()
@@ -360,7 +361,7 @@ func (dl *documentationLexer) processDoubleOrTripleBacktickToken() cst.Transient
 	}
 }
 
-func (dl *documentationLexer) processDeprecationLiteralToken() cst.TransientNode {
+func (dl *documentationLexer) processDeprecationLiteralToken() build.TransientNode {
 	lookAheadCount := 1
 	lookAheadChar := dl.reader.PeekN(lookAheadCount)
 
@@ -389,7 +390,7 @@ func (dl *documentationLexer) processDeprecationLiteralToken() cst.TransientNode
 	return dl.getDocLiteralWithoutTrivia(cst.DEPRECATION_LITERAL)
 }
 
-func (dl *documentationLexer) readDocInternalToken() cst.TransientNode {
+func (dl *documentationLexer) readDocInternalToken() build.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
 		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
@@ -478,7 +479,7 @@ func (dl *documentationLexer) processDocumentationReference(nextChar rune) bool 
 	}
 }
 
-func (dl *documentationLexer) readDocParameterToken() cst.TransientNode {
+func (dl *documentationLexer) readDocParameterToken() build.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if dl.isPossibleIdentifierStart(nextChar) {
@@ -487,7 +488,7 @@ func (dl *documentationLexer) readDocParameterToken() cst.TransientNode {
 		}
 
 		dl.processIdentifierEnd()
-		var token cst.TransientNode
+		var token build.TransientNode
 		if dl.getLexeme() == returnKeyword {
 			token = dl.getDocSyntaxToken(cst.RETURN_KEYWORD)
 		} else {
@@ -510,7 +511,7 @@ func (dl *documentationLexer) readDocParameterToken() cst.TransientNode {
 	}
 }
 
-func (dl *documentationLexer) readDocReferenceTypeToken() cst.TransientNode {
+func (dl *documentationLexer) readDocReferenceTypeToken() build.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if nextChar == backtick {
@@ -525,7 +526,7 @@ func (dl *documentationLexer) readDocReferenceTypeToken() cst.TransientNode {
 	return dl.processReferenceType()
 }
 
-func (dl *documentationLexer) processReferenceType() cst.TransientNode {
+func (dl *documentationLexer) processReferenceType() build.TransientNode {
 	tokenText := dl.getLexeme()
 	switch tokenText {
 	case typeKeyword:
@@ -551,7 +552,7 @@ func (dl *documentationLexer) processReferenceType() cst.TransientNode {
 	}
 }
 
-func (dl *documentationLexer) readSingleBacktickContentToken() cst.TransientNode {
+func (dl *documentationLexer) readSingleBacktickContentToken() build.TransientNode {
 	dl.reader.Mark()
 	nextChar := dl.peek()
 	if nextChar == backslash {
@@ -597,7 +598,7 @@ func (dl *documentationLexer) processInvalidChars() {
 	}
 }
 
-func (dl *documentationLexer) readCodeContent(backtickCount int) cst.TransientNode {
+func (dl *documentationLexer) readCodeContent(backtickCount int) build.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
 		return dl.getDocSyntaxToken(cst.EOF_TOKEN)
@@ -641,7 +642,7 @@ func (dl *documentationLexer) getBackticksCount() int {
 	return count
 }
 
-func (dl *documentationLexer) readCodeReferenceEndToken() cst.TransientNode {
+func (dl *documentationLexer) readCodeReferenceEndToken() build.TransientNode {
 	dl.SwitchMode(parserModeDocInternal)
 	if dl.peek() == backtick {
 		dl.reader.Advance()
@@ -658,7 +659,7 @@ func (dl *documentationLexer) readCodeReferenceEndToken() cst.TransientNode {
 	return dl.getDocSyntaxToken(cst.EOF_TOKEN)
 }
 
-func (dl *documentationLexer) readCodeLineStartHashToken() cst.TransientNode {
+func (dl *documentationLexer) readCodeLineStartHashToken() build.TransientNode {
 	dl.reader.Mark()
 	if dl.reader.IsEOF() {
 		return dl.getDocSyntaxToken(cst.EOF_TOKEN)

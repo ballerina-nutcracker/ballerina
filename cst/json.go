@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -82,7 +83,7 @@ func (g *jsonGenerator) node(n Node) orderedObject {
 		return g.appendMinutiae(obj, n)
 	}
 	obj = g.appendDiagnostics(obj, n.HasDiagnostics(), g.unit.Diagnostics(n))
-	if !isTokenKind(n.kind) {
+	if !raw.IsTokenKind(n.kind) {
 		children := make([]any, 0)
 		if n.kind == LIST {
 			for child := range g.unit.Elements(n) {
@@ -176,10 +177,10 @@ func (g *jsonGenerator) appendMinutiae(obj orderedObject, token Node) orderedObj
 	leading, trailing := g.unit.minutiaeWidths(token)
 	skipped := g.unit.skippedOf(token)
 	if leading != 0 {
-		obj = append(obj, jsonField{"leadingMinutiae", g.minutiae(e.start, leading, skipped, false)})
+		obj = append(obj, jsonField{"leadingMinutiae", g.minutiae(e.Start, leading, skipped, false)})
 	}
 	if trailing != 0 {
-		obj = append(obj, jsonField{"trailingMinutiae", g.minutiae(e.end, trailing, skipped, true)})
+		obj = append(obj, jsonField{"trailingMinutiae", g.minutiae(e.End, trailing, skipped, true)})
 	}
 	return obj
 }
@@ -187,24 +188,24 @@ func (g *jsonGenerator) appendMinutiae(obj orderedObject, token Node) orderedObj
 // minutiae renders one side of a token's minutiae of the given width, whose edge at the token's
 // text is at offset edge: the skipped tokens on that side, in order, each with its own minutiae,
 // and the token's own minutiae, which follow leading skipped tokens and precede trailing ones.
-func (g *jsonGenerator) minutiae(edge, width uint32, skipped []skippedToken, trailing bool) []any {
+func (g *jsonGenerator) minutiae(edge, width uint32, skipped []raw.SkippedToken, trailing bool) []any {
 	out := make([]any, 0)
 	own := width
 	for _, s := range skipped {
-		if s.trailing == trailing {
-			own -= min(own, s.fullEnd-s.fullStart)
+		if s.Trailing == trailing {
+			own -= min(own, s.FullEnd-s.FullStart)
 		}
 	}
 	if trailing {
 		out = g.appendTrivia(out, g.unit.source[edge:edge+own])
 	}
 	for _, s := range skipped {
-		if s.trailing != trailing {
+		if s.Trailing != trailing {
 			continue
 		}
-		out = g.appendTrivia(out, g.unit.source[s.fullStart:s.start])
+		out = g.appendTrivia(out, g.unit.source[s.FullStart:s.Start])
 		out = append(out, orderedObject{{"kind", g.kindName(INVALID_NODE_MINUTIAE)}, {"invalidNode", g.skippedToken(s)}})
-		out = g.appendTrivia(out, g.unit.source[s.end:s.fullEnd])
+		out = g.appendTrivia(out, g.unit.source[s.End:s.FullEnd])
 	}
 	if !trailing {
 		out = g.appendTrivia(out, g.unit.source[edge-own:edge])
@@ -213,19 +214,20 @@ func (g *jsonGenerator) minutiae(edge, width uint32, skipped []skippedToken, tra
 }
 
 // skippedToken renders a skipped token as the node that holds it in the minutiae.
-func (g *jsonGenerator) skippedToken(s skippedToken) orderedObject {
-	token := orderedObject{{"kind", g.kindName(s.kind)}}
-	ds := g.unit.diagSpan(s.diags)
+func (g *jsonGenerator) skippedToken(s raw.SkippedToken) orderedObject {
+	kind := SyntaxKind(s.Kind)
+	token := orderedObject{{"kind", g.kindName(kind)}}
+	ds := g.unit.diagSpan(s.Diags)
 	// A skipped token keeps the diagnostic flag it had, as the pointer-based tree did, even when
 	// the skipped tokens that carried the diagnostics are records of their own.
-	flagged := s.flagged || len(ds) != 0
+	flagged := s.Flagged || len(ds) != 0
 	token = g.appendDiagnostics(token, flagged, ds)
-	if !isKeywordKind(s.kind) {
-		text := s.kind.StrValue()
+	if !isKeywordKind(kind) {
+		text := kind.StrValue()
 		if text == "" {
-			text = g.unit.source[s.start:s.end]
+			text = g.unit.source[s.Start:s.End]
 		}
-		token = append(token, jsonField{"value", g.tokenValue(s.kind, text)})
+		token = append(token, jsonField{"value", g.tokenValue(kind, text)})
 	}
 	holder := orderedObject{{"kind", g.kindName(INVALID_TOKEN_MINUTIAE_NODE)}}
 	holder = g.appendDiagnostics(holder, flagged, nil)

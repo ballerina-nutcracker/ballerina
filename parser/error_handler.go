@@ -24,6 +24,7 @@ import (
 
 	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
 	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/build"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
 )
 
@@ -38,7 +39,7 @@ func logRecoveredPanic(location string, recovered any) {
 // String formatting helpers for error recovery tracing
 // ============================================================================
 
-func formatSTToken(builder *cst.Builder, token cst.TransientNode) string {
+func formatSTToken(builder *build.Builder, token build.TransientNode) string {
 	if !token.IsPresent() {
 		return "nil"
 	}
@@ -139,23 +140,23 @@ type solution struct {
 // solutionNodes holds the nodes of an applied solution: the token it removed, and the token it
 // inserted or the token after the removed one.
 type solutionNodes struct {
-	recoveredNode, removedToken cst.TransientNode
+	recoveredNode, removedToken build.TransientNode
 }
 
 // RecoveredNode returns the token an applied solution inserted, or the token after the one it
 // removed; it returns the zero TransientNode for a solution that was not applied.
-func (s *solution) RecoveredNode() cst.TransientNode {
+func (s *solution) RecoveredNode() build.TransientNode {
 	if s.nodes == nil {
-		return cst.TransientNode{}
+		return build.TransientNode{}
 	}
 	return s.nodes.recoveredNode
 }
 
 // RemovedToken returns the token an applied solution removed; it returns the zero TransientNode for a
 // solution that removed none.
-func (s *solution) RemovedToken() cst.TransientNode {
+func (s *solution) RemovedToken() build.TransientNode {
 	if s.nodes == nil {
-		return cst.TransientNode{}
+		return build.TransientNode{}
 	}
 	return s.nodes.removedToken
 }
@@ -337,8 +338,8 @@ type abstractParserErrorHandler interface {
 	GetInsertSolution(context common.ParserRuleContext) *solution
 
 	// Default/concrete methods (implemented in AbstractParserErrorHandlerMethods)
-	Recover(currentCtx common.ParserRuleContext, nextToken cst.TransientNode, isCompletion bool) *solution
-	ConsumeInvalidToken() cst.TransientNode
+	Recover(currentCtx common.ParserRuleContext, nextToken build.TransientNode, isCompletion bool) *solution
+	ConsumeInvalidToken() build.TransientNode
 	StartContext(context common.ParserRuleContext)
 	EndContext()
 	SwitchContext(context common.ParserRuleContext)
@@ -360,7 +361,7 @@ func (m *abstractParserErrorHandlerMethods) internalError(message string) {
 	m.Self.GetTokenReader().internalError(message)
 }
 
-func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRuleContext, nextToken cst.TransientNode, isCompletion bool) (result *solution) {
+func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRuleContext, nextToken build.TransientNode, isCompletion bool) (result *solution) {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
 		return fmt.Sprintf("(Recover start %s %s %s)", currentCtx.String(), formatSTToken(m.Self.GetTokenReader().builder, nextToken), formatBool(isCompletion))
 	})
@@ -400,7 +401,7 @@ func (m *abstractParserErrorHandlerMethods) Recover(currentCtx common.ParserRule
 	return m.getFailSafeSolution(currentCtx, nextToken)
 }
 
-func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.ParserRuleContext, nextToken cst.TransientNode) *solution {
+func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.ParserRuleContext, nextToken build.TransientNode) *solution {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
 		return fmt.Sprintf("(getResolution start %s %s)", currentCtx.String(), formatSTToken(m.Self.GetTokenReader().builder, nextToken))
 	})
@@ -413,13 +414,13 @@ func (m *abstractParserErrorHandlerMethods) getResolution(currentCtx common.Pars
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) getFailSafeSolution(currentCtx common.ParserRuleContext, nextToken cst.TransientNode) *solution {
+func (m *abstractParserErrorHandlerMethods) getFailSafeSolution(currentCtx common.ParserRuleContext, nextToken build.TransientNode) *solution {
 	sol := newSolutionWithDepth(actionRemove, currentCtx, nextToken.Kind(), m.Self.GetTokenReader().builder.Text(nextToken), -1)
 	sol.nodes = &solutionNodes{removedToken: m.Self.ConsumeInvalidToken()}
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recoveryResult, currentCtx common.ParserRuleContext, nextToken cst.TransientNode) {
+func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recoveryResult, currentCtx common.ParserRuleContext, nextToken build.TransientNode) {
 	sol := bestMatch.solution
 	if (sol == nil) || (sol.Action == actionRemove) {
 		return
@@ -438,7 +439,7 @@ func (m *abstractParserErrorHandlerMethods) validateSolution(bestMatch *recovery
 	}
 }
 
-func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserRuleContext, nextToken cst.TransientNode) *solution {
+func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserRuleContext, nextToken build.TransientNode) *solution {
 	tempCtxStack := m.Self.GetCtxStack()
 	m.Self.SetCtxStack(m.getCtxStackSnapshot())
 	var sol *solution
@@ -461,7 +462,7 @@ func (m *abstractParserErrorHandlerMethods) getCompletion(context common.ParserR
 	return sol
 }
 
-func (m *abstractParserErrorHandlerMethods) ConsumeInvalidToken() (result cst.TransientNode) {
+func (m *abstractParserErrorHandlerMethods) ConsumeInvalidToken() (result build.TransientNode) {
 	debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string { return "(ConsumeInvalidToken start)" })
 	defer func() {
 		debugcommon.DebugWriteLazy(debugcommon.DEBUG_ERROR_RECOVERY, func() string {
@@ -484,7 +485,7 @@ func (m *abstractParserErrorHandlerMethods) applyFix(fix *solution) {
 	}
 }
 
-func (m *abstractParserErrorHandlerMethods) handleMissingToken(fix *solution) cst.TransientNode {
+func (m *abstractParserErrorHandlerMethods) handleMissingToken(fix *solution) build.TransientNode {
 	return m.Self.GetTokenReader().builder.AddDiagnostic(m.Self.GetTokenReader().builder.MissingToken(fix.TokenKind), fix.Ctx.GetErrorCode())
 }
 
@@ -2840,7 +2841,7 @@ func (b *ballerinaParserErrorHandler) modifyAlternativesWithArgListStart(alterna
 func (b *ballerinaParserErrorHandler) GetNextRule(currentCtx common.ParserRuleContext, nextLookahead int) common.ParserRuleContext {
 	b.startContextIfRequired(currentCtx)
 	var parentCtx common.ParserRuleContext
-	var nextToken cst.TransientNode
+	var nextToken build.TransientNode
 	switch currentCtx {
 	case common.PARSER_RULE_CONTEXT_EOF:
 		return common.PARSER_RULE_CONTEXT_EOF
@@ -4406,7 +4407,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForEqualOp() common.ParserRuleC
 
 func (b *ballerinaParserErrorHandler) getNextRuleForCloseBrace(nextLookahead int) common.ParserRuleContext {
 	parentCtx := b.GetParentContext()
-	var nextToken cst.TransientNode
+	var nextToken build.TransientNode
 	switch parentCtx {
 	case common.PARSER_RULE_CONTEXT_FUNC_BODY_BLOCK:
 		b.EndContext()
@@ -4670,7 +4671,7 @@ func (b *ballerinaParserErrorHandler) getNextRuleForVarName() common.ParserRuleC
 }
 
 func (b *ballerinaParserErrorHandler) getNextRuleForSemicolon(nextLookahead int) common.ParserRuleContext {
-	var nextToken cst.TransientNode
+	var nextToken build.TransientNode
 	parentCtx := b.GetParentContext()
 	if parentCtx == common.PARSER_RULE_CONTEXT_EXTERNAL_FUNC_BODY {
 		b.EndContext()
@@ -5227,7 +5228,7 @@ func (b *ballerinaParserErrorHandler) isStatement(parentCtx common.ParserRuleCon
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isBinaryOperator(token cst.TransientNode) bool {
+func (b *ballerinaParserErrorHandler) isBinaryOperator(token build.TransientNode) bool {
 	switch token.Kind() {
 	case cst.PLUS_TOKEN,
 		cst.MINUS_TOKEN,
@@ -5704,7 +5705,7 @@ func (b *ballerinaParserErrorHandler) isBasicLiteral(kind cst.SyntaxKind) bool {
 	}
 }
 
-func (b *ballerinaParserErrorHandler) isUnaryOperator(token cst.TransientNode) bool {
+func (b *ballerinaParserErrorHandler) isUnaryOperator(token build.TransientNode) bool {
 	switch token.Kind() {
 	case cst.PLUS_TOKEN,
 		cst.MINUS_TOKEN,

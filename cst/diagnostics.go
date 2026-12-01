@@ -19,6 +19,7 @@ package cst
 import (
 	"iter"
 
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -26,12 +27,9 @@ import (
 type Diagnostic struct {
 	code diagnostics.DiagnosticCode
 	// rng is the text range of the token the parser discarded, when the diagnostic names one.
-	// Otherwise both offsets are noRangeOffset, which no source offset can be.
+	// Otherwise both offsets are raw.NoRange, which no source offset can be.
 	rng TextRange
 }
-
-// noRangeOffset is both offsets of the range of a diagnostic that names no discarded token.
-const noRangeOffset = -1
 
 // Code returns the diagnostic's code.
 func (d Diagnostic) Code() diagnostics.DiagnosticCode {
@@ -51,22 +49,22 @@ func (d Diagnostic) Range() TextRange {
 
 // Diagnostics returns the node's own diagnostics.
 func (u *Unit) Diagnostics(n Node) []Diagnostic {
-	if n.bits&bitOwnDiag == 0 || !n.IsPresent() {
+	if n.bits&raw.BitOwnDiag == 0 || !n.IsPresent() {
 		return nil
 	}
 	return u.diagSpan(u.diagRuns[n.id])
 }
 
-func (u *Unit) diagSpan(s span) []Diagnostic {
-	return u.diags[s.start : s.start+s.len : s.start+s.len]
+func (u *Unit) diagSpan(s raw.Span) []Diagnostic {
+	return u.diags[s.Start : s.Start+s.Len : s.Start+s.Len]
 }
 
-func (u *Unit) skippedOf(token Node) []skippedToken {
-	if token.bits&bitSkipped == 0 {
+func (u *Unit) skippedOf(token Node) []raw.SkippedToken {
+	if token.bits&raw.BitSkipped == 0 {
 		return nil
 	}
 	s := u.skippedRuns[token.id]
-	return u.skipped[s.start : s.start+s.len]
+	return u.skipped[s.Start : s.Start+s.Len]
 }
 
 // DiagnosticSite is a node, token or skipped token that has its own diagnostics.
@@ -88,12 +86,12 @@ func (u *Unit) visitDiagnosticSites(n Node, yield func(DiagnosticSite) bool) boo
 	if !n.IsPresent() || !n.HasDiagnostics() {
 		return true
 	}
-	if n.bits&bitOwnDiag != 0 && !yield(u.site(n)) {
+	if n.bits&raw.BitOwnDiag != 0 && !yield(u.site(n)) {
 		return false
 	}
-	if isTokenKind(n.kind) {
+	if raw.IsTokenKind(n.kind) {
 		for _, skipped := range u.skippedOf(n) {
-			if skipped.diags.len != 0 && !yield(u.skippedSite(skipped)) {
+			if skipped.Diags.Len != 0 && !yield(u.skippedSite(skipped)) {
 				return false
 			}
 		}
@@ -114,9 +112,9 @@ func (u *Unit) DeepestDiagnosticSite(n Node) (DiagnosticSite, bool) {
 	if !n.IsPresent() || !n.HasDiagnostics() {
 		return DiagnosticSite{}, false
 	}
-	if isTokenKind(n.kind) {
+	if raw.IsTokenKind(n.kind) {
 		for _, skipped := range u.skippedOf(n) {
-			if skipped.diags.len != 0 {
+			if skipped.Diags.Len != 0 {
 				return u.skippedSite(skipped), true
 			}
 		}
@@ -128,7 +126,7 @@ func (u *Unit) DeepestDiagnosticSite(n Node) (DiagnosticSite, bool) {
 			}
 		}
 	}
-	if n.bits&bitOwnDiag != 0 {
+	if n.bits&raw.BitOwnDiag != 0 {
 		return u.site(n), true
 	}
 	return DiagnosticSite{}, false
@@ -138,10 +136,10 @@ func (u *Unit) site(n Node) DiagnosticSite {
 	return DiagnosticSite{Kind: n.kind, Range: u.TextRange(n), Diagnostics: u.Diagnostics(n)}
 }
 
-func (u *Unit) skippedSite(skipped skippedToken) DiagnosticSite {
+func (u *Unit) skippedSite(skipped raw.SkippedToken) DiagnosticSite {
 	return DiagnosticSite{
-		Kind:        skipped.kind,
-		Range:       TextRange{StartOffset: int(skipped.start), EndOffset: int(skipped.end)},
-		Diagnostics: u.diagSpan(skipped.diags),
+		Kind:        SyntaxKind(skipped.Kind),
+		Range:       TextRange{StartOffset: int(skipped.Start), EndOffset: int(skipped.End)},
+		Diagnostics: u.diagSpan(skipped.Diags),
 	}
 }

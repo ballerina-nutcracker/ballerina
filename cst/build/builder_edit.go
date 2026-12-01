@@ -14,11 +14,13 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+package build
 
 import (
 	"slices"
 
+	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -31,20 +33,20 @@ import (
 // the diagnostic's Range.
 func (b *Builder) AddDiagnostic(n TransientNode, code diagnostics.DiagnosticCode, discarded ...TransientNode) TransientNode {
 	n.diags = b.appendDiagnostic(n.diags, newDiagnostic(code, discarded))
-	n.bits |= bitOwnDiag | bitSubtreeDiag
+	n.bits |= raw.BitOwnDiag | raw.BitSubtreeDiag
 	n.id = 0
 	return n
 }
 
-func newDiagnostic(code diagnostics.DiagnosticCode, discarded []TransientNode) Diagnostic {
+func newDiagnostic(code diagnostics.DiagnosticCode, discarded []TransientNode) raw.Diagnostic {
 	if len(discarded) == 0 {
-		return Diagnostic{code: code, rng: TextRange{StartOffset: noRangeOffset, EndOffset: noRangeOffset}}
+		return raw.Diagnostic{Code: code, Start: raw.NoRange, End: raw.NoRange}
 	}
-	return Diagnostic{code: code, rng: TextRange{StartOffset: int(discarded[0].start), EndOffset: int(discarded[0].end)}}
+	return raw.Diagnostic{Code: code, Start: int(discarded[0].start), End: int(discarded[0].end)}
 }
 
 // appendDiagnostic returns the list holding the list list, then d.
-func (b *Builder) appendDiagnostic(list int32, d Diagnostic) int32 {
+func (b *Builder) appendDiagnostic(list int32, d raw.Diagnostic) int32 {
 	b.pendingDiags = append(b.pendingDiags, pendingDiagnostic{diagnostic: d, prev: list})
 	return recordRef(len(b.pendingDiags))
 }
@@ -65,7 +67,7 @@ func (b *Builder) appendDiagnostics(list, more int32) int32 {
 // leading width of that token. On a node, the first token is found as firstToken finds it, and
 // the node is updated as Replace updates it.
 func (b *Builder) WithLeadingSkipped(n, skipped TransientNode, code diagnostics.DiagnosticCode, discarded ...TransientNode) TransientNode {
-	if isTokenKind(n.kind) {
+	if raw.IsTokenKind(n.kind) {
 		return b.withSkipped(n, skipped, false, code, discarded)
 	}
 	first := b.firstToken(n)
@@ -75,7 +77,7 @@ func (b *Builder) WithLeadingSkipped(n, skipped TransientNode, code diagnostics.
 // WithTrailingSkipped is WithLeadingSkipped for the trailing minutiae of the last token of n,
 // after the records already there.
 func (b *Builder) WithTrailingSkipped(n, skipped TransientNode, code diagnostics.DiagnosticCode, discarded ...TransientNode) TransientNode {
-	if isTokenKind(n.kind) {
+	if raw.IsTokenKind(n.kind) {
 		return b.withSkipped(n, skipped, true, code, discarded)
 	}
 	last := b.LastToken(n)
@@ -105,9 +107,9 @@ func (b *Builder) withSkipped(n, skipped TransientNode, trailing bool, code diag
 			lists.lead = added.head
 		}
 		n.skipped = b.newSkipped(lists)
-		n.bits |= bitSkipped
+		n.bits |= raw.BitSkipped
 		if b.skippedHaveDiagnostics(n.skipped) {
-			n.bits |= bitSubtreeDiag
+			n.bits |= raw.BitSubtreeDiag
 		}
 	}
 	width := uint32(0)
@@ -121,7 +123,7 @@ func (b *Builder) withSkipped(n, skipped TransientNode, trailing bool, code diag
 	// attaches skipped tokens out of source order.
 	switch {
 	case n.isZeroFull():
-		n.bits &^= bitZeroFull
+		n.bits &^= raw.BitZeroFull
 		n.fullStart, n.fullEnd = skipped.fullStart, skipped.fullEnd
 		if trailing {
 			n.start, n.end = skipped.fullStart, skipped.fullStart
@@ -215,7 +217,7 @@ func (b *Builder) appendSkippedTokens(l *skippedList, skipped TransientNode, tra
 	if !skipped.IsPresent() {
 		return 0
 	}
-	if !isTokenKind(skipped.kind) {
+	if !raw.IsTokenKind(skipped.kind) {
 		own := int32(0)
 		for id := skipped.a; id < skipped.a+skipped.childCount(); id++ {
 			child := b.nodeAt(id)
@@ -276,7 +278,7 @@ func (b *Builder) skippedHaveDiagnostics(list int32) bool {
 
 // Rekind returns a transient token with kind in place of its kind. Its range, minutiae widths, skipped
 // tokens and diagnostics stay.
-func (b *Builder) Rekind(token TransientNode, kind SyntaxKind) TransientNode {
+func (b *Builder) Rekind(token TransientNode, kind cst.SyntaxKind) TransientNode {
 	token.kind = kind
 	token.id = 0
 	return token
@@ -290,16 +292,16 @@ func (b *Builder) WithoutDiagnostics(n TransientNode) TransientNode {
 	}
 	n.diags = 0
 	n.id = 0
-	n.bits &^= bitOwnDiag | bitSubtreeDiag
-	if isTokenKind(n.kind) {
+	n.bits &^= raw.BitOwnDiag | raw.BitSubtreeDiag
+	if raw.IsTokenKind(n.kind) {
 		if b.skippedHaveDiagnostics(n.skipped) {
-			n.bits |= bitSubtreeDiag
+			n.bits |= raw.BitSubtreeDiag
 		}
 		return n
 	}
 	for id := n.a; id < n.a+n.childCount(); id++ {
-		if b.entries[id].bits&bitSubtreeDiag != 0 {
-			n.bits |= bitSubtreeDiag
+		if b.entries[id].Bits&raw.BitSubtreeDiag != 0 {
+			n.bits |= raw.BitSubtreeDiag
 		}
 	}
 	return n
@@ -309,21 +311,21 @@ func (b *Builder) WithoutDiagnostics(n TransientNode) TransientNode {
 // start of first to the end of last, it has the leading minutiae and leading skipped tokens of
 // first and the trailing minutiae and trailing skipped tokens of last, and no diagnostics.
 // Minutiae and skipped tokens between the parts are dropped.
-func (b *Builder) Merge(kind SyntaxKind, first, last TransientNode) TransientNode {
+func (b *Builder) Merge(kind cst.SyntaxKind, first, last TransientNode) TransientNode {
 	n := TransientNode{
-		kind: kind, bits: bitValid,
+		kind: kind, bits: raw.BitValid,
 		start: first.start, end: last.end, fullStart: first.fullStart, fullEnd: last.fullEnd,
 		leading: first.leading, trailing: last.trailing,
 	}
 	n.skipped = b.newSkipped(skippedLists{lead: b.skippedOf(first.skipped).lead, trail: b.skippedOf(last.skipped).trail})
 	if n.skipped != 0 {
-		n.bits |= bitSkipped
+		n.bits |= raw.BitSkipped
 		if b.skippedHaveDiagnostics(n.skipped) {
-			n.bits |= bitSubtreeDiag
+			n.bits |= raw.BitSubtreeDiag
 		}
 	}
 	if n.fullStart == n.fullEnd {
-		n.bits |= bitZeroFull
+		n.bits |= raw.BitZeroFull
 	}
 	return n
 }
@@ -340,18 +342,18 @@ func (b *Builder) WithLeadingOf(token, from TransientNode) TransientNode {
 		b.pendingSkipped[records.tail-1].next = lists.lead
 		lists.lead = records.head
 		token.skipped = b.newSkipped(lists)
-		token.bits |= bitSkipped
+		token.bits |= raw.BitSkipped
 		if b.skippedHaveDiagnostics(token.skipped) {
-			token.bits |= bitSubtreeDiag
+			token.bits |= raw.BitSubtreeDiag
 		}
 	}
 	if from.diags != 0 {
 		token.diags = b.appendDiagnostics(from.diags, token.diags)
-		token.bits |= bitOwnDiag | bitSubtreeDiag
+		token.bits |= raw.BitOwnDiag | raw.BitSubtreeDiag
 	}
 	if from.leading != 0 {
 		if token.isZeroFull() {
-			token.bits &^= bitZeroFull
+			token.bits &^= raw.BitZeroFull
 			token.start, token.end, token.fullEnd = from.start, from.start, from.start
 			token.fullStart = from.start
 		}
@@ -370,7 +372,7 @@ func (b *Builder) Replace(root, target, replacement TransientNode) TransientNode
 	if root == target {
 		return replacement
 	}
-	if target.id == 0 || !root.IsPresent() || isTokenKind(root.kind) {
+	if target.id == 0 || !root.IsPresent() || raw.IsTokenKind(root.kind) {
 		return root
 	}
 	holders := map[uint32]bool{}
@@ -397,12 +399,12 @@ func (b *Builder) blockHolds(first, count, target uint32, holders map[uint32]boo
 			continue
 		}
 		e := &b.entries[id]
-		if e.bits&bitValid == 0 || isTokenKind(e.kind) {
+		if e.Bits&raw.BitValid == 0 || raw.IsTokenKind(e.Kind) {
 			continue
 		}
 		holds, seen := holders[id]
 		if !seen {
-			holds = b.blockHolds(e.a, b.childCountOf(id), target, holders)
+			holds = b.blockHolds(e.A, b.childCountOf(id), target, holders)
 			holders[id] = holds
 		}
 		found = found || holds
@@ -418,7 +420,7 @@ func (b *Builder) recomputeHolders(first, count uint32, holders, recomputed map[
 			continue
 		}
 		recomputed[id] = true
-		b.recomputeHolders(b.entries[id].a, b.childCountOf(id), holders, recomputed)
+		b.recomputeHolders(b.entries[id].A, b.childCountOf(id), holders, recomputed)
 		n := b.nodeAt(id)
 		b.recompute(&n)
 		b.storeAt(id, n)
@@ -447,10 +449,10 @@ func (b *Builder) recompute(n *TransientNode) {
 		}
 	}
 	if first < 0 {
-		n.bits |= bitZeroFull
+		n.bits |= raw.BitZeroFull
 		n.start, n.end, n.fullStart, n.fullEnd = 0, 0, 0, 0
 	} else {
-		n.bits &^= bitZeroFull
+		n.bits &^= raw.BitZeroFull
 		n.start, n.end = block[first].start, block[last].end
 		n.fullStart, n.fullEnd = block[first].fullStart, block[last].fullEnd
 	}
@@ -464,13 +466,13 @@ func (b *Builder) recompute(n *TransientNode) {
 		case first >= 0:
 			b.position(&member, position)
 			e := &b.entries[n.a+uint32(i)]
-			e.start = position
-			if member.kind != LIST {
-				e.end = position
+			e.Start = position
+			if member.kind != cst.LIST {
+				e.End = position
 			}
 		}
-		if member.bits&bitSubtreeDiag != 0 {
-			n.bits |= bitSubtreeDiag
+		if member.bits&raw.BitSubtreeDiag != 0 {
+			n.bits |= raw.BitSubtreeDiag
 		}
 	}
 }

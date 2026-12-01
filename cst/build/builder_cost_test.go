@@ -14,11 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+package build
 
 import (
 	"strings"
 	"testing"
+
+	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 )
 
 // The tests in this file bound the work of Builder edits the parser repeats on one node, by the
@@ -32,7 +35,7 @@ func TestDiagnosticsAddedToOneTokenCostOneRecordEach(t *testing.T) {
 	t.Parallel()
 	for _, n := range []int{500, 1000} {
 		b := NewBuilder("diags.bal", "a")
-		token := b.AddDiagnostic(b.Token(IDENTIFIER_TOKEN, 0, 1, 0, 0), testCode{})
+		token := b.AddDiagnostic(b.Token(cst.IDENTIFIER_TOKEN, 0, 1, 0, 0), testCode{})
 		held := token
 		for range n - 1 {
 			token = b.AddDiagnostic(token, testCode{})
@@ -61,9 +64,9 @@ func skippedRecords(t *testing.T, n int, trailing bool) (records int, heldText s
 	if trailing {
 		source = "h " + strings.Repeat("a ", n)
 		b = NewBuilder("trailing.bal", source)
-		host = b.Token(IDENTIFIER_TOKEN, 0, 1, 0, 1)
+		host = b.Token(cst.IDENTIFIER_TOKEN, 0, 1, 0, 1)
 		for i := range n {
-			host = b.WithTrailingSkipped(host, b.Token(IDENTIFIER_TOKEN, 2+2*i, 3+2*i, 0, 1), nil)
+			host = b.WithTrailingSkipped(host, b.Token(cst.IDENTIFIER_TOKEN, 2+2*i, 3+2*i, 0, 1), nil)
 			if i == 0 {
 				held = host
 			}
@@ -71,9 +74,9 @@ func skippedRecords(t *testing.T, n int, trailing bool) (records int, heldText s
 	} else {
 		source = strings.Repeat("a ", n) + "h"
 		b = NewBuilder("leading.bal", source)
-		host = b.Token(IDENTIFIER_TOKEN, 2*n, 2*n+1, 0, 0)
+		host = b.Token(cst.IDENTIFIER_TOKEN, 2*n, 2*n+1, 0, 0)
 		for i := n - 1; i >= 0; i-- {
-			host = b.WithLeadingSkipped(host, b.Token(IDENTIFIER_TOKEN, 2*i, 2*i+1, 0, 1), nil)
+			host = b.WithLeadingSkipped(host, b.Token(cst.IDENTIFIER_TOKEN, 2*i, 2*i+1, 0, 1), nil)
 			if i == n-1 {
 				held = host
 			}
@@ -115,7 +118,7 @@ func TestSkippedTokensAttachedToOneTokenGrowLinearly(t *testing.T) {
 func leftSpine(b *Builder, depth int) TransientNode {
 	n := tok(b, 0, 1)
 	for i := 1; i <= depth; i++ {
-		n = b.CreateBinaryExpressionNode(BINARY_EXPRESSION, n, b.MissingToken(PIPE_TOKEN), tok(b, 2*i, 2*i+1))
+		n = b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, n, b.MissingToken(cst.PIPE_TOKEN), tok(b, 2*i, 2*i+1))
 	}
 	return n
 }
@@ -132,7 +135,7 @@ func TestReadingAStoredNodeDoesNotDescendToItsTokens(t *testing.T) {
 	root := leftSpine(b, depth)
 	lhs := b.BinaryExpressionLhsExpr(root)
 	first := b.firstToken(root)
-	b.entries[first.id-1].a = 7 << trailingBits
+	b.entries[first.id-1].A = 7 << raw.TrailingBits
 	if got := b.BinaryExpressionLhsExpr(root); got.fullStart != lhs.fullStart {
 		t.Errorf("a read of the stored left operand descended to its first token: full start %d, want %d",
 			got.fullStart, lhs.fullStart)
@@ -146,13 +149,13 @@ func TestReplaceDeepInASpineUpdatesEveryHolder(t *testing.T) {
 	const depth = 20
 	source := "  " + strings.Repeat("a ", depth+1)
 	b := NewBuilder("spine.bal", source)
-	n := b.Token(IDENTIFIER_TOKEN, 2, 3, 0, 0)
+	n := b.Token(cst.IDENTIFIER_TOKEN, 2, 3, 0, 0)
 	for i := 1; i <= depth; i++ {
-		n = b.CreateBinaryExpressionNode(BINARY_EXPRESSION, n, b.MissingToken(PIPE_TOKEN), b.Token(IDENTIFIER_TOKEN, 2+2*i, 3+2*i, 0, 0))
+		n = b.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, n, b.MissingToken(cst.PIPE_TOKEN), b.Token(cst.IDENTIFIER_TOKEN, 2+2*i, 3+2*i, 0, 0))
 	}
 	first := b.firstToken(n)
-	n = b.Replace(n, first, b.Token(IDENTIFIER_TOKEN, 2, 3, 2, 0))
-	for held := n; held.kind == BINARY_EXPRESSION; held = b.BinaryExpressionLhsExpr(held) {
+	n = b.Replace(n, first, b.Token(cst.IDENTIFIER_TOKEN, 2, 3, 2, 0))
+	for held := n; held.kind == cst.BINARY_EXPRESSION; held = b.BinaryExpressionLhsExpr(held) {
 		if held.fullStart != 0 || held.start != 2 {
 			t.Fatalf("holder at depth: full start %d and start %d, want 0 and 2", held.fullStart, held.start)
 		}
