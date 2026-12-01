@@ -85,7 +85,7 @@ func (td *TypeDesc) Constraint() semtypes.SemType {
 // cannot be cached as a single shared value.
 type FillerFactory func() BalValue
 
-// FillerValue returns the runtime value representation for filler value according to https://ballerina.io/spec/lang/master/#FillMember
+// FillerValue returns the runtime value representation for filler value according to https://ballerina.io/spec/lang/2024R1/#FillMember
 func FillerValue(cx semtypes.Context, t semtypes.SemType) (BalValue, bool) {
 	factory, ok := FillerFactoryFor(cx, t)
 	if !ok {
