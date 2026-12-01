@@ -36,7 +36,7 @@ var nonStructuralTypes = []semtypes.SemType{
 }
 
 // CloneWithType implements the cloneWithType abstract operation defined in the Ballerina spec
-// (https://ballerina.io/spec/lang/master/#section_16.6).
+// (https://ballerina.io/spec/lang/2024R1/#lang.value).
 //
 // It constructs a value of targetType by deep-cloning value, applying the following conversions:
 //   - the inherent type of any structural value comes from targetType
