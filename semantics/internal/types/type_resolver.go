@@ -8104,7 +8104,6 @@ func resolveResourcePathType(t typeResolver, method *ast.BLangResourceMethod) (s
 
 // resolveResourcePathTuple returns the path tuple and parameter variable types indexed by path segment.
 func resolveResourcePathTuple(t typeResolver, path []ast.BLangResourcePathSegment) (semtypes.SemType, []semtypes.SemType, bool) {
-	anydata := semtypes.CreateAnydata(t.typeContext())
 	var members []semtypes.SemType
 	restMember := semtypes.Never
 	paramTypes := make([]semtypes.SemType, len(path))
@@ -8123,10 +8122,17 @@ func resolveResourcePathTuple(t typeResolver, path []ast.BLangResourcePathSegmen
 			if !ok {
 				return semtypes.SemType{}, nil, false
 			}
-			// Not sure if we should allow anydata here? spec says it can be anydata but jBallerina only allow simple basic types
-			if !ensureSubtype(t, paramTy, anydata, func() {
-				t.semanticError("resource path parameter type must be a subtype of anydata", seg.GetPosition())
-			}) {
+			if semtypes.IsNever(paramTy) || !semtypes.IsSubtypeSimple(paramTy, semtypes.PathParamTypes) {
+				kind := "path params"
+				if seg.Kind == ast.ResourcePathSegmentParamRest {
+					kind = "rest path param"
+				}
+				// Defer the report: ToString needs the env, and paramTy may refer to a
+				// definition still being resolved.
+				t.ensureTypeCheck(func(semtypes.Context) bool { return false }, func() {
+					t.semanticError(fmt.Sprintf("only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as %s, found '%s'",
+						kind, semtypes.ToString(t.typeContext(), paramTy)), seg.ParamType.GetPosition())
+				})
 				return semtypes.SemType{}, nil, false
 			}
 			symbolTy := paramTy

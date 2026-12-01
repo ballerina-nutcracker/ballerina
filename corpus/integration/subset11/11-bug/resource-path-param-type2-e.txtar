@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'never'
+  --> resource-path-param-type2-e.bal:19:30
+   |
+19 |     resource function get a/[never x]() returns int; // @error
+   |                              ^^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as rest path param, found 'never'
+  --> resource-path-param-type2-e.bal:20:30
+   |
+20 |     resource function get b/[never... xs]() returns int; // @error
+   |                              ^^^^^
