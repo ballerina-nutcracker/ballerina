@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "x"
+  --> diagnostic-column-non-ascii1-e.bal:19:35
+   |
+19 |     string twoByte = "ü"; int a = "x"; // @error
+   |                                   ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "y"
+  --> diagnostic-column-non-ascii1-e.bal:20:37
+   |
+20 |     string threeByte = "€"; int b = "y"; // @error
+   |                                     ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "z"
+  --> diagnostic-column-non-ascii1-e.bal:21:37
+   |
+21 |     string fourByte = "😀"; int c = "z"; // @error
+   |                                     ^^^
