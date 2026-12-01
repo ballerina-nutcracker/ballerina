@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated2-e.bal:34:38
+   |
+34 | type F4 isolated function (int[] a = nums); // @error access of mutable variable
+   |                                      ^^^^
+
+error[SEMANTIC_ERROR]: invocation of a non-isolated function
+  --> fn-type-default-isolated2-e.bal:28:47
+   |
+28 | type F1 isolated function (Counter c, int x = c.next()); // @error invocation of a non-isolated function
+   |                                               ^^^^^^^^
+
+error[SEMANTIC_ERROR]: invocation of a non-isolated function
+  --> fn-type-default-isolated2-e.bal:32:63
+   |
+32 | type F3 isolated function (function () returns int f, int x = f()); // @error invocation of a non-isolated function
+   |                                                               ^^^
+
+error[SEMANTIC_ERROR]: non isolated initialization
+  --> fn-type-default-isolated2-e.bal:30:40
+   |
+30 | type F2 isolated function (Counter c = new); // @error non isolated initialization
+   |                                        ^^^

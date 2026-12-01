@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated3-e.bal:20:32
+   |
+20 |     isolated function (int x = count) f; // @error access of mutable variable
+   |                                ^^^^^
+
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated3-e.bal:23:45
+   |
+23 | type N function (isolated function (int x = count) f); // @error access of mutable variable
+   |                                             ^^^^^
+
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated3-e.bal:28:43
+   |
+28 |     function m(isolated function (int x = count) f); // @error access of mutable variable
+   |                                           ^^^^^
+
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated3-e.bal:32:43
+   |
+32 | function apply(isolated function (int x = count) f) { // @error access of mutable variable
+   |                                           ^^^^^

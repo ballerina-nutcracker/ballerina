@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> method-decl-default-type1-e.bal:18:24
+   |
+18 |     function m(int x = "a"); // @error incompatible default value for parameter 'x'
+   |                        ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'y'
+  --> method-decl-default-type1-e.bal:19:38
+   |
+19 |     function n(int x = 1, string y = x); // @error incompatible default value for parameter 'y'
+   |                                      ^
