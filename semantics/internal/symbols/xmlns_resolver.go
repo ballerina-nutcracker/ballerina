@@ -32,7 +32,7 @@ func xmlnsPrefixName(prefix string) string {
 }
 
 func defineXMLNS(resolver symbolResolver, scope model.Scope, prefix, uri string, pos diagnostics.Location) (model.SymbolRef, bool) {
-	if uri == "" {
+	if prefix != "" && uri == "" {
 		resolver.GetCtx().SemanticError("XML namespace URI cannot be empty", pos)
 		return model.SymbolRef{}, false
 	}
