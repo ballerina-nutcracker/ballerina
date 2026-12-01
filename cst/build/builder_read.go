@@ -14,12 +14,15 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+package build
 
 import (
 	"iter"
 	"slices"
 	"strings"
+
+	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 )
 
 // Scratch returns an empty slice with reusable capacity, for accumulating the elements of a
@@ -49,7 +52,7 @@ func (b *Builder) ListLen(list TransientNode) int {
 
 // ListAt returns element i of a transient list.
 func (b *Builder) ListAt(list TransientNode, i int) TransientNode {
-	return b.nodeAt(list.a + tableIndex(i))
+	return b.nodeAt(list.a + raw.TableIndex(i))
 }
 
 // child returns slot i of a transient node.
@@ -58,27 +61,27 @@ func (b *Builder) child(n TransientNode, i int) TransientNode {
 	if n.bits&bit == 0 {
 		return TransientNode{}
 	}
-	return b.nodeAt(n.a + slotCount(n.bits&(bit-1)))
+	return b.nodeAt(n.a + raw.SlotCount(n.bits&(bit-1)))
 }
 
 // nodeAt rebuilds the value of stored entry id.
 func (b *Builder) nodeAt(id uint32) TransientNode {
 	e := b.entries[id]
-	if e.bits&bitValid == 0 {
+	if e.Bits&raw.BitValid == 0 {
 		return TransientNode{}
 	}
-	n := TransientNode{kind: e.kind, bits: e.bits, id: id + 1, start: e.start, end: e.end}
+	n := TransientNode{kind: cst.SyntaxKind(e.Kind), bits: e.Bits, id: id + 1, start: e.Start, end: e.End}
 	n.diags = rowHead(b.storedDiags, id)
 	switch {
-	case isTokenKind(e.kind):
+	case raw.IsTokenKind(e.Kind):
 		n.leading, n.trailing = b.minutiaeWidths(id)
 		n.skipped = rowHead(b.storedSkipped, id)
 		n.fullStart, n.fullEnd = n.start-n.leading, n.end+n.trailing
 		return n
-	case e.kind == LIST:
-		n.a, n.count = e.a, e.end
+	case cst.SyntaxKind(e.Kind) == cst.LIST:
+		n.a, n.count = e.A, e.End
 	default:
-		n.a = e.a
+		n.a = e.A
 	}
 	if n.isZeroFull() {
 		n.end, n.fullStart, n.fullEnd = n.start, n.start, n.start
@@ -86,7 +89,7 @@ func (b *Builder) nodeAt(id uint32) TransientNode {
 	}
 	x := b.extents[id]
 	n.fullStart, n.fullEnd = x.fullStart, x.fullEnd
-	if e.kind == LIST {
+	if cst.SyntaxKind(e.Kind) == cst.LIST {
 		n.end = b.listEnd(id)
 	}
 	return n
@@ -96,35 +99,35 @@ func (b *Builder) nodeAt(id uint32) TransientNode {
 // end of its last element that covers one.
 func (b *Builder) listEnd(id uint32) uint32 {
 	e := &b.entries[id]
-	for element := e.a + e.end; element > e.a; element-- {
+	for element := e.A + e.End; element > e.A; element-- {
 		c := &b.entries[element-1]
-		if c.bits&bitValid == 0 || c.bits&bitZeroFull != 0 {
+		if c.Bits&raw.BitValid == 0 || c.Bits&raw.BitZeroFull != 0 {
 			continue
 		}
-		if c.kind == LIST {
+		if cst.SyntaxKind(c.Kind) == cst.LIST {
 			return b.listEnd(element - 1)
 		}
-		return c.end
+		return c.End
 	}
 	panic("cst: no element covers a source byte") //nolint:forbidigo // unreachable: called only for a list that covers a source byte, so one of its elements does
 }
 
 func (b *Builder) minutiaeWidths(id uint32) (leading, trailing uint32) {
 	e := &b.entries[id]
-	if e.bits&bitOverflow != 0 {
+	if e.Bits&raw.BitOverflow != 0 {
 		w := b.widths[id]
-		return w.leading, w.trailing
+		return w.Leading, w.Trailing
 	}
-	return e.a >> trailingBits, e.a & maxTrailing
+	return e.A >> raw.TrailingBits, e.A & raw.MaxTrailing
 }
 
 // storedChildren returns the block of stored children of entry id.
 func (b *Builder) storedChildren(id uint32) (first, count uint32) {
 	e := &b.entries[id]
-	if e.kind == LIST {
-		return e.a, e.end
+	if cst.SyntaxKind(e.Kind) == cst.LIST {
+		return e.A, e.End
 	}
-	return e.a, slotCount(e.bits & slotMask)
+	return e.A, raw.SlotCount(e.Bits & raw.SlotMask)
 }
 
 // rowHead returns the head of the side row of entry id, or 0 when it has none.
@@ -144,7 +147,7 @@ func (b *Builder) Text(token TransientNode) string {
 	if !token.IsPresent() {
 		return ""
 	}
-	if fixed := token.kind.StrValue(); fixed != "" || token.bits&bitMissing != 0 {
+	if fixed := token.kind.StrValue(); fixed != "" || token.bits&raw.BitMissing != 0 {
 		return fixed
 	}
 	if token.isZeroFull() {
@@ -155,15 +158,15 @@ func (b *Builder) Text(token TransientNode) string {
 
 // TextRange returns the range of a transient node without its surrounding minutiae. A node that covers
 // no source byte has an empty range at its position, or at 0 while it is not yet positioned.
-func (b *Builder) TextRange(n TransientNode) TextRange {
+func (b *Builder) TextRange(n TransientNode) cst.TextRange {
 	if !n.IsPresent() || n.isZeroFull() {
-		return TextRange{StartOffset: int(n.start), EndOffset: int(n.start)}
+		return cst.TextRange{StartOffset: int(n.start), EndOffset: int(n.start)}
 	}
-	return TextRange{StartOffset: int(n.start), EndOffset: int(n.end)}
+	return cst.TextRange{StartOffset: int(n.start), EndOffset: int(n.end)}
 }
 
 // SourceText returns the leading minutiae, text and trailing minutiae of every token under a
-// transient node, as Unit.SourceText does.
+// transient node, as cst.Unit.SourceText does.
 func (b *Builder) SourceText(n TransientNode) string {
 	var sb strings.Builder
 	b.writeSource(n, &sb)
@@ -174,7 +177,7 @@ func (b *Builder) writeSource(n TransientNode, sb *strings.Builder) {
 	if !n.IsPresent() {
 		return
 	}
-	if !isTokenKind(n.kind) {
+	if !raw.IsTokenKind(n.kind) {
 		for id := n.a; id < n.a+n.childCount(); id++ {
 			b.writeSource(b.nodeAt(id), sb)
 		}
@@ -202,7 +205,7 @@ func (b *Builder) LastToken(n TransientNode) TransientNode {
 }
 
 func (b *Builder) edgeToken(n TransientNode, fromEnd bool) TransientNode {
-	if !n.IsPresent() || isTokenKind(n.kind) {
+	if !n.IsPresent() || raw.IsTokenKind(n.kind) {
 		return n
 	}
 	count := n.childCount()
@@ -212,7 +215,7 @@ func (b *Builder) edgeToken(n TransientNode, fromEnd bool) TransientNode {
 			id = n.a + count - 1 - i
 		}
 		child := b.nodeAt(id)
-		if !child.IsPresent() || (child.kind == LIST && child.count == 0) {
+		if !child.IsPresent() || (child.kind == cst.LIST && child.count == 0) {
 			continue
 		}
 		if token := b.edgeToken(child, fromEnd); token.IsPresent() {
@@ -226,7 +229,7 @@ func (b *Builder) edgeToken(n TransientNode, fromEnd bool) TransientNode {
 // as the zero TransientNode.
 func (b *Builder) Slots(n TransientNode) iter.Seq[TransientNode] {
 	return func(yield func(TransientNode) bool) {
-		if !n.IsPresent() || isTokenKind(n.kind) || n.kind == LIST {
+		if !n.IsPresent() || raw.IsTokenKind(n.kind) || n.kind == cst.LIST {
 			return
 		}
 		for i := range int(slotCounts[n.kind]) {

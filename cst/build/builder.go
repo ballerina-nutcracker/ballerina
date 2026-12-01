@@ -14,12 +14,21 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+// Package build builds the cst.Unit of a source file. Only the parser imports it: a depguard
+// rule in every lint configuration denies it to other packages, and the storage format it writes
+// is in cst/internal/raw, which only packages under cst can import. Every other package reads a
+// finished cst.Unit through package cst.
+package build
+
+//go:generate ../../tree-gen -config ../nodes.json -template ../../compiler-tools/tree-gen/templates/cst-builder.go.tmpl -output accessors_gen.go
 
 import (
 	"fmt"
 	"math"
 	"slices"
+
+	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/internal/raw"
 )
 
 // TransientNode is a token, node or list that the lexer and parser hold while they build the
@@ -27,7 +36,7 @@ import (
 // there when its parent is created. A value read back from a stored entry, through a Builder
 // getter or ListAt, is a TransientNode too. The zero TransientNode is an absent slot.
 type TransientNode struct {
-	kind SyntaxKind
+	kind cst.SyntaxKind
 	bits uint16
 	// a is, for a node, the index of its first present child; for a list, the index of its first
 	// element. A token does not use it: its widths are leading and trailing.
@@ -48,31 +57,31 @@ type TransientNode struct {
 }
 
 // Kind returns the kind of a transient node, or NONE for the zero TransientNode.
-func (n TransientNode) Kind() SyntaxKind {
+func (n TransientNode) Kind() cst.SyntaxKind {
 	if !n.IsPresent() {
-		return NONE
+		return cst.NONE
 	}
 	return n.kind
 }
 
 // IsPresent reports whether n is a node rather than an absent slot.
 func (n TransientNode) IsPresent() bool {
-	return n.bits&bitValid != 0
+	return n.bits&raw.BitValid != 0
 }
 
 // IsToken reports whether n is a token.
 func (n TransientNode) IsToken() bool {
-	return n.IsPresent() && isTokenKind(n.kind)
+	return n.IsPresent() && raw.IsTokenKind(n.kind)
 }
 
 // IsMissing reports whether n is a token the parser inserted.
 func (n TransientNode) IsMissing() bool {
-	return n.IsToken() && n.bits&bitMissing != 0
+	return n.IsToken() && n.bits&raw.BitMissing != 0
 }
 
 // HasDiagnostics reports whether n or a descendant, skipped tokens included, has a diagnostic.
 func (n TransientNode) HasDiagnostics() bool {
-	return n.bits&bitSubtreeDiag != 0
+	return n.bits&raw.BitSubtreeDiag != 0
 }
 
 // LeadingWidth returns, for a token, the bytes of its leading minutiae, skipped tokens included.
@@ -87,20 +96,20 @@ func (n TransientNode) TrailingWidth() int {
 }
 
 func (n TransientNode) isZeroFull() bool {
-	return n.bits&bitZeroFull != 0
+	return n.bits&raw.BitZeroFull != 0
 }
 
 // pendingDiagnostic is a diagnostic of a node that may not be stored yet, in a list per node. A
 // list is its newest record, and each record links to the one added before it: appending adds one
 // record, and lists share their older records, which never change.
 type pendingDiagnostic struct {
-	diagnostic Diagnostic
+	diagnostic raw.Diagnostic
 	prev       int32
 }
 
 // pendingSkipped is a skipped token in a list of the token it is attached to.
 type pendingSkipped struct {
-	kind       SyntaxKind
+	kind       cst.SyntaxKind
 	trailing   bool
 	start, end uint32
 	// fullStart and fullEnd extend the text range by the token's own minutiae.
@@ -119,14 +128,14 @@ type pendingSkipped struct {
 // only them. Lists share their records, which never change once linked.
 type skippedLists struct{ lead, trail int32 }
 
-// Builder builds the Unit of one source file.
+// Builder builds the cst.Unit of one source file.
 type Builder struct {
 	fileName string
 	source   string
-	entries  []entry
+	entries  []raw.Entry
 	// widths stays nil until a token's minutiae widths overflow its entry, which few files have,
 	// so a typical unit does not allocate the map.
-	widths map[uint32]tokenWidths
+	widths map[uint32]raw.TokenWidths
 
 	pendingDiags   []pendingDiagnostic
 	pendingSkipped []pendingSkipped
@@ -162,10 +171,10 @@ func NewBuilder(fileName, source string) *Builder {
 }
 
 // Token returns a token whose text range is [start, end), with the given minutiae widths.
-func (b *Builder) Token(kind SyntaxKind, start, end, leadingWidth, trailingWidth int) TransientNode {
+func (b *Builder) Token(kind cst.SyntaxKind, start, end, leadingWidth, trailingWidth int) TransientNode {
 	n := TransientNode{
 		kind:      kind,
-		bits:      bitValid,
+		bits:      raw.BitValid,
 		start:     sourceOffset(start),
 		end:       sourceOffset(end),
 		fullStart: sourceOffset(start - leadingWidth),
@@ -174,32 +183,32 @@ func (b *Builder) Token(kind SyntaxKind, start, end, leadingWidth, trailingWidth
 		trailing:  sourceOffset(trailingWidth),
 	}
 	if n.fullStart == n.fullEnd {
-		n.bits |= bitZeroFull
+		n.bits |= raw.BitZeroFull
 	}
 	return n
 }
 
 // MissingToken returns a token the parser inserted. It covers no source byte.
-func (b *Builder) MissingToken(kind SyntaxKind) TransientNode {
-	return TransientNode{kind: kind, bits: bitValid | bitMissing | bitZeroFull}
+func (b *Builder) MissingToken(kind cst.SyntaxKind) TransientNode {
+	return TransientNode{kind: kind, bits: raw.BitValid | raw.BitMissing | raw.BitZeroFull}
 }
 
 // List returns a list of elements. It copies them; the caller may reuse the slice.
 func (b *Builder) List(elements []TransientNode) TransientNode {
-	n := TransientNode{kind: LIST, bits: bitValid, a: tableIndex(len(b.entries)), count: tableIndex(len(elements))}
+	n := TransientNode{kind: cst.LIST, bits: raw.BitValid, a: raw.TableIndex(len(b.entries)), count: raw.TableIndex(len(elements))}
 	b.storeBlock(&n, elements)
 	return n
 }
 
 // EmptyList returns a list with no elements.
 func (b *Builder) EmptyList() TransientNode {
-	return TransientNode{kind: LIST, bits: bitValid | bitZeroFull, a: tableIndex(len(b.entries))}
+	return TransientNode{kind: cst.LIST, bits: raw.BitValid | raw.BitZeroFull, a: raw.TableIndex(len(b.entries))}
 }
 
 // node returns a node of kind with the given slots; slots past the end are absent.
-func (b *Builder) node(kind SyntaxKind, typ NodeType, slots ...TransientNode) TransientNode {
+func (b *Builder) node(kind cst.SyntaxKind, typ cst.NodeType, slots ...TransientNode) TransientNode {
 	assertKind(kind, typ)
-	n := TransientNode{kind: kind, bits: bitValid, a: tableIndex(len(b.entries))}
+	n := TransientNode{kind: kind, bits: raw.BitValid, a: raw.TableIndex(len(b.entries))}
 	for i, slot := range slots {
 		if slot.IsPresent() {
 			n.bits |= 1 << i
@@ -223,7 +232,7 @@ func (b *Builder) storeBlock(parent *TransientNode, block []TransientNode) {
 	}
 	position := uint32(0)
 	if first < 0 {
-		parent.bits |= bitZeroFull
+		parent.bits |= raw.BitZeroFull
 	} else {
 		parent.start, parent.end = block[first].start, block[last].end
 		parent.fullStart, parent.fullEnd = block[first].fullStart, block[last].fullEnd
@@ -232,8 +241,8 @@ func (b *Builder) storeBlock(parent *TransientNode, block []TransientNode) {
 	for _, member := range block {
 		switch {
 		case !member.IsPresent():
-			if parent.kind == LIST {
-				b.entries = append(b.entries, entry{kind: NONE})
+			if parent.kind == cst.LIST {
+				b.entries = append(b.entries, raw.Entry{Kind: uint16(cst.NONE)})
 			}
 			continue
 		case !member.isZeroFull():
@@ -242,8 +251,8 @@ func (b *Builder) storeBlock(parent *TransientNode, block []TransientNode) {
 			// Otherwise the whole block is zero-full and is placed with its parent.
 			b.position(&member, position)
 		}
-		if member.bits&bitSubtreeDiag != 0 {
-			parent.bits |= bitSubtreeDiag
+		if member.bits&raw.BitSubtreeDiag != 0 {
+			parent.bits |= raw.BitSubtreeDiag
 		}
 		b.store(member)
 	}
@@ -253,63 +262,63 @@ func (b *Builder) storeBlock(parent *TransientNode, block []TransientNode) {
 // offset.
 func (b *Builder) position(n *TransientNode, offset uint32) {
 	n.start, n.end, n.fullStart, n.fullEnd = offset, offset, offset, offset
-	if !isTokenKind(n.kind) {
+	if !raw.IsTokenKind(n.kind) {
 		b.positionStored(n.a, n.childCount(), offset)
 	}
 }
 
 func (n *TransientNode) childCount() uint32 {
-	if n.kind == LIST {
+	if n.kind == cst.LIST {
 		return n.count
 	}
-	return slotCount(n.bits & slotMask)
+	return raw.SlotCount(n.bits & raw.SlotMask)
 }
 
 func (b *Builder) positionStored(first, count, offset uint32) {
 	for id := first; id < first+count; id++ {
 		e := &b.entries[id]
-		if e.bits&bitValid == 0 {
+		if e.Bits&raw.BitValid == 0 {
 			continue
 		}
-		e.start = offset
+		e.Start = offset
 		switch {
-		case e.kind == LIST:
-			b.positionStored(e.a, e.end, offset)
-		case isTokenKind(e.kind):
-			e.end = offset
+		case cst.SyntaxKind(e.Kind) == cst.LIST:
+			b.positionStored(e.A, e.End, offset)
+		case raw.IsTokenKind(e.Kind):
+			e.End = offset
 		default:
-			e.end = offset
-			b.positionStored(e.a, slotCount(e.bits&slotMask), offset)
+			e.End = offset
+			b.positionStored(e.A, raw.SlotCount(e.Bits&raw.SlotMask), offset)
 		}
 	}
 }
 
 // store appends n as an entry and records its side rows under its index.
 func (b *Builder) store(n TransientNode) {
-	b.entries = append(b.entries, entry{})
-	b.storeAt(tableIndex(len(b.entries)-1), n)
+	b.entries = append(b.entries, raw.Entry{})
+	b.storeAt(raw.TableIndex(len(b.entries)-1), n)
 }
 
 // storeAt writes n as entry id and records its side rows under id.
 func (b *Builder) storeAt(id uint32, n TransientNode) {
-	e := entry{kind: n.kind, bits: n.bits, a: n.a, start: n.start, end: n.end}
+	e := raw.Entry{Kind: uint16(n.kind), Bits: n.bits, A: n.a, Start: n.start, End: n.end}
 	switch {
-	case n.kind == LIST:
-		e.end = n.count
-	case isTokenKind(n.kind):
-		if n.leading > maxLeading || n.trailing > maxTrailing {
-			e.bits |= bitOverflow
+	case n.kind == cst.LIST:
+		e.End = n.count
+	case raw.IsTokenKind(n.kind):
+		if n.leading > raw.MaxLeading || n.trailing > raw.MaxTrailing {
+			e.Bits |= raw.BitOverflow
 			if b.widths == nil {
-				b.widths = map[uint32]tokenWidths{}
+				b.widths = map[uint32]raw.TokenWidths{}
 			}
-			b.widths[id] = tokenWidths{leading: n.leading, trailing: n.trailing}
+			b.widths[id] = raw.TokenWidths{Leading: n.leading, Trailing: n.trailing}
 		} else {
 			delete(b.widths, id)
-			e.a = n.leading<<trailingBits | n.trailing
+			e.A = n.leading<<raw.TrailingBits | n.trailing
 		}
 	}
 	b.entries[id] = e
-	if !isTokenKind(n.kind) && !n.isZeroFull() {
+	if !raw.IsTokenKind(n.kind) && !n.isZeroFull() {
 		for len(b.extents) <= int(id) {
 			b.extents = append(b.extents, extent{})
 		}
@@ -320,41 +329,48 @@ func (b *Builder) storeAt(id uint32, n TransientNode) {
 
 // Finish stores root and returns the unit, whose tables are trimmed to their lengths. The builder
 // must not be used afterwards.
-func (b *Builder) Finish(root TransientNode) *Unit {
+func (b *Builder) Finish(root TransientNode) *cst.Unit {
+	t := b.finishTables(root)
+	return cst.NewUnit(&t)
+}
+
+// finishTables stores root and returns the tables of the unit, with the entry and skipped-token
+// tables trimmed to their lengths; cst.NewUnit copies the diagnostics into a table of their exact
+// length. It resets the builder.
+func (b *Builder) finishTables(root TransientNode) raw.Tables {
 	if root.isZeroFull() {
 		b.position(&root, 0)
 	}
 	b.store(root)
-	u := &Unit{
-		fileName: b.fileName,
-		source:   b.source,
-		entries:  exactCopy(b.entries),
-		widths:   b.widths,
+	t := raw.Tables{
+		FileName: b.fileName,
+		Source:   b.source,
+		Entries:  exactCopy(b.entries),
+		Widths:   b.widths,
 	}
 	if len(b.storedDiags) != 0 {
-		u.diagRuns = make(map[uint32]span, len(b.storedDiags))
+		t.DiagRuns = make(map[uint32]raw.Span, len(b.storedDiags))
 		for _, row := range b.storedDiags {
-			u.diagRuns[row.id] = b.compactDiagnostics(u, row.head)
+			t.DiagRuns[row.id] = b.compactDiagnostics(&t, row.head)
 		}
 	}
 	if len(b.storedSkipped) != 0 {
-		u.skippedRuns = make(map[uint32]span, len(b.storedSkipped))
+		t.SkippedRuns = make(map[uint32]raw.Span, len(b.storedSkipped))
 		for _, row := range b.storedSkipped {
-			start := tableIndex(len(u.skipped))
+			start := raw.TableIndex(len(t.Skipped))
 			b.eachSkipped(row.head, true, true, func(r int32) {
 				p := b.pendingSkipped[r-1]
-				u.skipped = append(u.skipped, skippedToken{
-					kind: p.kind, trailing: p.trailing, start: p.start, end: p.end,
-					fullStart: p.fullStart, fullEnd: p.fullEnd, flagged: p.flagged, diags: b.compactDiagnostics(u, p.diags),
+				t.Skipped = append(t.Skipped, raw.SkippedToken{
+					Kind: uint16(p.kind), Trailing: p.trailing, Start: p.start, End: p.end,
+					FullStart: p.fullStart, FullEnd: p.fullEnd, Flagged: p.flagged, Diags: b.compactDiagnostics(&t, p.diags),
 				})
 			})
-			u.skippedRuns[row.id] = span{start: start, len: tableIndex(len(u.skipped)) - start}
+			t.SkippedRuns[row.id] = raw.Span{Start: start, Len: raw.TableIndex(len(t.Skipped)) - start}
 		}
 	}
-	u.diags = exactCopy(u.diags)
-	u.skipped = exactCopy(u.skipped)
+	t.Skipped = exactCopy(t.Skipped)
 	*b = Builder{}
-	return u
+	return t
 }
 
 // exactCopy returns s in a backing array of its own length, so that the slack left by growing s
@@ -368,13 +384,28 @@ func exactCopy[T any](s []T) []T {
 	return exact
 }
 
-// compactDiagnostics copies a pending list into one run of the unit's diagnostic table, oldest
+// compactDiagnostics copies a pending list into one run of the diagnostic table of t, oldest
 // first.
-func (b *Builder) compactDiagnostics(u *Unit, newest int32) span {
-	start := tableIndex(len(u.diags))
+func (b *Builder) compactDiagnostics(t *raw.Tables, newest int32) raw.Span {
+	start := raw.TableIndex(len(t.Diags))
 	for d := newest; d != 0; d = b.pendingDiags[d-1].prev {
-		u.diags = append(u.diags, b.pendingDiags[d-1].diagnostic)
+		t.Diags = append(t.Diags, b.pendingDiags[d-1].diagnostic)
 	}
-	slices.Reverse(u.diags[start:])
-	return span{start: start, len: tableIndex(len(u.diags)) - start}
+	slices.Reverse(t.Diags[start:])
+	return raw.Span{Start: start, Len: raw.TableIndex(len(t.Diags)) - start}
+}
+
+// sourceOffset converts an offset into, or a width within, the source of a builder, which
+// NewBuilder keeps below 4 GiB.
+func sourceOffset(i int) uint32 {
+	return uint32(i) //nolint:gosec // bounded by the source length, which NewBuilder checks against 4 GiB
+}
+
+// recordRef converts the length of a pending-record table into a record reference, one more than
+// the record's index. The tables are bounded as raw.TableIndex explains, here below 2^31.
+func recordRef(n int) int32 {
+	if n <= 0 || n > math.MaxInt32 {
+		panic("cst: record reference out of the 31-bit range") //nolint:forbidigo // unreachable: see raw.TableIndex
+	}
+	return int32(n)
 }

@@ -19,28 +19,29 @@ package parser
 import (
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/build"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
 // failedToken is the end-of-file token returned after an internal error.
 //
 //shallow:allow names the token four internal-error paths return
-func failedToken(builder *cst.Builder) cst.TransientNode {
+func failedToken(builder *build.Builder) build.TransientNode {
 	return builder.Token(cst.EOF_TOKEN, 0, 0, 0, 0)
 }
 
 type tokenReader struct {
 	lexer             tokenLexer
-	currentToken      cst.TransientNode
+	currentToken      build.TransientNode
 	tokenBuffer       tokenBuffer
 	currentTokenIndex int
-	builder           *cst.Builder
+	builder           *build.Builder
 	ctx               *compilercontext.CompilerContext
 	fileName          string
 	location          diagnostics.Location
 }
 
-func createTokenReader(ctx *compilercontext.CompilerContext, fileName string, lexer tokenLexer, builder *cst.Builder) *tokenReader {
+func createTokenReader(ctx *compilercontext.CompilerContext, fileName string, lexer tokenLexer, builder *build.Builder) *tokenReader {
 	location := diagnostics.NewLocation(ctx.DiagnosticEnv(), fileName, 0, 0)
 	t := &tokenReader{
 		lexer:    lexer,
@@ -61,7 +62,7 @@ func createTokenReader(ctx *compilercontext.CompilerContext, fileName string, le
 
 // reset discards the read and buffered tokens, for reading the lexer's next input.
 func (t *tokenReader) reset() {
-	t.currentToken = cst.TransientNode{}
+	t.currentToken = build.TransientNode{}
 	t.currentTokenIndex = 0
 	t.tokenBuffer.endIndex = -1
 	t.tokenBuffer.startIndex = -1
@@ -72,7 +73,7 @@ func (t *tokenReader) internalError(message string) {
 	t.ctx.InternalError(message, t.location)
 }
 
-func (t *tokenReader) Read() cst.TransientNode {
+func (t *tokenReader) Read() build.TransientNode {
 	if t.tokenBuffer.size > 0 {
 		t.currentToken = t.tokenBuffer.consume()
 	} else {
@@ -82,7 +83,7 @@ func (t *tokenReader) Read() cst.TransientNode {
 	return t.currentToken
 }
 
-func (t *tokenReader) Peek() cst.TransientNode {
+func (t *tokenReader) Peek() build.TransientNode {
 	if t.tokenBuffer.size > 0 {
 		return t.tokenBuffer.peek()
 	}
@@ -91,7 +92,7 @@ func (t *tokenReader) Peek() cst.TransientNode {
 	return token
 }
 
-func (t *tokenReader) PeekN(n int) cst.TransientNode {
+func (t *tokenReader) PeekN(n int) build.TransientNode {
 	if n >= bufferSize {
 		t.internalError("n is too large")
 		return failedToken(t.builder)
@@ -104,7 +105,7 @@ func (t *tokenReader) PeekN(n int) cst.TransientNode {
 	return t.tokenBuffer.peekN(n)
 }
 
-func (t *tokenReader) Head() cst.TransientNode {
+func (t *tokenReader) Head() build.TransientNode {
 	return t.currentToken
 }
 
@@ -132,11 +133,11 @@ const bufferSize = 20
 
 type tokenBuffer struct {
 	capacity   int
-	tokens     [bufferSize]cst.TransientNode
+	tokens     [bufferSize]build.TransientNode
 	endIndex   int
 	startIndex int
 	size       int
-	builder    *cst.Builder
+	builder    *build.Builder
 	ctx        *compilercontext.CompilerContext
 	location   diagnostics.Location
 }
@@ -145,7 +146,7 @@ func (t *tokenBuffer) internalError(message string) {
 	t.ctx.InternalError(message, t.location)
 }
 
-func (t *tokenBuffer) add(token cst.TransientNode) {
+func (t *tokenBuffer) add(token build.TransientNode) {
 	if t.size == t.capacity {
 		t.internalError("buffer overflow")
 		return
@@ -165,11 +166,11 @@ func (t *tokenBuffer) add(token cst.TransientNode) {
 	t.size++
 }
 
-func (t *tokenBuffer) peek() cst.TransientNode {
+func (t *tokenBuffer) peek() build.TransientNode {
 	return t.tokens[t.startIndex]
 }
 
-func (t *tokenBuffer) peekN(n int) cst.TransientNode {
+func (t *tokenBuffer) peekN(n int) build.TransientNode {
 	if n > t.size {
 		t.internalError("n is too large")
 		return failedToken(t.builder)
@@ -183,7 +184,7 @@ func (t *tokenBuffer) peekN(n int) cst.TransientNode {
 	return t.tokens[index]
 }
 
-func (t *tokenBuffer) consume() cst.TransientNode {
+func (t *tokenBuffer) consume() build.TransientNode {
 	token := t.tokens[t.startIndex]
 	t.size--
 	if t.startIndex == t.capacity-1 {
