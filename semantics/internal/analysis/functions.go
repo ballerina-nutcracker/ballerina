@@ -203,12 +203,26 @@ func validateParameterDefault(cx scope.Context, closure scope.Context, fn invoka
 		if _, ok := validateActionOrExpr(closure, param.Expr, semtypes.SemType{}); !ok {
 			return false
 		}
-		if !semtypes.IsSubtype(cx.TyCtx(), param.Expr.Type(), cx.CompilerCtx().SymbolType(param.Symbol())) {
-			cx.SemanticErr(strings.Join([]string{"incompatible default value for parameter '", param.Name.GetValue(), "'"}, ""), param.Expr.GetPosition())
+		if !validateDefaultValueType(cx, param.Name.GetValue(), param.Expr, cx.CompilerCtx().SymbolType(param.Symbol())) {
 			return false
 		}
 	}
 	return true
+}
+
+// validateDefaultValueType: the default def of a parameter must be of the
+// parameter's type paramTy. name is empty for an unnamed parameter of a
+// function type descriptor.
+func validateDefaultValueType(cx scope.Context, name string, def ast.BLangActionOrExpression, paramTy semtypes.SemType) bool {
+	if semtypes.IsSubtype(cx.TyCtx(), def.Type(), paramTy) {
+		return true
+	}
+	if name == "" {
+		cx.SemanticErr("incompatible default value for parameter", def.GetPosition())
+		return false
+	}
+	cx.SemanticErr(strings.Join([]string{"incompatible default value for parameter '", name, "'"}, ""), def.GetPosition())
+	return false
 }
 
 func validateResourceMethodReturnType(cx scope.Context, rm *ast.BLangResourceMethod) bool {

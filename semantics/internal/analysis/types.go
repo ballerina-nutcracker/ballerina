@@ -223,14 +223,16 @@ func validateObjectField(cx scope.Context, field *ast.BObjectField) bool {
 	return dispatchTypeDesc(cx, field.Ty)
 }
 
+// validateFunctionType validates the signature of a function type descriptor
+// or method declaration.
 func validateFunctionType(cx scope.Context, td *ast.BLangFunctionType) bool {
 	for _, param := range td.RequiredParams {
-		if !validateFunctionTypeParam(cx, param) {
+		if !validateFunctionTypeParam(cx, td, param) {
 			return false
 		}
 	}
 	if td.RestParam != nil {
-		if !validateFunctionTypeParam(cx, td.RestParam) {
+		if !validateFunctionTypeParam(cx, td, td.RestParam) {
 			return false
 		}
 	}
@@ -242,14 +244,24 @@ func validateFunctionType(cx scope.Context, td *ast.BLangFunctionType) bool {
 	return true
 }
 
-func validateFunctionTypeParam(cx scope.Context, param *ast.BLangFunctionTypeParam) bool {
+// validateFunctionTypeParam validates a parameter of td: its type descriptor
+// and default. The default must be of the parameter's type and, when td is
+// isolated, is a closure that meets the requirements for an isolated function.
+func validateFunctionTypeParam(cx scope.Context, td *ast.BLangFunctionType, param *ast.BLangFunctionTypeParam) bool {
 	if param.TypeDesc != nil {
 		if !dispatchTypeDesc(cx, param.TypeDesc) {
 			return false
 		}
 	}
 	if param.InitExpr != nil {
-		if _, ok := validateActionOrExpr(cx, param.InitExpr, semtypes.SemType{}); !ok {
+		defaultCx := cx
+		if td.IsIsolated() {
+			defaultCx = scope.NewExpressionClosure(cx, scope.IsolatedFunctionTypeDefault)
+		}
+		if _, ok := validateActionOrExpr(defaultCx, param.InitExpr, semtypes.SemType{}); !ok {
+			return false
+		}
+		if !validateDefaultValueType(cx, param.ParamName(), param.InitExpr, param.TypeDesc.Type()) {
 			return false
 		}
 	}

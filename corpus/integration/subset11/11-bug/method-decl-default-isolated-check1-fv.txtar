@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: 'check' in a default expression is not supported
+  --> method-decl-default-isolated-check1-fv.bal:24:39
+   |
+24 |     isolated function m(int|error x = check g()) returns int; // @error check in a default expression is unimplemented (#1219)
+   |                                       ^^^^^^^^^
