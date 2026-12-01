@@ -6,7 +6,7 @@ The design rests on three ideas:
 
 1. **Tokens are values.** The lexer returns a token as a fixed-size struct, and lookahead keeps tokens in a fixed ring inside the token reader. Lexing allocates nothing per token.
 2. **One post-order array is the only long-lived structure.** A node's children are written before the node, so nothing is moved or patched once written. The array contains no pointers, so the garbage collector never scans it.
-3. **Unfinished subtrees are held as transient values.** While the parser builds a subtree, it holds the roots of the finished parts as `cst.TransientNode` values in its local variables. They are written to the array only when their parent is created.
+3. **Unfinished subtrees are held as transient values.** While the parser builds a subtree, it holds the roots of the finished parts as `build.TransientNode` values in its local variables. They are written to the array only when their parent is created.
 
 [The last section](#how-a-node-is-represented) covers how an entry encodes a node, and how a reader goes from a node to its children, text and position.
 
@@ -25,7 +25,7 @@ flowchart LR
     src["source<br/>(one Go string)"] --> lexer
     lexer -- "TransientNode<br/>(token value)" --> ring["token ring<br/>20 slots"]
     ring -- "Read / Peek" --> parser
-    parser -- "children<br/>(TransientNode values)" --> builder["cst.Builder"]
+    parser -- "children<br/>(TransientNode values)" --> builder["build.Builder"]
     builder -- "parent<br/>(TransientNode value)" --> parser
     builder -- "Finish" --> unit["cst.Unit<br/>(immutable)"]
     unit -- "cst.Node handles" --> nb["nodebuilder"]
@@ -33,14 +33,16 @@ flowchart LR
 
 Only the builder writes memory that outlives the parse. The lexer, the ring and the parser pass values around. The builder appends children to its entry array, returns the parent as a value, and at `Finish` hands its tables to an immutable `Unit`.
 
+Only the parser builds a `Unit`. The builder is package `cst/build`, and a depguard rule in every lint configuration denies that import to every package except the parser and `cst/build` itself. The storage format it writes (`raw.Entry`, its bits and the side tables, collected in `raw.Tables`) is in `cst/internal/raw`, which Go's `internal` rule lets only packages under `cst/` import. `Finish` passes the tables to `cst.NewUnit`, the one constructor of package `cst`; no other package can fill them. Every other package reads a finished `Unit` through package `cst`.
+
 A token or node exists in up to three forms:
 
-| | `cst.TransientNode` | `entry` (unexported) | `cst.Node` |
+| | `build.TransientNode` | `raw.Entry` (internal) | `cst.Node` |
 | --- | --- | --- | --- |
 | Size | 48 bytes | 16 bytes | 12 bytes |
 | Used by | Lexer, token reader, parser | Nobody directly; it is the storage | Node builder and other readers |
 | Lives in | Local variables and the token ring | The entry array of the `Unit` | Local variables |
-| Holds | Kind, flags, index of its first stored child, element count, text range, range with minutiae, minutiae widths, pending diagnostics and skipped tokens, and which entry it was read from | Kind, flags, one payload word `a`, `start`, `end` | Entry index, plus a copy of the entry's kind, flags and `a` |
+| Holds | Kind, flags, index of its first stored child, element count, text range, range with minutiae, minutiae widths, pending diagnostics and skipped tokens, and which entry it was read from | Kind, flags, one payload word `A`, `Start`, `End` | Entry index, plus a copy of the entry's kind, flags and `A` |
 | Ends when | Its parent is created and it is written as an entry | Never changes after `Finish` | The reader drops it |
 
 ## Tokens are values
@@ -48,7 +50,7 @@ A token or node exists in up to three forms:
 The parser reads tokens through `tokenReader` (`parser/tokenizer.go`):
 
 - `Read()` takes the oldest token parked in the ring, or lexes one directly when the ring is empty.
-- `Peek()` and `PeekN(n)` lex ahead and park the tokens in `tokens [20]cst.TransientNode`, an array inside the reader. `PeekN(n)` with `n` of 20 or more is an internal error.
+- `Peek()` and `PeekN(n)` lex ahead and park the tokens in `tokens [20]build.TransientNode`, an array inside the reader. `PeekN(n)` with `n` of 20 or more is an internal error.
 
 A token is a 48-byte `TransientNode`. Its text and minutiae are offsets into the source, so buffering a token copies a value into the array and allocates nothing. A parked token was lexed in the lexer mode active when it was peeked. The parser therefore switches mode before peeking across a template or XML boundary. The XML and documentation sub-parsers each have their own `tokenReader`, created the first time the file needs it and reset between uses.
 
@@ -80,7 +82,7 @@ Nothing is moved after it is written. This is why the array is in post-order: it
 
 ### What the garbage collector sees
 
-`entry` has no pointer fields, so `[]entry` is allocated in a no-scan span. The collector marks the slice and never reads its contents. A `Unit` holds eight pointer-bearing fields: the file name, the source, the entry array, and the side tables described [below](#where-the-rest-of-a-token-lives). The old tree was one object per node and token, plus a list object and an object per minutia, all reachable through pointers.
+`raw.Entry` has no pointer fields, so `[]raw.Entry` is allocated in a no-scan span. The collector marks the slice and never reads its contents. A `Unit` holds eight pointer-bearing fields: the file name, the source, the entry array, and the side tables described [below](#where-the-rest-of-a-token-lives). The old tree was one object per node and token, plus a list object and an object per minutia, all reachable through pointers.
 
 The following was measured with the syntax trees of all 1,809 valid `corpus/bal` files kept alive:
 
@@ -97,7 +99,7 @@ Both counts include the test's own objects and the source strings. The old tree 
 `Builder.Finish(root)`:
 
 - writes the root as the last entry, so `Unit.Root()` is `entries[len-1]`;
-- copies the entry array, the diagnostic table and the skipped-token table into slices of exactly their length, so the slack left by `append` growth is not retained;
+- copies the entry array and the skipped-token table into slices of exactly their length, and `cst.NewUnit` copies the diagnostic table into one, so the slack left by `append` growth is not retained;
 - lays the diagnostics of each entry out as one contiguous run, so reading them returns a sub-slice;
 - resets the builder.
 
@@ -156,22 +158,23 @@ The parser was ported from the Java parser, which rewrites nodes it has already 
 ### The entry
 
 ```go
-type entry struct {
-	kind  SyntaxKind // uint16
-	bits  uint16
-	a     uint32
-	start uint32
-	end   uint32
+// package cst/internal/raw
+type Entry struct {
+	Kind  uint16 // a cst.SyntaxKind
+	Bits  uint16
+	A     uint32
+	Start uint32
+	End   uint32
 }
 ```
 
-| Class | `a` | `start`, `end` |
+| Class | `A` | `Start`, `End` |
 | --- | --- | --- |
 | Token | Leading minutiae width in the high 20 bits, trailing width in the low 12 | Text range |
 | Node | Index of the first present child | Text range |
-| List | Index of the first element | `start` is the text start; `end` is the element count |
+| List | Index of the first element | `Start` is the text start; `End` is the element count |
 
-Bits 0–10 of `bits` depend on the class. For a node they are the child-presence mask: bit *i* is set when slot *i* is present, which covers the 11 slots of the largest node, a service declaration. A token uses bit 0 (missing, inserted by the parser), bit 1 (minutiae width overflow) and bit 2 (has skipped tokens). Bits 11–15 apply to every class:
+Bits 0–10 of `Bits` depend on the class. For a node they are the child-presence mask: bit *i* is set when slot *i* is present, which covers the 11 slots of the largest node, a service declaration. A token uses bit 0 (missing, inserted by the parser), bit 1 (minutiae width overflow) and bit 2 (has skipped tokens). Bits 11–15 apply to every class:
 
 | Bit | Meaning |
 | --- | --- |
@@ -208,8 +211,8 @@ Readers never see an entry. They get a `cst.Node`:
 ```go
 type Node struct {
 	id   uint32     // index of the entry in the unit
-	a    uint32     // entry field a
-	bits uint16     // entry field bits
+	a    uint32     // entry field A
+	bits uint16     // entry field Bits
 	kind SyntaxKind
 }
 ```
@@ -230,7 +233,7 @@ func (u *Unit) child(n Node, i int) Node {
 }
 ```
 
-The present children are adjacent, starting at `a`. Slot *i* is at `a` plus the number of present slots before it. That is one bit test and one population count, and an absent optional child takes no space. Element *i* of a list is entry `a + i`, and its length is the entry's `end`.
+The present children are adjacent, starting at `a`. Slot *i* is at `a` plus the number of present slots before it. That is one bit test and one population count, and an absent optional child takes no space. Element *i* of a list is entry `a + i`, and its length is the entry's `End`.
 
 ### Node builder cost
 

@@ -21,10 +21,3 @@ package cst
 // assertType checks, in debug builds, that an accessor is called on a node of its node type. An
 // accessor on an absent node returns the zero Node in both build modes.
 func assertType(Node, NodeType) {}
-
-// assertKind checks, in debug builds, that a constructor is called with a kind of its node type.
-func assertKind(SyntaxKind, NodeType) {}
-
-// assertBuilderType checks, in debug builds, that a Builder getter is called on a node of its
-// node type. A getter on an absent node returns the zero TransientNode in both build modes.
-func assertBuilderType(TransientNode, NodeType) {}

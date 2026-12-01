@@ -1,7 +1,8 @@
 # Tree Gen
 
-A code generation tool that generates the syntax tree's node types, accessors and constructors
-(`cst/accessors_gen.go`) from `cst/nodes.json`.
+A code generation tool that generates the syntax tree's node types and accessors
+(`cst/accessors_gen.go`) and the builder's constructors and getters (`cst/build/accessors_gen.go`)
+from `cst/nodes.json`.
 
 ## Building
 
@@ -11,15 +12,17 @@ cd compiler-tools/tree-gen && go build -o ../../tree-gen
 
 ## Usage
 
-The tool is invoked via the `//go:generate` directive in `cst/node.go` and accepts the following
-flags, all required:
+The tool is invoked via the `//go:generate` directives in `cst/node.go` and `cst/build/builder.go`
+and accepts the following flags, all required:
 
 - `-config`: Path to the JSON node definitions
 - `-template`: Path to the Go template file
 - `-output`: Output file path
 
-The output holds the node types, `TypeOf`, the `Get*` accessors and the Builder constructors and
-getters. The generator rejects a kind claimed by two nodes, other than the shared kind of the two
+There are two templates. `templates/cst-accessors.go.tmpl` generates the node types, `TypeOf` and the
+`Get*` accessors of package `cst`. `templates/cst-builder.go.tmpl` generates the Builder
+constructors and getters of package `cst/build`, with its own copy of the slot-count table. The
+generator rejects a kind claimed by two nodes, other than the shared kind of the two
 field binding pattern shapes. The output is formatted with gofmt.
 
 A node marked `"parserOnly": true` in `nodes.json` is one the parser builds but that never reaches a
@@ -53,7 +56,7 @@ A node whose kind is a constructor argument lists its kinds in `kinds` instead o
 
 ```bash
 ./init.sh
-go generate ./cst
+go generate ./cst ./cst/build
 ```
 
 ## Example
@@ -62,5 +65,9 @@ go generate ./cst
 cd cst && ../tree-gen \
   -config nodes.json \
   -template ../compiler-tools/tree-gen/templates/cst-accessors.go.tmpl \
+  -output accessors_gen.go
+cd build && ../../tree-gen \
+  -config ../nodes.json \
+  -template ../../compiler-tools/tree-gen/templates/cst-builder.go.tmpl \
   -output accessors_gen.go
 ```

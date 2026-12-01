@@ -14,12 +14,13 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package cst
+package build
 
 import (
 	"slices"
 	"testing"
 
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -30,38 +31,42 @@ func (testCode) Severity() diagnostics.DiagnosticSeverity { return diagnostics.E
 func (testCode) DiagnosticId() string                     { return "TEST" }
 func (testCode) MessageKey() string                       { return "error.test" }
 
-// TestFinishTrimsTablesToTheirLengths checks that a finished unit does not retain the slack its
-// builder's tables grew into. It is a Go test because a table's spare capacity is not observable
-// from Ballerina source.
+// TestFinishTrimsTablesToTheirLengths checks that the tables a builder hands to cst.NewUnit do not
+// retain the slack its tables grew into; cst.NewUnit trims the diagnostics itself (see
+// TestNewUnitTrimsDiagnostics in package cst). It is a Go test because a table's spare capacity
+// is not observable from Ballerina source.
 func TestFinishTrimsTablesToTheirLengths(t *testing.T) {
 	t.Parallel()
 	source := "a b c d e f g h i"
 	b := NewBuilder("trim.bal", source)
 	var members []TransientNode
 	for i := 0; i < len(source); i += 2 {
-		token := b.Token(IDENTIFIER_TOKEN, i, i+1, 0, min(1, len(source)-i-1))
+		token := b.Token(cst.IDENTIFIER_TOKEN, i, i+1, 0, min(1, len(source)-i-1))
 		token = b.AddDiagnostic(token, testCode{})
 		if i > 0 {
-			skipped := b.AddDiagnostic(b.Token(INVALID_TOKEN, i, i, 0, 0), testCode{})
+			skipped := b.AddDiagnostic(b.Token(cst.INVALID_TOKEN, i, i, 0, 0), testCode{})
 			token = b.WithLeadingSkipped(token, skipped, testCode{})
 		}
 		members = append(members, token)
 	}
-	root := b.CreateModulePartNode(b.EmptyList(), b.List(members), b.MissingToken(EOF_TOKEN))
+	root := b.CreateModulePartNode(b.EmptyList(), b.List(members), b.MissingToken(cst.EOF_TOKEN))
 	// Give the entry array slack, as growth by append does on large units.
 	b.entries = slices.Grow(b.entries, 64)
 	grown := b.entries[:cap(b.entries)]
-	u := b.Finish(root)
-	if cap(u.entries) != len(u.entries) {
-		t.Errorf("entries: cap %d, len %d", cap(u.entries), len(u.entries))
+	tables := b.finishTables(root)
+	if cap(tables.Entries) != len(tables.Entries) {
+		t.Errorf("entries: cap %d, len %d", cap(tables.Entries), len(tables.Entries))
 	}
-	if &u.entries[0] == &grown[0] {
-		t.Errorf("entries keep the builder's array of %d entries for %d entries", len(grown), len(u.entries))
+	if &tables.Entries[0] == &grown[0] {
+		t.Errorf("entries keep the builder's array of %d entries for %d entries", len(grown), len(tables.Entries))
 	}
-	if cap(u.diags) != len(u.diags) || len(u.diags) == 0 {
-		t.Errorf("diagnostics: cap %d, len %d", cap(u.diags), len(u.diags))
+	if len(tables.Diags) == 0 {
+		t.Error("no diagnostics")
 	}
-	if cap(u.skipped) != len(u.skipped) || len(u.skipped) == 0 {
-		t.Errorf("skipped tokens: cap %d, len %d", cap(u.skipped), len(u.skipped))
+	if cap(tables.Skipped) != len(tables.Skipped) || len(tables.Skipped) == 0 {
+		t.Errorf("skipped tokens: cap %d, len %d", cap(tables.Skipped), len(tables.Skipped))
+	}
+	if u := cst.NewUnit(&tables); u.Root().Kind() != cst.MODULE_PART {
+		t.Errorf("root %s, want MODULE_PART", u.Root().Kind())
 	}
 }
