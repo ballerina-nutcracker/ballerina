@@ -555,8 +555,9 @@ func initHttpModule(rt *runtime.Runtime) {
 	}
 	runtime.RegisterExternClassDef(rt, clientClassDef)
 
-	for idx, accessor := range clientResourceAccessors {
-		runtime.RegisterExternFunction(rt, orgName, moduleName, clientResourceExternKey(accessor, idx),
+	for _, accessor := range clientResourceAccessors {
+		runtime.RegisterExternFunction(rt, orgName, moduleName, runtime.ResourceFunctionKey("Client", accessor,
+			[]semtypes.ResourceSegment{{Param: pathParamType, Rest: true}}),
 			resourceMethod(accessor))
 	}
 
@@ -1942,13 +1943,13 @@ func toJSONBytes(v values.BalValue) ([]byte, error) {
 	return values.ToJSONByteArray(v)
 }
 
-// clientResourceAccessors lists the resource methods on the `Client` class in http.bal declaration
-// order: each extern key is `$resource$<accessor>$<declIndex>`, so a mismatch leaves the method unbound.
+// clientResourceAccessors lists the accessors of the resource methods on the `Client` class in http.bal.
 var clientResourceAccessors = []string{"get", "post", "put", "patch", "delete", "head", "options"}
 
-func clientResourceExternKey(accessor string, idx int) string {
-	return fmt.Sprintf("Client.$resource$%s$%d", accessor, idx)
-}
+// pathParamType is http.bal's `PathParamType`, the type of every `Client` resource method's rest path
+// parameter.
+var pathParamType = semtypes.Union(semtypes.Boolean, semtypes.Union(semtypes.Int,
+	semtypes.Union(semtypes.Float, semtypes.Union(semtypes.Decimal, semtypes.String))))
 
 // resourceRequestPath renders client resource access path segments and query parameters into a
 // request path: segments are joined with "/", then any query parameters are appended after "?".

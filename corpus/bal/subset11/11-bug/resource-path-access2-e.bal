@@ -14,12 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-type ClientObject client object {
-    resource function get name() returns string;
+type Items client object {
+    resource function get items/[byte id]() returns int;
 };
 
-function name(ClientObject c) returns string {
-    return c->/name; // @error client resource access through an object type descriptor is not implemented
+// The result of a client resource access through an object type is the resource's return type.
+function use(Items c) {
+    string d = c->/items/[1]; // @error
+    _ = d;
 }
 
 public function main() {

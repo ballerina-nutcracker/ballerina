@@ -3224,7 +3224,7 @@ func resolveClassDefinitionType(t typeResolver, classDef *ast.BLangClassDefiniti
 	typeData.Type = semType
 	setTypeData(t, classDef, typeData)
 	addInclusionsToClassSymbol(t, classDef, resources)
-	registerClassMethodTable(t, semType, classDef)
+	registerClassMethodTable(t, semType, classDef, resources)
 	if selfRef, ok := classDef.Scope().GetSymbol("self"); ok {
 		t.setSymbolType(selfRef, semType)
 	}
@@ -3286,7 +3286,7 @@ func resolveServiceType(t typeResolver, svc *ast.BLangService, attachPointBound 
 	if !ok {
 		return
 	}
-	registerFunctionMethodTable(t, objectBodyTy, model.SymbolRef{}, svc.Methods, svc.InitFunction, svc.GetPosition())
+	registerFunctionMethodTable(t, objectBodyTy, model.SymbolRef{}, svc.Methods, nil, svc.InitFunction, svc.GetPosition())
 	structuralServiceTy := semtypes.StripObjectDistinctAtoms(serviceTy)
 	if !semtypes.IsSubtype(t.typeContext(), objectBodyTy, structuralServiceTy) {
 		t.semanticError("service body does not implement the service type", svc.GetPosition())
@@ -8179,23 +8179,13 @@ func resolveClientResourceAccessAction(t typeResolver, chain *binding, expr *ast
 		t.internalError("failed to find method table for receiver type", expr.GetPosition())
 		return expressionResult{}, false
 	}
-	if table.Owner.IsEmpty() {
-		t.internalError("client receiver method table has no owner", expr.GetPosition())
-		return expressionResult{}, false
-	}
-	networkSym, ok := t.getSymbol(table.Owner).(*model.NetworkClassSymbol)
-	if !ok {
-		// Resource declarations of object type descriptors are not registered for access.
-		t.unimplemented("client resource access through an object type descriptor", expr.GetPosition())
-		return expressionResult{}, false
-	}
 	argPathTy, _, chain, ok := resolveResourceAccessPathType(t, chain, expr)
 	if !ok {
 		return expressionResult{}, false
 	}
 	methodName := expr.MethodName
 	var matches []model.SymbolRef
-	for _, rmRef := range networkSym.ResourceMethods() {
+	for _, rmRef := range table.Resources {
 		rmSym, ok := t.getSymbol(rmRef).(model.ResourceMethodSymbol)
 		if !ok {
 			t.internalError("expected resource method symbol", expr.GetPosition())
@@ -9635,49 +9625,68 @@ func resolveObjectType(t typeResolver, chain *binding, ty *ast.BLangObjectType, 
 	}
 	qualifiers := semtypes.ObjectQualifiersFrom(ty.Isolated, false, networkQual)
 	semType := od.Define(t.typeEnv(), qualifiers, members)
+	// An own declaration overrides an included member with the same member name.
 	methods := make(map[string]model.SymbolRef)
+	resourceRefs := make(map[string]model.SymbolRef)
 	for _, included := range incMembers {
-		md, ok := included.(*model.MethodDescriptor)
-		if !ok || md.MemberKind() == model.InclusionMemberKindResourceMethod {
-			continue
+		switch included.MemberKind() {
+		case model.InclusionMemberKindMethod, model.InclusionMemberKindRemoteMethod:
+			md := included.(*model.MethodDescriptor)
+			methods[md.MemberName()] = md.MethodRef
+		case model.InclusionMemberKindResourceMethod:
+			md := included.(*model.MethodDescriptor)
+			resourceRefs[md.MemberName()] = md.MethodRef
+		case model.InclusionMemberKindField, model.InclusionMemberKindRestType:
+			// Not a method.
 		}
-		methods[md.MemberName()] = md.MethodRef
 	}
 	for member := range ty.Members() {
-		method, ok := member.(*ast.BMethodDecl)
-		if !ok || method.MemberKind() == ast.ObjectMemberKindResourceMethod {
-			continue
+		switch member.MemberKind() {
+		case ast.ObjectMemberKindMethod, ast.ObjectMemberKindRemoteMethod:
+			method := member.(*ast.BMethodDecl)
+			methods[method.Name()] = method.Symbol()
+		case ast.ObjectMemberKindResourceMethod:
+			method := member.(*ast.BMethodDecl)
+			resourceRefs[t.getSymbol(method.Symbol()).(model.ResourceMethodSymbol).CanonicalName()] = method.Symbol()
+		case ast.ObjectMemberKindField:
+			// Not a method.
 		}
-		methods[method.Name()] = method.Symbol()
 	}
 	survivingMethods := make(map[string]model.SymbolRef)
+	var resources []model.SymbolRef
 	for _, member := range members {
-		if member.Kind != semtypes.MemberKindMethod && member.Kind != semtypes.MemberKindRemoteMethod {
-			continue
-		}
-		if ref, ok := methods[member.Name]; ok {
-			survivingMethods[member.Name] = ref
+		switch member.Kind {
+		case semtypes.MemberKindMethod, semtypes.MemberKindRemoteMethod:
+			if ref, ok := methods[member.Name]; ok {
+				survivingMethods[member.Name] = ref
+			}
+		case semtypes.MemberKindResourceMethod:
+			if ref, ok := resourceRefs[member.Name]; ok {
+				resources = append(resources, ref)
+			}
+		case semtypes.MemberKindField:
+			// Not a method.
 		}
 	}
-	registerMethodTable(t, semType, owner, survivingMethods, ty.GetPosition())
+	registerMethodTable(t, semType, owner, survivingMethods, resources, ty.GetPosition())
 	return semType, chain, true
 }
 
 func registerMethodTable(t typeResolver, objectTy semtypes.SemType, owner model.SymbolRef,
-	methods map[string]model.SymbolRef, pos diagnostics.Location,
+	methods map[string]model.SymbolRef, resources []model.SymbolRef, pos diagnostics.Location,
 ) {
 	atom := semtypes.ToObjectAtomicType(t.typeContext(), objectTy)
 	if atom == nil {
 		t.internalError("failed to get atomic type for object method table", pos)
 		return
 	}
-	t.setObjectMethodTable(atom, model.NewMethodTable(owner, methods))
+	t.setObjectMethodTable(atom, model.NewMethodTable(owner, methods, resources))
 }
 
-// registerFunctionMethodTable records class and service methods against the object's mapping atom.
-// Resource methods are excluded because they use separate path-based metadata.
+// registerFunctionMethodTable records class and service methods, and the resource methods a client resource
+// access can select, against the object's mapping atom.
 func registerFunctionMethodTable(t typeResolver, objectTy semtypes.SemType, owner model.SymbolRef,
-	methods map[string]*ast.BLangFunction, initFn *ast.BLangFunction, pos diagnostics.Location,
+	methods map[string]*ast.BLangFunction, resources []resourceMember, initFn *ast.BLangFunction, pos diagnostics.Location,
 ) {
 	table := make(map[string]model.SymbolRef, len(methods)+1)
 	for name, method := range resolvedMethods(t, methods) {
@@ -9689,11 +9698,15 @@ func registerFunctionMethodTable(t typeResolver, objectTy semtypes.SemType, owne
 	if initFn != nil && hasResolvedSignature(t, initFn) {
 		table["init"] = initFn.Symbol()
 	}
-	registerMethodTable(t, objectTy, owner, table, pos)
+	resourceRefs := make([]model.SymbolRef, len(resources))
+	for i, rm := range resources {
+		resourceRefs[i] = rm.method.Symbol()
+	}
+	registerMethodTable(t, objectTy, owner, table, resourceRefs, pos)
 }
 
-func registerClassMethodTable(t typeResolver, objectTy semtypes.SemType, classDef *ast.BLangClassDefinition) {
-	registerFunctionMethodTable(t, objectTy, classDef.Symbol(), classDef.Methods, classDef.InitFunction,
+func registerClassMethodTable(t typeResolver, objectTy semtypes.SemType, classDef *ast.BLangClassDefinition, resources []resourceMember) {
+	registerFunctionMethodTable(t, objectTy, classDef.Symbol(), classDef.Methods, resources, classDef.InitFunction,
 		classDef.GetPosition())
 }
 

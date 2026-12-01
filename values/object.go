@@ -32,6 +32,8 @@ type Object struct {
 }
 
 type ResourceEntry struct {
+	// MemberName is the resource method's object member name (semtypes.ResourceMemberName).
+	MemberName        string
 	PathSegments      []ResourcePathSegmentDef
 	RestSegmentTy     semtypes.SemType
 	FunctionLookupKey string

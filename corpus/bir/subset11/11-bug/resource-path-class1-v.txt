@@ -7,7 +7,7 @@ class Implementing {
     }
   }
 
-  resource get foo Implementing.$resource$get$0() -> int{
+  resource get foo Implementing.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
@@ -15,7 +15,7 @@ class Implementing {
     }
   }
 
-  resource get [int:Unsigned8] Implementing.$resource$get$1(int:Unsigned8) -> int{
+  resource get [int:Unsigned8] Implementing.$resource$get$[int:Unsigned8](int:Unsigned8) -> int{
     bb0 {
       %0 = n;
       return;
@@ -30,7 +30,7 @@ class Structural {
     }
   }
 
-  resource get [int:Unsigned8] Structural.$resource$get$0(int:Unsigned8) -> int:Unsigned8{
+  resource get [int:Unsigned8] Structural.$resource$get$[int:Unsigned8](int:Unsigned8) -> int:Unsigned8{
     bb0 {
       %3 = ConstantLoad 2
       %0 = %3;
@@ -38,7 +38,7 @@ class Structural {
     }
   }
 
-  resource get foo Structural.$resource$get$1() -> int{
+  resource get foo Structural.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 3
       %0 = %2;
@@ -54,7 +54,7 @@ class OtherPath {
     }
   }
 
-  resource get bar OtherPath.$resource$get$0() -> int{
+  resource get bar OtherPath.$resource$get$bar() -> int{
     bb0 {
       %2 = ConstantLoad 4
       %0 = %2;
@@ -62,7 +62,7 @@ class OtherPath {
     }
   }
 
-  resource get [int:Unsigned8] OtherPath.$resource$get$1(int:Unsigned8) -> int{
+  resource get [int:Unsigned8] OtherPath.$resource$get$[int:Unsigned8](int:Unsigned8) -> int{
     bb0 {
       %3 = ConstantLoad 5
       %0 = %3;
@@ -78,7 +78,7 @@ class WiderParam {
     }
   }
 
-  resource get foo WiderParam.$resource$get$0() -> int{
+  resource get foo WiderParam.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 6
       %0 = %2;
@@ -86,7 +86,7 @@ class WiderParam {
     }
   }
 
-  resource get [int] WiderParam.$resource$get$1(int) -> int{
+  resource get [int] WiderParam.$resource$get$[int](int) -> int{
     bb0 {
       %0 = id;
       return;
@@ -101,7 +101,7 @@ class Svc {
     }
   }
 
-  resource get  Svc.$resource$get$0() -> string{
+  resource get  Svc.$resource$get() -> string{
     bb0 {
       %2 = ConstantLoad svc
       %0 = %2;
@@ -129,7 +129,7 @@ main() -> nil{
   bb4 {
     i = %3;
     %6 = ConstantLoad foo
-    %7 = i->[%6].get() -> bb5;
+    %7 = i->[%6].$resource$get$foo() -> bb5;
   }
   bb5 {
     foo = %7;
@@ -139,7 +139,7 @@ main() -> nil{
   bb6 {
     %11 = ConstantLoad 7
     %12 = %11;
-    %13 = i->[%12].get() -> bb7;
+    %13 = i->[%12].$resource$get$[int:Unsigned8]() -> bb7;
   }
   bb7 {
     id = %13;

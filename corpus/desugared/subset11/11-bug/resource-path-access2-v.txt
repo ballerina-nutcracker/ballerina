@@ -1,0 +1,125 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 30:1 32:3) T (position 30:6 30:7)
+    (object-type (position 30:8 32:2) client
+      (method-decl (position 31:5 31:56) resource get name:items (position 31:27 31:32)
+        (param (position 31:33 31:41) id
+          (value-type (position 31:34 31:37) int)) () (
+        (value-type (position 31:52 31:55) int)))))
+  (type-definition (position 44:1 46:3) Base (position 44:6 44:10)
+    (object-type (position 44:11 46:2) client
+      (method-decl (position 45:5 45:53) resource get name:name (position 45:27 45:31) () (
+        (union-type (position 45:42 45:52)
+          (value-type (position 45:42 45:48) string)
+          (value-type (position 45:49 45:52) int))))))
+  (type-definition (position 49:1 52:3) Narrowed (position 49:6 49:14)
+    (object-type (position 49:15 52:2) client
+      (method-decl (position 50:5 50:49) resource get name:name (position 50:27 50:31) () (
+        (value-type (position 50:42 50:48) string)))))
+  (class-definition (position 19:1 23:2) Items (position 19:14 19:19)
+    (function (position 19:1 23:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 23:2)))
+    (resource-function (position 20:5 22:6) get (position 20:23 20:26) name:items (position 20:27 20:32)
+      (param (position 20:33 20:41) id
+        (value-type (position 20:34 20:37) int))
+      (return-type-desc (position 20:52 20:55)
+        (value-type (position 20:52 20:55) int))
+      (block-function-body (position 20:56 22:6)
+        (return (position 21:9 21:19)
+          (simple-var-ref (position 21:16 21:18) id (position 21:16 21:18))))))
+  (class-definition (position 34:1 42:2) TwoPaths (position 34:14 34:22)
+    (function (position 34:1 42:2) init (position <built-in>) () ()
+      (block-function-body (position 34:1 42:2)))
+    (resource-function (position 35:5 37:6) get (position 35:23 35:26) name:items (position 35:27 35:32)
+      (param (position 35:33 35:42) id
+        (value-type (position 35:34 35:38) byte))
+      (return-type-desc (position 35:53 35:59)
+        (value-type (position 35:53 35:59) string))
+      (block-function-body (position 35:60 37:6)
+        (return (position 36:9 36:23)
+          (literal (position 36:16 36:22) byte))))
+    (resource-function (position 39:5 41:6) get (position 39:23 39:26) name:items (position 39:27 39:32)
+      (param (position 39:33 39:41) id
+        (value-type (position 39:34 39:37) int))
+      (return-type-desc (position 39:52 39:55)
+        (value-type (position 39:52 39:55) int))
+      (block-function-body (position 39:56 41:6)
+        (return (position 40:9 40:19)
+          (simple-var-ref (position 40:16 40:18) id (position 40:16 40:18))))))
+  (class-definition (position 54:1 58:2) NarrowedImpl (position 54:14 54:26)
+    (function (position 54:1 58:2) init (position <built-in>) () ()
+      (block-function-body (position 54:1 58:2)))
+    (resource-function (position 55:5 57:6) get (position 55:23 55:26) name:name (position 55:27 55:31)
+      (return-type-desc (position 55:42 55:48)
+        (value-type (position 55:42 55:48) string))
+      (block-function-body (position 55:49 57:6)
+        (return (position 56:9 56:27)
+          (literal (position 56:16 56:26) narrowed)))))
+  (function (position 26:1 28:2) inlineParam (position 26:10 26:21) (
+    (variable (position 26:22 26:93) p (position 26:92 26:93) (type
+      (object-type (position 26:22 26:91) client
+        (method-decl (position 26:38 26:89) resource get name:items (position 26:60 26:65)
+          (param (position 26:66 26:74) id
+            (value-type (position 26:67 26:70) int)) () (
+          (value-type (position 26:85 26:88) int))))))) (
+    (return-type-desc (position 26:103 26:106)
+      (value-type (position 26:103 26:106) int)))
+    (block-function-body (position 26:107 28:2)
+      (return (position 27:5 27:26)
+        (client-resource-access (position 27:12 27:25) get expr:
+          (simple-var-ref (position 27:12 27:13) p (position 27:12 27:13)) name:items (position 27:16 27:21) computed: (position 27:22 27:25)
+          (literal (position 27:23 27:24) 9)))))
+  (function (position 60:1 75:2) main (position 60:17 60:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 60:24 75:2)
+      (expression-stmt (position 61:5 61:42)
+        (invocation (position 61:5 61:41) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (invocation (position 61:16 61:40) inlineParam (position 61:16 61:27) (
+            (new (position 61:28 61:39)
+              (user-defined-type (position 61:32 61:37) Items (position 61:32 61:37)) ()))))))
+      (var-def (position 62:5 62:95)
+        (variable (position 62:5 62:95) local (position 62:75 62:80) (type
+          (object-type (position 62:5 62:74) client
+            (method-decl (position 62:21 62:72) resource get name:items (position 62:43 62:48)
+              (param (position 62:49 62:57) id
+                (value-type (position 62:50 62:53) int)) () (
+              (value-type (position 62:68 62:71) int))))) (expr
+          (new (position 62:83 62:94)
+            (user-defined-type (position 62:87 62:92) Items (position 62:87 62:92)) ()))))
+      (var-def (position 63:5 63:39)
+        (variable (position 63:5 63:39) fromLocal (position 63:9 63:18) (type
+          (value-type (position 63:5 63:8) int)) (expr
+          (client-resource-access (position 63:21 63:38) get expr:
+            (simple-var-ref (position 63:21 63:26) local (position 63:21 63:26)) name:items (position 63:29 63:34) computed: (position 63:35 63:38)
+            (literal (position 63:36 63:37) 4)))))
+      (expression-stmt (position 64:5 64:27)
+        (invocation (position 64:5 64:26) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (simple-var-ref (position 64:16 64:25) fromLocal (position 64:16 64:25)))))
+      (var-def (position 68:5 68:26)
+        (variable (position 68:5 68:26) t (position 68:7 68:8) (type
+          (user-defined-type (position 68:5 68:6) T (position 68:5 68:6))) (expr
+          (new (position 68:11 68:25)
+            (user-defined-type (position 68:15 68:23) TwoPaths (position 68:15 68:23)) ()))))
+      (var-def (position 69:5 69:27)
+        (variable (position 69:5 69:27) x (position 69:9 69:10) (type
+          (value-type (position 69:5 69:8) int)) (expr
+          (client-resource-access (position 69:13 69:26) get expr:
+            (simple-var-ref (position 69:13 69:14) t (position 69:13 69:14)) name:items (position 69:17 69:22) computed: (position 69:23 69:26)
+            (literal (position 69:24 69:25) 3)))))
+      (expression-stmt (position 70:5 70:19)
+        (invocation (position 70:5 70:18) io (position 70:5 70:7) println (position 70:8 70:15) (
+          (simple-var-ref (position 70:16 70:17) x (position 70:16 70:17)))))
+      (var-def (position 72:5 72:37)
+        (variable (position 72:5 72:37) e (position 72:14 72:15) (type
+          (user-defined-type (position 72:5 72:13) Narrowed (position 72:5 72:13))) (expr
+          (new (position 72:18 72:36)
+            (user-defined-type (position 72:22 72:34) NarrowedImpl (position 72:22 72:34)) ()))))
+      (var-def (position 73:5 73:25)
+        (variable (position 73:5 73:25) n (position 73:12 73:13) (type
+          (value-type (position 73:5 73:11) string)) (expr
+          (client-resource-access (position 73:16 73:24) get expr:
+            (simple-var-ref (position 73:16 73:17) e (position 73:16 73:17)) name:name (position 73:20 73:24)))))
+      (expression-stmt (position 74:5 74:19)
+        (invocation (position 74:5 74:18) io (position 74:5 74:7) println (position 74:8 74:15) (
+          (simple-var-ref (position 74:16 74:17) n (position 74:16 74:17))))))))
