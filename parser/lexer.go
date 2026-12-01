@@ -22,6 +22,7 @@ import (
 
 	compilercontext "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/cst"
+	"github.com/ballerina-nutcracker/ballerina/cst/build"
 	"github.com/ballerina-nutcracker/ballerina/parser/common"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 	"github.com/ballerina-nutcracker/ballerina/tools/text"
@@ -33,7 +34,7 @@ import (
 // FIXME: get rid of repeated l.reader references in ai code
 
 type tokenLexer interface {
-	NextToken() cst.TransientNode
+	NextToken() build.TransientNode
 	StartMode(mode parserMode)
 	SwitchMode(mode parserMode)
 	EndMode()
@@ -43,7 +44,7 @@ type tokenLexer interface {
 // TODO: introduce diagnostic context with flags and a channel
 type lexer struct {
 	reader   text.CharReader
-	builder  *cst.Builder
+	builder  *build.Builder
 	offsets  offsetMap
 	context  lexerContext
 	ctx      *compilercontext.CompilerContext
@@ -62,7 +63,7 @@ type lexerContext struct {
 	diagnostics   []lexerDiagnostic
 	// seed, when present, is the token whose leading minutiae and diagnostics the first token
 	// takes (see Builder.WithLeadingOf).
-	seed cst.TransientNode
+	seed build.TransientNode
 }
 
 type readerRange struct{ start, end int }
@@ -72,7 +73,7 @@ type lexerDiagnostic struct {
 	code diagnostics.DiagnosticCode
 }
 
-func newLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader, builder *cst.Builder) *lexer {
+func newLexer(ctx *compilercontext.CompilerContext, fileName string, reader text.CharReader, builder *build.Builder) *lexer {
 	return &lexer{
 		reader:   reader,
 		builder:  builder,
@@ -92,7 +93,7 @@ func (l *lexer) reset(reader text.CharReader, offsets offsetMap) {
 	l.context.leadingStart = -1
 	l.context.invalidTokens = l.context.invalidTokens[:0]
 	l.context.diagnostics = l.context.diagnostics[:0]
-	l.context.seed = cst.TransientNode{}
+	l.context.seed = build.TransientNode{}
 }
 
 func (l *lexer) internalError(message string) {
@@ -127,9 +128,9 @@ func (l *lexer) GetCurrentMode() parserMode {
 	return l.context.mode
 }
 
-func (l *lexer) NextToken() cst.TransientNode {
+func (l *lexer) NextToken() build.TransientNode {
 	l.startLeadingMinutiae()
-	var token cst.TransientNode
+	var token build.TransientNode
 	switch l.context.mode {
 	case parserModeTemplate:
 		token = l.readTemplateToken()
@@ -159,7 +160,7 @@ func (l *lexer) startLeadingMinutiae() {
 }
 
 // addLexerDiagnostics adds the pending lexer diagnostics to token.
-func (l *lexer) addLexerDiagnostics(token cst.TransientNode) cst.TransientNode {
+func (l *lexer) addLexerDiagnostics(token build.TransientNode) build.TransientNode {
 	for _, d := range l.context.diagnostics {
 		token = l.builder.AddDiagnostic(token, d.code)
 	}
@@ -167,7 +168,7 @@ func (l *lexer) addLexerDiagnostics(token cst.TransientNode) cst.TransientNode {
 	return token
 }
 
-func (l *lexer) readToken() cst.TransientNode {
+func (l *lexer) readToken() build.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
@@ -179,7 +180,7 @@ func (l *lexer) readToken() cst.TransientNode {
 		return l.getIdentifierToken()
 	}
 	reader.Advance()
-	var token cst.TransientNode
+	var token build.TransientNode
 	switch c {
 	case colon:
 		token = l.getSyntaxToken(cst.COLON_TOKEN)
@@ -282,7 +283,7 @@ func (l *lexer) readToken() cst.TransientNode {
 	return token
 }
 
-func (l *lexer) processInvalidToken() cst.TransientNode {
+func (l *lexer) processInvalidToken() build.TransientNode {
 	reader := l.reader
 	for !l.isEndOfInvalidToken() {
 		reader.Advance()
@@ -475,7 +476,7 @@ func (l *lexer) processIdentifierEnd() {
 	}
 }
 
-func (l *lexer) processIdentifierOrKeyword() cst.TransientNode {
+func (l *lexer) processIdentifierOrKeyword() build.TransientNode {
 	l.processUnquotedIdentifier()
 	tokenText := l.getLexeme()
 	switch tokenText {
@@ -724,7 +725,7 @@ func (l *lexer) skipComment(lookaheadCount int) int {
 	return lookaheadCount
 }
 
-func (l *lexer) processNumericLiteral(startChar rune) cst.TransientNode {
+func (l *lexer) processNumericLiteral(startChar rune) build.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	if l.isHexIndicator(startChar, nextChar) {
@@ -775,11 +776,11 @@ func (l *lexer) processNumericLiteral(startChar rune) cst.TransientNode {
 	return l.getLiteral(cst.DECIMAL_INTEGER_LITERAL_TOKEN)
 }
 
-func (l *lexer) getLiteral(kind cst.SyntaxKind) cst.TransientNode {
+func (l *lexer) getLiteral(kind cst.SyntaxKind) build.TransientNode {
 	return l.markedToken(kind, true)
 }
 
-func (l *lexer) processDecimalFloatLiteral() cst.TransientNode {
+func (l *lexer) processDecimalFloatLiteral() build.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 
@@ -811,12 +812,12 @@ func (l *lexer) processDecimalFloatLiteral() cst.TransientNode {
 	}
 }
 
-func (l *lexer) parseFloatingPointTypeSuffix() cst.TransientNode {
+func (l *lexer) parseFloatingPointTypeSuffix() build.TransientNode {
 	l.reader.Advance()
 	return l.getLiteral(cst.DECIMAL_FLOATING_POINT_LITERAL_TOKEN)
 }
 
-func (l *lexer) processExponent(isHex bool) cst.TransientNode {
+func (l *lexer) processExponent(isHex bool) build.TransientNode {
 	// Advance reader as exponent indicator is already validated
 	reader := l.reader
 	reader.Advance()
@@ -923,7 +924,7 @@ func (l *lexer) isHexIntFollowedIdentifier() bool {
 	return isIdentifierFollowingChar(lookaheadChar)
 }
 
-func (l *lexer) processHexLiteral() cst.TransientNode {
+func (l *lexer) processHexLiteral() build.TransientNode {
 	reader := l.reader
 	reader.Advance() // advance for "x" or "X"
 	containsHexDigit := false
@@ -970,7 +971,7 @@ func (l *lexer) processHexLiteral() cst.TransientNode {
 	return l.getLiteral(cst.HEX_FLOATING_POINT_LITERAL_TOKEN)
 }
 
-func (l *lexer) getHexIntegerLiteral() cst.TransientNode {
+func (l *lexer) getHexIntegerLiteral() build.TransientNode {
 	lexeme := l.getLexeme()
 	if lexeme == "0x" || lexeme == "0X" {
 		l.reportLexerError(common.ERROR_MISSING_HEX_NUMBER_AFTER_HEX_INDICATOR)
@@ -983,7 +984,7 @@ func (l *lexer) isHexIndicator(startChar rune, nextChar rune) bool {
 	return startChar == '0' && (nextChar == 'x' || nextChar == 'X')
 }
 
-func (l *lexer) processQuotedIdentifier() cst.TransientNode {
+func (l *lexer) processQuotedIdentifier() build.TransientNode {
 	l.processIdentifierEnd()
 	if string(singleQuote) == l.getLexeme() {
 		l.reportLexerError(common.ERROR_INCOMPLETE_QUOTED_IDENTIFIER)
@@ -991,14 +992,14 @@ func (l *lexer) processQuotedIdentifier() cst.TransientNode {
 	return l.getIdentifierToken()
 }
 
-func (l *lexer) getBacktickToken() cst.TransientNode {
+func (l *lexer) getBacktickToken() build.TransientNode {
 	// Trivia after the back-tick including whitespace belongs to the content of the back-tick.
 	// Therefore, do not process trailing trivia for starting back-tick. We reach here only for
 	// starting back-tick. Ending back-tick is processed by the template mode.
 	return l.markedToken(cst.BACKTICK_TOKEN, false)
 }
 
-func (l *lexer) processExclamationMarkOperator() cst.TransientNode {
+func (l *lexer) processExclamationMarkOperator() build.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
@@ -1027,7 +1028,7 @@ func (l *lexer) isNotIsToken() bool {
 		(!isIdentifierFollowingChar(reader.PeekN(2)) && reader.PeekN(2) != backslash)
 }
 
-func (l *lexer) processTokenStartWithGt() cst.TransientNode {
+func (l *lexer) processTokenStartWithGt() build.TransientNode {
 	reader := l.reader
 	if reader.Peek() == equal {
 		reader.Advance()
@@ -1056,7 +1057,7 @@ func (l *lexer) processTokenStartWithGt() cst.TransientNode {
 	}
 }
 
-func (l *lexer) processTokenStartWithLt() cst.TransientNode {
+func (l *lexer) processTokenStartWithLt() build.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
@@ -1077,7 +1078,7 @@ func (l *lexer) processTokenStartWithLt() cst.TransientNode {
 	}
 }
 
-func (l *lexer) processSlashToken() cst.TransientNode {
+func (l *lexer) processSlashToken() build.TransientNode {
 	// check for the second char
 	reader := l.reader
 	if reader.Peek() != asterisk {
@@ -1095,7 +1096,7 @@ func (l *lexer) processSlashToken() cst.TransientNode {
 	}
 }
 
-func (l *lexer) processEqualOperator() cst.TransientNode {
+func (l *lexer) processEqualOperator() build.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case equal:
@@ -1117,7 +1118,7 @@ func (l *lexer) processEqualOperator() cst.TransientNode {
 	}
 }
 
-func (l *lexer) processDocumentationString() cst.TransientNode {
+func (l *lexer) processDocumentationString() build.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	for !reader.IsEOF() {
@@ -1159,7 +1160,7 @@ func (l *lexer) processDocumentationString() cst.TransientNode {
 	return l.markedToken(cst.DOCUMENTATION_STRING, false) // No trailing trivia
 }
 
-func (l *lexer) processStringLiteral() cst.TransientNode {
+func (l *lexer) processStringLiteral() build.TransientNode {
 	reader := l.reader
 	var nextChar rune
 	for !reader.IsEOF() {
@@ -1197,7 +1198,7 @@ func (l *lexer) processStringLiteral() cst.TransientNode {
 	return l.getLiteral(cst.STRING_LITERAL_TOKEN)
 }
 
-func (l *lexer) processPipeOperator() cst.TransientNode {
+func (l *lexer) processPipeOperator() build.TransientNode {
 	reader := l.reader
 	switch reader.Peek() {
 	case closeBrace:
@@ -1211,7 +1212,7 @@ func (l *lexer) processPipeOperator() cst.TransientNode {
 	}
 }
 
-func (l *lexer) processDot() cst.TransientNode {
+func (l *lexer) processDot() build.TransientNode {
 	reader := l.reader
 	nextChar := reader.Peek()
 	switch nextChar {
@@ -1239,7 +1240,7 @@ func (l *lexer) processDot() cst.TransientNode {
 	return l.getSyntaxToken(cst.DOT_TOKEN)
 }
 
-func (l *lexer) getIdentifierToken() cst.TransientNode {
+func (l *lexer) getIdentifierToken() build.TransientNode {
 	return l.markedToken(cst.IDENTIFIER_TOKEN, true)
 }
 
@@ -1247,13 +1248,13 @@ func (l *lexer) processUnquotedIdentifier() {
 	l.processIdentifierEnd()
 }
 
-func (l *lexer) getSyntaxToken(kind cst.SyntaxKind) cst.TransientNode {
+func (l *lexer) getSyntaxToken(kind cst.SyntaxKind) build.TransientNode {
 	return l.markedToken(kind, true)
 }
 
 // markedToken returns a token of kind whose text is the marked lexeme, with the pending leading
 // minutiae and, when withTrailing is set, the trailing minutiae that follow it.
-func (l *lexer) markedToken(kind cst.SyntaxKind, withTrailing bool) cst.TransientNode {
+func (l *lexer) markedToken(kind cst.SyntaxKind, withTrailing bool) build.TransientNode {
 	textStart, textEnd := l.reader.MarkedOffset(), l.reader.Offset()
 	if withTrailing {
 		l.processSyntaxTrivia(false)
@@ -1264,7 +1265,7 @@ func (l *lexer) markedToken(kind cst.SyntaxKind, withTrailing bool) cst.Transien
 // tokenAt returns a token of kind whose text is at the reader range [textStart, textEnd) and
 // whose trailing minutiae end at trailingEnd. Its leading minutiae run from the pending leading
 // start; the characters skipped there become its leading skipped tokens.
-func (l *lexer) tokenAt(kind cst.SyntaxKind, textStart, textEnd, trailingEnd int) cst.TransientNode {
+func (l *lexer) tokenAt(kind cst.SyntaxKind, textStart, textEnd, trailingEnd int) build.TransientNode {
 	leadingStart := l.context.leadingStart
 	if leadingStart < 0 {
 		leadingStart = textStart
@@ -1290,7 +1291,7 @@ func (l *lexer) tokenAt(kind cst.SyntaxKind, textStart, textEnd, trailingEnd int
 	l.context.invalidTokens = l.context.invalidTokens[:0]
 	if l.context.seed.IsPresent() {
 		token = l.builder.WithLeadingOf(token, l.context.seed)
-		l.context.seed = cst.TransientNode{}
+		l.context.seed = build.TransientNode{}
 	}
 	return token
 }
@@ -1373,7 +1374,7 @@ func (l *lexer) processWhitespaces() {
 	}
 }
 
-func (l *lexer) readTokenInBracedContentInInterpolation() cst.TransientNode {
+func (l *lexer) readTokenInBracedContentInInterpolation() build.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	nextChar := reader.Peek()
@@ -1397,7 +1398,7 @@ func (l *lexer) readTokenInBracedContentInInterpolation() cst.TransientNode {
 	return l.readToken()
 }
 
-func (l *lexer) readTokenInInterpolation() cst.TransientNode {
+func (l *lexer) readTokenInInterpolation() build.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	nextChar := reader.Peek()
@@ -1426,7 +1427,7 @@ func (l *lexer) readTokenInInterpolation() cst.TransientNode {
 	}
 }
 
-func (l *lexer) getSyntaxTokenWithoutTrailingTrivia(kind cst.SyntaxKind) cst.TransientNode {
+func (l *lexer) getSyntaxTokenWithoutTrailingTrivia(kind cst.SyntaxKind) build.TransientNode {
 	return l.markedToken(kind, false)
 }
 
@@ -1434,7 +1435,7 @@ func (l *lexer) processLeadingTrivia() {
 	l.processSyntaxTrivia(true)
 }
 
-func (l *lexer) readRegExpTemplateToken() cst.TransientNode {
+func (l *lexer) readRegExpTemplateToken() build.TransientNode {
 	reader := l.reader
 	shouldProcessInterpolations := true
 	reader.Mark()
@@ -1496,7 +1497,7 @@ func (l *lexer) readRegExpTemplateToken() cst.TransientNode {
 	return l.getLiteral(cst.TEMPLATE_STRING)
 }
 
-func (l *lexer) readPromptToken() cst.TransientNode {
+func (l *lexer) readPromptToken() build.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
@@ -1538,7 +1539,7 @@ func (l *lexer) readPromptToken() cst.TransientNode {
 	return l.getLiteral(cst.PROMPT_CONTENT)
 }
 
-func (l *lexer) readTemplateToken() cst.TransientNode {
+func (l *lexer) readTemplateToken() build.TransientNode {
 	reader := l.reader
 	reader.Mark()
 	if reader.IsEOF() {
