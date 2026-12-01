@@ -380,7 +380,10 @@ func (n *nodeBuilder) transformExprKind(node cst.Node) (ast.BLangExpression, boo
 	case kind == cst.SIMPLE_NAME_REFERENCE || kind == cst.QUALIFIED_NAME_REFERENCE || kind == cst.IDENTIFIER_TOKEN:
 		return n.createVarRef(node)
 	case isType(kind):
-		return n.createTypedescExpr(node)
+		// Only a variable-reference naming a module type definition evaluates to a typedesc
+		// (spec 6.9); a type descriptor such as the builtin type keyword int is not an expression.
+		n.cx.SyntaxError("type descriptor is not an expression", n.getPosition(node))
+		return nil, false
 	}
 	switch cst.TypeOf(node.Kind()) {
 	case cst.TypeBracedExpressionNode:
@@ -1127,10 +1130,6 @@ func (n *nodeBuilder) createVarRef(node cst.Node) (*ast.BLangVarRef, bool) {
 	bLVarRef.PkgAlias = pkgAlias
 	bLVarRef.VariableName = name
 	return bLVarRef, true
-}
-
-func (n *nodeBuilder) createTypedescExpr(node cst.Node) (*ast.BLangTypedescExpr, bool) {
-	return ast.NewBLangTypedescExpr(n.getPosition(node), n.transformType(node)), true
 }
 
 // transformArguments transforms a separated list of call arguments.

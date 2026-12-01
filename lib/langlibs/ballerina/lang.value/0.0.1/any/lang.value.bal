@@ -61,7 +61,8 @@ public isolated function cloneWithType(anydata v, typedesc<anydata> t = <>) retu
 # json vowels = ["a", "e", "i", "o", "u"];
 # vowels.fromJsonWithType(Vowels) ⇒ ["a","e","i","o","u"]
 #
-# vowels.fromJsonWithType(string) ⇒ error
+# string|error s = vowels.fromJsonWithType();
+# s ⇒ error
 # ```
 #
 # + v - json value
