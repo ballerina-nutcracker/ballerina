@@ -33,7 +33,7 @@ class Client {
     }
   }
 
-  resource get item/[int] Client.$resource$get$0(int,int) -> int{
+  resource get item/[int] Client.$resource$get$item$[int](int,int) -> int{
     bb0 {
       %5 = ConstantLoad 1
       %6 = %5;
@@ -47,7 +47,7 @@ class Client {
     }
   }
 
-  resource get values Client.$resource$get$1([int...]) -> int{
+  resource get values Client.$resource$get$values([int...]) -> int{
     bb0 {
       %4 = ConstantLoad 1
       %5 = %4;
@@ -155,7 +155,7 @@ main() -> nil{
     %18 = %17;
     %19 = ConstantLoad 1
     %20 = %19;
-    %21 = %15->[%16,%18].get(%20) -> bb13;
+    %21 = %15->[%16,%18].$resource$get$item$[int](%20) -> bb13;
   }
   bb13 {
     %14 = %21;
@@ -180,7 +180,7 @@ main() -> nil{
     %29 = %28;
     %30 = ConstantLoad 1
     %31 = %30;
-    %32 = c->[%26,%29].get(%31) -> bb19;
+    %32 = c->[%26,%29].$resource$get$item$[int](%31) -> bb19;
   }
   bb19 {
     %25 = %32;
@@ -227,7 +227,7 @@ main() -> nil{
   }
   bb30 {
     %50 = %49;
-    %51 = c->[%45,%47].get(%50) -> bb31;
+    %51 = c->[%45,%47].$resource$get$item$[int](%50) -> bb31;
   }
   bb31 {
     %44 = %51;
@@ -274,7 +274,7 @@ main() -> nil{
     %67 = ConstantLoad 1
     %68 = %67;
     %69 = $desugar$1;
-    %70 = c->[%66,%68].get(%69) -> bb43;
+    %70 = c->[%66,%68].$resource$get$item$[int](%69) -> bb43;
   }
   bb43 {
     %63 = %70;
@@ -383,7 +383,7 @@ main() -> nil{
     GOTO bb65;
   }
   bb65 {
-    %119 = c->[%100].get(%101) -> bb73;
+    %119 = c->[%100].$resource$get$values(%101) -> bb73;
   }
   bb66 {
     %108 = failValues() -> bb67;
@@ -462,7 +462,7 @@ main() -> nil{
     %133 = %132;
     %134 = ConstantLoad 3
     %135 = %134;
-    %136 = c->[%131,%133].get(%135) -> bb83;
+    %136 = c->[%131,%133].$resource$get$item$[int](%135) -> bb83;
   }
   bb83 {
     %130 = %136;

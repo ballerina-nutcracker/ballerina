@@ -21,7 +21,7 @@ class Client {
   $remote$fetch(){
   }
 
-  resource get items/[int] Client.$resource$get$0(){
+  resource get items/[int] Client.$resource$get$items$[int](){
   }
 }
 useStore(object { function get(string, typedesc<anydata>) returns nil|boolean|int|float|decimal|string|error|regexp|xml|[anydata...]|{| anydata... |}|table }) -> nil|error{
@@ -53,7 +53,7 @@ useClient(client object { public remote function $remote$fetch(typedesc<anydata>
     %4 = ConstantLoad 1
     %5 = %4;
     %6 = ConstantLoad typedesc
-    %7 = c->[%3,%5].get(%6) -> bb1;
+    %7 = c->[%3,%5].$resource$get$items$[int](%6) -> bb1;
   }
   bb1 {
     %8 = %7 is error

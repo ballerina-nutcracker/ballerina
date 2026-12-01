@@ -24,7 +24,8 @@ import (
 const remoteMethodPrefix = "$remote$"
 
 // ResourceMethodName returns the internal AST and scope key of a resource method. It never reaches a
-// semtype or a diagnostic; object members are named by semtypes.ResourceMemberName.
+// semtype, a diagnostic or the name or lookup key of the resource method's BIR function; object
+// members and those functions are named by semtypes.ResourceMemberName.
 //
 //shallow:allow shared naming keeps resource declaration and definition keys consistent
 func ResourceMethodName(accessor string, index int) string {

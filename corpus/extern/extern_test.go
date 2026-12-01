@@ -359,13 +359,15 @@ func TestDependentlyTypedMethod(t *testing.T) {
 func TestExternResourceMethod(t *testing.T) {
 	externs := []testharness.ExternRegistration{
 		{
-			Org: "testorg", Module: "externresourcemethod.api", FuncName: "Client.$resource$get$0",
+			Org: "testorg", Module: "externresourcemethod.api", FuncName: runtime.ResourceFunctionKey("Client", "get",
+				[]semtypes.ResourceSegment{{Name: "items"}, {Param: semtypes.String}}),
 			Impl: func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
 				return "items/" + values.String(args[1], nil), nil
 			},
 		},
 		{
-			Org: "testorg", Module: "externresourcemethod.api", FuncName: "Client.$resource$get$1",
+			Org: "testorg", Module: "externresourcemethod.api", FuncName: runtime.ResourceFunctionKey("Client", "get",
+				[]semtypes.ResourceSegment{{Name: "items"}, {Param: semtypes.String}, {Name: "sub"}, {Param: semtypes.Int}}),
 			Impl: func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
 				return args[2].(int64) * 2, nil
 			},
@@ -423,11 +425,18 @@ func TestDependentlyTypedResourceMethod(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected network class symbol, got %T", freshEnv.GetSymbol(clientRef))
 	}
-	resourceRefs := clientSym.ResourceMethods()
-	if len(resourceRefs) != 1 {
-		t.Fatalf("expected one resource method, got %d", len(resourceRefs))
+	clientAtom, ok := semtypes.ObjectPositiveAtom(semtypes.ContextFrom(freshEnv.GetTypeEnv()), clientSym.Type())
+	if !ok {
+		t.Fatal("deserialized Client type has no object atom")
 	}
-	resourceRef := resourceRefs[0]
+	clientTable, ok := freshEnv.ObjectMethodTable(clientAtom)
+	if !ok {
+		t.Fatal("deserialized Client method table not found")
+	}
+	if len(clientTable.Resources) != 1 {
+		t.Fatalf("expected one resource method, got %d", len(clientTable.Resources))
+	}
+	resourceRef := clientTable.Resources[0]
 	resourceSym, ok := freshEnv.GetSymbol(resourceRef).(model.DependentlyTypedResourceMethodSymbol)
 	if !ok {
 		t.Fatalf("expected dependent resource method symbol, got %T", freshEnv.GetSymbol(resourceRef))
@@ -457,7 +466,7 @@ func TestDependentlyTypedResourceMethod(t *testing.T) {
 	}
 
 	externs := []testharness.ExternRegistration{{
-		Org: "testorg", Module: "dependentresourcemethod.api", FuncName: "Client.$resource$get$0",
+		Org: "testorg", Module: "dependentresourcemethod.api", FuncName: "Client.$resource$get$values$[string...]",
 		Impl: func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			td, ok := args[len(args)-1].(*values.TypeDesc)
 			if !ok {
@@ -472,7 +481,7 @@ func TestDependentlyTypedResourceMethod(t *testing.T) {
 			panic(values.NewError(semtypes.Error, "unsupported targetType", nil, "", nil))
 		},
 	}, {
-		Org: "testorg", Module: "dependentresourcemethod.api", FuncName: "ItemClient.$resource$get$0",
+		Org: "testorg", Module: "dependentresourcemethod.api", FuncName: "ItemClient.$resource$get$items$[int]",
 		Impl: func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			id, ok := args[1].(int64)
 			if !ok {

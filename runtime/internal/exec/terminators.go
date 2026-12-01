@@ -57,11 +57,7 @@ func bootstrapCall(ctx *extern.Context, call *bir.CallSite, frame *Frame) *boots
 	case bir.CallKindResource:
 		receiver := getOperandValue(ctx, call.Receiver, frame).(*values.Object)
 		path := extractArgs(ctx, call.PathSegments, frame)
-		impl, ok := LookupResourceMethod(ctx, receiver, call.MethodName, path)
-		if !ok {
-			panic(values.NewError(semtypes.Error, "no matching resource method", nil, "", nil))
-		}
-		handle = impl.(*InvokableHandle)
+		handle = lookupSelectedResourceMethod(ctx, receiver, call, path)
 	case bir.CallKindFunction:
 		handle, err = newLookupKeyHandle(ctx.Env, call.FunctionLookupKey, nil)
 	default:
@@ -279,10 +275,7 @@ func lookupAndExecute(ctx *extern.Context, callInfo *bir.Call, args []values.Bal
 func execResourceCall(ctx *extern.Context, instr *bir.ResourceFunctionCall, frame *Frame) *bir.BIRBasicBlock {
 	receiver := getOperandValue(ctx, instr.Receiver, frame).(*values.Object)
 	pathVals := extractArgs(ctx, instr.PathSegments, frame)
-	impl, ok := LookupResourceMethod(ctx, receiver, instr.MethodName, pathVals)
-	if !ok {
-		panic(values.NewError(semtypes.Error, "no matching resource method", nil, "", nil))
-	}
+	impl := lookupSelectedResourceMethod(ctx, receiver, &instr.CallSite, pathVals)
 	argVals := extractArgs(ctx, instr.Args, frame)
 	result, err := Invoke(ctx, impl, argVals)
 	if err != nil {
@@ -292,6 +285,23 @@ func execResourceCall(ctx *extern.Context, instr *bir.ResourceFunctionCall, fram
 		setOperandValue(ctx, instr.LhsOp, frame, result)
 	}
 	return instr.ThenBB
+}
+
+// lookupSelectedResourceMethod returns the receiver's resource method whose member name is the call's.
+func lookupSelectedResourceMethod(ctx *extern.Context, receiver *values.Object, call *bir.CallSite, path []values.BalValue) *InvokableHandle {
+	entries, _ := receiver.ResourceEntries(call.MethodName)
+	for i := range entries {
+		if entries[i].MemberName != call.MemberName {
+			continue
+		}
+		handle, err := newResourceHandle(ctx.Env, receiver, &entries[i], path)
+		if err != nil {
+			panic(err)
+		}
+		return handle
+	}
+	panic(fmt.Sprintf("internal error: object of type %s has no resource method %s",
+		semtypes.ToString(ctx.TypeCtx(), receiver.Type), call.MemberName))
 }
 
 func resourceFnCandidates(ctx *extern.Context, receiver *values.Object, methodName string, pathVals []values.BalValue) []*values.ResourceEntry {

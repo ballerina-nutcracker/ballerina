@@ -7,7 +7,7 @@ class foo {
     }
   }
 
-  resource get  foo.$resource$get$0() -> nil{
+  resource get  foo.$resource$get() -> nil{
     bb0 {
       %2 = ConstantLoad root
       %3 = println(%2) -> bb1;
@@ -36,7 +36,7 @@ main() -> nil{
   }
   bb4 {
     f = %3;
-    %6 = f->[].get() -> bb5;
+    %6 = f->[].$resource$get() -> bb5;
   }
   bb5 {
     return;
