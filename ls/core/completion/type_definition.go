@@ -94,19 +94,19 @@ func buildTypeDefinition(c *cursor, match any) []protocol.CompletionItem {
 }
 
 func typeDefinitionQualifiedItems(c *cursor, alias string) []protocol.CompletionItem {
-	contents, pkgNode, ok := typeDefinitionModuleContents(c, alias)
+	projection, ok := importedModuleProjection(c, alias)
 	if !ok {
 		return emptyItems
 	}
 	ctx := c.sm.Context()
-	members := enumMemberNames(ctx, pkgNode)
+	members := enumMemberNames(ctx, projection.PackageNode)
 	set := newItemSet()
-	for ref := range contents.PublicMainSymbols() {
+	for ref := range projection.Symbols.PublicMainSymbols() {
 		kind := ctx.SymbolKind(ref)
 		if kind != model.SymbolKindType && kind != model.SymbolKindConstant {
 			continue
 		}
-		set.add(typeDefinitionSymbolItem(c, pkgNode, ref, members[ctx.SymbolName(ref)]))
+		set.add(typeDefinitionSymbolItem(c, projection.PackageNode, ref, members[ctx.SymbolName(ref)]))
 	}
 	return set.items()
 }
@@ -416,57 +416,6 @@ func findTypeDescriptor(pkgNode *ast.BLangPackage, name string) ast.TypeDescript
 	return nil
 }
 
-func typeDefinitionModuleContents(c *cursor, alias string) (model.ExportedSymbolSpace, *ast.BLangPackage, bool) {
-	for _, imported := range typeDefinitionImports(c) {
-		if imported.alias != alias {
-			continue
-		}
-		projection, ok := c.sm.ImportedModuleProjection(imported.organization, imported.name)
-		if ok {
-			return projection.Symbols, projection.PackageNode, true
-		}
-	}
-	return model.ExportedSymbolSpace{}, nil, false
-}
-
-type typeDefinitionImport struct {
-	organization string
-	name         string
-	alias        string
-}
-
-func typeDefinitionImports(c *cursor) []typeDefinitionImport {
-	name, ok := c.sm.NameOf(c.req.URI)
-	if !ok {
-		return nil
-	}
-	fileIndex := c.sm.Context().DiagnosticEnv().FileIndex(name)
-	imports := make([]typeDefinitionImport, 0)
-	for _, node := range c.sm.Imports() {
-		position := node.GetPosition()
-		if position.FileIndex() != fileIndex {
-			continue
-		}
-		parts := make([]string, len(node.PkgNameComps))
-		for index, part := range node.PkgNameComps {
-			parts[index] = part.GetValue()
-		}
-		alias := parts[len(parts)-1]
-		if node.Alias != nil {
-			if node.Alias.OriginalValue == string(model.IGNORE) {
-				continue
-			}
-			alias = node.Alias.GetValue()
-		}
-		organization := c.sm.PackageNode().PackageID.OrgName.Value()
-		if node.OrgName != nil && node.OrgName.GetValue() != "" {
-			organization = node.OrgName.GetValue()
-		}
-		imports = append(imports, typeDefinitionImport{organization: organization, name: strings.Join(parts, "."), alias: alias})
-	}
-	return imports
-}
-
 func typeDefinitionDescriptorItems(c *cursor, match typeDefinitionContext) []protocol.CompletionItem {
 	set := newItemSet()
 	if item, ok := recoveredTypeDefinitionItem(c, match); ok {
@@ -500,13 +449,13 @@ func typeDefinitionQualifiedPrefixItems(c *cursor, descriptor []typeDefinitionTo
 		return emptyItems
 	}
 	set := newItemSet()
-	for _, imported := range typeDefinitionImports(c) {
+	for _, imported := range moduleImports(c) {
 		alias := imported.alias
-		contents, pkgNode, ok := typeDefinitionModuleContents(c, alias)
+		projection, ok := importedModuleProjection(c, alias)
 		if !ok {
 			continue
 		}
-		for ref := range contents.PublicMainSymbols() {
+		for ref := range projection.Symbols.PublicMainSymbols() {
 			if c.sm.Context().SymbolKind(ref) != model.SymbolKindType {
 				continue
 			}
@@ -514,7 +463,7 @@ func typeDefinitionQualifiedPrefixItems(c *cursor, descriptor []typeDefinitionTo
 			if !strings.HasPrefix(strings.ToLower(name), strings.ToLower(prefix)) {
 				continue
 			}
-			item := typeDefinitionSymbolItem(c, pkgNode, ref, false)
+			item := typeDefinitionSymbolItem(c, projection.PackageNode, ref, false)
 			item.Label = alias + ":" + name
 			item.InsertText = protocol.NewOptional(item.Label)
 			set.add(item)
@@ -571,7 +520,7 @@ func typeDefinitionCurrentDocumentSymbol(c *cursor, ref model.SymbolRef) bool {
 func typeDefinitionPackageItems(c *cursor) []protocol.CompletionItem {
 	items := make([]protocol.CompletionItem, 0, len(c.packages))
 	line := typeDefinitionImportInsertionLine(c)
-	imports := typeDefinitionImports(c)
+	imports := moduleImports(c)
 	for _, pkg := range c.packages {
 		path := pkg.Organization + "/" + pkg.Name
 		alias := pkg.Name
@@ -617,7 +566,7 @@ func typeDefinitionPackageOffsets(pkg AvailablePackage) (int8, int8) {
 	return typeDefinitionAvailableModuleOffset, typeDefinitionOtherPackageOffset
 }
 
-func typeDefinitionImportAlias(imports []typeDefinitionImport, organization, name string) (string, bool) {
+func typeDefinitionImportAlias(imports []moduleImport, organization, name string) (string, bool) {
 	for _, imported := range imports {
 		if imported.organization == organization && imported.name == name {
 			return imported.alias, true
