@@ -366,5 +366,6 @@ These are intentional departures from the [language specification](https://balle
 
 - Only `client`, `service` and `isolated` `object-type-quals` are supported
 - Supports `object-field-descriptor`, `method-decl`, `remote-method-decl`, `resource-method-decl` and `object-type-inclusion` members
-  - Resource declarations are not registered for client resource access through object type descriptors. Implementing included resource declarations in classes and structural matching of resource paths are not yet supported
+  - Resource declarations are not registered for client resource access through object type descriptors. Implementing included resource declarations in classes is not yet supported
 - Supports `included-record-param`, `rest-param` and `defaultable-param` in methods
+- The specification does not say how resource methods take part in object subtyping and inclusion (§5.6.3.7, §5.6.3.8). A resource is identified by its method name, its literal segments and its path parameter types up to type equality. An object type is a subtype of another only if it has a resource with exactly the same identity for each of the other's resources, so `get [int x]` does not provide `get [byte x]` and `get [string s]` does not provide `get foo`. jBallerina accepts the first, since it treats path parameter types contravariantly

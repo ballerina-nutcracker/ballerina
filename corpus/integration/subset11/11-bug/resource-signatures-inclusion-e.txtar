@@ -1,6 +1,6 @@
 -- stdout --
 -- stderr --
-error[SEMANTIC_ERROR]: included method 'get' must be overridden in class definition
+error[SEMANTIC_ERROR]: included method 'get name' must be overridden in class definition
   --> resource-signatures-inclusion-e.bal:21:1
    |
 21 | service class MissingService {
@@ -10,7 +10,7 @@ error[SEMANTIC_ERROR]: included method 'get' must be overridden in class definit
 23 | }
    | ^
 
-error[SEMANTIC_ERROR]: included method 'get' must be overridden in class definition
+error[SEMANTIC_ERROR]: included method 'get name' must be overridden in class definition
   --> resource-signatures-inclusion-e.bal:33:1
    |
 33 | client class MissingClient {
@@ -20,7 +20,7 @@ error[SEMANTIC_ERROR]: included method 'get' must be overridden in class definit
 35 | }
    | ^
 
-error[SEMANTIC_ERROR]: included method 'get' must be overridden in class definition
+error[SEMANTIC_ERROR]: included method 'get name' must be overridden in class definition
   --> resource-signatures-inclusion-e.bal:37:1
    |
 37 | class NotNetwork {

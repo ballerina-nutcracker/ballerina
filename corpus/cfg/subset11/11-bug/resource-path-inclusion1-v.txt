@@ -1,0 +1,61 @@
+(aaToA
+  (bb0 () ()
+    (return (position 94:5 94:15)
+      (simple-var-ref (position 94:12 94:14) aa (position 94:12 94:14)))
+  )
+)
+(aeToA
+  (bb0 () ()
+    (return (position 74:5 74:15)
+      (simple-var-ref (position 74:12 74:14) ae (position 74:12 74:14)))
+  )
+)
+(aeToB
+  (bb0 () ()
+    (return (position 86:5 86:15)
+      (simple-var-ref (position 86:12 86:14) ae (position 86:12 86:14)))
+  )
+)
+(aeToE
+  (bb0 () ()
+    (return (position 78:5 78:15)
+      (simple-var-ref (position 78:12 78:14) ae (position 78:12 78:14)))
+  )
+)
+(bToA
+  (bb0 () ()
+    (return (position 66:5 66:14)
+      (simple-var-ref (position 66:12 66:13) b (position 66:12 66:13)))
+  )
+)
+(bToAE
+  (bb0 () ()
+    (return (position 90:5 90:14)
+      (simple-var-ref (position 90:12 90:13) b (position 90:12 90:13)))
+  )
+)
+(bToE
+  (bb0 () ()
+    (return (position 70:5 70:14)
+      (simple-var-ref (position 70:12 70:13) b (position 70:12 70:13)))
+  )
+)
+(eaToA
+  (bb0 () ()
+    (return (position 82:5 82:15)
+      (simple-var-ref (position 82:12 82:14) ea (position 82:12 82:14)))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 102:5 102:22)
+      (invocation (position 102:5 102:21) io (position 102:5 102:7) println (position 102:8 102:15) (
+        (literal (position 102:16 102:20) ok))))
+  )
+)
+(nbToN
+  (bb0 () ()
+    (return (position 98:5 98:15)
+      (simple-var-ref (position 98:12 98:14) nb (position 98:12 98:14)))
+  )
+)
