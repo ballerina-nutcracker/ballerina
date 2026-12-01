@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> fn-type-default-isolated1-e.bal:19:35
+   |
+19 | type F isolated function (int x = count); // @error access of mutable variable
+   |                                   ^^^^^
