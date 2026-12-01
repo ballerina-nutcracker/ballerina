@@ -1,0 +1,24 @@
+(Impl
+  (Impl.$resource$get$0
+    (bb0 () ()
+      (return (position 28:9 28:23)
+        (literal (position 28:16 28:22) impl))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 33:5 33:18)
+      (variable (position 33:5 33:18) i (position 33:10 33:11) (type
+        (user-defined-type (position 33:5 33:9) Impl (position 33:5 33:9))) (expr
+        (new (position 33:14 33:17) ()))))
+    (var-def (position 34:5 34:25)
+      (variable (position 34:5 34:25) s (position 34:12 34:13) (type
+        (value-type (position 34:5 34:11) string)) (expr
+        (client-resource-access (position 34:16 34:24) get expr:
+          (simple-var-ref (position 34:16 34:17) i (position 34:16 34:17)) name:name (position 34:20 34:24)))))
+    (expression-stmt (position 35:5 35:19)
+      (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:17) s (position 35:16 35:17)))))
+  )
+)

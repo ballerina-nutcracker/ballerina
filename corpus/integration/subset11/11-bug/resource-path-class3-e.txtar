@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: included method 'get foo' must be overridden in class definition
+  --> resource-path-class3-e.bal:24:1
+   |
+24 | client class Derived {
+   | ^^^^^^^^^^^^^^^^^^^^^^
+25 |     *Base; // @error
+   |     ^^^^^^^^^^^^^^^^
+26 | 
+   | 
+27 |     resource function get bar() returns int {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28 |         return 2;
+   |         ^^^^^^^^^
+29 |     }
+   |     ^
+30 | }
+   | ^
