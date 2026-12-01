@@ -900,7 +900,8 @@ func (ms *ModuleScope) MainSpace() *SymbolSpace {
 	return ms.Main
 }
 
-func mapToLangPrefixIfNeeded(prefix string) string {
+// MapToLangPrefix returns the lang module name for a predeclared prefix, or the prefix itself.
+func MapToLangPrefix(prefix string) string {
 	switch prefix {
 	case "int":
 		return "lang.int"
@@ -933,7 +934,7 @@ func (ms *ModuleScope) GetPrefixedSymbol(prefix, name string) (SymbolRef, bool) 
 	}
 	exported, ok := ms.Prefix[prefix]
 	if !ok {
-		exported, ok = ms.Prefix[mapToLangPrefixIfNeeded(prefix)]
+		exported, ok = ms.Prefix[MapToLangPrefix(prefix)]
 		if !ok {
 			return SymbolRef{}, false
 		}
@@ -947,7 +948,7 @@ func (ms *ModuleScope) GetAnnotationSymbol(prefix, name string) (SymbolRef, bool
 	}
 	exported, ok := ms.Prefix[prefix]
 	if !ok {
-		exported, ok = ms.Prefix[mapToLangPrefixIfNeeded(prefix)]
+		exported, ok = ms.Prefix[MapToLangPrefix(prefix)]
 		if !ok {
 			return SymbolRef{}, false
 		}

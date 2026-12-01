@@ -30,6 +30,7 @@ type handler struct {
 
 // The first match wins, even when it yields no candidates.
 var handlers = []handler{
+	qualifiedExpressionHandler,
 	typeDefinitionHandler,
 	enumDeclarationHandler,
 	functionDefinitionHandler,
