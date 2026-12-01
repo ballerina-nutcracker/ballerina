@@ -859,6 +859,9 @@ func (sw *symbolWriter) writeResourceMethodSymbol(buf *bytes.Buffer, ref model.S
 	if err := sw.writeStringCP(buf, sym.MethodName()); err != nil {
 		return err
 	}
+	if err := sw.writeStringCP(buf, sym.CanonicalName()); err != nil {
+		return err
+	}
 	if err := sw.writeType(buf, sym.PathListType()); err != nil {
 		return err
 	}
@@ -876,6 +879,9 @@ func (sw *symbolWriter) writeDependentlyTypedResourceMethodSymbol(buf *bytes.Buf
 		return err
 	}
 	if err := sw.writeStringCP(buf, sym.MethodName()); err != nil {
+		return err
+	}
+	if err := sw.writeStringCP(buf, sym.CanonicalName()); err != nil {
 		return err
 	}
 	if err := sw.writeType(buf, sym.PathListType()); err != nil {

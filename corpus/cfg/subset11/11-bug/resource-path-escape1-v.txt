@@ -1,0 +1,72 @@
+(Client
+  (Client.$resource$get$0
+    (bb0 () ()
+      (literal (position 47:49 47:50) 1)
+    )
+  )
+  (Client.$resource$get$1
+    (bb0 () ()
+      (simple-var-ref (position 49:57 49:58) x (position 49:57 49:58))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 53:5 53:20)
+      (variable (position 53:5 53:20) c (position 53:12 53:13) (type
+        (user-defined-type (position 53:5 53:11) Client (position 53:5 53:11))) (expr
+        (new (position 53:16 53:19) ()))))
+    (var-def (position 54:5 54:21)
+      (variable (position 54:5 54:21) a (position 54:9 54:10) (type
+        (value-type (position 54:5 54:8) int)) (expr
+        (client-resource-access (position 54:13 54:20) get expr:
+          (simple-var-ref (position 54:13 54:14) c (position 54:13 54:14)) name:foo (position 54:17 54:20)))))
+    (expression-stmt (position 55:5 55:19)
+      (invocation (position 55:5 55:18) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (simple-var-ref (position 55:16 55:17) a (position 55:16 55:17)))))
+    (var-def (position 56:5 56:22)
+      (variable (position 56:5 56:22) b (position 56:9 56:10) (type
+        (value-type (position 56:5 56:8) int)) (expr
+        (client-resource-access (position 56:13 56:21) get expr:
+          (simple-var-ref (position 56:13 56:14) c (position 56:13 56:14)) name:foo (position 56:17 56:21)))))
+    (expression-stmt (position 57:5 57:19)
+      (invocation (position 57:5 57:18) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (simple-var-ref (position 57:16 57:17) b (position 57:16 57:17)))))
+    (var-def (position 58:5 58:27)
+      (variable (position 58:5 58:27) d (position 58:9 58:10) (type
+        (value-type (position 58:5 58:8) int)) (expr
+        (client-resource-access (position 58:13 58:26) get expr:
+          (simple-var-ref (position 58:13 58:14) c (position 58:13 58:14)) name:a-b (position 58:17 58:22) computed: (position 58:23 58:26)
+          (literal (position 58:24 58:25) 2)))))
+    (expression-stmt (position 59:5 59:19)
+      (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (simple-var-ref (position 59:16 59:17) d (position 59:16 59:17)))))
+    (var-def (position 60:5 60:26)
+      (variable (position 60:5 60:26) e (position 60:9 60:10) (type
+        (value-type (position 60:5 60:8) int)) (expr
+        (client-resource-access (position 60:13 60:25) get expr:
+          (simple-var-ref (position 60:13 60:14) c (position 60:13 60:14)) name:a-b (position 60:17 60:21) computed: (position 60:22 60:25)
+          (literal (position 60:23 60:24) 3)))))
+    (expression-stmt (position 61:5 61:19)
+      (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (simple-var-ref (position 61:16 61:17) e (position 61:16 61:17)))))
+  )
+)
+(overrideToPlain
+  (bb0 () ()
+    (return (position 43:5 43:14)
+      (simple-var-ref (position 43:12 43:13) o (position 43:12 43:13)))
+  )
+)
+(plainToQuoted
+  (bb0 () ()
+    (return (position 33:5 33:14)
+      (simple-var-ref (position 33:12 33:13) p (position 33:12 33:13)))
+  )
+)
+(quotedToPlain
+  (bb0 () ()
+    (return (position 29:5 29:14)
+      (simple-var-ref (position 29:12 29:13) q (position 29:12 29:13)))
+  )
+)
