@@ -68,7 +68,7 @@ class MetadataClient {
     }
   }
 
-  resource get value MetadataClient.$resource$get$0() -> int{
+  resource get value MetadataClient.$resource$get$value() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;

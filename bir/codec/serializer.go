@@ -144,6 +144,7 @@ func (bw *birWriter) writeClassDef(buf *bytes.Buffer, classDef *bir.BIRClassDef)
 		bw.writeLength(buf, len(entries))
 		for i := range entries {
 			entry := &entries[i]
+			bw.writeStringCPEntry(buf, entry.MemberName)
 			bw.writeLength(buf, len(entry.PathSegments))
 			for _, seg := range entry.PathSegments {
 				bw.writeType(buf, seg.Ty)
@@ -507,6 +508,7 @@ func (bw *birWriter) writeCallSite(buf *bytes.Buffer, call bir.CallSite) {
 	case bir.CallKindResource:
 		bw.writeOperand(buf, call.Receiver)
 		bw.writeStringCPEntry(buf, call.MethodName)
+		bw.writeStringCPEntry(buf, call.MemberName)
 		bw.writeLength(buf, len(call.PathSegments))
 		for i := range call.PathSegments {
 			bw.writeOperand(buf, &call.PathSegments[i])

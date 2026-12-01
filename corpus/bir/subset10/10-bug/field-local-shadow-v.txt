@@ -195,7 +195,7 @@ class Resource {
     }
   }
 
-  resource get value Resource.$resource$get$0() -> int{
+  resource get value Resource.$resource$get$value() -> int{
     bb0 {
       %2 = ConstantLoad 2
       count = %2;
@@ -310,7 +310,7 @@ main() -> nil{
   bb24 {
     clientValue = %36;
     %39 = ConstantLoad value
-    %40 = clientValue->[%39].get() -> bb25;
+    %40 = clientValue->[%39].$resource$get$value() -> bb25;
   }
   bb25 {
     result = %40;

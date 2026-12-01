@@ -7,7 +7,7 @@ class Client {
     }
   }
 
-  resource get foo Client.$resource$get$0() -> int{
+  resource get foo Client.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
@@ -15,7 +15,7 @@ class Client {
     }
   }
 
-  resource get a-b/[int] Client.$resource$get$1(int) -> int{
+  resource get a-b/[int] Client.$resource$get$a-b$[int](int) -> int{
     bb0 {
       %0 = x;
       return;
@@ -60,7 +60,7 @@ main() -> nil{
   bb4 {
     c = %3;
     %6 = ConstantLoad foo
-    %7 = c->[%6].get() -> bb5;
+    %7 = c->[%6].$resource$get$foo() -> bb5;
   }
   bb5 {
     a = %7;
@@ -69,7 +69,7 @@ main() -> nil{
   }
   bb6 {
     %11 = ConstantLoad foo
-    %12 = c->[%11].get() -> bb7;
+    %12 = c->[%11].$resource$get$foo() -> bb7;
   }
   bb7 {
     b = %12;
@@ -80,7 +80,7 @@ main() -> nil{
     %16 = ConstantLoad a-b
     %17 = ConstantLoad 2
     %18 = %17;
-    %19 = c->[%16,%18].get() -> bb9;
+    %19 = c->[%16,%18].$resource$get$a-b$[int]() -> bb9;
   }
   bb9 {
     d = %19;
@@ -91,7 +91,7 @@ main() -> nil{
     %23 = ConstantLoad a-b
     %24 = ConstantLoad 3
     %25 = %24;
-    %26 = c->[%23,%25].get() -> bb11;
+    %26 = c->[%23,%25].$resource$get$a-b$[int]() -> bb11;
   }
   bb11 {
     e = %26;
