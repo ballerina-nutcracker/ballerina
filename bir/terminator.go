@@ -54,7 +54,10 @@ type (
 		FpOperand         *BIROperand
 		Receiver          *BIROperand
 		MethodName        string
-		PathSegments      []BIROperand
+		// MemberName is the object member name (semtypes.ResourceMemberName) of the resource method a
+		// resource call statically selected; the call dispatches to the receiver's resource of that name.
+		MemberName   string
+		PathSegments []BIROperand
 	}
 
 	Call struct {

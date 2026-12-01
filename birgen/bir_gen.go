@@ -2106,6 +2106,7 @@ func generateResourceCall(ctx context, bb *bir.BIRBasicBlock, expr *ast.BLangCli
 		Args:         args,
 		Receiver:     &receiver,
 		MethodName:   expr.MethodName,
+		MemberName:   resourceMemberName(ctx.compilerContext(), expr.MethodSymbol()),
 		PathSegments: pathSegments,
 	}
 	return callEffect{call: call, block: curBB, pos: pos}, true
@@ -2613,10 +2614,11 @@ func transformClassDefinition(
 	methodLookupKey := func(methodName string, symRef model.SymbolRef) string {
 		return buildLookupKey(ctx.CompilerContext.SymbolPackage(symRef), className+"."+ctx.CompilerContext.SymbolName(symRef))
 	}
-	resourceLookupKey := func(rm *ast.BLangResourceMethod) string {
-		return buildFunctionLookupKeyFromSymbol(ctx, rm.Symbol())
+	resourceNames := func(rm *ast.BLangResourceMethod, memberName string) (model.Name, string) {
+		name := className + "." + memberName
+		return model.Name(name), buildLookupKey(ctx.CompilerContext.SymbolPackage(rm.Symbol()), name)
 	}
-	birClassDef := transformClassBody(ctx, class.Scope(), classLookupKey, model.Name(className), class.Fields, class.InitFunction, class.Methods, class.ResourceMethods, methodLookupKey, resourceLookupKey, class.GetPosition(), span)
+	birClassDef := transformClassBody(ctx, class.Scope(), classLookupKey, model.Name(className), class.Fields, class.InitFunction, class.Methods, class.ResourceMethods, methodLookupKey, resourceNames, class.GetPosition(), span)
 	if birClassDef == nil {
 		return nil
 	}
@@ -2636,11 +2638,10 @@ func transformService(
 	methodLookupKey := func(methodName string, _ model.SymbolRef) string {
 		return buildLookupKey(pkg, className+"."+methodName)
 	}
-	resourceLookupKey := func(rm *ast.BLangResourceMethod) string {
-		sym := ctx.CompilerContext.GetSymbol(rm.Symbol())
-		return buildLookupKey(pkg, className+"."+sym.Name())
+	resourceNames := func(_ *ast.BLangResourceMethod, memberName string) (model.Name, string) {
+		return model.Name(memberName), buildLookupKey(pkg, className+"."+memberName)
 	}
-	birClassDef := transformClassBody(ctx, svc.Scope(), classLookupKey, model.Name(className), svc.Fields, svc.InitFunction, svc.Methods, svc.ResourceMethods, methodLookupKey, resourceLookupKey, svc.GetPosition(), span)
+	birClassDef := transformClassBody(ctx, svc.Scope(), classLookupKey, model.Name(className), svc.Fields, svc.InitFunction, svc.Methods, svc.ResourceMethods, methodLookupKey, resourceNames, svc.GetPosition(), span)
 	if birClassDef == nil {
 		return nil
 	}
@@ -2658,7 +2659,7 @@ func transformClassBody(
 	methods map[string]*ast.BLangFunction,
 	resourceMethods []*ast.BLangResourceMethod,
 	methodLookupKey func(string, model.SymbolRef) string,
-	resourceLookupKey func(*ast.BLangResourceMethod) string,
+	resourceNames func(rm *ast.BLangResourceMethod, memberName string) (model.Name, string),
 	pos diagnostics.Location,
 	parent compilerctx.TraceSpan,
 ) *bir.BIRClassDef {
@@ -2702,13 +2703,14 @@ func transformClassBody(
 	}
 
 	for _, rm := range resourceMethods {
-		fn := transformResourceMethod(ctx, rm, &selfRef, parent)
+		memberName := resourceMemberName(ctx.CompilerContext, rm.Symbol())
+		name, lookupKey := resourceNames(rm, memberName)
+		fn := transformResourceMethod(ctx, rm, name, lookupKey, &selfRef, parent)
 		if fn == nil {
 			return nil
 		}
-		fn.FunctionLookupKey = resourceLookupKey(rm)
 		methodName := rm.GetName().GetValue()
-		entry := buildResourceMethodEntry(rm, fn)
+		entry := buildResourceMethodEntry(rm, memberName, fn)
 		birClassDef.RTable[methodName] = append(birClassDef.RTable[methodName], entry)
 	}
 
@@ -2730,21 +2732,30 @@ func transformMethod(
 	return transformFunctionInner(newFunctionRoot(ctx, nil), method, selfSymbolRef)
 }
 
+// resourceMemberName returns the object member name of a resource method (semtypes.ResourceMemberName).
+func resourceMemberName(cx *compilerctx.CompilerContext, rm model.SymbolRef) string {
+	return cx.GetSymbol(rm).(model.ResourceMethodSymbol).CanonicalName()
+}
+
+// transformResourceMethod generates the BIR function of a resource method, named name and looked up by
+// lookupKey.
 func transformResourceMethod(
 	ctx *packageContext,
 	rm *ast.BLangResourceMethod,
+	name model.Name,
+	lookupKey string,
 	selfSymbolRef *model.SymbolRef,
 	parent compilerctx.TraceSpan,
 ) *bir.BIRFunction {
 	span := parent.StartChild("Resource Method", rm.GetName().GetValue())
 	defer span.End()
 	if rm.IsNative() {
-		return transformNativeResourceMethod(newFunctionRoot(ctx, nil), rm, selfSymbolRef)
+		return transformNativeResourceMethod(newFunctionRoot(ctx, nil), rm, name, lookupKey, selfSymbolRef)
 	}
-	return transformResourceMethodInner(newFunctionRoot(ctx, nil), rm, selfSymbolRef)
+	return transformResourceMethodInner(newFunctionRoot(ctx, nil), rm, name, lookupKey, selfSymbolRef)
 }
 
-func buildResourceMethodEntry(rm *ast.BLangResourceMethod, fn *bir.BIRFunction) bir.BIRResourceMethod {
+func buildResourceMethodEntry(rm *ast.BLangResourceMethod, memberName string, fn *bir.BIRFunction) bir.BIRResourceMethod {
 	var pathSegments []bir.ResourcePathSegmentDef
 	restTy := semtypes.Never
 	for i := range rm.ResourcePath {
@@ -2757,6 +2768,7 @@ func buildResourceMethodEntry(rm *ast.BLangResourceMethod, fn *bir.BIRFunction) 
 		}
 	}
 	return bir.BIRResourceMethod{
+		MemberName:    memberName,
 		PathSegments:  pathSegments,
 		RestSegmentTy: restTy,
 		Fn:            fn,
@@ -2770,37 +2782,35 @@ func resourcePathSegmentType(seg *ast.BLangResourcePathSegment) semtypes.SemType
 	return seg.ParamType.Type()
 }
 
-func transformResourceMethodInner(root *blockContext, rm *ast.BLangResourceMethod, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
-	birFunc := transformResourceMethodSignature(root, rm, selfSymbolRef)
+func transformResourceMethodInner(root *blockContext, rm *ast.BLangResourceMethod, name model.Name, lookupKey string, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
+	birFunc := transformResourceMethodSignature(root, rm, name, lookupKey, selfSymbolRef)
 	return generateFunctionBody(root, birFunc, rm.Body, "resource function body", rm.GetPosition())
 }
 
-func transformNativeResourceMethod(root *blockContext, rm *ast.BLangResourceMethod, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
+func transformNativeResourceMethod(root *blockContext, rm *ast.BLangResourceMethod, name model.Name, lookupKey string, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
 	if _, ok := root.fn.pkgCtx.CompilerContext.GetSymbol(rm.Symbol()).(model.DependentlyTypedFunctionSymbol); ok {
-		name := model.Name(root.fn.pkgCtx.CompilerContext.SymbolName(rm.Symbol()))
 		return &bir.BIRFunction{
 			Pos:               root.fn.loc(rm.GetPosition()),
 			Name:              name,
 			OriginalName:      model.Name(rm.GetName().GetValue()),
 			Flags:             rm.Flags(),
-			FunctionLookupKey: buildFunctionLookupKeyFromSymbol(root.fn.pkgCtx, rm.Symbol()),
+			FunctionLookupKey: lookupKey,
 		}
 	}
-	birFunc := transformResourceMethodSignature(root, rm, selfSymbolRef)
+	birFunc := transformResourceMethodSignature(root, rm, name, lookupKey, selfSymbolRef)
 	setFunctionLocals(root, birFunc)
 	return birFunc
 }
 
-func transformResourceMethodSignature(root *blockContext, rm *ast.BLangResourceMethod, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
+func transformResourceMethodSignature(root *blockContext, rm *ast.BLangResourceMethod, name model.Name, lookupKey string, selfSymbolRef *model.SymbolRef) *bir.BIRFunction {
 	symRef := rm.Symbol()
 	ctx := root.fn.pkgCtx
-	funcName := model.Name(ctx.CompilerContext.SymbolName(symRef))
 	birFunc := &bir.BIRFunction{}
 	birFunc.Pos = root.fn.loc(rm.GetPosition())
-	birFunc.Name = funcName
-	birFunc.OriginalName = funcName
+	birFunc.Name = name
+	birFunc.OriginalName = name
 	birFunc.Flags = rm.Flags()
-	birFunc.FunctionLookupKey = buildFunctionLookupKeyFromSymbol(ctx, symRef)
+	birFunc.FunctionLookupKey = lookupKey
 	funcSym := ctx.CompilerContext.GetSymbol(symRef).(model.FunctionSymbol)
 	retOp := root.addLocalVarInner(model.Name("%0"), funcSym.TypedSignature().ReturnType)
 	root.fn.retVarDcl = retOp.VariableDcl.(*bir.BIRLocalVariableDcl)

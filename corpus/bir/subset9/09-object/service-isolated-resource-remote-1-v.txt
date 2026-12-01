@@ -73,7 +73,7 @@ class $service$0 {
     }
   }
 
-  resource get hello $resource$get$0(string) -> string{
+  resource get hello $resource$get$hello(string) -> string{
     bb0 {
       _ = name;
       lock-start "$anon/.:$service.2449.1.foo" GOTO bb1;

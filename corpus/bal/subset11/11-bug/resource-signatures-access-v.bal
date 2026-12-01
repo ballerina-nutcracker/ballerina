@@ -14,13 +14,23 @@
 // specific language governing permissions and limitations
 // under the License.
 
+import ballerina/io;
+
 type ClientObject client object {
     resource function get name() returns string;
 };
 
+client class Impl {
+    resource function get name() returns string {
+        return "impl";
+    }
+}
+
+// A client resource access on a client object type (#1799).
 function name(ClientObject c) returns string {
-    return c->/name; // @error client resource access through an object type descriptor is not implemented
+    return c->/name;
 }
 
 public function main() {
+    io:println(name(new Impl())); // @output impl
 }
