@@ -158,6 +158,8 @@ These are intentional departures from the [language specification](https://balle
 
 - A [range expression](https://ballerina.io/spec/lang/master/#section_6.26) is not a [constant expression](https://ballerina.io/spec/lang/master/#section_6.4), although the `const-expr` grammar lists `range-expr`. A range expression evaluates to an object, and object values are not created at compile time.
 
+- Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
+
 ## Deviations from jBallerina
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
