@@ -2776,7 +2776,7 @@ func resolveExprs(r symbolResolver, exprs []ast.BLangExpression) bool {
 }
 
 func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
-	switch n := expr.(type) {
+	switch n := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case ast.BLangBadNode, *ast.BLangBadExprOrAction:
 		return false
 	case *ast.BLangBinaryExpr:

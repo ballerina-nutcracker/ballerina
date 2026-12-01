@@ -531,7 +531,7 @@ func varRefExpInner(expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
 	if expr == nil {
 		return model.SymbolRef{}, false
 	}
-	switch expr := expr.(type) {
+	switch expr := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangVarRef:
 		return expr.Symbol(), true
 	case *ast.BLangConstRef:

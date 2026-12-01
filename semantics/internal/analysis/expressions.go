@@ -47,7 +47,7 @@ func validateActionOrExpr(cx scope.Context, e ast.BLangActionOrExpression, expec
 }
 
 func validateActionOrExprInner(cx scope.Context, e ast.BLangActionOrExpression, expected semtypes.SemType) (scope.Facts, bool) {
-	switch e := e.(type) {
+	switch e := e.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangLiteral, *ast.BLangNumericLiteral, *ast.BLangConstRef, *ast.BLangWildCardBindingPattern,
 		*ast.BLangInferredTypedescDefault, *ast.BLangDefaultArg, *ast.BLangXMLPILiteral, *ast.BLangXMLCommentLiteral,
 		*ast.BLangXMLTextLiteral:

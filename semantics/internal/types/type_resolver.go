@@ -4109,7 +4109,7 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 
 	if ty := expr.Type(); !semtypes.IsZero(ty) {
 		result := expressionResult{ty: ty, effect: defaultExpressionEffect(chain)}
-		switch e := expr.(type) {
+		switch e := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 		case *ast.BLangVarRef:
 			ref, _ := t.functionSignatureRef(e.Symbol())
 			return withFunctionSignature(result, true, ref)
@@ -4179,7 +4179,7 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 		panic("unreachable: unhandled resolved expression") //nolint:forbidigo // Every expression variant is handled above.
 	}
 
-	switch e := expr.(type) {
+	switch e := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangLiteral:
 		ty, ok := resolveLiteral(t, e, expectedType)
 		if !ok {
