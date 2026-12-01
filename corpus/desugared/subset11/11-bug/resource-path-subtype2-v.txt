@@ -1,0 +1,142 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) T (position 19:6 19:7)
+    (object-type (position 19:8 22:2) client
+      (method-decl (position 20:5 20:43) resource get name:a (position 20:27 20:28) () (
+        (value-type (position 20:39 20:42) int)))
+      (method-decl (position 21:5 21:46) resource get name:b (position 21:27 21:28) () (
+        (value-type (position 21:39 21:45) string)))))
+  (type-definition (position 25:1 28:3) U (position 25:6 25:7)
+    (object-type (position 25:8 28:2) client
+      (method-decl (position 26:5 26:46) resource get name:b (position 26:27 26:28) () (
+        (value-type (position 26:39 26:45) string)))
+      (method-decl (position 27:5 27:43) resource get name:a (position 27:27 27:28) () (
+        (value-type (position 27:39 27:42) int)))))
+  (type-definition (position 38:1 38:17) PathId (position 38:6 38:12)
+    (value-type (position 38:13 38:16) int))
+  (type-definition (position 40:1 43:3) Spelled1 (position 40:6 40:14)
+    (object-type (position 40:15 43:2) client
+      (method-decl (position 41:5 41:111) resource get
+        (param (position 41:27 41:35) b
+          (value-type (position 41:28 41:32) byte))
+        (param (position 41:36 41:47) id
+          (user-defined-type (position 41:37 41:43) PathId (position 41:37 41:43)))
+        (param (position 41:48 41:62) u
+          (union-type (position 41:49 41:59)
+            (value-type (position 41:49 41:52) int)
+            (value-type (position 41:53 41:59) string)))
+        (param (position 41:63 41:71) z
+          (finite-type (position 41:64 41:68)
+            (unary-expr (position 41:64 41:68) -
+              (literal (position 41:65 41:68) 0))))
+        (param (position 41:72 41:80) d
+          (finite-type (position 41:73 41:77)
+            (literal (position 41:73 41:77) 1.0)))
+        (param (position 41:81 41:96) c
+          (user-defined-type (position 41:82 41:93) string (position 41:82 41:88) Char (position 41:89 41:93))) () (
+        (value-type (position 41:107 41:110) int)))
+      (method-decl (position 42:5 42:61) resource post name:items (position 42:28 42:33)
+        (rest (position 42:34 42:46) ids
+          (value-type (position 42:35 42:38) int)) () (
+        (value-type (position 42:57 42:60) int)))))
+  (type-definition (position 46:1 49:3) Spelled2 (position 46:6 46:14)
+    (object-type (position 46:15 49:2) client
+      (method-decl (position 47:5 47:116) resource get
+        (param (position 47:27 47:44) x
+          (user-defined-type (position 47:28 47:41) int (position 47:28 47:31) Unsigned8 (position 47:32 47:41)))
+        (param (position 47:45 47:52) y
+          (value-type (position 47:46 47:49) int))
+        (param (position 47:53 47:67) v
+          (union-type (position 47:54 47:64)
+            (value-type (position 47:54 47:60) string)
+            (value-type (position 47:61 47:64) int)))
+        (param (position 47:68 47:75) w
+          (finite-type (position 47:69 47:72)
+            (literal (position 47:69 47:72) 0)))
+        (param (position 47:76 47:85) e
+          (finite-type (position 47:77 47:82)
+            (literal (position 47:77 47:82) 1.00)))
+        (param (position 47:86 47:101) k
+          (user-defined-type (position 47:87 47:98) string (position 47:87 47:93) Char (position 47:94 47:98))) () (
+        (value-type (position 47:112 47:115) int)))
+      (method-decl (position 48:5 48:64) resource post name:items (position 48:28 48:33)
+        (rest (position 48:34 48:49) others
+          (value-type (position 48:35 48:38) int)) () (
+        (value-type (position 48:60 48:63) int)))))
+  (type-definition (position 59:1 61:3) OnlyA (position 59:6 59:11)
+    (object-type (position 59:12 61:2) client
+      (method-decl (position 60:5 60:43) resource get name:a (position 60:27 60:28) () (
+        (value-type (position 60:39 60:42) int)))))
+  (type-definition (position 63:1 65:3) Covariant (position 63:6 63:15)
+    (object-type (position 63:16 65:2) client
+      (method-decl (position 64:5 64:44) resource get name:a (position 64:27 64:28) () (
+        (value-type (position 64:39 64:43) byte)))))
+  (type-definition (position 72:1 76:3) Mixed (position 72:6 72:11)
+    (object-type (position 72:12 76:2) client
+      (method-decl (position 73:5 73:43) resource get name:a (position 73:27 73:28) () (
+        (value-type (position 73:39 73:42) int)))
+      (method-decl (position 74:5 74:44) resource post name:a (position 74:28 74:29) () (
+        (value-type (position 74:40 74:43) int)))
+      (method-decl (position 75:5 75:32) get () (
+        (value-type (position 75:28 75:31) int)))))
+  (type-definition (position 78:1 81:3) GetOnly (position 78:6 78:13)
+    (object-type (position 78:14 81:2) client
+      (method-decl (position 79:5 79:43) resource get name:a (position 79:27 79:28) () (
+        (value-type (position 79:39 79:42) int)))
+      (method-decl (position 80:5 80:32) get () (
+        (value-type (position 80:28 80:31) int)))))
+  (function (position 30:1 32:2) uToT (position 30:10 30:14) (
+    (variable (position 30:15 30:18) u (position 30:17 30:18) (type
+      (user-defined-type (position 30:15 30:16) U (position 30:15 30:16))))) (
+    (return-type-desc (position 30:28 30:29)
+      (user-defined-type (position 30:28 30:29) T (position 30:28 30:29))))
+    (block-function-body (position 30:30 32:2)
+      (return (position 31:5 31:14)
+        (simple-var-ref (position 31:12 31:13) u (position 31:12 31:13)))))
+  (function (position 34:1 36:2) tToU (position 34:10 34:14) (
+    (variable (position 34:15 34:18) t (position 34:17 34:18) (type
+      (user-defined-type (position 34:15 34:16) T (position 34:15 34:16))))) (
+    (return-type-desc (position 34:28 34:29)
+      (user-defined-type (position 34:28 34:29) U (position 34:28 34:29))))
+    (block-function-body (position 34:30 36:2)
+      (return (position 35:5 35:14)
+        (simple-var-ref (position 35:12 35:13) t (position 35:12 35:13)))))
+  (function (position 51:1 53:2) spelled1To2 (position 51:10 51:21) (
+    (variable (position 51:22 51:32) s (position 51:31 51:32) (type
+      (user-defined-type (position 51:22 51:30) Spelled1 (position 51:22 51:30))))) (
+    (return-type-desc (position 51:42 51:50)
+      (user-defined-type (position 51:42 51:50) Spelled2 (position 51:42 51:50))))
+    (block-function-body (position 51:51 53:2)
+      (return (position 52:5 52:14)
+        (simple-var-ref (position 52:12 52:13) s (position 52:12 52:13)))))
+  (function (position 55:1 57:2) spelled2To1 (position 55:10 55:21) (
+    (variable (position 55:22 55:32) s (position 55:31 55:32) (type
+      (user-defined-type (position 55:22 55:30) Spelled2 (position 55:22 55:30))))) (
+    (return-type-desc (position 55:42 55:50)
+      (user-defined-type (position 55:42 55:50) Spelled1 (position 55:42 55:50))))
+    (block-function-body (position 55:51 57:2)
+      (return (position 56:5 56:14)
+        (simple-var-ref (position 56:12 56:13) s (position 56:12 56:13)))))
+  (function (position 68:1 70:2) covariantReturn (position 68:10 68:25) (
+    (variable (position 68:26 68:37) c (position 68:36 68:37) (type
+      (user-defined-type (position 68:26 68:35) Covariant (position 68:26 68:35))))) (
+    (return-type-desc (position 68:47 68:52)
+      (user-defined-type (position 68:47 68:52) OnlyA (position 68:47 68:52))))
+    (block-function-body (position 68:53 70:2)
+      (return (position 69:5 69:14)
+        (simple-var-ref (position 69:12 69:13) c (position 69:12 69:13)))))
+  (function (position 84:1 86:2) mixedToGetOnly (position 84:10 84:24) (
+    (variable (position 84:25 84:32) m (position 84:31 84:32) (type
+      (user-defined-type (position 84:25 84:30) Mixed (position 84:25 84:30))))) (
+    (return-type-desc (position 84:42 84:49)
+      (user-defined-type (position 84:42 84:49) GetOnly (position 84:42 84:49))))
+    (block-function-body (position 84:50 86:2)
+      (return (position 85:5 85:14)
+        (simple-var-ref (position 85:12 85:13) m (position 85:12 85:13)))))
+  (function (position 88:1 90:2) main (position 88:17 88:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 88:24 90:2)
+      (expression-stmt (position 89:5 89:22)
+        (invocation (position 89:5 89:21) io (position 89:5 89:7) println (position 89:8 89:15) (
+          (literal (position 89:16 89:20) ok)))))))
