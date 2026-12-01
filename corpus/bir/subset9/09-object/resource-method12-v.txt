@@ -11,7 +11,7 @@ class Base {
     }
   }
 
-  resource get items/[string] Base.$resource$get$0(string) -> nil{
+  resource get items/[string] Base.$resource$get$items$[string](string) -> nil{
     bb0 {
       %4 = ConstantLoad Base get 
       %3 = + %4 id;
@@ -33,7 +33,7 @@ class Derived {
     }
   }
 
-  resource get items/[string] Derived.$resource$get$0(string) -> nil{
+  resource get items/[string] Derived.$resource$get$items$[string](string) -> nil{
     bb0 {
       %4 = ConstantLoad Derived get 
       %3 = + %4 id;

@@ -8,7 +8,7 @@ class Foo {
     }
   }
 
-  resource get count Foo.$resource$get$0() -> int{
+  resource get count Foo.$resource$get$count() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
@@ -27,7 +27,7 @@ class Baz {
   qux(client object { public isolated resource function get count() returns int }) -> int{
     bb0 {
       %3 = ConstantLoad count
-      %4 = f->[%3].get() -> bb1;
+      %4 = f->[%3].$resource$get$count() -> bb1;
     }
     bb1 {
       %0 = %4;
@@ -38,7 +38,7 @@ class Baz {
 bar(client object { public isolated resource function get count() returns int }) -> int{
   bb0 {
     %2 = ConstantLoad count
-    %3 = f->[%2].get() -> bb1;
+    %3 = f->[%2].$resource$get$count() -> bb1;
   }
   bb1 {
     %0 = %3;
@@ -69,7 +69,7 @@ main() -> nil{
   bb5 {
     f = %2;
     %6 = ConstantLoad count
-    %7 = f->[%6].get() -> bb6;
+    %7 = f->[%6].$resource$get$count() -> bb6;
   }
   bb6 {
     %8 = %7;
