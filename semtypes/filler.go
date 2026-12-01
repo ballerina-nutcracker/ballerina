@@ -75,7 +75,7 @@ func (ObjectFiller) isFiller()      {}
 func (StreamFiller) isFiller()      {}
 func (XMLFiller) isFiller()         {}
 
-// FillerValue returns the filler value according to https://ballerina.io/spec/lang/master/#FillMember
+// FillerValue returns the filler value according to https://ballerina.io/spec/lang/2024R1/#FillMember
 // return nil if there is no filler value. For an object type it does not check
 // the class's init method (see objectFiller).
 func FillerValue(cx Context, t SemType) (Filler, bool) {

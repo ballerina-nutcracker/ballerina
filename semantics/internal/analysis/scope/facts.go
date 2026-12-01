@@ -71,7 +71,7 @@ func IsolatedFacts(cx Context) Facts {
 // call to lang.value:clone.
 func IsolatedWhateverOperands(cx Context, e ast.BLangActionOrExpression) bool {
 	// Spec §6.15: lang.value:clone calls are always isolated, regardless of their arguments.
-	// https://ballerina.io/spec/lang/master/#function_call
+	// https://ballerina.io/spec/lang/2024R1/#function_call
 	if inv, ok := e.(*ast.BLangInvocation); ok && !ast.IsStreamOperation(inv) && isValueCloneCall(cx, inv) {
 		return true
 	}
