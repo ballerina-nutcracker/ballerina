@@ -16,6 +16,7 @@ linters:
     - wastedassign
     - forbidigo
     - gochecknoglobals
+    - gochecksumtype
   settings:
     usetesting:
       os-temp-dir: true
