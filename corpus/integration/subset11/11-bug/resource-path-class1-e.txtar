@@ -1,0 +1,29 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: included method 'get foo' must be overridden in class definition
+  --> resource-path-class1-e.bal:22:1
+   |
+22 | client class OtherPath {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+23 |     *T; // @error
+   |     ^^^^^^^^^^^^^
+24 | 
+   | 
+25 |     resource function get bar() returns int {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+26 |         return 1;
+   |         ^^^^^^^^^
+27 |     }
+   |     ^
+28 | }
+   | ^
+
+error[SEMANTIC_ERROR]: member 'get foo' that overrides included member is not a subtype of the included member type
+  --> resource-path-class1-e.bal:34:5
+   |
+34 |     resource function get foo() returns string { // @error
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+35 |         return "x";
+   |         ^^^^^^^^^^^
+36 |     }
+   |     ^
