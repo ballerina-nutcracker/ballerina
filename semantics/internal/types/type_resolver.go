@@ -2972,12 +2972,12 @@ func copyAliasMembersToTypeSymbol(t typeResolver, aliasRef, targetRef model.Symb
 	}
 }
 
-func addInclusionsToClassSymbol(t typeResolver, classDef *ast.BLangClassDefinition) {
+func addInclusionsToClassSymbol(t typeResolver, classDef *ast.BLangClassDefinition, resources []resourceMember) {
 	carrier := getMemberCarrierFromDefn(t, classDef.Symbol(), classDef.GetPosition())
 	if carrier == nil {
 		return
 	}
-	for _, m := range classMembers(t, classDef) {
+	for _, m := range classMembers(t, classDef, resources) {
 		carrier.AddMember(m)
 	}
 }
@@ -3097,7 +3097,7 @@ func objectTypeMembers(t typeResolver, td *ast.BLangObjectType) []model.Inclusio
 // classMembers accumulate members both added by type inclusion and defined in the class decl itself.
 // A field the class declares itself replaces an included field of the same name. An included field
 // has no default in the class, since the including class must initialize it.
-func classMembers(t typeResolver, classDef *ast.BLangClassDefinition) []model.InclusionMember {
+func classMembers(t typeResolver, classDef *ast.BLangClassDefinition, resources []resourceMember) []model.InclusionMember {
 	var members []model.InclusionMember
 	fields := typedFields(classDef.Fields)
 	directFields := make(map[string]bool)
@@ -3130,6 +3130,11 @@ func classMembers(t typeResolver, classDef *ast.BLangClassDefinition) []model.In
 	}
 	for name, method := range resolvedMethods(t, classDef.Methods) {
 		md := classMethodDescriptor(t, name, method)
+		members = append(members, &md)
+	}
+	for _, rm := range resources {
+		md := model.NewMethodDescriptor(rm.name, model.InclusionMemberKindResourceMethod, true, rm.method.Symbol())
+		md.SetMemberType(methodMemberType(t, rm.method.Symbol()))
 		members = append(members, &md)
 	}
 	return members
@@ -3206,8 +3211,9 @@ func resolveClassDefinitionType(t typeResolver, classDef *ast.BLangClassDefiniti
 	od := semtypes.NewObjectDefinition()
 	classDef.Definition = &od
 
-	semType, ok := finishResolveObjectDefinitionType(t, &od, t.symbolName(classDef.Symbol()), classDef.Fields, classDef.Methods,
-		classDef.ResourceMethods, classDef.InitFunction, classDef.Inclusions, classDef.InclusionPositions, classDef.GetPosition(), classDef.IsIsolated(), classDef.IsReadonly(), isClient, isService, classDef.Symbol())
+	semType, resources, ok := finishResolveObjectDefinitionType(t, &od, t.symbolName(classDef.Symbol()), classDef.Fields, classDef.Methods,
+		classDef.ResourceMethods, classDef.InitFunction, classDef.Inclusions, classDef.InclusionPositions, classDef.GetPosition(),
+		classDef.IsIsolated(), classDef.IsReadonly(), isClient, isService, classDef.Symbol())
 	if !ok {
 		return semtypes.SemType{}, false
 	}
@@ -3217,7 +3223,7 @@ func resolveClassDefinitionType(t typeResolver, classDef *ast.BLangClassDefiniti
 	typeData := classDef.GetTypeData()
 	typeData.Type = semType
 	setTypeData(t, classDef, typeData)
-	addInclusionsToClassSymbol(t, classDef)
+	addInclusionsToClassSymbol(t, classDef, resources)
 	registerClassMethodTable(t, semType, classDef)
 	if selfRef, ok := classDef.Scope().GetSymbol("self"); ok {
 		t.setSymbolType(selfRef, semType)
@@ -3274,7 +3280,7 @@ func resolveServiceType(t typeResolver, svc *ast.BLangService, attachPointBound 
 
 	od := semtypes.NewObjectDefinition()
 	svc.Definition = &od
-	objectBodyTy, ok := finishResolveObjectDefinitionType(t, &od, t.symbolName(svc.Symbol()), svc.Fields, svc.Methods,
+	objectBodyTy, _, ok := finishResolveObjectDefinitionType(t, &od, t.symbolName(svc.Symbol()), svc.Fields, svc.Methods,
 		svc.ResourceMethods, svc.InitFunction, nil, nil, svc.GetPosition(), svc.IsIsolated(), false, false, true,
 		model.SymbolRef{})
 	if !ok {
@@ -3311,7 +3317,7 @@ func inferServiceType(listenerServiceTypes []semtypes.SemType) semtypes.SemType 
 func finishResolveObjectDefinitionType(t typeResolver, od *semtypes.ObjectDefinition, owner string, fields []*ast.BLangVariable,
 	methods map[string]*ast.BLangFunction, resourceMethods []*ast.BLangResourceMethod, initFn *ast.BLangFunction, inclusions []model.SymbolRef,
 	inclusionPositions []diagnostics.Location, pos diagnostics.Location, isIsolated, isReadonly, isClient, isService bool, distinctSymbol model.SymbolRef,
-) (_ semtypes.SemType, ok bool) {
+) (_ semtypes.SemType, _ []resourceMember, ok bool) {
 	defer func() {
 		if !ok {
 			defineNeverObject(t, od)
@@ -3332,42 +3338,44 @@ func finishResolveObjectDefinitionType(t typeResolver, od *semtypes.ObjectDefini
 		resolveFunctionSignatureNested(t, nil, method)
 	}
 
+	// A resource method with the same member name as an earlier one is a duplicate, which semantic analysis
+	// reports; the object type has the earlier one.
+	var resources []resourceMember
+	resourceNames := make(map[string]bool)
 	for _, rm := range common.DeclaredNodes(resourceMethods) {
-		resolveResourceMethodSignatureNested(t, isClient, isService, rm)
+		if !resolveResourceMethodSignatureNested(t, isClient, isService, rm) {
+			continue
+		}
+		name := t.getSymbol(rm.Symbol()).(model.ResourceMethodSymbol).CanonicalName()
+		if resourceNames[name] {
+			continue
+		}
+		resourceNames[name] = true
+		resources = append(resources, resourceMember{method: rm, name: name})
 	}
 
 	includedMembers, ok := collectObjectIncludedMembers(t, inclusions, inclusionPositions, pos)
 	if !ok {
-		return semtypes.SemType{}, false
+		return semtypes.SemType{}, nil, false
 	}
 
-	if len(resourceMethods) > 0 && includesResourceMember(includedMembers) {
-		t.unimplemented("implementing included resource declarations in classes", pos)
-		return semtypes.SemType{}, false
-	}
-
-	directMembers, ok := buildObjectDirectMembers(t, owner, fields, methods, initFn, isClient, isService)
+	directMembers, ok := buildObjectDirectMembers(t, owner, fields, methods, resources, initFn, isClient, isService)
 	if !ok {
-		return semtypes.SemType{}, false
+		return semtypes.SemType{}, nil, false
 	}
 
 	members, ok := validateOverridesAndMerge(t, directMembers, includedMembers, pos, false)
 	if !ok {
-		return semtypes.SemType{}, false
+		return semtypes.SemType{}, nil, false
 	}
 
-	return defineObjectSemType(t, od, isIsolated, isReadonly, isClient, isService, members, distinctSymbol, inclusions), true
+	return defineObjectSemType(t, od, isIsolated, isReadonly, isClient, isService, members, distinctSymbol, inclusions), resources, true
 }
 
-func includesResourceMember(includedMembers map[string][]semtypes.Member) bool {
-	for _, members := range includedMembers {
-		for _, m := range members {
-			if m.Kind == semtypes.MemberKindResourceMethod {
-				return true
-			}
-		}
-	}
-	return false
+// resourceMember is a resource method of a class or service whose path and signature resolved, with its member name.
+type resourceMember struct {
+	method *ast.BLangResourceMethod
+	name   string
 }
 
 func collectObjectIncludedMembers(t typeResolver, inclusions []model.SymbolRef, positions []diagnostics.Location, pos diagnostics.Location) (map[string][]semtypes.Member, bool) {
@@ -3390,7 +3398,9 @@ func collectObjectIncludedMembers(t typeResolver, inclusions []model.SymbolRef, 
 	return includedMembers, true
 }
 
-func buildObjectDirectMembers(t typeResolver, owner string, fields []*ast.BLangVariable, methods map[string]*ast.BLangFunction, initFn *ast.BLangFunction, isClient bool, isService bool) ([]directMember, bool) {
+func buildObjectDirectMembers(t typeResolver, owner string, fields []*ast.BLangVariable, methods map[string]*ast.BLangFunction,
+	resources []resourceMember, initFn *ast.BLangFunction, isClient bool, isService bool,
+) ([]directMember, bool) {
 	var directMembers []directMember
 	for _, field := range typedFields(fields) {
 		fieldTy := t.symbolType(field.Symbol())
@@ -3413,8 +3423,7 @@ func buildObjectDirectMembers(t typeResolver, owner string, fields []*ast.BLangV
 
 	for name, method := range resolvedMethods(t, methods) {
 		methodTy := methodMemberType(t, method.Symbol())
-		vis := memberVisibility(t, method.IsPublic() || method.IsRemote() || method.IsResource(),
-			privateOwner(method.IsPrivate(), owner))
+		vis := memberVisibility(t, method.IsPublic() || method.IsRemote(), privateOwner(method.IsPrivate(), owner))
 		memberKind := semtypes.MemberKindMethod
 		if method.IsRemote() {
 			if !isClient && !isService {
@@ -3422,8 +3431,6 @@ func buildObjectDirectMembers(t typeResolver, owner string, fields []*ast.BLangV
 				return nil, false
 			}
 			memberKind = semtypes.MemberKindRemoteMethod
-		} else if method.IsResource() {
-			memberKind = semtypes.MemberKindResourceMethod
 		}
 		directMembers = append(directMembers, directMember{
 			name:       name,
@@ -3432,6 +3439,17 @@ func buildObjectDirectMembers(t typeResolver, owner string, fields []*ast.BLangV
 			visibility: vis,
 			immutable:  true,
 			pos:        method.GetPosition(),
+		})
+	}
+
+	for _, rm := range resources {
+		directMembers = append(directMembers, directMember{
+			name:       rm.name,
+			valueTy:    methodMemberType(t, rm.method.Symbol()),
+			kind:       semtypes.MemberKindResourceMethod,
+			visibility: memberVisibility(t, true, ""),
+			immutable:  true,
+			pos:        rm.method.GetPosition(),
 		})
 	}
 	return directMembers, true

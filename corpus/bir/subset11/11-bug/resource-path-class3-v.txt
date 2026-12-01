@@ -1,0 +1,120 @@
+module $anon.. v 0.0.0;
+class C {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get foo C.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 1
+      %0 = %2;
+      return;
+    }
+  }
+}
+class WithFoo {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get foo WithFoo.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 2
+      %0 = %2;
+      return;
+    }
+  }
+}
+class WithoutFoo {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get bar WithoutFoo.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 3
+      %0 = %2;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:C
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    c = %3;
+    %6 = c is client object { public resource function get foo() returns int }
+    %7 = %6;
+    %8 = println(%7) -> bb5;
+  }
+  bb5 {
+    %9 = newObject $anon/.:WithFoo
+    %10 = %9.init() -> bb6;
+  }
+  bb6 {
+    %12 = %10 is nil
+    %12 ? bb7 : bb8;
+  }
+  bb7 {
+    %11 = %9;
+    GOTO bb9;
+  }
+  bb8 {
+    %11 = %10;
+    GOTO bb9;
+  }
+  bb9 {
+    w = %11;
+    %14 = w is client object { public resource function get foo() returns int }
+    %15 = %14;
+    %16 = println(%15) -> bb10;
+  }
+  bb10 {
+    %17 = newObject $anon/.:WithoutFoo
+    %18 = %17.init() -> bb11;
+  }
+  bb11 {
+    %20 = %18 is nil
+    %20 ? bb12 : bb13;
+  }
+  bb12 {
+    %19 = %17;
+    GOTO bb14;
+  }
+  bb13 {
+    %19 = %18;
+    GOTO bb14;
+  }
+  bb14 {
+    wo = %19;
+    %22 = wo is client object { public resource function get foo() returns int }
+    %23 = %22;
+    %24 = println(%23) -> bb15;
+  }
+  bb15 {
+    return;
+  }
+}

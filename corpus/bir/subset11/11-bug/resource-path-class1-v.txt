@@ -1,0 +1,249 @@
+module $anon.. v 0.0.0;
+class Implementing {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get foo Implementing.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 1
+      %0 = %2;
+      return;
+    }
+  }
+
+  resource get [int:Unsigned8] Implementing.$resource$get$1(int:Unsigned8) -> int{
+    bb0 {
+      %0 = n;
+      return;
+    }
+  }
+}
+class Structural {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get [int:Unsigned8] Structural.$resource$get$0(int:Unsigned8) -> int:Unsigned8{
+    bb0 {
+      %3 = ConstantLoad 2
+      %0 = %3;
+      return;
+    }
+  }
+
+  resource get foo Structural.$resource$get$1() -> int{
+    bb0 {
+      %2 = ConstantLoad 3
+      %0 = %2;
+      return;
+    }
+  }
+}
+class OtherPath {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get bar OtherPath.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 4
+      %0 = %2;
+      return;
+    }
+  }
+
+  resource get [int:Unsigned8] OtherPath.$resource$get$1(int:Unsigned8) -> int{
+    bb0 {
+      %3 = ConstantLoad 5
+      %0 = %3;
+      return;
+    }
+  }
+}
+class WiderParam {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get foo WiderParam.$resource$get$0() -> int{
+    bb0 {
+      %2 = ConstantLoad 6
+      %0 = %2;
+      return;
+    }
+  }
+
+  resource get [int] WiderParam.$resource$get$1(int) -> int{
+    bb0 {
+      %0 = id;
+      return;
+    }
+  }
+}
+class Svc {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get  Svc.$resource$get$0() -> string{
+    bb0 {
+      %2 = ConstantLoad svc
+      %0 = %2;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Implementing
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    i = %3;
+    %6 = ConstantLoad foo
+    %7 = i->[%6].get() -> bb5;
+  }
+  bb5 {
+    foo = %7;
+    %9 = foo;
+    %10 = println(%9) -> bb6;
+  }
+  bb6 {
+    %11 = ConstantLoad 7
+    %12 = %11;
+    %13 = i->[%12].get() -> bb7;
+  }
+  bb7 {
+    id = %13;
+    %15 = id;
+    %16 = println(%15) -> bb8;
+  }
+  bb8 {
+    t = i;
+    a = t;
+    %19 = a is client object { public resource function get [int:Unsigned8]() returns int; public resource function get foo() returns int }
+    %20 = %19;
+    %21 = println(%20) -> bb9;
+  }
+  bb9 {
+    %22 = newObject $anon/.:Structural
+    %23 = %22.init() -> bb10;
+  }
+  bb10 {
+    %25 = %23 is nil
+    %25 ? bb11 : bb12;
+  }
+  bb11 {
+    %24 = %22;
+    GOTO bb13;
+  }
+  bb12 {
+    %24 = %23;
+    GOTO bb13;
+  }
+  bb13 {
+    s = %24;
+    fromStructural = s;
+    st = fromStructural;
+    %29 = st is client object { public resource function get [int:Unsigned8]() returns int; public resource function get foo() returns int }
+    %30 = %29;
+    %31 = println(%30) -> bb14;
+  }
+  bb14 {
+    %32 = newObject $anon/.:OtherPath
+    %33 = %32.init() -> bb15;
+  }
+  bb15 {
+    %35 = %33 is nil
+    %35 ? bb16 : bb17;
+  }
+  bb16 {
+    %34 = %32;
+    GOTO bb18;
+  }
+  bb17 {
+    %34 = %33;
+    GOTO bb18;
+  }
+  bb18 {
+    o = %34;
+    %37 = o is client object { public resource function get [int:Unsigned8]() returns int; public resource function get foo() returns int }
+    %38 = %37;
+    %39 = println(%38) -> bb19;
+  }
+  bb19 {
+    %40 = newObject $anon/.:WiderParam
+    %41 = %40.init() -> bb20;
+  }
+  bb20 {
+    %43 = %41 is nil
+    %43 ? bb21 : bb22;
+  }
+  bb21 {
+    %42 = %40;
+    GOTO bb23;
+  }
+  bb22 {
+    %42 = %41;
+    GOTO bb23;
+  }
+  bb23 {
+    w = %42;
+    %45 = w is client object { public resource function get [int:Unsigned8]() returns int; public resource function get foo() returns int }
+    %46 = %45;
+    %47 = println(%46) -> bb24;
+  }
+  bb24 {
+    %48 = newObject $anon/.:Svc
+    %49 = %48.init() -> bb25;
+  }
+  bb25 {
+    %51 = %49 is nil
+    %51 ? bb26 : bb27;
+  }
+  bb26 {
+    %50 = %48;
+    GOTO bb28;
+  }
+  bb27 {
+    %50 = %49;
+    GOTO bb28;
+  }
+  bb28 {
+    svc = %50;
+    %53 = svc is service object { public resource function get .() returns string }
+    %54 = %53;
+    %55 = println(%54) -> bb29;
+  }
+  bb29 {
+    return;
+  }
+}
