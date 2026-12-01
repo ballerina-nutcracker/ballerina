@@ -1,0 +1,46 @@
+module $anon.. v 0.0.0;
+uToT(client object { public resource function get a() returns int; public resource function get b() returns string }) -> client object { public resource function get a() returns int; public resource function get b() returns string }{
+  bb0 {
+    %0 = u;
+    return;
+  }
+}
+tToU(client object { public resource function get a() returns int; public resource function get b() returns string }) -> client object { public resource function get a() returns int; public resource function get b() returns string }{
+  bb0 {
+    %0 = t;
+    return;
+  }
+}
+spelled1To2(client object { public resource function get [int:Unsigned8]/[int]/[int|string]/[0.0]/[1d]/[string:Char]() returns int; public resource function post [int...]() returns int }) -> client object { public resource function get [int:Unsigned8]/[int]/[int|string]/[0.0]/[1d]/[string:Char]() returns int; public resource function post [int...]() returns int }{
+  bb0 {
+    %0 = s;
+    return;
+  }
+}
+spelled2To1(client object { public resource function get [int:Unsigned8]/[int]/[int|string]/[0.0]/[1d]/[string:Char]() returns int; public resource function post [int...]() returns int }) -> client object { public resource function get [int:Unsigned8]/[int]/[int|string]/[0.0]/[1d]/[string:Char]() returns int; public resource function post [int...]() returns int }{
+  bb0 {
+    %0 = s;
+    return;
+  }
+}
+covariantReturn(client object { public resource function get a() returns int:Unsigned8 }) -> client object { public resource function get a() returns int }{
+  bb0 {
+    %0 = c;
+    return;
+  }
+}
+mixedToGetOnly(client object { public resource function get a() returns int; public resource function post a() returns int; function get() returns int }) -> client object { public resource function get a() returns int; function get() returns int }{
+  bb0 {
+    %0 = m;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad ok
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

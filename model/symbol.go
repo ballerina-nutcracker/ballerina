@@ -119,6 +119,10 @@ type FunctionSymbol interface {
 type ResourceMethodSymbol interface {
 	FunctionSymbol
 	MethodName() string
+	// CanonicalName is the object member name (semtypes.ResourceMemberName), set by
+	// the type resolver once the path type is resolved; empty until then.
+	CanonicalName() string
+	SetCanonicalName(string)
 	PathListType() semtypes.SemType
 	SetPathListType(semtypes.SemType)
 	PathParams() []SymbolRef
@@ -448,9 +452,10 @@ type (
 	}
 
 	resourceMethodBase struct {
-		methodName   string
-		pathListType semtypes.SemType
-		pathParams   []SymbolRef
+		methodName    string
+		canonicalName string
+		pathListType  semtypes.SemType
+		pathParams    []SymbolRef
 	}
 
 	resourceMethodSymbol struct {
@@ -1653,6 +1658,14 @@ func NewDependentlyTypedResourceMethodSymbol(name, methodName string, flags Func
 
 func (r *resourceMethodBase) MethodName() string {
 	return r.methodName
+}
+
+func (r *resourceMethodBase) CanonicalName() string {
+	return r.canonicalName
+}
+
+func (r *resourceMethodBase) SetCanonicalName(name string) {
+	r.canonicalName = name
 }
 
 func (r *resourceMethodBase) PathListType() semtypes.SemType {

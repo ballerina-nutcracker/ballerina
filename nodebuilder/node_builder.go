@@ -909,6 +909,13 @@ func createIdentifier(pos diagnostics.Location, value, originalValue *string) as
 	return ast.NewBLangIdentifier(pos, identifierValue, *originalValue)
 }
 
+// resourceNameValue returns the name a resource accessor or path segment identifier denotes, without its
+// quote and escapes, so that `'foo`, `\u{66}oo` and `foo` are the same name.
+func resourceNameValue(text string) string {
+	value, _ := normalizedIdentifierValue(text)
+	return unescapeIdentifier(value)
+}
+
 func normalizedIdentifierValue(value string) (string, bool) {
 	const IDENTIFIER_LITERAL_PREFIX = "'"
 	if len(value) > 0 && value[0:1] == IDENTIFIER_LITERAL_PREFIX {
@@ -2715,7 +2722,7 @@ func (n *nodeBuilder) createResourceMethodNode(funcDef cst.Node) (*ast.BLangReso
 	if !ok || !n.expectToken(cst.GetFunctionDefinitionFunctionKeyword(n.unit, funcDef)) {
 		return nil, false
 	}
-	name := n.transformIdentifier(cst.GetFunctionDefinitionFunctionName(n.unit, funcDef))
+	name := n.transformIdentifierWith(cst.GetFunctionDefinitionFunctionName(n.unit, funcDef), unescapeIdentifier, underscoreKeywordMessage)
 	segments, ok := n.createResourcePathSegments(cst.GetFunctionDefinitionRelativeResourcePath(n.unit, funcDef))
 	if !ok {
 		return nil, false
@@ -2753,7 +2760,7 @@ func (n *nodeBuilder) createResourcePathSegments(pathNodes cst.Node) ([]ast.BLan
 			switch node.Kind() {
 			case cst.SLASH_TOKEN, cst.DOT_TOKEN:
 			case cst.IDENTIFIER_TOKEN:
-				seg := ast.BLangResourcePathSegment{Kind: ast.ResourcePathSegmentName, Name: n.unit.Text(node)}
+				seg := ast.BLangResourcePathSegment{Kind: ast.ResourcePathSegmentName, Name: resourceNameValue(n.unit.Text(node))}
 				seg.SetPosition(n.getPosition(node))
 				segments = append(segments, seg)
 			default:
@@ -6173,7 +6180,7 @@ func (n *nodeBuilder) transformClientResourceAccessAction(node cst.Node) (*ast.B
 		if !n.expectNode(methodName) || !n.expectToken(nameTok) {
 			return nil, false
 		}
-		action.MethodName = n.unit.Text(nameTok)
+		action.MethodName = resourceNameValue(n.unit.Text(nameTok))
 	}
 	nameID := &ast.BLangIdentifier{Value: action.MethodName}
 	nameID.SetPosition(action.GetPosition())
@@ -6222,7 +6229,7 @@ func (n *nodeBuilder) createResourceAccessSegment(node cst.Node) (ast.BLangResou
 			n.cx.InternalError(fmt.Sprintf("unexpected resource access segment kind: %v", node.Kind()), n.getPosition(node))
 			return ast.BLangResourceAccessSegment{}, false
 		}
-		seg := ast.BLangResourceAccessSegment{Kind: ast.ResourceAccessSegmentName, Name: n.unit.Text(node)}
+		seg := ast.BLangResourceAccessSegment{Kind: ast.ResourceAccessSegmentName, Name: resourceNameValue(n.unit.Text(node))}
 		seg.SetPosition(n.getPosition(node))
 		return seg, true
 	default:
@@ -6409,7 +6416,7 @@ func (n *nodeBuilder) addObjectTypeMethod(objectType *ast.BLangObjectType, metho
 	case ast.ObjectMemberKindRemoteMethod:
 		methodName = model.RemoteMethodName(methodName)
 	case ast.ObjectMemberKindResourceMethod:
-		accessor = methodName
+		accessor = unescapeIdentifier(methodName)
 		methodName = model.ResourceMethodName(accessor, resourceIndex)
 	case ast.ObjectMemberKindField, ast.ObjectMemberKindMethod:
 		// Ordinary methods keep their source name.

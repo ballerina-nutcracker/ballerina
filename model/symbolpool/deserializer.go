@@ -86,11 +86,13 @@ func (sr *symbolReader) deserialize() (result model.ExportedSymbolSpace, err err
 func (sr *symbolReader) readResourceMethodSymbol(space *model.SymbolSpace) {
 	name, isPublic, ty := sr.readSymbolBase()
 	methodName := sr.readStringCP()
+	memberName := sr.readStringCP()
 	pathType := sr.readType()
 	typedSig, sigHandle := sr.readFunctionSignatureBody()
 	rm := model.NewResourceMethodSymbol(name, methodName, isPublic, diagnostics.NewBuiltinLocation())
 	rm.SetType(ty)
 	rm.SetTypedSignature(typedSig)
+	rm.SetCanonicalName(memberName)
 	rm.SetPathListType(pathType)
 	ref := addDeserializedSymbol(space, name, rm)
 	if sigHandle >= 0 {
@@ -103,6 +105,7 @@ func (sr *symbolReader) readDependentlyTypedResourceMethodSymbol(space *model.Sy
 	var isPublic bool
 	read(sr.r, &isPublic)
 	methodName := sr.readStringCP()
+	memberName := sr.readStringCP()
 	pathType := sr.readType()
 	var paramCount int64
 	read(sr.r, &paramCount)
@@ -113,6 +116,7 @@ func (sr *symbolReader) readDependentlyTypedResourceMethodSymbol(space *model.Sy
 	var flags uint8
 	read(sr.r, &flags)
 	sym := model.NewDependentlyTypedResourceMethodSymbol(name, methodName, model.FuncSymbolFlags(flags), isPublic, diagnostics.NewBuiltinLocation())
+	sym.SetCanonicalName(memberName)
 	sym.SetPathListType(pathType)
 	sym.SetParamTypes(paramTypes)
 	var sigHandle int64
