@@ -127,13 +127,6 @@ func setLaxAccess(t typeResolver, expr *ast.BLangFieldBaseAccess) {
 	expr.SetLax()
 }
 
-func setTypedescConstraint(t typeResolver, node *ast.BLangTypedescExpr, constraint semtypes.SemType) {
-	if t.isEphemeral() {
-		return
-	}
-	node.Constraint = constraint
-}
-
 func setNewExpressionResult(t typeResolver, node *ast.BLangNewExpression, args []ast.BLangExpression, classRef model.SymbolRef) {
 	if t.isEphemeral() {
 		return
