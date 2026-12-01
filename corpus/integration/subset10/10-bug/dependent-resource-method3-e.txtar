@@ -1,13 +1,13 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: no matching resource method 'get'
-  --> dependent-resource-method3-e.bal:23:22
+  --> dependent-resource-method3-e.bal:25:22
    |
-23 |     string _ = check c->/items/[id](string); // @error
-   |                      ^^^^^^^^^^^^^^^^^^^^^^
+25 |     string _ = check c->/items/[id](Str); // @error
+   |                      ^^^^^^^^^^^^^^^^^^^
 
 error[SEMANTIC_ERROR]: no matching resource method 'get'
-  --> dependent-resource-method3-e.bal:27:19
+  --> dependent-resource-method3-e.bal:29:19
    |
-27 |     int _ = check c->/items/["7"](); // @error
+29 |     int _ = check c->/items/["7"](); // @error
    |                   ^^^^^^^^^^^^^^^^^
