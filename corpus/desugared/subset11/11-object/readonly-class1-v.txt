@@ -1,218 +1,223 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (object-type
-      (field x public
-        (value-type int))))
-  (type-definition Items
-    (object-type
-      (field items public
-        (array-type
-          (value-type int) dimensions: 1 ([])))))
-  (type-definition ReadonlyGetter
-    (intersection-type
-      (value-type readonly)
-      (object-type
-        (method-decl getX () (
-          (value-type int)))
-        (field x public
-          (value-type int)))))
-  (class-definition ReadonlyPoint
-    (variable x (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (literal 7)))))
-  (class-definition ReadonlyList
-    (variable values (type
-      (array-type
-        (value-type int) dimensions: 1 ([]))))
-    (function init (
-      (variable items (type
-        (intersection-type
-          (array-type
-            (value-type int) dimensions: 1 ([]))
-          (value-type readonly))))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal values))
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal items))
-          (simple-var-ref items)))))
-  (class-definition ReadonlyClient
-    (function init () ()
-      (block-function-body))
-    (function $remote$ping () (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1))))
-    (resource-function get name:count
-      (value-type int)
-      (block-function-body
-        (return
-          (literal 2)))))
-  (class-definition IsolatedReadonlyPoint
-    (variable x (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (literal 4))))
-    (function getX () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))))))
-  (class-definition MutablePoint
-    (variable x (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (literal 1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable point (type
-          (intersection-type
-            (value-type readonly)
-            (user-defined-type Point))) (expr
-          (new
-            (user-defined-type ReadonlyPoint) ()))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref point)
-            (literal x)))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (new
-            (user-defined-type ReadonlyPoint) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref value)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref value)
-            (intersection-type
-              (value-type readonly)
-              (user-defined-type Point))))))
-      (var-def
-        (variable readonlyPoint (type
-          (user-defined-type ReadonlyPoint)) (expr
-          (new ()))))
-      (var-def
-        (variable readonlyValue (type
-          (value-type readonly)) (expr
-          (simple-var-ref readonlyPoint))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref readonlyValue)
-            (user-defined-type ReadonlyPoint)))))
-      (var-def
-        (variable list (type
-          (user-defined-type ReadonlyList)) (expr
-          (new (
-            (list-constructor-expr
-              (literal 3)))))))
-      (var-def
-        (variable values (type
-          (intersection-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (value-type readonly))) (expr
-          (index-based-access
-            (simple-var-ref list)
-            (literal values)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref values))))
-      (var-def
-        (variable listValue (type
-          (value-type any)) (expr
-          (index-based-access
-            (simple-var-ref list)
-            (literal values)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref listValue)
-            (value-type readonly)))))
-      (var-def
-        (variable items (type
-          (value-type any)) (expr
-          (index-based-access
-            (simple-var-ref list)
-            (literal items)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref items)
-            (value-type readonly)))))
-      (var-def
-        (variable readonlyClient (type
-          (user-defined-type ReadonlyClient)) (expr
-          (new ()))))
-      (var-def
-        (variable clientValue (type
-          (value-type any)) (expr
-          (simple-var-ref readonlyClient))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref clientValue)
-            (value-type readonly)))))
-      (var-def
-        (variable pinged (type
-          (value-type int)) (expr
-          (remote-method-call ping expr:
-            (simple-var-ref readonlyClient) ()))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref pinged))))
-      (var-def
-        (variable getter (type
-          (user-defined-type ReadonlyGetter)) (expr
-          (new
-            (user-defined-type IsolatedReadonlyPoint) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getX expr:
-            (simple-var-ref getter) ()))))
-      (var-def
-        (variable mutableValue (type
-          (value-type any)) (expr
-          (new
-            (user-defined-type MutablePoint) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref mutableValue)
-            (value-type readonly))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Point (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (field (position 20:5 20:18) x public
+        (value-type (position 20:12 20:15) int))))
+  (type-definition (position 23:1 25:3) Items (position 23:6 23:11)
+    (object-type (position 23:12 25:2)
+      (field (position 24:5 24:24) items public
+        (array-type (position 24:12 24:17)
+          (value-type (position 24:12 24:15) int) dimensions: 1 ([])))))
+  (type-definition (position 58:1 61:3) ReadonlyGetter (position 58:6 58:20)
+    (intersection-type (position 58:21 61:2)
+      (value-type (position 58:21 58:29) readonly)
+      (object-type (position 58:32 61:2)
+        (method-decl (position 60:5 60:42) getX () (
+          (value-type (position 60:38 60:41) int)))
+        (field (position 59:5 59:18) x public
+          (value-type (position 59:12 59:15) int)))))
+  (class-definition (position 27:1 29:2) ReadonlyPoint (position 27:16 27:29)
+    (variable (position 28:5 28:22) x (position 28:16 28:17) (type
+      (value-type (position 28:12 28:15) int)))
+    (function (position 27:1 29:2) init (position <built-in>) () ()
+      (block-function-body (position 27:1 29:2)
+        (assignment (position 28:20 28:21)
+          (index-based-access (position 28:20 28:21)
+            (simple-var-ref (position 28:20 28:21) self (position <built-in>))
+            (literal (position 28:20 28:21) x))
+          (literal (position 28:20 28:21) 7)))))
+  (class-definition (position 31:1 38:2) ReadonlyList (position 31:16 31:28)
+    (variable (position 33:5 33:34) values (position 33:18 33:24) (type
+      (array-type (position 33:12 33:17)
+        (value-type (position 33:12 33:15) int) dimensions: 1 ([]))))
+    (function (position 35:5 37:6) init (position 35:14 35:18) (
+      (variable (position 35:19 35:41) items (position 35:36 35:41) (type
+        (intersection-type (position 35:19 35:35)
+          (array-type (position 35:19 35:24)
+            (value-type (position 35:19 35:22) int) dimensions: 1 ([]))
+          (value-type (position 35:27 35:35) readonly))))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 35:43 37:6)
+        (assignment (position 33:27 33:33)
+          (index-based-access (position 33:27 33:33)
+            (simple-var-ref (position 33:27 33:33) self (position <built-in>))
+            (literal (position 33:27 33:33) values))
+          (list-constructor-expr (position 33:27 33:33)
+            (literal (position 33:28 33:29) 1)
+            (literal (position 33:31 33:32) 2)))
+        (assignment (position 36:9 36:28)
+          (index-based-access (position 36:9 36:19)
+            (simple-var-ref (position 36:9 36:13) self (position 36:9 36:13))
+            (literal (position 36:9 36:19) items))
+          (simple-var-ref (position 36:22 36:27) items (position 36:22 36:27))))))
+  (class-definition (position 40:1 48:2) ReadonlyClient (position 40:23 40:37)
+    (function (position 40:1 48:2) init (position <built-in>) () ()
+      (block-function-body (position 40:1 48:2)))
+    (function (position 41:5 43:6) $remote$ping (position 41:21 41:25) () (
+      (return-type-desc (position 41:36 41:39)
+        (value-type (position 41:36 41:39) int)))
+      (block-function-body (position 41:40 43:6)
+        (return (position 42:9 42:18)
+          (literal (position 42:16 42:17) 1))))
+    (resource-function (position 45:5 47:6) get (position 45:23 45:26) name:count (position 45:27 45:32)
+      (return-type-desc (position 45:43 45:46)
+        (value-type (position 45:43 45:46) int))
+      (block-function-body (position 45:47 47:6)
+        (return (position 46:9 46:18)
+          (literal (position 46:16 46:17) 2)))))
+  (class-definition (position 50:1 56:2) IsolatedReadonlyPoint (position 50:25 50:46)
+    (variable (position 51:5 51:22) x (position 51:16 51:17) (type
+      (value-type (position 51:12 51:15) int)))
+    (function (position 50:1 56:2) init (position <built-in>) () ()
+      (block-function-body (position 50:1 56:2)
+        (assignment (position 51:20 51:21)
+          (index-based-access (position 51:20 51:21)
+            (simple-var-ref (position 51:20 51:21) self (position <built-in>))
+            (literal (position 51:20 51:21) x))
+          (literal (position 51:20 51:21) 4))))
+    (function (position 53:5 55:6) getX (position 53:23 53:27) () (
+      (return-type-desc (position 53:38 53:41)
+        (value-type (position 53:38 53:41) int)))
+      (block-function-body (position 53:42 55:6)
+        (return (position 54:9 54:23)
+          (index-based-access (position 54:16 54:22)
+            (simple-var-ref (position 54:16 54:20) self (position 54:16 54:20))
+            (literal (position 54:16 54:22) x))))))
+  (class-definition (position 63:1 65:2) MutablePoint (position 63:7 63:19)
+    (variable (position 64:5 64:22) x (position 64:16 64:17) (type
+      (value-type (position 64:12 64:15) int)))
+    (function (position 63:1 65:2) init (position <built-in>) () ()
+      (block-function-body (position 63:1 65:2)
+        (assignment (position 64:20 64:21)
+          (index-based-access (position 64:20 64:21)
+            (simple-var-ref (position 64:20 64:21) self (position <built-in>))
+            (literal (position 64:20 64:21) x))
+          (literal (position 64:20 64:21) 1)))))
+  (function (position 67:1 98:2) main (position 67:17 67:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 67:24 98:2)
+      (var-def (position 68:5 68:50)
+        (variable (position 68:5 68:50) point (position 68:22 68:27) (type
+          (intersection-type (position 68:5 68:21)
+            (value-type (position 68:5 68:13) readonly)
+            (user-defined-type (position 68:16 68:21) Point (position 68:16 68:21)))) (expr
+          (new (position 68:30 68:49)
+            (user-defined-type (position 68:34 68:47) ReadonlyPoint (position 68:34 68:47)) ()))))
+      (expression-stmt (position 69:5 69:25)
+        (invocation (position 69:5 69:24) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (index-based-access (position 69:16 69:23)
+            (simple-var-ref (position 69:16 69:21) point (position 69:16 69:21))
+            (literal (position 69:16 69:23) x)))))
+      (var-def (position 71:5 71:37)
+        (variable (position 71:5 71:37) value (position 71:9 71:14) (type
+          (value-type (position 71:5 71:8) any)) (expr
+          (new (position 71:17 71:36)
+            (user-defined-type (position 71:21 71:34) ReadonlyPoint (position 71:21 71:34)) ()))))
+      (expression-stmt (position 72:5 72:35)
+        (invocation (position 72:5 72:34) io (position 72:5 72:7) println (position 72:8 72:15) (
+          (type-test-expr is (position 72:16 72:33)
+            (simple-var-ref (position 72:16 72:21) value (position 72:16 72:21))
+            (value-type (position 72:25 72:33) readonly)))))
+      (expression-stmt (position 73:5 73:43)
+        (invocation (position 73:5 73:42) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (type-test-expr is (position 73:16 73:41)
+            (simple-var-ref (position 73:16 73:21) value (position 73:16 73:21))
+            (intersection-type (position 73:25 73:41)
+              (value-type (position 73:25 73:33) readonly)
+              (user-defined-type (position 73:36 73:41) Point (position 73:36 73:41)))))))
+      (var-def (position 75:5 75:39)
+        (variable (position 75:5 75:39) readonlyPoint (position 75:19 75:32) (type
+          (user-defined-type (position 75:5 75:18) ReadonlyPoint (position 75:5 75:18))) (expr
+          (new (position 75:35 75:38) ()))))
+      (var-def (position 76:5 76:44)
+        (variable (position 76:5 76:44) readonlyValue (position 76:14 76:27) (type
+          (value-type (position 76:5 76:13) readonly)) (expr
+          (simple-var-ref (position 76:30 76:43) readonlyPoint (position 76:30 76:43)))))
+      (expression-stmt (position 77:5 77:48)
+        (invocation (position 77:5 77:47) io (position 77:5 77:7) println (position 77:8 77:15) (
+          (type-test-expr is (position 77:16 77:46)
+            (simple-var-ref (position 77:16 77:29) readonlyValue (position 77:16 77:29))
+            (user-defined-type (position 77:33 77:46) ReadonlyPoint (position 77:33 77:46))))))
+      (var-def (position 79:5 79:35)
+        (variable (position 79:5 79:35) list (position 79:18 79:22) (type
+          (user-defined-type (position 79:5 79:17) ReadonlyList (position 79:5 79:17))) (expr
+          (new (position 79:25 79:34) (
+            (list-constructor-expr (position 79:30 79:33)
+              (literal (position 79:31 79:32) 3)))))))
+      (var-def (position 80:5 80:43)
+        (variable (position 80:5 80:43) values (position 80:22 80:28) (type
+          (intersection-type (position 80:5 80:21)
+            (array-type (position 80:5 80:10)
+              (value-type (position 80:5 80:8) int) dimensions: 1 ([]))
+            (value-type (position 80:13 80:21) readonly))) (expr
+          (index-based-access (position 80:31 80:42)
+            (simple-var-ref (position 80:31 80:35) list (position 80:31 80:35))
+            (literal (position 80:31 80:42) values)))))
+      (expression-stmt (position 81:5 81:24)
+        (invocation (position 81:5 81:23) io (position 81:5 81:7) println (position 81:8 81:15) (
+          (simple-var-ref (position 81:16 81:22) values (position 81:16 81:22)))))
+      (var-def (position 82:5 82:33)
+        (variable (position 82:5 82:33) listValue (position 82:9 82:18) (type
+          (value-type (position 82:5 82:8) any)) (expr
+          (index-based-access (position 82:21 82:32)
+            (simple-var-ref (position 82:21 82:25) list (position 82:21 82:25))
+            (literal (position 82:21 82:32) values)))))
+      (expression-stmt (position 83:5 83:39)
+        (invocation (position 83:5 83:38) io (position 83:5 83:7) println (position 83:8 83:15) (
+          (type-test-expr is (position 83:16 83:37)
+            (simple-var-ref (position 83:16 83:25) listValue (position 83:16 83:25))
+            (value-type (position 83:29 83:37) readonly)))))
+      (var-def (position 84:5 84:28)
+        (variable (position 84:5 84:28) items (position 84:9 84:14) (type
+          (value-type (position 84:5 84:8) any)) (expr
+          (index-based-access (position 84:17 84:27)
+            (simple-var-ref (position 84:17 84:21) list (position 84:17 84:21))
+            (literal (position 84:17 84:27) items)))))
+      (expression-stmt (position 85:5 85:35)
+        (invocation (position 85:5 85:34) io (position 85:5 85:7) println (position 85:8 85:15) (
+          (type-test-expr is (position 85:16 85:33)
+            (simple-var-ref (position 85:16 85:21) items (position 85:16 85:21))
+            (value-type (position 85:25 85:33) readonly)))))
+      (var-def (position 87:5 87:41)
+        (variable (position 87:5 87:41) readonlyClient (position 87:20 87:34) (type
+          (user-defined-type (position 87:5 87:19) ReadonlyClient (position 87:5 87:19))) (expr
+          (new (position 87:37 87:40) ()))))
+      (var-def (position 88:5 88:38)
+        (variable (position 88:5 88:38) clientValue (position 88:9 88:20) (type
+          (value-type (position 88:5 88:8) any)) (expr
+          (simple-var-ref (position 88:23 88:37) readonlyClient (position 88:23 88:37)))))
+      (expression-stmt (position 89:5 89:41)
+        (invocation (position 89:5 89:40) io (position 89:5 89:7) println (position 89:8 89:15) (
+          (type-test-expr is (position 89:16 89:39)
+            (simple-var-ref (position 89:16 89:27) clientValue (position 89:16 89:27))
+            (value-type (position 89:31 89:39) readonly)))))
+      (var-def (position 90:5 90:41)
+        (variable (position 90:5 90:41) pinged (position 90:9 90:15) (type
+          (value-type (position 90:5 90:8) int)) (expr
+          (remote-method-call (position 90:18 90:40) ping (position 90:34 90:38) expr:
+            (simple-var-ref (position 90:18 90:32) readonlyClient (position 90:18 90:32)) ()))))
+      (expression-stmt (position 91:5 91:24)
+        (invocation (position 91:5 91:23) io (position 91:5 91:7) println (position 91:8 91:15) (
+          (simple-var-ref (position 91:16 91:22) pinged (position 91:16 91:22)))))
+      (var-def (position 93:5 93:57)
+        (variable (position 93:5 93:57) getter (position 93:20 93:26) (type
+          (user-defined-type (position 93:5 93:19) ReadonlyGetter (position 93:5 93:19))) (expr
+          (new (position 93:29 93:56)
+            (user-defined-type (position 93:33 93:54) IsolatedReadonlyPoint (position 93:33 93:54)) ()))))
+      (expression-stmt (position 94:5 94:31)
+        (invocation (position 94:5 94:30) io (position 94:5 94:7) println (position 94:8 94:15) (
+          (invocation (position 94:16 94:29) getX (position 94:23 94:27) expr:
+            (simple-var-ref (position 94:16 94:22) getter (position 94:16 94:22)) ()))))
+      (var-def (position 96:5 96:43)
+        (variable (position 96:5 96:43) mutableValue (position 96:9 96:21) (type
+          (value-type (position 96:5 96:8) any)) (expr
+          (new (position 96:24 96:42)
+            (user-defined-type (position 96:28 96:40) MutablePoint (position 96:28 96:40)) ()))))
+      (expression-stmt (position 97:5 97:42)
+        (invocation (position 97:5 97:41) io (position 97:5 97:7) println (position 97:8 97:15) (
+          (type-test-expr is (position 97:16 97:40)
+            (simple-var-ref (position 97:16 97:28) mutableValue (position 97:16 97:28))
+            (value-type (position 97:32 97:40) readonly))))))))

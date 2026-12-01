@@ -43,6 +43,15 @@ linters:
               desc: "test_util is test-only; import only from *_test.go"
             - pkg: "github.com/ballerina-nutcracker/ballerina/test_util/testphases"
               desc: "test_util/testphases is test-only; import only from *_test.go"
+        only-parser-builds-cst:
+          files:
+            - "$all"
+            # The parser module lints with this config; the other configs have no exemption.
+            - "!**/parser/**"
+            - "!**/cst/build/**"
+          deny:
+            - pkg: "github.com/ballerina-nutcracker/ballerina/cst/build"
+              desc: "only the parser builds a cst.Unit; read it through package cst"
     staticcheck:
       checks:
         # Default

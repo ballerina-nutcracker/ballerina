@@ -27,18 +27,3 @@ func assertType(n Node, typ NodeType) {
 		panic(fmt.Sprintf("cst: accessor of node type %d called on a %s", typ, n.kind)) //nolint:forbidigo // a debug-build assertion of the spec: a kind used with the wrong node type is a parser defect
 	}
 }
-
-// assertKind panics when a constructor of node type typ is called with a kind of another type.
-func assertKind(kind SyntaxKind, typ NodeType) {
-	if TypeOf(kind) != typ {
-		panic(fmt.Sprintf("cst: constructor of node type %d called with kind %s", typ, kind)) //nolint:forbidigo // a debug-build assertion of the spec: a kind used with the wrong node type is a parser defect
-	}
-}
-
-// assertBuilderType panics when a Builder getter of node type typ is called on a present node of
-// another node type. A getter on an absent node returns the zero TransientNode, as in release builds.
-func assertBuilderType(n TransientNode, typ NodeType) {
-	if n.IsPresent() && TypeOf(n.kind) != typ {
-		panic(fmt.Sprintf("cst: Builder getter of node type %d called on a %s", typ, n.kind)) //nolint:forbidigo // a debug-build assertion of the spec: a kind used with the wrong node type is a parser defect
-	}
-}
