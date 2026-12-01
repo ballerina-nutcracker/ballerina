@@ -1,0 +1,47 @@
+module $anon.. v 0.0.0;
+class Impl {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get name Impl.$resource$get$0() -> string{
+    bb0 {
+      %2 = ConstantLoad impl
+      %0 = %2;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Impl
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    i = %3;
+    %6 = ConstantLoad name
+    %7 = i->[%6].get() -> bb5;
+  }
+  bb5 {
+    s = %7;
+    %9 = println(s) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}
