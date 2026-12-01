@@ -2802,12 +2802,7 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 	case *ast.BLangAnnotAccessExpr:
 		ok := resolveAnnotationReference(r, n.PkgAlias, n.AnnotationName, n.GetPosition(), n)
 		return resolveOptionalExpr(r, n.Expr) && ok
-	case *ast.BLangTypedescExpr:
-		if typeDescriptor := n.GetTypeDescriptor(); typeDescriptor != nil {
-			return resolveTypeDesc(r, typeDescriptor)
-		}
-		return true
-	case *ast.BLangInferredTypedescDefault, *ast.BLangDefaultArg, *ast.BLangRequiredDefaultValueExpr:
+	case *ast.BLangTypedescExpr, *ast.BLangInferredTypedescDefault, *ast.BLangDefaultArg, *ast.BLangRequiredDefaultValueExpr:
 		return true
 	case *ast.BLangConfigurableDefaultExpr:
 		n.FnRef, n.FnScope = allocateDefaultClosure(r, r.recordDefaultScope(), n.GetPosition())

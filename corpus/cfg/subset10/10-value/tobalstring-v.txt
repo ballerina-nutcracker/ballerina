@@ -1,576 +1,574 @@
 (Counter
   (next
     (bb0 () (bb1 bb2)
-      (var-def (position 27:9 27:30)
-        (variable (position 27:9 27:30) current (position 27:13 27:20) (type
-          (value-type (position 27:9 27:12) int)) (expr
-          (field-based-access (position 27:23 27:29) n (position 27:28 27:29)
-            (simple-var-ref (position 27:23 27:27) self (position 27:23 27:27))))))
-      (binary-expr (position 28:12 28:24) >=
-        (simple-var-ref (position 28:12 28:19) current (position 28:12 28:19))
-        (literal (position 28:23 28:24) 3))
+      (var-def (position 29:9 29:30)
+        (variable (position 29:9 29:30) current (position 29:13 29:20) (type
+          (value-type (position 29:9 29:12) int)) (expr
+          (field-based-access (position 29:23 29:29) n (position 29:28 29:29)
+            (simple-var-ref (position 29:23 29:27) self (position 29:23 29:27))))))
+      (binary-expr (position 30:12 30:24) >=
+        (simple-var-ref (position 30:12 30:19) current (position 30:12 30:19))
+        (literal (position 30:23 30:24) 3))
     )
     (bb1 (bb0) ()
-      (return (position 29:13 29:23)
-        (literal (position 29:20 29:22) <nil>))
+      (return (position 31:13 31:23)
+        (literal (position 31:20 31:22) <nil>))
     )
     (bb2 (bb0) ()
-      (assignment (position 31:9 31:30)
-        (field-based-access (position 31:9 31:15) n (position 31:14 31:15)
-          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
-        (binary-expr (position 31:18 31:29) +
-          (simple-var-ref (position 31:18 31:25) current (position 31:18 31:25))
-          (literal (position 31:28 31:29) 1)))
-      (return (position 32:9 32:33)
-        (mapping-constructor-expr (position 32:16 32:32)
-          (key-value (position 32:17 32:31)
-            (key (position 32:17 32:22)
-              (literal (position 32:17 32:22) value))
-            (simple-var-ref (position 32:24 32:31) current (position 32:24 32:31)))))
+      (assignment (position 33:9 33:30)
+        (field-based-access (position 33:9 33:15) n (position 33:14 33:15)
+          (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+        (binary-expr (position 33:18 33:29) +
+          (simple-var-ref (position 33:18 33:25) current (position 33:18 33:25))
+          (literal (position 33:28 33:29) 1)))
+      (return (position 34:9 34:33)
+        (mapping-constructor-expr (position 34:16 34:32)
+          (key-value (position 34:17 34:31)
+            (key (position 34:17 34:22)
+              (literal (position 34:17 34:22) value))
+            (simple-var-ref (position 34:24 34:31) current (position 34:24 34:31)))))
     )
   )
 )
 (compute
   (bb0 () ()
-    (return (position 182:5 182:15)
-      (literal (position 182:12 182:14) 42))
+    (return (position 184:5 184:15)
+      (literal (position 184:12 184:14) 42))
   )
 )
 (main
   (bb0 () ()
-    (var-def (position 37:5 37:16)
-      (variable (position 37:5 37:16) i (position 37:9 37:10) (type
-        (value-type (position 37:5 37:8) int)) (expr
-        (literal (position 37:13 37:15) 12))))
-    (expression-stmt (position 38:5 38:33)
-      (invocation (position 38:5 38:32) io (position 38:5 38:7) println (position 38:8 38:15) (
-        (invocation (position 38:16 38:31) lang.value (position 38:16 38:31) toBalString (position 38:18 38:29) (
-          (simple-var-ref (position 38:16 38:17) i (position 38:16 38:17)))))))
-    (var-def (position 40:5 40:23)
-      (variable (position 40:5 40:23) s (position 40:12 40:13) (type
-        (value-type (position 40:5 40:11) string)) (expr
-        (literal (position 40:16 40:22) Anne))))
-    (expression-stmt (position 41:5 41:33)
-      (invocation (position 41:5 41:32) io (position 41:5 41:7) println (position 41:8 41:15) (
-        (invocation (position 41:16 41:31) lang.value (position 41:16 41:31) toBalString (position 41:18 41:29) (
-          (simple-var-ref (position 41:16 41:17) s (position 41:16 41:17)))))))
-    (var-def (position 43:5 43:45)
-      (variable (position 43:5 43:45) quoted (position 43:12 43:18) (type
-        (value-type (position 43:5 43:11) string)) (expr
-        (literal (position 43:21 43:44) she said "hi" \ ok))))
-    (expression-stmt (position 44:5 44:38)
-      (invocation (position 44:5 44:37) io (position 44:5 44:7) println (position 44:8 44:15) (
-        (invocation (position 44:16 44:36) lang.value (position 44:16 44:36) toBalString (position 44:23 44:34) (
-          (simple-var-ref (position 44:16 44:22) quoted (position 44:16 44:22)))))))
-    (var-def (position 46:5 46:38)
-      (variable (position 46:5 46:38) whitespace (position 46:12 46:22) (type
-        (value-type (position 46:5 46:11) string)) (expr
-        (literal (position 46:25 46:37) a	b
+    (var-def (position 39:5 39:16)
+      (variable (position 39:5 39:16) i (position 39:9 39:10) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (literal (position 39:13 39:15) 12))))
+    (expression-stmt (position 40:5 40:33)
+      (invocation (position 40:5 40:32) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:31) lang.value (position 40:16 40:31) toBalString (position 40:18 40:29) (
+          (simple-var-ref (position 40:16 40:17) i (position 40:16 40:17)))))))
+    (var-def (position 42:5 42:23)
+      (variable (position 42:5 42:23) s (position 42:12 42:13) (type
+        (value-type (position 42:5 42:11) string)) (expr
+        (literal (position 42:16 42:22) Anne))))
+    (expression-stmt (position 43:5 43:33)
+      (invocation (position 43:5 43:32) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (invocation (position 43:16 43:31) lang.value (position 43:16 43:31) toBalString (position 43:18 43:29) (
+          (simple-var-ref (position 43:16 43:17) s (position 43:16 43:17)))))))
+    (var-def (position 45:5 45:45)
+      (variable (position 45:5 45:45) quoted (position 45:12 45:18) (type
+        (value-type (position 45:5 45:11) string)) (expr
+        (literal (position 45:21 45:44) she said "hi" \ ok))))
+    (expression-stmt (position 46:5 46:38)
+      (invocation (position 46:5 46:37) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (invocation (position 46:16 46:36) lang.value (position 46:16 46:36) toBalString (position 46:23 46:34) (
+          (simple-var-ref (position 46:16 46:22) quoted (position 46:16 46:22)))))))
+    (var-def (position 48:5 48:38)
+      (variable (position 48:5 48:38) whitespace (position 48:12 48:22) (type
+        (value-type (position 48:5 48:11) string)) (expr
+        (literal (position 48:25 48:37) a	b
     cd))))
-    (expression-stmt (position 47:5 47:42)
-      (invocation (position 47:5 47:41) io (position 47:5 47:7) println (position 47:8 47:15) (
-        (invocation (position 47:16 47:40) lang.value (position 47:16 47:40) toBalString (position 47:27 47:38) (
-          (simple-var-ref (position 47:16 47:26) whitespace (position 47:16 47:26)))))))
-    (var-def (position 51:5 51:42)
-      (variable (position 51:5 51:42) ctrl (position 51:12 51:16) (type
-        (value-type (position 51:5 51:11) string)) (expr
-        (literal (position 51:19 51:41) abcd))))
-    (expression-stmt (position 52:5 52:36)
-      (invocation (position 52:5 52:35) io (position 52:5 52:7) println (position 52:8 52:15) (
-        (invocation (position 52:16 52:34) lang.value (position 52:16 52:34) toBalString (position 52:21 52:32) (
-          (simple-var-ref (position 52:16 52:20) ctrl (position 52:16 52:20)))))))
-    (var-def (position 54:5 54:31)
-      (variable (position 54:5 54:31) ctrlKey (position 54:18 54:25) (type
-        (constrained-type (position 54:5 54:17)
-          (builtin-ref-type (position 54:5 54:17) map)
-          (value-type (position 54:9 54:16) anydata))) (expr
-        (mapping-constructor-expr (position 54:28 54:30)))))
-    (assignment (position 55:5 55:28)
-      (index-based-access (position 55:5 55:23)
-        (simple-var-ref (position 55:5 55:12) ctrlKey (position 55:5 55:12))
-        (literal (position 55:13 55:22) ab))
-      (literal (position 55:26 55:27) 1))
-    (expression-stmt (position 56:5 56:39)
-      (invocation (position 56:5 56:38) io (position 56:5 56:7) println (position 56:8 56:15) (
-        (invocation (position 56:16 56:37) lang.value (position 56:16 56:37) toBalString (position 56:24 56:35) (
-          (simple-var-ref (position 56:16 56:23) ctrlKey (position 56:16 56:23)))))))
-    (var-def (position 58:5 58:22)
-      (variable (position 58:5 58:22) b (position 58:13 58:14) (type
-        (value-type (position 58:5 58:12) boolean)) (expr
-        (literal (position 58:17 58:21) true))))
-    (expression-stmt (position 59:5 59:33)
-      (invocation (position 59:5 59:32) io (position 59:5 59:7) println (position 59:8 59:15) (
-        (invocation (position 59:16 59:31) lang.value (position 59:16 59:31) toBalString (position 59:18 59:29) (
-          (simple-var-ref (position 59:16 59:17) b (position 59:16 59:17)))))))
-    (var-def (position 61:5 61:23)
-      (variable (position 61:5 61:23) f1 (position 61:11 61:13) (type
-        (value-type (position 61:5 61:10) float)) (expr
-        (literal (position 61:16 61:22) 12.342))))
-    (expression-stmt (position 62:5 62:34)
-      (invocation (position 62:5 62:33) io (position 62:5 62:7) println (position 62:8 62:15) (
-        (invocation (position 62:16 62:32) lang.value (position 62:16 62:32) toBalString (position 62:19 62:30) (
-          (simple-var-ref (position 62:16 62:18) f1 (position 62:16 62:18)))))))
-    (var-def (position 64:5 64:30)
-      (variable (position 64:5 64:30) nanVal (position 64:11 64:17) (type
-        (value-type (position 64:5 64:10) float)) (expr
-        (binary-expr (position 64:20 64:29) /
-          (literal (position 64:20 64:23) 0)
-          (literal (position 64:26 64:29) 0)))))
-    (expression-stmt (position 65:5 65:38)
-      (invocation (position 65:5 65:37) io (position 65:5 65:7) println (position 65:8 65:15) (
-        (invocation (position 65:16 65:36) lang.value (position 65:16 65:36) toBalString (position 65:23 65:34) (
-          (simple-var-ref (position 65:16 65:22) nanVal (position 65:16 65:22)))))))
-    (var-def (position 67:5 67:30)
-      (variable (position 67:5 67:30) infVal (position 67:11 67:17) (type
-        (value-type (position 67:5 67:10) float)) (expr
-        (binary-expr (position 67:20 67:29) /
-          (literal (position 67:20 67:23) 1)
-          (literal (position 67:26 67:29) 0)))))
-    (expression-stmt (position 68:5 68:38)
-      (invocation (position 68:5 68:37) io (position 68:5 68:7) println (position 68:8 68:15) (
-        (invocation (position 68:16 68:36) lang.value (position 68:16 68:36) toBalString (position 68:23 68:34) (
-          (simple-var-ref (position 68:16 68:22) infVal (position 68:16 68:22)))))))
-    (var-def (position 70:5 70:34)
-      (variable (position 70:5 70:34) negInfVal (position 70:11 70:20) (type
-        (value-type (position 70:5 70:10) float)) (expr
-        (binary-expr (position 70:23 70:33) /
-          (unary-expr (position 70:23 70:27) -
-            (literal (position 70:24 70:27) 1))
-          (literal (position 70:30 70:33) 0)))))
-    (expression-stmt (position 71:5 71:41)
-      (invocation (position 71:5 71:40) io (position 71:5 71:7) println (position 71:8 71:15) (
-        (invocation (position 71:16 71:39) lang.value (position 71:16 71:39) toBalString (position 71:26 71:37) (
-          (simple-var-ref (position 71:16 71:25) negInfVal (position 71:16 71:25)))))))
-    (var-def (position 73:5 73:30)
-      (variable (position 73:5 73:30) d1 (position 73:13 73:15) (type
-        (value-type (position 73:5 73:12) decimal)) (expr
-        (literal (position 73:18 73:29) 345.2425341))))
-    (expression-stmt (position 74:5 74:34)
-      (invocation (position 74:5 74:33) io (position 74:5 74:7) println (position 74:8 74:15) (
-        (invocation (position 74:16 74:32) lang.value (position 74:16 74:32) toBalString (position 74:19 74:30) (
-          (simple-var-ref (position 74:16 74:18) d1 (position 74:16 74:18)))))))
-    (var-def (position 76:5 76:20)
-      (variable (position 76:5 76:20) d2 (position 76:13 76:15) (type
-        (value-type (position 76:5 76:12) decimal)) (expr
-        (literal (position 76:18 76:19) 1))))
-    (expression-stmt (position 77:5 77:34)
-      (invocation (position 77:5 77:33) io (position 77:5 77:7) println (position 77:8 77:15) (
-        (invocation (position 77:16 77:32) lang.value (position 77:16 77:32) toBalString (position 77:19 77:30) (
-          (simple-var-ref (position 77:16 77:18) d2 (position 77:16 77:18)))))))
-    (var-def (position 79:5 79:20)
-      (variable (position 79:5 79:20) nilVal (position 79:8 79:14) (type
-        (value-type (position 79:5 79:7) null)) (expr
-        (literal (position 79:17 79:19) <nil>))))
-    (expression-stmt (position 80:5 80:38)
-      (invocation (position 80:5 80:37) io (position 80:5 80:7) println (position 80:8 80:15) (
-        (invocation (position 80:16 80:36) lang.value (position 80:16 80:36) toBalString (position 80:23 80:34) (
-          (simple-var-ref (position 80:16 80:22) nilVal (position 80:16 80:22)))))))
-    (var-def (position 82:5 82:60)
-      (variable (position 82:5 82:60) data (position 82:15 82:19) (type
-        (array-type (position 82:5 82:14)
-          (value-type (position 82:5 82:12) anydata) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 82:22 82:59)
-          (literal (position 82:23 82:24) 1)
-          (literal (position 82:26 82:31) Sam)
-          (literal (position 82:33 82:37) 12.3)
-          (literal (position 82:39 82:45) 12.12)
-          (mapping-constructor-expr (position 82:47 82:58)
-            (key-value (position 82:48 82:57)
-              (key (position 82:48 82:53)
-                (literal (position 82:48 82:53) value))
-              (literal (position 82:55 82:57) 12)))))))
-    (expression-stmt (position 83:5 83:36)
-      (invocation (position 83:5 83:35) io (position 83:5 83:7) println (position 83:8 83:15) (
-        (invocation (position 83:16 83:34) lang.value (position 83:16 83:34) toBalString (position 83:21 83:32) (
-          (simple-var-ref (position 83:16 83:20) data (position 83:16 83:20)))))))
-    (var-def (position 85:5 85:29)
-      (variable (position 85:5 85:29) key (position 85:15 85:18) (type
-        (record-type (position 85:5 85:14))) (expr
-        (mapping-constructor-expr (position 85:21 85:28)
-          (key-value (position 85:22 85:27)
-            (key (position 85:22 85:24)
-              (literal (position 85:22 85:24) id))
-            (literal (position 85:26 85:27) 5))))))
-    (expression-stmt (position 86:5 86:35)
-      (invocation (position 86:5 86:34) io (position 86:5 86:7) println (position 86:8 86:15) (
-        (invocation (position 86:16 86:33) lang.value (position 86:16 86:33) toBalString (position 86:20 86:31) (
-          (simple-var-ref (position 86:16 86:19) key (position 86:16 86:19)))))))
-    (var-def (position 88:5 88:60)
-      (variable (position 88:5 88:60) addr (position 88:13 88:17) (type
-        (user-defined-type (position 88:5 88:12) Address (position 88:5 88:12))) (expr
-        (mapping-constructor-expr (position 88:20 88:59)
-          (key-value (position 88:21 88:36)
-            (key (position 88:21 88:25)
-              (literal (position 88:21 88:25) city))
-            (literal (position 88:27 88:36) Colombo))
-          (key-value (position 88:38 88:58)
-            (key (position 88:38 88:45)
-              (literal (position 88:38 88:45) country))
-            (literal (position 88:47 88:58) Sri Lanka))))))
-    (expression-stmt (position 89:5 89:36)
-      (invocation (position 89:5 89:35) io (position 89:5 89:7) println (position 89:8 89:15) (
-        (invocation (position 89:16 89:34) lang.value (position 89:16 89:34) toBalString (position 89:21 89:32) (
-          (simple-var-ref (position 89:16 89:20) addr (position 89:16 89:20)))))))
-    (var-def (position 91:5 91:51)
-      (variable (position 91:5 91:51) nested (position 91:18 91:24) (type
-        (constrained-type (position 91:5 91:17)
-          (builtin-ref-type (position 91:5 91:17) map)
-          (value-type (position 91:9 91:16) anydata))) (expr
-        (mapping-constructor-expr (position 91:27 91:50)
-          (key-value (position 91:28 91:34)
-            (key (position 91:28 91:31)
-              (literal (position 91:28 91:31) a))
-            (literal (position 91:33 91:34) 1))
-          (key-value (position 91:36 91:49)
-            (key (position 91:36 91:39)
-              (literal (position 91:36 91:39) b))
-            (mapping-constructor-expr (position 91:41 91:49)
-              (key-value (position 91:42 91:48)
-                (key (position 91:42 91:45)
-                  (literal (position 91:42 91:45) c))
-                (literal (position 91:47 91:48) 2))))))))
-    (expression-stmt (position 92:5 92:38)
-      (invocation (position 92:5 92:37) io (position 92:5 92:7) println (position 92:8 92:15) (
-        (invocation (position 92:16 92:36) lang.value (position 92:16 92:36) toBalString (position 92:23 92:34) (
-          (simple-var-ref (position 92:16 92:22) nested (position 92:16 92:22)))))))
-    (var-def (position 94:5 94:28)
-      (variable (position 94:5 94:28) nums (position 94:11 94:15) (type
-        (array-type (position 94:5 94:10)
-          (value-type (position 94:5 94:8) int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 94:18 94:27)
-          (literal (position 94:19 94:20) 1)
-          (literal (position 94:22 94:23) 2)
-          (literal (position 94:25 94:26) 3)))))
-    (expression-stmt (position 95:5 95:36)
-      (invocation (position 95:5 95:35) io (position 95:5 95:7) println (position 95:8 95:15) (
-        (invocation (position 95:16 95:34) lang.value (position 95:16 95:34) toBalString (position 95:21 95:32) (
-          (simple-var-ref (position 95:16 95:20) nums (position 95:16 95:20)))))))
-    (var-def (position 101:5 101:66)
-      (variable (position 101:5 101:66) e1 (position 101:11 101:13) (type
-        (error-type (position 101:5 101:10))) (expr
-        (error-constructor-expr (position 101:16 101:65) (
-          (literal (position 101:22 101:28) boom)) (
-          (named-arg (position 101:30 101:39) code (position 101:30 101:34)
-            (literal (position 101:37 101:39) 42))
-          (named-arg (position 101:41 101:53) ratio (position 101:41 101:46)
-            (literal (position 101:49 101:53) 1.5))
-          (named-arg (position 101:55 101:64) note (position 101:55 101:59)
-            (literal (position 101:62 101:64) <nil>)))))))
-    (var-def (position 102:5 102:37)
-      (variable (position 102:5 102:37) errWrapper (position 102:19 102:29) (type
-        (array-type (position 102:5 102:18)
-          (union-type (position 102:6 102:15)
-            (value-type (position 102:6 102:9) any)
-            (error-type (position 102:10 102:15))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 102:32 102:36)
-          (simple-var-ref (position 102:33 102:35) e1 (position 102:33 102:35))))))
-    (expression-stmt (position 103:5 103:42)
-      (invocation (position 103:5 103:41) io (position 103:5 103:7) println (position 103:8 103:15) (
-        (invocation (position 103:16 103:40) lang.value (position 103:16 103:40) toBalString (position 103:27 103:38) (
-          (simple-var-ref (position 103:16 103:26) errWrapper (position 103:16 103:26)))))))
-    (var-def (position 105:5 105:37)
-      (variable (position 105:5 105:37) cause (position 105:11 105:16) (type
-        (error-type (position 105:5 105:10))) (expr
-        (error-constructor-expr (position 105:19 105:36) (
-          (literal (position 105:25 105:35) failure1))))))
-    (var-def (position 106:5 106:56)
-      (variable (position 106:5 106:56) e2 (position 106:11 106:13) (type
-        (error-type (position 106:5 106:10))) (expr
-        (error-constructor-expr (position 106:16 106:55) (
-          (literal (position 106:22 106:32) failure2)
-          (simple-var-ref (position 106:34 106:39) cause (position 106:34 106:39))) (
-          (named-arg (position 106:41 106:54) extra (position 106:41 106:46)
-            (literal (position 106:49 106:54) 3.14)))))))
-    (var-def (position 107:5 107:39)
-      (variable (position 107:5 107:39) causeWrapper (position 107:19 107:31) (type
-        (array-type (position 107:5 107:18)
-          (union-type (position 107:6 107:15)
-            (value-type (position 107:6 107:9) any)
-            (error-type (position 107:10 107:15))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 107:34 107:38)
-          (simple-var-ref (position 107:35 107:37) e2 (position 107:35 107:37))))))
-    (expression-stmt (position 108:5 108:44)
-      (invocation (position 108:5 108:43) io (position 108:5 108:7) println (position 108:8 108:15) (
-        (invocation (position 108:16 108:42) lang.value (position 108:16 108:42) toBalString (position 108:29 108:40) (
-          (simple-var-ref (position 108:16 108:28) causeWrapper (position 108:16 108:28)))))))
-    (var-def (position 112:5 112:41)
-      (variable (position 112:5 112:41) e3 (position 112:11 112:13) (type
-        (error-type (position 112:5 112:10))) (expr
-        (error-constructor-expr (position 112:16 112:40) (
-          (literal (position 112:22 112:28) boom)) (
-          (named-arg (position 112:30 112:39) a\-b (position 112:30 112:35)
-            (literal (position 112:38 112:39) 5)))))))
-    (var-def (position 113:5 113:37)
-      (variable (position 113:5 113:37) keyWrapper (position 113:19 113:29) (type
-        (array-type (position 113:5 113:18)
-          (union-type (position 113:6 113:15)
-            (value-type (position 113:6 113:9) any)
-            (error-type (position 113:10 113:15))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 113:32 113:36)
-          (simple-var-ref (position 113:33 113:35) e3 (position 113:33 113:35))))))
-    (expression-stmt (position 114:5 114:42)
-      (invocation (position 114:5 114:41) io (position 114:5 114:7) println (position 114:8 114:15) (
-        (invocation (position 114:16 114:40) lang.value (position 114:16 114:40) toBalString (position 114:27 114:38) (
-          (simple-var-ref (position 114:16 114:26) keyWrapper (position 114:16 114:26)))))))
-    (var-def (position 118:5 118:41)
-      (variable (position 118:5 118:41) e4 (position 118:11 118:13) (type
-        (error-type (position 118:5 118:10))) (expr
-        (error-constructor-expr (position 118:16 118:40) (
-          (literal (position 118:22 118:28) boom)) (
-          (named-arg (position 118:30 118:39) 1abc (position 118:30 118:35)
-            (literal (position 118:38 118:39) 5)))))))
-    (var-def (position 119:5 119:42)
-      (variable (position 119:5 119:42) digitKeyWrapper (position 119:19 119:34) (type
-        (array-type (position 119:5 119:18)
-          (union-type (position 119:6 119:15)
-            (value-type (position 119:6 119:9) any)
-            (error-type (position 119:10 119:15))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 119:37 119:41)
-          (simple-var-ref (position 119:38 119:40) e4 (position 119:38 119:40))))))
-    (expression-stmt (position 120:5 120:47)
-      (invocation (position 120:5 120:46) io (position 120:5 120:7) println (position 120:8 120:15) (
-        (invocation (position 120:16 120:45) lang.value (position 120:16 120:45) toBalString (position 120:32 120:43) (
-          (simple-var-ref (position 120:16 120:31) digitKeyWrapper (position 120:16 120:31)))))))
-    (var-def (position 124:5 124:28)
-      (variable (position 124:5 124:28) badVal (position 124:13 124:19) (type
-        (value-type (position 124:5 124:12) anydata)) (expr
-        (literal (position 124:22 124:27) abc))))
-    (var-def (position 125:5 125:51)
-      (variable (position 125:5 125:51) convErr (position 125:15 125:22) (type
-        (union-type (position 125:5 125:14)
-          (value-type (position 125:5 125:8) int)
-          (error-type (position 125:9 125:14)))) (expr
-        (invocation (position 125:25 125:50) lang.value (position 125:25 125:50) cloneWithType (position 125:32 125:45) (
-          (simple-var-ref (position 125:25 125:31) badVal (position 125:25 125:31))
-          (typedesc-expr (position 125:46 125:49)
-            (value-type (position 125:46 125:49) int)))))))
-    (var-def (position 126:5 126:46)
-      (variable (position 126:5 126:46) convErrWrapper (position 126:19 126:33) (type
-        (array-type (position 126:5 126:18)
-          (union-type (position 126:6 126:15)
-            (value-type (position 126:6 126:9) any)
-            (error-type (position 126:10 126:15))) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 126:36 126:45)
-          (simple-var-ref (position 126:37 126:44) convErr (position 126:37 126:44))))))
-    (expression-stmt (position 127:5 127:46)
-      (invocation (position 127:5 127:45) io (position 127:5 127:7) println (position 127:8 127:15) (
-        (invocation (position 127:16 127:44) lang.value (position 127:16 127:44) toBalString (position 127:31 127:42) (
-          (simple-var-ref (position 127:16 127:30) convErrWrapper (position 127:16 127:30)))))))
-    (var-def (position 130:5 130:79)
-      (variable (position 130:5 130:79) jsonVal (position 130:10 130:17) (type
-        (builtin-ref-type (position 130:5 130:9) json)) (expr
-        (mapping-constructor-expr (position 130:20 130:78)
-          (key-value (position 130:21 130:32)
-            (key (position 130:21 130:22)
-              (literal (position 130:21 130:22) a))
-            (literal (position 130:24 130:32) STRING))
-          (key-value (position 130:34 130:39)
-            (key (position 130:34 130:35)
-              (literal (position 130:34 130:35) b))
-            (literal (position 130:37 130:39) 12))
-          (key-value (position 130:41 130:48)
-            (key (position 130:41 130:42)
-              (literal (position 130:41 130:42) c))
-            (literal (position 130:44 130:48) 12.4))
-          (key-value (position 130:50 130:57)
-            (key (position 130:50 130:51)
-              (literal (position 130:50 130:51) d))
-            (literal (position 130:53 130:57) true))
-          (key-value (position 130:59 130:77)
-            (key (position 130:59 130:60)
-              (literal (position 130:59 130:60) e))
-            (mapping-constructor-expr (position 130:62 130:77)
-              (key-value (position 130:63 130:69)
-                (key (position 130:63 130:64)
-                  (literal (position 130:63 130:64) x))
-                (literal (position 130:66 130:69) x))
-              (key-value (position 130:71 130:76)
-                (key (position 130:71 130:72)
-                  (literal (position 130:71 130:72) y))
-                (literal (position 130:74 130:76) <nil>))))))))
-    (expression-stmt (position 131:5 131:39)
-      (invocation (position 131:5 131:38) io (position 131:5 131:7) println (position 131:8 131:15) (
-        (invocation (position 131:16 131:37) lang.value (position 131:16 131:37) toBalString (position 131:24 131:35) (
-          (simple-var-ref (position 131:16 131:23) jsonVal (position 131:16 131:23)))))))
-    (var-def (position 133:5 133:76)
-      (variable (position 133:5 133:76) tupleVal (position 133:35 133:43) (type
-        (tuple-type (position 133:5 133:34)
-          (member (position 133:6 133:12)
-            (value-type (position 133:6 133:12) string))
-          (member (position 133:14 133:17)
-            (value-type (position 133:14 133:17) int))
-          (member (position 133:19 133:26)
-            (value-type (position 133:19 133:26) decimal))
-          (member (position 133:28 133:33)
-            (value-type (position 133:28 133:33) float)))) (expr
-        (list-constructor-expr (position 133:46 133:75)
-          (literal (position 133:47 133:52) TOM)
-          (literal (position 133:54 133:56) 10)
-          (literal (position 133:58 133:63) 90.12)
-          (binary-expr (position 133:65 133:74) /
-            (literal (position 133:65 133:68) 0)
-            (literal (position 133:71 133:74) 0))))))
-    (expression-stmt (position 134:5 134:40)
-      (invocation (position 134:5 134:39) io (position 134:5 134:7) println (position 134:8 134:15) (
-        (invocation (position 134:16 134:38) lang.value (position 134:16 134:38) toBalString (position 134:25 134:36) (
-          (simple-var-ref (position 134:16 134:24) tupleVal (position 134:16 134:24)))))))
-    (var-def (position 136:5 136:32)
-      (variable (position 136:5 136:32) selfRef (position 136:15 136:22) (type
-        (array-type (position 136:5 136:14)
-          (value-type (position 136:5 136:12) anydata) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 136:25 136:31)
-          (literal (position 136:26 136:27) 1)
-          (literal (position 136:29 136:30) 2)))))
-    (assignment (position 137:5 137:26)
-      (index-based-access (position 137:5 137:15)
-        (simple-var-ref (position 137:5 137:12) selfRef (position 137:5 137:12))
-        (literal (position 137:13 137:14) 2))
-      (simple-var-ref (position 137:18 137:25) selfRef (position 137:18 137:25)))
-    (expression-stmt (position 138:5 138:39)
-      (invocation (position 138:5 138:38) io (position 138:5 138:7) println (position 138:8 138:15) (
-        (invocation (position 138:16 138:37) lang.value (position 138:16 138:37) toBalString (position 138:24 138:35) (
-          (simple-var-ref (position 138:16 138:23) selfRef (position 138:16 138:23)))))))
-    (var-def (position 142:5 142:30)
-      (variable (position 142:5 142:30) selfFirst (position 142:15 142:24) (type
-        (array-type (position 142:5 142:14)
-          (value-type (position 142:5 142:12) anydata) dimensions: 1 ([]))) (expr
-        (list-constructor-expr (position 142:27 142:29)))))
-    (expression-stmt (position 143:5 143:31)
-      (invocation (position 143:5 143:30) lang.array (position 143:5 143:30) push (position 143:15 143:19) (
-        (simple-var-ref (position 143:5 143:14) selfFirst (position 143:5 143:14))
-        (simple-var-ref (position 143:20 143:29) selfFirst (position 143:20 143:29)))))
-    (expression-stmt (position 144:5 144:41)
-      (invocation (position 144:5 144:40) io (position 144:5 144:7) println (position 144:8 144:15) (
-        (invocation (position 144:16 144:39) lang.value (position 144:16 144:39) toBalString (position 144:26 144:37) (
-          (simple-var-ref (position 144:16 144:25) selfFirst (position 144:16 144:25)))))))
-    (var-def (position 146:5 146:31)
-      (variable (position 146:5 146:31) selfMap (position 146:18 146:25) (type
-        (constrained-type (position 146:5 146:17)
-          (builtin-ref-type (position 146:5 146:17) map)
-          (value-type (position 146:9 146:16) anydata))) (expr
-        (mapping-constructor-expr (position 146:28 146:30)))))
-    (assignment (position 147:5 147:31)
-      (index-based-access (position 147:5 147:20)
-        (simple-var-ref (position 147:5 147:12) selfMap (position 147:5 147:12))
-        (literal (position 147:13 147:19) self))
-      (simple-var-ref (position 147:23 147:30) selfMap (position 147:23 147:30)))
-    (expression-stmt (position 148:5 148:39)
-      (invocation (position 148:5 148:38) io (position 148:5 148:7) println (position 148:8 148:15) (
-        (invocation (position 148:16 148:37) lang.value (position 148:16 148:37) toBalString (position 148:24 148:35) (
-          (simple-var-ref (position 148:16 148:23) selfMap (position 148:16 148:23)))))))
-    (var-def (position 152:5 152:48)
-      (variable (position 152:5 152:48) fn (position 152:32 152:34) (type
-        (function-type (position 152:5 152:31) (
-          (function-type-param (position 152:15 152:18)
-            (value-type (position 152:15 152:18) int))) (
-          (value-type (position 152:28 152:31) int)))) (expr
-        (lambda (position 152:37 152:47)
-          (function (position 152:37 152:47) $anonFunc$_0 (position <built-in>) (
-            (variable (position 152:37 152:38) x (position 152:37 152:38))) ()
-            (expr-function-body (position 152:42 152:47)
-              (binary-expr (position 152:42 152:47) +
-                (simple-var-ref (position 152:42 152:43) x (position 152:42 152:43))
-                (literal (position 152:46 152:47) 1))))))))
-    (var-def (position 153:5 153:20)
-      (variable (position 153:5 153:20) fnVal (position 153:9 153:14) (type
-        (value-type (position 153:5 153:8) any)) (expr
-        (simple-var-ref (position 153:17 153:19) fn (position 153:17 153:19)))))
-    (expression-stmt (position 154:5 154:37)
-      (invocation (position 154:5 154:36) io (position 154:5 154:7) println (position 154:8 154:15) (
-        (invocation (position 154:16 154:35) lang.value (position 154:16 154:35) toBalString (position 154:22 154:33) (
-          (simple-var-ref (position 154:16 154:21) fnVal (position 154:16 154:21)))))))
-    (var-def (position 156:5 156:37)
-      (variable (position 156:5 156:37) counter (position 156:13 156:20) (type
-        (user-defined-type (position 156:5 156:12) Counter (position 156:5 156:12))) (expr
-        (new (position 156:23 156:36)
-          (user-defined-type (position 156:27 156:34) Counter (position 156:27 156:34)) ()))))
-    (var-def (position 157:5 157:26)
-      (variable (position 157:5 157:26) objVal (position 157:9 157:15) (type
-        (value-type (position 157:5 157:8) any)) (expr
-        (simple-var-ref (position 157:18 157:25) counter (position 157:18 157:25)))))
-    (expression-stmt (position 158:5 158:38)
-      (invocation (position 158:5 158:37) io (position 158:5 158:7) println (position 158:8 158:15) (
-        (invocation (position 158:16 158:36) lang.value (position 158:16 158:36) toBalString (position 158:23 158:34) (
-          (simple-var-ref (position 158:16 158:22) objVal (position 158:16 158:22)))))))
-    (var-def (position 160:5 160:55)
-      (variable (position 160:5 160:55) strm (position 160:9 160:13) (expr
-        (new (position 160:16 160:54)
-          (stream-type (position 160:20 160:39)
-            (value-type (position 160:27 160:30) int)
-            (union-type (position 160:32 160:38)
-              (error-type (position 160:32 160:37))
-              (value-type (position 160:37 160:38) null))) (
-          (new (position 160:40 160:53)
-            (user-defined-type (position 160:44 160:51) Counter (position 160:44 160:51)) ()))))))
-    (var-def (position 161:5 161:26)
-      (variable (position 161:5 161:26) streamVal (position 161:9 161:18) (type
-        (value-type (position 161:5 161:8) any)) (expr
-        (simple-var-ref (position 161:21 161:25) strm (position 161:21 161:25)))))
-    (expression-stmt (position 162:5 162:41)
-      (invocation (position 162:5 162:40) io (position 162:5 162:7) println (position 162:8 162:15) (
-        (invocation (position 162:16 162:39) lang.value (position 162:16 162:39) toBalString (position 162:26 162:37) (
-          (simple-var-ref (position 162:16 162:25) streamVal (position 162:16 162:25)))))))
-    (var-def (position 164:5 164:32)
-      (variable (position 164:5 164:32) td (position 164:23 164:25) (type
-        (constrained-type (position 164:5 164:22)
-          (value-type (position 164:5 164:22) typedesc)
-          (value-type (position 164:14 164:21) anydata))) (expr
-        (typedesc-expr (position 164:28 164:31)
-          (value-type (position 164:28 164:31) int)))))
-    (var-def (position 165:5 165:26)
-      (variable (position 165:5 165:26) typedescVal (position 165:9 165:20) (type
-        (value-type (position 165:5 165:8) any)) (expr
-        (simple-var-ref (position 165:23 165:25) td (position 165:23 165:25)))))
-    (expression-stmt (position 166:5 166:43)
-      (invocation (position 166:5 166:42) io (position 166:5 166:7) println (position 166:8 166:15) (
-        (invocation (position 166:16 166:41) lang.value (position 166:16 166:41) toBalString (position 166:28 166:39) (
-          (simple-var-ref (position 166:16 166:27) typedescVal (position 166:16 166:27)))))))
-    (var-def (position 168:5 168:34)
-      (variable (position 168:5 168:34) xmlVal (position 168:9 168:15) (type
-        (value-type (position 168:5 168:8) xml)) (expr
-        (xml-element-literal (position 168:23 168:32) a
-          (xml-text-literal (position 168:26 168:28) hi)))))
-    (var-def (position 169:5 169:25)
-      (variable (position 169:5 169:25) xmlAny (position 169:9 169:15) (type
-        (value-type (position 169:5 169:8) any)) (expr
-        (simple-var-ref (position 169:18 169:24) xmlVal (position 169:18 169:24)))))
-    (expression-stmt (position 170:5 170:38)
-      (invocation (position 170:5 170:37) io (position 170:5 170:7) println (position 170:8 170:15) (
-        (invocation (position 170:16 170:36) lang.value (position 170:16 170:36) toBalString (position 170:23 170:34) (
-          (simple-var-ref (position 170:16 170:22) xmlAny (position 170:16 170:22)))))))
-    (var-def (position 174:5 174:39)
-      (variable (position 174:5 174:39) fut (position 174:17 174:20) (type
-        (constrained-type (position 174:5 174:16)
-          (builtin-ref-type (position 174:5 174:16) future)
-          (value-type (position 174:12 174:15) int))) (expr
-        (start-action (position 174:23 174:38)
-          (invocation (position 174:29 174:38) compute (position 174:29 174:36) ())))))
-    (var-def (position 175:5 175:22)
-      (variable (position 175:5 175:22) futVal (position 175:9 175:15) (type
-        (value-type (position 175:5 175:8) any)) (expr
-        (simple-var-ref (position 175:18 175:21) fut (position 175:18 175:21)))))
-    (expression-stmt (position 176:5 176:38)
-      (invocation (position 176:5 176:37) io (position 176:5 176:7) println (position 176:8 176:15) (
-        (invocation (position 176:16 176:36) lang.value (position 176:16 176:36) toBalString (position 176:23 176:34) (
-          (simple-var-ref (position 176:16 176:22) futVal (position 176:16 176:22)))))))
-    (var-def (position 177:5 177:33)
-      (variable (position 177:5 177:33) result (position 177:15 177:21) (type
-        (union-type (position 177:5 177:14)
-          (value-type (position 177:5 177:8) int)
-          (error-type (position 177:9 177:14)))) (expr
-        (single-wait-action (position 177:24 177:32)
-          (simple-var-ref (position 177:29 177:32) fut (position 177:29 177:32))))))
-    (expression-stmt (position 178:5 178:31)
-      (invocation (position 178:5 178:30) io (position 178:5 178:7) println (position 178:8 178:15) (
-        (type-test-expr is (position 178:16 178:29)
-          (simple-var-ref (position 178:16 178:22) result (position 178:16 178:22))
-          (value-type (position 178:26 178:29) int)))))
+    (expression-stmt (position 49:5 49:42)
+      (invocation (position 49:5 49:41) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:40) lang.value (position 49:16 49:40) toBalString (position 49:27 49:38) (
+          (simple-var-ref (position 49:16 49:26) whitespace (position 49:16 49:26)))))))
+    (var-def (position 53:5 53:42)
+      (variable (position 53:5 53:42) ctrl (position 53:12 53:16) (type
+        (value-type (position 53:5 53:11) string)) (expr
+        (literal (position 53:19 53:41) abcd))))
+    (expression-stmt (position 54:5 54:36)
+      (invocation (position 54:5 54:35) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (invocation (position 54:16 54:34) lang.value (position 54:16 54:34) toBalString (position 54:21 54:32) (
+          (simple-var-ref (position 54:16 54:20) ctrl (position 54:16 54:20)))))))
+    (var-def (position 56:5 56:31)
+      (variable (position 56:5 56:31) ctrlKey (position 56:18 56:25) (type
+        (constrained-type (position 56:5 56:17)
+          (builtin-ref-type (position 56:5 56:17) map)
+          (value-type (position 56:9 56:16) anydata))) (expr
+        (mapping-constructor-expr (position 56:28 56:30)))))
+    (assignment (position 57:5 57:28)
+      (index-based-access (position 57:5 57:23)
+        (simple-var-ref (position 57:5 57:12) ctrlKey (position 57:5 57:12))
+        (literal (position 57:13 57:22) ab))
+      (literal (position 57:26 57:27) 1))
+    (expression-stmt (position 58:5 58:39)
+      (invocation (position 58:5 58:38) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (invocation (position 58:16 58:37) lang.value (position 58:16 58:37) toBalString (position 58:24 58:35) (
+          (simple-var-ref (position 58:16 58:23) ctrlKey (position 58:16 58:23)))))))
+    (var-def (position 60:5 60:22)
+      (variable (position 60:5 60:22) b (position 60:13 60:14) (type
+        (value-type (position 60:5 60:12) boolean)) (expr
+        (literal (position 60:17 60:21) true))))
+    (expression-stmt (position 61:5 61:33)
+      (invocation (position 61:5 61:32) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (invocation (position 61:16 61:31) lang.value (position 61:16 61:31) toBalString (position 61:18 61:29) (
+          (simple-var-ref (position 61:16 61:17) b (position 61:16 61:17)))))))
+    (var-def (position 63:5 63:23)
+      (variable (position 63:5 63:23) f1 (position 63:11 63:13) (type
+        (value-type (position 63:5 63:10) float)) (expr
+        (literal (position 63:16 63:22) 12.342))))
+    (expression-stmt (position 64:5 64:34)
+      (invocation (position 64:5 64:33) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (invocation (position 64:16 64:32) lang.value (position 64:16 64:32) toBalString (position 64:19 64:30) (
+          (simple-var-ref (position 64:16 64:18) f1 (position 64:16 64:18)))))))
+    (var-def (position 66:5 66:30)
+      (variable (position 66:5 66:30) nanVal (position 66:11 66:17) (type
+        (value-type (position 66:5 66:10) float)) (expr
+        (binary-expr (position 66:20 66:29) /
+          (literal (position 66:20 66:23) 0)
+          (literal (position 66:26 66:29) 0)))))
+    (expression-stmt (position 67:5 67:38)
+      (invocation (position 67:5 67:37) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (invocation (position 67:16 67:36) lang.value (position 67:16 67:36) toBalString (position 67:23 67:34) (
+          (simple-var-ref (position 67:16 67:22) nanVal (position 67:16 67:22)))))))
+    (var-def (position 69:5 69:30)
+      (variable (position 69:5 69:30) infVal (position 69:11 69:17) (type
+        (value-type (position 69:5 69:10) float)) (expr
+        (binary-expr (position 69:20 69:29) /
+          (literal (position 69:20 69:23) 1)
+          (literal (position 69:26 69:29) 0)))))
+    (expression-stmt (position 70:5 70:38)
+      (invocation (position 70:5 70:37) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (invocation (position 70:16 70:36) lang.value (position 70:16 70:36) toBalString (position 70:23 70:34) (
+          (simple-var-ref (position 70:16 70:22) infVal (position 70:16 70:22)))))))
+    (var-def (position 72:5 72:34)
+      (variable (position 72:5 72:34) negInfVal (position 72:11 72:20) (type
+        (value-type (position 72:5 72:10) float)) (expr
+        (binary-expr (position 72:23 72:33) /
+          (unary-expr (position 72:23 72:27) -
+            (literal (position 72:24 72:27) 1))
+          (literal (position 72:30 72:33) 0)))))
+    (expression-stmt (position 73:5 73:41)
+      (invocation (position 73:5 73:40) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (invocation (position 73:16 73:39) lang.value (position 73:16 73:39) toBalString (position 73:26 73:37) (
+          (simple-var-ref (position 73:16 73:25) negInfVal (position 73:16 73:25)))))))
+    (var-def (position 75:5 75:30)
+      (variable (position 75:5 75:30) d1 (position 75:13 75:15) (type
+        (value-type (position 75:5 75:12) decimal)) (expr
+        (literal (position 75:18 75:29) 345.2425341))))
+    (expression-stmt (position 76:5 76:34)
+      (invocation (position 76:5 76:33) io (position 76:5 76:7) println (position 76:8 76:15) (
+        (invocation (position 76:16 76:32) lang.value (position 76:16 76:32) toBalString (position 76:19 76:30) (
+          (simple-var-ref (position 76:16 76:18) d1 (position 76:16 76:18)))))))
+    (var-def (position 78:5 78:20)
+      (variable (position 78:5 78:20) d2 (position 78:13 78:15) (type
+        (value-type (position 78:5 78:12) decimal)) (expr
+        (literal (position 78:18 78:19) 1))))
+    (expression-stmt (position 79:5 79:34)
+      (invocation (position 79:5 79:33) io (position 79:5 79:7) println (position 79:8 79:15) (
+        (invocation (position 79:16 79:32) lang.value (position 79:16 79:32) toBalString (position 79:19 79:30) (
+          (simple-var-ref (position 79:16 79:18) d2 (position 79:16 79:18)))))))
+    (var-def (position 81:5 81:20)
+      (variable (position 81:5 81:20) nilVal (position 81:8 81:14) (type
+        (value-type (position 81:5 81:7) null)) (expr
+        (literal (position 81:17 81:19) <nil>))))
+    (expression-stmt (position 82:5 82:38)
+      (invocation (position 82:5 82:37) io (position 82:5 82:7) println (position 82:8 82:15) (
+        (invocation (position 82:16 82:36) lang.value (position 82:16 82:36) toBalString (position 82:23 82:34) (
+          (simple-var-ref (position 82:16 82:22) nilVal (position 82:16 82:22)))))))
+    (var-def (position 84:5 84:60)
+      (variable (position 84:5 84:60) data (position 84:15 84:19) (type
+        (array-type (position 84:5 84:14)
+          (value-type (position 84:5 84:12) anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 84:22 84:59)
+          (literal (position 84:23 84:24) 1)
+          (literal (position 84:26 84:31) Sam)
+          (literal (position 84:33 84:37) 12.3)
+          (literal (position 84:39 84:45) 12.12)
+          (mapping-constructor-expr (position 84:47 84:58)
+            (key-value (position 84:48 84:57)
+              (key (position 84:48 84:53)
+                (literal (position 84:48 84:53) value))
+              (literal (position 84:55 84:57) 12)))))))
+    (expression-stmt (position 85:5 85:36)
+      (invocation (position 85:5 85:35) io (position 85:5 85:7) println (position 85:8 85:15) (
+        (invocation (position 85:16 85:34) lang.value (position 85:16 85:34) toBalString (position 85:21 85:32) (
+          (simple-var-ref (position 85:16 85:20) data (position 85:16 85:20)))))))
+    (var-def (position 87:5 87:29)
+      (variable (position 87:5 87:29) key (position 87:15 87:18) (type
+        (record-type (position 87:5 87:14))) (expr
+        (mapping-constructor-expr (position 87:21 87:28)
+          (key-value (position 87:22 87:27)
+            (key (position 87:22 87:24)
+              (literal (position 87:22 87:24) id))
+            (literal (position 87:26 87:27) 5))))))
+    (expression-stmt (position 88:5 88:35)
+      (invocation (position 88:5 88:34) io (position 88:5 88:7) println (position 88:8 88:15) (
+        (invocation (position 88:16 88:33) lang.value (position 88:16 88:33) toBalString (position 88:20 88:31) (
+          (simple-var-ref (position 88:16 88:19) key (position 88:16 88:19)))))))
+    (var-def (position 90:5 90:60)
+      (variable (position 90:5 90:60) addr (position 90:13 90:17) (type
+        (user-defined-type (position 90:5 90:12) Address (position 90:5 90:12))) (expr
+        (mapping-constructor-expr (position 90:20 90:59)
+          (key-value (position 90:21 90:36)
+            (key (position 90:21 90:25)
+              (literal (position 90:21 90:25) city))
+            (literal (position 90:27 90:36) Colombo))
+          (key-value (position 90:38 90:58)
+            (key (position 90:38 90:45)
+              (literal (position 90:38 90:45) country))
+            (literal (position 90:47 90:58) Sri Lanka))))))
+    (expression-stmt (position 91:5 91:36)
+      (invocation (position 91:5 91:35) io (position 91:5 91:7) println (position 91:8 91:15) (
+        (invocation (position 91:16 91:34) lang.value (position 91:16 91:34) toBalString (position 91:21 91:32) (
+          (simple-var-ref (position 91:16 91:20) addr (position 91:16 91:20)))))))
+    (var-def (position 93:5 93:51)
+      (variable (position 93:5 93:51) nested (position 93:18 93:24) (type
+        (constrained-type (position 93:5 93:17)
+          (builtin-ref-type (position 93:5 93:17) map)
+          (value-type (position 93:9 93:16) anydata))) (expr
+        (mapping-constructor-expr (position 93:27 93:50)
+          (key-value (position 93:28 93:34)
+            (key (position 93:28 93:31)
+              (literal (position 93:28 93:31) a))
+            (literal (position 93:33 93:34) 1))
+          (key-value (position 93:36 93:49)
+            (key (position 93:36 93:39)
+              (literal (position 93:36 93:39) b))
+            (mapping-constructor-expr (position 93:41 93:49)
+              (key-value (position 93:42 93:48)
+                (key (position 93:42 93:45)
+                  (literal (position 93:42 93:45) c))
+                (literal (position 93:47 93:48) 2))))))))
+    (expression-stmt (position 94:5 94:38)
+      (invocation (position 94:5 94:37) io (position 94:5 94:7) println (position 94:8 94:15) (
+        (invocation (position 94:16 94:36) lang.value (position 94:16 94:36) toBalString (position 94:23 94:34) (
+          (simple-var-ref (position 94:16 94:22) nested (position 94:16 94:22)))))))
+    (var-def (position 96:5 96:28)
+      (variable (position 96:5 96:28) nums (position 96:11 96:15) (type
+        (array-type (position 96:5 96:10)
+          (value-type (position 96:5 96:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 96:18 96:27)
+          (literal (position 96:19 96:20) 1)
+          (literal (position 96:22 96:23) 2)
+          (literal (position 96:25 96:26) 3)))))
+    (expression-stmt (position 97:5 97:36)
+      (invocation (position 97:5 97:35) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (invocation (position 97:16 97:34) lang.value (position 97:16 97:34) toBalString (position 97:21 97:32) (
+          (simple-var-ref (position 97:16 97:20) nums (position 97:16 97:20)))))))
+    (var-def (position 103:5 103:66)
+      (variable (position 103:5 103:66) e1 (position 103:11 103:13) (type
+        (error-type (position 103:5 103:10))) (expr
+        (error-constructor-expr (position 103:16 103:65) (
+          (literal (position 103:22 103:28) boom)) (
+          (named-arg (position 103:30 103:39) code (position 103:30 103:34)
+            (literal (position 103:37 103:39) 42))
+          (named-arg (position 103:41 103:53) ratio (position 103:41 103:46)
+            (literal (position 103:49 103:53) 1.5))
+          (named-arg (position 103:55 103:64) note (position 103:55 103:59)
+            (literal (position 103:62 103:64) <nil>)))))))
+    (var-def (position 104:5 104:37)
+      (variable (position 104:5 104:37) errWrapper (position 104:19 104:29) (type
+        (array-type (position 104:5 104:18)
+          (union-type (position 104:6 104:15)
+            (value-type (position 104:6 104:9) any)
+            (error-type (position 104:10 104:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 104:32 104:36)
+          (simple-var-ref (position 104:33 104:35) e1 (position 104:33 104:35))))))
+    (expression-stmt (position 105:5 105:42)
+      (invocation (position 105:5 105:41) io (position 105:5 105:7) println (position 105:8 105:15) (
+        (invocation (position 105:16 105:40) lang.value (position 105:16 105:40) toBalString (position 105:27 105:38) (
+          (simple-var-ref (position 105:16 105:26) errWrapper (position 105:16 105:26)))))))
+    (var-def (position 107:5 107:37)
+      (variable (position 107:5 107:37) cause (position 107:11 107:16) (type
+        (error-type (position 107:5 107:10))) (expr
+        (error-constructor-expr (position 107:19 107:36) (
+          (literal (position 107:25 107:35) failure1))))))
+    (var-def (position 108:5 108:56)
+      (variable (position 108:5 108:56) e2 (position 108:11 108:13) (type
+        (error-type (position 108:5 108:10))) (expr
+        (error-constructor-expr (position 108:16 108:55) (
+          (literal (position 108:22 108:32) failure2)
+          (simple-var-ref (position 108:34 108:39) cause (position 108:34 108:39))) (
+          (named-arg (position 108:41 108:54) extra (position 108:41 108:46)
+            (literal (position 108:49 108:54) 3.14)))))))
+    (var-def (position 109:5 109:39)
+      (variable (position 109:5 109:39) causeWrapper (position 109:19 109:31) (type
+        (array-type (position 109:5 109:18)
+          (union-type (position 109:6 109:15)
+            (value-type (position 109:6 109:9) any)
+            (error-type (position 109:10 109:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 109:34 109:38)
+          (simple-var-ref (position 109:35 109:37) e2 (position 109:35 109:37))))))
+    (expression-stmt (position 110:5 110:44)
+      (invocation (position 110:5 110:43) io (position 110:5 110:7) println (position 110:8 110:15) (
+        (invocation (position 110:16 110:42) lang.value (position 110:16 110:42) toBalString (position 110:29 110:40) (
+          (simple-var-ref (position 110:16 110:28) causeWrapper (position 110:16 110:28)))))))
+    (var-def (position 114:5 114:41)
+      (variable (position 114:5 114:41) e3 (position 114:11 114:13) (type
+        (error-type (position 114:5 114:10))) (expr
+        (error-constructor-expr (position 114:16 114:40) (
+          (literal (position 114:22 114:28) boom)) (
+          (named-arg (position 114:30 114:39) a\-b (position 114:30 114:35)
+            (literal (position 114:38 114:39) 5)))))))
+    (var-def (position 115:5 115:37)
+      (variable (position 115:5 115:37) keyWrapper (position 115:19 115:29) (type
+        (array-type (position 115:5 115:18)
+          (union-type (position 115:6 115:15)
+            (value-type (position 115:6 115:9) any)
+            (error-type (position 115:10 115:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 115:32 115:36)
+          (simple-var-ref (position 115:33 115:35) e3 (position 115:33 115:35))))))
+    (expression-stmt (position 116:5 116:42)
+      (invocation (position 116:5 116:41) io (position 116:5 116:7) println (position 116:8 116:15) (
+        (invocation (position 116:16 116:40) lang.value (position 116:16 116:40) toBalString (position 116:27 116:38) (
+          (simple-var-ref (position 116:16 116:26) keyWrapper (position 116:16 116:26)))))))
+    (var-def (position 120:5 120:41)
+      (variable (position 120:5 120:41) e4 (position 120:11 120:13) (type
+        (error-type (position 120:5 120:10))) (expr
+        (error-constructor-expr (position 120:16 120:40) (
+          (literal (position 120:22 120:28) boom)) (
+          (named-arg (position 120:30 120:39) 1abc (position 120:30 120:35)
+            (literal (position 120:38 120:39) 5)))))))
+    (var-def (position 121:5 121:42)
+      (variable (position 121:5 121:42) digitKeyWrapper (position 121:19 121:34) (type
+        (array-type (position 121:5 121:18)
+          (union-type (position 121:6 121:15)
+            (value-type (position 121:6 121:9) any)
+            (error-type (position 121:10 121:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 121:37 121:41)
+          (simple-var-ref (position 121:38 121:40) e4 (position 121:38 121:40))))))
+    (expression-stmt (position 122:5 122:47)
+      (invocation (position 122:5 122:46) io (position 122:5 122:7) println (position 122:8 122:15) (
+        (invocation (position 122:16 122:45) lang.value (position 122:16 122:45) toBalString (position 122:32 122:43) (
+          (simple-var-ref (position 122:16 122:31) digitKeyWrapper (position 122:16 122:31)))))))
+    (var-def (position 126:5 126:28)
+      (variable (position 126:5 126:28) badVal (position 126:13 126:19) (type
+        (value-type (position 126:5 126:12) anydata)) (expr
+        (literal (position 126:22 126:27) abc))))
+    (var-def (position 127:5 127:48)
+      (variable (position 127:5 127:48) convErr (position 127:15 127:22) (type
+        (union-type (position 127:5 127:14)
+          (value-type (position 127:5 127:8) int)
+          (error-type (position 127:9 127:14)))) (expr
+        (invocation (position 127:25 127:47) lang.value (position 127:25 127:47) cloneWithType (position 127:32 127:45) (
+          (simple-var-ref (position 127:25 127:31) badVal (position 127:25 127:31))
+          (typedesc-expr (position 127:25 127:47)))))))
+    (var-def (position 128:5 128:46)
+      (variable (position 128:5 128:46) convErrWrapper (position 128:19 128:33) (type
+        (array-type (position 128:5 128:18)
+          (union-type (position 128:6 128:15)
+            (value-type (position 128:6 128:9) any)
+            (error-type (position 128:10 128:15))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 128:36 128:45)
+          (simple-var-ref (position 128:37 128:44) convErr (position 128:37 128:44))))))
+    (expression-stmt (position 129:5 129:46)
+      (invocation (position 129:5 129:45) io (position 129:5 129:7) println (position 129:8 129:15) (
+        (invocation (position 129:16 129:44) lang.value (position 129:16 129:44) toBalString (position 129:31 129:42) (
+          (simple-var-ref (position 129:16 129:30) convErrWrapper (position 129:16 129:30)))))))
+    (var-def (position 132:5 132:79)
+      (variable (position 132:5 132:79) jsonVal (position 132:10 132:17) (type
+        (builtin-ref-type (position 132:5 132:9) json)) (expr
+        (mapping-constructor-expr (position 132:20 132:78)
+          (key-value (position 132:21 132:32)
+            (key (position 132:21 132:22)
+              (literal (position 132:21 132:22) a))
+            (literal (position 132:24 132:32) STRING))
+          (key-value (position 132:34 132:39)
+            (key (position 132:34 132:35)
+              (literal (position 132:34 132:35) b))
+            (literal (position 132:37 132:39) 12))
+          (key-value (position 132:41 132:48)
+            (key (position 132:41 132:42)
+              (literal (position 132:41 132:42) c))
+            (literal (position 132:44 132:48) 12.4))
+          (key-value (position 132:50 132:57)
+            (key (position 132:50 132:51)
+              (literal (position 132:50 132:51) d))
+            (literal (position 132:53 132:57) true))
+          (key-value (position 132:59 132:77)
+            (key (position 132:59 132:60)
+              (literal (position 132:59 132:60) e))
+            (mapping-constructor-expr (position 132:62 132:77)
+              (key-value (position 132:63 132:69)
+                (key (position 132:63 132:64)
+                  (literal (position 132:63 132:64) x))
+                (literal (position 132:66 132:69) x))
+              (key-value (position 132:71 132:76)
+                (key (position 132:71 132:72)
+                  (literal (position 132:71 132:72) y))
+                (literal (position 132:74 132:76) <nil>))))))))
+    (expression-stmt (position 133:5 133:39)
+      (invocation (position 133:5 133:38) io (position 133:5 133:7) println (position 133:8 133:15) (
+        (invocation (position 133:16 133:37) lang.value (position 133:16 133:37) toBalString (position 133:24 133:35) (
+          (simple-var-ref (position 133:16 133:23) jsonVal (position 133:16 133:23)))))))
+    (var-def (position 135:5 135:76)
+      (variable (position 135:5 135:76) tupleVal (position 135:35 135:43) (type
+        (tuple-type (position 135:5 135:34)
+          (member (position 135:6 135:12)
+            (value-type (position 135:6 135:12) string))
+          (member (position 135:14 135:17)
+            (value-type (position 135:14 135:17) int))
+          (member (position 135:19 135:26)
+            (value-type (position 135:19 135:26) decimal))
+          (member (position 135:28 135:33)
+            (value-type (position 135:28 135:33) float)))) (expr
+        (list-constructor-expr (position 135:46 135:75)
+          (literal (position 135:47 135:52) TOM)
+          (literal (position 135:54 135:56) 10)
+          (literal (position 135:58 135:63) 90.12)
+          (binary-expr (position 135:65 135:74) /
+            (literal (position 135:65 135:68) 0)
+            (literal (position 135:71 135:74) 0))))))
+    (expression-stmt (position 136:5 136:40)
+      (invocation (position 136:5 136:39) io (position 136:5 136:7) println (position 136:8 136:15) (
+        (invocation (position 136:16 136:38) lang.value (position 136:16 136:38) toBalString (position 136:25 136:36) (
+          (simple-var-ref (position 136:16 136:24) tupleVal (position 136:16 136:24)))))))
+    (var-def (position 138:5 138:32)
+      (variable (position 138:5 138:32) selfRef (position 138:15 138:22) (type
+        (array-type (position 138:5 138:14)
+          (value-type (position 138:5 138:12) anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 138:25 138:31)
+          (literal (position 138:26 138:27) 1)
+          (literal (position 138:29 138:30) 2)))))
+    (assignment (position 139:5 139:26)
+      (index-based-access (position 139:5 139:15)
+        (simple-var-ref (position 139:5 139:12) selfRef (position 139:5 139:12))
+        (literal (position 139:13 139:14) 2))
+      (simple-var-ref (position 139:18 139:25) selfRef (position 139:18 139:25)))
+    (expression-stmt (position 140:5 140:39)
+      (invocation (position 140:5 140:38) io (position 140:5 140:7) println (position 140:8 140:15) (
+        (invocation (position 140:16 140:37) lang.value (position 140:16 140:37) toBalString (position 140:24 140:35) (
+          (simple-var-ref (position 140:16 140:23) selfRef (position 140:16 140:23)))))))
+    (var-def (position 144:5 144:30)
+      (variable (position 144:5 144:30) selfFirst (position 144:15 144:24) (type
+        (array-type (position 144:5 144:14)
+          (value-type (position 144:5 144:12) anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 144:27 144:29)))))
+    (expression-stmt (position 145:5 145:31)
+      (invocation (position 145:5 145:30) lang.array (position 145:5 145:30) push (position 145:15 145:19) (
+        (simple-var-ref (position 145:5 145:14) selfFirst (position 145:5 145:14))
+        (simple-var-ref (position 145:20 145:29) selfFirst (position 145:20 145:29)))))
+    (expression-stmt (position 146:5 146:41)
+      (invocation (position 146:5 146:40) io (position 146:5 146:7) println (position 146:8 146:15) (
+        (invocation (position 146:16 146:39) lang.value (position 146:16 146:39) toBalString (position 146:26 146:37) (
+          (simple-var-ref (position 146:16 146:25) selfFirst (position 146:16 146:25)))))))
+    (var-def (position 148:5 148:31)
+      (variable (position 148:5 148:31) selfMap (position 148:18 148:25) (type
+        (constrained-type (position 148:5 148:17)
+          (builtin-ref-type (position 148:5 148:17) map)
+          (value-type (position 148:9 148:16) anydata))) (expr
+        (mapping-constructor-expr (position 148:28 148:30)))))
+    (assignment (position 149:5 149:31)
+      (index-based-access (position 149:5 149:20)
+        (simple-var-ref (position 149:5 149:12) selfMap (position 149:5 149:12))
+        (literal (position 149:13 149:19) self))
+      (simple-var-ref (position 149:23 149:30) selfMap (position 149:23 149:30)))
+    (expression-stmt (position 150:5 150:39)
+      (invocation (position 150:5 150:38) io (position 150:5 150:7) println (position 150:8 150:15) (
+        (invocation (position 150:16 150:37) lang.value (position 150:16 150:37) toBalString (position 150:24 150:35) (
+          (simple-var-ref (position 150:16 150:23) selfMap (position 150:16 150:23)))))))
+    (var-def (position 154:5 154:48)
+      (variable (position 154:5 154:48) fn (position 154:32 154:34) (type
+        (function-type (position 154:5 154:31) (
+          (function-type-param (position 154:15 154:18)
+            (value-type (position 154:15 154:18) int))) (
+          (value-type (position 154:28 154:31) int)))) (expr
+        (lambda (position 154:37 154:47)
+          (function (position 154:37 154:47) $anonFunc$_0 (position <built-in>) (
+            (variable (position 154:37 154:38) x (position 154:37 154:38))) ()
+            (expr-function-body (position 154:42 154:47)
+              (binary-expr (position 154:42 154:47) +
+                (simple-var-ref (position 154:42 154:43) x (position 154:42 154:43))
+                (literal (position 154:46 154:47) 1))))))))
+    (var-def (position 155:5 155:20)
+      (variable (position 155:5 155:20) fnVal (position 155:9 155:14) (type
+        (value-type (position 155:5 155:8) any)) (expr
+        (simple-var-ref (position 155:17 155:19) fn (position 155:17 155:19)))))
+    (expression-stmt (position 156:5 156:37)
+      (invocation (position 156:5 156:36) io (position 156:5 156:7) println (position 156:8 156:15) (
+        (invocation (position 156:16 156:35) lang.value (position 156:16 156:35) toBalString (position 156:22 156:33) (
+          (simple-var-ref (position 156:16 156:21) fnVal (position 156:16 156:21)))))))
+    (var-def (position 158:5 158:37)
+      (variable (position 158:5 158:37) counter (position 158:13 158:20) (type
+        (user-defined-type (position 158:5 158:12) Counter (position 158:5 158:12))) (expr
+        (new (position 158:23 158:36)
+          (user-defined-type (position 158:27 158:34) Counter (position 158:27 158:34)) ()))))
+    (var-def (position 159:5 159:26)
+      (variable (position 159:5 159:26) objVal (position 159:9 159:15) (type
+        (value-type (position 159:5 159:8) any)) (expr
+        (simple-var-ref (position 159:18 159:25) counter (position 159:18 159:25)))))
+    (expression-stmt (position 160:5 160:38)
+      (invocation (position 160:5 160:37) io (position 160:5 160:7) println (position 160:8 160:15) (
+        (invocation (position 160:16 160:36) lang.value (position 160:16 160:36) toBalString (position 160:23 160:34) (
+          (simple-var-ref (position 160:16 160:22) objVal (position 160:16 160:22)))))))
+    (var-def (position 162:5 162:55)
+      (variable (position 162:5 162:55) strm (position 162:9 162:13) (expr
+        (new (position 162:16 162:54)
+          (stream-type (position 162:20 162:39)
+            (value-type (position 162:27 162:30) int)
+            (union-type (position 162:32 162:38)
+              (error-type (position 162:32 162:37))
+              (value-type (position 162:37 162:38) null))) (
+          (new (position 162:40 162:53)
+            (user-defined-type (position 162:44 162:51) Counter (position 162:44 162:51)) ()))))))
+    (var-def (position 163:5 163:26)
+      (variable (position 163:5 163:26) streamVal (position 163:9 163:18) (type
+        (value-type (position 163:5 163:8) any)) (expr
+        (simple-var-ref (position 163:21 163:25) strm (position 163:21 163:25)))))
+    (expression-stmt (position 164:5 164:41)
+      (invocation (position 164:5 164:40) io (position 164:5 164:7) println (position 164:8 164:15) (
+        (invocation (position 164:16 164:39) lang.value (position 164:16 164:39) toBalString (position 164:26 164:37) (
+          (simple-var-ref (position 164:16 164:25) streamVal (position 164:16 164:25)))))))
+    (var-def (position 166:5 166:32)
+      (variable (position 166:5 166:32) td (position 166:23 166:25) (type
+        (constrained-type (position 166:5 166:22)
+          (value-type (position 166:5 166:22) typedesc)
+          (value-type (position 166:14 166:21) anydata))) (expr
+        (simple-var-ref (position 166:28 166:31) Int (position 166:28 166:31)))))
+    (var-def (position 167:5 167:26)
+      (variable (position 167:5 167:26) typedescVal (position 167:9 167:20) (type
+        (value-type (position 167:5 167:8) any)) (expr
+        (simple-var-ref (position 167:23 167:25) td (position 167:23 167:25)))))
+    (expression-stmt (position 168:5 168:43)
+      (invocation (position 168:5 168:42) io (position 168:5 168:7) println (position 168:8 168:15) (
+        (invocation (position 168:16 168:41) lang.value (position 168:16 168:41) toBalString (position 168:28 168:39) (
+          (simple-var-ref (position 168:16 168:27) typedescVal (position 168:16 168:27)))))))
+    (var-def (position 170:5 170:34)
+      (variable (position 170:5 170:34) xmlVal (position 170:9 170:15) (type
+        (value-type (position 170:5 170:8) xml)) (expr
+        (xml-element-literal (position 170:23 170:32) a
+          (xml-text-literal (position 170:26 170:28) hi)))))
+    (var-def (position 171:5 171:25)
+      (variable (position 171:5 171:25) xmlAny (position 171:9 171:15) (type
+        (value-type (position 171:5 171:8) any)) (expr
+        (simple-var-ref (position 171:18 171:24) xmlVal (position 171:18 171:24)))))
+    (expression-stmt (position 172:5 172:38)
+      (invocation (position 172:5 172:37) io (position 172:5 172:7) println (position 172:8 172:15) (
+        (invocation (position 172:16 172:36) lang.value (position 172:16 172:36) toBalString (position 172:23 172:34) (
+          (simple-var-ref (position 172:16 172:22) xmlAny (position 172:16 172:22)))))))
+    (var-def (position 176:5 176:39)
+      (variable (position 176:5 176:39) fut (position 176:17 176:20) (type
+        (constrained-type (position 176:5 176:16)
+          (builtin-ref-type (position 176:5 176:16) future)
+          (value-type (position 176:12 176:15) int))) (expr
+        (start-action (position 176:23 176:38)
+          (invocation (position 176:29 176:38) compute (position 176:29 176:36) ())))))
+    (var-def (position 177:5 177:22)
+      (variable (position 177:5 177:22) futVal (position 177:9 177:15) (type
+        (value-type (position 177:5 177:8) any)) (expr
+        (simple-var-ref (position 177:18 177:21) fut (position 177:18 177:21)))))
+    (expression-stmt (position 178:5 178:38)
+      (invocation (position 178:5 178:37) io (position 178:5 178:7) println (position 178:8 178:15) (
+        (invocation (position 178:16 178:36) lang.value (position 178:16 178:36) toBalString (position 178:23 178:34) (
+          (simple-var-ref (position 178:16 178:22) futVal (position 178:16 178:22)))))))
+    (var-def (position 179:5 179:33)
+      (variable (position 179:5 179:33) result (position 179:15 179:21) (type
+        (union-type (position 179:5 179:14)
+          (value-type (position 179:5 179:8) int)
+          (error-type (position 179:9 179:14)))) (expr
+        (single-wait-action (position 179:24 179:32)
+          (simple-var-ref (position 179:29 179:32) fut (position 179:29 179:32))))))
+    (expression-stmt (position 180:5 180:31)
+      (invocation (position 180:5 180:30) io (position 180:5 180:7) println (position 180:8 180:15) (
+        (type-test-expr is (position 180:16 180:29)
+          (simple-var-ref (position 180:16 180:22) result (position 180:16 180:22))
+          (value-type (position 180:26 180:29) int)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (binary-expr (position 152:42 152:47) +
-      (simple-var-ref (position 152:42 152:43) x (position 152:42 152:43))
-      (literal (position 152:46 152:47) 1))
+    (binary-expr (position 154:42 154:47) +
+      (simple-var-ref (position 154:42 154:43) x (position 154:42 154:43))
+      (literal (position 154:46 154:47) 1))
   )
 )

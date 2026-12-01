@@ -1,0 +1,61 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:25:12
+   |
+25 |     return int; // @error
+   |            ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:31:27
+   |
+31 |     typedesc<anydata> a = int; // @error
+   |                           ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:32:28
+   |
+32 |     typedesc<anydata> b = (string); // @error
+   |                            ^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:33:14
+   |
+33 |     any l = [json, byte]; // @error
+   |              ^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:33:20
+   |
+33 |     any l = [json, byte]; // @error
+   |                    ^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:34:36
+   |
+34 |     map<typedesc<anydata>> m = {k: decimal}; // @error
+   |                                    ^^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:35:30
+   |
+35 |     typedesc<anydata> c = id(float); // @error
+   |                              ^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:36:34
+   |
+36 |     typedesc<anydata> d = id(t = boolean); // @error
+   |                                  ^^^^^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:38:35
+   |
+38 |     int i = check v.cloneWithType(int); // @error
+   |                                   ^^^
+
+error[SYNTAX_ERROR]: type descriptor is not an expression
+  --> builtin-type-name-expr-e.bal:40:38
+   |
+40 |     int k = check j.fromJsonWithType(int); // @error
+   |                                      ^^^
