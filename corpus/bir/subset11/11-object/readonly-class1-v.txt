@@ -44,7 +44,7 @@ class ReadonlyClient {
     }
   }
 
-  resource get count ReadonlyClient.$resource$get$0() -> int{
+  resource get count ReadonlyClient.$resource$get$count() -> int{
     bb0 {
       %2 = ConstantLoad 2
       %0 = %2;

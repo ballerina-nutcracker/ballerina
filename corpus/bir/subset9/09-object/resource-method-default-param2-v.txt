@@ -7,14 +7,14 @@ class Store {
     }
   }
 
-  resource get price Store.$resource$get$0(int) -> int|error{
+  resource get price Store.$resource$get$price(int) -> int|error{
     bb0 {
       %0 = id;
       return;
     }
   }
 
-  resource get total Store.$resource$get$1(int,int) -> int|error{
+  resource get total Store.$resource$get$total(int,int) -> int|error{
     bb0 {
       %5 = price;
       %6 = tax;
@@ -49,7 +49,7 @@ main() -> nil|error{
     $desugar$0 = %7;
     %9 = ConstantLoad price
     %10 = $desugar$0;
-    %11 = store->[%9].get(%10) -> bb6;
+    %11 = store->[%9].$resource$get$price(%10) -> bb6;
   }
   bb6 {
     %12 = %11 is error
@@ -75,7 +75,7 @@ main() -> nil|error{
     %20 = ConstantLoad total
     %21 = $desugar$1;
     %22 = $desugar$2;
-    %23 = store->[%20].get(%21,%22) -> bb11;
+    %23 = store->[%20].$resource$get$total(%21,%22) -> bb11;
   }
   bb11 {
     %24 = %23 is error
@@ -96,7 +96,7 @@ main() -> nil|error{
     %29 = %28;
     %30 = ConstantLoad 5
     %31 = %30;
-    %32 = store->[%27].get(%29,%31) -> bb15;
+    %32 = store->[%27].$resource$get$total(%29,%31) -> bb15;
   }
   bb15 {
     %33 = %32 is error

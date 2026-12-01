@@ -7,7 +7,7 @@ class C {
     }
   }
 
-  resource get foo C.$resource$get$0() -> int{
+  resource get foo C.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
@@ -23,7 +23,7 @@ class WithFoo {
     }
   }
 
-  resource get foo WithFoo.$resource$get$0() -> int{
+  resource get foo WithFoo.$resource$get$foo() -> int{
     bb0 {
       %2 = ConstantLoad 2
       %0 = %2;
@@ -39,7 +39,7 @@ class WithoutFoo {
     }
   }
 
-  resource get bar WithoutFoo.$resource$get$0() -> int{
+  resource get bar WithoutFoo.$resource$get$bar() -> int{
     bb0 {
       %2 = ConstantLoad 3
       %0 = %2;

@@ -1,0 +1,125 @@
+module $anon.. v 0.0.0;
+class Items {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get items/[int] Items.$resource$get$items$[int](int) -> int{
+    bb0 {
+      %0 = id;
+      return;
+    }
+  }
+}
+class NarrowedImpl {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get name NarrowedImpl.$resource$get$name() -> string{
+    bb0 {
+      %2 = ConstantLoad narrowed
+      %0 = %2;
+      return;
+    }
+  }
+}
+inlineParam(client object { public resource function get items/[int]() returns int }) -> int{
+  bb0 {
+    %2 = ConstantLoad items
+    %3 = ConstantLoad 9
+    %4 = %3;
+    %5 = p->[%2,%4].$resource$get$items$[int]() -> bb1;
+  }
+  bb1 {
+    %0 = %5;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Items
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = inlineParam(%3) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = println(%6) -> bb6;
+  }
+  bb6 {
+    %8 = newObject $anon/.:Items
+    %9 = %8.init() -> bb7;
+  }
+  bb7 {
+    %11 = %9 is nil
+    %11 ? bb8 : bb9;
+  }
+  bb8 {
+    %10 = %8;
+    GOTO bb10;
+  }
+  bb9 {
+    %10 = %9;
+    GOTO bb10;
+  }
+  bb10 {
+    local = %10;
+    %13 = ConstantLoad items
+    %14 = ConstantLoad 4
+    %15 = %14;
+    %16 = local->[%13,%15].$resource$get$items$[int]() -> bb11;
+  }
+  bb11 {
+    fromLocal = %16;
+    %18 = fromLocal;
+    %19 = println(%18) -> bb12;
+  }
+  bb12 {
+    %20 = newObject $anon/.:NarrowedImpl
+    %21 = %20.init() -> bb13;
+  }
+  bb13 {
+    %23 = %21 is nil
+    %23 ? bb14 : bb15;
+  }
+  bb14 {
+    %22 = %20;
+    GOTO bb16;
+  }
+  bb15 {
+    %22 = %21;
+    GOTO bb16;
+  }
+  bb16 {
+    e = %22;
+    %25 = ConstantLoad name
+    %26 = e->[%25].$resource$get$name() -> bb17;
+  }
+  bb17 {
+    n = %26;
+    %28 = println(n) -> bb18;
+  }
+  bb18 {
+    return;
+  }
+}

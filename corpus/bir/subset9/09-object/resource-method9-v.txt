@@ -7,7 +7,7 @@ class foo {
     }
   }
 
-  resource get test/[string] foo.$resource$get$0(string) -> nil{
+  resource get test/[string] foo.$resource$get$test$[string](string) -> nil{
     bb0 {
       %4 = ConstantLoad get test/
       %3 = + %4 name;
@@ -18,7 +18,7 @@ class foo {
     }
   }
 
-  resource get other/[int] foo.$resource$get$1(int) -> nil{
+  resource get other/[int] foo.$resource$get$other$[int](int) -> nil{
     bb0 {
       %3 = ConstantLoad get other
       %4 = println(%3) -> bb1;
@@ -32,7 +32,7 @@ class foo {
     }
   }
 
-  resource post test/[string] foo.$resource$post$2(string) -> nil{
+  resource post test/[string] foo.$resource$post$test$[string](string) -> nil{
     bb0 {
       %4 = ConstantLoad post test/
       %3 = + %4 name;
@@ -64,18 +64,18 @@ main() -> nil{
     f = %3;
     %6 = ConstantLoad test
     %7 = ConstantLoad a
-    %8 = f->[%6,%7].get() -> bb5;
+    %8 = f->[%6,%7].$resource$get$test$[string]() -> bb5;
   }
   bb5 {
     %9 = ConstantLoad other
     %10 = ConstantLoad 42
     %11 = %10;
-    %12 = f->[%9,%11].get() -> bb6;
+    %12 = f->[%9,%11].$resource$get$other$[int]() -> bb6;
   }
   bb6 {
     %13 = ConstantLoad test
     %14 = ConstantLoad b
-    %15 = f->[%13,%14].post() -> bb7;
+    %15 = f->[%13,%14].$resource$post$test$[string]() -> bb7;
   }
   bb7 {
     return;

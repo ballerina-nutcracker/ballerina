@@ -330,6 +330,14 @@ func (sw *symbolWriter) writeObjectMethodTables(buf *bytes.Buffer, tpEncoding se
 				return err
 			}
 		}
+		if err := binary.Write(buf, binary.BigEndian, int64(len(entry.table.Resources))); err != nil {
+			return err
+		}
+		for _, ref := range entry.table.Resources {
+			if err := sw.writeSymbolRef(buf, ref); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }
@@ -730,17 +738,6 @@ func (sw *symbolWriter) writeClassSymbol(buf *bytes.Buffer, tag uint8, sym model
 	}
 	if err := sw.writeDistinctTypeIDs(buf, sym.DistinctTypeIDs()); err != nil {
 		return err
-	}
-	if tag == symTagNetworkClass {
-		refs := sym.(*model.NetworkClassSymbol).ResourceMethods()
-		if err := binary.Write(buf, binary.BigEndian, int64(len(refs))); err != nil {
-			return err
-		}
-		for _, ref := range refs {
-			if err := sw.writeSymbolRef(buf, ref); err != nil {
-				return err
-			}
-		}
 	}
 	return nil
 }

@@ -1,7 +1,0 @@
--- stdout --
--- stderr --
-fatal[UNIMPLEMENTED_ERROR]: client resource access through an object type descriptor
-  --> resource-signatures-access-inline-fv.bal:18:12
-   |
-18 |     return c->/name; // @error client resource access through an object type descriptor is not implemented
-   |            ^^^^^^^^

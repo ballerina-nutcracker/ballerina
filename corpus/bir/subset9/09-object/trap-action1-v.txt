@@ -30,7 +30,7 @@ class Client {
     }
   }
 
-  resource get albums Client.$resource$get$0() -> int{
+  resource get albums Client.$resource$get$albums() -> int{
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
@@ -38,7 +38,7 @@ class Client {
     }
   }
 
-  resource get broken Client.$resource$get$1() -> int{
+  resource get broken Client.$resource$get$broken() -> int{
     bb0 {
       %2 = ConstantLoad resource panic
       %3 = newError error(%2)
@@ -46,7 +46,7 @@ class Client {
     }
   }
 
-  resource get failure Client.$resource$get$2(error) -> int|error{
+  resource get failure Client.$resource$get$failure(error) -> int|error{
     bb0 {
       %0 = failure;
       return;
@@ -90,7 +90,7 @@ main() -> nil{
   }
   bb9 {
     %11 = ConstantLoad albums
-    %12 = c->[%11].get() -> bb10;
+    %12 = c->[%11].$resource$get$albums() -> bb10;
   }
   bb10 {
     %10 = %12;
@@ -132,7 +132,7 @@ main() -> nil{
   }
   bb20 {
     %1 = ConstantLoad broken
-    %2 = (1, c)->[%1].get() -> bb21;
+    %2 = (1, c)->[%1].$resource$get$broken() -> bb21;
   }
   bb21 {
     %0 = %2;
@@ -179,7 +179,7 @@ main() -> nil{
   }
   bb31 {
     %10 = ConstantLoad failure
-    %11 = (2, c)->[%10].get(failure) -> bb32;
+    %11 = (2, c)->[%10].$resource$get$failure(failure) -> bb32;
   }
   bb32 {
     %9 = %11;
