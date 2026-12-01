@@ -483,7 +483,7 @@ func Walk(v Visitor, node BLangNode) {
 		}
 
 	case *BLangTypedescExpr:
-		walkTypeDescriptor(v, node.typeDescriptor)
+		// leaf — no children
 
 	case *BLangInferredTypedescDefault:
 		// leaf — no children

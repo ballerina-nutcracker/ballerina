@@ -16,26 +16,28 @@
 import dependentresourcemethod.api;
 import ballerina/io;
 
+type Str string;
+
 public function main() {
     api:Client c = new ();
 
-    string explicit = checkpanic c->/values/one/two(string);
+    string explicit = checkpanic c->/values/one/two(Str);
     io:println(explicit); // @output explicit
 
     string seg = "one";
-    string computed = checkpanic c->/values/[seg](string);
+    string computed = checkpanic c->/values/[seg](Str);
     io:println(computed); // @output explicit
 
     int computedInferred = checkpanic c->/values/[seg]();
     io:println(computedInferred); // @output 42
 
-    string mixed = checkpanic c->/values/one/[seg](string);
+    string mixed = checkpanic c->/values/one/[seg](Str);
     io:println(mixed); // @output explicit
 
     int multiComputed = checkpanic c->/values/[seg]/[seg + "x"]();
     io:println(multiComputed); // @output 42
 
-    string literalSeg = checkpanic c->/values/["lit"](string);
+    string literalSeg = checkpanic c->/values/["lit"](Str);
     io:println(literalSeg); // @output explicit
 
     int inferred = checkpanic c->/values/three();
@@ -43,7 +45,7 @@ public function main() {
 
     api:ItemClient items = new ();
     int id = 7;
-    string item = checkpanic items->/items/[id](string);
+    string item = checkpanic items->/items/[id](Str);
     io:println(item); // @output item 7
 
     int doubled = checkpanic items->/items/[id + 1]();

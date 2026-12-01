@@ -49,16 +49,16 @@ type PersonOrInt Person|int;
 public function main() returns error? {
     // primitives: anydata → specific type
     anydata n = 42;
-    int i = check n.cloneWithType(int);
+    int i = check n.cloneWithType();
     io:println(i); // @output 42
 
     anydata s = "hello";
-    string str = check s.cloneWithType(string);
+    string str = check s.cloneWithType();
     io:println(str); // @output hello
 
     // numeric conversion: int → float
     anydata intVal = 7;
-    float f = check intVal.cloneWithType(float);
+    float f = check intVal.cloneWithType();
     io:println(f); // @output 7.0
 
     // map → closed record

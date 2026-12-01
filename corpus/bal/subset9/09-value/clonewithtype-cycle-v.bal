@@ -21,14 +21,14 @@ public function main() {
     map<anydata> m = {};
     anydata cyclic = m;
     m["self"] = cyclic;
-    anydata|error r1 = trap cyclic.cloneWithType(anydata);
+    anydata|error r1 = trap cyclic.cloneWithType();
     io:println(r1 is error); // @output true
 
     // array self-cycle: arr[0] = arr
     anydata[] arr = [];
     anydata cyclicArr = arr;
     arr.push(cyclicArr);
-    anydata|error r2 = trap cyclicArr.cloneWithType(anydata);
+    anydata|error r2 = trap cyclicArr.cloneWithType();
     io:println(r2 is error); // @output true
 
     // mutual cycle: m1.next = m2, m2.prev = m1
@@ -38,12 +38,12 @@ public function main() {
     anydata c2 = m2;
     m1["next"] = c2;
     m2["prev"] = c1;
-    anydata|error r3 = trap c1.cloneWithType(anydata);
+    anydata|error r3 = trap c1.cloneWithType();
     io:println(r3 is error); // @output true
 
     // DAG (not a cycle): same value referenced from two branches — must succeed
     map<anydata> shared = {x: 1};
     anydata dag = {a: shared, b: shared};
-    anydata|error r4 = trap dag.cloneWithType(anydata);
+    anydata|error r4 = trap dag.cloneWithType();
     io:println(r4 is error); // @output false
 }

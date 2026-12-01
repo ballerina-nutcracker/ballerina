@@ -31,28 +31,28 @@ type PersonNilAge record {|
 public function main() returns error? {
     // json→anydata: the call site is a json value (not just anydata)
     json arrForAny = [1, 2];
-    anydata ad = check arrForAny.fromJsonWithType(anydata);
+    anydata ad = check arrForAny.fromJsonWithType();
     io:println(ad); // @output [1,2]
 
     // json primitives
     json num = 2022;
-    int n = check num.fromJsonWithType(int);
+    int n = check num.fromJsonWithType();
     io:println(n); // @output 2022
 
-    boolean b = check true.fromJsonWithType(boolean);
+    boolean b = check true.fromJsonWithType();
     io:println(b); // @output true
-    boolean f = check false.fromJsonWithType(boolean);
+    boolean f = check false.fromJsonWithType();
     io:println(f); // @output false
 
     json strVal = "hello";
-    string s = check strVal.fromJsonWithType(string);
+    string s = check strVal.fromJsonWithType();
     io:println(s); // @output hello
 
     // fromJsonWithType only lives in lang.value, not in the receiver's own
     // basic-type module (lang.int, lang.map, ...), so a precisely-typed
     // receiver (not json/anydata) must fall back to lang.value to resolve.
     int plainInt = 7;
-    int viaInt = check plainInt.fromJsonWithType(int);
+    int viaInt = check plainInt.fromJsonWithType();
     io:println(viaInt); // @output 7
 
     record {|string name; int age;|} plainRecord = {name: "Alice", age: 30};

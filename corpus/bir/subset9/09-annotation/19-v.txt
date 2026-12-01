@@ -1,11 +1,4 @@
 module $anon.. v 0.0.0;
-getIntType() -> typedesc<int>{
-  bb0 {
-    %1 = ConstantLoad typedesc
-    %0 = %1;
-    return;
-  }
-}
 getPlainType() -> typedesc<int>{
   bb0 {
     %1 = ConstantLoad typedesc
@@ -15,42 +8,33 @@ getPlainType() -> typedesc<int>{
 }
 main() -> nil{
   bb0 {
-    %1 = getIntType() -> bb1;
+    %1 = getPlainType() -> bb1;
   }
   bb1 {
-    intType = %1;
-    %3 = intType is typedesc
+    plainType = %1;
+    %3 = plainType is typedesc
     %4 = %3;
     %5 = println(%4) -> bb2;
   }
   bb2 {
-    %6 = getPlainType() -> bb3;
+    %6 = ConstantLoad typedesc
+    %7 = ConstantLoad $anon/.:0.0.0:info
+    %8 = .@ %6 %7;
+    m = %8;
+    %10 = m is {| name: string, never... |}
+    %10 ? bb3 : bb5;
   }
   bb3 {
-    plainType = %6;
-    %8 = plainType is typedesc
-    %9 = %8;
-    %10 = println(%9) -> bb4;
-  }
-  bb4 {
-    %11 = ConstantLoad typedesc
-    %12 = ConstantLoad $anon/.:0.0.0:info
-    %13 = .@ %11 %12;
-    m = %13;
-    %15 = m is {| name: string, never... |}
-    %15 ? bb5 : bb7;
-  }
-  bb5 {
     PushScopeFrame 3
     %1 = ConstantLoad name
     %0 = (1, m)[%1];
-    %2 = println(%0) -> bb6;
+    %2 = println(%0) -> bb4;
   }
-  bb6 {
+  bb4 {
     PopScopeFrame
-    GOTO bb7;
+    GOTO bb5;
   }
-  bb7 {
+  bb5 {
     PushScopeFrame 0
     PopScopeFrame
     return;

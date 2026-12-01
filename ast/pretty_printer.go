@@ -192,7 +192,7 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 	case *BLangAnnotAccessExpr:
 		p.printAnnotAccessExpr(t)
 	case *BLangTypedescExpr:
-		p.printTypedescExpr(t)
+		p.printTypedescExpr()
 	case *BLangTypeConversionExpr:
 		p.printTypeConversionExpr(t)
 	case *BLangTypeTestExpr:
@@ -872,14 +872,9 @@ func (p *PrettyPrinter) printAnnotationReference(label string, pkgAlias, annotat
 	p.EndNode()
 }
 
-func (p *PrettyPrinter) printTypedescExpr(node *BLangTypedescExpr) {
+func (p *PrettyPrinter) printTypedescExpr() {
 	p.StartNode()
 	p.PrintString("typedesc-expr")
-	p.indentLevel++
-	if node.typeDescriptor != nil {
-		p.PrintInner(node.typeDescriptor.(BLangNode))
-	}
-	p.indentLevel--
 	p.EndNode()
 }
 
