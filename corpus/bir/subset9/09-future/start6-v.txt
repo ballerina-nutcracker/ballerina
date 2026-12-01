@@ -29,7 +29,7 @@ class Client {
     }
   }
 }
-receiver(client object) -> client object{
+receiver(client object { public resource function get [int]/[int](int) returns int }) -> client object { public resource function get [int]/[int](int) returns int }{
   bb0 {
     %2 = ConstantLoad 0
     %3 = %2;
