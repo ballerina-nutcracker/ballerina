@@ -1810,7 +1810,12 @@ func materializeFiller(ctx context, bb *bir.BIRBasicBlock, ty semtypes.SemType, 
 		operand := ctx.addTempVar(f.Type)
 		bb.Instructions = append(bb.Instructions, bir.NewArrayConstructor(f.Type, operand, sizeOperand, memberOperands, restFiller, f.Readonly, pos))
 		return operand, bb, true
-	case semtypes.TableFiller, semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.XMLFiller:
+	case semtypes.TableFiller:
+		operand := ctx.addTempVar(f.Type)
+		bb.Instructions = append(bb.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, operand, f.Type,
+			f.KeySequence, nil, f.Readonly, pos))
+		return operand, bb, true
+	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.XMLFiller:
 		ctx.unimplemented(fmt.Sprintf("filler materialization not implemented for %T", f), sourcePos)
 		return nil, bb, false
 	default:

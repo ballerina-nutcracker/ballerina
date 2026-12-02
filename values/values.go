@@ -116,7 +116,12 @@ func fillerFactoryFromDesc(cx semtypes.Context, f semtypes.Filler) (FillerFactor
 		return listFillerFactory(cx, f)
 	case semtypes.XMLFiller:
 		return func() BalValue { return NewXMLText("") }, true
-	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.TableFiller:
+	case semtypes.TableFiller:
+		ty := f.Type
+		keySequence := f.KeySequence
+		readonly := f.Readonly
+		return func() BalValue { return NewGenericTable(ty, keySequence, readonly, nil) }, true
+	case semtypes.ObjectFiller, semtypes.StreamFiller:
 		return nil, false
 	default:
 		panic("unknown filler kind")
