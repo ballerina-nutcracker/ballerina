@@ -8360,11 +8360,22 @@ func (b *ballerinaParser) createMissingTemplateExpressionNode(reKeyword build.Tr
 	return templateExpr
 }
 
-//nolint:unparam // regexp templates are unimplemented: the absent result stands for their content
+// parseTemplateContentAsRegExp reports the regexp grammar as unimplemented and returns the
+// template's items up to the closing backtick or EOF.
 func (b *ballerinaParser) parseTemplateContentAsRegExp() build.TransientNode {
-	b.tokenReader.StartMode(parserModeRegexp)
+	// The lexer's EndMode at the closing backtick pops regexp mode. An opening backtick in an
+	// interpolation's braced content starts no template mode, so there is nothing to replace.
+	// When error recovery has already read tokens after the opening backtick, the lexer is past the
+	// start of the content and its mode is right for the next token, so it is left alone.
+	if b.tokenReader.tokenBuffer.size == 0 {
+		if b.tokenReader.GetCurrentMode() == parserModeTemplate {
+			b.tokenReader.SwitchMode(parserModeRegexp)
+		} else {
+			b.tokenReader.StartMode(parserModeRegexp)
+		}
+	}
 	b.unimplemented("Regexp parser not implemented")
-	return build.TransientNode{}
+	return b.parseTemplateContent()
 }
 
 func (b *ballerinaParser) parseInterpolation() build.TransientNode {

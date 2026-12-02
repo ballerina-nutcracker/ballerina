@@ -1,0 +1,151 @@
+-- regexp-template-after-invalid-token-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+// Recovering from the extra '=' reads the tokens of the template before the template is parsed.
+function emptyTemplate() {
+    int x = = re ``; // @error
+    int y = 1;
+    int z = y + 1;
+}
+
+function contentTemplate() {
+    int x = = re `ab`; // @error
+    int y = 1;
+}
+
+function interpolationTemplate() {
+    int x = = re `a${1}b`; // @error
+    int y = 1;
+}
+
+function followedByStringTemplate() {
+    int x = = re ``; // @error
+    string s = string `c${2}d`;
+    int y = 1;
+}
+-- ast --
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 1:1 23:1) emptyTemplate (position 18:10 18:23) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:26 23:1)
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) x (position 19:9 19:11) (type
+          (value-type (position 19:1 19:9) int)) (expr
+          (bad-expr-or-action template (position 19:13 19:20) (tokens ("re" 19:15 19:17) ("`" 19:18 19:19) ("`" 19:19 19:20))))))
+      (var-def (position 20:1 21:1)
+        (variable (position 20:1 21:1) y (position 20:9 20:11) (type
+          (value-type (position 20:1 20:9) int)) (expr
+          (literal (position 20:13 20:14) 1))))
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) z (position 21:9 21:11) (type
+          (value-type (position 21:1 21:9) int)) (expr
+          (binary-expr (position 21:13 21:18) +
+            (simple-var-ref (position 21:13 21:15) y (position 21:13 21:15))
+            (literal (position 21:17 21:18) 1)))))))
+  (function (position 23:1 28:1) contentTemplate (position 24:10 24:25) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:28 28:1)
+      (var-def (position 25:1 26:1)
+        (variable (position 25:1 26:1) x (position 25:9 25:11) (type
+          (value-type (position 25:1 25:9) int)) (expr
+          (bad-expr-or-action template (position 25:13 25:22) (tokens ("re" 25:15 25:17) ("`" 25:18 25:19) ("`" 25:21 25:22))))))
+      (var-def (position 26:1 27:1)
+        (variable (position 26:1 27:1) y (position 26:9 26:11) (type
+          (value-type (position 26:1 26:9) int)) (expr
+          (literal (position 26:13 26:14) 1))))))
+  (function (position 28:1 33:1) interpolationTemplate (position 29:10 29:31) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:34 33:1)
+      (var-def (position 30:1 31:1)
+        (variable (position 30:1 31:1) x (position 30:9 30:11) (type
+          (value-type (position 30:1 30:9) int)) (expr
+          (bad-expr-or-action template (position 30:13 30:26) (tokens ("re" 30:15 30:17) ("`" 30:18 30:19) ("${" 30:20 30:22) ("}" 30:23 30:24) ("`" 30:25 30:26))))))
+      (var-def (position 31:1 32:1)
+        (variable (position 31:1 32:1) y (position 31:9 31:11) (type
+          (value-type (position 31:1 31:9) int)) (expr
+          (literal (position 31:13 31:14) 1))))))
+  (function (position 33:1 39:1) followedByStringTemplate (position 34:10 34:34) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:37 39:1)
+      (var-def (position 35:1 36:1)
+        (variable (position 35:1 36:1) x (position 35:9 35:11) (type
+          (value-type (position 35:1 35:9) int)) (expr
+          (bad-expr-or-action template (position 35:13 35:20) (tokens ("re" 35:15 35:17) ("`" 35:18 35:19) ("`" 35:19 35:20))))))
+      (var-def (position 36:1 37:1)
+        (variable (position 36:1 37:1) s (position 36:12 36:14) (type
+          (value-type (position 36:1 36:12) string)) (expr
+          (string-template-literal (position 36:16 36:31)
+            (template-string "c")
+            (literal (position 36:27 36:28) 2)
+            (template-string "d")))))
+      (var-def (position 37:1 38:1)
+        (variable (position 37:1 38:1) y (position 37:9 37:11) (type
+          (value-type (position 37:1 37:9) int)) (expr
+          (literal (position 37:13 37:14) 1)))))))
+-- stderr --
+error[SYNTAX_ERROR]: invalid token
+  --> regexp-template-after-invalid-token-e.bal:19:13
+   |
+19 |     int x = = re ``; // @error
+   |             ^^^^^
+
+error[SYNTAX_ERROR]: invalid token
+  --> regexp-template-after-invalid-token-e.bal:25:13
+   |
+25 |     int x = = re `ab`; // @error
+   |             ^^^^^
+
+error[SYNTAX_ERROR]: invalid token
+  --> regexp-template-after-invalid-token-e.bal:30:13
+   |
+30 |     int x = = re `a${1}b`; // @error
+   |             ^^^^^
+
+error[SYNTAX_ERROR]: invalid token
+  --> regexp-template-after-invalid-token-e.bal:35:13
+   |
+35 |     int x = = re ``; // @error
+   |             ^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-after-invalid-token-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-after-invalid-token-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-after-invalid-token-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-after-invalid-token-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
