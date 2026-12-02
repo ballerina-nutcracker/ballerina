@@ -94,7 +94,8 @@ const (
 type action uint8
 
 const (
-	actionInsert action = iota
+	actionUnset action = iota
+	actionInsert
 	actionRemove
 	actionKeep
 )
@@ -199,7 +200,10 @@ func (a *abstractParser) recover(token build.TransientNode, currentCtx common.Pa
 	isCompletion = isCompletion || token.Kind() == cst.EOF_TOKEN
 	sol := a.errorHandler.Recover(currentCtx, token, isCompletion)
 	if sol == nil {
-		return &solution{Action: actionKeep, Ctx: currentCtx, TokenKind: cst.EOF_TOKEN, nodes: &solutionNodes{recoveredNode: failedToken(a.builder)}}
+		return &solution{
+			recoveryFix: recoveryFix{Action: actionKeep, Ctx: currentCtx, TokenKind: cst.EOF_TOKEN},
+			nodes:       &solutionNodes{recoveredNode: failedToken(a.builder)},
+		}
 	}
 	switch sol.Action {
 	case actionRemove:
