@@ -61,8 +61,6 @@ var WASMUnsupportedTests = []string{
 // either a relative test name or an absolute path.
 var UnsupportedTests = []string{
 	// BEGIN pending: Table values
-	"subset11/11-table/clone-v.bal",
-	"subset11/11-table/equality-v.bal",
 	"subset11/11-table/filler-v.bal",
 	"subset11/11-table/var-e.bal",
 	"subset11/11-table/var-readonly-key-e.bal",

@@ -264,6 +264,8 @@ func writeQueryGroupValueSignature(b *strings.Builder, v values.BalValue, visite
 		writeQueryGroupListSignature(b, typedValue, visited)
 	case *values.Map:
 		writeQueryGroupMapSignature(b, typedValue, visited)
+	case values.Table:
+		writeQueryGroupTableSignature(b, typedValue, visited)
 	default:
 		b.WriteString("unknown:")
 		b.WriteString(reflect.TypeOf(typedValue).String())
@@ -307,6 +309,33 @@ func writeQueryGroupListSignature(b *strings.Builder, list *values.List, visited
 	b.WriteByte('[')
 	for i := 0; i < list.Len(); i++ {
 		writeQueryGroupValueSignature(b, list.Get(i), visited)
+	}
+	b.WriteByte(']')
+}
+
+// writeQueryGroupTableSignature writes the key sequence and the members in order, so two tables get the same
+// signature exactly when they are DeepEquals (spec 5.4.3).
+func writeQueryGroupTableSignature(b *strings.Builder, table values.Table, visited map[uintptr]bool) {
+	ptr := reflect.ValueOf(table).Pointer()
+	if visited[ptr] {
+		b.WriteString("table:cycle;")
+		return
+	}
+	visited[ptr] = true
+	defer delete(visited, ptr)
+
+	keySequence := table.KeySequence()
+	b.WriteString("table:")
+	b.WriteString(strconv.Itoa(len(keySequence)))
+	b.WriteByte('(')
+	for _, field := range keySequence {
+		writeQueryGroupStringSignature(b, "key", field)
+	}
+	b.WriteByte(')')
+	b.WriteString(strconv.Itoa(table.Len()))
+	b.WriteByte('[')
+	for i := 0; i < table.Len(); i++ {
+		writeQueryGroupMapSignature(b, table.Member(i), visited)
 	}
 	b.WriteByte(']')
 }
