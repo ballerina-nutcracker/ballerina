@@ -418,6 +418,10 @@ func Walk(v Visitor, node BLangNode) {
 		for _, expr := range node.Exprs {
 			Walk(v, expr.(BLangNode))
 		}
+	case *BLangTableConstructorExpr:
+		for _, row := range node.Rows {
+			Walk(v, row)
+		}
 	case *BLangMappingConstructorExpr:
 		for _, f := range node.Fields {
 			switch field := f.(type) {
@@ -657,6 +661,9 @@ func Walk(v Visitor, node BLangNode) {
 	case *BLangStreamType:
 		walkTypeData(v, &node.ValueType)
 		walkTypeData(v, &node.CompletionType)
+	case *BLangTableType:
+		walkTypeData(v, &node.Row)
+		walkTypeData(v, &node.KeyConstraint)
 	case *BLangTupleTypeNode:
 		for i := range node.Members {
 			for j := range node.Members[i].AnnAttachments {

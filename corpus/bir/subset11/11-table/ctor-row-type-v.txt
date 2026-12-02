@@ -1,0 +1,18 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad amount
+    %4 = ConstantLoad 1.10
+    %5 = ConstantLoad ratio
+    %6 = ConstantLoad 1.1
+    %7 = newMap {| amount: decimal, id: int, ratio: float, never... |}{%1=%2, %3=%4, %5=%6}
+    %8 = newGenericTable table<{| amount: decimal, id: int, ratio: float, never... |}> key(id) [%7]
+    t = %8;
+    %10 = println(t) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

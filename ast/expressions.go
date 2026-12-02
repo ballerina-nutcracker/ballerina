@@ -539,6 +539,16 @@ type (
 		FieldDefaults      []model.FieldDefault
 	}
 
+	// BLangTableConstructorExpr is `table [key(KeySpecifier...)] [Rows...]`.
+	BLangTableConstructorExpr struct {
+		bLangExpressionBase
+		HasKeySpecifier bool
+		KeySpecifier    []string
+		Rows            []*BLangMappingConstructorExpr
+		// KeySequence is the key sequence of the inherent type, set by the type resolver.
+		KeySequence []string
+	}
+
 	BLangNamedArgsExpression struct {
 		bLangExpressionBase
 		Name IdentifierNode
@@ -744,6 +754,8 @@ var (
 	_ BLangNode       = &BLangListConstructorExpr{}
 	_ BLangNode       = &BLangTypeConversionExpr{}
 	_ BLangNode       = &BLangMappingConstructorExpr{}
+	_ BLangNode       = &BLangTableConstructorExpr{}
+	_ BLangExpression = &BLangTableConstructorExpr{}
 	_ BLangNode       = &BLangMappingKeyValueField{}
 	_ BLangNode       = &BLangMappingSpreadField{}
 	_ BLangNode       = &BLangTrapExpr{}

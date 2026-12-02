@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: expected type must be a single table type
+  --> ctor-expected-e.bal:34:12
+   |
+34 |     return table []; // @error
+   |            ^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible table type: expected table<{| code: string, id: int, name: string, never... |}> key<string>
+  --> ctor-expected-e.bal:42:12
+   |
+42 |     return table key(id) [{id: 1, code: "x", name: "a"}]; // @error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'missing' is not a field of the row type
+  --> ctor-expected-e.bal:50:12
+   |
+50 |     return table key(missing) [{id: 1, code: "x", name: "a"}]; // @error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'name' must be readonly
+  --> ctor-expected-e.bal:46:12
+   |
+46 |     return table key(name) [{id: 1, code: "x", name: "a"}]; // @error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key specifier of the table constructor does not match the key specifier of the expected type
+  --> ctor-expected-e.bal:38:12
+   |
+38 |     return table key(code) [{id: 1, code: "x", name: "a"}]; // @error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: table type not found in expected type
+  --> ctor-expected-e.bal:30:12
+   |
+30 |     return table []; // @error
+   |            ^^^^^^^^
