@@ -1,0 +1,53 @@
+(B
+  (init
+    (bb0 () (bb2 bb1)
+      (simple-var-ref (position 25:15 25:16) v (position 25:15 25:16))
+    )
+    (bb1 (bb0) ()
+      (assignment (position 30:9 30:20)
+        (field-based-access (position 30:9 30:15) v (position 30:14 30:15)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (simple-var-ref (position 30:18 30:19) v (position 30:18 30:19)))
+    )
+    (bb2 (bb0) ()
+      (return (position 27:17 27:46)
+        (error-constructor-expr (position 27:24 27:45)
+          (user-defined-type (position 27:30 27:38) NegError (position 27:30 27:38)) (
+          (literal (position 27:39 27:44) neg))))
+    )
+  )
+)
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 35:5 35:28)
+      (variable (position 35:5 35:28) b (position 35:16 35:17) (type
+        (union-type (position 35:5 35:15)
+          (user-defined-type (position 35:5 35:6) B (position 35:5 35:6))
+          (user-defined-type (position 35:7 35:15) NegError (position 35:7 35:15)))) (expr
+        (new (position 35:20 35:27) (
+          (literal (position 35:25 35:26) 3))))))
+    (expression-stmt (position 36:5 36:24)
+      (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:22)
+          (simple-var-ref (position 36:16 36:17) b (position 36:16 36:17))
+          (user-defined-type (position 36:21 36:22) B (position 36:21 36:22))))))
+    (var-def (position 37:5 37:30)
+      (variable (position 37:5 37:30) b2 (position 37:16 37:18) (type
+        (union-type (position 37:5 37:15)
+          (user-defined-type (position 37:5 37:6) B (position 37:5 37:6))
+          (user-defined-type (position 37:7 37:15) NegError (position 37:7 37:15)))) (expr
+        (new (position 37:21 37:29) (
+          (unary-expr (position 37:26 37:28) -
+            (literal (position 37:27 37:28) 1)))))))
+    (type-test-expr is (position 38:8 38:22)
+      (simple-var-ref (position 38:8 38:10) b2 (position 38:8 38:10))
+      (user-defined-type (position 38:14 38:22) NegError (position 38:14 38:22)))
+  )
+  (bb1 (bb0) (bb2)
+    (expression-stmt (position 39:9 39:34)
+      (invocation (position 39:9 39:33) io (position 39:9 39:11) println (position 39:12 39:19) (
+        (invocation (position 39:20 39:32) lang.error (position 39:20 39:32) message (position 39:23 39:30) (
+          (simple-var-ref (position 39:20 39:22) b2 (position 39:20 39:22)))))))
+  )
+  (bb2 (bb1 bb0) ())
+)
