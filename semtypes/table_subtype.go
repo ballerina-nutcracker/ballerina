@@ -113,6 +113,16 @@ func TableRowType(cx Context, t SemType) SemType {
 	return Intersect(ListMemberTypeInnerVal(cx, rowArray, Int), Mapping)
 }
 
+// TableKeyConstraint is the key-constraint projection of t's table part: the key type for one
+// key field, a tuple for several, Never for keyless, Val when unconstrained.
+func TableKeyConstraint(cx Context, t SemType) SemType {
+	keyConstraint := tableTupleMember(cx, t, tableKeyConstraintIndex)
+	if !IsSubtypeSimple(keyConstraint, List) {
+		return Val
+	}
+	return ListMemberTypeInnerVal(cx, keyConstraint, Int)
+}
+
 // TableKeySequence returns the field names when every table in t has the same, definite key
 // sequence (a tuple of string singletons); ok is false otherwise. Keyless gives ([], true).
 func TableKeySequence(cx Context, t SemType) (fields []string, ok bool) {

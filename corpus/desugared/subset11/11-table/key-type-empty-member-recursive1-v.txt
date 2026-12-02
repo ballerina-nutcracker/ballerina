@@ -1,0 +1,66 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:14) v
+        (value-type (position 21:5 21:11) string))))
+  (type-definition (position 25:1 28:4) Node (position 25:6 25:10)
+    (record-type (position 25:11 28:3)
+      (field (position 26:5 26:21) children
+        (array-type (position 26:5 26:11)
+          (user-defined-type (position 26:5 26:9) Node (position 26:5 26:9)) dimensions: 1 ([])))
+      (field (position 27:5 27:11) t
+        (user-defined-type (position 27:5 27:8) Tbl (position 27:5 27:8)))))
+  (type-definition (position 30:1 30:69) Tbl (position 30:6 30:9)
+    (table-type (position 30:10 30:68)
+      (union-type (position 30:16 30:59)
+        (user-defined-type (position 30:16 30:17) R (position 30:16 30:17))
+        (record-type (position 30:18 30:59)
+          (field (position 30:28 30:47) id readonly
+            (value-type (position 30:37 30:43) string))
+          (field (position 30:48 30:56) v
+            (value-type (position 30:48 30:53) never))))
+      (key-specifier id)))
+  (function (position 32:1 37:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 37:2)
+      (var-def (position 33:5 33:37)
+        (variable (position 33:5 33:37) t (position 33:9 33:10) (type
+          (user-defined-type (position 33:5 33:8) Tbl (position 33:5 33:8))) (expr
+          (table-constructor-expr (position 33:13 33:36)
+            (mapping-constructor-expr (position 33:20 33:35)
+              (key-value (position 33:21 33:26)
+                (key (position 33:21 33:23)
+                  (literal (position 33:21 33:23) id))
+                (literal (position 33:25 33:26) 1))
+              (key-value (position 33:28 33:34)
+                (key (position 33:28 33:29)
+                  (literal (position 33:28 33:29) v))
+                (literal (position 33:31 33:34) a)))))))
+      (expression-stmt (position 34:5 34:22)
+        (invocation (position 34:5 34:21) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (index-based-access (position 34:16 34:20)
+            (simple-var-ref (position 34:16 34:17) t (position 34:16 34:17))
+            (literal (position 34:18 34:19) 1)))))
+      (var-def (position 35:5 35:32)
+        (variable (position 35:5 35:32) n (position 35:10 35:11) (type
+          (user-defined-type (position 35:5 35:9) Node (position 35:5 35:9))) (expr
+          (mapping-constructor-expr (position 35:14 35:31)
+            (key-value (position 35:15 35:27)
+              (key (position 35:15 35:23)
+                (literal (position 35:15 35:23) children))
+              (list-constructor-expr (position 35:25 35:27)))
+            (key-value (position 35:29 35:30)
+              (key (position 35:29 35:30)
+                (literal (position 35:29 35:30) t))
+              (simple-var-ref (position 35:29 35:30) t (position 35:29 35:30)))))))
+      (expression-stmt (position 36:5 36:24)
+        (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (index-based-access (position 36:16 36:22)
+            (index-based-access (position 36:16 36:19)
+              (simple-var-ref (position 36:16 36:17) n (position 36:16 36:17))
+              (literal (position 36:16 36:19) t))
+            (literal (position 36:20 36:21) 1))))))))

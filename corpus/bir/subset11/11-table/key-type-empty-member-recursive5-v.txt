@@ -1,0 +1,51 @@
+module $anon.. v 0.0.0;
+showT(table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id)) -> nil{
+  bb0 {
+    %2 = println(t) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+showU(table<{| id: int, v: string, never... |}|{| id: string, v: [int, never, never...], never... |}> key(id)) -> nil{
+  bb0 {
+    %2 = println(u) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad children
+    %2 = ConstantLoad 0
+    %3 = newArray [{| children: ..., t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), u: table<{| id: int, v: string, never... |}|{| id: string, v: [int, never, never...], never... |}> key(id), never... |}...][%2]{}
+    %4 = ConstantLoad t
+    %5 = ConstantLoad id
+    %6 = ConstantLoad 1
+    %7 = ConstantLoad v
+    %8 = ConstantLoad a
+    %9 = newMap {| id: int, v: string, never... |}{%5=%6, %7=%8}
+    %10 = newGenericTable table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id) [%9]
+    %11 = ConstantLoad u
+    %12 = ConstantLoad id
+    %13 = ConstantLoad 2
+    %14 = ConstantLoad v
+    %15 = ConstantLoad b
+    %16 = newMap {| id: int, v: string, never... |}{%12=%13, %14=%15}
+    %17 = newGenericTable table<{| id: int, v: string, never... |}|{| id: string, v: [int, never, never...], never... |}> key(id) [%16]
+    %18 = newMap {| children: [{| children: ..., t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), u: table<{| id: int, v: string, never... |}|{| id: string, v: [int, never, never...], never... |}> key(id), never... |}...], t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), u: table<{| id: int, v: string, never... |}|{| id: string, v: [int, never, never...], never... |}> key(id), never... |}{%1=%3, %4=%10, %11=%17}
+    g = %18;
+    %21 = ConstantLoad t
+    %20 = g[%21];
+    %22 = showT(%20) -> bb1;
+  }
+  bb1 {
+    %24 = ConstantLoad u
+    %23 = g[%24];
+    %25 = showU(%23) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

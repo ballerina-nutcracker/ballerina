@@ -221,10 +221,8 @@ func validateIndexContainer(cx scope.Context, access *ast.BLangIndexBasedAccess)
 	switch {
 	case isIntIndexed(tyCtx, containerTy):
 		return true
-	case semtypes.IsSubtype(tyCtx, containerTy, semtypes.Table):
-		cx.UnimplementedErr("table not supported", access.GetPosition())
-		return false
-	case semtypes.IsSubtype(tyCtx, containerTy, semtypes.Union(semtypes.Nil, semtypes.Mapping)):
+	case semtypes.IsSubtype(tyCtx, containerTy, semtypes.Union(semtypes.Nil, semtypes.Mapping)),
+		semtypes.IsSubtype(tyCtx, containerTy, semtypes.Table):
 		return true
 	default:
 		cx.SemanticErr("incompatible type for index based access", access.GetPosition())
@@ -242,6 +240,9 @@ func isIntIndexed(tyCtx semtypes.Context, containerTy semtypes.SemType) bool {
 func indexKeyType(tyCtx semtypes.Context, containerTy semtypes.SemType) semtypes.SemType {
 	if isIntIndexed(tyCtx, containerTy) {
 		return semtypes.Int
+	}
+	if semtypes.IsSubtype(tyCtx, containerTy, semtypes.Table) {
+		return semcommon.TableMemberKeyType(tyCtx, containerTy)
 	}
 	return semtypes.String
 }

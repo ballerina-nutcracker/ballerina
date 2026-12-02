@@ -314,6 +314,8 @@ const (
 	// InstructionKindNewGenericTable builds a table whose key lookup scans the members in order. Each table
 	// implementation has its own NewTable kind, which birgen chooses.
 	InstructionKindNewGenericTable
+	// InstructionKindTableLoad is a FieldAccess that looks up the member of table RhsOp with key KeyOp, or nil.
+	InstructionKindTableLoad
 )
 
 func BB(number int) BIRBasicBlock {
