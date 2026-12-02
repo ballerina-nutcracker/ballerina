@@ -1,0 +1,37 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 23:20 23:40) lang (position 23:20 23:40) xml (position 23:20 23:40) (as lang.xml (position 23:20 23:40)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:42)
+        (variable (position 20:5 20:42) attr (position 20:9 20:13) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (xml-element-literal (position 20:21 20:40) e
+            (xml-attribute (position 20:24 20:38) a
+              (literal (position 20:26 20:38) &A))))))
+      (expression-stmt (position 21:5 21:22)
+        (invocation (position 21:5 21:21) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:20) attr (position 21:16 21:20)))))
+      (if (position 22:5 24:6)
+        (type-test-expr is (position 22:8 22:27)
+          (simple-var-ref (position 22:8 22:12) attr (position 22:8 22:12))
+          (user-defined-type (position 22:16 22:27) xml (position 22:16 22:19) Element (position 22:20 22:27)))
+        (block-stmt (position 22:28 24:6)
+          (expression-stmt (position 23:9 23:47)
+            (invocation (position 23:9 23:46) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (index-based-access (position 23:20 23:45)
+                (invocation (position 23:20 23:40) lang.xml (position 23:20 23:40) getAttributes (position 23:25 23:38) (
+                  (simple-var-ref (position 23:20 23:24) attr (position 23:20 23:24))))
+                (literal (position 23:41 23:44) a)))))) ())
+      (block-stmt (position 25:5 27:2)
+        (var-def (position 25:5 25:32)
+          (variable (position 25:5 25:32) e (position 25:9 25:10) (type
+            (value-type (position 25:5 25:8) xml)) (expr
+            (xml-element-literal (position 25:18 25:30) e
+              (xml-text-literal (position 25:21 25:26) &)))))
+        (expression-stmt (position 26:5 26:26)
+          (invocation (position 26:5 26:25) io (position 26:5 26:7) println (position 26:8 26:15) (
+            (invocation (position 26:16 26:24) lang.xml (position 26:16 26:24) data (position 26:18 26:22) (
+              (simple-var-ref (position 26:16 26:17) e (position 26:16 26:17)))))))))))
