@@ -1,0 +1,41 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position 26:16 26:33) lang (position 26:16 26:33) string (position 26:16 26:33) (as lang.string (position 26:16 26:33)))
+  (import-package (position unknown) ballerina (position 26:16 26:24) lang (position 26:16 26:24) xml (position 26:16 26:24) (as lang.xml (position 26:16 26:24)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) amp (position 20:12 20:15) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (literal (position 20:18 20:21) &))))
+      (var-def (position 21:5 21:27)
+        (variable (position 21:5 21:27) a (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-text-literal (position 21:18 21:25) a&b))))
+      (var-def (position 22:5 22:28)
+        (variable (position 22:5 22:28) b (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) xml)) (expr
+          (xml-template-literal (position 22:13 22:27)
+            (template-string "a")
+            (invocation (position 22:21 22:24) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 22:21 22:24) amp (position 22:21 22:24))))
+            (template-string "b")))))
+      (expression-stmt (position 23:5 23:24)
+        (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (binary-expr (position 23:16 23:22) ==
+            (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17))
+            (simple-var-ref (position 23:21 23:22) b (position 23:21 23:22))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17)))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) b (position 25:16 25:17)))))
+      (expression-stmt (position 26:5 26:35)
+        (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:33) lang.string (position 26:16 26:33) length (position 26:25 26:31) (
+            (invocation (position 26:16 26:24) lang.xml (position 26:16 26:24) data (position 26:18 26:22) (
+              (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))))))))))))

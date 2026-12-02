@@ -1,0 +1,6 @@
+-- stdout --
+true
+a&amp;b
+a&amp;b
+3
+-- stderr --

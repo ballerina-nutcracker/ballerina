@@ -1,0 +1,39 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) amp (position 20:12 20:15) (type
+          (value-type (position 20:5 20:11) string)) (expr
+          (literal (position 20:18 20:21) &))))
+      (var-def (position 21:5 21:36)
+        (variable (position 21:5 21:36) c (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-element-literal (position 21:18 21:34) e
+            (xml-text-literal (position 21:21 21:30) A<)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) c (position 22:16 22:17)))))
+      (var-def (position 23:5 23:38)
+        (variable (position 23:5 23:38) d (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (xml-template-literal (position 23:13 23:37)
+            (template-string "<e>&#65;")
+            (xml-template-content-insertion
+              (simple-var-ref (position 23:28 23:31) amp (position 23:28 23:31)))
+            (template-string "</e>")))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) d (position 24:16 24:17)))))
+      (var-def (position 25:5 25:49)
+        (variable (position 25:5 25:49) h (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) xml)) (expr
+          (xml-element-literal (position 25:18 25:47) e
+            (xml-text-literal (position 25:21 25:43) B>"')))))
+      (expression-stmt (position 26:5 26:26)
+        (invocation (position 26:5 26:25) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:24) data (position 26:18 26:22) expr:
+            (simple-var-ref (position 26:16 26:17) h (position 26:16 26:17)) ())))))))
