@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: missing required member at index 0: type 'table<{| a: int, never... |}> key(a)|table<{| a: string, never... |}> key(a)' has no filler value
+  --> filler-union-e.bal:38:46
+   |
+38 |     (table<A> key(a)|table<C> key(a))[2] w = []; // @error
+   |                                              ^^
+
+error[SEMANTIC_ERROR]: missing required member at index 0: type 'table<{| a: int, never... |}> key(a)|table<{| b: string, never... |}> key(b)' has no filler value
+  --> filler-union-e.bal:35:46
+   |
+35 |     (table<A> key(a)|table<B> key(b))[2] y = []; // @error
+   |                                              ^^
+
+error[SEMANTIC_ERROR]: missing required member at index 0: type 'table<{| a: int, never... |}> key<int>|table<{| b: string, never... |}>' has no filler value
+  --> filler-union-e.bal:41:41
+   |
+41 |     (table<A> key<int>|table<B>)[1] z = []; // @error
+   |                                         ^^
