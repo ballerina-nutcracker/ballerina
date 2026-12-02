@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign to a member of a table
+  --> access-lvalue-e.bal:24:5
+   |
+24 |     t[1] = r; // @error
+   |     ^^^^
+
+error[SEMANTIC_ERROR]: cannot assign to a member of a table
+  --> access-lvalue-e.bal:28:5
+   |
+28 |     t[1] = r; // @error
+   |     ^^^^

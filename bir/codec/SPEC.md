@@ -260,7 +260,7 @@ Each instruction is prefixed with its instruction kind (1 byte):
 - `BINARY_OP`: Binary operations (ADD, SUB, MUL, etc.)
 - `UNARY_OP`: Unary operations (NOT, NEGATE, etc.)
 - `CONST_LOAD`: Load constant value
-- `FIELD_ACCESS`: Field/map/array access
+- `FIELD_ACCESS`: Field/map/array/string/table access
 - `NEW_ARRAY`: Create new array
 - `NEW_GENERIC_TABLE`: Create new table (see New Table Instruction)
 

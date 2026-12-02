@@ -108,7 +108,7 @@
 - [Field access expression](https://ballerina.io/spec/lang/master/#section_6.10)
 - [Optional field access expression](https://ballerina.io/spec/lang/master/#optional-field-access-expr)
 - [Member access expression](https://ballerina.io/spec/lang/master/#member-access-expr)
-  - For ordinary member reads of lists, mappings, strings and XML, instructions that compute the key run before the receiver. If the key is a direct variable operand, the load reads its value after the receiver has been evaluated ([#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634))
+  - For ordinary member reads of lists, mappings, strings, XML and tables, instructions that compute the key run before the receiver. If the key is a direct variable operand, the load reads its value after the receiver has been evaluated ([#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634), [#1951](https://github.com/ballerina-nutcracker/ballerina/issues/1951))
 - [Unary logical expression](https://ballerina.io/spec/lang/master/#unary-logical-expr)
 - [Nil lifted expression](https://ballerina.io/spec/lang/master/#nil-lifted-expr)
 - [Relational expression](https://ballerina.io/spec/lang/master/#relational-expr)
@@ -159,7 +159,11 @@ These are intentional departures from the [language specification](https://balle
     - Anonymous functions containing client resource access actions with non-atomic receivers or ambiguous dispatch
 - In a mapping constructor that is a constant expression, a computed key that names a field already supplied by a specific field, a spread field or an earlier computed key is a compile error (duplicate key); the spec describes it as a modification of that field.
 
+- The key type of a [table type descriptor](https://ballerina.io/spec/lang/master/#table-type-descriptor) `table<R> key(ks)` includes the key field types of the empty members of a union `R`, although §5.4.3 gives them no part in it. As a result, valid assignments can be rejected: with `R` having an `int` field `id`, a `table<R|record {| readonly string id; never v; |}> key(id)` is not assignable to `table<R> key<int>`. A [member access](https://ballerina.io/spec/lang/master/#member-access-expr) takes its key type from the members that are not empty, unless the table's type is a union with different key sequences.
+
 - A [range expression](https://ballerina.io/spec/lang/master/#section_6.26) is not a [constant expression](https://ballerina.io/spec/lang/master/#section_6.4), although the `const-expr` grammar lists `range-expr`. A range expression evaluates to an object, and object values are not created at compile time.
+
+- [Member access](https://ballerina.io/spec/lang/master/#member-access-expr) is a compile-time error on a table whose static type has no key specifier or key constraint, such as `table<R>`. The specification does not settle the key constraint of such a table; Nutcracker follows the stricter reading.
 
 - Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
 

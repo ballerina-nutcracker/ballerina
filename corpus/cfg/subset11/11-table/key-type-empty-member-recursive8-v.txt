@@ -1,0 +1,42 @@
+(main
+  (bb0 () ()
+    (var-def (position 35:5 35:58)
+      (variable (position 35:5 35:58) g (position 35:11 35:12) (type
+        (user-defined-type (position 35:5 35:10) Group (position 35:5 35:10))) (expr
+        (mapping-constructor-expr (position 35:15 35:57)
+          (key-value (position 35:16 35:28)
+            (key (position 35:16 35:24)
+              (literal (position 35:16 35:24) children))
+            (list-constructor-expr (position 35:26 35:28)))
+          (key-value (position 35:30 35:56)
+            (key (position 35:30 35:31)
+              (literal (position 35:30 35:31) t))
+            (table-constructor-expr (position 35:33 35:56)
+              (mapping-constructor-expr (position 35:40 35:55)
+                (key-value (position 35:41 35:46)
+                  (key (position 35:41 35:43)
+                    (literal (position 35:41 35:43) id))
+                  (literal (position 35:45 35:46) 1))
+                (key-value (position 35:48 35:54)
+                  (key (position 35:48 35:49)
+                    (literal (position 35:48 35:49) v))
+                  (literal (position 35:51 35:54) a)))))))))
+    (expression-stmt (position 36:5 36:15)
+      (invocation (position 36:5 36:14) show (position 36:5 36:9) (
+        (field-based-access (position 36:10 36:13) t (position 36:12 36:13)
+          (simple-var-ref (position 36:10 36:11) g (position 36:10 36:11))))))
+    (expression-stmt (position 37:5 37:24)
+      (invocation (position 37:5 37:23) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (index-based-access (position 37:16 37:22)
+          (field-based-access (position 37:16 37:19) t (position 37:18 37:19)
+            (simple-var-ref (position 37:16 37:17) g (position 37:16 37:17)))
+          (literal (position 37:20 37:21) 1)))))
+  )
+)
+(show
+  (bb0 () ()
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) t (position 31:16 31:17)))))
+  )
+)

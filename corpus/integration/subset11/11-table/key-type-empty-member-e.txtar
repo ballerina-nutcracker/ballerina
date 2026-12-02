@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "x"
+  --> key-type-empty-member-e.bal:31:11
+   |
+31 |     _ = t["x"]; // @error
+   |           ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "x"
+  --> key-type-empty-member-e.bal:33:19
+   |
+33 |     _ = g.members["x"]; // @error
+   |                   ^^^
