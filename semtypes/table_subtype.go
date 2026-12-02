@@ -16,6 +16,8 @@
 
 package semtypes
 
+import "slices"
+
 // A table type is a list BDD relabelled as btTable. Each atom is the 3-tuple
 // [row[], keyConstraint, keySequence]:
 //   - keyConstraint is a list, so that a keyless table is not empty and belongs to every key<K>:
@@ -126,7 +128,22 @@ func TableKeyConstraint(cx Context, t SemType) SemType {
 // TableKeySequence returns the field names when every table in t has the same, definite key
 // sequence (a tuple of string singletons); ok is false otherwise. Keyless gives ([], true).
 func TableKeySequence(cx Context, t SemType) (fields []string, ok bool) {
-	return keySequenceFields(cx, tableTupleMember(cx, t, tableKeySequenceIndex))
+	if fields, ok := keySequenceFields(cx, tableTupleMember(cx, t, tableKeySequenceIndex)); ok {
+		return fields, true
+	}
+	// The key sequences of separately defined tables are distinct list atoms, even when they are equal.
+	alternatives := TableAlternatives(cx, t)
+	if len(alternatives) < 2 {
+		return nil, false
+	}
+	for i, alt := range alternatives {
+		altFields, ok := keySequenceFields(cx, tableTupleMember(cx, alt, tableKeySequenceIndex))
+		if !ok || (i > 0 && !slices.Equal(altFields, fields)) {
+			return nil, false
+		}
+		fields = altFields
+	}
+	return fields, true
 }
 
 func keySequenceFields(cx Context, keySequence SemType) ([]string, bool) {

@@ -1,0 +1,9 @@
+-- stdout --
+[[],[{"id":1,"name":"a"}]]
+true
+false
+true
+[[],[]]
+true
+[[],0]
+-- stderr --

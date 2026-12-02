@@ -17,6 +17,8 @@
 package semtypes
 
 import (
+	"slices"
+
 	"github.com/ballerina-nutcracker/ballerina/decimal"
 )
 
@@ -47,9 +49,13 @@ type ListFiller struct {
 	Readonly bool
 }
 
-// TableFiller represents empty table of type Type
+// TableFiller represents an empty table of type Type
 type TableFiller struct {
+	// Type is the inherent type of the empty table: table<row> key(KeySequence), intersected with the filled type.
 	Type SemType
+	// KeySequence is the filled type's key sequence when it is definite, and empty (keyless) otherwise.
+	KeySequence []string
+	Readonly    bool
 }
 
 // ObjectFiller represents object of type Type
@@ -119,7 +125,7 @@ func FillerValue(cx Context, t SemType) (Filler, bool) {
 	case mappingBits:
 		return mappingFiller(cx, t)
 	case tableBits:
-		return TableFiller{Type: t}, true
+		return tableFiller(cx, t)
 	case objectBits:
 		return objectFiller(cx, t)
 	case streamBits:
@@ -129,6 +135,39 @@ func FillerValue(cx Context, t SemType) (Filler, bool) {
 	default:
 		return nil, false
 	}
+}
+
+// tableFiller returns an empty table whose inherent type is table<TableRowType(t)> key(ks) ∩ t, where ks is t's key
+// sequence when definite and empty otherwise. t has no filler when that intersection is empty (spec 5.9.1), or when
+// t is a union of tables, none containing the others, one of which has a key: the spec does not settle that case and,
+// like jBallerina, it has none.
+func tableFiller(cx Context, t SemType) (Filler, bool) {
+	if alternatives := TableAlternatives(cx, t); len(alternatives) > 1 &&
+		!slices.ContainsFunc(alternatives, func(alt SemType) bool { return IsSubtype(cx, t, alt) }) &&
+		slices.ContainsFunc(alternatives, func(alt SemType) bool { return tableHasKey(cx, alt) }) {
+		return nil, false
+	}
+	keySequence, definite := TableKeySequence(cx, t)
+	if !definite {
+		keySequence = []string{}
+	}
+	ty := TableContainingKeySpecifier(cx, TableRowType(cx, t), keySequence)
+	if IsSubtype(cx, t, ValReadonly) {
+		ty = Intersect(ty, ValReadonly)
+	}
+	if !IsSubtype(cx, ty, t) {
+		ty = Intersect(ty, t)
+		if IsEmpty(cx, ty) {
+			return nil, false
+		}
+	}
+	return TableFiller{Type: ty, KeySequence: keySequence, Readonly: IsSubtype(cx, ty, ValReadonly)}, true
+}
+
+// tableHasKey reports whether t has a key specifier with key fields or a key constraint.
+func tableHasKey(cx Context, t SemType) bool {
+	keyConstraint := TableKeyConstraint(cx, t)
+	return !IsNever(keyConstraint) && !IsSubtype(cx, Val, keyConstraint)
 }
 
 func xmlFiller(cx Context, t SemType) (Filler, bool) {
