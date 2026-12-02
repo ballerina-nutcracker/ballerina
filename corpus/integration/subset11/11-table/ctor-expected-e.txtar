@@ -12,11 +12,11 @@ error[SEMANTIC_ERROR]: incompatible table type: expected table<{| code: string, 
 42 |     return table key(id) [{id: 1, code: "x", name: "a"}]; // @error
    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-error[SEMANTIC_ERROR]: key field 'missing' is not a field of the row type
-  --> ctor-expected-e.bal:50:12
+error[SEMANTIC_ERROR]: key field 'missing' must be a specific field with a constant expression value
+  --> ctor-expected-e.bal:50:32
    |
 50 |     return table key(missing) [{id: 1, code: "x", name: "a"}]; // @error
-   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 error[SEMANTIC_ERROR]: key field 'name' must be readonly
   --> ctor-expected-e.bal:46:12
