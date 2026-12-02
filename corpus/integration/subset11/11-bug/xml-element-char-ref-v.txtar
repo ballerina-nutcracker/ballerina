@@ -1,0 +1,5 @@
+-- stdout --
+<e>A&lt;</e>
+<e>A&amp;</e>
+B>"'
+-- stderr --
