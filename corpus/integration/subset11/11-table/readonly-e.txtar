@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected readonly&[string...], got [string...]
+  --> readonly-e.bal:30:44
+   |
+30 |     return table [{id: 2, name: "b", tags: tags}]; // @error
+   |                                            ^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected readonly&table<{| id: int, name: string, tags: [string...], never... |}> key(id), got table<{| id: int, name: string, tags: [string...], never... |}> key(id)
+  --> readonly-e.bal:26:12
+   |
+26 |     return m; // @error
+   |            ^

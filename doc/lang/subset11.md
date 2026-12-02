@@ -94,6 +94,8 @@
   - A record field default or a non-const annotation value that is a constant expression and has a computed key naming a field already supplied, such as `map<int> m = {"a": 1, ["a"]: 2}`, is a compile error (duplicate key), even if every use supplies the field
     - When folding the mapping encounters a field expression or an omitted field default that requires runtime evaluation, the value is evaluated at runtime and the later computed field wins
   - A record field default that is a constant expression and constructs a record whose defaults lead back to it without supplying the field, such as `R? next = {}` in `R`, is a compile error even if every construction supplies the field
+- [Table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr)
+  - See [Tables](#tables) for restrictions
 - [XML template expression](https://ballerina.io/spec/lang/master/#xml-template-expr)
   - Supports interpolation in XML content and attributes
   - XML sequence interpolation from a query result is not supported
@@ -165,6 +167,7 @@ These are intentional departures from the [language specification](https://balle
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
 - A [lock statement](https://ballerina.io/spec/lang/master/#lock-stmt) must have exactly one restricted variable (spec allows for none).
+- A [table type descriptor](https://ballerina.io/spec/lang/master/#table-type-descriptor) `table<R> key<K>` takes `K` as the key type, as §5.4.3 defines it, so `key<[T]>` differs from `key<T>` and does not contain a table with a single key field of type `T`; jBallerina treats `key<[T]>` as `key<T>` and `key<[]>` as having no key constraint.
 
 # Subset restrictions
 
@@ -362,6 +365,14 @@ These are intentional departures from the [language specification](https://balle
   - `value:fromJsonWithType`
   - `value:toString` and `value:toBalString`
   - `xml:iterator`, `xml:length`, `xml:getName`, `xml:setName`, `xml:getAttributes`, `xml:getChildren`, `xml:setChildren`, `xml:getDescendants`, `xml:data`, `xml:getTarget`, `xml:getContent`, `xml:strip`, `xml:elements`, `xml:children`, `xml:elementChildren`, `xml:text`, `xml:get`, `xml:slice`, `xml:map`, `xml:forEach` and `xml:filter`
+
+## Tables
+
+- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) requires a contextually expected type
+- Query expressions that construct or iterate tables are not supported
+- Constants of table type, and table constructors in constant expressions, are not supported
+- `value:cloneWithType` and `value:fromJsonWithType` do not support table values
+- A key specifier `key(...)` on a table whose row type is defined recursively through that table type is not supported
 
 ## Object/class definitions
 

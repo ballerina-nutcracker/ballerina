@@ -1,0 +1,172 @@
+-- table-kinds-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+// Malformed table type descriptors and table constructors are recovered as bad nodes.
+type MissingRow table<>; // @error
+type MissingKeyOpen table<record {| readonly int a; |}> key a; // @error
+type MissingKeyComma table<record {| readonly int a; readonly int b; |}> key(a b); // @error
+type MissingKeyType table<record {| readonly int a; |}> key<>; // @error
+type BadKeyField table<record {| readonly int a; |}> key(1); // @error
+
+public function main() {
+    var a = table key(id [{id: 1}]; // @error
+    var b = table key(1) [{id: 1}]; // @error
+    var c = table [{id: 1}, 2]; // @error
+    var d = table key() [{id: 1} {id: 2}]; // @error
+}
+-- ast --
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (type-definition (position 1:1 19:1) MissingRow (position 18:6 18:17)
+    (table-type (position 18:17 18:24)
+      (bad-type simple-reference (position 18:23 18:23))))
+  (type-definition (position 19:1 20:1) MissingKeyOpen (position 19:6 19:21)
+    (table-type (position 19:21 19:62)
+      (record-type (position 19:27 19:55)
+        (field (position 19:37 19:53) a readonly
+          (value-type (position 19:46 19:50) int)))
+      (key-specifier a)))
+  (type-definition (position 20:1 21:1) MissingKeyComma (position 20:6 20:22)
+    (table-type (position 20:22 20:82)
+      (record-type (position 20:28 20:72)
+        (field (position 20:38 20:54) a readonly
+          (value-type (position 20:47 20:51) int))
+        (field (position 20:54 20:70) b readonly
+          (value-type (position 20:63 20:67) int)))
+      (key-specifier a b)))
+  (type-definition (position 21:1 22:1) MissingKeyType (position 21:6 21:21)
+    (table-type (position 21:21 21:62)
+      (record-type (position 21:27 21:55)
+        (field (position 21:37 21:53) a readonly
+          (value-type (position 21:46 21:50) int)))
+      (key-constraint
+        (bad-type simple-reference (position 21:61 21:61)))))
+  (type-definition (position 22:1 23:1) BadKeyField (position 22:6 22:18)
+    (bad-type table (position 22:18 22:60) (tokens ("table" 22:18 22:23) ("<" 22:23 22:24) ("record" 22:24 22:30) ("{|" 22:31 22:33) ("readonly" 22:34 22:42) ("int" 22:43 22:46) (";" 22:48 22:49) ("|}" 22:50 22:52) (">" 22:52 22:53) ("key" 22:54 22:57) ("(" 22:57 22:58) (")" 22:59 22:60))))
+  (function (position 23:1 30:1) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:1)
+      (var-def (position 25:1 26:1)
+        (variable (position 25:1 26:1) a (position 25:9 25:11) (expr
+          (table-constructor-expr (position 25:13 25:35)
+            (key-specifier id)
+            (mapping-constructor-expr (position 25:27 25:34)
+              (key-value (position 25:28 25:33)
+                (key (position 25:28 25:30)
+                  (literal (position 25:28 25:30) id))
+                (literal (position 25:32 25:33) 1)))))))
+      (var-def (position 26:1 27:1)
+        (variable (position 26:1 27:1) b (position 26:9 26:11) (expr
+          (bad-expr-or-action table-constructor (position 26:13 26:35) (tokens ("table" 26:13 26:18) ("key" 26:19 26:22) ("(" 26:22 26:23) (")" 26:24 26:25) ("[" 26:26 26:27) ("{" 26:27 26:28) (":" 26:30 26:31) ("}" 26:33 26:34) ("]" 26:34 26:35))))))
+      (var-def (position 27:1 28:1)
+        (variable (position 27:1 28:1) c (position 27:9 27:11) (expr
+          (table-constructor-expr (position 27:13 27:31)
+            (mapping-constructor-expr (position 27:20 27:27)
+              (key-value (position 27:21 27:26)
+                (key (position 27:21 27:23)
+                  (literal (position 27:21 27:23) id))
+                (literal (position 27:25 27:26) 1)))
+            (mapping-constructor-expr (position 27:29 27:30)
+              (mapping-spread-field (position 27:29 27:30)
+                (literal (position 27:29 27:30) 2)))))))
+      (var-def (position 28:1 29:1)
+        (variable (position 28:1 29:1) d (position 28:9 28:11) (expr
+          (table-constructor-expr (position 28:13 28:42)
+            (key-specifier)
+            (mapping-constructor-expr (position 28:26 28:34)
+              (key-value (position 28:27 28:32)
+                (key (position 28:27 28:29)
+                  (literal (position 28:27 28:29) id))
+                (literal (position 28:31 28:32) 1)))
+            (mapping-constructor-expr (position 28:34 28:41)
+              (key-value (position 28:35 28:40)
+                (key (position 28:35 28:37)
+                  (literal (position 28:35 28:37) id))
+                (literal (position 28:39 28:40) 2))))))))))
+-- stderr --
+error[SYNTAX_ERROR]: invalid token
+  --> table-kinds-e.bal:22:58
+   |
+22 | type BadKeyField table<record {| readonly int a; |}> key(1); // @error
+   |                                                          ^^
+
+error[SYNTAX_ERROR]: invalid token
+  --> table-kinds-e.bal:26:23
+   |
+26 |     var b = table key(1) [{id: 1}]; // @error
+   |                       ^^^
+
+error[SYNTAX_ERROR]: missing close brace token
+  --> table-kinds-e.bal:27:30
+   |
+27 |     var c = table [{id: 1}, 2]; // @error
+   |
+
+error[SYNTAX_ERROR]: missing close paren token
+  --> table-kinds-e.bal:19:62
+   |
+19 | type MissingKeyOpen table<record {| readonly int a; |}> key a; // @error
+   |
+
+error[SYNTAX_ERROR]: missing close paren token
+  --> table-kinds-e.bal:25:26
+   |
+25 |     var a = table key(id [{id: 1}]; // @error
+   |
+
+error[SYNTAX_ERROR]: missing comma token
+  --> table-kinds-e.bal:20:80
+   |
+20 | type MissingKeyComma table<record {| readonly int a; readonly int b; |}> key(a b); // @error
+   |
+
+error[SYNTAX_ERROR]: missing comma token
+  --> table-kinds-e.bal:28:34
+   |
+28 |     var d = table key() [{id: 1} {id: 2}]; // @error
+   |
+
+error[SYNTAX_ERROR]: missing ellipsis token
+  --> table-kinds-e.bal:27:29
+   |
+27 |     var c = table [{id: 1}, 2]; // @error
+   |
+
+error[SYNTAX_ERROR]: missing open brace token
+  --> table-kinds-e.bal:27:29
+   |
+27 |     var c = table [{id: 1}, 2]; // @error
+   |
+
+error[SYNTAX_ERROR]: missing open paren token
+  --> table-kinds-e.bal:19:61
+   |
+19 | type MissingKeyOpen table<record {| readonly int a; |}> key a; // @error
+   |
+
+error[SYNTAX_ERROR]: missing type desc
+  --> table-kinds-e.bal:18:23
+   |
+18 | type MissingRow table<>; // @error
+   |
+
+error[SYNTAX_ERROR]: missing type desc
+  --> table-kinds-e.bal:21:61
+   |
+21 | type MissingKeyType table<record {| readonly int a; |}> key<>; // @error
+   |

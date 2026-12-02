@@ -218,6 +218,8 @@ func (p *PrettyPrinter) PrintInstruction(instruction BIRInstruction) string {
 		return p.PrintNewArray(instruction)
 	case *NewMap:
 		return p.PrintNewMap(instruction)
+	case *NewTable:
+		return p.PrintNewTable(instruction)
 	case *NewError:
 		return p.PrintNewError(instruction)
 	case *TypeCast:
@@ -312,6 +314,14 @@ func (p *PrettyPrinter) PrintNewArray(array *NewArray) string {
 		values.WriteString(p.PrintOperand(*v))
 	}
 	return fmt.Sprintf("%s = newArray %s[%s]{%s}", p.PrintOperand(*array.LhsOp), p.PrintSemType(array.Type), p.PrintOperand(*array.SizeOp), values.String())
+}
+
+func (p *PrettyPrinter) PrintNewTable(t *NewTable) string {
+	rows := make([]string, len(t.Rows))
+	for i, row := range t.Rows {
+		rows[i] = p.PrintOperand(*row)
+	}
+	return fmt.Sprintf("%s = %s %s [%s]", p.PrintOperand(*t.LhsOp), p.PrintInstructionKind(t.Kind), p.PrintSemType(t.Type), strings.Join(rows, ", "))
 }
 
 func (p *PrettyPrinter) PrintNewMap(m *NewMap) string {
@@ -691,6 +701,8 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "fpLoad"
 	case InstructionKindMethodValueLoad:
 		return "methodValueLoad"
+	case InstructionKindNewGenericTable:
+		return "newGenericTable"
 	case InstructionKindNewXMLElement:
 		return "newXMLElement"
 	case InstructionKindNewXMLText:
