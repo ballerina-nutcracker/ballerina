@@ -1,0 +1,135 @@
+-- regexp-template-following-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+final string:RegExp A = re `a+`; // @error
+final string:RegExp B = re `b+`; // @error
+
+public function main() {
+    string:RegExp a = re `abc`; // @error
+    int x = 1;
+    string:RegExp b = re `[a-z]+`; // @error
+    int y = x + 1;
+    string s = "b";
+    string:RegExp c = re `a${s}c`; // @error
+    string t = string `x${y}y`;
+}
+-- ast --
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (variable (position 1:1 18:1) A (position 17:21 17:23) (type
+    (user-defined-type (position 17:7 17:21) string (position 17:7 17:13) RegExp (position 17:14 17:21))) (expr
+    (bad-expr-or-action template (position 17:25 17:32) (tokens ("re" 17:25 17:27) ("`" 17:28 17:29) ("`" 17:31 17:32)))))
+  (variable (position 18:1 19:1) B (position 18:21 18:23) (type
+    (user-defined-type (position 18:7 18:21) string (position 18:7 18:13) RegExp (position 18:14 18:21))) (expr
+    (bad-expr-or-action template (position 18:25 18:32) (tokens ("re" 18:25 18:27) ("`" 18:28 18:29) ("`" 18:31 18:32)))))
+  (function (position 19:1 29:1) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 29:1)
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) a (position 21:19 21:21) (type
+          (user-defined-type (position 21:1 21:19) string (position 21:1 21:11) RegExp (position 21:12 21:19))) (expr
+          (bad-expr-or-action template (position 21:23 21:31) (tokens ("re" 21:23 21:25) ("`" 21:26 21:27) ("`" 21:30 21:31))))))
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) x (position 22:9 22:11) (type
+          (value-type (position 22:1 22:9) int)) (expr
+          (literal (position 22:13 22:14) 1))))
+      (var-def (position 23:1 24:1)
+        (variable (position 23:1 24:1) b (position 23:19 23:21) (type
+          (user-defined-type (position 23:1 23:19) string (position 23:1 23:11) RegExp (position 23:12 23:19))) (expr
+          (bad-expr-or-action template (position 23:23 23:34) (tokens ("re" 23:23 23:25) ("`" 23:26 23:27) ("`" 23:33 23:34))))))
+      (var-def (position 24:1 25:1)
+        (variable (position 24:1 25:1) y (position 24:9 24:11) (type
+          (value-type (position 24:1 24:9) int)) (expr
+          (binary-expr (position 24:13 24:18) +
+            (simple-var-ref (position 24:13 24:15) x (position 24:13 24:15))
+            (literal (position 24:17 24:18) 1)))))
+      (var-def (position 25:1 26:1)
+        (variable (position 25:1 26:1) s (position 25:12 25:14) (type
+          (value-type (position 25:1 25:12) string)) (expr
+          (literal (position 25:16 25:19) b))))
+      (var-def (position 26:1 27:1)
+        (variable (position 26:1 27:1) c (position 26:19 26:21) (type
+          (user-defined-type (position 26:1 26:19) string (position 26:1 26:11) RegExp (position 26:12 26:19))) (expr
+          (bad-expr-or-action template (position 26:23 26:34) (tokens ("re" 26:23 26:25) ("`" 26:26 26:27) ("${" 26:28 26:30) ("}" 26:31 26:32) ("`" 26:33 26:34))))))
+      (var-def (position 27:1 28:1)
+        (variable (position 27:1 28:1) t (position 27:12 27:14) (type
+          (value-type (position 27:1 27:12) string)) (expr
+          (string-template-literal (position 27:16 27:31)
+            (template-string "x")
+            (simple-var-ref (position 27:27 27:28) y (position 27:27 27:28))
+            (template-string "y"))))))))
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-following-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-following-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-following-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-following-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: Regexp parser not implemented
+ --> regexp-template-following-e.bal:1:1
+  |
+1 | // Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com). // @error the unimplemented regexp parser reports at 1:1
+  |
+
+fatal[UNIMPLEMENTED_ERROR]: unsupported template expression kind
+  --> regexp-template-following-e.bal:17:25
+   |
+17 | final string:RegExp A = re `a+`; // @error
+   |                         ^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: unsupported template expression kind
+  --> regexp-template-following-e.bal:18:25
+   |
+18 | final string:RegExp B = re `b+`; // @error
+   |                         ^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: unsupported template expression kind
+  --> regexp-template-following-e.bal:21:23
+   |
+21 |     string:RegExp a = re `abc`; // @error
+   |                       ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: unsupported template expression kind
+  --> regexp-template-following-e.bal:23:23
+   |
+23 |     string:RegExp b = re `[a-z]+`; // @error
+   |                       ^^^^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: unsupported template expression kind
+  --> regexp-template-following-e.bal:26:23
+   |
+26 |     string:RegExp c = re `a${s}c`; // @error
+   |                       ^^^^^^^^^^^
