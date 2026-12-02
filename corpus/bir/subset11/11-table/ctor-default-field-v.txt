@@ -1,0 +1,88 @@
+module $anon.. v 0.0.0;
+modTable  table<{| id: int, s: string, never... |}> key(id);
+withDefault(table<{| id: int, n: int, never... |}>) -> nil{
+  bb0 {
+    %2 = println(p) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = fp $anon/.:$default$4
+    $desugar$0 = %1;
+    %3 = ConstantLoad id
+    %4 = ConstantLoad 1
+    %5 = newMap {| id: int, next: int, never... |}{%3=%4} defaults{next=$anon/.:$default$4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 2
+    %8 = ConstantLoad next
+    %9 = ConstantLoad 6
+    %10 = newMap {| id: int, next: int, never... |}{%6=%7, %8=%9} defaults{next=$anon/.:$default$4}
+    %11 = newGenericTable table<{| id: int, next: int, never... |}> key(id) [%5, %10]
+    t = %11;
+    %13 = println(t) -> bb1;
+  }
+  bb1 {
+    %14 = ConstantLoad t
+    %15 = ConstantLoad id
+    %16 = ConstantLoad 1
+    %17 = newMap {| id: int, next: int, never... |}{%15=%16} defaults{next=$anon/.:$default$0}
+    %18 = newGenericTable table<{| id: int, next: int, never... |}> key(id) [%17]
+    %19 = newMap {| t: table<{| id: int, next: int, never... |}> key(id), never... |}{%14=%18}
+    o = %19;
+    %21 = println(o) -> bb2;
+  }
+  bb2 {
+    %22 = println(modTable) -> bb3;
+  }
+  bb3 {
+    %23 = $default$3() -> bb4;
+  }
+  bb4 {
+    $desugar$1 = %23;
+    %25 = withDefault($desugar$1) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}
+$default$0() -> int{
+  bb0 {
+    %1 = ConstantLoad 7
+    %0 = %1;
+    return;
+  }
+}
+$default$1() -> string{
+  bb0 {
+    %1 = ConstantLoad m
+    %0 = %1;
+    return;
+  }
+}
+$default$2() -> int{
+  bb0 {
+    %1 = ConstantLoad 9
+    %0 = %1;
+    return;
+  }
+}
+$default$3() -> table<{| id: int, n: int, never... |}>{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 4
+    %3 = newMap {| id: int, n: int, never... |}{%1=%2} defaults{n=$anon/.:$default$2}
+    %4 = newGenericTable table<{| id: int, n: int, never... |}> key() [%3]
+    %0 = %4;
+    return;
+  }
+}
+$default$4() -> int{
+  bb0 {
+    %1 = ConstantLoad 5
+    %0 = %1;
+    return;
+  }
+}

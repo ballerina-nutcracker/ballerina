@@ -3,7 +3,7 @@ main() -> nil{
   bb0 {
     %1 = ConstantLoad hours
     %2 = ConstantLoad 0
-    %3 = newMap {| hours: int, minutes: int, nil|boolean|int|float|decimal|string|regexp|readonly&[anydata...]|readonly&{| anydata... |}|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>... |}{%1=%2}
+    %3 = newMap {| hours: int, minutes: int, nil|boolean|int|float|decimal|string|regexp|readonly&[anydata...]|readonly&{| anydata... |}|readonly&table<{| anydata... |}>|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>... |}{%1=%2}
     z = %3;
     %5 = println(z) -> bb1;
   }

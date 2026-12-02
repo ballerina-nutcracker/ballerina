@@ -1,0 +1,30 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad name
+    %4 = ConstantLoad a
+    %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
+    %6 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5]
+    t = %6;
+    %9 = ConstantLoad typedesc
+    %10 = cloneWithType(t,%9) -> bb1;
+  }
+  bb1 {
+    %11 = %10 is error
+    %11 ? bb2 : bb3;
+  }
+  bb2 {
+    panic %10;
+  }
+  bb3 {
+    %8 = %10;
+    GOTO bb4;
+  }
+  bb4 {
+    u = %8;
+    %13 = u;
+    return;
+  }
+}

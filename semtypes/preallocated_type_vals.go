@@ -81,7 +81,7 @@ func buildJSON(env Env) SemType {
 func buildAnydata(env Env) SemType {
 	listDef := &ListDefinition{}
 	mapDef := &MappingDefinition{}
-	tableTy := tableContainingDefault(env, mapDef.GetSemType(env))
+	tableTy := TableContaining(env, mapDef.GetSemType(env))
 	ad := Union(Union(SimpleOrString, Union(XML, Union(Regexp, tableTy))),
 		Union(listDef.GetSemType(env), mapDef.GetSemType(env)))
 	listDef.Define(env, nil, ListRest(ad))
@@ -92,7 +92,7 @@ func buildAnydata(env Env) SemType {
 func buildCloneable(env Env) SemType {
 	listDef := &ListDefinition{}
 	mapDef := &MappingDefinition{}
-	tableTy := tableContainingDefault(env, mapDef.GetSemType(env))
+	tableTy := TableContaining(env, mapDef.GetSemType(env))
 	c := Union(ValReadonly, Union(XML, Union(listDef.GetSemType(env), Union(tableTy,
 		mapDef.GetSemType(env)))))
 	listDef.Define(env, nil, ListRest(c))

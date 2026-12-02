@@ -166,6 +166,13 @@ func setMappingConstructorInherentType(t typeResolver, node *ast.BLangMappingCon
 	node.FieldDefaults = defaults
 }
 
+func setTableConstructorKeySequence(t typeResolver, node *ast.BLangTableConstructorExpr, keySequence []string) {
+	if t.isEphemeral() {
+		return
+	}
+	node.KeySequence = keySequence
+}
+
 func setListConstructorInherentType(t typeResolver, node *ast.BLangListConstructorExpr, atom semtypes.ListAtomicType, spreadMembers []bool) {
 	if t.isEphemeral() {
 		return

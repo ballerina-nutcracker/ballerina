@@ -1,0 +1,65 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad name
+    %4 = ConstantLoad b
+    %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 1
+    %8 = ConstantLoad name
+    %9 = ConstantLoad a
+    %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
+    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    a = %11;
+    %13 = println(a) -> bb1;
+  }
+  bb1 {
+    %14 = ConstantLoad id
+    %15 = ConstantLoad 1
+    %16 = ConstantLoad name
+    %17 = ConstantLoad a
+    %18 = newMap {| id: int, name: string, never... |}{%14=%15, %16=%17}
+    %19 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%18]
+    b = %19;
+    %21 = println(b) -> bb2;
+  }
+  bb2 {
+    %22 = ConstantLoad id
+    %23 = ConstantLoad 3
+    %24 = ConstantLoad name
+    %25 = ConstantLoad c
+    %26 = newMap {| id: int, name: string, never... |}{%22=%23, %24=%25}
+    %27 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%26]
+    c = %27;
+    %29 = println(c) -> bb3;
+  }
+  bb3 {
+    %30 = ConstantLoad id
+    %31 = ConstantLoad 1
+    %32 = ConstantLoad code
+    %33 = ConstantLoad x
+    %34 = ConstantLoad name
+    %35 = ConstantLoad p
+    %36 = newMap {| code: string, id: int, name: string, never... |}{%30=%31, %32=%33, %34=%35}
+    %37 = ConstantLoad id
+    %38 = ConstantLoad 1
+    %39 = ConstantLoad code
+    %40 = ConstantLoad y
+    %41 = ConstantLoad name
+    %42 = ConstantLoad q
+    %43 = newMap {| code: string, id: int, name: string, never... |}{%37=%38, %39=%40, %41=%42}
+    %44 = newGenericTable table<{| code: string, id: int, name: string, never... |}> key(id, code) [%36, %43]
+    d = %44;
+    %46 = println(d) -> bb4;
+  }
+  bb4 {
+    %47 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    e = %47;
+    %49 = println(e) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

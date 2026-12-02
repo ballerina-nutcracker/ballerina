@@ -26,7 +26,6 @@ function expressions() {
     any j = base16 `gg`; // @error
     any k = transactional; // @error
     any raw = `hello ${value}`; // @error
-    any l = table [{key: 1}]; // @error
     any query = table from var x in [1] select x; // @error
     any prompt = natural {say hello}; // @error
     any conditional = flag ? first second; // @error
@@ -38,10 +37,10 @@ function defaults(typedesc<any> t = <,>) {} // @error
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 1:1 36:1) expressions (position 17:10 17:21) () (
+  (function (position 1:1 35:1) expressions (position 17:10 17:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 17:24 36:1)
+    (block-function-body (position 17:24 35:1)
       (var-def (position 18:1 19:1)
         (variable (position 18:1 19:1) a (position 18:9 18:11) (type
           (value-type (position 18:1 18:9) any)) (expr
@@ -102,52 +101,48 @@ function defaults(typedesc<any> t = <,>) {} // @error
           (value-type (position 27:1 27:9) any)) (expr
           (bad-expr-or-action template (position 27:15 27:31) (tokens ("`" 27:15 27:16) ("${" 27:22 27:24) ("}" 27:29 27:30) ("`" 27:30 27:31))))))
       (var-def (position 28:1 29:1)
-        (variable (position 28:1 29:1) l (position 28:9 28:11) (type
+        (variable (position 28:1 29:1) query (position 28:9 28:15) (type
           (value-type (position 28:1 28:9) any)) (expr
-          (bad-expr-or-action table-constructor (position 28:13 28:29) (tokens ("table" 28:13 28:18) ("[" 28:19 28:20) ("{" 28:20 28:21) (":" 28:24 28:25) ("}" 28:27 28:28) ("]" 28:28 28:29))))))
+          (bad-expr-or-action query (position 28:17 28:49) (tokens ("table" 28:17 28:22) ("from" 28:23 28:27) ("var" 28:28 28:31) ("in" 28:34 28:36) ("[" 28:37 28:38) ("]" 28:39 28:40) ("select" 28:41 28:47))))))
       (var-def (position 29:1 30:1)
-        (variable (position 29:1 30:1) query (position 29:9 29:15) (type
+        (variable (position 29:1 30:1) prompt (position 29:9 29:16) (type
           (value-type (position 29:1 29:9) any)) (expr
-          (bad-expr-or-action query (position 29:17 29:49) (tokens ("table" 29:17 29:22) ("from" 29:23 29:27) ("var" 29:28 29:31) ("in" 29:34 29:36) ("[" 29:37 29:38) ("]" 29:39 29:40) ("select" 29:41 29:47))))))
+          (bad-expr-or-action natural (position 29:18 29:37) (tokens ("natural" 29:18 29:25) ("{" 29:26 29:27) ("}" 29:36 29:37))))))
       (var-def (position 30:1 31:1)
-        (variable (position 30:1 31:1) prompt (position 30:9 30:16) (type
+        (variable (position 30:1 31:1) conditional (position 30:9 30:21) (type
           (value-type (position 30:1 30:9) any)) (expr
-          (bad-expr-or-action natural (position 30:18 30:37) (tokens ("natural" 30:18 30:25) ("{" 30:26 30:27) ("}" 30:36 30:37))))))
+          (ternary-expr (position 30:23 30:42)
+            (simple-var-ref (position 30:23 30:28) flag (position 30:23 30:28))
+            (simple-var-ref (position 30:30 30:36) first (position 30:30 30:36))
+            (simple-var-ref (position 30:36 30:42) second (position 30:36 30:42))))))
       (var-def (position 31:1 32:1)
-        (variable (position 31:1 32:1) conditional (position 31:9 31:21) (type
+        (variable (position 31:1 32:1) filter (position 31:9 31:16) (type
           (value-type (position 31:1 31:9) any)) (expr
-          (ternary-expr (position 31:23 31:42)
-            (simple-var-ref (position 31:23 31:28) flag (position 31:23 31:28))
-            (simple-var-ref (position 31:30 31:36) first (position 31:30 31:36))
-            (simple-var-ref (position 31:36 31:42) second (position 31:36 31:42))))))
+          (xml-filter-expression (position 31:18 31:28)
+            (simple-var-ref (position 31:18 31:22) data (position 31:18 31:22))
+            (xml-name-pattern-identifier item (position 31:24 31:28))))))
       (var-def (position 32:1 33:1)
-        (variable (position 32:1 33:1) filter (position 32:9 32:16) (type
+        (variable (position 32:1 33:1) step (position 32:9 32:14) (type
           (value-type (position 32:1 32:9) any)) (expr
-          (xml-filter-expression (position 32:18 32:28)
-            (simple-var-ref (position 32:18 32:22) data (position 32:18 32:22))
-            (xml-name-pattern-identifier item (position 32:24 32:28))))))
+          (xml-step-expression (position 32:16 32:33)
+            (simple-var-ref (position 32:16 32:20) data (position 32:16 32:20))
+            (xml-step-element-children (position 32:20 32:27)
+              (xml-name-pattern-identifier item (position 32:22 32:26)))
+            (xml-step-method-call-extend (position 32:27 32:33) invocation (position 32:27 32:33) foo (position 32:28 32:31)
+              (literal (position 32:32 32:33) 1))))))
       (var-def (position 33:1 34:1)
-        (variable (position 33:1 34:1) step (position 33:9 33:14) (type
+        (variable (position 33:1 34:1) n (position 33:9 33:11) (type
           (value-type (position 33:1 33:9) any)) (expr
-          (xml-step-expression (position 33:16 33:33)
-            (simple-var-ref (position 33:16 33:20) data (position 33:16 33:20))
-            (xml-step-element-children (position 33:20 33:27)
-              (xml-name-pattern-identifier item (position 33:22 33:26)))
-            (xml-step-method-call-extend (position 33:27 33:33) invocation (position 33:27 33:33) foo (position 33:28 33:31)
-              (literal (position 33:32 33:33) 1))))))
-      (var-def (position 34:1 35:1)
-        (variable (position 34:1 35:1) n (position 34:9 34:11) (type
-          (value-type (position 34:1 34:9) any)) (expr
-          (bad-expr-or-action implicit-anonymous-function (position 34:13 34:23) (tokens ("(" 34:13 34:14) (")" 34:17 34:18) ("=>" 34:19 34:21))))))))
-  (function (position 36:1 37:1) defaults (position 36:10 36:18) (
-    (variable (position 36:19 36:40) t (position 36:33 36:35) (type
-      (constrained-type (position 36:19 36:33)
-        (value-type (position 36:19 36:33) typedesc)
-        (value-type (position 36:28 36:31) any))) (expr
-      (bad-expr-or-action inferred-typedesc-default (position 36:37 36:40) (tokens ("<" 36:37 36:38) (">" 36:39 36:40)))))) (
+          (bad-expr-or-action implicit-anonymous-function (position 33:13 33:23) (tokens ("(" 33:13 33:14) (")" 33:17 33:18) ("=>" 33:19 33:21))))))))
+  (function (position 35:1 36:1) defaults (position 35:10 35:18) (
+    (variable (position 35:19 35:40) t (position 35:33 35:35) (type
+      (constrained-type (position 35:19 35:33)
+        (value-type (position 35:19 35:33) typedesc)
+        (value-type (position 35:28 35:31) any))) (expr
+      (bad-expr-or-action inferred-typedesc-default (position 35:37 35:40) (tokens ("<" 35:37 35:38) (">" 35:39 35:40)))))) (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 36:42 37:1))))
+    (block-function-body (position 35:42 36:1))))
 -- stderr --
 error[SYNTAX_ERROR]: invalid base16 content in byte array literal
   --> bad-expression-kinds-e.bal:25:21
@@ -156,15 +151,15 @@ error[SYNTAX_ERROR]: invalid base16 content in byte array literal
    |                     ^^
 
 error[SYNTAX_ERROR]: invalid param list in infer anonymous function expr
-  --> bad-expression-kinds-e.bal:34:13
+  --> bad-expression-kinds-e.bal:33:13
    |
-34 |     any n = (x y) => x; // @error
+33 |     any n = (x y) => x; // @error
    |             ^^^^
 
 error[SYNTAX_ERROR]: invalid token
-  --> bad-expression-kinds-e.bal:36:38
+  --> bad-expression-kinds-e.bal:35:38
    |
-36 | function defaults(typedesc<any> t = <,>) {} // @error
+35 | function defaults(typedesc<any> t = <,>) {} // @error
    |                                      ^^
 
 error[SYNTAX_ERROR]: missing close bracket token
@@ -192,21 +187,21 @@ error[SYNTAX_ERROR]: missing close paren token
    |
 
 error[SYNTAX_ERROR]: missing close paren token
-  --> bad-expression-kinds-e.bal:29:23
+  --> bad-expression-kinds-e.bal:28:23
    |
-29 |     any query = table from var x in [1] select x; // @error
+28 |     any query = table from var x in [1] select x; // @error
    |
 
 error[SYNTAX_ERROR]: missing close paren token
-  --> bad-expression-kinds-e.bal:33:33
+  --> bad-expression-kinds-e.bal:32:33
    |
-33 |     any step = data/<item>.foo(1; // @error
+32 |     any step = data/<item>.foo(1; // @error
    |
 
 error[SYNTAX_ERROR]: missing colon token
-  --> bad-expression-kinds-e.bal:31:36
+  --> bad-expression-kinds-e.bal:30:36
    |
-31 |     any conditional = flag ? first second; // @error
+30 |     any conditional = flag ? first second; // @error
    |
 
 error[SYNTAX_ERROR]: missing comma token
@@ -228,27 +223,27 @@ error[SYNTAX_ERROR]: missing gt token
    |
 
 error[SYNTAX_ERROR]: missing gt token
-  --> bad-expression-kinds-e.bal:32:28
+  --> bad-expression-kinds-e.bal:31:28
    |
-32 |     any filter = data.<item; // @error
+31 |     any filter = data.<item; // @error
    |
 
 error[SYNTAX_ERROR]: missing key keyword
-  --> bad-expression-kinds-e.bal:29:23
+  --> bad-expression-kinds-e.bal:28:23
    |
-29 |     any query = table from var x in [1] select x; // @error
+28 |     any query = table from var x in [1] select x; // @error
    |
 
 error[SYNTAX_ERROR]: missing open paren token
-  --> bad-expression-kinds-e.bal:29:23
+  --> bad-expression-kinds-e.bal:28:23
    |
-29 |     any query = table from var x in [1] select x; // @error
+28 |     any query = table from var x in [1] select x; // @error
    |
 
 fatal[UNIMPLEMENTED_ERROR]: only map query construct type is supported for now
-  --> bad-expression-kinds-e.bal:29:17
+  --> bad-expression-kinds-e.bal:28:17
    |
-29 |     any query = table from var x in [1] select x; // @error
+28 |     any query = table from var x in [1] select x; // @error
    |                 ^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: raw templates not supported
@@ -258,16 +253,10 @@ fatal[UNIMPLEMENTED_ERROR]: raw templates not supported
    |               ^^^^^^^^^^^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: transformNaturalExpression unimplemented
-  --> bad-expression-kinds-e.bal:30:18
+  --> bad-expression-kinds-e.bal:29:18
    |
-30 |     any prompt = natural {say hello}; // @error
+29 |     any prompt = natural {say hello}; // @error
    |                  ^^^^^^^^^^^^^^^^^^^
-
-fatal[UNIMPLEMENTED_ERROR]: transformTableConstructorExpression unimplemented
-  --> bad-expression-kinds-e.bal:28:13
-   |
-28 |     any l = table [{key: 1}]; // @error
-   |             ^^^^^^^^^^^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: transformTransactionalExpression unimplemented
   --> bad-expression-kinds-e.bal:26:13

@@ -4037,11 +4037,57 @@ func (n *nodeBuilder) transformTypeCastExpression(typeCastExpression cst.Node) (
 }
 
 func (n *nodeBuilder) transformTableConstructorExpression(tableConstructorExpression cst.Node) (ast.BLangExpression, bool) {
-	if !n.expectNode(tableConstructorExpression) {
+	if !n.expectNode(tableConstructorExpression) || !n.expectToken(cst.GetTableConstructorExpressionTableKeyword(n.unit, tableConstructorExpression)) {
 		return nil, false
 	}
-	n.unimplemented("transformTableConstructorExpression unimplemented", tableConstructorExpression)
-	return nil, false
+	tableConstructor := &ast.BLangTableConstructorExpr{}
+	if keySpecifier := cst.GetTableConstructorExpressionKeySpecifier(n.unit, tableConstructorExpression); keySpecifier.IsPresent() {
+		fields, ok := n.transformKeySpecifier(keySpecifier)
+		if !ok {
+			return nil, false
+		}
+		tableConstructor.HasKeySpecifier = true
+		tableConstructor.KeySpecifier = fields
+	}
+	addRow := func(row cst.Node) bool {
+		if cst.TypeOf(row.Kind()) != cst.TypeMappingConstructorExpressionNode {
+			n.rejectNode(row, fmt.Sprintf("unexpected table row kind: %v", row.Kind()))
+			return false
+		}
+		mappingConstructor, ok := n.transformMappingConstructorExpression(row)
+		if !ok {
+			return false
+		}
+		tableConstructor.Rows = append(tableConstructor.Rows, mappingConstructor)
+		return true
+	}
+	if !n.buildDelimitedSeparatedList(tableConstructor, tableConstructorExpression,
+		cst.GetTableConstructorExpressionOpenBracket(n.unit, tableConstructorExpression),
+		cst.GetTableConstructorExpressionRows(n.unit, tableConstructorExpression),
+		cst.GetTableConstructorExpressionCloseBracket(n.unit, tableConstructorExpression), addRow) {
+		return nil, false
+	}
+	return tableConstructor, true
+}
+
+// transformKeySpecifier returns the field names of a `key(a, b)` key specifier, in order.
+func (n *nodeBuilder) transformKeySpecifier(keySpecifier cst.Node) ([]string, bool) {
+	if !n.expectNode(keySpecifier) || !n.expectToken(cst.GetKeySpecifierKeyKeyword(n.unit, keySpecifier)) ||
+		!n.expectToken(cst.GetKeySpecifierOpenParenToken(n.unit, keySpecifier)) {
+		return nil, false
+	}
+	fields := []string{}
+	for fieldName, separator := range n.unit.Separated(cst.GetKeySpecifierFieldNames(n.unit, keySpecifier)) {
+		identifier, ok := n.createBLangIdentifier(fieldName)
+		if !ok || !n.expectOptionalToken(separator) {
+			return nil, false
+		}
+		fields = append(fields, identifier.Value)
+	}
+	if !n.expectToken(cst.GetKeySpecifierCloseParenToken(n.unit, keySpecifier)) {
+		return nil, false
+	}
+	return fields, true
 }
 
 func (n *nodeBuilder) transformLetExpression(letExpression cst.Node) (ast.BLangExpression, bool) {
@@ -6810,11 +6856,40 @@ func (n *nodeBuilder) transformStreamTypeDescriptor(streamTypeDescriptorNode cst
 }
 
 func (n *nodeBuilder) transformTableTypeDescriptor(tableTypeDescriptorNode cst.Node) (ast.BType, bool) {
-	if !n.expectNode(tableTypeDescriptorNode) {
+	if !n.expectNode(tableTypeDescriptorNode) || !n.expectToken(cst.GetTableTypeDescriptorTableKeywordToken(n.unit, tableTypeDescriptorNode)) {
 		return nil, false
 	}
-	n.unimplemented("transformTableTypeDescriptor unimplemented", tableTypeDescriptorNode)
-	return nil, false
+	row, ok := n.transformTypeParameter(cst.GetTableTypeDescriptorRowTypeParameterNode(n.unit, tableTypeDescriptorNode))
+	if !ok {
+		return nil, false
+	}
+	tableType := &ast.BLangTableType{Row: ast.TypeData{TypeDescriptor: row}}
+	if keyConstraint := cst.GetTableTypeDescriptorKeyConstraintNode(n.unit, tableTypeDescriptorNode); keyConstraint.IsPresent() {
+		switch cst.TypeOf(keyConstraint.Kind()) {
+		case cst.TypeKeySpecifierNode:
+			fields, ok := n.transformKeySpecifier(keyConstraint)
+			if !ok {
+				return nil, false
+			}
+			tableType.SetKeySpecifier()
+			tableType.KeySpecifier = fields
+		case cst.TypeKeyTypeConstraintNode:
+			if !n.expectNode(keyConstraint) || !n.expectToken(cst.GetKeyTypeConstraintKeyKeywordToken(n.unit, keyConstraint)) {
+				return nil, false
+			}
+			key, ok := n.transformTypeParameter(cst.GetKeyTypeConstraintTypeParameterNode(n.unit, keyConstraint))
+			if !ok {
+				return nil, false
+			}
+			tableType.SetKeyConstraint()
+			tableType.KeyConstraint = ast.TypeData{TypeDescriptor: key}
+		default:
+			n.rejectNode(keyConstraint, fmt.Sprintf("unexpected table key constraint kind: %v", keyConstraint.Kind()))
+			return nil, false
+		}
+	}
+	tableType.SetPosition(n.getPosition(tableTypeDescriptorNode))
+	return tableType, true
 }
 
 func (n *nodeBuilder) transformFunctionTypeDescriptor(functionTypeDescriptorNode cst.Node) (*ast.BLangFunctionType, bool) {
