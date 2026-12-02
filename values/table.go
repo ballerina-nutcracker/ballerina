@@ -36,6 +36,9 @@ type Table interface {
 	// the key fields' values in key-sequence order for several. A keyless table, or a key of another shape, finds
 	// nothing.
 	Get(key BalValue) (*Map, bool)
+	// withRows returns a table of the same implementation, inherent type, key sequence and readonly bit, whose
+	// members are rows in order. The table aliases rows, so later writes to rows change its members.
+	withRows(rows []*Map) Table
 }
 
 // genericTable keeps its members in order; it is the implementation of InstructionKindNewGenericTable.
@@ -63,6 +66,10 @@ func (t *genericTable) KeySequence() []string { return t.keySequence }
 func (t *genericTable) Len() int { return len(t.rows) }
 
 func (t *genericTable) Member(i int) *Map { return t.rows[i] }
+
+func (t *genericTable) withRows(rows []*Map) Table {
+	return NewGenericTable(t.ty, t.keySequence, t.readonly, rows)
+}
 
 // Get scans the members in order, comparing key values with DeepEquals.
 func (t *genericTable) Get(key BalValue) (*Map, bool) {
