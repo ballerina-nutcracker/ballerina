@@ -1,0 +1,11 @@
+module $anon.. v 0.0.0;
+failInit  boolean;
+x  int;
+main() -> nil{
+  bb0 {
+    %1 = println(x) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

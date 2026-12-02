@@ -1,0 +1,73 @@
+(B
+  (init
+    (bb0 () (bb1 bb2)
+      (var-def (position 29:9 29:32)
+        (variable (position 29:9 29:32) e (position 29:16 29:17) (type
+          (union-type (position 29:9 29:15)
+            (error-type (position 29:9 29:14))
+            (value-type (position 29:14 29:15) null))) (expr
+          (invocation (position 29:20 29:31) validate (position 29:20 29:28) (
+            (simple-var-ref (position 29:29 29:30) v (position 29:29 29:30)))))))
+      (type-test-expr is (position 30:12 30:22)
+        (simple-var-ref (position 30:12 30:13) e (position 30:12 30:13))
+        (error-type (position 30:17 30:22)))
+    )
+    (bb1 (bb0) ()
+      (return (position 31:13 31:22)
+        (simple-var-ref (position 31:20 31:21) e (position 31:20 31:21)))
+    )
+    (bb2 (bb0) ()
+      (assignment (position 33:9 33:20)
+        (field-based-access (position 33:9 33:15) v (position 33:14 33:15)
+          (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+        (simple-var-ref (position 33:18 33:19) v (position 33:18 33:19)))
+    )
+  )
+)
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 38:5 38:25)
+      (variable (position 38:5 38:25) b (position 38:13 38:14) (type
+        (union-type (position 38:5 38:12)
+          (user-defined-type (position 38:5 38:6) B (position 38:5 38:6))
+          (error-type (position 38:7 38:12)))) (expr
+        (new (position 38:17 38:24) (
+          (literal (position 38:22 38:23) 3))))))
+    (expression-stmt (position 39:5 39:24)
+      (invocation (position 39:5 39:23) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (type-test-expr is (position 39:16 39:22)
+          (simple-var-ref (position 39:16 39:17) b (position 39:16 39:17))
+          (user-defined-type (position 39:21 39:22) B (position 39:21 39:22))))))
+    (var-def (position 40:5 40:27)
+      (variable (position 40:5 40:27) b2 (position 40:13 40:15) (type
+        (union-type (position 40:5 40:12)
+          (user-defined-type (position 40:5 40:6) B (position 40:5 40:6))
+          (error-type (position 40:7 40:12)))) (expr
+        (new (position 40:18 40:26) (
+          (unary-expr (position 40:23 40:25) -
+            (literal (position 40:24 40:25) 1)))))))
+    (type-test-expr is (position 41:8 41:19)
+      (simple-var-ref (position 41:8 41:10) b2 (position 41:8 41:10))
+      (error-type (position 41:14 41:19)))
+  )
+  (bb1 (bb0) (bb2)
+    (expression-stmt (position 42:9 42:34)
+      (invocation (position 42:9 42:33) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (invocation (position 42:20 42:32) lang.error (position 42:20 42:32) message (position 42:23 42:30) (
+          (simple-var-ref (position 42:20 42:22) b2 (position 42:20 42:22)))))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+(validate
+  (bb0 () (bb1 bb2)
+    (binary-expr (position 20:8 20:13) <
+      (simple-var-ref (position 20:8 20:9) v (position 20:8 20:9))
+      (literal (position 20:12 20:13) 0))
+  )
+  (bb1 (bb0) ()
+    (return (position 21:9 21:29)
+      (error-constructor-expr (position 21:16 21:28) (
+        (literal (position 21:22 21:27) neg))))
+  )
+  (bb2 (bb0) ())
+)

@@ -192,7 +192,7 @@ func terminalBlockHasReturnOrPanic(bb basicBlock) bool {
 }
 
 func terminalBlockHasPanic(bb basicBlock) bool {
-	return bb.panics
+	return bb.errorExit
 }
 
 func positionForMissingReturn(bb basicBlock, fn ast.BLangNode) diagnostics.Location {
