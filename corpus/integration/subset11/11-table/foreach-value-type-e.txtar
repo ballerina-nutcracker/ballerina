@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid variable type int
+  --> foreach-value-type-e.bal:24:13
+   |
+24 |     foreach int r in t { // @error
+   |             ^^^^^

@@ -27,6 +27,7 @@ import (
 	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.map"
 	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.runtime"
 	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.string"
+	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.table"
 	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.value"
 	_ "github.com/ballerina-nutcracker/ballerina/lib/langlibs/go/lang.xml"
 

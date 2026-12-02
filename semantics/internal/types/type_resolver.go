@@ -5943,6 +5943,8 @@ func resolveForeachVariableType(t typeResolver, collection ast.BLangActionOrExpr
 		return semtypes.ListMemberTypeInnerVal(ctx, collectionTy, semtypes.Int), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.Mapping):
 		return semtypes.MappingMemberTypeInnerVal(ctx, collectionTy, semtypes.String), true
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.Table):
+		return semtypes.TableRowType(ctx, collectionTy), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.XML):
 		return semtypes.XMLItemType(collectionTy), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.String):
@@ -7972,6 +7974,8 @@ func resolveMethodCall(t typeResolver, chain *binding, expr *ast.BLangInvocation
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.float", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Mapping):
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.map", methodSymbol.MethodName(), expr)
+	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Table):
+		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.table", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Error):
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.error", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.String):
