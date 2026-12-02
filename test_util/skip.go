@@ -60,12 +60,6 @@ var WASMUnsupportedTests = []string{
 // "recovery/statements/foo.txtar"). They are matched as suffixes against
 // either a relative test name or an absolute path.
 var UnsupportedTests = []string{
-	// BEGIN pending: Table values
-	"subset11/11-table/var-e.bal",
-	"subset11/11-table/var-readonly-key-e.bal",
-	"subset11/11-table/var-v.bal",
-	// END pending: Table values
-
 	// https://github.com/ballerina-nutcracker/ballerina/issues/1457
 	// relational and ==/!= on singleton operands are not singleton-typed, so the
 	// always-false branch is not reported as unreachable.
