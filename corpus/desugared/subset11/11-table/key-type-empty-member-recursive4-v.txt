@@ -1,0 +1,115 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Circle (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:39) shape
+        (record-type (position 21:5 21:32)
+          (field (position 21:15 21:29) kind
+            (finite-type (position 21:15 21:23)
+              (literal (position 21:15 21:23) circle)))))))
+  (type-definition (position 24:1 27:4) Square (position 24:6 24:12)
+    (record-type (position 24:13 27:3)
+      (field (position 25:5 25:24) id readonly
+        (value-type (position 25:14 25:20) string))
+      (field (position 26:5 26:39) shape
+        (record-type (position 26:5 26:32)
+          (field (position 26:15 26:29) kind
+            (finite-type (position 26:15 26:23)
+              (literal (position 26:15 26:23) square)))))))
+  (type-definition (position 29:1 32:4) IsCircle (position 29:6 29:14)
+    (record-type (position 29:15 32:3)
+      (field (position 30:5 30:28) id readonly
+        (union-type (position 30:14 30:24)
+          (value-type (position 30:14 30:17) int)
+          (value-type (position 30:18 30:24) string)))
+      (field (position 31:5 31:39) shape
+        (record-type (position 31:5 31:32)
+          (field (position 31:15 31:29) kind
+            (finite-type (position 31:15 31:23)
+              (literal (position 31:15 31:23) circle)))))))
+  (type-definition (position 35:1 38:4) Group (position 35:6 35:11)
+    (record-type (position 35:12 38:3)
+      (field (position 36:5 36:22) children
+        (array-type (position 36:5 36:12)
+          (user-defined-type (position 36:5 36:10) Group (position 36:5 36:10)) dimensions: 1 ([])))
+      (field (position 37:5 37:55) members
+        (table-type (position 37:5 37:46)
+          (intersection-type (position 37:11 37:37)
+            (union-type (position 37:12 37:25)
+              (user-defined-type (position 37:12 37:18) Circle (position 37:12 37:18))
+              (user-defined-type (position 37:19 37:25) Square (position 37:19 37:25)))
+            (user-defined-type (position 37:29 37:37) IsCircle (position 37:29 37:37)))
+          (key-specifier id)))))
+  (function (position 40:1 42:2) show (position 40:10 40:14) (
+    (variable (position 40:15 40:58) t (position 40:57 40:58) (type
+      (table-type (position 40:15 40:56)
+        (intersection-type (position 40:21 40:47)
+          (union-type (position 40:22 40:35)
+            (user-defined-type (position 40:22 40:28) Circle (position 40:22 40:28))
+            (user-defined-type (position 40:29 40:35) Square (position 40:29 40:35)))
+          (user-defined-type (position 40:39 40:47) IsCircle (position 40:39 40:47)))
+        (key-specifier id))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:60 42:2)
+      (expression-stmt (position 41:5 41:19)
+        (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:17) t (position 41:16 41:17)))))))
+  (function (position 44:1 50:2) main (position 44:17 44:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:24 50:2)
+      (var-def (position 45:5 45:81)
+        (variable (position 45:5 45:81) g (position 45:11 45:12) (type
+          (user-defined-type (position 45:5 45:10) Group (position 45:5 45:10))) (expr
+          (mapping-constructor-expr (position 45:15 45:80)
+            (key-value (position 45:16 45:28)
+              (key (position 45:16 45:24)
+                (literal (position 45:16 45:24) children))
+              (list-constructor-expr (position 45:26 45:28)))
+            (key-value (position 45:30 45:79)
+              (key (position 45:30 45:37)
+                (literal (position 45:30 45:37) members))
+              (table-constructor-expr (position 45:39 45:79)
+                (mapping-constructor-expr (position 45:46 45:78)
+                  (key-value (position 45:47 45:52)
+                    (key (position 45:47 45:49)
+                      (literal (position 45:47 45:49) id))
+                    (literal (position 45:51 45:52) 1))
+                  (key-value (position 45:54 45:77)
+                    (key (position 45:54 45:59)
+                      (literal (position 45:54 45:59) shape))
+                    (mapping-constructor-expr (position 45:61 45:77)
+                      (key-value (position 45:62 45:76)
+                        (key (position 45:62 45:66)
+                          (literal (position 45:62 45:66) kind))
+                        (literal (position 45:68 45:76) circle)))))))))))
+      (expression-stmt (position 46:5 46:21)
+        (invocation (position 46:5 46:20) show (position 46:5 46:9) (
+          (index-based-access (position 46:10 46:19)
+            (simple-var-ref (position 46:10 46:11) g (position 46:10 46:11))
+            (literal (position 46:10 46:19) members)))))
+      (var-def (position 47:5 47:67)
+        (variable (position 47:5 47:67) current (position 47:47 47:54) (type
+          (table-type (position 47:5 47:46)
+            (intersection-type (position 47:11 47:37)
+              (union-type (position 47:12 47:25)
+                (user-defined-type (position 47:12 47:18) Circle (position 47:12 47:18))
+                (user-defined-type (position 47:19 47:25) Square (position 47:19 47:25)))
+              (user-defined-type (position 47:29 47:37) IsCircle (position 47:29 47:37)))
+            (key-specifier id))) (expr
+          (index-based-access (position 47:57 47:66)
+            (simple-var-ref (position 47:57 47:58) g (position 47:57 47:58))
+            (literal (position 47:57 47:66) members)))))
+      (expression-stmt (position 48:5 48:28)
+        (invocation (position 48:5 48:27) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (index-based-access (position 48:16 48:26)
+            (simple-var-ref (position 48:16 48:23) current (position 48:16 48:23))
+            (literal (position 48:24 48:25) 1)))))
+      (assignment (position 49:5 49:25)
+        (index-based-access (position 49:5 49:14)
+          (simple-var-ref (position 49:5 49:6) g (position 49:5 49:6))
+          (literal (position 49:5 49:14) members))
+        (simple-var-ref (position 49:17 49:24) current (position 49:17 49:24))))))

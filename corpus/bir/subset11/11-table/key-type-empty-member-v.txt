@@ -1,0 +1,21 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad v
+    %4 = ConstantLoad b
+    %5 = newMap {| id: int, v: string, never... |}{%1=%2, %3=%4}
+    %6 = newGenericTable table<{| id: int, v: string, never... |}|{| id: error, v: never, never... |}> key(id) [%5]
+    t = %6;
+    %8 = println(t) -> bb1;
+  }
+  bb1 {
+    %10 = ConstantLoad 2
+    %9 = t[%10];
+    %11 = println(%9) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

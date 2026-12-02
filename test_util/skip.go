@@ -61,11 +61,6 @@ var WASMUnsupportedTests = []string{
 // either a relative test name or an absolute path.
 var UnsupportedTests = []string{
 	// BEGIN pending: Table values
-	"subset11/11-table/access-e.bal",
-	"subset11/11-table/access-lvalue-e.bal",
-	"subset11/11-table/access-no-key-e.bal",
-	"subset11/11-table/access-no-key-v.bal",
-	"subset11/11-table/access-v.bal",
 	"subset11/11-table/clone-v.bal",
 	"subset11/11-table/equality-v.bal",
 	"subset11/11-table/filler-v.bal",
@@ -73,7 +68,6 @@ var UnsupportedTests = []string{
 	"subset11/11-table/foreach-readonly-e.bal",
 	"subset11/11-table/foreach-v.bal",
 	"subset11/11-table/foreach-value-type-e.bal",
-	"subset11/11-table/type-test-v.bal",
 	"subset11/11-table/var-e.bal",
 	"subset11/11-table/var-readonly-key-e.bal",
 	"subset11/11-table/var-v.bal",

@@ -1,0 +1,4 @@
+-- stdout --
+[{"id":1,"shape":{"kind":"circle"}}]
+{"id":1,"shape":{"kind":"circle"}}
+-- stderr --
