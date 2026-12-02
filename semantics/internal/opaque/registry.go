@@ -334,6 +334,46 @@ func buildFunctionDefinitions() map[packageKey][]*FunctionDefinition {
 				},
 			},
 		},
+		{org: "ballerina", pkg: "lang.table"}: {
+			model.OpaqueFnTableToArray: {
+				name:   "toArray",
+				params: []model.Param{{Name: "t"}},
+				// A call on a table<R> returns R[].
+				monomorphize: func(ctx *Context, owner cacheOwner, resolve Resolve, materialize Materialize,
+					semanticError SemanticError, _ bool, args []ast.BLangExpression,
+					_ semtypes.SemType, pos diagnostics.Location) (model.SymbolRef, bool) {
+					if len(args) == 0 {
+						semanticError("missing container argument", pos)
+						return model.SymbolRef{}, false
+					}
+					containerTy, ok := resolve(args[0], semtypes.SemType{})
+					if !ok {
+						return model.SymbolRef{}, false
+					}
+					if ref, found := ctx.lookupMono(owner, containerTy); found {
+						return ref, true
+					}
+					cx := ctx.typeContext()
+					if !semtypes.IsSubtype(cx, containerTy, semtypes.Table) {
+						semanticError("expect first argument to be a subtype of table<map<any|error>>", pos)
+						return model.SymbolRef{}, false
+					}
+					ld := semtypes.NewListDefinition()
+					membersTy := ld.Define(ctx.typeEnv(), nil, semtypes.ListRest(semtypes.TableRowType(cx, containerTy)))
+					ref, ok := materialize(model.TypedFunctionSignature{
+						ParamTypes:    []semtypes.SemType{containerTy},
+						RestParamType: semtypes.Never,
+						ReturnType:    membersTy,
+						Flags:         model.FuncSymbolFlagIsolated,
+					})
+					if !ok {
+						return model.SymbolRef{}, false
+					}
+					ctx.storeMono(owner, ref, containerTy)
+					return ref, true
+				},
+			},
+		},
 		{org: "ballerina", pkg: "lang.value"}: {
 			model.OpaqueFnValueClone: {
 				name:         "clone",
