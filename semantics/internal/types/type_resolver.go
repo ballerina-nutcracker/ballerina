@@ -7635,14 +7635,14 @@ func resolveFieldBaseAccessOn(t typeResolver, chain *binding, expr *ast.BLangFie
 	var memberTy semtypes.SemType
 	switch {
 	case semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.Object):
-		memberTy = semtypes.ObjectMemberType(tyCtx, semtypes.StringConst(key), containerExprTy)
-		if semtypes.IsZero(memberTy) {
-			t.semanticError("field not found in object type", expr.GetPosition())
+		if !semtypes.ObjectHasMember(tyCtx, key, containerExprTy) {
+			t.semanticError(fmt.Sprintf("undefined field '%s' in object type", key), expr.GetPosition())
 			return expressionResult{}, false
 		}
 		if !checkObjectMemberVisible(t, containerExprTy, key, expr.GetPosition()) {
 			return expressionResult{}, false
 		}
+		memberTy = semtypes.ObjectMemberType(tyCtx, semtypes.StringConst(key), containerExprTy)
 		// Only a field can be assigned; the member must be a field in every object the container may hold.
 		memberKind := semtypes.ObjectMemberKind(tyCtx, semtypes.StringConst(key), containerExprTy)
 		if mode.isLvexpr() && !semtypes.IsSubtype(tyCtx, memberKind, semtypes.StringConst("field")) {

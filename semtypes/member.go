@@ -103,6 +103,26 @@ func ObjectMemberVisibility(ctx Context, name, ty SemType) SemType {
 	return mappingMemberTypeInner(ctx, memberMap, StringConst("visibility"))
 }
 
+// ObjectHasMember reports whether every object in ty has a member (field or method) named name. It is false when
+// ty contains no object or is the top object type.
+func ObjectHasMember(ctx Context, name string, ty SemType) bool {
+	mappingTy := convertObjectToMappingTy(ctx, ty)
+	if mappingTy.some() == 0 {
+		return false
+	}
+	return bddEveryPositive(ctx, getComplexSubtypeData(mappingTy, btMapping).(bdd), conjunctionNil, conjunctionNil,
+		func(cx Context, pos conjunctionHandle, _ conjunctionHandle) bool {
+			// A path is an intersection, so one declaring positive atom suffices. Negative atoms only remove values
+			// and distinct atoms declare no members, so neither is consulted.
+			for h := pos; h != conjunctionNil; h = cx.conjunctionNext(h) {
+				if mappingAtomHasFieldByName(cx.MappingAtomType(cx.conjunctionAtom(h)), name) {
+					return true
+				}
+			}
+			return false
+		})
+}
+
 // ObjectMemberType returns the type of the member
 func ObjectMemberType(ctx Context, name, ty SemType) SemType {
 	objectTy := convertObjectToMappingTy(ctx, ty)
