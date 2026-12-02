@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: undefined field 'zz' in object type
+  --> object-field-undefined3-e.bal:29:16
+   |
+29 |     io:println(t.zz); // @error
+   |                ^^^^
