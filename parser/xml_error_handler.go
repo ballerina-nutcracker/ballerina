@@ -81,7 +81,7 @@ func (p *xmlParserErrorHandler) HasAlternativePaths(currentCtx common.ParserRule
 	}
 }
 
-func (p *xmlParserErrorHandler) SeekMatch(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, isEntryPoint bool) *recoveryResult {
+func (p *xmlParserErrorHandler) SeekMatch(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, isEntryPoint bool) recoveryResult {
 	var hasMatch bool
 	var skipRule bool
 	matchingRulesCount := 0
@@ -153,12 +153,13 @@ func (p *xmlParserErrorHandler) SeekMatch(currentCtx common.ParserRuleContext, l
 		}
 	}
 
-	result := newResult(make([]*solution, 0), matchingRulesCount)
-	result.solution = newSolutionWithDepth(actionKeep, currentCtx, p.GetExpectedTokenKind(currentCtx), currentCtx.String(), -1)
-	return result
+	return recoveryResult{
+		matches:  matchingRulesCount,
+		solution: recoveryFix{Action: actionKeep, Ctx: currentCtx, TokenKind: p.GetExpectedTokenKind(currentCtx), depth: -1},
+	}
 }
 
-func (p *xmlParserErrorHandler) seekMatchInAlternativePaths(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, matchingRulesCount int, isEntryPoint bool) *recoveryResult {
+func (p *xmlParserErrorHandler) seekMatchInAlternativePaths(currentCtx common.ParserRuleContext, lookahead int, currentDepth int, matchingRulesCount int, isEntryPoint bool) recoveryResult {
 	var alternatives []common.ParserRuleContext
 	switch currentCtx {
 	case common.PARSER_RULE_CONTEXT_XML_CONTENT:
@@ -175,7 +176,7 @@ func (p *xmlParserErrorHandler) seekMatchInAlternativePaths(currentCtx common.Pa
 		alternatives = xmlOptionalCDATAContentAlternatives
 	default:
 		p.internalError("XMLParserErrorHandler.seekMatchInAlternativePaths: " + currentCtx.String())
-		return nil
+		panic("no XML recovery alternatives")
 	}
 	return p.seekInAlternativesPaths(lookahead, currentDepth, matchingRulesCount, alternatives, isEntryPoint)
 }
@@ -271,7 +272,7 @@ func (p *xmlParserErrorHandler) GetNextRule(currentCtx common.ParserRuleContext,
 
 func (p *xmlParserErrorHandler) GetInsertSolution(ctx common.ParserRuleContext) *solution {
 	kind := p.GetExpectedTokenKind(ctx)
-	return newSolutionWithDepth(actionInsert, ctx, kind, ctx.String(), -1)
+	return &solution{recoveryFix: recoveryFix{Action: actionInsert, Ctx: ctx, TokenKind: kind, depth: -1}}
 }
 
 func (p *xmlParserErrorHandler) GetExpectedTokenKind(ctx common.ParserRuleContext) cst.SyntaxKind {
