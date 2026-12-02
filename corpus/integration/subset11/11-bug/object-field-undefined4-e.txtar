@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: undefined field 's' in object type
+  --> object-field-undefined4-e.bal:29:16
+   |
+29 |     io:println(x.s); // @error
+   |                ^^^
