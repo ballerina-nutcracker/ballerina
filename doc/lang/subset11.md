@@ -163,6 +163,8 @@ These are intentional departures from the [language specification](https://balle
 
 - [Member access](https://ballerina.io/spec/lang/master/#member-access-expr) is a compile-time error on a table whose static type has no key specifier or key constraint, such as `table<R>`. The specification does not settle the key constraint of such a table; Nutcracker follows the stricter reading.
 
+- A union of [table types](https://ballerina.io/spec/lang/master/#table-type-descriptor), none of which contains the others, has no [filler value](https://ballerina.io/spec/lang/master/#FillMember) when any of them has a key specifier or key constraint, even when their key sequences agree. The specification does not settle which empty table fills such a union; Nutcracker follows the stricter reading.
+
 - Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
 
 ## Deviations from jBallerina
