@@ -153,7 +153,7 @@ func validateForeachVariableType(cx scope.Context, stmt *ast.BLangForeach) bool 
 }
 
 // validateForeachValueType checks the loop variable's type against the values
-// a list, mapping, XML or Iterable collection yields.
+// a list, mapping, table, XML or Iterable collection yields.
 func validateForeachValueType(cx scope.Context, stmt *ast.BLangForeach, variableType semtypes.SemType) bool {
 	tyCtx := cx.TyCtx()
 	collection := stmt.Collection
@@ -167,6 +167,8 @@ func validateForeachValueType(cx scope.Context, stmt *ast.BLangForeach, variable
 		}
 	case semtypes.IsSubtype(tyCtx, collectionType, semtypes.Mapping):
 		valueType = semtypes.MappingMemberTypeInnerVal(tyCtx, collectionType, semtypes.String)
+	case semtypes.IsSubtype(tyCtx, collectionType, semtypes.Table):
+		valueType = semtypes.TableRowType(tyCtx, collectionType)
 	case semtypes.IsSubtype(tyCtx, collectionType, semtypes.XML):
 		valueType = semtypes.XMLItemType(collectionType)
 	case semtypes.IsSubtype(tyCtx, collectionType, semtypes.String):

@@ -304,6 +304,7 @@ var bundledLangLibs = []struct{ org, name, version string }{
 	{"ballerina", "lang.array", "0.0.1"},
 	{"ballerina", "lang.map", "0.0.1"},
 	{"ballerina", "lang.object", "0.0.1"},
+	{"ballerina", "lang.table", "0.0.1"},
 	{"ballerina", "lang.runtime", "0.0.1"},
 }
 

@@ -394,8 +394,8 @@ func TestPackageResolution_TransitiveDependency(t *testing.T) {
 	// project that's 4 packages, plus the always-compiled implicit lang libs
 	// (lang.__internal, lang.int, lang.boolean, lang.decimal, lang.error,
 	// lang.string, lang.value, lang.xml, lang.float, lang.array, lang.map,
-	// lang.object, lang.runtime), giving 17 packages total in the cache.
-	assert.Equal(17, env.PackageCache().Size(), "expected 17 packages in cache after compilation")
+	// lang.object, lang.table, lang.runtime), giving 18 packages total in the cache.
+	assert.Equal(18, env.PackageCache().Size(), "expected 18 packages in cache after compilation")
 
 	cachedInternal := env.PackageCache().Get("ballerina", "lang.__internal", "0.0.1")
 	require.NotNil(cachedInternal, "lang.__internal should be cached after compilation")
