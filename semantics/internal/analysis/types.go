@@ -42,6 +42,8 @@ func dispatchTypeDesc(cx scope.Context, td ast.TypeDescriptor) bool {
 		return validateConstrainedType(cx, td)
 	case *ast.BLangStreamType:
 		return validateStreamType(cx, td)
+	case *ast.BLangTableType:
+		return dispatchTypeData(cx, &td.Row) && dispatchTypeData(cx, &td.KeyConstraint)
 	case *ast.BLangTupleTypeNode:
 		return validateTupleType(cx, td)
 	case *ast.BLangRecordType:

@@ -1,0 +1,45 @@
+(package (position unknown)
+  (type-definition (position 17:1 20:4) R (position 17:6 17:7)
+    (record-type (position 17:8 20:3)
+      (field (position 18:5 18:21) id readonly
+        (value-type (position 18:14 18:17) int))
+      (field (position 19:5 19:17) name
+        (value-type (position 19:5 19:11) string))))
+  (function (position 24:1 29:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 29:2)
+      (var-def (position 25:5 25:53)
+        (variable (position 25:5 25:53) a (position 25:22 25:23) (type
+          (table-type (position 25:5 25:21)
+            (user-defined-type (position 25:11 25:12) R (position 25:11 25:12))
+            (key-specifier id))) (expr
+          (table-constructor-expr (position 25:26 25:52)
+            (mapping-constructor-expr (position 25:33 25:51)
+              (key-value (position 25:34 25:39)
+                (key (position 25:34 25:36)
+                  (literal (position 25:34 25:36) id))
+                (literal (position 25:38 25:39) 1))
+              (key-value (position 25:41 25:50)
+                (key (position 25:41 25:45)
+                  (literal (position 25:41 25:45) name))
+                (literal (position 25:47 25:50) x)))))))
+      (var-def (position 26:5 26:19)
+        (variable (position 26:5 26:19) x (position 26:13 26:14) (type
+          (value-type (position 26:5 26:12) anydata)) (expr
+          (simple-var-ref (position 26:17 26:18) a (position 26:17 26:18)))))
+      (var-def (position 27:5 27:54)
+        (variable (position 27:5 27:54) b (position 27:26 27:27) (type
+          (table-type (position 27:5 27:25)
+            (user-defined-type (position 27:11 27:12) R (position 27:11 27:12))
+            (key-constraint
+              (value-type (position 27:18 27:24) string)))) (expr
+          (type-conversion-expr (position 27:30 27:53)
+            (simple-var-ref (position 27:52 27:53) x (position 27:52 27:53))
+            (table-type (position 27:31 27:51)
+              (user-defined-type (position 27:37 27:38) R (position 27:37 27:38))
+              (key-constraint
+                (value-type (position 27:44 27:50) string)))))))
+      (assignment (position 28:5 28:11)
+        (wildcard-binding-pattern (position 28:5 28:6))
+        (simple-var-ref (position 28:9 28:10) b (position 28:9 28:10))))))

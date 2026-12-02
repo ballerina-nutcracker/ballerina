@@ -27,7 +27,7 @@ class Holder {
     resource function get .() returns { } // @error
 }
 
-type Tb table<map<int>>; // @error
+type Tb table<map<int>> key(; // @error
 
 public function main() {
     [a, b] = [1, 2]; // @error
@@ -58,7 +58,11 @@ public function main() {
       (block-function-body (position 26:39 27:1)))
     (bad-top-level type-inclusion (position 25:1 26:1) (tokens ("*" 25:5 25:6) (";" 25:6 25:7))))
   (type-definition (position 28:1 30:1) Tb (position 29:6 29:9)
-    (bad-type table (position 29:9 29:24) (tokens ("table" 29:9 29:14) ("<" 29:14 29:15) ("map" 29:15 29:18) ("<" 29:18 29:19) ("int" 29:19 29:22) (">" 29:22 29:23) (">" 29:23 29:24))))
+    (table-type (position 29:9 29:29)
+      (constrained-type (position 29:15 29:23)
+        (builtin-ref-type (position 29:15 29:23) map)
+        (value-type (position 29:19 29:22) int))
+      (key-specifier)))
   (function (position 30:1 39:1) main (position 31:17 31:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
@@ -78,6 +82,12 @@ public function main() {
       (bad-stmt match (position 36:1 37:1) (tokens ("match" 36:5 36:10) ("{" 36:13 36:14) ("[" 36:15 36:16) ("var" 36:16 36:19) ("," 36:21 36:22) ("..." 36:23 36:26) ("]" 36:26 36:27) ("=>" 36:28 36:30) ("{" 36:31 36:32) ("}" 36:32 36:33) ("}" 36:34 36:35)))
       (bad-stmt transaction (position 37:1 38:1) (tokens ("transaction" 37:5 37:16) ("{" 37:17 37:18) ("commit" 37:19 37:25) (";" 37:25 37:26) ("}" 37:27 37:28))))))
 -- stderr --
+error[SYNTAX_ERROR]: missing close paren token
+  --> recovered-kinds-e.bal:29:29
+   |
+29 | type Tb table<map<int>> key(; // @error
+   |
+
 error[SYNTAX_ERROR]: missing expression
   --> recovered-kinds-e.bal:22:11
    |
@@ -155,12 +165,6 @@ fatal[UNIMPLEMENTED_ERROR]: transformLetExpression unimplemented
    |
 33 |     int l = let int y = 1 in y; // @error
    |             ^^^^^^^^^^^^^^^^^^
-
-fatal[UNIMPLEMENTED_ERROR]: transformTableTypeDescriptor unimplemented
-  --> recovered-kinds-e.bal:29:9
-   |
-29 | type Tb table<map<int>>; // @error
-   |         ^^^^^^^^^^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: transformTransactionStatement unimplemented
   --> recovered-kinds-e.bal:37:1

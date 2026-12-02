@@ -19,6 +19,7 @@ package semtypes
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -141,6 +142,8 @@ func (s *toStringState) subtypeToString(sub basicSubtype) string {
 			return s.bddFutureToString(st)
 		case btStream:
 			return s.bddStreamToString(st)
+		case btTable:
+			return s.bddTableToString(st)
 		default:
 			name := strings.TrimPrefix(sub.basicTypeCode.String(), "BT_")
 			return strings.ToLower(name)
@@ -335,6 +338,74 @@ func (s *toStringState) streamAtomToString(atom atom) string {
 		return "stream<" + s.semTypeToString(valueTy) + ">"
 	}
 	return "stream<" + s.semTypeToString(valueTy) + ", " + s.semTypeToString(completionTy) + ">"
+}
+
+// bddTableToString prints each conjunction of table atoms. The readonly table atom of ValReadonly prints as
+// "readonly" when it narrows another table atom, and as "table" on its own.
+func (s *toStringState) bddTableToString(b bdd) string {
+	var formulas []string
+	bddEvery(s.cx, b, conjunctionNil, conjunctionNil, func(cx Context, pos conjunctionHandle, neg conjunctionHandle) bool {
+		var posAtoms []atom
+		readonly := false
+		for c := pos; c != conjunctionNil; c = cx.conjunctionNext(c) {
+			if a := cx.conjunctionAtom(c); a == atomListThreeElementRo {
+				readonly = true
+			} else {
+				posAtoms = append(posAtoms, a)
+			}
+		}
+		var parts []string
+		if readonly {
+			if len(posAtoms) == 0 {
+				parts = append(parts, "table")
+			} else {
+				parts = append(parts, "readonly")
+			}
+		}
+		for _, a := range slices.Backward(posAtoms) {
+			parts = append(parts, s.tableAtomToString(a))
+		}
+		var negParts []string
+		for c := neg; c != conjunctionNil; c = cx.conjunctionNext(c) {
+			negParts = append(negParts, "¬"+s.tableAtomToString(cx.conjunctionAtom(c)))
+		}
+		for _, part := range slices.Backward(negParts) {
+			parts = append(parts, part)
+		}
+		formulas = append(formulas, strings.Join(parts, "&"))
+		return true
+	})
+	return strings.Join(formulas, "|")
+}
+
+// tableAtomToString prints a [row[], keyConstraint, keySequence] atom as table<R>, table<R> key(a, b) or
+// table<R> key<K>.
+func (s *toStringState) tableAtomToString(atom atom) string {
+	switch atom {
+	case atomListThreeElement:
+		return "table"
+	case atomListThreeElementRo:
+		return "readonly"
+	}
+	key := atom.canonicalKey()
+	if s.visited[key] {
+		return "..."
+	}
+	s.visited[key] = true
+	defer delete(s.visited, key)
+	atomic := s.cx.ListAtomType(atom)
+	member := func(index int) SemType {
+		return CellInnerVal(listMemberAt(atomic.members, atomic.rest, index))
+	}
+	result := "table<" + s.semTypeToString(ListMemberTypeInnerVal(s.cx, member(tableRowIndex), Int)) + ">"
+	if fields, ok := keySequenceFields(s.cx, member(tableKeySequenceIndex)); ok {
+		return result + " key(" + strings.Join(fields, ", ") + ")"
+	}
+	keyConstraint := member(tableKeyConstraintIndex)
+	if IsSameType(s.cx, keyConstraint, Val) {
+		return result
+	}
+	return result + " key<" + s.semTypeToString(ListMemberTypeInnerVal(s.cx, keyConstraint, Int)) + ">"
 }
 
 func (s *toStringState) bddMappingToString(bdd bdd) string {

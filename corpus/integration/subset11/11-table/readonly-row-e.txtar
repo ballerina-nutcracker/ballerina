@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type for argument: expected 'nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly', got 'table<readonly&{| id: int, name: string, never... |}> key(id)'
+  --> readonly-row-e.bal:28:22
+   |
+28 |     _ = takeReadonly(t); // @error
+   |                      ^

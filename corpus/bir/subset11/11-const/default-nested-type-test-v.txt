@@ -1,5 +1,5 @@
 module $anon.. v 0.0.0;
-seed  nil|boolean|int|float|decimal|string|regexp|readonly&[anydata...]|readonly&{| anydata... |}|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>;
+seed  nil|boolean|int|float|decimal|string|regexp|readonly&[anydata...]|readonly&{| anydata... |}|readonly&table<{| anydata... |}>|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>;
 main() -> nil{
   bb0 {
     %1 = newMap {| inner: {| ok: boolean, never... |}, never... |}{} defaults{inner=$anon/.:$default$0}

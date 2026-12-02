@@ -16,79 +16,135 @@
 
 package semtypes
 
-type tableSubtype struct{}
+// A table type is a list BDD relabelled as btTable. Each atom is the 3-tuple
+// [row[], keyConstraint, keySequence]:
+//   - keyConstraint is a list, so that a keyless table is not empty and belongs to every key<K>:
+//     key<K> is K[] (key<never> is the keyless []), key(ks) is the 1-tuple [keyType], keyless is [],
+//     and no key constraint is Val;
+//   - keySequence is the tuple of key field name singletons for key(ks), [] for keyless, and Val otherwise.
+const (
+	tableRowIndex = iota
+	tableKeyConstraintIndex
+	tableKeySequenceIndex
+)
 
-//funcusage:test-hook unused until table types are supported; revisit after tables and match patterns
-func newTableSubtype() tableSubtype {
-	this := tableSubtype{}
-	return this
-}
-
-//funcusage:test-hook unused until table types are supported; revisit after tables and match patterns
-func tableContainingKeyConstraint(cx Context, tableConstraint SemType, keyConstraint SemType) SemType {
-	var normalizedKc SemType
-	lat := ToListAtomicType(cx.Env(), keyConstraint)
-	if (lat != nil) && (cellAtomicUndef == getCellAtomicType(lat.rest)) {
-		members := lat.members
-		switch members.FixedLength {
-		case 0:
-			normalizedKc = Val
-		case 1:
-			normalizedKc = getCellAtomicType(members.initial[0]).Ty
-		default:
-			normalizedKc = keyConstraint
-		}
-	} else {
-		normalizedKc = keyConstraint
+// TableKeyTypesAvailable reports whether TableContainingKeySpecifier can read the key field types of row: false
+// while a recursive mapping type in row's mapping part is still being defined.
+func TableKeyTypesAvailable(cx Context, row SemType) bool {
+	if row.some() == 0 {
+		return true
 	}
-	return tableContainingWithEnvSemTypeSemTypeSemType(cx.Env(), tableConstraint, normalizedKc, Val)
+	return mappingAtomsDefined(cx, getComplexSubtypeData(row, btMapping).(bdd))
 }
 
-//funcusage:test-hook unused until table types are supported; revisit after tables and match patterns
-func tableContainingKeySpecifier(cx Context, tableConstraint SemType, fieldNames []string) SemType {
-	fieldNameSingletons := make([]SemType, len(fieldNames))
-	fieldTypes := make([]SemType, len(fieldNames))
-	for i := range fieldNames {
-		key := StringConst(fieldNames[i])
-		fieldNameSingletons[i] = key
-		fieldTypes[i] = MappingMemberTypeInnerVal(cx, tableConstraint, key)
+func mappingAtomsDefined(cx Context, b bdd) bool {
+	node, ok := b.(bddNode)
+	if !ok {
+		return true
 	}
-	listDef1 := NewListDefinition()
-	normalizedKs := listDef1.Define(cx.Env(), fieldNameSingletons)
-	var normalizedKc SemType
-	if len(fieldTypes) > 1 {
-		ld := NewListDefinition()
-		normalizedKc = ld.Define(cx.Env(), fieldTypes)
-	} else {
-		normalizedKc = fieldTypes[0]
+	return cx.MappingAtomType(node.atom()) != nil && mappingAtomsDefined(cx, node.left()) &&
+		mappingAtomsDefined(cx, node.middle()) && mappingAtomsDefined(cx, node.right())
+}
+
+// TableContaining returns table<row> (no key constraint).
+//
+//shallow:allow public table constructor supplies the unconstrained key cells and default mutability
+func TableContaining(env Env, row SemType) SemType {
+	return tableContaining(env, row, Val, Val, CellMutabilityLimited)
+}
+
+// TableContainingKeySpecifier returns table<row> key(fields...). An empty fields is the keyless
+// table<row> key(): key constraint never, key sequence the empty tuple.
+func TableContainingKeySpecifier(cx Context, row SemType, fields []string) SemType {
+	env := cx.Env()
+	fieldNames := make([]SemType, len(fields))
+	fieldTypes := make([]SemType, len(fields))
+	for i, field := range fields {
+		fieldNames[i] = StringConst(field)
+		fieldTypes[i] = MappingMemberTypeInnerVal(cx, row, fieldNames[i])
 	}
-	return tableContainingWithEnvSemTypeSemTypeSemType(cx.Env(), tableConstraint, normalizedKc, normalizedKs)
+	keySequenceDef := NewListDefinition()
+	keySequence := keySequenceDef.Define(env, fieldNames)
+	var keyTypes []SemType
+	switch len(fieldTypes) {
+	case 0:
+	case 1:
+		keyTypes = fieldTypes
+	default:
+		keyTypeDef := NewListDefinition()
+		keyTypes = []SemType{keyTypeDef.Define(env, fieldTypes)}
+	}
+	keyConstraintDef := NewListDefinition()
+	keyConstraint := keyConstraintDef.Define(env, keyTypes)
+	return tableContaining(env, row, keyConstraint, keySequence, CellMutabilityLimited)
 }
 
-//shallow:allow named table constructor supplies the default mutability policy
-func tableContainingDefault(env Env, tableConstraint SemType) SemType {
-	return tableContainingWithEnvSemTypeCellMutability(env, tableConstraint, CellMutabilityLimited)
+// TableContainingKeyConstraint returns table<row> key<key>.
+func TableContainingKeyConstraint(cx Context, row SemType, key SemType) SemType {
+	keyConstraintDef := NewListDefinition()
+	keyConstraint := keyConstraintDef.Define(cx.Env(), nil, ListRest(key))
+	return tableContaining(cx.Env(), row, keyConstraint, Val, CellMutabilityLimited)
 }
 
-func tableContainingWithEnvSemTypeCellMutability(env Env, tableConstraint SemType, mut CellMutability) SemType {
-	var normalizedKc = Val
-	var normalizedKs = Val
-	return tableContaining(env, tableConstraint, normalizedKc, normalizedKs, mut)
-}
-
-func tableContaining(env Env, tableConstraint SemType, normalizedKc SemType, normalizedKs SemType, mut CellMutability) SemType {
-	if !IsSubtypeSimple(tableConstraint, Mapping) {
+func tableContaining(env Env, row SemType, keyConstraint SemType, keySequence SemType, mut CellMutability) SemType {
+	if !IsSubtypeSimple(row, Mapping) {
 		panic("assertion failed")
 	}
-	typeParamArrDef := NewListDefinition()
-	typeParamArray := typeParamArrDef.Define(env, nil, ListRest(tableConstraint), ListMutability(mut))
+	rowArrayDef := NewListDefinition()
+	rowArray := rowArrayDef.Define(env, nil, ListRest(row), ListMutability(mut))
 	listDef := NewListDefinition()
-	tupleType := listDef.Define(env, []SemType{typeParamArray, normalizedKc, normalizedKs})
+	tupleType := listDef.Define(env, []SemType{rowArray, keyConstraint, keySequence})
 	bdd := subtypeDataAt(tupleType, btList).(bdd)
 	return createBasicSemType(btTable, bdd)
 }
 
-//shallow:allow shared table constructor supplies the limited-mutability policy
-func tableContainingWithEnvSemTypeSemTypeSemType(env Env, tableConstraint SemType, normalizedKc SemType, normalizedKs SemType) SemType {
-	return tableContaining(env, tableConstraint, normalizedKc, normalizedKs, CellMutabilityLimited)
+// tableAsList reads t's table part as the list type of its [row[], keyConstraint, keySequence] tuples.
+func tableAsList(t SemType) SemType {
+	return createBasicSemType(btList, subtypeDataAt(t, btTable))
+}
+
+func tableTupleMember(cx Context, t SemType, index int) SemType {
+	return ListMemberTypeInnerVal(cx, tableAsList(t), IntConst(int64(index)))
+}
+
+// TableRowType is the union of the row types of t's table part (Never if t has none).
+func TableRowType(cx Context, t SemType) SemType {
+	rowArray := tableTupleMember(cx, t, tableRowIndex)
+	return Intersect(ListMemberTypeInnerVal(cx, rowArray, Int), Mapping)
+}
+
+// TableKeySequence returns the field names when every table in t has the same, definite key
+// sequence (a tuple of string singletons); ok is false otherwise. Keyless gives ([], true).
+func TableKeySequence(cx Context, t SemType) (fields []string, ok bool) {
+	return keySequenceFields(cx, tableTupleMember(cx, t, tableKeySequenceIndex))
+}
+
+func keySequenceFields(cx Context, keySequence SemType) ([]string, bool) {
+	lat := ToListAtomicType(cx.Env(), keySequence)
+	if lat == nil || !IsNever(CellInnerVal(lat.rest)) {
+		return nil, false
+	}
+	fields := make([]string, lat.members.FixedLength)
+	for i := range fields {
+		shape := SingleShape(CellInnerVal(listMemberAt(lat.members, lat.rest, i)))
+		if shape.IsEmpty() {
+			return nil, false
+		}
+		name, isString := shape.Get().Value.(string)
+		if !isString {
+			return nil, false
+		}
+		fields[i] = name
+	}
+	return fields, true
+}
+
+// TableAlternatives splits t's table part into its alternatives, as ListAlternatives does for lists.
+func TableAlternatives(cx Context, t SemType) []SemType {
+	listAlternatives := ListAlternatives(cx, tableAsList(t))
+	alternatives := make([]SemType, len(listAlternatives))
+	for i, alt := range listAlternatives {
+		alternatives[i] = createBasicSemType(btTable, subtypeDataAt(alt.Type(), btList))
+	}
+	return alternatives
 }

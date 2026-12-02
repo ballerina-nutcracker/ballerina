@@ -1154,6 +1154,8 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		return typeTestExpression(ctx, curBB, expr)
 	case *ast.BLangMappingConstructorExpr:
 		return mappingConstructorExpression(ctx, curBB, expr)
+	case *ast.BLangTableConstructorExpr:
+		return tableConstructorExpression(ctx, curBB, expr)
 	case *ast.BLangAnnotAccessExpr:
 		return annotAccessExpression(ctx, curBB, expr)
 	case *ast.BLangErrorConstructorExpr:
@@ -1655,6 +1657,26 @@ func newMapInstruction(ctx context, curBB *bir.BIRBasicBlock, mapType semtypes.S
 	newMap := bir.NewMapConstructor(mapType, resultOperand, entries, defaults, isReadonly, pos)
 	curBB.Instructions = append(curBB.Instructions, newMap)
 	return expressionEffect{result: resultOperand, block: curBB}
+}
+
+// tableConstructorExpression evaluates the rows in order and builds the table from them. The generic table is the
+// only table implementation so far.
+func tableConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangTableConstructorExpr) (expressionEffect, bool) {
+	rows := make([]*bir.BIROperand, len(expr.Rows))
+	for i, row := range expr.Rows {
+		rowEffect, ok := mappingConstructorExpression(ctx, curBB, row)
+		if !ok {
+			return rowEffect, false
+		}
+		curBB = rowEffect.block
+		rows[i] = rowEffect.result
+	}
+	tableTy := expr.Type()
+	resultOperand := ctx.addTempVar(tableTy)
+	isReadonly := semtypes.IsSubtype(ctx.function().pkgCtx.typeCtx, tableTy, semtypes.ValReadonly)
+	curBB.Instructions = append(curBB.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, resultOperand, tableTy,
+		expr.KeySequence, rows, isReadonly, ctx.function().loc(expr.GetPosition())))
+	return expressionEffect{result: resultOperand, block: curBB}, true
 }
 
 func errorConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangErrorConstructorExpr) (expressionEffect, bool) {

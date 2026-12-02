@@ -77,6 +77,8 @@ func validateActionOrExprInner(cx scope.Context, e ast.BLangActionOrExpression, 
 		return validateListConstructor(cx, e, expected)
 	case *ast.BLangMappingConstructorExpr:
 		return validateMappingConstructor(cx, e, expected)
+	case *ast.BLangTableConstructorExpr:
+		return validateTableConstructor(cx, e, expected)
 	case *ast.BLangErrorConstructorExpr:
 		return validateErrorConstructor(cx, e, expected)
 	case *ast.BLangGroupExpr:

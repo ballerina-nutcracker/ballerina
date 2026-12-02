@@ -128,6 +128,13 @@ func (q *constantEligibility) expression(expr ast.BLangExpression) (ast.BLangExp
 			return e, false
 		}
 		return nil, true
+	case *ast.BLangTableConstructorExpr:
+		for _, row := range e.Rows {
+			if offender, ok := q.expression(row); !ok {
+				return offender, false
+			}
+		}
+		return nil, true
 	case *ast.BLangTemplateExpr:
 		for _, insertion := range e.Insertions {
 			if offender, ok := q.expression(insertion); !ok {
@@ -342,6 +349,8 @@ func (e *constantExpressionEvaluator) evaluate(chain *binding, expr ast.BLangExp
 		return e.evaluateMappingConstructor(chain, expr)
 	case *ast.BLangListConstructorExpr:
 		return e.evaluateListConstructor(chain, expr)
+	case *ast.BLangTableConstructorExpr:
+		return e.unsupportedFailure("constant table constructor not implemented", expr.GetPosition())
 	case *ast.BLangUnaryExpr:
 		return e.evaluateUnaryExpression(chain, expr)
 	case *ast.BLangTernaryExpr:

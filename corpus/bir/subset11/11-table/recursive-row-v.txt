@@ -1,0 +1,29 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad children
+    %4 = ConstantLoad id
+    %5 = ConstantLoad 2
+    %6 = ConstantLoad children
+    %7 = newGenericTable table<{| children: table<...>, id: int, never... |}> key() []
+    %8 = newMap {| children: table<{| children: ..., id: int, never... |}>, id: int, never... |}{%4=%5, %6=%7}
+    %9 = newGenericTable table<{| children: table<...>, id: int, never... |}> key() [%8]
+    %10 = newMap {| children: table<{| children: ..., id: int, never... |}>, id: int, never... |}{%1=%2, %3=%9}
+    n = %10;
+    %12 = println(n) -> bb1;
+  }
+  bb1 {
+    %13 = ConstantLoad id
+    %14 = ConstantLoad 1
+    %15 = ConstantLoad kids
+    %16 = newGenericTable table<{| id: int, kids: table<...> key<int>, never... |}> key() []
+    %17 = newMap {| id: int, kids: table<{| id: int, kids: ..., never... |}> key<int>, never... |}{%13=%14, %15=%16}
+    t = %17;
+    %19 = println(t) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

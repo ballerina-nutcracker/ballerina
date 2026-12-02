@@ -1,0 +1,9 @@
+-- stdout --
+table key() [{"a":1}]
+[{"a":1}]
+table key(id,code) [{"id":1,"code":"x","name":"n"}]
+[{"id":1,"code":"x","name":"n"}]
+table key(id) []
+[table key(id,code) [{"id":1,"code":"x","name":"n"}]]
+[[{"id":1,"code":"x","name":"n"}]]
+-- stderr --
