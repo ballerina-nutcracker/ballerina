@@ -10743,16 +10743,23 @@ func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTab
 	case definite:
 		keySequence = expectedKeySequence
 	}
-	ok := true
+	// The structural key check needs no types, so it runs before the rows resolve.
+	keyValueExprs, failedKeyFields := tableConstructorKeyValueExprs(t, chain, e, keySequence)
+	keysOk := len(failedKeyFields) == 0
+	rowsOk := true
 	for _, row := range e.Rows {
 		rowResult, rowOk := resolveMappingConstructorExpr(t, chain, row, rowTy)
 		if !rowOk {
-			ok = false
+			rowsOk = false
 			continue
 		}
 		chain = sequentialChain(t, rowResult.effect)
 	}
-	if !checkTableKeyFields(t, rowTy, keySequence, pos) || !ok {
+	// A key field that failed the structural check is already reported, so checkTableKeyFields skips it.
+	fieldsOk := checkTableKeyFields(t, rowTy, slices.DeleteFunc(slices.Clone(keySequence), func(field string) bool {
+		return slices.Contains(failedKeyFields, field)
+	}), pos)
+	if !keysOk || !rowsOk || !checkDistinctTableKeyValues(t, chain, e, keyValueExprs) || !fieldsOk {
 		return expressionResult{}, false
 	}
 	inherentTy := semtypes.TableContainingKeySpecifier(cx, rowTy, keySequence)
@@ -10770,4 +10777,94 @@ func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTab
 	setTableConstructorKeySequence(t, e, keySequence)
 	setNodeType(t, e, inherentTy)
 	return expressionResult{ty: inherentTy, effect: defaultExpressionEffect(chain)}, true
+}
+
+// tableConstructorKeyValueExprs returns, for each row of e, the value expressions of its key fields in key
+// sequence order. It reports each key field that is not a specific field, or whose value isConstantExpression
+// rejects (spec 6.7.3), and returns the key fields it reported.
+func tableConstructorKeyValueExprs(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keySequence []string) ([][]ast.BLangExpression, []string) {
+	if len(keySequence) == 0 {
+		return nil, nil
+	}
+	var failed []string
+	fail := func(field string) {
+		if !slices.Contains(failed, field) {
+			failed = append(failed, field)
+		}
+	}
+	keyValueExprs := make([][]ast.BLangExpression, len(e.Rows))
+	for i, row := range e.Rows {
+		exprs := make([]ast.BLangExpression, len(keySequence))
+		for j, field := range keySequence {
+			expr := tableRowKeyValueExpr(t, row, field)
+			if expr == nil {
+				t.semanticError(fmt.Sprintf("key field '%s' must be a specific field with a constant expression value", field), row.GetPosition())
+				fail(field)
+				continue
+			}
+			offender, isConst, eligible := isConstantExpression(t, chain, expr)
+			if !eligible {
+				// isConstantExpression has reported why.
+				fail(field)
+				continue
+			}
+			if !isConst {
+				t.semanticError(notConstantExpressionMessage, offender.GetPosition())
+				fail(field)
+				continue
+			}
+			exprs[j] = expr
+		}
+		keyValueExprs[i] = exprs
+	}
+	return keyValueExprs, failed
+}
+
+// tableRowKeyValueExpr returns the value of the specific field of row named field, or nil when row has none.
+func tableRowKeyValueExpr(t typeResolver, row *ast.BLangMappingConstructorExpr, field string) ast.BLangExpression {
+	for _, f := range row.Fields {
+		kv, isKeyValue := f.(*ast.BLangMappingKeyValueField)
+		if !isKeyValue || kv.Key.Kind == ast.MappingKeyComputed {
+			continue
+		}
+		if name, ok := common.MappingKeyName(t.compilerContext(), kv.Key); ok && name == field {
+			return kv.ValueExpr
+		}
+	}
+	return nil
+}
+
+// checkDistinctTableKeyValues folds each row's key values and reports a row whose key value DeepEquals the key
+// value of an earlier row (spec 5.4.3, 6.7.3). During a candidate trial it checks nothing and returns true.
+// Precondition: the rows of e are resolved.
+func checkDistinctTableKeyValues(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keyValueExprs [][]ast.BLangExpression) bool {
+	if t.isEphemeral() {
+		// A candidate trial does not store typed literal values, so the keys can only be folded once the
+		// enclosing constructor commits to a candidate.
+		return true
+	}
+	ok := true
+	keyValues := make([][]values.BalValue, 0, len(keyValueExprs))
+	for i, exprs := range keyValueExprs {
+		keyValue := make([]values.BalValue, len(exprs))
+		folded := true
+		for j, expr := range exprs {
+			value, valueOk := foldConstant(t, chain, expr)
+			folded = folded && valueOk
+			keyValue[j] = value
+		}
+		if !folded {
+			ok = false
+			continue
+		}
+		if slices.ContainsFunc(keyValues, func(earlier []values.BalValue) bool {
+			return slices.EqualFunc(earlier, keyValue, values.DeepEquals)
+		}) {
+			t.semanticError("duplicate key value in table constructor", e.Rows[i].GetPosition())
+			ok = false
+			continue
+		}
+		keyValues = append(keyValues, keyValue)
+	}
+	return ok
 }

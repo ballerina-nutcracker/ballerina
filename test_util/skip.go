@@ -73,8 +73,6 @@ var UnsupportedTests = []string{
 	"subset11/11-table/foreach-readonly-e.bal",
 	"subset11/11-table/foreach-v.bal",
 	"subset11/11-table/foreach-value-type-e.bal",
-	"subset11/11-table/key-value-e.bal",
-	"subset11/11-table/key-value-v.bal",
 	"subset11/11-table/type-test-v.bal",
 	"subset11/11-table/var-e.bal",
 	"subset11/11-table/var-readonly-key-e.bal",
