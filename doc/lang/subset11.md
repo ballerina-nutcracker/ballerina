@@ -159,9 +159,12 @@ These are intentional departures from the [language specification](https://balle
 
 - Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
 
+- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) with no contextually expected type makes the key fields of its inferred row type readonly.
+
 ## Deviations from jBallerina
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
+- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) with no contextually expected type keeps a field readonly in its inferred row type when every row declares that field readonly, since the row type is the smallest record type covering the rows; jBallerina makes such a field mutable.
 - A [lock statement](https://ballerina.io/spec/lang/master/#lock-stmt) must have exactly one restricted variable (spec allows for none).
 - A [table type descriptor](https://ballerina.io/spec/lang/master/#table-type-descriptor) `table<R> key<K>` takes `K` as the key type, as §5.4.3 defines it, so `key<[T]>` differs from `key<T>` and does not contain a table with a single key field of type `T`; jBallerina treats `key<[T]>` as `key<T>` and `key<[]>` as having no key constraint.
 
@@ -367,7 +370,6 @@ These are intentional departures from the [language specification](https://balle
 
 ## Tables
 
-- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) requires a contextually expected type
 - Query expressions that construct or iterate tables are not supported
 - Constants of table type, and table constructors in constant expressions, are not supported
 - `value:cloneWithType` and `value:fromJsonWithType` do not support table values

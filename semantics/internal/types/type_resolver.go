@@ -4967,7 +4967,7 @@ func resolveCheckedExpr(t typeResolver, chain *binding, e *ast.BLangCheckedExpr,
 
 func resolveMappingConstructorExpr(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, expectedType semtypes.SemType) (expressionResult, bool) {
 	if semtypes.IsZero(expectedType) {
-		return resolveMappingConstructorBottomUp(t, chain, e, false)
+		return resolveMappingConstructorBottomUp(t, chain, e, false, e.IsReadonly)
 	}
 	mappingPart := semtypes.Intersect(expectedType, semtypes.Mapping)
 	candidates, ok := mappingConstructorCandidates(t, e, mappingPart)
@@ -5155,7 +5155,7 @@ func resolveMemberValue(t typeResolver, chain *binding, expr ast.BLangExpression
 func resolveReadonlyMember(t typeResolver, chain *binding, expr ast.BLangExpression) (expressionResult, bool) {
 	switch e := expr.(type) {
 	case *ast.BLangMappingConstructorExpr:
-		return resolveMappingConstructorBottomUp(t, chain, e, true)
+		return resolveMappingConstructorBottomUp(t, chain, e, true, e.IsReadonly)
 	case *ast.BLangListConstructorExpr:
 		return resolveListConstructorInner(t, chain, e, true)
 	case *ast.BLangGroupExpr:
@@ -5179,7 +5179,11 @@ func inferredMemberType(ty semtypes.SemType, readonly bool) semtypes.SemType {
 	return widenedListMemberType(ty)
 }
 
-func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, readonlyValue bool) (expressionResult, bool) {
+// resolveMappingConstructorBottomUp resolves a mapping constructor that has no contextually expected type. Each
+// field for which isReadonlyField holds is a readonly field whose value is resolved as readonly; its type is
+// widened unless the constructor itself declares the field readonly.
+func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, readonlyValue bool,
+	isReadonlyField func(name string) bool) (expressionResult, bool) {
 	members := make([]mappingConstructorMember, 0, len(e.Fields))
 	computedRestTy := semtypes.Never
 	for _, f := range e.Fields {
@@ -5214,7 +5218,7 @@ func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BL
 		if !ok {
 			return expressionResult{}, false
 		}
-		valueResult, ok := resolveMemberValue(t, chain, kv.ValueExpr, readonlyValue || e.IsReadonly(keyName))
+		valueResult, ok := resolveMemberValue(t, chain, kv.ValueExpr, readonlyValue || isReadonlyField(keyName))
 		if !ok {
 			return expressionResult{}, false
 		}
@@ -5225,7 +5229,7 @@ func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BL
 	if !checkMappingConstructorCollisions(t, members) {
 		return expressionResult{}, false
 	}
-	shape := combineMappingConstructorShape(t, e, members)
+	shape := combineMappingConstructorShape(t, members, isReadonlyField)
 	mapTy, ok := inferMappingConstructorType(t, e, shape, computedRestTy, readonlyValue)
 	if !ok {
 		return expressionResult{}, false
@@ -5384,7 +5388,9 @@ func (s mappingConstructorSources) reportFieldMismatch(t typeResolver, expr *ast
 // contextually expected type. Only a value written as a specific field that is not explicitly
 // readonly is widened; an explicitly readonly field keeps the precise type of its value, and a
 // value that came through a spread keeps the type its source mapping holds. A computed key adds
-// its value's type to the rest. A readonly value makes every field, and the rest, readonly.
+// its value's type to the rest. A readonly value makes every field, and the rest, readonly. A
+// readonly field of shape that the constructor does not declare readonly, such as a table key
+// field, is widened like any other field.
 func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorExpr,
 	shape possibleMappingConstructorShape, computedRestTy semtypes.SemType, readonlyValue bool) (semtypes.SemType, bool) {
 	sources, ok := mappingConstructorSourcesOf(t, e)
@@ -5396,7 +5402,7 @@ func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorE
 	for _, name := range shape.names() {
 		ty := shape.fieldTypes[name]
 		readonly := readonlyValue || shape.isReadonly(name)
-		if sources.isSpecific(name) && !shape.isReadonly(name) {
+		if sources.isSpecific(name) && !e.IsReadonly(name) {
 			ty = inferredMemberType(ty, readonly)
 		}
 		optional := shape.isOptional(name)
@@ -5419,9 +5425,10 @@ func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorE
 // member contributes its own field type if it distinguishes the name and its rest type otherwise,
 // and the name is guaranteed when some contribution guarantees it. A contribution that can never
 // hold a value is an exclusion: it is left out of the combined type, so the name stays excluded
-// only while no member supplies it.
-func combineMappingConstructorShape(t typeResolver, expr *ast.BLangMappingConstructorExpr,
-	members []mappingConstructorMember) possibleMappingConstructorShape {
+// only while no member supplies it. Each distinguished name for which isReadonlyField holds is
+// readonly.
+func combineMappingConstructorShape(t typeResolver, members []mappingConstructorMember,
+	isReadonlyField func(name string) bool) possibleMappingConstructorShape {
 	shape := newPossibleMappingConstructorShape()
 	for _, name := range mappingMemberNames(members...) {
 		ty := semtypes.Never
@@ -5444,8 +5451,8 @@ func combineMappingConstructorShape(t typeResolver, expr *ast.BLangMappingConstr
 			shape.restType = semtypes.Union(shape.restType, member.rest)
 		}
 	}
-	for _, name := range expr.ReadonlyFields {
-		if shape.distinguishes(name) && !shape.isReadonly(name) {
+	for _, name := range shape.names() {
+		if isReadonlyField(name) {
 			shape.readonlyFields = append(shape.readonlyFields, name)
 		}
 	}
@@ -5569,7 +5576,7 @@ func checkMappingConstructorSpreads(t typeResolver, expr *ast.BLangMappingConstr
 	if !ok {
 		return false
 	}
-	shape := combineMappingConstructorShape(t, expr, members)
+	shape := combineMappingConstructorShape(t, members, expr.IsReadonly)
 	return checkMappingConstructorFields(t, sources, expr, shape, target) &&
 		checkMappingConstructorRest(t, sources, shape, target) &&
 		checkMappingConstructorRequiredFields(t, expr, shape, target, defaultableMappingFields(t, target))
@@ -10731,13 +10738,13 @@ func tableKeyFieldError(cx semtypes.Context, row semtypes.SemType, field string)
 }
 
 // resolveTableConstructorExpr resolves a table constructor (spec 6.7.3). The applicable expected type gives the
-// row type, which is each row's expected type, and the key sequence unless the constructor has its own.
+// row type, which is each row's expected type, and the key sequence unless the constructor has its own. Without an
+// expected type the rows are resolved on their own and the row type is inferred from them.
 func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, expectedType semtypes.SemType) (expressionResult, bool) {
-	pos := e.GetPosition()
 	if semtypes.IsZero(expectedType) {
-		t.unimplemented("table constructor without a contextually expected type not implemented", pos)
-		return expressionResult{}, false
+		return resolveTableConstructorBottomUp(t, chain, e)
 	}
+	pos := e.GetPosition()
 	cx := t.typeContext()
 	tableTy := semtypes.Intersect(expectedType, semtypes.Table)
 	if !ensureNotEmpty(t, tableTy, func() {
@@ -10768,8 +10775,7 @@ func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTab
 		keySequence = expectedKeySequence
 	}
 	// The structural key check needs no types, so it runs before the rows resolve.
-	keyValueExprs, failedKeyFields := tableConstructorKeyValueExprs(t, chain, e, keySequence)
-	keysOk := len(failedKeyFields) == 0
+	keys := tableConstructorKeyValueExprs(t, chain, e, keySequence)
 	rowsOk := true
 	for _, row := range e.Rows {
 		rowResult, rowOk := resolveMappingConstructorExpr(t, chain, row, rowTy)
@@ -10779,11 +10785,111 @@ func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTab
 		}
 		chain = sequentialChain(t, rowResult.effect)
 	}
+	return finishTableConstructor(t, chain, e, tableTy, rowTy, keys, rowsOk)
+}
+
+// resolveTableConstructorBottomUp resolves a table constructor that has no contextually expected type (spec
+// 6.7.3). Each row is resolved on its own, with the key fields readonly, and the row type is the smallest record
+// type covering the rows.
+func resolveTableConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr) (expressionResult, bool) {
+	pos := e.GetPosition()
+	if len(e.Rows) == 0 {
+		t.semanticError("cannot infer table type from an empty table constructor", pos)
+		return expressionResult{}, false
+	}
+	keySequence := []string{}
+	if e.HasKeySpecifier {
+		keySequence = e.KeySpecifier
+	}
+	keys := tableConstructorKeyValueExprs(t, chain, e, keySequence)
+	rowTypes := make([]semtypes.SemType, 0, len(e.Rows))
+	for _, row := range e.Rows {
+		// A key field of a row is readonly (spec 6.7.3).
+		isReadonlyField := func(name string) bool { return row.IsReadonly(name) || slices.Contains(keySequence, name) }
+		rowResult, ok := resolveMappingConstructorBottomUp(t, chain, row, false, isReadonlyField)
+		if !ok {
+			return expressionResult{}, false
+		}
+		chain = sequentialChain(t, rowResult.effect)
+		rowTypes = append(rowTypes, rowResult.ty)
+	}
+	rowTy, ok := tableRowTypeFromRows(t, rowTypes, keySequence, pos)
+	if !ok {
+		return expressionResult{}, false
+	}
+	return finishTableConstructor(t, chain, e, semtypes.Table, rowTy, keys, true)
+}
+
+// tableRowTypeFromRows merges row types into the smallest record covering them (spec 6.7.3). A field is
+// required only when every row has it as a required field. A row that lacks a field contributes its rest type to
+// that field. A field is readonly when it is a key field or every row has it as a readonly field, and the rest type
+// is the union of the rows' rest types.
+func tableRowTypeFromRows(t typeResolver, rows []semtypes.SemType, keyFields []string, pos diagnostics.Location) (semtypes.SemType, bool) {
+	cx := t.typeContext()
+	atoms := make([]*semtypes.MappingAtomicType, len(rows))
+	fieldNames := make([][]string, len(rows))
+	var names []string
+	restTy := semtypes.Never
+	for i, row := range rows {
+		atom := semtypes.ToMappingAtomicType(cx, row)
+		if atom == nil {
+			t.internalError("inferred table row type is not a single mapping atom", pos)
+			return semtypes.SemType{}, false
+		}
+		atoms[i] = atom
+		fieldNames[i] = atom.FieldNames()
+		for _, name := range fieldNames[i] {
+			if !slices.Contains(names, name) {
+				names = append(names, name)
+			}
+		}
+		restTy = widenTableRowMemberType(cx, restTy, atom.Rest())
+	}
+	sort.Strings(names)
+	fields := make([]semtypes.Field, 0, len(names))
+	for _, name := range names {
+		ty := semtypes.Never
+		required, readonly := true, true
+		for i, atom := range atoms {
+			if !slices.Contains(fieldNames[i], name) {
+				required, readonly = false, false
+				ty = widenTableRowMemberType(cx, ty, atom.Rest())
+				continue
+			}
+			required = required && !atom.IsOptional(cx, name)
+			readonly = readonly && semtypes.CellMut(atom.FieldCell(name)) == semtypes.CellMutabilityNone
+			ty = widenTableRowMemberType(cx, ty, atom.FieldInnerVal(name))
+		}
+		readonly = readonly || slices.Contains(keyFields, name)
+		fields = append(fields, semtypes.FieldFrom(name, ty, readonly, !required))
+	}
+	md := semtypes.NewMappingDefinition()
+	return md.Define(t.typeEnv(), fields, restTy, semtypes.MappingMutability(semtypes.CellMutabilityLimited)), true
+}
+
+// widenTableRowMemberType adds a row's member type to the merged type ty unless ty already covers it, so rows whose
+// structured values have equal types do not leave a union of identical atoms.
+func widenTableRowMemberType(cx semtypes.Context, ty, rowTy semtypes.SemType) semtypes.SemType {
+	if semtypes.IsSubtype(cx, rowTy, ty) {
+		return ty
+	}
+	return semtypes.Union(ty, rowTy)
+}
+
+// finishTableConstructor checks the key fields and key values of a table constructor whose rows are resolved, and
+// sets its inherent type: table<rowTy> key(keySequence), readonly when tableTy is. It reports an incompatible table
+// type when that type is not a subtype of tableTy.
+func finishTableConstructor(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, tableTy, rowTy semtypes.SemType,
+	keys tableConstructorKeys, rowsOk bool) (expressionResult, bool) {
+	pos := e.GetPosition()
+	cx := t.typeContext()
+	keySequence := keys.sequence
+	keysOk := len(keys.failedFields) == 0
 	// A key field that failed the structural check is already reported, so checkTableKeyFields skips it.
 	fieldsOk := checkTableKeyFields(t, rowTy, slices.DeleteFunc(slices.Clone(keySequence), func(field string) bool {
-		return slices.Contains(failedKeyFields, field)
+		return slices.Contains(keys.failedFields, field)
 	}), pos)
-	if !keysOk || !rowsOk || !checkDistinctTableKeyValues(t, chain, e, keyValueExprs) || !fieldsOk {
+	if !keysOk || !rowsOk || !checkDistinctTableKeyValues(t, chain, e, keys.valueExprs) || !fieldsOk {
 		return expressionResult{}, false
 	}
 	inherentTy := semtypes.TableContainingKeySpecifier(cx, rowTy, keySequence)
@@ -10803,12 +10909,20 @@ func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTab
 	return expressionResult{ty: inherentTy, effect: defaultExpressionEffect(chain)}, true
 }
 
+// tableConstructorKeys is the key sequence of a table constructor, the value expressions of each row's key fields
+// in key sequence order, and the key fields whose structural check failed.
+type tableConstructorKeys struct {
+	sequence     []string
+	valueExprs   [][]ast.BLangExpression
+	failedFields []string
+}
+
 // tableConstructorKeyValueExprs returns, for each row of e, the value expressions of its key fields in key
 // sequence order. It reports each key field that is not a specific field, or whose value isConstantExpression
 // rejects (spec 6.7.3), and returns the key fields it reported.
-func tableConstructorKeyValueExprs(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keySequence []string) ([][]ast.BLangExpression, []string) {
+func tableConstructorKeyValueExprs(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keySequence []string) tableConstructorKeys {
 	if len(keySequence) == 0 {
-		return nil, nil
+		return tableConstructorKeys{sequence: keySequence}
 	}
 	var failed []string
 	fail := func(field string) {
@@ -10841,7 +10955,7 @@ func tableConstructorKeyValueExprs(t typeResolver, chain *binding, e *ast.BLangT
 		}
 		keyValueExprs[i] = exprs
 	}
-	return keyValueExprs, failed
+	return tableConstructorKeys{sequence: keySequence, valueExprs: keyValueExprs, failedFields: failed}
 }
 
 // tableRowKeyValueExpr returns the value of the specific field of row named field, or nil when row has none.

@@ -6,7 +6,7 @@ fatal[UNIMPLEMENTED_ERROR]: constant table constructor not implemented
 26 | const table<R> key(id) T = table [{id: 1, name: "a"}]; // @error
    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-fatal[UNIMPLEMENTED_ERROR]: table constructor without a contextually expected type not implemented
+fatal[UNIMPLEMENTED_ERROR]: constant table constructor not implemented
   --> const-fe.bal:28:15
    |
 28 | const M = {t: table [{a: 1}]}; // @error
