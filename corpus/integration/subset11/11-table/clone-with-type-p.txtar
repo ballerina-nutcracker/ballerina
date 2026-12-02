@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: 'table<{| id: int, name: string, never... |}> key(id)' value cannot be converted to 'table<{| id: int, name: string, never... |}> key(id)'
+        at main(clone-with-type-p.bal:26)

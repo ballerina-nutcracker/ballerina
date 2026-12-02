@@ -1,0 +1,7 @@
+-- stdout --
+[{"id":2,"name":"b"},{"id":1,"name":"a"}]
+[{"id":1,"name":"a"}]
+[{"id":3,"name":"c"}]
+[{"id":1,"code":"x","name":"p"},{"id":1,"code":"y","name":"q"}]
+[]
+-- stderr --

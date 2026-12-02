@@ -1,0 +1,4 @@
+-- stdout --
+{"id":1,"children":[{"id":2,"children":[]}]}
+{"id":1,"kids":[]}
+-- stderr --

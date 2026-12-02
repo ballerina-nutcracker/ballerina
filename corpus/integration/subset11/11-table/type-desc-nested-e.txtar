@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: fixed-length array size must be a singleton int
+  --> type-desc-nested-e.bal:21:33
+   |
+21 | type BadRow table<record {| int[N] x; |}>; // @error
+   |                                 ^
+
+error[SEMANTIC_ERROR]: fixed-length array size must be a singleton int
+  --> type-desc-nested-e.bal:23:68
+   |
+23 | type BadKeyConstraint table<record {| readonly int id; |}> key<int[N]>; // @error
+   |                                                                    ^
+
+error[SEMANTIC_ERROR]: key field 'id' must be a required field
+  --> type-desc-nested-e.bal:25:16
+   |
+25 | type AnyMapKey table<map<any|error>> key(id); // @error
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

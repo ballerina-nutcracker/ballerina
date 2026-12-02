@@ -1,0 +1,3 @@
+-- stdout --
+[{"id":1,"amount":1.10,"ratio":1.1}]
+-- stderr --

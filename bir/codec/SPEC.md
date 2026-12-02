@@ -262,6 +262,7 @@ Each instruction is prefixed with its instruction kind (1 byte):
 - `CONST_LOAD`: Load constant value
 - `FIELD_ACCESS`: Field/map/array access
 - `NEW_ARRAY`: Create new array
+- `NEW_GENERIC_TABLE`: Create new table (see New Table Instruction)
 
 ### Constant Load Instruction
 
@@ -321,6 +322,33 @@ Each mapping constructor entry starts with a bool discriminator:
 A `false` discriminator is a spread entry. Its single operand holds the already evaluated source
 mapping, which is expanded into the constructed mapping in the source mapping's iteration order
 at the position the entry occupies.
+
+### New Table Instruction
+
+Every table implementation has its own instruction kind with this layout; `NEW_GENERIC_TABLE` is the
+only one so far. The kind selects the implementation the runtime constructs.
+
+```
++------------------+
+| Instruction Kind | uint8 (NEW_GENERIC_TABLE)
++------------------+
+| Type CP          | int32 (inherent table type)
++------------------+
+| LHS Operand      | See Operand
++------------------+
+| Key Field Count  | int64
++------------------+
+| Key Fields       | Key Field Count x Field Name CP int32
++------------------+
+| Row Count        | int64
++------------------+
+| Rows             | Row Count x Operand
++------------------+
+| Is Readonly      | bool
++------------------+
+```
+
+The rows are the members of the table in order; each holds a mapping value.
 
 ### Operand Format
 
