@@ -18,6 +18,8 @@ package values
 
 import (
 	"fmt"
+	"reflect"
+	"slices"
 	"unsafe"
 
 	"github.com/ballerina-nutcracker/ballerina/decimal"
@@ -67,6 +69,12 @@ func deepEqual(v1, v2 BalValue, visited map[refPair]struct{}) bool {
 			return false
 		}
 		return mapDeepEqual(a, b, visited)
+	case Table:
+		b, ok := v2.(Table)
+		if !ok {
+			return false
+		}
+		return tableDeepEqual(a, b, visited)
 	case XMLValue:
 		b, ok := v2.(XMLValue)
 		if !ok {
@@ -132,6 +140,26 @@ func mapDeepEqual(a, b *Map, visited map[refPair]struct{}) bool {
 			return false
 		}
 		if !deepEqual(e.value, other, visited) {
+			return false
+		}
+	}
+	return true
+}
+
+// tableDeepEqual compares the shapes of two tables: the key sequences and the members in order (spec 5.4.3).
+func tableDeepEqual(a, b Table, visited map[refPair]struct{}) bool {
+	if a == b {
+		return true
+	}
+	if a.Len() != b.Len() || !slices.Equal(a.KeySequence(), b.KeySequence()) {
+		return false
+	}
+	visited, cycle := markVisited(reflect.ValueOf(a).UnsafePointer(), reflect.ValueOf(b).UnsafePointer(), visited)
+	if cycle {
+		return true
+	}
+	for i := range a.Len() {
+		if !mapDeepEqual(a.Member(i), b.Member(i), visited) {
 			return false
 		}
 	}
