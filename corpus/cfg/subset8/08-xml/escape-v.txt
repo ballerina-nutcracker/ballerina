@@ -5,15 +5,15 @@
         (value-type (position 20:5 20:8) xml)) (expr
         (xml-element-literal (position 20:19 20:60) e
           (xml-attribute (position 20:22 20:40) a
-            (literal (position 20:24 20:40) x&amp;y&quot;z))
-          (xml-text-literal (position 20:41 20:56) hello&amp;world)))))
+            (literal (position 20:24 20:40) x&y"z))
+          (xml-text-literal (position 20:41 20:56) hello&world)))))
     (expression-stmt (position 21:5 21:20)
       (invocation (position 21:5 21:19) io (position 21:5 21:7) println (position 21:8 21:15) (
         (simple-var-ref (position 21:16 21:18) e1 (position 21:16 21:18)))))
     (var-def (position 22:5 22:42)
       (variable (position 22:5 22:42) t (position 22:9 22:10) (type
         (value-type (position 22:5 22:8) xml)) (expr
-        (xml-text-literal (position 22:18 22:40) pure text &amp; entity))))
+        (xml-text-literal (position 22:18 22:40) pure text & entity))))
     (expression-stmt (position 23:5 23:19)
       (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
         (simple-var-ref (position 23:16 23:17) t (position 23:16 23:17)))))

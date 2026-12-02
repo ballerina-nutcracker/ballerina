@@ -1,0 +1,5 @@
+-- stdout --
+<e a="&amp;A"/>
+&A
+&
+-- stderr --
