@@ -1,0 +1,38 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad k
+    %2 = ConstantLoad a
+    %3 = ConstantLoad 1
+    %4 = newMap {| a: int, never... |}{%2=%3} defaults{a=$anon/.:$default$0}
+    %5 = ConstantLoad name
+    %6 = ConstantLoad x
+    %7 = newMap {| k: {| a: int, never... |}, name: string, never... |}{%1=%4, %5=%6}
+    %8 = newGenericTable table<{| k: {| a: int, never... |}, name: string, never... |}> key(k) [%7]
+    t = %8;
+    %10 = fp $anon/.:$default$1
+    $desugar$0 = %10;
+    u = t;
+    %14 = newMap {| a: int, never... |}{} defaults{a=$anon/.:$default$1}
+    %13 = u[%14];
+    r = %13;
+    %16 = println(r) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+$default$0() -> int{
+  bb0 {
+    %1 = ConstantLoad 1
+    %0 = %1;
+    return;
+  }
+}
+$default$1() -> int{
+  bb0 {
+    %1 = ConstantLoad 1
+    %0 = %1;
+    return;
+  }
+}

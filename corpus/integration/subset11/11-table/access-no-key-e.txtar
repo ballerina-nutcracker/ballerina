@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: member access is not supported for table type 'readonly&table<{| id: int, name: string, never... |}>' with no key
+  --> access-no-key-e.bal:29:12
+   |
+29 |     return t[1]; // @error
+   |            ^^^^
+
+error[SEMANTIC_ERROR]: member access is not supported for table type 'table<{| id: int, name: string, never... |}> key(id)|table<{| id: int, name: string, never... |}>' with no key
+  --> access-no-key-e.bal:34:12
+   |
+34 |     return t[1]; // @error
+   |            ^^^^
+
+error[SEMANTIC_ERROR]: member access is not supported for table type 'table<{| id: int, name: string, never... |}>' with no key
+  --> access-no-key-e.bal:25:12
+   |
+25 |     return t[k]; // @error
+   |            ^^^^
+
+error[SEMANTIC_ERROR]: member access is not supported for table type 'table<{| id: int, name: string, never... |}>' with no key
+  --> access-no-key-e.bal:39:12
+   |
+39 |     R? r = direct[1]; // @error
+   |            ^^^^^^^^^
