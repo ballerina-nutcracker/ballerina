@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'v' is not initialized
+  --> init-early-nullable-error-return-e.bal:24:5
+   |
+24 |     int v; // @error
+   |     ^^^^^^
