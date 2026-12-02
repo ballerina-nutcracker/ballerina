@@ -32,6 +32,10 @@ type Table interface {
 	Len() int
 	// Member returns the i-th member in order.
 	Member(i int) *Map
+	// Get returns the member whose key value is key: the key field's value for a single key field, or a *List of
+	// the key fields' values in key-sequence order for several. A keyless table, or a key of another shape, finds
+	// nothing.
+	Get(key BalValue) (*Map, bool)
 }
 
 // genericTable keeps its members in order; it is the implementation of InstructionKindNewGenericTable.
@@ -59,6 +63,42 @@ func (t *genericTable) KeySequence() []string { return t.keySequence }
 func (t *genericTable) Len() int { return len(t.rows) }
 
 func (t *genericTable) Member(i int) *Map { return t.rows[i] }
+
+// Get scans the members in order, comparing key values with DeepEquals.
+func (t *genericTable) Get(key BalValue) (*Map, bool) {
+	switch len(t.keySequence) {
+	case 0:
+		return nil, false
+	case 1:
+		field := t.keySequence[0]
+		for _, row := range t.rows {
+			if value, _ := row.Get(field); DeepEquals(value, key) {
+				return row, true
+			}
+		}
+		return nil, false
+	}
+	keyList, ok := key.(*List)
+	if !ok || keyList.Len() != len(t.keySequence) {
+		return nil, false
+	}
+	for _, row := range t.rows {
+		if t.rowHasKey(row, keyList) {
+			return row, true
+		}
+	}
+	return nil, false
+}
+
+func (t *genericTable) rowHasKey(row *Map, key *List) bool {
+	for i, field := range t.keySequence {
+		value, _ := row.Get(field)
+		if !DeepEquals(value, key.Get(i)) {
+			return false
+		}
+	}
+	return true
+}
 
 // tableString renders t in informal style, [R1,R2] (spec 5.9.5).
 func tableString(t Table, visited map[uintptr]bool) string {

@@ -7535,6 +7535,9 @@ func resolveIndexBasedAccess(t typeResolver, chain *binding, expr *ast.BLangInde
 
 // resolveIndexBasedAccessOn resolves expr, used as mode, whose container has already been resolved to containerExprTy.
 func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIndexBasedAccess, containerExprTy semtypes.SemType, mode accessMode) (semtypes.SemType, expressionEffect, bool) {
+	if semtypes.IsSubtype(t.typeContext(), containerExprTy, semtypes.Table) {
+		return resolveTableMemberAccess(t, chain, expr, containerExprTy, mode)
+	}
 	tyCtx := t.typeContext()
 	isXML := semtypes.ContainsBasicType(containerExprTy, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.XML)
 	keyExpr := expr.IndexExpr
@@ -7611,6 +7614,30 @@ func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIn
 
 	setNodeType(t, expr, resultTy)
 	return resultTy, defaultExpressionEffect(chain), true
+}
+
+// resolveTableMemberAccess resolves a member access on a table of static type table<R> key<K>. The key is resolved
+// with expected type K and the result is R? (spec §6.11). An lvalue cannot refer to a member of a table (spec §7.14),
+// and a table with no key specifier or key constraint has no member access.
+func resolveTableMemberAccess(t typeResolver, chain *binding, expr *ast.BLangIndexBasedAccess, containerTy semtypes.SemType, mode accessMode) (semtypes.SemType, expressionEffect, bool) {
+	if mode.isLvexpr() {
+		t.semanticError("cannot assign to a member of a table", expr.GetPosition())
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	tyCtx := t.typeContext()
+	// The spec does not say whether K is anydata or never for a table with no key specifier or key constraint;
+	// like jBallerina, member access on such a table is rejected.
+	if semtypes.IsSubtype(tyCtx, semtypes.Val, semtypes.TableKeyConstraint(tyCtx, containerTy)) {
+		t.semanticError(fmt.Sprintf("member access is not supported for table type '%s' with no key", semtypes.ToString(tyCtx, containerTy)), expr.GetPosition())
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	keyExprResult, ok := resolveActionOrExpression(t, chain, expr.IndexExpr, common.TableMemberKeyType(tyCtx, containerTy))
+	if !ok {
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	resultTy := semtypes.Union(semtypes.TableRowType(tyCtx, containerTy), semtypes.Nil)
+	setNodeType(t, expr, resultTy)
+	return resultTy, defaultExpressionEffect(sequentialChain(t, keyExprResult.effect)), true
 }
 
 // reportNilableLvexprContainer reports a field or member access lvexpr whose operand may be nil: the operand of such

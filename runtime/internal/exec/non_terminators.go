@@ -249,6 +249,16 @@ func execXMLLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
 	setOperandValue(ctx, access.LhsOp, frame, values.XMLItemAt(receiver, index))
 }
 
+func execTableLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
+	table := getOperandValue(ctx, access.RhsOp, frame).(values.Table)
+	key := getOperandValue(ctx, access.KeyOp, frame)
+	if member, ok := table.Get(key); ok {
+		setOperandValue(ctx, access.LhsOp, frame, member)
+		return
+	}
+	setOperandValue(ctx, access.LhsOp, frame, nil)
+}
+
 func codePointAt(s string, idx int64) (string, bool) {
 	if idx < 0 || idx >= int64(len(s)) {
 		return "", false
