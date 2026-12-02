@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: key field 'f' must be a subtype of anydata
+  --> type-desc-e.bal:35:9
+   |
+35 | type T5 table<R> key(f); // @error
+   |         ^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'missing' is not a field of the row type
+  --> type-desc-e.bal:33:9
+   |
+33 | type T4 table<R> key(missing); // @error
+   |         ^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'name' must be readonly
+  --> type-desc-e.bal:29:9
+   |
+29 | type T2 table<R> key(name); // @error
+   |         ^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'name' must be readonly
+  --> type-desc-e.bal:37:9
+   |
+37 | type T6 table<R> key(id, name); // @error
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: key field 'opt' must be a required field
+  --> type-desc-e.bal:31:9
+   |
+31 | type T3 table<R> key(opt); // @error
+   |         ^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: table row type must be a subtype of map<any|error>
+  --> type-desc-e.bal:27:9
+   |
+27 | type T1 table<int>; // @error
+   |         ^^^^^^^^^^

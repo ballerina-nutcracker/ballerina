@@ -1,0 +1,5 @@
+-- stdout --
+[{"id":1,"name":"a"}]
+[{"id":1,"name":"a"}]
+[{"id":1,"name":"a"}]
+-- stderr --

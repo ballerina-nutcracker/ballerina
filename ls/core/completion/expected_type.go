@@ -26,7 +26,7 @@ import (
 func expectedTypeAt(c *cursor) (semtypes.SemType, bool) {
 	for i := len(c.chain) - 1; i >= 0; i-- {
 		switch node := c.chain[i].(type) {
-		case *ast.BLangListConstructorExpr, *ast.BLangMappingConstructorExpr:
+		case *ast.BLangListConstructorExpr, *ast.BLangMappingConstructorExpr, *ast.BLangTableConstructorExpr:
 			// The initializer's aggregate type is not the type of a nested slot.
 			return semtypes.SemType{}, false
 		case *ast.BLangVariable:

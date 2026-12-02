@@ -559,6 +559,7 @@ func varRefExpInner(expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
 		*ast.BLangListConstructorExpr,
 		*ast.BLangLiteral,
 		*ast.BLangMappingConstructorExpr,
+		*ast.BLangTableConstructorExpr,
 		*ast.BLangMultipleWaitAction,
 		*ast.BLangNamedArgsExpression,
 		*ast.BLangNewExpression,

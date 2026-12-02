@@ -677,6 +677,20 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			Defaults:   defaults,
 			IsReadonly: isReadonly,
 		}
+	case bir.InstructionKindNewGenericTable:
+		ty := br.readType()
+		lhsOp := br.readOperand(varMap)
+		keySequence := make([]string, br.readLength())
+		for k := range keySequence {
+			keySequence[k] = string(br.readStringCPEntry())
+		}
+		rows := make([]*bir.BIROperand, br.readLength())
+		for k := range rows {
+			rows[k] = br.readOperand(varMap)
+		}
+		var isReadonly bool
+		br.read(&isReadonly)
+		return bir.NewNewTable(instructionKind, lhsOp, ty, keySequence, rows, isReadonly, pos)
 	case bir.InstructionKindNewError:
 		ty := br.readType()
 		lhsOp := br.readOperand(varMap)

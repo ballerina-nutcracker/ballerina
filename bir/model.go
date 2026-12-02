@@ -310,6 +310,9 @@ const (
 	InstructionKindStringLoad
 	InstructionKindMethodValueLoad
 	InstructionKindXMLLoad
+	// InstructionKindNewGenericTable builds a table whose key lookup scans the members in order. Each table
+	// implementation has its own NewTable kind, which birgen chooses.
+	InstructionKindNewGenericTable
 )
 
 func BB(number int) BIRBasicBlock {

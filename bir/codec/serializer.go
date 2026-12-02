@@ -314,6 +314,18 @@ func (bw *birWriter) writeInstruction(buf *bytes.Buffer, instr bir.BIRInstructio
 		bw.writeOperand(buf, instr.LhsOp)
 		bw.writeType(buf, instr.Type)
 		write(buf, instr.IsNegation)
+	case *bir.NewTable:
+		bw.writeType(buf, instr.Type)
+		bw.writeOperand(buf, instr.LhsOp)
+		bw.writeLength(buf, len(instr.KeySequence))
+		for _, field := range instr.KeySequence {
+			bw.writeStringCPEntry(buf, field)
+		}
+		bw.writeLength(buf, len(instr.Rows))
+		for _, row := range instr.Rows {
+			bw.writeOperand(buf, row)
+		}
+		write(buf, instr.IsReadonly)
 	case *bir.NewMap:
 		bw.writeType(buf, instr.Type)
 		bw.writeOperand(buf, instr.LhsOp)
