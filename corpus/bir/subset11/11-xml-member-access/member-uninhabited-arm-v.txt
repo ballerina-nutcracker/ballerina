@@ -1,0 +1,21 @@
+module $anon.. v 0.0.0;
+first(xml|[never, never...]) -> xml{
+  bb0 {
+    %3 = ConstantLoad 0
+    %2 = receiver[%3];
+    %0 = %2;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newXMLElement("a", ())
+    %2 = first(%1) -> bb1;
+  }
+  bb1 {
+    %3 = println(%2) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

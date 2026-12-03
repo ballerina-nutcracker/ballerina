@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: XML index out of range
+        at main(member-negative-p.bal:19)

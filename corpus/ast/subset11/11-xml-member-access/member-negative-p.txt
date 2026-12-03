@@ -1,0 +1,18 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:31)
+        (variable (position 18:5 18:31) empty (position 18:16 18:21) (type
+          (constrained-type (position 18:5 18:15)
+            (builtin-ref-type (position 18:5 18:15) xml)
+            (value-type (position 18:9 18:14) never))) (expr
+          (xml-sequence-literal (position 18:24 18:30)))))
+      (assignment (position 19:5 19:19)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (index-based-access (position 19:9 19:18)
+          (simple-var-ref (position 19:9 19:14) empty (position 19:9 19:14))
+          (unary-expr (position 19:15 19:17) -
+            (literal (position 19:16 19:17) 1)))))))

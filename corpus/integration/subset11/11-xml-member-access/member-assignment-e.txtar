@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid operation: type 'xml' does not support member access for assignment
+  --> member-assignment-e.bal:20:5
+   |
+20 |     receiver[0] = xml `<b/>`; // @error
+   |     ^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: invalid operation: type 'xml' does not support member access for assignment
+  --> member-assignment-e.bal:21:5
+   |
+21 |     receiver[0] += xml `<c/>`; // @error
+   |     ^^^^^^^^^^^
