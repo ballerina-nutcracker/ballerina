@@ -1,0 +1,5 @@
+-- stdout --
+annotation evaluated
+main
+{"code":7}
+-- stderr --
