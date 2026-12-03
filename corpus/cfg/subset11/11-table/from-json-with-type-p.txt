@@ -1,0 +1,38 @@
+(main
+  (bb0 () ()
+    (var-def (position 25:5 25:55)
+      (variable (position 25:5 25:55) j (position 25:10 25:11) (type
+        (builtin-ref-type (position 25:5 25:9) json)) (expr
+        (list-constructor-expr (position 25:14 25:54)
+          (mapping-constructor-expr (position 25:15 25:33)
+            (key-value (position 25:16 25:21)
+              (key (position 25:16 25:18)
+                (literal (position 25:16 25:18) id))
+              (literal (position 25:20 25:21) 1))
+            (key-value (position 25:23 25:32)
+              (key (position 25:23 25:27)
+                (literal (position 25:23 25:27) name))
+              (literal (position 25:29 25:32) a)))
+          (mapping-constructor-expr (position 25:35 25:53)
+            (key-value (position 25:36 25:41)
+              (key (position 25:36 25:38)
+                (literal (position 25:36 25:38) id))
+              (literal (position 25:40 25:41) 1))
+            (key-value (position 25:43 25:52)
+              (key (position 25:43 25:47)
+                (literal (position 25:43 25:47) name))
+              (literal (position 25:49 25:52) b)))))))
+    (var-def (position 26:5 26:58)
+      (variable (position 26:5 26:58) t (position 26:22 26:23) (type
+        (table-type (position 26:5 26:21)
+          (user-defined-type (position 26:11 26:12) R (position 26:11 26:12))
+          (key-specifier id))) (expr
+        (check-panicked-expr (position 26:26 26:57)
+          (invocation (position 26:37 26:57) lang.value (position 26:37 26:57) fromJsonWithType (position 26:39 26:55) (
+            (simple-var-ref (position 26:37 26:38) j (position 26:37 26:38))
+            (typedesc-expr (position 26:37 26:57))))))))
+    (assignment (position 27:5 27:11)
+      (wildcard-binding-pattern (position 27:5 27:6))
+      (simple-var-ref (position 27:9 27:10) t (position 27:9 27:10)))
+  )
+)
