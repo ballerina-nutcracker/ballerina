@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "0"
+  --> member-key-e.bal:20:18
+   |
+20 |     _ = receiver["0"]; // @error
+   |                  ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got [int, int, never...]
+  --> member-key-e.bal:21:18
+   |
+21 |     _ = receiver[0, 1]; // @error
+   |                  ^^^^

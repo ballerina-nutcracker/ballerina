@@ -69,6 +69,19 @@ type (
 	}
 )
 
+// XMLItemAt returns the constituent at index, or empty XML if index is at or
+// beyond the end of receiver. It panics with a Ballerina error for a negative index.
+func XMLItemAt(receiver XMLValue, index int64) XMLValue {
+	if index < 0 {
+		panic(NewError(semtypes.Error, "XML index out of range", nil, "", nil))
+	}
+	items := receiver.IterItems()
+	if index >= int64(len(items)) {
+		return NewXMLText("")
+	}
+	return items[index]
+}
+
 var (
 	_ XMLValue = &XMLElement{}
 	_ XMLValue = &XMLSequence{}

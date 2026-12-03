@@ -1,0 +1,37 @@
+module $anon.. v 0.0.0;
+item(xml<xml:Element>,int:Unsigned8) -> xml<xml:Element>{
+  bb0 {
+    %3 = receiver[index];
+    %0 = %3;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newXMLElement("a", ())
+    %2 = newXMLElement("b", ())
+    %3 = newXMLSequence{%1, %2}
+    receiver = %3;
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %7 = item(receiver,%6) -> bb1;
+  }
+  bb1 {
+    %8 = println(%7) -> bb2;
+  }
+  bb2 {
+    %9 = ConstantLoad 2
+    %10 = %9;
+    %11 = item(receiver,%10) -> bb3;
+  }
+  bb3 {
+    %12 = length(%11) -> bb4;
+  }
+  bb4 {
+    %13 = %12;
+    %14 = println(%13) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

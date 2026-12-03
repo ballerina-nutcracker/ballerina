@@ -1,0 +1,11 @@
+(item
+  (bb0 () ()
+    (return (position 18:5 18:26)
+      (index-based-access (position 18:12 18:25)
+        (simple-var-ref (position 18:12 18:20) receiver (position 18:12 18:20))
+        (simple-var-ref (position 18:21 18:24) key (position 18:21 18:24))))
+  )
+)
+(main
+  (bb0 () ())
+)
