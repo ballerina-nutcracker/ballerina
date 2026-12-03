@@ -1,0 +1,53 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 27:7 27:25) $annotation$0 (position 27:7 27:25))
+  (annotation (position 20:1 20:30) info (position 20:17 20:21)
+    (user-defined-type (position 20:12 20:16) Info (position 20:12 20:16))
+    (attach-point type))
+  (type-definition (position 19:1 19:34) Info (position 19:6 19:10)
+    (record-type (position 19:11 19:33)
+      (field (position 19:21 19:30) code
+        (value-type (position 19:21 19:24) int))))
+  (type-definition (position 28:1 30:2) Status (position 28:13 28:19) enum
+    (annotation-attachment (position 27:1 27:25) info (position 27:2 27:6)
+      (mapping-constructor-expr (position 27:7 27:25)
+        (key-value (position 27:8 27:24)
+          (key (position 27:8 27:12)
+            (literal (position 27:8 27:12) code))
+          (invocation (position 27:14 27:24) nextCode (position 27:14 27:22) ()))))
+    (user-defined-type (position 29:5 29:10) READY (position 29:5 29:10)))
+  (function (position 27:7 27:25) init (position <built-in>) () ()
+    (block-function-body (position 27:7 27:25)
+      (assignment (position 27:7 27:25)
+        (simple-var-ref (position 27:7 27:25) $annotation$0 (position 27:7 27:25))
+        (mapping-constructor-expr (position 27:7 27:25)
+          (key-value (position 27:8 27:24)
+            (key (position 27:8 27:12)
+              (literal (position 27:8 27:12) code))
+            (invocation (position 27:14 27:24) nextCode (position 27:14 27:22) ()))))))
+  (function (position 22:1 25:2) nextCode (position 22:10 22:18) () (
+    (return-type-desc (position 22:29 22:32)
+      (value-type (position 22:29 22:32) int)))
+    (block-function-body (position 22:33 25:2)
+      (expression-stmt (position 23:5 23:40)
+        (invocation (position 23:5 23:39) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (literal (position 23:16 23:38) annotation evaluated))))
+      (return (position 24:5 24:14)
+        (literal (position 24:12 24:13) 7))))
+  (function (position 32:1 36:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 36:2)
+      (expression-stmt (position 33:5 33:24)
+        (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (literal (position 33:16 33:22) main))))
+      (var-def (position 34:5 34:32)
+        (variable (position 34:5 34:32) value (position 34:11 34:16) (type
+          (union-type (position 34:5 34:10)
+            (user-defined-type (position 34:5 34:9) Info (position 34:5 34:9))
+            (value-type (position 34:9 34:10) null))) (expr
+          (annot-access-expr (position 34:19 34:31) info (position 34:27 34:31)
+            (simple-var-ref (position 34:19 34:25) Status (position 34:19 34:25))))))
+      (expression-stmt (position 35:5 35:23)
+        (invocation (position 35:5 35:22) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:21) value (position 35:16 35:21))))))))

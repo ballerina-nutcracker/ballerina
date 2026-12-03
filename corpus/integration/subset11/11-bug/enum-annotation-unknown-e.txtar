@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Unknown annotation: deprecated
+  --> enum-annotation-unknown-e.bal:25:1
+   |
+25 | @other:deprecated // @error
+   | ^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: Unknown annotation: unknown
+  --> enum-annotation-unknown-e.bal:18:1
+   |
+18 | @unknown // @error
+   | ^^^^^^^^
