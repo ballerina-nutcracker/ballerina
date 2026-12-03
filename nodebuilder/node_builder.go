@@ -2515,6 +2515,7 @@ func (n *nodeBuilder) transformEnumDeclaration(enumDeclarationNode cst.Node) (*a
 		n.cx.SyntaxError("missing enum member", typeDef.Name.GetPosition())
 	}
 
+	addAnnotationAttachments(metadata.annotations, typeDef)
 	return typeDef, true
 }
 

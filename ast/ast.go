@@ -1187,6 +1187,10 @@ func (b *BLangTypeDefinition) GetAnnotationAttachments() []BLangAnnotationAttach
 	return b.annAttachments
 }
 
+func (b *BLangTypeDefinition) SetAnnotationAttachments(attachments []BLangAnnotationAttachment) {
+	b.annAttachments = attachments
+}
+
 func (b *BLangTypeDefinition) AddAnnotationAttachment(annAttachment BLangAnnotationAttachment) {
 	b.annAttachments = append(b.annAttachments, annAttachment)
 }

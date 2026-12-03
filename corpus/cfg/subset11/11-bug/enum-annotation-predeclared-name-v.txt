@@ -1,0 +1,14 @@
+(main
+  (bb0 () ()
+    (var-def (position 30:5 30:33)
+      (variable (position 30:5 30:33) n (position 30:11 30:12) (type
+        (union-type (position 30:5 30:10)
+          (user-defined-type (position 30:5 30:9) Note (position 30:5 30:9))
+          (value-type (position 30:9 30:10) null))) (expr
+        (annot-access-expr (position 30:15 30:32) deprecated (position 30:22 30:32)
+          (simple-var-ref (position 30:15 30:20) Color (position 30:15 30:20))))))
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) n (position 31:16 31:17)))))
+  )
+)

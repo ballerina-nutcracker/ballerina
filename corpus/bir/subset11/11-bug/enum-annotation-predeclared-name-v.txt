@@ -1,0 +1,13 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad typedesc
+    %2 = ConstantLoad $anon/.:0.0.0:deprecated
+    %3 = .@ %1 %2;
+    n = %3;
+    %5 = println(n) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

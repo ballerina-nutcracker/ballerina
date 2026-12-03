@@ -2359,6 +2359,11 @@ func resolveTypeDefinition(r *compilationUnitSymbolResolver, n *ast.BLangTypeDef
 	if typeDescriptor != nil {
 		ok = resolveTypeDesc(r, typeDescriptor) && ok
 	}
+	if n.IsEnum() {
+		n.SetAnnotationAttachments(slices.DeleteFunc(n.GetAnnotationAttachments(), func(a ast.BLangAnnotationAttachment) bool {
+			return isUndefinedPredeclaredTag(r, &a)
+		}))
+	}
 	attachments := n.GetAnnotationAttachments()
 	for i := range attachments {
 		ok = resolveAnnotationAttachment(r, &attachments[i]) && ok
@@ -2367,6 +2372,22 @@ func resolveTypeDefinition(r *compilationUnitSymbolResolver, n *ast.BLangTypeDef
 		ok = associateFunctionSignatureFromTypeDescriptor(r, n.Symbol(), typeDescriptor, n.GetPosition()) && ok
 	}
 	return ok
+}
+
+// isUndefinedPredeclaredTag reports whether a refers to a tag that Ballerina platforms predeclare but this
+// compiler does not define yet, and that the module does not declare itself.
+// TODO: remove when ballerina-nutcracker/ballerina#1291 defines the predeclared tags.
+func isUndefinedPredeclaredTag(r *compilationUnitSymbolResolver, a *ast.BLangAnnotationAttachment) bool {
+	if a.GetPackageAlias() != nil && a.GetPackageAlias().GetValue() != "" {
+		return false
+	}
+	switch name := a.GetAnnotationName().GetValue(); name {
+	case "deprecated", "display":
+		_, defined := r.GetAnnotationSymbol("", name)
+		return !defined
+	default:
+		return false
+	}
 }
 
 func resolveAnnotation(r *compilationUnitSymbolResolver, n *ast.BLangAnnotation) bool {
