@@ -380,7 +380,6 @@ These are intentional departures from the [language specification](https://balle
 
 - Query expressions that construct or iterate tables are not supported
 - Constants of table type, and table constructors in constant expressions, are not supported
-- `value:cloneWithType` and `value:fromJsonWithType` do not support table values
 - A key specifier `key(...)` on a table whose row type is defined recursively through that table type is not supported
 - The key type of a [table type descriptor](https://ballerina.io/spec/lang/master/#table-type-descriptor) `table<R> key(ks)` includes the key field types of the empty members of a union `R`, although §5.4.3 gives them no part in it. As a result, valid assignments can be rejected: with `R` having an `int` field `id`, a `table<R|record {| readonly string id; never v; |}> key(id)` is not assignable to `table<R> key<int>`. A [member access](https://ballerina.io/spec/lang/master/#member-access-expr) takes its key type from the members that are not empty, unless the table's type is a union with different key sequences.
 
