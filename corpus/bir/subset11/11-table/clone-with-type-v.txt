@@ -1,0 +1,240 @@
+module $anon.. v 0.0.0;
+main() -> nil|error{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad name
+    %4 = ConstantLoad a
+    %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 2
+    %8 = ConstantLoad name
+    %9 = ConstantLoad b
+    %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
+    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    t = %11;
+    %14 = ConstantLoad typedesc
+    %15 = cloneWithType(t,%14) -> bb1;
+  }
+  bb1 {
+    %16 = %15 is error
+    %16 ? bb2 : bb3;
+  }
+  bb2 {
+    %0 = %15;
+    return;
+  }
+  bb3 {
+    %13 = %15;
+    GOTO bb4;
+  }
+  bb4 {
+    same = %13;
+    %18 = == same t;
+    %19 = %18;
+    %20 = ConstantLoad  
+    %21 = === same t;
+    %22 = %21;
+    %23 = println(%19,%20,%22) -> bb5;
+  }
+  bb5 {
+    %24 = toBalString(same) -> bb6;
+  }
+  bb6 {
+    %25 = println(%24) -> bb7;
+  }
+  bb7 {
+    %27 = ConstantLoad typedesc
+    %28 = cloneWithType(t,%27) -> bb8;
+  }
+  bb8 {
+    %29 = %28 is error
+    %29 ? bb9 : bb10;
+  }
+  bb9 {
+    %0 = %28;
+    return;
+  }
+  bb10 {
+    %26 = %28;
+    GOTO bb11;
+  }
+  bb11 {
+    floats = %26;
+    %31 = toBalString(floats) -> bb12;
+  }
+  bb12 {
+    %32 = println(%31) -> bb13;
+  }
+  bb13 {
+    %34 = ConstantLoad 2
+    %33 = floats[%34];
+    %35 = println(%33) -> bb14;
+  }
+  bb14 {
+    %36 = ConstantLoad id
+    %37 = ConstantLoad 1
+    %38 = ConstantLoad score
+    %39 = ConstantLoad 10
+    %40 = newMap {| int... |}{%36=%37, %38=%39}
+    %41 = ConstantLoad id
+    %42 = ConstantLoad 2
+    %43 = ConstantLoad score
+    %44 = ConstantLoad 20
+    %45 = newMap {| int... |}{%41=%42, %43=%44}
+    %46 = newGenericTable table<{| int... |}> key() [%40, %45]
+    scores = %46;
+    %49 = ConstantLoad typedesc
+    %50 = cloneWithType(scores,%49) -> bb15;
+  }
+  bb15 {
+    %51 = %50 is error
+    %51 ? bb16 : bb17;
+  }
+  bb16 {
+    %0 = %50;
+    return;
+  }
+  bb17 {
+    %48 = %50;
+    GOTO bb18;
+  }
+  bb18 {
+    keyed = %48;
+    %53 = toBalString(keyed) -> bb19;
+  }
+  bb19 {
+    %54 = println(%53) -> bb20;
+  }
+  bb20 {
+    a = keyed;
+    %56 = a is table<{| id: int, score: float, never... |}> key(id)
+    %57 = %56;
+    %58 = println(%57) -> bb21;
+  }
+  bb21 {
+    %60 = ConstantLoad typedesc
+    %61 = cloneWithType(t,%60) -> bb22;
+  }
+  bb22 {
+    %62 = %61 is error
+    %62 ? bb23 : bb24;
+  }
+  bb23 {
+    %0 = %61;
+    return;
+  }
+  bb24 {
+    %59 = %61;
+    GOTO bb25;
+  }
+  bb25 {
+    unkeyed = %59;
+    %64 = toBalString(unkeyed) -> bb26;
+  }
+  bb26 {
+    %65 = println(%64) -> bb27;
+  }
+  bb27 {
+    %67 = ConstantLoad typedesc
+    %68 = cloneWithType(t,%67) -> bb28;
+  }
+  bb28 {
+    %69 = %68 is error
+    %69 ? bb29 : bb30;
+  }
+  bb29 {
+    %0 = %68;
+    return;
+  }
+  bb30 {
+    %66 = %68;
+    GOTO bb31;
+  }
+  bb31 {
+    loose = %66;
+    %71 = toBalString(loose) -> bb32;
+  }
+  bb32 {
+    %72 = println(%71) -> bb33;
+  }
+  bb33 {
+    %74 = ConstantLoad typedesc
+    %75 = cloneWithType(t,%74) -> bb34;
+  }
+  bb34 {
+    %76 = %75 is error
+    %76 ? bb35 : bb36;
+  }
+  bb35 {
+    %0 = %75;
+    return;
+  }
+  bb36 {
+    %73 = %75;
+    GOTO bb37;
+  }
+  bb37 {
+    u = %73;
+    %78 = u is table<{| id: float, name: string, never... |}> key(id)
+    %79 = %78;
+    %80 = println(%79) -> bb38;
+  }
+  bb38 {
+    %82 = ConstantLoad typedesc
+    %83 = cloneWithType(t,%82) -> bb39;
+  }
+  bb39 {
+    %84 = %83 is error
+    %84 ? bb40 : bb41;
+  }
+  bb40 {
+    %0 = %83;
+    return;
+  }
+  bb41 {
+    %81 = %83;
+    GOTO bb42;
+  }
+  bb42 {
+    ro = %81;
+    roValue = ro;
+    %87 = roValue is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %88 = %87;
+    %89 = ConstantLoad  
+    %90 = == ro t;
+    %91 = %90;
+    %92 = println(%88,%89,%91) -> bb43;
+  }
+  bb43 {
+    %93 = ConstantLoad t
+    %94 = newMap {| anydata... |}{%93=scores}
+    m = %94;
+    %97 = ConstantLoad typedesc
+    %98 = cloneWithType(m,%97) -> bb44;
+  }
+  bb44 {
+    %99 = %98 is error
+    %99 ? bb45 : bb46;
+  }
+  bb45 {
+    %0 = %98;
+    return;
+  }
+  bb46 {
+    %96 = %98;
+    GOTO bb47;
+  }
+  bb47 {
+    h = %96;
+    %102 = ConstantLoad t
+    %101 = h[%102];
+    %103 = toBalString(%101) -> bb48;
+  }
+  bb48 {
+    %104 = println(%103) -> bb49;
+  }
+  bb49 {
+    return;
+  }
+}

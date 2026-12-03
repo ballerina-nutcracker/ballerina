@@ -1,0 +1,145 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 29:32 29:52) lang (position 29:32 29:52) value (position 29:32 29:52) (as lang.value (position 29:32 29:52)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))))
+  (function (position 27:1 46:2) main (position 27:17 27:21) () (
+    (return-type-desc (position 27:32 27:38)
+      (union-type (position 27:32 27:38)
+        (error-type (position 27:32 27:37))
+        (value-type (position 27:37 27:38) null))))
+    (block-function-body (position 27:39 46:2)
+      (var-def (position 28:5 28:55)
+        (variable (position 28:5 28:55) j (position 28:10 28:11) (type
+          (builtin-ref-type (position 28:5 28:9) json)) (expr
+          (list-constructor-expr (position 28:14 28:54)
+            (mapping-constructor-expr (position 28:15 28:33)
+              (key-value (position 28:16 28:21)
+                (key (position 28:16 28:18)
+                  (literal (position 28:16 28:18) id))
+                (literal (position 28:20 28:21) 1))
+              (key-value (position 28:23 28:32)
+                (key (position 28:23 28:27)
+                  (literal (position 28:23 28:27) name))
+                (literal (position 28:29 28:32) a)))
+            (mapping-constructor-expr (position 28:35 28:53)
+              (key-value (position 28:36 28:41)
+                (key (position 28:36 28:38)
+                  (literal (position 28:36 28:38) id))
+                (literal (position 28:40 28:41) 2))
+              (key-value (position 28:43 28:52)
+                (key (position 28:43 28:47)
+                  (literal (position 28:43 28:47) name))
+                (literal (position 28:49 28:52) b)))))))
+      (var-def (position 29:5 29:53)
+        (variable (position 29:5 29:53) t (position 29:22 29:23) (type
+          (table-type (position 29:5 29:21)
+            (user-defined-type (position 29:11 29:12) R (position 29:11 29:12))
+            (key-specifier id))) (expr
+          (checked-expr (position 29:26 29:52)
+            (invocation (position 29:32 29:52) lang.value (position 29:32 29:52) fromJsonWithType (position 29:34 29:50) (
+              (simple-var-ref (position 29:32 29:33) j (position 29:32 29:33))
+              (typedesc-expr (position 29:32 29:52))))))))
+      (expression-stmt (position 30:5 30:33)
+        (invocation (position 30:5 30:32) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:31) lang.value (position 30:16 30:31) toBalString (position 30:18 30:29) (
+            (simple-var-ref (position 30:16 30:17) t (position 30:16 30:17)))))))
+      (expression-stmt (position 31:5 31:22)
+        (invocation (position 31:5 31:21) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (index-based-access (position 31:16 31:20)
+            (simple-var-ref (position 31:16 31:17) t (position 31:16 31:17))
+            (literal (position 31:18 31:19) 2)))))
+      (var-def (position 33:5 33:65)
+        (variable (position 33:5 33:65) ro (position 33:33 33:35) (type
+          (intersection-type (position 33:5 33:32)
+            (value-type (position 33:5 33:13) readonly)
+            (table-type (position 33:16 33:32)
+              (user-defined-type (position 33:22 33:23) R (position 33:22 33:23))
+              (key-specifier id)))) (expr
+          (checked-expr (position 33:38 33:64)
+            (invocation (position 33:44 33:64) lang.value (position 33:44 33:64) fromJsonWithType (position 33:46 33:62) (
+              (simple-var-ref (position 33:44 33:45) j (position 33:44 33:45))
+              (typedesc-expr (position 33:44 33:64))))))))
+      (var-def (position 34:5 34:26)
+        (variable (position 34:5 34:26) roValue (position 34:13 34:20) (type
+          (value-type (position 34:5 34:12) anydata)) (expr
+          (simple-var-ref (position 34:23 34:25) ro (position 34:23 34:25)))))
+      (expression-stmt (position 35:5 35:37)
+        (invocation (position 35:5 35:36) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:35)
+            (simple-var-ref (position 35:16 35:23) roValue (position 35:16 35:23))
+            (value-type (position 35:27 35:35) readonly)))))
+      (var-def (position 38:5 38:57)
+        (variable (position 38:5 38:57) u (position 38:26 38:27) (type
+          (union-type (position 38:5 38:25)
+            (array-type (position 38:5 38:8)
+              (user-defined-type (position 38:5 38:6) R (position 38:5 38:6)) dimensions: 1 ([]))
+            (table-type (position 38:9 38:25)
+              (user-defined-type (position 38:15 38:16) R (position 38:15 38:16))
+              (key-specifier id)))) (expr
+          (checked-expr (position 38:30 38:56)
+            (invocation (position 38:36 38:56) lang.value (position 38:36 38:56) fromJsonWithType (position 38:38 38:54) (
+              (simple-var-ref (position 38:36 38:37) j (position 38:36 38:37))
+              (typedesc-expr (position 38:36 38:56))))))))
+      (expression-stmt (position 39:5 39:26)
+        (invocation (position 39:5 39:25) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-test-expr is (position 39:16 39:24)
+            (simple-var-ref (position 39:16 39:17) u (position 39:16 39:17))
+            (array-type (position 39:21 39:24)
+              (user-defined-type (position 39:21 39:22) R (position 39:21 39:22)) dimensions: 1 ([]))))))
+      (var-def (position 40:5 40:57)
+        (variable (position 40:5 40:57) v (position 40:26 40:27) (type
+          (union-type (position 40:5 40:25)
+            (value-type (position 40:5 40:8) int)
+            (table-type (position 40:9 40:25)
+              (user-defined-type (position 40:15 40:16) R (position 40:15 40:16))
+              (key-specifier id)))) (expr
+          (checked-expr (position 40:30 40:56)
+            (invocation (position 40:36 40:56) lang.value (position 40:36 40:56) fromJsonWithType (position 40:38 40:54) (
+              (simple-var-ref (position 40:36 40:37) j (position 40:36 40:37))
+              (typedesc-expr (position 40:36 40:56))))))))
+      (expression-stmt (position 41:5 41:39)
+        (invocation (position 41:5 41:38) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:37)
+            (simple-var-ref (position 41:16 41:17) v (position 41:16 41:17))
+            (table-type (position 41:21 41:37)
+              (user-defined-type (position 41:27 41:28) R (position 41:27 41:28))
+              (key-specifier id))))))
+      (var-def (position 43:5 43:48)
+        (variable (position 43:5 43:48) nested (position 43:10 43:16) (type
+          (builtin-ref-type (position 43:5 43:9) json)) (expr
+          (mapping-constructor-expr (position 43:19 43:47)
+            (key-value (position 43:20 43:46)
+              (key (position 43:20 43:24)
+                (literal (position 43:20 43:24) rows))
+              (list-constructor-expr (position 43:26 43:46)
+                (mapping-constructor-expr (position 43:27 43:45)
+                  (key-value (position 43:28 43:33)
+                    (key (position 43:28 43:30)
+                      (literal (position 43:28 43:30) id))
+                    (literal (position 43:32 43:33) 3))
+                  (key-value (position 43:35 43:44)
+                    (key (position 43:35 43:39)
+                      (literal (position 43:35 43:39) name))
+                    (literal (position 43:41 43:44) c)))))))))
+      (var-def (position 44:5 44:75)
+        (variable (position 44:5 44:75) n (position 44:39 44:40) (type
+          (record-type (position 44:5 44:38)
+            (field (position 44:14 44:36) rows
+              (table-type (position 44:14 44:30)
+                (user-defined-type (position 44:20 44:21) R (position 44:20 44:21))
+                (key-specifier id))))) (expr
+          (checked-expr (position 44:43 44:74)
+            (invocation (position 44:49 44:74) lang.value (position 44:49 44:74) fromJsonWithType (position 44:56 44:72) (
+              (simple-var-ref (position 44:49 44:55) nested (position 44:49 44:55))
+              (typedesc-expr (position 44:49 44:74))))))))
+      (expression-stmt (position 45:5 45:38)
+        (invocation (position 45:5 45:37) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (invocation (position 45:16 45:36) lang.value (position 45:16 45:36) toBalString (position 45:23 45:34) (
+            (index-based-access (position 45:16 45:22)
+              (simple-var-ref (position 45:16 45:17) n (position 45:16 45:17))
+              (literal (position 45:16 45:22) rows))))))))))

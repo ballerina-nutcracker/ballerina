@@ -1,0 +1,13 @@
+-- stdout --
+true false
+table key(id) [{"id":1,"name":"a"},{"id":2,"name":"b"}]
+table key(id) [{"id":1.0,"name":"a"},{"id":2.0,"name":"b"}]
+{"id":2.0,"name":"b"}
+table key(id) [{"id":1,"score":10.0},{"id":2,"score":20.0}]
+true
+table key() [{"id":1,"name":"a"},{"id":2,"name":"b"}]
+table key() [{"id":1,"name":"a"},{"id":2,"name":"b"}]
+true
+true true
+table key(id) [{"id":1,"score":10.0},{"id":2,"score":20.0}]
+-- stderr --
