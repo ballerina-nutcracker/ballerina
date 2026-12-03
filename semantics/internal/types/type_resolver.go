@@ -7483,8 +7483,22 @@ func resolveIndexBasedAccess(t typeResolver, chain *binding, expr *ast.BLangInde
 
 // resolveIndexBasedAccessOn resolves expr, used as mode, whose container has already been resolved to containerExprTy.
 func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIndexBasedAccess, containerExprTy semtypes.SemType, mode accessMode) (semtypes.SemType, expressionEffect, bool) {
+	tyCtx := t.typeContext()
+	isXML := semtypes.ContainsBasicType(containerExprTy, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.XML)
 	keyExpr := expr.IndexExpr
-	keyExprResult, ok := resolveActionOrExpression(t, chain, keyExpr, semtypes.SemType{})
+	var expectedKeyTy semtypes.SemType
+	if isXML {
+		if mode.isLvexpr() {
+			t.semanticError(fmt.Sprintf("invalid operation: type '%s' does not support member access for assignment", semtypes.ToString(tyCtx, containerExprTy)), expr.GetPosition())
+			return semtypes.SemType{}, expressionEffect{}, false
+		}
+		// Multi-key syntax is represented by a list constructor. Resolve list keys
+		// without context so semantic analysis can report them with other invalid keys.
+		if _, isList := keyExpr.(*ast.BLangListConstructorExpr); !isList {
+			expectedKeyTy = semtypes.Int
+		}
+	}
+	keyExprResult, ok := resolveActionOrExpression(t, chain, keyExpr, expectedKeyTy)
 	if !ok {
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
@@ -7492,9 +7506,10 @@ func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIn
 	chain = sequentialChain(t, keyExprResult.effect)
 
 	var resultTy semtypes.SemType
-	tyCtx := t.typeContext()
 
-	if semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.List) {
+	if isXML {
+		resultTy = semtypes.XMLMemberType(containerExprTy)
+	} else if semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.List) {
 		resultTy = semtypes.ListMemberTypeInnerVal(t.typeContext(), containerExprTy, keyExprTy)
 	} else if mode.isLvexpr() && semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.Union(semtypes.List, semtypes.Nil)) {
 		reportNilableLvexprContainer(t, tyCtx, containerExprTy, expr.GetPosition())

@@ -191,7 +191,18 @@ func validateIndexBasedAccess(cx scope.Context, access *ast.BLangIndexBasedAcces
 	if !validateIndexContainer(cx, access) {
 		return scope.NoFacts, false
 	}
-	if _, ok := validateActionOrExpr(cx, access.IndexExpr, indexKeyType(cx.TyCtx(), access.Expr.Type())); !ok {
+	tyCtx := cx.TyCtx()
+	containerTy := access.Expr.Type()
+	key := access.IndexExpr
+	expectedKeyTy := indexKeyType(tyCtx, containerTy)
+	if _, ok := validateActionOrExpr(cx, key, expectedKeyTy); !ok {
+		return scope.NoFacts, false
+	}
+	// A multi-key read is represented by a list constructor. An uninhabited
+	// list can pass the subtype check against int, but is still invalid syntax.
+	if _, isList := key.(*ast.BLangListConstructorExpr); isList &&
+		semtypes.ContainsBasicType(containerTy, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerTy, semtypes.XML) {
+		cx.SemanticErr(semcommon.FormatIncompatibleTypeMessage(tyCtx, expectedKeyTy, key.Type()), key.GetPosition())
 		return scope.NoFacts, false
 	}
 	f := scope.FactsOfType(cx, access)

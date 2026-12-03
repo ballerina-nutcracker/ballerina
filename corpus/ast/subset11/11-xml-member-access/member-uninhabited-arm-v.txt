@@ -1,0 +1,27 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:27) Receiver (position 19:6 19:14)
+    (union-type (position 19:15 19:26)
+      (value-type (position 19:15 19:18) xml)
+      (tuple-type (position 19:19 19:26)
+        (member (position 19:20 19:25)
+          (value-type (position 19:20 19:25) never)))))
+  (function (position 21:1 23:2) first (position 21:10 21:15) (
+    (variable (position 21:16 21:33) receiver (position 21:25 21:33) (type
+      (user-defined-type (position 21:16 21:24) Receiver (position 21:16 21:24))))) (
+    (return-type-desc (position 21:43 21:46)
+      (value-type (position 21:43 21:46) xml)))
+    (block-function-body (position 21:47 23:2)
+      (return (position 22:5 22:24)
+        (index-based-access (position 22:12 22:23)
+          (simple-var-ref (position 22:12 22:20) receiver (position 22:12 22:20))
+          (literal (position 22:21 22:22) 0)))))
+  (function (position 25:1 27:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 27:2)
+      (expression-stmt (position 26:5 26:35)
+        (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:33) first (position 26:16 26:21) (
+            (xml-element-literal (position 26:27 26:31) a)))))))))
