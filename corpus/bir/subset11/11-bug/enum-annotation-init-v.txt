@@ -1,0 +1,29 @@
+module $anon.. v 0.0.0;
+$annotation$0  any;
+nextCode() -> int{
+  bb0 {
+    %1 = ConstantLoad annotation evaluated
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    %3 = ConstantLoad 7
+    %0 = %3;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad main
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    %3 = ConstantLoad typedesc
+    %4 = ConstantLoad $anon/.:0.0.0:info
+    %5 = .@ %3 %4;
+    value = %5;
+    %7 = println(value) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}
