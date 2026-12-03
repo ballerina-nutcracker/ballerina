@@ -14,15 +14,15 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Converting a table value with value:cloneWithType is not supported yet: the
-// conversion reports an error, which checkpanic turns into a panic.
 type R record {|
     readonly int id;
     string name;
 |};
 
+// A json array whose members have equal keys does not convert to a keyed
+// table type (lang.value fromJsonWithType).
 public function main() {
-    table<R> key(id) t = table [{id: 1, name: "a"}];
-    table<R> key(id) u = checkpanic t.cloneWithType(); // @panic
-    _ = u;
+    json j = [{id: 1, name: "a"}, {id: 1, name: "b"}];
+    table<R> key(id) t = checkpanic j.fromJsonWithType(); // @panic
+    _ = t;
 }
