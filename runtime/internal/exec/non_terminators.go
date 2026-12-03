@@ -234,6 +234,12 @@ func execStringLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) 
 	setOperandValue(ctx, access.LhsOp, frame, char)
 }
 
+func execXMLLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
+	receiver := getOperandValue(ctx, access.RhsOp, frame).(values.XMLValue)
+	index := getOperandValue(ctx, access.KeyOp, frame).(int64)
+	setOperandValue(ctx, access.LhsOp, frame, values.XMLItemAt(receiver, index))
+}
+
 func codePointAt(s string, idx int64) (string, bool) {
 	if idx < 0 || idx >= int64(len(s)) {
 		return "", false
