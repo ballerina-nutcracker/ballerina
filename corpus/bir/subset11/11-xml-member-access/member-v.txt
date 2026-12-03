@@ -1,0 +1,81 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = newXMLElement("a", ())
+    first = %1;
+    %4 = newXMLElement("b", ())
+    %5 = ConstantLoad text
+    %6 = newXMLText(%5)
+    %7 = ConstantLoad note
+    %8 = newXMLComment(%7)
+    %9 = ConstantLoad p
+    %10 = ConstantLoad data
+    %11 = newXMLPI(%9, %10)
+    %12 = newXMLSequence{%4, %6, %8, %11}
+    %3 = + first %12;
+    x = %3;
+    %16 = ConstantLoad 0
+    %15 = x[%16];
+    %14 = === %15 first;
+    %17 = %14;
+    %18 = println(%17) -> bb1;
+  }
+  bb1 {
+    %20 = ConstantLoad 1
+    %19 = x[%20];
+    %21 = println(%19) -> bb2;
+  }
+  bb2 {
+    %23 = ConstantLoad 2
+    %22 = x[%23];
+    %24 = println(%22) -> bb3;
+  }
+  bb3 {
+    %26 = ConstantLoad 3
+    %25 = x[%26];
+    %27 = println(%25) -> bb4;
+  }
+  bb4 {
+    %29 = ConstantLoad 4
+    %28 = x[%29];
+    %30 = println(%28) -> bb5;
+  }
+  bb5 {
+    %32 = ConstantLoad 0
+    %33 = xmlFilter(x, [{"", "a"} | {"", "b"}])
+    %31 = %33[%32];
+    %34 = println(%31) -> bb6;
+  }
+  bb6 {
+    %36 = ConstantLoad 5
+    %35 = x[%36];
+    %37 = length(%35) -> bb7;
+  }
+  bb7 {
+    %38 = %37;
+    %39 = println(%38) -> bb8;
+  }
+  bb8 {
+    %41 = ConstantLoad 9223372036854775807
+    %40 = x[%41];
+    %42 = length(%40) -> bb9;
+  }
+  bb9 {
+    %43 = %42;
+    %44 = println(%43) -> bb10;
+  }
+  bb10 {
+    %45 = newXMLSequence{}
+    empty = %45;
+    %48 = ConstantLoad 0
+    %47 = empty[%48];
+    %49 = length(%47) -> bb11;
+  }
+  bb11 {
+    %50 = %49;
+    %51 = println(%50) -> bb12;
+  }
+  bb12 {
+    return;
+  }
+}
