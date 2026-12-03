@@ -372,7 +372,6 @@ These are intentional departures from the [language specification](https://balle
 
 - Query expressions that construct or iterate tables are not supported
 - Constants of table type, and table constructors in constant expressions, are not supported
-- `value:cloneWithType` and `value:fromJsonWithType` do not support table values
 - A key specifier `key(...)` on a table whose row type is defined recursively through that table type is not supported
 
 ## Object/class definitions
