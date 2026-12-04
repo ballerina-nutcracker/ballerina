@@ -1,56 +1,58 @@
 (label
   (bb0 () ()
-    (return
-      (ternary-expr
-        (type-test-expr is
-          (simple-var-ref f)
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)))
-        (literal future)
-        (literal other)))
+    (return (position 23:5 23:50)
+      (ternary-expr (position 23:12 23:49)
+        (type-test-expr is (position 23:12 23:28)
+          (simple-var-ref (position 23:12 23:13) f (position 23:12 23:13))
+          (constrained-type (position 23:17 23:28)
+            (builtin-ref-type (position 23:17 23:28) future)
+            (value-type (position 23:24 23:27) int)))
+        (literal (position 23:31 23:39) future)
+        (literal (position 23:42 23:49) other)))
   )
 )
 (main
   (bb0 () ()
-    (named-worker failing (
-      (value-type int))
-      (block-function-body
-        (panic
-          (error-constructor-expr (
-            (literal unobserved))))))
-    (named-worker other (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal other done))))
-    (expression-stmt
-      (invocation io println (
-        (invocation label (
-          (simple-var-ref failing))))))
-    (var-def
-      (variable result (type
-        (value-type string)) (expr
-        (single-wait-action
-          (simple-var-ref other)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
-    (expression-stmt
-      (invocation io println (
-        (literal main done))))
+    (named-worker (position 27:5 29:6) failing (
+      (return-type-desc (position 27:28 27:31)
+        (value-type (position 27:28 27:31) int)))
+      (block-function-body (position 27:32 29:6)
+        (panic (position 28:9 28:35)
+          (error-constructor-expr (position 28:15 28:34) (
+            (literal (position 28:21 28:33) unobserved))))))
+    (named-worker (position 30:5 32:6) other (
+      (return-type-desc (position 30:26 30:32)
+        (value-type (position 30:26 30:32) string)))
+      (block-function-body (position 30:33 32:6)
+        (return (position 31:9 31:29)
+          (literal (position 31:16 31:28) other done))))
+    (expression-stmt (position 33:5 33:32)
+      (invocation (position 33:5 33:31) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:30) label (position 33:16 33:21) (
+          (simple-var-ref (position 33:22 33:29) failing (position 33:22 33:29)))))))
+    (var-def (position 34:5 34:32)
+      (variable (position 34:5 34:32) result (position 34:12 34:18) (type
+        (value-type (position 34:5 34:11) string)) (expr
+        (single-wait-action (position 34:21 34:31)
+          (simple-var-ref (position 34:26 34:31) other (position 34:26 34:31))))))
+    (expression-stmt (position 35:5 35:24)
+      (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:22) result (position 35:16 35:22)))))
+    (expression-stmt (position 36:5 36:29)
+      (invocation (position 36:5 36:28) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (literal (position 36:16 36:27) main done))))
   )
 )
 (worker failing
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal unobserved))))
+    (panic (position 28:9 28:35)
+      (error-constructor-expr (position 28:15 28:34) (
+        (literal (position 28:21 28:33) unobserved))))
   )
 )
 (worker other
   (bb0 () ()
-    (return
-      (literal other done))
+    (return (position 31:9 31:29)
+      (literal (position 31:16 31:28) other done))
   )
 )

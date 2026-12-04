@@ -1,39 +1,39 @@
 (Bar
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access baz
-          (simple-var-ref self))
-        (simple-var-ref baz))
+      (assignment (position 24:9 24:24)
+        (field-based-access (position 24:9 24:17) baz (position 24:14 24:17)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (simple-var-ref (position 24:20 24:23) baz (position 24:20 24:23)))
     )
   )
   (foo
     (bb0 () ()
-      (return
-        (binary-expr +
-          (binary-expr +
-            (binary-expr +
-              (simple-var-ref a)
-              (simple-var-ref b))
-            (field-based-access bar
-              (simple-var-ref self)))
-          (field-based-access baz
-            (simple-var-ref self))))
+      (return (position 28:9 28:44)
+        (binary-expr (position 28:16 28:43) +
+          (binary-expr (position 28:16 28:32) +
+            (binary-expr (position 28:16 28:21) +
+              (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17))
+              (simple-var-ref (position 28:20 28:21) b (position 28:20 28:21)))
+            (field-based-access (position 28:24 28:32) bar (position 28:29 28:32)
+              (simple-var-ref (position 28:24 28:28) self (position 28:24 28:28))))
+          (field-based-access (position 28:35 28:43) baz (position 28:40 28:43)
+            (simple-var-ref (position 28:35 28:39) self (position 28:35 28:39)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Bar)) (expr
-        (new (
-          (literal 5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo expr:
-          (simple-var-ref f) (
-          (literal 10)
-          (literal 10))))))
+    (var-def (position 33:5 33:21)
+      (variable (position 33:5 33:21) f (position 33:9 33:10) (type
+        (user-defined-type (position 33:5 33:8) Bar (position 33:5 33:8))) (expr
+        (new (position 33:13 33:20) (
+          (literal (position 33:18 33:19) 5))))))
+    (expression-stmt (position 34:5 34:31)
+      (invocation (position 34:5 34:30) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:29) foo (position 34:18 34:21) expr:
+          (simple-var-ref (position 34:16 34:17) f (position 34:16 34:17)) (
+          (literal (position 34:22 34:24) 10)
+          (literal (position 34:26 34:28) 10))))))
   )
 )

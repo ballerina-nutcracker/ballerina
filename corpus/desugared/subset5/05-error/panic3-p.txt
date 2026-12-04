@@ -1,15 +1,17 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation p (
-          (error-constructor-expr (
-            (literal help))))))))
-  (function p (
-    (variable e (type
-      (error-type)))) (
-    (value-type null))
-    (block-function-body
-      (panic
-        (simple-var-ref e)))))
+(package (position unknown)
+  (function (position 18:1 20:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 20:2)
+      (expression-stmt (position 19:5 19:22)
+        (invocation (position 19:5 19:21) p (position 19:5 19:6) (
+          (error-constructor-expr (position 19:7 19:20) (
+            (literal (position 19:13 19:19) help))))))))
+  (function (position 22:1 24:2) p (position 22:10 22:11) (
+    (variable (position 22:12 22:19) e (position 22:18 22:19) (type
+      (error-type (position 22:12 22:17))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:21 24:2)
+      (panic (position 23:5 23:13)
+        (simple-var-ref (position 23:11 23:12) e (position 23:11 23:12))))))

@@ -1,39 +1,44 @@
 (main
   (bb0 () (bb1)
-    (type-test-expr is
-      (mapping-constructor-expr
-        (key-value
-          (literal a)
-          (literal 1))
-        (key-value
-          (literal b)
-          (literal 2)))
-      (user-defined-type BroadType))
+    (type-test-expr is (position 25:8 25:35)
+      (mapping-constructor-expr (position 25:8 25:22)
+        (key-value (position 25:9 25:13)
+          (key (position 25:9 25:10)
+            (literal (position 25:9 25:10) a))
+          (literal (position 25:12 25:13) 1))
+        (key-value (position 25:15 25:21)
+          (key (position 25:15 25:16)
+            (literal (position 25:15 25:16) b))
+          (literal (position 25:18 25:21) 2)))
+      (user-defined-type (position 25:26 25:35) BroadType (position 25:26 25:35)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal correct))))
+    (expression-stmt (position 26:9 26:31)
+      (invocation (position 26:9 26:30) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (literal (position 26:20 26:29) correct))))
   )
   (bb2 (bb1) (bb3)
-    (type-test-expr is
-      (field-based-access x
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (mapping-constructor-expr
-              (key-value
-                (literal a)
-                (literal 2))
-              (key-value
-                (literal b)
-                (literal 3))))))
-      (user-defined-type BroadType))
+    (type-test-expr is (position 28:8 28:42)
+      (field-based-access (position 28:8 28:29) x (position 28:28 28:29)
+        (mapping-constructor-expr (position 28:8 28:27)
+          (key-value (position 28:9 28:26)
+            (key (position 28:9 28:10)
+              (literal (position 28:9 28:10) x))
+            (mapping-constructor-expr (position 28:12 28:26)
+              (key-value (position 28:13 28:17)
+                (key (position 28:13 28:14)
+                  (literal (position 28:13 28:14) a))
+                (literal (position 28:16 28:17) 2))
+              (key-value (position 28:19 28:25)
+                (key (position 28:19 28:20)
+                  (literal (position 28:19 28:20) b))
+                (literal (position 28:22 28:25) 3))))))
+      (user-defined-type (position 28:33 28:42) BroadType (position 28:33 28:42)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (literal correct))))
+    (expression-stmt (position 29:9 29:31)
+      (invocation (position 29:9 29:30) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (literal (position 29:20 29:29) correct))))
   )
   (bb4 (bb3) ())
 )

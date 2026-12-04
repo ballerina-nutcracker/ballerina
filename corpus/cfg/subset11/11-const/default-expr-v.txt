@@ -1,46 +1,46 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (field-based-access sum
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access neg
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access conv
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access tmpl
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access cond
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access guard
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access list
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access mapping
-          (simple-var-ref A)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (field-based-access inner
-            (simple-var-ref A))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref A)
-          (value-type readonly)))))
+    (expression-stmt (position 40:5 40:23)
+      (invocation (position 40:5 40:22) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (field-based-access (position 40:16 40:21) sum (position 40:18 40:21)
+          (simple-var-ref (position 40:16 40:17) A (position 40:16 40:17))))))
+    (expression-stmt (position 41:5 41:23)
+      (invocation (position 41:5 41:22) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (field-based-access (position 41:16 41:21) neg (position 41:18 41:21)
+          (simple-var-ref (position 41:16 41:17) A (position 41:16 41:17))))))
+    (expression-stmt (position 42:5 42:24)
+      (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (field-based-access (position 42:16 42:22) conv (position 42:18 42:22)
+          (simple-var-ref (position 42:16 42:17) A (position 42:16 42:17))))))
+    (expression-stmt (position 43:5 43:24)
+      (invocation (position 43:5 43:23) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (field-based-access (position 43:16 43:22) tmpl (position 43:18 43:22)
+          (simple-var-ref (position 43:16 43:17) A (position 43:16 43:17))))))
+    (expression-stmt (position 44:5 44:24)
+      (invocation (position 44:5 44:23) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (field-based-access (position 44:16 44:22) cond (position 44:18 44:22)
+          (simple-var-ref (position 44:16 44:17) A (position 44:16 44:17))))))
+    (expression-stmt (position 45:5 45:25)
+      (invocation (position 45:5 45:24) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (field-based-access (position 45:16 45:23) guard (position 45:18 45:23)
+          (simple-var-ref (position 45:16 45:17) A (position 45:16 45:17))))))
+    (expression-stmt (position 46:5 46:24)
+      (invocation (position 46:5 46:23) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (field-based-access (position 46:16 46:22) list (position 46:18 46:22)
+          (simple-var-ref (position 46:16 46:17) A (position 46:16 46:17))))))
+    (expression-stmt (position 47:5 47:27)
+      (invocation (position 47:5 47:26) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (field-based-access (position 47:16 47:25) mapping (position 47:18 47:25)
+          (simple-var-ref (position 47:16 47:17) A (position 47:16 47:17))))))
+    (expression-stmt (position 48:5 48:27)
+      (invocation (position 48:5 48:26) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (field-based-access (position 48:16 48:25) n (position 48:24 48:25)
+          (field-based-access (position 48:16 48:23) inner (position 48:18 48:23)
+            (simple-var-ref (position 48:16 48:17) A (position 48:16 48:17)))))))
+    (expression-stmt (position 49:5 49:31)
+      (invocation (position 49:5 49:30) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (type-test-expr is (position 49:16 49:29)
+          (simple-var-ref (position 49:16 49:17) A (position 49:16 49:17))
+          (value-type (position 49:21 49:29) readonly)))))
   )
 )

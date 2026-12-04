@@ -1,59 +1,62 @@
-(package
-  (function add
-    (md-doc
+(package (position unknown)
+  (function (position 23:1 25:2) add (position 23:10 23:13)
+    (md-doc (position 17:1 22:57)
       (doc-lines
-        (md-doc-line "Documentation for deprecated function with parameters")
-        (md-doc-line "This function adds two numbers"))
+        (md-doc-line (position 17:1 17:56) "Documentation for deprecated function with parameters")
+        (md-doc-line (position 18:1 18:33) "This function adds two numbers"))
       (params
-        (md-param-doc (param-name x)
+        (md-param-doc (position 19:5 19:6) (param-name x (position unknown))
           (doc-lines
             "first number")))
       (deprec-params-doc
-        (md-deprec-params-doc (params
-            (md-param-doc (param-name y)
+        (md-deprec-params-doc (position unknown) (params
+            (md-param-doc (position 20:5 20:6) (param-name y (position unknown))
               (doc-lines
                 "second number")))))) (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-  (function process
-    (md-doc
+    (variable (position 23:14 23:19) x (position 23:18 23:19) (type
+      (value-type (position 23:14 23:17) int)))
+    (variable (position 23:21 23:26) y (position 23:25 23:26) (type
+      (value-type (position 23:21 23:24) int)))) (
+    (return-type-desc (position 23:36 23:39)
+      (value-type (position 23:36 23:39) int)))
+    (block-function-body (position 23:40 25:2)
+      (return (position 24:5 24:18)
+        (binary-expr (position 24:12 24:17) +
+          (simple-var-ref (position 24:12 24:13) x (position 24:12 24:13))
+          (simple-var-ref (position 24:16 24:17) y (position 24:16 24:17))))))
+  (function (position 33:1 37:2) process (position 33:10 33:17)
+    (md-doc (position 27:1 32:37)
       (doc-lines
-        (md-doc-line "Documentation for function with deprecated parameters")
-        (md-doc-line "This function processes data"))
+        (md-doc-line (position 27:1 27:56) "Documentation for function with deprecated parameters")
+        (md-doc-line (position 28:1 28:31) "This function processes data"))
       (params
-        (md-param-doc (param-name x)
+        (md-param-doc (position 29:5 29:6) (param-name x (position unknown))
           (doc-lines
             "first parameter")))
       (deprec-params-doc
-        (md-deprec-params-doc (params
-            (md-param-doc (param-name y)
+        (md-deprec-params-doc (position unknown) (params
+            (md-param-doc (position 30:5 30:6) (param-name y (position unknown))
               (doc-lines
                 "second parameter"))
-            (md-param-doc (param-name x)
+            (md-param-doc (position 32:5 32:6) (param-name x (position unknown))
               (doc-lines
                 "This parameter is deprecated")))))) (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref x))))
-      (var-def
-        (variable _ (type
-          (value-type int)) (expr
-          (simple-var-ref y))))))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+    (variable (position 33:18 33:23) x (position 33:22 33:23) (type
+      (value-type (position 33:18 33:21) int)))
+    (variable (position 33:25 33:30) y (position 33:29 33:30) (type
+      (value-type (position 33:25 33:28) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:32 37:2)
+      (var-def (position 34:5 34:15)
+        (variable (position 34:5 34:15) _ (position 34:9 34:10) (type
+          (value-type (position 34:5 34:8) int)) (expr
+          (simple-var-ref (position 34:13 34:14) x (position 34:13 34:14)))))
+      (var-def (position 35:5 35:15)
+        (variable (position 35:5 35:15) _ (position 35:9 35:10) (type
+          (value-type (position 35:5 35:8) int)) (expr
+          (simple-var-ref (position 35:13 35:14) y (position 35:13 35:14)))))))
+  (function (position 39:1 40:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 40:2))))

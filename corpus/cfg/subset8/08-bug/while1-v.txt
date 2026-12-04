@@ -1,14 +1,14 @@
 (main
   (bb0 () (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal start))))
+    (expression-stmt (position 20:5 20:25)
+      (invocation (position 20:5 20:24) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (literal (position 20:16 20:23) start))))
   )
   (bb1 (bb0) (bb2)
-    (literal true)
+    (literal (position 21:11 21:15) true)
   )
   (bb2 (bb1) ()
-    (return
-      (literal <nil>))
+    (return (position 22:9 22:16)
+      (literal (position 22:9 22:16) <nil>))
   )
 )

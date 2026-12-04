@@ -1,71 +1,76 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Node
-    (record-type
-      (field value
-        (value-type int))
-      (field next
-        (union-type
-          (user-defined-type Node)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable leaf (type
-          (user-defined-type Node)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 2))
-            (key-value
-              (literal next)
-              (literal <nil>))))))
-      (var-def
-        (variable head (type
-          (user-defined-type Node)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 1))
-            (key-value
-              (literal next)
-              (simple-var-ref leaf))))))
-      (var-def
-        (variable copied (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref head))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref copied)))))
-      (var-def
-        (variable next (type
-          (union-type
-            (user-defined-type Node)
-            (value-type null))) (expr
-          (field-based-access next
-            (simple-var-ref copied)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref next)
-          (user-defined-type Node))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref next)))))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (simple-var-ref copied)
-              (record-type
-                (field value
-                  (value-type int))
-                (field next
-                  (union-type
-                    (user-defined-type Node)
-                    (value-type null))))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Node (position 19:6 19:10)
+    (record-type (position 19:11 22:3)
+      (field (position 20:5 20:15) value
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:16) next
+        (union-type (position 21:5 21:10)
+          (user-defined-type (position 21:5 21:9) Node (position 21:5 21:9))
+          (value-type (position 21:9 21:10) null)))))
+  (function (position 24:1 34:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 34:2)
+      (var-def (position 25:5 25:38)
+        (variable (position 25:5 25:38) leaf (position 25:10 25:14) (type
+          (user-defined-type (position 25:5 25:9) Node (position 25:5 25:9))) (expr
+          (mapping-constructor-expr (position 25:17 25:37)
+            (key-value (position 25:18 25:26)
+              (key (position 25:18 25:23)
+                (literal (position 25:18 25:23) value))
+              (literal (position 25:25 25:26) 2))
+            (key-value (position 25:28 25:36)
+              (key (position 25:28 25:32)
+                (literal (position 25:28 25:32) next))
+              (literal (position 25:34 25:36) <nil>))))))
+      (var-def (position 26:5 26:40)
+        (variable (position 26:5 26:40) head (position 26:10 26:14) (type
+          (user-defined-type (position 26:5 26:9) Node (position 26:5 26:9))) (expr
+          (mapping-constructor-expr (position 26:17 26:39)
+            (key-value (position 26:18 26:26)
+              (key (position 26:18 26:23)
+                (literal (position 26:18 26:23) value))
+              (literal (position 26:25 26:26) 1))
+            (key-value (position 26:28 26:38)
+              (key (position 26:28 26:32)
+                (literal (position 26:28 26:32) next))
+              (simple-var-ref (position 26:34 26:38) leaf (position 26:34 26:38)))))))
+      (var-def (position 27:5 27:28)
+        (variable (position 27:5 27:28) copied (position 27:9 27:15) (expr
+          (mapping-constructor-expr (position 27:18 27:27)
+            (mapping-spread-field (position 27:19 27:26)
+              (simple-var-ref (position 27:22 27:26) head (position 27:22 27:26)))))))
+      (expression-stmt (position 28:5 28:30)
+        (invocation (position 28:5 28:29) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (field-based-access (position 28:16 28:28) value (position 28:23 28:28)
+            (simple-var-ref (position 28:16 28:22) copied (position 28:16 28:22))))))
+      (var-def (position 29:5 29:30)
+        (variable (position 29:5 29:30) next (position 29:11 29:15) (type
+          (union-type (position 29:5 29:10)
+            (user-defined-type (position 29:5 29:9) Node (position 29:5 29:9))
+            (value-type (position 29:9 29:10) null))) (expr
+          (field-based-access (position 29:18 29:29) next (position 29:25 29:29)
+            (simple-var-ref (position 29:18 29:24) copied (position 29:18 29:24))))))
+      (if (position 30:5 32:6)
+        (type-test-expr is (position 30:8 30:20)
+          (simple-var-ref (position 30:8 30:12) next (position 30:8 30:12))
+          (user-defined-type (position 30:16 30:20) Node (position 30:16 30:20)))
+        (block-stmt (position 30:21 32:6)
+          (expression-stmt (position 31:9 31:32)
+            (invocation (position 31:9 31:31) io (position 31:9 31:11) println (position 31:12 31:19) (
+              (field-based-access (position 31:20 31:30) value (position 31:25 31:30)
+                (simple-var-ref (position 31:20 31:24) next (position 31:20 31:24))))))) ())
+      (block-stmt (position 33:5 34:2)
+        (expression-stmt (position 33:5 33:63)
+          (invocation (position 33:5 33:62) io (position 33:5 33:7) println (position 33:8 33:15) (
+            (type-test-expr is (position 33:16 33:61)
+              (simple-var-ref (position 33:16 33:22) copied (position 33:16 33:22))
+              (record-type (position 33:26 33:61)
+                (field (position 33:36 33:46) value
+                  (value-type (position 33:36 33:39) int))
+                (field (position 33:47 33:58) next
+                  (union-type (position 33:47 33:52)
+                    (user-defined-type (position 33:47 33:51) Node (position 33:47 33:51))
+                    (value-type (position 33:51 33:52) null))))))))))))

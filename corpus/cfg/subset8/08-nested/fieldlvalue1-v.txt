@@ -1,30 +1,34 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Person)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (mapping-constructor-expr
-              (key-value
-                (literal first)
-                (literal John))
-              (key-value
-                (literal last)
-                (literal Smith))))
-          (key-value
-            (literal age)
-            (literal 30))))))
-    (assignment
-      (field-based-access first
-        (field-based-access name
-          (simple-var-ref p)))
-      (literal Jane))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref p)
-          (literal name)))))
+    (var-def (position 30:5 33:7)
+      (variable (position 30:5 33:7) p (position 30:12 30:13) (type
+        (user-defined-type (position 30:5 30:11) Person (position 30:5 30:11))) (expr
+        (mapping-constructor-expr (position 30:16 33:6)
+          (key-value (position 31:9 31:45)
+            (key (position 31:9 31:13)
+              (literal (position 31:9 31:13) name))
+            (mapping-constructor-expr (position 31:15 31:45)
+              (key-value (position 31:16 31:29)
+                (key (position 31:16 31:21)
+                  (literal (position 31:16 31:21) first))
+                (literal (position 31:23 31:29) John))
+              (key-value (position 31:31 31:44)
+                (key (position 31:31 31:35)
+                  (literal (position 31:31 31:35) last))
+                (literal (position 31:37 31:44) Smith))))
+          (key-value (position 32:9 32:16)
+            (key (position 32:9 32:12)
+              (literal (position 32:9 32:12) age))
+            (literal (position 32:14 32:16) 30))))))
+    (assignment (position 34:5 34:27)
+      (field-based-access (position 34:5 34:17) first (position 34:12 34:17)
+        (field-based-access (position 34:5 34:11) name (position 34:7 34:11)
+          (simple-var-ref (position 34:5 34:6) p (position 34:5 34:6))))
+      (literal (position 34:20 34:26) Jane))
+    (expression-stmt (position 35:5 35:27)
+      (invocation (position 35:5 35:26) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (index-based-access (position 35:16 35:25)
+          (simple-var-ref (position 35:16 35:17) p (position 35:16 35:17))
+          (literal (position 35:18 35:24) name)))))
   )
 )

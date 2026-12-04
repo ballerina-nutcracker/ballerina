@@ -1,93 +1,121 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (record-type
-          (field c
-            (union-type
-              (user-defined-type C)
-              (user-defined-type D)))
-          (field l
-            (union-type
-              (tuple-type
-                (value-type int)
-                (value-type int))
-              (tuple-type
-                (value-type int)
-                (value-type string)))))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal c)
-            (mapping-constructor-expr
-              (key-value
-                (literal y)
-                (literal 1))))
-          (key-value
-            (literal l)
-            (list-constructor-expr
-              (literal 1)
-              (literal 2)))))))
-    (var-def
-      (variable v (type
-        (value-type any)) (expr
-        (simple-var-ref value))))
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-test-expr is
-              (simple-var-ref v)
-              (record-type
-                (field c
-                  (union-type
-                    (user-defined-type C)
-                    (user-defined-type D))
-                  (mapping-constructor-expr
-                    (key-value
-                      (literal y)
-                      (literal 1))))
-                (field l
-                  (union-type
-                    (tuple-type
-                      (value-type int)
-                      (value-type int))
-                    (tuple-type
-                      (value-type int)
-                      (value-type string)))
-                  (list-constructor-expr
-                    (literal 1)
-                    (literal s))))))))))
-    (var-def
-      (variable p (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (type-test-expr is
-              (simple-var-ref v)
-              (function-type (
-                (union-type
-                  (user-defined-type C)
-                  (user-defined-type D))
-                (union-type
-                  (tuple-type
-                    (value-type int)
-                    (value-type int))
-                  (tuple-type
-                    (value-type int)
-                    (value-type string)))) (
-                (value-type null)))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref p))))
+    (var-def (position 35:5 35:84)
+      (variable (position 35:5 35:84) value (position 35:53 35:58) (type
+        (record-type (position 35:5 35:52)
+          (field (position 35:15 35:21) c
+            (union-type (position 35:15 35:18)
+              (user-defined-type (position 35:15 35:16) C (position 35:15 35:16))
+              (user-defined-type (position 35:17 35:18) D (position 35:17 35:18))))
+          (field (position 35:22 35:49) l
+            (union-type (position 35:22 35:46)
+              (tuple-type (position 35:22 35:32)
+                (member (position 35:23 35:26)
+                  (value-type (position 35:23 35:26) int))
+                (member (position 35:28 35:31)
+                  (value-type (position 35:28 35:31) int)))
+              (tuple-type (position 35:33 35:46)
+                (member (position 35:34 35:37)
+                  (value-type (position 35:34 35:37) int))
+                (member (position 35:39 35:45)
+                  (value-type (position 35:39 35:45) string))))))) (expr
+        (mapping-constructor-expr (position 35:61 35:83)
+          (key-value (position 35:62 35:71)
+            (key (position 35:62 35:63)
+              (literal (position 35:62 35:63) c))
+            (mapping-constructor-expr (position 35:65 35:71)
+              (key-value (position 35:66 35:70)
+                (key (position 35:66 35:67)
+                  (literal (position 35:66 35:67) y))
+                (literal (position 35:69 35:70) 1))))
+          (key-value (position 35:73 35:82)
+            (key (position 35:73 35:74)
+              (literal (position 35:73 35:74) l))
+            (list-constructor-expr (position 35:76 35:82)
+              (literal (position 35:77 35:78) 1)
+              (literal (position 35:80 35:81) 2)))))))
+    (var-def (position 36:5 36:19)
+      (variable (position 36:5 36:19) v (position 36:9 36:10) (type
+        (value-type (position 36:5 36:8) any)) (expr
+        (simple-var-ref (position 36:13 36:18) value (position 36:13 36:18)))))
+    (var-def (position 37:5 37:91)
+      (variable (position 37:5 37:91) r (position 37:9 37:10) (type
+        (union-type (position 37:5 37:8)
+          (user-defined-type (position 37:5 37:6) A (position 37:5 37:6))
+          (user-defined-type (position 37:7 37:8) B (position 37:7 37:8)))) (expr
+        (mapping-constructor-expr (position 37:13 37:90)
+          (key-value (position 37:14 37:89)
+            (key (position 37:14 37:15)
+              (literal (position 37:14 37:15) x))
+            (type-test-expr is (position 37:17 37:89)
+              (simple-var-ref (position 37:17 37:18) v (position 37:17 37:18))
+              (record-type (position 37:22 37:89)
+                (field (position 37:32 37:47) c
+                  (union-type (position 37:32 37:35)
+                    (user-defined-type (position 37:32 37:33) C (position 37:32 37:33))
+                    (user-defined-type (position 37:34 37:35) D (position 37:34 37:35)))
+                  (mapping-constructor-expr (position 37:40 37:46)
+                    (key-value (position 37:41 37:45)
+                      (key (position 37:41 37:42)
+                        (literal (position 37:41 37:42) y))
+                      (literal (position 37:44 37:45) 1))))
+                (field (position 37:48 37:86) l
+                  (union-type (position 37:48 37:72)
+                    (tuple-type (position 37:48 37:58)
+                      (member (position 37:49 37:52)
+                        (value-type (position 37:49 37:52) int))
+                      (member (position 37:54 37:57)
+                        (value-type (position 37:54 37:57) int)))
+                    (tuple-type (position 37:59 37:72)
+                      (member (position 37:60 37:63)
+                        (value-type (position 37:60 37:63) int))
+                      (member (position 37:65 37:71)
+                        (value-type (position 37:65 37:71) string))))
+                  (list-constructor-expr (position 37:77 37:85)
+                    (literal (position 37:78 37:79) 1)
+                    (literal (position 37:81 37:84) s))))))))))
+    (var-def (position 38:5 38:88)
+      (variable (position 38:5 38:88) p (position 38:9 38:10) (type
+        (union-type (position 38:5 38:8)
+          (user-defined-type (position 38:5 38:6) A (position 38:5 38:6))
+          (user-defined-type (position 38:7 38:8) B (position 38:7 38:8)))) (expr
+        (mapping-constructor-expr (position 38:13 38:87)
+          (key-value (position 38:14 38:86)
+            (key (position 38:14 38:15)
+              (literal (position 38:14 38:15) x))
+            (type-test-expr is (position 38:17 38:86)
+              (simple-var-ref (position 38:17 38:18) v (position 38:17 38:18))
+              (function-type (position 38:22 38:86) (
+                (function-type-param (position 38:32 38:46) c (position 38:36 38:37)
+                  (union-type (position 38:32 38:35)
+                    (user-defined-type (position 38:32 38:33) C (position 38:32 38:33))
+                    (user-defined-type (position 38:34 38:35) D (position 38:34 38:35)))
+                  (mapping-constructor-expr (position 38:40 38:46)
+                    (key-value (position 38:41 38:45)
+                      (key (position 38:41 38:42)
+                        (literal (position 38:41 38:42) y))
+                      (literal (position 38:44 38:45) 1))))
+                (function-type-param (position 38:48 38:85) l (position 38:73 38:74)
+                  (union-type (position 38:48 38:72)
+                    (tuple-type (position 38:48 38:58)
+                      (member (position 38:49 38:52)
+                        (value-type (position 38:49 38:52) int))
+                      (member (position 38:54 38:57)
+                        (value-type (position 38:54 38:57) int)))
+                    (tuple-type (position 38:59 38:72)
+                      (member (position 38:60 38:63)
+                        (value-type (position 38:60 38:63) int))
+                      (member (position 38:65 38:71)
+                        (value-type (position 38:65 38:71) string))))
+                  (list-constructor-expr (position 38:77 38:85)
+                    (literal (position 38:78 38:79) 1)
+                    (literal (position 38:81 38:84) s)))) (
+                (value-type (position <built-in>) null)))))))))
+    (expression-stmt (position 39:5 39:19)
+      (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:17) r (position 39:16 39:17)))))
+    (expression-stmt (position 40:5 40:19)
+      (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (simple-var-ref (position 40:16 40:17) p (position 40:16 40:17)))))
   )
 )

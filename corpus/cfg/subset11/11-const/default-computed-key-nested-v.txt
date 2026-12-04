@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable o (type
-        (user-defined-type Outer)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref o))))
+    (var-def (position 31:5 31:18)
+      (variable (position 31:5 31:18) o (position 31:11 31:12) (type
+        (user-defined-type (position 31:5 31:10) Outer (position 31:5 31:10))) (expr
+        (mapping-constructor-expr (position 31:15 31:17)))))
+    (expression-stmt (position 32:5 32:19)
+      (invocation (position 32:5 32:18) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:17) o (position 32:16 32:17)))))
   )
 )

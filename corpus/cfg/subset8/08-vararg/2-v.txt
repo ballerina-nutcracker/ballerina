@@ -1,49 +1,49 @@
 (addAllTo
   (bb0 () (bb1)
-    (var-def
-      (variable sum (type
-        (value-type int)) (expr
-        (simple-var-ref base))))
+    (var-def (position 26:5 26:20)
+      (variable (position 26:5 26:20) sum (position 26:9 26:12) (type
+        (value-type (position 26:5 26:8) int)) (expr
+        (simple-var-ref (position 26:15 26:19) base (position 26:15 26:19)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (invocation lang.array length (
-        (simple-var-ref args))))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 27:22 27:41) ..<
+      (literal (position 27:22 27:23) 0)
+      (invocation (position 27:28 27:41) lang.array (position 27:28 27:41) length (position 27:33 27:39) (
+        (simple-var-ref (position 27:28 27:32) args (position 27:28 27:32)))))
+    (var-def (position 27:13 27:18)
+      (variable (position 27:13 27:18) i (position 27:17 27:18) (type
+        (value-type (position 27:13 27:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref sum)
-      (index-based-access
-        (simple-var-ref args)
-        (simple-var-ref i)))
+    (compound-assignment (position 28:9 28:24) +
+      (simple-var-ref (position 28:9 28:12) sum (position 28:9 28:12))
+      (index-based-access (position 28:16 28:23)
+        (simple-var-ref (position 28:16 28:20) args (position 28:16 28:20))
+        (simple-var-ref (position 28:21 28:22) i (position 28:21 28:22))))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref sum))
+    (return (position 30:5 30:16)
+      (simple-var-ref (position 30:12 30:15) sum (position 30:12 30:15)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation addAllTo (
-          (literal 1)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation addAllTo (
-          (literal 1)
-          (group-expr
-            (literal 2)))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation addAllTo (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
+    (expression-stmt (position 20:5 20:32)
+      (invocation (position 20:5 20:31) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:30) addAllTo (position 20:16 20:24) (
+          (literal (position 20:25 20:26) 1)
+          (literal (position 20:28 20:29) 2))))))
+    (expression-stmt (position 21:5 21:34)
+      (invocation (position 21:5 21:33) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:32) addAllTo (position 21:16 21:24) (
+          (literal (position 21:25 21:26) 1)
+          (group-expr (position 21:28 21:31)
+            (literal (position 21:29 21:30) 2)))))))
+    (expression-stmt (position 22:5 22:35)
+      (invocation (position 22:5 22:34) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:33) addAllTo (position 22:16 22:24) (
+          (literal (position 22:25 22:26) 1)
+          (literal (position 22:28 22:29) 2)
+          (literal (position 22:31 22:32) 3))))))
   )
 )

@@ -1,46 +1,46 @@
 (main
   (bb0 () (bb1 bb4)
-    (var-def
-      (variable x (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type boolean))
-          (value-type float))) (expr
-        (literal 0.1))))
-    (type-test-expr is
-      (simple-var-ref x)
-      (union-type
-        (value-type int)
-        (value-type boolean)))
+    (var-def (position 20:5 20:31)
+      (variable (position 20:5 20:31) x (position 20:23 20:24) (type
+        (union-type (position 20:5 20:22)
+          (union-type (position 20:5 20:16)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:9 20:16) boolean))
+          (value-type (position 20:17 20:22) float))) (expr
+        (literal (position 20:27 20:30) 0.1))))
+    (type-test-expr is (position 21:8 21:24)
+      (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+      (union-type (position 21:13 21:24)
+        (value-type (position 21:13 21:16) int)
+        (value-type (position 21:17 21:24) boolean)))
   )
   (bb1 (bb0) (bb2 bb3)
-    (type-test-expr is
-      (simple-var-ref x)
-      (value-type int))
+    (type-test-expr is (position 22:12 22:20)
+      (simple-var-ref (position 22:12 22:13) x (position 22:12 22:13))
+      (value-type (position 22:17 22:20) int))
   )
   (bb2 (bb1) ()
-    (return
-      (literal <nil>))
+    (return (position 23:13 23:20)
+      (literal (position 23:13 23:20) <nil>))
   )
   (bb3 (bb1) (bb4)
-    (var-def
-      (variable b (type
-        (value-type boolean)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref b))))
+    (var-def (position 25:9 25:23)
+      (variable (position 25:9 25:23) b (position 25:17 25:18) (type
+        (value-type (position 25:9 25:16) boolean)) (expr
+        (simple-var-ref (position 25:21 25:22) x (position 25:21 25:22)))))
+    (expression-stmt (position 26:9 26:23)
+      (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+        (simple-var-ref (position 26:20 26:21) b (position 26:20 26:21)))))
   )
   (bb4 (bb3 bb0) ()
-    (var-def
-      (variable bf (type
-        (union-type
-          (value-type boolean)
-          (value-type float))) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref bf))))
+    (var-def (position 29:5 29:26)
+      (variable (position 29:5 29:26) bf (position 29:19 29:21) (type
+        (union-type (position 29:5 29:18)
+          (value-type (position 29:5 29:12) boolean)
+          (value-type (position 29:13 29:18) float))) (expr
+        (simple-var-ref (position 29:24 29:25) x (position 29:24 29:25)))))
+    (expression-stmt (position 30:5 30:20)
+      (invocation (position 30:5 30:19) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:18) bf (position 30:16 30:18)))))
   )
 )

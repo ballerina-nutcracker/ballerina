@@ -1,60 +1,63 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Cfg
-    (record-type
-      (field name
-        (value-type string))))
-  (annotation RemoteCfg
-    (user-defined-type Cfg)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:36) Cfg (position 19:6 19:9)
+    (record-type (position 19:10 19:35)
+      (field (position 19:20 19:32) name
+        (value-type (position 19:20 19:26) string))))
+  (annotation (position 20:1 20:53) RemoteCfg (position 20:16 20:25)
+    (user-defined-type (position 20:12 20:15) Cfg (position 20:12 20:15))
     (attach-point serviceremotefunction))
-  (annotation RemoteMarker
+  (annotation (position 21:1 21:52) RemoteMarker (position 21:12 21:24)
     (attach-point serviceremotefunction))
-  (annotation ObjectMarker
+  (annotation (position 22:1 22:44) ObjectMarker (position 22:12 22:24)
     (attach-point objectfunction))
-  (annotation SourceRemote const
+  (annotation (position 23:1 23:65) SourceRemote (position 23:18 23:30) const
     (attach-point source serviceremotefunction))
-  (annotation SourceObject const
+  (annotation (position 24:1 24:57) SourceObject (position 24:18 24:30) const
     (attach-point source objectfunction))
-  (annotation MixedRemote const
+  (annotation (position 25:1 25:81) MixedRemote (position 25:18 25:29) const
     (attach-point objectfunction)
     (attach-point source serviceremotefunction))
-  (annotation MixedObject const
+  (annotation (position 26:1 26:81) MixedObject (position 26:18 26:29) const
     (attach-point source objectfunction)
     (attach-point serviceremotefunction))
-  (annotation Unrestricted)
-  (class-definition Svc
-    (function $remote$ping () (
-      (value-type null))
-      (block-function-body)
-      (annotation-attachment RemoteCfg
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal ping))))
-      (annotation-attachment RemoteMarker
-        (literal true))
-      (annotation-attachment ObjectMarker
-        (literal true))
-      (annotation-attachment SourceRemote
-        (literal true))
-      (annotation-attachment SourceObject
-        (literal true))
-      (annotation-attachment MixedRemote
-        (literal true))
-      (annotation-attachment MixedObject
-        (literal true))
-      (annotation-attachment Unrestricted
-        (literal true))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable svc (type
-          (user-defined-type Svc)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref svc)
-            (object-type service))))))))
+  (annotation (position 27:1 27:25) Unrestricted (position 27:12 27:24))
+  (class-definition (position 29:1 39:2) Svc (position 29:15 29:18)
+    (function (position 38:5 38:30) $remote$ping (position 38:21 38:25) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 38:28 38:30))
+      (annotation-attachment (position 30:5 30:30) RemoteCfg (position 30:6 30:15)
+        (mapping-constructor-expr (position 30:16 30:30)
+          (key-value (position 30:17 30:29)
+            (key (position 30:17 30:21)
+              (literal (position 30:17 30:21) name))
+            (literal (position 30:23 30:29) ping))))
+      (annotation-attachment (position 31:5 31:18) RemoteMarker (position 31:6 31:18)
+        (literal (position 31:5 31:18) true))
+      (annotation-attachment (position 32:5 32:18) ObjectMarker (position 32:6 32:18)
+        (literal (position 32:5 32:18) true))
+      (annotation-attachment (position 33:5 33:18) SourceRemote (position 33:6 33:18)
+        (literal (position 33:5 33:18) true))
+      (annotation-attachment (position 34:5 34:18) SourceObject (position 34:6 34:18)
+        (literal (position 34:5 34:18) true))
+      (annotation-attachment (position 35:5 35:17) MixedRemote (position 35:6 35:17)
+        (literal (position 35:5 35:17) true))
+      (annotation-attachment (position 36:5 36:17) MixedObject (position 36:6 36:17)
+        (literal (position 36:5 36:17) true))
+      (annotation-attachment (position 37:5 37:18) Unrestricted (position 37:6 37:18)
+        (literal (position 37:5 37:18) true))))
+  (function (position 41:1 44:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 44:2)
+      (var-def (position 42:5 42:19)
+        (variable (position 42:5 42:19) svc (position 42:9 42:12) (type
+          (user-defined-type (position 42:5 42:8) Svc (position 42:5 42:8))) (expr
+          (new (position 42:15 42:18) ()))))
+      (expression-stmt (position 43:5 43:42)
+        (invocation (position 43:5 43:41) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (type-test-expr is (position 43:16 43:40)
+            (simple-var-ref (position 43:16 43:19) svc (position 43:16 43:19))
+            (object-type (position 43:23 43:40) service))))))))

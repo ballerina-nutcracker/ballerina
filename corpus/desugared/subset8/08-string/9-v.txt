@@ -1,22 +1,24 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s (type
-          (value-type string)) (expr
-          (type-conversion-expr
-            (invocation toAny (
-              (literal hello)))
-            (value-type string)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s))))))
-  (function toAny (
-    (variable s (type
-      (value-type string)))) (
-    (value-type any))
-    (block-function-body
-      (return
-        (simple-var-ref s)))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:39)
+        (variable (position 21:5 21:39) s (position 21:12 21:13) (type
+          (value-type (position 21:5 21:11) string)) (expr
+          (type-conversion-expr (position 21:16 21:38)
+            (invocation (position 21:24 21:38) toAny (position 21:24 21:29) (
+              (literal (position 21:30 21:37) hello)))
+            (value-type (position 21:17 21:23) string)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) s (position 22:16 22:17)))))))
+  (function (position 25:1 27:2) toAny (position 25:10 25:15) (
+    (variable (position 25:16 25:24) s (position 25:23 25:24) (type
+      (value-type (position 25:16 25:22) string)))) (
+    (return-type-desc (position 25:34 25:37)
+      (value-type (position 25:34 25:37) any)))
+    (block-function-body (position 25:38 27:2)
+      (return (position 26:5 26:14)
+        (simple-var-ref (position 26:12 26:13) s (position 26:12 26:13))))))

@@ -1,52 +1,56 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type int))
-      (field m
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field x
-        (value-type int))
-      (field m
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (record-type
-            (field a
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 2))))))
-      (var-def
-        (variable y (type
-          (value-type any)) (expr
-          (simple-var-ref value))))
-      (var-def
-        (variable r (type
-          (union-type
-            (user-defined-type A)
-            (user-defined-type B))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (field-based-access a
-                (type-conversion-expr
-                  (simple-var-ref y)
-                  (record-type
-                    (field a
-                      (value-type int)
-                      (literal 1))))))
-            (key-value
-              (literal m)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:35) A (position 19:6 19:7)
+    (record-type (position 19:8 19:34)
+      (field (position 19:18 19:24) x
+        (value-type (position 19:18 19:21) int))
+      (field (position 19:25 19:31) m
+        (value-type (position 19:25 19:28) int))))
+  (type-definition (position 20:1 20:38) B (position 20:6 20:7)
+    (record-type (position 20:8 20:37)
+      (field (position 20:18 20:24) x
+        (value-type (position 20:18 20:21) int))
+      (field (position 20:25 20:34) m
+        (value-type (position 20:25 20:31) string))))
+  (function (position 22:1 27:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 27:2)
+      (var-def (position 23:5 23:40)
+        (variable (position 23:5 23:40) value (position 23:25 23:30) (type
+          (record-type (position 23:5 23:24)
+            (field (position 23:15 23:21) a
+              (value-type (position 23:15 23:18) int)))) (expr
+          (mapping-constructor-expr (position 23:33 23:39)
+            (key-value (position 23:34 23:38)
+              (key (position 23:34 23:35)
+                (literal (position 23:34 23:35) a))
+              (literal (position 23:37 23:38) 2))))))
+      (var-def (position 24:5 24:19)
+        (variable (position 24:5 24:19) y (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) any)) (expr
+          (simple-var-ref (position 24:13 24:18) value (position 24:13 24:18)))))
+      (var-def (position 25:5 25:55)
+        (variable (position 25:5 25:55) r (position 25:9 25:10) (type
+          (union-type (position 25:5 25:8)
+            (user-defined-type (position 25:5 25:6) A (position 25:5 25:6))
+            (user-defined-type (position 25:7 25:8) B (position 25:7 25:8)))) (expr
+          (mapping-constructor-expr (position 25:13 25:54)
+            (key-value (position 25:14 25:47)
+              (key (position 25:14 25:15)
+                (literal (position 25:14 25:15) x))
+              (field-based-access (position 25:17 25:47) a (position 25:46 25:47)
+                (type-conversion-expr (position 25:18 25:44)
+                  (simple-var-ref (position 25:43 25:44) y (position 25:43 25:44))
+                  (record-type (position 25:19 25:42)
+                    (field (position 25:29 25:39) a
+                      (value-type (position 25:29 25:32) int)
+                      (literal (position 25:37 25:38) 1))))))
+            (key-value (position 25:49 25:53)
+              (key (position 25:49 25:50)
+                (literal (position 25:49 25:50) m))
+              (literal (position 25:52 25:53) 1))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) r (position 26:16 26:17))))))))

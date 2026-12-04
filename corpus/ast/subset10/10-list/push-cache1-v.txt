@@ -1,60 +1,63 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function pushTwice () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable first (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (var-def
-        (variable second (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation array push (
-          (simple-var-ref first)
-          (literal 1))))
-      (expression-stmt
-        (invocation array push (
-          (simple-var-ref second)
-          (literal 2))))
-      (expression-stmt
-        (invocation array push (
-          (named-arg arr
-            (simple-var-ref first)))))
-      (expression-stmt
-        (invocation push expr:
-          (simple-var-ref first) (
-          (literal 3))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref first))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref second))))))
-  (function pushAgain () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable third (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation array push (
-          (simple-var-ref third)
-          (literal 4))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref third))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation pushTwice ()))
-      (expression-stmt
-        (invocation pushAgain ())))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 28:2) pushTwice (position 19:10 19:19) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:22 28:2)
+      (var-def (position 20:5 20:22)
+        (variable (position 20:5 20:22) first (position 20:11 20:16) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:19 20:21)))))
+      (var-def (position 21:5 21:23)
+        (variable (position 21:5 21:23) second (position 21:11 21:17) (type
+          (array-type (position 21:5 21:10)
+            (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 21:20 21:22)))))
+      (expression-stmt (position 22:5 22:26)
+        (invocation (position 22:5 22:25) array (position 22:5 22:10) push (position 22:11 22:15) (
+          (simple-var-ref (position 22:16 22:21) first (position 22:16 22:21))
+          (literal (position 22:23 22:24) 1))))
+      (expression-stmt (position 23:5 23:27)
+        (invocation (position 23:5 23:26) array (position 23:5 23:10) push (position 23:11 23:15) (
+          (simple-var-ref (position 23:16 23:22) second (position 23:16 23:22))
+          (literal (position 23:24 23:25) 2))))
+      (expression-stmt (position 24:5 24:29)
+        (invocation (position 24:5 24:28) array (position 24:5 24:10) push (position 24:11 24:15) (
+          (named-arg (position 24:16 24:27) arr (position 24:16 24:19)
+            (simple-var-ref (position 24:22 24:27) first (position 24:22 24:27))))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) push (position 25:11 25:15) expr:
+          (simple-var-ref (position 25:5 25:10) first (position 25:5 25:10)) (
+          (literal (position 25:16 25:17) 3))))
+      (expression-stmt (position 26:5 26:23)
+        (invocation (position 26:5 26:22) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:21) first (position 26:16 26:21)))))
+      (expression-stmt (position 27:5 27:24)
+        (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:22) second (position 27:16 27:22)))))))
+  (function (position 30:1 34:2) pushAgain (position 30:10 30:19) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:22 34:2)
+      (var-def (position 31:5 31:22)
+        (variable (position 31:5 31:22) third (position 31:11 31:16) (type
+          (array-type (position 31:5 31:10)
+            (value-type (position 31:5 31:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 31:19 31:21)))))
+      (expression-stmt (position 32:5 32:26)
+        (invocation (position 32:5 32:25) array (position 32:5 32:10) push (position 32:11 32:15) (
+          (simple-var-ref (position 32:16 32:21) third (position 32:16 32:21))
+          (literal (position 32:23 32:24) 4))))
+      (expression-stmt (position 33:5 33:23)
+        (invocation (position 33:5 33:22) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:21) third (position 33:16 33:21)))))))
+  (function (position 36:1 39:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 39:2)
+      (expression-stmt (position 37:5 37:17)
+        (invocation (position 37:5 37:16) pushTwice (position 37:5 37:14) ()))
+      (expression-stmt (position 38:5 38:17)
+        (invocation (position 38:5 38:16) pushAgain (position 38:5 38:14) ())))))

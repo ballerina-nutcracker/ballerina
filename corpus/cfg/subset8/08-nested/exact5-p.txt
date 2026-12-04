@@ -1,20 +1,21 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal i)
-            (literal 0))))))
-    (var-def
-      (variable m (type
-        (value-type string)) (expr
-        (literal j))))
-    (assignment
-      (index-based-access
-        (simple-var-ref c)
-        (simple-var-ref m))
-      (literal 8))
+    (var-def (position 22:5 22:18)
+      (variable (position 22:5 22:18) c (position 22:7 22:8) (type
+        (user-defined-type (position 22:5 22:6) C (position 22:5 22:6))) (expr
+        (mapping-constructor-expr (position 22:11 22:17)
+          (key-value (position 22:12 22:16)
+            (key (position 22:12 22:13)
+              (literal (position 22:12 22:13) i))
+            (literal (position 22:15 22:16) 0))))))
+    (var-def (position 23:5 23:20)
+      (variable (position 23:5 23:20) m (position 23:12 23:13) (type
+        (value-type (position 23:5 23:11) string)) (expr
+        (literal (position 23:16 23:19) j))))
+    (assignment (position 24:5 24:14)
+      (index-based-access (position 24:5 24:9)
+        (simple-var-ref (position 24:5 24:6) c (position 24:5 24:6))
+        (simple-var-ref (position 24:7 24:8) m (position 24:7 24:8)))
+      (literal (position 24:12 24:13) 8))
   )
 )

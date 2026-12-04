@@ -1,10 +1,10 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.decimal quantize (
-        (group-expr
-          (literal 9.999999999999999999999999999999999E+6144))
-        (literal 1E+6112))))
+    (assignment (position 18:5 18:71)
+      (wildcard-binding-pattern (position 18:5 18:6))
+      (invocation (position 18:9 18:70) lang.decimal (position 18:9 18:70) quantize (position 18:53 18:61) (
+        (group-expr (position 18:9 18:52)
+          (literal (position 18:10 18:51) 9.999999999999999999999999999999999E+6144))
+        (literal (position 18:62 18:69) 1E+6112))))
   )
 )

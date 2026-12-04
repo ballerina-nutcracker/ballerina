@@ -1,31 +1,32 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type xml)) (expr
-          (binary-expr +
-            (xml-element-literal x)
-            (xml-text-literal hello)))))
-      (var-def
-        (variable b (type
-          (value-type xml)) (expr
-          (xml-text-literal world))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (var-def
-        (variable c (type
-          (value-type xml)) (expr
-          (binary-expr +
-            (simple-var-ref a)
-            (simple-var-ref b)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 26:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 26:2)
+      (var-def (position 20:5 20:38)
+        (variable (position 20:5 20:38) a (position 20:9 20:10) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (binary-expr (position 20:13 20:37) +
+            (xml-element-literal (position 20:18 20:22) x)
+            (xml-text-literal (position 20:31 20:36) hello)))))
+      (var-def (position 21:5 21:25)
+        (variable (position 21:5 21:25) b (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-text-literal (position 21:18 21:23) world))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17)))))
+      (var-def (position 23:5 23:19)
+        (variable (position 23:5 23:19) c (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (binary-expr (position 23:13 23:18) +
+            (simple-var-ref (position 23:13 23:14) a (position 23:13 23:14))
+            (simple-var-ref (position 23:17 23:18) b (position 23:17 23:18))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17)))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) c (position 25:16 25:17))))))))

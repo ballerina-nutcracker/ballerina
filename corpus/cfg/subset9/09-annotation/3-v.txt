@@ -1,22 +1,22 @@
 (add
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref left)
-        (simple-var-ref right)))
+    (return (position 37:5 37:25)
+      (binary-expr (position 37:12 37:24) +
+        (simple-var-ref (position 37:12 37:16) left (position 37:12 37:16))
+        (simple-var-ref (position 37:19 37:24) right (position 37:19 37:24))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation add (
-          (literal 2)
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref LIMIT)
-          (simple-var-ref offset)))))
+    (expression-stmt (position 41:5 41:27)
+      (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:25) add (position 41:16 41:19) (
+          (literal (position 41:20 41:21) 2)
+          (literal (position 41:23 41:24) 3))))))
+    (expression-stmt (position 42:5 42:32)
+      (invocation (position 42:5 42:31) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (binary-expr (position 42:16 42:30) +
+          (simple-var-ref (position 42:16 42:21) LIMIT (position 42:16 42:21))
+          (simple-var-ref (position 42:24 42:30) offset (position 42:24 42:30))))))
   )
 )

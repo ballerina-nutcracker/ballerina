@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref a))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref c))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) a (position 25:16 25:17)))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) c (position 26:16 26:17)))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) d (position 27:16 27:17)))))
   )
 )

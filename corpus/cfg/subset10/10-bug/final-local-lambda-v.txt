@@ -1,33 +1,34 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (expr
-        (lambda
-          (function $anonFunc$_0 () (
-            (value-type int))
-            (block-function-body
-              (var-def
-                (variable x (type
-                  (value-type int))))
-              (assignment
-                (simple-var-ref x)
-                (literal 1))
-              (return
-                (simple-var-ref x))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f ()))))
+    (var-def (position 19:5 23:7)
+      (variable (position 19:5 23:7) f (position 19:9 19:10) (expr
+        (lambda (position 19:13 23:6)
+          (function (position 19:13 23:6) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 19:33 19:36)
+              (value-type (position 19:33 19:36) int)))
+            (block-function-body (position 19:37 23:6)
+              (var-def (position 20:9 20:21)
+                (variable (position 20:9 20:21) x (position 20:19 20:20) (type
+                  (value-type (position 20:15 20:18) int))))
+              (assignment (position 21:9 21:15)
+                (simple-var-ref (position 21:9 21:10) x (position 21:9 21:10))
+                (literal (position 21:13 21:14) 1))
+              (return (position 22:9 22:18)
+                (simple-var-ref (position 22:16 22:17) x (position 22:16 22:17)))))))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (invocation (position 24:16 24:19) f (position 24:16 24:17) ()))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type int))))
-    (assignment
-      (simple-var-ref x)
-      (literal 1))
-    (return
-      (simple-var-ref x))
+    (var-def (position 20:9 20:21)
+      (variable (position 20:9 20:21) x (position 20:19 20:20) (type
+        (value-type (position 20:15 20:18) int))))
+    (assignment (position 21:9 21:15)
+      (simple-var-ref (position 21:9 21:10) x (position 21:9 21:10))
+      (literal (position 21:13 21:14) 1))
+    (return (position 22:9 22:18)
+      (simple-var-ref (position 22:16 22:17) x (position 22:16 22:17)))
   )
 )

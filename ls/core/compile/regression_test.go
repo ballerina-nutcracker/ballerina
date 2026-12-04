@@ -67,7 +67,7 @@ func oldPathExtract(pkg *projects.Package) (byFile, resByFile map[string][]Compi
 				if doc == nil {
 					continue
 				}
-				if doc.SyntaxTree().FilePath() == fname {
+				if doc.SyntaxTree().FileName() == fname {
 					text := doc.TextDocument().String()
 					info := docInfo{text: text, lineStarts: computeLineStarts(text)}
 					cache[fname] = info

@@ -1,14 +1,14 @@
 (init
   (bb0 () ()
-    (assignment
-      (simple-var-ref value)
-      (literal 5))
+    (assignment (position 24:5 24:15)
+      (simple-var-ref (position 24:5 24:10) value (position 24:5 24:10))
+      (literal (position 24:13 24:14) 5))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (expression-stmt (position 28:5 28:23)
+      (invocation (position 28:5 28:22) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:21) value (position 28:16 28:21)))))
   )
 )

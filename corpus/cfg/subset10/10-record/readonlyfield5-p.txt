@@ -1,25 +1,27 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable mr (type
-        (user-defined-type MR)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 5))
-          (key-value
-            (literal otherValue)
-            (literal 5))))))
-    (assignment
-      (index-based-access
-        (simple-var-ref mr)
-        (invocation readonlyKey ()))
-      (literal 10))
+    (var-def (position 23:5 23:39)
+      (variable (position 23:5 23:39) mr (position 23:8 23:10) (type
+        (user-defined-type (position 23:5 23:7) MR (position 23:5 23:7))) (expr
+        (mapping-constructor-expr (position 23:13 23:38)
+          (key-value (position 23:14 23:22)
+            (key (position 23:14 23:19)
+              (literal (position 23:14 23:19) value))
+            (literal (position 23:21 23:22) 5))
+          (key-value (position 23:24 23:37)
+            (key (position 23:24 23:34)
+              (literal (position 23:24 23:34) otherValue))
+            (literal (position 23:36 23:37) 5))))))
+    (assignment (position 24:5 24:28)
+      (index-based-access (position 24:5 24:22)
+        (simple-var-ref (position 24:5 24:7) mr (position 24:5 24:7))
+        (invocation (position 24:8 24:21) readonlyKey (position 24:8 24:19) ()))
+      (literal (position 24:25 24:27) 10))
   )
 )
 (readonlyKey
   (bb0 () ()
-    (return
-      (literal value))
+    (return (position 28:5 28:20)
+      (literal (position 28:12 28:19) value))
   )
 )

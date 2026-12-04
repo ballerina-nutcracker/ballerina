@@ -1,0 +1,140 @@
+-- conditional-missing-colon-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License. You may obtain a copy of the
+// License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied. See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+public function main() {
+    boolean c = true;
+    var r1 = c ? new; // @error
+    var r2 = c ? x/<a>.<b>; // @error
+    int r3 = c ? error:x; // @error
+    var r4 = c ? function () {}; // @error
+    var r5 = c ? @a:b {} function () {}; // @error
+}
+-- ast --
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 1:1 25:1) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 25:1)
+      (var-def (position 18:1 19:1)
+        (variable (position 18:1 19:1) c (position 18:13 18:15) (type
+          (value-type (position 18:1 18:13) boolean)) (expr
+          (literal (position 18:17 18:21) true))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) r1 (position 19:9 19:12) (expr
+          (ternary-expr (position 19:14 19:21)
+            (simple-var-ref (position 19:14 19:16) c (position 19:14 19:16))
+            (new (position 19:18 19:21) ())
+            (simple-var-ref (position 19:21 19:21) (bad-identifier) (position 19:21 19:21))))))
+      (var-def (position 20:1 21:1)
+        (variable (position 20:1 21:1) r2 (position 20:9 20:12) (expr
+          (ternary-expr (position 20:14 20:27)
+            (simple-var-ref (position 20:14 20:16) c (position 20:14 20:16))
+            (xml-step-expression (position 20:18 20:27)
+              (simple-var-ref (position 20:18 20:19) x (position 20:18 20:19))
+              (xml-step-element-children (position 20:19 20:23)
+                (xml-name-pattern-identifier a (position 20:21 20:22)))
+              (xml-step-filter-extend (position 20:23 20:27)
+                (xml-name-pattern-identifier b (position 20:25 20:26))))
+            (simple-var-ref (position 20:27 20:27) (bad-identifier) (position 20:27 20:27))))))
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) r3 (position 21:9 21:12) (type
+          (value-type (position 21:1 21:9) int)) (expr
+          (ternary-expr (position 21:14 21:25)
+            (simple-var-ref (position 21:14 21:16) c (position 21:14 21:16))
+            (simple-var-ref (position 21:18 21:25) error (position 21:18 21:23) x (position 21:24 21:25))
+            (simple-var-ref (position 21:25 21:25) (bad-identifier) (position 21:25 21:25))))))
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) r4 (position 22:9 22:12) (expr
+          (ternary-expr (position 22:14 22:32)
+            (simple-var-ref (position 22:14 22:16) c (position 22:14 22:16))
+            (lambda (position 22:18 22:32)
+              (function (position 22:18 22:32) $anonFunc$_0 (position <built-in>) () (
+                (return-type-desc (position <built-in>)
+                  (value-type (position <built-in>) null)))
+                (block-function-body (position 22:30 22:32))))
+            (simple-var-ref (position 22:32 22:32) (bad-identifier) (position 22:32 22:32))))))
+      (var-def (position 23:1 24:1)
+        (variable (position 23:1 24:1) r5 (position 23:9 23:12) (expr
+          (ternary-expr (position 23:14 23:40)
+            (simple-var-ref (position 23:14 23:16) c (position 23:14 23:16))
+            (lambda (position 23:18 23:40)
+              (function (position 23:18 23:40) $anonFunc$_1 (position <built-in>) () (
+                (return-type-desc (position <built-in>)
+                  (value-type (position <built-in>) null)))
+                (block-function-body (position 23:38 23:40))))
+            (simple-var-ref (position 23:40 23:40) (bad-identifier) (position 23:40 23:40)))))))))
+-- stderr --
+error[SYNTAX_ERROR]: missing colon token
+  --> conditional-missing-colon-e.bal:19:21
+   |
+19 |     var r1 = c ? new; // @error
+   |
+
+error[SYNTAX_ERROR]: missing colon token
+  --> conditional-missing-colon-e.bal:20:27
+   |
+20 |     var r2 = c ? x/<a>.<b>; // @error
+   |
+
+error[SYNTAX_ERROR]: missing colon token
+  --> conditional-missing-colon-e.bal:21:25
+   |
+21 |     int r3 = c ? error:x; // @error
+   |
+
+error[SYNTAX_ERROR]: missing colon token
+  --> conditional-missing-colon-e.bal:22:32
+   |
+22 |     var r4 = c ? function () {}; // @error
+   |
+
+error[SYNTAX_ERROR]: missing colon token
+  --> conditional-missing-colon-e.bal:23:40
+   |
+23 |     var r5 = c ? @a:b {} function () {}; // @error
+   |
+
+error[SYNTAX_ERROR]: missing identifier
+  --> conditional-missing-colon-e.bal:19:21
+   |
+19 |     var r1 = c ? new; // @error
+   |
+
+error[SYNTAX_ERROR]: missing identifier
+  --> conditional-missing-colon-e.bal:20:27
+   |
+20 |     var r2 = c ? x/<a>.<b>; // @error
+   |
+
+error[SYNTAX_ERROR]: missing identifier
+  --> conditional-missing-colon-e.bal:21:25
+   |
+21 |     int r3 = c ? error:x; // @error
+   |
+
+error[SYNTAX_ERROR]: missing identifier
+  --> conditional-missing-colon-e.bal:22:32
+   |
+22 |     var r4 = c ? function () {}; // @error
+   |
+
+error[SYNTAX_ERROR]: missing identifier
+  --> conditional-missing-colon-e.bal:23:40
+   |
+23 |     var r5 = c ? @a:b {} function () {}; // @error
+   |

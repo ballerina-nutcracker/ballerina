@@ -1,98 +1,105 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function next () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 42))))
-  (type-definition Inner
-    (record-type
-      (field x
-        (value-type int)
-        (invocation next ()))
-      (field y
-        (value-type int)
-        (literal 1))))
-  (type-definition Supplied
-    (record-type
-      (field inner
-        (user-defined-type Inner)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 5))))
-      (field k
-        (value-type int)
-        (literal 0))))
-  (type-definition Omitted
-    (record-type
-      (field inner
-        (user-defined-type Inner)
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal 2))))
-      (field k
-        (value-type int)
-        (literal 0))))
-  (type-definition Node
-    (record-type
-      (field value
-        (value-type int)
-        (literal 1))
-      (field next
-        (union-type
-          (user-defined-type Node)
-          (value-type null))
-        (literal <nil>))))
-  (type-definition Holder
-    (record-type
-      (field node
-        (user-defined-type Node)
-        (mapping-constructor-expr))
-      (field other
-        (user-defined-type Node)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 3))))))
-  (const A (
-    (user-defined-type Supplied)) (
-    (mapping-constructor-expr)))
-  (const B (
-    (user-defined-type Omitted)) (
-    (mapping-constructor-expr
-      (key-value
-        (literal inner)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 7)))))))
-  (const C (
-    (user-defined-type Holder)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref A)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref B))))
-      (var-def
-        (variable o (type
-          (user-defined-type Omitted)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref o))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 20:2) next (position 18:19 18:23) () (
+    (return-type-desc (position 18:34 18:37)
+      (value-type (position 18:34 18:37) int)))
+    (block-function-body (position 18:38 20:2)
+      (return (position 19:5 19:15)
+        (literal (position 19:12 19:14) 42))))
+  (type-definition (position 22:1 25:4) Inner (position 22:6 22:11)
+    (record-type (position 22:12 25:3)
+      (field (position 23:5 23:20) x
+        (value-type (position 23:5 23:8) int)
+        (invocation (position 23:13 23:19) next (position 23:13 23:17) ()))
+      (field (position 24:5 24:15) y
+        (value-type (position 24:5 24:8) int)
+        (literal (position 24:13 24:14) 1))))
+  (type-definition (position 29:1 32:4) Supplied (position 29:6 29:14)
+    (record-type (position 29:15 32:3)
+      (field (position 30:5 30:26) inner
+        (user-defined-type (position 30:5 30:10) Inner (position 30:5 30:10))
+        (mapping-constructor-expr (position 30:19 30:25)
+          (key-value (position 30:20 30:24)
+            (key (position 30:20 30:21)
+              (literal (position 30:20 30:21) x))
+            (literal (position 30:23 30:24) 5))))
+      (field (position 31:5 31:15) k
+        (value-type (position 31:5 31:8) int)
+        (literal (position 31:13 31:14) 0))))
+  (type-definition (position 34:1 37:4) Omitted (position 34:6 34:13)
+    (record-type (position 34:14 37:3)
+      (field (position 35:5 35:26) inner
+        (user-defined-type (position 35:5 35:10) Inner (position 35:5 35:10))
+        (mapping-constructor-expr (position 35:19 35:25)
+          (key-value (position 35:20 35:24)
+            (key (position 35:20 35:21)
+              (literal (position 35:20 35:21) y))
+            (literal (position 35:23 35:24) 2))))
+      (field (position 36:5 36:15) k
+        (value-type (position 36:5 36:8) int)
+        (literal (position 36:13 36:14) 0))))
+  (type-definition (position 39:1 42:4) Node (position 39:6 39:10)
+    (record-type (position 39:11 42:3)
+      (field (position 40:5 40:19) value
+        (value-type (position 40:5 40:8) int)
+        (literal (position 40:17 40:18) 1))
+      (field (position 41:5 41:21) next
+        (union-type (position 41:5 41:10)
+          (user-defined-type (position 41:5 41:9) Node (position 41:5 41:9))
+          (value-type (position 41:9 41:10) null))
+        (literal (position 41:18 41:20) <nil>))))
+  (type-definition (position 44:1 47:4) Holder (position 44:6 44:12)
+    (record-type (position 44:13 47:3)
+      (field (position 45:5 45:20) node
+        (user-defined-type (position 45:5 45:9) Node (position 45:5 45:9))
+        (mapping-constructor-expr (position 45:17 45:19)))
+      (field (position 46:5 46:29) other
+        (user-defined-type (position 46:5 46:9) Node (position 46:5 46:9))
+        (mapping-constructor-expr (position 46:18 46:28)
+          (key-value (position 46:19 46:27)
+            (key (position 46:19 46:24)
+              (literal (position 46:19 46:24) value))
+            (literal (position 46:26 46:27) 3))))))
+  (const (position 49:1 49:23) A (position 49:16 49:17) (
+    (user-defined-type (position 49:7 49:15) Supplied (position 49:7 49:15))) (
+    (mapping-constructor-expr (position 49:20 49:22))))
+  (const (position 50:1 50:35) B (position 50:15 50:16) (
+    (user-defined-type (position 50:7 50:14) Omitted (position 50:7 50:14))) (
+    (mapping-constructor-expr (position 50:19 50:34)
+      (key-value (position 50:20 50:33)
+        (key (position 50:20 50:25)
+          (literal (position 50:20 50:25) inner))
+        (mapping-constructor-expr (position 50:27 50:33)
+          (key-value (position 50:28 50:32)
+            (key (position 50:28 50:29)
+              (literal (position 50:28 50:29) x))
+            (literal (position 50:31 50:32) 7)))))))
+  (const (position 51:1 51:21) C (position 51:14 51:15) (
+    (user-defined-type (position 51:7 51:13) Holder (position 51:7 51:13))) (
+    (mapping-constructor-expr (position 51:18 51:20))))
+  (function (position 53:1 60:2) main (position 53:17 53:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 53:24 60:2)
+      (expression-stmt (position 54:5 54:19)
+        (invocation (position 54:5 54:18) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (simple-var-ref (position 54:16 54:17) A (position 54:16 54:17)))))
+      (expression-stmt (position 55:5 55:31)
+        (invocation (position 55:5 55:30) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (type-test-expr is (position 55:16 55:29)
+            (simple-var-ref (position 55:16 55:17) A (position 55:16 55:17))
+            (value-type (position 55:21 55:29) readonly)))))
+      (expression-stmt (position 56:5 56:19)
+        (invocation (position 56:5 56:18) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (simple-var-ref (position 56:16 56:17) B (position 56:16 56:17)))))
+      (var-def (position 57:5 57:20)
+        (variable (position 57:5 57:20) o (position 57:13 57:14) (type
+          (user-defined-type (position 57:5 57:12) Omitted (position 57:5 57:12))) (expr
+          (mapping-constructor-expr (position 57:17 57:19)))))
+      (expression-stmt (position 58:5 58:19)
+        (invocation (position 58:5 58:18) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (simple-var-ref (position 58:16 58:17) o (position 58:16 58:17)))))
+      (expression-stmt (position 59:5 59:19)
+        (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (simple-var-ref (position 59:16 59:17) C (position 59:16 59:17))))))))

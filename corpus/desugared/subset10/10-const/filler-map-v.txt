@@ -1,55 +1,56 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition Empty
-    (record-type))
-  (type-definition MA
-    (array-type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type int)) dimensions: 1 ([
-      (literal 2)])))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal [{},{}]))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal [{},{}])
-            (value-type readonly)))))
-      (var-def
-        (variable entries (type
-          (array-type
-            (value-type any) dimensions: 1 ([]))) (expr
-          (literal [{},{}]))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref entries)
-              (literal 0))
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (simple-var-ref entries)
-              (literal 0))
-            (intersection-type
-              (value-type readonly)
-              (user-defined-type Empty))))))
-      (var-def
-        (variable first (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (index-based-access
-            (literal [{},{}])
-            (literal 0)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.map length (
-            (simple-var-ref first)))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 30:16 30:30) lang (position 30:16 30:30) map (position 30:16 30:30) (as lang.map (position 30:16 30:30)))
+  (type-definition (position 18:1 18:24) Empty (position 18:6 18:11)
+    (record-type (position 18:12 18:23)))
+  (type-definition (position 19:1 19:21) MA (position 19:6 19:8)
+    (array-type (position 19:9 19:20)
+      (constrained-type (position 19:9 19:17)
+        (builtin-ref-type (position 19:9 19:17) map)
+        (value-type (position 19:13 19:16) int)) dimensions: 1 ([
+      (literal (position 19:18 19:19) 2)])))
+  (function (position 23:1 31:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 31:2)
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (literal (position 24:16 24:17) [{},{}]))))
+      (expression-stmt (position 25:5 25:31)
+        (invocation (position 25:5 25:30) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:29)
+            (literal (position 25:16 25:17) [{},{}])
+            (value-type (position 25:21 25:29) readonly)))))
+      (var-def (position 26:5 26:23)
+        (variable (position 26:5 26:23) entries (position 26:11 26:18) (type
+          (array-type (position 26:5 26:10)
+            (value-type (position 26:5 26:8) any) dimensions: 1 ([]))) (expr
+          (literal (position 26:21 26:22) [{},{}]))))
+      (expression-stmt (position 27:5 27:40)
+        (invocation (position 27:5 27:39) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (type-test-expr is (position 27:16 27:38)
+            (index-based-access (position 27:16 27:26)
+              (simple-var-ref (position 27:16 27:23) entries (position 27:16 27:23))
+              (literal (position 27:24 27:25) 0))
+            (value-type (position 27:30 27:38) readonly)))))
+      (expression-stmt (position 28:5 28:48)
+        (invocation (position 28:5 28:47) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (type-test-expr is (position 28:16 28:46)
+            (index-based-access (position 28:16 28:26)
+              (simple-var-ref (position 28:16 28:23) entries (position 28:16 28:23))
+              (literal (position 28:24 28:25) 0))
+            (intersection-type (position 28:30 28:46)
+              (value-type (position 28:30 28:38) readonly)
+              (user-defined-type (position 28:41 28:46) Empty (position 28:41 28:46)))))))
+      (var-def (position 29:5 29:27)
+        (variable (position 29:5 29:27) first (position 29:14 29:19) (type
+          (constrained-type (position 29:5 29:13)
+            (builtin-ref-type (position 29:5 29:13) map)
+            (value-type (position 29:9 29:12) int))) (expr
+          (index-based-access (position 29:22 29:26)
+            (literal (position 29:22 29:23) [{},{}])
+            (literal (position 29:24 29:25) 0)))))
+      (expression-stmt (position 30:5 30:32)
+        (invocation (position 30:5 30:31) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:30) lang.map (position 30:16 30:30) length (position 30:22 30:28) (
+            (simple-var-ref (position 30:16 30:21) first (position 30:16 30:21))))))))))

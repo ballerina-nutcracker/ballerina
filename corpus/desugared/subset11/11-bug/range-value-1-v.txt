@@ -1,38 +1,39 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (expr
-          (invocation lang.__internal createIntRange (
-            (literal 1)
-            (literal 3)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref r)
-            (user-defined-type object Iterable)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (group-expr
-              (invocation lang.__internal createIntRange (
-                (literal 1)
-                (literal 3)
-                (literal true))))
-            (user-defined-type object Iterable)))))
-      (var-def
-        (variable a (type
-          (value-type any)) (expr
-          (invocation lang.__internal createIntRange (
-            (literal 1)
-            (literal 2)
-            (literal false))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (user-defined-type object Iterable))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 21:1 27:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 27:2)
+      (var-def (position 22:5 22:21)
+        (variable (position 22:5 22:21) r (position 22:9 22:10) (expr
+          (invocation (position 22:13 22:20) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+            (literal (position 22:13 22:14) 1)
+            (literal (position 22:19 22:20) 3)
+            (literal (position 22:13 22:20) false))))))
+      (expression-stmt (position 23:5 23:38)
+        (invocation (position 23:5 23:37) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (type-test-expr is (position 23:16 23:36)
+            (simple-var-ref (position 23:16 23:17) r (position 23:16 23:17))
+            (user-defined-type (position 23:21 23:36) object (position 23:21 23:27) Iterable (position 23:28 23:36))))))
+      (expression-stmt (position 24:5 24:46)
+        (invocation (position 24:5 24:45) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:44)
+            (group-expr (position 24:16 24:25)
+              (invocation (position 24:17 24:24) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+                (literal (position 24:17 24:18) 1)
+                (literal (position 24:23 24:24) 3)
+                (literal (position 24:17 24:24) true))))
+            (user-defined-type (position 24:29 24:44) object (position 24:29 24:35) Iterable (position 24:36 24:44))))))
+      (var-def (position 25:5 25:21)
+        (variable (position 25:5 25:21) a (position 25:9 25:10) (type
+          (value-type (position 25:5 25:8) any)) (expr
+          (invocation (position 25:13 25:20) lang.__internal (position <built-in>) createIntRange (position <built-in>) (
+            (literal (position 25:13 25:14) 1)
+            (literal (position 25:19 25:20) 2)
+            (literal (position 25:13 25:20) false))))))
+      (expression-stmt (position 26:5 26:38)
+        (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (type-test-expr is (position 26:16 26:36)
+            (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))
+            (user-defined-type (position 26:21 26:36) object (position 26:21 26:27) Iterable (position 26:28 26:36)))))))))

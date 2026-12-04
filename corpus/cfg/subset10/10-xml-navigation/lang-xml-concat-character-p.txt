@@ -1,8 +1,8 @@
 (main
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation xml concat (
-        (literal ))))
+    (assignment (position 17:5 17:29)
+      (wildcard-binding-pattern (position 17:5 17:6))
+      (invocation (position 17:9 17:28) xml (position 17:9 17:12) concat (position 17:13 17:19) (
+        (literal (position 17:20 17:27) ))))
   )
 )

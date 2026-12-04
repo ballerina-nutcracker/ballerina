@@ -1,37 +1,38 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition L2
-    (array-type
-      (value-type int) dimensions: 2 ([
-      (literal 2)][
-      (literal 2)])))
-  (const A (
-    (user-defined-type L2)) (
-    (list-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable rows (type
-          (array-type
-            (value-type int) dimensions: 2 ([][]))) (expr
-          (simple-var-ref A))))
-      (var-def
-        (variable row (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (index-based-access
-            (simple-var-ref rows)
-            (literal 0)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref row))))
-      (assignment
-        (index-based-access
-          (simple-var-ref row)
-          (literal 0))
-        (literal 0))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref row)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:19) L2 (position 18:6 18:8)
+    (array-type (position 18:9 18:18)
+      (value-type (position 18:9 18:12) int) dimensions: 2 ([
+      (literal (position 18:13 18:14) 2)][
+      (literal (position 18:16 18:17) 2)])))
+  (const (position 20:1 20:17) A (position 20:10 20:11) (
+    (user-defined-type (position 20:7 20:9) L2 (position 20:7 20:9))) (
+    (list-constructor-expr (position 20:14 20:16))))
+  (function (position 22:1 28:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 28:2)
+      (var-def (position 23:5 23:22)
+        (variable (position 23:5 23:22) rows (position 23:13 23:17) (type
+          (array-type (position 23:5 23:12)
+            (value-type (position 23:5 23:8) int) dimensions: 2 ([][]))) (expr
+          (simple-var-ref (position 23:20 23:21) A (position 23:20 23:21)))))
+      (var-def (position 24:5 24:25)
+        (variable (position 24:5 24:25) row (position 24:11 24:14) (type
+          (array-type (position 24:5 24:10)
+            (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+          (index-based-access (position 24:17 24:24)
+            (simple-var-ref (position 24:17 24:21) rows (position 24:17 24:21))
+            (literal (position 24:22 24:23) 0)))))
+      (expression-stmt (position 25:5 25:21)
+        (invocation (position 25:5 25:20) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:19) row (position 25:16 25:19)))))
+      (assignment (position 26:5 26:16)
+        (index-based-access (position 26:5 26:11)
+          (simple-var-ref (position 26:5 26:8) row (position 26:5 26:8))
+          (literal (position 26:9 26:10) 0))
+        (literal (position 26:14 26:15) 0))
+      (expression-stmt (position 27:5 27:21)
+        (invocation (position 27:5 27:20) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:19) row (position 27:16 27:19))))))))

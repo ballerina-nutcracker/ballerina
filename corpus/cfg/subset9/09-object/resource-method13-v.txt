@@ -1,20 +1,20 @@
 (foo
   (foo.$resource$get$0
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal root))))
+      (expression-stmt (position 20:9 20:28)
+        (invocation (position 20:9 20:27) io (position 20:9 20:11) println (position 20:12 20:19) (
+          (literal (position 20:20 20:26) root))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type foo)) (expr
-        (new ()))))
-    (expression-stmt
-      (client-resource-access get expr:
-        (simple-var-ref f)))
+    (var-def (position 25:5 25:20)
+      (variable (position 25:5 25:20) f (position 25:9 25:10) (type
+        (user-defined-type (position 25:5 25:8) foo (position 25:5 25:8))) (expr
+        (new (position 25:13 25:19) ()))))
+    (expression-stmt (position 26:5 26:10)
+      (client-resource-access (position 26:5 26:9) get expr:
+        (simple-var-ref (position 26:5 26:6) f (position 26:5 26:6))))
   )
 )

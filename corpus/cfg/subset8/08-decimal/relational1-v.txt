@@ -1,46 +1,46 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type decimal)) (expr
-        (literal 1.5))))
-    (var-def
-      (variable y (type
-        (value-type decimal)) (expr
-        (literal 3))))
-    (var-def
-      (variable z (type
-        (value-type decimal)) (expr
-        (literal 3))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <=
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr >=
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <
-          (simple-var-ref y)
-          (simple-var-ref x)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr >
-          (simple-var-ref y)
-          (simple-var-ref x)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr >=
-          (simple-var-ref y)
-          (simple-var-ref z)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <=
-          (simple-var-ref y)
-          (simple-var-ref z)))))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) x (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) decimal)) (expr
+        (literal (position 20:17 20:21) 1.5))))
+    (var-def (position 21:5 21:20)
+      (variable (position 21:5 21:20) y (position 21:13 21:14) (type
+        (value-type (position 21:5 21:12) decimal)) (expr
+        (literal (position 21:17 21:19) 3))))
+    (var-def (position 22:5 22:20)
+      (variable (position 22:5 22:20) z (position 22:13 22:14) (type
+        (value-type (position 22:5 22:12) decimal)) (expr
+        (literal (position 22:17 22:19) 3))))
+    (expression-stmt (position 23:5 23:24)
+      (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:22) <=
+          (simple-var-ref (position 23:16 23:17) x (position 23:16 23:17))
+          (simple-var-ref (position 23:21 23:22) y (position 23:21 23:22))))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:22) >=
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17))
+          (simple-var-ref (position 24:21 24:22) y (position 24:21 24:22))))))
+    (expression-stmt (position 25:5 25:23)
+      (invocation (position 25:5 25:22) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:21) <
+          (simple-var-ref (position 25:16 25:17) y (position 25:16 25:17))
+          (simple-var-ref (position 25:20 25:21) x (position 25:20 25:21))))))
+    (expression-stmt (position 26:5 26:23)
+      (invocation (position 26:5 26:22) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:21) >
+          (simple-var-ref (position 26:16 26:17) y (position 26:16 26:17))
+          (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21))))))
+    (expression-stmt (position 27:5 27:24)
+      (invocation (position 27:5 27:23) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:22) >=
+          (simple-var-ref (position 27:16 27:17) y (position 27:16 27:17))
+          (simple-var-ref (position 27:21 27:22) z (position 27:21 27:22))))))
+    (expression-stmt (position 28:5 28:24)
+      (invocation (position 28:5 28:23) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:22) <=
+          (simple-var-ref (position 28:16 28:17) y (position 28:16 28:17))
+          (simple-var-ref (position 28:21 28:22) z (position 28:21 28:22))))))
   )
 )

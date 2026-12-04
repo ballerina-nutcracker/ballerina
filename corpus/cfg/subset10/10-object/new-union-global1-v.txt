@@ -1,39 +1,39 @@
 (IntBox
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (binary-expr +
-          (simple-var-ref value)
-          (simple-var-ref marker)))
+      (assignment (position 22:9 22:37)
+        (field-based-access (position 22:9 22:19) value (position 22:14 22:19)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (binary-expr (position 22:22 22:36) +
+          (simple-var-ref (position 22:22 22:27) value (position 22:22 22:27))
+          (simple-var-ref (position 22:30 22:36) marker (position 22:30 22:36))))
     )
   )
 )
 (StringBox
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access value
-          (simple-var-ref self))
-        (simple-var-ref value))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref marker))))
+      (assignment (position 30:9 30:28)
+        (field-based-access (position 30:9 30:19) value (position 30:14 30:19)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (simple-var-ref (position 30:22 30:27) value (position 30:22 30:27)))
+      (var-def (position 31:9 31:24)
+        (variable (position 31:9 31:24) _ (position 31:13 31:14) (expr
+          (simple-var-ref (position 31:17 31:23) marker (position 31:17 31:23)))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref box)
-      (user-defined-type IntBox))
+    (type-test-expr is (position 42:8 42:21)
+      (simple-var-ref (position 42:8 42:11) box (position 42:8 42:11))
+      (user-defined-type (position 42:15 42:21) IntBox (position 42:15 42:21)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref box)))))
+    (expression-stmt (position 43:9 43:31)
+      (invocation (position 43:9 43:30) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (field-based-access (position 43:20 43:29) value (position 43:24 43:29)
+          (simple-var-ref (position 43:20 43:23) box (position 43:20 43:23))))))
   )
   (bb2 (bb1 bb0) ())
 )

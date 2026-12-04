@@ -1,134 +1,147 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (type-definition P
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (type-definition Q
-    (function-type (
-      (value-type int)
-      (value-type int)) (
-      (value-type int))))
-  (type-definition R
-    (function-type (
-      (user-defined-type P)
-      (user-defined-type Q)
-      (value-type int)
-      (function-type-param
-      (value-type int))) (
-      (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (user-defined-type R)) (expr
-          (simple-var-ref fooBar))))
-      (expression-stmt
-        (invocation io println (
-          (invocation x (
-            (simple-var-ref foo)
-            (simple-var-ref bar)
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation x (
-            (simple-var-ref foo)
-            (simple-var-ref bar)
-            (literal 1)
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation x (
-            (simple-var-ref foo)
-            (simple-var-ref bar)
-            (literal 1)
-            (literal 2)
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation x (
-            (simple-var-ref foo)
-            (simple-var-ref bar)
-            (literal 1)
-            (literal 2)
-            (literal 3)
-            (literal 4))))))))
-  (function bar (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y)))))
-  (function foo (
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (literal 1)))))
-  (function fooBar (
-    (variable single (type
-      (user-defined-type P)))
-    (variable pair (type
-      (user-defined-type Q)))
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (invocation lang.array length (
-            (simple-var-ref y)))
-          (literal 0))
-        (block-stmt
-          (return
-            (invocation single (
-              (simple-var-ref x))))) ())
-      (block-stmt
-        (var-def
-          (variable curr (type
-            (value-type int)) (expr
-            (invocation pair (
-              (simple-var-ref x)
-              (index-based-access
-                (simple-var-ref y)
-                (literal 0)))))))
-        (var-def
-          (variable $desugar$0 (expr
-            (literal 1))))
-        (var-def
-          (variable $desugar$1 (expr
-            (invocation lang.array length (
-              (simple-var-ref y))))))
-        (while
-          (binary-expr <
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1))
-          (block-stmt
-            (var-def
-              (variable i (type
-                (value-type int)) (expr
-                (simple-var-ref $desugar$0))))
-            (assignment
-              (simple-var-ref curr)
-              (invocation pair (
-                (simple-var-ref curr)
-                (index-based-access
-                  (simple-var-ref y)
-                  (simple-var-ref i)))))
-            (assignment
-              (simple-var-ref $desugar$0)
-              (binary-expr +
-                (simple-var-ref $desugar$0)
-                (numeric-literal 1)))))
-        (return
-          (simple-var-ref curr))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 39:8 39:18) lang (position 39:8 39:18) array (position 39:8 39:18) (as lang.array (position 39:8 39:18)))
+  (type-definition (position 18:1 18:34) P (position 18:6 18:7)
+    (function-type (position 18:8 18:33) (
+      (function-type-param (position 18:17 18:20)
+        (value-type (position 18:17 18:20) int))) (
+      (value-type (position 18:30 18:33) int))))
+  (type-definition (position 19:1 19:39) Q (position 19:6 19:7)
+    (function-type (position 19:8 19:38) (
+      (function-type-param (position 19:17 19:20)
+        (value-type (position 19:17 19:20) int))
+      (function-type-param (position 19:22 19:25)
+        (value-type (position 19:22 19:25) int))) (
+      (value-type (position 19:35 19:38) int))))
+  (type-definition (position 20:1 20:48) R (position 20:6 20:7)
+    (function-type (position 20:8 20:47) (
+      (function-type-param (position 20:17 20:18)
+        (user-defined-type (position 20:17 20:18) P (position 20:17 20:18)))
+      (function-type-param (position 20:20 20:21)
+        (user-defined-type (position 20:20 20:21) Q (position 20:20 20:21)))
+      (function-type-param (position 20:23 20:26)
+        (value-type (position 20:23 20:26) int))
+      (function-type-param (position 20:28 20:34)
+        (value-type (position 20:28 20:31) int))) (
+      (value-type (position 20:44 20:47) int))))
+  (function (position 22:1 28:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 28:2)
+      (var-def (position 23:5 23:18)
+        (variable (position 23:5 23:18) x (position 23:7 23:8) (type
+          (user-defined-type (position 23:5 23:6) R (position 23:5 23:6))) (expr
+          (simple-var-ref (position 23:11 23:17) fooBar (position 23:11 23:17)))))
+      (expression-stmt (position 24:5 24:32)
+        (invocation (position 24:5 24:31) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:30) x (position 24:16 24:17) (
+            (simple-var-ref (position 24:18 24:21) foo (position 24:18 24:21))
+            (simple-var-ref (position 24:23 24:26) bar (position 24:23 24:26))
+            (literal (position 24:28 24:29) 1))))))
+      (expression-stmt (position 25:5 25:35)
+        (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:33) x (position 25:16 25:17) (
+            (simple-var-ref (position 25:18 25:21) foo (position 25:18 25:21))
+            (simple-var-ref (position 25:23 25:26) bar (position 25:23 25:26))
+            (literal (position 25:28 25:29) 1)
+            (literal (position 25:31 25:32) 2))))))
+      (expression-stmt (position 26:5 26:38)
+        (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:36) x (position 26:16 26:17) (
+            (simple-var-ref (position 26:18 26:21) foo (position 26:18 26:21))
+            (simple-var-ref (position 26:23 26:26) bar (position 26:23 26:26))
+            (literal (position 26:28 26:29) 1)
+            (literal (position 26:31 26:32) 2)
+            (literal (position 26:34 26:35) 3))))))
+      (expression-stmt (position 27:5 27:41)
+        (invocation (position 27:5 27:40) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:39) x (position 27:16 27:17) (
+            (simple-var-ref (position 27:18 27:21) foo (position 27:18 27:21))
+            (simple-var-ref (position 27:23 27:26) bar (position 27:23 27:26))
+            (literal (position 27:28 27:29) 1)
+            (literal (position 27:31 27:32) 2)
+            (literal (position 27:34 27:35) 3)
+            (literal (position 27:37 27:38) 4))))))))
+  (function (position 30:1 32:2) bar (position 30:10 30:13) (
+    (variable (position 30:14 30:19) x (position 30:18 30:19) (type
+      (value-type (position 30:14 30:17) int)))
+    (variable (position 30:21 30:26) y (position 30:25 30:26) (type
+      (value-type (position 30:21 30:24) int)))) (
+    (return-type-desc (position 30:36 30:39)
+      (value-type (position 30:36 30:39) int)))
+    (block-function-body (position 30:40 32:2)
+      (return (position 31:5 31:18)
+        (binary-expr (position 31:12 31:17) +
+          (simple-var-ref (position 31:12 31:13) x (position 31:12 31:13))
+          (simple-var-ref (position 31:16 31:17) y (position 31:16 31:17))))))
+  (function (position 34:1 36:2) foo (position 34:10 34:13) (
+    (variable (position 34:14 34:19) x (position 34:18 34:19) (type
+      (value-type (position 34:14 34:17) int)))) (
+    (return-type-desc (position 34:29 34:32)
+      (value-type (position 34:29 34:32) int)))
+    (block-function-body (position 34:33 36:2)
+      (return (position 35:5 35:18)
+        (binary-expr (position 35:12 35:17) +
+          (simple-var-ref (position 35:12 35:13) x (position 35:12 35:13))
+          (literal (position 35:16 35:17) 1)))))
+  (function (position 38:1 47:2) fooBar (position 38:10 38:16) (
+    (variable (position 38:17 38:25) single (position 38:19 38:25) (type
+      (user-defined-type (position 38:17 38:18) P (position 38:17 38:18))))
+    (variable (position 38:27 38:33) pair (position 38:29 38:33) (type
+      (user-defined-type (position 38:27 38:28) Q (position 38:27 38:28))))
+    (variable (position 38:35 38:40) x (position 38:39 38:40) (type
+      (value-type (position 38:35 38:38) int)))
+    (variable (position 38:42 38:50) y (position 38:49 38:50) (type
+      (value-type (position 38:42 38:45) int)))) (
+    (return-type-desc (position 38:60 38:63)
+      (value-type (position 38:60 38:63) int)))
+    (block-function-body (position 38:64 47:2)
+      (if (position 39:5 41:6)
+        (binary-expr (position 39:8 39:23) ==
+          (invocation (position 39:8 39:18) lang.array (position 39:8 39:18) length (position 39:10 39:16) (
+            (simple-var-ref (position 39:8 39:9) y (position 39:8 39:9))))
+          (literal (position 39:22 39:23) 0))
+        (block-stmt (position 39:24 41:6)
+          (return (position 40:9 40:26)
+            (invocation (position 40:16 40:25) single (position 40:16 40:22) (
+              (simple-var-ref (position 40:23 40:24) x (position 40:23 40:24)))))) ())
+      (block-stmt (position 42:5 47:2)
+        (var-def (position 42:5 42:30)
+          (variable (position 42:5 42:30) curr (position 42:9 42:13) (type
+            (value-type (position 42:5 42:8) int)) (expr
+            (invocation (position 42:16 42:29) pair (position 42:16 42:20) (
+              (simple-var-ref (position 42:21 42:22) x (position 42:21 42:22))
+              (index-based-access (position 42:24 42:28)
+                (simple-var-ref (position 42:24 42:25) y (position 42:24 42:25))
+                (literal (position 42:26 42:27) 0)))))))
+        (var-def (position 43:22 43:38)
+          (variable (position 43:22 43:38) $desugar$0 (position <built-in>) (expr
+            (literal (position 43:22 43:23) 1))))
+        (var-def (position 43:22 43:38)
+          (variable (position 43:22 43:38) $desugar$1 (position <built-in>) (expr
+            (invocation (position 43:28 43:38) lang.array (position 43:28 43:38) length (position 43:30 43:36) (
+              (simple-var-ref (position 43:28 43:29) y (position 43:28 43:29)))))))
+        (while (position 43:22 43:38)
+          (binary-expr (position 43:22 43:38) <
+            (simple-var-ref (position 43:22 43:38) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 43:22 43:38) $desugar$1 (position <built-in>)))
+          (block-stmt (position 43:39 45:6)
+            (var-def (position 43:13 43:18)
+              (variable (position 43:13 43:18) i (position 43:17 43:18) (type
+                (value-type (position 43:13 43:16) int)) (expr
+                (simple-var-ref (position 43:22 43:38) $desugar$0 (position <built-in>)))))
+            (assignment (position 44:9 44:33)
+              (simple-var-ref (position 44:9 44:13) curr (position 44:9 44:13))
+              (invocation (position 44:16 44:32) pair (position 44:16 44:20) (
+                (simple-var-ref (position 44:21 44:25) curr (position 44:21 44:25))
+                (index-based-access (position 44:27 44:31)
+                  (simple-var-ref (position 44:27 44:28) y (position 44:27 44:28))
+                  (simple-var-ref (position 44:29 44:30) i (position 44:29 44:30))))))
+            (assignment (position 43:22 43:38)
+              (simple-var-ref (position 43:22 43:38) $desugar$0 (position <built-in>))
+              (binary-expr (position 43:22 43:38) +
+                (simple-var-ref (position 43:22 43:38) $desugar$0 (position <built-in>))
+                (numeric-literal (position 43:22 43:38) 1))))
+          (on-fail (position 43:22 43:38)))
+        (return (position 46:5 46:17)
+          (simple-var-ref (position 46:12 46:16) curr (position 46:12 46:16)))))))

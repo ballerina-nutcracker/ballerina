@@ -1,19 +1,19 @@
 (bar
   (bb0 () ()
-    (return
-      (literal 5))
+    (return (position 21:5 21:14)
+      (literal (position 21:12 21:13) 5))
   )
 )
 (foo
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo ( <default>)))
+    (expression-stmt (position 29:5 29:11)
+      (invocation (position 29:5 29:10) foo (position 29:5 29:8) ( <default> (position 29:5 29:10))))
   )
 )

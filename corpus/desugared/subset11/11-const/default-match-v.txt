@@ -1,94 +1,102 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Leaf
-    (record-type
-      (field n
-        (value-type int)
-        (literal 1))))
-  (type-definition R
-    (record-type
-      (field x
-        (value-type int)
-        (literal 5))
-      (field leaf
-        (user-defined-type Leaf)
-        (mapping-constructor-expr))))
-  (type-definition DefaultR
-    (user-defined-type A))
-  (function describe (
-    (variable r (type
-      (user-defined-type R)))) (
-    (value-type string))
-    (block-function-body
-      (match
-        (simple-var-ref r)
-        (match-clause
-          (const-pattern
-            (literal {"x":5,"leaf":{"n":1}}))
-          (block-stmt
-            (return
-              (literal default))))
-        (match-clause
-          (wildcard-match-pattern)
-          (block-stmt
-            (return
-              (literal other)))))))
-  (function isDefault (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type DefaultR)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation describe (
-            (mapping-constructor-expr))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe (
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 5))
-              (key-value
-                (literal leaf)
-                (mapping-constructor-expr
-                  (key-value
-                    (literal n)
-                    (literal 1))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation describe (
-            (mapping-constructor-expr
-              (key-value
-                (literal leaf)
-                (mapping-constructor-expr
-                  (key-value
-                    (literal n)
-                    (literal 2))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isDefault (
-            (literal {"x":5,"leaf":{"n":1}}))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isDefault (
-            (literal {"x":6,"leaf":{"n":1}}))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 5))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Leaf (position 19:6 19:10)
+    (record-type (position 19:11 21:3)
+      (field (position 20:5 20:15) n
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:14) 1))))
+  (type-definition (position 23:1 26:4) R (position 23:6 23:7)
+    (record-type (position 23:8 26:3)
+      (field (position 24:5 24:15) x
+        (value-type (position 24:5 24:8) int)
+        (literal (position 24:13 24:14) 5))
+      (field (position 25:5 25:20) leaf
+        (user-defined-type (position 25:5 25:9) Leaf (position 25:5 25:9))
+        (mapping-constructor-expr (position 25:17 25:19)))))
+  (type-definition (position 31:1 31:17) DefaultR (position 31:6 31:14)
+    (user-defined-type (position 31:15 31:16) A (position 31:15 31:16)))
+  (function (position 33:1 42:2) describe (position 33:10 33:18) (
+    (variable (position 33:19 33:22) r (position 33:21 33:22) (type
+      (user-defined-type (position 33:19 33:20) R (position 33:19 33:20))))) (
+    (return-type-desc (position 33:32 33:38)
+      (value-type (position 33:32 33:38) string)))
+    (block-function-body (position 33:39 42:2)
+      (match (position 34:5 41:6)
+        (simple-var-ref (position 34:11 34:12) r (position 34:11 34:12))
+        (match-clause (position 35:9 37:10)
+          (const-pattern (position 35:9 35:10)
+            (literal (position 35:9 35:10) {"x":5,"leaf":{"n":1}}))
+          (block-stmt (position 35:14 37:10)
+            (return (position 36:13 36:30)
+              (literal (position 36:20 36:29) default))))
+        (match-clause (position 38:9 40:10)
+          (wildcard-match-pattern (position 38:9 38:10))
+          (block-stmt (position 38:14 40:10)
+            (return (position 39:13 39:28)
+              (literal (position 39:20 39:27) other)))))))
+  (function (position 44:1 46:2) isDefault (position 44:10 44:19) (
+    (variable (position 44:20 44:25) v (position 44:24 44:25) (type
+      (value-type (position 44:20 44:23) any)))) (
+    (return-type-desc (position 44:35 44:42)
+      (value-type (position 44:35 44:42) boolean)))
+    (block-function-body (position 44:43 46:2)
+      (return (position 45:5 45:26)
+        (type-test-expr is (position 45:12 45:25)
+          (simple-var-ref (position 45:12 45:13) v (position 45:12 45:13))
+          (user-defined-type (position 45:17 45:25) DefaultR (position 45:17 45:25))))))
+  (function (position 48:1 54:2) main (position 48:17 48:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 48:24 54:2)
+      (expression-stmt (position 49:5 49:30)
+        (invocation (position 49:5 49:29) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:28) describe (position 49:16 49:24) (
+            (mapping-constructor-expr (position 49:25 49:27)))))))
+      (expression-stmt (position 50:5 50:48)
+        (invocation (position 50:5 50:47) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:46) describe (position 50:16 50:24) (
+            (mapping-constructor-expr (position 50:25 50:45)
+              (key-value (position 50:26 50:30)
+                (key (position 50:26 50:27)
+                  (literal (position 50:26 50:27) x))
+                (literal (position 50:29 50:30) 5))
+              (key-value (position 50:32 50:44)
+                (key (position 50:32 50:36)
+                  (literal (position 50:32 50:36) leaf))
+                (mapping-constructor-expr (position 50:38 50:44)
+                  (key-value (position 50:39 50:43)
+                    (key (position 50:39 50:40)
+                      (literal (position 50:39 50:40) n))
+                    (literal (position 50:42 50:43) 1))))))))))
+      (expression-stmt (position 51:5 51:42)
+        (invocation (position 51:5 51:41) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:40) describe (position 51:16 51:24) (
+            (mapping-constructor-expr (position 51:25 51:39)
+              (key-value (position 51:26 51:38)
+                (key (position 51:26 51:30)
+                  (literal (position 51:26 51:30) leaf))
+                (mapping-constructor-expr (position 51:32 51:38)
+                  (key-value (position 51:33 51:37)
+                    (key (position 51:33 51:34)
+                      (literal (position 51:33 51:34) n))
+                    (literal (position 51:36 51:37) 2))))))))))
+      (expression-stmt (position 52:5 52:30)
+        (invocation (position 52:5 52:29) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:28) isDefault (position 52:16 52:25) (
+            (literal (position 52:26 52:27) {"x":5,"leaf":{"n":1}}))))))
+      (expression-stmt (position 53:5 53:30)
+        (invocation (position 53:5 53:29) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (invocation (position 53:16 53:28) isDefault (position 53:16 53:25) (
+            (literal (position 53:26 53:27) {"x":6,"leaf":{"n":1}}))))))))
+  (function (position 20:13 20:14) $default$0 (position 20:13 20:14) () ()
+    (block-function-body (position 20:13 20:14)
+      (return (position 20:13 20:14)
+        (literal (position 20:13 20:14) 1))))
+  (function (position 24:13 24:14) $default$1 (position 24:13 24:14) () ()
+    (block-function-body (position 24:13 24:14)
+      (return (position 24:13 24:14)
+        (literal (position 24:13 24:14) 5))))
+  (function (position 25:17 25:19) $default$2 (position 25:17 25:19) () ()
+    (block-function-body (position 25:17 25:19)
+      (return (position 25:17 25:19)
+        (mapping-constructor-expr (position 25:17 25:19))))))

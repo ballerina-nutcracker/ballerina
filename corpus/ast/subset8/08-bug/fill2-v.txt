@@ -1,51 +1,52 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Sign
-    (union-type
-      (union-type
-        (finite-type
-          (literal 1))
-        (finite-type
-          (literal 0)))
-      (finite-type
-        (unary-expr -
-          (literal 1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable signs (type
-          (array-type
-            (user-defined-type Sign) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref signs)
-          (literal 1))
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref signs)
-            (literal 0)))))
-      (var-def
-        (variable bytes (type
-          (array-type
-            (value-type byte) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref bytes)
-          (literal 17))
-        (literal 42))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref bytes)
-            (literal 17)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref bytes)
-            (literal 16))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:18) Sign (position 19:6 19:10)
+    (union-type (position 19:11 19:17)
+      (union-type (position 19:11 19:14)
+        (finite-type (position 19:11 19:12)
+          (literal (position 19:11 19:12) 1))
+        (finite-type (position 19:13 19:14)
+          (literal (position 19:13 19:14) 0)))
+      (finite-type (position 19:15 19:17)
+        (unary-expr (position 19:15 19:17) -
+          (literal (position 19:16 19:17) 1)))))
+  (function (position 21:1 29:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 29:2)
+      (var-def (position 22:5 22:23)
+        (variable (position 22:5 22:23) signs (position 22:12 22:17) (type
+          (array-type (position 22:5 22:11)
+            (user-defined-type (position 22:5 22:9) Sign (position 22:5 22:9)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 22:20 22:22)))))
+      (assignment (position 23:5 23:18)
+        (index-based-access (position 23:5 23:13)
+          (simple-var-ref (position 23:5 23:10) signs (position 23:5 23:10))
+          (literal (position 23:11 23:12) 1))
+        (literal (position 23:16 23:17) 1))
+      (expression-stmt (position 24:5 24:26)
+        (invocation (position 24:5 24:25) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (index-based-access (position 24:16 24:24)
+            (simple-var-ref (position 24:16 24:21) signs (position 24:16 24:21))
+            (literal (position 24:22 24:23) 0)))))
+      (var-def (position 25:5 25:23)
+        (variable (position 25:5 25:23) bytes (position 25:12 25:17) (type
+          (array-type (position 25:5 25:11)
+            (value-type (position 25:5 25:9) byte) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 25:20 25:22)))))
+      (assignment (position 26:5 26:20)
+        (index-based-access (position 26:5 26:14)
+          (simple-var-ref (position 26:5 26:10) bytes (position 26:5 26:10))
+          (literal (position 26:11 26:13) 17))
+        (literal (position 26:17 26:19) 42))
+      (expression-stmt (position 27:5 27:27)
+        (invocation (position 27:5 27:26) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:25)
+            (simple-var-ref (position 27:16 27:21) bytes (position 27:16 27:21))
+            (literal (position 27:22 27:24) 17)))))
+      (expression-stmt (position 28:5 28:27)
+        (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (index-based-access (position 28:16 28:25)
+            (simple-var-ref (position 28:16 28:21) bytes (position 28:16 28:21))
+            (literal (position 28:22 28:24) 16))))))))

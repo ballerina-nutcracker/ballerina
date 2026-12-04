@@ -1,58 +1,60 @@
 (main
   (bb0 () ()
-    (named-worker first (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable shared (type
-            (value-type int)) (expr
-            (literal 1))))
-        (return
-          (simple-var-ref shared))))
-    (named-worker second (
-      (value-type string))
-      (block-function-body
-        (var-def
-          (variable shared (type
-            (value-type string)) (expr
-            (literal two))))
-        (return
-          (simple-var-ref shared))))
-    (var-def
-      (variable firstResult (type
-        (value-type int)) (expr
-        (single-wait-action
-          (simple-var-ref first)))))
-    (var-def
-      (variable secondResult (type
-        (value-type string)) (expr
-        (single-wait-action
-          (simple-var-ref second)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref firstResult))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref secondResult))))
+    (named-worker (position 23:5 26:6) first (
+      (return-type-desc (position 23:26 23:29)
+        (value-type (position 23:26 23:29) int)))
+      (block-function-body (position 23:30 26:6)
+        (var-def (position 24:9 24:24)
+          (variable (position 24:9 24:24) shared (position 24:13 24:19) (type
+            (value-type (position 24:9 24:12) int)) (expr
+            (literal (position 24:22 24:23) 1))))
+        (return (position 25:9 25:23)
+          (simple-var-ref (position 25:16 25:22) shared (position 25:16 25:22)))))
+    (named-worker (position 27:5 30:6) second (
+      (return-type-desc (position 27:27 27:33)
+        (value-type (position 27:27 27:33) string)))
+      (block-function-body (position 27:34 30:6)
+        (var-def (position 28:9 28:31)
+          (variable (position 28:9 28:31) shared (position 28:16 28:22) (type
+            (value-type (position 28:9 28:15) string)) (expr
+            (literal (position 28:25 28:30) two))))
+        (return (position 29:9 29:23)
+          (simple-var-ref (position 29:16 29:22) shared (position 29:16 29:22)))))
+    (var-def (position 31:5 31:34)
+      (variable (position 31:5 31:34) firstResult (position 31:9 31:20) (type
+        (value-type (position 31:5 31:8) int)) (expr
+        (single-wait-action (position 31:23 31:33)
+          (simple-var-ref (position 31:28 31:33) first (position 31:28 31:33))))))
+    (var-def (position 32:5 32:39)
+      (variable (position 32:5 32:39) secondResult (position 32:12 32:24) (type
+        (value-type (position 32:5 32:11) string)) (expr
+        (single-wait-action (position 32:27 32:38)
+          (simple-var-ref (position 32:32 32:38) second (position 32:32 32:38))))))
+    (expression-stmt (position 33:5 33:29)
+      (invocation (position 33:5 33:28) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:27) firstResult (position 33:16 33:27)))))
+    (expression-stmt (position 34:5 34:30)
+      (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (simple-var-ref (position 34:16 34:28) secondResult (position 34:16 34:28)))))
   )
 )
 (worker first
   (bb0 () ()
-    (var-def
-      (variable shared (type
-        (value-type int)) (expr
-        (literal 1))))
-    (return
-      (simple-var-ref shared))
+    (var-def (position 24:9 24:24)
+      (variable (position 24:9 24:24) shared (position 24:13 24:19) (type
+        (value-type (position 24:9 24:12) int)) (expr
+        (literal (position 24:22 24:23) 1))))
+    (return (position 25:9 25:23)
+      (simple-var-ref (position 25:16 25:22) shared (position 25:16 25:22)))
   )
 )
 (worker second
   (bb0 () ()
-    (var-def
-      (variable shared (type
-        (value-type string)) (expr
-        (literal two))))
-    (return
-      (simple-var-ref shared))
+    (var-def (position 28:9 28:31)
+      (variable (position 28:9 28:31) shared (position 28:16 28:22) (type
+        (value-type (position 28:9 28:15) string)) (expr
+        (literal (position 28:25 28:30) two))))
+    (return (position 29:9 29:23)
+      (simple-var-ref (position 29:16 29:22) shared (position 29:16 29:22)))
   )
 )

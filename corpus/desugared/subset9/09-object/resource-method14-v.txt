@@ -1,26 +1,28 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition foo
-    (function init () ()
-      (block-function-body))
-    (resource-function get name:items
-      (rest rest
-        (value-type string))
-      (value-type null)
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref rest)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type foo)) (expr
-          (new ()))))
-      (expression-stmt
-        (client-resource-access get expr:
-          (simple-var-ref f) name:items computed:
-          (literal a) computed:
-          (literal b) computed:
-          (literal c))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 22:2) foo (position 18:14 18:17)
+    (function (position 18:1 22:2) init (position <built-in>) () ()
+      (block-function-body (position 18:1 22:2)))
+    (resource-function (position 19:5 21:6) get (position 19:23 19:26) name:items (position 19:27 19:32)
+      (rest (position 19:33 19:49) rest
+        (value-type (position 19:34 19:40) string))
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null))
+      (block-function-body (position 19:52 21:6)
+        (expression-stmt (position 20:9 20:26)
+          (invocation (position 20:9 20:25) io (position 20:9 20:11) println (position 20:12 20:19) (
+            (simple-var-ref (position 20:20 20:24) rest (position 20:20 20:24))))))))
+  (function (position 24:1 27:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 27:2)
+      (var-def (position 25:5 25:20)
+        (variable (position 25:5 25:20) f (position 25:9 25:10) (type
+          (user-defined-type (position 25:5 25:8) foo (position 25:5 25:8))) (expr
+          (new (position 25:13 25:19) ()))))
+      (expression-stmt (position 26:5 26:33)
+        (client-resource-access (position 26:5 26:32) get expr:
+          (simple-var-ref (position 26:5 26:6) f (position 26:5 26:6)) name:items (position 26:9 26:14) computed: (position 26:15 26:20)
+          (literal (position 26:16 26:19) a) computed: (position 26:21 26:26)
+          (literal (position 26:22 26:25) b) computed: (position 26:27 26:32)
+          (literal (position 26:28 26:31) c))))))

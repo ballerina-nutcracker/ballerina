@@ -1,44 +1,44 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printBranch (
-        (literal 5))))
-    (expression-stmt
-      (invocation printBranch (
-        (literal 10))))
-    (expression-stmt
-      (invocation printBranch (
-        (literal 15))))
+    (expression-stmt (position 22:5 22:20)
+      (invocation (position 22:5 22:19) printBranch (position 22:5 22:16) (
+        (literal (position 22:17 22:18) 5))))
+    (expression-stmt (position 23:5 23:21)
+      (invocation (position 23:5 23:20) printBranch (position 23:5 23:16) (
+        (literal (position 23:17 23:19) 10))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) printBranch (position 24:5 24:16) (
+        (literal (position 24:17 24:19) 15))))
   )
 )
 (printBranch
   (bb0 () (bb1 bb3)
-    (group-expr
-      (binary-expr <
-        (simple-var-ref x)
-        (literal 10)))
+    (group-expr (position 28:8 28:14)
+      (binary-expr (position 28:9 28:13) <
+        (simple-var-ref (position 28:9 28:10) x (position 28:9 28:10))
+        (literal (position 28:11 28:13) 10)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
+    (expression-stmt (position 29:9 29:23)
+      (invocation (position 29:9 29:22) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (literal (position 29:20 29:21) 0))))
   )
   (bb2 (bb1 bb5) ())
   (bb3 (bb0) (bb4 bb6)
-    (group-expr
-      (binary-expr ==
-        (simple-var-ref x)
-        (literal 10)))
+    (group-expr (position 30:14 30:23)
+      (binary-expr (position 30:15 30:22) ==
+        (simple-var-ref (position 30:15 30:16) x (position 30:15 30:16))
+        (literal (position 30:20 30:22) 10)))
   )
   (bb4 (bb3) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 31:9 31:23)
+      (invocation (position 31:9 31:22) io (position 31:9 31:11) println (position 31:12 31:19) (
+        (literal (position 31:20 31:21) 1))))
   )
   (bb5 (bb4 bb6) (bb2))
   (bb6 (bb3) (bb5)
-    (expression-stmt
-      (invocation io println (
-        (literal 2))))
+    (expression-stmt (position 33:9 33:23)
+      (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (literal (position 33:20 33:21) 2))))
   )
 )

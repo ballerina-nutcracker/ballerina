@@ -1,17 +1,17 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable pe (type
-        (value-type xml)) (expr
-        (xml-pi-literal xml-stylesheet type="text/xsl" href="style.xsl"))))
-    (var-def
-      (variable comment (type
-        (value-type xml)) (expr
-        (xml-comment-literal  attr="value" ))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref pe)
-          (simple-var-ref comment)))))
+    (var-def (position 20:5 20:72)
+      (variable (position 20:5 20:72) pe (position 20:9 20:11) (type
+        (value-type (position 20:5 20:8) xml)) (expr
+        (xml-pi-literal (position 20:19 20:70) xml-stylesheet type="text/xsl" href="style.xsl"))))
+    (var-def (position 21:5 21:47)
+      (variable (position 21:5 21:47) comment (position 21:9 21:16) (type
+        (value-type (position 21:5 21:8) xml)) (expr
+        (xml-comment-literal (position 21:24 21:45)  attr="value" ))))
+    (expression-stmt (position 22:5 22:30)
+      (invocation (position 22:5 22:29) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:28) +
+          (simple-var-ref (position 22:16 22:18) pe (position 22:16 22:18))
+          (simple-var-ref (position 22:21 22:28) comment (position 22:21 22:28))))))
   )
 )

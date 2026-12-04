@@ -1,17 +1,17 @@
 (div
   (bb0 () ()
-    (return
-      (binary-expr /
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 26:3 26:16)
+      (binary-expr (position 26:10 26:15) /
+        (simple-var-ref (position 26:10 26:11) x (position 26:10 26:11))
+        (simple-var-ref (position 26:14 26:15) y (position 26:14 26:15))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation div (
-          (literal 8)
-          (literal 2))))))
+    (expression-stmt (position 22:3 22:25)
+      (invocation (position 22:3 22:24) io (position 22:3 22:5) println (position 22:6 22:13) (
+        (invocation (position 22:14 22:23) div (position 22:14 22:17) (
+          (literal (position 22:18 22:19) 8)
+          (literal (position 22:21 22:22) 2))))))
   )
 )

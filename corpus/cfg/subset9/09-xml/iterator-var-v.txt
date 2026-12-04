@@ -1,51 +1,51 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable element (type
-        (user-defined-type xml Element)) (expr
-        (xml-element-literal e))))
+    (var-def (position 20:5 20:38)
+      (variable (position 20:5 20:38) element (position 20:17 20:24) (type
+        (user-defined-type (position 20:5 20:16) xml (position 20:5 20:8) Element (position 20:9 20:16))) (expr
+        (xml-element-literal (position 20:32 20:36) e))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref element)
-    (var-def
-      (variable item))
+    (simple-var-ref (position 21:25 21:32) element (position 21:25 21:32))
+    (var-def (position 21:13 21:21)
+      (variable (position 21:13 21:21) item (position 21:17 21:21)))
   )
   (bb2 (bb1) (bb1)
-    (var-def
-      (variable typed (type
-        (user-defined-type xml Element)) (expr
-        (simple-var-ref item))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref typed))))
+    (var-def (position 22:9 22:34)
+      (variable (position 22:9 22:34) typed (position 22:21 22:26) (type
+        (user-defined-type (position 22:9 22:20) xml (position 22:9 22:12) Element (position 22:13 22:20))) (expr
+        (simple-var-ref (position 22:29 22:33) item (position 22:29 22:33)))))
+    (expression-stmt (position 23:9 23:27)
+      (invocation (position 23:9 23:26) io (position 23:9 23:11) println (position 23:12 23:19) (
+        (simple-var-ref (position 23:20 23:25) typed (position 23:20 23:25)))))
   )
   (bb3 (bb1) (bb4)
-    (var-def
-      (variable elementOrText (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (union-type
-            (user-defined-type xml Element)
-            (user-defined-type xml Text)))) (expr
-        (xml-sequence-literal
-          (xml-element-literal e)
-          (xml-text-literal text)))))
+    (var-def (position 26:5 26:62)
+      (variable (position 26:5 26:62) elementOrText (position 26:31 26:44) (type
+        (constrained-type (position 26:5 26:30)
+          (builtin-ref-type (position 26:5 26:30) xml)
+          (union-type (position 26:9 26:29)
+            (user-defined-type (position 26:9 26:20) xml (position 26:9 26:12) Element (position 26:13 26:20))
+            (user-defined-type (position 26:21 26:29) xml (position 26:21 26:24) Text (position 26:25 26:29))))) (expr
+        (xml-sequence-literal (position 26:47 26:61)
+          (xml-element-literal (position 26:52 26:56) e)
+          (xml-text-literal (position 26:56 26:60) text)))))
   )
   (bb4 (bb3 bb5) (bb5 bb6)
-    (simple-var-ref elementOrText)
-    (var-def
-      (variable item))
+    (simple-var-ref (position 27:25 27:38) elementOrText (position 27:25 27:38))
+    (var-def (position 27:13 27:21)
+      (variable (position 27:13 27:21) item (position 27:17 27:21)))
   )
   (bb5 (bb4) (bb4)
-    (var-def
-      (variable typed (type
-        (union-type
-          (user-defined-type xml Element)
-          (user-defined-type xml Text))) (expr
-        (simple-var-ref item))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref typed))))
+    (var-def (position 28:9 28:43)
+      (variable (position 28:9 28:43) typed (position 28:30 28:35) (type
+        (union-type (position 28:9 28:29)
+          (user-defined-type (position 28:9 28:20) xml (position 28:9 28:12) Element (position 28:13 28:20))
+          (user-defined-type (position 28:21 28:29) xml (position 28:21 28:24) Text (position 28:25 28:29)))) (expr
+        (simple-var-ref (position 28:38 28:42) item (position 28:38 28:42)))))
+    (expression-stmt (position 29:9 29:27)
+      (invocation (position 29:9 29:26) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (simple-var-ref (position 29:20 29:25) typed (position 29:20 29:25)))))
   )
   (bb6 (bb4) ())
 )

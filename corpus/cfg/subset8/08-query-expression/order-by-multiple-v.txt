@@ -1,36 +1,36 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable nums (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 3)
-          (literal 1)
-          (literal 2)
-          (literal 1)
-          (literal 4)))))
-    (var-def
-      (variable result (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable n))
-            (simple-var-ref nums))
-          (order-by-clause
-            (order-key ascending
-              (simple-var-ref n)))
-          (limit-clause
-            (literal 3))
-          (order-by-clause
-            (order-key descending
-              (simple-var-ref n)))
-          (select-clause
-            (simple-var-ref n))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 20:5 20:34)
+      (variable (position 20:5 20:34) nums (position 20:11 20:15) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:18 20:33)
+          (literal (position 20:19 20:20) 3)
+          (literal (position 20:22 20:23) 1)
+          (literal (position 20:25 20:26) 2)
+          (literal (position 20:28 20:29) 1)
+          (literal (position 20:31 20:32) 4)))))
+    (var-def (position 21:5 25:18)
+      (variable (position 21:5 25:18) result (position 21:11 21:17) (type
+        (array-type (position 21:5 21:10)
+          (value-type (position 21:5 21:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 21:20 25:17)
+          (from-clause (position 21:20 21:38)
+            (var-def (position 21:25 21:30)
+              (variable (position 21:25 21:30) n (position 21:29 21:30)))
+            (simple-var-ref (position 21:34 21:38) nums (position 21:34 21:38)))
+          (order-by-clause (position 22:9 22:29)
+            (order-key (position 22:18 22:29) ascending
+              (simple-var-ref (position 22:18 22:19) n (position 22:18 22:19))))
+          (limit-clause (position 23:9 23:16)
+            (literal (position 23:15 23:16) 3))
+          (order-by-clause (position 24:9 24:30)
+            (order-key (position 24:18 24:30) descending
+              (simple-var-ref (position 24:18 24:19) n (position 24:18 24:19))))
+          (select-clause (position 25:9 25:17)
+            (simple-var-ref (position 25:16 25:17) n (position 25:16 25:17)))))))
+    (expression-stmt (position 26:5 26:24)
+      (invocation (position 26:5 26:23) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:22) result (position 26:16 26:22)))))
   )
 )

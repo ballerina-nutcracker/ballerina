@@ -1,109 +1,113 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Detail
-    (record-type
-      (field message
-        (value-type string))
-      (field id
-        (value-type int))))
-  (type-definition ErrorWithDetail
-    (error-type
-      (user-defined-type Detail)))
-  (function foo () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr (
-          (literal foo)) (
-          (named-arg ff
-            (literal foo)))))))
-  (function bar () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (error-constructor-expr
-          (user-defined-type ErrorWithDetail) (
-          (literal bar)) (
-          (named-arg message
-            (literal bar message))
-          (named-arg id
-            (literal 1)))))))
-  (function baz () (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (var-def
-        (variable e (type
-          (error-type)) (expr
-          (error-constructor-expr
-            (user-defined-type ErrorWithDetail) (
-            (literal bar)) (
-            (named-arg message
-              (literal bar message))
-            (named-arg id
-              (literal 2)))))))
-      (return
-        (error-constructor-expr
-          (user-defined-type ErrorWithDetail) (
-          (literal baz)
-          (simple-var-ref e)) (
-          (named-arg message
-            (literal baz message))
-          (named-arg id
-            (literal 3)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable fooResult (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation foo ()))))
-      (if
-        (group-expr
-          (type-test-expr is
-            (simple-var-ref fooResult)
-            (error-type)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref fooResult))))) ())
-      (block-stmt
-        (var-def
-          (variable barResult (type
-            (union-type
-              (value-type int)
-              (error-type))) (expr
-            (invocation bar ()))))
-        (if
-          (group-expr
-            (type-test-expr is
-              (simple-var-ref barResult)
-              (error-type)))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref barResult))))) ())
-        (block-stmt
-          (var-def
-            (variable bazResult (type
-              (union-type
-                (value-type int)
-                (error-type))) (expr
-              (invocation baz ()))))
-          (if
-            (group-expr
-              (type-test-expr is
-                (simple-var-ref bazResult)
-                (error-type)))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (simple-var-ref bazResult))))) ())
-          (block-stmt))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Detail (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:20) message
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:12) id
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 24:36) ErrorWithDetail (position 24:6 24:21)
+    (error-type (position 24:22 24:35)
+      (user-defined-type (position 24:28 24:34) Detail (position 24:28 24:34))))
+  (function (position 26:1 28:2) foo (position 26:10 26:13) () (
+    (return-type-desc (position 26:24 26:33)
+      (union-type (position 26:24 26:33)
+        (value-type (position 26:24 26:27) int)
+        (error-type (position 26:28 26:33)))))
+    (block-function-body (position 26:34 28:2)
+      (return (position 27:5 27:37)
+        (error-constructor-expr (position 27:12 27:36) (
+          (literal (position 27:18 27:23) foo)) (
+          (named-arg (position 27:25 27:35) ff (position 27:25 27:27)
+            (literal (position 27:30 27:35) foo)))))))
+  (function (position 30:1 32:2) bar (position 30:10 30:13) () (
+    (return-type-desc (position 30:24 30:33)
+      (union-type (position 30:24 30:33)
+        (value-type (position 30:24 30:27) int)
+        (error-type (position 30:28 30:33)))))
+    (block-function-body (position 30:34 32:2)
+      (return (position 31:5 31:74)
+        (error-constructor-expr (position 31:12 31:73)
+          (user-defined-type (position 31:18 31:33) ErrorWithDetail (position 31:18 31:33)) (
+          (literal (position 31:34 31:39) bar)) (
+          (named-arg (position 31:41 31:64) message (position 31:41 31:48)
+            (literal (position 31:51 31:64) bar message))
+          (named-arg (position 31:66 31:72) id (position 31:66 31:68)
+            (literal (position 31:71 31:72) 1)))))))
+  (function (position 34:1 37:2) baz (position 34:10 34:13) () (
+    (return-type-desc (position 34:24 34:33)
+      (union-type (position 34:24 34:33)
+        (value-type (position 34:24 34:27) int)
+        (error-type (position 34:28 34:33)))))
+    (block-function-body (position 34:34 37:2)
+      (var-def (position 35:5 35:77)
+        (variable (position 35:5 35:77) e (position 35:11 35:12) (type
+          (error-type (position 35:5 35:10))) (expr
+          (error-constructor-expr (position 35:15 35:76)
+            (user-defined-type (position 35:21 35:36) ErrorWithDetail (position 35:21 35:36)) (
+            (literal (position 35:37 35:42) bar)) (
+            (named-arg (position 35:44 35:67) message (position 35:44 35:51)
+              (literal (position 35:54 35:67) bar message))
+            (named-arg (position 35:69 35:75) id (position 35:69 35:71)
+              (literal (position 35:74 35:75) 2)))))))
+      (return (position 36:5 36:77)
+        (error-constructor-expr (position 36:12 36:76)
+          (user-defined-type (position 36:18 36:33) ErrorWithDetail (position 36:18 36:33)) (
+          (literal (position 36:34 36:39) baz)
+          (simple-var-ref (position 36:41 36:42) e (position 36:41 36:42))) (
+          (named-arg (position 36:44 36:67) message (position 36:44 36:51)
+            (literal (position 36:54 36:67) baz message))
+          (named-arg (position 36:69 36:75) id (position 36:69 36:71)
+            (literal (position 36:74 36:75) 3)))))))
+  (function (position 39:1 54:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 54:2)
+      (var-def (position 40:5 40:33)
+        (variable (position 40:5 40:33) fooResult (position 40:15 40:24) (type
+          (union-type (position 40:5 40:14)
+            (value-type (position 40:5 40:8) int)
+            (error-type (position 40:9 40:14)))) (expr
+          (invocation (position 40:27 40:32) foo (position 40:27 40:30) ()))))
+      (if (position 41:5 43:6)
+        (group-expr (position 41:8 41:28)
+          (type-test-expr is (position 41:9 41:27)
+            (simple-var-ref (position 41:9 41:18) fooResult (position 41:9 41:18))
+            (error-type (position 41:22 41:27))))
+        (block-stmt (position 41:29 43:6)
+          (expression-stmt (position 42:9 42:31)
+            (invocation (position 42:9 42:30) io (position 42:9 42:11) println (position 42:12 42:19) (
+              (simple-var-ref (position 42:20 42:29) fooResult (position 42:20 42:29)))))) ())
+      (block-stmt (position 45:5 54:2)
+        (var-def (position 45:5 45:33)
+          (variable (position 45:5 45:33) barResult (position 45:15 45:24) (type
+            (union-type (position 45:5 45:14)
+              (value-type (position 45:5 45:8) int)
+              (error-type (position 45:9 45:14)))) (expr
+            (invocation (position 45:27 45:32) bar (position 45:27 45:30) ()))))
+        (if (position 46:5 48:6)
+          (group-expr (position 46:8 46:28)
+            (type-test-expr is (position 46:9 46:27)
+              (simple-var-ref (position 46:9 46:18) barResult (position 46:9 46:18))
+              (error-type (position 46:22 46:27))))
+          (block-stmt (position 46:29 48:6)
+            (expression-stmt (position 47:9 47:31)
+              (invocation (position 47:9 47:30) io (position 47:9 47:11) println (position 47:12 47:19) (
+                (simple-var-ref (position 47:20 47:29) barResult (position 47:20 47:29)))))) ())
+        (block-stmt (position 50:5 54:2)
+          (var-def (position 50:5 50:33)
+            (variable (position 50:5 50:33) bazResult (position 50:15 50:24) (type
+              (union-type (position 50:5 50:14)
+                (value-type (position 50:5 50:8) int)
+                (error-type (position 50:9 50:14)))) (expr
+              (invocation (position 50:27 50:32) baz (position 50:27 50:30) ()))))
+          (if (position 51:5 53:6)
+            (group-expr (position 51:8 51:28)
+              (type-test-expr is (position 51:9 51:27)
+                (simple-var-ref (position 51:9 51:18) bazResult (position 51:9 51:18))
+                (error-type (position 51:22 51:27))))
+            (block-stmt (position 51:29 53:6)
+              (expression-stmt (position 52:9 52:31)
+                (invocation (position 52:9 52:30) io (position 52:9 52:11) println (position 52:12 52:19) (
+                  (simple-var-ref (position 52:20 52:29) bazResult (position 52:20 52:29)))))) ())
+          (block-stmt (position 51:5 54:2)))))))

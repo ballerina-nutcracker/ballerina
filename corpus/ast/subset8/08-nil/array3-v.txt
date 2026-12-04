@@ -1,21 +1,23 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Nothing
-    (finite-type
-      (literal <nil>)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (invocation pairOfNothings ()) ()))))))
-  (function pairOfNothings () (
-    (array-type
-      (user-defined-type Nothing) dimensions: 1 ([])))
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (literal <nil>)
-          (literal <nil>))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:19) Nothing (position 19:6 19:13)
+    (finite-type (position 19:14 19:18)
+      (literal (position 19:14 19:18) <nil>)))
+  (function (position 21:1 23:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 23:2)
+      (expression-stmt (position 22:5 22:43)
+        (invocation (position 22:5 22:42) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:41) length (position 22:33 22:39) expr:
+            (invocation (position 22:16 22:32) pairOfNothings (position 22:16 22:30) ()) ()))))))
+  (function (position 25:1 27:2) pairOfNothings (position 25:17 25:31) () (
+    (return-type-desc (position 25:42 25:51)
+      (array-type (position 25:42 25:51)
+        (user-defined-type (position 25:42 25:49) Nothing (position 25:42 25:49)) dimensions: 1 ([]))))
+    (block-function-body (position 25:52 27:2)
+      (return (position 26:5 26:23)
+        (list-constructor-expr (position 26:12 26:22)
+          (literal (position 26:13 26:15) <nil>)
+          (literal (position 26:17 26:21) <nil>))))))

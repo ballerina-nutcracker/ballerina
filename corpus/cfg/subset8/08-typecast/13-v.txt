@@ -1,36 +1,36 @@
 (f
   (bb0 () (bb1 bb2)
-    (simple-var-ref isInt)
+    (simple-var-ref (position 29:8 29:13) isInt (position 29:8 29:13))
   )
   (bb1 (bb0) ()
-    (return
-      (literal 2))
+    (return (position 30:9 30:18)
+      (literal (position 30:16 30:17) 2))
   )
   (bb2 (bb0) ()
-    (return
-      (literal 3.5))
+    (return (position 33:9 33:20)
+      (literal (position 33:16 33:19) 3.5))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (type-conversion-expr
-          (invocation f (
-            (literal true)))
-          (value-type int)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
-    (assignment
-      (simple-var-ref i)
-      (type-conversion-expr
-        (invocation f (
-          (literal false)))
-        (value-type int)))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
+    (var-def (position 21:5 21:26)
+      (variable (position 21:5 21:26) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (type-conversion-expr (position 21:13 21:25)
+          (invocation (position 21:18 21:25) f (position 21:18 21:19) (
+            (literal (position 21:20 21:24) true)))
+          (value-type (position 21:14 21:17) int)))))
+    (expression-stmt (position 22:5 22:19)
+      (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:17) i (position 22:16 22:17)))))
+    (assignment (position 24:5 24:23)
+      (simple-var-ref (position 24:5 24:6) i (position 24:5 24:6))
+      (type-conversion-expr (position 24:9 24:22)
+        (invocation (position 24:14 24:22) f (position 24:14 24:15) (
+          (literal (position 24:16 24:21) false)))
+        (value-type (position 24:10 24:13) int)))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) i (position 25:16 25:17)))))
   )
 )

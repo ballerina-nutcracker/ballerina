@@ -1,61 +1,62 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation sum (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation sum ()))))
+    (expression-stmt (position 32:5 32:30)
+      (invocation (position 32:5 32:29) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:28) sum (position 32:16 32:19) (
+          (literal (position 32:20 32:21) 1)
+          (literal (position 32:23 32:24) 2)
+          (literal (position 32:26 32:27) 3))))))
+    (expression-stmt (position 33:5 33:23)
+      (invocation (position 33:5 33:22) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:21) sum (position 33:16 33:19) ()))))
   )
 )
 (sum
   (bb0 () ()
-    (named-worker w (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable s (type
-            (value-type int)) (expr
-            (literal 0))))
-        (foreach
-          (var-def
-            (variable x (type
-              (value-type int))))
-          (simple-var-ref xs)
-          (block-stmt
-            (compound-assignment +
-              (simple-var-ref s)
-              (simple-var-ref x))))
-        (return
-          (simple-var-ref s))))
-    (return
-      (single-wait-action
-        (simple-var-ref w)))
+    (named-worker (position 21:5 27:6) w (
+      (return-type-desc (position 21:22 21:25)
+        (value-type (position 21:22 21:25) int)))
+      (block-function-body (position 21:26 27:6)
+        (var-def (position 22:9 22:19)
+          (variable (position 22:9 22:19) s (position 22:13 22:14) (type
+            (value-type (position 22:9 22:12) int)) (expr
+            (literal (position 22:17 22:18) 0))))
+        (foreach (position 23:9 25:10)
+          (var-def (position 23:17 23:22)
+            (variable (position 23:17 23:22) x (position 23:21 23:22) (type
+              (value-type (position 23:17 23:20) int))))
+          (simple-var-ref (position 23:26 23:28) xs (position 23:26 23:28))
+          (block-stmt (position 23:29 25:10)
+            (compound-assignment (position 24:13 24:20) +
+              (simple-var-ref (position 24:13 24:14) s (position 24:13 24:14))
+              (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19)))))
+        (return (position 26:9 26:18)
+          (simple-var-ref (position 26:16 26:17) s (position 26:16 26:17)))))
+    (return (position 28:5 28:19)
+      (single-wait-action (position 28:12 28:18)
+        (simple-var-ref (position 28:17 28:18) w (position 28:17 28:18))))
   )
 )
 (worker w
   (bb0 () (bb1)
-    (var-def
-      (variable s (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 22:9 22:19)
+      (variable (position 22:9 22:19) s (position 22:13 22:14) (type
+        (value-type (position 22:9 22:12) int)) (expr
+        (literal (position 22:17 22:18) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref xs)
-    (var-def
-      (variable x (type
-        (value-type int))))
+    (simple-var-ref (position 23:26 23:28) xs (position 23:26 23:28))
+    (var-def (position 23:17 23:22)
+      (variable (position 23:17 23:22) x (position 23:21 23:22) (type
+        (value-type (position 23:17 23:20) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref s)
-      (simple-var-ref x))
+    (compound-assignment (position 24:13 24:20) +
+      (simple-var-ref (position 24:13 24:14) s (position 24:13 24:14))
+      (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19)))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref s))
+    (return (position 26:9 26:18)
+      (simple-var-ref (position 26:16 26:17) s (position 26:16 26:17)))
   )
 )

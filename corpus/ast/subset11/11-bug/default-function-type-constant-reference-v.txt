@@ -1,38 +1,42 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition F
-    (function-type (
-      (value-type boolean)) (
-      (value-type boolean))))
-  (const K (
-    (value-type boolean)) (
-    (ternary-expr
-      (literal true)
-      (literal true)
-      (group-expr
-        (binary-expr ==
-          (group-expr
-            (type-conversion-expr
-              (literal <nil>)
-              (union-type
-                (user-defined-type F)
-                (value-type null))))
-          (literal <nil>))))))
-  (function echo (
-    (variable p (type
-      (value-type boolean)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (simple-var-ref p))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (simple-var-ref echo))))
-      (expression-stmt
-        (invocation io println (
-          (invocation f ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:48) F (position 19:6 19:7)
+    (function-type (position 19:8 19:47) (
+      (function-type-param (position 19:17 19:30) p (position 19:25 19:26)
+        (value-type (position 19:17 19:24) boolean)
+        (simple-var-ref (position 19:29 19:30) K (position 19:29 19:30)))) (
+      (value-type (position 19:40 19:47) boolean))))
+  (const (position 21:1 21:50) K (position 21:15 21:16) (
+    (value-type (position 21:7 21:14) boolean)) (
+    (ternary-expr (position 21:19 21:49)
+      (literal (position 21:19 21:23) true)
+      (literal (position 21:26 21:30) true)
+      (group-expr (position 21:33 21:49)
+        (binary-expr (position 21:34 21:48) ==
+          (group-expr (position 21:34 21:42)
+            (type-conversion-expr (position 21:35 21:41)
+              (literal (position 21:39 21:41) <nil>)
+              (union-type (position 21:36 21:38)
+                (user-defined-type (position 21:36 21:37) F (position 21:36 21:37))
+                (value-type (position 21:37 21:38) null))))
+          (literal (position 21:46 21:48) <nil>))))))
+  (function (position 23:1 25:2) echo (position 23:10 23:14) (
+    (variable (position 23:15 23:24) p (position 23:23 23:24) (type
+      (value-type (position 23:15 23:22) boolean)))) (
+    (return-type-desc (position 23:34 23:41)
+      (value-type (position 23:34 23:41) boolean)))
+    (block-function-body (position 23:42 25:2)
+      (return (position 24:5 24:14)
+        (simple-var-ref (position 24:12 24:13) p (position 24:12 24:13)))))
+  (function (position 27:1 30:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 30:2)
+      (var-def (position 28:5 28:16)
+        (variable (position 28:5 28:16) f (position 28:7 28:8) (type
+          (user-defined-type (position 28:5 28:6) F (position 28:5 28:6))) (expr
+          (simple-var-ref (position 28:11 28:15) echo (position 28:11 28:15)))))
+      (expression-stmt (position 29:5 29:21)
+        (invocation (position 29:5 29:20) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:19) f (position 29:16 29:17) ())))))))

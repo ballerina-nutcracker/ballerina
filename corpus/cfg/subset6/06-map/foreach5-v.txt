@@ -1,27 +1,29 @@
 (getMap
   (bb0 () ()
-    (return
-      (mapping-constructor-expr
-        (key-value
-          (literal x)
-          (literal 10))
-        (key-value
-          (literal y)
-          (literal 20))))
+    (return (position 20:5 20:27)
+      (mapping-constructor-expr (position 20:12 20:26)
+        (key-value (position 20:13 20:18)
+          (key (position 20:13 20:14)
+            (literal (position 20:13 20:14) x))
+          (literal (position 20:16 20:18) 10))
+        (key-value (position 20:20 20:25)
+          (key (position 20:20 20:21)
+            (literal (position 20:20 20:21) y))
+          (literal (position 20:23 20:25) 20))))
   )
 )
 (main
   (bb0 () (bb1))
   (bb1 (bb0 bb2) (bb2 bb3)
-    (invocation getMap ())
-    (var-def
-      (variable val (type
-        (value-type int))))
+    (invocation (position 24:24 24:32) getMap (position 24:24 24:30) ())
+    (var-def (position 24:13 24:20)
+      (variable (position 24:13 24:20) val (position 24:17 24:20) (type
+        (value-type (position 24:13 24:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref val))))
+    (expression-stmt (position 25:9 25:25)
+      (invocation (position 25:9 25:24) io (position 25:9 25:11) println (position 25:12 25:19) (
+        (simple-var-ref (position 25:20 25:23) val (position 25:20 25:23)))))
   )
   (bb3 (bb1) ())
 )

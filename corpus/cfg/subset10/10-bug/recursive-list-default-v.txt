@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable node (type
-        (user-defined-type Node)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref node))))
+    (var-def (position 24:5 24:20)
+      (variable (position 24:5 24:20) node (position 24:10 24:14) (type
+        (user-defined-type (position 24:5 24:9) Node (position 24:5 24:9))) (expr
+        (mapping-constructor-expr (position 24:17 24:19)))))
+    (expression-stmt (position 25:5 25:22)
+      (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:20) node (position 25:16 25:20)))))
   )
 )

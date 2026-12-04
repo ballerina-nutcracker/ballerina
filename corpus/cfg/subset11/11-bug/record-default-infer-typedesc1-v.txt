@@ -1,11 +1,11 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable l (type
-        (user-defined-type Leaf)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l))))
+    (var-def (position 26:5 26:17)
+      (variable (position 26:5 26:17) l (position 26:10 26:11) (type
+        (user-defined-type (position 26:5 26:9) Leaf (position 26:5 26:9))) (expr
+        (mapping-constructor-expr (position 26:14 26:16)))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) l (position 27:16 27:17)))))
   )
 )

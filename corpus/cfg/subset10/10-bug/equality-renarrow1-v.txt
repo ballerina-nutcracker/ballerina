@@ -1,57 +1,57 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation paint (
-          (literal red)))
-        (literal  )
-        (invocation paint (
-          (literal blue)))
-        (literal  )
-        (invocation paint (
-          (literal green))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation paintNotEqual (
-          (literal red)))
-        (literal  )
-        (invocation paintNotEqual (
-          (literal blue)))
-        (literal  )
-        (invocation paintNotEqual (
-          (literal yellow))))))
+    (expression-stmt (position 32:5 32:71)
+      (invocation (position 32:5 32:70) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:28) paint (position 32:16 32:21) (
+          (literal (position 32:22 32:27) red)))
+        (literal (position 32:30 32:33)  )
+        (invocation (position 32:35 32:48) paint (position 32:35 32:40) (
+          (literal (position 32:41 32:47) blue)))
+        (literal (position 32:50 32:53)  )
+        (invocation (position 32:55 32:69) paint (position 32:55 32:60) (
+          (literal (position 32:61 32:68) green))))))
+    (expression-stmt (position 33:5 33:96)
+      (invocation (position 33:5 33:95) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:36) paintNotEqual (position 33:16 33:29) (
+          (literal (position 33:30 33:35) red)))
+        (literal (position 33:38 33:41)  )
+        (invocation (position 33:43 33:64) paintNotEqual (position 33:43 33:56) (
+          (literal (position 33:57 33:63) blue)))
+        (literal (position 33:66 33:69)  )
+        (invocation (position 33:71 33:94) paintNotEqual (position 33:71 33:84) (
+          (literal (position 33:85 33:93) yellow))))))
   )
 )
 (paint
   (bb0 () ()
-    (return
-      (ternary-expr
-        (binary-expr ==
-          (simple-var-ref color)
-          (literal red))
-        (literal crimson)
-        (ternary-expr
-          (binary-expr ==
-            (simple-var-ref color)
-            (literal blue))
-          (literal navy)
-          (simple-var-ref color))))
+    (return (position 24:5 24:74)
+      (ternary-expr (position 24:12 24:73)
+        (binary-expr (position 24:12 24:26) ==
+          (simple-var-ref (position 24:12 24:17) color (position 24:12 24:17))
+          (literal (position 24:21 24:26) red))
+        (literal (position 24:29 24:38) crimson)
+        (ternary-expr (position 24:41 24:73)
+          (binary-expr (position 24:41 24:56) ==
+            (simple-var-ref (position 24:41 24:46) color (position 24:41 24:46))
+            (literal (position 24:50 24:56) blue))
+          (literal (position 24:59 24:65) navy)
+          (simple-var-ref (position 24:68 24:73) color (position 24:68 24:73)))))
   )
 )
 (paintNotEqual
   (bb0 () ()
-    (return
-      (ternary-expr
-        (binary-expr !=
-          (simple-var-ref color)
-          (literal red))
-        (group-expr
-          (ternary-expr
-            (binary-expr !=
-              (simple-var-ref color)
-              (literal blue))
-            (simple-var-ref color)
-            (literal navy)))
-        (literal crimson)))
+    (return (position 28:5 28:76)
+      (ternary-expr (position 28:12 28:75)
+        (binary-expr (position 28:12 28:26) !=
+          (simple-var-ref (position 28:12 28:17) color (position 28:12 28:17))
+          (literal (position 28:21 28:26) red))
+        (group-expr (position 28:29 28:63)
+          (ternary-expr (position 28:30 28:62)
+            (binary-expr (position 28:30 28:45) !=
+              (simple-var-ref (position 28:30 28:35) color (position 28:30 28:35))
+              (literal (position 28:39 28:45) blue))
+            (simple-var-ref (position 28:48 28:53) color (position 28:48 28:53))
+            (literal (position 28:56 28:62) navy)))
+        (literal (position 28:66 28:75) crimson)))
   )
 )

@@ -1,51 +1,51 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation startSum (
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)))))))
+    (expression-stmt (position 33:5 33:37)
+      (invocation (position 33:5 33:36) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:35) startSum (position 33:16 33:24) (
+          (list-constructor-expr (position 33:25 33:34)
+            (literal (position 33:26 33:27) 1)
+            (literal (position 33:29 33:30) 2)
+            (literal (position 33:32 33:33) 3)))))))
   )
 )
 (startSum
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type int))) (expr
-        (start-action isolated
-          (invocation sum (
-            (invocation lang.value clone (
-              (simple-var-ref xs)))))))))
-    (return
-      (check-panicked-expr
-        (single-wait-action
-          (simple-var-ref f))))
+    (var-def (position 28:5 28:43)
+      (variable (position 28:5 28:43) f (position 28:17 28:18) (type
+        (constrained-type (position 28:5 28:16)
+          (builtin-ref-type (position 28:5 28:16) future)
+          (value-type (position 28:12 28:15) int))) (expr
+        (start-action (position 28:21 28:42) isolated
+          (invocation (position 28:27 28:42) sum (position 28:27 28:30) (
+            (invocation (position 28:31 28:41) lang.value (position 28:31 28:41) clone (position 28:34 28:39) (
+              (simple-var-ref (position 28:31 28:33) xs (position 28:31 28:33))))))))))
+    (return (position 29:5 29:30)
+      (check-panicked-expr (position 29:12 29:29)
+        (single-wait-action (position 29:23 29:29)
+          (simple-var-ref (position 29:28 29:29) f (position 29:28 29:29)))))
   )
 )
 (sum
   (bb0 () (bb1)
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) total (position 20:9 20:14) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:17 20:18) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref xs)
-    (var-def
-      (variable x (type
-        (value-type int))))
+    (simple-var-ref (position 21:22 21:24) xs (position 21:22 21:24))
+    (var-def (position 21:13 21:18)
+      (variable (position 21:13 21:18) x (position 21:17 21:18) (type
+        (value-type (position 21:13 21:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref total)
-      (simple-var-ref x))
+    (compound-assignment (position 22:9 22:20) +
+      (simple-var-ref (position 22:9 22:14) total (position 22:9 22:14))
+      (simple-var-ref (position 22:18 22:19) x (position 22:18 22:19)))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref total))
+    (return (position 24:5 24:18)
+      (simple-var-ref (position 24:12 24:17) total (position 24:12 24:17)))
   )
 )

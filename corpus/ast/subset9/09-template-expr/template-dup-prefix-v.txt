@@ -1,25 +1,26 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (xmlns
-    (literal https://example.com/u) as a)
-  (xmlns
-    (literal https://example.com/u) as b)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v (type
-          (value-type string)) (expr
-          (literal x))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-template-literal
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (xmlns (position 19:1 19:36)
+    (literal (position 19:7 19:30) https://example.com/u) as a (position 19:34 19:35))
+  (xmlns (position 20:1 20:36)
+    (literal (position 20:7 20:30) https://example.com/u) as b (position 20:34 20:35))
+  (function (position 22:1 26:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 26:2)
+      (var-def (position 23:5 23:20)
+        (variable (position 23:5 23:20) v (position 23:12 23:13) (type
+          (value-type (position 23:5 23:11) string)) (expr
+          (literal (position 23:16 23:19) x))))
+      (var-def (position 24:5 24:39)
+        (variable (position 24:5 24:39) x (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) xml)) (expr
+          (xml-template-literal (position 24:13 24:38)
             (template-string "<a:tag>")
             (xml-template-content-insertion
-              (simple-var-ref v))
+              (simple-var-ref (position 24:27 24:28) v (position 24:27 24:28)))
             (template-string "</a:tag>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x)))))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17))))))))

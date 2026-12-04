@@ -1,17 +1,18 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable res (type
-          (union-type
-            (error-type)
-            (value-type int))) (expr
-          (trap-expr
-            (binary-expr /
-              (literal 1)
-              (literal 0))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref res)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:32)
+        (variable (position 20:5 20:32) res (position 20:15 20:18) (type
+          (union-type (position 20:5 20:14)
+            (error-type (position 20:5 20:10))
+            (value-type (position 20:11 20:14) int))) (expr
+          (trap-expr (position 20:21 20:31)
+            (binary-expr (position 20:26 20:31) /
+              (literal (position 20:26 20:27) 1)
+              (literal (position 20:30 20:31) 0))))))
+      (expression-stmt (position 21:5 21:21)
+        (invocation (position 21:5 21:20) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:19) res (position 21:16 21:19))))))))

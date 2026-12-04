@@ -1,142 +1,150 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Details
-    (record-type
-      (field arithmetic
-        (value-type int))
-      (field bitwise
-        (value-type int))
-      (field logic
-        (value-type boolean))
-      (field label
-        (value-type string))
-      (field numbers
-        (array-type
-          (value-type int) dimensions: 1 ([])))
-      (field converted
-        (value-type float))
-      (field fraction
-        (value-type decimal))))
-  (const BASE (
-    (value-type int)) (
-    (literal 10)))
-  (annotation details
-    (user-defined-type Details)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 27:4) Details (position 19:6 19:13)
+    (record-type (position 19:14 27:3)
+      (field (position 20:5 20:20) arithmetic
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:17) bitwise
+        (value-type (position 21:5 21:8) int))
+      (field (position 22:5 22:19) logic
+        (value-type (position 22:5 22:12) boolean))
+      (field (position 23:5 23:18) label
+        (value-type (position 23:5 23:11) string))
+      (field (position 24:5 24:19) numbers
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([])))
+      (field (position 25:5 25:21) converted
+        (value-type (position 25:5 25:10) float))
+      (field (position 26:5 26:22) fraction
+        (value-type (position 26:5 26:12) decimal))))
+  (const (position 29:1 29:21) BASE (position 29:11 29:15) (
+    (value-type (position 29:7 29:10) int)) (
+    (literal (position 29:18 29:20) 10)))
+  (annotation (position 31:1 31:36) details (position 31:20 31:27)
+    (user-defined-type (position 31:12 31:19) Details (position 31:12 31:19))
     (attach-point type))
-  (type-definition Target
-    (annotation-attachment details
-      (mapping-constructor-expr
-        (key-value
-          (literal arithmetic)
-          (binary-expr -
-            (binary-expr *
-              (group-expr
-                (binary-expr +
-                  (simple-var-ref BASE)
-                  (literal 2)))
-              (literal 3))
-            (literal 1)))
-        (key-value
-          (literal bitwise)
-          (binary-expr <<
-            (group-expr
-              (binary-expr &
-                (group-expr
-                  (unary-expr ~
-                    (simple-var-ref BASE)))
-                (literal 15)))
-            (literal 1)))
-        (key-value
-          (literal logic)
-          (binary-expr &&
-            (unary-expr !
-              (group-expr
-                (binary-expr <
-                  (simple-var-ref BASE)
-                  (literal 5))))
-            (binary-expr ==
-              (simple-var-ref BASE)
-              (literal 10))))
-        (key-value
-          (literal label)
-          (string-template-literal
+  (type-definition (position 33:1 44:4) Target (position 42:6 42:12)
+    (annotation-attachment (position 33:1 41:2) details (position 33:2 33:9)
+      (mapping-constructor-expr (position 33:10 41:2)
+        (key-value (position 34:5 34:35)
+          (key (position 34:5 34:15)
+            (literal (position 34:5 34:15) arithmetic))
+          (binary-expr (position 34:17 34:35) -
+            (binary-expr (position 34:17 34:31) *
+              (group-expr (position 34:17 34:27)
+                (binary-expr (position 34:18 34:26) +
+                  (simple-var-ref (position 34:18 34:22) BASE (position 34:18 34:22))
+                  (literal (position 34:25 34:26) 2)))
+              (literal (position 34:30 34:31) 3))
+            (literal (position 34:34 34:35) 1)))
+        (key-value (position 35:5 35:33)
+          (key (position 35:5 35:12)
+            (literal (position 35:5 35:12) bitwise))
+          (binary-expr (position 35:14 35:33) <<
+            (group-expr (position 35:14 35:28)
+              (binary-expr (position 35:15 35:27) &
+                (group-expr (position 35:15 35:22)
+                  (unary-expr (position 35:16 35:21) ~
+                    (simple-var-ref (position 35:17 35:21) BASE (position 35:17 35:21))))
+                (literal (position 35:25 35:27) 15)))
+            (literal (position 35:32 35:33) 1)))
+        (key-value (position 36:5 36:37)
+          (key (position 36:5 36:10)
+            (literal (position 36:5 36:10) logic))
+          (binary-expr (position 36:12 36:37) &&
+            (unary-expr (position 36:12 36:23) !
+              (group-expr (position 36:13 36:23)
+                (binary-expr (position 36:14 36:22) <
+                  (simple-var-ref (position 36:14 36:18) BASE (position 36:14 36:18))
+                  (literal (position 36:21 36:22) 5))))
+            (binary-expr (position 36:27 36:37) ==
+              (simple-var-ref (position 36:27 36:31) BASE (position 36:27 36:31))
+              (literal (position 36:35 36:37) 10))))
+        (key-value (position 37:5 37:38)
+          (key (position 37:5 37:10)
+            (literal (position 37:5 37:10) label))
+          (string-template-literal (position 37:12 37:38)
             (template-string "value-")
-            (binary-expr +
-              (simple-var-ref BASE)
-              (literal 2))
+            (binary-expr (position 37:28 37:36) +
+              (simple-var-ref (position 37:28 37:32) BASE (position 37:28 37:32))
+              (literal (position 37:35 37:36) 2))
             (template-string "")))
-        (key-value
-          (literal numbers)
-          (list-constructor-expr
-            (simple-var-ref BASE)
-            (list-constructor-expr
-              (binary-expr +
-                (simple-var-ref BASE)
-                (literal 1))
-              (unary-expr -
-                (literal 3)))))
-        (key-value
-          (literal converted)
-          (type-conversion-expr
-            (group-expr
-              (binary-expr +
-                (simple-var-ref BASE)
-                (literal 2)))
-            (value-type float)))
-        (key-value
-          (literal fraction)
-          (binary-expr /
-            (type-conversion-expr
-              (simple-var-ref BASE)
-              (value-type decimal))
-            (literal 4)))))
-    (record-type
-      (field id
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable value (type
-          (union-type
-            (user-defined-type Details)
-            (value-type null))) (expr
-          (annot-access-expr details
-            (simple-var-ref Target)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref value)
-          (user-defined-type Details))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access arithmetic
-                (simple-var-ref value)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access bitwise
-                (simple-var-ref value)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access logic
-                (simple-var-ref value)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access label
-                (simple-var-ref value)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (field-based-access numbers
-                  (simple-var-ref value))
-                (literal 1)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access converted
-                (simple-var-ref value)))))
-          (expression-stmt
-            (invocation io println (
-              (field-based-access fraction
-                (simple-var-ref value)))))) ())
-      (block-stmt))))
+        (key-value (position 38:5 38:39)
+          (key (position 38:5 38:12)
+            (literal (position 38:5 38:12) numbers))
+          (list-constructor-expr (position 38:14 38:39)
+            (simple-var-ref (position 38:15 38:19) BASE (position 38:15 38:19))
+            (list-constructor-expr (position 38:24 38:38)
+              (binary-expr (position 38:25 38:33) +
+                (simple-var-ref (position 38:25 38:29) BASE (position 38:25 38:29))
+                (literal (position 38:32 38:33) 1))
+              (unary-expr (position 38:35 38:37) -
+                (literal (position 38:36 38:37) 3)))))
+        (key-value (position 39:5 39:33)
+          (key (position 39:5 39:14)
+            (literal (position 39:5 39:14) converted))
+          (type-conversion-expr (position 39:16 39:33)
+            (group-expr (position 39:23 39:33)
+              (binary-expr (position 39:24 39:32) +
+                (simple-var-ref (position 39:24 39:28) BASE (position 39:24 39:28))
+                (literal (position 39:31 39:32) 2)))
+            (value-type (position 39:17 39:22) float)))
+        (key-value (position 40:5 40:32)
+          (key (position 40:5 40:13)
+            (literal (position 40:5 40:13) fraction))
+          (binary-expr (position 40:15 40:32) /
+            (type-conversion-expr (position 40:15 40:28)
+              (simple-var-ref (position 40:24 40:28) BASE (position 40:24 40:28))
+              (value-type (position 40:16 40:23) decimal))
+            (literal (position 40:31 40:32) 4)))))
+    (record-type (position 42:13 44:3)
+      (field (position 43:5 43:15) id
+        (value-type (position 43:5 43:11) string))))
+  (function (position 46:1 57:2) main (position 46:17 46:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 46:24 57:2)
+      (var-def (position 47:5 47:38)
+        (variable (position 47:5 47:38) value (position 47:14 47:19) (type
+          (union-type (position 47:5 47:13)
+            (user-defined-type (position 47:5 47:12) Details (position 47:5 47:12))
+            (value-type (position 47:12 47:13) null))) (expr
+          (annot-access-expr (position 47:22 47:37) details (position 47:30 47:37)
+            (simple-var-ref (position 47:22 47:28) Target (position 47:22 47:28))))))
+      (if (position 48:5 56:6)
+        (type-test-expr is (position 48:8 48:24)
+          (simple-var-ref (position 48:8 48:13) value (position 48:8 48:13))
+          (user-defined-type (position 48:17 48:24) Details (position 48:17 48:24)))
+        (block-stmt (position 48:25 56:6)
+          (expression-stmt (position 49:9 49:38)
+            (invocation (position 49:9 49:37) io (position 49:9 49:11) println (position 49:12 49:19) (
+              (field-based-access (position 49:20 49:36) arithmetic (position 49:26 49:36)
+                (simple-var-ref (position 49:20 49:25) value (position 49:20 49:25))))))
+          (expression-stmt (position 50:9 50:35)
+            (invocation (position 50:9 50:34) io (position 50:9 50:11) println (position 50:12 50:19) (
+              (field-based-access (position 50:20 50:33) bitwise (position 50:26 50:33)
+                (simple-var-ref (position 50:20 50:25) value (position 50:20 50:25))))))
+          (expression-stmt (position 51:9 51:33)
+            (invocation (position 51:9 51:32) io (position 51:9 51:11) println (position 51:12 51:19) (
+              (field-based-access (position 51:20 51:31) logic (position 51:26 51:31)
+                (simple-var-ref (position 51:20 51:25) value (position 51:20 51:25))))))
+          (expression-stmt (position 52:9 52:33)
+            (invocation (position 52:9 52:32) io (position 52:9 52:11) println (position 52:12 52:19) (
+              (field-based-access (position 52:20 52:31) label (position 52:26 52:31)
+                (simple-var-ref (position 52:20 52:25) value (position 52:20 52:25))))))
+          (expression-stmt (position 53:9 53:38)
+            (invocation (position 53:9 53:37) io (position 53:9 53:11) println (position 53:12 53:19) (
+              (index-based-access (position 53:20 53:36)
+                (field-based-access (position 53:20 53:33) numbers (position 53:26 53:33)
+                  (simple-var-ref (position 53:20 53:25) value (position 53:20 53:25)))
+                (literal (position 53:34 53:35) 1)))))
+          (expression-stmt (position 54:9 54:37)
+            (invocation (position 54:9 54:36) io (position 54:9 54:11) println (position 54:12 54:19) (
+              (field-based-access (position 54:20 54:35) converted (position 54:26 54:35)
+                (simple-var-ref (position 54:20 54:25) value (position 54:20 54:25))))))
+          (expression-stmt (position 55:9 55:36)
+            (invocation (position 55:9 55:35) io (position 55:9 55:11) println (position 55:12 55:19) (
+              (field-based-access (position 55:20 55:34) fraction (position 55:26 55:34)
+                (simple-var-ref (position 55:20 55:25) value (position 55:20 55:25))))))) ())
+      (block-stmt (position 48:5 57:2)))))

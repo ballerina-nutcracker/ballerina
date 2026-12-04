@@ -1,89 +1,92 @@
 (File
   (open
     (bb0 () ()
-      (var-def
-        (variable _ (type
-          (value-type string)) (expr
-          (simple-var-ref accessMode))))
-      (return
-        (literal true))
+      (var-def (position 28:9 28:31)
+        (variable (position 28:9 28:31) _ (position 28:16 28:17) (type
+          (value-type (position 28:9 28:15) string)) (expr
+          (simple-var-ref (position 28:20 28:30) accessMode (position 28:20 28:30)))))
+      (return (position 29:9 29:21)
+        (literal (position 29:16 29:20) true))
     )
   )
 )
 (add
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 75:5 75:18)
+      (binary-expr (position 75:12 75:17) +
+        (simple-var-ref (position 75:12 75:13) x (position 75:12 75:13))
+        (simple-var-ref (position 75:16 75:17) y (position 75:16 75:17))))
   )
 )
 (foo
   (bb0 () (bb1)
-    (type-test-expr is
-      (simple-var-ref example)
-      (error-type))
+    (type-test-expr is (position 80:8 80:25)
+      (simple-var-ref (position 80:8 80:16) example (position 80:8 80:16))
+      (error-type (position 80:20 80:25)))
   )
   (bb1 (bb0) (bb2))
   (bb2 (bb1) ())
 )
 (foo_unicode
   (bb0 () (bb1)
-    (type-test-expr is
-      (simple-var-ref foo_\u{2345}\u{0376})
-      (error-type))
+    (type-test-expr is (position 86:8 86:38)
+      (simple-var-ref (position 86:8 86:29) foo_\u{2345}\u{0376} (position 86:8 86:29))
+      (error-type (position 86:33 86:38)))
   )
   (bb1 (bb0) (bb2))
   (bb2 (bb1) ())
 )
 (getX
   (bb0 () ()
-    (return
-      (literal ))
+    (return (position 46:5 46:15)
+      (literal (position 46:12 46:14) ))
   )
 )
 (insert
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (union-type
-            (value-type string)
-            (value-type int))
-          (value-type float))) (expr
-        (simple-var-ref anUnion))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref anInt))))
-    (var-def
-      (variable _ (type
-        (array-type
-          (value-type string) dimensions: 1 ([]))) (expr
-        (simple-var-ref rest))))
+    (var-def (position 38:5 38:34)
+      (variable (position 38:5 38:34) _ (position 38:22 38:23) (type
+        (union-type (position 38:5 38:21)
+          (union-type (position 38:5 38:15)
+            (value-type (position 38:5 38:11) string)
+            (value-type (position 38:12 38:15) int))
+          (value-type (position 38:16 38:21) float))) (expr
+        (simple-var-ref (position 38:26 38:33) anUnion (position 38:26 38:33)))))
+    (var-def (position 39:5 39:19)
+      (variable (position 39:5 39:19) _ (position 39:9 39:10) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (simple-var-ref (position 39:13 39:18) anInt (position 39:13 39:18)))))
+    (var-def (position 40:5 40:23)
+      (variable (position 40:5 40:23) _ (position 40:14 40:15) (type
+        (array-type (position 40:5 40:13)
+          (value-type (position 40:5 40:11) string) dimensions: 1 ([]))) (expr
+        (simple-var-ref (position 40:18 40:22) rest (position 40:18 40:22)))))
   )
 )
 (searchPeople
   (bb0 () ()
-    (return
-      (list-constructor-expr
-        (literal )
-        (literal 1)
-        (literal 1)))
+    (return (position 60:5 60:25)
+      (list-constructor-expr (position 60:12 60:24)
+        (literal (position 60:13 60:15) )
+        (literal (position 60:17 60:18) 1)
+        (literal (position 60:20 60:23) 1)))
   )
 )
 (updatePeople
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (tuple-type
-          (value-type string)
-          (value-type int)
-          (value-type float))) (expr
-        (simple-var-ref aTuple))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (simple-var-ref anInt))))
+    (var-def (position 53:5 53:37)
+      (variable (position 53:5 53:37) _ (position 53:26 53:27) (type
+        (tuple-type (position 53:5 53:25)
+          (member (position 53:6 53:12)
+            (value-type (position 53:6 53:12) string))
+          (member (position 53:14 53:17)
+            (value-type (position 53:14 53:17) int))
+          (member (position 53:19 53:24)
+            (value-type (position 53:19 53:24) float)))) (expr
+        (simple-var-ref (position 53:30 53:36) aTuple (position 53:30 53:36)))))
+    (var-def (position 54:5 54:19)
+      (variable (position 54:5 54:19) _ (position 54:9 54:10) (type
+        (value-type (position 54:5 54:8) int)) (expr
+        (simple-var-ref (position 54:13 54:18) anInt (position 54:13 54:18)))))
   )
 )

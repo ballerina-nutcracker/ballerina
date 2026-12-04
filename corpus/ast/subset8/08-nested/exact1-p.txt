@@ -1,54 +1,57 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (type-definition R
-    (record-type
-      (field x
-        (array-type
-          (value-type int) dimensions: 1 ([])))
-      (field y
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type null)) dimensions: 1 ([])))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (list-constructor-expr))
-            (key-value
-              (literal y)
-              (list-constructor-expr))))))
-      (var-def
-        (variable k (type
-          (value-type string)) (expr
-          (literal x))))
-      (var-def
-        (variable xy (type
-          (union-type
-            (array-type
-              (value-type int) dimensions: 1 ([]))
-            (union-type
-              (array-type
-                (union-type
-                  (value-type int)
-                  (value-type null)) dimensions: 1 ([]))
-              (value-type null)))) (expr
-          (index-based-access
-            (simple-var-ref r)
-            (simple-var-ref k)))))
-      (if
-        (binary-expr !=
-          (simple-var-ref xy)
-          (literal <nil>))
-        (block-stmt
-          (assignment
-            (index-based-access
-              (simple-var-ref xy)
-              (literal 0))
-            (literal <nil>))) ())
-      (block-stmt))))
+  (type-definition (position 17:1 20:4) R (position 17:6 17:7)
+    (record-type (position 17:8 20:3)
+      (field (position 18:5 18:13) x
+        (array-type (position 18:5 18:10)
+          (value-type (position 18:5 18:8) int) dimensions: 1 ([])))
+      (field (position 19:5 19:14) y
+        (array-type (position 19:5 19:11)
+          (union-type (position 19:5 19:9)
+            (value-type (position 19:5 19:8) int)
+            (value-type (position 19:8 19:9) null)) dimensions: 1 ([])))))
+  (function (position 22:1 29:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 29:2)
+      (var-def (position 23:5 23:26)
+        (variable (position 23:5 23:26) r (position 23:7 23:8) (type
+          (user-defined-type (position 23:5 23:6) R (position 23:5 23:6))) (expr
+          (mapping-constructor-expr (position 23:11 23:25)
+            (key-value (position 23:12 23:17)
+              (key (position 23:12 23:13)
+                (literal (position 23:12 23:13) x))
+              (list-constructor-expr (position 23:15 23:17)))
+            (key-value (position 23:19 23:24)
+              (key (position 23:19 23:20)
+                (literal (position 23:19 23:20) y))
+              (list-constructor-expr (position 23:22 23:24)))))))
+      (var-def (position 24:5 24:20)
+        (variable (position 24:5 24:20) k (position 24:12 24:13) (type
+          (value-type (position 24:5 24:11) string)) (expr
+          (literal (position 24:16 24:19) x))))
+      (var-def (position 25:5 25:29)
+        (variable (position 25:5 25:29) xy (position 25:19 25:21) (type
+          (union-type (position 25:5 25:18)
+            (array-type (position 25:5 25:10)
+              (value-type (position 25:5 25:8) int) dimensions: 1 ([]))
+            (union-type (position 25:11 25:18)
+              (array-type (position 25:11 25:17)
+                (union-type (position 25:11 25:15)
+                  (value-type (position 25:11 25:14) int)
+                  (value-type (position 25:14 25:15) null)) dimensions: 1 ([]))
+              (value-type (position 25:17 25:18) null)))) (expr
+          (index-based-access (position 25:24 25:28)
+            (simple-var-ref (position 25:24 25:25) r (position 25:24 25:25))
+            (simple-var-ref (position 25:26 25:27) k (position 25:26 25:27))))))
+      (if (position 26:5 28:6)
+        (binary-expr (position 26:8 26:16) !=
+          (simple-var-ref (position 26:8 26:10) xy (position 26:8 26:10))
+          (literal (position 26:14 26:16) <nil>))
+        (block-stmt (position 26:17 28:6)
+          (assignment (position 27:9 27:20)
+            (index-based-access (position 27:9 27:14)
+              (simple-var-ref (position 27:9 27:11) xy (position 27:9 27:11))
+              (literal (position 27:12 27:13) 0))
+            (literal (position 27:17 27:19) <nil>))) ())
+      (block-stmt (position 26:5 29:2)))))

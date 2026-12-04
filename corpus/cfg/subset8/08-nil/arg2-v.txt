@@ -1,26 +1,26 @@
 (explode
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (user-defined-type Nothing)) (expr
-        (simple-var-ref n))))
-    (return
-      (literal 42))
+    (var-def (position 30:5 30:19)
+      (variable (position 30:5 30:19) _ (position 30:13 30:14) (type
+        (user-defined-type (position 30:5 30:12) Nothing (position 30:5 30:12))) (expr
+        (simple-var-ref (position 30:17 30:18) n (position 30:17 30:18)))))
+    (return (position 31:5 31:15)
+      (literal (position 31:12 31:14) 42))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (user-defined-type Nothing)) (expr
-        (literal <nil>))))
-    (var-def
-      (variable e (type
-        (user-defined-type Everything)) (expr
-        (invocation explode (
-          (simple-var-ref n))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e))))
+    (var-def (position 24:5 24:20)
+      (variable (position 24:5 24:20) n (position 24:13 24:14) (type
+        (user-defined-type (position 24:5 24:12) Nothing (position 24:5 24:12))) (expr
+        (literal (position 24:17 24:19) <nil>))))
+    (var-def (position 25:5 25:31)
+      (variable (position 25:5 25:31) e (position 25:16 25:17) (type
+        (user-defined-type (position 25:5 25:15) Everything (position 25:5 25:15))) (expr
+        (invocation (position 25:20 25:30) explode (position 25:20 25:27) (
+          (simple-var-ref (position 25:28 25:29) n (position 25:28 25:29)))))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:17) e (position 26:16 26:17)))))
   )
 )

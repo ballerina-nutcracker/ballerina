@@ -1,24 +1,24 @@
 (main
   (bb0 () (bb1 bb2)
-    (binary-expr ==
-      (binary-expr /
-        (literal 0)
-        (literal 0))
-      (binary-expr /
-        (unary-expr -
-          (literal 0))
-        (literal 0)))
+    (binary-expr (position 22:8 22:31) ==
+      (binary-expr (position 22:8 22:17) /
+        (literal (position 22:8 22:11) 0)
+        (literal (position 22:14 22:17) 0))
+      (binary-expr (position 22:21 22:31) /
+        (unary-expr (position 22:21 22:25) -
+          (literal (position 22:22 22:25) 0))
+        (literal (position 22:28 22:31) 0)))
   )
   (bb1 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal same))))
-    (return
-      (literal <nil>))
+    (expression-stmt (position 23:9 23:28)
+      (invocation (position 23:9 23:27) io (position 23:9 23:11) println (position 23:12 23:19) (
+        (literal (position 23:20 23:26) same))))
+    (return (position 24:9 24:16)
+      (literal (position 24:9 24:16) <nil>))
   )
   (bb2 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal impossible))))
+    (expression-stmt (position 26:5 26:30)
+      (invocation (position 26:5 26:29) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (literal (position 26:16 26:28) impossible))))
   )
 )

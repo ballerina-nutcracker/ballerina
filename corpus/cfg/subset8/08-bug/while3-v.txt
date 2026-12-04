@@ -1,33 +1,33 @@
 (f
   (bb0 () (bb1))
   (bb1 (bb0) (bb2)
-    (literal true)
+    (literal (position 25:11 25:15) true)
   )
   (bb2 (bb1) (bb4 bb5)
-    (simple-var-ref b)
+    (simple-var-ref (position 26:12 26:13) b (position 26:12 26:13))
   )
   (bb3 (bb4) ())
   (bb4 (bb2) (bb3)
-    (expression-stmt
-      (invocation io println (
-        (literal b))))
-    (break)
+    (expression-stmt (position 27:13 27:29)
+      (invocation (position 27:13 27:28) io (position 27:13 27:15) println (position 27:16 27:23) (
+        (literal (position 27:24 27:27) b))))
+    (break (position 28:13 28:19))
   )
   (bb5 (bb2) ()
-    (expression-stmt
-      (invocation io println (
-        (literal r))))
-    (return
-      (literal <nil>))
+    (expression-stmt (position 31:13 31:29)
+      (invocation (position 31:13 31:28) io (position 31:13 31:15) println (position 31:16 31:23) (
+        (literal (position 31:24 31:27) r))))
+    (return (position 32:13 32:20)
+      (literal (position 32:13 32:20) <nil>))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation f (
-        (literal true))))
-    (expression-stmt
-      (invocation f (
-        (literal false))))
+    (expression-stmt (position 20:5 20:13)
+      (invocation (position 20:5 20:12) f (position 20:5 20:6) (
+        (literal (position 20:7 20:11) true))))
+    (expression-stmt (position 21:5 21:14)
+      (invocation (position 21:5 21:13) f (position 21:5 21:6) (
+        (literal (position 21:7 21:12) false))))
   )
 )

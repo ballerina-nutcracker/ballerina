@@ -1,23 +1,25 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable value (type
-    (value-type int)))
-  (variable flag (type
-    (value-type boolean)) (expr
-    (literal false)))
-  (function init () (
-    (value-type null))
-    (block-function-body
-      (if
-        (simple-var-ref flag)
-        (block-stmt
-          (assignment
-            (simple-var-ref value)
-            (literal 1))) (
-        (block-stmt
-          (panic
-            (error-constructor-expr (
-              (literal cannot initialize)))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body)))
+  (variable (position 18:1 18:17) value (position 18:11 18:16) (type
+    (value-type (position 18:7 18:10) int)))
+  (variable (position 19:1 19:22) flag (position 19:9 19:13) (type
+    (value-type (position 19:1 19:8) boolean)) (expr
+    (literal (position 19:16 19:21) false)))
+  (function (position 21:1 27:2) init (position 21:10 21:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:17 27:2)
+      (if (position 22:5 26:6)
+        (simple-var-ref (position 22:8 22:12) flag (position 22:8 22:12))
+        (block-stmt (position 22:13 24:6)
+          (assignment (position 23:9 23:19)
+            (simple-var-ref (position 23:9 23:14) value (position 23:9 23:14))
+            (literal (position 23:17 23:18) 1))) (
+        (block-stmt (position 24:12 26:6)
+          (panic (position 25:9 25:42)
+            (error-constructor-expr (position 25:15 25:41) (
+              (literal (position 25:21 25:40) cannot initialize)))))))))
+  (function (position 29:1 30:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 30:2))))

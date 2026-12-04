@@ -1,19 +1,21 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (user-defined-type int Signed8)) (expr
-          (type-conversion-expr
-            (invocation foo ())
-            (user-defined-type int Signed8)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))))
-  (function foo () (
-    (value-type int))
-    (block-function-body
-      (return
-        (literal 300)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:40)
+        (variable (position 20:5 20:40) a (position 20:17 20:18) (type
+          (user-defined-type (position 20:5 20:16) int (position 20:5 20:8) Signed8 (position 20:9 20:16))) (expr
+          (type-conversion-expr (position 20:21 20:39)
+            (invocation (position 20:34 20:39) foo (position 20:34 20:37) ())
+            (user-defined-type (position 20:22 20:33) int (position 20:22 20:25) Signed8 (position 20:26 20:33))))))
+      (expression-stmt (position 21:5 21:19)
+        (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:17) a (position 21:16 21:17)))))))
+  (function (position 24:1 26:2) foo (position 24:10 24:13) () (
+    (return-type-desc (position 24:24 24:27)
+      (value-type (position 24:24 24:27) int)))
+    (block-function-body (position 24:28 26:2)
+      (return (position 25:5 25:16)
+        (literal (position 25:12 25:15) 300)))))

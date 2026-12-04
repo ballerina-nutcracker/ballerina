@@ -1,31 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field next
-        (union-type
-          (user-defined-type R)
-          (value-type null))
-        (mapping-constructor-expr
-          (key-value
-            (literal next)
-            (literal <nil>))))))
-  (const C (
-    (user-defined-type R)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref r)
-            (simple-var-ref C))))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 17:1 17:43) R (position 17:6 17:7)
+    (record-type (position 17:8 17:42)
+      (field (position 17:18 17:39) next
+        (union-type (position 17:18 17:20)
+          (user-defined-type (position 17:18 17:19) R (position 17:18 17:19))
+          (value-type (position 17:19 17:20) null))
+        (mapping-constructor-expr (position 17:28 17:38)
+          (key-value (position 17:29 17:37)
+            (key (position 17:29 17:33)
+              (literal (position 17:29 17:33) next))
+            (literal (position 17:35 17:37) <nil>))))))
+  (const (position 18:1 18:16) C (position 18:9 18:10) (
+    (user-defined-type (position 18:7 18:8) R (position 18:7 18:8))) (
+    (mapping-constructor-expr (position 18:13 18:15))))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (var-def (position 20:5 20:14)
+        (variable (position 20:5 20:14) r (position 20:7 20:8) (type
+          (user-defined-type (position 20:5 20:6) R (position 20:5 20:6))) (expr
+          (mapping-constructor-expr (position 20:11 20:13)))))
+      (expression-stmt (position 21:5 21:19)
+        (invocation (position 21:5 21:18) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:17) r (position 21:16 21:17)))))
+      (expression-stmt (position 22:5 22:24)
+        (invocation (position 22:5 22:23) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:22) ==
+            (simple-var-ref (position 22:16 22:17) r (position 22:16 22:17))
+            (simple-var-ref (position 22:21 22:22) C (position 22:21 22:22)))))))))

@@ -1,21 +1,21 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable ta (type
-        (constrained-type
-          (value-type typedesc)
-          (value-type anydata))) (expr
-        (typedesc-expr
-          (value-type int)))))
-    (var-def
-      (variable _ (type
-        (constrained-type
-          (value-type typedesc)
-          (value-type string))) (expr
-        (type-conversion-expr
-          (simple-var-ref ta)
-          (constrained-type
-            (value-type typedesc)
-            (value-type string))))))
+    (var-def (position 18:5 18:32)
+      (variable (position 18:5 18:32) ta (position 18:23 18:25) (type
+        (constrained-type (position 18:5 18:22)
+          (value-type (position 18:5 18:22) typedesc)
+          (value-type (position 18:14 18:21) anydata))) (expr
+        (typedesc-expr (position 18:28 18:31)
+          (value-type (position 18:28 18:31) int)))))
+    (var-def (position 19:5 19:47)
+      (variable (position 19:5 19:47) _ (position 19:22 19:23) (type
+        (constrained-type (position 19:5 19:21)
+          (value-type (position 19:5 19:21) typedesc)
+          (value-type (position 19:14 19:20) string))) (expr
+        (type-conversion-expr (position 19:26 19:46)
+          (simple-var-ref (position 19:44 19:46) ta (position 19:44 19:46))
+          (constrained-type (position 19:27 19:43)
+            (value-type (position 19:27 19:43) typedesc)
+            (value-type (position 19:36 19:42) string))))))
   )
 )

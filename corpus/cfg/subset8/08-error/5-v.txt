@@ -1,26 +1,26 @@
 (bar
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref err))))
+    (expression-stmt (position 30:5 30:21)
+      (invocation (position 30:5 30:20) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:19) err (position 30:16 30:19)))))
   )
 )
 (foo
   (bb0 () ()
-    (return
-      (error-constructor-expr (
-        (simple-var-ref s))))
+    (return (position 26:5 26:21)
+      (error-constructor-expr (position 26:12 26:20) (
+        (simple-var-ref (position 26:18 26:19) s (position 26:18 26:19)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal help))))))
-    (expression-stmt
-      (invocation bar (
-        (error-constructor-expr (
-          (literal bad))))))
+    (expression-stmt (position 21:5 21:29)
+      (invocation (position 21:5 21:28) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (invocation (position 21:16 21:27) foo (position 21:16 21:19) (
+          (literal (position 21:20 21:26) help))))))
+    (expression-stmt (position 22:5 22:23)
+      (invocation (position 22:5 22:22) bar (position 22:5 22:8) (
+        (error-constructor-expr (position 22:9 22:21) (
+          (literal (position 22:15 22:20) bad))))))
   )
 )

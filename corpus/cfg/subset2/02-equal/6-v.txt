@@ -1,67 +1,67 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (invocation mkInt (
-            (literal 2)))
-          (invocation mkBoolean (
-            (literal true)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (invocation mkInt (
-            (literal 0)))
-          (invocation mkBoolean (
-            (literal false)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (invocation mkBoolean (
-            (literal true)))
-          (invocation mkInt (
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (literal false)
-          (invocation mkInt (
-            (literal 0)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal 1)
-          (invocation mkBoolean (
-            (literal true)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (literal 0)
-          (invocation mkBoolean (
-            (literal false)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ===
-          (literal true)
-          (invocation mkInt (
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr !==
-          (literal false)
-          (invocation mkInt (
-            (literal 0)))))))
+    (expression-stmt (position 21:5 21:46)
+      (invocation (position 21:5 21:45) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (binary-expr (position 21:16 21:44) ===
+          (invocation (position 21:16 21:24) mkInt (position 21:16 21:21) (
+            (literal (position 21:22 21:23) 2)))
+          (invocation (position 21:29 21:44) mkBoolean (position 21:29 21:38) (
+            (literal (position 21:39 21:43) true)))))))
+    (expression-stmt (position 22:5 22:47)
+      (invocation (position 22:5 22:46) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (binary-expr (position 22:16 22:45) !==
+          (invocation (position 22:16 22:24) mkInt (position 22:16 22:21) (
+            (literal (position 22:22 22:23) 0)))
+          (invocation (position 22:29 22:45) mkBoolean (position 22:29 22:38) (
+            (literal (position 22:39 22:44) false)))))))
+    (expression-stmt (position 23:5 23:46)
+      (invocation (position 23:5 23:45) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:44) ===
+          (invocation (position 23:16 23:31) mkBoolean (position 23:16 23:25) (
+            (literal (position 23:26 23:30) true)))
+          (invocation (position 23:36 23:44) mkInt (position 23:36 23:41) (
+            (literal (position 23:42 23:43) 1)))))))
+    (expression-stmt (position 24:5 24:36)
+      (invocation (position 24:5 24:35) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:34) !==
+          (literal (position 24:16 24:21) false)
+          (invocation (position 24:26 24:34) mkInt (position 24:26 24:31) (
+            (literal (position 24:32 24:33) 0)))))))
+    (expression-stmt (position 25:5 25:39)
+      (invocation (position 25:5 25:38) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:37) ===
+          (literal (position 25:16 25:17) 1)
+          (invocation (position 25:22 25:37) mkBoolean (position 25:22 25:31) (
+            (literal (position 25:32 25:36) true)))))))
+    (expression-stmt (position 26:5 26:40)
+      (invocation (position 26:5 26:39) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:38) !==
+          (literal (position 26:16 26:17) 0)
+          (invocation (position 26:22 26:38) mkBoolean (position 26:22 26:31) (
+            (literal (position 26:32 26:37) false)))))))
+    (expression-stmt (position 27:5 27:35)
+      (invocation (position 27:5 27:34) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:33) ===
+          (literal (position 27:16 27:20) true)
+          (invocation (position 27:25 27:33) mkInt (position 27:25 27:30) (
+            (literal (position 27:31 27:32) 1)))))))
+    (expression-stmt (position 28:5 28:36)
+      (invocation (position 28:5 28:35) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:34) !==
+          (literal (position 28:16 28:21) false)
+          (invocation (position 28:26 28:34) mkInt (position 28:26 28:31) (
+            (literal (position 28:32 28:33) 0)))))))
   )
 )
 (mkBoolean
   (bb0 () ()
-    (return
-      (simple-var-ref b))
+    (return (position 36:5 36:14)
+      (simple-var-ref (position 36:12 36:13) b (position 36:12 36:13)))
   )
 )
 (mkInt
   (bb0 () ()
-    (return
-      (simple-var-ref n))
+    (return (position 32:5 32:14)
+      (simple-var-ref (position 32:12 32:13) n (position 32:12 32:13)))
   )
 )

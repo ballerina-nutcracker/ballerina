@@ -30,59 +30,62 @@ function valid() {}
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 1:1 28:1) foo () (
-    (value-type (position <built-in>) null))
+  (function (position 1:1 28:1) foo (position 17:10 17:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
     (block-function-body (position 17:16 28:1)
       (assignment (position 18:1 19:1)
-        (simple-var-ref (position 18:1 18:7) x)
-        (optional-field-based-access (position 18:9 18:18) (bad-identifier)
-          (simple-var-ref (position 18:9 18:14) value)))
+        (simple-var-ref (position 18:1 18:7) x (position 18:1 18:7))
+        (optional-field-based-access (position 18:9 18:18) (bad-identifier) (position 18:16 18:18)
+          (simple-var-ref (position 18:9 18:14) value (position 18:9 18:14))))
       (assignment (position 19:1 20:1)
-        (simple-var-ref (position 19:1 19:7) x)
-        (optional-field-based-access (position 19:9 19:21) mod:(bad-identifier)
-          (simple-var-ref (position 19:9 19:14) value)))
+        (simple-var-ref (position 19:1 19:7) x (position 19:1 19:7))
+        (optional-field-based-access (position 19:9 19:21) mod (position 19:16 19:19):(bad-identifier) (position 19:20 19:21)
+          (simple-var-ref (position 19:9 19:14) value (position 19:9 19:14))))
       (assignment (position 20:1 21:1)
-        (simple-var-ref (position 20:1 20:7) x)
-        (optional-field-based-access (position 20:9 20:22) mod:(bad-identifier)
-          (simple-var-ref (position 20:9 20:14) value)))
+        (simple-var-ref (position 20:1 20:7) x (position 20:1 20:7))
+        (optional-field-based-access (position 20:9 20:22) mod (position 20:16 20:19):(bad-identifier) (position 20:20 20:22)
+          (simple-var-ref (position 20:9 20:14) value (position 20:9 20:14))))
       (assignment (position 21:1 22:1)
-        (simple-var-ref (position 21:1 21:7) x)
-        (remote-method-call (position 21:9 21:17) (bad-identifier) expr:
-          (simple-var-ref (position 21:9 21:11) ep) ()))
+        (simple-var-ref (position 21:1 21:7) x (position 21:1 21:7))
+        (remote-method-call (position 21:9 21:17) (bad-identifier) (position 21:13 21:15) expr:
+          (simple-var-ref (position 21:9 21:11) ep (position 21:9 21:11)) ()))
       (var-def (position 22:1 23:1)
-        (variable (position 22:1 23:1) a (type
-          (user-defined-type (position 22:1 22:7) C)) (expr
+        (variable (position 22:1 23:1) a (position 22:7 22:9) (type
+          (user-defined-type (position 22:1 22:7) C (position 22:1 22:7))) (expr
           (new (position 22:11 22:21) (
-            (named-arg (position 22:15 22:20) (bad-identifier)
+            (named-arg (position 22:15 22:20) (bad-identifier) (position 22:15 22:17)
               (literal (position 22:19 22:20) 1)))))))
       (var-def (position 23:1 24:1)
-        (variable (position 23:1 24:1) b (type
-          (user-defined-type (position 23:1 23:7) C)) (expr
+        (variable (position 23:1 24:1) b (position 23:7 23:9) (type
+          (user-defined-type (position 23:1 23:7) C (position 23:1 23:7))) (expr
           (new (position 23:11 23:24)
-            (user-defined-type (position 23:15 23:16) C) (
-            (named-arg (position 23:17 23:23) (bad-identifier)
+            (user-defined-type (position 23:15 23:16) C (position 23:15 23:16)) (
+            (named-arg (position 23:17 23:23) (bad-identifier) (position 23:17 23:20)
               (literal (position 23:22 23:23) 1)))))))
       (assignment (position 24:1 25:1)
-        (simple-var-ref (position 24:1 24:7) x)
+        (simple-var-ref (position 24:1 24:7) x (position 24:1 24:7))
         (lambda (position 24:9 24:41)
-          (function (position 24:9 24:41) $anonFunc$_0 (
-            (variable (position 24:18 24:23) (bad-identifier) (type
+          (function (position 24:9 24:41) $anonFunc$_0 (position <built-in>) (
+            (variable (position 24:18 24:23) (bad-identifier) (position 24:22 24:23) (type
               (value-type (position 24:18 24:22) int)))) (
-            (value-type (position 24:33 24:37) int))
+            (return-type-desc (position 24:33 24:37)
+              (value-type (position 24:33 24:37) int)))
             (expr-function-body (position 24:37 24:41)
               (literal (position 24:40 24:41) 1)))))
       (assignment (position 25:1 26:1)
-        (simple-var-ref (position 25:1 25:7) x)
+        (simple-var-ref (position 25:1 25:7) x (position 25:1 25:7))
         (lambda (position 25:9 25:15)
-          (function (position 25:9 25:15) $anonFunc$_1 (
-            (variable (position 25:10 25:11) (bad-identifier))) ()
+          (function (position 25:9 25:15) $anonFunc$_1 (position <built-in>) (
+            (variable (position 25:10 25:11) (bad-identifier) (position 25:10 25:11))) ()
             (expr-function-body (position 25:14 25:15)
               (literal (position 25:14 25:15) 1)))))
       (assignment (position 26:1 27:1)
-        (simple-var-ref (position 26:1 26:7) x)
+        (simple-var-ref (position 26:1 26:7) x (position 26:1 26:7))
         (literal (position 26:9 26:10) 1))))
-  (function (position 28:1 29:1) valid () (
-    (value-type (position <built-in>) null))
+  (function (position 28:1 29:1) valid (position 28:10 28:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
     (block-function-body (position 28:18 29:1))))
 -- stderr --
 error[SYNTAX_ERROR]: '_' cannot be used as an identifier

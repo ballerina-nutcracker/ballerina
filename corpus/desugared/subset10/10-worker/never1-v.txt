@@ -1,38 +1,41 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (function alwaysPanics () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation lang.__internal createLatch ()))))
-      (var-def
-        (variable $desugar$1))
-      (var-def
-        (variable $desugar$2 (expr
-          (lambda
-            (function $worker:alwaysPanics:w () (
-              (value-type never))
-              (block-function-body
-                (expression-stmt
-                  (invocation lang.__internal waitOnLatch (
-                    (simple-var-ref $desugar$0))))
-                (panic
-                  (error-constructor-expr (
-                    (literal always))))))))))
-      (assignment
-        (simple-var-ref $desugar$1)
-        (start-action
-          (invocation $desugar$2 ())))
-      (expression-stmt
-        (invocation lang.__internal openLatch (
-          (simple-var-ref $desugar$0))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation alwaysPanics ()))
-      (expression-stmt
-        (invocation io println (
-          (literal worker never observed)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 20:1 24:2) alwaysPanics (position 20:10 20:22) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:25 24:2)
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 21:5 23:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$1 (position <built-in>)))
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$2 (position <built-in>) (expr
+          (lambda (position 21:5 23:6)
+            (function (position 21:5 23:6) $worker:alwaysPanics:w (position <built-in>) () (
+              (return-type-desc (position 21:22 21:27)
+                (value-type (position 21:22 21:27) never)))
+              (block-function-body (position 21:28 23:6)
+                (expression-stmt (position 21:5 23:6)
+                  (invocation (position 21:5 23:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 23:6) $desugar$0 (position <built-in>)))))
+                (panic (position 22:9 22:31)
+                  (error-constructor-expr (position 22:15 22:30) (
+                    (literal (position 22:21 22:29) always))))))))))
+      (assignment (position 21:5 23:6)
+        (simple-var-ref (position 21:5 23:6) $desugar$1 (position <built-in>))
+        (start-action (position 21:5 23:6)
+          (invocation (position 21:5 23:6) $desugar$2 (position <built-in>) ())))
+      (expression-stmt (position 21:5 23:6)
+        (invocation (position 21:5 23:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 21:5 23:6) $desugar$0 (position <built-in>)))))))
+  (function (position 26:1 29:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 29:2)
+      (expression-stmt (position 27:5 27:20)
+        (invocation (position 27:5 27:19) alwaysPanics (position 27:5 27:17) ()))
+      (expression-stmt (position 28:5 28:41)
+        (invocation (position 28:5 28:40) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (literal (position 28:16 28:39) worker never observed)))))))

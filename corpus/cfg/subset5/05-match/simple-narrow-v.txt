@@ -1,37 +1,37 @@
 (main
   (bb0 () (bb2 bb3 bb4)
-    (var-def
-      (variable a (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 10))))
-    (var-def
-      (variable value (type
-        (value-type int))))
-    (simple-var-ref a)
+    (var-def (position 19:5 19:23)
+      (variable (position 19:5 19:23) a (position 19:16 19:17) (type
+        (union-type (position 19:5 19:15)
+          (value-type (position 19:5 19:8) int)
+          (value-type (position 19:9 19:15) string))) (expr
+        (literal (position 19:20 19:22) 10))))
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) value (position 20:9 20:14) (type
+        (value-type (position 20:5 20:8) int))))
+    (simple-var-ref (position 21:11 21:12) a (position 21:11 21:12))
   )
   (bb1 (bb2 bb3 bb4) ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (expression-stmt (position 32:5 32:23)
+      (invocation (position 32:5 32:22) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:21) value (position 32:16 32:21)))))
   )
   (bb2 (bb0) (bb1)
-    (assignment
-      (simple-var-ref value)
-      (simple-var-ref a))
+    (assignment (position 23:13 23:23)
+      (simple-var-ref (position 23:13 23:18) value (position 23:13 23:18))
+      (simple-var-ref (position 23:21 23:22) a (position 23:21 23:22)))
   )
   (bb3 (bb0) (bb1)
-    (assignment
-      (simple-var-ref value)
-      (binary-expr *
-        (simple-var-ref a)
-        (literal 2)))
+    (assignment (position 26:13 26:27)
+      (simple-var-ref (position 26:13 26:18) value (position 26:13 26:18))
+      (binary-expr (position 26:21 26:26) *
+        (simple-var-ref (position 26:21 26:22) a (position 26:21 26:22))
+        (literal (position 26:25 26:26) 2)))
   )
   (bb4 (bb0) (bb1)
-    (assignment
-      (simple-var-ref value)
-      (unary-expr -
-        (literal 1)))
+    (assignment (position 29:13 29:24)
+      (simple-var-ref (position 29:13 29:18) value (position 29:13 29:18))
+      (unary-expr (position 29:21 29:23) -
+        (literal (position 29:22 29:23) 1)))
   )
 )

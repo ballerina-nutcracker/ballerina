@@ -1,60 +1,62 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition A
-    (variable x (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (literal 1)))))
-  (class-definition B
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable x (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (simple-var-ref x)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v (type
-          (value-type any)) (expr
-          (new
-            (user-defined-type B) (
-            (literal 5))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type A)))))
-      (var-def
-        (variable w (type
-          (value-type any)) (expr
-          (new
-            (user-defined-type A) ()))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref w)
-            (user-defined-type B)))))
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (type-conversion-expr
-            (simple-var-ref v)
-            (user-defined-type A)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref a)
-            (literal x))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 21:2) A (position 19:7 19:8)
+    (variable (position 20:5 20:15) x (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)))
+    (function (position 19:1 21:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 21:2)
+        (assignment (position 20:13 20:14)
+          (index-based-access (position 20:13 20:14)
+            (simple-var-ref (position 20:13 20:14) self (position <built-in>))
+            (literal (position 20:13 20:14) x))
+          (literal (position 20:13 20:14) 1)))))
+  (class-definition (position 23:1 29:2) B (position 23:7 23:8)
+    (variable (position 24:5 24:11) x (position 24:9 24:10) (type
+      (value-type (position 24:5 24:8) int)))
+    (function (position 26:5 28:6) init (position 26:14 26:18) (
+      (variable (position 26:19 26:24) x (position 26:23 26:24) (type
+        (value-type (position 26:19 26:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 26:26 28:6)
+        (assignment (position 27:9 27:20)
+          (index-based-access (position 27:9 27:15)
+            (simple-var-ref (position 27:9 27:13) self (position 27:9 27:13))
+            (literal (position 27:9 27:15) x))
+          (simple-var-ref (position 27:18 27:19) x (position 27:18 27:19))))))
+  (function (position 31:1 38:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 38:2)
+      (var-def (position 32:5 32:22)
+        (variable (position 32:5 32:22) v (position 32:9 32:10) (type
+          (value-type (position 32:5 32:8) any)) (expr
+          (new (position 32:13 32:21)
+            (user-defined-type (position 32:17 32:18) B (position 32:17 32:18)) (
+            (literal (position 32:19 32:20) 5))))))
+      (expression-stmt (position 33:5 33:24)
+        (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (type-test-expr is (position 33:16 33:22)
+            (simple-var-ref (position 33:16 33:17) v (position 33:16 33:17))
+            (user-defined-type (position 33:21 33:22) A (position 33:21 33:22))))))
+      (var-def (position 34:5 34:21)
+        (variable (position 34:5 34:21) w (position 34:9 34:10) (type
+          (value-type (position 34:5 34:8) any)) (expr
+          (new (position 34:13 34:20)
+            (user-defined-type (position 34:17 34:18) A (position 34:17 34:18)) ()))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (type-test-expr is (position 35:16 35:22)
+            (simple-var-ref (position 35:16 35:17) w (position 35:16 35:17))
+            (user-defined-type (position 35:21 35:22) B (position 35:21 35:22))))))
+      (var-def (position 36:5 36:16)
+        (variable (position 36:5 36:16) a (position 36:7 36:8) (type
+          (user-defined-type (position 36:5 36:6) A (position 36:5 36:6))) (expr
+          (type-conversion-expr (position 36:11 36:15)
+            (simple-var-ref (position 36:14 36:15) v (position 36:14 36:15))
+            (user-defined-type (position 36:12 36:13) A (position 36:12 36:13))))))
+      (expression-stmt (position 37:5 37:21)
+        (invocation (position 37:5 37:20) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (index-based-access (position 37:16 37:19)
+            (simple-var-ref (position 37:16 37:17) a (position 37:16 37:17))
+            (literal (position 37:16 37:19) x))))))))

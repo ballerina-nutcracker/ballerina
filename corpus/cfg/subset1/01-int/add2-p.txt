@@ -1,21 +1,21 @@
 (add
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref x)
-        (simple-var-ref y)))
+    (return (position 27:5 27:18)
+      (binary-expr (position 27:12 27:17) +
+        (simple-var-ref (position 27:12 27:13) x (position 27:12 27:13))
+        (simple-var-ref (position 27:16 27:17) y (position 27:16 27:17))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable INT_MAX (type
-        (value-type int)) (expr
-        (literal 9223372036854775807))))
-    (expression-stmt
-      (invocation io println (
-        (invocation add (
-          (simple-var-ref INT_MAX)
-          (literal 1))))))
+    (var-def (position 22:5 22:39)
+      (variable (position 22:5 22:39) INT_MAX (position 22:9 22:16) (type
+        (value-type (position 22:5 22:8) int)) (expr
+        (literal (position 22:19 22:38) 9223372036854775807))))
+    (expression-stmt (position 23:5 23:33)
+      (invocation (position 23:5 23:32) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (invocation (position 23:16 23:31) add (position 23:16 23:19) (
+          (simple-var-ref (position 23:20 23:27) INT_MAX (position 23:20 23:27))
+          (literal (position 23:29 23:30) 1))))))
   )
 )

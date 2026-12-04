@@ -1,137 +1,144 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition IntBox
-    (variable value (type
-      (value-type int)))
-    (function init (
-      (variable value (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref value)))))
-  (class-definition StringBox
-    (variable value (type
-      (value-type string)))
-    (function init (
-      (variable value (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (simple-var-ref value)))))
-  (class-definition IntOuter
-    (variable inner (type
-      (union-type
-        (user-defined-type IntBox)
-        (user-defined-type StringBox))))
-    (function init (
-      (variable inner (type
-        (union-type
-          (user-defined-type IntBox)
-          (user-defined-type StringBox))))
-      (variable marker (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal inner))
-          (simple-var-ref inner))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal IntOuter)))))
-  (class-definition StringOuter
-    (variable inner (type
-      (union-type
-        (user-defined-type IntBox)
-        (user-defined-type StringBox))))
-    (function init (
-      (variable inner (type
-        (union-type
-          (user-defined-type IntBox)
-          (user-defined-type StringBox))))
-      (variable marker (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal inner))
-          (simple-var-ref inner))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref marker))))))
-    (function kind () (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal StringOuter)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable o (type
-          (union-type
-            (user-defined-type IntOuter)
-            (user-defined-type StringOuter))) (expr
-          (new (
-            (new (
-              (literal 5)))
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind expr:
-            (simple-var-ref o) ()))))
-      (if
-        (type-test-expr is
-          (simple-var-ref o)
-          (user-defined-type IntOuter))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (type-test-expr is
-                (index-based-access
-                  (simple-var-ref o)
-                  (literal inner))
-                (user-defined-type IntBox)))))) ())
-      (block-stmt
-        (var-def
-          (variable s (type
-            (union-type
-              (user-defined-type IntOuter)
-              (user-defined-type StringOuter))) (expr
-            (new (
-              (new (
-                (literal five)))
-              (literal x))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation kind expr:
-              (simple-var-ref s) ()))))
-        (if
-          (type-test-expr is
-            (simple-var-ref s)
-            (user-defined-type StringOuter))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (type-test-expr is
-                  (index-based-access
-                    (simple-var-ref s)
-                    (literal inner))
-                  (user-defined-type StringBox)))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 24:2) IntBox (position 18:7 18:13)
+    (variable (position 19:5 19:15) value (position 19:9 19:14) (type
+      (value-type (position 19:5 19:8) int)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:28) value (position 21:23 21:28) (type
+        (value-type (position 21:19 21:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:30 23:6)
+        (assignment (position 22:9 22:28)
+          (index-based-access (position 22:9 22:19)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13))
+            (literal (position 22:9 22:19) value))
+          (simple-var-ref (position 22:22 22:27) value (position 22:22 22:27))))))
+  (class-definition (position 26:1 32:2) StringBox (position 26:7 26:16)
+    (variable (position 27:5 27:18) value (position 27:12 27:17) (type
+      (value-type (position 27:5 27:11) string)))
+    (function (position 29:5 31:6) init (position 29:14 29:18) (
+      (variable (position 29:19 29:31) value (position 29:26 29:31) (type
+        (value-type (position 29:19 29:25) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 29:33 31:6)
+        (assignment (position 30:9 30:28)
+          (index-based-access (position 30:9 30:19)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13))
+            (literal (position 30:9 30:19) value))
+          (simple-var-ref (position 30:22 30:27) value (position 30:22 30:27))))))
+  (class-definition (position 34:1 45:2) IntOuter (position 34:7 34:15)
+    (variable (position 35:5 35:28) inner (position 35:22 35:27) (type
+      (union-type (position 35:5 35:21)
+        (user-defined-type (position 35:5 35:11) IntBox (position 35:5 35:11))
+        (user-defined-type (position 35:12 35:21) StringBox (position 35:12 35:21)))))
+    (function (position 37:5 40:6) init (position 37:14 37:18) (
+      (variable (position 37:19 37:41) inner (position 37:36 37:41) (type
+        (union-type (position 37:19 37:35)
+          (user-defined-type (position 37:19 37:25) IntBox (position 37:19 37:25))
+          (user-defined-type (position 37:26 37:35) StringBox (position 37:26 37:35)))))
+      (variable (position 37:43 37:53) marker (position 37:47 37:53) (type
+        (value-type (position 37:43 37:46) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 37:55 40:6)
+        (assignment (position 38:9 38:28)
+          (index-based-access (position 38:9 38:19)
+            (simple-var-ref (position 38:9 38:13) self (position 38:9 38:13))
+            (literal (position 38:9 38:19) inner))
+          (simple-var-ref (position 38:22 38:27) inner (position 38:22 38:27)))
+        (var-def (position 39:9 39:24)
+          (variable (position 39:9 39:24) _ (position 39:13 39:14) (expr
+            (simple-var-ref (position 39:17 39:23) marker (position 39:17 39:23)))))))
+    (function (position 42:5 44:6) kind (position 42:14 42:18) () (
+      (return-type-desc (position 42:29 42:35)
+        (value-type (position 42:29 42:35) string)))
+      (block-function-body (position 42:36 44:6)
+        (return (position 43:9 43:27)
+          (literal (position 43:16 43:26) IntOuter)))))
+  (class-definition (position 47:1 58:2) StringOuter (position 47:7 47:18)
+    (variable (position 48:5 48:28) inner (position 48:22 48:27) (type
+      (union-type (position 48:5 48:21)
+        (user-defined-type (position 48:5 48:11) IntBox (position 48:5 48:11))
+        (user-defined-type (position 48:12 48:21) StringBox (position 48:12 48:21)))))
+    (function (position 50:5 53:6) init (position 50:14 50:18) (
+      (variable (position 50:19 50:41) inner (position 50:36 50:41) (type
+        (union-type (position 50:19 50:35)
+          (user-defined-type (position 50:19 50:25) IntBox (position 50:19 50:25))
+          (user-defined-type (position 50:26 50:35) StringBox (position 50:26 50:35)))))
+      (variable (position 50:43 50:56) marker (position 50:50 50:56) (type
+        (value-type (position 50:43 50:49) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 50:58 53:6)
+        (assignment (position 51:9 51:28)
+          (index-based-access (position 51:9 51:19)
+            (simple-var-ref (position 51:9 51:13) self (position 51:9 51:13))
+            (literal (position 51:9 51:19) inner))
+          (simple-var-ref (position 51:22 51:27) inner (position 51:22 51:27)))
+        (var-def (position 52:9 52:24)
+          (variable (position 52:9 52:24) _ (position 52:13 52:14) (expr
+            (simple-var-ref (position 52:17 52:23) marker (position 52:17 52:23)))))))
+    (function (position 55:5 57:6) kind (position 55:14 55:18) () (
+      (return-type-desc (position 55:29 55:35)
+        (value-type (position 55:29 55:35) string)))
+      (block-function-body (position 55:36 57:6)
+        (return (position 56:9 56:30)
+          (literal (position 56:16 56:29) StringOuter)))))
+  (function (position 60:1 71:2) main (position 60:17 60:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 60:24 71:2)
+      (var-def (position 61:5 61:47)
+        (variable (position 61:5 61:47) o (position 61:26 61:27) (type
+          (union-type (position 61:5 61:25)
+            (user-defined-type (position 61:5 61:13) IntOuter (position 61:5 61:13))
+            (user-defined-type (position 61:14 61:25) StringOuter (position 61:14 61:25)))) (expr
+          (new (position 61:30 61:46) (
+            (new (position 61:35 61:42) (
+              (literal (position 61:40 61:41) 5)))
+            (literal (position 61:44 61:45) 1))))))
+      (expression-stmt (position 62:5 62:26)
+        (invocation (position 62:5 62:25) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (invocation (position 62:16 62:24) kind (position 62:18 62:22) expr:
+            (simple-var-ref (position 62:16 62:17) o (position 62:16 62:17)) ()))))
+      (if (position 63:5 65:6)
+        (type-test-expr is (position 63:8 63:21)
+          (simple-var-ref (position 63:8 63:9) o (position 63:8 63:9))
+          (user-defined-type (position 63:13 63:21) IntOuter (position 63:13 63:21)))
+        (block-stmt (position 63:22 65:6)
+          (expression-stmt (position 64:9 64:39)
+            (invocation (position 64:9 64:38) io (position 64:9 64:11) println (position 64:12 64:19) (
+              (type-test-expr is (position 64:20 64:37)
+                (index-based-access (position 64:20 64:27)
+                  (simple-var-ref (position 64:20 64:21) o (position 64:20 64:21))
+                  (literal (position 64:20 64:27) inner))
+                (user-defined-type (position 64:31 64:37) IntBox (position 64:31 64:37))))))) ())
+      (block-stmt (position 66:5 71:2)
+        (var-def (position 66:5 66:54)
+          (variable (position 66:5 66:54) s (position 66:26 66:27) (type
+            (union-type (position 66:5 66:25)
+              (user-defined-type (position 66:5 66:13) IntOuter (position 66:5 66:13))
+              (user-defined-type (position 66:14 66:25) StringOuter (position 66:14 66:25)))) (expr
+            (new (position 66:30 66:53) (
+              (new (position 66:35 66:47) (
+                (literal (position 66:40 66:46) five)))
+              (literal (position 66:49 66:52) x))))))
+        (expression-stmt (position 67:5 67:26)
+          (invocation (position 67:5 67:25) io (position 67:5 67:7) println (position 67:8 67:15) (
+            (invocation (position 67:16 67:24) kind (position 67:18 67:22) expr:
+              (simple-var-ref (position 67:16 67:17) s (position 67:16 67:17)) ()))))
+        (if (position 68:5 70:6)
+          (type-test-expr is (position 68:8 68:24)
+            (simple-var-ref (position 68:8 68:9) s (position 68:8 68:9))
+            (user-defined-type (position 68:13 68:24) StringOuter (position 68:13 68:24)))
+          (block-stmt (position 68:25 70:6)
+            (expression-stmt (position 69:9 69:42)
+              (invocation (position 69:9 69:41) io (position 69:9 69:11) println (position 69:12 69:19) (
+                (type-test-expr is (position 69:20 69:40)
+                  (index-based-access (position 69:20 69:27)
+                    (simple-var-ref (position 69:20 69:21) s (position 69:20 69:21))
+                    (literal (position 69:20 69:27) inner))
+                  (user-defined-type (position 69:31 69:40) StringBox (position 69:31 69:40))))))) ())
+        (block-stmt (position 68:5 71:2))))))

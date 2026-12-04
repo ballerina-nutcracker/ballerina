@@ -1,40 +1,40 @@
 (L
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access n
-          (simple-var-ref self))
-        (simple-var-ref n))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref trace)
-          (binary-expr +
-            (literal listener init )
-            (simple-var-ref n)))))
+      (assignment (position 24:9 24:20)
+        (field-based-access (position 24:9 24:15) n (position 24:14 24:15)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (simple-var-ref (position 24:18 24:19) n (position 24:18 24:19)))
+      (expression-stmt (position 25:9 25:42)
+        (invocation (position 25:9 25:41) lang.array (position 25:9 25:41) push (position 25:15 25:19) (
+          (simple-var-ref (position 25:9 25:14) trace (position 25:9 25:14))
+          (binary-expr (position 25:20 25:40) +
+            (literal (position 25:20 25:36) listener init )
+            (simple-var-ref (position 25:39 25:40) n (position 25:39 25:40))))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref trace)
-          (binary-expr +
-            (literal attach )
-            (field-based-access n
-              (simple-var-ref self))))))
+      (var-def (position 29:9 29:21)
+        (variable (position 29:9 29:21) _ (position 29:13 29:14) (expr
+          (simple-var-ref (position 29:17 29:20) svc (position 29:17 29:20)))))
+      (var-def (position 30:9 30:29)
+        (variable (position 30:9 30:29) _ (position 30:13 30:14) (expr
+          (simple-var-ref (position 30:17 30:28) attachPoint (position 30:17 30:28)))))
+      (expression-stmt (position 31:9 31:40)
+        (invocation (position 31:9 31:39) lang.array (position 31:9 31:39) push (position 31:15 31:19) (
+          (simple-var-ref (position 31:9 31:14) trace (position 31:9 31:14))
+          (binary-expr (position 31:20 31:38) +
+            (literal (position 31:20 31:29) attach )
+            (field-based-access (position 31:32 31:38) n (position 31:37 31:38)
+              (simple-var-ref (position 31:32 31:36) self (position 31:32 31:36)))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 35:9 35:21)
+        (variable (position 35:9 35:21) _ (position 35:13 35:14) (expr
+          (simple-var-ref (position 35:17 35:20) svc (position 35:17 35:20)))))
     )
   )
   (gracefulStop
@@ -49,71 +49,71 @@
 )
 (init
   (bb0 () ()
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref trace)
-        (literal service init))))
+    (expression-stmt (position 57:9 57:36)
+      (invocation (position 57:9 57:35) lang.array (position 57:9 57:35) push (position 57:15 57:19) (
+        (simple-var-ref (position 57:9 57:14) trace (position 57:9 57:14))
+        (literal (position 57:20 57:34) service init))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 3)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 4)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 5)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 6)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref trace)
-          (literal 7)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.array length (
-          (simple-var-ref trace))))))
+    (expression-stmt (position 62:5 62:26)
+      (invocation (position 62:5 62:25) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (index-based-access (position 62:16 62:24)
+          (simple-var-ref (position 62:16 62:21) trace (position 62:16 62:21))
+          (literal (position 62:22 62:23) 0)))))
+    (expression-stmt (position 63:5 63:26)
+      (invocation (position 63:5 63:25) io (position 63:5 63:7) println (position 63:8 63:15) (
+        (index-based-access (position 63:16 63:24)
+          (simple-var-ref (position 63:16 63:21) trace (position 63:16 63:21))
+          (literal (position 63:22 63:23) 1)))))
+    (expression-stmt (position 64:5 64:26)
+      (invocation (position 64:5 64:25) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (index-based-access (position 64:16 64:24)
+          (simple-var-ref (position 64:16 64:21) trace (position 64:16 64:21))
+          (literal (position 64:22 64:23) 2)))))
+    (expression-stmt (position 65:5 65:26)
+      (invocation (position 65:5 65:25) io (position 65:5 65:7) println (position 65:8 65:15) (
+        (index-based-access (position 65:16 65:24)
+          (simple-var-ref (position 65:16 65:21) trace (position 65:16 65:21))
+          (literal (position 65:22 65:23) 3)))))
+    (expression-stmt (position 66:5 66:26)
+      (invocation (position 66:5 66:25) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (index-based-access (position 66:16 66:24)
+          (simple-var-ref (position 66:16 66:21) trace (position 66:16 66:21))
+          (literal (position 66:22 66:23) 4)))))
+    (expression-stmt (position 67:5 67:26)
+      (invocation (position 67:5 67:25) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (index-based-access (position 67:16 67:24)
+          (simple-var-ref (position 67:16 67:21) trace (position 67:16 67:21))
+          (literal (position 67:22 67:23) 5)))))
+    (expression-stmt (position 68:5 68:26)
+      (invocation (position 68:5 68:25) io (position 68:5 68:7) println (position 68:8 68:15) (
+        (index-based-access (position 68:16 68:24)
+          (simple-var-ref (position 68:16 68:21) trace (position 68:16 68:21))
+          (literal (position 68:22 68:23) 6)))))
+    (expression-stmt (position 69:5 69:26)
+      (invocation (position 69:5 69:25) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (index-based-access (position 69:16 69:24)
+          (simple-var-ref (position 69:16 69:21) trace (position 69:16 69:21))
+          (literal (position 69:22 69:23) 7)))))
+    (expression-stmt (position 70:5 70:32)
+      (invocation (position 70:5 70:31) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (invocation (position 70:16 70:30) lang.array (position 70:16 70:30) length (position 70:22 70:28) (
+          (simple-var-ref (position 70:16 70:21) trace (position 70:16 70:21)))))))
   )
 )
 (makeListener
   (bb0 () ()
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref trace)
-        (binary-expr +
-          (literal make )
-          (simple-var-ref n)))))
-    (return
-      (new
-        (user-defined-type L) (
-        (simple-var-ref n))))
+    (expression-stmt (position 49:5 49:29)
+      (invocation (position 49:5 49:28) lang.array (position 49:5 49:28) push (position 49:11 49:15) (
+        (simple-var-ref (position 49:5 49:10) trace (position 49:5 49:10))
+        (binary-expr (position 49:16 49:27) +
+          (literal (position 49:16 49:23) make )
+          (simple-var-ref (position 49:26 49:27) n (position 49:26 49:27))))))
+    (return (position 50:5 50:21)
+      (new (position 50:12 50:20)
+        (user-defined-type (position 50:16 50:17) L (position 50:16 50:17)) (
+        (simple-var-ref (position 50:18 50:19) n (position 50:18 50:19)))))
   )
 )

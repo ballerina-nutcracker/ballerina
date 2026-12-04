@@ -2,15 +2,15 @@
 )
 (f
   (bb0 () ()
-    (return
-      (field-based-access x
-        (simple-var-ref p)))
+    (return (position 23:5 23:16)
+      (field-based-access (position 23:12 23:15) x (position 23:14 23:15)
+        (simple-var-ref (position 23:12 23:13) p (position 23:12 23:13))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal compiled))))
+    (expression-stmt (position 29:5 29:28)
+      (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (literal (position 29:16 29:26) compiled))))
   )
 )

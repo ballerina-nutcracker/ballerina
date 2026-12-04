@@ -21,30 +21,34 @@ function blockMissingKeyword() int {} // @error
 function exprMissingKeyword() int => 1; // @error
 function valid() returns int => 1; // @error missing close brace of blockMissingKeyword
 -- ast --
-(package
-  (function blockMissingType () (
-    (bad-type simple-reference))
-    (block-function-body))
-  (function exprMissingType () (
-    (bad-type simple-reference))
-    (expr-function-body
-      (literal 1)))
-  (function exprMissingKeyword () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable (bad-identifier) (type
-          (value-type int)) (expr
-          (lambda
-            (function $anonFunc$_0 (
-              (variable (bad-identifier))) ()
-              (expr-function-body
-                (literal 1)))))))))
-  (function valid () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (bad-top-level function (tokens ("function" 19:1 19:9) ("(" 19:29 19:30) (")" 19:30 19:31) ("{" 19:36 19:37) ("}" 19:37 19:38))))
+(package (position unknown)
+  (function (position 1:1 18:1) blockMissingType (position 17:10 17:26) () (
+    (return-type-desc (position 17:37 17:37)
+      (bad-type simple-reference (position 17:37 17:37))))
+    (block-function-body (position 17:37 18:1)))
+  (function (position 18:1 19:1) exprMissingType (position 18:10 18:25) () (
+    (return-type-desc (position 18:36 18:36)
+      (bad-type simple-reference (position 18:36 18:36))))
+    (expr-function-body (position 18:36 19:1)
+      (literal (position 18:39 18:40) 1)))
+  (function (position 20:1 21:1) exprMissingKeyword (position 20:10 20:28) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:31 21:1)
+      (var-def (position 20:31 21:1)
+        (variable (position 20:31 21:1) (bad-identifier) (position 20:35 20:35) (type
+          (value-type (position 20:31 20:35) int)) (expr
+          (lambda (position 20:35 20:39)
+            (function (position 20:35 20:39) $anonFunc$_0 (position <built-in>) (
+              (variable (position 20:35 20:35) (bad-identifier) (position 20:35 20:35))) ()
+              (expr-function-body (position 20:38 20:39)
+                (literal (position 20:38 20:39) 1)))))))))
+  (function (position 21:1 22:1) valid (position 21:10 21:15) () (
+    (return-type-desc (position 21:26 21:30)
+      (value-type (position 21:26 21:30) int)))
+    (expr-function-body (position 21:30 22:1)
+      (literal (position 21:33 21:34) 1)))
+  (bad-top-level function (position 19:1 20:1) (tokens ("function" 19:1 19:9) ("(" 19:29 19:30) (")" 19:30 19:31) ("{" 19:36 19:37) ("}" 19:37 19:38))))
 (lambda-types
   ($anonFunc$_0 [callable=never]))
 -- stderr --

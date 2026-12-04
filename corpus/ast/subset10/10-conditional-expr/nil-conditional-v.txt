@@ -1,420 +1,432 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable lhsCalls (type
-    (value-type int)) (expr
-    (literal 0)))
-  (variable rhsCalls (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function lhs (
-    (variable value (type
-      (union-type
-        (value-type int)
-        (value-type null))))) (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref lhsCalls)
-        (literal 1))
-      (return
-        (simple-var-ref value))))
-  (function rhs () (
-    (value-type int))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref rhsCalls)
-        (literal 1))
-      (return
-        (literal 42))))
-  (function abort () (
-    (value-type never))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal failed))))))
-  (function neverResult () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (value-type never)) (expr
-          (nil-conditional-expr
-            (invocation abort ())
-            (literal 1)))))))
-  (function mixedResult (
-    (variable value (type
-      (union-type
-        (value-type int)
-        (union-type
-          (value-type string)
-          (value-type null)))))) (
-    (union-type
-      (value-type int)
-      (value-type string)))
-    (block-function-body
-      (return
-        (nil-conditional-expr
-          (simple-var-ref value)
-          (literal 1)))))
-  (function nilSubtype (
-    (variable value (type
-      (union-type
-        (finite-type
-          (literal <nil>))
-        (finite-type
-          (literal <nil>)))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (nil-conditional-expr
-          (simple-var-ref value)
-          (literal 70)))))
-  (function optionalNever (
-    (variable value (type
-      (union-type
-        (value-type never)
-        (value-type null))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (nil-conditional-expr
-          (simple-var-ref value)
-          (literal 80)))))
-  (function checkedValue (
-    (variable good (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (ternary-expr
-          (simple-var-ref good)
-          (literal 90)
-          (error-constructor-expr (
-            (literal checked)))))))
-  (function checkedRhs (
-    (variable lhs (type
-      (union-type
-        (value-type int)
-        (value-type null))))
-    (variable good (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (nil-conditional-expr
-          (simple-var-ref lhs)
-          (checked-expr
-            (invocation checkedValue (
-              (simple-var-ref good))))))))
-  (function checkedOuter (
-    (variable lhs (type
-      (union-type
-        (union-type
-          (value-type int)
-          (value-type null))
-        (error-type))))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (block-function-body
-      (return
-        (checked-expr
-          (group-expr
-            (nil-conditional-expr
-              (simple-var-ref lhs)
-              (literal 100)))))))
-  (function nullableCheckedValue (
-    (variable good (type
-      (value-type boolean)))) (
-    (union-type
-      (union-type
-        (value-type int)
-        (value-type null))
-      (error-type)))
-    (block-function-body
-      (return
-        (ternary-expr
-          (simple-var-ref good)
-          (literal 110)
-          (error-constructor-expr (
-            (literal panic)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable nonNil (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (invocation lhs (
-              (literal 10)))
-            (invocation rhs ())))))
-      (var-def
-        (variable nonNilComposite (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (nil-conditional-expr
-            (invocation lhs (
-              (literal 30)))
-            (binary-expr +
-              (invocation lhs (
-                (literal 40)))
-              (literal 1))))))
-      (var-def
-        (variable fallback (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (invocation lhs (
-              (literal <nil>)))
-            (invocation rhs ())))))
-      (var-def
-        (variable staticallyNonNil (type
-          (value-type string)) (expr
-          (nil-conditional-expr
-            (literal value)
-            (literal 100)))))
-      (var-def
-        (variable nilValue (type
-          (value-type null)) (expr
-          (literal <nil>))))
-      (var-def
-        (variable staticallyNil (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (simple-var-ref nilValue)
-            (literal 50)))))
-      (var-def
-        (variable nested (type
-          (value-type int)) (expr
-          (nil-conditional-expr
-            (nil-conditional-expr
-              (invocation lhs (
-                (literal <nil>)))
-              (invocation lhs (
-                (literal 20))))
-            (invocation rhs ())))))
-      (var-def
-        (variable lazyOuterBranch (type
-          (value-type int)) (expr
-          (ternary-expr
-            (literal false)
-            (nil-conditional-expr
-              (invocation lhs (
-                (literal 30)))
-              (invocation rhs ()))
-            (literal 60)))))
-      (var-def
-        (variable mixedString (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (invocation mixedResult (
-            (literal mixed))))))
-      (var-def
-        (variable mixedNil (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (invocation mixedResult (
-            (literal <nil>))))))
-      (var-def
-        (variable nilSubtypeResult (type
-          (value-type int)) (expr
-          (invocation nilSubtype (
-            (literal <nil>))))))
-      (var-def
-        (variable optionalNeverResult (type
-          (value-type int)) (expr
-          (invocation optionalNever (
-            (literal <nil>))))))
-      (var-def
-        (variable lazyCheck (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation checkedRhs (
-            (literal 120)
-            (literal false))))))
-      (var-def
-        (variable failedCheck (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation checkedRhs (
-            (literal <nil>)
-            (literal false))))))
-      (var-def
-        (variable outerNil (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation checkedOuter (
-            (literal <nil>))))))
-      (var-def
-        (variable outerError (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation checkedOuter (
-            (error-constructor-expr (
-              (literal outer))))))))
-      (var-def
-        (variable lazyCheckpanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (nil-conditional-expr
-                (literal 130)
-                (binary-expr +
-                  (group-expr
-                    (check-panicked-expr
-                      (invocation nullableCheckedValue (
-                        (literal false)))))
-                  (literal 1))))))))
-      (var-def
-        (variable trappedCheckpanic (type
-          (union-type
-            (union-type
-              (value-type int)
-              (value-type null))
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (nil-conditional-expr
-                (literal <nil>)
-                (binary-expr +
-                  (group-expr
-                    (check-panicked-expr
-                      (invocation nullableCheckedValue (
-                        (literal false)))))
-                  (literal 1))))))))
-      (var-def
-        (variable lhsCheckpanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (nil-conditional-expr
-                (group-expr
-                  (check-panicked-expr
-                    (invocation nullableCheckedValue (
-                      (literal false)))))
-                (literal 140)))))))
-      (var-def
-        (variable wrappedLhsCheckpanic (type
-          (union-type
-            (union-type
-              (value-type int)
-              (value-type null))
-            (error-type))) (expr
-          (trap-expr
-            (group-expr
-              (nil-conditional-expr
-                (group-expr
-                  (binary-expr +
-                    (group-expr
-                      (check-panicked-expr
-                        (invocation nullableCheckedValue (
-                          (literal false)))))
-                    (literal 1)))
-                (literal 150)))))))
-      (var-def
-        (variable outerCheckpanic (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (check-panicked-expr
-              (group-expr
-                (nil-conditional-expr
-                  (literal <nil>)
-                  (invocation checkedValue (
-                    (literal false))))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nonNil))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nonNilComposite))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref fallback))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref staticallyNonNil))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref staticallyNil))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nested))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lazyOuterBranch))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mixedString))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mixedNil))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref nilSubtypeResult))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref optionalNeverResult))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lazyCheck))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref failedCheck)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref outerNil))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref outerError)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lazyCheckpanic))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trappedCheckpanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref lhsCheckpanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref wrappedLhsCheckpanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref outerCheckpanic)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref lhsCalls))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref rhsCalls)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:18) lhsCalls (position 19:5 19:13) (type
+    (value-type (position 19:1 19:4) int)) (expr
+    (literal (position 19:16 19:17) 0)))
+  (variable (position 20:1 20:18) rhsCalls (position 20:5 20:13) (type
+    (value-type (position 20:1 20:4) int)) (expr
+    (literal (position 20:16 20:17) 0)))
+  (function (position 22:1 25:2) lhs (position 22:10 22:13) (
+    (variable (position 22:14 22:24) value (position 22:19 22:24) (type
+      (union-type (position 22:14 22:18)
+        (value-type (position 22:14 22:17) int)
+        (value-type (position 22:17 22:18) null))))) (
+    (return-type-desc (position 22:34 22:38)
+      (union-type (position 22:34 22:38)
+        (value-type (position 22:34 22:37) int)
+        (value-type (position 22:37 22:38) null))))
+    (block-function-body (position 22:39 25:2)
+      (compound-assignment (position 23:5 23:19) +
+        (simple-var-ref (position 23:5 23:13) lhsCalls (position 23:5 23:13))
+        (literal (position 23:17 23:18) 1))
+      (return (position 24:5 24:18)
+        (simple-var-ref (position 24:12 24:17) value (position 24:12 24:17)))))
+  (function (position 27:1 30:2) rhs (position 27:10 27:13) () (
+    (return-type-desc (position 27:24 27:27)
+      (value-type (position 27:24 27:27) int)))
+    (block-function-body (position 27:28 30:2)
+      (compound-assignment (position 28:5 28:19) +
+        (simple-var-ref (position 28:5 28:13) rhsCalls (position 28:5 28:13))
+        (literal (position 28:17 28:18) 1))
+      (return (position 29:5 29:15)
+        (literal (position 29:12 29:14) 42))))
+  (function (position 32:1 34:2) abort (position 32:10 32:15) () (
+    (return-type-desc (position 32:26 32:31)
+      (value-type (position 32:26 32:31) never)))
+    (block-function-body (position 32:32 34:2)
+      (panic (position 33:5 33:27)
+        (error-constructor-expr (position 33:11 33:26) (
+          (literal (position 33:17 33:25) failed))))))
+  (function (position 36:1 38:2) neverResult (position 36:10 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 38:2)
+      (var-def (position 37:5 37:28)
+        (variable (position 37:5 37:28) _ (position 37:11 37:12) (type
+          (value-type (position 37:5 37:10) never)) (expr
+          (nil-conditional-expr (position 37:15 37:27)
+            (invocation (position 37:15 37:22) abort (position 37:15 37:20) ())
+            (literal (position 37:26 37:27) 1)))))))
+  (function (position 40:1 42:2) mixedResult (position 40:10 40:21) (
+    (variable (position 40:22 40:39) value (position 40:34 40:39) (type
+      (union-type (position 40:22 40:33)
+        (value-type (position 40:22 40:25) int)
+        (union-type (position 40:26 40:33)
+          (value-type (position 40:26 40:32) string)
+          (value-type (position 40:32 40:33) null)))))) (
+    (return-type-desc (position 40:49 40:59)
+      (union-type (position 40:49 40:59)
+        (value-type (position 40:49 40:52) int)
+        (value-type (position 40:53 40:59) string))))
+    (block-function-body (position 40:60 42:2)
+      (return (position 41:5 41:23)
+        (nil-conditional-expr (position 41:12 41:22)
+          (simple-var-ref (position 41:12 41:17) value (position 41:12 41:17))
+          (literal (position 41:21 41:22) 1)))))
+  (function (position 44:1 46:2) nilSubtype (position 44:10 44:20) (
+    (variable (position 44:21 44:36) value (position 44:31 44:36) (type
+      (union-type (position 44:21 44:30)
+        (finite-type (position 44:21 44:25)
+          (literal (position 44:21 44:25) <nil>))
+        (finite-type (position 44:26 44:30)
+          (literal (position 44:26 44:30) <nil>)))))) (
+    (return-type-desc (position 44:46 44:49)
+      (value-type (position 44:46 44:49) int)))
+    (block-function-body (position 44:50 46:2)
+      (return (position 45:5 45:24)
+        (nil-conditional-expr (position 45:12 45:23)
+          (simple-var-ref (position 45:12 45:17) value (position 45:12 45:17))
+          (literal (position 45:21 45:23) 70)))))
+  (function (position 48:1 50:2) optionalNever (position 48:10 48:23) (
+    (variable (position 48:24 48:36) value (position 48:31 48:36) (type
+      (union-type (position 48:24 48:30)
+        (value-type (position 48:24 48:29) never)
+        (value-type (position 48:29 48:30) null))))) (
+    (return-type-desc (position 48:46 48:49)
+      (value-type (position 48:46 48:49) int)))
+    (block-function-body (position 48:50 50:2)
+      (return (position 49:5 49:24)
+        (nil-conditional-expr (position 49:12 49:23)
+          (simple-var-ref (position 49:12 49:17) value (position 49:12 49:17))
+          (literal (position 49:21 49:23) 80)))))
+  (function (position 52:1 54:2) checkedValue (position 52:10 52:22) (
+    (variable (position 52:23 52:35) good (position 52:31 52:35) (type
+      (value-type (position 52:23 52:30) boolean)))) (
+    (return-type-desc (position 52:45 52:54)
+      (union-type (position 52:45 52:54)
+        (value-type (position 52:45 52:48) int)
+        (error-type (position 52:49 52:54)))))
+    (block-function-body (position 52:55 54:2)
+      (return (position 53:5 53:41)
+        (ternary-expr (position 53:12 53:40)
+          (simple-var-ref (position 53:12 53:16) good (position 53:12 53:16))
+          (literal (position 53:19 53:21) 90)
+          (error-constructor-expr (position 53:24 53:40) (
+            (literal (position 53:30 53:39) checked)))))))
+  (function (position 56:1 58:2) checkedRhs (position 56:10 56:20) (
+    (variable (position 56:21 56:29) lhs (position 56:26 56:29) (type
+      (union-type (position 56:21 56:25)
+        (value-type (position 56:21 56:24) int)
+        (value-type (position 56:24 56:25) null))))
+    (variable (position 56:31 56:43) good (position 56:39 56:43) (type
+      (value-type (position 56:31 56:38) boolean)))) (
+    (return-type-desc (position 56:53 56:62)
+      (union-type (position 56:53 56:62)
+        (value-type (position 56:53 56:56) int)
+        (error-type (position 56:57 56:62)))))
+    (block-function-body (position 56:63 58:2)
+      (return (position 57:5 57:44)
+        (nil-conditional-expr (position 57:12 57:43)
+          (simple-var-ref (position 57:12 57:15) lhs (position 57:12 57:15))
+          (checked-expr (position 57:19 57:43)
+            (invocation (position 57:25 57:43) checkedValue (position 57:25 57:37) (
+              (simple-var-ref (position 57:38 57:42) good (position 57:38 57:42)))))))))
+  (function (position 60:1 62:2) checkedOuter (position 60:10 60:22) (
+    (variable (position 60:23 60:37) lhs (position 60:34 60:37) (type
+      (union-type (position 60:23 60:33)
+        (union-type (position 60:23 60:27)
+          (value-type (position 60:23 60:26) int)
+          (value-type (position 60:26 60:27) null))
+        (error-type (position 60:28 60:33)))))) (
+    (return-type-desc (position 60:47 60:56)
+      (union-type (position 60:47 60:56)
+        (value-type (position 60:47 60:50) int)
+        (error-type (position 60:51 60:56)))))
+    (block-function-body (position 60:57 62:2)
+      (return (position 61:5 61:31)
+        (checked-expr (position 61:12 61:30)
+          (group-expr (position 61:18 61:30)
+            (nil-conditional-expr (position 61:19 61:29)
+              (simple-var-ref (position 61:19 61:22) lhs (position 61:19 61:22))
+              (literal (position 61:26 61:29) 100)))))))
+  (function (position 64:1 66:2) nullableCheckedValue (position 64:10 64:30) (
+    (variable (position 64:31 64:43) good (position 64:39 64:43) (type
+      (value-type (position 64:31 64:38) boolean)))) (
+    (return-type-desc (position 64:53 64:63)
+      (union-type (position 64:53 64:63)
+        (union-type (position 64:53 64:57)
+          (value-type (position 64:53 64:56) int)
+          (value-type (position 64:56 64:57) null))
+        (error-type (position 64:58 64:63)))))
+    (block-function-body (position 64:64 66:2)
+      (return (position 65:5 65:40)
+        (ternary-expr (position 65:12 65:39)
+          (simple-var-ref (position 65:12 65:16) good (position 65:12 65:16))
+          (literal (position 65:19 65:22) 110)
+          (error-constructor-expr (position 65:25 65:39) (
+            (literal (position 65:31 65:38) panic)))))))
+  (function (position 68:1 113:2) main (position 68:17 68:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 68:24 113:2)
+      (var-def (position 69:5 69:35)
+        (variable (position 69:5 69:35) nonNil (position 69:9 69:15) (type
+          (value-type (position 69:5 69:8) int)) (expr
+          (nil-conditional-expr (position 69:18 69:34)
+            (invocation (position 69:18 69:25) lhs (position 69:18 69:21) (
+              (literal (position 69:22 69:24) 10)))
+            (invocation (position 69:29 69:34) rhs (position 69:29 69:32) ())))))
+      (var-def (position 70:5 70:51)
+        (variable (position 70:5 70:51) nonNilComposite (position 70:10 70:25) (type
+          (union-type (position 70:5 70:9)
+            (value-type (position 70:5 70:8) int)
+            (value-type (position 70:8 70:9) null))) (expr
+          (nil-conditional-expr (position 70:28 70:50)
+            (invocation (position 70:28 70:35) lhs (position 70:28 70:31) (
+              (literal (position 70:32 70:34) 30)))
+            (binary-expr (position 70:39 70:50) +
+              (invocation (position 70:39 70:46) lhs (position 70:39 70:42) (
+                (literal (position 70:43 70:45) 40)))
+              (literal (position 70:49 70:50) 1))))))
+      (var-def (position 71:5 71:37)
+        (variable (position 71:5 71:37) fallback (position 71:9 71:17) (type
+          (value-type (position 71:5 71:8) int)) (expr
+          (nil-conditional-expr (position 71:20 71:36)
+            (invocation (position 71:20 71:27) lhs (position 71:20 71:23) (
+              (literal (position 71:24 71:26) <nil>)))
+            (invocation (position 71:31 71:36) rhs (position 71:31 71:34) ())))))
+      (var-def (position 72:5 72:46)
+        (variable (position 72:5 72:46) staticallyNonNil (position 72:12 72:28) (type
+          (value-type (position 72:5 72:11) string)) (expr
+          (nil-conditional-expr (position 72:31 72:45)
+            (literal (position 72:31 72:38) value)
+            (literal (position 72:42 72:45) 100)))))
+      (var-def (position 73:5 73:22)
+        (variable (position 73:5 73:22) nilValue (position 73:8 73:16) (type
+          (value-type (position 73:5 73:7) null)) (expr
+          (literal (position 73:19 73:21) <nil>))))
+      (var-def (position 74:5 74:40)
+        (variable (position 74:5 74:40) staticallyNil (position 74:9 74:22) (type
+          (value-type (position 74:5 74:8) int)) (expr
+          (nil-conditional-expr (position 74:25 74:39)
+            (simple-var-ref (position 74:25 74:33) nilValue (position 74:25 74:33))
+            (literal (position 74:37 74:39) 50)))))
+      (var-def (position 75:5 75:46)
+        (variable (position 75:5 75:46) nested (position 75:9 75:15) (type
+          (value-type (position 75:5 75:8) int)) (expr
+          (nil-conditional-expr (position 75:18 75:45)
+            (nil-conditional-expr (position 75:18 75:36)
+              (invocation (position 75:18 75:25) lhs (position 75:18 75:21) (
+                (literal (position 75:22 75:24) <nil>)))
+              (invocation (position 75:29 75:36) lhs (position 75:29 75:32) (
+                (literal (position 75:33 75:35) 20))))
+            (invocation (position 75:40 75:45) rhs (position 75:40 75:43) ())))))
+      (var-def (position 76:5 76:57)
+        (variable (position 76:5 76:57) lazyOuterBranch (position 76:9 76:24) (type
+          (value-type (position 76:5 76:8) int)) (expr
+          (ternary-expr (position 76:27 76:56)
+            (literal (position 76:27 76:32) false)
+            (nil-conditional-expr (position 76:35 76:51)
+              (invocation (position 76:35 76:42) lhs (position 76:35 76:38) (
+                (literal (position 76:39 76:41) 30)))
+              (invocation (position 76:46 76:51) rhs (position 76:46 76:49) ()))
+            (literal (position 76:54 76:56) 60)))))
+      (var-def (position 77:5 77:51)
+        (variable (position 77:5 77:51) mixedString (position 77:16 77:27) (type
+          (union-type (position 77:5 77:15)
+            (value-type (position 77:5 77:8) int)
+            (value-type (position 77:9 77:15) string))) (expr
+          (invocation (position 77:30 77:50) mixedResult (position 77:30 77:41) (
+            (literal (position 77:42 77:49) mixed))))))
+      (var-def (position 78:5 78:43)
+        (variable (position 78:5 78:43) mixedNil (position 78:16 78:24) (type
+          (union-type (position 78:5 78:15)
+            (value-type (position 78:5 78:8) int)
+            (value-type (position 78:9 78:15) string))) (expr
+          (invocation (position 78:27 78:42) mixedResult (position 78:27 78:38) (
+            (literal (position 78:39 78:41) <nil>))))))
+      (var-def (position 79:5 79:43)
+        (variable (position 79:5 79:43) nilSubtypeResult (position 79:9 79:25) (type
+          (value-type (position 79:5 79:8) int)) (expr
+          (invocation (position 79:28 79:42) nilSubtype (position 79:28 79:38) (
+            (literal (position 79:39 79:41) <nil>))))))
+      (var-def (position 80:5 80:49)
+        (variable (position 80:5 80:49) optionalNeverResult (position 80:9 80:28) (type
+          (value-type (position 80:5 80:8) int)) (expr
+          (invocation (position 80:31 80:48) optionalNever (position 80:31 80:44) (
+            (literal (position 80:45 80:47) <nil>))))))
+      (var-def (position 81:5 81:50)
+        (variable (position 81:5 81:50) lazyCheck (position 81:15 81:24) (type
+          (union-type (position 81:5 81:14)
+            (value-type (position 81:5 81:8) int)
+            (error-type (position 81:9 81:14)))) (expr
+          (invocation (position 81:27 81:49) checkedRhs (position 81:27 81:37) (
+            (literal (position 81:38 81:41) 120)
+            (literal (position 81:43 81:48) false))))))
+      (var-def (position 82:5 82:51)
+        (variable (position 82:5 82:51) failedCheck (position 82:15 82:26) (type
+          (union-type (position 82:5 82:14)
+            (value-type (position 82:5 82:8) int)
+            (error-type (position 82:9 82:14)))) (expr
+          (invocation (position 82:29 82:50) checkedRhs (position 82:29 82:39) (
+            (literal (position 82:40 82:42) <nil>)
+            (literal (position 82:44 82:49) false))))))
+      (var-def (position 83:5 83:43)
+        (variable (position 83:5 83:43) outerNil (position 83:15 83:23) (type
+          (union-type (position 83:5 83:14)
+            (value-type (position 83:5 83:8) int)
+            (error-type (position 83:9 83:14)))) (expr
+          (invocation (position 83:26 83:42) checkedOuter (position 83:26 83:38) (
+            (literal (position 83:39 83:41) <nil>))))))
+      (var-def (position 84:5 84:57)
+        (variable (position 84:5 84:57) outerError (position 84:15 84:25) (type
+          (union-type (position 84:5 84:14)
+            (value-type (position 84:5 84:8) int)
+            (error-type (position 84:9 84:14)))) (expr
+          (invocation (position 84:28 84:56) checkedOuter (position 84:28 84:40) (
+            (error-constructor-expr (position 84:41 84:55) (
+              (literal (position 84:47 84:54) outer))))))))
+      (var-def (position 85:5 85:91)
+        (variable (position 85:5 85:91) lazyCheckpanic (position 85:15 85:29) (type
+          (union-type (position 85:5 85:14)
+            (value-type (position 85:5 85:8) int)
+            (error-type (position 85:9 85:14)))) (expr
+          (trap-expr (position 85:32 85:90)
+            (group-expr (position 85:37 85:90)
+              (nil-conditional-expr (position 85:38 85:89)
+                (literal (position 85:38 85:41) 130)
+                (binary-expr (position 85:45 85:89) +
+                  (group-expr (position 85:45 85:85)
+                    (check-panicked-expr (position 85:46 85:84)
+                      (invocation (position 85:57 85:84) nullableCheckedValue (position 85:57 85:77) (
+                        (literal (position 85:78 85:83) false)))))
+                  (literal (position 85:88 85:89) 1))))))))
+      (var-def (position 86:5 86:94)
+        (variable (position 86:5 86:94) trappedCheckpanic (position 86:16 86:33) (type
+          (union-type (position 86:5 86:15)
+            (union-type (position 86:5 86:9)
+              (value-type (position 86:5 86:8) int)
+              (value-type (position 86:8 86:9) null))
+            (error-type (position 86:10 86:15)))) (expr
+          (trap-expr (position 86:36 86:93)
+            (group-expr (position 86:41 86:93)
+              (nil-conditional-expr (position 86:42 86:92)
+                (literal (position 86:42 86:44) <nil>)
+                (binary-expr (position 86:48 86:92) +
+                  (group-expr (position 86:48 86:88)
+                    (check-panicked-expr (position 86:49 86:87)
+                      (invocation (position 86:60 86:87) nullableCheckedValue (position 86:60 86:80) (
+                        (literal (position 86:81 86:86) false)))))
+                  (literal (position 86:91 86:92) 1))))))))
+      (var-def (position 87:5 87:86)
+        (variable (position 87:5 87:86) lhsCheckpanic (position 87:15 87:28) (type
+          (union-type (position 87:5 87:14)
+            (value-type (position 87:5 87:8) int)
+            (error-type (position 87:9 87:14)))) (expr
+          (trap-expr (position 87:31 87:85)
+            (group-expr (position 87:36 87:85)
+              (nil-conditional-expr (position 87:37 87:84)
+                (group-expr (position 87:37 87:77)
+                  (check-panicked-expr (position 87:38 87:76)
+                    (invocation (position 87:49 87:76) nullableCheckedValue (position 87:49 87:69) (
+                      (literal (position 87:70 87:75) false)))))
+                (literal (position 87:81 87:84) 140)))))))
+      (var-def (position 88:5 88:100)
+        (variable (position 88:5 88:100) wrappedLhsCheckpanic (position 88:16 88:36) (type
+          (union-type (position 88:5 88:15)
+            (union-type (position 88:5 88:9)
+              (value-type (position 88:5 88:8) int)
+              (value-type (position 88:8 88:9) null))
+            (error-type (position 88:10 88:15)))) (expr
+          (trap-expr (position 88:39 88:99)
+            (group-expr (position 88:44 88:99)
+              (nil-conditional-expr (position 88:45 88:98)
+                (group-expr (position 88:45 88:91)
+                  (binary-expr (position 88:46 88:90) +
+                    (group-expr (position 88:46 88:86)
+                      (check-panicked-expr (position 88:47 88:85)
+                        (invocation (position 88:58 88:85) nullableCheckedValue (position 88:58 88:78) (
+                          (literal (position 88:79 88:84) false)))))
+                    (literal (position 88:89 88:90) 1)))
+                (literal (position 88:95 88:98) 150)))))))
+      (var-def (position 89:5 89:77)
+        (variable (position 89:5 89:77) outerCheckpanic (position 89:15 89:30) (type
+          (union-type (position 89:5 89:14)
+            (value-type (position 89:5 89:8) int)
+            (error-type (position 89:9 89:14)))) (expr
+          (trap-expr (position 89:33 89:76)
+            (check-panicked-expr (position 89:38 89:76)
+              (group-expr (position 89:49 89:76)
+                (nil-conditional-expr (position 89:50 89:75)
+                  (literal (position 89:50 89:52) <nil>)
+                  (invocation (position 89:56 89:75) checkedValue (position 89:56 89:68) (
+                    (literal (position 89:69 89:74) false))))))))))
+      (expression-stmt (position 91:5 91:24)
+        (invocation (position 91:5 91:23) io (position 91:5 91:7) println (position 91:8 91:15) (
+          (simple-var-ref (position 91:16 91:22) nonNil (position 91:16 91:22)))))
+      (expression-stmt (position 92:5 92:33)
+        (invocation (position 92:5 92:32) io (position 92:5 92:7) println (position 92:8 92:15) (
+          (simple-var-ref (position 92:16 92:31) nonNilComposite (position 92:16 92:31)))))
+      (expression-stmt (position 93:5 93:26)
+        (invocation (position 93:5 93:25) io (position 93:5 93:7) println (position 93:8 93:15) (
+          (simple-var-ref (position 93:16 93:24) fallback (position 93:16 93:24)))))
+      (expression-stmt (position 94:5 94:34)
+        (invocation (position 94:5 94:33) io (position 94:5 94:7) println (position 94:8 94:15) (
+          (simple-var-ref (position 94:16 94:32) staticallyNonNil (position 94:16 94:32)))))
+      (expression-stmt (position 95:5 95:31)
+        (invocation (position 95:5 95:30) io (position 95:5 95:7) println (position 95:8 95:15) (
+          (simple-var-ref (position 95:16 95:29) staticallyNil (position 95:16 95:29)))))
+      (expression-stmt (position 96:5 96:24)
+        (invocation (position 96:5 96:23) io (position 96:5 96:7) println (position 96:8 96:15) (
+          (simple-var-ref (position 96:16 96:22) nested (position 96:16 96:22)))))
+      (expression-stmt (position 97:5 97:33)
+        (invocation (position 97:5 97:32) io (position 97:5 97:7) println (position 97:8 97:15) (
+          (simple-var-ref (position 97:16 97:31) lazyOuterBranch (position 97:16 97:31)))))
+      (expression-stmt (position 98:5 98:29)
+        (invocation (position 98:5 98:28) io (position 98:5 98:7) println (position 98:8 98:15) (
+          (simple-var-ref (position 98:16 98:27) mixedString (position 98:16 98:27)))))
+      (expression-stmt (position 99:5 99:26)
+        (invocation (position 99:5 99:25) io (position 99:5 99:7) println (position 99:8 99:15) (
+          (simple-var-ref (position 99:16 99:24) mixedNil (position 99:16 99:24)))))
+      (expression-stmt (position 100:5 100:34)
+        (invocation (position 100:5 100:33) io (position 100:5 100:7) println (position 100:8 100:15) (
+          (simple-var-ref (position 100:16 100:32) nilSubtypeResult (position 100:16 100:32)))))
+      (expression-stmt (position 101:5 101:37)
+        (invocation (position 101:5 101:36) io (position 101:5 101:7) println (position 101:8 101:15) (
+          (simple-var-ref (position 101:16 101:35) optionalNeverResult (position 101:16 101:35)))))
+      (expression-stmt (position 102:5 102:27)
+        (invocation (position 102:5 102:26) io (position 102:5 102:7) println (position 102:8 102:15) (
+          (simple-var-ref (position 102:16 102:25) lazyCheck (position 102:16 102:25)))))
+      (expression-stmt (position 103:5 103:38)
+        (invocation (position 103:5 103:37) io (position 103:5 103:7) println (position 103:8 103:15) (
+          (type-test-expr is (position 103:16 103:36)
+            (simple-var-ref (position 103:16 103:27) failedCheck (position 103:16 103:27))
+            (error-type (position 103:31 103:36))))))
+      (expression-stmt (position 104:5 104:26)
+        (invocation (position 104:5 104:25) io (position 104:5 104:7) println (position 104:8 104:15) (
+          (simple-var-ref (position 104:16 104:24) outerNil (position 104:16 104:24)))))
+      (expression-stmt (position 105:5 105:37)
+        (invocation (position 105:5 105:36) io (position 105:5 105:7) println (position 105:8 105:15) (
+          (type-test-expr is (position 105:16 105:35)
+            (simple-var-ref (position 105:16 105:26) outerError (position 105:16 105:26))
+            (error-type (position 105:30 105:35))))))
+      (expression-stmt (position 106:5 106:32)
+        (invocation (position 106:5 106:31) io (position 106:5 106:7) println (position 106:8 106:15) (
+          (simple-var-ref (position 106:16 106:30) lazyCheckpanic (position 106:16 106:30)))))
+      (expression-stmt (position 107:5 107:44)
+        (invocation (position 107:5 107:43) io (position 107:5 107:7) println (position 107:8 107:15) (
+          (type-test-expr is (position 107:16 107:42)
+            (simple-var-ref (position 107:16 107:33) trappedCheckpanic (position 107:16 107:33))
+            (error-type (position 107:37 107:42))))))
+      (expression-stmt (position 108:5 108:40)
+        (invocation (position 108:5 108:39) io (position 108:5 108:7) println (position 108:8 108:15) (
+          (type-test-expr is (position 108:16 108:38)
+            (simple-var-ref (position 108:16 108:29) lhsCheckpanic (position 108:16 108:29))
+            (error-type (position 108:33 108:38))))))
+      (expression-stmt (position 109:5 109:47)
+        (invocation (position 109:5 109:46) io (position 109:5 109:7) println (position 109:8 109:15) (
+          (type-test-expr is (position 109:16 109:45)
+            (simple-var-ref (position 109:16 109:36) wrappedLhsCheckpanic (position 109:16 109:36))
+            (error-type (position 109:40 109:45))))))
+      (expression-stmt (position 110:5 110:42)
+        (invocation (position 110:5 110:41) io (position 110:5 110:7) println (position 110:8 110:15) (
+          (type-test-expr is (position 110:16 110:40)
+            (simple-var-ref (position 110:16 110:31) outerCheckpanic (position 110:16 110:31))
+            (error-type (position 110:35 110:40))))))
+      (expression-stmt (position 111:5 111:26)
+        (invocation (position 111:5 111:25) io (position 111:5 111:7) println (position 111:8 111:15) (
+          (simple-var-ref (position 111:16 111:24) lhsCalls (position 111:16 111:24)))))
+      (expression-stmt (position 112:5 112:26)
+        (invocation (position 112:5 112:25) io (position 112:5 112:7) println (position 112:8 112:15) (
+          (simple-var-ref (position 112:16 112:24) rhsCalls (position 112:16 112:24))))))))

@@ -1,46 +1,46 @@
 (C
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access v
-          (simple-var-ref self))
-        (field-based-access x
-          (simple-var-ref r)))
+      (assignment (position 31:9 31:22)
+        (field-based-access (position 31:9 31:15) v (position 31:14 31:15)
+          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+        (field-based-access (position 31:18 31:21) x (position 31:20 31:21)
+          (simple-var-ref (position 31:18 31:19) r (position 31:18 31:19))))
     )
   )
 )
 (D
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access s
-          (simple-var-ref self))
-        (simple-var-ref s))
+      (assignment (position 39:9 39:20)
+        (field-based-access (position 39:9 39:15) s (position 39:14 39:15)
+          (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+        (simple-var-ref (position 39:18 39:19) s (position 39:18 39:19)))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable i (type
-        (user-defined-type I)) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable h (type
-        (union-type
-          (user-defined-type C)
-          (user-defined-type D))) (expr
-        (field-based-access h
-          (simple-var-ref i)))))
-    (type-test-expr is
-      (simple-var-ref h)
-      (user-defined-type C))
+    (var-def (position 44:5 44:14)
+      (variable (position 44:5 44:14) i (position 44:7 44:8) (type
+        (user-defined-type (position 44:5 44:6) I (position 44:5 44:6))) (expr
+        (mapping-constructor-expr (position 44:11 44:13)))))
+    (var-def (position 45:5 45:17)
+      (variable (position 45:5 45:17) h (position 45:9 45:10) (type
+        (union-type (position 45:5 45:8)
+          (user-defined-type (position 45:5 45:6) C (position 45:5 45:6))
+          (user-defined-type (position 45:7 45:8) D (position 45:7 45:8)))) (expr
+        (field-based-access (position 45:13 45:16) h (position 45:15 45:16)
+          (simple-var-ref (position 45:13 45:14) i (position 45:13 45:14))))))
+    (type-test-expr is (position 46:8 46:14)
+      (simple-var-ref (position 46:8 46:9) h (position 46:8 46:9))
+      (user-defined-type (position 46:13 46:14) C (position 46:13 46:14)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access v
-          (simple-var-ref h)))))
+    (expression-stmt (position 47:9 47:25)
+      (invocation (position 47:9 47:24) io (position 47:9 47:11) println (position 47:12 47:19) (
+        (field-based-access (position 47:20 47:23) v (position 47:22 47:23)
+          (simple-var-ref (position 47:20 47:21) h (position 47:20 47:21))))))
   )
   (bb2 (bb1 bb0) ())
 )

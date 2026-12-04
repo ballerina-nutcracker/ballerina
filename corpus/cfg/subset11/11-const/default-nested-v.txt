@@ -1,64 +1,64 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (field-based-access leaf
-            (field-based-access branch
-              (simple-var-ref A)))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access n
-          (index-based-access
-            (field-based-access leaves
-              (field-based-access branch
-                (simple-var-ref A)))
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access byName
-            (field-based-access branch
-              (simple-var-ref A)))
-          (literal a)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access pairs
-            (simple-var-ref A))
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access leaf
-            (field-based-access branch
-              (simple-var-ref A)))
-          (value-type readonly)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access leaf
-            (field-based-access branch
-              (simple-var-ref A)))
-          (user-defined-type Leaf)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref A)
-          (value-type readonly)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref A)
-          (simple-var-ref B)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (field-based-access leaf
-            (field-based-access branch
-              (simple-var-ref A)))
-          (field-based-access leaf
-            (field-based-access branch
-              (simple-var-ref B)))))))
+    (expression-stmt (position 38:5 38:33)
+      (invocation (position 38:5 38:32) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (field-based-access (position 38:16 38:31) n (position 38:30 38:31)
+          (field-based-access (position 38:16 38:29) leaf (position 38:25 38:29)
+            (field-based-access (position 38:16 38:24) branch (position 38:18 38:24)
+              (simple-var-ref (position 38:16 38:17) A (position 38:16 38:17))))))))
+    (expression-stmt (position 39:5 39:38)
+      (invocation (position 39:5 39:37) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (field-based-access (position 39:16 39:36) n (position 39:35 39:36)
+          (index-based-access (position 39:16 39:34)
+            (field-based-access (position 39:16 39:31) leaves (position 39:25 39:31)
+              (field-based-access (position 39:16 39:24) branch (position 39:18 39:24)
+                (simple-var-ref (position 39:16 39:17) A (position 39:16 39:17))))
+            (literal (position 39:32 39:33) 1))))))
+    (expression-stmt (position 40:5 40:38)
+      (invocation (position 40:5 40:37) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (index-based-access (position 40:16 40:36)
+          (field-based-access (position 40:16 40:31) byName (position 40:25 40:31)
+            (field-based-access (position 40:16 40:24) branch (position 40:18 40:24)
+              (simple-var-ref (position 40:16 40:17) A (position 40:16 40:17))))
+          (literal (position 40:32 40:35) a)))))
+    (expression-stmt (position 41:5 41:28)
+      (invocation (position 41:5 41:27) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (index-based-access (position 41:16 41:26)
+          (field-based-access (position 41:16 41:23) pairs (position 41:18 41:23)
+            (simple-var-ref (position 41:16 41:17) A (position 41:16 41:17)))
+          (literal (position 41:24 41:25) 0)))))
+    (expression-stmt (position 42:5 42:43)
+      (invocation (position 42:5 42:42) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (type-test-expr is (position 42:16 42:41)
+          (field-based-access (position 42:16 42:29) leaf (position 42:25 42:29)
+            (field-based-access (position 42:16 42:24) branch (position 42:18 42:24)
+              (simple-var-ref (position 42:16 42:17) A (position 42:16 42:17))))
+          (value-type (position 42:33 42:41) readonly)))))
+    (expression-stmt (position 43:5 43:39)
+      (invocation (position 43:5 43:38) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (type-test-expr is (position 43:16 43:37)
+          (field-based-access (position 43:16 43:29) leaf (position 43:25 43:29)
+            (field-based-access (position 43:16 43:24) branch (position 43:18 43:24)
+              (simple-var-ref (position 43:16 43:17) A (position 43:16 43:17))))
+          (user-defined-type (position 43:33 43:37) Leaf (position 43:33 43:37))))))
+    (expression-stmt (position 44:5 44:31)
+      (invocation (position 44:5 44:30) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (type-test-expr is (position 44:16 44:29)
+          (simple-var-ref (position 44:16 44:17) A (position 44:16 44:17))
+          (value-type (position 44:21 44:29) readonly)))))
+    (expression-stmt (position 45:5 45:24)
+      (invocation (position 45:5 45:23) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (binary-expr (position 45:16 45:22) ==
+          (simple-var-ref (position 45:16 45:17) A (position 45:16 45:17))
+          (simple-var-ref (position 45:21 45:22) B (position 45:21 45:22))))))
+    (expression-stmt (position 46:5 46:48)
+      (invocation (position 46:5 46:47) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (binary-expr (position 46:16 46:46) ==
+          (field-based-access (position 46:16 46:29) leaf (position 46:25 46:29)
+            (field-based-access (position 46:16 46:24) branch (position 46:18 46:24)
+              (simple-var-ref (position 46:16 46:17) A (position 46:16 46:17))))
+          (field-based-access (position 46:33 46:46) leaf (position 46:42 46:46)
+            (field-based-access (position 46:33 46:41) branch (position 46:35 46:41)
+              (simple-var-ref (position 46:33 46:34) B (position 46:33 46:34))))))))
   )
 )

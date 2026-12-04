@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (value-type float)) (expr
-        (literal 1.4))))
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (simple-var-ref f)
-          (union-type
-            (value-type decimal)
-            (value-type float))))))
+    (var-def (position 20:5 20:20)
+      (variable (position 20:5 20:20) f (position 20:11 20:12) (type
+        (value-type (position 20:5 20:10) float)) (expr
+        (literal (position 20:15 20:19) 1.4))))
+    (expression-stmt (position 21:5 21:34)
+      (invocation (position 21:5 21:33) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-conversion-expr (position 21:16 21:32)
+          (simple-var-ref (position 21:31 21:32) f (position 21:31 21:32))
+          (union-type (position 21:17 21:30)
+            (value-type (position 21:17 21:24) decimal)
+            (value-type (position 21:25 21:30) float))))))
   )
 )

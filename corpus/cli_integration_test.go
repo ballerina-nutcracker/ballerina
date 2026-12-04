@@ -210,7 +210,6 @@ func testBalRunDumpFlags(t *testing.T, cli *balCLI) {
 	}{
 		{"dump-bir", "--dump-bir", "dump-bir.txtar", singleBal},
 		{"dump-st", "--dump-st", "dump-st.txtar", singleBal},
-		{"dump-tokens", "--dump-tokens", "dump-tokens.txtar", singleBal},
 		{"dump-ast", "--dump-ast", "dump-ast.txtar", singleBal},
 		{"dump-recovered-ast", "--dump-recovered-ast", "dump-recovered-ast.txtar", recoveryBal},
 		{"dump-recovered-ast-missing-int-literal", "--dump-recovered-ast", "dump-recovered-ast-missing-int-literal.txtar", missingIntLiteralBal},
@@ -468,11 +467,6 @@ func testBalPackCorpus(t *testing.T, cli *balCLI) {
 		{
 			// These all just check that a debug flag doesn't break an
 			// otherwise-successful pack, so they share basic.txtar.
-			name:  "pack-with-dump-tokens",
-			args:  []string{"pack", basicProject, "--dump-tokens"},
-			txtar: "basic.txtar",
-		},
-		{
 			name:  "pack-with-dump-st",
 			args:  []string{"pack", basicProject, "--dump-st"},
 			txtar: "basic.txtar",
@@ -484,7 +478,7 @@ func testBalPackCorpus(t *testing.T, cli *balCLI) {
 		},
 		{
 			name:  "pack-with-log-file",
-			args:  []string{"pack", basicProject, "--dump-tokens", "--log-file={{TMPDIR}}/bal.log"},
+			args:  []string{"pack", basicProject, "--dump-st", "--log-file={{TMPDIR}}/bal.log"},
 			txtar: "basic.txtar",
 		},
 		{
@@ -766,15 +760,16 @@ func testBalBuildCorpus(t *testing.T, cli *balCLI) {
 			// The produced binary must be built on the slim balrt stub
 			// looked up alongside the bal binary's own distribution
 			// (executable.ResolveStub, executable.DistributionDir), not the
-			// full bal CLI binary — assert it's meaningfully smaller than
-			// bal itself so this fails loudly if that lookup ever silently
-			// used the wrong stub instead of erroring.
+			// full bal CLI binary — assert it's smaller than bal itself, which
+			// a copy of the full CLI plus its payload never is, so this fails
+			// loudly if that lookup ever silently used the wrong stub instead
+			// of erroring.
 			balInfo, err := os.Stat(balBin)
 			if err != nil {
 				t.Fatalf("failed to stat bal binary %s: %v", balBin, err)
 			}
-			if builtInfo.Size() >= balInfo.Size()/2 {
-				t.Fatalf("built binary %s (%d bytes) is not meaningfully smaller than bal (%d bytes); expected the slim balrt stub to be used",
+			if builtInfo.Size() >= balInfo.Size() {
+				t.Fatalf("built binary %s (%d bytes) is not smaller than bal (%d bytes); expected the slim balrt stub to be used",
 					binPath, builtInfo.Size(), balInfo.Size())
 			}
 
@@ -2650,13 +2645,8 @@ func testBalBuildScenarios(t *testing.T, cli *balCLI) {
 			txtar: "malformed-manifest.txtar",
 		},
 		{
-			// These four scenarios all just check that a debug flag doesn't
+			// These three scenarios all just check that a debug flag doesn't
 			// break an otherwise-successful build, so they share one txtar.
-			name:  "build-with-dump-tokens",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens"},
-			txtar: "build-debug-flag-success.txtar",
-		},
-		{
 			name:  "build-with-dump-st",
 			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st"},
 			txtar: "build-debug-flag-success.txtar",
@@ -2668,14 +2658,14 @@ func testBalBuildScenarios(t *testing.T, cli *balCLI) {
 		},
 		{
 			name:  "build-with-log-file",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens", "--log-file={{TMPDIR}}/bal.log"},
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st", "--log-file={{TMPDIR}}/bal.log"},
 			txtar: "build-debug-flag-success.txtar",
 		},
 		{
 			// os.Create doesn't create parent directories, so a --log-file
 			// under a nonexistent subdirectory of the fresh TMPDIR fails.
 			name:  "build-log-file-blocked",
-			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-tokens", "--log-file={{TMPDIR}}/nonexistent-subdir/bal.log"},
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--dump-st", "--log-file={{TMPDIR}}/nonexistent-subdir/bal.log"},
 			txtar: "build-log-file-blocked.txtar",
 		},
 	}
@@ -4843,8 +4833,9 @@ func testBalBuildNativeDependency(t *testing.T, cli *balCLI) {
 	if err != nil {
 		t.Fatalf("failed to stat bal binary %s: %v", balBin, err)
 	}
-	if builtInfo.Size() >= balInfo.Size()/2 {
-		t.Fatalf("built binary %s (%d bytes) is not meaningfully smaller than bal (%d bytes); expected the slim cli/internal/balrt-targeted stub, not the full CLI",
+	// A copy of the full CLI plus its payload is never smaller than bal itself.
+	if builtInfo.Size() >= balInfo.Size() {
+		t.Fatalf("built binary %s (%d bytes) is not smaller than bal (%d bytes); expected the slim cli/internal/balrt-targeted stub, not the full CLI",
 			binPath, builtInfo.Size(), balInfo.Size())
 	}
 

@@ -1,254 +1,259 @@
 (allListUnion
   (bb0 () ()
-    (return
-      (invocation array toStream (
-        (simple-var-ref values))))
+    (return (position 25:5 25:35)
+      (invocation (position 25:12 25:34) array (position 25:12 25:17) toStream (position 25:18 25:26) (
+        (simple-var-ref (position 25:27 25:33) values (position 25:27 25:33)))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable values (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)))))
-    (var-def
-      (variable positional (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation array toStream (
-          (simple-var-ref values))))))
-    (var-def
-      (variable named (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation array toStream (
-          (simple-var-ref values))))))
-    (var-def
-      (variable method (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref values))))))
-    (var-def
-      (variable repeated (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref values))))))
-    (var-def
-      (variable fixed (type
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 2)]))) (expr
-        (list-constructor-expr
-          (literal 3)
-          (literal 4)))))
-    (var-def
-      (variable fixedStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref fixed))))))
-    (var-def
-      (variable tuple (type
-        (tuple-type
-          (value-type int)
-          (value-type string))) (expr
-        (list-constructor-expr
-          (literal 5)
-          (literal five)))))
-    (var-def
-      (variable tupleStream (type
-        (stream-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref tuple))))))
-    (var-def
-      (variable readonlyArray (type
-        (intersection-type
-          (value-type readonly)
-          (array-type
-            (value-type int) dimensions: 1 ([])))) (expr
-        (list-constructor-expr
-          (literal 6)
-          (literal 7)))))
-    (var-def
-      (variable readonlyArrayStream (type
-        (stream-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref readonlyArray))))))
-    (var-def
-      (variable readonlyTuple (type
-        (intersection-type
-          (value-type readonly)
-          (tuple-type
-            (value-type int)
-            (value-type string)))) (expr
-        (list-constructor-expr
-          (literal 8)
-          (literal eight)))))
-    (var-def
-      (variable readonlyTupleStream (type
-        (stream-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref readonlyTuple))))))
-    (var-def
-      (variable unionStream (type
-        (stream-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type null))) (expr
-        (invocation allListUnion (
-          (list-constructor-expr
-            (literal 9)
-            (literal 10)))))))
-    (var-def
-      (variable records (type
-        (array-type
-          (user-defined-type Item) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 11)))))))
-    (var-def
-      (variable recordStream (type
-        (stream-type
-          (user-defined-type Item)
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref records))))))
-    (var-def
-      (variable unionMembers (type
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type string)) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 12)
-          (literal twelve)))))
-    (var-def
-      (variable unionMemberStream (type
-        (stream-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type null))) (expr
-        (invocation lang.array toStream (
-          (simple-var-ref unionMembers))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref positional) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref named) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref method) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref repeated) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref fixedStream) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref tupleStream) ())
-          (record-type
-            (field value
-              (union-type
-                (value-type int)
-                (value-type string))))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref readonlyArrayStream) ())
-          (record-type
-            (field value
-              (value-type int)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref readonlyTupleStream) ())
-          (record-type
-            (field value
-              (union-type
-                (value-type int)
-                (value-type string))))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref unionStream) ())
-          (record-type
-            (field value
-              (union-type
-                (value-type int)
-                (value-type string))))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref recordStream) ())
-          (record-type
-            (field value
-              (user-defined-type Item)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation next expr:
-            (simple-var-ref unionMemberStream) ())
-          (record-type
-            (field value
-              (union-type
-                (value-type int)
-                (value-type string))))))))
+    (var-def (position 29:5 29:27)
+      (variable (position 29:5 29:27) values (position 29:11 29:17) (type
+        (array-type (position 29:5 29:10)
+          (value-type (position 29:5 29:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 29:20 29:26)
+          (literal (position 29:21 29:22) 1)
+          (literal (position 29:24 29:25) 2)))))
+    (var-def (position 30:5 30:57)
+      (variable (position 30:5 30:57) positional (position 30:21 30:31) (type
+        (stream-type (position 30:5 30:20)
+          (value-type (position 30:12 30:15) int)
+          (value-type (position 30:17 30:19) null))) (expr
+        (invocation (position 30:34 30:56) array (position 30:34 30:39) toStream (position 30:40 30:48) (
+          (simple-var-ref (position 30:49 30:55) values (position 30:49 30:55)))))))
+    (var-def (position 31:5 31:58)
+      (variable (position 31:5 31:58) named (position 31:21 31:26) (type
+        (stream-type (position 31:5 31:20)
+          (value-type (position 31:12 31:15) int)
+          (value-type (position 31:17 31:19) null))) (expr
+        (invocation (position 31:29 31:57) array (position 31:29 31:34) toStream (position 31:35 31:43) (
+          (simple-var-ref (position 31:50 31:56) values (position 31:50 31:56)))))))
+    (var-def (position 32:5 32:48)
+      (variable (position 32:5 32:48) method (position 32:21 32:27) (type
+        (stream-type (position 32:5 32:20)
+          (value-type (position 32:12 32:15) int)
+          (value-type (position 32:17 32:19) null))) (expr
+        (invocation (position 32:30 32:47) lang.array (position 32:30 32:47) toStream (position 32:37 32:45) (
+          (simple-var-ref (position 32:30 32:36) values (position 32:30 32:36)))))))
+    (var-def (position 33:5 33:50)
+      (variable (position 33:5 33:50) repeated (position 33:21 33:29) (type
+        (stream-type (position 33:5 33:20)
+          (value-type (position 33:12 33:15) int)
+          (value-type (position 33:17 33:19) null))) (expr
+        (invocation (position 33:32 33:49) lang.array (position 33:32 33:49) toStream (position 33:39 33:47) (
+          (simple-var-ref (position 33:32 33:38) values (position 33:32 33:38)))))))
+    (var-def (position 35:5 35:27)
+      (variable (position 35:5 35:27) fixed (position 35:12 35:17) (type
+        (array-type (position 35:5 35:11)
+          (value-type (position 35:5 35:8) int) dimensions: 1 ([
+          (literal (position 35:9 35:10) 2)]))) (expr
+        (list-constructor-expr (position 35:20 35:26)
+          (literal (position 35:21 35:22) 3)
+          (literal (position 35:24 35:25) 4)))))
+    (var-def (position 36:5 36:52)
+      (variable (position 36:5 36:52) fixedStream (position 36:21 36:32) (type
+        (stream-type (position 36:5 36:20)
+          (value-type (position 36:12 36:15) int)
+          (value-type (position 36:17 36:19) null))) (expr
+        (invocation (position 36:35 36:51) lang.array (position 36:35 36:51) toStream (position 36:41 36:49) (
+          (simple-var-ref (position 36:35 36:40) fixed (position 36:35 36:40)))))))
+    (var-def (position 37:5 37:39)
+      (variable (position 37:5 37:39) tuple (position 37:19 37:24) (type
+        (tuple-type (position 37:5 37:18)
+          (member (position 37:6 37:9)
+            (value-type (position 37:6 37:9) int))
+          (member (position 37:11 37:17)
+            (value-type (position 37:11 37:17) string)))) (expr
+        (list-constructor-expr (position 37:27 37:38)
+          (literal (position 37:28 37:29) 5)
+          (literal (position 37:31 37:37) five)))))
+    (var-def (position 38:5 38:59)
+      (variable (position 38:5 38:59) tupleStream (position 38:28 38:39) (type
+        (stream-type (position 38:5 38:27)
+          (union-type (position 38:12 38:22)
+            (value-type (position 38:12 38:15) int)
+            (value-type (position 38:16 38:22) string))
+          (value-type (position 38:24 38:26) null))) (expr
+        (invocation (position 38:42 38:58) lang.array (position 38:42 38:58) toStream (position 38:48 38:56) (
+          (simple-var-ref (position 38:42 38:47) tuple (position 38:42 38:47)))))))
+    (var-def (position 40:5 40:45)
+      (variable (position 40:5 40:45) readonlyArray (position 40:22 40:35) (type
+        (intersection-type (position 40:5 40:21)
+          (value-type (position 40:5 40:13) readonly)
+          (array-type (position 40:16 40:21)
+            (value-type (position 40:16 40:19) int) dimensions: 1 ([])))) (expr
+        (list-constructor-expr (position 40:38 40:44)
+          (literal (position 40:39 40:40) 6)
+          (literal (position 40:42 40:43) 7)))))
+    (var-def (position 41:5 41:68)
+      (variable (position 41:5 41:68) readonlyArrayStream (position 41:21 41:40) (type
+        (stream-type (position 41:5 41:20)
+          (value-type (position 41:12 41:15) int)
+          (value-type (position 41:17 41:19) null))) (expr
+        (invocation (position 41:43 41:67) lang.array (position 41:43 41:67) toStream (position 41:57 41:65) (
+          (simple-var-ref (position 41:43 41:56) readonlyArray (position 41:43 41:56)))))))
+    (var-def (position 42:5 42:59)
+      (variable (position 42:5 42:59) readonlyTuple (position 42:30 42:43) (type
+        (intersection-type (position 42:5 42:29)
+          (value-type (position 42:5 42:13) readonly)
+          (tuple-type (position 42:16 42:29)
+            (member (position 42:17 42:20)
+              (value-type (position 42:17 42:20) int))
+            (member (position 42:22 42:28)
+              (value-type (position 42:22 42:28) string))))) (expr
+        (list-constructor-expr (position 42:46 42:58)
+          (literal (position 42:47 42:48) 8)
+          (literal (position 42:50 42:57) eight)))))
+    (var-def (position 43:5 43:75)
+      (variable (position 43:5 43:75) readonlyTupleStream (position 43:28 43:47) (type
+        (stream-type (position 43:5 43:27)
+          (union-type (position 43:12 43:22)
+            (value-type (position 43:12 43:15) int)
+            (value-type (position 43:16 43:22) string))
+          (value-type (position 43:24 43:26) null))) (expr
+        (invocation (position 43:50 43:74) lang.array (position 43:50 43:74) toStream (position 43:64 43:72) (
+          (simple-var-ref (position 43:50 43:63) readonlyTuple (position 43:50 43:63)))))))
+    (var-def (position 45:5 45:64)
+      (variable (position 45:5 45:64) unionStream (position 45:28 45:39) (type
+        (stream-type (position 45:5 45:27)
+          (union-type (position 45:12 45:22)
+            (value-type (position 45:12 45:15) int)
+            (value-type (position 45:16 45:22) string))
+          (value-type (position 45:24 45:26) null))) (expr
+        (invocation (position 45:42 45:63) allListUnion (position 45:42 45:54) (
+          (list-constructor-expr (position 45:55 45:62)
+            (literal (position 45:56 45:57) 9)
+            (literal (position 45:59 45:61) 10)))))))
+    (var-def (position 46:5 46:33)
+      (variable (position 46:5 46:33) records (position 46:12 46:19) (type
+        (array-type (position 46:5 46:11)
+          (user-defined-type (position 46:5 46:9) Item (position 46:5 46:9)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 46:22 46:32)
+          (mapping-constructor-expr (position 46:23 46:31)
+            (key-value (position 46:24 46:30)
+              (key (position 46:24 46:26)
+                (literal (position 46:24 46:26) id))
+              (literal (position 46:28 46:30) 11)))))))
+    (var-def (position 47:5 47:56)
+      (variable (position 47:5 47:56) recordStream (position 47:22 47:34) (type
+        (stream-type (position 47:5 47:21)
+          (user-defined-type (position 47:12 47:16) Item (position 47:12 47:16))
+          (value-type (position 47:18 47:20) null))) (expr
+        (invocation (position 47:37 47:55) lang.array (position 47:37 47:55) toStream (position 47:45 47:53) (
+          (simple-var-ref (position 47:37 47:44) records (position 47:37 47:44)))))))
+    (var-def (position 48:5 48:50)
+      (variable (position 48:5 48:50) unionMembers (position 48:20 48:32) (type
+        (array-type (position 48:5 48:19)
+          (union-type (position 48:6 48:16)
+            (value-type (position 48:6 48:9) int)
+            (value-type (position 48:10 48:16) string)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 48:35 48:49)
+          (literal (position 48:36 48:38) 12)
+          (literal (position 48:40 48:48) twelve)))))
+    (var-def (position 49:5 49:72)
+      (variable (position 49:5 49:72) unionMemberStream (position 49:28 49:45) (type
+        (stream-type (position 49:5 49:27)
+          (union-type (position 49:12 49:22)
+            (value-type (position 49:12 49:15) int)
+            (value-type (position 49:16 49:22) string))
+          (value-type (position 49:24 49:26) null))) (expr
+        (invocation (position 49:48 49:71) lang.array (position 49:48 49:71) toStream (position 49:61 49:69) (
+          (simple-var-ref (position 49:48 49:60) unionMembers (position 49:48 49:60)))))))
+    (expression-stmt (position 51:5 51:62)
+      (invocation (position 51:5 51:61) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (type-test-expr is (position 51:16 51:60)
+          (invocation (position 51:16 51:33) next (position 51:27 51:31) expr:
+            (simple-var-ref (position 51:16 51:26) positional (position 51:16 51:26)) ())
+          (record-type (position 51:37 51:60)
+            (field (position 51:47 51:57) value
+              (value-type (position 51:47 51:50) int)))))))
+    (expression-stmt (position 52:5 52:57)
+      (invocation (position 52:5 52:56) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (type-test-expr is (position 52:16 52:55)
+          (invocation (position 52:16 52:28) next (position 52:22 52:26) expr:
+            (simple-var-ref (position 52:16 52:21) named (position 52:16 52:21)) ())
+          (record-type (position 52:32 52:55)
+            (field (position 52:42 52:52) value
+              (value-type (position 52:42 52:45) int)))))))
+    (expression-stmt (position 53:5 53:58)
+      (invocation (position 53:5 53:57) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (type-test-expr is (position 53:16 53:56)
+          (invocation (position 53:16 53:29) next (position 53:23 53:27) expr:
+            (simple-var-ref (position 53:16 53:22) method (position 53:16 53:22)) ())
+          (record-type (position 53:33 53:56)
+            (field (position 53:43 53:53) value
+              (value-type (position 53:43 53:46) int)))))))
+    (expression-stmt (position 54:5 54:60)
+      (invocation (position 54:5 54:59) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (type-test-expr is (position 54:16 54:58)
+          (invocation (position 54:16 54:31) next (position 54:25 54:29) expr:
+            (simple-var-ref (position 54:16 54:24) repeated (position 54:16 54:24)) ())
+          (record-type (position 54:35 54:58)
+            (field (position 54:45 54:55) value
+              (value-type (position 54:45 54:48) int)))))))
+    (expression-stmt (position 55:5 55:63)
+      (invocation (position 55:5 55:62) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (type-test-expr is (position 55:16 55:61)
+          (invocation (position 55:16 55:34) next (position 55:28 55:32) expr:
+            (simple-var-ref (position 55:16 55:27) fixedStream (position 55:16 55:27)) ())
+          (record-type (position 55:38 55:61)
+            (field (position 55:48 55:58) value
+              (value-type (position 55:48 55:51) int)))))))
+    (expression-stmt (position 56:5 56:70)
+      (invocation (position 56:5 56:69) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (type-test-expr is (position 56:16 56:68)
+          (invocation (position 56:16 56:34) next (position 56:28 56:32) expr:
+            (simple-var-ref (position 56:16 56:27) tupleStream (position 56:16 56:27)) ())
+          (record-type (position 56:38 56:68)
+            (field (position 56:48 56:65) value
+              (union-type (position 56:48 56:58)
+                (value-type (position 56:48 56:51) int)
+                (value-type (position 56:52 56:58) string))))))))
+    (expression-stmt (position 57:5 57:71)
+      (invocation (position 57:5 57:70) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (type-test-expr is (position 57:16 57:69)
+          (invocation (position 57:16 57:42) next (position 57:36 57:40) expr:
+            (simple-var-ref (position 57:16 57:35) readonlyArrayStream (position 57:16 57:35)) ())
+          (record-type (position 57:46 57:69)
+            (field (position 57:56 57:66) value
+              (value-type (position 57:56 57:59) int)))))))
+    (expression-stmt (position 58:5 58:78)
+      (invocation (position 58:5 58:77) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (type-test-expr is (position 58:16 58:76)
+          (invocation (position 58:16 58:42) next (position 58:36 58:40) expr:
+            (simple-var-ref (position 58:16 58:35) readonlyTupleStream (position 58:16 58:35)) ())
+          (record-type (position 58:46 58:76)
+            (field (position 58:56 58:73) value
+              (union-type (position 58:56 58:66)
+                (value-type (position 58:56 58:59) int)
+                (value-type (position 58:60 58:66) string))))))))
+    (expression-stmt (position 59:5 59:70)
+      (invocation (position 59:5 59:69) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (type-test-expr is (position 59:16 59:68)
+          (invocation (position 59:16 59:34) next (position 59:28 59:32) expr:
+            (simple-var-ref (position 59:16 59:27) unionStream (position 59:16 59:27)) ())
+          (record-type (position 59:38 59:68)
+            (field (position 59:48 59:65) value
+              (union-type (position 59:48 59:58)
+                (value-type (position 59:48 59:51) int)
+                (value-type (position 59:52 59:58) string))))))))
+    (expression-stmt (position 60:5 60:65)
+      (invocation (position 60:5 60:64) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (type-test-expr is (position 60:16 60:63)
+          (invocation (position 60:16 60:35) next (position 60:29 60:33) expr:
+            (simple-var-ref (position 60:16 60:28) recordStream (position 60:16 60:28)) ())
+          (record-type (position 60:39 60:63)
+            (field (position 60:49 60:60) value
+              (user-defined-type (position 60:49 60:53) Item (position 60:49 60:53))))))))
+    (expression-stmt (position 61:5 61:76)
+      (invocation (position 61:5 61:75) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (type-test-expr is (position 61:16 61:74)
+          (invocation (position 61:16 61:40) next (position 61:34 61:38) expr:
+            (simple-var-ref (position 61:16 61:33) unionMemberStream (position 61:16 61:33)) ())
+          (record-type (position 61:44 61:74)
+            (field (position 61:54 61:71) value
+              (union-type (position 61:54 61:64)
+                (value-type (position 61:54 61:57) int)
+                (value-type (position 61:58 61:64) string))))))))
   )
 )

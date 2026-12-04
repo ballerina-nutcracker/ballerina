@@ -1,8 +1,8 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (error-constructor-expr (
-          (literal whoops))))))
+    (expression-stmt (position 21:5 21:33)
+      (invocation (position 21:5 21:32) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (error-constructor-expr (position 21:16 21:31) (
+          (literal (position 21:22 21:30) whoops))))))
   )
 )

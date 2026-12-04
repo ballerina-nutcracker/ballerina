@@ -1,47 +1,47 @@
 (bare
   (bb0 () ()
-    (return
-      (simple-var-ref n))
+    (return (position 31:5 31:14)
+      (simple-var-ref (position 31:12 31:13) n (position 31:12 31:13)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation tag (
-          (literal a) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation tag (
-          (literal a)
-          (literal x-))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation shift (
-          (literal 1) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation shift (
-          (literal 1)
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation bare ( <default>)))))
+    (expression-stmt (position 38:5 38:26)
+      (invocation (position 38:5 38:25) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (invocation (position 38:16 38:24) tag (position 38:16 38:19) (
+          (literal (position 38:20 38:23) a) <default> (position 38:16 38:24))))))
+    (expression-stmt (position 39:5 39:32)
+      (invocation (position 39:5 39:31) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (invocation (position 39:16 39:30) tag (position 39:16 39:19) (
+          (literal (position 39:20 39:23) a)
+          (literal (position 39:25 39:29) x-))))))
+    (expression-stmt (position 40:5 40:26)
+      (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:24) shift (position 40:16 40:21) (
+          (literal (position 40:22 40:23) 1) <default> (position 40:16 40:24))))))
+    (expression-stmt (position 41:5 41:29)
+      (invocation (position 41:5 41:28) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:27) shift (position 41:16 41:21) (
+          (literal (position 41:22 41:23) 1)
+          (literal (position 41:25 41:26) 0))))))
+    (expression-stmt (position 42:5 42:24)
+      (invocation (position 42:5 42:23) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:22) bare (position 42:16 42:20) ( <default> (position 42:16 42:22))))))
   )
 )
 (shift
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref n)
-        (simple-var-ref amount)))
+    (return (position 27:5 27:23)
+      (binary-expr (position 27:12 27:22) +
+        (simple-var-ref (position 27:12 27:13) n (position 27:12 27:13))
+        (simple-var-ref (position 27:16 27:22) amount (position 27:16 27:22))))
   )
 )
 (tag
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref p)
-        (simple-var-ref s)))
+    (return (position 23:5 23:18)
+      (binary-expr (position 23:12 23:17) +
+        (simple-var-ref (position 23:12 23:13) p (position 23:12 23:13))
+        (simple-var-ref (position 23:16 23:17) s (position 23:16 23:17))))
   )
 )

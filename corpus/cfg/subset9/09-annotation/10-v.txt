@@ -1,43 +1,43 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable metaValue (type
-        (union-type
-          (user-defined-type Meta)
-          (value-type null))) (expr
-        (annot-access-expr meta
-          (simple-var-ref Target)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref metaValue)
-          (user-defined-type Meta)))))
-    (var-def
-      (variable tags (type
-        (union-type
-          (array-type
-            (user-defined-type Meta) dimensions: 1 ([]))
-          (value-type null))) (expr
-        (annot-access-expr tag
-          (simple-var-ref Target)))))
-    (type-test-expr is
-      (simple-var-ref tags)
-      (array-type
-        (user-defined-type Meta) dimensions: 1 ([])))
+    (var-def (position 35:5 35:36)
+      (variable (position 35:5 35:36) metaValue (position 35:11 35:20) (type
+        (union-type (position 35:5 35:10)
+          (user-defined-type (position 35:5 35:9) Meta (position 35:5 35:9))
+          (value-type (position 35:9 35:10) null))) (expr
+        (annot-access-expr (position 35:23 35:35) meta (position 35:31 35:35)
+          (simple-var-ref (position 35:23 35:29) Target (position 35:23 35:29))))))
+    (expression-stmt (position 36:5 36:35)
+      (invocation (position 36:5 36:34) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:33)
+          (simple-var-ref (position 36:16 36:25) metaValue (position 36:16 36:25))
+          (user-defined-type (position 36:29 36:33) Meta (position 36:29 36:33))))))
+    (var-def (position 38:5 38:32)
+      (variable (position 38:5 38:32) tags (position 38:13 38:17) (type
+        (union-type (position 38:5 38:12)
+          (array-type (position 38:5 38:11)
+            (user-defined-type (position 38:5 38:9) Meta (position 38:5 38:9)) dimensions: 1 ([]))
+          (value-type (position 38:11 38:12) null))) (expr
+        (annot-access-expr (position 38:20 38:31) tag (position 38:28 38:31)
+          (simple-var-ref (position 38:20 38:26) Target (position 38:20 38:26))))))
+    (type-test-expr is (position 39:8 39:22)
+      (simple-var-ref (position 39:8 39:12) tags (position 39:8 39:12))
+      (array-type (position 39:16 39:22)
+        (user-defined-type (position 39:16 39:20) Meta (position 39:16 39:20)) dimensions: 1 ([])))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access name
-          (index-based-access
-            (simple-var-ref tags)
-            (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access code
-          (index-based-access
-            (simple-var-ref tags)
-            (literal 1))))))
+    (expression-stmt (position 40:9 40:34)
+      (invocation (position 40:9 40:33) io (position 40:9 40:11) println (position 40:12 40:19) (
+        (field-based-access (position 40:20 40:32) name (position 40:28 40:32)
+          (index-based-access (position 40:20 40:27)
+            (simple-var-ref (position 40:20 40:24) tags (position 40:20 40:24))
+            (literal (position 40:25 40:26) 0))))))
+    (expression-stmt (position 41:9 41:34)
+      (invocation (position 41:9 41:33) io (position 41:9 41:11) println (position 41:12 41:19) (
+        (field-based-access (position 41:20 41:32) code (position 41:28 41:32)
+          (index-based-access (position 41:20 41:27)
+            (simple-var-ref (position 41:20 41:24) tags (position 41:20 41:24))
+            (literal (position 41:25 41:26) 1))))))
   )
   (bb2 (bb1 bb0) ())
 )
