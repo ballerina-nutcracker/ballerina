@@ -1,0 +1,27 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable y (type
+        (value-type any)) (expr
+        (literal 1))))
+    (var-def
+      (variable f (type
+        (union-type
+          (user-defined-type C)
+          (user-defined-type D))) (expr
+        (mapping-constructor-expr
+          (key-value
+            (literal x)
+            (type-test-expr is
+              (simple-var-ref y)
+              (function-type (
+                (value-type int)) (
+                (value-type null)))))
+          (key-value
+            (literal m)
+            (literal 1))))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref f))))
+  )
+)

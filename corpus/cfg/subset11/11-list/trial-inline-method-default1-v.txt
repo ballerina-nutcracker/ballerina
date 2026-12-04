@@ -1,0 +1,29 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable y (type
+        (value-type any)) (expr
+        (literal 1))))
+    (var-def
+      (variable o (type
+        (union-type
+          (tuple-type
+            (value-type boolean)
+            (value-type int))
+          (tuple-type
+            (value-type boolean)
+            (value-type string)))) (expr
+        (list-constructor-expr
+          (type-test-expr is
+            (simple-var-ref y)
+            (object-type
+              (method-decl run (
+                (param p
+                  (value-type int))) (
+                (value-type null)))))
+          (literal 1)))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref o))))
+  )
+)
