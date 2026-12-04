@@ -1,0 +1,116 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:28) ballerina (position 18:8 18:18) lang (position 18:18 18:22) xml (position 18:23 18:27) (as xml (position 18:23 18:27)))
+  (function (position 20:1 38:2) main (position 20:17 20:21) () (
+    (return-type-desc (position 20:32 20:38)
+      (union-type (position 20:32 20:38)
+        (error-type (position 20:32 20:37))
+        (value-type (position 20:37 20:38) null))))
+    (block-function-body (position 20:39 38:2)
+      (var-def (position 21:5 21:54)
+        (variable (position 21:5 21:54) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (xml-element-literal (position 21:18 21:52) a
+            (xml-element-literal (position 21:35 21:48) b)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))))
+      (expression-stmt (position 23:5 23:23)
+        (invocation (position 23:5 23:22) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:21) lang.xml (position 23:16 23:21) map (position 23:16 23:21) (
+            (invocation (position 23:16 23:21) lang.xml (position 23:16 23:21) elements (position 23:16 23:21) (
+              (simple-var-ref (position 23:16 23:17) n (position 23:16 23:17))
+              (literal (position 23:16 23:21) <nil>)))
+            (lambda (position 23:16 23:21)
+              (function (position 23:16 23:21) $xmlStep$main$0 (position 23:16 23:21) (
+                (variable (position 23:16 23:21) $xmlStepItem (position 23:16 23:21))) ()
+                (expr-function-body (position 23:16 23:21)
+                  (xml-filter-expression (position 23:17 23:21)
+                    (invocation (position 23:16 23:21) lang.xml (position 23:16 23:21) getChildren (position 23:16 23:21) (
+                      (simple-var-ref (position 23:16 23:21) $xmlStepItem (position 23:16 23:21))))
+                    (xml-name-pattern-identifier b (position 23:19 23:20)))))))))))
+      (var-def (position 24:5 24:65)
+        (variable (position 24:5 24:65) b (position 24:17 24:18) (type
+          (user-defined-type (position 24:5 24:16) xml (position 24:5 24:8) Element (position 24:9 24:16))) (expr
+          (type-conversion-expr (position 24:21 24:64)
+            (invocation (position 24:34 24:64) lang.xml (position 24:34 24:64) getChildren (position 24:51 24:62) (
+              (group-expr (position 24:34 24:50)
+                (type-conversion-expr (position 24:35 24:49)
+                  (simple-var-ref (position 24:48 24:49) n (position 24:48 24:49))
+                  (user-defined-type (position 24:36 24:47) xml (position 24:36 24:39) Element (position 24:40 24:47))))))
+            (user-defined-type (position 24:22 24:33) xml (position 24:22 24:25) Element (position 24:26 24:33))))))
+      (expression-stmt (position 25:5 25:29)
+        (invocation (position 25:5 25:28) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:27) lang.xml (position 25:16 25:27) getName (position 25:18 25:25) (
+            (simple-var-ref (position 25:16 25:17) b (position 25:16 25:17)))))))
+      (expression-stmt (position 26:5 26:35)
+        (invocation (position 26:5 26:34) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:33) lang.xml (position 26:16 26:33) getAttributes (position 26:18 26:31) (
+            (simple-var-ref (position 26:16 26:17) b (position 26:16 26:17)))))))
+      (expression-stmt (position 27:5 27:85)
+        (invocation (position 27:5 27:84) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (binary-expr (position 27:16 27:83) ==
+            (simple-var-ref (position 27:16 27:17) n (position 27:16 27:17))
+            (checked-expr (position 27:21 27:83)
+              (invocation (position 27:27 27:83) xml (position 27:27 27:30) fromString (position 27:31 27:41) (
+                (literal (position 27:42 27:82) <a xmlns="urn:u"><b xmlns=""/></a>))))))))
+      (var-def (position 29:5 29:66)
+        (variable (position 29:5 29:66) nested (position 29:9 29:15) (type
+          (value-type (position 29:5 29:8) xml)) (expr
+          (xml-element-literal (position 29:23 29:64) a
+            (xml-element-literal (position 29:40 29:60) b
+              (xml-element-literal (position 29:52 29:56) c))))))
+      (expression-stmt (position 30:5 30:24)
+        (invocation (position 30:5 30:23) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:22) nested (position 30:16 30:22)))))
+      (expression-stmt (position 31:5 31:31)
+        (invocation (position 31:5 31:30) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:29) lang.xml (position 31:16 31:29) map (position 31:16 31:29) (
+            (invocation (position 31:16 31:29) lang.xml (position 31:16 31:29) elements (position 31:16 31:29) (
+              (simple-var-ref (position 31:16 31:22) nested (position 31:16 31:22))
+              (literal (position 31:16 31:29) <nil>)))
+            (lambda (position 31:16 31:29)
+              (function (position 31:16 31:29) $xmlStep$main$1 (position 31:16 31:29) (
+                (variable (position 31:16 31:29) $xmlStepItem (position 31:16 31:29))) ()
+                (expr-function-body (position 31:16 31:29)
+                  (xml-filter-expression (position 31:22 31:29)
+                    (invocation (position 31:16 31:29) lang.xml (position 31:16 31:29) getDescendants (position 31:16 31:29) (
+                      (simple-var-ref (position 31:16 31:29) $xmlStepItem (position 31:16 31:29))))
+                    (xml-name-pattern-identifier c (position 31:27 31:28)))))))))))
+      (var-def (position 33:5 33:35)
+        (variable (position 33:5 33:35) top (position 33:9 33:12) (type
+          (value-type (position 33:5 33:8) xml)) (expr
+          (xml-element-literal (position 33:20 33:33) b))))
+      (expression-stmt (position 34:5 34:21)
+        (invocation (position 34:5 34:20) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (simple-var-ref (position 34:16 34:19) top (position 34:16 34:19)))))
+      (expression-stmt (position 35:5 35:46)
+        (invocation (position 35:5 35:45) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:44) lang.xml (position 35:16 35:44) getName (position 35:35 35:42) (
+            (group-expr (position 35:16 35:34)
+              (type-conversion-expr (position 35:17 35:33)
+                (simple-var-ref (position 35:30 35:33) top (position 35:30 35:33))
+                (user-defined-type (position 35:18 35:29) xml (position 35:18 35:21) Element (position 35:22 35:29)))))))))
+      (expression-stmt (position 37:5 37:29)
+        (invocation (position 37:5 37:28) undeclareBlockDefault (position 37:5 37:26) ()))))
+  (function (position 40:1 45:2) undeclareBlockDefault (position 40:10 40:31) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 40:34 45:2)
+      (xmlns (position 41:5 41:19)
+        (literal (position 41:11 41:18) urn:m))
+      (var-def (position 42:5 42:51)
+        (variable (position 42:5 42:51) blockDefault (position 42:9 42:21) (type
+          (value-type (position 42:5 42:8) xml)) (expr
+          (xml-element-literal (position 42:29 42:49) b
+            (xml-element-literal (position 42:41 42:45) c)))))
+      (expression-stmt (position 43:5 43:30)
+        (invocation (position 43:5 43:29) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:28) blockDefault (position 43:16 43:28)))))
+      (expression-stmt (position 44:5 44:55)
+        (invocation (position 44:5 44:54) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (invocation (position 44:16 44:53) lang.xml (position 44:16 44:53) getName (position 44:44 44:51) (
+            (group-expr (position 44:16 44:43)
+              (type-conversion-expr (position 44:17 44:42)
+                (simple-var-ref (position 44:30 44:42) blockDefault (position 44:30 44:42))
+                (user-defined-type (position 44:18 44:29) xml (position 44:18 44:21) Element (position 44:22 44:29))))))))))))

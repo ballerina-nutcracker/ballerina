@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: XML namespace URI cannot be empty
+  --> xml-template-prefix-ns-empty-e.bal:18:21
+   |
+18 |     xml _ = xml `<a xmlns:p=""/>`; // @error
+   |                     ^^^^^^^^^^
