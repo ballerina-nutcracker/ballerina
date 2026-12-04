@@ -144,11 +144,11 @@ type (
 		// inFunction is true for function and default-expression resolvers and for
 		// every resolver nested inside one.
 		inFunction bool
-		// methodOf is the class or service scope of a method's function resolver. The method's
-		// signature is resolved outside that scope; only its body binds `self`.
-		methodOf model.BlockLevelScope
-		// classScope is the class or service scope whose `self` a method body resolver binds.
-		classScope model.BlockLevelScope
+		// methodOf is the class or service resolver of a method's function resolver. The method's
+		// signature is resolved outside that resolver's scope; only its body binds `self`.
+		methodOf *blockSymbolResolver
+		// classResolver is the class or service resolver whose `self` a method body resolver binds.
+		classResolver *blockSymbolResolver
 	}
 )
 
@@ -285,7 +285,7 @@ func newCompilationUnitSymbolResolver(moduleResolver *moduleSymbolResolver, scop
 // fields (spec 6.8.1.2); its body binds `self` (see newBodyResolver).
 func newMethodResolver(classResolver *blockSymbolResolver, node ast.CaptureGroupOwner) *blockSymbolResolver {
 	resolver := newFunctionResolver(classResolver.parent, node)
-	resolver.methodOf = classResolver.scope
+	resolver.methodOf = classResolver
 	return resolver
 }
 
@@ -1268,9 +1268,9 @@ func newBodyResolver(functionResolver *blockSymbolResolver) *blockSymbolResolver
 		return functionResolver
 	}
 	bodyResolver := newBlockSymbolResolverWithBlockScope(functionResolver, functionResolver.node)
-	selfRef, _ := functionResolver.methodOf.GetSymbol("self")
+	selfRef, _ := functionResolver.methodOf.scope.GetSymbol("self")
 	bodyResolver.scope.MainSpace().AddAlias("self", selfRef)
-	bodyResolver.classScope = functionResolver.methodOf
+	bodyResolver.classResolver = functionResolver.methodOf
 	return bodyResolver
 }
 
@@ -2255,29 +2255,48 @@ func resolveResourceMethod(functionResolver *blockSymbolResolver, rm *ast.BLangR
 	return resolveFunctionInner(functionResolver, rm.GetParameters(), rm.RestParam, rm, rm.Body) && ok
 }
 
-func getEnclosingClassBodyScope(resolver symbolResolver) (model.BlockLevelScope, bool) {
+// getEnclosingClassResolver returns the resolver of the class or service whose body encloses resolver.
+func getEnclosingClassResolver(resolver symbolResolver) (*blockSymbolResolver, bool) {
 	for {
 		bs, ok := resolver.(*blockSymbolResolver)
 		if !ok {
 			return nil, false
 		}
-		if bs.classScope != nil {
-			return bs.classScope, true
+		if bs.classResolver != nil {
+			return bs.classResolver, true
 		}
 		switch bs.node.(type) {
 		case *ast.BLangClassDefinition, *ast.BLangService:
-			return bs.scope, true
+			return bs, true
 		}
 		resolver = bs.parent
 	}
 }
 
-func resolveSelfFieldAccess(resolver symbolResolver, n *ast.BLangFieldBaseAccess, classScope model.BlockLevelScope) bool {
+// classMethods returns the methods, other than init, that the class or service node defines. Remote methods are
+// keyed by their mangled names, so a plain member name never names one.
+func classMethods(node ast.BLangNode) map[string]*ast.BLangFunction {
+	switch n := node.(type) {
+	case *ast.BLangClassDefinition:
+		return n.Methods
+	case *ast.BLangService:
+		return n.Methods
+	default:
+		return nil
+	}
+}
+
+// resolveSelfFieldAccess checks that `self.name` names a field or a method of the class or service resolved by
+// classResolver. The class scope holds the fields, including included ones; a class defines every method of its
+// object type itself.
+func resolveSelfFieldAccess(resolver symbolResolver, n *ast.BLangFieldBaseAccess, classResolver *blockSymbolResolver) bool {
 	varRef := n.Expr.(*ast.BLangVarRef)
 	ok := referSimpleVariableReference(resolver, varRef)
-	fieldName := n.Field.GetValue()
-	if _, found := classScope.MainSpace().GetSymbol(fieldName); !found {
-		resolver.GetCtx().SemanticError("undefined member '"+fieldName+"'", n.Field.GetPosition())
+	memberName := n.Field.GetValue()
+	_, isField := classResolver.scope.MainSpace().GetSymbol(memberName)
+	_, isMethod := classMethods(classResolver.node)[memberName]
+	if !isField && !isMethod {
+		resolver.GetCtx().SemanticError("undefined member '"+memberName+"'", n.Field.GetPosition())
 		ok = false
 	}
 	return ok
@@ -2923,8 +2942,8 @@ func resolveFieldBaseAccess(r symbolResolver, n *ast.BLangFieldBaseAccess) bool 
 		r.markPrefixUsed(n.PkgAlias.GetValue())
 	}
 	if common.IsSelfFieldAccess(n) {
-		if classScope, ok := getEnclosingClassBodyScope(r); ok {
-			return resolveSelfFieldAccess(r, n, classScope)
+		if classResolver, ok := getEnclosingClassResolver(r); ok {
+			return resolveSelfFieldAccess(r, n, classResolver)
 		}
 	}
 	return resolveOptionalExpr(r, n.Expr)

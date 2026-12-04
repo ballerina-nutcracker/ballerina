@@ -131,3 +131,76 @@ func convertMappingToObjectTy(_ Context, ty SemType) SemType {
 	}
 	return createBasicSemType(btObject, bdd)
 }
+
+// MethodValueType returns the type of `obj.name`, where obj has type objectTy and name may be a method of it.
+// For each object type in objectTy, a field contributes its type unchanged and a method contributes the type of the
+// function value bound to it, whose isolated bit is set only when both the object and the method are isolated.
+func MethodValueType(cx Context, objectTy SemType, name string) SemType {
+	nameTy := StringConst(name)
+	covered := Never
+	result := Never
+	for _, alt := range ObjectAlternatives(cx, objectTy) {
+		covered = Union(covered, alt)
+		result = Union(result, methodValueTypeOfAlternative(cx, alt, nameTy))
+	}
+	if !IsSubtype(cx, objectTy, covered) {
+		// Some alternatives have negative atoms; take the member of the whole type.
+		return methodValueTypeOfAlternative(cx, objectTy, nameTy)
+	}
+	return result
+}
+
+func methodValueTypeOfAlternative(cx Context, objectTy, nameTy SemType) SemType {
+	memberTy := ObjectMemberType(cx, nameTy, objectTy)
+	kind := ObjectMemberKind(cx, nameTy, objectTy)
+	if IsIsolatedObject(cx, objectTy) || IsEmpty(cx, Intersect(kind, StringConst("method"))) {
+		return memberTy
+	}
+	return nonIsolatedFunctionType(cx, memberTy)
+}
+
+// nonIsolatedFunctionType returns ty with its function component widened to non-isolated functions of the same
+// signatures: each positive function atom is widened and generic atoms are kept. When the function component has a
+// negative atom, it is replaced by the non-isolated function type whose parameters and return type are those of the
+// whole component.
+func nonIsolatedFunctionType(cx Context, ty SemType) SemType {
+	fnTy := Intersect(ty, Function)
+	if fnTy.some() == 0 {
+		return ty
+	}
+	env := cx.Env()
+	result := Never
+	valid := bddEveryPositive(cx, getComplexSubtypeData(fnTy, btFunction).(bdd), conjunctionNil, conjunctionNil,
+		func(cx Context, pos conjunctionHandle, neg conjunctionHandle) bool {
+			if neg != conjunctionNil || pos == conjunctionNil {
+				return false
+			}
+			path := Function
+			for ; pos != conjunctionNil; pos = cx.conjunctionNext(pos) {
+				path = Intersect(path, nonIsolatedFunctionAtom(cx, env, cx.FunctionAtomType(cx.conjunctionAtom(pos))))
+			}
+			result = Union(result, path)
+			return true
+		})
+	if !valid {
+		params := FunctionParamListType(cx, fnTy)
+		result = defineNonIsolatedFunction(env, params, FunctionReturnType(cx, fnTy, params), BooleanConst(false))
+	}
+	return Union(Diff(ty, Function), result)
+}
+
+func nonIsolatedFunctionAtom(cx Context, env Env, atomTy *functionAtomicType) SemType {
+	if atomTy.IsGeneric {
+		fd := NewFunctionDefinition()
+		return fd.DefineGeneric(env, atomTy.ParamType, atomTy.RetType, newFunctionQualifiersFromSemType(atomTy.Qualifiers))
+	}
+	transactional := ListMemberTypeInnerVal(cx, atomTy.Qualifiers, IntConst(1))
+	return defineNonIsolatedFunction(env, atomTy.ParamType, atomTy.RetType, transactional)
+}
+
+func defineNonIsolatedFunction(env Env, params, ret, transactional SemType) SemType {
+	ld := NewListDefinition()
+	qualifiers := newFunctionQualifiersFromSemType(ld.Define(env, []SemType{Boolean, transactional}))
+	fd := NewFunctionDefinition()
+	return fd.Define(env, params, ret, qualifiers)
+}
