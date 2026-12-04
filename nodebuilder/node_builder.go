@@ -4373,6 +4373,8 @@ func (n *nodeBuilder) yieldXMLTemplateText(token cst.Node, yield xmlTemplateYiel
 	if !n.expectSignificantToken(token) {
 		return yield(xmlTemplateToken{}, xmlTemplateFailure)
 	}
+	// The runtime XML parser expands the references; this only reports the ones that are not well-formed.
+	_ = n.decodeXMLReferences(token)
 	return yield(newXMLTemplateTextToken(n.unit.Text(token)), nil)
 }
 
@@ -5027,7 +5029,7 @@ func (n *nodeBuilder) transformXMLText(xMLTextNode cst.Node) (*ast.BLangXMLTextL
 	if !n.expectSignificantToken(content) {
 		return nil, false
 	}
-	text.Body = n.unit.Text(content)
+	text.Body = n.decodeXMLReferences(content)
 	return text, true
 }
 
@@ -5070,7 +5072,7 @@ func (n *nodeBuilder) transformXMLAttributeValue(xMLAttributeValue cst.Node) (*a
 		if !n.expectSignificantToken(tok) {
 			return nil, false
 		}
-		b.WriteString(n.unit.Text(tok))
+		b.WriteString(n.decodeXMLReferences(tok))
 	}
 	if !n.expectToken(cst.GetXMLAttributeValueEndQuote(n.unit, xMLAttributeValue)) {
 		return nil, false
