@@ -1,0 +1,92 @@
+(Items
+  (Items.$resource$get$0
+    (bb0 () ()
+      (return (position 21:9 21:19)
+        (simple-var-ref (position 21:16 21:18) id (position 21:16 21:18)))
+    )
+  )
+)
+(NarrowedImpl
+  (NarrowedImpl.$resource$get$0
+    (bb0 () ()
+      (return (position 56:9 56:27)
+        (literal (position 56:16 56:26) narrowed))
+    )
+  )
+)
+(TwoPaths
+  (TwoPaths.$resource$get$0
+    (bb0 () ()
+      (return (position 36:9 36:23)
+        (literal (position 36:16 36:22) byte))
+    )
+  )
+  (TwoPaths.$resource$get$1
+    (bb0 () ()
+      (return (position 40:9 40:19)
+        (simple-var-ref (position 40:16 40:18) id (position 40:16 40:18)))
+    )
+  )
+)
+(inlineParam
+  (bb0 () ()
+    (return (position 27:5 27:26)
+      (client-resource-access (position 27:12 27:25) get expr:
+        (simple-var-ref (position 27:12 27:13) p (position 27:12 27:13)) name:items (position 27:16 27:21) computed: (position 27:22 27:25)
+        (literal (position 27:23 27:24) 9)))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 61:5 61:42)
+      (invocation (position 61:5 61:41) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (invocation (position 61:16 61:40) inlineParam (position 61:16 61:27) (
+          (new (position 61:28 61:39)
+            (user-defined-type (position 61:32 61:37) Items (position 61:32 61:37)) ()))))))
+    (var-def (position 62:5 62:95)
+      (variable (position 62:5 62:95) local (position 62:75 62:80) (type
+        (object-type (position 62:5 62:74) client
+          (method-decl (position 62:21 62:72) resource get name:items (position 62:43 62:48)
+            (param (position 62:49 62:57) id
+              (value-type (position 62:50 62:53) int)) () (
+            (value-type (position 62:68 62:71) int))))) (expr
+        (new (position 62:83 62:94)
+          (user-defined-type (position 62:87 62:92) Items (position 62:87 62:92)) ()))))
+    (var-def (position 63:5 63:39)
+      (variable (position 63:5 63:39) fromLocal (position 63:9 63:18) (type
+        (value-type (position 63:5 63:8) int)) (expr
+        (client-resource-access (position 63:21 63:38) get expr:
+          (simple-var-ref (position 63:21 63:26) local (position 63:21 63:26)) name:items (position 63:29 63:34) computed: (position 63:35 63:38)
+          (literal (position 63:36 63:37) 4)))))
+    (expression-stmt (position 64:5 64:27)
+      (invocation (position 64:5 64:26) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (simple-var-ref (position 64:16 64:25) fromLocal (position 64:16 64:25)))))
+    (var-def (position 68:5 68:26)
+      (variable (position 68:5 68:26) t (position 68:7 68:8) (type
+        (user-defined-type (position 68:5 68:6) T (position 68:5 68:6))) (expr
+        (new (position 68:11 68:25)
+          (user-defined-type (position 68:15 68:23) TwoPaths (position 68:15 68:23)) ()))))
+    (var-def (position 69:5 69:27)
+      (variable (position 69:5 69:27) x (position 69:9 69:10) (type
+        (value-type (position 69:5 69:8) int)) (expr
+        (client-resource-access (position 69:13 69:26) get expr:
+          (simple-var-ref (position 69:13 69:14) t (position 69:13 69:14)) name:items (position 69:17 69:22) computed: (position 69:23 69:26)
+          (literal (position 69:24 69:25) 3)))))
+    (expression-stmt (position 70:5 70:19)
+      (invocation (position 70:5 70:18) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (simple-var-ref (position 70:16 70:17) x (position 70:16 70:17)))))
+    (var-def (position 72:5 72:37)
+      (variable (position 72:5 72:37) e (position 72:14 72:15) (type
+        (user-defined-type (position 72:5 72:13) Narrowed (position 72:5 72:13))) (expr
+        (new (position 72:18 72:36)
+          (user-defined-type (position 72:22 72:34) NarrowedImpl (position 72:22 72:34)) ()))))
+    (var-def (position 73:5 73:25)
+      (variable (position 73:5 73:25) n (position 73:12 73:13) (type
+        (value-type (position 73:5 73:11) string)) (expr
+        (client-resource-access (position 73:16 73:24) get expr:
+          (simple-var-ref (position 73:16 73:17) e (position 73:16 73:17)) name:name (position 73:20 73:24)))))
+    (expression-stmt (position 74:5 74:19)
+      (invocation (position 74:5 74:18) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (simple-var-ref (position 74:16 74:17) n (position 74:16 74:17)))))
+  )
+)

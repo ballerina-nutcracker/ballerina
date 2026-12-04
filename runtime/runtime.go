@@ -264,6 +264,13 @@ func RegisterExternFunction(rt *Runtime, orgName string, moduleName string, func
 	rt.registry().RegisterExternFunction(orgName, moduleName, funcName, impl)
 }
 
+// ResourceFunctionKey returns the extern function name of the resource method of className with the given
+// accessor and path, for RegisterExternFunction. Each segment is either a literal segment, holding the name the
+// identifier denotes, or a path parameter with its type.
+func ResourceFunctionKey(className string, accessor string, path []semtypes.ResourceSegment) string {
+	return className + "." + semtypes.ResourceMemberName(accessor, path)
+}
+
 // RegisterExternClassDef registers a synthetic BIRClassDef for a Go-declared class so
 // that execNewObject can resolve it. VTable entries have no BIR body; exec falls through
 // to nativeFunctions for method dispatch.

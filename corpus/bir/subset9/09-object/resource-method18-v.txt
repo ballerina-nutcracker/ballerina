@@ -11,7 +11,7 @@ class foo {
     }
   }
 
-  resource get test/[string] foo.$resource$get$0(string) -> nil{
+  resource get test/[string] foo.$resource$get$test$[string](string) -> nil{
     bb0 {
       %3 = println(bar) -> bb1;
     }
@@ -47,7 +47,7 @@ main() -> nil{
     f = %3;
     %6 = ConstantLoad test
     %7 = ConstantLoad a
-    %8 = f->[%6,%7].get() -> bb5;
+    %8 = f->[%6,%7].$resource$get$test$[string]() -> bb5;
   }
   bb5 {
     return;

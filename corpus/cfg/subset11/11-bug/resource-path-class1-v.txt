@@ -1,0 +1,149 @@
+(Implementing
+  (Implementing.$resource$get$0
+    (bb0 () ()
+      (return (position 29:9 29:18)
+        (literal (position 29:16 29:17) 1))
+    )
+  )
+  (Implementing.$resource$get$1
+    (bb0 () ()
+      (return (position 33:9 33:18)
+        (simple-var-ref (position 33:16 33:17) n (position 33:16 33:17)))
+    )
+  )
+)
+(OtherPath
+  (OtherPath.$resource$get$0
+    (bb0 () ()
+      (return (position 50:9 50:18)
+        (literal (position 50:16 50:17) 4))
+    )
+  )
+  (OtherPath.$resource$get$1
+    (bb0 () ()
+      (return (position 54:9 54:18)
+        (literal (position 54:16 54:17) 5))
+    )
+  )
+)
+(Structural
+  (Structural.$resource$get$0
+    (bb0 () ()
+      (return (position 40:9 40:18)
+        (literal (position 40:16 40:17) 2))
+    )
+  )
+  (Structural.$resource$get$1
+    (bb0 () ()
+      (return (position 44:9 44:18)
+        (literal (position 44:16 44:17) 3))
+    )
+  )
+)
+(Svc
+  (Svc.$resource$get$0
+    (bb0 () ()
+      (return (position 76:9 76:22)
+        (literal (position 76:16 76:21) svc))
+    )
+  )
+)
+(WiderParam
+  (WiderParam.$resource$get$0
+    (bb0 () ()
+      (return (position 60:9 60:18)
+        (literal (position 60:16 60:17) 6))
+    )
+  )
+  (WiderParam.$resource$get$1
+    (bb0 () ()
+      (return (position 64:9 64:19)
+        (simple-var-ref (position 64:16 64:18) id (position 64:16 64:18)))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 81:5 81:26)
+      (variable (position 81:5 81:26) i (position 81:18 81:19) (type
+        (user-defined-type (position 81:5 81:17) Implementing (position 81:5 81:17))) (expr
+        (new (position 81:22 81:25) ()))))
+    (var-def (position 82:5 82:23)
+      (variable (position 82:5 82:23) foo (position 82:9 82:12) (type
+        (value-type (position 82:5 82:8) int)) (expr
+        (client-resource-access (position 82:15 82:22) get expr:
+          (simple-var-ref (position 82:15 82:16) i (position 82:15 82:16)) name:foo (position 82:19 82:22)))))
+    (expression-stmt (position 83:5 83:21)
+      (invocation (position 83:5 83:20) io (position 83:5 83:7) println (position 83:8 83:15) (
+        (simple-var-ref (position 83:16 83:19) foo (position 83:16 83:19)))))
+    (var-def (position 84:5 84:22)
+      (variable (position 84:5 84:22) id (position 84:9 84:11) (type
+        (value-type (position 84:5 84:8) int)) (expr
+        (client-resource-access (position 84:14 84:21) get expr:
+          (simple-var-ref (position 84:14 84:15) i (position 84:14 84:15)) computed: (position 84:18 84:21)
+          (literal (position 84:19 84:20) 7)))))
+    (expression-stmt (position 85:5 85:20)
+      (invocation (position 85:5 85:19) io (position 85:5 85:7) println (position 85:8 85:15) (
+        (simple-var-ref (position 85:16 85:18) id (position 85:16 85:18)))))
+    (var-def (position 86:5 86:13)
+      (variable (position 86:5 86:13) t (position 86:7 86:8) (type
+        (user-defined-type (position 86:5 86:6) T (position 86:5 86:6))) (expr
+        (simple-var-ref (position 86:11 86:12) i (position 86:11 86:12)))))
+    (var-def (position 87:5 87:15)
+      (variable (position 87:5 87:15) a (position 87:9 87:10) (type
+        (value-type (position 87:5 87:8) any)) (expr
+        (simple-var-ref (position 87:13 87:14) t (position 87:13 87:14)))))
+    (expression-stmt (position 88:5 88:24)
+      (invocation (position 88:5 88:23) io (position 88:5 88:7) println (position 88:8 88:15) (
+        (type-test-expr is (position 88:16 88:22)
+          (simple-var-ref (position 88:16 88:17) a (position 88:16 88:17))
+          (user-defined-type (position 88:21 88:22) T (position 88:21 88:22))))))
+    (var-def (position 89:5 89:24)
+      (variable (position 89:5 89:24) s (position 89:16 89:17) (type
+        (user-defined-type (position 89:5 89:15) Structural (position 89:5 89:15))) (expr
+        (new (position 89:20 89:23) ()))))
+    (var-def (position 90:5 90:26)
+      (variable (position 90:5 90:26) fromStructural (position 90:7 90:21) (type
+        (user-defined-type (position 90:5 90:6) T (position 90:5 90:6))) (expr
+        (simple-var-ref (position 90:24 90:25) s (position 90:24 90:25)))))
+    (var-def (position 91:5 91:29)
+      (variable (position 91:5 91:29) st (position 91:9 91:11) (type
+        (value-type (position 91:5 91:8) any)) (expr
+        (simple-var-ref (position 91:14 91:28) fromStructural (position 91:14 91:28)))))
+    (expression-stmt (position 92:5 92:25)
+      (invocation (position 92:5 92:24) io (position 92:5 92:7) println (position 92:8 92:15) (
+        (type-test-expr is (position 92:16 92:23)
+          (simple-var-ref (position 92:16 92:18) st (position 92:16 92:18))
+          (user-defined-type (position 92:22 92:23) T (position 92:22 92:23))))))
+    (var-def (position 93:5 93:29)
+      (variable (position 93:5 93:29) o (position 93:9 93:10) (type
+        (value-type (position 93:5 93:8) any)) (expr
+        (new (position 93:13 93:28)
+          (user-defined-type (position 93:17 93:26) OtherPath (position 93:17 93:26)) ()))))
+    (expression-stmt (position 94:5 94:24)
+      (invocation (position 94:5 94:23) io (position 94:5 94:7) println (position 94:8 94:15) (
+        (type-test-expr is (position 94:16 94:22)
+          (simple-var-ref (position 94:16 94:17) o (position 94:16 94:17))
+          (user-defined-type (position 94:21 94:22) T (position 94:21 94:22))))))
+    (var-def (position 95:5 95:30)
+      (variable (position 95:5 95:30) w (position 95:9 95:10) (type
+        (value-type (position 95:5 95:8) any)) (expr
+        (new (position 95:13 95:29)
+          (user-defined-type (position 95:17 95:27) WiderParam (position 95:17 95:27)) ()))))
+    (expression-stmt (position 96:5 96:24)
+      (invocation (position 96:5 96:23) io (position 96:5 96:7) println (position 96:8 96:15) (
+        (type-test-expr is (position 96:16 96:22)
+          (simple-var-ref (position 96:16 96:17) w (position 96:16 96:17))
+          (user-defined-type (position 96:21 96:22) T (position 96:21 96:22))))))
+    (var-def (position 97:5 97:25)
+      (variable (position 97:5 97:25) svc (position 97:9 97:12) (type
+        (value-type (position 97:5 97:8) any)) (expr
+        (new (position 97:15 97:24)
+          (user-defined-type (position 97:19 97:22) Svc (position 97:19 97:22)) ()))))
+    (expression-stmt (position 98:5 98:26)
+      (invocation (position 98:5 98:25) io (position 98:5 98:7) println (position 98:8 98:15) (
+        (type-test-expr is (position 98:16 98:24)
+          (simple-var-ref (position 98:16 98:19) svc (position 98:16 98:19))
+          (user-defined-type (position 98:23 98:24) S (position 98:23 98:24))))))
+  )
+)

@@ -530,7 +530,7 @@ func (p *PrettyPrinter) printCallSite(call CallSite) string {
 	case CallKindMethod:
 		return fmt.Sprintf("%s.%s(%s)", p.PrintOperand(*call.Receiver), call.Name.Value(), p.printOperands(call.Args[1:]))
 	case CallKindResource:
-		return fmt.Sprintf("%s->[%s].%s(%s)", p.PrintOperand(*call.Receiver), p.printOperands(call.PathSegments), call.MethodName, p.printOperands(call.Args))
+		return fmt.Sprintf("%s->[%s].%s(%s)", p.PrintOperand(*call.Receiver), p.printOperands(call.PathSegments), call.MemberName, p.printOperands(call.Args))
 	default:
 		panic(fmt.Sprintf("unexpected call kind: %d", call.Kind))
 	}

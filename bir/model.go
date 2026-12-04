@@ -88,6 +88,8 @@ type (
 	}
 
 	BIRResourceMethod struct {
+		// MemberName is the resource method's object member name (semtypes.ResourceMemberName).
+		MemberName    string
 		PathSegments  []ResourcePathSegmentDef
 		RestSegmentTy semtypes.SemType
 		Fn            *BIRFunction

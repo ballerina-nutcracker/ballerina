@@ -2195,9 +2195,8 @@ func allocateObjectResourceMethodSymbols(ms *compilationUnitSymbolResolver, bloc
 			continue
 		}
 		mangledName := className + "." + model.ResourceMethodName(rm.Name.GetValue(), idx)
-		symRef, symbolOk := ms.allocateResourceMethodSymbol(ms.scope, rm, mangledName, classDef.IsPublic() && rm.IsPublic())
+		symbolOk := ms.allocateResourceMethodSymbol(ms.scope, rm, mangledName, classDef.IsPublic() && rm.IsPublic())
 		ok = symbolOk && ok
-		networkClassSym.AddResourceMethod(symRef)
 	}
 	return ok
 }
@@ -2206,13 +2205,13 @@ func allocateServiceResourceMethodSymbols(ms *compilationUnitSymbolResolver, blo
 	ok := true
 	for idx, rm := range resourceMethods {
 		key := model.ResourceMethodName(rm.Name.GetValue(), idx)
-		_, symbolOk := ms.allocateResourceMethodSymbol(blockRes.scope, rm, key, rm.IsPublic())
+		symbolOk := ms.allocateResourceMethodSymbol(blockRes.scope, rm, key, rm.IsPublic())
 		ok = symbolOk && ok
 	}
 	return ok
 }
 
-func (ms *compilationUnitSymbolResolver) allocateResourceMethodSymbol(targetScope methodSymbolTargetScope, rm *ast.BLangResourceMethod, symbolName string, isPublic bool) (model.SymbolRef, bool) {
+func (ms *compilationUnitSymbolResolver) allocateResourceMethodSymbol(targetScope methodSymbolTargetScope, rm *ast.BLangResourceMethod, symbolName string, isPublic bool) bool {
 	var symbol model.ResourceMethodSymbol
 	ok := true
 	if ms.isDependentlyTyped(rm) {
@@ -2231,7 +2230,7 @@ func (ms *compilationUnitSymbolResolver) allocateResourceMethodSymbol(targetScop
 	targetScope.AddSymbol(symbolName, symbol)
 	symRef, _ := targetScope.MainSpace().GetSymbol(symbolName)
 	rm.SetSymbol(symRef)
-	return symRef, ok
+	return ok
 }
 
 func resolveResourceMethod(functionResolver *blockSymbolResolver, rm *ast.BLangResourceMethod) bool {

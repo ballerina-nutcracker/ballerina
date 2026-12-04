@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: included member 'get foo' declared in multiple type inclusions must be overridden
+  --> resource-path-dup1-e.bal:38:9
+   |
+38 | type AB client object { // @error
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |     *A;
+   |     ^^^
+40 |     *B;
+   |     ^^^
+41 | };
+   | ^
+
+error[SEMANTIC_ERROR]: redeclared resource method 'get'
+  --> resource-path-dup1-e.bal:18:22
+   |
+18 | type LiteralAndParam client object { // @error
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+19 |     resource function get a() returns int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+20 |     resource function get ["a" x]() returns int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+21 | };
+   | ^
+
+error[SEMANTIC_ERROR]: redeclared resource method 'get'
+  --> resource-path-dup1-e.bal:24:21
+   |
+24 | type QuotedAndPlain client object { // @error
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+25 |     resource function get 'foo() returns int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+26 |     resource function get foo() returns int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+27 | };
+   | ^

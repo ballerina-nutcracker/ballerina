@@ -7,7 +7,7 @@ class Client {
     }
   }
 
-  resource get [int]/[int] Client.$resource$get$0(int,int,int) -> int{
+  resource get [int]/[int] Client.$resource$get$[int]$[int](int,int,int) -> int{
     bb0 {
       %8 = a;
       %9 = ConstantLoad 100
@@ -62,7 +62,7 @@ main() -> nil{
     %9 = %8;
     %10 = ConstantLoad 3
     %11 = %10;
-    %12 = start c->[%7,%9].get(%11) isolated=true -> bb6;
+    %12 = start c->[%7,%9].$resource$get$[int]$[int](%11) isolated=true -> bb6;
   }
   bb6 {
     r = %12;

@@ -1,0 +1,85 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function a\\b .() returns int }, got client object { public resource function a\$b foo() returns int }
+  --> resource-path-name1-e.bal:94:12
+   |
+94 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get ["a\nb\t\u{1}"]() returns int }, got client object { public resource function get [string:Char|"ab"]() returns int }
+  --> resource-path-name1-e.bal:68:12
+   |
+68 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get ["b"]() returns int }, got client object { public resource function get ["a"|"b\"\\"]() returns int }
+  --> resource-path-name1-e.bal:63:12
+   |
+63 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [0.0]() returns int }, got client object { public resource function get [-float:Infinity|1.5|float:NaN]() returns int }
+  --> resource-path-name1-e.bal:43:12
+   |
+43 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [0.0]() returns int }, got client object { public resource function get [float:NaN]() returns int }
+  --> resource-path-name1-e.bal:48:12
+   |
+48 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [1d]() returns int }, got client object { public resource function get [1.5d|1E+2d]() returns int }
+  --> resource-path-name1-e.bal:58:12
+   |
+58 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [false]() returns int }, got client object { public resource function get [true]() returns int }
+  --> resource-path-name1-e.bal:33:12
+   |
+33 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [float]() returns int }, got client object { public resource function get [1.25E-4|0.001|100.0|1.0E20]() returns int }
+  --> resource-path-name1-e.bal:53:12
+   |
+53 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int]() returns int }, got client object { public resource function get [-3|5|10..12]() returns int }
+  --> resource-path-name1-e.bal:38:12
+   |
+38 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int]() returns int }, got client object { public resource function get \[int\]() returns int }
+  --> resource-path-name1-e.bal:79:12
+   |
+79 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [string:Char]() returns int }, got client object { public resource function get [boolean|int|float|decimal|string]() returns int }
+  --> resource-path-name1-e.bal:28:12
+   |
+28 |     return a; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get items/[int:Unsigned8]/[string...]() returns int }, got client object { public resource function get .() returns int }
+  --> resource-path-name1-e.bal:73:12
+   |
+73 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function post a/b() returns int }, got client object { public resource function post a\$b() returns int }
+  --> resource-path-name1-e.bal:84:12
+   |
+84 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function put ["$\\"]/a\-b/_x1() returns int }, got client object { public resource function post a\\b/y\[z() returns int }
+  --> resource-path-name1-e.bal:89:12
+   |
+89 |     return t; // @error
+   |            ^

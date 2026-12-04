@@ -23,6 +23,19 @@ service /api on new http:Listener(19193) {
         resp.setTextPayload("pong");
         return resp;
     }
+
+    // Escaped identifiers match the path segments they denote.
+    resource function get \'q() returns http:Response {
+        http:Response resp = new;
+        resp.setTextPayload("quote");
+        return resp;
+    }
+
+    resource function get a\$b() returns http:Response {
+        http:Response resp = new;
+        resp.setTextPayload("dollar");
+        return resp;
+    }
 }
 
 public function testMain() returns error? {
@@ -36,4 +49,11 @@ public function testMain() returns error? {
     // Known path, wrong method → 405.
     http:Response wrongMethod = check c->post("/api/ping", "");
     io:println(wrongMethod.statusCode); // @output 405
+    http:Response quote = check c->get("/api/'q");
+    io:println(check quote.getTextPayload()); // @output quote
+    http:Response dollar = check c->get("/api/a$b");
+    io:println(check dollar.getTextPayload()); // @output dollar
+    // The escape is not part of the path.
+    http:Response unquoted = check c->get("/api/q");
+    io:println(unquoted.statusCode); // @output 404
 }

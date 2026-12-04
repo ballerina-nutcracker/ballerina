@@ -1,0 +1,64 @@
+module $anon.. v 0.0.0;
+bToA(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get foo() returns string }{
+  bb0 {
+    %0 = b;
+    return;
+  }
+}
+bToE(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get bar() returns int }{
+  bb0 {
+    %0 = b;
+    return;
+  }
+}
+aeToA(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get foo() returns string }{
+  bb0 {
+    %0 = ae;
+    return;
+  }
+}
+aeToE(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get bar() returns int }{
+  bb0 {
+    %0 = ae;
+    return;
+  }
+}
+eaToA(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get foo() returns string }{
+  bb0 {
+    %0 = ea;
+    return;
+  }
+}
+aeToB(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get bar() returns int; public resource function get foo() returns string }{
+  bb0 {
+    %0 = ae;
+    return;
+  }
+}
+bToAE(client object { public resource function get bar() returns int; public resource function get foo() returns string }) -> client object { public resource function get bar() returns int; public resource function get foo() returns string }{
+  bb0 {
+    %0 = b;
+    return;
+  }
+}
+aaToA(client object { public resource function get foo() returns string }) -> client object { public resource function get foo() returns string }{
+  bb0 {
+    %0 = aa;
+    return;
+  }
+}
+nbToN(client object { public resource function get [int:Unsigned8]() returns int:Unsigned8 }) -> client object { public resource function get [int:Unsigned8]() returns int }{
+  bb0 {
+    %0 = nb;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad ok
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

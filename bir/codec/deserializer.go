@@ -277,6 +277,7 @@ func (br *birReader) readClassDef(classDef *bir.BIRClassDef) {
 		entryCount := br.readLength()
 		entries := make([]bir.BIRResourceMethod, entryCount)
 		for j := 0; j < int(entryCount); j++ {
+			memberName := br.readStringCPEntry()
 			segCount := br.readLength()
 			segs := make([]bir.ResourcePathSegmentDef, segCount)
 			for k := 0; k < int(segCount); k++ {
@@ -288,6 +289,7 @@ func (br *birReader) readClassDef(classDef *bir.BIRClassDef) {
 			}
 			fn := br.readFunction()
 			entries[j] = bir.BIRResourceMethod{
+				MemberName:    memberName.Value(),
 				PathSegments:  segs,
 				RestSegmentTy: restTy,
 				Fn:            fn,
@@ -971,6 +973,7 @@ func (br *birReader) readCallSite(varMap map[int32]*bir.BIRLocalVariableDcl) bir
 	case bir.CallKindResource:
 		receiver := br.readOperand(varMap)
 		methodName := br.readStringCPEntry()
+		memberName := br.readStringCPEntry()
 		segCount := br.readLength()
 		segments := make([]bir.BIROperand, segCount)
 		for i := range segments {
@@ -981,6 +984,7 @@ func (br *birReader) readCallSite(varMap map[int32]*bir.BIRLocalVariableDcl) bir
 			Args:         args,
 			Receiver:     receiver,
 			MethodName:   methodName.Value(),
+			MemberName:   memberName.Value(),
 			PathSegments: segments,
 		}
 	default:

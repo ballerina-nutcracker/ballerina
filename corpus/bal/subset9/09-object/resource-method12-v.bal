@@ -23,14 +23,17 @@ client class Base {
     }
 }
 
-// Derived includes Base. Class inclusion brings over fields only, never
-// methods; Derived must not be required to redeclare Base's resource
-// method, and the absence of that method here must not be an error.
+// Derived includes Base. As with plain methods, a class must redeclare each
+// resource method of a class it includes (§8.6); only fields are brought over.
 client class Derived {
     *Base;
 
     function init() {
         self.tag = 2;
+    }
+
+    resource function get items/[string id]() {
+        io:println("Derived get " + id);
     }
 }
 

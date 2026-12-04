@@ -119,6 +119,10 @@ type FunctionSymbol interface {
 type ResourceMethodSymbol interface {
 	FunctionSymbol
 	MethodName() string
+	// CanonicalName is the object member name (semtypes.ResourceMemberName), set by
+	// the type resolver once the path type is resolved; empty until then.
+	CanonicalName() string
+	SetCanonicalName(string)
 	PathListType() semtypes.SemType
 	SetPathListType(semtypes.SemType)
 	PathParams() []SymbolRef
@@ -385,9 +389,11 @@ type (
 		distinctTypeBase
 	}
 
+	// NetworkClassSymbol is the symbol of a client or service class.
+	//
+	//shallow:allow the distinct type marks client and service classes, which may declare resource methods
 	NetworkClassSymbol struct {
 		classSymbolBase
-		resourceMethods []SymbolRef
 	}
 
 	RecordSymbol struct {
@@ -417,6 +423,9 @@ type (
 	MethodTable struct {
 		Owner   SymbolRef
 		Methods map[string]SymbolRef
+		// Resources are the resource methods a client resource access on the object can select, one per
+		// resource member.
+		Resources []SymbolRef
 	}
 
 	VariableSymbol struct {
@@ -448,9 +457,10 @@ type (
 	}
 
 	resourceMethodBase struct {
-		methodName   string
-		pathListType semtypes.SemType
-		pathParams   []SymbolRef
+		methodName    string
+		canonicalName string
+		pathListType  semtypes.SemType
+		pathParams    []SymbolRef
 	}
 
 	resourceMethodSymbol struct {
@@ -523,13 +533,13 @@ type (
 	}
 )
 
-// NewMethodTable returns a method table retaining methods. A nil map is
+// NewMethodTable returns a method table retaining methods and resources. A nil map is
 // normalized to an empty map.
-func NewMethodTable(owner SymbolRef, methods map[string]SymbolRef) MethodTable {
+func NewMethodTable(owner SymbolRef, methods map[string]SymbolRef, resources []SymbolRef) MethodTable {
 	if methods == nil {
 		methods = make(map[string]SymbolRef)
 	}
-	return MethodTable{Owner: owner, Methods: methods}
+	return MethodTable{Owner: owner, Methods: methods, Resources: resources}
 }
 
 func (ref SymbolRef) IsEmpty() bool {
@@ -1269,7 +1279,8 @@ type ClassSymbol interface {
 	Symbol
 	MemberCarrier
 	ObjectType
-	ResourceMethods() []SymbolRef
+	// isClass distinguishes class symbols from object type symbols, which have the same methods.
+	isClass()
 }
 
 func (m *memberHolderBase) Members() []InclusionMember { return m.members }
@@ -1612,24 +1623,14 @@ func NewNetworkClassSymbol(name string, isPublic bool, location diagnostics.Loca
 	}
 }
 
+func (c *classSymbolBase) isClass() {}
+
 func newClassSymbolBase(name string, isPublic bool, location diagnostics.Location) classSymbolBase {
 	return classSymbolBase{
 		name:     name,
 		isPublic: isPublic,
 		location: location,
 	}
-}
-
-func (c *classSymbolBase) ResourceMethods() []SymbolRef {
-	return nil
-}
-
-func (c *NetworkClassSymbol) ResourceMethods() []SymbolRef {
-	return c.resourceMethods
-}
-
-func (c *NetworkClassSymbol) AddResourceMethod(ref SymbolRef) {
-	c.resourceMethods = append(c.resourceMethods, ref)
 }
 
 func NewResourceMethodSymbol(name, methodName string, isPublic bool, location diagnostics.Location) ResourceMethodSymbol {
@@ -1653,6 +1654,14 @@ func NewDependentlyTypedResourceMethodSymbol(name, methodName string, flags Func
 
 func (r *resourceMethodBase) MethodName() string {
 	return r.methodName
+}
+
+func (r *resourceMethodBase) CanonicalName() string {
+	return r.canonicalName
+}
+
+func (r *resourceMethodBase) SetCanonicalName(name string) {
+	r.canonicalName = name
 }
 
 func (r *resourceMethodBase) PathListType() semtypes.SemType {
