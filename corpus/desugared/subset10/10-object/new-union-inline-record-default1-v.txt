@@ -21,7 +21,12 @@
             (index-based-access
               (simple-var-ref value)
               (literal a))
-            (simple-var-ref marker))))))
+            (simple-var-ref marker)))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal First)))))
   (class-definition Second
     (variable a (type
       (value-type int)))
@@ -43,7 +48,12 @@
               (simple-var-ref value)
               (literal a))
             (invocation lang.string length (
-              (simple-var-ref marker))))))))
+              (simple-var-ref marker)))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal Second)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -75,12 +85,8 @@
             (literal 1))))))
       (expression-stmt
         (invocation io println (
-          (ternary-expr
-            (type-test-expr is
-              (simple-var-ref c)
-              (user-defined-type First))
-            (literal First)
-            (literal Second)))))
+          (invocation kind expr:
+            (simple-var-ref c) ()))))
       (expression-stmt
         (invocation io println (
           (index-based-access

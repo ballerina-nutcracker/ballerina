@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: non isolated initialization
+  --> new-default-init1-e.bal:26:17
+   |
+26 |     Counter c = new; // @error
+   |                 ^^^
