@@ -16,6 +16,12 @@
 
 package text
 
+import (
+	"sort"
+	"unicode/utf16"
+	"unicode/utf8"
+)
+
 // TextLine represents a single line in the TextDocument.
 type TextLine interface {
 	LineNo() int
@@ -24,6 +30,8 @@ type TextLine interface {
 	EndOffset() int
 	EndOffsetWithNewLines() int
 	Length() int
+	// Column returns the UTF-16 code-unit column of byteOffset within the line.
+	Column(byteOffset int) int
 }
 
 type textLineImpl struct {
@@ -32,16 +40,33 @@ type textLineImpl struct {
 	startOffset          int
 	endOffset            int
 	lengthOfNewLineChars int
+	// multiByteEnds holds the end byte offset of each multi-byte character.
+	multiByteEnds []int
+	// extraBytes holds the bytes beyond one per UTF-16 code unit, up to the matching end in multiByteEnds.
+	extraBytes []int
 }
 
 func NewTextLine(lineNo int, text string, startOffset, endOffset, lengthOfNewLineChars int) TextLine {
-	return &textLineImpl{
+	tl := &textLineImpl{
 		lineNo:               lineNo,
 		text:                 text,
 		startOffset:          startOffset,
 		endOffset:            endOffset,
 		lengthOfNewLineChars: lengthOfNewLineChars,
 	}
+	extra := 0
+	for i := 0; i < len(text); {
+		if text[i] < utf8.RuneSelf {
+			i++
+			continue
+		}
+		r, size := utf8.DecodeRuneInString(text[i:])
+		i += size
+		extra += size - utf16.RuneLen(r)
+		tl.multiByteEnds = append(tl.multiByteEnds, i)
+		tl.extraBytes = append(tl.extraBytes, extra)
+	}
+	return tl
 }
 
 func (tl textLineImpl) LineNo() int {
@@ -66,4 +91,12 @@ func (tl textLineImpl) EndOffsetWithNewLines() int {
 
 func (tl textLineImpl) Length() int {
 	return tl.endOffset - tl.startOffset
+}
+
+func (tl textLineImpl) Column(byteOffset int) int {
+	n := sort.SearchInts(tl.multiByteEnds, byteOffset+1)
+	if n == 0 {
+		return byteOffset
+	}
+	return byteOffset - tl.extraBytes[n-1]
 }
