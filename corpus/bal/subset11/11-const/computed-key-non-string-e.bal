@@ -14,11 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-import ballerina/io;
+const K = 1;
 
-const string K = "a";
-const map<int> M = {[K]: 1}; // @error
+const M1 = {[K]: 1}; // @error
+const map<int> M2 = {[K]: 1}; // @error
+const M3 = {[true]: 1}; // @error
 
 public function main() {
-    io:println(M);
+    _ = M1;
+    _ = M2;
+    _ = M3;
 }

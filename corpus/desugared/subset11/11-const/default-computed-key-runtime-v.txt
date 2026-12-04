@@ -1,0 +1,64 @@
+(package
+  (import-package ballerina io (as io))
+  (type-definition Inner
+    (record-type
+      (field x
+        (value-type int)
+        (literal 0))
+      (field y
+        (value-type int)
+        (invocation next ()))))
+  (type-definition Outer
+    (record-type
+      (field inner
+        (user-defined-type Inner)
+        (mapping-constructor-expr
+          (key-value
+            (literal x)
+            (literal 1))
+          (key-value
+            (literal x)
+            (literal 2))))))
+  (function next () (
+    (value-type int))
+    (expr-function-body
+      (literal 42)))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable value (type
+          (user-defined-type Outer)) (expr
+          (mapping-constructor-expr))))
+      (expression-stmt
+        (invocation io println (
+          (index-based-access
+            (index-based-access
+              (simple-var-ref value)
+              (literal inner))
+            (literal x)))))
+      (expression-stmt
+        (invocation io println (
+          (index-based-access
+            (index-based-access
+              (simple-var-ref value)
+              (literal inner))
+            (literal y)))))))
+  (function $default$0 () ()
+    (block-function-body
+      (return
+        (literal 0))))
+  (function $default$1 () ()
+    (block-function-body
+      (return
+        (invocation next ()))))
+  (function $default$2 () ()
+    (block-function-body
+      (return
+        (mapping-constructor-expr
+          (key-value
+            (literal x)
+            (literal 1))
+          (key-value
+            (literal x)
+            (literal 2)))))))

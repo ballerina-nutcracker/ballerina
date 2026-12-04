@@ -1,0 +1,23 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable value (type
+        (user-defined-type Outer)) (expr
+        (mapping-constructor-expr))))
+    (expression-stmt
+      (invocation io println (
+        (field-based-access x
+          (field-based-access inner
+            (simple-var-ref value))))))
+    (expression-stmt
+      (invocation io println (
+        (field-based-access y
+          (field-based-access inner
+            (simple-var-ref value))))))
+  )
+)
+(next
+  (bb0 () ()
+    (literal 42)
+  )
+)

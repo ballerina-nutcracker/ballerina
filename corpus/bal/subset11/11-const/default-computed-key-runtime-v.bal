@@ -13,21 +13,22 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+
 import ballerina/io;
 
-const string K = "x";
+isolated function next() returns int => 42;
 
-isolated function seed() returns int => 1;
-
-// x's default is not constant, so only the computed key that supplies it keeps
-// the constructor from being rejected as non-constant.
-type R record {|
-    int x = seed();
-    int y = 2;
+type Inner record {|
+    int x = 0;
+    int y = next();
 |};
 
-const R A = {[K]: 9}; // @error constant computed mapping key not implemented
+type Outer record {|
+    Inner inner = {x: 1, ["x"]: 2};
+|};
 
 public function main() {
-    io:println(A);
+    Outer value = {};
+    io:println(value.inner.x); // @output 2
+    io:println(value.inner.y); // @output 42
 }
