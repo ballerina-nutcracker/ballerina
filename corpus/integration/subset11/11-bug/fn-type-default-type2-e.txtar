@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:23:27
+   |
+23 | type F1 function (int x = ()); // @error incompatible default value for parameter 'x'
+   |                           ^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:25:27
+   |
+25 | type F2 function (int x = name()); // @error incompatible default value for parameter 'x'
+   |                           ^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:27:27
+   |
+27 | type F3 function (int x = NAME); // @error incompatible default value for parameter 'x'
+   |                           ^^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:29:28
+   |
+29 | type F4 function (byte x = 256); // @error incompatible default value for parameter 'x'
+   |                            ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:31:28
+   |
+31 | type F5 function (int? x = "a"); // @error incompatible default value for parameter 'x'
+   |                            ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'x'
+  --> fn-type-default-type2-e.bal:35:36
+   |
+35 | type F7 isolated function (int x = "a"); // @error incompatible default value for parameter 'x'
+   |                                    ^^^
+
+error[SEMANTIC_ERROR]: incompatible default value for parameter 'y'
+  --> fn-type-default-type2-e.bal:33:37
+   |
+33 | type F6 function (int x, string y = x, int... rest); // @error incompatible default value for parameter 'y'
+   |                                     ^

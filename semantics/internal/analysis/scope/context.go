@@ -57,6 +57,9 @@ type ClosureKind uint8
 
 const (
 	DefaultParam ClosureKind = iota
+	// IsolatedFunctionTypeDefault is a parameter default of an isolated
+	// function type descriptor or method declaration.
+	IsolatedFunctionTypeDefault
 	RecordFieldDefault
 	ConfigurableDefault
 )
@@ -293,8 +296,9 @@ func finishFunctionContext(fc *functionContext, node invokableSignatureNode) Con
 }
 
 // NewExpressionClosure pushes the closure of a default-parameter expression
-// (parent is the owning invokable's context), of a record-field default or of
-// a configurable variable's default.
+// (parent is the owning invokable's context), of a parameter default of an
+// isolated function type, of a record-field default or of a configurable
+// variable's default.
 func NewExpressionClosure(parent Context, kind ClosureKind) Context {
 	enclosing, hasEnclosing := EnclosingFunction(parent)
 	fc := &functionContext{
@@ -310,7 +314,7 @@ func NewExpressionClosure(parent Context, kind ClosureKind) Context {
 	switch kind {
 	case DefaultParam:
 		fc.isolated = hasEnclosing && enclosing.IsIsolated()
-	case RecordFieldDefault:
+	case IsolatedFunctionTypeDefault, RecordFieldDefault:
 		fc.isolated = true
 	case ConfigurableDefault:
 		fc.isolated = false
