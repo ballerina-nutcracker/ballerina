@@ -309,6 +309,7 @@ const (
 	InstructionKindXMLFilter
 	InstructionKindStringLoad
 	InstructionKindMethodValueLoad
+	InstructionKindXMLLoad
 )
 
 func BB(number int) BIRBasicBlock {

@@ -582,7 +582,7 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		bir.InstructionKindArrayFillingLoad,
 		bir.InstructionKindMapFillingLoad,
 		bir.InstructionKindObjectStore, bir.InstructionKindObjectLoad,
-		bir.InstructionKindStringLoad:
+		bir.InstructionKindStringLoad, bir.InstructionKindXMLLoad:
 		lhsOp := br.readOperand(varMap)
 		keyOp := br.readOperand(varMap)
 		rhsOp := br.readOperand(varMap)
