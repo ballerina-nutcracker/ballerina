@@ -2456,8 +2456,12 @@ func declareNamedWorkerType(
 	chain *binding,
 	worker *ast.BLangNamedWorkerDeclaration,
 ) (semtypes.SemType, *binding, bool) {
-	returnTy, chain, ok := resolveBType(t, chain, worker.ReturnType)
+	// An inline record return type may have field defaults; check their bodies here, as other inline types do.
+	returnTy, chain, bodies, ok := resolveInlineType(t, chain, worker.ReturnType)
 	if !ok {
+		return semtypes.SemType{}, chain, false
+	}
+	if !checkDefaultBodies(t, chain, bodies) {
 		return semtypes.SemType{}, chain, false
 	}
 	updateSymbolType(t, worker, semtypes.FutureContaining(t.typeEnv(), returnTy))
