@@ -18,6 +18,7 @@ package native
 
 import (
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
@@ -63,10 +64,10 @@ func jsonPayload(ctx *extern.Context, types *httpTypes, body []byte, source stri
 
 // errorCause wraps a Go error as a plain Ballerina error to keep it as a cause.
 func errorCause(err error) *values.Error {
-	return values.NewErrorWithMessage(err.Error())
+	return values.NewError(semtypes.Error, err.Error(), nil, "", nil)
 }
 
 // noContent is the error a payload accessor returns for a message without a kind payload.
 func noContent(ctx *extern.Context, kind string) *values.Error {
-	return httpError(ctx, noContentError, "No content", values.NewErrorWithMessage("Empty "+kind+" payload"))
+	return httpError(ctx, noContentError, "No content", values.NewError(semtypes.Error, "Empty "+kind+" payload", nil, "", nil))
 }
