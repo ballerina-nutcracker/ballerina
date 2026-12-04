@@ -1,0 +1,291 @@
+module $anon.. v 0.0.0;
+class A {
+  n int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 1
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+class B {
+  n int
+  s string
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 2
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      %4 = ConstantLoad b
+      %5 = ConstantLoad s
+      self[%5] = %4;
+      return;
+    }
+  }
+}
+class D {
+  n int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 3
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+class RO {
+  n int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 4
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+class P {
+  n int
+  p int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 5
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      %4 = ConstantLoad 0
+      %5 = ConstantLoad p
+      self[%5] = %4;
+      return;
+    }
+  }
+}
+class Q {
+  n int
+  q int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 6
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      %4 = ConstantLoad 7
+      %5 = ConstantLoad q
+      self[%5] = %4;
+      return;
+    }
+  }
+}
+readonlyN(readonly&object { int n }) -> int{
+  bb0 {
+    %3 = ConstantLoad n
+    %2 = t[%3];
+    %0 = %2;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:A
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    t = %3;
+    %7 = ConstantLoad n
+    %6 = t[%7];
+    %8 = %6;
+    %9 = println(%8) -> bb5;
+  }
+  bb5 {
+    %10 = newObject $anon/.:B
+    %11 = %10.init() -> bb6;
+  }
+  bb6 {
+    %13 = %11 is nil
+    %13 ? bb7 : bb8;
+  }
+  bb7 {
+    %12 = %10;
+    GOTO bb9;
+  }
+  bb8 {
+    %12 = %11;
+    GOTO bb9;
+  }
+  bb9 {
+    x = %12;
+    %16 = ConstantLoad n
+    %15 = x[%16];
+    %17 = %15;
+    %18 = println(%17) -> bb10;
+  }
+  bb10 {
+    %19 = newObject $anon/.:B
+    %20 = %19.init() -> bb11;
+  }
+  bb11 {
+    %22 = %20 is nil
+    %22 ? bb12 : bb13;
+  }
+  bb12 {
+    %21 = %19;
+    GOTO bb14;
+  }
+  bb13 {
+    %21 = %20;
+    GOTO bb14;
+  }
+  bb14 {
+    b = %21;
+    %24 = ConstantLoad c
+    %25 = ConstantLoad s
+    b[%25] = %24;
+    %26 = ConstantLoad n
+    %27 = b[%26];
+    %28 = %27;
+    %29 = ConstantLoad 5
+    %30 = %29;
+    %31 = + %28 %30;
+    b[%26] = %31;
+    %33 = ConstantLoad s
+    %32 = b[%33];
+    %35 = ConstantLoad n
+    %34 = b[%35];
+    %36 = %34;
+    %37 = println(%32,%36) -> bb15;
+  }
+  bb15 {
+    %38 = newObject $anon/.:D
+    %39 = %38.init() -> bb16;
+  }
+  bb16 {
+    %41 = %39 is nil
+    %41 ? bb17 : bb18;
+  }
+  bb17 {
+    %40 = %38;
+    GOTO bb19;
+  }
+  bb18 {
+    %40 = %39;
+    GOTO bb19;
+  }
+  bb19 {
+    d = %40;
+    %44 = ConstantLoad n
+    %43 = d[%44];
+    %45 = %43;
+    %46 = println(%45) -> bb20;
+  }
+  bb20 {
+    %47 = newObject $anon/.:RO
+    %48 = %47.init() -> bb21;
+  }
+  bb21 {
+    %50 = %48 is nil
+    %50 ? bb22 : bb23;
+  }
+  bb22 {
+    %49 = %47;
+    GOTO bb24;
+  }
+  bb23 {
+    %49 = %48;
+    GOTO bb24;
+  }
+  bb24 {
+    ro = %49;
+    %53 = ConstantLoad n
+    %52 = ro[%53];
+    %54 = %52;
+    %55 = println(%54) -> bb25;
+  }
+  bb25 {
+    %56 = newObject $anon/.:D
+    %57 = %56.init() -> bb26;
+  }
+  bb26 {
+    %59 = %57 is nil
+    %59 ? bb27 : bb28;
+  }
+  bb27 {
+    %58 = %56;
+    GOTO bb29;
+  }
+  bb28 {
+    %58 = %57;
+    GOTO bb29;
+  }
+  bb29 {
+    u = %58;
+    %62 = ConstantLoad n
+    %61 = u[%62];
+    %63 = %61;
+    %64 = println(%63) -> bb30;
+  }
+  bb30 {
+    %65 = newObject $anon/.:Q
+    %66 = %65.init() -> bb31;
+  }
+  bb31 {
+    %68 = %66 is nil
+    %68 ? bb32 : bb33;
+  }
+  bb32 {
+    %67 = %65;
+    GOTO bb34;
+  }
+  bb33 {
+    %67 = %66;
+    GOTO bb34;
+  }
+  bb34 {
+    v = %67;
+    %70 = v is object { int n; int p }
+    %70 ? bb35 : bb37;
+  }
+  bb35 {
+    PushScopeFrame 4
+    %1 = ConstantLoad p
+    %0 = (1, v)[%1];
+    %2 = %0;
+    %3 = println(%2) -> bb36;
+  }
+  bb36 {
+    PopScopeFrame
+    GOTO bb39;
+  }
+  bb37 {
+    PushScopeFrame 4
+    %1 = ConstantLoad n
+    %0 = (1, v)[%1];
+    %2 = %0;
+    %3 = println(%2) -> bb38;
+  }
+  bb38 {
+    PopScopeFrame
+    GOTO bb39;
+  }
+  bb39 {
+    return;
+  }
+}
