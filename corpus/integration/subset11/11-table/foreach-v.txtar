@@ -1,0 +1,8 @@
+-- stdout --
+2 b
+1 a
+[{"id":2,"name":"b!"},{"id":1,"name":"a!"}]
+2
+done
+c
+-- stderr --

@@ -1,0 +1,127 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad name
+    %4 = ConstantLoad b
+    %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 1
+    %8 = ConstantLoad name
+    %9 = ConstantLoad a
+    %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
+    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    t = %11;
+    %13 = toArray(t) -> bb1;
+  }
+  bb1 {
+    rows = %13;
+    %15 = println(rows) -> bb2;
+  }
+  bb2 {
+    %16 = ConstantLoad B
+    %18 = ConstantLoad 0
+    %17 = rows[%18] (fill);
+    %19 = ConstantLoad name
+    %17[%19] = %16;
+    %20 = println(t) -> bb3;
+  }
+  bb3 {
+    %21 = toArray(t) -> bb4;
+  }
+  bb4 {
+    viaModule = %21;
+    %23 = length(viaModule) -> bb5;
+  }
+  bb5 {
+    %24 = %23;
+    %25 = println(%24) -> bb6;
+  }
+  bb6 {
+    %26 = ConstantLoad A
+    %28 = ConstantLoad 1
+    %27 = viaModule[%28] (fill);
+    %29 = ConstantLoad name
+    %27[%29] = %26;
+    %30 = println(t) -> bb7;
+  }
+  bb7 {
+    %31 = ConstantLoad id
+    %32 = ConstantLoad 3
+    %33 = ConstantLoad name
+    %34 = ConstantLoad c
+    %35 = newMap {| id: int, name: string, never... |}{%31=%32, %33=%34}
+    %36 = push(rows,%35) -> bb8;
+  }
+  bb8 {
+    %37 = toArray(t) -> bb9;
+  }
+  bb9 {
+    %38 = length(%37) -> bb10;
+  }
+  bb10 {
+    %39 = %38;
+    %40 = println(%39) -> bb11;
+  }
+  bb11 {
+    %41 = toArray(t) -> bb12;
+  }
+  bb12 {
+    members = %41;
+    %43 = members is [{| id: int, name: string, never... |}...]
+    %44 = %43;
+    %45 = println(%44) -> bb13;
+  }
+  bb13 {
+    %46 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    empty = %46;
+    %48 = toArray(empty) -> bb14;
+  }
+  bb14 {
+    %49 = println(%48) -> bb15;
+  }
+  bb15 {
+    %50 = ConstantLoad x
+    %51 = ConstantLoad 1
+    %52 = newMap {| int... |}{%50=%51}
+    %53 = ConstantLoad x
+    %54 = ConstantLoad 1
+    %55 = newMap {| int... |}{%53=%54}
+    %56 = ConstantLoad x
+    %57 = ConstantLoad 2
+    %58 = newMap {| int... |}{%56=%57}
+    %59 = newGenericTable table<{| int... |}> key() [%52, %55, %58]
+    keyless = %59;
+    %61 = toArray(keyless) -> bb16;
+  }
+  bb16 {
+    keylessRows = %61;
+    %63 = println(keylessRows) -> bb17;
+  }
+  bb17 {
+    %64 = ConstantLoad 3
+    %66 = ConstantLoad 2
+    %65 = keylessRows[%66] (fill);
+    %67 = ConstantLoad x
+    %65[%67] = %64;
+    %68 = println(keyless) -> bb18;
+  }
+  bb18 {
+    %69 = ConstantLoad id
+    %70 = ConstantLoad 4
+    %71 = ConstantLoad name
+    %72 = ConstantLoad d
+    %73 = newMap {| id: int, name: string, never... |}{%69=%70, %71=%72}
+    %74 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%73]
+    ro = %74;
+    %76 = toArray(ro) -> bb19;
+  }
+  bb19 {
+    roRows = %76;
+    %78 = println(roRows) -> bb20;
+  }
+  bb20 {
+    return;
+  }
+}

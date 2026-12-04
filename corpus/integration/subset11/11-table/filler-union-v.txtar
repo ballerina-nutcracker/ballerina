@@ -1,0 +1,12 @@
+-- stdout --
+[[],[]]
+true
+[[],[]]
+true
+false
+[[],[{"a":1}]]
+true
+[[],[]]
+true
+true
+-- stderr --

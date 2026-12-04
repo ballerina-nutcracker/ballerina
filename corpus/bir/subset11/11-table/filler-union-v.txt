@@ -1,0 +1,85 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = newGenericTable table<{| a: int, never... |}>&table<{| a: int, never... |}|{| b: string, never... |}> key()|table<{| b: string, never... |}>&table<{| a: int, never... |}|{| b: string, never... |}> key() []
+    %2 = newGenericTable table<{| a: int, never... |}>&table<{| a: int, never... |}|{| b: string, never... |}> key()|table<{| b: string, never... |}>&table<{| a: int, never... |}|{| b: string, never... |}> key() []
+    %3 = ConstantLoad 2
+    %4 = newArray [table<{| a: int, never... |}>|table<{| b: string, never... |}>, table<{| a: int, never... |}>|table<{| b: string, never... |}>, never...][%3]{%1, %2}
+    x = %4;
+    %6 = println(x) -> bb1;
+  }
+  bb1 {
+    %8 = ConstantLoad 0
+    %7 = x[%8];
+    x0 = %7;
+    %10 = x0 is table<{| a: int, never... |}>|table<{| b: string, never... |}>
+    %11 = %10;
+    %12 = println(%11) -> bb2;
+  }
+  bb2 {
+    %13 = newGenericTable table<{| a: int, never... |}> key() []
+    %14 = newGenericTable table<{| a: int, never... |}> key() []
+    %15 = ConstantLoad 2
+    %16 = newArray [table<{| a: int, never... |}>|table<{| a: int, never... |}> key(a), table<{| a: int, never... |}>|table<{| a: int, never... |}> key(a), never...][%15]{%13, %14}
+    y = %16;
+    %18 = println(y) -> bb3;
+  }
+  bb3 {
+    %20 = ConstantLoad 0
+    %19 = y[%20];
+    y0 = %19;
+    %22 = y0 is table<{| a: int, never... |}>
+    %23 = %22;
+    %24 = println(%23) -> bb4;
+  }
+  bb4 {
+    %25 = y0 is table<{| a: int, never... |}> key(a)
+    %26 = %25;
+    %27 = println(%26) -> bb5;
+  }
+  bb5 {
+    %28 = ConstantLoad 0
+    %29 = newArray [table<{| a: int, never... |}> key(a)|table<{| a: int, never... |}> key<int>...][%28]{}
+    z = %29;
+    %31 = ConstantLoad a
+    %32 = ConstantLoad 1
+    %33 = newMap {| a: int, never... |}{%31=%32}
+    %34 = newGenericTable table<{| a: int, never... |}> key(a) [%33]
+    t = %34;
+    %36 = ConstantLoad 1
+    z[%36] = t;
+    %37 = println(z) -> bb6;
+  }
+  bb6 {
+    %39 = ConstantLoad 0
+    %38 = z[%39];
+    z0 = %38;
+    %41 = z0 is table<{| a: int, never... |}> key<int>
+    %42 = %41;
+    %43 = println(%42) -> bb7;
+  }
+  bb7 {
+    %44 = newGenericTable table<{| a: int, never... |}> key(a)&table<{| a: int, never... |}|{| a: string, never... |}> key(a)|table<{| a: string, never... |}> key(a)&table<{| a: int, never... |}|{| a: string, never... |}> key(a) []
+    %45 = newGenericTable table<{| a: int, never... |}> key(a)&table<{| a: int, never... |}|{| a: string, never... |}> key(a)|table<{| a: string, never... |}> key(a)&table<{| a: int, never... |}|{| a: string, never... |}> key(a) []
+    %46 = ConstantLoad 2
+    %47 = newArray [table<{| a: int, never... |}> key(a)|table<{| a: string, never... |}> key(a), table<{| a: int, never... |}> key(a)|table<{| a: string, never... |}> key(a), never...][%46]{%44, %45}
+    w = %47;
+    %49 = println(w) -> bb8;
+  }
+  bb8 {
+    %51 = ConstantLoad 0
+    %50 = w[%51];
+    w0 = %50;
+    %53 = w0 is table<{| a: int, never... |}> key(a)|table<{| a: string, never... |}> key(a)
+    %54 = %53;
+    %55 = println(%54) -> bb9;
+  }
+  bb9 {
+    %56 = w0 is table<{| a: int, never... |}>|table<{| a: string, never... |}>
+    %57 = %56;
+    %58 = println(%57) -> bb10;
+  }
+  bb10 {
+    return;
+  }
+}

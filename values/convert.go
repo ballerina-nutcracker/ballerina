@@ -49,7 +49,25 @@ var nonStructuralTypes = []semtypes.SemType{
 //
 // On failure it returns a ConversionError wrapped as *Error.
 func CloneWithType(tc semtypes.Context, value BalValue, targetType semtypes.SemType) (BalValue, *Error) {
-	result, err := convert(tc, value, targetType, nil)
+	return converter{tc: tc}.run(value, targetType)
+}
+
+// FromJSONWithType implements the fromJsonWithType operation defined in the Ballerina spec
+// (https://ballerina.io/spec/lang/master/#lang.value). It is CloneWithType that also does the inverse of the
+// conversions toJson does: a list of mappings converts to a table.
+func FromJSONWithType(tc semtypes.Context, value BalValue, targetType semtypes.SemType) (BalValue, *Error) {
+	return converter{tc: tc, fromJSON: true}.run(value, targetType)
+}
+
+// converter carries what stays fixed through one conversion. fromJSON enables the inverse of toJson's
+// conversions.
+type converter struct {
+	tc       semtypes.Context
+	fromJSON bool
+}
+
+func (c converter) run(value BalValue, targetType semtypes.SemType) (BalValue, *Error) {
+	result, err := c.convert(value, targetType, nil)
 	if err != nil {
 		return nil, wrapConversionError(err)
 	}
@@ -61,11 +79,12 @@ func CloneWithType(tc semtypes.Context, value BalValue, targetType semtypes.SemT
 // failure short-circuits immediately — value can't convert to anything once cyclic, so it
 // shouldn't be buried among unrelated per-candidate mismatches. See conversionFailureFor for
 // how any other total failure is reported.
-func convert(tc semtypes.Context, value BalValue, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+func (c converter) convert(value BalValue, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+	tc := c.tc
 	candidates := candidateTypes(tc, SemTypeForValue(value), target)
 	children := make([]*conversionFailure, 0, len(candidates))
 	for _, candidate := range candidates {
-		result, err := tryConvert(tc, value, candidate, visiting)
+		result, err := c.tryConvert(value, candidate, visiting)
 		if err == nil {
 			return result, nil
 		}
@@ -77,7 +96,7 @@ func convert(tc semtypes.Context, value BalValue, target semtypes.SemType, visit
 	return nil, conversionFailureFor(tc, value, target, children)
 }
 
-// candidateTypes decomposes ty into its per-basic-type constituents (mapping/list alternatives
+// candidateTypes decomposes ty into its per-basic-type constituents (mapping/list/table alternatives
 // for a union, plus each matching scalar type), skipping any that are empty under tc. Numeric
 // constituents valueTy already satisfies are ordered first, so a caller trying candidates in
 // order hits an exact match before one needing numeric conversion; non-numeric constituents are
@@ -97,6 +116,9 @@ func candidateTypes(tc semtypes.Context, valueTy semtypes.SemType, ty semtypes.S
 		for _, alt := range semtypes.ListAlternatives(tc, listTy) {
 			members = append(members, alt.Type())
 		}
+	}
+	if semtypes.ContainsBasicType(basic, semtypes.Table) {
+		members = append(members, semtypes.TableAlternatives(tc, semtypes.Intersect(ty, semtypes.Table))...)
 	}
 
 	for _, bt := range nonStructuralTypes {
@@ -132,9 +154,10 @@ func candidateTypes(tc semtypes.Context, valueTy semtypes.SemType, ty semtypes.S
 }
 
 // tryConvert converts value to a single, already-decomposed basic-type target (never a union),
-// dispatching on value's shape. Only *Map/*List go through cycle detection, since only
+// dispatching on value's shape. Only *Map/*List/Table go through cycle detection, since only
 // structured values can cycle.
-func tryConvert(tc semtypes.Context, value BalValue, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+func (c converter) tryConvert(value BalValue, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+	tc := c.tc
 	var convertStructured func(map[BalValue]struct{}) (BalValue, *conversionFailure)
 	switch v := value.(type) {
 	case *Map:
@@ -142,14 +165,36 @@ func tryConvert(tc semtypes.Context, value BalValue, target semtypes.SemType, vi
 			return nil, incompatibleConversion(tc, value, target)
 		}
 		convertStructured = func(visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
-			return tryConvertMap(tc, v, target, visiting)
+			return c.tryConvertMap(v, target, visiting)
 		}
 	case *List:
-		if !semtypes.IsSubtype(tc, target, semtypes.List) {
+		switch {
+		case semtypes.IsSubtype(tc, target, semtypes.List):
+			convertStructured = func(visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+				return c.tryConvertList(v, target, visiting)
+			}
+		case c.fromJSON && semtypes.IsSubtype(tc, target, semtypes.Table):
+			// toJson turns a table into the list of its members, so fromJsonWithType turns such a list back.
+			convertStructured = func(visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+				members := make([]BalValue, v.Len())
+				for i := range members {
+					members[i] = v.Get(i)
+				}
+				return c.tryConvertTableMembers(v, members, target, visiting)
+			}
+		default:
+			return nil, incompatibleConversion(tc, value, target)
+		}
+	case Table:
+		if !semtypes.IsSubtype(tc, target, semtypes.Table) {
 			return nil, incompatibleConversion(tc, value, target)
 		}
 		convertStructured = func(visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
-			return tryConvertList(tc, v, target, visiting)
+			members := make([]BalValue, v.Len())
+			for i := range members {
+				members[i] = v.Member(i)
+			}
+			return c.tryConvertTableMembers(v, members, target, visiting)
 		}
 	default:
 		return tryConvertBasicType(tc, v, target)
@@ -163,7 +208,8 @@ func tryConvert(tc semtypes.Context, value BalValue, target semtypes.SemType, vi
 	return convertStructured(visiting)
 }
 
-func tryConvertMap(tc semtypes.Context, source *Map, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+func (c converter) tryConvertMap(source *Map, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+	tc := c.tc
 	atomic := semtypes.ToMappingAtomicType(tc, target)
 
 	entries := make([]MapEntry, 0, source.Len())
@@ -173,7 +219,7 @@ func tryConvertMap(tc semtypes.Context, source *Map, target semtypes.SemType, vi
 		seen[key] = struct{}{}
 		fieldTy := mappingFieldType(tc, target, atomic, key)
 		val, _ := source.Get(key)
-		converted, err := convert(tc, val, fieldTy, visiting)
+		converted, err := c.convert(val, fieldTy, visiting)
 		if err != nil {
 			return nil, err
 		}
@@ -195,7 +241,8 @@ func tryConvertMap(tc semtypes.Context, source *Map, target semtypes.SemType, vi
 	return NewMap(target, atomic, readonly, entries), nil
 }
 
-func tryConvertList(tc semtypes.Context, source *List, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+func (c converter) tryConvertList(source *List, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+	tc := c.tc
 	atomic := semtypes.ToListAtomicType(tc.Env(), target)
 
 	fixedLen := atomic.FixedLength()
@@ -210,7 +257,7 @@ func tryConvertList(tc semtypes.Context, source *List, target semtypes.SemType, 
 	items := make([]BalValue, source.Len())
 	for i := 0; i < source.Len(); i++ {
 		memberTy := atomic.MemberAtInnerVal(i)
-		converted, err := convert(tc, source.Get(i), memberTy, visiting)
+		converted, err := c.convert(source.Get(i), memberTy, visiting)
 		if err != nil {
 			return nil, err
 		}
@@ -220,6 +267,41 @@ func tryConvertList(tc semtypes.Context, source *List, target semtypes.SemType, 
 	restFiller, _ := FillerFactoryFor(tc, atomic.Rest())
 	readonly := semtypes.IsSubtype(tc, target, semtypes.ValReadonly)
 	return NewList(target, atomic, readonly, restFiller, len(items), items), nil
+}
+
+// tryConvertTableMembers converts members, the members of source in order, to a table of the single table type
+// target. Each member converts to target's row type. The result takes its key sequence from target: target's key
+// sequence when it is definite, and keyless otherwise. Its inherent type is table<row> key(ks), readonly when target
+// is, and must belong to target. Members with equal key values are a conversion failure.
+func (c converter) tryConvertTableMembers(source BalValue, members []BalValue, target semtypes.SemType, visiting map[BalValue]struct{}) (BalValue, *conversionFailure) {
+	tc := c.tc
+	rowTy := semtypes.TableRowType(tc, target)
+	keySequence, definite := semtypes.TableKeySequence(tc, target)
+	if !definite {
+		keySequence = []string{}
+	}
+	ty := semtypes.TableContainingKeySpecifier(tc, rowTy, keySequence)
+	readonly := semtypes.IsSubtype(tc, target, semtypes.ValReadonly)
+	if readonly {
+		ty = semtypes.Intersect(ty, semtypes.ValReadonly)
+	}
+	if !semtypes.IsSubtype(tc, ty, target) {
+		return nil, incompatibleConversion(tc, source, target)
+	}
+	rows := make([]*Map, len(members))
+	for i, member := range members {
+		converted, err := c.convert(member, rowTy, visiting)
+		if err != nil {
+			return nil, err
+		}
+		rows[i] = converted.(*Map)
+		for _, earlier := range rows[:i] {
+			if tableRowKeysEqual(keySequence, earlier, rows[i]) {
+				return nil, duplicateTableKey(tc, source, target, keySequence, rows[i])
+			}
+		}
+	}
+	return NewGenericTable(ty, keySequence, readonly, rows), nil
 }
 
 func tryConvertBasicType(tc semtypes.Context, value BalValue, target semtypes.SemType) (BalValue, *conversionFailure) {

@@ -47,9 +47,13 @@ type ListFiller struct {
 	Readonly bool
 }
 
-// TableFiller represents empty table of type Type
+// TableFiller represents an empty table of type Type
 type TableFiller struct {
+	// Type is the inherent type of the empty table: table<row> key(KeySequence), intersected with the filled type.
 	Type SemType
+	// KeySequence is the filled type's key sequence when it is definite, and empty (keyless) otherwise.
+	KeySequence []string
+	Readonly    bool
 }
 
 // ObjectFiller represents object of type Type
@@ -119,7 +123,7 @@ func FillerValue(cx Context, t SemType) (Filler, bool) {
 	case mappingBits:
 		return mappingFiller(cx, t)
 	case tableBits:
-		return TableFiller{Type: t}, true
+		return tableFiller(cx, t)
 	case objectBits:
 		return objectFiller(cx, t)
 	case streamBits:
@@ -129,6 +133,26 @@ func FillerValue(cx Context, t SemType) (Filler, bool) {
 	default:
 		return nil, false
 	}
+}
+
+// tableFiller returns an empty table whose inherent type is table<TableRowType(t)> key(ks) ∩ t, where ks is t's key
+// sequence when definite and empty otherwise. t has no filler when that intersection is empty (spec 5.9.1).
+func tableFiller(cx Context, t SemType) (Filler, bool) {
+	keySequence, definite := TableKeySequence(cx, t)
+	if !definite {
+		keySequence = []string{}
+	}
+	ty := TableContainingKeySpecifier(cx, TableRowType(cx, t), keySequence)
+	if IsSubtype(cx, t, ValReadonly) {
+		ty = Intersect(ty, ValReadonly)
+	}
+	if !IsSubtype(cx, ty, t) {
+		ty = Intersect(ty, t)
+		if IsEmpty(cx, ty) {
+			return nil, false
+		}
+	}
+	return TableFiller{Type: ty, KeySequence: keySequence, Readonly: IsSubtype(cx, ty, ValReadonly)}, true
 }
 
 func xmlFiller(cx Context, t SemType) (Filler, bool) {

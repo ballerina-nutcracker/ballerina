@@ -1,0 +1,86 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))))
+  (function (position 24:1 26:2) lookup (position 24:10 24:16) (
+    (variable (position 24:17 24:27) t (position 24:26 24:27) (type
+      (table-type (position 24:17 24:25)
+        (user-defined-type (position 24:23 24:24) R (position 24:23 24:24)))))
+    (variable (position 24:29 24:38) k (position 24:37 24:38) (type
+      (value-type (position 24:29 24:36) anydata)))) (
+    (return-type-desc (position 24:48 24:50)
+      (union-type (position 24:48 24:50)
+        (user-defined-type (position 24:48 24:49) R (position 24:48 24:49))
+        (value-type (position 24:49 24:50) null))))
+    (block-function-body (position 24:51 26:2)
+      (return (position 25:5 25:17)
+        (index-based-access (position 25:12 25:16)
+          (simple-var-ref (position 25:12 25:13) t (position 25:12 25:13))
+          (simple-var-ref (position 25:14 25:15) k (position 25:14 25:15))))))
+  (function (position 30:1 40:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 40:2)
+      (var-def (position 31:5 31:57)
+        (variable (position 31:5 31:57) keyed (position 31:22 31:27) (type
+          (table-type (position 31:5 31:21)
+            (user-defined-type (position 31:11 31:12) R (position 31:11 31:12))
+            (key-specifier id))) (expr
+          (table-constructor-expr (position 31:30 31:56)
+            (mapping-constructor-expr (position 31:37 31:55)
+              (key-value (position 31:38 31:43)
+                (key (position 31:38 31:40)
+                  (literal (position 31:38 31:40) id))
+                (literal (position 31:42 31:43) 1))
+              (key-value (position 31:45 31:54)
+                (key (position 31:45 31:49)
+                  (literal (position 31:45 31:49) name))
+                (literal (position 31:51 31:54) a)))))))
+      (expression-stmt (position 32:5 32:34)
+        (invocation (position 32:5 32:33) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:32) lookup (position 32:16 32:22) (
+            (simple-var-ref (position 32:23 32:28) keyed (position 32:23 32:28))
+            (literal (position 32:30 32:31) 1))))))
+      (expression-stmt (position 33:5 33:42)
+        (invocation (position 33:5 33:41) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (type-test-expr is (position 33:16 33:40)
+            (invocation (position 33:16 33:34) lookup (position 33:16 33:22) (
+              (simple-var-ref (position 33:23 33:28) keyed (position 33:23 33:28))
+              (literal (position 33:30 33:33) 1)))
+            (value-type (position 33:38 33:40) null)))))
+      (var-def (position 35:5 35:51)
+        (variable (position 35:5 35:51) keyless (position 35:14 35:21) (type
+          (table-type (position 35:5 35:13)
+            (user-defined-type (position 35:11 35:12) R (position 35:11 35:12)))) (expr
+          (table-constructor-expr (position 35:24 35:50)
+            (mapping-constructor-expr (position 35:31 35:49)
+              (key-value (position 35:32 35:37)
+                (key (position 35:32 35:34)
+                  (literal (position 35:32 35:34) id))
+                (literal (position 35:36 35:37) 1))
+              (key-value (position 35:39 35:48)
+                (key (position 35:39 35:43)
+                  (literal (position 35:39 35:43) name))
+                (literal (position 35:45 35:48) a)))))))
+      (expression-stmt (position 36:5 36:42)
+        (invocation (position 36:5 36:41) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (type-test-expr is (position 36:16 36:40)
+            (invocation (position 36:16 36:34) lookup (position 36:16 36:22) (
+              (simple-var-ref (position 36:23 36:30) keyless (position 36:23 36:30))
+              (literal (position 36:32 36:33) 1)))
+            (value-type (position 36:38 36:40) null)))))
+      (var-def (position 38:5 38:29)
+        (variable (position 38:5 38:29) direct (position 38:14 38:20) (type
+          (table-type (position 38:5 38:13)
+            (user-defined-type (position 38:11 38:12) R (position 38:11 38:12)))) (expr
+          (simple-var-ref (position 38:23 38:28) keyed (position 38:23 38:28)))))
+      (expression-stmt (position 39:5 39:27)
+        (invocation (position 39:5 39:26) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (index-based-access (position 39:16 39:25)
+            (simple-var-ref (position 39:16 39:22) direct (position 39:16 39:22))
+            (literal (position 39:23 39:24) 1))))))))

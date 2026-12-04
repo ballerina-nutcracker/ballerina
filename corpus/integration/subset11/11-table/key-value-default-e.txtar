@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> key-value-default-e.bal:32:52
+   |
+32 |     table<R> key(k) t = table [{k: {}, name: "x"}, {k: {a: 1}, name: "y"}]; // @error
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: missing required member at index 0: type 'table<{| a: int, never... |}> key(a)|table<{| b: string, never... |}> key(b)' has no filler value
+  --> filler-union-e.bal:30:46
+   |
+30 |     (table<A> key(a)|table<B> key(b))[2] y = []; // @error
+   |                                              ^^

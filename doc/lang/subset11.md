@@ -49,7 +49,7 @@
 - [Return](https://ballerina.io/spec/lang/master/#return-stmt)
 - [Panic](https://ballerina.io/spec/lang/master/#panic-stmt)
 - [Foreach](https://ballerina.io/spec/lang/master/#section_7.21.1)
-  - Currently only supports range, list, map, string and XML subtypes, and [iterable objects](https://ballerina.io/spec/lang/master/#section_5.8.2)
+  - Currently only supports range, list, map, table, string and XML subtypes, and [iterable objects](https://ballerina.io/spec/lang/master/#section_5.8.2)
 - [Match statement](https://ballerina.io/spec/lang/master/#match-stmt)
   - Currently only supports [const-pattern](https://ballerina.io/spec/lang/master/#const-pattern) and [wildcard-match-pattern](https://ballerina.io/spec/lang/master/#wildcard-match-pattern)
 - [Named workers](https://ballerina.io/spec/lang/master/#section_7.3.2) ([`named-worker-decl`](https://ballerina.io/spec/lang/master/#named-worker-decl))
@@ -91,6 +91,8 @@
   - A record field default that is a constant expression but fails to evaluate, such as `int x = 1 / 0`, is a compile error even if every use supplies the field
     - The compile-time evaluation stops at the first part that is not constant, such as an omitted field whose default is evaluated at runtime, or a spread operand that turns out not to supply a field; a failure or a default cycle after that part is not reported at compile time
   - A record field default that is a constant expression and constructs a record whose defaults lead back to it without supplying the field, such as `R? next = {}` in `R`, is a compile error even if every construction supplies the field
+- [Table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr)
+  - See [Tables](#tables) for restrictions
 - [XML template expression](https://ballerina.io/spec/lang/master/#xml-template-expr)
   - Supports interpolation in XML content and attributes
   - XML sequence interpolation from a query result is not supported
@@ -157,10 +159,14 @@ These are intentional departures from the [language specification](https://balle
 
 - Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
 
+- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) with no contextually expected type makes the key fields of its inferred row type readonly.
+
 ## Deviations from jBallerina
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
+- A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) with no contextually expected type keeps a field readonly in its inferred row type when every row declares that field readonly, since the row type is the smallest record type covering the rows; jBallerina makes such a field mutable.
 - A [lock statement](https://ballerina.io/spec/lang/master/#lock-stmt) must have exactly one restricted variable (spec allows for none).
+- A [table type descriptor](https://ballerina.io/spec/lang/master/#table-type-descriptor) `table<R> key<K>` takes `K` as the key type, as §5.4.3 defines it, so `key<[T]>` differs from `key<T>` and does not contain a table with a single key field of type `T`; jBallerina treats `key<[T]>` as `key<T>` and `key<[]>` as having no key constraint.
 
 # Subset restrictions
 
@@ -270,6 +276,8 @@ These are intentional departures from the [language specification](https://balle
   - `ballerina/lang.object`
     - `Iterable`
     - `RawTemplate`
+  - `ballerina/lang.table`
+    - `toArray`
   - `ballerina/lang.xml`
     - `Element`
     - `Text`
@@ -353,11 +361,18 @@ These are intentional departures from the [language specification](https://balle
   - `string:indexOf`, `string:includes`, `string:substring` and `string:equalsIgnoreCaseAscii`
   - `string:toLowerAscii`, `string:toUpperAscii` and `string:trim`
   - `string:toBytes`
+  - `table:toArray`
   - `value:clone`
   - `value:cloneWithType`
   - `value:fromJsonWithType`
   - `value:toString` and `value:toBalString`
   - `xml:iterator`, `xml:length`, `xml:getName`, `xml:setName`, `xml:getAttributes`, `xml:getChildren`, `xml:setChildren`, `xml:getDescendants`, `xml:data`, `xml:getTarget`, `xml:getContent`, `xml:strip`, `xml:elements`, `xml:children`, `xml:elementChildren`, `xml:text`, `xml:get`, `xml:slice`, `xml:map`, `xml:forEach` and `xml:filter`
+
+## Tables
+
+- Query expressions that construct or iterate tables are not supported
+- Constants of table type, and table constructors in constant expressions, are not supported
+- A key specifier `key(...)` on a table whose row type is defined recursively through that table type is not supported
 
 ## Object/class definitions
 

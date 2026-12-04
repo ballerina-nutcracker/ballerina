@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: initializer of an isolated variable must be an isolated expression
+  --> isolated-e.bal:26:31
+   |
+26 | isolated table<R> key(id) t = table [{id: 1, values: shared}]; // @error
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

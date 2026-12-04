@@ -2792,6 +2792,12 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 		return resolveExprs(r, n.Exprs)
 	case *ast.BLangMappingConstructorExpr:
 		return resolveMappingConstructorExpr(r, n)
+	case *ast.BLangTableConstructorExpr:
+		ok := true
+		for _, row := range n.Rows {
+			ok = resolveMappingConstructorExpr(r, row) && ok
+		}
+		return ok
 	case *ast.BLangErrorConstructorExpr:
 		return resolveErrorConstructorExpr(r, n)
 	case *ast.BLangInvocation:
@@ -3054,6 +3060,9 @@ func resolveTypeDesc(r symbolResolver, td ast.TypeDescriptor) bool {
 	case *ast.BLangStreamType:
 		ok := resolveTypeData(r, &n.ValueType)
 		return resolveTypeData(r, &n.CompletionType) && ok
+	case *ast.BLangTableType:
+		ok := resolveTypeData(r, &n.Row)
+		return resolveTypeData(r, &n.KeyConstraint) && ok
 	case *ast.BLangTupleTypeNode:
 		return resolveTupleType(r, n)
 	case *ast.BLangRecordType:

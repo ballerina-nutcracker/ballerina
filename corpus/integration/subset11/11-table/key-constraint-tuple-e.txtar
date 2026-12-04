@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible table type: expected table<{| code: string, id: int, never... |}> key<[int, never...]>
+  --> key-constraint-tuple-e.bal:26:29
+   |
+26 |     table<R> key<[int]> u = table key(id) [{id: 1, code: "a"}]; // @error
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

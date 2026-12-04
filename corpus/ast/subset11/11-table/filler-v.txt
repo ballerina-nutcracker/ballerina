@@ -1,0 +1,150 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))))
+  (function (position 25:1 50:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 50:2)
+      (var-def (position 26:5 26:53)
+        (variable (position 26:5 26:53) t (position 26:22 26:23) (type
+          (table-type (position 26:5 26:21)
+            (user-defined-type (position 26:11 26:12) R (position 26:11 26:12))
+            (key-specifier id))) (expr
+          (table-constructor-expr (position 26:26 26:52)
+            (mapping-constructor-expr (position 26:33 26:51)
+              (key-value (position 26:34 26:39)
+                (key (position 26:34 26:36)
+                  (literal (position 26:34 26:36) id))
+                (literal (position 26:38 26:39) 1))
+              (key-value (position 26:41 26:50)
+                (key (position 26:41 26:45)
+                  (literal (position 26:41 26:45) name))
+                (literal (position 26:47 26:50) a)))))))
+      (var-def (position 28:5 28:31)
+        (variable (position 28:5 28:31) a (position 28:24 28:25) (type
+          (array-type (position 28:5 28:23)
+            (table-type (position 28:5 28:21)
+              (user-defined-type (position 28:11 28:12) R (position 28:11 28:12))
+              (key-specifier id)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 28:28 28:30)))))
+      (assignment (position 29:5 29:14)
+        (index-based-access (position 29:5 29:9)
+          (simple-var-ref (position 29:5 29:6) a (position 29:5 29:6))
+          (literal (position 29:7 29:8) 1))
+        (simple-var-ref (position 29:12 29:13) t (position 29:12 29:13)))
+      (expression-stmt (position 30:5 30:19)
+        (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:17) a (position 30:16 30:17)))))
+      (var-def (position 31:5 31:19)
+        (variable (position 31:5 31:19) a0 (position 31:9 31:11) (type
+          (value-type (position 31:5 31:8) any)) (expr
+          (index-based-access (position 31:14 31:18)
+            (simple-var-ref (position 31:14 31:15) a (position 31:14 31:15))
+            (literal (position 31:16 31:17) 0)))))
+      (expression-stmt (position 32:5 32:40)
+        (invocation (position 32:5 32:39) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:38)
+            (simple-var-ref (position 32:16 32:18) a0 (position 32:16 32:18))
+            (table-type (position 32:22 32:38)
+              (user-defined-type (position 32:28 32:29) R (position 32:28 32:29))
+              (key-specifier id))))))
+      (var-def (position 34:5 34:32)
+        (variable (position 34:5 34:32) b (position 34:25 34:26) (type
+          (array-type (position 34:5 34:24)
+            (table-type (position 34:5 34:22)
+              (user-defined-type (position 34:11 34:12) R (position 34:11 34:12))
+              (key-constraint
+                (value-type (position 34:18 34:21) int))) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 34:29 34:31)))))
+      (assignment (position 35:5 35:14)
+        (index-based-access (position 35:5 35:9)
+          (simple-var-ref (position 35:5 35:6) b (position 35:5 35:6))
+          (literal (position 35:7 35:8) 1))
+        (simple-var-ref (position 35:12 35:13) t (position 35:12 35:13)))
+      (var-def (position 36:5 36:19)
+        (variable (position 36:5 36:19) b0 (position 36:9 36:11) (type
+          (value-type (position 36:5 36:8) any)) (expr
+          (index-based-access (position 36:14 36:18)
+            (simple-var-ref (position 36:14 36:15) b (position 36:14 36:15))
+            (literal (position 36:16 36:17) 0)))))
+      (expression-stmt (position 37:5 37:40)
+        (invocation (position 37:5 37:39) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (type-test-expr is (position 37:16 37:38)
+            (simple-var-ref (position 37:16 37:18) b0 (position 37:16 37:18))
+            (table-type (position 37:22 37:38)
+              (user-defined-type (position 37:28 37:29) R (position 37:28 37:29))
+              (key-specifier id))))))
+      (expression-stmt (position 38:5 38:41)
+        (invocation (position 38:5 38:40) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (type-test-expr is (position 38:16 38:39)
+            (simple-var-ref (position 38:16 38:18) b0 (position 38:16 38:18))
+            (table-type (position 38:22 38:39)
+              (user-defined-type (position 38:28 38:29) R (position 38:28 38:29))
+              (key-constraint
+                (value-type (position 38:35 38:38) int)))))))
+      (var-def (position 40:5 40:31)
+        (variable (position 40:5 40:31) c (position 40:24 40:25) (type
+          (array-type (position 40:5 40:23)
+            (table-type (position 40:5 40:20)
+              (constrained-type (position 40:11 40:19)
+                (builtin-ref-type (position 40:11 40:19) map)
+                (value-type (position 40:15 40:18) int))) dimensions: 1 ([
+            (literal (position 40:21 40:22) 2)]))) (expr
+          (list-constructor-expr (position 40:28 40:30)))))
+      (expression-stmt (position 41:5 41:19)
+        (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:17) c (position 41:16 41:17)))))
+      (var-def (position 43:5 43:44)
+        (variable (position 43:5 43:44) d (position 43:37 43:38) (type
+          (array-type (position 43:5 43:36)
+            (intersection-type (position 43:6 43:33)
+              (value-type (position 43:6 43:14) readonly)
+              (table-type (position 43:17 43:33)
+                (user-defined-type (position 43:23 43:24) R (position 43:23 43:24))
+                (key-specifier id))) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 43:41 43:43)))))
+      (assignment (position 44:5 44:39)
+        (index-based-access (position 44:5 44:9)
+          (simple-var-ref (position 44:5 44:6) d (position 44:5 44:6))
+          (literal (position 44:7 44:8) 1))
+        (table-constructor-expr (position 44:12 44:38)
+          (mapping-constructor-expr (position 44:19 44:37)
+            (key-value (position 44:20 44:25)
+              (key (position 44:20 44:22)
+                (literal (position 44:20 44:22) id))
+              (literal (position 44:24 44:25) 2))
+            (key-value (position 44:27 44:36)
+              (key (position 44:27 44:31)
+                (literal (position 44:27 44:31) name))
+              (literal (position 44:33 44:36) b)))))
+      (var-def (position 45:5 45:19)
+        (variable (position 45:5 45:19) d0 (position 45:9 45:11) (type
+          (value-type (position 45:5 45:8) any)) (expr
+          (index-based-access (position 45:14 45:18)
+            (simple-var-ref (position 45:14 45:15) d (position 45:14 45:15))
+            (literal (position 45:16 45:17) 0)))))
+      (expression-stmt (position 46:5 46:32)
+        (invocation (position 46:5 46:31) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:30)
+            (simple-var-ref (position 46:16 46:18) d0 (position 46:16 46:18))
+            (value-type (position 46:22 46:30) readonly)))))
+      (var-def (position 48:5 48:35)
+        (variable (position 48:5 48:35) e (position 48:28 48:29) (type
+          (tuple-type (position 48:5 48:27)
+            (member (position 48:6 48:21)
+              (table-type (position 48:6 48:21)
+                (constrained-type (position 48:12 48:20)
+                  (builtin-ref-type (position 48:12 48:20) map)
+                  (value-type (position 48:16 48:19) int))))
+            (member (position 48:23 48:26)
+              (value-type (position 48:23 48:26) int)))) (expr
+          (list-constructor-expr (position 48:32 48:34)))))
+      (expression-stmt (position 49:5 49:19)
+        (invocation (position 49:5 49:18) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (simple-var-ref (position 49:16 49:17) e (position 49:16 49:17))))))))

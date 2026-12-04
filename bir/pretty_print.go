@@ -218,6 +218,8 @@ func (p *PrettyPrinter) PrintInstruction(instruction BIRInstruction) string {
 		return p.PrintNewArray(instruction)
 	case *NewMap:
 		return p.PrintNewMap(instruction)
+	case *NewTable:
+		return p.PrintNewTable(instruction)
 	case *NewError:
 		return p.PrintNewError(instruction)
 	case *TypeCast:
@@ -314,6 +316,14 @@ func (p *PrettyPrinter) PrintNewArray(array *NewArray) string {
 	return fmt.Sprintf("%s = newArray %s[%s]{%s}", p.PrintOperand(*array.LhsOp), p.PrintSemType(array.Type), p.PrintOperand(*array.SizeOp), values.String())
 }
 
+func (p *PrettyPrinter) PrintNewTable(t *NewTable) string {
+	rows := make([]string, len(t.Rows))
+	for i, row := range t.Rows {
+		rows[i] = p.PrintOperand(*row)
+	}
+	return fmt.Sprintf("%s = %s %s [%s]", p.PrintOperand(*t.LhsOp), p.PrintInstructionKind(t.Kind), p.PrintSemType(t.Type), strings.Join(rows, ", "))
+}
+
 func (p *PrettyPrinter) PrintNewMap(m *NewMap) string {
 	values := strings.Builder{}
 	for i, entry := range m.Values {
@@ -364,7 +374,7 @@ func (p *PrettyPrinter) PrintFieldAccess(access *FieldAccess) string {
 	switch access.Kind {
 	case InstructionKindMapStore, InstructionKindArrayStore, InstructionKindObjectStore:
 		return fmt.Sprintf("%s[%s] = %s;", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.KeyOp), p.PrintOperand(*access.RhsOp))
-	case InstructionKindMapLoad, InstructionKindArrayLoad, InstructionKindObjectLoad, InstructionKindStringLoad, InstructionKindXMLLoad:
+	case InstructionKindMapLoad, InstructionKindArrayLoad, InstructionKindObjectLoad, InstructionKindStringLoad, InstructionKindXMLLoad, InstructionKindTableLoad:
 		return fmt.Sprintf("%s = %s[%s];", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.RhsOp), p.PrintOperand(*access.KeyOp))
 	case InstructionKindArrayFillingLoad, InstructionKindMapFillingLoad:
 		return fmt.Sprintf("%s = %s[%s] (fill);", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.RhsOp), p.PrintOperand(*access.KeyOp))
@@ -691,6 +701,8 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "fpLoad"
 	case InstructionKindMethodValueLoad:
 		return "methodValueLoad"
+	case InstructionKindNewGenericTable:
+		return "newGenericTable"
 	case InstructionKindNewXMLElement:
 		return "newXMLElement"
 	case InstructionKindNewXMLText:
@@ -725,6 +737,8 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "stringLoad"
 	case InstructionKindXMLLoad:
 		return "xmlLoad"
+	case InstructionKindTableLoad:
+		return "tableLoad"
 	}
 	return "unknown"
 }

@@ -67,6 +67,11 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 		return walkListConstructorExpr(cx, expr)
 	case *ast.BLangMappingConstructorExpr:
 		return walkMappingConstructorExpr(cx, expr)
+	case *ast.BLangTableConstructorExpr:
+		for _, row := range expr.Rows {
+			walkMappingConstructorExpr(cx, row)
+		}
+		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	case *ast.BLangErrorConstructorExpr:
 		return walkErrorConstructorExpr(cx, expr)
 	case *ast.BLangCheckedExpr:
