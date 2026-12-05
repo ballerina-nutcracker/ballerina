@@ -21,6 +21,7 @@ import (
 	"fmt"
 	iofs "io/fs"
 	"path/filepath"
+	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/common/tomlparser"
 	"github.com/ballerina-nutcracker/ballerina/platform/pal"
@@ -33,8 +34,33 @@ type tomlDocument struct {
 }
 
 // readTOMLDocuments returns the TOML configuration documents, in the order they are searched:
-// ./Config.toml if it exists, else none.
-func readTOMLDocuments(fs pal.FS) ([]tomlDocument, error) {
+// the files listed in BAL_CONFIG_FILES if it is non-empty, else the content of BAL_CONFIG_DATA if
+// it is non-empty, else ./Config.toml if it exists, else none.
+func readTOMLDocuments(fs pal.FS, os pal.OS) ([]tomlDocument, error) {
+	if files := os.GetEnv("BAL_CONFIG_FILES"); files != "" {
+		var documents []tomlDocument
+		for entry := range strings.SplitSeq(files, string(filepath.ListSeparator)) {
+			if entry == "" {
+				continue
+			}
+			document, err := readTOMLFile(fs, entry)
+			if errors.Is(err, iofs.ErrNotExist) {
+				return nil, fmt.Errorf("configuration file '%s' not found", entry)
+			}
+			if err != nil {
+				return nil, err
+			}
+			documents = append(documents, document)
+		}
+		return documents, nil
+	}
+	if data := os.GetEnv("BAL_CONFIG_DATA"); data != "" {
+		doc, err := tomlparser.ReadString(data)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse BAL_CONFIG_DATA: %w", err)
+		}
+		return []tomlDocument{{name: "BAL_CONFIG_DATA", root: doc.Root()}}, nil
+	}
 	document, err := readTOMLFile(fs, "Config.toml")
 	if errors.Is(err, iofs.ErrNotExist) {
 		return nil, nil

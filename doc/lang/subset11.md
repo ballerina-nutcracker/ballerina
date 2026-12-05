@@ -17,7 +17,7 @@
   - Supports attachments on local variable declarations, on the parameters and return type of anonymous functions, and on the fields of record and object type descriptors wherever they appear
   - Currently annotations on a let variable declaration, a type-cast expression, a start action and the parameters of a function type descriptor are not supported, and annotations on an anonymous function expression itself and on tuple member type descriptors are not checked
 - [Module variable declarations](https://ballerina.io/spec/lang/master/#module-var-decl)
-  - Configurable variables take their values from `./Config.toml`. Currently no other configuration source (`BAL_CONFIG_VAR_*`, `-C` arguments, `BAL_CONFIG_FILES`, `BAL_CONFIG_DATA`) is read
+  - Configurable variables take their values from TOML: the files listed in `BAL_CONFIG_FILES`, else the content of `BAL_CONFIG_DATA`, else `./Config.toml`. Currently `BAL_CONFIG_VAR_*` environment variables and `-C` arguments are not read
   - `bal test` reads TOML only from the tested module's `tests/Config.toml` (`modules/<name>/tests/Config.toml` for a module other than the default module)
   - A configuration error, or a missing value for a required configurable variable, makes the declaring module's initialization fail, after the modules initialized before it have run
   - Configuration keys that name no configurable variable are ignored
