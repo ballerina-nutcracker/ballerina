@@ -32,7 +32,7 @@ func TestConfigFilesErrors(t *testing.T) {
 		files: map[string]string{inWorkDir("a.toml"): "port = 1\n", inWorkDir("bad.toml"): "port ="},
 		env:   map[string]string{"BAL_CONFIG_FILES": "a.toml" + sep + "bad.toml"},
 	}
-	wantError(t, newGet(badFile), semtypes.Int, "port", "failed to parse configuration file 'bad.toml'")
+	wantError(t, newGet(badFile), semtypes.Int, "port", "failed to parse configuration file 'bad.toml': TOML parse error: expected value but got \"\"")
 
 	abs := filepath.Join(t.TempDir(), "b.toml")
 	clash := fakePlatform{
