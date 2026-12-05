@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'rows[1]' is expected to be of type 'readonly&{| id: int, name: string, never... |}', but found 'int'
+        at testorg/tablerowkind:init(main.bal:26)

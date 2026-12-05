@@ -83,8 +83,13 @@ func parseTOML(tc semtypes.Context, ty semtypes.SemType, path string, v tomlpars
 		}
 		return belonging(tc, ty, path, strconv.FormatBool(v.Bool()), v.Bool())
 	case tomlparser.KindArray:
-		return firstConverting(tc, ty, path, "array", listAlternatives(tc, ty), func(alt semtypes.SemType) (values.BalValue, error) {
-			return parseList(tc, alt, path, v)
+		// List alternatives are tried before table alternatives.
+		candidates := append(listAlternatives(tc, ty), semtypes.TableAlternatives(tc, semtypes.Intersect(ty, semtypes.Table))...)
+		return firstConverting(tc, ty, path, "array", candidates, func(alt semtypes.SemType) (values.BalValue, error) {
+			if semtypes.ContainsBasicType(alt, semtypes.List) {
+				return parseList(tc, alt, path, v)
+			}
+			return parseTable(tc, alt, path, v)
 		})
 	case tomlparser.KindTable:
 		return firstConverting(tc, ty, path, "table", mappingAlternatives(tc, ty), func(alt semtypes.SemType) (values.BalValue, error) {
@@ -206,4 +211,30 @@ func parseMapping(tc semtypes.Context, ty semtypes.SemType, path string, v tomlp
 		}
 	}
 	return values.NewMap(ty, atomic, true, entries), nil
+}
+
+// parseTable converts the TOML array v to a table of the single table type ty, which is readonly.
+// Each element converts to ty's row type, and rows with equal key values are an error.
+func parseTable(tc semtypes.Context, ty semtypes.SemType, path string, v tomlparser.Value) (values.BalValue, error) {
+	rowTy := semtypes.TableRowType(tc, ty)
+	keySequence, definite := semtypes.TableKeySequence(tc, ty)
+	if !definite {
+		keySequence = []string{}
+	}
+	tableTy := semtypes.Intersect(semtypes.TableContainingKeySpecifier(tc, rowTy, keySequence), semtypes.ValReadonly)
+	elements := v.Elements()
+	rows := make([]*values.Map, len(elements))
+	for i, element := range elements {
+		row, err := parseTOML(tc, rowTy, fmt.Sprintf("%s[%d]", path, i), element)
+		if err != nil {
+			return nil, err
+		}
+		rows[i] = row.(*values.Map)
+		for _, earlier := range rows[:i] {
+			if values.TableRowKeysEqual(keySequence, earlier, rows[i]) {
+				return nil, duplicateKeyError(path, keySequence, rows[i])
+			}
+		}
+	}
+	return values.NewGenericTable(tableTy, keySequence, true, rows), nil
 }

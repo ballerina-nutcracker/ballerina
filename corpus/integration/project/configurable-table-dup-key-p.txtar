@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'rows' has a duplicate key value '1'
+        at testorg/tabledup:init(main.bal:27)
