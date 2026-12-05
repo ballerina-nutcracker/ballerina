@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "cfgdefault"
+version = "0.1.0"

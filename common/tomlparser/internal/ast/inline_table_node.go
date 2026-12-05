@@ -51,6 +51,9 @@ func (n *InlineTableValueNode) Entries() map[string]TopLevelNode {
 	return n.entries
 }
 
+// Keys returns the keys of the entries in insertion order.
+func (n *InlineTableValueNode) Keys() []string { return n.order }
+
 // SetLoc updates the location after the closing brace is consumed.
 func (n *InlineTableValueNode) SetLoc(loc diagnostics.Location) {
 	n.loc = loc

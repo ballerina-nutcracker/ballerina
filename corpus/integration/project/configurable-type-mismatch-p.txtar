@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'port' is expected to be of type 'int', but found 'string'
+        at testorg/mismatch:init(main.bal:22)

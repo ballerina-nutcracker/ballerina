@@ -1,0 +1,5 @@
+ok = 1
+port = 1
+
+[clash]
+port = 2

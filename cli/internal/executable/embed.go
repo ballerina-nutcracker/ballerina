@@ -37,6 +37,7 @@ import (
 	balctx "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
@@ -166,6 +167,8 @@ func TryLoad() ([]*bir.BIRPackage, semtypes.Env, error) {
 func Run(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env) int {
 	pal, cleanupSignals := palnative.NewPlatform()
 	defer cleanupSignals()
+	root := birPkgs[len(birPkgs)-1].PackageID
+	pal.Config.Get = configurable.NewGet(pal.FS, pal.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
 
 	rt := runtime.NewRuntime(pal, tyEnv)
 	var initErr error
