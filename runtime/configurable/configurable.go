@@ -40,24 +40,27 @@ type RootModule struct {
 }
 
 // NewGet returns a pal.Config.Get that reads configuration through fs and os and from args,
-// the program arguments (only -Ckey=value arguments are used). A value given on the command line
-// takes precedence over the TOML documents; os supplies BAL_CONFIG_FILES and BAL_CONFIG_DATA.
-// This version does not read BAL_CONFIG_VAR_ environment variables yet.
+// the program arguments (only -Ckey=value arguments are used). A variable's value comes from the
+// first of these sources that gives it: BAL_CONFIG_VAR_ environment variables, -C arguments, then
+// the TOML documents (the files listed in BAL_CONFIG_FILES, else the content of BAL_CONFIG_DATA,
+// else ./Config.toml). A variable given by more than one of its spellings in the environment
+// variables, in the -C arguments, or in one TOML document is an error, and a variable no source
+// gives is not found.
 func NewGet(fs pal.FS, os pal.OS, args []string, root RootModule) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
-	return getFrom(args, root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs, os) })
+	return getFrom(os, args, root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs, os) })
 }
 
 // NewTestGet returns the pal.Config.Get for running the tests of root, a module of the package
-// at sourceRoot. Its only TOML document is the module's tests/Config.toml
-// (modules/<name>/tests/Config.toml for a module other than the default module) if that file
-// exists.
+// at sourceRoot. It reads BAL_CONFIG_VAR_ environment variables like NewGet, but its only TOML
+// document is the module's tests/Config.toml (modules/<name>/tests/Config.toml for a module other
+// than the default module) if that file exists.
 func NewTestGet(fs pal.FS, os pal.OS, root RootModule, sourceRoot string) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
 	dir := sourceRoot
 	if sub, ok := strings.CutPrefix(root.Module, root.Package+"."); ok {
 		dir = filepath.Join(sourceRoot, "modules", sub)
 	}
 	path := filepath.Join(dir, "tests", "Config.toml")
-	return getFrom(nil, root, func() ([]tomlDocument, error) {
+	return getFrom(os, nil, root, func() ([]tomlDocument, error) {
 		document, err := readTOMLFile(fs, path)
 		if errors.Is(err, iofs.ErrNotExist) {
 			return nil, nil
@@ -69,9 +72,9 @@ func NewTestGet(fs pal.FS, os pal.OS, root RootModule, sourceRoot string) func(t
 	})
 }
 
-// getFrom returns a pal.Config.Get over the -C arguments in args and the TOML documents
-// readDocuments returns, in that order.
-func getFrom(args []string, root RootModule, readDocuments func() ([]tomlDocument, error)) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
+// getFrom returns a pal.Config.Get over BAL_CONFIG_VAR_ environment variables read through os, the
+// -C arguments in args and the TOML documents readDocuments returns, in that order.
+func getFrom(os pal.OS, args []string, root RootModule, readDocuments func() ([]tomlDocument, error)) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
 	var once sync.Once
 	var commandLine map[string]string
 	var commandLineErr error
@@ -86,6 +89,9 @@ func getFrom(args []string, root RootModule, readDocuments func() ([]tomlDocumen
 			return nil, false, commandLineErr
 		}
 		spellings := spellingsFor(root, org, pkg, module, name)
+		if v, found, err := getFromEnv(tc, ty, name, spellings, os); found || err != nil {
+			return v, found, err
+		}
 		if v, found, err := getFromCommandLine(tc, ty, name, spellings, commandLine); found || err != nil {
 			return v, found, err
 		}
@@ -94,6 +100,23 @@ func getFrom(args []string, root RootModule, readDocuments func() ([]tomlDocumen
 		}
 		return getFromTOML(tc, ty, name, spellings, documents)
 	}
+}
+
+// getFromEnv returns the value of variable name given by one of spellings in a BAL_CONFIG_VAR_
+// environment variable read through os, converted to ty. A variable that is set but empty gives
+// the empty string.
+func getFromEnv(tc semtypes.Context, ty semtypes.SemType, name string, spellings [][]string, os pal.OS) (values.BalValue, bool, error) {
+	env := os.ListEnv()
+	var found []string
+	var text string
+	for _, spelling := range spellings {
+		envName := "BAL_CONFIG_VAR_" + strings.ToUpper(strings.Join(spelling, "_"))
+		if t, ok := env[envName]; ok {
+			found = append(found, envName)
+			text = t
+		}
+	}
+	return getFromText(tc, ty, name, sourceEnv, found, text)
 }
 
 // getFromCommandLine returns the value of variable name given by one of spellings among the
@@ -108,17 +131,23 @@ func getFromCommandLine(tc semtypes.Context, ty semtypes.SemType, name string, s
 			text = t
 		}
 	}
+	return getFromText(tc, ty, name, sourceCommandLine, found, text)
+}
+
+// getFromText returns the value of variable name from source, where found names the entries of
+// source that give it and text is the value of the last of them, converted to ty.
+func getFromText(tc semtypes.Context, ty semtypes.SemType, name string, source textSource, found []string, text string) (values.BalValue, bool, error) {
 	switch len(found) {
 	case 0:
 		return nil, false, nil
 	case 1:
-		v, err := parseText(tc, ty, name, text)
+		v, err := parseText(tc, ty, name, source, text)
 		if err != nil {
 			return nil, false, err
 		}
 		return v, true, nil
 	default:
-		return nil, false, clashError(name, "command line arguments", found)
+		return nil, false, clashError(name, source.entries, found)
 	}
 }
 

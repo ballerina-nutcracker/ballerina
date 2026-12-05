@@ -49,7 +49,10 @@ func (f fakePlatform) fs() pal.FS {
 }
 
 func (f fakePlatform) os() pal.OS {
-	return pal.OS{GetEnv: func(name string) string { return f.env[name] }}
+	return pal.OS{
+		GetEnv:  func(name string) string { return f.env[name] },
+		ListEnv: func() map[string]string { return f.env },
+	}
 }
 
 func inWorkDir(name string) string {
