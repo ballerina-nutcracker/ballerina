@@ -23,11 +23,13 @@ import (
 	"reflect"
 	"strings"
 
+	"github.com/ballerina-nutcracker/ballerina/common/tomlparser/internal/ast"
 	"github.com/ballerina-nutcracker/ballerina/common/tomlparser/internal/parser"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
 type Toml struct {
+	root        *ast.TableNode
 	rootNode    map[string]any
 	diagnostics []Diagnostic
 	content     string
@@ -68,6 +70,7 @@ func ReadString(content string) (*Toml, error) {
 	rootTable, parseErrors := p.Parse()
 
 	t := &Toml{
+		root:        rootTable,
 		rootNode:    rootTable.ToMap(),
 		diagnostics: convertParseErrors(parseErrors),
 		content:     content,
