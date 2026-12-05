@@ -14,12 +14,13 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Configured lists and maps are readonly, so mutating them panics.
+// Configured lists, maps and xml are readonly, so mutating them panics.
 
 import ballerina/io;
 
 configurable int[] ports = ?;
 configurable map<int> limits = ?;
+configurable xml:Element elem = ?;
 
 public function main() {
     any x = ports;
@@ -31,6 +32,11 @@ public function main() {
     if y is map<int> {
         error? e = trap setMember(y);
         io:println(e is error, " ", y); // @output true {"a":1}
+    }
+    any z = elem;
+    if z is xml:Element {
+        error? e = trap z.setName("f");
+        io:println(e is error, " ", z); // @output true <e/>
     }
 }
 
