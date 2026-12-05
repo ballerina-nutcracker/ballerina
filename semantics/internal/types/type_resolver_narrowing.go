@@ -537,7 +537,6 @@ func varRefExpInner(expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
 	case *ast.BLangConstRef:
 		return expr.Symbol(), true
 	case *ast.BLangAlternateWaitAction,
-		*ast.BLangAlternateWorkerReceive,
 		*ast.BLangAnnotAccessExpr,
 		*ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
@@ -574,7 +573,11 @@ func varRefExpInner(expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
 		*ast.BLangTypedescExpr,
 		*ast.BLangUnaryExpr,
 		*ast.BLangWildCardBindingPattern,
-		*ast.BLangWorkerReceive,
+		*ast.BLangWorkerAsyncSendAction,
+		*ast.BLangWorkerFlushAction,
+		*ast.BLangWorkerMultipleReceiveAction,
+		*ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerSyncSendAction,
 		*ast.BLangXMLCommentLiteral,
 		*ast.BLangXMLElementLiteral,
 		*ast.BLangXMLFilterExpression,

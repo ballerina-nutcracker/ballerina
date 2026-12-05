@@ -114,6 +114,13 @@ func initInternalModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "openLatch", openLatch)
 	registry := &listenerRegistry{registered: make(map[values.BalValue]struct{})}
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "createWorkerMessage", createWorkerMessage)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "setWorkerMessageValue", setWorkerMessageValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "getWorkerMessageValue", getWorkerMessageValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "getWorkerMessageValues", getWorkerMessageValues)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "waitWorkerMessageReceived", waitWorkerMessageReceived)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "flushWorkerMessages", flushWorkerMessages)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "awaitWorkerMessageDelivery", awaitWorkerMessageDelivery)
 }
 
 // listenerRegistry records every listener object registered with any module
@@ -157,7 +164,13 @@ func (l *latch) isOpen() bool {
 	}
 }
 
+// createLatch is the first step of starting a worker region, so it reports a
+// region started while holding a lock at the region's position. The default
+// worker's start comes first and sits after the named workers' declarations.
 func createLatch(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	if ctx.HoldsLock() {
+		panic(values.NewErrorWithMessage("attempted strand start while holding a lock"))
+	}
 	return &latch{opened: make(chan struct{})}, nil
 }
 

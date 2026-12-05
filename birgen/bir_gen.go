@@ -1120,7 +1120,7 @@ func snapshotIfNeeded(ctx context, effect expressionEffect, pos bir.Location) ex
 }
 
 func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BLangActionOrExpression) (expressionEffect, bool) {
-	switch expr := expr.(type) {
+	switch expr := expr.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangInvocation:
 		return generateCall(ctx, curBB, expr)
 	case *ast.BLangLiteral:
@@ -1199,8 +1199,7 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		return xmlFilterExpression(ctx, curBB, expr)
 	case *ast.BLangTemplateExpr:
 		return templateExpression(ctx, curBB, expr)
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangArrowFunction,
+	case *ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
 		*ast.BLangConstRef,
@@ -1208,7 +1207,11 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		*ast.BLangInferredTypedescDefault,
 		*ast.BLangNamedArgsExpression,
 		*ast.BLangQueryExpr,
-		*ast.BLangWorkerReceive,
+		*ast.BLangWorkerAsyncSendAction,
+		*ast.BLangWorkerFlushAction,
+		*ast.BLangWorkerMultipleReceiveAction,
+		*ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerSyncSendAction,
 		*ast.BLangXMLStepExpression,
 		*ast.BLangXMLTemplateExpr,
 		*ast.AbstractExpression:

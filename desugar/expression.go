@@ -46,7 +46,7 @@ func walkExpression(cx *functionContext, node ast.BLangActionOrExpression) ast.B
 }
 
 func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) desugaredNode[ast.BLangActionOrExpression] {
-	switch expr := node.(type) {
+	switch expr := node.(type) { //nolint:gochecksumtype // ast's unexported base types can't be named here; every exported variant is listed
 	case *ast.BLangBinaryExpr:
 		return walkBinaryExpr(cx, expr)
 	case *ast.BLangTernaryExpr:
@@ -120,6 +120,16 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 		return walkClientResourceAccessAction(cx, expr)
 	case *ast.BLangStartAction:
 		return walkStartAction(cx, expr)
+	case *ast.BLangWorkerAsyncSendAction:
+		return walkWorkerAsyncSendAction(cx, expr)
+	case *ast.BLangWorkerSyncSendAction:
+		return walkWorkerSyncSendAction(cx, expr)
+	case *ast.BLangWorkerReceiveAction:
+		return walkWorkerReceiveAction(cx, expr)
+	case *ast.BLangWorkerMultipleReceiveAction:
+		return walkWorkerMultipleReceiveAction(cx, expr)
+	case *ast.BLangWorkerFlushAction:
+		return walkWorkerFlushAction(cx, expr)
 	case *ast.BLangSingleWaitAction:
 		expr.FutureExpr = walkExpression(cx, expr.FutureExpr).(ast.BLangExpression)
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
@@ -168,12 +178,10 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 		}
 		return walkExpressionInner(cx, expr.LoweredExpression)
-	case *ast.BLangAlternateWorkerReceive,
-		*ast.BLangBadExprOrAction,
+	case *ast.BLangBadExprOrAction,
 		*ast.BLangCommitExpr,
 		*ast.BLangDefaultArg,
 		*ast.BLangInferredTypedescDefault,
-		*ast.BLangWorkerReceive,
 		*ast.AbstractExpression:
 		cx.internalError(fmt.Sprintf("unexpected expression type: %T", node), node.GetPosition())
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: node}
