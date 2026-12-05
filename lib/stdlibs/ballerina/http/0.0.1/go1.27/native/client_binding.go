@@ -413,7 +413,7 @@ func decodeXMLBody(ctx *extern.Context, body []byte, source string, payloadSet b
 	if len(body) == 0 && !payloadSet {
 		return nil, noContent(ctx, "xml")
 	}
-	parsed, err := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes(body), values.XMLLenientMode)
+	parsed, err := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes(body), values.XMLLenientMode, false)
 	if err != nil {
 		return nil, payloadError(ctx, "xml", source, errorCause(err))
 	}
