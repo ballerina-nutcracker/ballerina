@@ -14,13 +14,20 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Configured lists, maps and xml are readonly, so mutating them panics.
+// Configured lists, maps, xml and tables are readonly, so mutating them panics.
+// lang.table has no mutating functions yet, so the table case mutates a row.
 
 import ballerina/io;
 
 configurable int[] ports = ?;
 configurable map<int> limits = ?;
 configurable xml:Element elem = ?;
+configurable table<Row> key(id) rows = ?;
+
+type Row record {|
+    readonly int id;
+    string name;
+|};
 
 public function main() {
     any x = ports;
@@ -38,8 +45,23 @@ public function main() {
         error? e = trap z.setName("f");
         io:println(e is error, " ", z); // @output true <e/>
     }
+    any w = rows;
+    io:println(w is readonly); // @output true
+    if w is table<Row> key(id) {
+        foreach Row r in w {
+            any v = r;
+            if v is Row {
+                error? e = trap setName(v);
+                io:println(e is error, " ", w); // @output true [{"id":1,"name":"a"}]
+            }
+        }
+    }
 }
 
 function setMember(map<int> m) {
     m["z"] = 9;
+}
+
+function setName(Row r) {
+    r.name = "z";
 }

@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
+	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
 // clashError reports variable name given by more than one of spellings in source.
@@ -37,4 +38,9 @@ func typeError(tc semtypes.Context, ty semtypes.SemType, path, found string) err
 // than one member of ty.
 func ambiguityError(tc semtypes.Context, ty semtypes.SemType, path, found string) error {
 	return fmt.Errorf("%w: ambiguous target types", typeError(tc, ty, path, found))
+}
+
+// duplicateKeyError reports that row of the table at path has the key values of an earlier row.
+func duplicateKeyError(path string, keySequence []string, row *values.Map) error {
+	return fmt.Errorf("configurable variable '%s' has a duplicate key value '%s'", path, values.TableRowKeyString(keySequence, row))
 }
