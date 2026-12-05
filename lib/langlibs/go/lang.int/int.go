@@ -47,9 +47,9 @@ func intToHexString(_ *extern.Context, args []values.BalValue) (values.BalValue,
 
 func intFromString(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
 	s := args[0].(string)
-	n, err := strconv.ParseInt(s, 10, 64)
+	n, err := values.IntFromString(s)
 	if err != nil {
-		return values.NewError(semtypes.Error, "'int' from string: invalid number format: "+s, nil, "", nil), nil
+		return values.NewError(semtypes.Error, err.Error(), nil, "", nil), nil
 	}
 	return n, nil
 }

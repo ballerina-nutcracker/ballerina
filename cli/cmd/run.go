@@ -192,6 +192,14 @@ func compileAndRun(
 		}
 	}
 
+	// The arguments after "--" are program arguments; -Ckey=value ones configure
+	// configurable variables.
+	var programArgs []string
+	if dash := cmd.ArgsLenAtDash(); dash >= 0 {
+		programArgs = args[dash:]
+		args = args[:dash]
+	}
+
 	// Default to current directory if no path provided (bal run == bal run .)
 	path := "."
 	if len(args) > 0 {
@@ -337,7 +345,7 @@ func compileAndRun(
 	pal, cleanupSignals := palnative.NewPlatform()
 	defer cleanupSignals()
 	root := birPkgs[len(birPkgs)-1].PackageID
-	pal.Config.Get = configurable.NewGet(pal.FS, pal.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
+	pal.Config.Get = configurable.NewGet(pal.FS, pal.OS, programArgs, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
 	rt := runtime.NewRuntime(pal, tyEnv)
 	var initErr error
 	for _, birPkg := range birPkgs {

@@ -14,17 +14,15 @@
 // specific language governing permissions and limitations
 // under the License.
 
-package configurable
+// A root-module variable named like a submodule is not given a value by that
+// module's [package.module] table, since the variable's type admits no mapping.
 
-import (
-	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"testing"
-)
+import ballerina/io;
+import testorg/modname.db;
 
-// An unparsable ./Config.toml fails every lookup, and a missing one gives no value.
-func TestInvalidConfigToml(t *testing.T) {
-	invalid := fakePlatform{files: map[string]string{inWorkDir("Config.toml"): "port = \n"}}
-	wantError(t, newGet(invalid), semtypes.Int, "port", "failed to parse configuration file 'Config.toml'")
+configurable int db = 7;
 
-	wantNotFound(t, newGet(fakePlatform{}), semtypes.Int, "port")
+public function main() {
+    io:println(db); // @output 7
+    io:println(db:x); // @output 1
 }

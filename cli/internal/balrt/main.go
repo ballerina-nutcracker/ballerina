@@ -41,5 +41,5 @@ func main() {
 		fmt.Fprintln(os.Stderr, "ballerina: balrt only runs compiled Ballerina executables produced by bal build")
 		os.Exit(1)
 	}
-	os.Exit(executable.Run(birPkgs, tyEnv))
+	os.Exit(executable.Run(birPkgs, tyEnv, os.Args[1:]))
 }

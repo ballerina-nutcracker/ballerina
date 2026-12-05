@@ -88,7 +88,7 @@ func readTOMLFile(fs pal.FS, path string) (tomlDocument, error) {
 	}
 	doc, err := tomlparser.ReadString(string(content))
 	if err != nil {
-		return tomlDocument{}, fmt.Errorf("failed to parse configuration file '%s'", path)
+		return tomlDocument{}, fmt.Errorf("failed to parse configuration file '%s': %w", path, err)
 	}
 	return tomlDocument{name: path, root: doc.Root()}, nil
 }
@@ -107,4 +107,23 @@ func lookup(root tomlparser.Value, path []string) (tomlparser.Value, bool) {
 		}
 	}
 	return value, true
+}
+
+// readCommandLine returns the values of the -Ckey=value arguments in args by key. A later
+// argument for a key replaces an earlier one, and arguments that do not start with -C are
+// ignored.
+func readCommandLine(args []string) (map[string]string, error) {
+	commandLine := make(map[string]string)
+	for _, arg := range args {
+		keyValue, ok := strings.CutPrefix(arg, "-C")
+		if !ok {
+			continue
+		}
+		key, value, ok := strings.Cut(keyValue, "=")
+		if !ok {
+			return nil, fmt.Errorf("invalid command line argument '%s': expected -Ckey=value", arg)
+		}
+		commandLine[key] = value
+	}
+	return commandLine, nil
 }
