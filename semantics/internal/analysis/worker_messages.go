@@ -78,7 +78,7 @@ func validateWorkerMultipleReceive(cx scope.Context, e *ast.BLangWorkerMultipleR
 // checkpanic. The trap would let the worker go on after the receive failed or
 // panicked, leaving the other senders' messages unreceived.
 func trapsMultipleReceive(operand ast.BLangActionOrExpression) bool {
-	switch e := operand.(type) {
+	switch e := operand.(type) { //nolint:gochecksumtype // handles only the listed kinds; every other kind takes the default
 	case *ast.BLangWorkerMultipleReceiveAction:
 		return len(e.Fields) > 1
 	case *ast.BLangGroupExpr:
@@ -95,7 +95,7 @@ func trapsMultipleReceive(operand ast.BLangActionOrExpression) bool {
 // validateErrorEndingOperand validates the operand of a check, checkpanic or
 // return, whose error ends the worker, so a multiple receive there may fail.
 func validateErrorEndingOperand(cx scope.Context, expr ast.BLangActionOrExpression, expected semtypes.SemType) (scope.Facts, bool) {
-	switch e := expr.(type) {
+	switch e := expr.(type) { //nolint:gochecksumtype // handles only the listed kinds; every other kind takes the default
 	case *ast.BLangWorkerMultipleReceiveAction:
 		return validateWorkerMessageResult(cx, e, expected)
 	case *ast.BLangGroupExpr:
