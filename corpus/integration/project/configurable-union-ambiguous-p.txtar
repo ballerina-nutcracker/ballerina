@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'v' is expected to be of type 'float|decimal', but found '5.5': ambiguous target types
+        at testorg/ambiguous:init(main.bal:22)

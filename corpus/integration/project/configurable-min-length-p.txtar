@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'v' is expected to have at least 2 members, but found 1
+        at testorg/minlen:init(main.bal:22)

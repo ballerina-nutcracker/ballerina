@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'v[0]' is expected to be of type 'readonly&{| a: int, never... |}|readonly&{| b: string, never... |}', but found 'table'
+        at testorg/recunion:init(main.bal:30)
