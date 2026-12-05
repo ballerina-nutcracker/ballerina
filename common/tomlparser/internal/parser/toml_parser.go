@@ -561,16 +561,19 @@ func (p *Parser) parseStringValue(closeKind lexer.TokenKind, unterminatedMessage
 
 func (p *Parser) parseNumericValue() ast.ValueNode {
 	sign := ""
+	signLexeme := ""
 	startTok := p.reader.peek()
 
 	if startTok.Kind == lexer.TokenPlus || startTok.Kind == lexer.TokenMinus {
 		p.reader.read()
+		signLexeme = startTok.Value
 		if startTok.Kind == lexer.TokenMinus {
 			sign = "-"
 		}
 	}
 
 	tok := p.reader.peek()
+	lexeme := signLexeme + tok.Value
 
 	switch tok.Kind {
 	case lexer.TokenDecimalInt:
@@ -579,9 +582,9 @@ func (p *Parser) parseNumericValue() ast.ValueNode {
 		val, err := strconv.ParseInt(raw, 10, 64)
 		if err != nil {
 			p.addError(fmt.Sprintf("invalid integer %q: %v", raw, err), tok)
-			return ast.NewIntValueNode(0, p.singleLoc(tok))
+			return ast.NewIntValueNode(0, lexeme, p.singleLoc(tok))
 		}
-		return ast.NewIntValueNode(val, p.locationOf(startTok, tok))
+		return ast.NewIntValueNode(val, lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenDecimalFloat:
 		p.reader.read()
@@ -589,9 +592,9 @@ func (p *Parser) parseNumericValue() ast.ValueNode {
 		val, err := strconv.ParseFloat(raw, 64)
 		if err != nil {
 			p.addError(fmt.Sprintf("invalid float %q: %v", raw, err), tok)
-			return ast.NewFloatValueNode(0, p.singleLoc(tok))
+			return ast.NewFloatValueNode(0, lexeme, p.singleLoc(tok))
 		}
-		return ast.NewFloatValueNode(val, p.locationOf(startTok, tok))
+		return ast.NewFloatValueNode(val, lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenHexInt:
 		// TODO: TOML-P2 — hex integers (rare in Ballerina.toml)
@@ -601,9 +604,9 @@ func (p *Parser) parseNumericValue() ast.ValueNode {
 		val, err := strconv.ParseInt(raw, 16, 64)
 		if err != nil {
 			p.addError(fmt.Sprintf("invalid hex integer %q: %v", raw, err), tok)
-			return ast.NewIntValueNode(0, p.singleLoc(tok))
+			return ast.NewIntValueNode(0, lexeme, p.singleLoc(tok))
 		}
-		return ast.NewIntValueNode(val, p.locationOf(startTok, tok))
+		return ast.NewIntValueNode(val, lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenOctInt:
 		// TODO: TOML-P2 — octal integers
@@ -613,9 +616,9 @@ func (p *Parser) parseNumericValue() ast.ValueNode {
 		val, err := strconv.ParseInt(raw, 8, 64)
 		if err != nil {
 			p.addError(fmt.Sprintf("invalid octal integer %q: %v", raw, err), tok)
-			return ast.NewIntValueNode(0, p.singleLoc(tok))
+			return ast.NewIntValueNode(0, lexeme, p.singleLoc(tok))
 		}
-		return ast.NewIntValueNode(val, p.locationOf(startTok, tok))
+		return ast.NewIntValueNode(val, lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenBinaryInt:
 		// TODO: TOML-P2 — binary integers
@@ -625,22 +628,22 @@ func (p *Parser) parseNumericValue() ast.ValueNode {
 		val, err := strconv.ParseInt(raw, 2, 64)
 		if err != nil {
 			p.addError(fmt.Sprintf("invalid binary integer %q: %v", raw, err), tok)
-			return ast.NewIntValueNode(0, p.singleLoc(tok))
+			return ast.NewIntValueNode(0, lexeme, p.singleLoc(tok))
 		}
-		return ast.NewIntValueNode(val, p.locationOf(startTok, tok))
+		return ast.NewIntValueNode(val, lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenInf:
 		// TODO: TOML-P2 — special floats
 		p.reader.read()
 		if sign == "-" {
-			return ast.NewFloatValueNode(math.Inf(-1), p.locationOf(startTok, tok))
+			return ast.NewFloatValueNode(math.Inf(-1), lexeme, p.locationOf(startTok, tok))
 		}
-		return ast.NewFloatValueNode(math.Inf(1), p.locationOf(startTok, tok))
+		return ast.NewFloatValueNode(math.Inf(1), lexeme, p.locationOf(startTok, tok))
 
 	case lexer.TokenNan:
 		// TODO: TOML-P2 — special floats
 		p.reader.read()
-		return ast.NewFloatValueNode(math.NaN(), p.locationOf(startTok, tok))
+		return ast.NewFloatValueNode(math.NaN(), lexeme, p.locationOf(startTok, tok))
 
 	default:
 		p.addError(fmt.Sprintf("expected numeric token but got %q", tok.Value), tok)

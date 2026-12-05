@@ -34,6 +34,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 
@@ -335,6 +336,8 @@ func compileAndRun(
 
 	pal, cleanupSignals := palnative.NewPlatform()
 	defer cleanupSignals()
+	root := birPkgs[len(birPkgs)-1].PackageID
+	pal.Config.Get = configurable.NewGet(pal.FS, pal.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
 	rt := runtime.NewRuntime(pal, tyEnv)
 	var initErr error
 	for _, birPkg := range birPkgs {
