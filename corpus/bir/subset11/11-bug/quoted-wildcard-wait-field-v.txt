@@ -1,0 +1,29 @@
+module $anon.. v 0.0.0;
+seven() -> int{
+  bb0 {
+    %1 = ConstantLoad 7
+    %0 = %1;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = start seven() isolated=false -> bb1;
+  }
+  bb1 {
+    fut = %1;
+    %3 = wait {_: fut} -> bb2;
+  }
+  bb2 {
+    result = %3;
+    %5 = println(result) -> bb3;
+  }
+  bb3 {
+    %7 = ConstantLoad _
+    %6 = result[%7];
+    %8 = println(%6) -> bb4;
+  }
+  bb4 {
+    return;
+  }
+}
