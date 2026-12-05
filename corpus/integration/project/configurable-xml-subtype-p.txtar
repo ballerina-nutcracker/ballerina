@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'elem' is expected to be of type 'xml<xml:Element>', but found 'text'
+        at testorg/xmlsub:init(main.bal:22)

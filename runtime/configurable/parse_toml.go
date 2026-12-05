@@ -62,10 +62,21 @@ func parseTOML(tc semtypes.Context, ty semtypes.SemType, path string, v tomlpars
 			return nil, typeError(tc, ty, path, "float")
 		}
 	case tomlparser.KindString:
-		if !semtypes.ContainsBasicType(ty, semtypes.String) {
+		// The string part of ty is tried first, then the xml part.
+		s := v.String()
+		xmlAdmitted := semtypes.ContainsBasicType(ty, semtypes.XML)
+		if !semtypes.ContainsBasicType(ty, semtypes.String) && !xmlAdmitted {
 			return nil, typeError(tc, ty, path, "string")
 		}
-		return belonging(tc, ty, path, v.String(), v.String())
+		if semtypes.IsSubtype(tc, values.SemTypeForValue(s), ty) {
+			return s, nil
+		}
+		if xmlAdmitted {
+			if x, err := values.ParseAsXMLValue(tc, s, values.XMLStrictContentMode, true); err == nil {
+				return belonging(tc, ty, path, s, x)
+			}
+		}
+		return nil, typeError(tc, ty, path, s)
 	case tomlparser.KindBoolean:
 		if !semtypes.ContainsBasicType(ty, semtypes.Boolean) {
 			return nil, typeError(tc, ty, path, "boolean")
