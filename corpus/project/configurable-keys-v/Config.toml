@@ -1,0 +1,10 @@
+a = 1
+
+[keys]
+b = 2
+
+[testorg.keys]
+c = 3
+
+[unknown]
+d = 9

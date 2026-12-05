@@ -29,6 +29,9 @@ import (
 	"net"
 	"net/http"
 	"time"
+
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
+	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
 // Signal is a platform-agnostic shutdown request delivered to the runtime.
@@ -57,6 +60,7 @@ type (
 		HTTP    HTTP
 		Net     Net
 		Signals SignalSource
+		Config  Config
 	}
 	IO struct {
 		Stdout func(p []byte) (n int, err error)
@@ -128,6 +132,14 @@ type (
 		// ResolvePacketAddr resolves a "host:port" address (performing a name
 		// lookup if needed) into a peer address usable with PacketConn.WriteTo.
 		ResolvePacketAddr func(network, address string) (net.Addr, error)
+	}
+	// Config supplies configurable variable values.
+	Config struct {
+		// Get returns the value configured for configurable variable name of module (org, pkg, module),
+		// converted to ty as a readonly value. found is false when no value is configured.
+		// err is non-nil when a value is configured but cannot be used; its message is the
+		// configuration error reported at module initialization.
+		Get func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (value values.BalValue, found bool, err error)
 	}
 	HTTP struct {
 		// NewClient builds an outbound HTTP client (native: net/http; WASM: fetch).

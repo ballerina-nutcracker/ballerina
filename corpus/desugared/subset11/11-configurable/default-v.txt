@@ -1,0 +1,27 @@
+(package (position unknown)
+  (import-package (position 20:1 20:21) ballerina (position 20:8 20:18) io (position 20:18 20:20) (as io (position 20:18 20:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (variable (position 22:1 22:30) port (position 22:18 22:22) (type
+    (value-type (position 22:14 22:17) int)))
+  (function (position 22:25 22:29) init (position <built-in>) () ()
+    (block-function-body (position 22:25 22:29)
+      (assignment (position 22:25 22:29)
+        (simple-var-ref (position 22:25 22:29) port (position 22:18 22:22))
+        (invocation (position 22:25 22:29) lang.__internal (position <built-in>) configurableValue (position <built-in>) (
+          (literal (position 22:25 22:29) $anon)
+          (literal (position 22:25 22:29) .)
+          (literal (position 22:25 22:29) .)
+          (literal (position 22:25 22:29) port)
+          (lambda (position 22:25 22:29)
+            (function (position 22:25 22:29) $default$0 (position 22:25 22:29) () ()
+              (block-function-body (position 22:25 22:29)
+                (return (position 22:25 22:29)
+                  (literal (position 22:25 22:29) 9090)))))
+          (typedesc-expr (position 22:25 22:29)))))))
+  (function (position 24:1 26:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 26:2)
+      (expression-stmt (position 25:5 25:22)
+        (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:20) port (position 25:16 25:20))))))))

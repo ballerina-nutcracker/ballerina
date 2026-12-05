@@ -24,13 +24,12 @@ public isolated function escapeXMLContent(string|boolean|int|float|decimal value
 
 public isolated function escapeXMLAttribute(string|boolean|int|float|decimal value) returns string = external;
 
-# Returns the value of a configurable module variable. The runtime is to look the variable up by
-# organization, module and variable name in the configuration sources, validate the supplied value
-# against `td`, and return it as a read-only value. If no value is supplied, it is to return the
-# result of `defaultSupplier`, which is called only in that case; if `defaultSupplier` is `()`, the
-# value is required and module initialization fails. Reading configuration is not supported yet,
-# so this currently always fails.
-public function configurableValue(string org, string module, string name,
+# Returns the value configured for variable `name` of module `module` in package `pkg` of `org`,
+# converted to the type of `td` as a read-only value. If no value is configured, it returns the
+# result of `defaultSupplier`, which is called only in that case. If `defaultSupplier` is `()`, the
+# variable is required and module initialization fails; so does a configured value that does not
+# convert to the type of `td`.
+public function configurableValue(string org, string pkg, string module, string name,
         (function () returns anydata)? defaultSupplier, typedesc<anydata> td) returns anydata = external;
 
 # Creates a fresh closed one-shot latch. Strands that wait on it are held until
