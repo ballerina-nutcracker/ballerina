@@ -34,10 +34,7 @@ const (
 	moduleName = "lang.float"
 )
 
-var (
-	decimalFloatingPointStringPattern     = regexp.MustCompile(`^(?:NaN|[+-]?(?:Infinity|(?:(?:0|[1-9][0-9]*)|(?:(?:0|[1-9][0-9]*)\.[0-9]+|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|(?:0|[1-9][0-9]*)[eE][+-]?[0-9]+)))$`)
-	hexadecimalFloatingPointStringPattern = regexp.MustCompile(`^(?:NaN|[+-]?(?:Infinity|0[xX](?:(?:[0-9A-Fa-f]+\.[0-9A-Fa-f]+|\.[0-9A-Fa-f]+)(?:[pP][+-]?[0-9]+)?|[0-9A-Fa-f]+[pP][+-]?[0-9]+)))$`)
-)
+var hexadecimalFloatingPointStringPattern = regexp.MustCompile(`^(?:NaN|[+-]?(?:Infinity|0[xX](?:(?:[0-9A-Fa-f]+\.[0-9A-Fa-f]+|\.[0-9A-Fa-f]+)(?:[pP][+-]?[0-9]+)?|[0-9A-Fa-f]+[pP][+-]?[0-9]+)))$`)
 
 func initFloatModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "isFinite", floatIsFinite)
@@ -187,11 +184,11 @@ func floatAtan2(_ *extern.Context, args []values.BalValue) (values.BalValue, err
 }
 
 func floatFromString(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
-	s := args[0].(string)
-	if !decimalFloatingPointStringPattern.MatchString(s) {
-		return values.NewError(semtypes.Error, "invalid decimal floating point string: "+s, nil, "", nil), nil
+	f, err := values.FloatFromString(args[0].(string))
+	if err != nil {
+		return values.NewError(semtypes.Error, err.Error(), nil, "", nil), nil
 	}
-	return parseFloat(s)
+	return f, nil
 }
 
 func floatFromHexString(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {

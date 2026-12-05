@@ -43,7 +43,7 @@ func main() {
 		os.Exit(1)
 	}
 	if birPkgs != nil {
-		os.Exit(executable.Run(birPkgs, tyEnv))
+		os.Exit(executable.Run(birPkgs, tyEnv, os.Args[1:]))
 	}
 
 	rootCmd.SetErrPrefix("ballerina:")

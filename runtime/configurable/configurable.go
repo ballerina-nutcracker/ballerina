@@ -40,10 +40,11 @@ type RootModule struct {
 }
 
 // NewGet returns a pal.Config.Get that reads configuration through fs and os and from args,
-// the program arguments (only -Ckey=value arguments are used). This version reads only TOML
-// documents: os supplies BAL_CONFIG_FILES and BAL_CONFIG_DATA; args is not read yet.
+// the program arguments (only -Ckey=value arguments are used). A value given on the command line
+// takes precedence over the TOML documents; os supplies BAL_CONFIG_FILES and BAL_CONFIG_DATA.
+// This version does not read BAL_CONFIG_VAR_ environment variables yet.
 func NewGet(fs pal.FS, os pal.OS, args []string, root RootModule) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
-	return getFrom(root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs, os) })
+	return getFrom(args, root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs, os) })
 }
 
 // NewTestGet returns the pal.Config.Get for running the tests of root, a module of the package
@@ -56,7 +57,7 @@ func NewTestGet(fs pal.FS, os pal.OS, root RootModule, sourceRoot string) func(t
 		dir = filepath.Join(sourceRoot, "modules", sub)
 	}
 	path := filepath.Join(dir, "tests", "Config.toml")
-	return getFrom(root, func() ([]tomlDocument, error) {
+	return getFrom(nil, root, func() ([]tomlDocument, error) {
 		document, err := readTOMLFile(fs, path)
 		if errors.Is(err, iofs.ErrNotExist) {
 			return nil, nil
@@ -68,39 +69,85 @@ func NewTestGet(fs pal.FS, os pal.OS, root RootModule, sourceRoot string) func(t
 	})
 }
 
-// getFrom returns a pal.Config.Get over the TOML documents readDocuments returns.
-func getFrom(root RootModule, readDocuments func() ([]tomlDocument, error)) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
+// getFrom returns a pal.Config.Get over the -C arguments in args and the TOML documents
+// readDocuments returns, in that order.
+func getFrom(args []string, root RootModule, readDocuments func() ([]tomlDocument, error)) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
 	var once sync.Once
+	var commandLine map[string]string
+	var commandLineErr error
 	var documents []tomlDocument
 	var documentsErr error
 	return func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
-		once.Do(func() { documents, documentsErr = readDocuments() })
+		once.Do(func() {
+			commandLine, commandLineErr = readCommandLine(args)
+			documents, documentsErr = readDocuments()
+		})
+		if commandLineErr != nil {
+			return nil, false, commandLineErr
+		}
+		spellings := spellingsFor(root, org, pkg, module, name)
+		if v, found, err := getFromCommandLine(tc, ty, name, spellings, commandLine); found || err != nil {
+			return v, found, err
+		}
 		if documentsErr != nil {
 			return nil, false, documentsErr
 		}
-		spellings := spellingsFor(root, org, pkg, module, name)
-		for _, document := range documents {
-			var found []string
-			var value tomlparser.Value
-			for _, spelling := range spellings {
-				if v, ok := lookup(document.root, spelling); ok {
-					found = append(found, strings.Join(spelling, "."))
-					value = v
-				}
-			}
-			switch len(found) {
-			case 0:
-				continue
-			case 1:
-				v, err := parseTOML(tc, ty, name, value)
-				if err != nil {
-					return nil, false, err
-				}
-				return v, true, nil
-			default:
-				return nil, false, clashError(name, document.name, found)
+		return getFromTOML(tc, ty, name, spellings, documents)
+	}
+}
+
+// getFromCommandLine returns the value of variable name given by one of spellings among the
+// -C arguments commandLine, converted to ty.
+func getFromCommandLine(tc semtypes.Context, ty semtypes.SemType, name string, spellings [][]string, commandLine map[string]string) (values.BalValue, bool, error) {
+	var found []string
+	var text string
+	for _, spelling := range spellings {
+		key := strings.Join(spelling, ".")
+		if t, ok := commandLine[key]; ok {
+			found = append(found, key)
+			text = t
+		}
+	}
+	switch len(found) {
+	case 0:
+		return nil, false, nil
+	case 1:
+		v, err := parseText(tc, ty, name, text)
+		if err != nil {
+			return nil, false, err
+		}
+		return v, true, nil
+	default:
+		return nil, false, clashError(name, "command line arguments", found)
+	}
+}
+
+// getFromTOML returns the value of variable name given by one of spellings in the first of
+// documents that gives it, converted to ty.
+func getFromTOML(tc semtypes.Context, ty semtypes.SemType, name string, spellings [][]string, documents []tomlDocument) (values.BalValue, bool, error) {
+	for _, document := range documents {
+		var found []string
+		var value tomlparser.Value
+		for _, spelling := range spellings {
+			// A table under a module-qualified spelling may be a module's section rather than
+			// the variable's value, so it gives a value only if ty admits a mapping.
+			if v, ok := lookup(document.root, spelling); ok && (len(spelling) == 1 || v.Kind() != tomlparser.KindTable || semtypes.ContainsBasicType(ty, semtypes.Mapping)) {
+				found = append(found, strings.Join(spelling, "."))
+				value = v
 			}
 		}
-		return nil, false, nil
+		switch len(found) {
+		case 0:
+			continue
+		case 1:
+			v, err := parseTOML(tc, ty, name, value)
+			if err != nil {
+				return nil, false, err
+			}
+			return v, true, nil
+		default:
+			return nil, false, clashError(name, document.name, found)
+		}
 	}
+	return nil, false, nil
 }

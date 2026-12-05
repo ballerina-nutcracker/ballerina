@@ -45,7 +45,7 @@ func TestTestConfig(t *testing.T) {
 	wantNotFound(t, newTestGet(noTests, appRoot), semtypes.Int, "port")
 
 	invalid := fakePlatform{files: map[string]string{"/pkg/tests/Config.toml": "port = \n"}}
-	wantError(t, newTestGet(invalid, appRoot), semtypes.Int, "port", "failed to parse configuration file '/pkg/tests/Config.toml'")
+	wantError(t, newTestGet(invalid, appRoot), semtypes.Int, "port", "failed to parse configuration file '/pkg/tests/Config.toml': TOML parse error: expected value but got \"\\n\"")
 
 	sub := RootModule{Org: "testorg", Package: "app", Module: "app.sub"}
 	inSub := fakePlatform{files: map[string]string{

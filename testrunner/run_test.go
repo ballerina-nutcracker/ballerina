@@ -28,6 +28,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/testplan"
 	"github.com/ballerina-nutcracker/ballerina/testrunner"
 )
@@ -152,6 +153,7 @@ func compileAndRun(t *testing.T, name string) (*runtime.Runtime, *testplan.TestP
 	}
 	pal, cleanup := palnative.NewPlatform()
 	t.Cleanup(cleanup)
+	pal.Config.Get = configurable.NewTestGet(pal.FS, pal.OS, configurable.RootModule{Org: "testorg", Package: name, Module: name}, absPath)
 	rt := runtime.NewRuntime(pal, project.Environment().TypeEnv())
 	for _, birPkg := range birPkgs {
 		if err := rt.Init(*birPkg); err != nil {

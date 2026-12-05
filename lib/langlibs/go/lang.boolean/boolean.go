@@ -17,9 +17,6 @@
 package booleanruntime
 
 import (
-	"fmt"
-	"strings"
-
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -33,17 +30,11 @@ const (
 
 func initBooleanModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "fromString", func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
-		s := args[0].(string)
-		switch strings.ToLower(s) {
-		case "true", "1":
-			return true, nil
-		case "false", "0":
-			return false, nil
-		default:
-			message := fmt.Sprintf("%q cannot be converted to boolean", s)
-			return values.NewError(semtypes.Error, message, nil, "", nil),
-				nil
+		b, err := values.BooleanFromString(args[0].(string))
+		if err != nil {
+			return values.NewError(semtypes.Error, err.Error(), nil, "", nil), nil
 		}
+		return b, nil
 	})
 }
 
