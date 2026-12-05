@@ -40,10 +40,10 @@ type RootModule struct {
 }
 
 // NewGet returns a pal.Config.Get that reads configuration through fs and os and from args,
-// the program arguments (only -Ckey=value arguments are used). This version reads only
-// ./Config.toml through fs; os and args are not read yet.
+// the program arguments (only -Ckey=value arguments are used). This version reads only TOML
+// documents: os supplies BAL_CONFIG_FILES and BAL_CONFIG_DATA; args is not read yet.
 func NewGet(fs pal.FS, os pal.OS, args []string, root RootModule) func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error) {
-	return getFrom(root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs) })
+	return getFrom(root, func() ([]tomlDocument, error) { return readTOMLDocuments(fs, os) })
 }
 
 // NewTestGet returns the pal.Config.Get for running the tests of root, a module of the package
