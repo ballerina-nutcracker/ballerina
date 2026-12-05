@@ -303,3 +303,35 @@ service class RequestErrorNamedError {
         return;
     }
 }
+
+type MaybeError error?;
+
+service /returnAnnotations on new http:Listener(19233) {
+    resource function get cacheError() returns @http:Cache error { // @error
+        return error("cache");
+    }
+
+    resource function get payloadError() returns @http:Payload {mediaType: "text/plain"} error { // @error
+        return error("payload");
+    }
+
+    resource function get both(http:Caller caller) returns @http:Payload {mediaType: "text/plain"} @http:Cache error? { // @error
+        var _ = caller;
+    }
+
+    resource function get namedError() returns @http:Cache http:ListenerError { // @error
+        return error http:GenericListenerError("named");
+    }
+
+    // jBallerina accepts an alias of error? and never here (ballerina-library#9939).
+    resource function get aliasError() returns @http:Cache MaybeError { // @error
+    }
+
+    resource function get unreachable() returns @http:Cache never { // @error
+        panic error("unreachable");
+    }
+
+    resource function get cacheUnion() returns @http:Cache string|error => "union";
+
+    resource function get cacheNotFound() returns @http:Cache http:NotFound => {};
+}
