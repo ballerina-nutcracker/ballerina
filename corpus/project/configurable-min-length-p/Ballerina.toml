@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "minlen"
+version = "0.1.0"

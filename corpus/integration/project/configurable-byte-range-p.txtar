@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'b' is expected to be of type 'int:Unsigned8', but found '300'
+        at testorg/byterange:init(main.bal:22)

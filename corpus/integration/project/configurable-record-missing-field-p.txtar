@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: value not provided for required field 'price' in configurable variable 'food'
+        at testorg/recmissing:init(main.bal:27)

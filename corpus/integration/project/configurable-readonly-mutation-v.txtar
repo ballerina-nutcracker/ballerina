@@ -1,0 +1,4 @@
+-- stdout --
+true [1]
+true {"a":1}
+-- stderr --
