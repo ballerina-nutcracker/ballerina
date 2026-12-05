@@ -56,6 +56,9 @@ func (t *TableNode) Generated() bool           { return t.generated }
 // Entries returns the map of child nodes.
 func (t *TableNode) Entries() map[string]TopLevelNode { return t.entries }
 
+// Keys returns the keys of the child nodes in insertion order.
+func (t *TableNode) Keys() []string { return t.order }
+
 // AddEntry inserts a child node.  Duplicate-key detection is done in the parser.
 func (t *TableNode) AddEntry(key string, node TopLevelNode) {
 	if _, exists := t.entries[key]; !exists {
