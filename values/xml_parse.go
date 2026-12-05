@@ -36,8 +36,10 @@ const (
 
 func FromBytes(data []byte) string { return string(data) }
 
-func ParseAsXMLValue(tc semtypes.Context, content string, mode XMLParseMode) (XMLValue, error) {
-	return parseXML(newXMLBuildCtx(tc, mode), content, mode)
+// ParseAsXMLValue parses content as xml in the given mode. If readonly is true, the elements,
+// comments, processing instructions and their attribute maps are built readonly.
+func ParseAsXMLValue(tc semtypes.Context, content string, mode XMLParseMode, readonly bool) (XMLValue, error) {
+	return parseXML(newXMLBuildCtx(tc, readonly), content, mode)
 }
 
 type xmlBuildCtx struct {
@@ -47,10 +49,10 @@ type xmlBuildCtx struct {
 	readonly        bool
 }
 
-func newXMLBuildCtx(tc semtypes.Context, mode XMLParseMode) *xmlBuildCtx {
+func newXMLBuildCtx(tc semtypes.Context, readonly bool) *xmlBuildCtx {
 	md := semtypes.NewMappingDefinition()
 	stringMapTy := md.Define(tc.Env(), nil, semtypes.String)
-	return &xmlBuildCtx{tc: tc, stringMapTy: stringMapTy, stringMapAtomic: semtypes.ToMappingAtomicType(tc, stringMapTy), readonly: mode == XMLTemplateMode}
+	return &xmlBuildCtx{tc: tc, stringMapTy: stringMapTy, stringMapAtomic: semtypes.ToMappingAtomicType(tc, stringMapTy), readonly: readonly}
 }
 
 func (bc *xmlBuildCtx) stringMap(entries []MapEntry) *Map {

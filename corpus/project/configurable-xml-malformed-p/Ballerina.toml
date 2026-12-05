@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "xmlbad"
+version = "0.1.0"

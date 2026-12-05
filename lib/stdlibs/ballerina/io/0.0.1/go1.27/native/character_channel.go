@@ -526,7 +526,7 @@ func (e *characterChannelExterns) readableReadXml(ctx *extern.Context, args []va
 	if err != nil {
 		return fileIOError("error occurred while reading characters from the channel. " + err.Error()), nil
 	}
-	xmlVal, parseErr := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes([]byte(content)), values.XMLLenientMode)
+	xmlVal, parseErr := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes([]byte(content)), values.XMLLenientMode, false)
 	if parseErr != nil {
 		return fileIOError("error occurred while reading xml from the channel. " + parseErr.Error()), nil
 	}
