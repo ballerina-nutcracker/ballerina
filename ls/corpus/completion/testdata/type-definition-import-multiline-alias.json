@@ -512,6 +512,29 @@
           ]
         },
         {
+          "label": "ballerina/oauth2",
+          "kind": 9,
+          "detail": "Module",
+          "sortText": "076",
+          "filterText": "oauth2",
+          "insertText": "oauth2",
+          "additionalTextEdits": [
+            {
+              "range": {
+                "start": {
+                  "line": 2,
+                  "character": 0
+                },
+                "end": {
+                  "line": 2,
+                  "character": 0
+                }
+              },
+              "newText": "import ballerina/oauth2;\n"
+            }
+          ]
+        },
+        {
           "label": "ballerina/os",
           "kind": 9,
           "detail": "Module",
