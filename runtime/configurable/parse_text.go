@@ -23,16 +23,27 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
-// textTypes are the basic types a command line argument can give a value of.
+// textSource is a source that gives values as text.
+type textSource struct {
+	entry   string // one entry of the source, in unsupported-type messages
+	entries string // the source, in clash messages
+}
+
+var (
+	sourceCommandLine = textSource{entry: "a command line argument", entries: "command line arguments"}
+	sourceEnv         = textSource{entry: "an environment variable", entries: "environment variables"}
+)
+
+// textTypes are the basic types a textSource can give a value of.
 var textTypes = semtypes.Union(semtypes.Boolean, semtypes.Union(semtypes.Int, semtypes.Union(semtypes.Float,
 	semtypes.Union(semtypes.Decimal, semtypes.Union(semtypes.String, semtypes.XML)))))
 
-// parseText converts text, given on the command line, to a value of ty, which is readonly. text
-// is parsed as each basic type of ty, and exactly one of the results must belong to ty. path
-// names the value in error messages.
-func parseText(tc semtypes.Context, ty semtypes.SemType, path, text string) (values.BalValue, error) {
+// parseText converts text, given by source, to a value of ty, which is readonly. text is parsed
+// as each basic type of ty, and exactly one of the results must belong to ty. path names the
+// value in error messages.
+func parseText(tc semtypes.Context, ty semtypes.SemType, path string, source textSource, text string) (values.BalValue, error) {
 	if !semtypes.IsSubtype(tc, semtypes.WidenToBasicTypes(semtypes.Diff(ty, semtypes.Nil)), textTypes) {
-		return nil, fmt.Errorf("value for configurable variable '%s' with type '%s' is not supported as a command line argument", path, semtypes.ToString(tc, ty))
+		return nil, fmt.Errorf("value for configurable variable '%s' with type '%s' is not supported as %s", path, semtypes.ToString(tc, ty), source.entry)
 	}
 	var results []values.BalValue
 	add := func(x values.BalValue, err error) {

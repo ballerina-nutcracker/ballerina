@@ -17,8 +17,8 @@
   - Supports attachments on local variable declarations, on the parameters and return type of anonymous functions, and on the fields of record and object type descriptors wherever they appear
   - Currently annotations on a let variable declaration, a type-cast expression, a start action and the parameters of a function type descriptor are not supported, and annotations on an anonymous function expression itself and on tuple member type descriptors are not checked
 - [Module variable declarations](https://ballerina.io/spec/lang/master/#module-var-decl)
-  - Configurable variables take their values from `-Ckey=value` program arguments (after `--` in `bal run`), then from TOML: the files listed in `BAL_CONFIG_FILES`, else the content of `BAL_CONFIG_DATA`, else `./Config.toml`. A `-C` argument gives only a boolean, int, float, decimal, string or xml value. Currently `BAL_CONFIG_VAR_*` environment variables are not read
-  - `bal test` reads TOML only from the tested module's `tests/Config.toml` (`modules/<name>/tests/Config.toml` for a module other than the default module)
+  - Configurable variables take their values from `BAL_CONFIG_VAR_*` environment variables, then from `-Ckey=value` program arguments (after `--` in `bal run`), then from TOML: the files listed in `BAL_CONFIG_FILES`, else the content of `BAL_CONFIG_DATA`, else `./Config.toml`. An environment variable or a `-C` argument gives only a boolean, int, float, decimal, string or xml value
+  - `bal test` reads TOML only from the tested module's `tests/Config.toml` (`modules/<name>/tests/Config.toml` for a module other than the default module), and still reads `BAL_CONFIG_VAR_*` environment variables
   - A configuration error, or a missing value for a required configurable variable, makes the declaring module's initialization fail, after the modules initialized before it have run
   - A value from one source that is not valid for the variable's type makes initialization fail, even when a later source gives a valid value
   - Configuration keys that name no configurable variable are ignored
