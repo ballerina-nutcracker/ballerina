@@ -68,11 +68,16 @@ func missingRequiredField(tc semtypes.Context, value BalValue, targetType semtyp
 
 // duplicateTableKey reports that row has the same key value as an earlier member of the table converted from value.
 func duplicateTableKey(tc semtypes.Context, value BalValue, targetType semtypes.SemType, keySequence []string, row *Map) *conversionFailure {
+	return newConversionFailure(fmt.Sprintf("'%s' value cannot be converted to '%s': duplicate key value '%s'",
+		semtypes.ToString(tc, SemTypeForValue(value)), semtypes.ToString(tc, targetType), TableRowKeyString(keySequence, row)))
+}
+
+// TableRowKeyString formats the values of row's keySequence fields, as duplicate key value messages show them.
+func TableRowKeyString(keySequence []string, row *Map) string {
 	keyValues := make([]string, len(keySequence))
 	for i, field := range keySequence {
 		keyValue, _ := row.Get(field)
 		keyValues[i] = BalString(keyValue, make(map[uintptr]bool))
 	}
-	return newConversionFailure(fmt.Sprintf("'%s' value cannot be converted to '%s': duplicate key value '%s'",
-		semtypes.ToString(tc, SemTypeForValue(value)), semtypes.ToString(tc, targetType), strings.Join(keyValues, ", ")))
+	return strings.Join(keyValues, ", ")
 }
