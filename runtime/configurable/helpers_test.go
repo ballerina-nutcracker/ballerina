@@ -60,8 +60,8 @@ var appRoot = RootModule{Org: "testorg", Package: "app", Module: "app"}
 
 type getFunc = func(tc semtypes.Context, ty semtypes.SemType, org, pkg, module, name string) (values.BalValue, bool, error)
 
-func newGet(f fakePlatform, args ...string) getFunc {
-	return NewGet(f.fs(), f.os(), args, appRoot)
+func newGet(f fakePlatform) getFunc {
+	return NewGet(f.fs(), f.os(), nil, appRoot)
 }
 
 func typeCtx() semtypes.Context {
