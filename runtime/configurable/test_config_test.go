@@ -17,6 +17,7 @@
 package configurable
 
 import (
+	"path/filepath"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -28,11 +29,13 @@ func newTestGet(f fakePlatform, root RootModule) getFunc {
 	return NewTestGet(f.fs(), f.os(), root, sourceRoot)
 }
 
-// NewTestGet reads the TOML document only from the tested module's tests/Config.toml.
+// NewTestGet reads the TOML document only from the tested module's tests/Config.toml, and still
+// reads BAL_CONFIG_VAR_ environment variables.
 func TestTestConfig(t *testing.T) {
+	testsConfig := filepath.Join(sourceRoot, "tests", "Config.toml")
 	withTests := fakePlatform{
 		files: map[string]string{
-			"/pkg/tests/Config.toml": "port = 8\n",
+			testsConfig:              "port = 8\n",
 			inWorkDir("Config.toml"): "port = 1\nx = 1\n",
 			inWorkDir("a.toml"):      "port = 2\n",
 		},
@@ -44,13 +47,19 @@ func TestTestConfig(t *testing.T) {
 	noTests := fakePlatform{files: map[string]string{inWorkDir("Config.toml"): "port = 1\n"}}
 	wantNotFound(t, newTestGet(noTests, appRoot), semtypes.Int, "port")
 
-	invalid := fakePlatform{files: map[string]string{"/pkg/tests/Config.toml": "port = \n"}}
-	wantError(t, newTestGet(invalid, appRoot), semtypes.Int, "port", "failed to parse configuration file '/pkg/tests/Config.toml': TOML parse error: expected value but got \"\\n\"")
+	env := fakePlatform{
+		files: map[string]string{testsConfig: "port = 8\n"},
+		env:   map[string]string{"BAL_CONFIG_VAR_PORT": "9"},
+	}
+	wantValue(t, newTestGet(env, appRoot), semtypes.Int, "port", int64(9))
+
+	invalid := fakePlatform{files: map[string]string{testsConfig: "port = \n"}}
+	wantError(t, newTestGet(invalid, appRoot), semtypes.Int, "port", "failed to parse configuration file '"+testsConfig+"': TOML parse error: expected value but got \"\\n\"")
 
 	sub := RootModule{Org: "testorg", Package: "app", Module: "app.sub"}
 	inSub := fakePlatform{files: map[string]string{
-		"/pkg/tests/Config.toml":             "level = 1\n",
-		"/pkg/modules/sub/tests/Config.toml": "level = 3\n",
+		testsConfig: "level = 1\n",
+		filepath.Join(sourceRoot, "modules", "sub", "tests", "Config.toml"): "level = 3\n",
 	}}
 	got, found, err := newTestGet(inSub, sub)(typeCtx(), semtypes.Intersect(semtypes.Int, semtypes.ValReadonly), "testorg", "app", "app.sub", "level")
 	if err != nil || !found || got != int64(3) {
