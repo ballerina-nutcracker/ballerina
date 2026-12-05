@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'ports[1]' is expected to be of type 'int', but found 'string'
+        at testorg/memberpath:init(main.bal:22)

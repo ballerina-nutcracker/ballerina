@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "memberpath"
+version = "0.1.0"

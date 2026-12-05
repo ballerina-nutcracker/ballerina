@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'pair' is expected to have 2 members, but found 1
+        at testorg/fixedlen:init(main.bal:22)

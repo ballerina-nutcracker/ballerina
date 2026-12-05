@@ -1,0 +1,7 @@
+-- stdout --
+{"name":"rice","price":1.5}
+true
+true
+{"host":"localhost","port":9090,"region":"eu"}
+{"name":"chips","price":2}
+-- stderr --
