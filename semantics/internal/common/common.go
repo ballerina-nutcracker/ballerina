@@ -81,6 +81,17 @@ func DeclaredNodes[N ast.NodeWithSymbol](nodes []N) []N {
 	return slices.DeleteFunc(slices.Clone(nodes), func(node N) bool { return !ast.SymbolIsSet(node) })
 }
 
+// DeclaredVariables returns the variables of the definitions that declare a symbol.
+func DeclaredVariables(defs []*ast.BLangVariableDef) []*ast.BLangVariable {
+	vars := make([]*ast.BLangVariable, 0, len(defs))
+	for _, def := range defs {
+		if ast.SymbolIsSet(def.Var) {
+			vars = append(vars, def.Var)
+		}
+	}
+	return vars
+}
+
 type NamedClassMethod struct {
 	Name   string
 	Method *ast.BLangFunction

@@ -763,11 +763,11 @@ func (ms *compilationUnitSymbolResolver) allocateTopLevelSymbols(cu *ast.BLangCo
 			ms.allocateTypeSymbol(n, make(map[string]struct{}))
 		case *ast.BLangFunction:
 			ms.allocateFunctionSymbol(n)
-		case *ast.BLangVariable:
-			if n.IsConstant() {
-				ms.allocateConstantSymbol(n)
+		case *ast.BLangVariableDef:
+			if n.Var.IsConstant() {
+				ms.allocateConstantSymbol(n.Var)
 			} else {
-				ms.allocateGlobalVarSymbol(n)
+				ms.allocateGlobalVarSymbol(n.Var)
 			}
 		case *ast.BLangClassDefinition:
 			ms.allocateClassSymbol(n)
@@ -2326,8 +2326,8 @@ func resolveTopLevelNode(r *compilationUnitSymbolResolver, node ast.TopLevelNode
 		return resolveExpr(r, uri)
 	case *ast.BLangFunction:
 		return resolveModuleFunction(r, n)
-	case *ast.BLangVariable:
-		return resolveModuleVariable(r, n)
+	case *ast.BLangVariableDef:
+		return resolveModuleVariable(r, n.Var)
 	case *ast.BLangTypeDefinition:
 		return resolveTypeDefinition(r, n)
 	case *ast.BLangAnnotation:
