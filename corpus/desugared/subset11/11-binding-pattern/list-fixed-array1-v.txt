@@ -1,0 +1,40 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 23:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 23:2)
+      (var-def (position 20:5 20:31)
+        (variable (position 20:5 20:31) arr (position 20:12 20:15) (type
+          (array-type (position 20:5 20:11)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([
+            (literal (position 20:9 20:10) 3)]))) (expr
+          (list-constructor-expr (position 20:18 20:30)
+            (literal (position 20:19 20:21) 10)
+            (literal (position 20:23 20:25) 20)
+            (literal (position 20:27 20:29) 30)))))
+      (var-def (position 21:5 21:25)
+        (variable (position 21:5 21:25) $bp$0 (position 21:9 21:18) (expr
+          (simple-var-ref (position 21:21 21:24) arr (position 21:21 21:24)))))
+      (var-def (position 21:10 21:11)
+        (variable (position 21:10 21:11) x (position 21:10 21:11) (expr
+          (index-based-access (position 21:10 21:11)
+            (simple-var-ref (position 21:10 21:11) $bp$0 (position 21:9 21:18))
+            (numeric-literal (position 21:10 21:11) 0)))))
+      (var-def (position 21:13 21:14)
+        (variable (position 21:13 21:14) y (position 21:13 21:14) (expr
+          (index-based-access (position 21:13 21:14)
+            (simple-var-ref (position 21:13 21:14) $bp$0 (position 21:9 21:18))
+            (numeric-literal (position 21:13 21:14) 1)))))
+      (var-def (position 21:16 21:17)
+        (variable (position 21:16 21:17) z (position 21:16 21:17) (expr
+          (index-based-access (position 21:16 21:17)
+            (simple-var-ref (position 21:16 21:17) $bp$0 (position 21:9 21:18))
+            (numeric-literal (position 21:16 21:17) 2)))))
+      (expression-stmt (position 22:5 22:27)
+        (invocation (position 22:5 22:26) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:25) +
+            (binary-expr (position 22:16 22:21) +
+              (simple-var-ref (position 22:16 22:17) x (position 22:16 22:17))
+              (simple-var-ref (position 22:20 22:21) y (position 22:20 22:21)))
+            (simple-var-ref (position 22:24 22:25) z (position 22:24 22:25)))))))))

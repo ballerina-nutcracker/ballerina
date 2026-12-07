@@ -832,6 +832,10 @@ func assignToMemberStatement(ctx context, varRef *ast.BLangIndexBasedAccess, val
 }
 
 func simpleVariableDefinition(ctx context, bb *bir.BIRBasicBlock, stmt *ast.BLangVariableDef) (statementEffect, bool) {
+	if stmt.Pattern != nil {
+		ctx.internalError("binding pattern was not desugared", stmt.GetPosition())
+		return statementEffect{}, false
+	}
 	ty := ctx.symbolType(stmt.Var.Symbol())
 	varName := model.Name(stmt.Var.GetName().GetValue())
 	if stmt.Var.Expr == nil {

@@ -2690,7 +2690,13 @@ func resolveMatchPattern(r *blockSymbolResolver, mp ast.MatchPatternNode) bool {
 func resolveVariableDef(r *blockSymbolResolver, n *ast.BLangVariableDef, use bindingUse) bool {
 	variable := n.GetVariable()
 	ok := defineVariable(r, variable, variable.IsFinal(), use)
-	return resolveVariableChildren(r, variable, variable.Symbol()) && ok
+	ok = resolveVariableChildren(r, variable, variable.Symbol()) && ok
+	if n.Pattern != nil {
+		for _, v := range ast.BindingPatternVariables(n.Pattern) {
+			ok = defineVariable(r, v, v.IsFinal(), use) && ok
+		}
+	}
+	return ok
 }
 
 func resolveQueryClause(r *blockSymbolResolver, clause ast.BLangNode) bool {

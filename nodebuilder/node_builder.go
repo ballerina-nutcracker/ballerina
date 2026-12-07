@@ -2927,23 +2927,90 @@ func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBind
 	} else if !n.transformVarTypeKeyword(typeDesc) {
 		return nil, false
 	}
-	variable, ok := n.getBLangVariableNode(cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern), location)
-	if !ok {
-		return nil, false
+	var flags model.Flag
+	if finalKeyword.IsPresent() {
+		flags |= model.FlagFinal
+	}
+	bindingPattern := cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern)
+	var name ast.IdentifierNode
+	var pattern ast.BindingPatternNode
+	if cst.TypeOf(bindingPattern.Kind()) == cst.TypeListBindingPatternNode {
+		var ok bool
+		pattern, ok = n.transformBindingPattern(bindingPattern, flags)
+		if !ok {
+			return nil, false
+		}
+		rootName := n.cx.GetNextBindingPatternRootName(n.PackageID)
+		rootIdent := ast.NewBLangIdentifier(n.getPosition(bindingPattern), rootName, rootName)
+		name = &rootIdent
+	} else {
+		variable, ok := n.getBLangVariableNode(bindingPattern, location)
+		if !ok {
+			return nil, false
+		}
+		name = variable.Name
 	}
 	expr, ok := n.transformVarDefInitializer(equalsToken, initializer, initializerRequired)
 	if !ok {
 		return nil, false
 	}
-	var flags model.Flag
-	if finalKeyword.IsPresent() {
-		flags |= model.FlagFinal
-	}
-	variable = ast.NewBLangVariable(location, variable.Name, typeNode, expr, declaredWithVar, flags)
+	variable := ast.NewBLangVariable(location, name, typeNode, expr, declaredWithVar, flags)
 	variable.SetPosition(location)
-	bLVarDef := &ast.BLangVariableDef{Var: variable}
+	bLVarDef := &ast.BLangVariableDef{Var: variable, Pattern: pattern}
 	bLVarDef.SetPosition(location)
 	return bLVarDef, true
+}
+
+// expectUnstructuredBindingPattern reports a list binding pattern in a host that does not support it yet.
+func (n *nodeBuilder) expectUnstructuredBindingPattern(typedBindingPattern cst.Node) bool {
+	bindingPattern := cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern)
+	if cst.TypeOf(bindingPattern.Kind()) != cst.TypeListBindingPatternNode {
+		return true
+	}
+	if n.expectNode(bindingPattern) {
+		n.unimplemented("binding pattern is not implemented", bindingPattern)
+	}
+	return false
+}
+
+// transformBindingPattern builds the binding pattern of a declaration; each capture's variable gets flags.
+func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags model.Flag) (ast.BindingPatternNode, bool) {
+	if !n.expectNode(bindingPattern) {
+		return nil, false
+	}
+	pos := n.getPosition(bindingPattern)
+	switch cst.TypeOf(bindingPattern.Kind()) {
+	case cst.TypeWildcardBindingPatternNode:
+		return n.transformWildcardBindingPattern(bindingPattern)
+	case cst.TypeCaptureBindingPatternNode:
+		name := n.transformIdentifier(cst.GetCaptureBindingPatternVariableName(n.unit, bindingPattern))
+		capture := &ast.BLangCaptureBindingPattern{Var: ast.NewBLangVariable(pos, name, nil, nil, false, flags)}
+		capture.SetPosition(pos)
+		return capture, true
+	case cst.TypeListBindingPatternNode:
+		if !n.expectToken(cst.GetListBindingPatternOpenBracket(n.unit, bindingPattern)) {
+			return nil, false
+		}
+		list := &ast.BLangListBindingPattern{}
+		list.SetPosition(pos)
+		for member, separator := range n.unit.Separated(cst.GetListBindingPatternBindingPatterns(n.unit, bindingPattern)) {
+			memberPattern, ok := n.transformBindingPattern(member, flags)
+			if !ok || !n.expectOptionalToken(separator) {
+				return nil, false
+			}
+			list.Members = append(list.Members, memberPattern)
+		}
+		if !n.expectToken(cst.GetListBindingPatternCloseBracket(n.unit, bindingPattern)) {
+			return nil, false
+		}
+		return list, true
+	case cst.TypeMappingBindingPatternNode, cst.TypeErrorBindingPatternNode, cst.TypeRestBindingPatternNode:
+		n.unimplemented("binding pattern is not implemented", bindingPattern)
+		return nil, false
+	default:
+		n.internalError("syntax kind is not a valid binding pattern", bindingPattern)
+		return nil, false
+	}
 }
 
 func (n *nodeBuilder) transformBlockStatement(blockStatementNode cst.Node) (*ast.BLangBlockStmt, bool) {
@@ -3181,6 +3248,9 @@ func (n *nodeBuilder) transformForEachStatement(forEachStatementNode cst.Node) (
 		return nil, false
 	}
 	typedBindingPattern := cst.GetForEachStatementTypedBindingPattern(n.unit, forEachStatementNode)
+	if !n.expectUnstructuredBindingPattern(typedBindingPattern) {
+		return nil, false
+	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(typedBindingPattern), typedBindingPattern, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetForEachStatementInKeyword(n.unit, forEachStatementNode)) {
 		return nil, false
@@ -4112,6 +4182,9 @@ func (n *nodeBuilder) transformLetVariableDeclaration(letVariableDeclarationNode
 	annotations := cst.GetLetVariableDeclarationAnnotations(n.unit, letVariableDeclarationNode)
 	if n.unit.Len(annotations) > 0 {
 		n.unimplemented("let variable annotations are not yet supported", n.unit.At(annotations, 0))
+		return nil, false
+	}
+	if !n.expectUnstructuredBindingPattern(cst.GetLetVariableDeclarationTypedBindingPattern(n.unit, letVariableDeclarationNode)) {
 		return nil, false
 	}
 	return n.createBLangVarDef(
@@ -5350,6 +5423,9 @@ func (n *nodeBuilder) transformFromClause(fromClauseNode cst.Node) (*ast.BLangFr
 		return nil, false
 	}
 	bindingPatternNode := cst.GetFromClauseTypedBindingPattern(n.unit, fromClauseNode)
+	if !n.expectUnstructuredBindingPattern(bindingPatternNode) {
+		return nil, false
+	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(bindingPatternNode), bindingPatternNode, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetFromClauseInKeyword(n.unit, fromClauseNode)) {
 		return nil, false
@@ -5396,6 +5472,9 @@ func (n *nodeBuilder) transformJoinClause(joinClauseNode cst.Node) (*ast.BLangJo
 		return nil, false
 	}
 	bindingPatternNode := cst.GetJoinClauseTypedBindingPattern(n.unit, joinClauseNode)
+	if !n.expectUnstructuredBindingPattern(bindingPatternNode) {
+		return nil, false
+	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(bindingPatternNode), bindingPatternNode, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetJoinClauseInKeyword(n.unit, joinClauseNode)) {
 		return nil, false

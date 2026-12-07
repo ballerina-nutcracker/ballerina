@@ -3881,6 +3881,9 @@ func resolveVariableDefStmt(t typeResolver, chain *binding, s *ast.BLangVariable
 			}
 		}
 	}
+	if s.Pattern != nil && !bindPattern(t, s.Pattern, t.symbolType(variable.Symbol())) {
+		return defaultStmtEffect(effectChain), false
+	}
 
 	return defaultStmtEffect(effectChain), true
 }
