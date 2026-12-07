@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected string, got 2
+  --> destructure-type1-e.bal:22:18
+   |
+22 |     [a, b] = [1, 2]; // @error
+   |                  ^

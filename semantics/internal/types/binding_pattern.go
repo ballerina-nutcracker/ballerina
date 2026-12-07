@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
+	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
@@ -86,7 +87,9 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
 		setPatternType(t, p, matched)
-		updateSymbolType(t, p.Var, matched)
+		if p.Var != nil {
+			updateSymbolType(t, p.Var, matched)
+		}
 		return true
 	case *ast.BLangWildCardBindingPattern:
 		setPatternType(t, p, matched)
@@ -111,7 +114,10 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 		for i, member := range p.Members {
 			ok = bindPattern(t, member, semtypes.ListProj(cx, matched, semtypes.IntConst(int64(i)))) && ok
 		}
-		if p.Rest != nil {
+		if p.Rest != nil && p.Rest.Ref != nil {
+			// The rest list is created with the list type of the variable it is assigned to
+			setPatternType(t, p.Rest, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.List))
+		} else if p.Rest != nil {
 			restTy, isAtomic := listRestType(cx, matched, len(p.Members))
 			if !isAtomic {
 				t.unimplemented("rest binding pattern on a non-atomic type is not supported", p.Rest.GetPosition())
@@ -130,6 +136,55 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
 		return false
 	}
+}
+
+// impliedType returns the type implied by the variables of a destructuring pattern. When the type cannot be
+// implied, it reports why and returns never.
+func impliedType(t typeResolver, p ast.BindingPatternNode) semtypes.SemType {
+	ty, failed := common.ImpliedType(t.typeContext(), p)
+	switch failed := failed.(type) {
+	case nil:
+		return ty
+	case *ast.BLangRestBindingPattern:
+		cx := t.typeContext()
+		if refTy := failed.Ref.Type(); semtypes.IsNever(semtypes.Intersect(refTy, semtypes.List)) {
+			t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': expected a list type", semtypes.ToString(cx, refTy)), failed.GetPosition())
+		} else {
+			t.unimplemented("rest binding pattern on a non-atomic type is not supported", failed.GetPosition())
+		}
+	default:
+		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", failed), failed.GetPosition())
+	}
+	return semtypes.Never
+}
+
+// resolveDestructuringAssignment resolves the right-hand side with the type implied by the pattern's variables as
+// its expected type, records each sub-pattern's matched type, and ends the narrowing of each variable assigned.
+// Whether the right-hand side has the implied type is checked by semantic analysis.
+func resolveDestructuringAssignment(t typeResolver, chain *binding, s *ast.BLangDestructuringAssignment) (statementEffect, bool) {
+	refs := ast.BindingPatternRefs(s.Pattern)
+	for _, ref := range refs {
+		// The variable's own type, not its narrowed type, is what may be assigned to it
+		if _, ok := resolveActionOrExpression(t, nil, ref, semtypes.SemType{}); !ok {
+			return statementEffect{}, false
+		}
+	}
+	implied := impliedType(t, s.Pattern)
+	if semtypes.IsNever(implied) {
+		return statementEffect{}, false
+	}
+	rhsResult, ok := resolveActionOrExpression(t, chain, s.Expr, implied)
+	if !ok {
+		return statementEffect{}, false
+	}
+	if rhsTy := s.Expr.Type(); semtypes.IsSubtype(t.typeContext(), rhsTy, implied) && !bindPattern(t, s.Pattern, rhsTy) {
+		return statementEffect{}, false
+	}
+	effect := defaultStmtEffect(sequentialChain(t, rhsResult.effect))
+	for _, ref := range refs {
+		effect = unnarrowSymbolAt(t, effect.binding, ref.Symbol(), ref.GetPosition())
+	}
+	return effect, true
 }
 
 func reportRefutablePattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) {
