@@ -1,17 +1,16 @@
 name: Lint PR
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
       - edited
       - synchronize
 
-# IMPORTANT: pull_request_target runs with base branch context and has access to secrets.
-# Permissions should be used with extreme caution.
-# https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request_target
-permissions: {}
+permissions:
+  contents: read
+  pull-requests: read
 
 concurrency:
   group: lint-pr-${{ github.event.pull_request.number }}
@@ -21,13 +20,12 @@ jobs:
   validate-pr-title:
     name: Validate PR Title
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
     steps:
-      # Checks out the base branch (the default ref for pull_request_target), not the PR head,
+      # Checks out the base commit, not the PR merge commit,
       # so the validation script itself can't be altered by the PR under review.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
       - name: Validate current PR title
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,13 +37,12 @@ jobs:
   validate-commit-messages:
     name: Validate Commit Messages
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
     steps:
-      # Checks out the base branch (the default ref for pull_request_target), not the PR head,
+      # Checks out the base commit, not the PR merge commit,
       # so the validation script itself can't be altered by the PR under review.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
       - name: Validate non-merge commit subjects
         env:
           GH_TOKEN: ${{ github.token }}
