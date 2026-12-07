@@ -107,13 +107,19 @@ func (d LocalDef) Node() *ast.BLangVariableDef { return d.def }
 func DefineLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
 	v := def.Var
 	defineLocal(cx, v.Symbol(), localVarDecl(cx, v, v.Expr == nil))
-	if def.Pattern != nil {
-		// The pattern binds each of its variables from the root
-		for _, pv := range ast.BindingPatternVariables(def.Pattern) {
-			defineLocal(cx, pv.Symbol(), localVarDecl(cx, pv, false))
-		}
-	}
+	definePatternLocals(cx, def, func(pv *ast.BLangVariable) VarDecl { return localVarDecl(cx, pv, false) })
 	return LocalDef{def: def}
+}
+
+// definePatternLocals records the variables of def's binding pattern, if it has one, as locals declared by decl.
+// The pattern binds each of them from the root.
+func definePatternLocals(cx Context, def *ast.BLangVariableDef, decl func(*ast.BLangVariable) VarDecl) {
+	if def.Pattern == nil {
+		return
+	}
+	for _, pv := range ast.BindingPatternVariables(def.Pattern) {
+		defineLocal(cx, pv.Symbol(), decl(pv))
+	}
 }
 
 // DefineBoundLocal is DefineLocal for a variable initialized by its binding
@@ -121,6 +127,7 @@ func DefineLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
 func DefineBoundLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
 	v := def.Var
 	defineLocal(cx, v.Symbol(), localVarDecl(cx, v, false))
+	definePatternLocals(cx, def, func(pv *ast.BLangVariable) VarDecl { return localVarDecl(cx, pv, false) })
 	return LocalDef{def: def}
 }
 
@@ -128,8 +135,11 @@ func DefineBoundLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
 // (from, join, let, group-by key), which is implicitly final. Its type is the
 // symbol's, since type resolution does not set the variable node's type.
 func DefineQueryLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
-	sym := def.Var.Symbol()
-	defineLocal(cx, sym, newVarDecl(cx.CompilerCtx().SymbolType(sym), true, false, false, false))
+	queryVarDecl := func(v *ast.BLangVariable) VarDecl {
+		return newVarDecl(cx.CompilerCtx().SymbolType(v.Symbol()), true, false, false, false)
+	}
+	defineLocal(cx, def.Var.Symbol(), queryVarDecl(def.Var))
+	definePatternLocals(cx, def, queryVarDecl)
 	return LocalDef{def: def}
 }
 

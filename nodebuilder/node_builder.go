@@ -2961,18 +2961,6 @@ func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBind
 	return bLVarDef, true
 }
 
-// expectUnstructuredBindingPattern reports a list binding pattern in a host that does not support it yet.
-func (n *nodeBuilder) expectUnstructuredBindingPattern(typedBindingPattern cst.Node) bool {
-	bindingPattern := cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern)
-	if cst.TypeOf(bindingPattern.Kind()) != cst.TypeListBindingPatternNode {
-		return true
-	}
-	if n.expectNode(bindingPattern) {
-		n.unimplemented("binding pattern is not implemented", bindingPattern)
-	}
-	return false
-}
-
 // transformBindingPattern builds the binding pattern of a declaration; each capture's variable gets flags.
 func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags model.Flag) (ast.BindingPatternNode, bool) {
 	if !n.expectNode(bindingPattern) {
@@ -3279,9 +3267,6 @@ func (n *nodeBuilder) transformForEachStatement(forEachStatementNode cst.Node) (
 		return nil, false
 	}
 	typedBindingPattern := cst.GetForEachStatementTypedBindingPattern(n.unit, forEachStatementNode)
-	if !n.expectUnstructuredBindingPattern(typedBindingPattern) {
-		return nil, false
-	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(typedBindingPattern), typedBindingPattern, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetForEachStatementInKeyword(n.unit, forEachStatementNode)) {
 		return nil, false
@@ -4213,9 +4198,6 @@ func (n *nodeBuilder) transformLetVariableDeclaration(letVariableDeclarationNode
 	annotations := cst.GetLetVariableDeclarationAnnotations(n.unit, letVariableDeclarationNode)
 	if n.unit.Len(annotations) > 0 {
 		n.unimplemented("let variable annotations are not yet supported", n.unit.At(annotations, 0))
-		return nil, false
-	}
-	if !n.expectUnstructuredBindingPattern(cst.GetLetVariableDeclarationTypedBindingPattern(n.unit, letVariableDeclarationNode)) {
 		return nil, false
 	}
 	return n.createBLangVarDef(
@@ -5454,9 +5436,6 @@ func (n *nodeBuilder) transformFromClause(fromClauseNode cst.Node) (*ast.BLangFr
 		return nil, false
 	}
 	bindingPatternNode := cst.GetFromClauseTypedBindingPattern(n.unit, fromClauseNode)
-	if !n.expectUnstructuredBindingPattern(bindingPatternNode) {
-		return nil, false
-	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(bindingPatternNode), bindingPatternNode, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetFromClauseInKeyword(n.unit, fromClauseNode)) {
 		return nil, false
@@ -5503,9 +5482,6 @@ func (n *nodeBuilder) transformJoinClause(joinClauseNode cst.Node) (*ast.BLangJo
 		return nil, false
 	}
 	bindingPatternNode := cst.GetJoinClauseTypedBindingPattern(n.unit, joinClauseNode)
-	if !n.expectUnstructuredBindingPattern(bindingPatternNode) {
-		return nil, false
-	}
 	varDef, ok := n.createBLangVarDef(n.getPosition(bindingPatternNode), bindingPatternNode, cst.Node{}, cst.Node{}, false, cst.Node{})
 	if !ok || !n.expectToken(cst.GetJoinClauseInKeyword(n.unit, joinClauseNode)) {
 		return nil, false

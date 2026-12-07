@@ -23,18 +23,23 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
+// patternMode says how expandPattern binds the variables of a pattern.
+type patternMode int
+
+const (
+	// declarePattern defines each variable of the pattern.
+	declarePattern patternMode = iota
+	// assignPattern assigns each variable of the pattern, which is already declared.
+	assignPattern
+)
+
 // walkPatternVariableDef lowers a variable definition with a binding pattern: the root definition, already walked,
 // followed by the definitions expandPattern generates, walked like user code.
 func walkPatternVariableDef(cx *functionContext, stmt *ast.BLangVariableDef, initStmts []ast.StatementNode) desugaredNode[ast.StatementNode] {
 	pattern := stmt.Pattern
 	stmt.Pattern = nil
 	rootRef := createVarRef(stmt.Var.Name, stmt.Var.Symbol(), pattern.Type())
-	stmts := []ast.StatementNode{stmt}
-	for _, generated := range expandPattern(cx, pattern, rootRef) {
-		result := walkStatement(cx, generated)
-		stmts = append(stmts, result.initStmts...)
-		stmts = append(stmts, result.replacementNode)
-	}
+	stmts := append([]ast.StatementNode{stmt}, walkExpandedPattern(cx, pattern, rootRef, declarePattern)...)
 	last := len(stmts) - 1
 	return desugaredNode[ast.StatementNode]{
 		initStmts:       append(initStmts, stmts[:last]...),
@@ -42,11 +47,22 @@ func walkPatternVariableDef(cx *functionContext, stmt *ast.BLangVariableDef, ini
 	}
 }
 
+// walkExpandedPattern returns the statements expandPattern generates, walked like user code.
+func walkExpandedPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef, mode patternMode) []ast.StatementNode {
+	var stmts []ast.StatementNode
+	for _, generated := range expandPattern(cx, p, src, mode) {
+		result := walkStatement(cx, generated)
+		stmts = append(stmts, result.initStmts...)
+		stmts = append(stmts, result.replacementNode)
+	}
+	return stmts
+}
+
 // expandPattern returns the statements that bind the variables of p from src, which holds the matched value.
-func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef) []ast.StatementNode {
+func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef, mode patternMode) []ast.StatementNode {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
-		return []ast.StatementNode{declarePatternVariable(p, p.Var, src)}
+		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, src, mode)}
 	case *ast.BLangWildCardBindingPattern:
 		return nil
 	case *ast.BLangListBindingPattern:
@@ -61,15 +77,15 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 			access.Ty = member.Type()
 			setPositionIfMissing(access, pos)
 			if capture, ok := member.(*ast.BLangCaptureBindingPattern); ok {
-				stmts = append(stmts, declarePatternVariable(capture, capture.Var, access))
+				stmts = append(stmts, bindPatternVariable(cx, capture, capture.Var, access, mode))
 				continue
 			}
 			tempDef, tempRef := assignToLocal(cx, access, pos)
 			stmts = append(stmts, tempDef)
-			stmts = append(stmts, expandPattern(cx, member, tempRef)...)
+			stmts = append(stmts, expandPattern(cx, member, tempRef, mode)...)
 		}
 		if p.Rest != nil {
-			stmts = append(stmts, declarePatternVariable(p.Rest, p.Rest.Var, createListRestInvocation(cx, src, len(p.Members), p.Rest)))
+			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, createListRestInvocation(cx, src, len(p.Members), p.Rest), mode))
 		}
 		return stmts
 	default:
@@ -92,8 +108,14 @@ func createListRestInvocation(cx *functionContext, src *ast.BLangVarRef, from in
 	return createLangInternalInvocation(cx, "listRest", restTy, []ast.BLangExpression{list, index, typedesc}, pos)
 }
 
-// declarePatternVariable defines v, the variable of capture or rest pattern p, with value as its initializer.
-func declarePatternVariable(p ast.BindingPatternNode, v *ast.BLangVariable, value ast.BLangExpression) *ast.BLangVariableDef {
+// bindPatternVariable binds v, the variable of capture or rest pattern p, to value: it defines v with value as its
+// initializer, or assigns value to v.
+func bindPatternVariable(cx *functionContext, p ast.BindingPatternNode, v *ast.BLangVariable, value ast.BLangExpression, mode patternMode) ast.StatementNode {
+	if mode == assignPattern {
+		assign := &ast.BLangAssignment{VarRef: createVarRef(v.Name, v.Symbol(), cx.symbolType(v.Symbol())), Expr: value}
+		assign.SetPosition(p.GetPosition())
+		return assign
+	}
 	v.SetInitialExpression(value)
 	def := &ast.BLangVariableDef{Var: v}
 	def.SetPosition(p.GetPosition())

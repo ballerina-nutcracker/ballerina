@@ -1,0 +1,64 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 2
+    %4 = newArray [int, int, never...][%3]{%1, %2}
+    %5 = ConstantLoad 3
+    %6 = ConstantLoad 4
+    %7 = ConstantLoad 2
+    %8 = newArray [int, int, never...][%7]{%5, %6}
+    %9 = ConstantLoad 2
+    %10 = newArray [[int, int, never...]...][%9]{%4, %8}
+    xs = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray [int...][%12]{}
+    sums = %13;
+    $desugar$0 = xs;
+    %16 = ConstantLoad 0
+    $desugar$1 = %16;
+    %18 = length($desugar$0) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %18;
+    GOTO bb2;
+  }
+  bb2 {
+    %21 = $desugar$1;
+    %22 = $desugar$2;
+    %20 = < %21 %22;
+    %20 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 17
+    %0 = (1, $desugar$0)[(1, $desugar$1)];
+    $bp$0 = %0;
+    %3 = ConstantLoad 0
+    %2 = $bp$0[%3];
+    a = %2;
+    %6 = ConstantLoad 1
+    %5 = $bp$0[%6];
+    b = %5;
+    %9 = a;
+    %10 = b;
+    %8 = + %9 %10;
+    %11 = %8;
+    %12 = push((1, sums),%11) -> bb5;
+  }
+  bb4 {
+    %23 = println(sums) -> bb6;
+  }
+  bb5 {
+    %14 = (1, $desugar$1);
+    %15 = ConstantLoad 1
+    %16 = %15;
+    %13 = + %14 %16;
+    (1, $desugar$1) = %13;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb6 {
+    return;
+  }
+}

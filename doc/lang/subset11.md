@@ -62,6 +62,7 @@
 - [Panic](https://ballerina.io/spec/lang/master/#panic-stmt)
 - [Foreach](https://ballerina.io/spec/lang/master/#section_7.21.1)
   - Currently only supports range, list, map, table, string and XML subtypes, and [iterable objects](https://ballerina.io/spec/lang/master/#section_5.8.2)
+  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restriction as in [local variable declarations](#statements)
 - [Match statement](https://ballerina.io/spec/lang/master/#match-stmt)
   - Currently only supports [const-pattern](https://ballerina.io/spec/lang/master/#const-pattern) and [wildcard-match-pattern](https://ballerina.io/spec/lang/master/#wildcard-match-pattern)
 - [Named workers](https://ballerina.io/spec/lang/master/#section_7.3.2) ([`named-worker-decl`](https://ballerina.io/spec/lang/master/#named-worker-decl))
@@ -135,6 +136,7 @@
   - Supports `from`, `where`, `let`, `join` (including outer join), `order by`, `limit`, `on conflict` and `select` clauses
   - Supports `group by` and `collect` clauses
   - Supports `list` and `map` as `query-constructor-type`
+  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported in `from`, `join` and `let` clauses, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restriction as in [local variable declarations](#statements)
 
 ## Operators
 
