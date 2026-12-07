@@ -248,6 +248,9 @@ func walkSimpleVariableDef(cx *functionContext, stmt *ast.BLangVariableDef) desu
 			stmt.Var.Expr = result.replacementNode
 		}
 	}
+	if stmt.Pattern != nil {
+		return walkPatternVariableDef(cx, stmt, initStmts)
+	}
 
 	return desugaredNode[ast.StatementNode]{
 		initStmts:       initStmts,

@@ -214,6 +214,9 @@ type ExpressionStatementNode interface {
 type BindingPatternNode interface {
 	Node
 	isBindingPattern()
+	// Type returns the type of the value the pattern is matched against.
+	Type() semtypes.SemType
+	SetType(semtypes.SemType)
 }
 
 type RestBindingPatternNode interface {
