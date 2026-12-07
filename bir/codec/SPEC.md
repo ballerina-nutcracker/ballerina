@@ -263,6 +263,7 @@ Each instruction is prefixed with its instruction kind (1 byte):
 - `FIELD_ACCESS`: Field/map/array/string/table access
 - `NEW_ARRAY`: Create new array
 - `NEW_GENERIC_TABLE`: Create new table (see New Table Instruction)
+- `NEW_HASH_TABLE`: Create new table indexed by its single key field (see New Table Instruction)
 
 ### Constant Load Instruction
 
@@ -325,12 +326,15 @@ at the position the entry occupies.
 
 ### New Table Instruction
 
-Every table implementation has its own instruction kind with this layout; `NEW_GENERIC_TABLE` is the
-only one so far. The kind selects the implementation the runtime constructs.
+Every table implementation has its own instruction kind with this layout. The kind selects the
+implementation the runtime constructs:
+
+- `NEW_GENERIC_TABLE`: looks members up by scanning them in order.
+- `NEW_HASH_TABLE`: indexes members by the value of its single key field; Key Field Count is 1.
 
 ```
 +------------------+
-| Instruction Kind | uint8 (NEW_GENERIC_TABLE)
+| Instruction Kind | uint8 (NEW_GENERIC_TABLE or NEW_HASH_TABLE)
 +------------------+
 | Type CP          | int32 (inherent table type)
 +------------------+

@@ -678,7 +678,7 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			Defaults:   defaults,
 			IsReadonly: isReadonly,
 		}
-	case bir.InstructionKindNewGenericTable:
+	case bir.InstructionKindNewGenericTable, bir.InstructionKindNewHashTable:
 		ty := br.readType()
 		lhsOp := br.readOperand(varMap)
 		keySequence := make([]string, br.readLength())
