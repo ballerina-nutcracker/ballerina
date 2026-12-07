@@ -329,6 +329,10 @@ func (c *CompilerContext) GetNextAnonymousFunctionKey(packageID *model.PackageID
 	return c.env.GetNextAnonymousFunctionKey(packageID)
 }
 
+func (c *CompilerContext) GetNextBindingPatternRootName(packageID *model.PackageID) string {
+	return c.env.GetNextBindingPatternRootName(packageID)
+}
+
 func (c *CompilerContext) GetNextAnonymousTypeKey(packageID *model.PackageID) string {
 	return c.env.GetNextAnonymousTypeKey(packageID)
 }
