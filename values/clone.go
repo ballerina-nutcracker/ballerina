@@ -30,7 +30,7 @@ import "github.com/ballerina-nutcracker/ballerina/semtypes"
 // correspondingly cyclic clone, and a value reachable by more than one path is
 // cloned once and shared by the clone's corresponding paths.
 func Clone(value BalValue) BalValue {
-	return (&cloner{seen: make(map[BalValue]BalValue)}).clone(value)
+	return (&cloner{seen: make(map[BalValue]BalValue)}).cloneGraph(value)
 }
 
 // CloneReadOnly returns ImmutableClone(value) (spec 5.9.2.2) for a value belonging to Cloneable.
@@ -39,13 +39,24 @@ func Clone(value BalValue) BalValue {
 // inherent type of its source intersected with readonly, and keeps its
 // source's atomic type (a list copy has no filler).
 func CloneReadOnly(value BalValue) BalValue {
-	return (&cloner{readonly: true, seen: make(map[BalValue]BalValue)}).clone(value)
+	return (&cloner{readonly: true, seen: make(map[BalValue]BalValue)}).cloneGraph(value)
 }
 
 // cloner walks a value graph, copying each mutable container once.
 type cloner struct {
 	readonly bool                  // construct copies read-only (ImmutableClone)
 	seen     map[BalValue]BalValue // source container → its copy
+	tables   []Table               // table copies whose index is built once the whole graph is copied
+}
+
+// cloneGraph returns the clone of value, indexing each table copy only after
+// every row copy is complete: a row can reach its own table through a cycle.
+func (c *cloner) cloneGraph(value BalValue) BalValue {
+	cloned := c.clone(value)
+	for _, t := range c.tables {
+		t.reindex()
+	}
+	return cloned
 }
 
 // clone returns the clone of value.
@@ -116,15 +127,13 @@ func (c *cloner) cloneList(l *List) *List {
 }
 
 func (c *cloner) cloneTable(t Table) Table {
-	if c.readonly {
-		panic("internal error: values.CloneReadOnly: mutable table not supported")
-	}
 	rows := make([]*Map, t.Len())
-	cloned := t.withRows(rows)
+	cloned := t.withRows(rows, c.readonly)
 	c.seen[t] = cloned
 	for i := range rows {
 		rows[i] = c.clone(t.Member(i)).(*Map)
 	}
+	c.tables = append(c.tables, cloned)
 	return cloned
 }
 
