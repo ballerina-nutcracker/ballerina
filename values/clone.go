@@ -138,9 +138,6 @@ func (c *cloner) cloneTable(t Table) Table {
 }
 
 func (c *cloner) cloneXML(x XMLValue) XMLValue {
-	if c.readonly {
-		panic("internal error: values.CloneReadOnly: mutable xml not supported")
-	}
 	switch v := x.(type) {
 	case *XMLElement:
 		cloned := &XMLElement{
@@ -149,24 +146,40 @@ func (c *cloner) cloneXML(x XMLValue) XMLValue {
 			NamespaceURI: v.NamespaceURI,
 			semType:      v.semType,
 		}
+		if c.readonly {
+			cloned.semType = semtypes.ReadonlyXMLElement
+			cloned.isReadonly = true
+		}
 		c.seen[v] = cloned
 		cloned.Attributes = c.clone(v.Attributes).(*Map)
 		cloned.Children = c.clone(v.Children).(XMLValue)
 		return cloned
 	case *XMLSequence:
-		cloned := &XMLSequence{semType: v.semType}
+		cloned := &XMLSequence{semType: v.semType, isReadonly: c.readonly}
 		c.seen[v] = cloned
 		cloned.Children = make([]XMLValue, len(v.Children))
 		for i, child := range v.Children {
 			cloned.Children[i] = c.clone(child).(XMLValue)
 		}
+		if c.readonly {
+			itemType, _ := xmlSequenceProperties(cloned.Children)
+			cloned.semType = semtypes.XMLSequence(itemType)
+		}
 		return cloned
 	case *XMLComment:
 		cloned := &XMLComment{Body: v.Body, semType: v.semType}
+		if c.readonly {
+			cloned.semType = semtypes.ReadonlyXMLComment
+			cloned.isReadonly = true
+		}
 		c.seen[v] = cloned
 		return cloned
 	case *XMLProcessingInstruction:
 		cloned := &XMLProcessingInstruction{Target: v.Target, Data: v.Data, semType: v.semType}
+		if c.readonly {
+			cloned.semType = semtypes.ReadonlyXMLProcessingInstruction
+			cloned.isReadonly = true
+		}
 		c.seen[v] = cloned
 		return cloned
 	default:
