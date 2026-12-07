@@ -37,10 +37,15 @@ type Table interface {
 	// the key fields' values in key-sequence order for several. A keyless table, or a key of another shape, finds
 	// nothing.
 	Get(key BalValue) (*Map, bool)
-	// withRows returns a table of the same implementation, inherent type, key sequence and readonly bit, whose
-	// members are rows in order. The table aliases rows, so later writes to rows change its members. Before the
-	// table is used, rows must hold members with the same key values, in the same order, as t's members.
-	withRows(rows []*Map) Table
+	// withRows returns a table of the same implementation and key sequence whose members are rows in order.
+	// When readonly is false it keeps t's inherent type and readonly bit; when true its readonly bit is on
+	// and its inherent type is t's intersected with readonly. The table aliases rows, so later writes to rows
+	// change its members. Before the table is used, rows must hold members with the same key values, in the
+	// same order, as t's members.
+	withRows(rows []*Map, readonly bool) Table
+	// reindex rebuilds t's lookup structures from its current members. The caller of withRows calls it once
+	// the rows hold their members, before the table is used. A no-op for genericTable.
+	reindex()
 }
 
 // tableBase holds what every table implementation shares and implements SemType, IsReadonly, KeySequence, Len and
@@ -62,6 +67,14 @@ func (t *tableBase) Len() int { return len(t.rows) }
 
 func (t *tableBase) Member(i int) *Map { return t.rows[i] }
 
+// withRows returns a copy of t whose members are rows, as Table.withRows describes.
+func (t *tableBase) withRows(rows []*Map, readonly bool) tableBase {
+	if !readonly {
+		return tableBase{t.ty, t.keySequence, t.readonly, rows}
+	}
+	return tableBase{semtypes.Intersect(t.ty, semtypes.ValReadonly), t.keySequence, true, rows}
+}
+
 // genericTable keeps its members in order; it is the implementation of InstructionKindNewGenericTable.
 type genericTable struct{ tableBase }
 
@@ -77,7 +90,7 @@ func NewGenericTable(ty semtypes.SemType, keySequence []string, readonly bool, r
 type hashTable struct {
 	tableBase
 	// index maps the hashKey of each member's key value to the member's position in rows. It is derived from rows so
-	// that Get takes constant time. It is never written after construction, so clones share it.
+	// that Get takes constant time. Each table owns its index; no other table shares it.
 	index map[BalValue]int
 }
 
@@ -90,12 +103,18 @@ var hashKeyType = semtypes.Union(semtypes.Union(semtypes.Nil, semtypes.Boolean),
 // NewHashTable builds a table with the members rows in order and the single key field keyField, which indexes its
 // members by key value. rows already have distinct keys. Precondition: IsHashTableType(ty).
 func NewHashTable(ty semtypes.SemType, keyField string, readonly bool, rows []*Map) Table {
+	return &hashTable{tableBase{ty: ty, keySequence: []string{keyField}, readonly: readonly, rows: rows},
+		buildHashIndex(keyField, rows)}
+}
+
+// buildHashIndex maps the hashKey of each row's keyField value to the row's position.
+func buildHashIndex(keyField string, rows []*Map) map[BalValue]int {
 	index := make(map[BalValue]int, len(rows))
 	for i, row := range rows {
 		value, _ := row.Get(keyField)
 		index[hashKey(value)] = i
 	}
-	return &hashTable{tableBase{ty: ty, keySequence: []string{keyField}, readonly: readonly, rows: rows}, index}
+	return index
 }
 
 // IsHashTableType reports whether tables of type ty use the hash implementation: ty has a definite key sequence of
@@ -119,8 +138,12 @@ func hashKey(v BalValue) BalValue {
 	return v
 }
 
-func (t *hashTable) withRows(rows []*Map) Table {
-	return &hashTable{tableBase{t.ty, t.keySequence, t.readonly, rows}, t.index}
+func (t *hashTable) withRows(rows []*Map, readonly bool) Table {
+	return &hashTable{tableBase: t.tableBase.withRows(rows, readonly)}
+}
+
+func (t *hashTable) reindex() {
+	t.index = buildHashIndex(t.keySequence[0], t.rows)
 }
 
 func (t *hashTable) Get(key BalValue) (*Map, bool) {
@@ -131,9 +154,11 @@ func (t *hashTable) Get(key BalValue) (*Map, bool) {
 	return t.rows[i], true
 }
 
-func (t *genericTable) withRows(rows []*Map) Table {
-	return NewGenericTable(t.ty, t.keySequence, t.readonly, rows)
+func (t *genericTable) withRows(rows []*Map, readonly bool) Table {
+	return &genericTable{t.tableBase.withRows(rows, readonly)}
 }
+
+func (t *genericTable) reindex() {}
 
 // Get scans the members in order, comparing key values with DeepEquals.
 func (t *genericTable) Get(key BalValue) (*Map, bool) {
