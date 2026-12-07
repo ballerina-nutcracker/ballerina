@@ -19,12 +19,14 @@ enum { R, B } // @error
 function useMember() returns string { return R; }
 -- ast --
 (package (position unknown)
-  (const (position 17:8 17:9) R (position 17:8 17:9) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 17:8 17:9) R)))
-  (const (position 17:11 17:13) B (position 17:11 17:13) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 17:11 17:13) B)))
+  (var-def (position 17:8 17:9)
+    (const (position 17:8 17:9) R (position 17:8 17:9) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 17:8 17:9) R))))
+  (var-def (position 17:11 17:13)
+    (const (position 17:11 17:13) B (position 17:11 17:13) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 17:11 17:13) B))))
   (type-definition (position 1:1 18:1) (bad-identifier) (position 17:6 17:6) enum
     (union-type (position 1:1 18:1)
       (user-defined-type (position 17:8 17:9) R (position 17:8 17:9))

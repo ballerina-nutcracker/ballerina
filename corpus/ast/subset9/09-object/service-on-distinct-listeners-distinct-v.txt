@@ -113,12 +113,14 @@
           (error-type (position 52:38 52:43))
           (value-type (position 52:43 52:44) null))))
       (block-function-body (position 52:45 52:47))))
-  (variable (position 57:1 57:36) first (position 57:24 57:29) (type
-    (user-defined-type (position 57:10 57:23) FirstListener (position 57:10 57:23))) (expr
-    (new (position 57:32 57:35) ())))
-  (variable (position 58:1 58:38) second (position 58:25 58:31) (type
-    (user-defined-type (position 58:10 58:24) SecondListener (position 58:10 58:24))) (expr
-    (new (position 58:34 58:37) ())))
+  (var-def (position 57:1 57:36)
+    (variable (position 57:1 57:36) first (position 57:24 57:29) (type
+      (user-defined-type (position 57:10 57:23) FirstListener (position 57:10 57:23))) (expr
+      (new (position 57:32 57:35) ()))))
+  (var-def (position 58:1 58:38)
+    (variable (position 58:1 58:38) second (position 58:25 58:31) (type
+      (user-defined-type (position 58:10 58:24) SecondListener (position 58:10 58:24))) (expr
+      (new (position 58:34 58:37) ()))))
   (service (position 60:1 61:2)
     (on
     (simple-var-ref (position 60:12 60:17) first (position 60:12 60:17))

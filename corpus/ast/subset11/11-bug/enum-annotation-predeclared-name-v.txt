@@ -8,12 +8,14 @@
   (annotation (position 21:1 21:36) deprecated (position 21:17 21:27)
     (user-defined-type (position 21:12 21:16) Note (position 21:12 21:16))
     (attach-point type))
-  (const (position 25:5 25:8) RED (position 25:5 25:8) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 25:5 25:8) RED)))
-  (const (position 26:5 26:10) GREEN (position 26:5 26:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 26:5 26:10) GREEN)))
+  (var-def (position 25:5 25:8)
+    (const (position 25:5 25:8) RED (position 25:5 25:8) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 25:5 25:8) RED))))
+  (var-def (position 26:5 26:10)
+    (const (position 26:5 26:10) GREEN (position 26:5 26:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 26:5 26:10) GREEN))))
   (type-definition (position 23:1 27:2) Color (position 24:6 24:11) enum
     (annotation-attachment (position 23:1 23:32) deprecated (position 23:2 23:12)
       (mapping-constructor-expr (position 23:13 23:32)

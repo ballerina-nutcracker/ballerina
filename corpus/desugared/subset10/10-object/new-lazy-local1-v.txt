@@ -1,6 +1,7 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 32:1 32:23) laterGlobal (position 32:5 32:16))
+  (var-def (position 32:1 32:23)
+    (variable (position 32:1 32:23) laterGlobal (position 32:5 32:16)))
   (class-definition (position 19:1 19:63) IntValue (position 19:7 19:15)
     (function (position 19:18 19:61) init (position 19:27 19:31) (
       (variable (position 19:32 19:41) value (position 19:36 19:41) (type

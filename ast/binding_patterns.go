@@ -102,6 +102,14 @@ func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {
 	return collector.vars
 }
 
+// Variables returns the variables d declares: Var, followed by the variables of Pattern, if any, in source order.
+func (d *BLangVariableDef) Variables() []*BLangVariable {
+	if d.Pattern == nil {
+		return []*BLangVariable{d.Var}
+	}
+	return append([]*BLangVariable{d.Var}, BindingPatternVariables(d.Pattern)...)
+}
+
 type patternVariableCollector struct {
 	vars []*BLangVariable
 }

@@ -20,15 +20,16 @@
         (value-type (position 29:5 29:8) int))
       (field (position 30:5 30:12) y optional
         (value-type (position 30:5 30:8) int))))
-  (const (position 33:1 33:27) X (position 33:16 33:17) (
-    (constrained-type (position 33:7 33:15)
-      (builtin-ref-type (position 33:7 33:15) map)
-      (value-type (position 33:11 33:14) int))) (
-    (mapping-constructor-expr (position 33:20 33:26)
-      (key-value (position 33:21 33:25)
-        (key (position 33:21 33:22)
-          (literal (position 33:21 33:22) x))
-        (literal (position 33:24 33:25) 1)))))
+  (var-def (position 33:1 33:27)
+    (const (position 33:1 33:27) X (position 33:16 33:17) (
+      (constrained-type (position 33:7 33:15)
+        (builtin-ref-type (position 33:7 33:15) map)
+        (value-type (position 33:11 33:14) int))) (
+      (mapping-constructor-expr (position 33:20 33:26)
+        (key-value (position 33:21 33:25)
+          (key (position 33:21 33:22)
+            (literal (position 33:21 33:22) x))
+          (literal (position 33:24 33:25) 1))))))
   (annotation (position 35:1 35:33) info (position 35:20 35:24)
     (user-defined-type (position 35:12 35:19) Runtime (position 35:12 35:19))
     (attach-point type))

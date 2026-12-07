@@ -13,27 +13,29 @@
         (value-type (position 25:5 25:8) xml))
       (field (position 26:5 26:14) m
         (value-type (position 26:5 26:11) string))))
-  (variable (position 29:1 29:37) x (position 29:5 29:6) (type
-    (value-type (position 29:1 29:4) xml)) (expr
-    (xml-element-literal (position 29:14 29:35) root
-      (xml-element-literal (position 29:20 29:28) a
-        (xml-text-literal (position 29:23 29:24) 1)))))
-  (variable (position 30:1 30:26) m (position 30:5 30:6) (type
-    (union-type (position 30:1 30:4)
-      (user-defined-type (position 30:1 30:2) A (position 30:1 30:2))
-      (user-defined-type (position 30:3 30:4) B (position 30:3 30:4)))) (expr
-    (mapping-constructor-expr (position 30:9 30:25)
-      (key-value (position 30:10 30:18)
-        (key (position 30:10 30:11)
-          (literal (position 30:10 30:11) v))
-        (xml-step-expression (position 30:13 30:18)
-          (simple-var-ref (position 30:13 30:14) x (position 30:13 30:14))
-          (xml-step-element-children (position 30:14 30:18)
-            (xml-name-pattern-identifier a (position 30:16 30:17)))))
-      (key-value (position 30:20 30:24)
-        (key (position 30:20 30:21)
-          (literal (position 30:20 30:21) m))
-        (literal (position 30:23 30:24) 1)))))
+  (var-def (position 29:1 29:37)
+    (variable (position 29:1 29:37) x (position 29:5 29:6) (type
+      (value-type (position 29:1 29:4) xml)) (expr
+      (xml-element-literal (position 29:14 29:35) root
+        (xml-element-literal (position 29:20 29:28) a
+          (xml-text-literal (position 29:23 29:24) 1))))))
+  (var-def (position 30:1 30:26)
+    (variable (position 30:1 30:26) m (position 30:5 30:6) (type
+      (union-type (position 30:1 30:4)
+        (user-defined-type (position 30:1 30:2) A (position 30:1 30:2))
+        (user-defined-type (position 30:3 30:4) B (position 30:3 30:4)))) (expr
+      (mapping-constructor-expr (position 30:9 30:25)
+        (key-value (position 30:10 30:18)
+          (key (position 30:10 30:11)
+            (literal (position 30:10 30:11) v))
+          (xml-step-expression (position 30:13 30:18)
+            (simple-var-ref (position 30:13 30:14) x (position 30:13 30:14))
+            (xml-step-element-children (position 30:14 30:18)
+              (xml-name-pattern-identifier a (position 30:16 30:17)))))
+        (key-value (position 30:20 30:24)
+          (key (position 30:20 30:21)
+            (literal (position 30:20 30:21) m))
+          (literal (position 30:23 30:24) 1))))))
   (function (position 32:1 35:2) show (position 32:10 32:14) (
     (variable (position 32:15 32:20) v (position 32:19 32:20) (type
       (value-type (position 32:15 32:18) any)))) (

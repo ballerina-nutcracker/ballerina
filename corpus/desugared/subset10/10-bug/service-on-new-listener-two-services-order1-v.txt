@@ -3,12 +3,15 @@
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position 65:9 65:65) lang (position 65:9 65:65) array (position 65:9 65:65) (as lang.array (position 65:9 65:65)))
   (import-package (position unknown) ballerina (position 65:38 65:64) lang (position 65:38 65:64) value (position 65:38 65:64) (as lang.value (position 65:38 65:64)))
-  (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
-    (array-type (position 18:1 18:9)
-      (value-type (position 18:1 18:7) string) dimensions: 1 ([]))))
-  (variable (position 48:1 48:22) serviceCount (position 48:5 48:17) (type
-    (value-type (position 48:1 48:4) int)))
-  (variable (position 18:18 18:20) $moduleListeners (position <built-in>))
+  (var-def (position 18:1 18:21)
+    (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
+      (array-type (position 18:1 18:9)
+        (value-type (position 18:1 18:7) string) dimensions: 1 ([])))))
+  (var-def (position 48:1 48:22)
+    (variable (position 48:1 48:22) serviceCount (position 48:5 48:17) (type
+      (value-type (position 48:1 48:4) int))))
+  (var-def (position 18:18 18:20)
+    (variable (position 18:18 18:20) $moduleListeners (position <built-in>)))
   (class-definition (position 20:1 46:2) L (position 20:7 20:8)
     (variable (position 21:5 21:14) n (position 21:12 21:13) (type
       (value-type (position 21:5 21:11) string)))

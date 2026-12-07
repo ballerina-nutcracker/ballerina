@@ -1,21 +1,23 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 22:1 22:34) letters (position 22:7 22:14) (type
-    (array-type (position 22:1 22:6)
-      (value-type (position 22:1 22:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 22:17 22:33)
-      (literal (position 22:18 22:20) 10)
-      (literal (position 22:22 22:24) 20)
-      (literal (position 22:26 22:28) 30)
-      (literal (position 22:30 22:32) 20))))
-  (variable (position 23:1 23:40) moduleLevel (position 23:6 23:17) (type
-    (union-type (position 23:1 23:5)
-      (value-type (position 23:1 23:4) int)
-      (value-type (position 23:4 23:5) null))) (expr
-    (invocation (position 23:20 23:39) indexOf (position 23:28 23:35) expr:
-      (simple-var-ref (position 23:20 23:27) letters (position 23:20 23:27)) (
-      (literal (position 23:36 23:38) 20)))))
+  (var-def (position 22:1 22:34)
+    (variable (position 22:1 22:34) letters (position 22:7 22:14) (type
+      (array-type (position 22:1 22:6)
+        (value-type (position 22:1 22:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 22:17 22:33)
+        (literal (position 22:18 22:20) 10)
+        (literal (position 22:22 22:24) 20)
+        (literal (position 22:26 22:28) 30)
+        (literal (position 22:30 22:32) 20)))))
+  (var-def (position 23:1 23:40)
+    (variable (position 23:1 23:40) moduleLevel (position 23:6 23:17) (type
+      (union-type (position 23:1 23:5)
+        (value-type (position 23:1 23:4) int)
+        (value-type (position 23:4 23:5) null))) (expr
+      (invocation (position 23:20 23:39) indexOf (position 23:28 23:35) expr:
+        (simple-var-ref (position 23:20 23:27) letters (position 23:20 23:27)) (
+        (literal (position 23:36 23:38) 20))))))
   (function (position 25:1 28:2) inFunctionBody (position 25:10 25:24) () (
     (return-type-desc (position 25:35 25:39)
       (union-type (position 25:35 25:39)

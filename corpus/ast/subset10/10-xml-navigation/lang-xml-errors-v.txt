@@ -1,15 +1,18 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:23) callbackCount (position 18:5 18:18) (type
-    (value-type (position 18:1 18:4) int)) (expr
-    (literal (position 18:21 18:22) 0)))
-  (variable (position 19:1 19:28) filterFailureCount (position 19:5 19:23) (type
-    (value-type (position 19:1 19:4) int)) (expr
-    (literal (position 19:26 19:27) 0)))
-  (variable (position 20:1 20:29) forEachFailureCount (position 20:5 20:24) (type
-    (value-type (position 20:1 20:4) int)) (expr
-    (literal (position 20:27 20:28) 0)))
+  (var-def (position 18:1 18:23)
+    (variable (position 18:1 18:23) callbackCount (position 18:5 18:18) (type
+      (value-type (position 18:1 18:4) int)) (expr
+      (literal (position 18:21 18:22) 0))))
+  (var-def (position 19:1 19:28)
+    (variable (position 19:1 19:28) filterFailureCount (position 19:5 19:23) (type
+      (value-type (position 19:1 19:4) int)) (expr
+      (literal (position 19:26 19:27) 0))))
+  (var-def (position 20:1 20:29)
+    (variable (position 20:1 20:29) forEachFailureCount (position 20:5 20:24) (type
+      (value-type (position 20:1 20:4) int)) (expr
+      (literal (position 20:27 20:28) 0))))
   (function (position 22:1 28:2) failSecond (position 22:10 22:20) (
     (variable (position 22:21 22:46) item (position 22:42 22:46) (type
       (union-type (position 22:21 22:41)

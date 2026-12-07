@@ -12,9 +12,10 @@
   (annotation (position 25:1 25:35) codeAnnot (position 25:17 25:26)
     (user-defined-type (position 25:12 25:16) Code (position 25:12 25:16))
     (attach-point type))
-  (variable (position 27:1 27:22) runtimeCode (position 27:5 27:16) (type
-    (value-type (position 27:1 27:4) int)) (expr
-    (literal (position 27:19 27:21) 77)))
+  (var-def (position 27:1 27:22)
+    (variable (position 27:1 27:22) runtimeCode (position 27:5 27:16) (type
+      (value-type (position 27:1 27:4) int)) (expr
+      (literal (position 27:19 27:21) 77))))
   (type-definition (position 29:1 30:23) FoldedTarget (position 30:6 30:18)
     (annotation-attachment (position 29:1 29:14) codeAnnot (position 29:2 29:11)
       (mapping-constructor-expr (position 29:12 29:14)))

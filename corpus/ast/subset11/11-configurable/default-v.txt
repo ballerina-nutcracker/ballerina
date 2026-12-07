@@ -1,10 +1,11 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 20:1 20:21) ballerina (position 20:8 20:18) io (position 20:18 20:20) (as io (position 20:18 20:20)))
-  (variable (position 22:1 22:30) port (position 22:18 22:22) (type
-    (value-type (position 22:14 22:17) int)) (expr
-    (configurable-default (position 22:25 22:29)
-      (literal (position 22:25 22:29) 9090))))
+  (var-def (position 22:1 22:30)
+    (variable (position 22:1 22:30) port (position 22:18 22:22) (type
+      (value-type (position 22:14 22:17) int)) (expr
+      (configurable-default (position 22:25 22:29)
+        (literal (position 22:25 22:29) 9090)))))
   (function (position 24:1 26:2) main (position 24:17 24:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -1,8 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position 18:1 18:27) ballerina (position 18:8 18:18) lang (position 18:18 18:22) map (position 18:23 18:26) (as map (position 18:23 18:26)))
-  (variable (position 20:1 20:21) evaluations (position 20:5 20:16) (type
-    (value-type (position 20:1 20:4) int)))
+  (var-def (position 20:1 20:21)
+    (variable (position 20:1 20:21) evaluations (position 20:5 20:16) (type
+      (value-type (position 20:1 20:4) int))))
   (type-definition (position 43:1 46:4) OpenRecord (position 43:6 43:16)
     (record-type (position 43:17 46:3)
       (field (position 44:5 44:15) fixed

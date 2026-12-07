@@ -1,7 +1,8 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 24:1 24:20) base (position 24:11 24:15) (type
-    (value-type (position 24:7 24:10) int)))
+  (var-def (position 24:1 24:20)
+    (variable (position 24:1 24:20) base (position 24:11 24:15) (type
+      (value-type (position 24:7 24:10) int))))
   (class-definition (position 28:1 34:2) Holder (position 28:7 28:13)
     (variable (position 29:5 29:11) n (position 29:9 29:10) (type
       (value-type (position 29:5 29:8) int)))

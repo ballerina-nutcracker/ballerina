@@ -27,25 +27,30 @@ enum Shade {
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (const (position 18:1 18:25) OTHER_NODE (position 18:1 18:16) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 18:18 18:25) OTHER)))
-  (const (position 19:1 20:1) SUPER_NODE (position 19:1 19:16) enum-member (
-    (value-type (position <built-in>) string)) (
-    (bad-expr-or-action var-ref (position 19:18 20:1) (tokens (":" 19:27 19:28)))))
+  (var-def (position 18:1 18:25)
+    (const (position 18:1 18:25) OTHER_NODE (position 18:1 18:16) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 18:18 18:25) OTHER))))
+  (var-def (position 19:1 20:1)
+    (const (position 19:1 20:1) SUPER_NODE (position 19:1 19:16) enum-member (
+      (value-type (position <built-in>) string)) (
+      (bad-expr-or-action var-ref (position 19:18 20:1) (tokens (":" 19:27 19:28))))))
   (type-definition (position 1:1 21:1) NodeType (position 17:13 17:22) enum
     (union-type (position 1:1 21:1)
       (user-defined-type (position 18:1 18:16) OTHER_NODE (position 18:1 18:16))
       (user-defined-type (position 19:1 19:16) SUPER_NODE (position 19:1 19:16))))
-  (const (position 23:1 23:15) DARK (position 23:1 23:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 23:12 23:15) d)))
-  (const (position 24:1 24:11) LIGHT (position 24:1 24:11) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 24:1 24:11) LIGHT)))
-  (const (position 24:11 25:1) BRIGHT (position 24:11 24:18) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 24:20 25:1) b)))
+  (var-def (position 23:1 23:15)
+    (const (position 23:1 23:15) DARK (position 23:1 23:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 23:12 23:15) d))))
+  (var-def (position 24:1 24:11)
+    (const (position 24:1 24:11) LIGHT (position 24:1 24:11) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 24:1 24:11) LIGHT))))
+  (var-def (position 24:11 25:1)
+    (const (position 24:11 25:1) BRIGHT (position 24:11 24:18) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 24:20 25:1) b))))
   (type-definition (position 21:1 26:1) Shade (position 22:6 22:12) enum
     (union-type (position 21:1 26:1)
       (union-type (position 21:1 26:1)

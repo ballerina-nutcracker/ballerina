@@ -213,9 +213,16 @@ func (c *packageContext) UnimplementedErr(msg string, loc diagnostics.Location) 
 // to build their metadata, and reports nothing.
 func NewPackage(ctx *context.CompilerContext, tyCtx semtypes.Context, pkg *ast.BLangPackage, imported map[string]model.ExportedSymbolSpace) Context {
 	moduleVars := make(map[model.SymbolRef]VarDecl)
-	for _, v := range semcommon.DeclaredVariables(pkg.GlobalVars) {
-		moduleVars[v.Symbol()] = newVarDecl(ctx.SymbolType(v.Symbol()), v.IsFinal(), v.IsConfigurable(),
-			v.Flags().Has(model.FlagIsolated), v.Expr == nil)
+	for _, def := range pkg.GlobalVars {
+		if !ast.SymbolIsSet(def.Var) {
+			continue
+		}
+		// The variables of a binding pattern are initialized with their root
+		noInit := def.Var.Expr == nil
+		for _, v := range def.Variables() {
+			moduleVars[v.Symbol()] = newVarDecl(ctx.SymbolType(v.Symbol()), v.IsFinal(), v.IsConfigurable(),
+				v.Flags().Has(model.FlagIsolated), noInit)
+		}
 	}
 	for _, c := range semcommon.DeclaredVariables(pkg.Constants) {
 		moduleVars[c.Symbol()] = newVarDecl(ctx.SymbolType(c.Symbol()), true, c.IsConfigurable(),

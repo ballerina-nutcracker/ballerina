@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 20:1 20:21) ballerina (position 20:8 20:18) io (position 20:18 20:20) (as io (position 20:18 20:20)))
-  (variable (position 22:1 22:17) base (position 22:5 22:9) (type
-    (value-type (position 22:1 22:4) int)) (expr
-    (literal (position 22:12 22:16) 8000)))
+  (var-def (position 22:1 22:17)
+    (variable (position 22:1 22:17) base (position 22:5 22:9) (type
+      (value-type (position 22:1 22:4) int)) (expr
+      (literal (position 22:12 22:16) 8000))))
   (function (position 24:1 26:2) nextPort (position 24:10 24:18) () (
     (return-type-desc (position 24:29 24:32)
       (value-type (position 24:29 24:32) int)))
@@ -12,10 +13,11 @@
         (binary-expr (position 25:12 25:20) +
           (simple-var-ref (position 25:12 25:16) base (position 25:12 25:16))
           (literal (position 25:19 25:20) 1)))))
-  (variable (position 28:1 28:36) port (position 28:18 28:22) (type
-    (value-type (position 28:14 28:17) int)) (expr
-    (configurable-default (position 28:25 28:35)
-      (invocation (position 28:25 28:35) nextPort (position 28:25 28:33) ()))))
+  (var-def (position 28:1 28:36)
+    (variable (position 28:1 28:36) port (position 28:18 28:22) (type
+      (value-type (position 28:14 28:17) int)) (expr
+      (configurable-default (position 28:25 28:35)
+        (invocation (position 28:25 28:35) nextPort (position 28:25 28:33) ())))))
   (function (position 30:1 32:2) main (position 30:17 30:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

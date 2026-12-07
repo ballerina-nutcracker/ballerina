@@ -27,13 +27,21 @@ import (
 type symbolDepCollector struct {
 	t       typeResolver
 	nodeSet map[model.SymbolRef]int
-	deps    map[int]struct{}
+	deps    map[int]model.SymbolRef
+}
+
+// symbolDep is a dependency on the node at index node, through the first reference to ref.
+type symbolDep struct {
+	node int
+	ref  model.SymbolRef
 }
 
 func (c *symbolDepCollector) depends(ref model.SymbolRef) {
 	unnarrowed := c.t.unnarrowedSymbol(ref)
 	if idx, ok := c.nodeSet[unnarrowed]; ok {
-		c.deps[idx] = struct{}{}
+		if _, seen := c.deps[idx]; !seen {
+			c.deps[idx] = unnarrowed
+		}
 	}
 }
 
@@ -49,15 +57,20 @@ func (c *symbolDepCollector) Visit(node ast.BLangNode) ast.Visitor {
 
 func (c *symbolDepCollector) VisitTypeData(_ *ast.TypeData) ast.Visitor { return c }
 
-// symbolDeps returns the sorted indices in nodeSet of the symbols expr refers to.
-func symbolDeps(t typeResolver, nodeSet map[model.SymbolRef]int, expr ast.BLangNode) []int {
-	c := &symbolDepCollector{t: t, nodeSet: nodeSet, deps: make(map[int]struct{})}
+// symbolDeps returns the dependencies of expr on the nodes in nodeSet of the symbols it refers to, sorted by node;
+// several symbols may share a node, and each dependency is through the first symbol expr refers to of its node.
+func symbolDeps(t typeResolver, nodeSet map[model.SymbolRef]int, expr ast.BLangNode) []symbolDep {
+	c := &symbolDepCollector{t: t, nodeSet: nodeSet, deps: make(map[int]model.SymbolRef)}
 	ast.Walk(c, expr)
-	var deps []int
-	for d := range c.deps {
-		deps = append(deps, d)
+	nodes := make([]int, 0, len(c.deps))
+	for node := range c.deps {
+		nodes = append(nodes, node)
 	}
-	sort.Ints(deps)
+	sort.Ints(nodes)
+	deps := make([]symbolDep, len(nodes))
+	for i, node := range nodes {
+		deps[i] = symbolDep{node: node, ref: c.deps[node]}
+	}
 	return deps
 }
 

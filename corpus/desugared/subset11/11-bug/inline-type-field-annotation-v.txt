@@ -1,11 +1,12 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 33:1 33:59) moduleVar (position 33:40 33:49) (type
-    (record-type (position 33:1 33:39)
-      (field (position 33:11 33:36) x
-        (annotation-attachment (position 33:11 33:29) RecordFieldMarker (position 33:12 33:29)
-          (literal (position 33:11 33:29) true))
-        (value-type (position 33:30 33:33) int)))))
+  (var-def (position 33:1 33:59)
+    (variable (position 33:1 33:59) moduleVar (position 33:40 33:49) (type
+      (record-type (position 33:1 33:39)
+        (field (position 33:11 33:36) x
+          (annotation-attachment (position 33:11 33:29) RecordFieldMarker (position 33:12 33:29)
+            (literal (position 33:11 33:29) true))
+          (value-type (position 33:30 33:33) int))))))
   (annotation (position 23:1 23:46) RecordFieldMarker (position 23:12 23:29)
     (attach-point recordfield))
   (annotation (position 25:1 25:46) ObjectFieldMarker (position 25:12 25:29)

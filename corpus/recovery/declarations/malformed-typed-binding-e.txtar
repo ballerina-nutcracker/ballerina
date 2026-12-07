@@ -25,14 +25,16 @@ function surviving() returns int {
 public int sibling = surviving();
 -- ast --
 (package (position unknown)
-  (variable (position 1:1 18:1) (bad-identifier) (position 17:7 17:9) (type
-    (array-type (position 1:1 17:7)
-      (value-type (position 1:1 17:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 17:11 17:14)
-      (literal (position 17:12 17:13) 0))))
-  (variable (position 23:1 25:1) sibling (position 24:12 24:20) (type
-    (value-type (position 24:8 24:12) int)) (expr
-    (invocation (position 24:22 24:33) surviving (position 24:22 24:31) ())))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) (bad-identifier) (position 17:7 17:9) (type
+      (array-type (position 1:1 17:7)
+        (value-type (position 1:1 17:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 17:11 17:14)
+        (literal (position 17:12 17:13) 0)))))
+  (var-def (position 23:1 25:1)
+    (variable (position 23:1 25:1) sibling (position 24:12 24:20) (type
+      (value-type (position 24:8 24:12) int)) (expr
+      (invocation (position 24:22 24:33) surviving (position 24:22 24:31) ()))))
   (function (position 18:1 23:1) surviving (position 19:10 19:19) () (
     (return-type-desc (position 19:30 19:34)
       (value-type (position 19:30 19:34) int)))

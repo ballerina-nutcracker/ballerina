@@ -39,15 +39,18 @@ int independentValue = 3;
 function independent(Independent value) returns int => value.value + independentValue;
 -- ast --
 (package (position unknown)
-  (variable (position 35:1 36:1) unresolvedValue (position 35:5 35:21) (type
-    (value-type (position 35:1 35:5) int)) (expr
-    (simple-var-ref (position 35:23 35:37) discardedValue (position 35:23 35:37))))
-  (variable (position 36:1 37:1) failedValue (position 36:14 36:26) (type
-    (user-defined-type (position 36:1 36:14) UnknownArray (position 36:1 36:14))) (expr
-    (list-constructor-expr (position 36:28 36:30))))
-  (variable (position 37:1 38:1) independentValue (position 37:5 37:22) (type
-    (value-type (position 37:1 37:5) int)) (expr
-    (literal (position 37:24 37:25) 3)))
+  (var-def (position 35:1 36:1)
+    (variable (position 35:1 36:1) unresolvedValue (position 35:5 35:21) (type
+      (value-type (position 35:1 35:5) int)) (expr
+      (simple-var-ref (position 35:23 35:37) discardedValue (position 35:23 35:37)))))
+  (var-def (position 36:1 37:1)
+    (variable (position 36:1 37:1) failedValue (position 36:14 36:26) (type
+      (user-defined-type (position 36:1 36:14) UnknownArray (position 36:1 36:14))) (expr
+      (list-constructor-expr (position 36:28 36:30)))))
+  (var-def (position 37:1 38:1)
+    (variable (position 37:1 38:1) independentValue (position 37:5 37:22) (type
+      (value-type (position 37:1 37:5) int)) (expr
+      (literal (position 37:24 37:25) 3))))
   (type-definition (position 1:1 18:1) BrokenArray (position 17:6 17:18)
     (array-type (position 17:18 17:28)
       (bad-type qualified-reference (position 17:18 17:26) (tokens (":" 17:25 17:26))) dimensions: 1 ([])))

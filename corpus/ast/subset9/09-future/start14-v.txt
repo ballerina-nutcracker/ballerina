@@ -14,9 +14,10 @@
               (key (position 20:17 20:23)
                 (literal (position 20:17 20:23) answer))
               (literal (position 20:25 20:27) 42)))))))
-  (variable (position 24:1 24:25) c (position 24:17 24:18) (type
-    (user-defined-type (position 24:10 24:16) Client (position 24:10 24:16))) (expr
-    (new (position 24:21 24:24) ())))
+  (var-def (position 24:1 24:25)
+    (variable (position 24:1 24:25) c (position 24:17 24:18) (type
+      (user-defined-type (position 24:10 24:16) Client (position 24:10 24:16))) (expr
+      (new (position 24:21 24:24) ()))))
   (function (position 26:1 30:2) valueFromLock (position 26:10 26:23) () (
     (return-type-desc (position 26:34 26:48)
       (union-type (position 26:34 26:48)

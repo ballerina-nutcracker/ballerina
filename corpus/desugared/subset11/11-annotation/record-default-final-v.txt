@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
   (import-package (position unknown) ballerina (position 27:12 27:31) lang (position 27:12 27:31) value (position 27:12 27:31) (as lang.value (position 27:12 27:31)))
-  (variable (position 27:12 27:31) $annotation$0 (position 27:12 27:31))
-  (variable (position 25:1 25:26) FINAL_CODE (position 25:11 25:21) (type
-    (value-type (position 25:7 25:10) int)))
+  (var-def (position 27:12 27:31)
+    (variable (position 27:12 27:31) $annotation$0 (position 27:12 27:31)))
+  (var-def (position 25:1 25:26)
+    (variable (position 25:1 25:26) FINAL_CODE (position 25:11 25:21) (type
+      (value-type (position 25:7 25:10) int))))
   (annotation (position 23:1 23:35) codeAnnot (position 23:17 23:26)
     (user-defined-type (position 23:12 23:16) Code (position 23:12 23:16))
     (attach-point type))

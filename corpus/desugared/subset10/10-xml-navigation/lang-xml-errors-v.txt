@@ -4,12 +4,15 @@
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
   (import-package (position unknown) ballerina (position 188:16 188:62) lang (position 188:16 188:62) map (position 188:16 188:62) (as lang.map (position 188:16 188:62)))
   (import-package (position unknown) ballerina (position 63:16 63:36) lang (position 63:16 63:36) xml (position 63:16 63:36) (as lang.xml (position 63:16 63:36)))
-  (variable (position 18:1 18:23) callbackCount (position 18:5 18:18) (type
-    (value-type (position 18:1 18:4) int)))
-  (variable (position 19:1 19:28) filterFailureCount (position 19:5 19:23) (type
-    (value-type (position 19:1 19:4) int)))
-  (variable (position 20:1 20:29) forEachFailureCount (position 20:5 20:24) (type
-    (value-type (position 20:1 20:4) int)))
+  (var-def (position 18:1 18:23)
+    (variable (position 18:1 18:23) callbackCount (position 18:5 18:18) (type
+      (value-type (position 18:1 18:4) int))))
+  (var-def (position 19:1 19:28)
+    (variable (position 19:1 19:28) filterFailureCount (position 19:5 19:23) (type
+      (value-type (position 19:1 19:4) int))))
+  (var-def (position 20:1 20:29)
+    (variable (position 20:1 20:29) forEachFailureCount (position 20:5 20:24) (type
+      (value-type (position 20:1 20:4) int))))
   (function (position 18:21 18:22) init (position <built-in>) () ()
     (block-function-body (position 18:21 18:22)
       (assignment (position 18:21 18:22)

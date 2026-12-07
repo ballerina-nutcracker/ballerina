@@ -54,9 +54,10 @@
           (error-type (position 31:38 31:43))
           (value-type (position 31:43 31:44) null))))
       (block-function-body (position 31:45 32:6))))
-  (variable (position 41:1 41:36) l (position 41:25 41:26) (type
-    (user-defined-type (position 41:10 41:24) SimpleListener (position 41:10 41:24))) (expr
-    (new (position 41:29 41:35) ())))
+  (var-def (position 41:1 41:36)
+    (variable (position 41:1 41:36) l (position 41:25 41:26) (type
+      (user-defined-type (position 41:10 41:24) SimpleListener (position 41:10 41:24))) (expr
+      (new (position 41:29 41:35) ()))))
   (service (position 43:1 44:2)
     (on
     (simple-var-ref (position 43:12 43:13) l (position 43:12 43:13))))

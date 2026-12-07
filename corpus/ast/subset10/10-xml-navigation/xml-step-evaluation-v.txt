@@ -1,18 +1,22 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:23) receiverCalls (position 18:5 18:18) (type
-    (value-type (position 18:1 18:4) int)) (expr
-    (literal (position 18:21 18:22) 0)))
-  (variable (position 19:1 19:24) extensionCalls (position 19:5 19:19) (type
-    (value-type (position 19:1 19:4) int)) (expr
-    (literal (position 19:22 19:23) 0)))
-  (variable (position 20:1 20:29) methodArgumentCalls (position 20:5 20:24) (type
-    (value-type (position 20:1 20:4) int)) (expr
-    (literal (position 20:27 20:28) 0)))
-  (variable (position 21:1 21:21) abruptCalls (position 21:5 21:16) (type
-    (value-type (position 21:1 21:4) int)) (expr
-    (literal (position 21:19 21:20) 0)))
+  (var-def (position 18:1 18:23)
+    (variable (position 18:1 18:23) receiverCalls (position 18:5 18:18) (type
+      (value-type (position 18:1 18:4) int)) (expr
+      (literal (position 18:21 18:22) 0))))
+  (var-def (position 19:1 19:24)
+    (variable (position 19:1 19:24) extensionCalls (position 19:5 19:19) (type
+      (value-type (position 19:1 19:4) int)) (expr
+      (literal (position 19:22 19:23) 0))))
+  (var-def (position 20:1 20:29)
+    (variable (position 20:1 20:29) methodArgumentCalls (position 20:5 20:24) (type
+      (value-type (position 20:1 20:4) int)) (expr
+      (literal (position 20:27 20:28) 0))))
+  (var-def (position 21:1 21:21)
+    (variable (position 21:1 21:21) abruptCalls (position 21:5 21:16) (type
+      (value-type (position 21:1 21:4) int)) (expr
+      (literal (position 21:19 21:20) 0))))
   (function (position 23:1 26:2) receiver (position 23:10 23:18) () (
     (return-type-desc (position 23:29 23:32)
       (value-type (position 23:29 23:32) xml)))

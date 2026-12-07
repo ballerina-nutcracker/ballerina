@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 41:1 41:36) l (position 41:25 41:26) (type
-    (user-defined-type (position 41:10 41:24) SimpleListener (position 41:10 41:24))))
-  (variable (position 41:29 41:35) $moduleListeners (position <built-in>))
+  (var-def (position 41:1 41:36)
+    (variable (position 41:1 41:36) l (position 41:25 41:26) (type
+      (user-defined-type (position 41:10 41:24) SimpleListener (position 41:10 41:24)))))
+  (var-def (position 41:29 41:35)
+    (variable (position 41:29 41:35) $moduleListeners (position <built-in>)))
   (class-definition (position 17:1 39:2) SimpleListener (position 17:7 17:21)
     (function (position 18:5 20:6) init (position 18:14 18:18) () (
       (return-type-desc (position 18:29 18:35)

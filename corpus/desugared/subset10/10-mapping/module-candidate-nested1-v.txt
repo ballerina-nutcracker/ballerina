@@ -1,14 +1,16 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 35:1 35:32) g (position 35:9 35:10) (type
-    (array-type (position 35:1 35:8)
-      (union-type (position 35:2 35:5)
-        (user-defined-type (position 35:2 35:3) A (position 35:2 35:3))
-        (user-defined-type (position 35:4 35:5) B (position 35:4 35:5))) dimensions: 1 ([]))))
-  (variable (position 37:1 37:20) h (position 37:5 37:6) (type
-    (union-type (position 37:1 37:4)
-      (user-defined-type (position 37:1 37:2) C (position 37:1 37:2))
-      (user-defined-type (position 37:3 37:4) D (position 37:3 37:4)))))
+  (var-def (position 35:1 35:32)
+    (variable (position 35:1 35:32) g (position 35:9 35:10) (type
+      (array-type (position 35:1 35:8)
+        (union-type (position 35:2 35:5)
+          (user-defined-type (position 35:2 35:3) A (position 35:2 35:3))
+          (user-defined-type (position 35:4 35:5) B (position 35:4 35:5))) dimensions: 1 ([])))))
+  (var-def (position 37:1 37:20)
+    (variable (position 37:1 37:20) h (position 37:5 37:6) (type
+      (union-type (position 37:1 37:4)
+        (user-defined-type (position 37:1 37:2) C (position 37:1 37:2))
+        (user-defined-type (position 37:3 37:4) D (position 37:3 37:4))))))
   (type-definition (position 19:1 21:4) A (position 19:6 19:7)
     (record-type (position 19:8 21:3)
       (field (position 20:5 20:11) x

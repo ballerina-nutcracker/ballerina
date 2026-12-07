@@ -1,10 +1,11 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
-    (array-type (position 18:1 18:9)
-      (value-type (position 18:1 18:7) string) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 18:18 18:20))))
+  (var-def (position 18:1 18:21)
+    (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
+      (array-type (position 18:1 18:9)
+        (value-type (position 18:1 18:7) string) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 18:18 18:20)))))
   (class-definition (position 20:1 46:2) L (position 20:7 20:8)
     (variable (position 21:5 21:14) n (position 21:12 21:13) (type
       (value-type (position 21:5 21:11) string)))
@@ -77,9 +78,10 @@
           (error-type (position 38:38 38:43))
           (value-type (position 38:43 38:44) null))))
       (block-function-body (position 38:45 39:6))))
-  (variable (position 48:1 48:22) serviceCount (position 48:5 48:17) (type
-    (value-type (position 48:1 48:4) int)) (expr
-    (literal (position 48:20 48:21) 0)))
+  (var-def (position 48:1 48:22)
+    (variable (position 48:1 48:22) serviceCount (position 48:5 48:17) (type
+      (value-type (position 48:1 48:4) int)) (expr
+      (literal (position 48:20 48:21) 0))))
   (function (position 50:1 53:2) nextServiceId (position 50:10 50:23) () (
     (return-type-desc (position 50:34 50:37)
       (value-type (position 50:34 50:37) int)))

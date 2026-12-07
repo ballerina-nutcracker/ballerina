@@ -6,42 +6,44 @@
       (value-type (position 18:34 18:37) int)))
     (expr-function-body (position 18:38 18:44)
       (literal (position 18:41 18:43) 42)))
-  (const (position 20:1 20:75) A (position 20:48 20:49) (
-    (record-type (position 20:7 20:47)
-      (rest
-        (record-type (position 20:17 20:40)
-          (field (position 20:27 20:37) y
-            (value-type (position 20:27 20:30) int)
-            (literal (position 20:35 20:36) 2)))))) (
-    (mapping-constructor-expr (position 20:52 20:74)
-      (key-value (position 20:53 20:60)
-        (key (position 20:53 20:56)
-          (literal (position 20:53 20:56) a))
-        (mapping-constructor-expr (position 20:58 20:60)))
-      (key-value (position 20:62 20:73)
-        (key (position 20:62 20:65)
-          (literal (position 20:62 20:65) b))
-        (mapping-constructor-expr (position 20:67 20:73)
-          (key-value (position 20:68 20:72)
-            (key (position 20:68 20:69)
-              (literal (position 20:68 20:69) y))
-            (literal (position 20:71 20:72) 5)))))))
-  (const (position 21:1 21:71) B (position 21:53 21:54) (
-    (record-type (position 21:7 21:52)
-      (rest
-        (record-type (position 21:17 21:45)
-          (field (position 21:27 21:42) y
-            (value-type (position 21:27 21:30) int)
-            (invocation (position 21:35 21:41) next (position 21:35 21:39) ())))))) (
-    (mapping-constructor-expr (position 21:57 21:70)
-      (key-value (position 21:58 21:69)
-        (key (position 21:58 21:61)
-          (literal (position 21:58 21:61) a))
-        (mapping-constructor-expr (position 21:63 21:69)
-          (key-value (position 21:64 21:68)
-            (key (position 21:64 21:65)
-              (literal (position 21:64 21:65) y))
-            (literal (position 21:67 21:68) 1)))))))
+  (var-def (position 20:1 20:75)
+    (const (position 20:1 20:75) A (position 20:48 20:49) (
+      (record-type (position 20:7 20:47)
+        (rest
+          (record-type (position 20:17 20:40)
+            (field (position 20:27 20:37) y
+              (value-type (position 20:27 20:30) int)
+              (literal (position 20:35 20:36) 2)))))) (
+      (mapping-constructor-expr (position 20:52 20:74)
+        (key-value (position 20:53 20:60)
+          (key (position 20:53 20:56)
+            (literal (position 20:53 20:56) a))
+          (mapping-constructor-expr (position 20:58 20:60)))
+        (key-value (position 20:62 20:73)
+          (key (position 20:62 20:65)
+            (literal (position 20:62 20:65) b))
+          (mapping-constructor-expr (position 20:67 20:73)
+            (key-value (position 20:68 20:72)
+              (key (position 20:68 20:69)
+                (literal (position 20:68 20:69) y))
+              (literal (position 20:71 20:72) 5))))))))
+  (var-def (position 21:1 21:71)
+    (const (position 21:1 21:71) B (position 21:53 21:54) (
+      (record-type (position 21:7 21:52)
+        (rest
+          (record-type (position 21:17 21:45)
+            (field (position 21:27 21:42) y
+              (value-type (position 21:27 21:30) int)
+              (invocation (position 21:35 21:41) next (position 21:35 21:39) ())))))) (
+      (mapping-constructor-expr (position 21:57 21:70)
+        (key-value (position 21:58 21:69)
+          (key (position 21:58 21:61)
+            (literal (position 21:58 21:61) a))
+          (mapping-constructor-expr (position 21:63 21:69)
+            (key-value (position 21:64 21:68)
+              (key (position 21:64 21:65)
+                (literal (position 21:64 21:65) y))
+              (literal (position 21:67 21:68) 1))))))))
   (function (position 23:1 23:61) isReadonly (position 23:10 23:20) (
     (variable (position 23:21 23:26) v (position 23:25 23:26) (type
       (value-type (position 23:21 23:24) any)))) (

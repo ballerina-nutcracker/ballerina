@@ -7,14 +7,16 @@
         (constrained-type (position 20:5 20:13)
           (builtin-ref-type (position 20:5 20:13) map)
           (value-type (position 20:9 20:12) int)))))
-  (variable (position 23:1 23:15) g (position 23:8 23:9) (type
-    (user-defined-type (position 23:1 23:7) Holder (position 23:1 23:7))) (expr
-    (mapping-constructor-expr (position 23:12 23:14))))
-  (variable (position 25:1 25:21) gm (position 25:13 25:15) (type
-    (constrained-type (position 25:1 25:12)
-      (builtin-ref-type (position 25:1 25:12) map)
-      (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11)))) (expr
-    (mapping-constructor-expr (position 25:18 25:20))))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) g (position 23:8 23:9) (type
+      (user-defined-type (position 23:1 23:7) Holder (position 23:1 23:7))) (expr
+      (mapping-constructor-expr (position 23:12 23:14)))))
+  (var-def (position 25:1 25:21)
+    (variable (position 25:1 25:21) gm (position 25:13 25:15) (type
+      (constrained-type (position 25:1 25:12)
+        (builtin-ref-type (position 25:1 25:12) map)
+        (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11)))) (expr
+      (mapping-constructor-expr (position 25:18 25:20)))))
   (function (position 27:1 33:2) main (position 27:17 27:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

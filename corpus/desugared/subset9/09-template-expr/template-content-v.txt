@@ -1,8 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (variable (position 19:1 19:43) XML_VALUE (position 19:5 19:14) (type
-    (value-type (position 19:1 19:4) xml)))
+  (var-def (position 19:1 19:43)
+    (variable (position 19:1 19:43) XML_VALUE (position 19:5 19:14) (type
+      (value-type (position 19:1 19:4) xml))))
   (function (position 19:17 19:42) init (position <built-in>) () ()
     (block-function-body (position 19:17 19:42)
       (assignment (position 19:17 19:42)

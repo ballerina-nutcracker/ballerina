@@ -1,9 +1,11 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (const (position 19:1 19:15) c1 (position 19:7 19:9) () (
-    (literal (position 19:12 19:14) 43)))
-  (const (position 20:1 20:15) c2 (position 20:7 20:9) () (
-    (literal (position 20:12 20:14) 44)))
+  (var-def (position 19:1 19:15)
+    (const (position 19:1 19:15) c1 (position 19:7 19:9) () (
+      (literal (position 19:12 19:14) 43))))
+  (var-def (position 20:1 20:15)
+    (const (position 20:1 20:15) c2 (position 20:7 20:9) () (
+      (literal (position 20:12 20:14) 44))))
   (function (position 22:1 27:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

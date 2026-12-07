@@ -2,9 +2,10 @@
   (import-package (position 21:1 21:21) ballerina (position 21:8 21:18) io (position 21:18 21:20) (as io (position 21:18 21:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position 26:12 26:26) lang (position 26:12 26:26) array (position 26:12 26:26) (as lang.array (position 26:12 26:26)))
-  (variable (position 23:1 23:38) ports (position 23:20 23:25) (type
-    (array-type (position 23:14 23:19)
-      (value-type (position 23:14 23:17) int) dimensions: 1 ([]))))
+  (var-def (position 23:1 23:38)
+    (variable (position 23:1 23:38) ports (position 23:20 23:25) (type
+      (array-type (position 23:14 23:19)
+        (value-type (position 23:14 23:17) int) dimensions: 1 ([])))))
   (function (position 23:28 23:37) init (position <built-in>) () ()
     (block-function-body (position 23:28 23:37)
       (assignment (position 23:28 23:37)

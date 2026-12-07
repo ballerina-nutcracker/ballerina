@@ -2,8 +2,9 @@
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
   (import-package (position unknown) ballerina (position 171:16 171:54) lang (position 171:16 171:54) map (position 171:16 171:54) (as lang.map (position 171:16 171:54)))
   (import-package (position unknown) ballerina (position 85:16 85:30) lang (position 85:16 85:30) xml (position 85:16 85:30) (as lang.xml (position 85:16 85:30)))
-  (variable (position 70:1 70:21) visitNumber (position 70:5 70:16) (type
-    (value-type (position 70:1 70:4) int)))
+  (var-def (position 70:1 70:21)
+    (variable (position 70:1 70:21) visitNumber (position 70:5 70:16) (type
+      (value-type (position 70:1 70:4) int))))
   (function (position 70:19 70:20) init (position <built-in>) () ()
     (block-function-body (position 70:19 70:20)
       (assignment (position 70:19 70:20)

@@ -1,7 +1,8 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:22) offset (position 19:11 19:17) (type
-    (value-type (position 19:7 19:10) int)))
+  (var-def (position 19:1 19:22)
+    (variable (position 19:1 19:22) offset (position 19:11 19:17) (type
+      (value-type (position 19:7 19:10) int))))
   (function (position 19:20 19:21) init (position <built-in>) () ()
     (block-function-body (position 19:20 19:21)
       (assignment (position 19:20 19:21)

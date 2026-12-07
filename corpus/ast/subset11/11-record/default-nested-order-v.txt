@@ -16,9 +16,10 @@
       (field (position 24:5 24:14) a
         (user-defined-type (position 24:5 24:6) A (position 24:5 24:6))
         (mapping-constructor-expr (position 24:11 24:13)))))
-  (const (position 27:1 27:16) C (position 27:9 27:10) (
-    (user-defined-type (position 27:7 27:8) B (position 27:7 27:8))) (
-    (mapping-constructor-expr (position 27:13 27:15))))
+  (var-def (position 27:1 27:16)
+    (const (position 27:1 27:16) C (position 27:9 27:10) (
+      (user-defined-type (position 27:7 27:8) B (position 27:7 27:8))) (
+      (mapping-constructor-expr (position 27:13 27:15)))))
   (function (position 29:1 33:2) main (position 29:17 29:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -5,8 +5,9 @@
     (record-type (position 19:11 21:3)
       (field (position 20:5 20:17) name
         (value-type (position 20:5 20:11) string))))
-  (const (position 23:1 23:26) NAME (position 23:7 23:11) () (
-    (literal (position 23:14 23:25) fromConst)))
+  (var-def (position 23:1 23:26)
+    (const (position 23:1 23:26) NAME (position 23:7 23:11) () (
+      (literal (position 23:14 23:25) fromConst))))
   (annotation (position 25:1 25:37) ParamMarker (position 25:12 25:23)
     (attach-point parameter))
   (annotation (position 27:1 27:35) ReturnMarker (position 27:12 27:24)
@@ -42,25 +43,26 @@
               (binary-expr (position 36:95 36:100) +
                 (simple-var-ref (position 36:95 36:96) x (position 36:95 36:96))
                 (literal (position 36:99 36:100) 1))))))))
-  (variable (position 39:1 39:103) moduleFn (position 39:28 39:36) (type
-    (function-type (position 39:1 39:27) (
-      (function-type-param (position 39:11 39:14)
-        (value-type (position 39:11 39:14) int))) (
-      (value-type (position 39:24 39:27) int)))) (expr
-    (lambda (position 39:39 39:102)
-      (function (position 39:39 39:102) $anonFunc$_1 (position <built-in>) (
-        (variable (position 39:48 39:66) x (position 39:65 39:66) (type
-          (value-type (position 39:61 39:64) int))
-          (annotation-attachment (position 39:48 39:60) ParamMarker (position 39:49 39:60)
-            (literal (position 39:48 39:60) true)))) (
-        (return-type-desc (position 39:90 39:93)
-          (annotation-attachment (position 39:76 39:89) ReturnMarker (position 39:77 39:89)
-            (literal (position 39:76 39:89) true))
-          (value-type (position 39:90 39:93) int)))
-        (expr-function-body (position 39:94 39:102)
-          (binary-expr (position 39:97 39:102) +
-            (simple-var-ref (position 39:97 39:98) x (position 39:97 39:98))
-            (literal (position 39:101 39:102) 2)))))))
+  (var-def (position 39:1 39:103)
+    (variable (position 39:1 39:103) moduleFn (position 39:28 39:36) (type
+      (function-type (position 39:1 39:27) (
+        (function-type-param (position 39:11 39:14)
+          (value-type (position 39:11 39:14) int))) (
+        (value-type (position 39:24 39:27) int)))) (expr
+      (lambda (position 39:39 39:102)
+        (function (position 39:39 39:102) $anonFunc$_1 (position <built-in>) (
+          (variable (position 39:48 39:66) x (position 39:65 39:66) (type
+            (value-type (position 39:61 39:64) int))
+            (annotation-attachment (position 39:48 39:60) ParamMarker (position 39:49 39:60)
+              (literal (position 39:48 39:60) true)))) (
+          (return-type-desc (position 39:90 39:93)
+            (annotation-attachment (position 39:76 39:89) ReturnMarker (position 39:77 39:89)
+              (literal (position 39:76 39:89) true))
+            (value-type (position 39:90 39:93) int)))
+          (expr-function-body (position 39:94 39:102)
+            (binary-expr (position 39:97 39:102) +
+              (simple-var-ref (position 39:97 39:98) x (position 39:97 39:98))
+              (literal (position 39:101 39:102) 2))))))))
   (function (position 41:1 43:2) apply (position 41:10 41:15) (
     (variable (position 41:16 41:108) fn (position 41:43 41:45) (type
       (function-type (position 41:16 41:42) (
@@ -89,8 +91,9 @@
       (return (position 42:5 42:18)
         (invocation (position 42:12 42:17) fn (position 42:12 42:14) (
           (literal (position 42:15 42:16) 1))))))
-  (const (position 45:1 45:30) LATE (position 45:7 45:11) () (
-    (literal (position 45:14 45:29) declaredLater)))
+  (var-def (position 45:1 45:30)
+    (const (position 45:1 45:30) LATE (position 45:7 45:11) () (
+      (literal (position 45:14 45:29) declaredLater))))
   (function (position 47:1 91:2) main (position 47:17 47:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

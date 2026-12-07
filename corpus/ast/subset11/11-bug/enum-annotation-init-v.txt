@@ -17,9 +17,10 @@
           (literal (position 23:16 23:38) annotation evaluated))))
       (return (position 24:5 24:14)
         (literal (position 24:12 24:13) 7))))
-  (const (position 29:5 29:20) READY (position 29:5 29:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 29:13 29:20) ready)))
+  (var-def (position 29:5 29:20)
+    (const (position 29:5 29:20) READY (position 29:5 29:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 29:13 29:20) ready))))
   (type-definition (position 28:1 30:2) Status (position 28:13 28:19) enum
     (annotation-attachment (position 27:1 27:25) info (position 27:2 27:6)
       (mapping-constructor-expr (position 27:7 27:25)

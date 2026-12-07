@@ -1,8 +1,10 @@
 (package (position unknown)
-  (variable (position 18:1 18:17) value (position 18:11 18:16) (type
-    (value-type (position 18:7 18:10) int)))
-  (variable (position 19:1 19:22) flag (position 19:9 19:13) (type
-    (value-type (position 19:1 19:8) boolean)))
+  (var-def (position 18:1 18:17)
+    (variable (position 18:1 18:17) value (position 18:11 18:16) (type
+      (value-type (position 18:7 18:10) int))))
+  (var-def (position 19:1 19:22)
+    (variable (position 19:1 19:22) flag (position 19:9 19:13) (type
+      (value-type (position 19:1 19:8) boolean))))
   (function (position 21:1 27:2) init (position 21:10 21:14) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

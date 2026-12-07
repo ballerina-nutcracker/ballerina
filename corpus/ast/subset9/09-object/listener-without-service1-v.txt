@@ -56,9 +56,10 @@
         (expression-stmt (position 34:9 34:40)
           (invocation (position 34:9 34:39) io (position 34:9 34:11) println (position 34:12 34:19) (
             (literal (position 34:20 34:38) listener started)))))))
-  (variable (position 44:1 44:43) l (position 44:32 44:33) (type
-    (user-defined-type (position 44:17 44:31) SimpleListener (position 44:17 44:31))) (expr
-    (new (position 44:36 44:42) ())))
+  (var-def (position 44:1 44:43)
+    (variable (position 44:1 44:43) l (position 44:32 44:33) (type
+      (user-defined-type (position 44:17 44:31) SimpleListener (position 44:17 44:31))) (expr
+      (new (position 44:36 44:42) ()))))
   (function (position 46:1 47:2) main (position 46:17 46:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -1,36 +1,37 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 20:1 23:8) sums (position 20:7 20:11) (type
-    (array-type (position 20:1 20:6)
-      (value-type (position 20:1 20:4) int) dimensions: 1 ([]))) (expr
-    (query-expr (position 20:14 23:7)
-      (from-clause (position 20:14 20:49)
-        (var-def (position 20:19 20:29)
-          (variable (position 20:19 20:29) $bp$0 (position 20:23 20:29))
-          (list-binding-pattern (position 20:23 20:29)
-            (capture-binding-pattern (position 20:24 20:25)
-              (variable (position 20:24 20:25) a (position 20:24 20:25)))
-            (capture-binding-pattern (position 20:27 20:28)
-              (variable (position 20:27 20:28) b (position 20:27 20:28)))))
-        (list-constructor-expr (position 20:33 20:49)
-          (list-constructor-expr (position 20:34 20:40)
-            (literal (position 20:35 20:36) 1)
-            (literal (position 20:38 20:39) 2))
-          (list-constructor-expr (position 20:42 20:48)
-            (literal (position 20:43 20:44) 3)
-            (literal (position 20:46 20:47) 4))))
-      (select-clause (position 21:5 23:7)
-        (invocation (position 21:12 23:7) call (position 21:12 21:16) (
-          (lambda (position 21:17 23:6)
-            (function (position 21:17 23:6) $anonFunc$_0 (position <built-in>) () (
-              (return-type-desc (position 21:36 21:39)
-                (value-type (position 21:36 21:39) int)))
-              (block-function-body (position 21:40 23:6)
-                (return (position 22:9 22:22)
-                  (binary-expr (position 22:16 22:21) +
-                    (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
-                    (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21)))))))))))))
+  (var-def (position 20:1 23:8)
+    (variable (position 20:1 23:8) sums (position 20:7 20:11) (type
+      (array-type (position 20:1 20:6)
+        (value-type (position 20:1 20:4) int) dimensions: 1 ([]))) (expr
+      (query-expr (position 20:14 23:7)
+        (from-clause (position 20:14 20:49)
+          (var-def (position 20:19 20:29)
+            (variable (position 20:19 20:29) $bp$0 (position 20:23 20:29))
+            (list-binding-pattern (position 20:23 20:29)
+              (capture-binding-pattern (position 20:24 20:25)
+                (variable (position 20:24 20:25) a (position 20:24 20:25)))
+              (capture-binding-pattern (position 20:27 20:28)
+                (variable (position 20:27 20:28) b (position 20:27 20:28)))))
+          (list-constructor-expr (position 20:33 20:49)
+            (list-constructor-expr (position 20:34 20:40)
+              (literal (position 20:35 20:36) 1)
+              (literal (position 20:38 20:39) 2))
+            (list-constructor-expr (position 20:42 20:48)
+              (literal (position 20:43 20:44) 3)
+              (literal (position 20:46 20:47) 4))))
+        (select-clause (position 21:5 23:7)
+          (invocation (position 21:12 23:7) call (position 21:12 21:16) (
+            (lambda (position 21:17 23:6)
+              (function (position 21:17 23:6) $anonFunc$_0 (position <built-in>) () (
+                (return-type-desc (position 21:36 21:39)
+                  (value-type (position 21:36 21:39) int)))
+                (block-function-body (position 21:40 23:6)
+                  (return (position 22:9 22:22)
+                    (binary-expr (position 22:16 22:21) +
+                      (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+                      (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))))))))))))
   (function (position 25:1 27:2) call (position 25:10 25:14) (
     (variable (position 25:15 25:40) f (position 25:39 25:40) (type
       (function-type (position 25:15 25:38) () (

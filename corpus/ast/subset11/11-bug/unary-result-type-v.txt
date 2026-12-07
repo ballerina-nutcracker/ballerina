@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:18) B (position 19:12 19:13) (
-    (value-type (position 19:7 19:11) byte)) (
-    (literal (position 19:16 19:17) 5)))
+  (var-def (position 19:1 19:18)
+    (const (position 19:1 19:18) B (position 19:12 19:13) (
+      (value-type (position 19:7 19:11) byte)) (
+      (literal (position 19:16 19:17) 5))))
   (function (position 21:1 47:2) main (position 21:17 21:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -383,6 +383,10 @@ func GenBir(ctx *compilerctx.CompilerContext, ast *ast.BLangPackage) *bir.BIRPac
 	birPkg.GlobalVars = make(map[string]bir.BIRGlobalVariableDcl)
 	globalVarSpan := span.StartChild("Global Variables", "")
 	for _, globalVar := range ast.GlobalVars {
+		if globalVar.Pattern != nil {
+			ctx.InternalError("binding pattern was not desugared", globalVar.GetPosition())
+			return nil
+		}
 		addGlobalVar(birPkg, transformGlobalVariableDcl(genCtx, globalVar.Var))
 	}
 	globalVarSpan.End()

@@ -1,44 +1,48 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:29) C (position 19:16 19:17) (
-    (constrained-type (position 19:7 19:15)
-      (builtin-ref-type (position 19:7 19:15) map)
-      (value-type (position 19:11 19:14) int))) (
-    (mapping-constructor-expr (position 19:20 19:28)
-      (key-value (position 19:21 19:27)
-        (key (position 19:21 19:24)
-          (literal (position 19:21 19:24) a))
-        (literal (position 19:26 19:27) 1)))))
-  (const (position 20:1 20:35) D (position 20:16 20:17) (
-    (constrained-type (position 20:7 20:15)
-      (builtin-ref-type (position 20:7 20:15) map)
-      (value-type (position 20:11 20:14) int))) (
-    (mapping-constructor-expr (position 20:20 20:34)
-      (mapping-spread-field (position 20:21 20:25)
-        (simple-var-ref (position 20:24 20:25) C (position 20:24 20:25)))
-      (key-value (position 20:27 20:33)
-        (key (position 20:27 20:30)
-          (literal (position 20:27 20:30) b))
-        (literal (position 20:32 20:33) 2)))))
+  (var-def (position 19:1 19:29)
+    (const (position 19:1 19:29) C (position 19:16 19:17) (
+      (constrained-type (position 19:7 19:15)
+        (builtin-ref-type (position 19:7 19:15) map)
+        (value-type (position 19:11 19:14) int))) (
+      (mapping-constructor-expr (position 19:20 19:28)
+        (key-value (position 19:21 19:27)
+          (key (position 19:21 19:24)
+            (literal (position 19:21 19:24) a))
+          (literal (position 19:26 19:27) 1))))))
+  (var-def (position 20:1 20:35)
+    (const (position 20:1 20:35) D (position 20:16 20:17) (
+      (constrained-type (position 20:7 20:15)
+        (builtin-ref-type (position 20:7 20:15) map)
+        (value-type (position 20:11 20:14) int))) (
+      (mapping-constructor-expr (position 20:20 20:34)
+        (mapping-spread-field (position 20:21 20:25)
+          (simple-var-ref (position 20:24 20:25) C (position 20:24 20:25)))
+        (key-value (position 20:27 20:33)
+          (key (position 20:27 20:30)
+            (literal (position 20:27 20:30) b))
+          (literal (position 20:32 20:33) 2))))))
   (type-definition (position 22:1 24:4) Point (position 22:6 22:11)
     (record-type (position 22:12 24:3)
       (field (position 23:5 23:11) x
         (value-type (position 23:5 23:8) int))))
-  (const (position 26:1 26:29) ORIGIN (position 26:13 26:19) (
-    (user-defined-type (position 26:7 26:12) Point (position 26:7 26:12))) (
-    (mapping-constructor-expr (position 26:22 26:28)
-      (key-value (position 26:23 26:27)
-        (key (position 26:23 26:24)
-          (literal (position 26:23 26:24) x))
-        (literal (position 26:26 26:27) 0)))))
-  (const (position 27:1 27:37) SPREAD (position 27:16 27:22) (
-    (constrained-type (position 27:7 27:15)
-      (builtin-ref-type (position 27:7 27:15) map)
-      (value-type (position 27:11 27:14) int))) (
-    (mapping-constructor-expr (position 27:25 27:36)
-      (mapping-spread-field (position 27:26 27:35)
-        (simple-var-ref (position 27:29 27:35) ORIGIN (position 27:29 27:35))))))
+  (var-def (position 26:1 26:29)
+    (const (position 26:1 26:29) ORIGIN (position 26:13 26:19) (
+      (user-defined-type (position 26:7 26:12) Point (position 26:7 26:12))) (
+      (mapping-constructor-expr (position 26:22 26:28)
+        (key-value (position 26:23 26:27)
+          (key (position 26:23 26:24)
+            (literal (position 26:23 26:24) x))
+          (literal (position 26:26 26:27) 0))))))
+  (var-def (position 27:1 27:37)
+    (const (position 27:1 27:37) SPREAD (position 27:16 27:22) (
+      (constrained-type (position 27:7 27:15)
+        (builtin-ref-type (position 27:7 27:15) map)
+        (value-type (position 27:11 27:14) int))) (
+      (mapping-constructor-expr (position 27:25 27:36)
+        (mapping-spread-field (position 27:26 27:35)
+          (simple-var-ref (position 27:29 27:35) ORIGIN (position 27:29 27:35)))))))
   (function (position 29:1 36:2) main (position 29:17 29:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

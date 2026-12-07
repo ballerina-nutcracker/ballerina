@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 25:1 25:15) count (position 25:5 25:10) (type
-    (value-type (position 25:1 25:4) int)))
-  (variable (position 26:1 26:28) lockGuard (position 26:14 26:23) (type
-    (value-type (position 26:10 26:13) int)))
+  (var-def (position 25:1 25:15)
+    (variable (position 25:1 25:15) count (position 25:5 25:10) (type
+      (value-type (position 25:1 25:4) int))))
+  (var-def (position 26:1 26:28)
+    (variable (position 26:1 26:28) lockGuard (position 26:14 26:23) (type
+      (value-type (position 26:10 26:13) int))))
   (class-definition (position 19:1 23:2) Counter (position 19:23 19:30)
     (function (position 19:1 23:2) init (position <built-in>) () ()
       (block-function-body (position 19:1 23:2)))

@@ -47,10 +47,10 @@ func Walk(v Visitor, node BLangNode) {
 			Walk(v, node.XmlnsList[i])
 		}
 		for i := range node.Constants {
-			Walk(v, node.Constants[i].Var)
+			Walk(v, node.Constants[i])
 		}
 		for i := range node.GlobalVars {
-			Walk(v, node.GlobalVars[i].Var)
+			Walk(v, node.GlobalVars[i])
 		}
 		for i := range node.Services {
 			Walk(v, node.Services[i])
@@ -76,7 +76,7 @@ func Walk(v Visitor, node BLangNode) {
 
 	case *BLangCompilationUnit:
 		for _, topLevelNode := range node.TopLevelNodes {
-			Walk(v, unwrapTopLevelNode(topLevelNode))
+			Walk(v, topLevelNode.(BLangNode))
 		}
 
 	case *BLangImportPackage:
@@ -1078,13 +1078,4 @@ func walkTypeDescriptor(v Visitor, td TypeDescriptor) {
 	if tdNode, ok := td.(BLangNode); ok {
 		Walk(v, tdNode)
 	}
-}
-
-// unwrapTopLevelNode returns the node to visit for a top-level node: the variable of a module
-// variable or constant definition, and the node itself otherwise.
-func unwrapTopLevelNode(node TopLevelNode) BLangNode {
-	if def, ok := node.(*BLangVariableDef); ok {
-		return def.Var
-	}
-	return node.(BLangNode)
 }

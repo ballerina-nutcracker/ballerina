@@ -19,12 +19,14 @@ public enum Colour { R, G = } // @error
 function useColour() returns Colour { return R; }
 -- ast --
 (package (position unknown)
-  (const (position 17:22 17:23) R (position 17:22 17:23) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 17:22 17:23) R)))
-  (const (position 17:25 17:29) G (position 17:25 17:27) enum-member (
-    (value-type (position <built-in>) string)) (
-    (simple-var-ref (position 17:29 17:29) (bad-identifier) (position 17:29 17:29))))
+  (var-def (position 17:22 17:23)
+    (const (position 17:22 17:23) R (position 17:22 17:23) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 17:22 17:23) R))))
+  (var-def (position 17:25 17:29)
+    (const (position 17:25 17:29) G (position 17:25 17:27) enum-member (
+      (value-type (position <built-in>) string)) (
+      (simple-var-ref (position 17:29 17:29) (bad-identifier) (position 17:29 17:29)))))
   (type-definition (position 1:1 18:1) Colour (position 17:13 17:20) enum
     (union-type (position 1:1 18:1)
       (user-defined-type (position 17:22 17:23) R (position 17:22 17:23))

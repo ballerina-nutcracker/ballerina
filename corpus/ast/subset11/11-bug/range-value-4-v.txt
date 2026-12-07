@@ -1,11 +1,12 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 23:1 23:42) range (position 23:26 23:31) (type
-    (user-defined-type (position 23:10 23:25) object (position 23:10 23:16) Iterable (position 23:17 23:25))) (expr
-    (binary-expr (position 23:34 23:41) ..<
-      (literal (position 23:34 23:35) 1)
-      (literal (position 23:40 23:41) 3))))
+  (var-def (position 23:1 23:42)
+    (variable (position 23:1 23:42) range (position 23:26 23:31) (type
+      (user-defined-type (position 23:10 23:25) object (position 23:10 23:16) Iterable (position 23:17 23:25))) (expr
+      (binary-expr (position 23:34 23:41) ..<
+        (literal (position 23:34 23:35) 1)
+        (literal (position 23:40 23:41) 3)))))
   (class-definition (position 25:1 37:2) Holder (position 25:16 25:22)
     (variable (position 26:5 26:31) r (position 26:29 26:30) (type
       (user-defined-type (position 26:13 26:28) object (position 26:13 26:19) Iterable (position 26:20 26:28))))

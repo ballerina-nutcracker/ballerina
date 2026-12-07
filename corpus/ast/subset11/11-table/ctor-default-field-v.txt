@@ -12,21 +12,22 @@
               (value-type (position 20:38 20:41) int)
               (literal (position 20:49 20:50) 7)))
           (key-specifier id)))))
-  (variable (position 23:1 23:89) modTable (position 23:62 23:70) (type
-    (table-type (position 23:1 23:61)
-      (record-type (position 23:7 23:52)
-        (field (position 23:17 23:33) id readonly
-          (value-type (position 23:26 23:29) int))
-        (field (position 23:34 23:49) s
-          (value-type (position 23:34 23:40) string)
-          (literal (position 23:45 23:48) m)))
-      (key-specifier id))) (expr
-    (table-constructor-expr (position 23:73 23:88)
-      (mapping-constructor-expr (position 23:80 23:87)
-        (key-value (position 23:81 23:86)
-          (key (position 23:81 23:83)
-            (literal (position 23:81 23:83) id))
-          (literal (position 23:85 23:86) 3))))))
+  (var-def (position 23:1 23:89)
+    (variable (position 23:1 23:89) modTable (position 23:62 23:70) (type
+      (table-type (position 23:1 23:61)
+        (record-type (position 23:7 23:52)
+          (field (position 23:17 23:33) id readonly
+            (value-type (position 23:26 23:29) int))
+          (field (position 23:34 23:49) s
+            (value-type (position 23:34 23:40) string)
+            (literal (position 23:45 23:48) m)))
+        (key-specifier id))) (expr
+      (table-constructor-expr (position 23:73 23:88)
+        (mapping-constructor-expr (position 23:80 23:87)
+          (key-value (position 23:81 23:86)
+            (key (position 23:81 23:83)
+              (literal (position 23:81 23:83) id))
+            (literal (position 23:85 23:86) 3)))))))
   (function (position 25:1 27:2) withDefault (position 25:10 25:21) (
     (variable (position 25:22 25:89) p (position 25:70 25:71) (type
       (table-type (position 25:22 25:69)

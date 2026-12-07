@@ -1,15 +1,18 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (variable (position 20:1 20:15) A (position 20:5 20:6) (expr
-    (binary-expr (position 20:9 20:14) +
-      (simple-var-ref (position 20:9 20:10) K (position 20:9 20:10))
-      (simple-var-ref (position 20:13 20:14) B (position 20:13 20:14)))))
-  (variable (position 21:1 21:11) B (position 21:5 21:6) (type
-    (value-type (position 21:1 21:4) int)) (expr
-    (literal (position 21:9 21:10) 1)))
-  (const (position 22:1 22:14) K (position 22:7 22:8) () (
-    (literal (position 22:11 22:13) 10)))
+  (var-def (position 20:1 20:15)
+    (variable (position 20:1 20:15) A (position 20:5 20:6) (expr
+      (binary-expr (position 20:9 20:14) +
+        (simple-var-ref (position 20:9 20:10) K (position 20:9 20:10))
+        (simple-var-ref (position 20:13 20:14) B (position 20:13 20:14))))))
+  (var-def (position 21:1 21:11)
+    (variable (position 21:1 21:11) B (position 21:5 21:6) (type
+      (value-type (position 21:1 21:4) int)) (expr
+      (literal (position 21:9 21:10) 1))))
+  (var-def (position 22:1 22:14)
+    (const (position 22:1 22:14) K (position 22:7 22:8) () (
+      (literal (position 22:11 22:13) 10))))
   (function (position 24:1 26:2) main (position 24:17 24:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

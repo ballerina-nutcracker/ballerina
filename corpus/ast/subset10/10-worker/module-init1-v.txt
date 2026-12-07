@@ -26,9 +26,10 @@
             (literal (position 24:14 24:15) 1))))
       (return (position 26:5 26:16)
         (simple-var-ref (position 26:12 26:15) acc (position 26:12 26:15)))))
-  (variable (position 29:1 29:32) moduleValue (position 29:11 29:22) (type
-    (value-type (position 29:7 29:10) int)) (expr
-    (invocation (position 29:25 29:31) spin (position 29:25 29:29) ())))
+  (var-def (position 29:1 29:32)
+    (variable (position 29:1 29:32) moduleValue (position 29:11 29:22) (type
+      (value-type (position 29:7 29:10) int)) (expr
+      (invocation (position 29:25 29:31) spin (position 29:25 29:29) ()))))
   (function (position 35:1 41:2) init (position 35:19 35:23) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

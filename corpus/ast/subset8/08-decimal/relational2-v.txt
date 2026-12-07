@@ -1,14 +1,17 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:24) x (position 19:15 19:16) (
-    (value-type (position 19:7 19:14) decimal)) (
-    (literal (position 19:19 19:23) 1.5d)))
-  (const (position 20:1 20:22) y (position 20:15 20:16) (
-    (value-type (position 20:7 20:14) decimal)) (
-    (literal (position 20:19 20:21) 3d)))
-  (const (position 21:1 21:14) z (position 21:7 21:8) () (
-    (literal (position 21:11 21:13) 3d)))
+  (var-def (position 19:1 19:24)
+    (const (position 19:1 19:24) x (position 19:15 19:16) (
+      (value-type (position 19:7 19:14) decimal)) (
+      (literal (position 19:19 19:23) 1.5d))))
+  (var-def (position 20:1 20:22)
+    (const (position 20:1 20:22) y (position 20:15 20:16) (
+      (value-type (position 20:7 20:14) decimal)) (
+      (literal (position 20:19 20:21) 3d))))
+  (var-def (position 21:1 21:14)
+    (const (position 21:1 21:14) z (position 21:7 21:8) () (
+      (literal (position 21:11 21:13) 3d))))
   (function (position 23:1 30:2) main (position 23:17 23:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

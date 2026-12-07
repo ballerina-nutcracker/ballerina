@@ -1,10 +1,11 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
-    (array-type (position 18:1 18:9)
-      (value-type (position 18:1 18:7) string) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 18:18 18:20))))
+  (var-def (position 18:1 18:21)
+    (variable (position 18:1 18:21) trace (position 18:10 18:15) (type
+      (array-type (position 18:1 18:9)
+        (value-type (position 18:1 18:7) string) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 18:18 18:20)))))
   (class-definition (position 20:1 46:2) L (position 20:7 20:8)
     (variable (position 21:5 21:14) n (position 21:12 21:13) (type
       (value-type (position 21:5 21:11) string)))
@@ -93,10 +94,11 @@
         (new (position 50:12 50:20)
           (user-defined-type (position 50:16 50:17) L (position 50:16 50:17)) (
           (simple-var-ref (position 50:18 50:19) n (position 50:18 50:19)))))))
-  (variable (position 53:1 53:40) declared (position 53:12 53:20) (type
-    (user-defined-type (position 53:10 53:11) L (position 53:10 53:11))) (expr
-    (new (position 53:23 53:39) (
-      (literal (position 53:28 53:38) declared)))))
+  (var-def (position 53:1 53:40)
+    (variable (position 53:1 53:40) declared (position 53:12 53:20) (type
+      (user-defined-type (position 53:10 53:11) L (position 53:10 53:11))) (expr
+      (new (position 53:23 53:39) (
+        (literal (position 53:28 53:38) declared))))))
   (service (position 55:1 59:2)
     (on
     (new (position 55:12 55:27)

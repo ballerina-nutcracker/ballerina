@@ -13,9 +13,10 @@
     (array-type (position 24:18 24:24)
       (user-defined-type (position 24:18 24:22) Info (position 24:18 24:22)) dimensions: 1 ([]))
     (attach-point type))
-  (variable (position 26:1 26:14) base (position 26:5 26:9) (type
-    (value-type (position 26:1 26:4) int)) (expr
-    (literal (position 26:12 26:13) 1)))
+  (var-def (position 26:1 26:14)
+    (variable (position 26:1 26:14) base (position 26:5 26:9) (type
+      (value-type (position 26:1 26:4) int)) (expr
+      (literal (position 26:12 26:13) 1))))
   (type-definition (position 28:1 30:18) Runtime (position 30:6 30:13)
     (annotation-attachment (position 28:1 28:20) infos (position 28:2 28:7)
       (mapping-constructor-expr (position 28:8 28:20)

@@ -9,40 +9,46 @@
     (record-type (position 23:8 25:3)
       (field (position 24:5 24:14) x
         (value-type (position 24:5 24:11) string))))
-  (variable (position 27:1 27:18) g1 (position 27:5 27:7) (type
-    (union-type (position 27:1 27:4)
-      (user-defined-type (position 27:1 27:2) A (position 27:1 27:2))
-      (user-defined-type (position 27:3 27:4) B (position 27:3 27:4)))) (expr
-    (mapping-constructor-expr (position 27:10 27:17)
-      (key-value (position 27:11 27:16)
-        (key (position 27:11 27:12)
-          (literal (position 27:11 27:12) x))
-        (simple-var-ref (position 27:14 27:16) s1 (position 27:14 27:16))))))
-  (variable (position 29:1 29:18) g2 (position 29:5 29:7) (type
-    (union-type (position 29:1 29:4)
-      (user-defined-type (position 29:1 29:2) A (position 29:1 29:2))
-      (user-defined-type (position 29:3 29:4) B (position 29:3 29:4)))) (expr
-    (mapping-constructor-expr (position 29:10 29:17)
-      (key-value (position 29:11 29:16)
-        (key (position 29:11 29:12)
-          (literal (position 29:11 29:12) x))
-        (simple-var-ref (position 29:14 29:16) s2 (position 29:14 29:16))))))
-  (variable (position 31:1 31:18) g3 (position 31:5 31:7) (type
-    (union-type (position 31:1 31:4)
-      (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
-      (user-defined-type (position 31:3 31:4) B (position 31:3 31:4)))) (expr
-    (mapping-constructor-expr (position 31:10 31:17)
-      (key-value (position 31:11 31:16)
-        (key (position 31:11 31:12)
-          (literal (position 31:11 31:12) x))
-        (simple-var-ref (position 31:14 31:16) S3 (position 31:14 31:16))))))
-  (variable (position 33:1 33:17) s1 (position 33:8 33:10) (type
-    (value-type (position 33:1 33:7) string)) (expr
-    (literal (position 33:13 33:16) s)))
-  (variable (position 35:1 35:12) s2 (position 35:5 35:7) (expr
-    (literal (position 35:10 35:11) 1)))
-  (const (position 37:1 37:16) S3 (position 37:7 37:9) () (
-    (literal (position 37:12 37:15) c)))
+  (var-def (position 27:1 27:18)
+    (variable (position 27:1 27:18) g1 (position 27:5 27:7) (type
+      (union-type (position 27:1 27:4)
+        (user-defined-type (position 27:1 27:2) A (position 27:1 27:2))
+        (user-defined-type (position 27:3 27:4) B (position 27:3 27:4)))) (expr
+      (mapping-constructor-expr (position 27:10 27:17)
+        (key-value (position 27:11 27:16)
+          (key (position 27:11 27:12)
+            (literal (position 27:11 27:12) x))
+          (simple-var-ref (position 27:14 27:16) s1 (position 27:14 27:16)))))))
+  (var-def (position 29:1 29:18)
+    (variable (position 29:1 29:18) g2 (position 29:5 29:7) (type
+      (union-type (position 29:1 29:4)
+        (user-defined-type (position 29:1 29:2) A (position 29:1 29:2))
+        (user-defined-type (position 29:3 29:4) B (position 29:3 29:4)))) (expr
+      (mapping-constructor-expr (position 29:10 29:17)
+        (key-value (position 29:11 29:16)
+          (key (position 29:11 29:12)
+            (literal (position 29:11 29:12) x))
+          (simple-var-ref (position 29:14 29:16) s2 (position 29:14 29:16)))))))
+  (var-def (position 31:1 31:18)
+    (variable (position 31:1 31:18) g3 (position 31:5 31:7) (type
+      (union-type (position 31:1 31:4)
+        (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
+        (user-defined-type (position 31:3 31:4) B (position 31:3 31:4)))) (expr
+      (mapping-constructor-expr (position 31:10 31:17)
+        (key-value (position 31:11 31:16)
+          (key (position 31:11 31:12)
+            (literal (position 31:11 31:12) x))
+          (simple-var-ref (position 31:14 31:16) S3 (position 31:14 31:16)))))))
+  (var-def (position 33:1 33:17)
+    (variable (position 33:1 33:17) s1 (position 33:8 33:10) (type
+      (value-type (position 33:1 33:7) string)) (expr
+      (literal (position 33:13 33:16) s))))
+  (var-def (position 35:1 35:12)
+    (variable (position 35:1 35:12) s2 (position 35:5 35:7) (expr
+      (literal (position 35:10 35:11) 1))))
+  (var-def (position 37:1 37:16)
+    (const (position 37:1 37:16) S3 (position 37:7 37:9) () (
+      (literal (position 37:12 37:15) c))))
   (function (position 39:1 43:2) main (position 39:17 39:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

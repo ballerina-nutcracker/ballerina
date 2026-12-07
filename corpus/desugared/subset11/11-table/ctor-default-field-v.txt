@@ -1,14 +1,15 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 23:1 23:89) modTable (position 23:62 23:70) (type
-    (table-type (position 23:1 23:61)
-      (record-type (position 23:7 23:52)
-        (field (position 23:17 23:33) id readonly
-          (value-type (position 23:26 23:29) int))
-        (field (position 23:34 23:49) s
-          (value-type (position 23:34 23:40) string)
-          (literal (position 23:45 23:48) m)))
-      (key-specifier id))))
+  (var-def (position 23:1 23:89)
+    (variable (position 23:1 23:89) modTable (position 23:62 23:70) (type
+      (table-type (position 23:1 23:61)
+        (record-type (position 23:7 23:52)
+          (field (position 23:17 23:33) id readonly
+            (value-type (position 23:26 23:29) int))
+          (field (position 23:34 23:49) s
+            (value-type (position 23:34 23:40) string)
+            (literal (position 23:45 23:48) m)))
+        (key-specifier id)))))
   (type-definition (position 19:1 21:4) Outer (position 19:6 19:11)
     (record-type (position 19:12 21:3)
       (field (position 20:5 20:66) t

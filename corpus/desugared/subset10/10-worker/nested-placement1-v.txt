@@ -1,9 +1,10 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (variable (position 22:1 27:3) moduleLevel (position 22:25 22:36) (type
-    (function-type (position 22:1 22:24) () (
-      (value-type (position 22:21 22:24) int)))))
+  (var-def (position 22:1 27:3)
+    (variable (position 22:1 27:3) moduleLevel (position 22:25 22:36) (type
+      (function-type (position 22:1 22:24) () (
+        (value-type (position 22:21 22:24) int))))))
   (class-definition (position 38:1 50:2) Holder (position 38:7 38:13)
     (variable (position 39:5 44:7) make (position 39:29 39:33) (type
       (function-type (position 39:5 39:28) () (

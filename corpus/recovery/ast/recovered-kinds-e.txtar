@@ -41,12 +41,14 @@ public function main() {
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (bad-top-level import (position 1:1 18:1) (tokens ("import" 17:1 17:7) ("/" 17:17 17:18) (";" 17:18 17:19)))
-  (const (position 18:1 19:1) (bad-identifier) (position 18:11 18:11) (
-    (value-type (position 18:7 18:11) int)) (
-    (literal (position 18:13 18:14) 1)))
-  (variable (position 19:1 20:1) broken (position 19:14 19:21) (type
-    (user-defined-type (position 19:10 19:14) Foo (position 19:10 19:14))) (expr
-    (simple-var-ref (position 19:23 19:23) (bad-identifier) (position 19:23 19:23))))
+  (var-def (position 18:1 19:1)
+    (const (position 18:1 19:1) (bad-identifier) (position 18:11 18:11) (
+      (value-type (position 18:7 18:11) int)) (
+      (literal (position 18:13 18:14) 1))))
+  (var-def (position 19:1 20:1)
+    (variable (position 19:1 20:1) broken (position 19:14 19:21) (type
+      (user-defined-type (position 19:10 19:14) Foo (position 19:10 19:14))) (expr
+      (simple-var-ref (position 19:23 19:23) (bad-identifier) (position 19:23 19:23)))))
   (annotation (position 20:1 21:1) (bad-identifier) (position 20:19 20:19)
     (value-type (position 20:12 20:19) string))
   (bad-top-level xml-namespace (position 21:1 22:1) (tokens ("xmlns" 21:1 21:6) ("as" 21:21 21:23) (";" 21:24 21:25)))

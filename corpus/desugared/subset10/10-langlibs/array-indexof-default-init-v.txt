@@ -1,13 +1,15 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 23:20 23:39) lang (position 23:20 23:39) array (position 23:20 23:39) (as lang.array (position 23:20 23:39)))
-  (variable (position 22:1 22:34) letters (position 22:7 22:14) (type
-    (array-type (position 22:1 22:6)
-      (value-type (position 22:1 22:4) int) dimensions: 1 ([]))))
-  (variable (position 23:1 23:40) moduleLevel (position 23:6 23:17) (type
-    (union-type (position 23:1 23:5)
-      (value-type (position 23:1 23:4) int)
-      (value-type (position 23:4 23:5) null))))
+  (var-def (position 22:1 22:34)
+    (variable (position 22:1 22:34) letters (position 22:7 22:14) (type
+      (array-type (position 22:1 22:6)
+        (value-type (position 22:1 22:4) int) dimensions: 1 ([])))))
+  (var-def (position 23:1 23:40)
+    (variable (position 23:1 23:40) moduleLevel (position 23:6 23:17) (type
+      (union-type (position 23:1 23:5)
+        (value-type (position 23:1 23:4) int)
+        (value-type (position 23:4 23:5) null)))))
   (function (position 22:17 22:33) init (position <built-in>) () ()
     (block-function-body (position 22:17 22:33)
       (assignment (position 22:17 22:33)

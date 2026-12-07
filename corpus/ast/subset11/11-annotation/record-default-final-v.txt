@@ -12,9 +12,10 @@
   (annotation (position 23:1 23:35) codeAnnot (position 23:17 23:26)
     (user-defined-type (position 23:12 23:16) Code (position 23:12 23:16))
     (attach-point type))
-  (variable (position 25:1 25:26) FINAL_CODE (position 25:11 25:21) (type
-    (value-type (position 25:7 25:10) int)) (expr
-    (literal (position 25:24 25:25) 9)))
+  (var-def (position 25:1 25:26)
+    (variable (position 25:1 25:26) FINAL_CODE (position 25:11 25:21) (type
+      (value-type (position 25:7 25:10) int)) (expr
+      (literal (position 25:24 25:25) 9))))
   (type-definition (position 27:1 28:22) FinalTarget (position 28:6 28:17)
     (annotation-attachment (position 27:1 27:31) codeAnnot (position 27:2 27:11)
       (mapping-constructor-expr (position 27:12 27:31)

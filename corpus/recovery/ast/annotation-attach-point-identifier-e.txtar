@@ -21,8 +21,9 @@ annotation A on foo bar; // @error
 (package-id $anon . 0.0.0)
   (annotation (position 1:1 17:21) A (position 17:12 17:14)
     (attach-point type))
-  (variable (position 17:21 18:1) (bad-identifier) (position 17:24 17:24) (type
-    (user-defined-type (position 17:21 17:24) bar (position 17:21 17:24)))))
+  (var-def (position 17:21 18:1)
+    (variable (position 17:21 18:1) (bad-identifier) (position 17:24 17:24) (type
+      (user-defined-type (position 17:21 17:24) bar (position 17:21 17:24))))))
 -- stderr --
 error[SYNTAX_ERROR]: invalid token
   --> annotation-attach-point-identifier-e.bal:17:17
