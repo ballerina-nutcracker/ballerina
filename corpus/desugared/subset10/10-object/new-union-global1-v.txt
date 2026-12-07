@@ -1,11 +1,13 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 35:1 35:52) box (position 35:18 35:21) (type
-    (union-type (position 35:1 35:17)
-      (user-defined-type (position 35:1 35:7) IntBox (position 35:1 35:7))
-      (user-defined-type (position 35:8 35:17) StringBox (position 35:8 35:17)))))
-  (variable (position 37:1 37:15) later (position 37:5 37:10) (type
-    (value-type (position 37:1 37:4) int)))
+  (var-def (position 35:1 35:52)
+    (variable (position 35:1 35:52) box (position 35:18 35:21) (type
+      (union-type (position 35:1 35:17)
+        (user-defined-type (position 35:1 35:7) IntBox (position 35:1 35:7))
+        (user-defined-type (position 35:8 35:17) StringBox (position 35:8 35:17))))))
+  (var-def (position 37:1 37:15)
+    (variable (position 37:1 37:15) later (position 37:5 37:10) (type
+      (value-type (position 37:1 37:4) int))))
   (type-definition (position 39:1 39:16) Count (position 39:6 39:11)
     (value-type (position 39:12 39:15) int))
   (class-definition (position 18:1 24:2) IntBox (position 18:7 18:13)

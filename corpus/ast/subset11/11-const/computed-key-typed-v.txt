@@ -1,8 +1,9 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:15) S (position 19:7 19:8) () (
-    (literal (position 19:11 19:14) s)))
+  (var-def (position 19:1 19:15)
+    (const (position 19:1 19:15) S (position 19:7 19:8) () (
+      (literal (position 19:11 19:14) s))))
   (type-definition (position 21:1 24:4) R (position 21:6 21:7)
     (record-type (position 21:8 24:3)
       (field (position 22:5 22:11) a
@@ -31,35 +32,38 @@
       (field (position 39:5 39:15) b
         (value-type (position 39:5 39:8) int)
         (literal (position 39:13 39:14) 6))))
-  (const (position 43:1 43:30) X (position 43:9 43:10) (
-    (user-defined-type (position 43:7 43:8) R (position 43:7 43:8))) (
-    (mapping-constructor-expr (position 43:13 43:29)
-      (key-value (position 43:14 43:18)
-        (key (position 43:14 43:15)
-          (literal (position 43:14 43:15) a))
-        (literal (position 43:17 43:18) 1))
-      (computed-key-value (position 43:20 43:28)
-        (key (position 43:21 43:22)
-          (simple-var-ref (position 43:21 43:22) S (position 43:21 43:22)))
-        (literal (position 43:25 43:28) t)))))
-  (const (position 45:1 45:24) Y (position 45:9 45:10) (
-    (user-defined-type (position 45:7 45:8) D (position 45:7 45:8))) (
-    (mapping-constructor-expr (position 45:13 45:23)
-      (computed-key-value (position 45:14 45:22)
-        (key (position 45:15 45:18)
-          (literal (position 45:15 45:18) a))
-        (literal (position 45:21 45:22) 1)))))
-  (const (position 48:1 48:31) Z (position 48:10 48:11) (
-    (user-defined-type (position 48:7 48:9) AB (position 48:7 48:9))) (
-    (mapping-constructor-expr (position 48:14 48:30)
-      (key-value (position 48:15 48:19)
-        (key (position 48:15 48:16)
-          (literal (position 48:15 48:16) b))
-        (literal (position 48:18 48:19) 1))
-      (computed-key-value (position 48:21 48:29)
-        (key (position 48:22 48:25)
-          (literal (position 48:22 48:25) a))
-        (literal (position 48:28 48:29) 2)))))
+  (var-def (position 43:1 43:30)
+    (const (position 43:1 43:30) X (position 43:9 43:10) (
+      (user-defined-type (position 43:7 43:8) R (position 43:7 43:8))) (
+      (mapping-constructor-expr (position 43:13 43:29)
+        (key-value (position 43:14 43:18)
+          (key (position 43:14 43:15)
+            (literal (position 43:14 43:15) a))
+          (literal (position 43:17 43:18) 1))
+        (computed-key-value (position 43:20 43:28)
+          (key (position 43:21 43:22)
+            (simple-var-ref (position 43:21 43:22) S (position 43:21 43:22)))
+          (literal (position 43:25 43:28) t))))))
+  (var-def (position 45:1 45:24)
+    (const (position 45:1 45:24) Y (position 45:9 45:10) (
+      (user-defined-type (position 45:7 45:8) D (position 45:7 45:8))) (
+      (mapping-constructor-expr (position 45:13 45:23)
+        (computed-key-value (position 45:14 45:22)
+          (key (position 45:15 45:18)
+            (literal (position 45:15 45:18) a))
+          (literal (position 45:21 45:22) 1))))))
+  (var-def (position 48:1 48:31)
+    (const (position 48:1 48:31) Z (position 48:10 48:11) (
+      (user-defined-type (position 48:7 48:9) AB (position 48:7 48:9))) (
+      (mapping-constructor-expr (position 48:14 48:30)
+        (key-value (position 48:15 48:19)
+          (key (position 48:15 48:16)
+            (literal (position 48:15 48:16) b))
+          (literal (position 48:18 48:19) 1))
+        (computed-key-value (position 48:21 48:29)
+          (key (position 48:22 48:25)
+            (literal (position 48:22 48:25) a))
+          (literal (position 48:28 48:29) 2))))))
   (function (position 50:1 54:2) main (position 50:17 50:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

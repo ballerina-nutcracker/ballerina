@@ -7,48 +7,52 @@
         (array-type (position 19:5 19:11)
           (value-type (position 19:5 19:8) int) dimensions: 1 ([
           (literal (position 19:9 19:10) 2)])))))
-  (const (position 22:1 22:30) FLAT (position 22:16 22:20) (
-    (constrained-type (position 22:7 22:15)
-      (builtin-ref-type (position 22:7 22:15) map)
-      (value-type (position 22:11 22:14) int))) (
-    (mapping-constructor-expr (position 22:23 22:29)
-      (key-value (position 22:24 22:28)
-        (key (position 22:24 22:25)
-          (literal (position 22:24 22:25) a))
-        (literal (position 22:27 22:28) 1)))))
-  (const (position 23:1 23:42) NESTED (position 23:21 23:27) (
-    (constrained-type (position 23:7 23:20)
-      (builtin-ref-type (position 23:7 23:20) map)
-      (constrained-type (position 23:11 23:19)
-        (builtin-ref-type (position 23:11 23:19) map)
-        (value-type (position 23:15 23:18) int)))) (
-    (mapping-constructor-expr (position 23:30 23:41)
-      (key-value (position 23:31 23:40)
-        (key (position 23:31 23:32)
-          (literal (position 23:31 23:32) a))
-        (mapping-constructor-expr (position 23:34 23:40)
-          (key-value (position 23:35 23:39)
-            (key (position 23:35 23:36)
-              (literal (position 23:35 23:36) b))
-            (literal (position 23:38 23:39) 1)))))))
-  (const (position 24:1 24:40) LIST_FIELD (position 24:18 24:28) (
-    (constrained-type (position 24:7 24:17)
-      (builtin-ref-type (position 24:7 24:17) map)
-      (array-type (position 24:11 24:16)
-        (value-type (position 24:11 24:14) int) dimensions: 1 ([])))) (
-    (mapping-constructor-expr (position 24:31 24:39)
-      (key-value (position 24:32 24:38)
-        (key (position 24:32 24:33)
-          (literal (position 24:32 24:33) a))
-        (list-constructor-expr (position 24:35 24:38)
-          (literal (position 24:36 24:37) 1))))))
-  (const (position 25:1 25:26) FILLED (position 25:9 25:15) (
-    (user-defined-type (position 25:7 25:8) R (position 25:7 25:8))) (
-    (mapping-constructor-expr (position 25:18 25:25)
-      (key-value (position 25:19 25:24)
-        (key (position 25:19 25:20)
-          (literal (position 25:19 25:20) x))
-        (list-constructor-expr (position 25:22 25:24))))))
+  (var-def (position 22:1 22:30)
+    (const (position 22:1 22:30) FLAT (position 22:16 22:20) (
+      (constrained-type (position 22:7 22:15)
+        (builtin-ref-type (position 22:7 22:15) map)
+        (value-type (position 22:11 22:14) int))) (
+      (mapping-constructor-expr (position 22:23 22:29)
+        (key-value (position 22:24 22:28)
+          (key (position 22:24 22:25)
+            (literal (position 22:24 22:25) a))
+          (literal (position 22:27 22:28) 1))))))
+  (var-def (position 23:1 23:42)
+    (const (position 23:1 23:42) NESTED (position 23:21 23:27) (
+      (constrained-type (position 23:7 23:20)
+        (builtin-ref-type (position 23:7 23:20) map)
+        (constrained-type (position 23:11 23:19)
+          (builtin-ref-type (position 23:11 23:19) map)
+          (value-type (position 23:15 23:18) int)))) (
+      (mapping-constructor-expr (position 23:30 23:41)
+        (key-value (position 23:31 23:40)
+          (key (position 23:31 23:32)
+            (literal (position 23:31 23:32) a))
+          (mapping-constructor-expr (position 23:34 23:40)
+            (key-value (position 23:35 23:39)
+              (key (position 23:35 23:36)
+                (literal (position 23:35 23:36) b))
+              (literal (position 23:38 23:39) 1))))))))
+  (var-def (position 24:1 24:40)
+    (const (position 24:1 24:40) LIST_FIELD (position 24:18 24:28) (
+      (constrained-type (position 24:7 24:17)
+        (builtin-ref-type (position 24:7 24:17) map)
+        (array-type (position 24:11 24:16)
+          (value-type (position 24:11 24:14) int) dimensions: 1 ([])))) (
+      (mapping-constructor-expr (position 24:31 24:39)
+        (key-value (position 24:32 24:38)
+          (key (position 24:32 24:33)
+            (literal (position 24:32 24:33) a))
+          (list-constructor-expr (position 24:35 24:38)
+            (literal (position 24:36 24:37) 1)))))))
+  (var-def (position 25:1 25:26)
+    (const (position 25:1 25:26) FILLED (position 25:9 25:15) (
+      (user-defined-type (position 25:7 25:8) R (position 25:7 25:8))) (
+      (mapping-constructor-expr (position 25:18 25:25)
+        (key-value (position 25:19 25:24)
+          (key (position 25:19 25:20)
+            (literal (position 25:19 25:20) x))
+          (list-constructor-expr (position 25:22 25:24)))))))
   (function (position 27:1 37:2) main (position 27:17 27:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

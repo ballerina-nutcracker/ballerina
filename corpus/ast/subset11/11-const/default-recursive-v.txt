@@ -11,20 +11,22 @@
           (user-defined-type (position 20:5 20:9) Node (position 20:5 20:9))
           (value-type (position 20:9 20:10) null))
         (literal (position 20:18 20:20) <nil>))))
-  (const (position 23:1 23:19) A (position 23:12 23:13) (
-    (user-defined-type (position 23:7 23:11) Node (position 23:7 23:11))) (
-    (mapping-constructor-expr (position 23:16 23:18))))
-  (const (position 24:1 24:35) B (position 24:12 24:13) (
-    (user-defined-type (position 24:7 24:11) Node (position 24:7 24:11))) (
-    (mapping-constructor-expr (position 24:16 24:34)
-      (key-value (position 24:17 24:33)
-        (key (position 24:17 24:21)
-          (literal (position 24:17 24:21) next))
-        (mapping-constructor-expr (position 24:23 24:33)
-          (key-value (position 24:24 24:32)
-            (key (position 24:24 24:29)
-              (literal (position 24:24 24:29) value))
-            (literal (position 24:31 24:32) 2)))))))
+  (var-def (position 23:1 23:19)
+    (const (position 23:1 23:19) A (position 23:12 23:13) (
+      (user-defined-type (position 23:7 23:11) Node (position 23:7 23:11))) (
+      (mapping-constructor-expr (position 23:16 23:18)))))
+  (var-def (position 24:1 24:35)
+    (const (position 24:1 24:35) B (position 24:12 24:13) (
+      (user-defined-type (position 24:7 24:11) Node (position 24:7 24:11))) (
+      (mapping-constructor-expr (position 24:16 24:34)
+        (key-value (position 24:17 24:33)
+          (key (position 24:17 24:21)
+            (literal (position 24:17 24:21) next))
+          (mapping-constructor-expr (position 24:23 24:33)
+            (key-value (position 24:24 24:32)
+              (key (position 24:24 24:29)
+                (literal (position 24:24 24:29) value))
+              (literal (position 24:31 24:32) 2))))))))
   (function (position 26:1 30:2) main (position 26:17 26:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

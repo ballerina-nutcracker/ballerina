@@ -34,59 +34,66 @@
         (value-type (position 39:5 39:8) int))
       (field (position 40:5 40:12) y optional
         (value-type (position 40:5 40:8) int))))
-  (const (position 43:1 43:27) X (position 43:16 43:17) (
-    (constrained-type (position 43:7 43:15)
-      (builtin-ref-type (position 43:7 43:15) map)
-      (value-type (position 43:11 43:14) int))) (
-    (mapping-constructor-expr (position 43:20 43:26)
-      (key-value (position 43:21 43:25)
-        (key (position 43:21 43:22)
-          (literal (position 43:21 43:22) x))
-        (literal (position 43:24 43:25) 1)))))
-  (const (position 44:1 44:34) XY (position 44:16 44:18) (
-    (constrained-type (position 44:7 44:15)
-      (builtin-ref-type (position 44:7 44:15) map)
-      (value-type (position 44:11 44:14) int))) (
-    (mapping-constructor-expr (position 44:21 44:33)
-      (key-value (position 44:22 44:26)
-        (key (position 44:22 44:23)
-          (literal (position 44:22 44:23) x))
-        (literal (position 44:25 44:26) 1))
-      (key-value (position 44:28 44:32)
-        (key (position 44:28 44:29)
-          (literal (position 44:28 44:29) y))
-        (literal (position 44:31 44:32) 9)))))
-  (const (position 46:1 46:24) A (position 46:13 46:14) (
-    (user-defined-type (position 46:7 46:12) Const (position 46:7 46:12))) (
-    (mapping-constructor-expr (position 46:17 46:23)
-      (mapping-spread-field (position 46:18 46:22)
-        (simple-var-ref (position 46:21 46:22) X (position 46:21 46:22))))))
-  (const (position 47:1 47:25) B (position 47:13 47:14) (
-    (user-defined-type (position 47:7 47:12) Const (position 47:7 47:12))) (
-    (mapping-constructor-expr (position 47:17 47:24)
-      (mapping-spread-field (position 47:18 47:23)
-        (simple-var-ref (position 47:21 47:23) XY (position 47:21 47:23))))))
-  (const (position 48:1 48:27) C (position 48:15 48:16) (
-    (user-defined-type (position 48:7 48:14) Runtime (position 48:7 48:14))) (
-    (mapping-constructor-expr (position 48:19 48:26)
-      (mapping-spread-field (position 48:20 48:25)
-        (simple-var-ref (position 48:23 48:25) XY (position 48:23 48:25))))))
-  (const (position 49:1 49:32) D (position 49:15 49:16) (
-    (user-defined-type (position 49:7 49:14) Runtime (position 49:7 49:14))) (
-    (mapping-constructor-expr (position 49:19 49:31)
-      (mapping-spread-field (position 49:20 49:24)
-        (simple-var-ref (position 49:23 49:24) X (position 49:23 49:24)))
-      (key-value (position 49:26 49:30)
-        (key (position 49:26 49:27)
-          (literal (position 49:26 49:27) y))
-        (literal (position 49:29 49:30) 3)))))
-  (const (position 50:1 50:32) E (position 50:12 50:13) (
-    (user-defined-type (position 50:7 50:11) Open (position 50:7 50:11))) (
-    (mapping-constructor-expr (position 50:16 50:31)
-      (mapping-spread-field (position 50:17 50:30)
-        (type-conversion-expr (position 50:20 50:30)
-          (simple-var-ref (position 50:28 50:30) XY (position 50:28 50:30))
-          (user-defined-type (position 50:21 50:27) MaybeY (position 50:21 50:27)))))))
+  (var-def (position 43:1 43:27)
+    (const (position 43:1 43:27) X (position 43:16 43:17) (
+      (constrained-type (position 43:7 43:15)
+        (builtin-ref-type (position 43:7 43:15) map)
+        (value-type (position 43:11 43:14) int))) (
+      (mapping-constructor-expr (position 43:20 43:26)
+        (key-value (position 43:21 43:25)
+          (key (position 43:21 43:22)
+            (literal (position 43:21 43:22) x))
+          (literal (position 43:24 43:25) 1))))))
+  (var-def (position 44:1 44:34)
+    (const (position 44:1 44:34) XY (position 44:16 44:18) (
+      (constrained-type (position 44:7 44:15)
+        (builtin-ref-type (position 44:7 44:15) map)
+        (value-type (position 44:11 44:14) int))) (
+      (mapping-constructor-expr (position 44:21 44:33)
+        (key-value (position 44:22 44:26)
+          (key (position 44:22 44:23)
+            (literal (position 44:22 44:23) x))
+          (literal (position 44:25 44:26) 1))
+        (key-value (position 44:28 44:32)
+          (key (position 44:28 44:29)
+            (literal (position 44:28 44:29) y))
+          (literal (position 44:31 44:32) 9))))))
+  (var-def (position 46:1 46:24)
+    (const (position 46:1 46:24) A (position 46:13 46:14) (
+      (user-defined-type (position 46:7 46:12) Const (position 46:7 46:12))) (
+      (mapping-constructor-expr (position 46:17 46:23)
+        (mapping-spread-field (position 46:18 46:22)
+          (simple-var-ref (position 46:21 46:22) X (position 46:21 46:22)))))))
+  (var-def (position 47:1 47:25)
+    (const (position 47:1 47:25) B (position 47:13 47:14) (
+      (user-defined-type (position 47:7 47:12) Const (position 47:7 47:12))) (
+      (mapping-constructor-expr (position 47:17 47:24)
+        (mapping-spread-field (position 47:18 47:23)
+          (simple-var-ref (position 47:21 47:23) XY (position 47:21 47:23)))))))
+  (var-def (position 48:1 48:27)
+    (const (position 48:1 48:27) C (position 48:15 48:16) (
+      (user-defined-type (position 48:7 48:14) Runtime (position 48:7 48:14))) (
+      (mapping-constructor-expr (position 48:19 48:26)
+        (mapping-spread-field (position 48:20 48:25)
+          (simple-var-ref (position 48:23 48:25) XY (position 48:23 48:25)))))))
+  (var-def (position 49:1 49:32)
+    (const (position 49:1 49:32) D (position 49:15 49:16) (
+      (user-defined-type (position 49:7 49:14) Runtime (position 49:7 49:14))) (
+      (mapping-constructor-expr (position 49:19 49:31)
+        (mapping-spread-field (position 49:20 49:24)
+          (simple-var-ref (position 49:23 49:24) X (position 49:23 49:24)))
+        (key-value (position 49:26 49:30)
+          (key (position 49:26 49:27)
+            (literal (position 49:26 49:27) y))
+          (literal (position 49:29 49:30) 3))))))
+  (var-def (position 50:1 50:32)
+    (const (position 50:1 50:32) E (position 50:12 50:13) (
+      (user-defined-type (position 50:7 50:11) Open (position 50:7 50:11))) (
+      (mapping-constructor-expr (position 50:16 50:31)
+        (mapping-spread-field (position 50:17 50:30)
+          (type-conversion-expr (position 50:20 50:30)
+            (simple-var-ref (position 50:28 50:30) XY (position 50:28 50:30))
+            (user-defined-type (position 50:21 50:27) MaybeY (position 50:21 50:27))))))))
   (function (position 52:1 59:2) main (position 52:17 52:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

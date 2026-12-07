@@ -2,9 +2,11 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 55:1 55:36) l (position 55:25 55:26) (type
-    (user-defined-type (position 55:10 55:24) SimpleListener (position 55:10 55:24))))
-  (variable (position 55:29 55:35) $moduleListeners (position <built-in>))
+  (var-def (position 55:1 55:36)
+    (variable (position 55:1 55:36) l (position 55:25 55:26) (type
+      (user-defined-type (position 55:10 55:24) SimpleListener (position 55:10 55:24)))))
+  (var-def (position 55:29 55:35)
+    (variable (position 55:29 55:35) $moduleListeners (position <built-in>)))
   (type-definition (position 19:1 21:3) ConfigService (position 19:13 19:26)
     (object-type (position 19:27 21:2) isolated service
       (method-decl (position 20:5 20:33) getX () (

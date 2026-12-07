@@ -127,72 +127,100 @@
           (user-defined-type (position 98:5 98:12) SemType (position 98:5 98:12)) dimensions: 1 ([])))
       (field (position 99:5 99:18) rest
         (user-defined-type (position 99:5 99:12) SemType (position 99:5 99:12)))))
-  (const (position 102:1 102:28) UT_NIL (position 102:14 102:20) () (
-    (literal (position 102:23 102:27) 0)))
-  (const (position 103:1 103:32) UT_BOOLEAN (position 103:14 103:24) () (
-    (literal (position 103:27 103:31) 1)))
-  (const (position 105:1 105:32) UT_LIST_RO (position 105:14 105:24) () (
-    (literal (position 105:27 105:31) 2)))
-  (const (position 106:1 106:35) UT_MAPPING_RO (position 106:14 106:27) () (
-    (literal (position 106:30 106:34) 3)))
-  (const (position 107:1 107:33) UT_TABLE_RO (position 107:14 107:25) () (
-    (literal (position 107:28 107:32) 4)))
-  (const (position 108:1 108:31) UT_XML_RO (position 108:14 108:23) () (
-    (literal (position 108:26 108:30) 5)))
-  (const (position 109:1 109:34) UT_OBJECT_RO (position 109:14 109:26) () (
-    (literal (position 109:29 109:33) 6)))
-  (const (position 111:1 111:28) UT_INT (position 111:14 111:20) () (
-    (literal (position 111:23 111:27) 7)))
-  (const (position 112:1 112:30) UT_FLOAT (position 112:14 112:22) () (
-    (literal (position 112:25 112:29) 8)))
-  (const (position 113:1 113:32) UT_DECIMAL (position 113:14 113:24) () (
-    (literal (position 113:27 113:31) 9)))
-  (const (position 114:1 114:31) UT_STRING (position 114:14 114:23) () (
-    (literal (position 114:26 114:30) 10)))
-  (const (position 115:1 115:30) UT_ERROR (position 115:14 115:22) () (
-    (literal (position 115:25 115:29) 11)))
-  (const (position 116:1 116:33) UT_FUNCTION (position 116:14 116:25) () (
-    (literal (position 116:28 116:32) 12)))
-  (const (position 117:1 117:33) UT_TYPEDESC (position 117:14 117:25) () (
-    (literal (position 117:28 117:32) 13)))
-  (const (position 118:1 118:31) UT_HANDLE (position 118:14 118:23) () (
-    (literal (position 118:26 118:30) 14)))
-  (const (position 120:1 120:31) UT_FUTURE (position 120:14 120:23) () (
-    (literal (position 120:26 120:30) 16)))
-  (const (position 121:1 121:31) UT_STREAM (position 121:14 121:23) () (
-    (literal (position 121:26 121:30) 17)))
-  (const (position 123:1 123:32) UT_LIST_RW (position 123:14 123:24) () (
-    (literal (position 123:27 123:31) 18)))
-  (const (position 124:1 124:35) UT_MAPPING_RW (position 124:14 124:27) () (
-    (literal (position 124:30 124:34) 19)))
-  (const (position 125:1 125:33) UT_TABLE_RW (position 125:14 125:25) () (
-    (literal (position 125:28 125:32) 20)))
-  (const (position 126:1 126:31) UT_XML_RW (position 126:14 126:23) () (
-    (literal (position 126:26 126:30) 21)))
-  (const (position 127:1 127:34) UT_OBJECT_RW (position 127:14 127:26) () (
-    (literal (position 127:29 127:33) 22)))
-  (const (position 129:1 129:24) NEVER (position 129:14 129:19) () (
-    (literal (position 129:22 129:23) 0)))
-  (const (position 130:1 130:32) NIL (position 130:14 130:17) () (
-    (binary-expr (position 130:20 130:31) <<
-      (literal (position 130:20 130:21) 1)
-      (simple-var-ref (position 130:25 130:31) UT_NIL (position 130:25 130:31)))))
-  (const (position 131:1 131:36) FLOAT (position 131:14 131:19) () (
-    (binary-expr (position 131:22 131:35) <<
-      (literal (position 131:22 131:23) 1)
-      (simple-var-ref (position 131:27 131:35) UT_FLOAT (position 131:27 131:35)))))
-  (const (position 132:1 132:32) INT (position 132:14 132:17) () (
-    (binary-expr (position 132:20 132:31) <<
-      (literal (position 132:20 132:21) 1)
-      (simple-var-ref (position 132:25 132:31) UT_INT (position 132:25 132:31)))))
-  (const (position 133:1 133:38) STRING (position 133:14 133:20) () (
-    (binary-expr (position 133:23 133:37) <<
-      (literal (position 133:23 133:24) 1)
-      (simple-var-ref (position 133:28 133:37) UT_STRING (position 133:28 133:37)))))
-  (const (position 134:1 134:40) LIST_RW (position 134:14 134:21) () (
-    (binary-expr (position 134:24 134:39) <<
-      (literal (position 134:24 134:25) 1)
-      (simple-var-ref (position 134:29 134:39) UT_LIST_RW (position 134:29 134:39)))))
+  (var-def (position 102:1 102:28)
+    (const (position 102:1 102:28) UT_NIL (position 102:14 102:20) () (
+      (literal (position 102:23 102:27) 0))))
+  (var-def (position 103:1 103:32)
+    (const (position 103:1 103:32) UT_BOOLEAN (position 103:14 103:24) () (
+      (literal (position 103:27 103:31) 1))))
+  (var-def (position 105:1 105:32)
+    (const (position 105:1 105:32) UT_LIST_RO (position 105:14 105:24) () (
+      (literal (position 105:27 105:31) 2))))
+  (var-def (position 106:1 106:35)
+    (const (position 106:1 106:35) UT_MAPPING_RO (position 106:14 106:27) () (
+      (literal (position 106:30 106:34) 3))))
+  (var-def (position 107:1 107:33)
+    (const (position 107:1 107:33) UT_TABLE_RO (position 107:14 107:25) () (
+      (literal (position 107:28 107:32) 4))))
+  (var-def (position 108:1 108:31)
+    (const (position 108:1 108:31) UT_XML_RO (position 108:14 108:23) () (
+      (literal (position 108:26 108:30) 5))))
+  (var-def (position 109:1 109:34)
+    (const (position 109:1 109:34) UT_OBJECT_RO (position 109:14 109:26) () (
+      (literal (position 109:29 109:33) 6))))
+  (var-def (position 111:1 111:28)
+    (const (position 111:1 111:28) UT_INT (position 111:14 111:20) () (
+      (literal (position 111:23 111:27) 7))))
+  (var-def (position 112:1 112:30)
+    (const (position 112:1 112:30) UT_FLOAT (position 112:14 112:22) () (
+      (literal (position 112:25 112:29) 8))))
+  (var-def (position 113:1 113:32)
+    (const (position 113:1 113:32) UT_DECIMAL (position 113:14 113:24) () (
+      (literal (position 113:27 113:31) 9))))
+  (var-def (position 114:1 114:31)
+    (const (position 114:1 114:31) UT_STRING (position 114:14 114:23) () (
+      (literal (position 114:26 114:30) 10))))
+  (var-def (position 115:1 115:30)
+    (const (position 115:1 115:30) UT_ERROR (position 115:14 115:22) () (
+      (literal (position 115:25 115:29) 11))))
+  (var-def (position 116:1 116:33)
+    (const (position 116:1 116:33) UT_FUNCTION (position 116:14 116:25) () (
+      (literal (position 116:28 116:32) 12))))
+  (var-def (position 117:1 117:33)
+    (const (position 117:1 117:33) UT_TYPEDESC (position 117:14 117:25) () (
+      (literal (position 117:28 117:32) 13))))
+  (var-def (position 118:1 118:31)
+    (const (position 118:1 118:31) UT_HANDLE (position 118:14 118:23) () (
+      (literal (position 118:26 118:30) 14))))
+  (var-def (position 120:1 120:31)
+    (const (position 120:1 120:31) UT_FUTURE (position 120:14 120:23) () (
+      (literal (position 120:26 120:30) 16))))
+  (var-def (position 121:1 121:31)
+    (const (position 121:1 121:31) UT_STREAM (position 121:14 121:23) () (
+      (literal (position 121:26 121:30) 17))))
+  (var-def (position 123:1 123:32)
+    (const (position 123:1 123:32) UT_LIST_RW (position 123:14 123:24) () (
+      (literal (position 123:27 123:31) 18))))
+  (var-def (position 124:1 124:35)
+    (const (position 124:1 124:35) UT_MAPPING_RW (position 124:14 124:27) () (
+      (literal (position 124:30 124:34) 19))))
+  (var-def (position 125:1 125:33)
+    (const (position 125:1 125:33) UT_TABLE_RW (position 125:14 125:25) () (
+      (literal (position 125:28 125:32) 20))))
+  (var-def (position 126:1 126:31)
+    (const (position 126:1 126:31) UT_XML_RW (position 126:14 126:23) () (
+      (literal (position 126:26 126:30) 21))))
+  (var-def (position 127:1 127:34)
+    (const (position 127:1 127:34) UT_OBJECT_RW (position 127:14 127:26) () (
+      (literal (position 127:29 127:33) 22))))
+  (var-def (position 129:1 129:24)
+    (const (position 129:1 129:24) NEVER (position 129:14 129:19) () (
+      (literal (position 129:22 129:23) 0))))
+  (var-def (position 130:1 130:32)
+    (const (position 130:1 130:32) NIL (position 130:14 130:17) () (
+      (binary-expr (position 130:20 130:31) <<
+        (literal (position 130:20 130:21) 1)
+        (simple-var-ref (position 130:25 130:31) UT_NIL (position 130:25 130:31))))))
+  (var-def (position 131:1 131:36)
+    (const (position 131:1 131:36) FLOAT (position 131:14 131:19) () (
+      (binary-expr (position 131:22 131:35) <<
+        (literal (position 131:22 131:23) 1)
+        (simple-var-ref (position 131:27 131:35) UT_FLOAT (position 131:27 131:35))))))
+  (var-def (position 132:1 132:32)
+    (const (position 132:1 132:32) INT (position 132:14 132:17) () (
+      (binary-expr (position 132:20 132:31) <<
+        (literal (position 132:20 132:21) 1)
+        (simple-var-ref (position 132:25 132:31) UT_INT (position 132:25 132:31))))))
+  (var-def (position 133:1 133:38)
+    (const (position 133:1 133:38) STRING (position 133:14 133:20) () (
+      (binary-expr (position 133:23 133:37) <<
+        (literal (position 133:23 133:24) 1)
+        (simple-var-ref (position 133:28 133:37) UT_STRING (position 133:28 133:37))))))
+  (var-def (position 134:1 134:40)
+    (const (position 134:1 134:40) LIST_RW (position 134:14 134:21) () (
+      (binary-expr (position 134:24 134:39) <<
+        (literal (position 134:24 134:25) 1)
+        (simple-var-ref (position 134:29 134:39) UT_LIST_RW (position 134:29 134:39))))))
   (function (position 136:1 171:2) main (position 136:17 136:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

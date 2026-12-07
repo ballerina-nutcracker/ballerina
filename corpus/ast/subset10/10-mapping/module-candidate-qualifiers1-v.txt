@@ -9,24 +9,26 @@
     (record-type (position 23:8 25:3)
       (field (position 24:5 24:14) x
         (value-type (position 24:5 24:11) string))))
-  (variable (position 27:1 27:28) g1 (position 27:14 27:16) (type
-    (union-type (position 27:10 27:13)
-      (user-defined-type (position 27:10 27:11) A (position 27:10 27:11))
-      (user-defined-type (position 27:12 27:13) B (position 27:12 27:13)))) (expr
-    (mapping-constructor-expr (position 27:19 27:27)
-      (key-value (position 27:20 27:26)
-        (key (position 27:20 27:21)
-          (literal (position 27:20 27:21) x))
-        (literal (position 27:23 27:26) s)))))
-  (variable (position 29:1 29:23) g2 (position 29:11 29:13) (type
-    (union-type (position 29:7 29:10)
-      (user-defined-type (position 29:7 29:8) A (position 29:7 29:8))
-      (user-defined-type (position 29:9 29:10) B (position 29:9 29:10)))) (expr
-    (mapping-constructor-expr (position 29:16 29:22)
-      (key-value (position 29:17 29:21)
-        (key (position 29:17 29:18)
-          (literal (position 29:17 29:18) x))
-        (literal (position 29:20 29:21) 1)))))
+  (var-def (position 27:1 27:28)
+    (variable (position 27:1 27:28) g1 (position 27:14 27:16) (type
+      (union-type (position 27:10 27:13)
+        (user-defined-type (position 27:10 27:11) A (position 27:10 27:11))
+        (user-defined-type (position 27:12 27:13) B (position 27:12 27:13)))) (expr
+      (mapping-constructor-expr (position 27:19 27:27)
+        (key-value (position 27:20 27:26)
+          (key (position 27:20 27:21)
+            (literal (position 27:20 27:21) x))
+          (literal (position 27:23 27:26) s))))))
+  (var-def (position 29:1 29:23)
+    (variable (position 29:1 29:23) g2 (position 29:11 29:13) (type
+      (union-type (position 29:7 29:10)
+        (user-defined-type (position 29:7 29:8) A (position 29:7 29:8))
+        (user-defined-type (position 29:9 29:10) B (position 29:9 29:10)))) (expr
+      (mapping-constructor-expr (position 29:16 29:22)
+        (key-value (position 29:17 29:21)
+          (key (position 29:17 29:18)
+            (literal (position 29:17 29:18) x))
+          (literal (position 29:20 29:21) 1))))))
   (function (position 31:1 36:2) main (position 31:17 31:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

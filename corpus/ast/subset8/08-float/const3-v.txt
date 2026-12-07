@@ -1,46 +1,56 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (const (position 20:1 20:21) A (position 20:7 20:8) () (
-    (binary-expr (position 20:11 20:20) /
-      (literal (position 20:11 20:14) 0.0)
-      (literal (position 20:17 20:20) 0.0))))
-  (const (position 21:1 21:22) B (position 21:7 21:8) () (
-    (binary-expr (position 21:11 21:21) /
-      (unary-expr (position 21:11 21:15) -
-        (literal (position 21:12 21:15) 0.0))
-      (literal (position 21:18 21:21) 0.0))))
-  (const (position 22:1 22:21) C (position 22:7 22:8) () (
-    (binary-expr (position 22:11 22:20) /
-      (literal (position 22:11 22:14) 1.0)
-      (literal (position 22:17 22:20) 0.0))))
-  (const (position 23:1 23:22) D (position 23:7 23:8) () (
-    (binary-expr (position 23:11 23:21) /
-      (unary-expr (position 23:11 23:15) -
-        (literal (position 23:12 23:15) 1.0))
-      (literal (position 23:18 23:21) 0.0))))
-  (const (position 24:1 24:16) E (position 24:7 24:8) () (
-    (unary-expr (position 24:11 24:15) -
-      (literal (position 24:12 24:15) 0.0))))
-  (const (position 25:1 25:15) F (position 25:7 25:8) () (
-    (literal (position 25:11 25:14) 0.0)))
-  (const (position 26:1 26:20) G (position 26:7 26:8) () (
-    (binary-expr (position 26:11 26:19) *
-      (literal (position 26:11 26:14) 1.5)
-      (literal (position 26:17 26:19) 0f))))
-  (const (position 27:1 27:22) H (position 27:7 27:8) () (
-    (binary-expr (position 27:11 27:21) <=
-      (literal (position 27:11 27:14) 1.5)
-      (literal (position 27:18 27:21) 2.5))))
-  (const (position 28:1 28:22) I (position 28:7 28:8) () (
-    (binary-expr (position 28:11 28:21) >=
-      (literal (position 28:11 28:14) 1.5)
-      (literal (position 28:18 28:21) 2.5))))
-  (const (position 29:1 29:21) J (position 29:7 29:8) () (
-    (binary-expr (position 29:11 29:20) +
-      (unary-expr (position 29:11 29:15) -
-        (literal (position 29:12 29:15) 0.0))
-      (literal (position 29:18 29:20) 0f))))
+  (var-def (position 20:1 20:21)
+    (const (position 20:1 20:21) A (position 20:7 20:8) () (
+      (binary-expr (position 20:11 20:20) /
+        (literal (position 20:11 20:14) 0.0)
+        (literal (position 20:17 20:20) 0.0)))))
+  (var-def (position 21:1 21:22)
+    (const (position 21:1 21:22) B (position 21:7 21:8) () (
+      (binary-expr (position 21:11 21:21) /
+        (unary-expr (position 21:11 21:15) -
+          (literal (position 21:12 21:15) 0.0))
+        (literal (position 21:18 21:21) 0.0)))))
+  (var-def (position 22:1 22:21)
+    (const (position 22:1 22:21) C (position 22:7 22:8) () (
+      (binary-expr (position 22:11 22:20) /
+        (literal (position 22:11 22:14) 1.0)
+        (literal (position 22:17 22:20) 0.0)))))
+  (var-def (position 23:1 23:22)
+    (const (position 23:1 23:22) D (position 23:7 23:8) () (
+      (binary-expr (position 23:11 23:21) /
+        (unary-expr (position 23:11 23:15) -
+          (literal (position 23:12 23:15) 1.0))
+        (literal (position 23:18 23:21) 0.0)))))
+  (var-def (position 24:1 24:16)
+    (const (position 24:1 24:16) E (position 24:7 24:8) () (
+      (unary-expr (position 24:11 24:15) -
+        (literal (position 24:12 24:15) 0.0)))))
+  (var-def (position 25:1 25:15)
+    (const (position 25:1 25:15) F (position 25:7 25:8) () (
+      (literal (position 25:11 25:14) 0.0))))
+  (var-def (position 26:1 26:20)
+    (const (position 26:1 26:20) G (position 26:7 26:8) () (
+      (binary-expr (position 26:11 26:19) *
+        (literal (position 26:11 26:14) 1.5)
+        (literal (position 26:17 26:19) 0f)))))
+  (var-def (position 27:1 27:22)
+    (const (position 27:1 27:22) H (position 27:7 27:8) () (
+      (binary-expr (position 27:11 27:21) <=
+        (literal (position 27:11 27:14) 1.5)
+        (literal (position 27:18 27:21) 2.5)))))
+  (var-def (position 28:1 28:22)
+    (const (position 28:1 28:22) I (position 28:7 28:8) () (
+      (binary-expr (position 28:11 28:21) >=
+        (literal (position 28:11 28:14) 1.5)
+        (literal (position 28:18 28:21) 2.5)))))
+  (var-def (position 29:1 29:21)
+    (const (position 29:1 29:21) J (position 29:7 29:8) () (
+      (binary-expr (position 29:11 29:20) +
+        (unary-expr (position 29:11 29:15) -
+          (literal (position 29:12 29:15) 0.0))
+        (literal (position 29:18 29:20) 0f)))))
   (function (position 31:1 41:2) main (position 31:17 31:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

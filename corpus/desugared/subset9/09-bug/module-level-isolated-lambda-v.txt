@@ -1,7 +1,8 @@
 (package (position unknown)
-  (variable (position 17:1 19:3) moduleLevelLambda (position 17:34 17:51) (type
-    (function-type (position 17:10 17:33) () (
-      (value-type (position 17:30 17:33) int)))))
+  (var-def (position 17:1 19:3)
+    (variable (position 17:1 19:3) moduleLevelLambda (position 17:34 17:51) (type
+      (function-type (position 17:10 17:33) () (
+        (value-type (position 17:30 17:33) int))))))
   (function (position 17:54 19:2) init (position <built-in>) () ()
     (block-function-body (position 17:54 19:2)
       (assignment (position 17:54 19:2)

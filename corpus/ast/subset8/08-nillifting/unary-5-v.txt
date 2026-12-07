@@ -1,29 +1,33 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:17) base2 (position 19:6 19:11) (type
-    (union-type (position 19:1 19:5)
-      (value-type (position 19:1 19:4) int)
-      (value-type (position 19:4 19:5) null))) (expr
-    (literal (position 19:14 19:16) <nil>)))
-  (variable (position 20:1 20:17) x (position 20:6 20:7) (type
-    (union-type (position 20:1 20:5)
-      (value-type (position 20:1 20:4) int)
-      (value-type (position 20:4 20:5) null))) (expr
-    (unary-expr (position 20:10 20:16) +
-      (simple-var-ref (position 20:11 20:16) base2 (position 20:11 20:16)))))
-  (variable (position 21:1 21:17) y (position 21:6 21:7) (type
-    (union-type (position 21:1 21:5)
-      (value-type (position 21:1 21:4) int)
-      (value-type (position 21:4 21:5) null))) (expr
-    (unary-expr (position 21:10 21:16) -
-      (simple-var-ref (position 21:11 21:16) base2 (position 21:11 21:16)))))
-  (variable (position 22:1 22:17) z (position 22:6 22:7) (type
-    (union-type (position 22:1 22:5)
-      (value-type (position 22:1 22:4) int)
-      (value-type (position 22:4 22:5) null))) (expr
-    (unary-expr (position 22:10 22:16) ~
-      (simple-var-ref (position 22:11 22:16) base2 (position 22:11 22:16)))))
+  (var-def (position 19:1 19:17)
+    (variable (position 19:1 19:17) base2 (position 19:6 19:11) (type
+      (union-type (position 19:1 19:5)
+        (value-type (position 19:1 19:4) int)
+        (value-type (position 19:4 19:5) null))) (expr
+      (literal (position 19:14 19:16) <nil>))))
+  (var-def (position 20:1 20:17)
+    (variable (position 20:1 20:17) x (position 20:6 20:7) (type
+      (union-type (position 20:1 20:5)
+        (value-type (position 20:1 20:4) int)
+        (value-type (position 20:4 20:5) null))) (expr
+      (unary-expr (position 20:10 20:16) +
+        (simple-var-ref (position 20:11 20:16) base2 (position 20:11 20:16))))))
+  (var-def (position 21:1 21:17)
+    (variable (position 21:1 21:17) y (position 21:6 21:7) (type
+      (union-type (position 21:1 21:5)
+        (value-type (position 21:1 21:4) int)
+        (value-type (position 21:4 21:5) null))) (expr
+      (unary-expr (position 21:10 21:16) -
+        (simple-var-ref (position 21:11 21:16) base2 (position 21:11 21:16))))))
+  (var-def (position 22:1 22:17)
+    (variable (position 22:1 22:17) z (position 22:6 22:7) (type
+      (union-type (position 22:1 22:5)
+        (value-type (position 22:1 22:4) int)
+        (value-type (position 22:4 22:5) null))) (expr
+      (unary-expr (position 22:10 22:16) ~
+        (simple-var-ref (position 22:11 22:16) base2 (position 22:11 22:16))))))
   (function (position 24:1 28:2) main (position 24:17 24:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

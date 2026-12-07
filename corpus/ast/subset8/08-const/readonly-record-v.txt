@@ -7,17 +7,18 @@
         (value-type (position 20:5 20:8) int))
       (field (position 21:5 21:14) y
         (value-type (position 21:5 21:11) string))))
-  (const (position 24:1 24:30) A (position 24:9 24:10) (
-    (user-defined-type (position 24:7 24:8) R (position 24:7 24:8))) (
-    (mapping-constructor-expr (position 24:13 24:29)
-      (key-value (position 24:14 24:18)
-        (key (position 24:14 24:15)
-          (literal (position 24:14 24:15) x))
-        (literal (position 24:17 24:18) 1))
-      (key-value (position 24:20 24:28)
-        (key (position 24:20 24:21)
-          (literal (position 24:20 24:21) y))
-        (literal (position 24:23 24:28) two)))))
+  (var-def (position 24:1 24:30)
+    (const (position 24:1 24:30) A (position 24:9 24:10) (
+      (user-defined-type (position 24:7 24:8) R (position 24:7 24:8))) (
+      (mapping-constructor-expr (position 24:13 24:29)
+        (key-value (position 24:14 24:18)
+          (key (position 24:14 24:15)
+            (literal (position 24:14 24:15) x))
+          (literal (position 24:17 24:18) 1))
+        (key-value (position 24:20 24:28)
+          (key (position 24:20 24:21)
+            (literal (position 24:20 24:21) y))
+          (literal (position 24:23 24:28) two))))))
   (function (position 26:1 33:2) main (position 26:17 26:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

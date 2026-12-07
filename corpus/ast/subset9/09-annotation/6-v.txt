@@ -18,9 +18,10 @@
         (value-type (position 25:5 25:10) float))
       (field (position 26:5 26:22) fraction
         (value-type (position 26:5 26:12) decimal))))
-  (const (position 29:1 29:21) BASE (position 29:11 29:15) (
-    (value-type (position 29:7 29:10) int)) (
-    (literal (position 29:18 29:20) 10)))
+  (var-def (position 29:1 29:21)
+    (const (position 29:1 29:21) BASE (position 29:11 29:15) (
+      (value-type (position 29:7 29:10) int)) (
+      (literal (position 29:18 29:20) 10))))
   (annotation (position 31:1 31:36) details (position 31:20 31:27)
     (user-defined-type (position 31:12 31:19) Details (position 31:12 31:19))
     (attach-point type))
