@@ -417,7 +417,8 @@ func analyzeUninitializedVars(
 // moduleScopeState returns the state in which every module variable is initialized.
 func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
-	for _, v := range pkg.GlobalVars {
+	for _, def := range pkg.GlobalVars {
+		v := def.Var
 		state.markInitialized(vars.Intern(v.Symbol()))
 	}
 	return state
@@ -427,7 +428,8 @@ func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRe
 // initializer is initialized, and one without is declared but not yet initialized.
 func moduleInitState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
-	for _, v := range pkg.GlobalVars {
+	for _, def := range pkg.GlobalVars {
+		v := def.Var
 		if v.Expr == nil {
 			state.markTracked(vars.Intern(v.Symbol()))
 		} else {

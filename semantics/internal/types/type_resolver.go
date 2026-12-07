@@ -1237,13 +1237,13 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	for _, classDef := range common.DeclaredNodes(pkg.ClassDefinitions) {
 		t.classDefnNodes[classDef.Symbol()] = classDef
 	}
-	for _, constant := range common.DeclaredNodes(pkg.Constants) {
+	for _, constant := range common.DeclaredVariables(pkg.Constants) {
 		t.packageConstants[constant.Symbol()] = constant
 	}
 	for _, fn := range common.DeclaredNodes(pkg.Functions) {
 		t.functionNodes[fn.Symbol()] = fn
 	}
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		t.globalVarNodes[gv.Symbol()] = gv
 	}
 
@@ -1264,7 +1264,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	if pkg.InitFunction != nil {
 		resolveFunctionSignature(t, nil, pkg.InitFunction)
 	}
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() == nil {
 			// An inferred global's type comes from its initializer, resolved
 			// lazily via ensureResolved; this only stamps the name node.
@@ -1276,13 +1276,13 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	for _, xmlns := range common.DeclaredNodes(pkg.XmlnsList) {
 		resolveXMLNS(t, nil, xmlns)
 	}
-	resolvePackageConstants(t, common.DeclaredNodes(pkg.Constants))
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	resolvePackageConstants(t, common.DeclaredVariables(pkg.Constants))
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() == nil {
 			t.ensureResolved(gv.Symbol())
 		}
 	}
-	t.detectGlobalVarInitCycles(common.DeclaredNodes(pkg.GlobalVars))
+	t.detectGlobalVarInitCycles(common.DeclaredVariables(pkg.GlobalVars))
 	attachPointBound := common.ListenerAttachPointBound(t.typeContext())
 	validateListenerVars(t, pkg, attachPointBound)
 	for i := range pkg.Services {
@@ -1297,7 +1297,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	checkDefaultBodies(t, nil, bodies)
 	resolveTopLevelAnnotationAttachments(t, pkg)
 	t.resolveDeferredAnnotationSites(pkg)
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() != nil {
 			resolveGlobalVarInit(t, gv)
 		}
@@ -1399,13 +1399,13 @@ func resolveTopLevelAnnotationAttachments(t typeResolver, pkg *ast.BLangPackage)
 		resolveInvokableAnnotationAttachments(t, pkg.InitFunction, ast.PointFunction)
 	}
 	for i := range pkg.Constants {
-		resolveAnnotationAttachments(t, pkg.Constants[i], ast.PointConst, nil)
+		resolveAnnotationAttachments(t, pkg.Constants[i].Var, ast.PointConst, nil)
 	}
 	for i := range pkg.GlobalVars {
-		resolveAnnotationAttachments(t, pkg.GlobalVars[i], ast.PointVar, nil)
+		resolveAnnotationAttachments(t, pkg.GlobalVars[i].Var, ast.PointVar, nil)
 	}
 	if initialGlobalCount < len(pkg.GlobalVars) {
-		globals := make([]*ast.BLangVariable, 0, len(pkg.GlobalVars))
+		globals := make([]*ast.BLangVariableDef, 0, len(pkg.GlobalVars))
 		globals = append(globals, pkg.GlobalVars[initialGlobalCount:]...)
 		globals = append(globals, pkg.GlobalVars[:initialGlobalCount]...)
 		pkg.GlobalVars = globals
@@ -1913,7 +1913,9 @@ func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *va
 	global.SetPosition(expr.GetPosition())
 	global.SetSymbol(ref)
 	global.SetInitialExpression(expr)
-	resolver.pkg.GlobalVars = append(resolver.pkg.GlobalVars, global)
+	globalDef := &ast.BLangVariableDef{Var: global}
+	globalDef.SetPosition(expr.GetPosition())
+	resolver.pkg.AddGlobalVariable(globalDef)
 
 	return &values.RuntimeAnnotationValueRef{
 		Organization: resolver.pkg.PackageID.OrgName.Value(),
@@ -4041,7 +4043,7 @@ func resolveServiceAttachedExpressions(t typeResolver, svc *ast.BLangService) bo
 // semantic error otherwise.
 func validateListenerVars(t typeResolver, pkg *ast.BLangPackage, attachPointBound semtypes.SemType) {
 	tyCtx := t.typeContext()
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if !gv.IsListener() {
 			continue
 		}
