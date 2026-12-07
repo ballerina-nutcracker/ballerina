@@ -1,0 +1,41 @@
+(main
+  (bb0 () ()
+    (var-def (position 20:5 20:62)
+      (variable (position 20:5 20:62) r (position 20:39 20:40) (type
+        (record-type (position 20:5 20:38)
+          (field (position 20:15 20:21) a
+            (value-type (position 20:15 20:18) int))
+          (field (position 20:22 20:28) b
+            (value-type (position 20:22 20:25) int))
+          (field (position 20:29 20:35) c
+            (value-type (position 20:29 20:32) int)))) (expr
+        (mapping-constructor-expr (position 20:43 20:61)
+          (key-value (position 20:44 20:48)
+            (key (position 20:44 20:45)
+              (literal (position 20:44 20:45) a))
+            (literal (position 20:47 20:48) 1))
+          (key-value (position 20:50 20:54)
+            (key (position 20:50 20:51)
+              (literal (position 20:50 20:51) b))
+            (literal (position 20:53 20:54) 2))
+          (key-value (position 20:56 20:60)
+            (key (position 20:56 20:57)
+              (literal (position 20:56 20:57) c))
+            (literal (position 20:59 20:60) 3))))))
+    (var-def (position 21:5 21:28)
+      (variable (position 21:5 21:28) $bp$0 (position 21:9 21:23) (expr
+        (simple-var-ref (position 21:26 21:27) r (position 21:26 21:27))))
+      (mapping-binding-pattern (position 21:9 21:23)
+        (field-binding-pattern (position 21:10 21:11) b (position 21:10 21:11)
+          (capture-binding-pattern (position 21:10 21:11)
+            (variable (position 21:10 21:11) b (position 21:10 21:11))))
+        (rest-binding-pattern (position 21:13 21:22)
+          (variable (position 21:16 21:22) others (position 21:16 21:22)))))
+    (expression-stmt (position 22:5 22:19)
+      (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (simple-var-ref (position 22:16 22:17) b (position 22:16 22:17)))))
+    (expression-stmt (position 23:5 23:24)
+      (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:22) others (position 23:16 23:22)))))
+  )
+)

@@ -16,7 +16,11 @@
 
 package ast
 
-import "github.com/ballerina-nutcracker/ballerina/semtypes"
+import (
+	"slices"
+
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
+)
 
 func (*bLangBindingPatternBase) isBindingPattern() {}
 
@@ -114,6 +118,17 @@ type (
 )
 
 func (*BLangWildCardBindingPattern) isWildCardBindingPattern() {}
+
+// FieldNames returns the names of the fields of p, each once, in source order.
+func (p *BLangMappingBindingPattern) FieldNames() []string {
+	var names []string
+	for _, field := range p.Fields {
+		if name := field.FieldName.GetValue(); !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	return names
+}
 
 // BindingPatternVariables returns the variables p declares, in source order.
 func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {

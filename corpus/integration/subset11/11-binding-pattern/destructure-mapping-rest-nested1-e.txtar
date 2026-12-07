@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: rest binding pattern must be the last binding pattern
+  --> destructure-mapping-rest-nested1-e.bal:21:13
+   |
+21 |     [{...a, b}] = [m]; // @error
+   |             ^

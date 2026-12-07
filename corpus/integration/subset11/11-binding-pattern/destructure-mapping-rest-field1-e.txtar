@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid rest binding pattern variable type '{| age: int, name: string, never... |}': required field 'name' is bound by the pattern
+  --> destructure-mapping-rest-field1-e.bal:20:15
+   |
+20 |     {name: n, ...rest} = {name: "a", age: 1}; // @error
+   |               ^^^^^^^
