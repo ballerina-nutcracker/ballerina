@@ -750,6 +750,18 @@ func Walk(v Visitor, node BLangNode) {
 			Walk(v, node.Rest)
 		}
 
+	case *BLangMappingBindingPattern:
+		for _, field := range node.Fields {
+			Walk(v, field)
+		}
+		if node.Rest != nil {
+			Walk(v, node.Rest)
+		}
+
+	case *BLangFieldBindingPattern:
+		Walk(v, &node.FieldName)
+		Walk(v, node.Pattern.(BLangNode))
+
 	case *BLangWildCardBindingPattern:
 		// Leaf node
 

@@ -38,6 +38,13 @@ func acceptedType(cx semtypes.Context, p ast.BindingPatternNode) semtypes.SemTyp
 			members[i] = acceptedType(cx, member)
 		}
 		return listAcceptedType(cx, members, p.Rest != nil)
+	case *ast.BLangMappingBindingPattern:
+		fields := make([]semtypes.SemType, len(p.Fields))
+		for i, field := range p.Fields {
+			fields[i] = acceptedType(cx, field.Pattern)
+		}
+		md := semtypes.NewMappingDefinition()
+		return md.Define(cx.Env(), common.MappingPatternFields(p, fields), semtypes.Val, semtypes.MappingMutability(semtypes.CellMutabilityUnlimited))
 	default:
 		// Unreachable: bindPattern reports any other pattern as an internal error before it computes accepted types
 		return semtypes.Never
@@ -132,10 +139,52 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 			return false
 		}
 		return ok
+	case *ast.BLangMappingBindingPattern:
+		setPatternType(t, p, matched)
+		// A mapping with the pattern's fields; whether each field matches is checked by its sub-pattern. Each field
+		// is checked on its own, as the subtype test against the shallow accepted type wrongly holds for some
+		// records with a rest field, such as `record {| int a; anydata...; |}` against `{| a: Val, b: Val, Val... |}`
+		if !hasRequiredFields(cx, matched, p) {
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		ok := true
+		for _, field := range p.Fields {
+			fieldTy := semtypes.MappingMemberTypeInnerValProj(cx, matched, semtypes.StringConst(field.FieldName.GetValue()))
+			setPatternType(t, field, fieldTy)
+			ok = bindPattern(t, field.Pattern, fieldTy) && ok
+		}
+		// The matched type is not checked against the accepted type as a whole, for the same reason
+		return ok
 	default:
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
 		return false
 	}
+}
+
+// hasRequiredFields reports whether every value of type matched is a mapping that has each field p names.
+func hasRequiredFields(cx semtypes.Context, matched semtypes.SemType, p *ast.BLangMappingBindingPattern) bool {
+	if semtypes.IsNever(matched) {
+		// No value is matched, as in unreachable code
+		return true
+	}
+	if !semtypes.IsSubtype(cx, matched, semtypes.Mapping) {
+		return false
+	}
+	// Each alternative is checked on its own: an alternative that its negative atoms make empty, such as `map<string>`
+	// in `R|map<string>` narrowed by `!is map<string>`, has no value but would make every field possibly absent
+	for _, alt := range semtypes.MappingAlternatives(cx, matched) {
+		part := semtypes.Intersect(matched, alt.Type())
+		if semtypes.IsEmpty(cx, part) {
+			continue
+		}
+		for _, field := range p.Fields {
+			if semtypes.ContainsUndef(semtypes.MappingMemberTypeInner(cx, part, semtypes.StringConst(field.FieldName.GetValue()))) {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 // impliedType returns the type implied by the variables of a destructuring pattern. When the type cannot be

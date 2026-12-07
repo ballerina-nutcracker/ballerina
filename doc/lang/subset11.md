@@ -17,7 +17,7 @@
   - Supports attachments on local variable declarations, on the parameters and return type of anonymous functions, and on the fields of record and object type descriptors wherever they appear
   - Currently annotations on a let variable declaration, a type-cast expression, a start action and the parameters of a function type descriptor are not supported, and annotations on an anonymous function expression itself and on tuple member type descriptors are not checked
 - [Module variable declarations](https://ballerina.io/spec/lang/master/#module-var-decl)
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restriction as in [local variable declarations](#statements)
+  - Currently [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) is not supported, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restrictions as in [local variable declarations](#statements)
   - Configurable variables take their values from `BAL_CONFIG_VAR_*` environment variables, then from `-Ckey=value` program arguments (after `--` in `bal run`), then from TOML: the files listed in `BAL_CONFIG_FILES`, else the content of `BAL_CONFIG_DATA`, else `./Config.toml`. An environment variable or a `-C` argument gives only a boolean, int, float, decimal, string or xml value
   - `bal test` reads TOML only from the tested module's `tests/Config.toml` (`modules/<name>/tests/Config.toml` for a module other than the default module), and still reads `BAL_CONFIG_VAR_*` environment variables
   - A configuration error, or a missing value for a required configurable variable, makes the declaring module's initialization fail, after the modules initialized before it have run
@@ -45,8 +45,9 @@
 - [Assignment](https://ballerina.io/spec/lang/master/#assignment-stmt)
   - See supported [`lvexpr`](#expressions)
 - [Destructuring assignment statement](https://ballerina.io/spec/lang/master/#destructuring-assignment-stmt)
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported
-  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) is not supported when the list part of the declared type of the variable it assigns is not a single list type, such as `int[]|string[]` or `readonly & int[]`
+  - Currently [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) is not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) in a [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) is not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) in a [`list-binding-pattern`](https://ballerina.io/spec/lang/master/#list-binding-pattern) is not supported when the list part of the declared type of the variable it assigns is not a single list type, such as `int[]|string[]` or `readonly & int[]`
 - [Compound Assignment](https://ballerina.io/spec/lang/master/#compound-assignment-stmt)
   - See supported [binary operators](#operators)
 - [Break](https://ballerina.io/spec/lang/master/#break-stmt)
@@ -57,13 +58,14 @@
   - A branch made unreachable by a constant condition (e.g. the false branch of `if true`) does not contribute to narrowing where the branches merge ([spec#1029](https://github.com/ballerina-platform/ballerina-spec/issues/1029)).
 - [While](https://ballerina.io/spec/lang/master/#while-stmt)
 - [Local variable declarations](https://ballerina.io/spec/lang/master/#local-var-decl-stmt)
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported
-  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) is not supported when the list part of the static type of the value it matches (for a nested pattern, the type projected from the enclosing pattern's type) is not a single list type; for example, a union of list types such as `[int, int]|[string, string]`, including list types written separately even when they are identical, such as the type of `c ? [1, 2] : [3, 4]`, or a projection from one, an intersection of list types such as `[int, int...] & [any, int]`, a `readonly &` list type such as `readonly & [int, int...]` (including the type of a list constant), and a type narrowed by a type test, such as `[int|string, int...]` narrowed by `is [int, int...]` or `[int, int...]` narrowed by `!is [int]`, are not supported
+  - Currently [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) is not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) in a [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) is not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) in a [`list-binding-pattern`](https://ballerina.io/spec/lang/master/#list-binding-pattern) is not supported when the list part of the static type of the value it matches (for a nested pattern, the type projected from the enclosing pattern's type) is not a single list type; for example, a union of list types such as `[int, int]|[string, string]`, including list types written separately even when they are identical, such as the type of `c ? [1, 2] : [3, 4]`, or a projection from one, an intersection of list types such as `[int, int...] & [any, int]`, a `readonly &` list type such as `readonly & [int, int...]` (including the type of a list constant), and a type narrowed by a type test, such as `[int|string, int...]` narrowed by `is [int, int...]` or `[int, int...]` narrowed by `!is [int]`, are not supported
 - [Return](https://ballerina.io/spec/lang/master/#return-stmt)
 - [Panic](https://ballerina.io/spec/lang/master/#panic-stmt)
 - [Foreach](https://ballerina.io/spec/lang/master/#section_7.21.1)
   - Currently only supports range, list, map, table, string and XML subtypes, and [iterable objects](https://ballerina.io/spec/lang/master/#section_5.8.2)
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restriction as in [local variable declarations](#statements)
+  - Currently [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) is not supported, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restrictions as in [local variable declarations](#statements)
 - [Match statement](https://ballerina.io/spec/lang/master/#match-stmt)
   - Currently only supports [const-pattern](https://ballerina.io/spec/lang/master/#const-pattern) and [wildcard-match-pattern](https://ballerina.io/spec/lang/master/#wildcard-match-pattern)
 - [Named workers](https://ballerina.io/spec/lang/master/#section_7.3.2) ([`named-worker-decl`](https://ballerina.io/spec/lang/master/#named-worker-decl))
@@ -135,7 +137,7 @@
   - Supports `from`, `where`, `let`, `join` (including outer join), `order by`, `limit`, `on conflict` and `select` clauses
   - Supports `group by` and `collect` clauses
   - Supports `list` and `map` as `query-constructor-type`
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported in `from`, `join` and `let` clauses, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restriction as in [local variable declarations](#statements)
+  - Currently [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) is not supported in `from`, `join` and `let` clauses, and a [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) has the same restrictions as in [local variable declarations](#statements)
 
 ## Operators
 

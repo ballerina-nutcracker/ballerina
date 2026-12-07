@@ -1,0 +1,24 @@
+(bind
+  (bb0 () ()
+    (var-def (position 25:5 25:25)
+      (variable (position 25:5 25:25) $bp$0 (position 25:9 25:15) (expr
+        (invocation (position 25:18 25:24) stop (position 25:18 25:22) ())))
+      (mapping-binding-pattern (position 25:9 25:15)
+        (field-binding-pattern (position 25:10 25:14) a (position 25:10 25:11)
+          (wildcard-binding-pattern (position 25:13 25:14)))))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 29:5 29:24)
+      (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (literal (position 29:16 29:22) done))))
+  )
+)
+(stop
+  (bb0 () ()
+    (panic (position 20:5 20:25)
+      (error-constructor-expr (position 20:11 20:24) (
+        (literal (position 20:17 20:23) stop))))
+  )
+)

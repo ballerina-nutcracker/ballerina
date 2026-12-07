@@ -1,0 +1,68 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad a
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad b
+    %4 = ConstantLoad 2
+    %5 = ConstantLoad s
+    %6 = ConstantLoad 2
+    %7 = newArray [int, string, never...][%6]{%4, %5}
+    %8 = newMap {| a: int, b: [int, string, never...], never... |}{%1=%2, %3=%7}
+    r = %8;
+    $bp$0 = r;
+    %12 = ConstantLoad a
+    %11 = $bp$0[%12];
+    x = %11;
+    %15 = ConstantLoad a
+    %14 = $bp$0[%15];
+    y = %14;
+    %18 = x;
+    %19 = y;
+    %17 = + %18 %19;
+    %20 = %17;
+    %21 = println(%20) -> bb1;
+  }
+  bb1 {
+    %22 = ConstantLoad 
+    p = %22;
+    %24 = ConstantLoad 0
+    q = %24;
+    $desugar$0 = r;
+    %28 = ConstantLoad a
+    %27 = $desugar$0[%28];
+    p = %27;
+    %30 = ConstantLoad a
+    %29 = $desugar$0[%30];
+    q = %29;
+    %31 = q;
+    %32 = println(p,%31) -> bb2;
+  }
+  bb2 {
+    %33 = ConstantLoad 0
+    a = %33;
+    %35 = ConstantLoad 0
+    i = %35;
+    %37 = ConstantLoad 
+    s = %37;
+    $desugar$1 = r;
+    %41 = ConstantLoad a
+    %40 = $desugar$1[%41];
+    a = %40;
+    %43 = ConstantLoad b
+    %42 = $desugar$1[%43];
+    $desugar$2 = %42;
+    %46 = ConstantLoad 0
+    %45 = $desugar$2[%46];
+    i = %45;
+    %48 = ConstantLoad 1
+    %47 = $desugar$2[%48];
+    s = %47;
+    %49 = a;
+    %50 = i;
+    %51 = println(%49,%50,s) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}
