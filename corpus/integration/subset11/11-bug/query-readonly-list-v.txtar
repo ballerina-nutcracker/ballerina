@@ -1,0 +1,15 @@
+-- stdout --
+true[1,2]
+true[]
+true[3,2]
+true[2]
+truetrue[{"a":1},{"a":2}]
+truetrue[[1],[2]]
+truetrue[[1,1],[2]]
+true[1,2]
+true[1,2]
+true[1,2]
+true[1,2]
+false[1,2,3]
+false[]
+-- stderr --

@@ -173,6 +173,13 @@ func setTableConstructorKeySequence(t typeResolver, node *ast.BLangTableConstruc
 	node.KeySequence = keySequence
 }
 
+func setQueryConstructsReadonly(t typeResolver, node *ast.BLangQueryExpr, constructsReadonly bool) {
+	if t.isEphemeral() {
+		return
+	}
+	node.ConstructsReadonly = constructsReadonly
+}
+
 func setListConstructorInherentType(t typeResolver, node *ast.BLangListConstructorExpr, atom semtypes.ListAtomicType, spreadMembers []bool) {
 	if t.isEphemeral() {
 		return
