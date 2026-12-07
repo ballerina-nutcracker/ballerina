@@ -326,6 +326,9 @@ func Walk(v Visitor, node BLangNode) {
 		if node.Var != nil {
 			Walk(v, node.Var)
 		}
+		if node.Pattern != nil {
+			Walk(v, node.Pattern.(BLangNode))
+		}
 
 	case *BLangReturn:
 		if node.Expr != nil {
@@ -733,7 +736,15 @@ func Walk(v Visitor, node BLangNode) {
 
 	// Section 9: Binding Patterns
 	case *BLangCaptureBindingPattern:
-		Walk(v, &node.Identifier)
+		Walk(v, node.Var)
+
+	case *BLangListBindingPattern:
+		for _, member := range node.Members {
+			Walk(v, member.(BLangNode))
+		}
+		if node.Rest != nil {
+			Walk(v, node.Rest)
+		}
 
 	case *BLangWildCardBindingPattern:
 		// Leaf node

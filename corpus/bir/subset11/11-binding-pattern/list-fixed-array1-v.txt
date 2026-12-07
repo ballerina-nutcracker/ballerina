@@ -1,0 +1,32 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 10
+    %2 = ConstantLoad 20
+    %3 = ConstantLoad 30
+    %4 = ConstantLoad 3
+    %5 = newArray [int, int, int, never...][%4]{%1, %2, %3}
+    arr = %5;
+    $bp$0 = arr;
+    %9 = ConstantLoad 0
+    %8 = $bp$0[%9];
+    x = %8;
+    %12 = ConstantLoad 1
+    %11 = $bp$0[%12];
+    y = %11;
+    %15 = ConstantLoad 2
+    %14 = $bp$0[%15];
+    z = %14;
+    %19 = x;
+    %20 = y;
+    %18 = + %19 %20;
+    %21 = %18;
+    %22 = z;
+    %17 = + %21 %22;
+    %23 = %17;
+    %24 = println(%23) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

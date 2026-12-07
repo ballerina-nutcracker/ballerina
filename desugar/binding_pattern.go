@@ -1,0 +1,83 @@
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+package desugar
+
+import (
+	"fmt"
+
+	"github.com/ballerina-nutcracker/ballerina/ast"
+)
+
+// walkPatternVariableDef lowers a variable definition with a binding pattern: the root definition, already walked,
+// followed by the definitions expandPattern generates, walked like user code.
+func walkPatternVariableDef(cx *functionContext, stmt *ast.BLangVariableDef, initStmts []ast.StatementNode) desugaredNode[ast.StatementNode] {
+	pattern := stmt.Pattern
+	stmt.Pattern = nil
+	rootRef := createVarRef(stmt.Var.Name, stmt.Var.Symbol(), pattern.Type())
+	stmts := []ast.StatementNode{stmt}
+	for _, generated := range expandPattern(cx, pattern, rootRef) {
+		result := walkStatement(cx, generated)
+		stmts = append(stmts, result.initStmts...)
+		stmts = append(stmts, result.replacementNode)
+	}
+	last := len(stmts) - 1
+	return desugaredNode[ast.StatementNode]{
+		initStmts:       append(initStmts, stmts[:last]...),
+		replacementNode: stmts[last],
+	}
+}
+
+// expandPattern returns the statements that bind the variables of p from src, which holds the matched value.
+func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef) []ast.StatementNode {
+	switch p := p.(type) {
+	case *ast.BLangCaptureBindingPattern:
+		return []ast.StatementNode{declareCapture(p, src)}
+	case *ast.BLangWildCardBindingPattern:
+		return nil
+	case *ast.BLangListBindingPattern:
+		var stmts []ast.StatementNode
+		for i, member := range p.Members {
+			if _, ok := member.(*ast.BLangWildCardBindingPattern); ok {
+				continue
+			}
+			pos := member.GetPosition()
+			access := &ast.BLangIndexBasedAccess{IndexExpr: createIntLiteral(int64(i))}
+			access.Expr = createVarRef(src.VariableName, src.Symbol(), src.Ty)
+			access.Ty = member.Type()
+			setPositionIfMissing(access, pos)
+			if capture, ok := member.(*ast.BLangCaptureBindingPattern); ok {
+				stmts = append(stmts, declareCapture(capture, access))
+				continue
+			}
+			tempDef, tempRef := assignToLocal(cx, access, pos)
+			stmts = append(stmts, tempDef)
+			stmts = append(stmts, expandPattern(cx, member, tempRef)...)
+		}
+		return stmts
+	default:
+		cx.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
+		return nil
+	}
+}
+
+// declareCapture defines the variable of a capture pattern with value as its initializer.
+func declareCapture(p *ast.BLangCaptureBindingPattern, value ast.BLangExpression) *ast.BLangVariableDef {
+	p.Var.SetInitialExpression(value)
+	def := &ast.BLangVariableDef{Var: p.Var}
+	def.SetPosition(p.GetPosition())
+	return def
+}

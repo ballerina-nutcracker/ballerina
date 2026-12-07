@@ -56,6 +56,7 @@
   - A branch made unreachable by a constant condition (e.g. the false branch of `if true`) does not contribute to narrowing where the branches merge ([spec#1029](https://github.com/ballerina-platform/ballerina-spec/issues/1029)).
 - [While](https://ballerina.io/spec/lang/master/#while-stmt)
 - [Local variable declarations](https://ballerina.io/spec/lang/master/#local-var-decl-stmt)
+  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern), [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) and [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) are not supported
 - [Return](https://ballerina.io/spec/lang/master/#return-stmt)
 - [Panic](https://ballerina.io/spec/lang/master/#panic-stmt)
 - [Foreach](https://ballerina.io/spec/lang/master/#section_7.21.1)
