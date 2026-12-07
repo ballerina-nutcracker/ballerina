@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: error type reference must be a subtype of error
+  --> destructure-error-typeref-type1-e.bal:21:11
+   |
+21 |     error I(m) = e; // @error
+   |           ^

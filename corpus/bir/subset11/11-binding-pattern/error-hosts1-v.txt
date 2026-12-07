@@ -1,0 +1,388 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad x
+    %2 = ConstantLoad a
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad b
+    %5 = ConstantLoad 2
+    %6 = newMap mapping{%2=%3, %4=%5}
+    %7 = newError error<readonly&{| a: int, b: int, never... |}>(%1, %6)
+    e = %7;
+    $bp$0 = e;
+    %10 = errorDetail($bp$0) -> bb1;
+  }
+  bb1 {
+    $desugar$0 = %10;
+    %13 = ConstantLoad a
+    %12 = $desugar$0[%13];
+    x = %12;
+    %16 = ConstantLoad a
+    %15 = $desugar$0[%16];
+    y = %15;
+    %18 = x;
+    %19 = y;
+    %20 = println(%18,%19) -> bb2;
+  }
+  bb2 {
+    %21 = ConstantLoad 0
+    p = %21;
+    $desugar$1 = e;
+    %24 = errorDetail($desugar$1) -> bb3;
+  }
+  bb3 {
+    $desugar$2 = %24;
+    %27 = ConstantLoad b
+    %26 = $desugar$2[%27];
+    p = %26;
+    %28 = p;
+    %29 = println(%28) -> bb4;
+  }
+  bb4 {
+    %30 = ConstantLoad f
+    %31 = ConstantLoad a
+    %32 = ConstantLoad 3
+    %33 = ConstantLoad b
+    %34 = ConstantLoad 4
+    %35 = newMap mapping{%31=%32, %33=%34}
+    %36 = newError error<error&readonly&{| a: int, b: int, never... |}>(%30, %35)
+    f = %36;
+    $bp$1 = f;
+    %39 = message($bp$1) -> bb5;
+  }
+  bb5 {
+    fm = %39;
+    %41 = errorDetail($bp$1) -> bb6;
+  }
+  bb6 {
+    $desugar$3 = %41;
+    %44 = ConstantLoad a
+    %43 = $desugar$3[%44];
+    fa = %43;
+    %46 = fa;
+    %47 = println(fm,%46) -> bb7;
+  }
+  bb7 {
+    $bp$2 = f;
+    %49 = errorDetail($bp$2) -> bb8;
+  }
+  bb8 {
+    $desugar$4 = %49;
+    %52 = ConstantLoad b
+    %51 = $desugar$4[%52];
+    fb = %51;
+    %54 = fb;
+    %55 = println(%54) -> bb9;
+  }
+  bb9 {
+    %56 = ConstantLoad <nil>
+    c = %56;
+    %58 = ConstantLoad o
+    %59 = newError error<readonly&{| nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}>(%58, e)
+    $desugar$5 = %59;
+    %61 = cause($desugar$5) -> bb10;
+  }
+  bb10 {
+    c = %61;
+    %62 = c is error<readonly&{| a: int, b: int, never... |}>
+    %63 = %62;
+    %64 = println(%63) -> bb11;
+  }
+  bb11 {
+    %65 = ConstantLoad x
+    %66 = ConstantLoad a
+    %67 = ConstantLoad 1
+    %68 = ConstantLoad b
+    %69 = ConstantLoad 0
+    %70 = newMap mapping{%66=%67, %68=%69}
+    %71 = newError error<readonly&{| a: int, b: int, never... |}>(%65, %70)
+    %72 = ConstantLoad y
+    %73 = ConstantLoad a
+    %74 = ConstantLoad 2
+    %75 = ConstantLoad b
+    %76 = ConstantLoad 0
+    %77 = newMap mapping{%73=%74, %75=%76}
+    %78 = newError error<readonly&{| a: int, b: int, never... |}>(%72, %77)
+    %79 = ConstantLoad 2
+    %80 = newArray [error<readonly&{| a: int, b: int, never... |}>...][%79]{%71, %78}
+    es = %80;
+    %82 = ConstantLoad 0
+    %83 = newArray list[%82]{}
+    $desugar$6 = %83;
+    %85 = ConstantLoad 0
+    %86 = newArray list[%85]{}
+    $desugar$7 = %86;
+    $desugar$8 = es;
+    %92 = length($desugar$8) -> bb12;
+  }
+  bb12 {
+    $desugar$9 = %92;
+    %94 = ConstantLoad 0
+    $desugar$10 = %94;
+    GOTO bb13;
+  }
+  bb13 {
+    %97 = $desugar$10;
+    %98 = $desugar$9;
+    %96 = < %97 %98;
+    %96 ? bb14 : bb15;
+  }
+  bb14 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$8)[(1, $desugar$10)];
+    (1, $bp$3) = %0;
+    %1 = message((1, $bp$3)) -> bb16;
+  }
+  bb15 {
+    %102 = ConstantLoad 0
+    %103 = newArray list[%102]{}
+    $desugar$12 = %103;
+    %105 = length($desugar$7) -> bb19;
+  }
+  bb16 {
+    (1, m) = %1;
+    %2 = errorDetail((1, $bp$3)) -> bb17;
+  }
+  bb17 {
+    $desugar$11 = %2;
+    %5 = ConstantLoad a
+    %4 = $desugar$11[%5];
+    (1, i) = %4;
+    %6 = ConstantLoad 3
+    %7 = newArray list[%6]{(1, $bp$3), (1, m), (1, i)}
+    %8 = push((1, $desugar$7),%7) -> bb18;
+  }
+  bb18 {
+    %10 = (1, $desugar$10);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$10) = %9;
+    PopScopeFrame
+    GOTO bb13;
+  }
+  bb19 {
+    $desugar$13 = %105;
+    %107 = ConstantLoad 0
+    $desugar$14 = %107;
+    GOTO bb20;
+  }
+  bb20 {
+    %110 = $desugar$14;
+    %111 = $desugar$13;
+    %109 = < %110 %111;
+    %109 ? bb21 : bb22;
+  }
+  bb21 {
+    PushScopeFrame 21
+    %0 = (1, $desugar$7)[(1, $desugar$14)];
+    $desugar$15 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$15[%3];
+    (1, $bp$3) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$15[%5];
+    (1, m) = %4;
+    %7 = ConstantLoad 2
+    %6 = $desugar$15[%7];
+    (1, i) = %6;
+    $desugar$16 = (1, i);
+    $desugar$17 = (1, es);
+    %10 = length($desugar$17) -> bb23;
+  }
+  bb22 {
+    %112 = length($desugar$12) -> bb32;
+  }
+  bb23 {
+    $desugar$18 = %10;
+    %12 = ConstantLoad 0
+    $desugar$19 = %12;
+    GOTO bb24;
+  }
+  bb24 {
+    %15 = $desugar$19;
+    %16 = $desugar$18;
+    %14 = < %15 %16;
+    %14 ? bb25 : bb26;
+  }
+  bb25 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$17)[(1, $desugar$19)];
+    (2, $bp$4) = %0;
+    %1 = message((2, $bp$4)) -> bb27;
+  }
+  bb26 {
+    %18 = (1, $desugar$14);
+    %19 = ConstantLoad 1
+    %20 = %19;
+    %17 = + %18 %20;
+    (1, $desugar$14) = %17;
+    PopScopeFrame
+    GOTO bb20;
+  }
+  bb27 {
+    (2, n) = %1;
+    %2 = errorDetail((2, $bp$4)) -> bb28;
+  }
+  bb28 {
+    $desugar$20 = %2;
+    %5 = ConstantLoad a
+    %4 = $desugar$20[%5];
+    (2, j) = %4;
+    %7 = (1, $desugar$16);
+    %8 = (2, j);
+    %6 = == %7 %8;
+    %6 ? bb29 : bb31;
+  }
+  bb29 {
+    PushScopeFrame 3
+    %0 = ConstantLoad 6
+    %1 = newArray list[%0]{(3, $bp$3), (3, m), (3, i), (3, $bp$4), (3, n), (3, j)}
+    %2 = push((3, $desugar$12),%1) -> bb30;
+  }
+  bb30 {
+    PopScopeFrame
+    GOTO bb31;
+  }
+  bb31 {
+    %10 = (1, $desugar$19);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$19) = %9;
+    PopScopeFrame
+    GOTO bb24;
+  }
+  bb32 {
+    $desugar$21 = %112;
+    %114 = ConstantLoad 0
+    $desugar$22 = %114;
+    GOTO bb33;
+  }
+  bb33 {
+    %119 = $desugar$22;
+    %120 = $desugar$21;
+    %118 = < %119 %120;
+    %118 ? bb34 : bb35;
+  }
+  bb34 {
+    PushScopeFrame 27
+    %0 = (1, $desugar$12)[(1, $desugar$22)];
+    $desugar$23 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$23[%3];
+    (1, $bp$3) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$23[%5];
+    (1, m) = %4;
+    %7 = ConstantLoad 2
+    %6 = $desugar$23[%7];
+    (1, i) = %6;
+    %9 = ConstantLoad 3
+    %8 = $desugar$23[%9];
+    (1, $bp$4) = %8;
+    %11 = ConstantLoad 4
+    %10 = $desugar$23[%11];
+    (1, n) = %10;
+    %13 = ConstantLoad 5
+    %12 = $desugar$23[%13];
+    (1, j) = %12;
+    %15 = ConstantLoad 0
+    %14 = (1, es)[%15];
+    (1, $bp$5) = %14;
+    %16 = errorDetail((1, $bp$5)) -> bb36;
+  }
+  bb35 {
+    %121 = length($desugar$12) -> bb39;
+  }
+  bb36 {
+    $desugar$24 = %16;
+    %19 = ConstantLoad a
+    %18 = $desugar$24[%19];
+    (1, k) = %18;
+    %20 = push($desugar$23,(1, $bp$5)) -> bb37;
+  }
+  bb37 {
+    %21 = (1, k);
+    %22 = push($desugar$23,%21) -> bb38;
+  }
+  bb38 {
+    %24 = (1, $desugar$22);
+    %25 = ConstantLoad 1
+    %26 = %25;
+    %23 = + %24 %26;
+    (1, $desugar$22) = %23;
+    PopScopeFrame
+    GOTO bb33;
+  }
+  bb39 {
+    $desugar$25 = %121;
+    %123 = ConstantLoad 0
+    $desugar$26 = %123;
+    GOTO bb40;
+  }
+  bb40 {
+    %126 = $desugar$26;
+    %127 = $desugar$25;
+    %125 = < %126 %127;
+    %125 ? bb41 : bb42;
+  }
+  bb41 {
+    PushScopeFrame 33
+    %0 = (1, $desugar$12)[(1, $desugar$26)];
+    $desugar$27 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$27[%3];
+    (1, $bp$3) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$27[%5];
+    (1, m) = %4;
+    %7 = ConstantLoad 2
+    %6 = $desugar$27[%7];
+    (1, i) = %6;
+    %9 = ConstantLoad 3
+    %8 = $desugar$27[%9];
+    (1, $bp$4) = %8;
+    %11 = ConstantLoad 4
+    %10 = $desugar$27[%11];
+    (1, n) = %10;
+    %13 = ConstantLoad 5
+    %12 = $desugar$27[%13];
+    (1, j) = %12;
+    %15 = ConstantLoad 6
+    %14 = $desugar$27[%15];
+    (1, $bp$5) = %14;
+    %17 = ConstantLoad 7
+    %16 = $desugar$27[%17];
+    (1, k) = %16;
+    %19 = + (1, m) (1, n);
+    %22 = (1, i);
+    %23 = (1, j);
+    %21 = + %22 %23;
+    %24 = %21;
+    %25 = (1, k);
+    %20 = + %24 %25;
+    %26 = %20;
+    %27 = toString(%26) -> bb43;
+  }
+  bb42 {
+    r = $desugar$6;
+    %129 = println(r) -> bb45;
+  }
+  bb43 {
+    %18 = + %19 %27;
+    %28 = push((1, $desugar$6),%18) -> bb44;
+  }
+  bb44 {
+    %30 = (1, $desugar$26);
+    %31 = ConstantLoad 1
+    %32 = %31;
+    %29 = + %30 %32;
+    (1, $desugar$26) = %29;
+    PopScopeFrame
+    GOTO bb40;
+  }
+  bb45 {
+    return;
+  }
+}

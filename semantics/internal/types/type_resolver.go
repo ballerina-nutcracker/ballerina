@@ -6373,7 +6373,7 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 			}
 			if clause.IsOuterJoinFlag && varDef.Pattern != nil {
 				// The pattern matches each member; an unmatched row binds every variable of the pattern to ()
-				if !bindPattern(t, varDef.Pattern, elementTy) {
+				if !bindRootPattern(t, varDef.Pattern, elementTy) {
 					return nil, false
 				}
 				for _, v := range ast.BindingPatternVariables(varDef.Pattern) {

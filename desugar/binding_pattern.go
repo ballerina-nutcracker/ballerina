@@ -96,13 +96,28 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 	case *ast.BLangMappingBindingPattern:
 		var stmts []ast.StatementNode
 		for _, field := range p.Fields {
-			pos := field.GetPosition()
-			access := createFieldIndexAccess(createVarRef(src.VariableName, src.Symbol(), src.Ty), field.FieldName.GetValue(), field.Type(), pos)
-			setPositionIfMissing(access, pos)
-			stmts = append(stmts, expandMember(cx, field.Pattern, access, mode)...)
+			stmts = append(stmts, expandField(cx, src, field.FieldName.GetValue(), field, field.Pattern, mode)...)
 		}
 		if p.Rest != nil {
 			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createMappingRestInvocation(cx, src, p), mode))
+		}
+		return stmts
+	case *ast.BLangErrorBindingPattern:
+		stmts := expandErrorPart(cx, src, "message", p.Message, mode)
+		if p.Cause != nil {
+			stmts = append(stmts, expandErrorPart(cx, src, "cause", p.Cause, mode)...)
+		}
+		if len(p.Fields) == 0 {
+			return stmts
+		}
+		pos := p.GetPosition()
+		value := createVarRef(src.VariableName, src.Symbol(), src.Ty)
+		setPositionIfMissing(value, pos)
+		detailTy, _ := semtypes.ErrorDetailType(cx.typeCtx(), p.Type())
+		detailDef, detailRef := assignToLocal(cx, createLangInternalInvocation(cx, "errorDetail", detailTy, []ast.BLangExpression{value}, pos), pos)
+		stmts = append(stmts, detailDef)
+		for _, field := range p.Fields {
+			stmts = append(stmts, expandField(cx, detailRef, field.ArgName.GetValue(), field, field.BindingPattern, mode)...)
 		}
 		return stmts
 	default:
@@ -111,16 +126,37 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 	}
 }
 
-// expandMember returns the statements that bind the variables of p, a member of a list or mapping pattern, from
-// access, the member's value: a capture binds it directly, a structured pattern from a temporary holding it.
-func expandMember(cx *functionContext, p ast.BindingPatternNode, access *ast.BLangIndexBasedAccess, mode patternMode) []ast.StatementNode {
+// expandErrorPart returns the statements that bind the variables of p, the message or cause pattern of an error
+// pattern, from `lang.error:<name>(src)`.
+func expandErrorPart(cx *functionContext, src *ast.BLangVarRef, name string, p ast.BindingPatternNode, mode patternMode) []ast.StatementNode {
+	if _, ok := p.(*ast.BLangWildCardBindingPattern); ok {
+		return nil
+	}
+	pos := p.GetPosition()
+	value := createVarRef(src.VariableName, src.Symbol(), src.Ty)
+	setPositionIfMissing(value, pos)
+	return expandMember(cx, p, createLangLibInvocation(cx, "error", name, []ast.BLangExpression{value}, p.Type(), pos), mode)
+}
+
+// expandField returns the statements that bind the variables of p, the pattern of field, which matches the field
+// name of the mapping src.
+func expandField(cx *functionContext, src *ast.BLangVarRef, name string, field ast.BindingPatternNode, p ast.BindingPatternNode, mode patternMode) []ast.StatementNode {
+	pos := field.GetPosition()
+	access := createFieldIndexAccess(createVarRef(src.VariableName, src.Symbol(), src.Ty), name, field.Type(), pos)
+	setPositionIfMissing(access, pos)
+	return expandMember(cx, p, access, mode)
+}
+
+// expandMember returns the statements that bind the variables of p, a part of a structured pattern, from value, the
+// part's value: a capture binds it directly, a structured pattern from a temporary holding it.
+func expandMember(cx *functionContext, p ast.BindingPatternNode, value ast.BLangExpression, mode patternMode) []ast.StatementNode {
 	switch p := p.(type) {
 	case *ast.BLangWildCardBindingPattern:
 		return nil
 	case *ast.BLangCaptureBindingPattern:
-		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, p.Ref, access, mode)}
+		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, p.Ref, value, mode)}
 	}
-	tempDef, tempRef := assignToLocal(cx, access, p.GetPosition())
+	tempDef, tempRef := assignToLocal(cx, value, p.GetPosition())
 	return append([]ast.StatementNode{tempDef}, expandPattern(cx, p, tempRef, mode)...)
 }
 

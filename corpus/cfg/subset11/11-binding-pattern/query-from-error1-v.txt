@@ -1,0 +1,45 @@
+(main
+  (bb0 () ()
+    (var-def (position 25:5 25:124)
+      (variable (position 25:5 25:124) errs (position 25:17 25:21) (type
+        (array-type (position 25:5 25:16)
+          (user-defined-type (position 25:5 25:14) SaveError (position 25:5 25:14)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 25:24 25:123)
+          (error-constructor-expr (position 25:25 25:72)
+            (user-defined-type (position 25:31 25:40) SaveError (position 25:31 25:40)) (
+            (literal (position 25:41 25:44) a)) (
+            (named-arg (position 25:46 25:54) code (position 25:46 25:50)
+              (literal (position 25:53 25:54) 1))
+            (named-arg (position 25:56 25:71) canRetry (position 25:56 25:64)
+              (literal (position 25:67 25:71) true))))
+          (error-constructor-expr (position 25:74 25:122)
+            (user-defined-type (position 25:80 25:89) SaveError (position 25:80 25:89)) (
+            (literal (position 25:90 25:93) b)) (
+            (named-arg (position 25:95 25:103) code (position 25:95 25:99)
+              (literal (position 25:102 25:103) 2))
+            (named-arg (position 25:105 25:121) canRetry (position 25:105 25:113)
+              (literal (position 25:116 25:121) false))))))))
+    (var-def (position 26:5 28:18)
+      (variable (position 26:5 28:18) r (position 26:14 26:15) (type
+        (array-type (position 26:5 26:13)
+          (value-type (position 26:5 26:11) string) dimensions: 1 ([]))) (expr
+        (query-expr (position 26:18 28:17)
+          (from-clause (position 26:18 26:61)
+            (var-def (position 26:23 26:53)
+              (variable (position 26:23 26:53) $bp$0 (position 26:27 26:53))
+              (error-binding-pattern (position 26:27 26:53)
+                (capture-binding-pattern (position 26:33 26:34)
+                  (variable (position 26:33 26:34) m (position 26:33 26:34)))
+                (named-arg-binding-pattern (position 26:36 26:52) canRetry (position 26:36 26:44)
+                  (capture-binding-pattern (position 26:47 26:52)
+                    (variable (position 26:47 26:52) again (position 26:47 26:52))))))
+            (simple-var-ref (position 26:57 26:61) errs (position 26:57 26:61)))
+          (where-clause (position 27:9 27:20)
+            (simple-var-ref (position 27:15 27:20) again (position 27:15 27:20)))
+          (select-clause (position 28:9 28:17)
+            (simple-var-ref (position 28:16 28:17) m (position 28:16 28:17)))))))
+    (expression-stmt (position 29:5 29:19)
+      (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17)))))
+  )
+)

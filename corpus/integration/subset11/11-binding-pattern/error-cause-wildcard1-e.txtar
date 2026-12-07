@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type 'nil|error'
+  --> error-cause-wildcard1-e.bal:21:18
+   |
+21 |     var error(m, _) = e; // @error
+   |                  ^

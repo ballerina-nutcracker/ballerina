@@ -1,0 +1,31 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) error (position unknown) (as lang.error (position <built-in>)))
+  (function (position 19:1 21:2) stop (position 19:10 19:14) () (
+    (return-type-desc (position 19:25 19:30)
+      (value-type (position 19:25 19:30) never)))
+    (block-function-body (position 19:31 21:2)
+      (panic (position 20:5 20:25)
+        (error-constructor-expr (position 20:11 20:24) (
+          (literal (position 20:17 20:23) stop))))))
+  (function (position 24:1 27:2) bind (position 24:10 24:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:17 27:2)
+      (var-def (position 25:5 25:27)
+        (variable (position 25:5 25:27) $bp$0 (position 25:9 25:17) (expr
+          (invocation (position 25:20 25:26) stop (position 25:20 25:24) ()))))
+      (var-def (position 25:15 25:16)
+        (variable (position 25:15 25:16) m (position 25:15 25:16) (expr
+          (invocation (position 25:15 25:16) lang.error (position <built-in>) message (position <built-in>) (
+            (simple-var-ref (position 25:15 25:16) $bp$0 (position 25:9 25:17)))))))
+      (assignment (position 26:5 26:11)
+        (wildcard-binding-pattern (position 26:5 26:6))
+        (simple-var-ref (position 26:9 26:10) m (position 26:9 26:10)))))
+  (function (position 29:1 31:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 31:2)
+      (expression-stmt (position 30:5 30:24)
+        (invocation (position 30:5 30:23) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (literal (position 30:16 30:22) done)))))))
