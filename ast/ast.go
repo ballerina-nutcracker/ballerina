@@ -233,8 +233,8 @@ type (
 		bLangNodeBase
 		Imports          []*BLangImportPackage
 		XmlnsList        []*BLangXMLNS
-		Constants        []*BLangVariable
-		GlobalVars       []*BLangVariable
+		Constants        []*BLangVariableDef
+		GlobalVars       []*BLangVariableDef
 		Services         []*BLangService
 		Functions        []*BLangFunction
 		TypeDefinitions  []*BLangTypeDefinition
@@ -572,7 +572,7 @@ var (
 func (*BLangImportPackage) isTopLevel()   {}
 func (*BLangXMLNS) isTopLevel()           {}
 func (*BLangAnnotation) isTopLevel()      {}
-func (*BLangVariable) isTopLevel()        {}
+func (*BLangVariableDef) isTopLevel()     {}
 func (*BLangFunction) isTopLevel()        {}
 func (*BLangClassDefinition) isTopLevel() {}
 func (*BLangService) isTopLevel()         {}
@@ -1260,15 +1260,15 @@ func (b *BLangPackage) AddNamespaceDeclaration(xmlnsDecl *BLangXMLNS) {
 	b.XmlnsList = append(b.XmlnsList, xmlnsDecl)
 }
 
-func (b *BLangPackage) GetConstants() []*BLangVariable {
+func (b *BLangPackage) GetConstants() []*BLangVariableDef {
 	return b.Constants
 }
 
-func (b *BLangPackage) GetGlobalVariables() []*BLangVariable {
+func (b *BLangPackage) GetGlobalVariables() []*BLangVariableDef {
 	return b.GlobalVars
 }
 
-func (b *BLangPackage) AddGlobalVariable(globalVar *BLangVariable) {
+func (b *BLangPackage) AddGlobalVariable(globalVar *BLangVariableDef) {
 	b.GlobalVars = append(b.GlobalVars, globalVar)
 }
 

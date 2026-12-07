@@ -1717,7 +1717,7 @@ func publicFlag(visibilityQualifier cst.Node) model.Flag {
 	return 0
 }
 
-func (n *nodeBuilder) transformListenerDeclaration(listenerDeclarationNode cst.Node) (*ast.BLangVariable, bool) {
+func (n *nodeBuilder) transformListenerDeclaration(listenerDeclarationNode cst.Node) (*ast.BLangVariableDef, bool) {
 	if !n.expectNode(listenerDeclarationNode) {
 		return nil, false
 	}
@@ -1760,7 +1760,7 @@ func (n *nodeBuilder) transformListenerDeclaration(listenerDeclarationNode cst.N
 	bLSimpleVar := ast.NewBLangVariable(pos, identifier, typeNode, expr, isDeclaredWithVar, flags)
 	bLSimpleVar.SetPosition(pos)
 	bLSimpleVar.MarkdownDocumentationAttachment = metadata.documentation
-	return bLSimpleVar, true
+	return newModuleVariableDef(bLSimpleVar), true
 }
 
 func isAllowedDistinctTypeDescriptor(kind cst.SyntaxKind) bool {
@@ -2045,7 +2045,7 @@ func (n *nodeBuilder) addCollectedMethod(members *classDefnMembers, funcDef cst.
 	return true
 }
 
-func (n *nodeBuilder) transformConstantDeclaration(constantDeclarationNode cst.Node) (*ast.BLangVariable, bool) {
+func (n *nodeBuilder) transformConstantDeclaration(constantDeclarationNode cst.Node) (*ast.BLangVariableDef, bool) {
 	if !n.expectNode(constantDeclarationNode) {
 		return nil, false
 	}
@@ -2079,7 +2079,7 @@ func (n *nodeBuilder) transformConstantDeclaration(constantDeclarationNode cst.N
 	)
 	constantNode.SetPosition(n.getPositionWithoutMetadata(constantDeclarationNode))
 	applyMetadata(metadata, constantNode)
-	return constantNode, true
+	return newModuleVariableDef(constantNode), true
 }
 
 type paramParts struct {
@@ -2171,7 +2171,7 @@ func (n *nodeBuilder) createParameter(paramNode cst.Node, parts paramParts) (*as
 	return simpleVar, true
 }
 
-func (n *nodeBuilder) transformModuleVariableDeclaration(moduleVariableDeclarationNode cst.Node) (*ast.BLangVariable, bool) {
+func (n *nodeBuilder) transformModuleVariableDeclaration(moduleVariableDeclarationNode cst.Node) (*ast.BLangVariableDef, bool) {
 	if !n.expectNode(moduleVariableDeclarationNode) {
 		return nil, false
 	}
@@ -2219,10 +2219,17 @@ func (n *nodeBuilder) transformModuleVariableDeclaration(moduleVariableDeclarati
 
 	if simpleVar.IsDeclaredWithVar && simpleVar.TypeNode() == nil && simpleVar.Expr == nil {
 		n.cx.SyntaxError("var-declared module variable must have an initializer expression for type inference", pos)
-		return simpleVar, true
+		return newModuleVariableDef(simpleVar), true
 	}
 	applyMetadata(metadata, simpleVar)
-	return simpleVar, true
+	return newModuleVariableDef(simpleVar), true
+}
+
+// newModuleVariableDef wraps a module variable or constant in the definition the module holds it as.
+func newModuleVariableDef(variable *ast.BLangVariable) *ast.BLangVariableDef {
+	def := &ast.BLangVariableDef{Var: variable}
+	def.SetPosition(variable.GetPosition())
+	return def
 }
 
 // configurableInitializer returns the initializer of a configurable variable: `?` as it is,
@@ -2488,7 +2495,7 @@ func (n *nodeBuilder) transformEnumDeclaration(enumDeclarationNode cst.Node) (*a
 		return nil, false
 	}
 	for _, constantNode := range constants {
-		n.currentCompUnit.AddTopLevelNode(constantNode)
+		n.currentCompUnit.AddTopLevelNode(newModuleVariableDef(constantNode))
 	}
 
 	flags := model.FlagEnum
