@@ -2169,6 +2169,9 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 				}
 			}
 		}
+		if !bindDefinitionPattern(t, s.VariableDef) {
+			return defaultStmtEffect(chain), false
+		}
 		// foreach may run zero times, so the post-loop chain starts from the
 		// loop-entry chain. Body completion and any break paths are merged in.
 		loopT := &loopTypeResolver{parentResolver: t}
@@ -3881,7 +3884,7 @@ func resolveVariableDefStmt(t typeResolver, chain *binding, s *ast.BLangVariable
 			}
 		}
 	}
-	if s.Pattern != nil && !bindPattern(t, s.Pattern, t.symbolType(variable.Symbol())) {
+	if !bindDefinitionPattern(t, s) {
 		return defaultStmtEffect(effectChain), false
 	}
 
@@ -5898,7 +5901,7 @@ func resolveQueryExpr(
 		}
 
 		updateSymbolType(t, varDef.Var, variableTy)
-		if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) {
+		if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) || !bindDefinitionPattern(t, varDef) {
 			return semtypes.SemType{}, expressionEffect{}, false
 		}
 	}
@@ -6128,23 +6131,37 @@ func queryGroupAggregatedSymbolsBeforeClause(t typeResolver, q *queryResolution,
 	return aggregated, true
 }
 
+// appendQueryVariableInfo appends the variables variableDef defines: its variable, or the variables of its binding
+// pattern, which stand for the pattern's root.
 func appendQueryVariableInfo(
 	variables []queryVariableInfo,
 	seen map[model.SymbolRef]bool,
 	variableDef *ast.BLangVariableDef,
 ) []queryVariableInfo {
-	varDef := variableDef
-	if varDef == nil || varDef.Var == nil || !ast.SymbolIsSet(varDef.Var) {
+	if variableDef == nil {
 		return variables
 	}
-	symbol := varDef.Var.Symbol()
+	if variableDef.Pattern != nil {
+		for _, v := range ast.BindingPatternVariables(variableDef.Pattern) {
+			variables = appendQueryVariable(variables, seen, v)
+		}
+		return variables
+	}
+	return appendQueryVariable(variables, seen, variableDef.Var)
+}
+
+func appendQueryVariable(variables []queryVariableInfo, seen map[model.SymbolRef]bool, variable *ast.BLangVariable) []queryVariableInfo {
+	if variable == nil || !ast.SymbolIsSet(variable) {
+		return variables
+	}
+	symbol := variable.Symbol()
 	if seen[symbol] {
 		return variables
 	}
 	seen[symbol] = true
 	name := ""
-	if varDef.Var.Name != nil {
-		name = varDef.Var.Name.GetValue()
+	if variable.Name != nil {
+		name = variable.Name.GetValue()
 	}
 	return append(variables, queryVariableInfo{
 		name:   name,
@@ -6323,6 +6340,17 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 			if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
 				return nil, false
 			}
+			if clause.IsOuterJoinFlag && varDef.Pattern != nil {
+				// The pattern matches each member; an unmatched row binds every variable of the pattern to ()
+				if !bindPattern(t, varDef.Pattern, elementTy) {
+					return nil, false
+				}
+				for _, v := range ast.BindingPatternVariables(varDef.Pattern) {
+					updateSymbolType(t, v, semtypes.Union(t.symbolType(v.Symbol()), semtypes.Nil))
+				}
+			} else if !bindDefinitionPattern(t, varDef) {
+				return nil, false
+			}
 
 			if clause.OnClause.OnExpr == nil || clause.OnClause.EqualsExpr == nil {
 				t.semanticError("join clause requires an on clause", clause.GetPosition())
@@ -6377,7 +6405,7 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 					}
 				}
 				updateSymbolType(t, varDef.Var, variableTy)
-				if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
+				if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) || !bindDefinitionPattern(t, varDef) {
 					return nil, false
 				}
 			}

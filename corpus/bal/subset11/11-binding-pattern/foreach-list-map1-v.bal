@@ -14,8 +14,13 @@
 // specific language governing permissions and limitations
 // under the License.
 
+import ballerina/io;
+
 public function main() {
-    [int, int][] xs = [[1, 2], [3, 4]];
-    foreach [int, int] [a, b] in xs { // @error unsupported list binding must diagnose, not crash
+    map<[int, int]> m = {a: [1, 2], b: [3, 4]};
+    int[] sums = [];
+    foreach var [x, y] in m {
+        sums.push(x + y);
     }
+    io:println(sums); // @output [3,7]
 }
