@@ -3078,6 +3078,10 @@ func (n *nodeBuilder) transformErrorBindingPattern(bindingPattern cst.Node, mode
 		if !n.expectOptionalToken(separator) {
 			return nil, false
 		}
+		if errorPattern.Rest != nil {
+			n.rejectNode(arg, "binding pattern after a rest binding pattern")
+			return nil, false
+		}
 		kind := cst.TypeOf(arg.Kind())
 		if kind == cst.TypeNamedArgBindingPatternNode {
 			field, ok := n.transformNamedArgBindingPattern(arg, mode)
@@ -3088,10 +3092,12 @@ func (n *nodeBuilder) transformErrorBindingPattern(bindingPattern cst.Node, mode
 			continue
 		}
 		if kind == cst.TypeRestBindingPatternNode {
-			if n.expectNode(arg) {
-				n.unimplemented("binding pattern is not implemented", arg)
+			var ok bool
+			errorPattern.Rest, ok = n.transformRestBindingPattern(arg, mode)
+			if !ok {
+				return nil, false
 			}
-			return nil, false
+			continue
 		}
 		simple := kind == cst.TypeCaptureBindingPatternNode || kind == cst.TypeWildcardBindingPatternNode
 		// The parser converts an error constructor nested in a destructuring pattern without checking its

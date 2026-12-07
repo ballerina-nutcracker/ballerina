@@ -1,0 +1,5 @@
+-- stdout --
+e1{"again":true}
+{"code":1,"again":true,"x":[1]}
+1{"again":true}
+-- stderr --

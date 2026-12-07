@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> error-rest-never1-e.bal:25:8
+   |
+25 | public never error(_, ...r) = stop(); // @error
+   |        ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> error-rest-never1-e.bal:30:5
+   |
+30 |     never error(_, ...s) = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> error-rest-never1-e.bal:27:31
+   |
+27 | var error(_, ...moduleRest) = stop(); // @error
+   |                               ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> error-rest-never1-e.bal:35:26
+   |
+35 |     var error(_, ...t) = stop(); // @error
+   |                          ^^^^^^
