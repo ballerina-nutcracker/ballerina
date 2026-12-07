@@ -1,0 +1,27 @@
+(main
+  (bb0 () ()
+    (var-def (position 20:5 20:23)
+      (variable (position 20:5 20:23) xs (position 20:11 20:13) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:16 20:22)
+          (literal (position 20:17 20:18) 1)
+          (literal (position 20:20 20:21) 2)))))
+    (var-def (position 21:5 21:21)
+      (variable (position 21:5 21:21) $bp$0 (position 21:9 21:15) (expr
+        (simple-var-ref (position 21:18 21:20) xs (position 21:18 21:20))))
+      (list-binding-pattern (position 21:9 21:15)
+        (rest-binding-pattern (position 21:10 21:14)
+          (variable (position 21:13 21:14) r (position 21:13 21:14)))))
+    (expression-stmt (position 22:5 22:15)
+      (invocation (position 22:5 22:14) lang.array (position 22:5 22:14) push (position 22:7 22:11) (
+        (simple-var-ref (position 22:5 22:6) r (position 22:5 22:6))
+        (literal (position 22:12 22:13) 3))))
+    (expression-stmt (position 23:5 23:20)
+      (invocation (position 23:5 23:19) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:18) xs (position 23:16 23:18)))))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17)))))
+  )
+)

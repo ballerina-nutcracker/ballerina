@@ -1,0 +1,35 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:27)
+        (variable (position 20:5 20:27) t (position 20:16 20:17) (type
+          (tuple-type (position 20:5 20:15)
+            (member (position 20:6 20:9)
+              (value-type (position 20:6 20:9) int))
+            (member (position 20:11 20:14)
+              (value-type (position 20:11 20:14) int)))) (expr
+          (list-constructor-expr (position 20:20 20:26)
+            (literal (position 20:21 20:22) 1)
+            (literal (position 20:24 20:25) 2)))))
+      (var-def (position 21:5 21:26)
+        (variable (position 21:5 21:26) $bp$0 (position 21:9 21:21) (expr
+          (simple-var-ref (position 21:24 21:25) t (position 21:24 21:25))))
+        (list-binding-pattern (position 21:9 21:21)
+          (capture-binding-pattern (position 21:10 21:11)
+            (variable (position 21:10 21:11) a (position 21:10 21:11)))
+          (capture-binding-pattern (position 21:13 21:14)
+            (variable (position 21:13 21:14) b (position 21:13 21:14)))
+          (rest-binding-pattern (position 21:16 21:20)
+            (variable (position 21:19 21:20) r (position 21:19 21:20)))))
+      (expression-stmt (position 22:5 22:23)
+        (invocation (position 22:5 22:22) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (binary-expr (position 22:16 22:21) +
+            (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+            (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) r (position 23:16 23:17))))))))

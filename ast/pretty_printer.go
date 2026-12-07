@@ -163,6 +163,8 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printCaptureBindingPattern(t)
 	case *BLangListBindingPattern:
 		p.printListBindingPattern(t)
+	case *BLangRestBindingPattern:
+		p.printRestBindingPattern(t)
 	case *BLangCompoundAssignment:
 		p.printCompoundAssignment(t)
 	case *BLangUnionTypeNode:
@@ -1837,6 +1839,18 @@ func (p *PrettyPrinter) printListBindingPattern(node *BLangListBindingPattern) {
 	for _, member := range node.Members {
 		p.PrintInner(member.(BLangNode))
 	}
+	if node.Rest != nil {
+		p.PrintInner(node.Rest)
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printRestBindingPattern(node *BLangRestBindingPattern) {
+	p.StartNode()
+	p.PrintString("rest-binding-pattern")
+	p.indentLevel++
+	p.PrintInner(node.Var)
 	p.indentLevel--
 	p.EndNode()
 }

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int...], got [string...]
+  --> list-rest-type1-e.bal:22:15
+   |
+22 |     int[] x = r; // @error
+   |               ^
