@@ -108,20 +108,25 @@ func listProjSamples(indices []int, k subtypeData) ([]int, []int) {
 	for _, i := range indices {
 		v = append(v, indexBoolPair{i, intSubtypeContains(k, int64(i))})
 	}
-	if intSubtype, ok := k.(*intSubtype); ok {
-		for _, rng := range intSubtype.Ranges {
-			max := rng.Max
-			if rng.Max >= 0 {
-				v = append(v, indexBoolPair{int(max), true})
-				var min int
-				if 0 > int(rng.Min) {
-					min = 0
-				} else {
-					min = int(rng.Min)
-				}
-				if min < int(max) {
-					v = append(v, indexBoolPair{min, true})
-				}
+	var keyRanges []intRange
+	switch sd := k.(type) {
+	case intSubtype:
+		keyRanges = sd.Ranges
+	case *intSubtype:
+		keyRanges = sd.Ranges
+	}
+	for _, rng := range keyRanges {
+		max := rng.Max
+		if rng.Max >= 0 {
+			v = append(v, indexBoolPair{int(max), true})
+			var min int
+			if 0 > int(rng.Min) {
+				min = 0
+			} else {
+				min = int(rng.Min)
+			}
+			if min < int(max) {
+				v = append(v, indexBoolPair{min, true})
 			}
 		}
 	}

@@ -25,7 +25,7 @@ var _ basicTypeOps = &cellOps{}
 func cellFormulaIsEmptyInner(cx Context, posList conjunctionHandle, negList conjunctionHandle) bool {
 	var combined cellAtomicType
 	if posList == conjunctionNil {
-		combined = cellAtomicTypeFrom(Val, cellMutabilityUnlimited)
+		combined = cellAtomicTypeFrom(Val, CellMutabilityUnlimited)
 	} else {
 		combined = *cellAtomType(cx.conjunctionAtom(posList))
 		p := cx.conjunctionNext(posList)
@@ -98,7 +98,7 @@ func cellNegListUnlimitedUnion(cx Context, negList conjunctionHandle) SemType {
 	neg := negList
 	for neg != conjunctionNil {
 		cellAtom := cellAtomType(cx.conjunctionAtom(neg))
-		if cellAtom.Mut == cellMutabilityUnlimited {
+		if cellAtom.Mut == CellMutabilityUnlimited {
 			negUnion = Union(negUnion, cellAtom.Ty)
 		}
 		neg = cx.conjunctionNext(neg)

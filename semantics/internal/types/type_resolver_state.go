@@ -44,6 +44,13 @@ func setNodeType(t typeResolver, node ast.BLangActionOrExpression, ty semtypes.S
 	ast.SetType(node, ty)
 }
 
+func setPatternType(t typeResolver, p ast.BindingPatternNode, ty semtypes.SemType) {
+	if t.isEphemeral() {
+		return
+	}
+	p.SetType(ty)
+}
+
 type typeDataNode interface {
 	SetTypeData(ast.TypeData)
 }

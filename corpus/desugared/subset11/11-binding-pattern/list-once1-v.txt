@@ -1,0 +1,51 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:15) calls (position 19:5 19:10) (type
+    (value-type (position 19:1 19:4) int)))
+  (function (position 19:13 19:14) init (position <built-in>) () ()
+    (block-function-body (position 19:13 19:14)
+      (assignment (position 19:13 19:14)
+        (simple-var-ref (position 19:13 19:14) calls (position 19:5 19:10))
+        (literal (position 19:13 19:14) 0))))
+  (function (position 21:1 24:2) next (position 21:10 21:14) () (
+    (return-type-desc (position 21:25 21:35)
+      (tuple-type (position 21:25 21:35)
+        (member (position 21:26 21:29)
+          (value-type (position 21:26 21:29) int))
+        (member (position 21:31 21:34)
+          (value-type (position 21:31 21:34) int)))))
+    (block-function-body (position 21:36 24:2)
+      (compound-assignment (position 22:5 22:16) +
+        (simple-var-ref (position 22:5 22:10) calls (position 22:5 22:10))
+        (literal (position 22:14 22:15) 1))
+      (return (position 23:5 23:32)
+        (list-constructor-expr (position 23:12 23:31)
+          (simple-var-ref (position 23:13 23:18) calls (position 23:13 23:18))
+          (binary-expr (position 23:20 23:30) *
+            (simple-var-ref (position 23:20 23:25) calls (position 23:20 23:25))
+            (literal (position 23:28 23:30) 10))))))
+  (function (position 26:1 30:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 30:2)
+      (var-def (position 27:5 27:25)
+        (variable (position 27:5 27:25) $bp$0 (position 27:9 27:15) (expr
+          (invocation (position 27:18 27:24) next (position 27:18 27:22) ()))))
+      (var-def (position 27:10 27:11)
+        (variable (position 27:10 27:11) a (position 27:10 27:11) (expr
+          (index-based-access (position 27:10 27:11)
+            (simple-var-ref (position 27:10 27:11) $bp$0 (position 27:9 27:15))
+            (numeric-literal (position 27:10 27:11) 0)))))
+      (var-def (position 27:13 27:14)
+        (variable (position 27:13 27:14) b (position 27:13 27:14) (expr
+          (index-based-access (position 27:13 27:14)
+            (simple-var-ref (position 27:13 27:14) $bp$0 (position 27:9 27:15))
+            (numeric-literal (position 27:13 27:14) 1)))))
+      (expression-stmt (position 28:5 28:27)
+        (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17))
+          (literal (position 28:19 28:22)  )
+          (simple-var-ref (position 28:24 28:25) b (position 28:24 28:25)))))
+      (expression-stmt (position 29:5 29:23)
+        (invocation (position 29:5 29:22) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:21) calls (position 29:16 29:21))))))))

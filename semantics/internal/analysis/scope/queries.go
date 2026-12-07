@@ -107,6 +107,12 @@ func (d LocalDef) Node() *ast.BLangVariableDef { return d.def }
 func DefineLocal(cx Context, def *ast.BLangVariableDef) LocalDef {
 	v := def.Var
 	defineLocal(cx, v.Symbol(), localVarDecl(cx, v, v.Expr == nil))
+	if def.Pattern != nil {
+		// The pattern binds each of its variables from the root
+		for _, pv := range ast.BindingPatternVariables(def.Pattern) {
+			defineLocal(cx, pv.Symbol(), localVarDecl(cx, pv, false))
+		}
+	}
 	return LocalDef{def: def}
 }
 

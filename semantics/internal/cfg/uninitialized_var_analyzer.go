@@ -237,6 +237,12 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 		default:
 			state.markTracked(p)
 		}
+		if n.Pattern != nil {
+			// The pattern binds each of its variables from the root
+			for _, v := range ast.BindingPatternVariables(n.Pattern) {
+				state.markInitialized(a.vars.Intern(v.Symbol()))
+			}
+		}
 	case *ast.BLangAssignment:
 		a.checkExpression(n.Expr, state)
 		a.markAssignmentTarget(n.VarRef, state)

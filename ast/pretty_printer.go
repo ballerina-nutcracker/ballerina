@@ -159,6 +159,10 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printIndexBasedAccess(t)
 	case *BLangWildCardBindingPattern:
 		p.printWildCardBindingPattern()
+	case *BLangCaptureBindingPattern:
+		p.printCaptureBindingPattern(t)
+	case *BLangListBindingPattern:
+		p.printListBindingPattern(t)
 	case *BLangCompoundAssignment:
 		p.printCompoundAssignment(t)
 	case *BLangUnionTypeNode:
@@ -1311,6 +1315,9 @@ func (p *PrettyPrinter) printVariableDef(node *BLangVariableDef) {
 	p.PrintString("var-def")
 	p.indentLevel++
 	p.PrintInner(node.Var)
+	if node.Pattern != nil {
+		p.PrintInner(node.Pattern.(BLangNode))
+	}
 	p.indentLevel--
 	p.EndNode()
 }
@@ -1811,6 +1818,26 @@ func (p *PrettyPrinter) printMappingKeyValueField(kv *BLangMappingKeyValueField)
 func (p *PrettyPrinter) printWildCardBindingPattern() {
 	p.StartNode()
 	p.PrintString("wildcard-binding-pattern")
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printCaptureBindingPattern(node *BLangCaptureBindingPattern) {
+	p.StartNode()
+	p.PrintString("capture-binding-pattern")
+	p.indentLevel++
+	p.PrintInner(node.Var)
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printListBindingPattern(node *BLangListBindingPattern) {
+	p.StartNode()
+	p.PrintString("list-binding-pattern")
+	p.indentLevel++
+	for _, member := range node.Members {
+		p.PrintInner(member.(BLangNode))
+	}
+	p.indentLevel--
 	p.EndNode()
 }
 

@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Variable already defined: a
+  --> list-duplicate1-e.bal:21:13
+   |
+21 |     var [a, a] = t; // @error
+   |             ^
+
+error[SEMANTIC_ERROR]: unused variable 'a'
+  --> list-duplicate1-e.bal:21:10
+   |
+21 |     var [a, a] = t; // @error
+   |          ^
