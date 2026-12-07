@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
 // walkPatternVariableDef lowers a variable definition with a binding pattern: the root definition, already walked,
@@ -45,7 +46,7 @@ func walkPatternVariableDef(cx *functionContext, stmt *ast.BLangVariableDef, ini
 func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef) []ast.StatementNode {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
-		return []ast.StatementNode{declareCapture(p, src)}
+		return []ast.StatementNode{declarePatternVariable(p, p.Var, src)}
 	case *ast.BLangWildCardBindingPattern:
 		return nil
 	case *ast.BLangListBindingPattern:
@@ -60,12 +61,15 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 			access.Ty = member.Type()
 			setPositionIfMissing(access, pos)
 			if capture, ok := member.(*ast.BLangCaptureBindingPattern); ok {
-				stmts = append(stmts, declareCapture(capture, access))
+				stmts = append(stmts, declarePatternVariable(capture, capture.Var, access))
 				continue
 			}
 			tempDef, tempRef := assignToLocal(cx, access, pos)
 			stmts = append(stmts, tempDef)
 			stmts = append(stmts, expandPattern(cx, member, tempRef)...)
+		}
+		if p.Rest != nil {
+			stmts = append(stmts, declarePatternVariable(p.Rest, p.Rest.Var, createListRestInvocation(cx, src, len(p.Members), p.Rest)))
 		}
 		return stmts
 	default:
@@ -74,10 +78,24 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 	}
 }
 
-// declareCapture defines the variable of a capture pattern with value as its initializer.
-func declareCapture(p *ast.BLangCaptureBindingPattern, value ast.BLangExpression) *ast.BLangVariableDef {
-	p.Var.SetInitialExpression(value)
-	def := &ast.BLangVariableDef{Var: p.Var}
+// createListRestInvocation returns `lang.__internal:listRest(src, from, typedesc<T>)`, where T is the type of rest.
+func createListRestInvocation(cx *functionContext, src *ast.BLangVarRef, from int, rest *ast.BLangRestBindingPattern) *ast.BLangInvocation {
+	pos := rest.GetPosition()
+	restTy := rest.Type()
+	list := createVarRef(src.VariableName, src.Symbol(), src.Ty)
+	setPositionIfMissing(list, pos)
+	index := createIntLiteral(int64(from))
+	setPositionIfMissing(index, pos)
+	typedesc := &ast.BLangTypedescExpr{Constraint: restTy}
+	typedesc.Ty = semtypes.TypedescContaining(cx.typeEnv(), restTy)
+	typedesc.SetPosition(pos)
+	return createLangInternalInvocation(cx, "listRest", restTy, []ast.BLangExpression{list, index, typedesc}, pos)
+}
+
+// declarePatternVariable defines v, the variable of capture or rest pattern p, with value as its initializer.
+func declarePatternVariable(p ast.BindingPatternNode, v *ast.BLangVariable, value ast.BLangExpression) *ast.BLangVariableDef {
+	v.SetInitialExpression(value)
+	def := &ast.BLangVariableDef{Var: v}
 	def.SetPosition(p.GetPosition())
 	return def
 }

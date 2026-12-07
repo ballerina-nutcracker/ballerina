@@ -219,11 +219,6 @@ type BindingPatternNode interface {
 	SetType(semtypes.SemType)
 }
 
-type RestBindingPatternNode interface {
-	Node
-	GetIdentifier() *BLangIdentifier
-}
-
 // Match pattern interfaces.
 
 type MatchPatternNode interface {
