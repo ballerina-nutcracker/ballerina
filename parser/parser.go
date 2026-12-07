@@ -14074,13 +14074,9 @@ func (b *ballerinaParser) getBindingPattern(ambiguousNode build.TransientNode, i
 			b.builder.AmbiguousCollectionCollectionEndToken(ambiguousNode))
 	case cst.MAPPING_BP_OR_MAPPING_CONSTRUCTOR:
 		bindingPatterns := b.builder.Scratch()
-		i := 0
-		for ; i < b.builder.ListLen(b.builder.AmbiguousCollectionMembers(ambiguousNode)); i++ {
-			bp := b.getBindingPattern(b.builder.ListAt(b.builder.AmbiguousCollectionMembers(ambiguousNode), i), false)
-			bindingPatterns = append(bindingPatterns, bp)
-			if bp.Kind() == cst.REST_BINDING_PATTERN {
-				break
-			}
+		// Members after a rest binding pattern are kept, so that the node builder reports them
+		for i := 0; i < b.builder.ListLen(b.builder.AmbiguousCollectionMembers(ambiguousNode)); i++ {
+			bindingPatterns = append(bindingPatterns, b.getBindingPattern(b.builder.ListAt(b.builder.AmbiguousCollectionMembers(ambiguousNode), i), false))
 		}
 		memberBindingPatterns := b.builder.List(bindingPatterns)
 		b.builder.Release(bindingPatterns)
