@@ -1,0 +1,96 @@
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 21:5 21:139)
+      (variable (position 21:5 21:139) l (position 21:80 21:81) (type
+        (union-type (position 21:5 21:79)
+          (tuple-type (position 21:5 21:40)
+            (member (position 21:6 21:34)
+              (function-type (position 21:6 21:34) (
+                (function-type-param (position 21:16 21:19)
+                  (value-type (position 21:16 21:19) int))) (
+                (array-type (position 21:29 21:34)
+                  (value-type (position 21:29 21:32) int) dimensions: 1 ([])))))
+            (member (position 21:36 21:39)
+              (value-type (position 21:36 21:39) int)))
+          (tuple-type (position 21:41 21:79)
+            (member (position 21:42 21:73)
+              (function-type (position 21:42 21:73) (
+                (function-type-param (position 21:52 21:58)
+                  (value-type (position 21:52 21:58) string))) (
+                (array-type (position 21:68 21:73)
+                  (value-type (position 21:68 21:71) int) dimensions: 1 ([])))))
+            (member (position 21:75 21:78)
+              (value-type (position 21:75 21:78) int))))) (expr
+        (list-constructor-expr (position 21:84 21:138)
+          (lambda (position 21:85 21:134)
+            (function (position 21:85 21:134) $anonFunc$_0 (position <built-in>) (
+              (variable (position 21:85 21:86) x (position 21:85 21:86))) ()
+              (expr-function-body (position 21:90 21:134)
+                (query-expr (position 21:90 21:134)
+                  (from-clause (position 21:90 21:121)
+                    (var-def (position 21:95 21:105)
+                      (variable (position 21:95 21:105) $bp$0 (position 21:99 21:105))
+                      (list-binding-pattern (position 21:99 21:105)
+                        (capture-binding-pattern (position 21:100 21:101)
+                          (variable (position 21:100 21:101) a (position 21:100 21:101)))
+                        (capture-binding-pattern (position 21:103 21:104)
+                          (variable (position 21:103 21:104) b (position 21:103 21:104)))))
+                    (list-constructor-expr (position 21:109 21:121)
+                      (list-constructor-expr (position 21:110 21:120)
+                        (simple-var-ref (position 21:111 21:112) x (position 21:111 21:112))
+                        (binary-expr (position 21:114 21:119) +
+                          (simple-var-ref (position 21:114 21:115) x (position 21:114 21:115))
+                          (literal (position 21:118 21:119) 1)))))
+                  (select-clause (position 21:122 21:134)
+                    (binary-expr (position 21:129 21:134) +
+                      (simple-var-ref (position 21:129 21:130) a (position 21:129 21:130))
+                      (simple-var-ref (position 21:133 21:134) b (position 21:133 21:134))))))))
+          (literal (position 21:136 21:137) 1)))))
+    (type-test-expr is (position 22:8 22:48)
+      (simple-var-ref (position 22:8 22:9) l (position 22:8 22:9))
+      (tuple-type (position 22:13 22:48)
+        (member (position 22:14 22:42)
+          (function-type (position 22:14 22:42) (
+            (function-type-param (position 22:24 22:27)
+              (value-type (position 22:24 22:27) int))) (
+            (array-type (position 22:37 22:42)
+              (value-type (position 22:37 22:40) int) dimensions: 1 ([])))))
+        (member (position 22:44 22:47)
+          (value-type (position 22:44 22:47) int))))
+  )
+  (bb1 (bb0) (bb2)
+    (var-def (position 23:9 23:22)
+      (variable (position 23:9 23:22) f (position 23:13 23:14) (expr
+        (index-based-access (position 23:17 23:21)
+          (simple-var-ref (position 23:17 23:18) l (position 23:17 23:18))
+          (literal (position 23:19 23:20) 0)))))
+    (expression-stmt (position 24:9 24:26)
+      (invocation (position 24:9 24:25) io (position 24:9 24:11) println (position 24:12 24:19) (
+        (invocation (position 24:20 24:24) f (position 24:20 24:21) (
+          (literal (position 24:22 24:23) 1))))))
+  )
+  (bb2 (bb1 bb0) ())
+)
+($anonFunc$_0
+  (bb0 () ()
+    (query-expr (position 21:90 21:134)
+      (from-clause (position 21:90 21:121)
+        (var-def (position 21:95 21:105)
+          (variable (position 21:95 21:105) $bp$0 (position 21:99 21:105))
+          (list-binding-pattern (position 21:99 21:105)
+            (capture-binding-pattern (position 21:100 21:101)
+              (variable (position 21:100 21:101) a (position 21:100 21:101)))
+            (capture-binding-pattern (position 21:103 21:104)
+              (variable (position 21:103 21:104) b (position 21:103 21:104)))))
+        (list-constructor-expr (position 21:109 21:121)
+          (list-constructor-expr (position 21:110 21:120)
+            (simple-var-ref (position 21:111 21:112) x (position 21:111 21:112))
+            (binary-expr (position 21:114 21:119) +
+              (simple-var-ref (position 21:114 21:115) x (position 21:114 21:115))
+              (literal (position 21:118 21:119) 1)))))
+      (select-clause (position 21:122 21:134)
+        (binary-expr (position 21:129 21:134) +
+          (simple-var-ref (position 21:129 21:130) a (position 21:129 21:130))
+          (simple-var-ref (position 21:133 21:134) b (position 21:133 21:134)))))
+  )
+)
