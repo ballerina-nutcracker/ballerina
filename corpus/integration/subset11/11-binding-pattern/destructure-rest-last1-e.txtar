@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: rest binding pattern must be the last binding pattern
+  --> destructure-rest-last1-e.bal:21:12
+   |
+21 |     [...r, a] = [1, 2]; // @error
+   |            ^
+
+error[SYNTAX_ERROR]: rest binding pattern must be the last binding pattern
+  --> destructure-rest-last1-e.bal:22:16
+   |
+22 |     [b, [...r, a]] = [1, [2, 3]]; // @error
+   |                ^

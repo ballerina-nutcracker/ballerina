@@ -1,0 +1,26 @@
+(main
+  (bb0 () ()
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) a (position 20:9 20:10) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:13 20:14) 1))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) b (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 2))))
+    (destructuring-assignment (position 22:5 22:21)
+      (list-binding-pattern (position 22:5 22:11)
+        (capture-binding-pattern (position 22:6 22:7)
+          (simple-var-ref (position 22:6 22:7) a (position 22:6 22:7)))
+        (capture-binding-pattern (position 22:9 22:10)
+          (simple-var-ref (position 22:9 22:10) b (position 22:9 22:10))))
+      (list-constructor-expr (position 22:14 22:20)
+        (simple-var-ref (position 22:15 22:16) b (position 22:15 22:16))
+        (simple-var-ref (position 22:18 22:19) a (position 22:18 22:19))))
+    (expression-stmt (position 23:5 23:27)
+      (invocation (position 23:5 23:26) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17))
+        (literal (position 23:19 23:22)  )
+        (simple-var-ref (position 23:24 23:25) b (position 23:24 23:25)))))
+  )
+)

@@ -2834,12 +2834,12 @@ func (n *nodeBuilder) getBLangVariableNode(bindingPattern cst.Node, varPos diagn
 	}
 }
 
-func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.Node) (*ast.BLangAssignment, bool) {
+func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.Node) (ast.StatementNode, bool) {
 	if !n.expectNode(assignmentStatementNode) {
 		return nil, false
 	}
 	varRef := cst.GetAssignmentStatementVarRef(n.unit, assignmentStatementNode)
-	if kind := varRef.Kind(); kind == cst.LIST_BINDING_PATTERN || kind == cst.MAPPING_BINDING_PATTERN || kind == cst.ERROR_BINDING_PATTERN {
+	if kind := varRef.Kind(); kind == cst.MAPPING_BINDING_PATTERN || kind == cst.ERROR_BINDING_PATTERN {
 		if (varRef.IsPresent() && !varRef.IsToken()) && !n.expectNode(varRef) {
 			return nil, false
 		}
@@ -2850,7 +2850,16 @@ func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.N
 		return nil, false
 	}
 
-	lhsExpr := n.transformExpr(varRef).(ast.LExpr)
+	var pattern ast.BindingPatternNode
+	var lhsExpr ast.LExpr
+	if varRef.Kind() == cst.LIST_BINDING_PATTERN {
+		var ok bool
+		if pattern, ok = n.transformBindingPattern(varRef, patternMode{assign: true}); !ok {
+			return nil, false
+		}
+	} else {
+		lhsExpr = n.transformExpr(varRef).(ast.LExpr)
+	}
 	if !n.expectToken(cst.GetAssignmentStatementEqualsToken(n.unit, assignmentStatementNode)) {
 		return nil, false
 	}
@@ -2858,7 +2867,13 @@ func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.N
 	if !n.expectToken(cst.GetAssignmentStatementSemicolonToken(n.unit, assignmentStatementNode)) {
 		return nil, false
 	}
-	return ast.NewBLangAssignment(n.getPosition(assignmentStatementNode), lhsExpr, rhsExpr), true
+	pos := n.getPosition(assignmentStatementNode)
+	if pattern != nil {
+		destructuring := &ast.BLangDestructuringAssignment{Pattern: pattern, Expr: rhsExpr}
+		destructuring.SetPosition(pos)
+		return destructuring, true
+	}
+	return ast.NewBLangAssignment(pos, lhsExpr, rhsExpr), true
 }
 
 func (n *nodeBuilder) transformCompoundAssignmentStatement(compoundAssignmentStmtNode cst.Node) (*ast.BLangCompoundAssignment, bool) {
@@ -2971,7 +2986,7 @@ func (n *nodeBuilder) transformDeclaredBindingPattern(bindingPattern cst.Node, l
 		}
 		return variable.Name, nil, true
 	}
-	pattern, ok := n.transformBindingPattern(bindingPattern, flags)
+	pattern, ok := n.transformBindingPattern(bindingPattern, patternMode{flags: flags})
 	if !ok {
 		return nil, nil, false
 	}
@@ -2980,8 +2995,17 @@ func (n *nodeBuilder) transformDeclaredBindingPattern(bindingPattern cst.Node, l
 	return &rootIdent, pattern, true
 }
 
-// transformBindingPattern builds the binding pattern of a declaration; each capture's variable gets flags.
-func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags model.Flag) (ast.BindingPatternNode, bool) {
+// patternMode says what the captures and rests of a binding pattern bind.
+type patternMode struct {
+	// assign is set for a destructuring assignment, whose captures and rests refer to existing variables;
+	// otherwise each declares a new variable.
+	assign bool
+	// flags are the flags of each variable a declaration's pattern declares.
+	flags model.Flag
+}
+
+// transformBindingPattern builds the binding pattern of a declaration or a destructuring assignment, as mode says.
+func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, mode patternMode) (ast.BindingPatternNode, bool) {
 	if !n.expectNode(bindingPattern) {
 		return nil, false
 	}
@@ -2990,36 +3014,26 @@ func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags mod
 	case cst.TypeWildcardBindingPatternNode:
 		return n.transformWildcardBindingPattern(bindingPattern)
 	case cst.TypeCaptureBindingPatternNode:
-		name := n.transformIdentifier(cst.GetCaptureBindingPatternVariableName(n.unit, bindingPattern))
-		capture := &ast.BLangCaptureBindingPattern{Var: ast.NewBLangVariable(pos, name, nil, nil, false, flags)}
+		nameToken := cst.GetCaptureBindingPatternVariableName(n.unit, bindingPattern)
+		capture := &ast.BLangCaptureBindingPattern{}
 		capture.SetPosition(pos)
-		return capture, true
+		if !mode.assign {
+			capture.Var = ast.NewBLangVariable(pos, n.transformIdentifier(nameToken), nil, nil, false, mode.flags)
+			return capture, true
+		}
+		ref, ok := n.createVarRef(nameToken)
+		capture.Ref = ref
+		return capture, ok
 	case cst.TypeListBindingPatternNode:
 		if !n.expectToken(cst.GetListBindingPatternOpenBracket(n.unit, bindingPattern)) {
 			return nil, false
 		}
 		list := &ast.BLangListBindingPattern{}
 		list.SetPosition(pos)
-		for member, separator := range n.unit.Separated(cst.GetListBindingPatternBindingPatterns(n.unit, bindingPattern)) {
-			if list.Rest != nil {
-				n.rejectNode(member, "binding pattern after a rest binding pattern")
-				return nil, false
-			}
-			if cst.TypeOf(member.Kind()) == cst.TypeRestBindingPatternNode {
-				rest, ok := n.transformRestBindingPattern(member, flags)
-				if !ok || !n.expectOptionalToken(separator) {
-					return nil, false
-				}
-				list.Rest = rest
-				continue
-			}
-			memberPattern, ok := n.transformBindingPattern(member, flags)
-			if !ok || !n.expectOptionalToken(separator) {
-				return nil, false
-			}
-			list.Members = append(list.Members, memberPattern)
-		}
-		if !n.expectToken(cst.GetListBindingPatternCloseBracket(n.unit, bindingPattern)) {
+		members := cst.GetListBindingPatternBindingPatterns(n.unit, bindingPattern)
+		var ok bool
+		list.Members, list.Rest, ok = transformPatternMembers(n, members, mode, n.transformBindingPattern)
+		if !ok || !n.expectToken(cst.GetListBindingPatternCloseBracket(n.unit, bindingPattern)) {
 			return nil, false
 		}
 		return list, true
@@ -3032,8 +3046,9 @@ func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags mod
 	}
 }
 
-// transformRestBindingPattern builds the rest binding pattern of a declaration; its variable gets flags.
-func (n *nodeBuilder) transformRestBindingPattern(restBindingPattern cst.Node, flags model.Flag) (*ast.BLangRestBindingPattern, bool) {
+// transformRestBindingPattern builds the rest binding pattern of a declaration or a destructuring assignment, as
+// mode says.
+func (n *nodeBuilder) transformRestBindingPattern(restBindingPattern cst.Node, mode patternMode) (*ast.BLangRestBindingPattern, bool) {
 	if !n.expectNode(restBindingPattern) || !n.expectToken(cst.GetRestBindingPatternEllipsisToken(n.unit, restBindingPattern)) {
 		return nil, false
 	}
@@ -3042,13 +3057,55 @@ func (n *nodeBuilder) transformRestBindingPattern(restBindingPattern cst.Node, f
 		n.rejectNode(nameRef, "rest binding pattern variable is not a name")
 		return nil, false
 	}
+	rest := &ast.BLangRestBindingPattern{}
+	rest.SetPosition(n.getPosition(restBindingPattern))
+	if mode.assign {
+		ref, ok := n.createVarRef(nameRef)
+		rest.Ref = ref
+		return rest, ok
+	}
 	if !n.expectNode(nameRef) {
 		return nil, false
 	}
 	name := n.transformIdentifier(cst.GetSimpleNameReferenceName(n.unit, nameRef))
-	rest := &ast.BLangRestBindingPattern{Var: ast.NewBLangVariable(n.getPosition(nameRef), name, nil, nil, false, flags)}
-	rest.SetPosition(n.getPosition(restBindingPattern))
+	rest.Var = ast.NewBLangVariable(n.getPosition(nameRef), name, nil, nil, false, mode.flags)
 	return rest, true
+}
+
+// transformPatternMembers builds the members of a list or mapping binding pattern with transform, and the rest
+// binding pattern that may end them.
+func transformPatternMembers[T any](n *nodeBuilder, members cst.Node, mode patternMode,
+	transform func(cst.Node, patternMode) (T, bool),
+) ([]T, *ast.BLangRestBindingPattern, bool) {
+	var patterns []T
+	var rest *ast.BLangRestBindingPattern
+	for member, separator := range n.unit.Separated(members) {
+		if rest != nil {
+			// The parser accepts `[...r, a] = l;`, which the grammar does not allow
+			if n.expectNode(member) {
+				n.cx.SyntaxError("rest binding pattern must be the last binding pattern", n.getPosition(member))
+			}
+			return nil, nil, false
+		}
+		var ok bool
+		if cst.TypeOf(member.Kind()) == cst.TypeRestBindingPatternNode {
+			rest, ok = n.transformRestBindingPattern(member, mode)
+		} else {
+			var pattern T
+			pattern, ok = transform(member, mode)
+			patterns = append(patterns, pattern)
+		}
+		if !ok || !n.expectOptionalToken(separator) {
+			return nil, nil, false
+		}
+	}
+	if count := n.unit.Len(members); count%2 == 0 && count > 0 {
+		// The parser accepts a trailing comma in a destructuring assignment, as in `[a, b,] = l;`, which the
+		// grammar does not allow
+		n.cx.SyntaxError("missing identifier", n.getPosition(n.unit.At(members, count-1)))
+		return nil, nil, false
+	}
+	return patterns, rest, true
 }
 
 func (n *nodeBuilder) transformBlockStatement(blockStatementNode cst.Node) (*ast.BLangBlockStmt, bool) {

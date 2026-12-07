@@ -30,6 +30,8 @@ func walkStatement(cx *functionContext, node ast.StatementNode) desugaredNode[as
 		return walkBlockStmt(cx, stmt)
 	case *ast.BLangAssignment:
 		return walkAssignment(cx, stmt)
+	case *ast.BLangDestructuringAssignment:
+		return walkDestructuringAssignment(cx, stmt)
 	case *ast.BLangCompoundAssignment:
 		return walkCompoundAssignment(cx, stmt)
 	case *ast.BLangExpressionStmt:

@@ -111,6 +111,14 @@ type (
 		Pattern BindingPatternNode
 	}
 
+	// BLangDestructuringAssignment is `Pattern = Expr;`, where Pattern is a list binding pattern whose captures and
+	// rests refer to existing variables. `_ = e;` is a BLangAssignment.
+	BLangDestructuringAssignment struct {
+		bLangStatementBase
+		Pattern BindingPatternNode
+		Expr    BLangActionOrExpression
+	}
+
 	BLangReturn struct {
 		bLangStatementBase
 		Expr BLangActionOrExpression
@@ -232,6 +240,7 @@ var (
 	_ BLangNode = &BLangWhile{}
 	_ BLangNode = &BLangForeach{}
 	_ BLangNode = &BLangVariableDef{}
+	_ BLangNode = &BLangDestructuringAssignment{}
 	_ BLangNode = &BLangReturn{}
 	_ BLangNode = &BLangPanic{}
 	_ BLangNode = &BLangMatchStatement{}

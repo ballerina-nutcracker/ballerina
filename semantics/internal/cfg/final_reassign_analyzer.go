@@ -262,6 +262,10 @@ func (a *possiblyAssignedAnalyzer) transfer(node ast.Node, state possiblyAssigne
 	switch n := node.(type) {
 	case *ast.BLangVariableDef:
 		delete(state, n.Var.Symbol())
+	case *ast.BLangDestructuringAssignment:
+		for _, ref := range ast.BindingPatternRefs(n.Pattern) {
+			a.assign(state, ref.Symbol(), "final '"+ref.VariableName.GetValue()+"'", ref, reportErrors)
+		}
 	case *ast.BLangAssignment:
 		switch target := n.VarRef.(type) {
 		case *ast.BLangVarRef:

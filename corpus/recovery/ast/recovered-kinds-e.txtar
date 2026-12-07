@@ -30,7 +30,7 @@ class Holder {
 type Tb table<map<int>> key(; // @error
 
 public function main() {
-    [a, b] = [1, 2]; // @error
+    [a, b] = [1, 2];
     int l = let int y = 1 in y; // @error
     foo(...); // @error
     int x = a ->> b; // @error
@@ -69,7 +69,15 @@ public function main() {
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
     (block-function-body (position 31:24 39:1)
-      (bad-stmt assignment (position 32:1 33:1) (tokens ("[" 32:5 32:6) ("," 32:7 32:8) ("]" 32:10 32:11) ("=" 32:12 32:13) ("[" 32:14 32:15) ("," 32:16 32:17) ("]" 32:19 32:20) (";" 32:20 32:21)))
+      (destructuring-assignment (position 32:1 33:1)
+        (list-binding-pattern (position 32:1 32:12)
+          (capture-binding-pattern (position 32:6 32:7)
+            (simple-var-ref (position 32:6 32:7) a (position 32:6 32:7)))
+          (capture-binding-pattern (position 32:9 32:10)
+            (simple-var-ref (position 32:9 32:10) b (position 32:9 32:10))))
+        (list-constructor-expr (position 32:14 32:20)
+          (literal (position 32:15 32:16) 1)
+          (literal (position 32:18 32:19) 2)))
       (var-def (position 33:1 34:1)
         (variable (position 33:1 34:1) l (position 33:9 33:11) (type
           (value-type (position 33:1 33:9) int)) (expr
@@ -155,12 +163,6 @@ error[SYNTAX_ERROR]: missing var keyword
    |
 36 |     match x { [var p, ...] => {} } // @error
    |
-
-fatal[UNIMPLEMENTED_ERROR]: binding-pattern assignment is not implemented
-  --> recovered-kinds-e.bal:32:1
-   |
-32 |     [a, b] = [1, 2]; // @error
-   |     ^^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: transformLetExpression unimplemented
   --> recovered-kinds-e.bal:33:13
