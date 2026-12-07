@@ -16,79 +16,62 @@
 
 package ast
 
-import (
-	"slices"
-
-	"github.com/ballerina-nutcracker/ballerina/semtypes"
-)
+import "github.com/ballerina-nutcracker/ballerina/semtypes"
 
 func (*bLangBindingPatternBase) isBindingPattern() {}
 
-// SetType sets the type of the value the pattern is matched against.
 func (b *bLangBindingPatternBase) SetType(ty semtypes.SemType) {
 	b.Ty = ty
 }
 
 type (
-	// bLangBindingPatternBase is embedded by every binding pattern. Its type is the type of the value the pattern
-	// is matched against.
 	bLangBindingPatternBase struct {
 		bLangNodeBase
 		nodeWithTypeBase
 	}
 
-	// BLangCaptureBindingPattern binds the matched value to a new variable Var in a declaration, or assigns it to
-	// the existing variable Ref in a destructuring assignment. Exactly one of Var and Ref is non-nil.
+	// Var is set in a declaration and Ref in a destructuring assignment; never both.
 	BLangCaptureBindingPattern struct {
 		bLangBindingPatternBase
 		Var *BLangVariable
 		Ref *BLangVarRef
 	}
 
-	// BLangListBindingPattern matches a list whose members match Members in order.
 	BLangListBindingPattern struct {
 		bLangBindingPatternBase
 		Members []BindingPatternNode
 		Rest    *BLangRestBindingPattern
 	}
 
-	// BLangMappingBindingPattern matches a mapping that has each field of Fields, whose value matches the field's
-	// pattern.
 	BLangMappingBindingPattern struct {
 		bLangBindingPatternBase
 		Fields []*BLangFieldBindingPattern
 		Rest   *BLangRestBindingPattern
 	}
 
-	// BLangFieldBindingPattern matches the value of field FieldName of a mapping against Pattern. The varname form
-	// `{x}` is FieldName x with Pattern a capture of x.
 	BLangFieldBindingPattern struct {
 		bLangBindingPatternBase
 		FieldName BLangIdentifier
 		Pattern   BindingPatternNode
 	}
 
-	// BLangErrorBindingPattern matches an error whose message matches Message, whose cause matches Cause, if
-	// present, and whose detail has each field of Fields, whose value matches the field's pattern. With TypeRef the
-	// error must also belong to that type. Message is a wildcard when the pattern has no message.
+	// Message is a wildcard when the pattern has no message, so it is never nil.
 	BLangErrorBindingPattern struct {
 		bLangBindingPatternBase
 		TypeRef *BLangUserDefinedType
 		Message BindingPatternNode
 		Cause   BindingPatternNode
 		Fields  []*BLangNamedArgBindingPattern
+		Rest    *BLangRestBindingPattern
 	}
 
-	// BLangNamedArgBindingPattern matches the value of detail field ArgName of an error against BindingPattern.
 	BLangNamedArgBindingPattern struct {
 		bLangBindingPatternBase
 		ArgName        *BLangIdentifier
 		BindingPattern BindingPatternNode
 	}
 
-	// BLangRestBindingPattern binds the members (or fields) its enclosing pattern does not match to a new
-	// variable Var in a declaration, or assigns them to the existing variable Ref in a destructuring assignment.
-	// Exactly one of Var and Ref is non-nil.
+	// Var is set in a declaration and Ref in a destructuring assignment; never both.
 	BLangRestBindingPattern struct {
 		bLangBindingPatternBase
 		Var *BLangVariable
@@ -102,39 +85,55 @@ type (
 
 func (*BLangWildCardBindingPattern) isWildCardBindingPattern() {}
 
-// FieldNames returns the names of the fields of p, each once, in source order.
+// FieldNames returns the name of each field of p, in source order. A name may repeat.
 func (p *BLangMappingBindingPattern) FieldNames() []string {
-	var names []string
-	for _, field := range p.Fields {
-		if name := field.FieldName.GetValue(); !slices.Contains(names, name) {
-			names = append(names, name)
-		}
+	names := make([]string, len(p.Fields))
+	for i, field := range p.Fields {
+		names[i] = field.FieldName.GetValue()
 	}
 	return names
 }
 
-// BindingPatternVariables returns the variables p declares, in source order.
+// FieldNames returns the name of each detail field of p, in source order. A name may repeat.
+func (p *BLangErrorBindingPattern) FieldNames() []string {
+	names := make([]string, len(p.Fields))
+	for i, field := range p.Fields {
+		names[i] = field.ArgName.GetValue()
+	}
+	return names
+}
+
 func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {
-	var collector patternVariableCollector
-	Walk(&collector, p.(BLangNode))
-	return collector.vars
+	var vars []*BLangVariable
+	visitPattern(p, func(p BindingPatternNode) {
+		if v := patternVar(p); v != nil {
+			vars = append(vars, v)
+		}
+	})
+	return vars
 }
 
-// BindingPatternRefs returns the variable references p assigns, in source order.
 func BindingPatternRefs(p BindingPatternNode) []*BLangVarRef {
-	var collector patternVariableCollector
-	Walk(&collector, p.(BLangNode))
-	return collector.refs
+	var refs []*BLangVarRef
+	visitPattern(p, func(p BindingPatternNode) {
+		if ref := patternRef(p); ref != nil {
+			refs = append(refs, ref)
+		}
+	})
+	return refs
 }
 
-// BindingPatternTypeRefs returns the error type references of the error patterns in p, in source order.
 func BindingPatternTypeRefs(p BindingPatternNode) []*BLangUserDefinedType {
-	var collector patternVariableCollector
-	Walk(&collector, p.(BLangNode))
-	return collector.typeRefs
+	var typeRefs []*BLangUserDefinedType
+	visitPattern(p, func(p BindingPatternNode) {
+		if p, ok := p.(*BLangErrorBindingPattern); ok && p.TypeRef != nil {
+			typeRefs = append(typeRefs, p.TypeRef)
+		}
+	})
+	return typeRefs
 }
 
-// Variables returns the variables d declares: Var, followed by the variables of Pattern, if any, in source order.
+// Variables returns Var, the `$bp$N` root when d has a pattern, followed by the variables of Pattern.
 func (d *BLangVariableDef) Variables() []*BLangVariable {
 	if d.Pattern == nil {
 		return []*BLangVariable{d.Var}
@@ -142,37 +141,57 @@ func (d *BLangVariableDef) Variables() []*BLangVariable {
 	return append([]*BLangVariable{d.Var}, BindingPatternVariables(d.Pattern)...)
 }
 
-type patternVariableCollector struct {
-	vars     []*BLangVariable
-	refs     []*BLangVarRef
-	typeRefs []*BLangUserDefinedType
-}
-
-func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
-	switch node := node.(type) {
-	case *BLangCaptureBindingPattern:
-		c.add(node.Var, node.Ref)
-		return nil
-	case *BLangRestBindingPattern:
-		c.add(node.Var, node.Ref)
-		return nil
-	case *BLangErrorBindingPattern:
-		if node.TypeRef != nil {
-			c.typeRefs = append(c.typeRefs, node.TypeRef)
+// visitPattern calls visit on p and each pattern nested in it, in source order.
+func visitPattern(p BindingPatternNode, visit func(BindingPatternNode)) {
+	visit(p)
+	switch p := p.(type) {
+	case *BLangListBindingPattern:
+		for _, member := range p.Members {
+			visitPattern(member, visit)
 		}
+		visitRest(p.Rest, visit)
+	case *BLangMappingBindingPattern:
+		for _, field := range p.Fields {
+			visitPattern(field.Pattern, visit)
+		}
+		visitRest(p.Rest, visit)
+	case *BLangErrorBindingPattern:
+		visitPattern(p.Message, visit)
+		if p.Cause != nil {
+			visitPattern(p.Cause, visit)
+		}
+		for _, field := range p.Fields {
+			visitPattern(field.BindingPattern, visit)
+		}
+		visitRest(p.Rest, visit)
 	}
-	return c
 }
 
-func (c *patternVariableCollector) add(v *BLangVariable, ref *BLangVarRef) {
-	if v != nil {
-		c.vars = append(c.vars, v)
-	} else {
-		c.refs = append(c.refs, ref)
+func visitRest(rest *BLangRestBindingPattern, visit func(BindingPatternNode)) {
+	if rest != nil {
+		visit(rest)
 	}
 }
 
-func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }
+func patternVar(p BindingPatternNode) *BLangVariable {
+	switch p := p.(type) {
+	case *BLangCaptureBindingPattern:
+		return p.Var
+	case *BLangRestBindingPattern:
+		return p.Var
+	}
+	return nil
+}
+
+func patternRef(p BindingPatternNode) *BLangVarRef {
+	switch p := p.(type) {
+	case *BLangCaptureBindingPattern:
+		return p.Ref
+	case *BLangRestBindingPattern:
+		return p.Ref
+	}
+	return nil
+}
 
 var (
 	_ BindingPatternNode = &BLangCaptureBindingPattern{}

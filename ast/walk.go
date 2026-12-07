@@ -776,6 +776,9 @@ func Walk(v Visitor, node BLangNode) {
 		for _, field := range node.Fields {
 			Walk(v, field)
 		}
+		if node.Rest != nil {
+			Walk(v, node.Rest)
+		}
 
 	case *BLangNamedArgBindingPattern:
 		Walk(v, node.ArgName)
