@@ -1,0 +1,34 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 0
+    a = %1;
+    %3 = ConstantLoad 0
+    %4 = ConstantLoad 
+    %5 = ConstantLoad 2
+    %6 = newArray [int, string, never...][%5]{%3, %4}
+    r = %6;
+    %8 = ConstantLoad 1
+    %9 = ConstantLoad 2
+    %10 = ConstantLoad x
+    %11 = ConstantLoad 3
+    %12 = newArray [int, int, string, never...][%11]{%8, %9, %10}
+    $desugar$0 = %12;
+    %15 = ConstantLoad 0
+    %14 = $desugar$0[%15];
+    a = %14;
+    %16 = ConstantLoad 1
+    %17 = %16;
+    %18 = ConstantLoad typedesc
+    %19 = listRest($desugar$0,%17,%18) -> bb1;
+  }
+  bb1 {
+    r = %19;
+    %20 = a;
+    %21 = ConstantLoad  
+    %22 = println(%20,%21,r) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

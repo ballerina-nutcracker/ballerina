@@ -33,10 +33,12 @@ type (
 		nodeWithTypeBase
 	}
 
-	// BLangCaptureBindingPattern binds the matched value to a new variable Var.
+	// BLangCaptureBindingPattern binds the matched value to a new variable Var in a declaration, or assigns it to
+	// the existing variable Ref in a destructuring assignment. Exactly one of Var and Ref is non-nil.
 	BLangCaptureBindingPattern struct {
 		bLangBindingPatternBase
 		Var *BLangVariable
+		Ref *BLangVarRef
 	}
 
 	// BLangListBindingPattern matches a list whose members match Members in order.
@@ -82,10 +84,12 @@ type (
 	}
 
 	// BLangRestBindingPattern binds the members (or fields) its enclosing pattern does not match to a new
-	// variable Var.
+	// variable Var in a declaration, or assigns them to the existing variable Ref in a destructuring assignment.
+	// Exactly one of Var and Ref is non-nil.
 	BLangRestBindingPattern struct {
 		bLangBindingPatternBase
 		Var *BLangVariable
+		Ref *BLangVarRef
 	}
 
 	BLangWildCardBindingPattern struct {
@@ -102,6 +106,13 @@ func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {
 	return collector.vars
 }
 
+// BindingPatternRefs returns the variable references p assigns, in source order.
+func BindingPatternRefs(p BindingPatternNode) []*BLangVarRef {
+	var collector patternVariableCollector
+	Walk(&collector, p.(BLangNode))
+	return collector.refs
+}
+
 // Variables returns the variables d declares: Var, followed by the variables of Pattern, if any, in source order.
 func (d *BLangVariableDef) Variables() []*BLangVariable {
 	if d.Pattern == nil {
@@ -112,18 +123,27 @@ func (d *BLangVariableDef) Variables() []*BLangVariable {
 
 type patternVariableCollector struct {
 	vars []*BLangVariable
+	refs []*BLangVarRef
 }
 
 func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
 	switch node := node.(type) {
 	case *BLangCaptureBindingPattern:
-		c.vars = append(c.vars, node.Var)
+		c.add(node.Var, node.Ref)
 		return nil
 	case *BLangRestBindingPattern:
-		c.vars = append(c.vars, node.Var)
+		c.add(node.Var, node.Ref)
 		return nil
 	}
 	return c
+}
+
+func (c *patternVariableCollector) add(v *BLangVariable, ref *BLangVarRef) {
+	if v != nil {
+		c.vars = append(c.vars, v)
+	} else {
+		c.refs = append(c.refs, ref)
+	}
 }
 
 func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }

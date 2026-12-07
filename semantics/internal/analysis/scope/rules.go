@@ -46,6 +46,7 @@ type ruleSet struct {
 	startAction    func(cx Context, start *ast.BLangStartAction, f Facts)
 	newExpr        func(cx Context, n *ast.BLangNewExpression)
 	assignment     func(cx Context, a ast.AssignmentNode, lhs LValue, rhs Facts)
+	destructuring  func(cx Context, stmt *ast.BLangDestructuringAssignment, targets []LValue)
 	returnStmt     func(cx Context, ret *ast.BLangReturn, f Facts, hasExpr bool)
 }
 
@@ -70,7 +71,13 @@ func lockCandidateRules() ruleSet {
 }
 
 func lockTransferRules() ruleSet {
-	return ruleSet{kind: lockTransfer, varRef: lockTransferVarRef, assignment: lockAssignment, returnStmt: lockReturn}
+	return ruleSet{
+		kind:          lockTransfer,
+		varRef:        lockTransferVarRef,
+		assignment:    lockAssignment,
+		destructuring: lockDestructuring,
+		returnStmt:    lockReturn,
+	}
 }
 
 func lockCallRules() ruleSet {
@@ -127,6 +134,12 @@ func (r ruleSet) applyNewExpr(cx Context, n *ast.BLangNewExpression) {
 func (r ruleSet) applyAssignment(cx Context, a ast.AssignmentNode, lhs LValue, rhs Facts) {
 	if r.assignment != nil {
 		r.assignment(cx, a, lhs, rhs)
+	}
+}
+
+func (r ruleSet) applyDestructuring(cx Context, stmt *ast.BLangDestructuringAssignment, targets []LValue) {
+	if r.destructuring != nil {
+		r.destructuring(cx, stmt, targets)
 	}
 }
 
@@ -210,6 +223,16 @@ func ApplyAssignment(cx Context, a ast.AssignmentNode, lhs LValue, rhs Facts) {
 	common.Assert(func() bool { return activationConsistent(cx, rules) })
 	for _, rule := range slices.Backward(rules) {
 		rule.applyAssignment(cx, a, lhs, rhs)
+	}
+}
+
+// ApplyDestructuring runs the active rules for a destructuring assignment,
+// whose pattern assigns targets, after both sides are validated.
+func ApplyDestructuring(cx Context, stmt *ast.BLangDestructuringAssignment, targets []LValue) {
+	rules := cx.rules()
+	common.Assert(func() bool { return activationConsistent(cx, rules) })
+	for _, rule := range slices.Backward(rules) {
+		rule.applyDestructuring(cx, stmt, targets)
 	}
 }
 

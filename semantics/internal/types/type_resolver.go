@@ -2094,6 +2094,8 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		return resolveVariableDefStmt(t, chain, s)
 	case *ast.BLangAssignment:
 		return resolveAssignment(t, chain, s)
+	case *ast.BLangDestructuringAssignment:
+		return resolveDestructuringAssignment(t, chain, s)
 	case *ast.BLangCompoundAssignment:
 		return resolveCompoundAssignment(t, chain, s)
 	case *ast.BLangExpressionStmt:

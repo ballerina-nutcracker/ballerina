@@ -46,7 +46,8 @@
 - [Assignment](https://ballerina.io/spec/lang/master/#assignment-stmt)
   - See supported [`lvexpr`](#expressions)
 - [Destructuring assignment statement](https://ballerina.io/spec/lang/master/#destructuring-assignment-stmt)
-  - Only supports [`wildcard-binding-pattern`](https://ballerina.io/spec/lang/master/#wildcard-binding-pattern)
+  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) is not supported when the list part of the declared type of the variable it assigns is not a single list type, such as `int[]|string[]` or `readonly & int[]`
 - [Compound Assignment](https://ballerina.io/spec/lang/master/#compound-assignment-stmt)
   - See supported [binary operators](#operators)
 - [Break](https://ballerina.io/spec/lang/master/#break-stmt)

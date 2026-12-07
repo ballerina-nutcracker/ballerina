@@ -165,6 +165,8 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printListBindingPattern(t)
 	case *BLangRestBindingPattern:
 		p.printRestBindingPattern(t)
+	case *BLangDestructuringAssignment:
+		p.printDestructuringAssignment(t)
 	case *BLangCompoundAssignment:
 		p.printCompoundAssignment(t)
 	case *BLangUnionTypeNode:
@@ -1827,7 +1829,7 @@ func (p *PrettyPrinter) printCaptureBindingPattern(node *BLangCaptureBindingPatt
 	p.StartNode()
 	p.PrintString("capture-binding-pattern")
 	p.indentLevel++
-	p.PrintInner(node.Var)
+	p.printPatternTarget(node.Var, node.Ref)
 	p.indentLevel--
 	p.EndNode()
 }
@@ -1850,7 +1852,26 @@ func (p *PrettyPrinter) printRestBindingPattern(node *BLangRestBindingPattern) {
 	p.StartNode()
 	p.PrintString("rest-binding-pattern")
 	p.indentLevel++
-	p.PrintInner(node.Var)
+	p.printPatternTarget(node.Var, node.Ref)
+	p.indentLevel--
+	p.EndNode()
+}
+
+// printPatternTarget prints the variable a capture or rest binding pattern declares, or the reference it assigns.
+func (p *PrettyPrinter) printPatternTarget(variable *BLangVariable, ref *BLangVarRef) {
+	if variable != nil {
+		p.PrintInner(variable)
+	} else {
+		p.PrintInner(ref)
+	}
+}
+
+func (p *PrettyPrinter) printDestructuringAssignment(node *BLangDestructuringAssignment) {
+	p.StartNode()
+	p.PrintString("destructuring-assignment")
+	p.indentLevel++
+	p.PrintInner(node.Pattern.(BLangNode))
+	p.PrintInner(node.Expr.(BLangNode))
 	p.indentLevel--
 	p.EndNode()
 }

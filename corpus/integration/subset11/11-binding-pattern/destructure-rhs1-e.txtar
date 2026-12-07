@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: both operands must belong to same basic type
+  --> destructure-rhs1-e.bal:20:18
+   |
+20 |     [a, b] = [1, "x" + 1]; // @error
+   |                  ^^^^^^^
