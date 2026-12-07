@@ -38,6 +38,13 @@ func acceptedType(cx semtypes.Context, p ast.BindingPatternNode) semtypes.SemTyp
 			members[i] = acceptedType(cx, member)
 		}
 		return listAcceptedType(cx, members, p.Rest != nil)
+	case *ast.BLangMappingBindingPattern:
+		fields := make([]semtypes.SemType, len(p.Fields))
+		for i, field := range p.Fields {
+			fields[i] = acceptedType(cx, field.Pattern)
+		}
+		md := semtypes.NewMappingDefinition()
+		return md.Define(cx.Env(), common.MappingPatternFields(p, fields), semtypes.Val, semtypes.MappingMutability(semtypes.CellMutabilityUnlimited))
 	default:
 		// Unreachable: bindPattern reports any other pattern as an internal error before it computes accepted types
 		return semtypes.Never
@@ -132,10 +139,114 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 			return false
 		}
 		return ok
+	case *ast.BLangMappingBindingPattern:
+		setPatternType(t, p, matched)
+		// A mapping with the pattern's fields; whether each field matches is checked by its sub-pattern. Each field
+		// is checked on its own, as the subtype test against the shallow accepted type wrongly holds for some
+		// records with a rest field, such as `record {| int a; anydata...; |}` against `{| a: Val, b: Val, Val... |}`
+		if !hasRequiredFields(cx, matched, p) {
+			if field := absentNonNilField(cx, matched, p); field != nil {
+				t.unimplemented("binding nil to an absent optional field that cannot be nil is not supported", field.GetPosition())
+				return false
+			}
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		ok := true
+		for _, field := range p.Fields {
+			fieldTy := semtypes.MappingMemberTypeInnerValProj(cx, matched, semtypes.StringConst(field.FieldName.GetValue()))
+			setPatternType(t, field, fieldTy)
+			ok = bindPattern(t, field.Pattern, fieldTy) && ok
+		}
+		// The matched type is not checked against the accepted type as a whole, for the same reason
+		return ok
 	default:
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
 		return false
 	}
+}
+
+// hasRequiredFields reports whether every value of type matched is a mapping that has each field p names.
+func hasRequiredFields(cx semtypes.Context, matched semtypes.SemType, p *ast.BLangMappingBindingPattern) bool {
+	if semtypes.IsNever(matched) {
+		// No value is matched, as in unreachable code
+		return true
+	}
+	if !semtypes.IsSubtype(cx, matched, semtypes.Mapping) {
+		return false
+	}
+	// Each alternative is checked on its own: an alternative that its negative atoms make empty, such as `map<string>`
+	// in `R|map<string>` narrowed by `!is map<string>`, has no value but would make every field possibly absent
+	for _, alt := range semtypes.MappingAlternatives(cx, matched) {
+		part := semtypes.Intersect(matched, alt.Type())
+		if semtypes.IsEmpty(cx, part) {
+			continue
+		}
+		for _, field := range p.Fields {
+			if semtypes.ContainsUndef(semtypes.MappingMemberTypeInner(cx, part, semtypes.StringConst(field.FieldName.GetValue()))) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// absentNonNilField returns a field of p that every mapping type in matched declares, that may be absent, whose
+// type does not contain nil and whose binding pattern can match nil, or nil if there is none. The specification
+// matches such an optional field, when absent, with nil; a binding pattern that cannot match nil makes it refutable. A field that is not declared, such as a member of `map<T>`, is left to the refutability check.
+// It also returns nil when another field that may be absent makes p refutable, including an optional field whose
+// type contains nil, so that refutability is reported whatever the order of the fields.
+func absentNonNilField(cx semtypes.Context, matched semtypes.SemType, p *ast.BLangMappingBindingPattern) *ast.BLangFieldBindingPattern {
+	if !semtypes.IsSubtype(cx, matched, semtypes.Mapping) {
+		return nil
+	}
+	alts := semtypes.MappingAlternatives(cx, matched)
+	var found *ast.BLangFieldBindingPattern
+	for _, field := range p.Fields {
+		name := field.FieldName.GetValue()
+		// The field is read from the non-empty alternatives only, as in hasRequiredFields: an empty alternative,
+		// such as `map<string?>` in `(R|map<string?>) & record {| int n; anydata...; |}`, would add its nil
+		fieldTy := semtypes.Never
+		for _, alt := range alts {
+			if part := semtypes.Intersect(matched, alt.Type()); !semtypes.IsEmpty(cx, part) {
+				fieldTy = semtypes.Union(fieldTy, semtypes.MappingMemberTypeInner(cx, part, semtypes.StringConst(name)))
+			}
+		}
+		valueTy := semtypes.Diff(fieldTy, semtypes.Undef)
+		if !semtypes.ContainsUndef(fieldTy) {
+			continue
+		}
+		if semtypes.IsSubtype(cx, semtypes.Nil, valueTy) {
+			// The refutability check rejects every field that may be absent, so it reports this one
+			return nil
+		}
+		if !semtypes.IsSubtype(cx, semtypes.Nil, acceptedType(cx, field.Pattern)) || !declaresField(cx, matched, alts, name) {
+			return nil
+		}
+		if found == nil {
+			found = field
+		}
+	}
+	return found
+}
+
+// declaresField reports whether every non-empty alternative of matched declares the field name.
+func declaresField(cx semtypes.Context, matched semtypes.SemType, alts []semtypes.MappingAlternative, name string) bool {
+	for _, alt := range alts {
+		if semtypes.IsEmpty(cx, semtypes.Intersect(matched, alt.Type())) {
+			continue
+		}
+		declared := false
+		if atomic := alt.Atomic(); atomic != nil {
+			for _, n := range atomic.FieldNames() {
+				declared = declared || n == name
+			}
+		}
+		if !declared {
+			return false
+		}
+	}
+	return true
 }
 
 // impliedType returns the type implied by the variables of a destructuring pattern. When the type cannot be

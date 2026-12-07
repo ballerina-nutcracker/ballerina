@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: [int...], b: nil|int, never... |}'
+  --> mapping-optional-refutable3-e.bal:25:9
+   |
+25 |     var {a, b} = p; // @error
+   |         ^^^^^^
+
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: [int...], b: nil|int, never... |}'
+  --> mapping-optional-refutable3-e.bal:26:9
+   |
+26 |     var {b: c, a: d} = p; // @error
+   |         ^^^^^^^^^^^^

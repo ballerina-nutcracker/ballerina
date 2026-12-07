@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: binding nil to an absent optional field that cannot be nil is not supported
+  --> mapping-optional1-fv.bal:26:16
+   |
+26 |     var {name, city} = p; // @error
+   |                ^^^^
