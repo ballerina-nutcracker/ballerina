@@ -5180,6 +5180,11 @@ func (b *ballerinaParser) parseArgList(firstArg build.TransientNode) build.Trans
 				argsList = b.updateLastNodeInListWithInvalidNode(argsList, argEnd, nil)
 				argsList = b.updateLastNodeInListWithInvalidNode(argsList, curArg, errorCode)
 			}
+		} else if b.builder.LastToken(curArg).IsMissing() {
+			// The comma carries the diagnostic: in `f(...r,)` the argument after it is missing, and a missing
+			// argument has no token to carry it
+			argsList = b.updateLastNodeInListWithInvalidNode(argsList, argEnd, errorCode)
+			argsList = b.updateLastNodeInListWithInvalidNode(argsList, curArg, nil)
 		} else {
 			argsList = b.updateLastNodeInListWithInvalidNode(argsList, argEnd, nil)
 			argsList = b.updateLastNodeInListWithInvalidNode(argsList, curArg, errorCode)
@@ -12144,16 +12149,22 @@ func (b *ballerinaParser) parseErrorArgListBPWithoutErrorMsgAndCause(argListBind
 			return build.TransientNode{}
 		}
 		errorCode := b.validateErrorFieldBindingPatternOrder(lastValidArgKind, currentArg.Kind())
+		// The comma carries the diagnostic when the argument after it is missing, as in `error(m, ...r,)`, since a
+		// missing argument has no token to carry it
+		var argEndCode, currentArgCode diagnostics.DiagnosticCode = nil, errorCode
+		if b.builder.LastToken(currentArg).IsMissing() {
+			argEndCode, currentArgCode = errorCode, nil
+		}
 		if errorCode == nil {
 			argListBindingPatterns = append(argListBindingPatterns, argEnd)
 			argListBindingPatterns = append(argListBindingPatterns, currentArg)
 			lastValidArgKind = currentArg.Kind()
 		} else if len(argListBindingPatterns) == 0 {
-			b.addInvalidNodeToNextToken(argEnd, nil)
-			b.addInvalidNodeToNextToken(currentArg, errorCode)
+			b.addInvalidNodeToNextToken(argEnd, argEndCode)
+			b.addInvalidNodeToNextToken(currentArg, currentArgCode)
 		} else {
-			b.updateLastNodeInListWithInvalidNode(argListBindingPatterns, argEnd, nil)
-			b.updateLastNodeInListWithInvalidNode(argListBindingPatterns, currentArg, errorCode)
+			b.updateLastNodeInListWithInvalidNode(argListBindingPatterns, argEnd, argEndCode)
+			b.updateLastNodeInListWithInvalidNode(argListBindingPatterns, currentArg, currentArgCode)
 		}
 	}
 	return b.builder.List(argListBindingPatterns)
