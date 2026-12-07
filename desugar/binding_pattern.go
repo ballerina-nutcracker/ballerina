@@ -99,7 +99,7 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 			stmts = append(stmts, expandField(cx, src, field.FieldName.GetValue(), field, field.Pattern, mode)...)
 		}
 		if p.Rest != nil {
-			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createMappingRestInvocation(cx, src, p), mode))
+			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createMappingRestInvocation(cx, src, p.FieldNames(), p.Rest), mode))
 		}
 		return stmts
 	case *ast.BLangErrorBindingPattern:
@@ -107,7 +107,7 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 		if p.Cause != nil {
 			stmts = append(stmts, expandErrorPart(cx, src, "cause", p.Cause, mode)...)
 		}
-		if len(p.Fields) == 0 {
+		if len(p.Fields) == 0 && p.Rest == nil {
 			return stmts
 		}
 		pos := p.GetPosition()
@@ -118,6 +118,9 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 		stmts = append(stmts, detailDef)
 		for _, field := range p.Fields {
 			stmts = append(stmts, expandField(cx, detailRef, field.ArgName.GetValue(), field, field.BindingPattern, mode)...)
+		}
+		if p.Rest != nil {
+			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createMappingRestInvocation(cx, detailRef, p.FieldNames(), p.Rest), mode))
 		}
 		return stmts
 	default:
@@ -168,11 +171,11 @@ func createListRestInvocation(cx *functionContext, src *ast.BLangVarRef, from in
 }
 
 // createMappingRestInvocation returns `lang.__internal:mappingRest(src, ["f1", …], typedesc<T>)`, where f1, … are
-// the field names of p and T is the type of its rest.
-func createMappingRestInvocation(cx *functionContext, src *ast.BLangVarRef, p *ast.BLangMappingBindingPattern) *ast.BLangInvocation {
-	pos := p.Rest.GetPosition()
+// fieldNames, the field names of the pattern of rest, and T is the type of rest.
+func createMappingRestInvocation(cx *functionContext, src *ast.BLangVarRef, fieldNames []string, rest *ast.BLangRestBindingPattern) *ast.BLangInvocation {
+	pos := rest.GetPosition()
 	names := []ast.BLangExpression{}
-	for _, name := range p.FieldNames() {
+	for _, name := range fieldNames {
 		names = append(names, createStringLiteral(name, pos))
 	}
 	ld := semtypes.NewListDefinition()
@@ -180,7 +183,7 @@ func createMappingRestInvocation(cx *functionContext, src *ast.BLangVarRef, p *a
 	keys.Ty = ld.Define(cx.typeEnv(), nil, semtypes.ListRest(semtypes.String))
 	keys.AtomicType = *semtypes.ToListAtomicType(cx.typeEnv(), keys.Ty)
 	setPositionIfMissing(keys, pos)
-	return createRestInvocation(cx, "mappingRest", src, keys, p.Rest)
+	return createRestInvocation(cx, "mappingRest", src, keys, rest)
 }
 
 // createRestInvocation returns `lang.__internal:<name>(src, arg, typedesc<T>)`, where T is the type of rest.
