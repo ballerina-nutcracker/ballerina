@@ -1,0 +1,92 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = newMap {| id: int, next: nil|{| id: int, next: nil|..., anydata... |}, anydata... |}{%1=%2} defaults{next=$anon/.:$default$0}
+    a = %3;
+    %5 = ConstantLoad id
+    %6 = ConstantLoad 2
+    %7 = ConstantLoad next
+    %8 = newMap {| id: int, next: nil|{| id: int, next: nil|..., anydata... |}, anydata... |}{%5=%6, %7=a} defaults{next=$anon/.:$default$0}
+    b = %8;
+    %10 = ConstantLoad next
+    a[%10] = b;
+    %11 = cloneReadOnly(a) -> bb1;
+  }
+  bb1 {
+    aRo = %11;
+    %14 = ConstantLoad next
+    %13 = aRo[%14];
+    next = %13;
+    %16 = next is {| id: int, next: nil|..., anydata... |}
+    %16 ? bb2 : bb6;
+  }
+  bb2 {
+    PushScopeFrame 12
+    %1 = ConstantLoad id
+    %0 = (1, next)[%1];
+    %2 = %0;
+    %3 = println(%2) -> bb3;
+  }
+  bb3 {
+    %6 = ConstantLoad next
+    %5 = (1, next)[%6];
+    %4 = === %5 (1, aRo);
+    %7 = %4;
+    %8 = println(%7) -> bb4;
+  }
+  bb4 {
+    %9 = (1, next) is readonly&{| id: int, next: nil|..., anydata... |}
+    %10 = %9;
+    %11 = println(%10) -> bb5;
+  }
+  bb5 {
+    PopScopeFrame
+    GOTO bb6;
+  }
+  bb6 {
+    PushScopeFrame 24
+    %0 = === (1, aRo) (1, a);
+    %1 = %0;
+    %2 = println(%1) -> bb7;
+  }
+  bb7 {
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad 1
+    %5 = newArray [int...][%4]{%3}
+    shared = %5;
+    %7 = ConstantLoad 2
+    %8 = newArray [[int...]...][%7]{shared, shared}
+    pair = %8;
+    %10 = cloneReadOnly(pair) -> bb8;
+  }
+  bb8 {
+    pairRo = %10;
+    %14 = ConstantLoad 0
+    %13 = pairRo[%14];
+    %16 = ConstantLoad 1
+    %15 = pairRo[%16];
+    %12 = === %13 %15;
+    %17 = %12;
+    %18 = println(%17) -> bb9;
+  }
+  bb9 {
+    %21 = ConstantLoad 0
+    %20 = pairRo[%21];
+    %19 = === %20 shared;
+    %22 = %19;
+    %23 = println(%22) -> bb10;
+  }
+  bb10 {
+    PopScopeFrame
+    return;
+  }
+}
+$default$0() -> nil|{| id: int, next: nil|..., anydata... |}{
+  bb0 {
+    %1 = ConstantLoad <nil>
+    %0 = %1;
+    return;
+  }
+}
