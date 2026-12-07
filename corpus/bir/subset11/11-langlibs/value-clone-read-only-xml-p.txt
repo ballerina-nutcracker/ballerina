@@ -1,0 +1,28 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad a
+    $desugar$0 = %1;
+    %3 = $default$1($desugar$0) -> bb1;
+  }
+  bb1 {
+    $desugar$1 = %3;
+    %5 = $default$2($desugar$0,$desugar$1) -> bb2;
+  }
+  bb2 {
+    $desugar$2 = %5;
+    %7 = createElement($desugar$0,$desugar$1,$desugar$2) -> bb3;
+  }
+  bb3 {
+    e = %7;
+    %9 = cloneReadOnly(e) -> bb4;
+  }
+  bb4 {
+    eRo = %9;
+    %11 = newXMLElement("b", ())
+    %12 = setChildren(eRo,%11) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}
