@@ -7,7 +7,7 @@ Support status of the `lang.value` lang library functions against the public fun
 | Feature/API | Support Status | Comments |
 |---|---|---|
 | clone | Supported | Handled by the compiler |
-| cloneReadOnly | Not Yet Supported | Not declared |
+| cloneReadOnly | Supported | Handled by the compiler |
 | cloneWithType | Supported | |
 | count | Not Yet Supported | Not declared |
 | ensureType | Not Yet Supported | Not declared |

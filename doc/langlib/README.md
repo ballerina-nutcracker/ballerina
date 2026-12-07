@@ -27,6 +27,6 @@ Support % is computed as `round(Supported / Total * 100)`, where *Total* is the 
 | [lang.table](../../lib/langlibs/ballerina/lang.table/0.0.1/any/README.md) | 1 | 0 | 15 | 6% |
 | lang.transaction | 0 | 0 | 8 | 0% |
 | lang.typedesc | 0 | 0 | 1 | 0% |
-| [lang.value](../../lib/langlibs/ballerina/lang.value/0.0.1/any/README.md) | 5 | 0 | 14 | 26% |
+| [lang.value](../../lib/langlibs/ballerina/lang.value/0.0.1/any/README.md) | 6 | 0 | 13 | 32% |
 | [lang.xml](../../lib/langlibs/ballerina/lang.xml/0.0.1/any/README.md) | 27 | 0 | 0 | 100% |
-| **Total** | **110** | **0** | **120** | **48%** |
+| **Total** | **111** | **0** | **119** | **48%** |
