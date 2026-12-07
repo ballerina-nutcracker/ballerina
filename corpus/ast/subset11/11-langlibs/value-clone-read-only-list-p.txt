@@ -1,0 +1,23 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 18:1 22:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 22:2)
+      (var-def (position 19:5 19:23)
+        (variable (position 19:5 19:23) xs (position 19:11 19:13) (type
+          (array-type (position 19:5 19:10)
+            (value-type (position 19:5 19:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 19:16 19:22)
+            (literal (position 19:17 19:18) 1)
+            (literal (position 19:20 19:21) 2)))))
+      (var-def (position 20:5 20:35)
+        (variable (position 20:5 20:35) ys (position 20:11 20:13) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (invocation (position 20:16 20:34) cloneReadOnly (position 20:19 20:32) expr:
+            (simple-var-ref (position 20:16 20:18) xs (position 20:16 20:18)) ()))))
+      (expression-stmt (position 21:5 21:16)
+        (invocation (position 21:5 21:15) push (position 21:8 21:12) expr:
+          (simple-var-ref (position 21:5 21:7) ys (position 21:5 21:7)) (
+          (literal (position 21:13 21:14) 3)))))))

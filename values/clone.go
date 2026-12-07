@@ -16,6 +16,8 @@
 
 package values
 
+import "github.com/ballerina-nutcracker/ballerina/semtypes"
+
 // Clone implements the clone abstract operation defined in the Ballerina spec
 // (https://ballerina.io/spec/lang/master/#Clone).
 //
@@ -28,12 +30,26 @@ package values
 // correspondingly cyclic clone, and a value reachable by more than one path is
 // cloned once and shared by the clone's corresponding paths.
 func Clone(value BalValue) BalValue {
-	return clone(value, make(map[BalValue]BalValue))
+	return (&cloner{seen: make(map[BalValue]BalValue)}).clone(value)
 }
 
-// clone returns the clone of value. seen maps each source value already
-// cloned to its clone.
-func clone(value BalValue, seen map[BalValue]BalValue) BalValue {
+// CloneReadOnly returns ImmutableClone(value) (spec 5.9.2.2) for a value belonging to Cloneable.
+//
+// It copies like Clone, except that each copy has its readonly flag on and the
+// inherent type of its source intersected with readonly, and keeps its
+// source's atomic type (a list copy has no filler).
+func CloneReadOnly(value BalValue) BalValue {
+	return (&cloner{readonly: true, seen: make(map[BalValue]BalValue)}).clone(value)
+}
+
+// cloner walks a value graph, copying each mutable container once.
+type cloner struct {
+	readonly bool                  // construct copies read-only (ImmutableClone)
+	seen     map[BalValue]BalValue // source container → its copy
+}
+
+// clone returns the clone of value.
+func (c *cloner) clone(value BalValue) BalValue {
 	switch v := value.(type) {
 	case *Map:
 		if v.isReadonly {
@@ -54,52 +70,67 @@ func clone(value BalValue, seen map[BalValue]BalValue) BalValue {
 	default:
 		return value
 	}
-	if cloned, found := seen[value]; found {
+	if cloned, found := c.seen[value]; found {
 		return cloned
 	}
 	switch v := value.(type) {
 	case *Map:
-		return cloneMap(v, seen)
+		return c.cloneMap(v)
 	case *List:
-		return cloneList(v, seen)
+		return c.cloneList(v)
 	case Table:
-		return cloneTable(v, seen)
+		return c.cloneTable(v)
 	default:
-		return cloneXML(v.(XMLValue), seen)
+		return c.cloneXML(v.(XMLValue))
 	}
 }
 
-func cloneMap(m *Map, seen map[BalValue]BalValue) *Map {
+func (c *cloner) cloneMap(m *Map) *Map {
+	if c.readonly {
+		panic("internal error: values.CloneReadOnly: mutable map not supported")
+	}
 	cloned := NewMap(m.Type, m.atomic, false, nil)
-	seen[m] = cloned
+	c.seen[m] = cloned
 	for _, key := range m.Keys() {
 		value, _ := m.Get(key)
-		cloned.putUnchecked(key, clone(value, seen))
+		cloned.putUnchecked(key, c.clone(value))
 	}
 	return cloned
 }
 
-func cloneList(l *List, seen map[BalValue]BalValue) *List {
-	cloned := NewList(l.Type, l.atomic, false, l.filler, 0, nil)
-	seen[l] = cloned
+func (c *cloner) cloneList(l *List) *List {
+	var cloned *List
+	if c.readonly {
+		// Keep the source atomic type: the intersection has no single list atom.
+		cloned = NewList(semtypes.Intersect(l.Type, semtypes.ValReadonly), l.atomic, true, nil, 0, nil)
+	} else {
+		cloned = NewList(l.Type, l.atomic, false, l.filler, 0, nil)
+	}
+	c.seen[l] = cloned
 	cloned.elems = make([]BalValue, len(l.elems))
 	for i, elem := range l.elems {
-		cloned.elems[i] = clone(elem, seen)
+		cloned.elems[i] = c.clone(elem)
 	}
 	return cloned
 }
 
-func cloneTable(t Table, seen map[BalValue]BalValue) Table {
+func (c *cloner) cloneTable(t Table) Table {
+	if c.readonly {
+		panic("internal error: values.CloneReadOnly: mutable table not supported")
+	}
 	rows := make([]*Map, t.Len())
 	cloned := t.withRows(rows)
-	seen[t] = cloned
+	c.seen[t] = cloned
 	for i := range rows {
-		rows[i] = clone(t.Member(i), seen).(*Map)
+		rows[i] = c.clone(t.Member(i)).(*Map)
 	}
 	return cloned
 }
 
-func cloneXML(x XMLValue, seen map[BalValue]BalValue) XMLValue {
+func (c *cloner) cloneXML(x XMLValue) XMLValue {
+	if c.readonly {
+		panic("internal error: values.CloneReadOnly: mutable xml not supported")
+	}
 	switch v := x.(type) {
 	case *XMLElement:
 		cloned := &XMLElement{
@@ -108,25 +139,25 @@ func cloneXML(x XMLValue, seen map[BalValue]BalValue) XMLValue {
 			NamespaceURI: v.NamespaceURI,
 			semType:      v.semType,
 		}
-		seen[v] = cloned
-		cloned.Attributes = clone(v.Attributes, seen).(*Map)
-		cloned.Children = clone(v.Children, seen).(XMLValue)
+		c.seen[v] = cloned
+		cloned.Attributes = c.clone(v.Attributes).(*Map)
+		cloned.Children = c.clone(v.Children).(XMLValue)
 		return cloned
 	case *XMLSequence:
 		cloned := &XMLSequence{semType: v.semType}
-		seen[v] = cloned
+		c.seen[v] = cloned
 		cloned.Children = make([]XMLValue, len(v.Children))
 		for i, child := range v.Children {
-			cloned.Children[i] = clone(child, seen).(XMLValue)
+			cloned.Children[i] = c.clone(child).(XMLValue)
 		}
 		return cloned
 	case *XMLComment:
 		cloned := &XMLComment{Body: v.Body, semType: v.semType}
-		seen[v] = cloned
+		c.seen[v] = cloned
 		return cloned
 	case *XMLProcessingInstruction:
 		cloned := &XMLProcessingInstruction{Target: v.Target, Data: v.Data, semType: v.semType}
-		seen[v] = cloned
+		c.seen[v] = cloned
 		return cloned
 	default:
 		panic("values.cloneXML: unexpected mutable xml value")

@@ -68,7 +68,8 @@ func IsolatedFacts(cx Context) Facts {
 
 // IsolatedWhateverOperands reports whether e is an isolated expression
 // whatever its subexpressions: its type is a subtype of Isolated, or it is a
-// call to lang.value:clone.
+// call to lang.value:clone. A call to lang.value:cloneReadOnly is covered by the
+// type rule, because its type is a subtype of readonly.
 func IsolatedWhateverOperands(cx Context, e ast.BLangActionOrExpression) bool {
 	// Spec §6.15: lang.value:clone calls are always isolated, regardless of their arguments.
 	// https://ballerina.io/spec/lang/master/#function_call
