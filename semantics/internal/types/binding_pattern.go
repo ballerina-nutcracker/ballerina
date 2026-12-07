@@ -18,6 +18,7 @@ package types
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
@@ -80,6 +81,33 @@ func listRestType(cx semtypes.Context, t semtypes.SemType, n int) (semtypes.SemT
 	}
 	ld := semtypes.NewListDefinition()
 	return ld.Define(cx.Env(), members, semtypes.ListRest(atomic.Rest())), true
+}
+
+// mappingRestType returns the type of the mapping of the fields of a mapping of type t whose names are not in
+// names; ok is false when the mapping part of t is not atomic.
+func mappingRestType(cx semtypes.Context, t semtypes.SemType, names []string) (semtypes.SemType, bool) {
+	mapping := semtypes.Intersect(t, semtypes.Mapping)
+	if semtypes.IsNever(mapping) {
+		// No value is matched, as in unreachable code
+		return semtypes.Never, true
+	}
+	atomic := semtypes.ToMappingAtomicType(cx, mapping)
+	if atomic == nil {
+		return semtypes.SemType{}, false
+	}
+	var fields []semtypes.Field
+	for _, name := range names {
+		// Readonly, so that the field's cell is the same as that of a field a closed record does not have, and the
+		// rest is a subtype of the record type without the field
+		fields = append(fields, semtypes.FieldFrom(name, semtypes.Never, true, true))
+	}
+	for _, name := range atomic.FieldNames() {
+		if !slices.Contains(names, name) {
+			fields = append(fields, semtypes.FieldFrom(name, atomic.FieldInnerVal(name), false, atomic.IsOptional(cx, name)))
+		}
+	}
+	md := semtypes.NewMappingDefinition()
+	return md.Define(cx.Env(), fields, atomic.Rest()), true
 }
 
 // bindDefinitionPattern binds the pattern of def, if it has one, against the type of its root variable.
@@ -154,6 +182,18 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 			setPatternType(t, field, fieldTy)
 			ok = bindPattern(t, field.Pattern, fieldTy) && ok
 		}
+		if p.Rest != nil && p.Rest.Ref != nil {
+			// The rest mapping is created with the mapping type of the variable it is assigned to
+			setPatternType(t, p.Rest, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.Mapping))
+		} else if p.Rest != nil {
+			restTy, isAtomic := mappingRestType(cx, matched, p.FieldNames())
+			if !isAtomic {
+				t.unimplemented("rest binding pattern on a non-atomic type is not supported", p.Rest.GetPosition())
+				return false
+			}
+			setPatternType(t, p.Rest, restTy)
+			updateSymbolType(t, p.Rest.Var, restTy)
+		}
 		// The matched type is not checked against the accepted type as a whole, for the same reason
 		return ok
 	default:
@@ -194,17 +234,32 @@ func impliedType(t typeResolver, p ast.BindingPatternNode) semtypes.SemType {
 	switch failed := failed.(type) {
 	case nil:
 		return ty
-	case *ast.BLangRestBindingPattern:
+	case *ast.BLangListBindingPattern:
+		reportInvalidRest(t, failed.Rest, semtypes.List, "list")
+	case *ast.BLangMappingBindingPattern:
 		cx := t.typeContext()
-		if refTy := failed.Ref.Type(); semtypes.IsNever(semtypes.Intersect(refTy, semtypes.List)) {
-			t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': expected a list type", semtypes.ToString(cx, refTy)), failed.GetPosition())
+		refTy := failed.Rest.Ref.Type()
+		if atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(refTy, semtypes.Mapping)); atomic != nil {
+			name := common.RestRequiredField(cx, failed, atomic)
+			t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': required field '%s' is bound by the pattern", semtypes.ToString(cx, refTy), name), failed.Rest.GetPosition())
 		} else {
-			t.unimplemented("rest binding pattern on a non-atomic type is not supported", failed.GetPosition())
+			reportInvalidRest(t, failed.Rest, semtypes.Mapping, "mapping")
 		}
 	default:
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", failed), failed.GetPosition())
 	}
 	return semtypes.Never
+}
+
+// reportInvalidRest reports why the type of the variable of rest implies no type: it has no part of type basic, or
+// that part is not atomic.
+func reportInvalidRest(t typeResolver, rest *ast.BLangRestBindingPattern, basic semtypes.SemType, basicName string) {
+	cx := t.typeContext()
+	if refTy := rest.Ref.Type(); semtypes.IsNever(semtypes.Intersect(refTy, basic)) {
+		t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': expected a %s type", semtypes.ToString(cx, refTy), basicName), rest.GetPosition())
+	} else {
+		t.unimplemented("rest binding pattern on a non-atomic type is not supported", rest.GetPosition())
+	}
 }
 
 // resolveDestructuringAssignment resolves the right-hand side with the type implied by the pattern's variables as

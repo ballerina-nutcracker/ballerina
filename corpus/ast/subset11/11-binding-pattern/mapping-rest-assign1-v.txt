@@ -1,0 +1,93 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) T (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:11) a
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:13) next
+        (union-type (position 21:5 21:7)
+          (user-defined-type (position 21:5 21:6) T (position 21:5 21:6))
+          (value-type (position 21:6 21:7) null)))))
+  (function (position 24:1 33:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 33:2)
+      (var-def (position 25:5 25:49)
+        (variable (position 25:5 25:49) t (position 25:32 25:33) (type
+          (record-type (position 25:5 25:31)
+            (field (position 25:15 25:21) a
+              (value-type (position 25:15 25:18) int))
+            (field (position 25:22 25:28) b
+              (value-type (position 25:22 25:25) int)))) (expr
+          (mapping-constructor-expr (position 25:36 25:48)
+            (key-value (position 25:37 25:41)
+              (key (position 25:37 25:38)
+                (literal (position 25:37 25:38) a))
+              (literal (position 25:40 25:41) 1))
+            (key-value (position 25:43 25:47)
+              (key (position 25:43 25:44)
+                (literal (position 25:43 25:44) b))
+              (literal (position 25:46 25:47) 2))))))
+      (var-def (position 26:5 26:23)
+        (variable (position 26:5 26:23) $bp$0 (position 26:9 26:18) (expr
+          (simple-var-ref (position 26:21 26:22) t (position 26:21 26:22))))
+        (mapping-binding-pattern (position 26:9 26:18)
+          (field-binding-pattern (position 26:10 26:11) a (position 26:10 26:11)
+            (capture-binding-pattern (position 26:10 26:11)
+              (variable (position 26:10 26:11) a (position 26:10 26:11))))
+          (rest-binding-pattern (position 26:13 26:17)
+            (variable (position 26:16 26:17) r (position 26:16 26:17)))))
+      (var-def (position 27:5 27:31)
+        (variable (position 27:5 27:31) x (position 27:25 27:26) (type
+          (record-type (position 27:5 27:24)
+            (field (position 27:15 27:21) b
+              (value-type (position 27:15 27:18) int)))) (expr
+          (simple-var-ref (position 27:29 27:30) r (position 27:29 27:30)))))
+      (expression-stmt (position 28:5 28:27)
+        (invocation (position 28:5 28:26) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) a (position 28:16 28:17))
+          (literal (position 28:19 28:22)  )
+          (simple-var-ref (position 28:24 28:25) x (position 28:24 28:25)))))
+      (var-def (position 29:5 29:45)
+        (variable (position 29:5 29:45) list (position 29:7 29:11) (type
+          (user-defined-type (position 29:5 29:6) T (position 29:5 29:6))) (expr
+          (mapping-constructor-expr (position 29:14 29:44)
+            (key-value (position 29:15 29:19)
+              (key (position 29:15 29:16)
+                (literal (position 29:15 29:16) a))
+              (literal (position 29:18 29:19) 1))
+            (key-value (position 29:21 29:43)
+              (key (position 29:21 29:25)
+                (literal (position 29:21 29:25) next))
+              (mapping-constructor-expr (position 29:27 29:43)
+                (key-value (position 29:28 29:32)
+                  (key (position 29:28 29:29)
+                    (literal (position 29:28 29:29) a))
+                  (literal (position 29:31 29:32) 2))
+                (key-value (position 29:34 29:42)
+                  (key (position 29:34 29:38)
+                    (literal (position 29:34 29:38) next))
+                  (literal (position 29:40 29:42) <nil>))))))))
+      (var-def (position 30:5 30:36)
+        (variable (position 30:5 30:36) $bp$1 (position 30:9 30:28) (expr
+          (simple-var-ref (position 30:31 30:35) list (position 30:31 30:35))))
+        (mapping-binding-pattern (position 30:9 30:28)
+          (field-binding-pattern (position 30:10 30:18) a (position 30:10 30:11)
+            (capture-binding-pattern (position 30:13 30:18)
+              (variable (position 30:13 30:18) first (position 30:13 30:18))))
+          (rest-binding-pattern (position 30:20 30:27)
+            (variable (position 30:23 30:27) rest (position 30:23 30:27)))))
+      (var-def (position 31:5 31:36)
+        (variable (position 31:5 31:36) y (position 31:27 31:28) (type
+          (record-type (position 31:5 31:26)
+            (field (position 31:15 31:23) next
+              (union-type (position 31:15 31:17)
+                (user-defined-type (position 31:15 31:16) T (position 31:15 31:16))
+                (value-type (position 31:16 31:17) null))))) (expr
+          (simple-var-ref (position 31:31 31:35) rest (position 31:31 31:35)))))
+      (expression-stmt (position 32:5 32:31)
+        (invocation (position 32:5 32:30) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (simple-var-ref (position 32:16 32:21) first (position 32:16 32:21))
+          (literal (position 32:23 32:26)  )
+          (simple-var-ref (position 32:28 32:29) y (position 32:28 32:29))))))))

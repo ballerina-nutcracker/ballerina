@@ -1,0 +1,77 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:21)
+        (variable (position 20:5 20:21) m (position 20:14 20:15) (type
+          (constrained-type (position 20:5 20:13)
+            (builtin-ref-type (position 20:5 20:13) map)
+            (value-type (position 20:9 20:12) int))) (expr
+          (mapping-constructor-expr (position 20:18 20:20)))))
+      (var-def (position 21:5 21:27)
+        (variable (position 21:5 21:27) $desugar$0 (position <built-in>) (expr
+          (mapping-constructor-expr (position 21:14 21:26)
+            (key-value (position 21:15 21:19)
+              (key (position 21:15 21:16)
+                (literal (position 21:15 21:16) p))
+              (literal (position 21:18 21:19) 1))
+            (key-value (position 21:21 21:25)
+              (key (position 21:21 21:22)
+                (literal (position 21:21 21:22) q))
+              (literal (position 21:24 21:25) 2))))))
+      (assignment (position 21:6 21:10)
+        (simple-var-ref (position 21:9 21:10) m (position 21:9 21:10))
+        (invocation (position 21:6 21:10) lang.__internal (position <built-in>) mappingRest (position <built-in>) (
+          (simple-var-ref (position 21:6 21:10) $desugar$0 (position <built-in>))
+          (list-constructor-expr (position 21:6 21:10))
+          (typedesc-expr (position 21:6 21:10)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) m (position 22:16 22:17)))))
+      (var-def (position 23:5 23:51)
+        (variable (position 23:5 23:51) rest (position 23:36 23:40) (type
+          (record-type (position 23:5 23:35)
+            (field (position 23:15 23:22) a optional
+              (value-type (position 23:15 23:18) int))
+            (field (position 23:23 23:32) c
+              (value-type (position 23:23 23:29) string)))) (expr
+          (mapping-constructor-expr (position 23:43 23:50)
+            (key-value (position 23:44 23:49)
+              (key (position 23:44 23:45)
+                (literal (position 23:44 23:45) c))
+              (literal (position 23:47 23:49) ))))))
+      (var-def (position 24:5 24:15)
+        (variable (position 24:5 24:15) a (position 24:9 24:10) (type
+          (value-type (position 24:5 24:8) int)) (expr
+          (literal (position 24:13 24:14) 0))))
+      (var-def (position 25:5 25:35)
+        (variable (position 25:5 25:35) $desugar$1 (position <built-in>) (expr
+          (mapping-constructor-expr (position 25:20 25:34)
+            (key-value (position 25:21 25:25)
+              (key (position 25:21 25:22)
+                (literal (position 25:21 25:22) a))
+              (literal (position 25:24 25:25) 5))
+            (key-value (position 25:27 25:33)
+              (key (position 25:27 25:28)
+                (literal (position 25:27 25:28) c))
+              (literal (position 25:30 25:33) z))))))
+      (assignment (position 25:6 25:7)
+        (simple-var-ref (position 25:6 25:7) a (position 25:6 25:7))
+        (index-based-access (position 25:6 25:7)
+          (simple-var-ref (position 25:6 25:7) $desugar$1 (position <built-in>))
+          (literal (position 25:6 25:7) a)))
+      (assignment (position 25:9 25:16)
+        (simple-var-ref (position 25:12 25:16) rest (position 25:12 25:16))
+        (invocation (position 25:9 25:16) lang.__internal (position <built-in>) mappingRest (position <built-in>) (
+          (simple-var-ref (position 25:9 25:16) $desugar$1 (position <built-in>))
+          (list-constructor-expr (position 25:9 25:16)
+            (literal (position 25:9 25:16) a))
+          (typedesc-expr (position 25:9 25:16)))))
+      (expression-stmt (position 26:5 26:30)
+        (invocation (position 26:5 26:29) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))
+          (literal (position 26:19 26:22)  )
+          (simple-var-ref (position 26:24 26:28) rest (position 26:24 26:28))))))))
