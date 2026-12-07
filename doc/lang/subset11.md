@@ -35,7 +35,7 @@
 - [Class definition](https://ballerina.io/spec/lang/master/#section_8.6)
   - Supports `client`, `service`, `isolated`, `readonly` and `distinct` [`class-type-quals`](https://ballerina.io/spec/lang/master/#class-type-quals)
   - Supports `object-field`, `method-defn` and `object-type-inclusion` members
-  - A function call, method call, `new` expression or template expression is an [isolated expression](https://ballerina.io/spec/lang/master/#isolated_expressions) only when its static type is a subtype of `readonly` or `isolated object {}`; a call to `clone` is always isolated
+  - A function call, method call, `new` expression or template expression is an [isolated expression](https://ballerina.io/spec/lang/master/#isolated_expressions) only when its static type is a subtype of `readonly` or `isolated object {}`; a call to `clone` or `cloneReadOnly` is always isolated
   - Field initializers of an `isolated` class are not required to be isolated expressions
   - Currently the `init` method a class gets when it declares none is not isolated, so a `new` expression in an isolated function, or in any other context that must be isolated, may not construct such a class ([#1076](https://github.com/ballerina-nutcracker/ballerina/issues/1076))
   - Supports [`remote-method-defn`](https://ballerina.io/spec/lang/master/#remote-method-defn) for client classes and `resource-method-defn` for service classes
@@ -286,6 +286,7 @@ These are intentional departures from the [language specification](https://balle
     - `cause`
   - `ballerina/lang.value`
     - `clone`
+    - `cloneReadOnly`
     - `cloneWithType`
     - `fromJsonWithType`
     - `toString`
@@ -380,6 +381,7 @@ These are intentional departures from the [language specification](https://balle
   - `string:toBytes`
   - `table:toArray`
   - `value:clone`
+  - `value:cloneReadOnly`
   - `value:cloneWithType`
   - `value:fromJsonWithType`
   - `value:toString` and `value:toBalString`

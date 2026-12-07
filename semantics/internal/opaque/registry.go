@@ -380,6 +380,11 @@ func buildFunctionDefinitions() map[packageKey][]*FunctionDefinition {
 				params:       []model.Param{{Name: "v"}},
 				monomorphize: cloneMonomorphizer,
 			},
+			model.OpaqueFnValueCloneReadOnly: {
+				name:         "cloneReadOnly",
+				params:       []model.Param{{Name: "v"}},
+				monomorphize: cloneReadOnlyMonomorphizer,
+			},
 		},
 		{org: "ballerina", pkg: "lang.map"}: {
 			model.OpaqueFnMapRemove: {name: "remove", params: mapParams(), monomorphize: mapMember},
@@ -644,6 +649,27 @@ func xmlCallbackMonomorphizer(returnConstraint semtypes.SemType,
 func cloneMonomorphizer(ctx *Context, owner cacheOwner, resolve Resolve, materialize Materialize,
 	semanticError SemanticError, _ bool, args []ast.BLangExpression,
 	_ semtypes.SemType, pos diagnostics.Location) (model.SymbolRef, bool) {
+	return monomorphizeClone(ctx, owner, resolve, materialize, semanticError, args, pos,
+		func(valueTy semtypes.SemType) semtypes.SemType { return valueTy })
+}
+
+// cloneReadOnlyMonomorphizer monomorphizes value:cloneReadOnly. Its result is a
+// read-only copy of the value, so the signature is
+// `isolated function (T) returns T & readonly` for the argument's static type T.
+func cloneReadOnlyMonomorphizer(ctx *Context, owner cacheOwner, resolve Resolve, materialize Materialize,
+	semanticError SemanticError, _ bool, args []ast.BLangExpression,
+	_ semtypes.SemType, pos diagnostics.Location) (model.SymbolRef, bool) {
+	return monomorphizeClone(ctx, owner, resolve, materialize, semanticError, args, pos,
+		func(valueTy semtypes.SemType) semtypes.SemType {
+			return semtypes.Intersect(valueTy, semtypes.ValReadonly)
+		})
+}
+
+// monomorphizeClone materializes `isolated function (T) returns returnType(T)`
+// for the argument's static type T, rejecting a T that is not Cloneable.
+func monomorphizeClone(ctx *Context, owner cacheOwner, resolve Resolve, materialize Materialize,
+	semanticError SemanticError, args []ast.BLangExpression, pos diagnostics.Location,
+	returnType func(valueTy semtypes.SemType) semtypes.SemType) (model.SymbolRef, bool) {
 	valueTy, ok := resolve(args[0], semtypes.SemType{})
 	if !ok {
 		return model.SymbolRef{}, false
@@ -659,7 +685,7 @@ func cloneMonomorphizer(ctx *Context, owner cacheOwner, resolve Resolve, materia
 	ref, ok := materialize(model.TypedFunctionSignature{
 		ParamTypes:    []semtypes.SemType{valueTy},
 		RestParamType: semtypes.Never,
-		ReturnType:    valueTy,
+		ReturnType:    returnType(valueTy),
 		Flags:         model.FuncSymbolFlagIsolated,
 	})
 	if !ok {
