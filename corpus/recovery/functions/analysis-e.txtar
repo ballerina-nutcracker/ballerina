@@ -40,14 +40,16 @@ function analysis() {
 }
 -- ast --
 (package (position unknown)
-  (variable (position 18:1 19:1) missingInitializer (position 18:5 18:24) (type
-    (value-type (position 18:1 18:5) int)) (expr
-    (binary-expr (position 18:26 18:43) +
-      (simple-var-ref (position 18:26 18:40) missingGlobal (position 18:26 18:40))
-      (literal (position 18:42 18:43) 1))))
-  (variable (position 19:1 20:1) abandoned (position 19:9 19:19) (type
-    (user-defined-type (position 19:1 19:9) Unknown (position 19:1 19:9))) (expr
-    (invocation (position 19:21 19:31) ordinary (position 19:21 19:29) ())))
+  (var-def (position 18:1 19:1)
+    (variable (position 18:1 19:1) missingInitializer (position 18:5 18:24) (type
+      (value-type (position 18:1 18:5) int)) (expr
+      (binary-expr (position 18:26 18:43) +
+        (simple-var-ref (position 18:26 18:40) missingGlobal (position 18:26 18:40))
+        (literal (position 18:42 18:43) 1)))))
+  (var-def (position 19:1 20:1)
+    (variable (position 19:1 20:1) abandoned (position 19:9 19:19) (type
+      (user-defined-type (position 19:1 19:9) Unknown (position 19:1 19:9))) (expr
+      (invocation (position 19:21 19:31) ordinary (position 19:21 19:29) ()))))
   (function (position 1:1 18:1) ordinary (position 17:10 17:18) () (
     (return-type-desc (position 17:29 17:33)
       (value-type (position 17:29 17:33) int)))

@@ -436,8 +436,9 @@ func analyzeUninitializedVars(
 func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
 	for _, def := range pkg.GlobalVars {
-		v := def.Var
-		state.markInitialized(vars.Intern(v.Symbol()))
+		for _, v := range def.Variables() {
+			state.markInitialized(vars.Intern(v.Symbol()))
+		}
 	}
 	return state
 }
@@ -447,11 +448,13 @@ func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRe
 func moduleInitState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
 	for _, def := range pkg.GlobalVars {
-		v := def.Var
-		if v.Expr == nil {
-			state.markTracked(vars.Intern(v.Symbol()))
-		} else {
-			state.markInitialized(vars.Intern(v.Symbol()))
+		// The variables of a binding pattern are initialized with their root
+		for _, v := range def.Variables() {
+			if def.Var.Expr == nil {
+				state.markTracked(vars.Intern(v.Symbol()))
+			} else {
+				state.markInitialized(vars.Intern(v.Symbol()))
+			}
 		}
 	}
 	return state

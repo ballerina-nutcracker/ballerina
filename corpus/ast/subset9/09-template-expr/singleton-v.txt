@@ -4,11 +4,12 @@
   (type-definition (position 19:1 19:29) Greeting (position 19:6 19:14)
     (finite-type (position 19:15 19:28)
       (literal (position 19:15 19:28) hello world)))
-  (const (position 21:1 21:44) GREETING (position 21:7 21:15) () (
-    (string-template-literal (position 21:18 21:43)
-      (template-string "hello ")
-      (literal (position 21:34 21:41) world)
-      (template-string ""))))
+  (var-def (position 21:1 21:44)
+    (const (position 21:1 21:44) GREETING (position 21:7 21:15) () (
+      (string-template-literal (position 21:18 21:43)
+        (template-string "hello ")
+        (literal (position 21:34 21:41) world)
+        (template-string "")))))
   (function (position 23:1 28:2) main (position 23:17 23:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

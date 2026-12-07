@@ -1,11 +1,14 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 25:1 25:30) defaultPort (position 25:11 25:22) (type
-    (value-type (position 25:7 25:10) int)))
-  (variable (position 26:1 26:40) defaultHost (position 26:14 26:25) (type
-    (value-type (position 26:7 26:13) string)))
-  (variable (position 30:1 30:39) config (position 30:8 30:14) (type
-    (user-defined-type (position 30:1 30:7) Config (position 30:1 30:7))))
+  (var-def (position 25:1 25:30)
+    (variable (position 25:1 25:30) defaultPort (position 25:11 25:22) (type
+      (value-type (position 25:7 25:10) int))))
+  (var-def (position 26:1 26:40)
+    (variable (position 26:1 26:40) defaultHost (position 26:14 26:25) (type
+      (value-type (position 26:7 26:13) string))))
+  (var-def (position 30:1 30:39)
+    (variable (position 30:1 30:39) config (position 30:8 30:14) (type
+      (user-defined-type (position 30:1 30:7) Config (position 30:1 30:7)))))
   (type-definition (position 19:1 23:4) Config (position 19:6 19:12)
     (record-type (position 19:13 23:3)
       (field (position 20:5 20:28) port

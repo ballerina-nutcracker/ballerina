@@ -55,30 +55,34 @@
       (field (position 52:5 52:21) runtime
         (value-type (position 52:5 52:8) int)
         (literal (position 52:19 52:20) 7))))
-  (const (position 55:1 55:30) A (position 55:13 55:14) (
-    (user-defined-type (position 55:7 55:12) Leafy (position 55:7 55:12))) (
-    (mapping-constructor-expr (position 55:17 55:29)
-      (key-value (position 55:18 55:28)
-        (key (position 55:18 55:25)
-          (literal (position 55:18 55:25) runtime))
-        (literal (position 55:27 55:28) 3)))))
-  (const (position 56:1 56:33) B (position 56:26 56:27) (
-    (user-defined-type (position 56:7 56:25) OverrideToConstant (position 56:7 56:25))) (
-    (mapping-constructor-expr (position 56:30 56:32))))
-  (const (position 57:1 57:36) C (position 57:25 57:26) (
-    (user-defined-type (position 57:7 57:24) OverrideToRuntime (position 57:7 57:24))) (
-    (mapping-constructor-expr (position 57:29 57:35)
-      (key-value (position 57:30 57:34)
-        (key (position 57:30 57:31)
-          (literal (position 57:30 57:31) x))
-        (literal (position 57:33 57:34) 5)))))
-  (const (position 58:1 58:30) D (position 58:19 58:20) (
-    (user-defined-type (position 58:7 58:18) DropDefault (position 58:7 58:18))) (
-    (mapping-constructor-expr (position 58:23 58:29)
-      (key-value (position 58:24 58:28)
-        (key (position 58:24 58:25)
-          (literal (position 58:24 58:25) x))
-        (literal (position 58:27 58:28) 5)))))
+  (var-def (position 55:1 55:30)
+    (const (position 55:1 55:30) A (position 55:13 55:14) (
+      (user-defined-type (position 55:7 55:12) Leafy (position 55:7 55:12))) (
+      (mapping-constructor-expr (position 55:17 55:29)
+        (key-value (position 55:18 55:28)
+          (key (position 55:18 55:25)
+            (literal (position 55:18 55:25) runtime))
+          (literal (position 55:27 55:28) 3))))))
+  (var-def (position 56:1 56:33)
+    (const (position 56:1 56:33) B (position 56:26 56:27) (
+      (user-defined-type (position 56:7 56:25) OverrideToConstant (position 56:7 56:25))) (
+      (mapping-constructor-expr (position 56:30 56:32)))))
+  (var-def (position 57:1 57:36)
+    (const (position 57:1 57:36) C (position 57:25 57:26) (
+      (user-defined-type (position 57:7 57:24) OverrideToRuntime (position 57:7 57:24))) (
+      (mapping-constructor-expr (position 57:29 57:35)
+        (key-value (position 57:30 57:34)
+          (key (position 57:30 57:31)
+            (literal (position 57:30 57:31) x))
+          (literal (position 57:33 57:34) 5))))))
+  (var-def (position 58:1 58:30)
+    (const (position 58:1 58:30) D (position 58:19 58:20) (
+      (user-defined-type (position 58:7 58:18) DropDefault (position 58:7 58:18))) (
+      (mapping-constructor-expr (position 58:23 58:29)
+        (key-value (position 58:24 58:28)
+          (key (position 58:24 58:25)
+            (literal (position 58:24 58:25) x))
+          (literal (position 58:27 58:28) 5))))))
   (function (position 60:1 67:2) main (position 60:17 60:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

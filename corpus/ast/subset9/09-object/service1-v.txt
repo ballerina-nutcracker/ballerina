@@ -113,9 +113,10 @@
             (invocation (position 55:9 55:29) trigger (position 55:13 55:20) expr:
               (simple-var-ref (position 55:9 55:12) svc (position 55:9 55:12)) (
               (simple-var-ref (position 55:21 55:28) message (position 55:21 55:28)))))))))
-  (variable (position 60:1 60:32) l (position 60:21 60:22) (type
-    (user-defined-type (position 60:10 60:20) MyListener (position 60:10 60:20))) (expr
-    (new (position 60:25 60:31) ())))
+  (var-def (position 60:1 60:32)
+    (variable (position 60:1 60:32) l (position 60:21 60:22) (type
+      (user-defined-type (position 60:10 60:20) MyListener (position 60:10 60:20))) (expr
+      (new (position 60:25 60:31) ()))))
   (service (position 62:1 74:2)
     (on
     (simple-var-ref (position 62:12 62:13) l (position 62:12 62:13)))

@@ -7,12 +7,14 @@
         (value-type (position 20:5 20:11) string))
       (field (position 21:5 21:14) code
         (value-type (position 21:5 21:8) int))))
-  (const (position 24:1 24:35) LABEL (position 24:14 24:19) (
-    (value-type (position 24:7 24:13) string)) (
-    (literal (position 24:22 24:34) from-const)))
-  (const (position 25:1 25:21) CODE (position 25:11 25:15) (
-    (value-type (position 25:7 25:10) int)) (
-    (literal (position 25:18 25:20) 42)))
+  (var-def (position 24:1 24:35)
+    (const (position 24:1 24:35) LABEL (position 24:14 24:19) (
+      (value-type (position 24:7 24:13) string)) (
+      (literal (position 24:22 24:34) from-const))))
+  (var-def (position 25:1 25:21)
+    (const (position 25:1 25:21) CODE (position 25:11 25:15) (
+      (value-type (position 25:7 25:10) int)) (
+      (literal (position 25:18 25:20) 42))))
   (annotation (position 27:1 27:30) meta (position 27:17 27:21)
     (user-defined-type (position 27:12 27:16) meta (position 27:12 27:16))
     (attach-point type))

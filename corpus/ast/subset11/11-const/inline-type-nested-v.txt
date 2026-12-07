@@ -1,74 +1,82 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (const (position 18:1 18:20) SIZE (position 18:11 18:15) (
-    (value-type (position 18:7 18:10) int)) (
-    (literal (position 18:18 18:19) 2)))
-  (const (position 20:1 20:29) A (position 20:21 20:22) (
-    (union-type (position 20:7 20:20)
-      (array-type (position 20:7 20:13)
-        (value-type (position 20:7 20:10) int) dimensions: 1 ([
-        (literal (position 20:11 20:12) 3)]))
-      (value-type (position 20:14 20:20) string))) (
-    (list-constructor-expr (position 20:25 20:28)
-      (literal (position 20:26 20:27) 1))))
-  (const (position 21:1 21:32) M (position 21:19 21:20) (
-    (constrained-type (position 21:7 21:18)
-      (builtin-ref-type (position 21:7 21:18) map)
-      (array-type (position 21:11 21:17)
-        (value-type (position 21:11 21:14) int) dimensions: 1 ([
-        (literal (position 21:15 21:16) 2)])))) (
-    (mapping-constructor-expr (position 21:23 21:31)
-      (key-value (position 21:24 21:30)
-        (key (position 21:24 21:25)
-          (literal (position 21:24 21:25) a))
-        (list-constructor-expr (position 21:27 21:30)
-          (literal (position 21:28 21:29) 1))))))
-  (const (position 22:1 22:34) T (position 22:21 22:22) (
-    (tuple-type (position 22:7 22:20)
-      (member (position 22:8 22:11)
-        (value-type (position 22:8 22:11) int))
-      (member (position 22:13 22:19)
-        (array-type (position 22:13 22:19)
-          (value-type (position 22:13 22:16) int) dimensions: 1 ([
-          (literal (position 22:17 22:18) 2)]))))) (
-    (list-constructor-expr (position 22:25 22:33)
-      (literal (position 22:26 22:27) 1)
-      (list-constructor-expr (position 22:29 22:32)
-        (literal (position 22:30 22:31) 2)))))
-  (const (position 23:1 23:28) L (position 23:18 23:19) (
-    (array-type (position 23:7 23:17)
-      (array-type (position 23:8 23:14)
-        (value-type (position 23:8 23:11) int) dimensions: 1 ([
-        (literal (position 23:12 23:13) 2)])) dimensions: 1 ([]))) (
-    (list-constructor-expr (position 23:22 23:27)
-      (list-constructor-expr (position 23:23 23:26)
-        (literal (position 23:24 23:25) 1)))))
-  (const (position 24:1 24:21) E (position 24:14 24:15) (
-    (array-type (position 24:7 24:13)
-      (value-type (position 24:7 24:10) int) dimensions: 1 ([
-      (literal (position 24:11 24:12) 2)]))) (
-    (list-constructor-expr (position 24:18 24:20))))
-  (const (position 25:1 25:60) R (position 25:53 25:54) (
-    (record-type (position 25:7 25:52)
-      (field (position 25:17 25:30) x
-        (value-type (position 25:17 25:20) int)
-        (simple-var-ref (position 25:25 25:29) SIZE (position 25:25 25:29)))
-      (field (position 25:31 25:49) y
-        (array-type (position 25:31 25:40)
-          (value-type (position 25:31 25:34) int) dimensions: 1 ([
-          (simple-var-ref (position 25:35 25:39) SIZE (position 25:35 25:39))]))
-        (list-constructor-expr (position 25:45 25:48)
-          (literal (position 25:46 25:47) 4))))) (
-    (mapping-constructor-expr (position 25:57 25:59))))
-  (const (position 26:1 26:45) S (position 26:38 26:39) (
-    (record-type (position 26:7 26:37)
-      (field (position 26:17 26:34) x
-        (value-type (position 26:17 26:20) int)
-        (binary-expr (position 26:25 26:33) *
-          (simple-var-ref (position 26:25 26:29) SIZE (position 26:25 26:29))
-          (literal (position 26:32 26:33) 3))))) (
-    (mapping-constructor-expr (position 26:42 26:44))))
+  (var-def (position 18:1 18:20)
+    (const (position 18:1 18:20) SIZE (position 18:11 18:15) (
+      (value-type (position 18:7 18:10) int)) (
+      (literal (position 18:18 18:19) 2))))
+  (var-def (position 20:1 20:29)
+    (const (position 20:1 20:29) A (position 20:21 20:22) (
+      (union-type (position 20:7 20:20)
+        (array-type (position 20:7 20:13)
+          (value-type (position 20:7 20:10) int) dimensions: 1 ([
+          (literal (position 20:11 20:12) 3)]))
+        (value-type (position 20:14 20:20) string))) (
+      (list-constructor-expr (position 20:25 20:28)
+        (literal (position 20:26 20:27) 1)))))
+  (var-def (position 21:1 21:32)
+    (const (position 21:1 21:32) M (position 21:19 21:20) (
+      (constrained-type (position 21:7 21:18)
+        (builtin-ref-type (position 21:7 21:18) map)
+        (array-type (position 21:11 21:17)
+          (value-type (position 21:11 21:14) int) dimensions: 1 ([
+          (literal (position 21:15 21:16) 2)])))) (
+      (mapping-constructor-expr (position 21:23 21:31)
+        (key-value (position 21:24 21:30)
+          (key (position 21:24 21:25)
+            (literal (position 21:24 21:25) a))
+          (list-constructor-expr (position 21:27 21:30)
+            (literal (position 21:28 21:29) 1)))))))
+  (var-def (position 22:1 22:34)
+    (const (position 22:1 22:34) T (position 22:21 22:22) (
+      (tuple-type (position 22:7 22:20)
+        (member (position 22:8 22:11)
+          (value-type (position 22:8 22:11) int))
+        (member (position 22:13 22:19)
+          (array-type (position 22:13 22:19)
+            (value-type (position 22:13 22:16) int) dimensions: 1 ([
+            (literal (position 22:17 22:18) 2)]))))) (
+      (list-constructor-expr (position 22:25 22:33)
+        (literal (position 22:26 22:27) 1)
+        (list-constructor-expr (position 22:29 22:32)
+          (literal (position 22:30 22:31) 2))))))
+  (var-def (position 23:1 23:28)
+    (const (position 23:1 23:28) L (position 23:18 23:19) (
+      (array-type (position 23:7 23:17)
+        (array-type (position 23:8 23:14)
+          (value-type (position 23:8 23:11) int) dimensions: 1 ([
+          (literal (position 23:12 23:13) 2)])) dimensions: 1 ([]))) (
+      (list-constructor-expr (position 23:22 23:27)
+        (list-constructor-expr (position 23:23 23:26)
+          (literal (position 23:24 23:25) 1))))))
+  (var-def (position 24:1 24:21)
+    (const (position 24:1 24:21) E (position 24:14 24:15) (
+      (array-type (position 24:7 24:13)
+        (value-type (position 24:7 24:10) int) dimensions: 1 ([
+        (literal (position 24:11 24:12) 2)]))) (
+      (list-constructor-expr (position 24:18 24:20)))))
+  (var-def (position 25:1 25:60)
+    (const (position 25:1 25:60) R (position 25:53 25:54) (
+      (record-type (position 25:7 25:52)
+        (field (position 25:17 25:30) x
+          (value-type (position 25:17 25:20) int)
+          (simple-var-ref (position 25:25 25:29) SIZE (position 25:25 25:29)))
+        (field (position 25:31 25:49) y
+          (array-type (position 25:31 25:40)
+            (value-type (position 25:31 25:34) int) dimensions: 1 ([
+            (simple-var-ref (position 25:35 25:39) SIZE (position 25:35 25:39))]))
+          (list-constructor-expr (position 25:45 25:48)
+            (literal (position 25:46 25:47) 4))))) (
+      (mapping-constructor-expr (position 25:57 25:59)))))
+  (var-def (position 26:1 26:45)
+    (const (position 26:1 26:45) S (position 26:38 26:39) (
+      (record-type (position 26:7 26:37)
+        (field (position 26:17 26:34) x
+          (value-type (position 26:17 26:20) int)
+          (binary-expr (position 26:25 26:33) *
+            (simple-var-ref (position 26:25 26:29) SIZE (position 26:25 26:29))
+            (literal (position 26:32 26:33) 3))))) (
+      (mapping-constructor-expr (position 26:42 26:44)))))
   (function (position 28:1 28:61) isReadonly (position 28:10 28:20) (
     (variable (position 28:21 28:26) v (position 28:25 28:26) (type
       (value-type (position 28:21 28:24) any)))) (

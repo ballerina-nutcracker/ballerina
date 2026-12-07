@@ -9,9 +9,10 @@
         (builtin-ref-type (position 19:9 19:17) map)
         (value-type (position 19:13 19:16) int)) dimensions: 1 ([
       (literal (position 19:18 19:19) 2)])))
-  (const (position 21:1 21:17) A (position 21:10 21:11) (
-    (user-defined-type (position 21:7 21:9) MA (position 21:7 21:9))) (
-    (list-constructor-expr (position 21:14 21:16))))
+  (var-def (position 21:1 21:17)
+    (const (position 21:1 21:17) A (position 21:10 21:11) (
+      (user-defined-type (position 21:7 21:9) MA (position 21:7 21:9))) (
+      (list-constructor-expr (position 21:14 21:16)))))
   (function (position 23:1 31:2) main (position 23:17 23:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

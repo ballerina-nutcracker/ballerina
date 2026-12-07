@@ -418,7 +418,7 @@ func (p *PrettyPrinter) printCompilationUnit(node *BLangCompilationUnit) {
 	p.printBLangNodeBase(&node.bLangNodeBase)
 	p.indentLevel++
 	for _, topLevelNode := range node.TopLevelNodes {
-		p.PrintInner(unwrapTopLevelNode(topLevelNode))
+		p.PrintInner(topLevelNode.(BLangNode))
 	}
 	p.indentLevel--
 	p.EndNode()
@@ -436,10 +436,10 @@ func (p *PrettyPrinter) printPackage(node *BLangPackage) {
 		p.PrintInner(node.XmlnsList[i])
 	}
 	for i := range node.Constants {
-		p.PrintInner(node.Constants[i].Var)
+		p.PrintInner(node.Constants[i])
 	}
 	for i := range node.GlobalVars {
-		p.PrintInner(node.GlobalVars[i].Var)
+		p.PrintInner(node.GlobalVars[i])
 	}
 	for i := range node.Annotations {
 		p.PrintInner(node.Annotations[i])

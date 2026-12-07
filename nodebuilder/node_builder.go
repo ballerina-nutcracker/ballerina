@@ -2199,9 +2199,21 @@ func (n *nodeBuilder) transformModuleVariableDeclaration(moduleVariableDeclarati
 	if flags.Has(model.FlagConfigurable) && !n.checkConfigurableTypedBindingPattern(typedBindingPattern, isDeclaredWithVar) {
 		return nil, false
 	}
-	nameNode, ok := n.getBLangVariableNode(cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern), pos)
+	bindingPattern := cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern)
+	if flags.Has(model.FlagIsolated) && cst.TypeOf(bindingPattern.Kind()) != cst.TypeCaptureBindingPatternNode {
+		if n.expectNode(bindingPattern) {
+			n.cx.SyntaxError("isolated variable must be declared with a variable name", n.getPosition(bindingPattern))
+		}
+		return nil, false
+	}
+	// The variables of a binding pattern take the declaration's qualifiers
+	name, pattern, ok := n.transformDeclaredBindingPattern(bindingPattern, pos, flags)
 	if !ok || !n.expectOptionalToken(cst.GetModuleVariableDeclarationEqualsToken(n.unit, moduleVariableDeclarationNode)) {
 		return nil, false
+	}
+	if pattern != nil {
+		// The root holds the initializer's value: nothing may assign it, and no other module may refer to it
+		flags = flags&^model.FlagPublic | model.FlagFinal
 	}
 	var expr ast.BLangActionOrExpression
 	if initializer := cst.GetModuleVariableDeclarationInitializer(n.unit, moduleVariableDeclarationNode); initializer.IsPresent() {
@@ -2214,15 +2226,17 @@ func (n *nodeBuilder) transformModuleVariableDeclaration(moduleVariableDeclarati
 	if !n.expectToken(cst.GetModuleVariableDeclarationSemicolonToken(n.unit, moduleVariableDeclarationNode)) {
 		return nil, false
 	}
-	simpleVar := ast.NewBLangVariable(pos, nameNode.Name, typeNode, expr, isDeclaredWithVar, flags)
+	simpleVar := ast.NewBLangVariable(pos, name, typeNode, expr, isDeclaredWithVar, flags)
 	simpleVar.SetPosition(pos)
+	def := newModuleVariableDef(simpleVar)
+	def.Pattern = pattern
 
 	if simpleVar.IsDeclaredWithVar && simpleVar.TypeNode() == nil && simpleVar.Expr == nil {
 		n.cx.SyntaxError("var-declared module variable must have an initializer expression for type inference", pos)
-		return newModuleVariableDef(simpleVar), true
+		return def, true
 	}
 	applyMetadata(metadata, simpleVar)
-	return newModuleVariableDef(simpleVar), true
+	return def, true
 }
 
 // newModuleVariableDef wraps a module variable or constant in the definition the module holds it as.
@@ -2931,24 +2945,9 @@ func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBind
 	if finalKeyword.IsPresent() {
 		flags |= model.FlagFinal
 	}
-	bindingPattern := cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern)
-	var name ast.IdentifierNode
-	var pattern ast.BindingPatternNode
-	if cst.TypeOf(bindingPattern.Kind()) == cst.TypeListBindingPatternNode {
-		var ok bool
-		pattern, ok = n.transformBindingPattern(bindingPattern, flags)
-		if !ok {
-			return nil, false
-		}
-		rootName := n.cx.GetNextBindingPatternRootName(n.PackageID)
-		rootIdent := ast.NewBLangIdentifier(n.getPosition(bindingPattern), rootName, rootName)
-		name = &rootIdent
-	} else {
-		variable, ok := n.getBLangVariableNode(bindingPattern, location)
-		if !ok {
-			return nil, false
-		}
-		name = variable.Name
+	name, pattern, ok := n.transformDeclaredBindingPattern(cst.GetTypedBindingPatternBindingPattern(n.unit, typedBindingPattern), location, flags)
+	if !ok {
+		return nil, false
 	}
 	expr, ok := n.transformVarDefInitializer(equalsToken, initializer, initializerRequired)
 	if !ok {
@@ -2959,6 +2958,26 @@ func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBind
 	bLVarDef := &ast.BLangVariableDef{Var: variable, Pattern: pattern}
 	bLVarDef.SetPosition(location)
 	return bLVarDef, true
+}
+
+// transformDeclaredBindingPattern returns the name of the variable a declaration defines and the pattern it binds:
+// for a list binding pattern, a new `$bp$N` root and the pattern, whose variables get flags; otherwise the declared
+// name and no pattern.
+func (n *nodeBuilder) transformDeclaredBindingPattern(bindingPattern cst.Node, location diagnostics.Location, flags model.Flag) (ast.IdentifierNode, ast.BindingPatternNode, bool) {
+	if cst.TypeOf(bindingPattern.Kind()) != cst.TypeListBindingPatternNode {
+		variable, ok := n.getBLangVariableNode(bindingPattern, location)
+		if !ok {
+			return nil, nil, false
+		}
+		return variable.Name, nil, true
+	}
+	pattern, ok := n.transformBindingPattern(bindingPattern, flags)
+	if !ok {
+		return nil, nil, false
+	}
+	rootName := n.cx.GetNextBindingPatternRootName(n.PackageID)
+	rootIdent := ast.NewBLangIdentifier(n.getPosition(bindingPattern), rootName, rootName)
+	return &rootIdent, pattern, true
 }
 
 // transformBindingPattern builds the binding pattern of a declaration; each capture's variable gets flags.

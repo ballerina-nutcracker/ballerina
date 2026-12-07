@@ -1,8 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (variable (position 19:1 19:25) started (position 19:9 19:16) (type
-    (value-type (position 19:1 19:8) boolean)))
+  (var-def (position 19:1 19:25)
+    (variable (position 19:1 19:25) started (position 19:9 19:16) (type
+      (value-type (position 19:1 19:8) boolean))))
   (function (position 19:19 19:24) init (position <built-in>) () ()
     (block-function-body (position 19:19 19:24)
       (assignment (position 19:19 19:24)

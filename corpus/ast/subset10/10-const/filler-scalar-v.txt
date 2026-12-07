@@ -15,9 +15,10 @@
         (value-type (position 18:34 18:41) decimal))
       (member (position 18:43 18:49)
         (value-type (position 18:43 18:49) string))))
-  (const (position 20:1 20:16) A (position 20:9 20:10) (
-    (user-defined-type (position 20:7 20:8) S (position 20:7 20:8))) (
-    (list-constructor-expr (position 20:13 20:15))))
+  (var-def (position 20:1 20:16)
+    (const (position 20:1 20:16) A (position 20:9 20:10) (
+      (user-defined-type (position 20:7 20:8) S (position 20:7 20:8))) (
+      (list-constructor-expr (position 20:13 20:15)))))
   (function (position 22:1 25:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

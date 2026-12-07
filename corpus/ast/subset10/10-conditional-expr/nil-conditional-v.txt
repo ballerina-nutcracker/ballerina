@@ -1,12 +1,14 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:18) lhsCalls (position 19:5 19:13) (type
-    (value-type (position 19:1 19:4) int)) (expr
-    (literal (position 19:16 19:17) 0)))
-  (variable (position 20:1 20:18) rhsCalls (position 20:5 20:13) (type
-    (value-type (position 20:1 20:4) int)) (expr
-    (literal (position 20:16 20:17) 0)))
+  (var-def (position 19:1 19:18)
+    (variable (position 19:1 19:18) lhsCalls (position 19:5 19:13) (type
+      (value-type (position 19:1 19:4) int)) (expr
+      (literal (position 19:16 19:17) 0))))
+  (var-def (position 20:1 20:18)
+    (variable (position 20:1 20:18) rhsCalls (position 20:5 20:13) (type
+      (value-type (position 20:1 20:4) int)) (expr
+      (literal (position 20:16 20:17) 0))))
   (function (position 22:1 25:2) lhs (position 22:10 22:13) (
     (variable (position 22:14 22:24) value (position 22:19 22:24) (type
       (union-type (position 22:14 22:18)

@@ -1,23 +1,24 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 22:1 27:3) moduleLevel (position 22:25 22:36) (type
-    (function-type (position 22:1 22:24) () (
-      (value-type (position 22:21 22:24) int)))) (expr
-    (lambda (position 22:39 27:2)
-      (function (position 22:39 27:2) $anonFunc$_0 (position <built-in>) () (
-        (return-type-desc (position 22:58 22:61)
-          (value-type (position 22:58 22:61) int)))
-        (block-function-body (position 22:62 27:2)
-          (named-worker (position 23:5 25:6) w (
-            (return-type-desc (position 23:22 23:25)
-              (value-type (position 23:22 23:25) int)))
-            (block-function-body (position 23:26 25:6)
-              (return (position 24:9 24:18)
-                (literal (position 24:16 24:17) 6))))
-          (return (position 26:5 26:19)
-            (single-wait-action (position 26:12 26:18)
-              (simple-var-ref (position 26:17 26:18) w (position 26:17 26:18)))))))))
+  (var-def (position 22:1 27:3)
+    (variable (position 22:1 27:3) moduleLevel (position 22:25 22:36) (type
+      (function-type (position 22:1 22:24) () (
+        (value-type (position 22:21 22:24) int)))) (expr
+      (lambda (position 22:39 27:2)
+        (function (position 22:39 27:2) $anonFunc$_0 (position <built-in>) () (
+          (return-type-desc (position 22:58 22:61)
+            (value-type (position 22:58 22:61) int)))
+          (block-function-body (position 22:62 27:2)
+            (named-worker (position 23:5 25:6) w (
+              (return-type-desc (position 23:22 23:25)
+                (value-type (position 23:22 23:25) int)))
+              (block-function-body (position 23:26 25:6)
+                (return (position 24:9 24:18)
+                  (literal (position 24:16 24:17) 6))))
+            (return (position 26:5 26:19)
+              (single-wait-action (position 26:12 26:18)
+                (simple-var-ref (position 26:17 26:18) w (position 26:17 26:18))))))))))
   (function (position 29:1 36:2) withDefault (position 29:10 29:21) (
     (variable (position 29:22 34:6) f (position 29:46 29:47) (type
       (function-type (position 29:22 29:45) () (

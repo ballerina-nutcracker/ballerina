@@ -1,8 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
-  (variable (position 19:1 19:35) R (position 19:23 19:24) (type
-    (user-defined-type (position 19:7 19:22) object (position 19:7 19:13) Iterable (position 19:14 19:22))))
+  (var-def (position 19:1 19:35)
+    (variable (position 19:1 19:35) R (position 19:23 19:24) (type
+      (user-defined-type (position 19:7 19:22) object (position 19:7 19:13) Iterable (position 19:14 19:22)))))
   (function (position 19:27 19:34) init (position <built-in>) () ()
     (block-function-body (position 19:27 19:34)
       (assignment (position 19:27 19:34)

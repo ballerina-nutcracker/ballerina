@@ -15,23 +15,26 @@
       (field (position 25:5 25:15) y
         (value-type (position 25:5 25:8) int)
         (literal (position 25:13 25:14) 1))))
-  (const (position 28:1 28:17) r (position 28:11 28:12) (
-    (value-type (position 28:7 28:10) int)) (
-    (literal (position 28:15 28:16) 5)))
-  (const (position 30:1 30:22) A (position 30:9 30:10) (
-    (user-defined-type (position 30:7 30:8) M (position 30:7 30:8))) (
-    (mapping-constructor-expr (position 30:13 30:21)
-      (key-value (position 30:14 30:20)
-        (key (position 30:14 30:17)
-          (literal (position 30:14 30:17) r))
-        (literal (position 30:19 30:20) 5)))))
-  (const (position 31:1 31:17) B (position 31:9 31:10) (
-    (user-defined-type (position 31:7 31:8) M (position 31:7 31:8))) (
-    (mapping-constructor-expr (position 31:13 31:16)
-      (key-value (position 31:14 31:15)
-        (key (position 31:14 31:15)
-          (literal (position 31:14 31:15) r))
-        (simple-var-ref (position 31:14 31:15) r (position 31:14 31:15))))))
+  (var-def (position 28:1 28:17)
+    (const (position 28:1 28:17) r (position 28:11 28:12) (
+      (value-type (position 28:7 28:10) int)) (
+      (literal (position 28:15 28:16) 5))))
+  (var-def (position 30:1 30:22)
+    (const (position 30:1 30:22) A (position 30:9 30:10) (
+      (user-defined-type (position 30:7 30:8) M (position 30:7 30:8))) (
+      (mapping-constructor-expr (position 30:13 30:21)
+        (key-value (position 30:14 30:20)
+          (key (position 30:14 30:17)
+            (literal (position 30:14 30:17) r))
+          (literal (position 30:19 30:20) 5))))))
+  (var-def (position 31:1 31:17)
+    (const (position 31:1 31:17) B (position 31:9 31:10) (
+      (user-defined-type (position 31:7 31:8) M (position 31:7 31:8))) (
+      (mapping-constructor-expr (position 31:13 31:16)
+        (key-value (position 31:14 31:15)
+          (key (position 31:14 31:15)
+            (literal (position 31:14 31:15) r))
+          (simple-var-ref (position 31:14 31:15) r (position 31:14 31:15)))))))
   (function (position 33:1 36:2) main (position 33:17 33:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

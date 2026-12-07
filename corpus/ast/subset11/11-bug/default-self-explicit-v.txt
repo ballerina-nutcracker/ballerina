@@ -12,9 +12,10 @@
             (key (position 17:29 17:33)
               (literal (position 17:29 17:33) next))
             (literal (position 17:35 17:37) <nil>))))))
-  (const (position 18:1 18:16) C (position 18:9 18:10) (
-    (user-defined-type (position 18:7 18:8) R (position 18:7 18:8))) (
-    (mapping-constructor-expr (position 18:13 18:15))))
+  (var-def (position 18:1 18:16)
+    (const (position 18:1 18:16) C (position 18:9 18:10) (
+      (user-defined-type (position 18:7 18:8) R (position 18:7 18:8))) (
+      (mapping-constructor-expr (position 18:13 18:15)))))
   (function (position 19:1 23:2) main (position 19:17 19:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -35,7 +35,8 @@ type DuplicateObject object {
 function valid(DuplicateMembers value) returns int => value.surviving();
 -- ast --
 (package (position unknown)
-  (variable (position 19:1 20:1) missingInitializer (position 19:5 19:23))
+  (var-def (position 19:1 20:1)
+    (variable (position 19:1 20:1) missingInitializer (position 19:5 19:23)))
   (type-definition (position 1:1 18:1) Invalid (position 17:6 17:14)
     (value-type (position 17:14 17:26) never))
   (type-definition (position 18:1 19:1) NestedInvalid (position 18:6 18:20)
