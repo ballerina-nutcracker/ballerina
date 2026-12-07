@@ -50,7 +50,7 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 	}
 	orderByClauseIndices := queryOrderByClauseIndices(expr, 1, finalClauseIndex)
 
-	queryTy := expr.Type()
+	resultTy := queryResultVariableType(cx, expr)
 	basePos := expr.GetPosition()
 
 	var initStmts []ast.StatementNode
@@ -59,7 +59,7 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	}
 
-	resultName, resultSymbol := cx.addDesugardSymbol(queryTy, model.SymbolKindVariable, basePos)
+	resultName, resultSymbol := cx.addDesugardSymbol(resultTy, model.SymbolKindVariable, basePos)
 	resultVar := &ast.BLangVariable{
 		Name: newIdentifier(resultName),
 	}
@@ -68,14 +68,13 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 		emptyMap := &ast.BLangMappingConstructorExpr{
 			Fields: []ast.MappingField{},
 		}
-		emptyMap.Ty = semtypes.Intersect(queryTy, semtypes.Mapping)
+		emptyMap.Ty = semtypes.Intersect(resultTy, semtypes.Mapping)
 		resultVar.SetInitialExpression(emptyMap)
 	default:
 		emptyList := &ast.BLangListConstructorExpr{
 			Exprs: []ast.BLangExpression{},
 		}
-		emptyList.Ty = semtypes.List
-		emptyList.AtomicType = semtypes.ListAtomicInner
+		setQueryResultListType(cx, expr, emptyList, resultTy)
 		resultVar.SetInitialExpression(emptyList)
 	}
 	resultVar.SetSymbol(resultSymbol)
@@ -87,7 +86,7 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 		VariableName: resultVar.Name,
 	}
 	resultRef.SetSymbol(resultSymbol)
-	resultRef.Ty = queryTy
+	resultRef.Ty = resultTy
 
 	var seenKeysRef *ast.BLangVarRef
 	if onConflictClause != nil && expr.QueryConstructType == ast.TypeKindMap {
@@ -142,9 +141,35 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 	}
 
 	setPositionIfMissing(resultRef, basePos)
+	var result ast.BLangActionOrExpression = resultRef
+	if expr.ConstructsReadonly {
+		result = createCloneReadOnlyInvocation(cx, resultRef, expr.Type(), basePos)
+	}
 	return desugaredNode[ast.BLangActionOrExpression]{
 		initStmts:       initStmts,
-		replacementNode: resultRef,
+		replacementNode: result,
+	}
+}
+
+// queryResultVariableType returns the type of the variable a query builds its result in. Members are added to it one
+// at a time, so its list or mapping part is mutable even when the query constructs a read-only value.
+func queryResultVariableType(cx *functionContext, expr *ast.BLangQueryExpr) semtypes.SemType {
+	queryTy := expr.Type()
+	if !expr.ConstructsReadonly {
+		return queryTy
+	}
+	structureTy := mutableStructureType(cx, semtypes.Diff(queryTy, semtypes.Error), expr.GetPosition())
+	return semtypes.Union(structureTy, semtypes.Intersect(queryTy, semtypes.Error))
+}
+
+// setQueryResultListType types the empty list a list query starts from. A read-only result is copied from it, so it
+// then has the members of the query type, which the copy keeps.
+func setQueryResultListType(cx *functionContext, expr *ast.BLangQueryExpr, emptyList *ast.BLangListConstructorExpr, resultTy semtypes.SemType) {
+	emptyList.Ty = semtypes.List
+	emptyList.AtomicType = semtypes.ListAtomicInner
+	if expr.ConstructsReadonly {
+		emptyList.Ty = semtypes.Intersect(resultTy, semtypes.List)
+		emptyList.AtomicType = *semtypes.ToListAtomicType(cx.typeEnv(), emptyList.Ty)
 	}
 }
 
@@ -234,11 +259,11 @@ func walkQueryExprWithRows(
 	finalClauseIndex int,
 	onConflictClause *ast.BLangOnConflictClause,
 ) desugaredNode[ast.BLangActionOrExpression] {
-	queryTy := expr.Type()
+	resultTy := queryResultVariableType(cx, expr)
 	basePos := expr.GetPosition()
 	var initStmts []ast.StatementNode
 
-	resultName, resultSymbol := cx.addDesugardSymbol(queryTy, model.SymbolKindVariable, basePos)
+	resultName, resultSymbol := cx.addDesugardSymbol(resultTy, model.SymbolKindVariable, basePos)
 	resultVar := &ast.BLangVariable{
 		Name: newIdentifier(resultName),
 	}
@@ -248,14 +273,13 @@ func walkQueryExprWithRows(
 			emptyMap := &ast.BLangMappingConstructorExpr{
 				Fields: []ast.MappingField{},
 			}
-			emptyMap.Ty = semtypes.Intersect(queryTy, semtypes.Mapping)
+			emptyMap.Ty = semtypes.Intersect(resultTy, semtypes.Mapping)
 			resultVar.SetInitialExpression(emptyMap)
 		default:
 			emptyList := &ast.BLangListConstructorExpr{
 				Exprs: []ast.BLangExpression{},
 			}
-			emptyList.Ty = semtypes.List
-			emptyList.AtomicType = semtypes.ListAtomicInner
+			setQueryResultListType(cx, expr, emptyList, resultTy)
 			resultVar.SetInitialExpression(emptyList)
 		}
 	}
@@ -268,7 +292,7 @@ func walkQueryExprWithRows(
 		VariableName: resultVar.Name,
 	}
 	resultRef.SetSymbol(resultSymbol)
-	resultRef.Ty = queryTy
+	resultRef.Ty = resultTy
 
 	var seenKeysRef *ast.BLangVarRef
 	if onConflictClause != nil && expr.QueryConstructType == ast.TypeKindMap {
@@ -333,9 +357,13 @@ func walkQueryExprWithRows(
 	}
 
 	setPositionIfMissing(resultRef, basePos)
+	var result ast.BLangActionOrExpression = resultRef
+	if expr.ConstructsReadonly {
+		result = createCloneReadOnlyInvocation(cx, resultRef, expr.Type(), basePos)
+	}
 	return desugaredNode[ast.BLangActionOrExpression]{
 		initStmts:       initStmts,
-		replacementNode: resultRef,
+		replacementNode: result,
 	}
 }
 
