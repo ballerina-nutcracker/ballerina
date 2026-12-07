@@ -44,6 +44,8 @@ func validateStmt(cx scope.Context, stmt ast.StatementNode) {
 		}
 	case *ast.BLangAssignment:
 		validateAssignment(cx, stmt)
+	case *ast.BLangDestructuringAssignment:
+		validateDestructuringAssignment(cx, stmt)
 	case *ast.BLangCompoundAssignment:
 		validateAssignment(cx, stmt)
 	case *ast.BLangExpressionStmt:
@@ -324,30 +326,70 @@ func validateAssignment(cx scope.Context, a ast.AssignmentNode) {
 		cx.SemanticErr("value assigned to a field of an isolated object must be an isolated expression", a.GetExpression().GetPosition())
 		return
 	}
-	if ref, isVar := a.GetVariable().(*ast.BLangVarRef); isVar {
-		sym := ref.Symbol()
-		if sym.IsEmpty() {
-			cx.InternalErr("unexpected nil symbol", ref.GetPosition())
-			return
-		}
-		ctx := cx.CompilerCtx()
-		if meta, isValue := ctx.ValueSymbolMetadata(sym); isValue && meta.Final {
-			fn, inFunction := scope.EnclosingFunction(cx)
-			md, moduleVar := cx.ModuleVar(sym)
-			deferredModuleInit := !compound && inFunction && fn.IsModuleInit() && moduleVar && md.HasNoInitializer()
-			local, owner, isLocal := scope.LookupLocal(cx, sym)
-			deferredLocal := !compound && inFunction && isLocal && owner == fn.ID && local.HasNoInitializer()
-			if !deferredModuleInit && !deferredLocal {
-				cx.SemanticErr(strings.Join([]string{"cannot assign a value to final variable '", ctx.SymbolName(sym), "'"}, ""), ref.GetPosition())
-				return
-			}
-		}
-		if msg, notAssignable := common.AssignmentTargetError(ctx.SymbolKind(sym)); notAssignable {
-			cx.SemanticErr(msg, ref.GetPosition())
-			return
-		}
+	if ref, isVar := a.GetVariable().(*ast.BLangVarRef); isVar && !validateAssignedVar(cx, ref, compound) {
+		return
 	}
 	scope.ApplyAssignment(cx, a, lhs, rhs)
+}
+
+// validateAssignedVar checks that the variable ref refers to may be assigned: it is not final, unless this is its
+// one deferred initialization, and it is a variable.
+func validateAssignedVar(cx scope.Context, ref *ast.BLangVarRef, compound bool) bool {
+	sym := ref.Symbol()
+	if sym.IsEmpty() {
+		cx.InternalErr("unexpected nil symbol", ref.GetPosition())
+		return false
+	}
+	ctx := cx.CompilerCtx()
+	if meta, isValue := ctx.ValueSymbolMetadata(sym); isValue && meta.Final {
+		fn, inFunction := scope.EnclosingFunction(cx)
+		md, moduleVar := cx.ModuleVar(sym)
+		deferredModuleInit := !compound && inFunction && fn.IsModuleInit() && moduleVar && md.HasNoInitializer()
+		local, owner, isLocal := scope.LookupLocal(cx, sym)
+		deferredLocal := !compound && inFunction && isLocal && owner == fn.ID && local.HasNoInitializer()
+		if !deferredModuleInit && !deferredLocal {
+			cx.SemanticErr(strings.Join([]string{"cannot assign a value to final variable '", ctx.SymbolName(sym), "'"}, ""), ref.GetPosition())
+			return false
+		}
+	}
+	if msg, notAssignable := common.AssignmentTargetError(ctx.SymbolKind(sym)); notAssignable {
+		cx.SemanticErr(msg, ref.GetPosition())
+		return false
+	}
+	return true
+}
+
+// validateDestructuringAssignment validates each variable the pattern assigns as an assignment target, which must
+// not be an isolated module variable, and the right-hand side against the type the variables imply, then applies
+// the destructuring rules to the variables.
+func validateDestructuringAssignment(cx scope.Context, stmt *ast.BLangDestructuringAssignment) {
+	refs := ast.BindingPatternRefs(stmt.Pattern)
+	targets := make([]scope.LValue, len(refs))
+	for i, ref := range refs {
+		lhs, ok := validateTargetVar(cx, ref)
+		if !ok {
+			return
+		}
+		if md, moduleVar := cx.ModuleVar(ref.Symbol()); moduleVar && md.IsIsolated() {
+			cx.SemanticErr(strings.Join([]string{"destructuring assignment must not refer to isolated variable '", cx.CompilerCtx().SymbolName(ref.Symbol()), "'"}, ""), ref.GetPosition())
+			return
+		}
+		if !validateAssignedVar(cx, ref, false) {
+			return
+		}
+		targets[i] = lhs
+	}
+	implied, failed := common.ImpliedType(cx.TyCtx(), stmt.Pattern)
+	if failed != nil {
+		// Type resolution stops at a pattern whose type cannot be implied
+		cx.InternalErr("destructuring pattern implies no type", failed.GetPosition())
+		return
+	}
+	_, ok := validateActionOrExpr(cx, stmt.Expr, implied)
+	if !ok {
+		return
+	}
+	scope.ApplyDestructuring(cx, stmt, targets)
 }
 
 // assignmentExpectedType is the target's type for `=`; a compound

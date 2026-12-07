@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: missing identifier
+  --> destructure-comma1-e.bal:22:10
+   |
+22 |     [x, y,] = [1, 2]; // @error
+   |          ^
+
+error[SYNTAX_ERROR]: missing identifier
+  --> destructure-comma1-e.bal:23:13
+   |
+23 |     [x, ...r,] = l; // @error
+   |             ^

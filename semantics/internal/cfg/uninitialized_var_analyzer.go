@@ -246,6 +246,11 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 	case *ast.BLangAssignment:
 		a.checkExpression(n.Expr, state)
 		a.markAssignmentTarget(n.VarRef, state)
+	case *ast.BLangDestructuringAssignment:
+		a.checkExpression(n.Expr, state)
+		for _, ref := range ast.BindingPatternRefs(n.Pattern) {
+			a.markAssignmentTarget(ref, state)
+		}
 	case *ast.BLangCompoundAssignment:
 		a.checkExpression(n.VarRef, state)
 		a.checkExpression(n.Expr, state)
