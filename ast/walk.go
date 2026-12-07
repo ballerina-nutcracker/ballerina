@@ -765,56 +765,21 @@ func Walk(v Visitor, node BLangNode) {
 	case *BLangWildCardBindingPattern:
 		// Leaf node
 
-	case *BLangSimpleBindingPattern:
-		if node.CaptureBindingPattern != nil {
-			Walk(v, node.CaptureBindingPattern)
-		}
-		if node.WildCardBindingPattern != nil {
-			Walk(v, node.WildCardBindingPattern)
-		}
-
 	case *BLangErrorBindingPattern:
-		if node.ErrorTypeReference != nil {
-			Walk(v, node.ErrorTypeReference)
+		if node.TypeRef != nil {
+			Walk(v, node.TypeRef)
 		}
-		if node.ErrorMessageBindingPattern != nil {
-			Walk(v, node.ErrorMessageBindingPattern)
+		Walk(v, node.Message.(BLangNode))
+		if node.Cause != nil {
+			Walk(v, node.Cause.(BLangNode))
 		}
-		if node.ErrorCauseBindingPattern != nil {
-			Walk(v, node.ErrorCauseBindingPattern)
-		}
-		if node.ErrorFieldBindingPatterns != nil {
-			Walk(v, node.ErrorFieldBindingPatterns)
-		}
-
-	case *BLangErrorMessageBindingPattern:
-		if node.SimpleBindingPattern != nil {
-			Walk(v, node.SimpleBindingPattern)
-		}
-
-	case *BLangErrorCauseBindingPattern:
-		if node.SimpleBindingPattern != nil {
-			Walk(v, node.SimpleBindingPattern)
-		}
-		if node.ErrorBindingPattern != nil {
-			Walk(v, node.ErrorBindingPattern)
-		}
-
-	case *BLangErrorFieldBindingPatterns:
-		for i := range node.NamedArgBindingPatterns {
-			Walk(v, &node.NamedArgBindingPatterns[i])
-		}
-		if node.RestBindingPattern != nil {
-			Walk(v, node.RestBindingPattern)
+		for _, field := range node.Fields {
+			Walk(v, field)
 		}
 
 	case *BLangNamedArgBindingPattern:
-		if node.ArgName != nil {
-			Walk(v, node.ArgName)
-		}
-		if node.BindingPattern != nil {
-			Walk(v, node.BindingPattern.(BLangNode))
-		}
+		Walk(v, node.ArgName)
+		Walk(v, node.BindingPattern.(BLangNode))
 
 	case *BLangRestBindingPattern:
 		walkPatternTarget(v, node.Var, node.Ref)

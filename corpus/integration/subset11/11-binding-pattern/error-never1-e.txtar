@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> error-never1-e.bal:25:8
+   |
+25 | public never error(moduleMessage) = stop(); // @error
+   |        ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> error-never1-e.bal:30:5
+   |
+30 |     never error(_) = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> error-never1-e.bal:31:5
+   |
+31 |     never error(m, c, a = d) = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> error-never1-e.bal:27:30
+   |
+27 | var error(inferredMessage) = stop(); // @error
+   |                              ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> error-never1-e.bal:38:20
+   |
+38 |     var error(_) = stop(); // @error
+   |                    ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> error-never1-e.bal:39:37
+   |
+39 |     var error(n, code = [_, {e}]) = stop(); // @error
+   |                                     ^^^^^^
