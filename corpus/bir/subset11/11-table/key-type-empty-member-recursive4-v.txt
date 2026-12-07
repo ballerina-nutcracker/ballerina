@@ -20,7 +20,7 @@ main() -> nil{
     %9 = ConstantLoad circle
     %10 = newMap {| kind: "circle", never... |}{%8=%9}
     %11 = newMap {| id: int, shape: {| kind: "circle", never... |}&{| kind: "circle", never... |}, never... |}{%5=%6, %7=%10}
-    %12 = newGenericTable table<{| id: int, shape: {| kind: "circle", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}|{| id: string, shape: {| kind: "square", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}> key(id) [%11]
+    %12 = newHashTable table<{| id: int, shape: {| kind: "circle", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}|{| id: string, shape: {| kind: "square", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}> key(id) [%11]
     %13 = newMap {| children: [{| children: ..., members: table<{| id: int, shape: {| kind: "circle", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}|{| id: string, shape: {| kind: "square", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}> key(id), never... |}...], members: table<{| id: int, shape: {| kind: "circle", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}|{| id: string, shape: {| kind: "square", never... |}, never... |}&{| id: int|string, shape: {| kind: "circle", never... |}, never... |}> key(id), never... |}{%1=%3, %4=%12}
     g = %13;
     %16 = ConstantLoad members
