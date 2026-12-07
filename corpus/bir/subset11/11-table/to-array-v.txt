@@ -11,7 +11,7 @@ main() -> nil{
     %8 = ConstantLoad name
     %9 = ConstantLoad a
     %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
-    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    %11 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
     t = %11;
     %13 = toArray(t) -> bb1;
   }
@@ -74,7 +74,7 @@ main() -> nil{
     %45 = println(%44) -> bb13;
   }
   bb13 {
-    %46 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    %46 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
     empty = %46;
     %48 = toArray(empty) -> bb14;
   }
@@ -113,7 +113,7 @@ main() -> nil{
     %71 = ConstantLoad name
     %72 = ConstantLoad d
     %73 = newMap {| id: int, name: string, never... |}{%69=%70, %71=%72}
-    %74 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%73]
+    %74 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%73]
     ro = %74;
     %76 = toArray(ro) -> bb19;
   }

@@ -21,7 +21,7 @@ main() -> nil{
     %3 = ConstantLoad name
     %4 = ConstantLoad a
     %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
-    %6 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5]
+    %6 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5]
     a = %6;
     %8 = pass(a) -> bb1;
   }

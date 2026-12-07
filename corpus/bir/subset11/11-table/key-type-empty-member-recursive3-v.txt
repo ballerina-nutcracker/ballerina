@@ -13,7 +13,7 @@ class C {
       %6 = ConstantLoad v
       %7 = ConstantLoad a
       %8 = newMap {| id: int, v: string, never... |}{%4=%5, %6=%7}
-      %9 = newGenericTable table<{| id: int, v: string, never... |}|{| id: string, v: never, never... |}> key(id) [%8]
+      %9 = newHashTable table<{| id: int, v: string, never... |}|{| id: string, v: never, never... |}> key(id) [%8]
       %10 = ConstantLoad t
       self[%10] = %9;
       return;

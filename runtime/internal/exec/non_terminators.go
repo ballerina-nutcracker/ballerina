@@ -105,6 +105,16 @@ func execNewGenericTable(ctx *extern.Context, newTable *bir.NewTable, frame *Fra
 	setOperandValue(ctx, newTable.GetLhsOperand(), frame, table)
 }
 
+// execNewHashTable builds a hash table; KeySequence has exactly one field.
+func execNewHashTable(ctx *extern.Context, newTable *bir.NewTable, frame *Frame) {
+	rows := make([]*values.Map, len(newTable.Rows))
+	for i, row := range newTable.Rows {
+		rows[i] = getOperandValue(ctx, row, frame).(*values.Map)
+	}
+	table := values.NewHashTable(newTable.Type, newTable.KeySequence[0], newTable.IsReadonly, rows)
+	setOperandValue(ctx, newTable.GetLhsOperand(), frame, table)
+}
+
 func execNewError(ctx *extern.Context, newError *bir.NewError, frame *Frame) {
 	msgVal := getOperandValue(ctx, newError.MessageOp, frame)
 	message := msgVal.(string)

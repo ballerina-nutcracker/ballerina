@@ -703,6 +703,8 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "methodValueLoad"
 	case InstructionKindNewGenericTable:
 		return "newGenericTable"
+	case InstructionKindNewHashTable:
+		return "newHashTable"
 	case InstructionKindNewXMLElement:
 		return "newXMLElement"
 	case InstructionKindNewXMLText:
