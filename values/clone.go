@@ -116,11 +116,8 @@ func (c *cloner) cloneList(l *List) *List {
 }
 
 func (c *cloner) cloneTable(t Table) Table {
-	if c.readonly {
-		panic("internal error: values.CloneReadOnly: mutable table not supported")
-	}
 	rows := make([]*Map, t.Len())
-	cloned := t.withRows(rows)
+	cloned := t.withRows(rows, c.readonly)
 	c.seen[t] = cloned
 	for i := range rows {
 		rows[i] = c.clone(t.Member(i)).(*Map)
