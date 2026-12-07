@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: inherent type violation: cannot mutate readonly value
+        at main(value-clone-read-only-list-p.bal:21)
