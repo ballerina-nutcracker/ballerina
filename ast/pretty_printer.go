@@ -163,6 +163,10 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printCaptureBindingPattern(t)
 	case *BLangListBindingPattern:
 		p.printListBindingPattern(t)
+	case *BLangMappingBindingPattern:
+		p.printMappingBindingPattern(t)
+	case *BLangFieldBindingPattern:
+		p.printFieldBindingPattern(t)
 	case *BLangRestBindingPattern:
 		p.printRestBindingPattern(t)
 	case *BLangDestructuringAssignment:
@@ -1844,6 +1848,30 @@ func (p *PrettyPrinter) printListBindingPattern(node *BLangListBindingPattern) {
 	if node.Rest != nil {
 		p.PrintInner(node.Rest)
 	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printMappingBindingPattern(node *BLangMappingBindingPattern) {
+	p.StartNode()
+	p.PrintString("mapping-binding-pattern")
+	p.indentLevel++
+	for _, field := range node.Fields {
+		p.PrintInner(field)
+	}
+	if node.Rest != nil {
+		p.PrintInner(node.Rest)
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printFieldBindingPattern(node *BLangFieldBindingPattern) {
+	p.StartNode()
+	p.PrintString("field-binding-pattern")
+	p.printIdentifier(&node.FieldName)
+	p.indentLevel++
+	p.PrintInner(node.Pattern.(BLangNode))
 	p.indentLevel--
 	p.EndNode()
 }

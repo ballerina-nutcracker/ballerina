@@ -23,9 +23,9 @@ import (
 
 // ImpliedType returns the type implied by the variables of p, the pattern of a destructuring assignment whose
 // variable references are typed: a capture implies its variable's type, a wildcard any, a list pattern a closed
-// tuple of its members' implied types, followed by the members of its rest variable's list type. When some
-// sub-pattern implies no type, ImpliedType returns it as failed: a rest whose variable's type has no list part,
-// or a list part that is not atomic.
+// tuple of its members' implied types, followed by the members of its rest variable's list type, a mapping pattern
+// an open record of its fields' implied types. When some sub-pattern implies no type, ImpliedType returns it as
+// failed: a rest whose variable's type has no list part, or a list part that is not atomic.
 func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.SemType, failed ast.BindingPatternNode) {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
@@ -52,7 +52,38 @@ func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.Sem
 		}
 		ld := semtypes.NewListDefinition()
 		return ld.Define(cx.Env(), members, semtypes.ListRest(rest)), nil
+	case *ast.BLangMappingBindingPattern:
+		fieldTypes := make([]semtypes.SemType, len(p.Fields))
+		for i, field := range p.Fields {
+			if fieldTypes[i], failed = ImpliedType(cx, field.Pattern); failed != nil {
+				return semtypes.SemType{}, failed
+			}
+		}
+		md := semtypes.NewMappingDefinition()
+		// A field the pattern does not name is not assigned, so it may have any value
+		return md.Define(cx.Env(), MappingPatternFields(p, fieldTypes), semtypes.Val), nil
 	default:
 		return semtypes.SemType{}, p
 	}
+}
+
+// MappingPatternFields returns the required fields named by the fields of p, with the given types. A field named
+// more than once has the intersection of its types, since the value of the field matches each of its patterns.
+func MappingPatternFields(p *ast.BLangMappingBindingPattern, fieldTypes []semtypes.SemType) []semtypes.Field {
+	var names []string
+	types := make(map[string]semtypes.SemType, len(p.Fields))
+	for i, field := range p.Fields {
+		name := field.FieldName.GetValue()
+		if ty, ok := types[name]; ok {
+			types[name] = semtypes.Intersect(ty, fieldTypes[i])
+			continue
+		}
+		names = append(names, name)
+		types[name] = fieldTypes[i]
+	}
+	fields := make([]semtypes.Field, len(names))
+	for i, name := range names {
+		fields[i] = semtypes.FieldFrom(name, types[name], false, false)
+	}
+	return fields
 }

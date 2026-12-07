@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: int, anydata... |}'
+  --> mapping-refutable-rest1-e.bal:26:9
+   |
+26 |     var {a: x, b: _} = r; // @error
+   |         ^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: int, anydata... |}'
+  --> mapping-refutable-rest1-e.bal:28:10
+   |
+28 |     var [{a: y, b: _}] = l; // @error
+   |          ^^^^^^^^^^^^
