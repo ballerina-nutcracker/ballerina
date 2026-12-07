@@ -55,12 +55,12 @@ func validatePackage(cx scope.Context, pkg *ast.BLangPackage, parent context.Tra
 			aliases = append(aliases, imp.Alias.GetValue())
 		}
 	}
-	for _, c := range common.DeclaredNodes(pkg.Constants) {
+	for _, c := range common.DeclaredVariables(pkg.Constants) {
 		span := parent.StartChild("Constant", c.Name.GetValue())
 		validateVariable(cx, c, c.GetAssociatedType())
 		span.End()
 	}
-	for _, v := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, v := range common.DeclaredVariables(pkg.GlobalVars) {
 		span := parent.StartChild("Global Variable", v.Name.GetValue())
 		validateVariable(cx, v, moduleVarExpectedType(v.IsListener(), cx.CompilerCtx().SymbolType(v.Symbol())))
 		span.End()

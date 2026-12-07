@@ -73,7 +73,8 @@ func enumMemberConstantAt(c *cursor, declaration *ast.BLangTypeDefinition) bool 
 		return false
 	}
 	fileIndex := c.sm.Context().DiagnosticEnv().FileIndex(name)
-	for _, constant := range c.sm.PackageNode().Constants {
+	for _, def := range c.sm.PackageNode().Constants {
+		constant := def.Var
 		if !constant.Flags().Has(model.FlagEnumMember) {
 			continue
 		}

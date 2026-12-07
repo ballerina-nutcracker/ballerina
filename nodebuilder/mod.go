@@ -75,8 +75,8 @@ func addCompilationUnitNodesToPackage(cx *context.CompilerContext, pkg *ast.BLan
 			pkg.BadTopLevelNodes = append(pkg.BadTopLevelNodes, node)
 		case *ast.BLangImportPackage:
 			pkg.Imports = append(pkg.Imports, node)
-		case *ast.BLangVariable:
-			if node.IsConstant() {
+		case *ast.BLangVariableDef:
+			if node.Var.IsConstant() {
 				pkg.Constants = append(pkg.Constants, node)
 			} else {
 				pkg.GlobalVars = append(pkg.GlobalVars, node)
