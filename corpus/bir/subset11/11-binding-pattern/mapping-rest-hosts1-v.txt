@@ -1,0 +1,232 @@
+module $anon.. v 0.0.0;
+$bp$0  {| a: int, b: int, c: string, never... |};
+g  {| a: int, b: int, c: string, never... |};
+ga  int;
+grest  {| a: never, b: int, c: string, never... |};
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad  
+    %2 = println(ga,%1,grest) -> bb1;
+  }
+  bb1 {
+    %3 = ConstantLoad a
+    %4 = ConstantLoad 1
+    %5 = ConstantLoad b
+    %6 = ConstantLoad 2
+    %7 = ConstantLoad c
+    %8 = ConstantLoad x
+    %9 = newMap {| a: int, b: int, c: string, never... |}{%3=%4, %5=%6, %7=%8}
+    %10 = ConstantLoad a
+    %11 = ConstantLoad 3
+    %12 = ConstantLoad b
+    %13 = ConstantLoad 4
+    %14 = ConstantLoad c
+    %15 = ConstantLoad y
+    %16 = newMap {| a: int, b: int, c: string, never... |}{%10=%11, %12=%13, %14=%15}
+    %17 = ConstantLoad 2
+    %18 = newArray [{| a: int, b: int, c: string, never... |}...][%17]{%9, %16}
+    rs = %18;
+    $desugar$0 = rs;
+    %21 = ConstantLoad 0
+    $desugar$1 = %21;
+    %23 = length($desugar$0) -> bb2;
+  }
+  bb2 {
+    $desugar$2 = %23;
+    GOTO bb3;
+  }
+  bb3 {
+    %26 = $desugar$1;
+    %27 = $desugar$2;
+    %25 = < %26 %27;
+    %25 ? bb4 : bb5;
+  }
+  bb4 {
+    PushScopeFrame 18
+    %0 = (1, $desugar$0)[(1, $desugar$1)];
+    $bp$1 = %0;
+    %3 = ConstantLoad a
+    %2 = $bp$1[%3];
+    a = %2;
+    %5 = ConstantLoad a
+    %6 = ConstantLoad 1
+    %7 = newArray [string...][%6]{%5}
+    %8 = ConstantLoad typedesc
+    %9 = mappingRest($bp$1,%7,%8) -> bb6;
+  }
+  bb5 {
+    $desugar$3 = rs;
+    %29 = length($desugar$3) -> bb8;
+  }
+  bb6 {
+    r = %9;
+    %11 = a;
+    %12 = ConstantLoad  
+    %13 = println(%11,%12,r) -> bb7;
+  }
+  bb7 {
+    %15 = (1, $desugar$1);
+    %16 = ConstantLoad 1
+    %17 = %16;
+    %14 = + %15 %17;
+    (1, $desugar$1) = %14;
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb8 {
+    $desugar$4 = %29;
+    %31 = ConstantLoad 0
+    %32 = newArray list[%31]{}
+    $desugar$5 = %32;
+    %37 = ConstantLoad 0
+    $desugar$6 = %37;
+    GOTO bb9;
+  }
+  bb9 {
+    %40 = $desugar$6;
+    %41 = $desugar$4;
+    %39 = < %40 %41;
+    %39 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 15
+    %0 = (1, $desugar$3)[(1, $desugar$6)];
+    (1, $bp$2) = %0;
+    %2 = ConstantLoad b
+    %1 = (1, $bp$2)[%2];
+    (1, b) = %1;
+    %3 = ConstantLoad b
+    %4 = ConstantLoad 1
+    %5 = newArray [string...][%4]{%3}
+    %6 = ConstantLoad typedesc
+    %7 = mappingRest((1, $bp$2),%5,%6) -> bb12;
+  }
+  bb11 {
+    q1 = $desugar$5;
+    %43 = println(q1) -> bb14;
+  }
+  bb12 {
+    (1, r) = %7;
+    %8 = ConstantLoad 2
+    %9 = newArray [int, {| a: int, b: never, c: string, never... |}, never...][%8]{(1, b), (1, r)}
+    %10 = push((1, $desugar$5),%9) -> bb13;
+  }
+  bb13 {
+    %12 = (1, $desugar$6);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, $desugar$6) = %11;
+    PopScopeFrame
+    GOTO bb9;
+  }
+  bb14 {
+    $desugar$7 = rs;
+    %45 = length($desugar$7) -> bb15;
+  }
+  bb15 {
+    $desugar$8 = %45;
+    %47 = ConstantLoad 0
+    %48 = newArray list[%47]{}
+    $desugar$9 = %48;
+    %51 = ConstantLoad 0
+    $desugar$10 = %51;
+    GOTO bb16;
+  }
+  bb16 {
+    %57 = $desugar$10;
+    %58 = $desugar$8;
+    %56 = < %57 %58;
+    %56 ? bb17 : bb18;
+  }
+  bb17 {
+    PushScopeFrame 15
+    %0 = (1, $desugar$7)[(1, $desugar$10)];
+    (1, x) = %0;
+    (1, $bp$3) = (1, x);
+    %2 = ConstantLoad c
+    %1 = (1, $bp$3)[%2];
+    (1, c) = %1;
+    %3 = ConstantLoad c
+    %4 = ConstantLoad 1
+    %5 = newArray [string...][%4]{%3}
+    %6 = ConstantLoad typedesc
+    %7 = mappingRest((1, $bp$3),%5,%6) -> bb19;
+  }
+  bb18 {
+    q2 = $desugar$9;
+    %60 = println(q2) -> bb21;
+  }
+  bb19 {
+    (1, r) = %7;
+    %8 = ConstantLoad 2
+    %9 = newArray [string, {| a: int, b: int, c: never, never... |}, never...][%8]{(1, c), (1, r)}
+    %10 = push((1, $desugar$9),%9) -> bb20;
+  }
+  bb20 {
+    %12 = (1, $desugar$10);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, $desugar$10) = %11;
+    PopScopeFrame
+    GOTO bb16;
+  }
+  bb21 {
+    %61 = ConstantLoad a
+    %62 = ConstantLoad 1
+    %63 = ConstantLoad b
+    %64 = ConstantLoad x
+    %65 = ConstantLoad 1
+    %66 = ConstantLoad y
+    %67 = ConstantLoad s
+    %68 = newMap {| x: int, y: string, never... |}{%64=%65, %66=%67}
+    %69 = newMap {| a: int, b: {| x: int, y: string, never... |}, never... |}{%61=%62, %63=%68}
+    $bp$4 = %69;
+    %72 = ConstantLoad a
+    %71 = $bp$4[%72];
+    n = %71;
+    %75 = ConstantLoad b
+    %74 = $bp$4[%75];
+    $desugar$11 = %74;
+    %77 = ConstantLoad 0
+    %78 = newArray [string...][%77]{}
+    %79 = ConstantLoad typedesc
+    %80 = mappingRest($desugar$11,%78,%79) -> bb22;
+  }
+  bb22 {
+    inner = %80;
+    %82 = n;
+    %83 = ConstantLoad  
+    %84 = println(%82,%83,inner) -> bb23;
+  }
+  bb23 {
+    $bp$5 = g;
+    %87 = ConstantLoad a
+    %86 = $bp$5[%87];
+    x1 = %86;
+    %90 = ConstantLoad b
+    %89 = $bp$5[%90];
+    x2 = %89;
+    %93 = ConstantLoad c
+    %92 = $bp$5[%93];
+    x3 = %92;
+    %95 = ConstantLoad a
+    %96 = ConstantLoad b
+    %97 = ConstantLoad c
+    %98 = ConstantLoad 3
+    %99 = newArray [string...][%98]{%95, %96, %97}
+    %100 = ConstantLoad typedesc
+    %101 = mappingRest($bp$5,%99,%100) -> bb24;
+  }
+  bb24 {
+    none = %101;
+    %103 = x1;
+    %104 = x2;
+    %105 = ConstantLoad  
+    %106 = println(%103,%104,x3,%105,none) -> bb25;
+  }
+  bb25 {
+    return;
+  }
+}

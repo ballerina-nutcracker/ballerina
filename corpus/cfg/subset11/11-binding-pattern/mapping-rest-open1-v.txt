@@ -1,0 +1,43 @@
+(main
+  (bb0 () ()
+    (var-def (position 20:5 20:52)
+      (variable (position 20:5 20:52) r (position 20:33 20:34) (type
+        (record-type (position 20:5 20:32)
+          (field (position 20:15 20:21) a
+            (value-type (position 20:15 20:18) int))
+          (rest
+            (value-type (position 20:22 20:25) int)))) (expr
+        (mapping-constructor-expr (position 20:37 20:51)
+          (key-value (position 20:38 20:42)
+            (key (position 20:38 20:39)
+              (literal (position 20:38 20:39) a))
+            (literal (position 20:41 20:42) 1))
+          (key-value (position 20:44 20:50)
+            (key (position 20:44 20:47)
+              (literal (position 20:44 20:47) z))
+            (literal (position 20:49 20:50) 9))))))
+    (var-def (position 21:5 21:28)
+      (variable (position 21:5 21:28) $bp$0 (position 21:9 21:23) (expr
+        (simple-var-ref (position 21:26 21:27) r (position 21:26 21:27))))
+      (mapping-binding-pattern (position 21:9 21:23)
+        (field-binding-pattern (position 21:10 21:11) a (position 21:10 21:11)
+          (capture-binding-pattern (position 21:10 21:11)
+            (variable (position 21:10 21:11) a (position 21:10 21:11))))
+        (rest-binding-pattern (position 21:13 21:22)
+          (variable (position 21:16 21:22) others (position 21:16 21:22)))))
+    (assignment (position 22:5 22:21)
+      (index-based-access (position 22:5 22:16)
+        (simple-var-ref (position 22:5 22:11) others (position 22:5 22:11))
+        (literal (position 22:12 22:15) k))
+      (literal (position 22:19 22:20) 3))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) a (position 23:16 23:17)))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:22) others (position 24:16 24:22)))))
+    (expression-stmt (position 25:5 25:19)
+      (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:17) r (position 25:16 25:17)))))
+  )
+)

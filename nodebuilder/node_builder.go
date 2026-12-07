@@ -3062,10 +3062,6 @@ func (n *nodeBuilder) transformMappingBindingPattern(bindingPattern cst.Node, mo
 	if !ok || !n.expectToken(cst.GetMappingBindingPatternCloseBrace(n.unit, bindingPattern)) {
 		return nil, false
 	}
-	if mapping.Rest != nil {
-		n.cx.Unimplemented("binding pattern is not implemented", mapping.Rest.GetPosition())
-		return nil, false
-	}
 	return mapping, true
 }
 
