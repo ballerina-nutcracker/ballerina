@@ -482,7 +482,7 @@ type moduleInitNode struct {
 func collectModuleInitNodes(pkg *ast.BLangPackage) []moduleInitNode {
 	nodes := make([]moduleInitNode, 0, len(pkg.GlobalVars))
 	for i := range pkg.GlobalVars {
-		gv := pkg.GlobalVars[i]
+		gv := pkg.GlobalVars[i].Var
 		var expr ast.BLangExpression
 		if gv.Expr != nil {
 			expr = gv.Expr.(ast.BLangExpression)
@@ -499,7 +499,7 @@ func collectModuleInitNodes(pkg *ast.BLangPackage) []moduleInitNode {
 // We desugar module initializers into the init function, so they should no longer be there.
 func clearModuleInitExprs(pkg *ast.BLangPackage) {
 	for i := range pkg.GlobalVars {
-		pkg.GlobalVars[i].Expr = nil
+		pkg.GlobalVars[i].Var.Expr = nil
 	}
 }
 
@@ -1035,7 +1035,9 @@ func addModuleListenersGlobal(pkgCtx *packageContext, pkg *ast.BLangPackage, pos
 	global.SetName(newIdentifier(moduleListenersGlobalName))
 	global.SetSymbol(symRef)
 	global.SetPosition(pos)
-	pkg.AddGlobalVariable(global)
+	globalDef := &ast.BLangVariableDef{Var: global}
+	globalDef.SetPosition(pos)
+	pkg.AddGlobalVariable(globalDef)
 
 	ref := &ast.BLangVarRef{VariableName: newIdentifier(moduleListenersGlobalName)}
 	ref.VariableName.SetPosition(pos)
@@ -1654,7 +1656,7 @@ func desugarFunctionTypeParamDefaults(ctx desugarContext, fnType *ast.BLangFunct
 
 func desugarGlobalVars(pkgCtx *packageContext, pkg *ast.BLangPackage) {
 	for i := range pkg.GlobalVars {
-		gv := pkg.GlobalVars[i]
+		gv := pkg.GlobalVars[i].Var
 		if typeNode := gv.TypeNode(); typeNode != nil {
 			result := desugarTypeDesc(pkgCtx, typeNode, nil)
 			pkg.Functions = append(pkg.Functions, result.functions...)

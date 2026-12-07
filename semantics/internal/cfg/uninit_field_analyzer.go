@@ -107,9 +107,9 @@ func analyzeUninitializedGlobalVars(
 	globalSymbols := make(map[model.SymbolRef]bool)
 	var varsNeedingInit []string
 	for i := range pkg.GlobalVars {
-		if pkg.GlobalVars[i].Expr == nil {
-			varsNeedingInit = append(varsNeedingInit, pkg.GlobalVars[i].Name.GetValue())
-			globalSymbols[pkg.GlobalVars[i].Symbol()] = true
+		if pkg.GlobalVars[i].Var.Expr == nil {
+			varsNeedingInit = append(varsNeedingInit, pkg.GlobalVars[i].Var.Name.GetValue())
+			globalSymbols[pkg.GlobalVars[i].Var.Symbol()] = true
 		}
 	}
 	if len(varsNeedingInit) == 0 {
@@ -118,8 +118,8 @@ func analyzeUninitializedGlobalVars(
 	if pkg.InitFunction == nil {
 		for _, name := range varsNeedingInit {
 			for i := range pkg.GlobalVars {
-				if pkg.GlobalVars[i].Name.GetValue() == name {
-					ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Name.GetPosition())
+				if pkg.GlobalVars[i].Var.Name.GetValue() == name {
+					ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Var.Name.GetPosition())
 					break
 				}
 			}
@@ -147,8 +147,8 @@ func analyzeUninitializedGlobalVars(
 	analyzer.analyze()
 	for _, name := range analyzer.uninitializedNames() {
 		for i := range pkg.GlobalVars {
-			if pkg.GlobalVars[i].Name.GetValue() == name {
-				ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Name.GetPosition())
+			if pkg.GlobalVars[i].Var.Name.GetValue() == name {
+				ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Var.Name.GetPosition())
 				break
 			}
 		}

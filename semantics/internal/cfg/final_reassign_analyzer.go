@@ -137,7 +137,7 @@ func analyzeFinalReassignments(
 func deferredFinalModuleVars(pkg *ast.BLangPackage) map[model.SymbolRef]bool {
 	result := make(map[model.SymbolRef]bool)
 	for i := range pkg.GlobalVars {
-		v := pkg.GlobalVars[i]
+		v := pkg.GlobalVars[i].Var
 		if v.Expr == nil && v.IsFinal() {
 			result[v.Symbol()] = true
 		}

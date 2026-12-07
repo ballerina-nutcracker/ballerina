@@ -383,7 +383,7 @@ func GenBir(ctx *compilerctx.CompilerContext, ast *ast.BLangPackage) *bir.BIRPac
 	birPkg.GlobalVars = make(map[string]bir.BIRGlobalVariableDcl)
 	globalVarSpan := span.StartChild("Global Variables", "")
 	for _, globalVar := range ast.GlobalVars {
-		addGlobalVar(birPkg, transformGlobalVariableDcl(genCtx, globalVar))
+		addGlobalVar(birPkg, transformGlobalVariableDcl(genCtx, globalVar.Var))
 	}
 	globalVarSpan.End()
 	// Constants are never added to the BIR package: a const-expr is evaluated at
