@@ -13,7 +13,7 @@ main() -> nil{
     %3 = ConstantLoad name
     %4 = ConstantLoad a
     %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
-    %6 = newGenericTable table<readonly&{| id: int, name: string, never... |}> key(id) [%5]
+    %6 = newHashTable table<readonly&{| id: int, name: string, never... |}> key(id) [%5]
     t = %6;
     %8 = isReadonly(t) -> bb1;
   }
@@ -35,7 +35,7 @@ main() -> nil{
     %17 = ConstantLoad name
     %18 = ConstantLoad a
     %19 = newMap {| id: int, name: string, never... |}{%15=%16, %17=%18}
-    %20 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%19]
+    %20 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%19]
     r = %20;
     %22 = isReadonly(r) -> bb5;
   }
@@ -52,8 +52,8 @@ main() -> nil{
     %28 = println(%27) -> bb8;
   }
   bb8 {
-    %29 = newGenericTable table<readonly&{| id: int, name: string, never... |}> key(id) []
-    %30 = newGenericTable table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %29 = newHashTable table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %30 = newHashTable table<readonly&{| id: int, name: string, never... |}> key(id) []
     %31 = ConstantLoad 2
     %32 = newArray [table<readonly&{| id: int, name: string, never... |}> key(id), table<readonly&{| id: int, name: string, never... |}> key(id), never...][%31]{%29, %30}
     fillers = %32;
@@ -66,8 +66,8 @@ main() -> nil{
     %38 = println(%37) -> bb10;
   }
   bb10 {
-    %39 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
-    %40 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %39 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %40 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
     %41 = ConstantLoad 2
     %42 = newArray [readonly&table<{| id: int, name: string, never... |}> key(id), readonly&table<{| id: int, name: string, never... |}> key(id), never...][%41]{%39, %40}
     readonlyFillers = %42;

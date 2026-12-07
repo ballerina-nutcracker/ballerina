@@ -44,7 +44,7 @@ main() -> nil{
     %31 = ConstantLoad a
     %32 = ConstantLoad 1
     %33 = newMap {| a: int, never... |}{%31=%32}
-    %34 = newGenericTable table<{| a: int, never... |}> key(a) [%33]
+    %34 = newHashTable table<{| a: int, never... |}> key(a) [%33]
     t = %34;
     %36 = ConstantLoad 1
     z[%36] = t;

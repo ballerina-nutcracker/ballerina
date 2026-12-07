@@ -1,8 +1,8 @@
 module $anon.. v 0.0.0;
 main() -> nil{
   bb0 {
-    %1 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
-    %2 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    %1 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
+    %2 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
     %3 = ConstantLoad 2
     %4 = newArray [table<{| id: int, name: string, never... |}> key(id), table<{| id: int, name: string, never... |}> key(id), never...][%3]{%1, %2}
     a = %4;
@@ -17,7 +17,7 @@ main() -> nil{
     %10 = ConstantLoad 0
     %11 = newArray [table<{| id: int, name: string, never... |}> key(id)...][%10]{}
     b = %11;
-    %13 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    %13 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
     %14 = ConstantLoad 1
     b[%14] = %13;
     %16 = ConstantLoad 0
@@ -41,8 +41,8 @@ main() -> nil{
     %27 = println(%26) -> bb6;
   }
   bb6 {
-    %28 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
-    %29 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %28 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %29 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
     %30 = ConstantLoad 2
     %31 = newArray [readonly&table<{| id: int, name: string, never... |}> key(id), readonly&table<{| id: int, name: string, never... |}> key(id), never...][%30]{%28, %29}
     d = %31;
@@ -61,7 +61,7 @@ main() -> nil{
     %41 = ConstantLoad 0
     %42 = newArray [readonly&table<{| id: int, name: string, never... |}> key(id)...][%41]{}
     e = %42;
-    %44 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
+    %44 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) []
     %45 = ConstantLoad 1
     e[%45] = %44;
     %48 = ConstantLoad 0
