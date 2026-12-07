@@ -86,10 +86,11 @@ func (c *cloner) clone(value BalValue) BalValue {
 }
 
 func (c *cloner) cloneMap(m *Map) *Map {
+	ty := m.Type
 	if c.readonly {
-		panic("internal error: values.CloneReadOnly: mutable map not supported")
+		ty = semtypes.Intersect(ty, semtypes.ValReadonly)
 	}
-	cloned := NewMap(m.Type, m.atomic, false, nil)
+	cloned := NewMap(ty, m.atomic, c.readonly, nil)
 	c.seen[m] = cloned
 	for _, key := range m.Keys() {
 		value, _ := m.Get(key)

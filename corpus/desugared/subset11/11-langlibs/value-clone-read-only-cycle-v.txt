@@ -1,0 +1,127 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 30:27 30:44) lang (position 30:27 30:44) value (position 30:27 30:44) (as lang.value (position 30:27 30:44)))
+  (type-definition (position 19:1 22:3) Node (position 19:6 19:10)
+    (record-type (position 19:11 22:2)
+      (field (position 20:5 20:12) id
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:21) next
+        (union-type (position 21:5 21:10)
+          (user-defined-type (position 21:5 21:9) Node (position 21:5 21:9))
+          (value-type (position 21:9 21:10) null))
+        (literal (position 21:18 21:20) <nil>))))
+  (function (position 26:1 44:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 44:2)
+      (var-def (position 27:5 27:22)
+        (variable (position 27:5 27:22) a (position 27:10 27:11) (type
+          (user-defined-type (position 27:5 27:9) Node (position 27:5 27:9))) (expr
+          (mapping-constructor-expr (position 27:14 27:21)
+            (key-value (position 27:15 27:20)
+              (key (position 27:15 27:17)
+                (literal (position 27:15 27:17) id))
+              (literal (position 27:19 27:20) 1))))))
+      (var-def (position 28:5 28:31)
+        (variable (position 28:5 28:31) b (position 28:10 28:11) (type
+          (user-defined-type (position 28:5 28:9) Node (position 28:5 28:9))) (expr
+          (mapping-constructor-expr (position 28:14 28:30)
+            (key-value (position 28:15 28:20)
+              (key (position 28:15 28:17)
+                (literal (position 28:15 28:17) id))
+              (literal (position 28:19 28:20) 2))
+            (key-value (position 28:22 28:29)
+              (key (position 28:22 28:26)
+                (literal (position 28:22 28:26) next))
+              (simple-var-ref (position 28:28 28:29) a (position 28:28 28:29)))))))
+      (assignment (position 29:5 29:16)
+        (index-based-access (position 29:5 29:11)
+          (simple-var-ref (position 29:5 29:6) a (position 29:5 29:6))
+          (literal (position 29:5 29:11) next))
+        (simple-var-ref (position 29:14 29:15) b (position 29:14 29:15)))
+      (var-def (position 30:5 30:45)
+        (variable (position 30:5 30:45) aRo (position 30:21 30:24) (type
+          (intersection-type (position 30:5 30:20)
+            (user-defined-type (position 30:5 30:9) Node (position 30:5 30:9))
+            (value-type (position 30:12 30:20) readonly))) (expr
+          (invocation (position 30:27 30:44) lang.value (position 30:27 30:44) cloneReadOnly (position 30:29 30:42) (
+            (simple-var-ref (position 30:27 30:28) a (position 30:27 30:28)))))))
+      (var-def (position 31:5 31:27)
+        (variable (position 31:5 31:27) next (position 31:11 31:15) (type
+          (union-type (position 31:5 31:10)
+            (user-defined-type (position 31:5 31:9) Node (position 31:5 31:9))
+            (value-type (position 31:9 31:10) null))) (expr
+          (index-based-access (position 31:18 31:26)
+            (simple-var-ref (position 31:18 31:21) aRo (position 31:18 31:21))
+            (literal (position 31:18 31:26) next)))))
+      (if (position 32:5 36:6)
+        (type-test-expr is (position 32:8 32:20)
+          (simple-var-ref (position 32:8 32:12) next (position 32:8 32:12))
+          (user-defined-type (position 32:16 32:20) Node (position 32:16 32:20)))
+        (block-stmt (position 32:21 36:6)
+          (expression-stmt (position 33:9 33:29)
+            (invocation (position 33:9 33:28) io (position 33:9 33:11) println (position 33:12 33:19) (
+              (index-based-access (position 33:20 33:27)
+                (simple-var-ref (position 33:20 33:24) next (position 33:20 33:24))
+                (literal (position 33:20 33:27) id)))))
+          (expression-stmt (position 34:9 34:39)
+            (invocation (position 34:9 34:38) io (position 34:9 34:11) println (position 34:12 34:19) (
+              (binary-expr (position 34:20 34:37) ===
+                (index-based-access (position 34:20 34:29)
+                  (simple-var-ref (position 34:20 34:24) next (position 34:20 34:24))
+                  (literal (position 34:20 34:29) next))
+                (simple-var-ref (position 34:34 34:37) aRo (position 34:34 34:37))))))
+          (expression-stmt (position 35:9 35:45)
+            (invocation (position 35:9 35:44) io (position 35:9 35:11) println (position 35:12 35:19) (
+              (type-test-expr is (position 35:20 35:43)
+                (simple-var-ref (position 35:20 35:24) next (position 35:20 35:24))
+                (intersection-type (position 35:28 35:43)
+                  (user-defined-type (position 35:28 35:32) Node (position 35:28 35:32))
+                  (value-type (position 35:35 35:43) readonly))))))) ())
+      (block-stmt (position 37:5 44:2)
+        (expression-stmt (position 37:5 37:27)
+          (invocation (position 37:5 37:26) io (position 37:5 37:7) println (position 37:8 37:15) (
+            (binary-expr (position 37:16 37:25) ===
+              (simple-var-ref (position 37:16 37:19) aRo (position 37:16 37:19))
+              (simple-var-ref (position 37:24 37:25) a (position 37:24 37:25))))))
+        (var-def (position 39:5 39:24)
+          (variable (position 39:5 39:24) shared (position 39:11 39:17) (type
+            (array-type (position 39:5 39:10)
+              (value-type (position 39:5 39:8) int) dimensions: 1 ([]))) (expr
+            (list-constructor-expr (position 39:20 39:23)
+              (literal (position 39:21 39:22) 1)))))
+        (var-def (position 40:5 40:37)
+          (variable (position 40:5 40:37) pair (position 40:13 40:17) (type
+            (array-type (position 40:5 40:12)
+              (value-type (position 40:5 40:8) int) dimensions: 2 ([][]))) (expr
+            (list-constructor-expr (position 40:20 40:36)
+              (simple-var-ref (position 40:21 40:27) shared (position 40:21 40:27))
+              (simple-var-ref (position 40:29 40:35) shared (position 40:29 40:35))))))
+        (var-def (position 41:5 41:54)
+          (variable (position 41:5 41:54) pairRo (position 41:24 41:30) (type
+            (intersection-type (position 41:5 41:23)
+              (array-type (position 41:5 41:12)
+                (value-type (position 41:5 41:8) int) dimensions: 2 ([][]))
+              (value-type (position 41:15 41:23) readonly))) (expr
+            (invocation (position 41:33 41:53) lang.value (position 41:33 41:53) cloneReadOnly (position 41:38 41:51) (
+              (simple-var-ref (position 41:33 41:37) pair (position 41:33 41:37)))))))
+        (expression-stmt (position 42:5 42:41)
+          (invocation (position 42:5 42:40) io (position 42:5 42:7) println (position 42:8 42:15) (
+            (binary-expr (position 42:16 42:39) ===
+              (index-based-access (position 42:16 42:25)
+                (simple-var-ref (position 42:16 42:22) pairRo (position 42:16 42:22))
+                (literal (position 42:23 42:24) 0))
+              (index-based-access (position 42:30 42:39)
+                (simple-var-ref (position 42:30 42:36) pairRo (position 42:30 42:36))
+                (literal (position 42:37 42:38) 1))))))
+        (expression-stmt (position 43:5 43:38)
+          (invocation (position 43:5 43:37) io (position 43:5 43:7) println (position 43:8 43:15) (
+            (binary-expr (position 43:16 43:36) ===
+              (index-based-access (position 43:16 43:25)
+                (simple-var-ref (position 43:16 43:22) pairRo (position 43:16 43:22))
+                (literal (position 43:23 43:24) 0))
+              (simple-var-ref (position 43:30 43:36) shared (position 43:30 43:36)))))))))
+  (function (position 21:18 21:20) $default$0 (position 21:18 21:20) () ()
+    (block-function-body (position 21:18 21:20)
+      (return (position 21:18 21:20)
+        (literal (position 21:18 21:20) <nil>)))))
