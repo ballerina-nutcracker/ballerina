@@ -1,0 +1,11 @@
+-- stdout --
+1{"again":false,"note":"x"}
+2{"again":false,"note":"y"}{"again":false,"note":"y"}
+{"code":2,"again":true,"note":"y"}
+{"a":1,"b":"s"}
+3{}
+{"code":2,"again":true,"note":"y"}1{"again":false,"note":"x"}
+2{"again":true,"note":"y"}
+1{"again":false,"note":"x"}
+[["y",2,"y"],["x",2,"y"]]
+-- stderr --

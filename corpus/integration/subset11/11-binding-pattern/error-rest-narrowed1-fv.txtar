@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: rest binding pattern on a non-atomic type is not supported
+  --> error-rest-narrowed1-fv.bal:24:29
+   |
+24 |         var error(code = c, ...r) = x; // @error rest binding pattern on a non-atomic type is not supported
+   |                             ^^^^
