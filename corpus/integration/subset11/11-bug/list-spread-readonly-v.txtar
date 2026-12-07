@@ -1,0 +1,5 @@
+-- stdout --
+true[1,2,3]
+true[1,2]
+false[1,2,4,5]
+-- stderr --

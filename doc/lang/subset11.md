@@ -180,6 +180,7 @@ These are intentional departures from the [language specification](https://balle
 
 ## Deviations from jBallerina
 
+- A [query expression](https://ballerina.io/spec/lang/master/#query-expr) with a `select` clause and no `query-construct-type` whose contextually expected type is `readonly` constructs a read-only list, whatever the select values are. Narrowing `readonly` leaves list, table, string and xml as possible basic types, and the specification neither picks one nor makes that an error. jBallerina reports a compile-time error.
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
 - A [table constructor](https://ballerina.io/spec/lang/master/#table-constructor-expr) with no contextually expected type keeps a field readonly in its inferred row type when every row declares that field readonly, since the row type is the smallest record type covering the rows; jBallerina makes such a field mutable.
 - A [lock statement](https://ballerina.io/spec/lang/master/#lock-stmt) must have exactly one restricted variable (spec allows for none).
