@@ -134,6 +134,11 @@ func (c *queryVarCollector) Visit(node ast.BLangNode) ast.Visitor {
 		return nil
 	case *ast.BLangVariableDef:
 		c.vars = append(c.vars, n.Var.Symbol())
+		if n.Pattern != nil {
+			for _, v := range ast.BindingPatternVariables(n.Pattern) {
+				c.vars = append(c.vars, v.Symbol())
+			}
+		}
 	}
 	return c
 }
@@ -237,12 +242,7 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 		default:
 			state.markTracked(p)
 		}
-		if n.Pattern != nil {
-			// The pattern binds each of its variables from the root
-			for _, v := range ast.BindingPatternVariables(n.Pattern) {
-				state.markInitialized(a.vars.Intern(v.Symbol()))
-			}
-		}
+		a.markPatternInitialized(n, state)
 	case *ast.BLangAssignment:
 		a.checkExpression(n.Expr, state)
 		a.markAssignmentTarget(n.VarRef, state)
@@ -293,6 +293,17 @@ func (a *uninitVarAnalyzer) markAssignmentTarget(expr ast.BLangExpression, state
 	// For complex expressions (index access, field access), check the expression
 	// but don't mark anything as initialized - these modify existing data
 	a.checkExpression(expr, state)
+}
+
+// markPatternInitialized marks the variables of def's binding pattern, if it has one, initialized: the pattern binds
+// each of them from the root.
+func (a *uninitVarAnalyzer) markPatternInitialized(def *ast.BLangVariableDef, state *initState) {
+	if def.Pattern == nil {
+		return
+	}
+	for _, v := range ast.BindingPatternVariables(def.Pattern) {
+		state.markInitialized(a.vars.Intern(v.Symbol()))
+	}
 }
 
 // checkExpression walks an expression and checks all variable references
@@ -361,7 +372,7 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 	case *ast.BLangVariableDef:
 		// The only declarations within an expression are query variables, each bound by its clause: a from or join
 		// variable, which has no initializer, to each member of the collection, and a let or group by key variable
-		// to its initializer. They are initialized here; binding patterns are not yet handled separately. A declared
+		// to its initializer. They, and the variables of their binding patterns, are initialized here. A declared
 		// type can hold defaults, which are evaluated here too.
 		if tn := n.Var.TypeNode(); tn != nil {
 			ast.Walk(v, tn.(ast.BLangNode))
@@ -370,6 +381,7 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 			ast.Walk(v, n.Var.Expr)
 		}
 		v.state.markInitialized(v.analyzer.vars.Intern(n.Var.Symbol()))
+		v.analyzer.markPatternInitialized(n, v.state)
 		return nil
 	case *ast.BLangVariable:
 		v.analyzer.ctx.InternalError("unexpected variable declaration in an expression", n.GetPosition())

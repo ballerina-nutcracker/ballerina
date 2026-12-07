@@ -74,6 +74,11 @@ func listRestType(cx semtypes.Context, t semtypes.SemType, n int) (semtypes.SemT
 	return ld.Define(cx.Env(), members, semtypes.ListRest(atomic.Rest())), true
 }
 
+// bindDefinitionPattern binds the pattern of def, if it has one, against the type of its root variable.
+func bindDefinitionPattern(t typeResolver, def *ast.BLangVariableDef) bool {
+	return def.Pattern == nil || bindPattern(t, def.Pattern, t.symbolType(def.Var.Symbol()))
+}
+
 // bindPattern matches p against a value of type matched: it reports refutability, records
 // each sub-pattern's matched type and sets each capture and rest variable's symbol type.
 func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) bool {

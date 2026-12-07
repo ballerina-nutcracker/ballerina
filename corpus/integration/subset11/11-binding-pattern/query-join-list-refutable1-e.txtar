@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '[int...]'
+  --> query-join-list-refutable1-e.bal:21:18
+   |
+21 |         join var [a, b] in ys on x[0] equals a // @error
+   |                  ^^^^^^
+
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '[int...]'
+  --> query-join-list-refutable1-e.bal:24:24
+   |
+24 |         outer join var [c, d] in ys on x[0] equals c // @error
+   |                        ^^^^^^

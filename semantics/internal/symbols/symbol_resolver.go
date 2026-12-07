@@ -1842,6 +1842,11 @@ func resolveForeach(bs *blockSymbolResolver, n *ast.BLangForeach) bool {
 		variable := n.VariableDef.GetVariable()
 		ok = defineVariable(resolver, variable, true, iterativeUse) && ok
 		ok = resolveVariableChildren(resolver, variable, variable.Symbol()) && ok
+		if n.VariableDef.Pattern != nil {
+			for _, v := range ast.BindingPatternVariables(n.VariableDef.Pattern) {
+				ok = defineVariable(resolver, v, true, iterativeUse) && ok
+			}
+		}
 	}
 	ok = resolveBlockStmt(resolver, &n.Body) && ok
 	if n.OnFailClause != nil {
