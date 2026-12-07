@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: rest binding pattern on a non-atomic type is not supported
+  --> destructure-mapping-rest-union1-fv.bal:22:15
+   |
+22 |     {name: n, ...rest} = {name: "a", "age": 1}; // @error rest binding pattern on a non-atomic type is not supported
+   |               ^^^^^^^

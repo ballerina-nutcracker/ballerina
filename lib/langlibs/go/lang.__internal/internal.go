@@ -117,6 +117,7 @@ func initInternalModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "configurableValue", configurableValue)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "listRest", listRest)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "mappingRest", mappingRest)
 }
 
 // listRest returns a new list holding the members of a list from an index on, with the inherent type of a
@@ -160,6 +161,27 @@ func (r *listenerRegistry) register(ctx *extern.Context, args []values.BalValue)
 	r.registered[value] = struct{}{}
 	listeners.Append(ctx.TypeCtx(), value)
 	return nil, nil
+}
+
+// mappingRest returns a new mapping holding the fields of a mapping whose keys are not in a list, in the mapping's
+// order, with the inherent type of a typedesc. The compiler passes a typedesc whose type is atomic and contains
+// every field it is given.
+func mappingRest(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	m := args[0].(*values.Map)
+	keys := args[1].(*values.List)
+	ty := args[2].(*values.TypeDesc).Constraint()
+	excluded := make(map[string]bool, keys.Len())
+	for i := range keys.Len() {
+		excluded[keys.Get(i).(string)] = true
+	}
+	var entries []values.MapEntry
+	for _, key := range m.Keys() {
+		if !excluded[key] {
+			value, _ := m.Get(key)
+			entries = append(entries, values.MapEntry{Key: key, Value: value})
+		}
+	}
+	return values.NewMap(ty, semtypes.ToMappingAtomicType(ctx.TypeCtx(), ty), false, entries), nil
 }
 
 // configurableValue returns the value configured through the platform for a configurable

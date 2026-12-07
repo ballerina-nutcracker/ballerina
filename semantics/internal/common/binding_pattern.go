@@ -17,6 +17,8 @@
 package common
 
 import (
+	"slices"
+
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
@@ -24,8 +26,10 @@ import (
 // ImpliedType returns the type implied by the variables of p, the pattern of a destructuring assignment whose
 // variable references are typed: a capture implies its variable's type, a wildcard any, a list pattern a closed
 // tuple of its members' implied types, followed by the members of its rest variable's list type, a mapping pattern
-// an open record of its fields' implied types. When some sub-pattern implies no type, ImpliedType returns it as
-// failed: a rest whose variable's type has no list part, or a list part that is not atomic.
+// a record of its fields' implied types, with the other fields and the rest of its rest variable's mapping type, or
+// any other fields without a rest. When some sub-pattern implies no type, ImpliedType returns it as failed: a list
+// or mapping pattern whose rest variable's type has no list or mapping part, or one that is not atomic, or a
+// mapping part that requires a field the pattern names.
 func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.SemType, failed ast.BindingPatternNode) {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
@@ -43,7 +47,7 @@ func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.Sem
 		if p.Rest != nil {
 			atomic := semtypes.ToListAtomicType(cx.Env(), semtypes.Intersect(p.Rest.Ref.Type(), semtypes.List))
 			if atomic == nil {
-				return semtypes.SemType{}, p.Rest
+				return semtypes.SemType{}, p
 			}
 			for i := range atomic.FixedLength() {
 				members = append(members, atomic.MemberAtInnerVal(i))
@@ -59,9 +63,24 @@ func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.Sem
 				return semtypes.SemType{}, failed
 			}
 		}
+		fields := MappingPatternFields(p, fieldTypes)
+		// Without a rest, a field the pattern does not name is not assigned, so it may have any value
+		rest := semtypes.Val
+		if p.Rest != nil {
+			atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.Mapping))
+			if atomic == nil || RestRequiredField(cx, p, atomic) != "" {
+				return semtypes.SemType{}, p
+			}
+			names := p.FieldNames()
+			for _, name := range atomic.FieldNames() {
+				if !slices.Contains(names, name) {
+					fields = append(fields, semtypes.FieldFrom(name, atomic.FieldInnerVal(name), false, atomic.IsOptional(cx, name)))
+				}
+			}
+			rest = atomic.Rest()
+		}
 		md := semtypes.NewMappingDefinition()
-		// A field the pattern does not name is not assigned, so it may have any value
-		return md.Define(cx.Env(), MappingPatternFields(p, fieldTypes), semtypes.Val), nil
+		return md.Define(cx.Env(), fields, rest), nil
 	default:
 		return semtypes.SemType{}, p
 	}
@@ -86,4 +105,15 @@ func MappingPatternFields(p *ast.BLangMappingBindingPattern, fieldTypes []semtyp
 		fields[i] = semtypes.FieldFrom(name, types[name], false, false)
 	}
 	return fields
+}
+
+// RestRequiredField returns a field that restTy, the mapping type of the rest variable of p, requires and p names,
+// or "" if there is none. The rest mapping never has a field the pattern names.
+func RestRequiredField(cx semtypes.Context, p *ast.BLangMappingBindingPattern, restTy *semtypes.MappingAtomicType) string {
+	for _, name := range p.FieldNames() {
+		if !restTy.IsOptional(cx, name) {
+			return name
+		}
+	}
+	return ""
 }

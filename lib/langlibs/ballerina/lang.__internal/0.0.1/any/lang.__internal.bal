@@ -35,6 +35,9 @@ public function configurableValue(string org, string pkg, string module, string 
 # Returns a new list with inherent type `td` holding the members of `list` from index `'from` on.
 public isolated function listRest((any|error)[] list, int 'from, typedesc<(any|error)[]> td) returns (any|error)[] = external;
 
+# Returns a new mapping with inherent type `td` holding the fields of `m` whose keys are not in `keys`, in `m`'s order.
+public isolated function mappingRest(map<any|error> m, string[] keys, typedesc<map<any|error>> td) returns map<any|error> = external;
+
 # Creates a fresh closed one-shot latch. Strands that wait on it are held until
 # it is opened, and it can never be closed again.
 public isolated function createLatch() returns handle = external;
