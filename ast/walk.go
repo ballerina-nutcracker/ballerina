@@ -330,6 +330,10 @@ func Walk(v Visitor, node BLangNode) {
 			Walk(v, node.Pattern.(BLangNode))
 		}
 
+	case *BLangDestructuringAssignment:
+		Walk(v, node.Pattern.(BLangNode))
+		Walk(v, node.Expr.(BLangNode))
+
 	case *BLangReturn:
 		if node.Expr != nil {
 			Walk(v, node.Expr.(BLangNode))
@@ -736,7 +740,7 @@ func Walk(v Visitor, node BLangNode) {
 
 	// Section 9: Binding Patterns
 	case *BLangCaptureBindingPattern:
-		Walk(v, node.Var)
+		walkPatternTarget(v, node.Var, node.Ref)
 
 	case *BLangListBindingPattern:
 		for _, member := range node.Members {
@@ -801,7 +805,7 @@ func Walk(v Visitor, node BLangNode) {
 		}
 
 	case *BLangRestBindingPattern:
-		Walk(v, node.Var)
+		walkPatternTarget(v, node.Var, node.Ref)
 
 	// Section 10: Clauses
 	case *BLangFromClause:
@@ -1077,5 +1081,14 @@ func walkTypeDescriptor(v Visitor, td TypeDescriptor) {
 	}
 	if tdNode, ok := td.(BLangNode); ok {
 		Walk(v, tdNode)
+	}
+}
+
+// walkPatternTarget walks the variable a capture or rest binding pattern declares, or the reference it assigns.
+func walkPatternTarget(v Visitor, variable *BLangVariable, ref *BLangVarRef) {
+	if variable != nil {
+		Walk(v, variable)
+	} else {
+		Walk(v, ref)
 	}
 }

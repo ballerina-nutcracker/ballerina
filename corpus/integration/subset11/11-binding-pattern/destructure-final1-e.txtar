@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign a value to final variable 'a'
+  --> destructure-final1-e.bal:22:6
+   |
+22 |     [a, b] = [3, 4]; // @error
+   |      ^

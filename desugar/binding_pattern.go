@@ -29,7 +29,8 @@ type patternMode int
 const (
 	// declarePattern defines each variable of the pattern.
 	declarePattern patternMode = iota
-	// assignPattern assigns each variable of the pattern, which is already declared.
+	// assignPattern assigns each variable of the pattern, which is already declared, or the variable each capture
+	// and rest of a destructuring assignment refers to.
 	assignPattern
 )
 
@@ -43,6 +44,20 @@ func walkPatternVariableDef(cx *functionContext, stmt *ast.BLangVariableDef, ini
 	last := len(stmts) - 1
 	return desugaredNode[ast.StatementNode]{
 		initStmts:       append(initStmts, stmts[:last]...),
+		replacementNode: stmts[last],
+	}
+}
+
+// walkDestructuringAssignment lowers a destructuring assignment: the right-hand side is evaluated once into a
+// temporary, from which expandPattern assigns the pattern's variables.
+func walkDestructuringAssignment(cx *functionContext, stmt *ast.BLangDestructuringAssignment) desugaredNode[ast.StatementNode] {
+	tempDef, tempRef := assignToLocal(cx, stmt.Expr, stmt.GetPosition())
+	temp := walkStatement(cx, tempDef)
+	stmts := append(temp.initStmts, temp.replacementNode)
+	stmts = append(stmts, walkExpandedPattern(cx, stmt.Pattern, tempRef, assignPattern)...)
+	last := len(stmts) - 1
+	return desugaredNode[ast.StatementNode]{
+		initStmts:       stmts[:last],
 		replacementNode: stmts[last],
 	}
 }
@@ -62,7 +77,7 @@ func walkExpandedPattern(cx *functionContext, p ast.BindingPatternNode, src *ast
 func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLangVarRef, mode patternMode) []ast.StatementNode {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
-		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, src, mode)}
+		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, p.Ref, src, mode)}
 	case *ast.BLangWildCardBindingPattern:
 		return nil
 	case *ast.BLangListBindingPattern:
@@ -77,7 +92,7 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 			access.Ty = member.Type()
 			setPositionIfMissing(access, pos)
 			if capture, ok := member.(*ast.BLangCaptureBindingPattern); ok {
-				stmts = append(stmts, bindPatternVariable(cx, capture, capture.Var, access, mode))
+				stmts = append(stmts, bindPatternVariable(cx, capture, capture.Var, capture.Ref, access, mode))
 				continue
 			}
 			tempDef, tempRef := assignToLocal(cx, access, pos)
@@ -85,7 +100,7 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 			stmts = append(stmts, expandPattern(cx, member, tempRef, mode)...)
 		}
 		if p.Rest != nil {
-			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, createListRestInvocation(cx, src, len(p.Members), p.Rest), mode))
+			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createListRestInvocation(cx, src, len(p.Members), p.Rest), mode))
 		}
 		return stmts
 	default:
@@ -108,11 +123,14 @@ func createListRestInvocation(cx *functionContext, src *ast.BLangVarRef, from in
 	return createLangInternalInvocation(cx, "listRest", restTy, []ast.BLangExpression{list, index, typedesc}, pos)
 }
 
-// bindPatternVariable binds v, the variable of capture or rest pattern p, to value: it defines v with value as its
-// initializer, or assigns value to v.
-func bindPatternVariable(cx *functionContext, p ast.BindingPatternNode, v *ast.BLangVariable, value ast.BLangExpression, mode patternMode) ast.StatementNode {
+// bindPatternVariable binds the variable of capture or rest pattern p to value: it defines v with value as its
+// initializer, or assigns value to v, or to the variable ref refers to when v is nil.
+func bindPatternVariable(cx *functionContext, p ast.BindingPatternNode, v *ast.BLangVariable, ref *ast.BLangVarRef, value ast.BLangExpression, mode patternMode) ast.StatementNode {
 	if mode == assignPattern {
-		assign := &ast.BLangAssignment{VarRef: createVarRef(v.Name, v.Symbol(), cx.symbolType(v.Symbol())), Expr: value}
+		if v != nil {
+			ref = createVarRef(v.Name, v.Symbol(), cx.symbolType(v.Symbol()))
+		}
+		assign := &ast.BLangAssignment{VarRef: ref, Expr: value}
 		assign.SetPosition(p.GetPosition())
 		return assign
 	}

@@ -131,7 +131,9 @@ func listRest(ctx *extern.Context, args []values.BalValue) (values.BalValue, err
 		members[i] = list.Get(from + i)
 	}
 	filler, _ := values.FillerFactoryFor(ctx.TypeCtx(), atomic.Rest())
-	return values.NewList(ty, atomic, false, filler, 0, members), nil
+	// A rest variable of a readonly type, such as `readonly r` in `[a, ...r] = l;`, gets a list it cannot mutate
+	isReadonly := semtypes.IsSubtype(ctx.TypeCtx(), ty, semtypes.ValReadonly)
+	return values.NewList(ty, atomic, isReadonly, filler, 0, members), nil
 }
 
 // listenerRegistry records every listener object registered with any module

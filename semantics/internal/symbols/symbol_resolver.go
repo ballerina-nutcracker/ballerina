@@ -2433,6 +2433,8 @@ func resolveStmt(r *blockSymbolResolver, stmt ast.StatementNode) bool {
 		return resolveBlockStmt(r, n)
 	case *ast.BLangAssignment:
 		return resolveAssignment(r, n)
+	case *ast.BLangDestructuringAssignment:
+		return resolveDestructuringAssignment(r, n)
 	case *ast.BLangCompoundAssignment:
 		return resolveCompoundAssignment(r, n)
 	case *ast.BLangExpressionStmt:
@@ -2499,71 +2501,29 @@ func resolveCompoundAssignment(r *blockSymbolResolver, n *ast.BLangCompoundAssig
 }
 
 func resolveLExpr(r *blockSymbolResolver, lexpr ast.LExpr) bool {
-	if bp, isBindingPattern := lexpr.(ast.BindingPatternNode); isBindingPattern {
-		return resolveBindingPattern(r, bp)
+	if _, isWildcard := lexpr.(*ast.BLangWildCardBindingPattern); isWildcard {
+		return true
 	}
 	return resolveExpr(r, lexpr)
 }
 
-func resolveBindingPattern(r *blockSymbolResolver, bp ast.BindingPatternNode) bool {
-	switch n := bp.(type) {
-	case *ast.BLangCaptureBindingPattern, *ast.BLangWildCardBindingPattern, *ast.BLangRestBindingPattern:
-		return true
-	case *ast.BLangSimpleBindingPattern:
-		ok := true
-		if n.CaptureBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.CaptureBindingPattern) && ok
+// resolveDestructuringAssignment resolves the right-hand side, then each variable the pattern assigns, which must
+// be distinct.
+func resolveDestructuringAssignment(r *blockSymbolResolver, n *ast.BLangDestructuringAssignment) bool {
+	ok := resolveExpr(r, n.Expr)
+	assigned := make(map[model.SymbolRef]bool)
+	for _, ref := range ast.BindingPatternRefs(n.Pattern) {
+		if !resolveExpr(r, ref) {
+			ok = false
+			continue
 		}
-		if n.WildCardBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.WildCardBindingPattern) && ok
+		if assigned[ref.Symbol()] {
+			r.GetCtx().SemanticError("Variable already defined: "+ref.VariableName.GetValue(), ref.GetPosition())
+			ok = false
 		}
-		return ok
-	case *ast.BLangErrorBindingPattern:
-		ok := true
-		if n.ErrorTypeReference != nil {
-			ok = resolveUserDefinedType(r, n.ErrorTypeReference) && ok
-		}
-		if n.ErrorMessageBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.ErrorMessageBindingPattern) && ok
-		}
-		if n.ErrorCauseBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.ErrorCauseBindingPattern) && ok
-		}
-		if n.ErrorFieldBindingPatterns != nil {
-			ok = resolveBindingPattern(r, n.ErrorFieldBindingPatterns) && ok
-		}
-		return ok
-	case *ast.BLangErrorMessageBindingPattern:
-		if n.SimpleBindingPattern == nil {
-			return true
-		}
-		return resolveBindingPattern(r, n.SimpleBindingPattern)
-	case *ast.BLangErrorCauseBindingPattern:
-		ok := true
-		if n.SimpleBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.SimpleBindingPattern) && ok
-		}
-		if n.ErrorBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.ErrorBindingPattern) && ok
-		}
-		return ok
-	case *ast.BLangErrorFieldBindingPatterns:
-		ok := true
-		for i := range n.NamedArgBindingPatterns {
-			ok = resolveBindingPattern(r, &n.NamedArgBindingPatterns[i]) && ok
-		}
-		if n.RestBindingPattern != nil {
-			ok = resolveBindingPattern(r, n.RestBindingPattern) && ok
-		}
-		return ok
-	case *ast.BLangNamedArgBindingPattern:
-		if n.BindingPattern == nil {
-			return true
-		}
-		return resolveBindingPattern(r, n.BindingPattern)
-	default:
-		return reportUnexpectedNode(r, bp)
+		assigned[ref.Symbol()] = true
 	}
+	return ok
 }
 
 func resolveIf(r *blockSymbolResolver, n *ast.BLangIf) bool {
