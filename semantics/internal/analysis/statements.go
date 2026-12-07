@@ -385,11 +385,65 @@ func validateDestructuringAssignment(cx scope.Context, stmt *ast.BLangDestructur
 		cx.InternalErr("destructuring pattern implies no type", failed.GetPosition())
 		return
 	}
+	if expr, ok := stmt.Expr.(ast.BLangExpression); ok {
+		// validateMappingConstructor queries them while the right-hand side is validated
+		constructors := make(map[*ast.BLangMappingConstructorExpr]struct{})
+		patternImpliedConstructors(stmt.Pattern, expr, constructors)
+		scope.SetPatternImplied(cx, stmt, constructors)
+	}
 	_, ok := validateActionOrExpr(cx, stmt.Expr, implied)
+	scope.SetPatternImplied(cx, stmt, nil)
 	if !ok {
 		return
 	}
 	scope.ApplyDestructuring(cx, stmt, targets)
+}
+
+// patternImpliedConstructors adds to constructors each mapping constructor in expr, the value p matches, whose
+// inherent type is the type p implies: expr itself, through parentheses and conditional expressions,
+// when p is a mapping pattern, and, when p is a list or mapping pattern, a member or field of a constructor that a
+// member or field of p matches.
+func patternImpliedConstructors(p ast.BindingPatternNode, expr ast.BLangExpression, constructors map[*ast.BLangMappingConstructorExpr]struct{}) {
+	switch expr := expr.(type) {
+	case *ast.BLangGroupExpr:
+		patternImpliedConstructors(p, expr.Expression, constructors)
+	case *ast.BLangTernaryExpr:
+		patternImpliedConstructors(p, expr.ThenExpr, constructors)
+		patternImpliedConstructors(p, expr.ElseExpr, constructors)
+	case *ast.BLangListConstructorExpr:
+		list, ok := p.(*ast.BLangListBindingPattern)
+		if !ok {
+			return
+		}
+		for i, member := range list.Members {
+			if i >= len(expr.Exprs) || (i < len(expr.SpreadMembers) && expr.SpreadMembers[i]) {
+				// The members after a spread member do not match the pattern's members by position
+				return
+			}
+			patternImpliedConstructors(member, expr.Exprs[i], constructors)
+		}
+	case *ast.BLangMappingConstructorExpr:
+		mapping, ok := p.(*ast.BLangMappingBindingPattern)
+		if !ok {
+			return
+		}
+		constructors[expr] = struct{}{}
+		for _, f := range expr.Fields {
+			kv, ok := f.(*ast.BLangMappingKeyValueField)
+			if !ok {
+				continue
+			}
+			name, ok := common.StaticMappingKeyName(kv.Key)
+			if !ok {
+				continue
+			}
+			for _, field := range mapping.Fields {
+				if field.FieldName.GetValue() == name {
+					patternImpliedConstructors(field.Pattern, kv.ValueExpr, constructors)
+				}
+			}
+		}
+	}
 }
 
 // assignmentExpectedType is the target's type for `=`; a compound

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: int, anydata... |}'
+  --> destructure-mapping-absent1-e.bal:24:5
+   |
+24 |     {a: x, b: y} = r; // @error
+   |     ^^^^^^^^^^^^

@@ -48,6 +48,22 @@ type (
 		Rest    *BLangRestBindingPattern
 	}
 
+	// BLangMappingBindingPattern matches a mapping that has each field of Fields, whose value matches the field's
+	// pattern.
+	BLangMappingBindingPattern struct {
+		bLangBindingPatternBase
+		Fields []*BLangFieldBindingPattern
+		Rest   *BLangRestBindingPattern
+	}
+
+	// BLangFieldBindingPattern matches the value of field FieldName of a mapping against Pattern. The varname form
+	// `{x}` is FieldName x with Pattern a capture of x.
+	BLangFieldBindingPattern struct {
+		bLangBindingPatternBase
+		FieldName BLangIdentifier
+		Pattern   BindingPatternNode
+	}
+
 	BLangErrorBindingPattern struct {
 		bLangBindingPatternBase
 		ErrorTypeReference         *BLangUserDefinedType
@@ -151,6 +167,7 @@ func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }
 var (
 	_ BindingPatternNode = &BLangCaptureBindingPattern{}
 	_ BindingPatternNode = &BLangListBindingPattern{}
+	_ BindingPatternNode = &BLangMappingBindingPattern{}
 	_ BindingPatternNode = &BLangWildCardBindingPattern{}
 	_ BindingPatternNode = &BLangErrorMessageBindingPattern{}
 	_ BindingPatternNode = &BLangRestBindingPattern{}
@@ -159,6 +176,8 @@ var (
 var (
 	_ BLangNode = &BLangCaptureBindingPattern{}
 	_ BLangNode = &BLangListBindingPattern{}
+	_ BLangNode = &BLangMappingBindingPattern{}
+	_ BLangNode = &BLangFieldBindingPattern{}
 	_ BLangNode = &BLangErrorBindingPattern{}
 	_ BLangNode = &BLangErrorMessageBindingPattern{}
 	_ BLangNode = &BLangErrorCauseBindingPattern{}
