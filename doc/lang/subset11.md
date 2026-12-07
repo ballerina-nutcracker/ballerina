@@ -56,7 +56,8 @@
   - A branch made unreachable by a constant condition (e.g. the false branch of `if true`) does not contribute to narrowing where the branches merge ([spec#1029](https://github.com/ballerina-platform/ballerina-spec/issues/1029)).
 - [While](https://ballerina.io/spec/lang/master/#while-stmt)
 - [Local variable declarations](https://ballerina.io/spec/lang/master/#local-var-decl-stmt)
-  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern), [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) and [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) are not supported
+  - Currently [`mapping-binding-pattern`](https://ballerina.io/spec/lang/master/#mapping-binding-pattern) and [`error-binding-pattern`](https://ballerina.io/spec/lang/master/#error-binding-pattern) are not supported
+  - A [`rest-binding-pattern`](https://ballerina.io/spec/lang/master/#rest-binding-pattern) is not supported when the list part of the static type of the value it matches (for a nested pattern, the type projected from the enclosing pattern's type) is not a single list type; for example, a union of list types such as `[int, int]|[string, string]`, including list types written separately even when they are identical, such as the type of `c ? [1, 2] : [3, 4]`, or a projection from one, an intersection of list types such as `[int, int...] & [any, int]`, a `readonly &` list type such as `readonly & [int, int...]` (including the type of a list constant), and a type narrowed by a type test, such as `[int|string, int...]` narrowed by `is [int, int...]` or `[int, int...]` narrowed by `!is [int]`, are not supported
 - [Return](https://ballerina.io/spec/lang/master/#return-stmt)
 - [Panic](https://ballerina.io/spec/lang/master/#panic-stmt)
 - [Foreach](https://ballerina.io/spec/lang/master/#section_7.21.1)
