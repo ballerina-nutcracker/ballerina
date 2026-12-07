@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> mapping-never1-e.bal:25:8
+   |
+25 | public never {a: moduleField} = stop(); // @error
+   |        ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> mapping-never1-e.bal:30:5
+   |
+30 |     never {} = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> mapping-never1-e.bal:31:5
+   |
+31 |     never {a: _} = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> mapping-never1-e.bal:32:5
+   |
+32 |     never {c, d: {e}} = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> mapping-never1-e.bal:27:26
+   |
+27 | var {b: inferredField} = stop(); // @error
+   |                          ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> mapping-never1-e.bal:38:18
+   |
+38 |     var {a: _} = stop(); // @error
+   |                  ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> mapping-never1-e.bal:39:23
+   |
+39 |     var {f, g: [_]} = stop(); // @error
+   |                       ^^^^^^

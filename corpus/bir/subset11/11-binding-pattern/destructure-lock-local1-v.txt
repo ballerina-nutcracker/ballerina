@@ -1,0 +1,53 @@
+module $anon.. v 0.0.0;
+counter  int;
+main() -> nil{
+  bb0 {
+    lock-start "$anon/.:counter" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 31
+    %0 = ConstantLoad 0
+    x = %0;
+    %2 = ConstantLoad 
+    s = %2;
+    %4 = ConstantLoad a
+    %5 = ConstantLoad 2
+    %6 = newArray [int, string, never...][%5]{counter, %4}
+    $desugar$0 = %6;
+    %9 = ConstantLoad 0
+    %8 = $desugar$0[%9];
+    x = %8;
+    %11 = ConstantLoad 1
+    %10 = $desugar$0[%11];
+    s = %10;
+    %12 = ConstantLoad a
+    %14 = ConstantLoad 1
+    %15 = %14;
+    %13 = + counter %15;
+    %16 = ConstantLoad b
+    %17 = ConstantLoad 2
+    %18 = newMap {| a: int, b: any, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}{%12=%13, %16=%17}
+    $desugar$1 = %18;
+    %21 = ConstantLoad a
+    %20 = $desugar$1[%21];
+    x = %20;
+    %22 = ConstantLoad 1
+    %23 = ConstantLoad b
+    %24 = ConstantLoad 2
+    %25 = newArray [any, string, never...][%24]{%22, %23}
+    $desugar$2 = %25;
+    %28 = ConstantLoad 1
+    %27 = $desugar$2[%28];
+    s = %27;
+    counter = x;
+    %29 = x;
+    %30 = println(%29,s) -> bb2;
+  }
+  bb2 {
+    PopScopeFrame
+    lock-end "$anon/.:counter" GOTO bb3;
+  }
+  bb3 {
+    return;
+  }
+}

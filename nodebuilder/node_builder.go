@@ -2839,7 +2839,7 @@ func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.N
 		return nil, false
 	}
 	varRef := cst.GetAssignmentStatementVarRef(n.unit, assignmentStatementNode)
-	if kind := varRef.Kind(); kind == cst.MAPPING_BINDING_PATTERN || kind == cst.ERROR_BINDING_PATTERN {
+	if varRef.Kind() == cst.ERROR_BINDING_PATTERN {
 		if (varRef.IsPresent() && !varRef.IsToken()) && !n.expectNode(varRef) {
 			return nil, false
 		}
@@ -2852,7 +2852,7 @@ func (n *nodeBuilder) transformAssignmentStatement(assignmentStatementNode cst.N
 
 	var pattern ast.BindingPatternNode
 	var lhsExpr ast.LExpr
-	if varRef.Kind() == cst.LIST_BINDING_PATTERN {
+	if kind := varRef.Kind(); kind == cst.LIST_BINDING_PATTERN || kind == cst.MAPPING_BINDING_PATTERN {
 		var ok bool
 		if pattern, ok = n.transformBindingPattern(varRef, patternMode{assign: true}); !ok {
 			return nil, false
@@ -2976,10 +2976,10 @@ func (n *nodeBuilder) createBLangVarDef(location diagnostics.Location, typedBind
 }
 
 // transformDeclaredBindingPattern returns the name of the variable a declaration defines and the pattern it binds:
-// for a list binding pattern, a new `$bp$N` root and the pattern, whose variables get flags; otherwise the declared
-// name and no pattern.
+// for a list or mapping binding pattern, a new `$bp$N` root and the pattern, whose variables get flags; otherwise
+// the declared name and no pattern.
 func (n *nodeBuilder) transformDeclaredBindingPattern(bindingPattern cst.Node, location diagnostics.Location, flags model.Flag) (ast.IdentifierNode, ast.BindingPatternNode, bool) {
-	if cst.TypeOf(bindingPattern.Kind()) != cst.TypeListBindingPatternNode {
+	if kind := cst.TypeOf(bindingPattern.Kind()); kind != cst.TypeListBindingPatternNode && kind != cst.TypeMappingBindingPatternNode {
 		variable, ok := n.getBLangVariableNode(bindingPattern, location)
 		if !ok {
 			return nil, nil, false
@@ -3037,13 +3037,82 @@ func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, mode patt
 			return nil, false
 		}
 		return list, true
-	case cst.TypeMappingBindingPatternNode, cst.TypeErrorBindingPatternNode, cst.TypeRestBindingPatternNode:
+	case cst.TypeMappingBindingPatternNode:
+		return n.transformMappingBindingPattern(bindingPattern, mode)
+	case cst.TypeErrorBindingPatternNode, cst.TypeRestBindingPatternNode:
 		n.unimplemented("binding pattern is not implemented", bindingPattern)
 		return nil, false
 	default:
 		n.internalError("syntax kind is not a valid binding pattern", bindingPattern)
 		return nil, false
 	}
+}
+
+// transformMappingBindingPattern builds the mapping binding pattern of a declaration or a destructuring assignment,
+// as mode says.
+func (n *nodeBuilder) transformMappingBindingPattern(bindingPattern cst.Node, mode patternMode) (*ast.BLangMappingBindingPattern, bool) {
+	if !n.expectToken(cst.GetMappingBindingPatternOpenBrace(n.unit, bindingPattern)) {
+		return nil, false
+	}
+	mapping := &ast.BLangMappingBindingPattern{}
+	mapping.SetPosition(n.getPosition(bindingPattern))
+	fields := cst.GetMappingBindingPatternFieldBindingPatterns(n.unit, bindingPattern)
+	var ok bool
+	mapping.Fields, mapping.Rest, ok = transformPatternMembers(n, fields, mode, n.transformFieldBindingPattern)
+	if !ok || !n.expectToken(cst.GetMappingBindingPatternCloseBrace(n.unit, bindingPattern)) {
+		return nil, false
+	}
+	if mapping.Rest != nil {
+		n.cx.Unimplemented("binding pattern is not implemented", mapping.Rest.GetPosition())
+		return nil, false
+	}
+	return mapping, true
+}
+
+// transformFieldBindingPattern builds a field of a mapping binding pattern: `name: pattern`, or `name`, which binds
+// the field to the variable of the same name.
+func (n *nodeBuilder) transformFieldBindingPattern(field cst.Node, mode patternMode) (*ast.BLangFieldBindingPattern, bool) {
+	if !n.expectNode(field) {
+		return nil, false
+	}
+	nameRef := cst.GetFieldBindingPatternFullVariableName(n.unit, field)
+	if cst.TypeOf(nameRef.Kind()) != cst.TypeSimpleNameReferenceNode {
+		n.rejectNode(nameRef, "field binding pattern name is not a name")
+		return nil, false
+	}
+	nameToken := cst.GetSimpleNameReferenceName(n.unit, nameRef)
+	if nameToken.Kind() != cst.IDENTIFIER_TOKEN {
+		// The parser takes `{"a": x}` in a destructuring assignment as a binding pattern
+		if n.expectToken(nameToken) {
+			n.cx.SyntaxError("field binding pattern name must be an identifier", n.getPosition(nameToken))
+		}
+		return nil, false
+	}
+	fieldName, ok := n.createBLangIdentifier(nameToken)
+	if !ok {
+		return nil, false
+	}
+	fieldPattern := &ast.BLangFieldBindingPattern{FieldName: fieldName}
+	fieldPattern.SetPosition(n.getPosition(field))
+	if valuePattern := cst.GetFieldBindingPatternFullBindingPattern(n.unit, field); valuePattern.IsPresent() {
+		if !n.expectToken(cst.GetFieldBindingPatternFullColon(n.unit, field)) {
+			return nil, false
+		}
+		fieldPattern.Pattern, ok = n.transformBindingPattern(valuePattern, mode)
+		return fieldPattern, ok
+	}
+	// The varname form `{x}` means `{x: x}`
+	capture := &ast.BLangCaptureBindingPattern{}
+	pos := n.getPosition(nameRef)
+	capture.SetPosition(pos)
+	if mode.assign {
+		capture.Ref, ok = n.createVarRef(nameRef)
+	} else {
+		name := fieldName
+		capture.Var = ast.NewBLangVariable(pos, &name, nil, nil, false, mode.flags)
+	}
+	fieldPattern.Pattern = capture
+	return fieldPattern, ok
 }
 
 // transformRestBindingPattern builds the rest binding pattern of a declaration or a destructuring assignment, as
@@ -3081,7 +3150,7 @@ func transformPatternMembers[T any](n *nodeBuilder, members cst.Node, mode patte
 	var rest *ast.BLangRestBindingPattern
 	for member, separator := range n.unit.Separated(members) {
 		if rest != nil {
-			// The parser accepts `[...r, a] = l;`, which the grammar does not allow
+			// The parser accepts `[...r, a] = l;` and `{...r, a} = m;`, which the grammar does not allow
 			if n.expectNode(member) {
 				n.cx.SyntaxError("rest binding pattern must be the last binding pattern", n.getPosition(member))
 			}

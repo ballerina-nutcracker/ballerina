@@ -1,0 +1,46 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (function (position 24:1 30:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:2)
+      (var-def (position 25:5 25:19)
+        (variable (position 25:5 25:19) n (position 25:12 25:13) (type
+          (value-type (position 25:5 25:11) string)) (expr
+          (literal (position 25:16 25:18) ))))
+      (var-def (position 26:5 26:15)
+        (variable (position 26:5 26:15) a (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (literal (position 26:13 26:14) 0))))
+      (var-def (position 27:5 27:39)
+        (variable (position 27:5 27:39) p (position 27:12 27:13) (type
+          (user-defined-type (position 27:5 27:11) Person (position 27:5 27:11))) (expr
+          (mapping-constructor-expr (position 27:16 27:38)
+            (key-value (position 27:17 27:28)
+              (key (position 27:17 27:21)
+                (literal (position 27:17 27:21) name))
+              (literal (position 27:23 27:28) Ann))
+            (key-value (position 27:30 27:37)
+              (key (position 27:30 27:33)
+                (literal (position 27:30 27:33) age))
+              (literal (position 27:35 27:37) 30))))))
+      (destructuring-assignment (position 28:5 28:27)
+        (mapping-binding-pattern (position 28:5 28:22)
+          (field-binding-pattern (position 28:6 28:13) name (position 28:6 28:10)
+            (capture-binding-pattern (position 28:12 28:13)
+              (simple-var-ref (position 28:12 28:13) n (position 28:12 28:13))))
+          (field-binding-pattern (position 28:15 28:21) age (position 28:15 28:18)
+            (capture-binding-pattern (position 28:20 28:21)
+              (simple-var-ref (position 28:20 28:21) a (position 28:20 28:21)))))
+        (simple-var-ref (position 28:25 28:26) p (position 28:25 28:26)))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) n (position 29:16 29:17))
+          (simple-var-ref (position 29:19 29:20) a (position 29:19 29:20))))))))

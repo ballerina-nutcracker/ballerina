@@ -1,0 +1,138 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) Open (position 19:6 19:10)
+    (record-type (position 19:11 22:2)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) Closed (position 24:6 24:12)
+    (record-type (position 24:13 27:3)
+      (field (position 25:5 25:17) name
+        (value-type (position 25:5 25:11) string))
+      (field (position 26:5 26:13) age
+        (value-type (position 26:5 26:8) int))))
+  (type-definition (position 29:1 32:4) Outer (position 29:6 29:11)
+    (record-type (position 29:12 32:3)
+      (field (position 30:5 30:11) a
+        (value-type (position 30:5 30:8) int))
+      (field (position 31:5 31:34) c
+        (record-type (position 31:5 31:31)
+          (field (position 31:15 31:21) b
+            (value-type (position 31:15 31:18) int))
+          (field (position 31:22 31:28) d
+            (value-type (position 31:22 31:25) int))))))
+  (function (position 34:1 49:2) main (position 34:17 34:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:24 49:2)
+      (var-def (position 35:5 35:54)
+        (variable (position 35:5 35:54) r (position 35:10 35:11) (type
+          (user-defined-type (position 35:5 35:9) Open (position 35:5 35:9))) (expr
+          (mapping-constructor-expr (position 35:14 35:53)
+            (key-value (position 35:15 35:26)
+              (key (position 35:15 35:19)
+                (literal (position 35:15 35:19) name))
+              (literal (position 35:21 35:26) Ann))
+            (key-value (position 35:28 35:35)
+              (key (position 35:28 35:31)
+                (literal (position 35:28 35:31) age))
+              (literal (position 35:33 35:35) 30))
+            (key-value (position 35:37 35:52)
+              (key (position 35:37 35:43)
+                (literal (position 35:37 35:43) city))
+              (literal (position 35:45 35:52) Paris))))))
+      (var-def (position 36:5 36:22)
+        (variable (position 36:5 36:22) name (position 36:12 36:16) (type
+          (value-type (position 36:5 36:11) string)) (expr
+          (literal (position 36:19 36:21) ))))
+      (var-def (position 37:5 37:17)
+        (variable (position 37:5 37:17) age (position 37:9 37:12) (type
+          (value-type (position 37:5 37:8) int)) (expr
+          (literal (position 37:15 37:16) 0))))
+      (destructuring-assignment (position 38:5 38:21)
+        (mapping-binding-pattern (position 38:5 38:16)
+          (field-binding-pattern (position 38:6 38:10) name (position 38:6 38:10)
+            (capture-binding-pattern (position 38:6 38:10)
+              (simple-var-ref (position 38:6 38:10) name (position 38:6 38:10))))
+          (field-binding-pattern (position 38:12 38:15) age (position 38:12 38:15)
+            (capture-binding-pattern (position 38:12 38:15)
+              (simple-var-ref (position 38:12 38:15) age (position 38:12 38:15)))))
+        (simple-var-ref (position 38:19 38:20) r (position 38:19 38:20)))
+      (expression-stmt (position 39:5 39:27)
+        (invocation (position 39:5 39:26) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:20) name (position 39:16 39:20))
+          (simple-var-ref (position 39:22 39:25) age (position 39:22 39:25)))))
+      (var-def (position 40:5 40:39)
+        (variable (position 40:5 40:39) p (position 40:12 40:13) (type
+          (user-defined-type (position 40:5 40:11) Closed (position 40:5 40:11))) (expr
+          (mapping-constructor-expr (position 40:16 40:38)
+            (key-value (position 40:17 40:28)
+              (key (position 40:17 40:21)
+                (literal (position 40:17 40:21) name))
+              (literal (position 40:23 40:28) Bob))
+            (key-value (position 40:30 40:37)
+              (key (position 40:30 40:33)
+                (literal (position 40:30 40:33) age))
+              (literal (position 40:35 40:37) 20))))))
+      (var-def (position 41:5 41:19)
+        (variable (position 41:5 41:19) n (position 41:12 41:13) (type
+          (value-type (position 41:5 41:11) string)) (expr
+          (literal (position 41:16 41:18) ))))
+      (destructuring-assignment (position 42:5 42:19)
+        (mapping-binding-pattern (position 42:5 42:14)
+          (field-binding-pattern (position 42:6 42:13) name (position 42:6 42:10)
+            (capture-binding-pattern (position 42:12 42:13)
+              (simple-var-ref (position 42:12 42:13) n (position 42:12 42:13)))))
+        (simple-var-ref (position 42:17 42:18) p (position 42:17 42:18)))
+      (expression-stmt (position 43:5 43:19)
+        (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:17) n (position 43:16 43:17)))))
+      (var-def (position 44:5 44:40)
+        (variable (position 44:5 44:40) ro (position 44:11 44:13) (type
+          (user-defined-type (position 44:5 44:10) Outer (position 44:5 44:10))) (expr
+          (mapping-constructor-expr (position 44:16 44:39)
+            (key-value (position 44:17 44:21)
+              (key (position 44:17 44:18)
+                (literal (position 44:17 44:18) a))
+              (literal (position 44:20 44:21) 1))
+            (key-value (position 44:23 44:38)
+              (key (position 44:23 44:24)
+                (literal (position 44:23 44:24) c))
+              (mapping-constructor-expr (position 44:26 44:38)
+                (key-value (position 44:27 44:31)
+                  (key (position 44:27 44:28)
+                    (literal (position 44:27 44:28) b))
+                  (literal (position 44:30 44:31) 2))
+                (key-value (position 44:33 44:37)
+                  (key (position 44:33 44:34)
+                    (literal (position 44:33 44:34) d))
+                  (literal (position 44:36 44:37) 3))))))))
+      (var-def (position 45:5 45:15)
+        (variable (position 45:5 45:15) x (position 45:9 45:10) (type
+          (value-type (position 45:5 45:8) int)) (expr
+          (literal (position 45:13 45:14) 0))))
+      (var-def (position 46:5 46:15)
+        (variable (position 46:5 46:15) y (position 46:9 46:10) (type
+          (value-type (position 46:5 46:8) int)) (expr
+          (literal (position 46:13 46:14) 0))))
+      (destructuring-assignment (position 47:5 47:38)
+        (list-binding-pattern (position 47:5 47:26)
+          (mapping-binding-pattern (position 47:6 47:12)
+            (field-binding-pattern (position 47:7 47:11) a (position 47:7 47:8)
+              (capture-binding-pattern (position 47:10 47:11)
+                (simple-var-ref (position 47:10 47:11) x (position 47:10 47:11)))))
+          (mapping-binding-pattern (position 47:14 47:25)
+            (field-binding-pattern (position 47:15 47:24) c (position 47:15 47:16)
+              (mapping-binding-pattern (position 47:18 47:24)
+                (field-binding-pattern (position 47:19 47:23) b (position 47:19 47:20)
+                  (capture-binding-pattern (position 47:22 47:23)
+                    (simple-var-ref (position 47:22 47:23) y (position 47:22 47:23))))))))
+        (list-constructor-expr (position 47:29 47:37)
+          (simple-var-ref (position 47:30 47:32) ro (position 47:30 47:32))
+          (simple-var-ref (position 47:34 47:36) ro (position 47:34 47:36))))
+      (expression-stmt (position 48:5 48:22)
+        (invocation (position 48:5 48:21) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (simple-var-ref (position 48:16 48:17) x (position 48:16 48:17))
+          (simple-var-ref (position 48:19 48:20) y (position 48:19 48:20))))))))

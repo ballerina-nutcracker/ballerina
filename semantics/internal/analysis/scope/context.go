@@ -124,6 +124,9 @@ type (
 		// workerRefs maps each named worker declared in the function's body to
 		// the one value reference already seen for it, nil until one is.
 		workerRefs map[model.SymbolRef]*ast.BLangVarRef
+		// patternImplied holds the constructors SetPatternImplied set for the destructuring assignment being
+		// validated, nil outside one.
+		patternImplied map[*ast.BLangMappingConstructorExpr]struct{}
 	}
 
 	lockContext struct {

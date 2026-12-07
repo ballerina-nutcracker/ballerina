@@ -259,3 +259,26 @@ func restrictedModuleVar(cx Context, sym model.SymbolRef) (model.SymbolRef, bool
 	md, ok := cx.ModuleVar(sym)
 	return sym, ok && md.IsIsolated()
 }
+
+// SetPatternImplied sets the mapping constructors of the right-hand side of the destructuring assignment being
+// validated whose inherent type is the type a mapping pattern implies, which no record type descriptor declares. The
+// assignment sets them before it validates its right-hand side and clears them, with nil, after.
+func SetPatternImplied(cx Context, stmt *ast.BLangDestructuringAssignment, constructors map[*ast.BLangMappingConstructorExpr]struct{}) {
+	fc, ok := innermostFunction(cx)
+	if !ok {
+		// Sanity check: a destructuring assignment is a statement, so a function context encloses it.
+		cx.InternalErr("destructuring assignment outside a function", stmt.GetPosition())
+		return
+	}
+	fc.patternImplied = constructors
+}
+
+// PatternImplied reports whether e is one of the constructors SetPatternImplied set.
+func PatternImplied(cx Context, e *ast.BLangMappingConstructorExpr) bool {
+	fc, ok := innermostFunction(cx)
+	if !ok {
+		return false
+	}
+	_, marked := fc.patternImplied[e]
+	return marked
+}

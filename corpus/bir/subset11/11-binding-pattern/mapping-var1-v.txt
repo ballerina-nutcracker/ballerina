@@ -1,0 +1,37 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad name
+    %2 = ConstantLoad Ada
+    %3 = ConstantLoad age
+    %4 = ConstantLoad 36
+    %5 = ConstantLoad address
+    %6 = ConstantLoad city
+    %7 = ConstantLoad London
+    %8 = ConstantLoad zip
+    %9 = ConstantLoad 1
+    %10 = newMap {| city: string, zip: int, never... |}{%6=%7, %8=%9}
+    %11 = newMap {| address: {| city: string, zip: int, never... |}, age: int, name: string, never... |}{%1=%2, %3=%4, %5=%10}
+    p = %11;
+    $bp$0 = p;
+    %15 = ConstantLoad name
+    %14 = $bp$0[%15];
+    name = %14;
+    %18 = ConstantLoad age
+    %17 = $bp$0[%18];
+    years = %17;
+    %21 = ConstantLoad address
+    %20 = $bp$0[%21];
+    $desugar$0 = %20;
+    %24 = ConstantLoad city
+    %23 = $desugar$0[%24];
+    city = %23;
+    %26 = ConstantLoad  
+    %27 = years;
+    %28 = ConstantLoad  
+    %29 = println(name,%26,%27,%28,city) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
