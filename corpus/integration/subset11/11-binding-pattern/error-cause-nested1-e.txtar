@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type 'nil|error'
+  --> error-cause-nested1-e.bal:21:18
+   |
+21 |     var error(m, error(cm)) = e; // @error
+   |                  ^^^^^^^^^

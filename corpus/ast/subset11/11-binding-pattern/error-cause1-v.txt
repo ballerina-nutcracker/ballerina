@@ -1,0 +1,39 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:34)
+        (variable (position 20:5 20:34) inner (position 20:11 20:16) (type
+          (error-type (position 20:5 20:10))) (expr
+          (error-constructor-expr (position 20:19 20:33) (
+            (literal (position 20:25 20:32) inner))))))
+      (var-def (position 21:5 21:43)
+        (variable (position 21:5 21:43) wrapped (position 21:11 21:18) (type
+          (error-type (position 21:5 21:10))) (expr
+          (error-constructor-expr (position 21:21 21:42) (
+            (literal (position 21:27 21:34) outer)
+            (simple-var-ref (position 21:36 21:41) inner (position 21:36 21:41)))))))
+      (var-def (position 22:5 22:31)
+        (variable (position 22:5 22:31) $bp$0 (position 22:9 22:20) (expr
+          (simple-var-ref (position 22:23 22:30) wrapped (position 22:23 22:30))))
+        (error-binding-pattern (position 22:9 22:20)
+          (capture-binding-pattern (position 22:15 22:16)
+            (variable (position 22:15 22:16) m (position 22:15 22:16)))
+          (capture-binding-pattern (position 22:18 22:19)
+            (variable (position 22:18 22:19) c (position 22:18 22:19)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) m (position 23:16 23:17)))))
+      (expression-stmt (position 24:5 24:53)
+        (invocation (position 24:5 24:52) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (ternary-expr (position 24:16 24:51)
+            (group-expr (position 24:16 24:28)
+              (type-test-expr is (position 24:17 24:27)
+                (simple-var-ref (position 24:17 24:18) c (position 24:17 24:18))
+                (error-type (position 24:22 24:27))))
+            (invocation (position 24:31 24:42) message (position 24:33 24:40) expr:
+              (simple-var-ref (position 24:31 24:32) c (position 24:31 24:32)) ())
+            (literal (position 24:45 24:51) none))))))))

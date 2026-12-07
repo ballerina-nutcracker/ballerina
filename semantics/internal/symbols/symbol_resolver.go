@@ -1845,6 +1845,7 @@ func resolveForeach(bs *blockSymbolResolver, n *ast.BLangForeach) bool {
 		ok = defineVariable(resolver, variable, true, iterativeUse) && ok
 		ok = resolveVariableChildren(resolver, variable, variable.Symbol()) && ok
 		if n.VariableDef.Pattern != nil {
+			ok = resolvePatternTypeRefs(resolver, n.VariableDef.Pattern) && ok
 			for _, v := range ast.BindingPatternVariables(n.VariableDef.Pattern) {
 				ok = defineVariable(resolver, v, true, iterativeUse) && ok
 			}
@@ -2355,7 +2356,11 @@ func resolveTopLevelNode(r *compilationUnitSymbolResolver, node ast.TopLevelNode
 	case *ast.BLangFunction:
 		return resolveModuleFunction(r, n)
 	case *ast.BLangVariableDef:
-		return resolveModuleVariable(r, n.Var)
+		ok := resolveModuleVariable(r, n.Var)
+		if n.Pattern != nil {
+			ok = resolvePatternTypeRefs(r, n.Pattern) && ok
+		}
+		return ok
 	case *ast.BLangTypeDefinition:
 		return resolveTypeDefinition(r, n)
 	case *ast.BLangAnnotation:
@@ -2553,6 +2558,7 @@ func resolveLExpr(r *blockSymbolResolver, lexpr ast.LExpr) bool {
 // be distinct.
 func resolveDestructuringAssignment(r *blockSymbolResolver, n *ast.BLangDestructuringAssignment) bool {
 	ok := resolveExpr(r, n.Expr)
+	ok = resolvePatternTypeRefs(r, n.Pattern) && ok
 	assigned := make(map[model.SymbolRef]bool)
 	for _, ref := range ast.BindingPatternRefs(n.Pattern) {
 		if !resolveExpr(r, ref) {
@@ -2659,9 +2665,19 @@ func resolveVariableDef(r *blockSymbolResolver, n *ast.BLangVariableDef, use bin
 	ok := defineVariable(r, variable, variable.IsFinal(), use)
 	ok = resolveVariableChildren(r, variable, variable.Symbol()) && ok
 	if n.Pattern != nil {
+		ok = resolvePatternTypeRefs(r, n.Pattern) && ok
 		for _, v := range ast.BindingPatternVariables(n.Pattern) {
 			ok = defineVariable(r, v, v.IsFinal(), use) && ok
 		}
+	}
+	return ok
+}
+
+// resolvePatternTypeRefs resolves the type references of the error patterns in p.
+func resolvePatternTypeRefs(r symbolResolver, p ast.BindingPatternNode) bool {
+	ok := true
+	for _, typeRef := range ast.BindingPatternTypeRefs(p) {
+		ok = resolveUserDefinedType(r, typeRef) && ok
 	}
 	return ok
 }

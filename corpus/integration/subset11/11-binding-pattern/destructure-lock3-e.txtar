@@ -1,0 +1,31 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> destructure-lock3-e.bal:38:16
+   |
+38 |         {a, ...rest} = {a: 1, b: 2}; // @error rest pattern to a variable outside the lock
+   |                ^^^^
+
+error[SEMANTIC_ERROR]: assignment in a lock statement to a target defined outside the lock must use a plain variable name on the left-hand side
+  --> destructure-lock3-e.bal:28:9
+   |
+28 |         {a, b} = {a: 1, b: 2}; // @error mapping pattern to variables outside the lock
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: assignment in a lock statement to a target defined outside the lock must use a plain variable name on the left-hand side
+  --> destructure-lock3-e.bal:38:9
+   |
+38 |         {a, ...rest} = {a: 1, b: 2}; // @error rest pattern to a variable outside the lock
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: assignment in a lock statement to a target defined outside the lock must use a plain variable name on the left-hand side
+  --> destructure-lock3-e.bal:49:9
+   |
+49 |         error(m, code = c) = e; // @error error pattern to variables outside the lock
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: assignment in a lock statement to a target defined outside the lock must use a plain variable name on the left-hand side
+  --> destructure-lock3-e.bal:59:9
+   |
+59 |         [y, x] = [1, 2]; // @error one capture refers to a variable outside the lock
+   |         ^^^^^^^^^^^^^^^^
