@@ -334,6 +334,8 @@ func walkContinue(cx *functionContext, stmt *ast.BLangContinue) desugaredNode[as
 func visitForEach(cx *functionContext, stmt *ast.BLangForeach) desugaredNode[ast.StatementNode] {
 	cx.pushScope(stmt.Scope())
 	defer cx.popScope()
+	// Each lowering puts the loop variable definition first in the new body and walks the body, so a binding pattern
+	// on the loop variable is bound right after it in every iteration.
 	if isRangeExpr(stmt.Collection) {
 		rangeExpr := stmt.Collection.(*ast.BLangBinaryExpr)
 		return desugarForEachOnRange(cx, rangeExpr, stmt.VariableDef, &stmt.Body, stmt.Scope())
