@@ -1,0 +1,53 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad f
+    %2 = ConstantLoad a
+    %3 = ConstantLoad 3
+    %4 = newMap mapping{%2=%3}
+    %5 = newError error<error&readonly&{| a: int, never... |}>(%1, %4)
+    f = %5;
+    %7 = ConstantLoad 
+    m = %7;
+    %9 = ConstantLoad 0
+    x = %9;
+    $desugar$0 = f;
+    %12 = message($desugar$0) -> bb1;
+  }
+  bb1 {
+    m = %12;
+    %13 = errorDetail($desugar$0) -> bb2;
+  }
+  bb2 {
+    $desugar$1 = %13;
+    %16 = ConstantLoad a
+    %15 = $desugar$1[%16];
+    x = %15;
+    %17 = x;
+    %18 = println(m,%17) -> bb3;
+  }
+  bb3 {
+    %19 = ConstantLoad e
+    %20 = ConstantLoad a
+    %21 = ConstantLoad 4
+    %22 = newMap mapping{%20=%21}
+    %23 = newError error<readonly&{| a: int, never... |}>(%19, %22)
+    $desugar$2 = %23;
+    %25 = message($desugar$2) -> bb4;
+  }
+  bb4 {
+    m = %25;
+    %26 = errorDetail($desugar$2) -> bb5;
+  }
+  bb5 {
+    $desugar$3 = %26;
+    %29 = ConstantLoad a
+    %28 = $desugar$3[%29];
+    x = %28;
+    %30 = x;
+    %31 = println(m,%30) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}

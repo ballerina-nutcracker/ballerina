@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: binding pattern not allowed
+  --> error-arg-order1-e.bal:20:28
+   |
+20 |     var error(m, code = c, d) = e; // @error
+   |                            ^
+
+error[SYNTAX_ERROR]: binding pattern not allowed
+  --> error-arg-order1-e.bal:21:18
+   |
+21 |     var error(m, [a, b]) = e; // @error
+   |                  ^
+
+error[SYNTAX_ERROR]: binding pattern not allowed
+  --> error-arg-order1-e.bal:22:15
+   |
+22 |     var error([a]) = e; // @error
+   |               ^

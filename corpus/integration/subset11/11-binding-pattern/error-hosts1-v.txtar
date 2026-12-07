@@ -1,0 +1,8 @@
+-- stdout --
+11
+2
+f3
+4
+true
+["xx3","yy5"]
+-- stderr --

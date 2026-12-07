@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected error<readonly&{| b: anydata, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}>, got error<readonly&{| a: int, anydata... |}>
+  --> destructure-error-detail-open1-e.bal:22:23
+   |
+22 |     error(m, b = x) = e; // @error
+   |                       ^

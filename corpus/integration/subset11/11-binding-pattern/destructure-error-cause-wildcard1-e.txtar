@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type 'nil|error'
+  --> destructure-error-cause-wildcard1-e.bal:21:14
+   |
+21 |     error(_, _, a = x) = e; // @error
+   |              ^

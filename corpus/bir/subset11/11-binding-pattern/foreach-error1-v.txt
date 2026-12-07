@@ -1,0 +1,76 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad a
+    %2 = ConstantLoad code
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad canRetry
+    %5 = ConstantLoad true
+    %6 = newMap mapping{%2=%3, %4=%5}
+    %7 = newError error<error&readonly&{| canRetry: boolean, code: int, never... |}>(%1, %6)
+    %8 = ConstantLoad b
+    %9 = ConstantLoad code
+    %10 = ConstantLoad 2
+    %11 = ConstantLoad canRetry
+    %12 = ConstantLoad false
+    %13 = newMap mapping{%9=%10, %11=%12}
+    %14 = newError error<error&readonly&{| canRetry: boolean, code: int, never... |}>(%8, %13)
+    %15 = ConstantLoad 2
+    %16 = newArray [error<error&readonly&{| canRetry: boolean, code: int, never... |}>...][%15]{%7, %14}
+    errs = %16;
+    %18 = ConstantLoad 0
+    %19 = newArray [string...][%18]{}
+    seen = %19;
+    $desugar$0 = errs;
+    %22 = ConstantLoad 0
+    $desugar$1 = %22;
+    %24 = length($desugar$0) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %24;
+    GOTO bb2;
+  }
+  bb2 {
+    %27 = $desugar$1;
+    %28 = $desugar$2;
+    %26 = < %27 %28;
+    %26 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 17
+    %0 = (1, $desugar$0)[(1, $desugar$1)];
+    $bp$0 = %0;
+    %2 = message($bp$0) -> bb5;
+  }
+  bb4 {
+    %29 = println(seen) -> bb9;
+  }
+  bb5 {
+    m = %2;
+    %4 = errorDetail($bp$0) -> bb6;
+  }
+  bb6 {
+    $desugar$3 = %4;
+    %7 = ConstantLoad code
+    %6 = $desugar$3[%7];
+    c = %6;
+    %10 = c;
+    %11 = toString(%10) -> bb7;
+  }
+  bb7 {
+    %9 = + m %11;
+    %12 = push((1, seen),%9) -> bb8;
+  }
+  bb8 {
+    %14 = (1, $desugar$1);
+    %15 = ConstantLoad 1
+    %16 = %15;
+    %13 = + %14 %16;
+    (1, $desugar$1) = %13;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb9 {
+    return;
+  }
+}

@@ -68,35 +68,18 @@ type (
 		Pattern   BindingPatternNode
 	}
 
+	// BLangErrorBindingPattern matches an error whose message matches Message, whose cause matches Cause, if
+	// present, and whose detail has each field of Fields, whose value matches the field's pattern. With TypeRef the
+	// error must also belong to that type. Message is a wildcard when the pattern has no message.
 	BLangErrorBindingPattern struct {
 		bLangBindingPatternBase
-		ErrorTypeReference         *BLangUserDefinedType
-		ErrorMessageBindingPattern *BLangErrorMessageBindingPattern
-		ErrorCauseBindingPattern   *BLangErrorCauseBindingPattern
-		ErrorFieldBindingPatterns  *BLangErrorFieldBindingPatterns
+		TypeRef *BLangUserDefinedType
+		Message BindingPatternNode
+		Cause   BindingPatternNode
+		Fields  []*BLangNamedArgBindingPattern
 	}
 
-	BLangErrorMessageBindingPattern struct {
-		bLangBindingPatternBase
-		SimpleBindingPattern *BLangSimpleBindingPattern
-	}
-	BLangErrorCauseBindingPattern struct {
-		bLangBindingPatternBase
-		SimpleBindingPattern *BLangSimpleBindingPattern
-		ErrorBindingPattern  *BLangErrorBindingPattern
-	}
-
-	BLangErrorFieldBindingPatterns struct {
-		bLangBindingPatternBase
-		NamedArgBindingPatterns []BLangNamedArgBindingPattern
-		RestBindingPattern      *BLangRestBindingPattern
-	}
-	BLangSimpleBindingPattern struct {
-		bLangBindingPatternBase
-		CaptureBindingPattern  *BLangCaptureBindingPattern
-		WildCardBindingPattern *BLangWildCardBindingPattern
-	}
-
+	// BLangNamedArgBindingPattern matches the value of detail field ArgName of an error against BindingPattern.
 	BLangNamedArgBindingPattern struct {
 		bLangBindingPatternBase
 		ArgName        *BLangIdentifier
@@ -144,6 +127,13 @@ func BindingPatternRefs(p BindingPatternNode) []*BLangVarRef {
 	return collector.refs
 }
 
+// BindingPatternTypeRefs returns the error type references of the error patterns in p, in source order.
+func BindingPatternTypeRefs(p BindingPatternNode) []*BLangUserDefinedType {
+	var collector patternVariableCollector
+	Walk(&collector, p.(BLangNode))
+	return collector.typeRefs
+}
+
 // Variables returns the variables d declares: Var, followed by the variables of Pattern, if any, in source order.
 func (d *BLangVariableDef) Variables() []*BLangVariable {
 	if d.Pattern == nil {
@@ -153,8 +143,9 @@ func (d *BLangVariableDef) Variables() []*BLangVariable {
 }
 
 type patternVariableCollector struct {
-	vars []*BLangVariable
-	refs []*BLangVarRef
+	vars     []*BLangVariable
+	refs     []*BLangVarRef
+	typeRefs []*BLangUserDefinedType
 }
 
 func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
@@ -165,6 +156,10 @@ func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
 	case *BLangRestBindingPattern:
 		c.add(node.Var, node.Ref)
 		return nil
+	case *BLangErrorBindingPattern:
+		if node.TypeRef != nil {
+			c.typeRefs = append(c.typeRefs, node.TypeRef)
+		}
 	}
 	return c
 }
@@ -184,7 +179,7 @@ var (
 	_ BindingPatternNode = &BLangListBindingPattern{}
 	_ BindingPatternNode = &BLangMappingBindingPattern{}
 	_ BindingPatternNode = &BLangWildCardBindingPattern{}
-	_ BindingPatternNode = &BLangErrorMessageBindingPattern{}
+	_ BindingPatternNode = &BLangErrorBindingPattern{}
 	_ BindingPatternNode = &BLangRestBindingPattern{}
 )
 
@@ -194,66 +189,10 @@ var (
 	_ BLangNode = &BLangMappingBindingPattern{}
 	_ BLangNode = &BLangFieldBindingPattern{}
 	_ BLangNode = &BLangErrorBindingPattern{}
-	_ BLangNode = &BLangErrorMessageBindingPattern{}
-	_ BLangNode = &BLangErrorCauseBindingPattern{}
-	_ BLangNode = &BLangErrorFieldBindingPatterns{}
-	_ BLangNode = &BLangSimpleBindingPattern{}
 	_ BLangNode = &BLangNamedArgBindingPattern{}
 	_ BLangNode = &BLangRestBindingPattern{}
 	_ BLangNode = &BLangWildCardBindingPattern{}
 )
-
-func (b *BLangErrorBindingPattern) GetErrorTypeReference() *BLangUserDefinedType {
-	return b.ErrorTypeReference
-}
-
-func (b *BLangErrorBindingPattern) GetErrorMessageBindingPatternNode() *BLangErrorMessageBindingPattern {
-	return b.ErrorMessageBindingPattern
-}
-
-func (b *BLangErrorBindingPattern) GetErrorCauseBindingPatternNode() *BLangErrorCauseBindingPattern {
-	return b.ErrorCauseBindingPattern
-}
-
-func (b *BLangErrorBindingPattern) GetErrorFieldBindingPatternsNode() *BLangErrorFieldBindingPatterns {
-	return b.ErrorFieldBindingPatterns
-}
-
-func (b *BLangErrorMessageBindingPattern) GetSimpleBindingPattern() *BLangSimpleBindingPattern {
-	return b.SimpleBindingPattern
-}
-
-func (b *BLangErrorCauseBindingPattern) GetSimpleBindingPattern() *BLangSimpleBindingPattern {
-	return b.SimpleBindingPattern
-}
-
-func (b *BLangErrorCauseBindingPattern) GetErrorBindingPatternNode() *BLangErrorBindingPattern {
-	return b.ErrorBindingPattern
-}
-
-func (b *BLangSimpleBindingPattern) GetCaptureBindingPattern() *BLangCaptureBindingPattern {
-	return b.CaptureBindingPattern
-}
-
-func (b *BLangSimpleBindingPattern) GetWildCardBindingPattern() *BLangWildCardBindingPattern {
-	return b.WildCardBindingPattern
-}
-
-func (b *BLangErrorFieldBindingPatterns) GetNamedArgBindingPatterns() []BLangNamedArgBindingPattern {
-	return b.NamedArgBindingPatterns
-}
-
-func (b *BLangErrorFieldBindingPatterns) GetRestBindingPattern() *BLangRestBindingPattern {
-	return b.RestBindingPattern
-}
-
-func (b *BLangNamedArgBindingPattern) GetIdentifier() *BLangIdentifier {
-	return b.ArgName
-}
-
-func (b *BLangNamedArgBindingPattern) GetBindingPattern() BindingPatternNode {
-	return b.BindingPattern
-}
 
 func (*BLangWildCardBindingPattern) actionOrExpression() {}
 func (*BLangWildCardBindingPattern) expressionNode()     {}

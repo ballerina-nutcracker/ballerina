@@ -167,6 +167,10 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printMappingBindingPattern(t)
 	case *BLangFieldBindingPattern:
 		p.printFieldBindingPattern(t)
+	case *BLangErrorBindingPattern:
+		p.printErrorBindingPattern(t)
+	case *BLangNamedArgBindingPattern:
+		p.printNamedArgBindingPattern(t)
 	case *BLangRestBindingPattern:
 		p.printRestBindingPattern(t)
 	case *BLangDestructuringAssignment:
@@ -1872,6 +1876,34 @@ func (p *PrettyPrinter) printFieldBindingPattern(node *BLangFieldBindingPattern)
 	p.printIdentifier(&node.FieldName)
 	p.indentLevel++
 	p.PrintInner(node.Pattern.(BLangNode))
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printErrorBindingPattern(node *BLangErrorBindingPattern) {
+	p.StartNode()
+	p.PrintString("error-binding-pattern")
+	p.indentLevel++
+	if node.TypeRef != nil {
+		p.PrintInner(node.TypeRef)
+	}
+	p.PrintInner(node.Message.(BLangNode))
+	if node.Cause != nil {
+		p.PrintInner(node.Cause.(BLangNode))
+	}
+	for _, field := range node.Fields {
+		p.PrintInner(field)
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printNamedArgBindingPattern(node *BLangNamedArgBindingPattern) {
+	p.StartNode()
+	p.PrintString("named-arg-binding-pattern")
+	p.printIdentifier(node.ArgName)
+	p.indentLevel++
+	p.PrintInner(node.BindingPattern.(BLangNode))
 	p.indentLevel--
 	p.EndNode()
 }

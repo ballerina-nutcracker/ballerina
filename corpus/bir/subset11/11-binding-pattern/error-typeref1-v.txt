@@ -1,0 +1,31 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad save failed
+    %2 = ConstantLoad code
+    %3 = ConstantLoad 500
+    %4 = ConstantLoad canRetry
+    %5 = ConstantLoad false
+    %6 = newMap mapping{%2=%3, %4=%5}
+    %7 = newError error<error&readonly&{| canRetry: boolean, code: int, never... |}>(%1, %6)
+    failure = %7;
+    $bp$0 = failure;
+    %10 = message($bp$0) -> bb1;
+  }
+  bb1 {
+    msg = %10;
+    %12 = errorDetail($bp$0) -> bb2;
+  }
+  bb2 {
+    $desugar$0 = %12;
+    %15 = ConstantLoad canRetry
+    %14 = $desugar$0[%15];
+    again = %14;
+    %17 = ConstantLoad  
+    %18 = again;
+    %19 = println(msg,%17,%18) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}

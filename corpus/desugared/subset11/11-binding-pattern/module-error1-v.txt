@@ -1,0 +1,49 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) error (position unknown) (as lang.error (position <built-in>)))
+  (var-def (position 24:1 24:98)
+    (variable (position 24:1 24:98) $bp$0 (position 24:11 24:44)))
+  (var-def (position 24:27 24:30)
+    (variable (position 24:27 24:30) msg (position 24:27 24:30)))
+  (var-def (position 24:39 24:43)
+    (variable (position 24:39 24:43) code (position 24:39 24:43)))
+  (type-definition (position 19:1 22:5) SaveError (position 19:6 19:15)
+    (error-type (position 19:25 22:4)
+      (record-type (position 19:31 22:3)
+        (field (position 20:5 20:14) code
+          (value-type (position 20:5 20:8) int))
+        (field (position 21:5 21:22) canRetry
+          (value-type (position 21:5 21:12) boolean)))))
+  (function (position 24:47 24:97) init (position <built-in>) () ()
+    (block-function-body (position 24:47 24:97)
+      (assignment (position 24:47 24:97)
+        (simple-var-ref (position 24:47 24:97) $bp$0 (position 24:11 24:44))
+        (error-constructor-expr (position 24:47 24:97)
+          (user-defined-type (position 24:53 24:62) SaveError (position 24:53 24:62)) (
+          (literal (position 24:63 24:69) boot)) (
+          (named-arg (position 24:71 24:79) code (position 24:71 24:75)
+            (literal (position 24:78 24:79) 3))
+          (named-arg (position 24:81 24:96) canRetry (position 24:81 24:89)
+            (literal (position 24:92 24:96) true)))))
+      (assignment (position 24:27 24:30)
+        (simple-var-ref (position unknown) msg (position 24:27 24:30))
+        (invocation (position 24:27 24:30) lang.error (position <built-in>) message (position <built-in>) (
+          (simple-var-ref (position 24:27 24:30) $bp$0 (position 24:11 24:44)))))
+      (var-def (position 24:11 24:44)
+        (variable (position 24:11 24:44) $desugar$0 (position <built-in>) (expr
+          (invocation (position 24:11 24:44) lang.__internal (position <built-in>) errorDetail (position <built-in>) (
+            (simple-var-ref (position 24:11 24:44) $bp$0 (position 24:11 24:44)))))))
+      (assignment (position 24:39 24:43)
+        (simple-var-ref (position unknown) code (position 24:39 24:43))
+        (index-based-access (position 24:32 24:43)
+          (simple-var-ref (position 24:32 24:43) $desugar$0 (position <built-in>))
+          (literal (position 24:32 24:43) code)))))
+  (function (position 26:1 28:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 28:2)
+      (expression-stmt (position 27:5 27:27)
+        (invocation (position 27:5 27:26) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:19) msg (position 27:16 27:19))
+          (simple-var-ref (position 27:21 27:25) code (position 27:21 27:25))))))))

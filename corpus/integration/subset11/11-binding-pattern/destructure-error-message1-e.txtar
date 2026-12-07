@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: binding pattern not allowed
+  --> destructure-error-message1-e.bal:19:12
+   |
+19 |     [error(error(m))] = [e]; // @error
+   |            ^^^^^^^^

@@ -1,0 +1,29 @@
+(main
+  (bb0 () ()
+    (var-def (position 25:5 25:86)
+      (variable (position 25:5 25:86) failure (position 25:15 25:22) (type
+        (user-defined-type (position 25:5 25:14) SaveError (position 25:5 25:14))) (expr
+        (error-constructor-expr (position 25:25 25:85)
+          (user-defined-type (position 25:31 25:40) SaveError (position 25:31 25:40)) (
+          (literal (position 25:41 25:54) save failed)) (
+          (named-arg (position 25:56 25:66) code (position 25:56 25:60)
+            (literal (position 25:63 25:66) 500))
+          (named-arg (position 25:68 25:84) canRetry (position 25:68 25:76)
+            (literal (position 25:79 25:84) false)))))))
+    (var-def (position 26:5 26:58)
+      (variable (position 26:5 26:58) $bp$0 (position 26:9 26:47) (expr
+        (simple-var-ref (position 26:50 26:57) failure (position 26:50 26:57))))
+      (error-binding-pattern (position 26:9 26:47)
+        (user-defined-type (position 26:15 26:24) SaveError (position 26:15 26:24))
+        (capture-binding-pattern (position 26:25 26:28)
+          (variable (position 26:25 26:28) msg (position 26:25 26:28)))
+        (named-arg-binding-pattern (position 26:30 26:46) canRetry (position 26:30 26:38)
+          (capture-binding-pattern (position 26:41 26:46)
+            (variable (position 26:41 26:46) again (position 26:41 26:46))))))
+    (expression-stmt (position 27:5 27:33)
+      (invocation (position 27:5 27:32) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:19) msg (position 27:16 27:19))
+        (literal (position 27:21 27:24)  )
+        (simple-var-ref (position 27:26 27:31) again (position 27:26 27:31)))))
+  )
+)

@@ -1,0 +1,4 @@
+-- stdout --
+outer
+inner
+-- stderr --
