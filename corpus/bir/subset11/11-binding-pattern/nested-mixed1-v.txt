@@ -1,0 +1,66 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad name
+    %2 = ConstantLoad n
+    %3 = ConstantLoad tags
+    %4 = ConstantLoad a
+    %5 = ConstantLoad b
+    %6 = ConstantLoad c
+    %7 = ConstantLoad 3
+    %8 = newArray [string, string...][%7]{%4, %5, %6}
+    %9 = newMap {| name: string, tags: [string, string...], never... |}{%1=%2, %3=%8}
+    %10 = ConstantLoad bad
+    %11 = ConstantLoad code
+    %12 = ConstantLoad 1
+    %13 = ConstantLoad canRetry
+    %14 = ConstantLoad false
+    %15 = newMap mapping{%11=%12, %13=%14}
+    %16 = newError error<error&readonly&{| canRetry: boolean, code: int, never... |}>(%10, %15)
+    %17 = ConstantLoad 2
+    %18 = newArray [{| name: string, tags: [string, string...], never... |}, error<error&readonly&{| canRetry: boolean, code: int, never... |}>, never...][%17]{%9, %16}
+    t = %18;
+    $bp$0 = t;
+    %22 = ConstantLoad 0
+    %21 = $bp$0[%22];
+    $desugar$0 = %21;
+    %25 = ConstantLoad name
+    %24 = $desugar$0[%25];
+    name = %24;
+    %28 = ConstantLoad tags
+    %27 = $desugar$0[%28];
+    $desugar$1 = %27;
+    %31 = ConstantLoad 0
+    %30 = $desugar$1[%31];
+    first = %30;
+    %33 = ConstantLoad 1
+    %34 = %33;
+    %35 = ConstantLoad typedesc
+    %36 = listRest($desugar$1,%34,%35) -> bb1;
+  }
+  bb1 {
+    more = %36;
+    %39 = ConstantLoad 1
+    %38 = $bp$0[%39];
+    $desugar$2 = %38;
+    %41 = message($desugar$2) -> bb2;
+  }
+  bb2 {
+    msg = %41;
+    %43 = errorDetail($desugar$2) -> bb3;
+  }
+  bb3 {
+    $desugar$3 = %43;
+    %46 = ConstantLoad code
+    %45 = $desugar$3[%46];
+    c = %45;
+    %48 = println(name,first,more) -> bb4;
+  }
+  bb4 {
+    %49 = c;
+    %50 = println(msg,%49) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

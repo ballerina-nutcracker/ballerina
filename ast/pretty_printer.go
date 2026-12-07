@@ -1894,6 +1894,9 @@ func (p *PrettyPrinter) printErrorBindingPattern(node *BLangErrorBindingPattern)
 	for _, field := range node.Fields {
 		p.PrintInner(field)
 	}
+	if node.Rest != nil {
+		p.PrintInner(node.Rest)
+	}
 	p.indentLevel--
 	p.EndNode()
 }
