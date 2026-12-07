@@ -8,9 +8,10 @@
   (annotation (position 26:1 26:35) codeAnnot (position 26:17 26:26)
     (user-defined-type (position 26:12 26:16) Code (position 26:12 26:16))
     (attach-point type))
-  (variable (position 28:1 28:22) runtimeCode (position 28:5 28:16) (type
-    (value-type (position 28:1 28:4) int)) (expr
-    (literal (position 28:19 28:21) 77)))
+  (var-def (position 28:1 28:22)
+    (variable (position 28:1 28:22) runtimeCode (position 28:5 28:16) (type
+      (value-type (position 28:1 28:4) int)) (expr
+      (literal (position 28:19 28:21) 77))))
   (type-definition (position 30:1 31:29) RuntimeAnnotTarget (position 31:6 31:24)
     (annotation-attachment (position 30:1 30:32) codeAnnot (position 30:2 30:11)
       (mapping-constructor-expr (position 30:12 30:32)

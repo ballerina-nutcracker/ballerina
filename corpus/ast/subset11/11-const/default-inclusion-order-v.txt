@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:22) A (position 19:15 19:16) (
-    (user-defined-type (position 19:7 19:14) Derived (position 19:7 19:14))) (
-    (mapping-constructor-expr (position 19:19 19:21))))
+  (var-def (position 19:1 19:22)
+    (const (position 19:1 19:22) A (position 19:15 19:16) (
+      (user-defined-type (position 19:7 19:14) Derived (position 19:7 19:14))) (
+      (mapping-constructor-expr (position 19:19 19:21)))))
   (type-definition (position 21:1 24:4) Derived (position 21:6 21:13)
     (record-type (position 21:14 24:3)
       (user-defined-type (position 22:6 22:10) Base (position 22:6 22:10))
@@ -17,9 +18,10 @@
       (field (position 27:5 27:15) x
         (value-type (position 27:5 27:8) int)
         (simple-var-ref (position 27:13 27:14) Z (position 27:13 27:14)))))
-  (const (position 30:1 30:17) Z (position 30:11 30:12) (
-    (value-type (position 30:7 30:10) int)) (
-    (literal (position 30:15 30:16) 1)))
+  (var-def (position 30:1 30:17)
+    (const (position 30:1 30:17) Z (position 30:11 30:12) (
+      (value-type (position 30:7 30:10) int)) (
+      (literal (position 30:15 30:16) 1))))
   (function (position 32:1 36:2) main (position 32:17 32:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

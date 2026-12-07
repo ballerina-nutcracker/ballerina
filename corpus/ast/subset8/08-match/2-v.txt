@@ -17,12 +17,15 @@
       (expression-stmt (position 24:5 24:13)
         (invocation (position 24:5 24:12) foo (position 24:5 24:8) (
           (literal (position 24:9 24:11) 17))))))
-  (const (position 27:1 27:16) ZERO (position 27:7 27:11) () (
-    (literal (position 27:14 27:15) 0)))
-  (const (position 28:1 28:15) ONE (position 28:7 28:10) () (
-    (literal (position 28:13 28:14) 1)))
-  (const (position 29:1 29:15) TWO (position 29:7 29:10) () (
-    (literal (position 29:13 29:14) 2)))
+  (var-def (position 27:1 27:16)
+    (const (position 27:1 27:16) ZERO (position 27:7 27:11) () (
+      (literal (position 27:14 27:15) 0))))
+  (var-def (position 28:1 28:15)
+    (const (position 28:1 28:15) ONE (position 28:7 28:10) () (
+      (literal (position 28:13 28:14) 1))))
+  (var-def (position 29:1 29:15)
+    (const (position 29:1 29:15) TWO (position 29:7 29:10) () (
+      (literal (position 29:13 29:14) 2))))
   (function (position 31:1 46:2) foo (position 31:10 31:13) (
     (variable (position 31:14 31:19) v (position 31:18 31:19) (type
       (value-type (position 31:14 31:17) int)))) (

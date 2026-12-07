@@ -21,9 +21,10 @@ function valid() {}
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable (position 1:1 18:1) (bad-identifier) (position 17:14 17:14) (type
-    (value-type (position 17:10 17:14) int)) (expr
-    (literal (position 17:16 17:17) 1)))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) (bad-identifier) (position 17:14 17:14) (type
+      (value-type (position 17:10 17:14) int)) (expr
+      (literal (position 17:16 17:17) 1))))
   (annotation (position 18:1 19:1) (bad-identifier) (position 18:12 18:12)
     (attach-point function))
   (function (position 19:1 20:1) valid (position 19:10 19:15) () (

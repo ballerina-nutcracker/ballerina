@@ -34,14 +34,16 @@ function valid() {}
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable (position 1:1 18:1) x (position 17:5 17:7) (type
-    (value-type (position 1:1 17:5) int)) (expr
-    (binary-expr (position 17:9 17:14) +
-      (literal (position 17:9 17:11) 1)
-      (literal (position 17:13 17:14) 2))))
-  (const (position 18:1 19:1) y (position 18:11 18:13) (
-    (value-type (position 18:7 18:11) int)) (
-    (literal (position 18:15 18:16) 3)))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) x (position 17:5 17:7) (type
+      (value-type (position 1:1 17:5) int)) (expr
+      (binary-expr (position 17:9 17:14) +
+        (literal (position 17:9 17:11) 1)
+        (literal (position 17:13 17:14) 2)))))
+  (var-def (position 18:1 19:1)
+    (const (position 18:1 19:1) y (position 18:11 18:13) (
+      (value-type (position 18:7 18:11) int)) (
+      (literal (position 18:15 18:16) 3))))
   (type-definition (position 19:1 20:1) A (position 19:6 19:8)
     (user-defined-type (position 19:8 19:16) mod (position 19:8 19:11) Name (position 19:12 19:16)))
   (function (position 20:1 24:1) foo (position 21:10 21:13) (

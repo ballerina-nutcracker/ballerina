@@ -1,25 +1,30 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:12) x (position 19:6 19:7) (type
-    (union-type (position 19:1 19:5)
-      (value-type (position 19:1 19:4) int)
-      (value-type (position 19:4 19:5) null))))
-  (variable (position 20:1 20:13) y (position 20:6 20:7) (type
-    (union-type (position 20:1 20:5)
-      (value-type (position 20:1 20:4) int)
-      (value-type (position 20:4 20:5) null))))
-  (variable (position 22:1 22:17) a (position 22:6 22:7) (type
-    (union-type (position 22:1 22:5)
-      (value-type (position 22:1 22:4) int)
-      (value-type (position 22:4 22:5) null))))
-  (variable (position 23:1 23:17) b (position 23:6 23:7) (type
-    (union-type (position 23:1 23:5)
-      (value-type (position 23:1 23:4) int)
-      (value-type (position 23:4 23:5) null))))
-  (variable (position 24:1 24:18) c (position 24:6 24:7) (type
-    (union-type (position 24:1 24:5)
-      (value-type (position 24:1 24:4) int)
-      (value-type (position 24:4 24:5) null))))
+  (var-def (position 19:1 19:12)
+    (variable (position 19:1 19:12) x (position 19:6 19:7) (type
+      (union-type (position 19:1 19:5)
+        (value-type (position 19:1 19:4) int)
+        (value-type (position 19:4 19:5) null)))))
+  (var-def (position 20:1 20:13)
+    (variable (position 20:1 20:13) y (position 20:6 20:7) (type
+      (union-type (position 20:1 20:5)
+        (value-type (position 20:1 20:4) int)
+        (value-type (position 20:4 20:5) null)))))
+  (var-def (position 22:1 22:17)
+    (variable (position 22:1 22:17) a (position 22:6 22:7) (type
+      (union-type (position 22:1 22:5)
+        (value-type (position 22:1 22:4) int)
+        (value-type (position 22:4 22:5) null)))))
+  (var-def (position 23:1 23:17)
+    (variable (position 23:1 23:17) b (position 23:6 23:7) (type
+      (union-type (position 23:1 23:5)
+        (value-type (position 23:1 23:4) int)
+        (value-type (position 23:4 23:5) null)))))
+  (var-def (position 24:1 24:18)
+    (variable (position 24:1 24:18) c (position 24:6 24:7) (type
+      (union-type (position 24:1 24:5)
+        (value-type (position 24:1 24:4) int)
+        (value-type (position 24:4 24:5) null)))))
   (function (position 19:10 19:11) init (position <built-in>) () ()
     (block-function-body (position 19:10 19:11)
       (assignment (position 19:10 19:11)

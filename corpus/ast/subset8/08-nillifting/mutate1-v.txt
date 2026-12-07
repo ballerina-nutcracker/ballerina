@@ -1,16 +1,18 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:17) number (position 19:6 19:12) (type
-    (union-type (position 19:1 19:5)
-      (value-type (position 19:1 19:4) int)
-      (value-type (position 19:4 19:5) null))) (expr
-    (literal (position 19:15 19:16) 1)))
-  (variable (position 20:1 20:20) text (position 20:9 20:13) (type
-    (union-type (position 20:1 20:8)
-      (value-type (position 20:1 20:7) string)
-      (value-type (position 20:7 20:8) null))) (expr
-    (literal (position 20:16 20:19) a)))
+  (var-def (position 19:1 19:17)
+    (variable (position 19:1 19:17) number (position 19:6 19:12) (type
+      (union-type (position 19:1 19:5)
+        (value-type (position 19:1 19:4) int)
+        (value-type (position 19:4 19:5) null))) (expr
+      (literal (position 19:15 19:16) 1))))
+  (var-def (position 20:1 20:20)
+    (variable (position 20:1 20:20) text (position 20:9 20:13) (type
+      (union-type (position 20:1 20:8)
+        (value-type (position 20:1 20:7) string)
+        (value-type (position 20:7 20:8) null))) (expr
+      (literal (position 20:16 20:19) a))))
   (function (position 22:1 25:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

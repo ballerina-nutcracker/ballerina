@@ -6,13 +6,14 @@
       (member (position 18:11 18:14)
         (value-type (position 18:11 18:14) int)) (rest
         (value-type (position 18:16 18:19) int))))
-  (const (position 20:1 20:25) A (position 20:18 20:19) (
-    (tuple-type (position 20:7 20:17)
-      (member (position 20:8 20:11)
-        (user-defined-type (position 20:8 20:11) Row (position 20:8 20:11)))
-      (member (position 20:13 20:16)
-        (user-defined-type (position 20:13 20:16) Row (position 20:13 20:16))))) (
-    (list-constructor-expr (position 20:22 20:24))))
+  (var-def (position 20:1 20:25)
+    (const (position 20:1 20:25) A (position 20:18 20:19) (
+      (tuple-type (position 20:7 20:17)
+        (member (position 20:8 20:11)
+          (user-defined-type (position 20:8 20:11) Row (position 20:8 20:11)))
+        (member (position 20:13 20:16)
+          (user-defined-type (position 20:13 20:16) Row (position 20:13 20:16))))) (
+      (list-constructor-expr (position 20:22 20:24)))))
   (function (position 22:1 28:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

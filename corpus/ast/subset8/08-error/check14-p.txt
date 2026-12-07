@@ -9,10 +9,11 @@
       (return (position 17:5 17:40)
         (error-constructor-expr (position 17:12 17:39) (
           (literal (position 17:18 17:38) module init failed))))))
-  (variable (position 20:1 20:41) moduleValue (position 20:11 20:22) (type
-    (value-type (position 20:7 20:10) int)) (expr
-    (checked-expr (position 20:25 20:40)
-      (invocation (position 20:31 20:40) mayFail (position 20:31 20:38) ()))))
+  (var-def (position 20:1 20:41)
+    (variable (position 20:1 20:41) moduleValue (position 20:11 20:22) (type
+      (value-type (position 20:7 20:10) int)) (expr
+      (checked-expr (position 20:25 20:40)
+        (invocation (position 20:31 20:40) mayFail (position 20:31 20:38) ())))))
   (function (position 22:1 24:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

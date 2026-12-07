@@ -5,8 +5,9 @@
     (record-type (position 19:11 21:3)
       (field (position 20:5 20:17) name
         (value-type (position 20:5 20:11) string))))
-  (const (position 23:1 23:26) NAME (position 23:7 23:11) () (
-    (literal (position 23:14 23:25) fromConst)))
+  (var-def (position 23:1 23:26)
+    (const (position 23:1 23:26) NAME (position 23:7 23:11) () (
+      (literal (position 23:14 23:25) fromConst))))
   (annotation (position 25:1 25:39) Marker (position 25:18 25:24) const
     (attach-point source var))
   (annotation (position 27:1 27:42) Info (position 27:23 27:27) const

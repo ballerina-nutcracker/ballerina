@@ -1,9 +1,10 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 41:1 41:37) f (position 41:13 41:14) (type
-    (union-type (position 41:1 41:12)
-      (user-defined-type (position 41:1 41:6) IntFn (position 41:1 41:6))
-      (user-defined-type (position 41:7 41:12) StrFn (position 41:7 41:12)))))
+  (var-def (position 41:1 41:37)
+    (variable (position 41:1 41:37) f (position 41:13 41:14) (type
+      (union-type (position 41:1 41:12)
+        (user-defined-type (position 41:1 41:6) IntFn (position 41:1 41:6))
+        (user-defined-type (position 41:7 41:12) StrFn (position 41:7 41:12))))))
   (class-definition (position 19:1 28:2) IntFn (position 19:7 19:12)
     (function (position 20:5 23:6) init (position 20:14 20:18) (
       (variable (position 20:19 20:54) callback (position 20:46 20:54) (type

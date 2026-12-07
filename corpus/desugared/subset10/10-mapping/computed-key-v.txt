@@ -1,10 +1,12 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 33:18 33:34) lang (position 33:18 33:34) value (position 33:18 33:34) (as lang.value (position 33:18 33:34)))
-  (variable (position 28:1 28:24) moduleKey (position 28:8 28:17) (type
-    (value-type (position 28:1 28:7) string)))
-  (variable (position 29:1 29:15) calls (position 29:5 29:10) (type
-    (value-type (position 29:1 29:4) int)))
+  (var-def (position 28:1 28:24)
+    (variable (position 28:1 28:24) moduleKey (position 28:8 28:17) (type
+      (value-type (position 28:1 28:7) string))))
+  (var-def (position 29:1 29:15)
+    (variable (position 29:1 29:15) calls (position 29:5 29:10) (type
+      (value-type (position 29:1 29:4) int))))
   (type-definition (position 19:1 21:3) Rec (position 19:6 19:9)
     (record-type (position 19:10 21:2)
       (field (position 20:5 20:12) id

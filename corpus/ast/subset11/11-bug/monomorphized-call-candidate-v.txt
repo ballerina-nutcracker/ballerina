@@ -25,16 +25,17 @@
           (field-based-access (position 33:9 33:17) val (position 33:14 33:17)
             (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
           (simple-var-ref (position 33:20 33:23) val (position 33:20 33:23))))))
-  (variable (position 37:1 37:41) moduleVar (position 37:9 37:18) (type
-    (union-type (position 37:1 37:8)
-      (user-defined-type (position 37:1 37:4) One (position 37:1 37:4))
-      (user-defined-type (position 37:5 37:8) Two (position 37:5 37:8)))) (expr
-    (mapping-constructor-expr (position 37:21 37:40)
-      (key-value (position 37:22 37:39)
-        (key (position 37:22 37:23)
-          (literal (position 37:22 37:23) a))
-        (invocation (position 37:25 37:39) value (position 37:25 37:30) clone (position 37:31 37:36) (
-          (literal (position 37:37 37:38) 1)))))))
+  (var-def (position 37:1 37:41)
+    (variable (position 37:1 37:41) moduleVar (position 37:9 37:18) (type
+      (union-type (position 37:1 37:8)
+        (user-defined-type (position 37:1 37:4) One (position 37:1 37:4))
+        (user-defined-type (position 37:5 37:8) Two (position 37:5 37:8)))) (expr
+      (mapping-constructor-expr (position 37:21 37:40)
+        (key-value (position 37:22 37:39)
+          (key (position 37:22 37:23)
+            (literal (position 37:22 37:23) a))
+          (invocation (position 37:25 37:39) value (position 37:25 37:30) clone (position 37:31 37:36) (
+            (literal (position 37:37 37:38) 1))))))))
   (function (position 39:1 56:2) main (position 39:17 39:21) () (
     (return-type-desc (position 39:32 39:38)
       (union-type (position 39:32 39:38)

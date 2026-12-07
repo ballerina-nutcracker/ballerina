@@ -1,8 +1,9 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable (position 16:1 16:28) lockGuard (position 16:14 16:23) (type
-    (value-type (position 16:10 16:13) int)) (expr
-    (literal (position 16:26 16:27) 0)))
+  (var-def (position 16:1 16:28)
+    (variable (position 16:1 16:28) lockGuard (position 16:14 16:23) (type
+      (value-type (position 16:10 16:13) int)) (expr
+      (literal (position 16:26 16:27) 0))))
   (function (position 18:1 19:2) isolatedWorker (position 18:19 18:33) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

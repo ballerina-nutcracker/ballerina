@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (const (position 18:1 18:22) K (position 18:14 18:15) (
-    (value-type (position 18:7 18:13) string)) (
-    (literal (position 18:18 18:21) x)))
+  (var-def (position 18:1 18:22)
+    (const (position 18:1 18:22) K (position 18:14 18:15) (
+      (value-type (position 18:7 18:13) string)) (
+      (literal (position 18:18 18:21) x))))
   (type-definition (position 20:1 23:4) Inner (position 20:6 20:11)
     (record-type (position 20:12 23:3)
       (field (position 21:5 21:15) x

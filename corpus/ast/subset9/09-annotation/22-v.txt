@@ -33,18 +33,21 @@
   (annotation (position 39:1 39:44) templateInfo (position 39:23 39:35)
     (user-defined-type (position 39:12 39:22) StringInfo (position 39:12 39:22))
     (attach-point type))
-  (variable (position 41:1 41:20) runtimeInt (position 41:5 41:15) (type
-    (value-type (position 41:1 41:4) int)) (expr
-    (literal (position 41:18 41:19) 5)))
-  (variable (position 42:1 42:26) runtimeFloat (position 42:7 42:19) (type
-    (value-type (position 42:1 42:6) float)) (expr
-    (literal (position 42:22 42:25) 6.0)))
-  (variable (position 43:1 43:28) runtimeList (position 43:7 43:18) (type
-    (array-type (position 43:1 43:6)
-      (value-type (position 43:1 43:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 43:21 43:27)
-      (literal (position 43:22 43:23) 7)
-      (literal (position 43:25 43:26) 8))))
+  (var-def (position 41:1 41:20)
+    (variable (position 41:1 41:20) runtimeInt (position 41:5 41:15) (type
+      (value-type (position 41:1 41:4) int)) (expr
+      (literal (position 41:18 41:19) 5))))
+  (var-def (position 42:1 42:26)
+    (variable (position 42:1 42:26) runtimeFloat (position 42:7 42:19) (type
+      (value-type (position 42:1 42:6) float)) (expr
+      (literal (position 42:22 42:25) 6.0))))
+  (var-def (position 43:1 43:28)
+    (variable (position 43:1 43:28) runtimeList (position 43:7 43:18) (type
+      (array-type (position 43:1 43:6)
+        (value-type (position 43:1 43:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 43:21 43:27)
+        (literal (position 43:22 43:23) 7)
+        (literal (position 43:25 43:26) 8)))))
   (function (position 45:1 47:2) runtimeBoolean (position 45:10 45:24) () (
     (return-type-desc (position 45:35 45:42)
       (value-type (position 45:35 45:42) boolean)))

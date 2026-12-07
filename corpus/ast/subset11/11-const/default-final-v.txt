@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 20:1 20:20) SEED (position 20:11 20:15) (type
-    (value-type (position 20:7 20:10) int)) (expr
-    (literal (position 20:18 20:19) 4)))
+  (var-def (position 20:1 20:20)
+    (variable (position 20:1 20:20) SEED (position 20:11 20:15) (type
+      (value-type (position 20:7 20:10) int)) (expr
+      (literal (position 20:18 20:19) 4))))
   (type-definition (position 22:1 25:4) FromFinal (position 22:6 22:15)
     (record-type (position 22:16 25:3)
       (field (position 23:5 23:18) x
@@ -12,13 +13,14 @@
       (field (position 24:5 24:15) y
         (value-type (position 24:5 24:8) int)
         (literal (position 24:13 24:14) 1))))
-  (const (position 27:1 27:28) A (position 27:17 27:18) (
-    (user-defined-type (position 27:7 27:16) FromFinal (position 27:7 27:16))) (
-    (mapping-constructor-expr (position 27:21 27:27)
-      (key-value (position 27:22 27:26)
-        (key (position 27:22 27:23)
-          (literal (position 27:22 27:23) x))
-        (literal (position 27:25 27:26) 2)))))
+  (var-def (position 27:1 27:28)
+    (const (position 27:1 27:28) A (position 27:17 27:18) (
+      (user-defined-type (position 27:7 27:16) FromFinal (position 27:7 27:16))) (
+      (mapping-constructor-expr (position 27:21 27:27)
+        (key-value (position 27:22 27:26)
+          (key (position 27:22 27:23)
+            (literal (position 27:22 27:23) x))
+          (literal (position 27:25 27:26) 2))))))
   (function (position 29:1 32:2) build (position 29:10 29:15) (
     (variable (position 29:16 29:21) p (position 29:20 29:21) (type
       (value-type (position 29:16 29:19) int)))) (

@@ -44,18 +44,21 @@
             (field-based-access (position 32:16 32:26) value (position 32:21 32:26)
               (simple-var-ref (position 32:16 32:20) self (position 32:16 32:20)))
             (simple-var-ref (position 32:29 32:35) factor (position 32:29 32:35)))))))
-  (variable (position 36:1 36:14) seed (position 36:5 36:9) (type
-    (value-type (position 36:1 36:4) int)) (expr
-    (literal (position 36:12 36:13) 7)))
-  (variable (position 37:1 37:14) step (position 37:5 37:9) (type
-    (value-type (position 37:1 37:4) int)) (expr
-    (literal (position 37:12 37:13) 3)))
-  (variable (position 38:1 38:36) labels (position 38:16 38:22) (type
-    (array-type (position 38:7 38:15)
-      (value-type (position 38:7 38:13) string) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 38:25 38:35)
-      (literal (position 38:26 38:29) a)
-      (literal (position 38:31 38:34) b))))
+  (var-def (position 36:1 36:14)
+    (variable (position 36:1 36:14) seed (position 36:5 36:9) (type
+      (value-type (position 36:1 36:4) int)) (expr
+      (literal (position 36:12 36:13) 7))))
+  (var-def (position 37:1 37:14)
+    (variable (position 37:1 37:14) step (position 37:5 37:9) (type
+      (value-type (position 37:1 37:4) int)) (expr
+      (literal (position 37:12 37:13) 3))))
+  (var-def (position 38:1 38:36)
+    (variable (position 38:1 38:36) labels (position 38:16 38:22) (type
+      (array-type (position 38:7 38:15)
+        (value-type (position 38:7 38:13) string) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 38:25 38:35)
+        (literal (position 38:26 38:29) a)
+        (literal (position 38:31 38:34) b)))))
   (function (position 40:1 49:2) main (position 40:17 40:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

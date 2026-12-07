@@ -1,0 +1,21 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 30:5 30:23)
+      (invocation (position 30:5 30:22) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:21) total (position 30:16 30:21)))))
+    (expression-stmt (position 31:5 31:23)
+      (invocation (position 31:5 31:22) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:21) calls (position 31:16 31:21)))))
+  )
+)
+(pair
+  (bb0 () ()
+    (compound-assignment (position 22:5 22:16) +
+      (simple-var-ref (position 22:5 22:10) calls (position 22:5 22:10))
+      (literal (position 22:14 22:15) 1))
+    (return (position 23:5 23:24)
+      (list-constructor-expr (position 23:12 23:23)
+        (simple-var-ref (position 23:13 23:18) calls (position 23:13 23:18))
+        (literal (position 23:20 23:22) 10)))
+  )
+)

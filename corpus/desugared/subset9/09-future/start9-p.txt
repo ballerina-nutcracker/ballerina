@@ -1,6 +1,7 @@
 (package (position unknown)
-  (variable (position 16:1 16:28) lockGuard (position 16:14 16:23) (type
-    (value-type (position 16:10 16:13) int)))
+  (var-def (position 16:1 16:28)
+    (variable (position 16:1 16:28) lockGuard (position 16:14 16:23) (type
+      (value-type (position 16:10 16:13) int))))
   (function (position 16:26 16:27) init (position <built-in>) () ()
     (block-function-body (position 16:26 16:27)
       (assignment (position 16:26 16:27)

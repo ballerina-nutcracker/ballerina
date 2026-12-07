@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:25) started (position 19:9 19:16) (type
-    (value-type (position 19:1 19:8) boolean)) (expr
-    (literal (position 19:19 19:24) false)))
+  (var-def (position 19:1 19:25)
+    (variable (position 19:1 19:25) started (position 19:9 19:16) (type
+      (value-type (position 19:1 19:8) boolean)) (expr
+      (literal (position 19:19 19:24) false))))
   (function (position 21:1 30:2) early (position 21:10 21:15) (
     (variable (position 21:16 21:28) stop (position 21:24 21:28) (type
       (value-type (position 21:16 21:23) boolean)))) (

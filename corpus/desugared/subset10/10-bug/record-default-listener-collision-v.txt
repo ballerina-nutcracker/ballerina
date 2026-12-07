@@ -2,7 +2,8 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 45:1 46:2) $moduleListeners (position <built-in>))
+  (var-def (position 45:1 46:2)
+    (variable (position 45:1 46:2) $moduleListeners (position <built-in>)))
   (type-definition (position 48:1 50:4) WithDefault (position 48:6 48:17)
     (record-type (position 48:18 50:3)
       (field (position 49:5 49:15) a

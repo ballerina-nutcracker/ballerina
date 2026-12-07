@@ -766,8 +766,10 @@ func (ms *compilationUnitSymbolResolver) allocateTopLevelSymbols(cu *ast.BLangCo
 		case *ast.BLangVariableDef:
 			if n.Var.IsConstant() {
 				ms.allocateConstantSymbol(n.Var)
-			} else {
-				ms.allocateGlobalVarSymbol(n.Var)
+				continue
+			}
+			for _, v := range n.Variables() {
+				ms.allocateGlobalVarSymbol(v)
 			}
 		case *ast.BLangClassDefinition:
 			ms.allocateClassSymbol(n)

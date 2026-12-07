@@ -8,13 +8,14 @@
           (user-defined-type (position 20:5 20:6) R (position 20:5 20:6))
           (value-type (position 20:6 20:7) null))
         (simple-var-ref (position 20:15 20:16) K (position 20:15 20:16)))))
-  (const (position 23:1 23:24) K (position 23:9 23:10) (
-    (user-defined-type (position 23:7 23:8) R (position 23:7 23:8))) (
-    (mapping-constructor-expr (position 23:13 23:23)
-      (key-value (position 23:14 23:22)
-        (key (position 23:14 23:18)
-          (literal (position 23:14 23:18) next))
-        (literal (position 23:20 23:22) <nil>)))))
+  (var-def (position 23:1 23:24)
+    (const (position 23:1 23:24) K (position 23:9 23:10) (
+      (user-defined-type (position 23:7 23:8) R (position 23:7 23:8))) (
+      (mapping-constructor-expr (position 23:13 23:23)
+        (key-value (position 23:14 23:22)
+          (key (position 23:14 23:18)
+            (literal (position 23:14 23:18) next))
+          (literal (position 23:20 23:22) <nil>))))))
   (function (position 25:1 29:2) main (position 25:17 25:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

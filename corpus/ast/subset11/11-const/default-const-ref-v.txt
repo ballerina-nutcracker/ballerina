@@ -9,13 +9,14 @@
       (field (position 21:5 21:20) s
         (value-type (position 21:5 21:11) string)
         (literal (position 21:16 21:19) i))))
-  (const (position 24:1 24:24) I (position 24:13 24:14) (
-    (user-defined-type (position 24:7 24:12) Inner (position 24:7 24:12))) (
-    (mapping-constructor-expr (position 24:17 24:23)
-      (key-value (position 24:18 24:22)
-        (key (position 24:18 24:19)
-          (literal (position 24:18 24:19) x))
-        (literal (position 24:21 24:22) 2)))))
+  (var-def (position 24:1 24:24)
+    (const (position 24:1 24:24) I (position 24:13 24:14) (
+      (user-defined-type (position 24:7 24:12) Inner (position 24:7 24:12))) (
+      (mapping-constructor-expr (position 24:17 24:23)
+        (key-value (position 24:18 24:22)
+          (key (position 24:18 24:19)
+            (literal (position 24:18 24:19) x))
+          (literal (position 24:21 24:22) 2))))))
   (type-definition (position 26:1 29:4) Outer (position 26:6 26:11)
     (record-type (position 26:12 29:3)
       (field (position 27:5 27:21) inner
@@ -27,9 +28,10 @@
         (list-constructor-expr (position 28:20 28:27)
           (simple-var-ref (position 28:21 28:22) I (position 28:21 28:22))
           (mapping-constructor-expr (position 28:24 28:26))))))
-  (const (position 31:1 31:20) O (position 31:13 31:14) (
-    (user-defined-type (position 31:7 31:12) Outer (position 31:7 31:12))) (
-    (mapping-constructor-expr (position 31:17 31:19))))
+  (var-def (position 31:1 31:20)
+    (const (position 31:1 31:20) O (position 31:13 31:14) (
+      (user-defined-type (position 31:7 31:12) Outer (position 31:7 31:12))) (
+      (mapping-constructor-expr (position 31:17 31:19)))))
   (function (position 33:1 38:2) main (position 33:17 33:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

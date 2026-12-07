@@ -75,13 +75,15 @@
             (literal (position 36:20 36:28) start )
             (field-based-access (position 36:30 36:36) n (position 36:35 36:36)
               (simple-var-ref (position 36:30 36:34) self (position 36:30 36:34)))))))))
-  (variable (position 47:1 47:28) la (position 47:12 47:14) (type
-    (user-defined-type (position 47:10 47:11) L (position 47:10 47:11))) (expr
-    (new (position 47:17 47:27) (
-      (literal (position 47:22 47:26) la)))))
-  (variable (position 48:1 48:20) lb (position 48:12 48:14) (type
-    (user-defined-type (position 48:10 48:11) L (position 48:10 48:11))) (expr
-    (simple-var-ref (position 48:17 48:19) la (position 48:17 48:19))))
+  (var-def (position 47:1 47:28)
+    (variable (position 47:1 47:28) la (position 47:12 47:14) (type
+      (user-defined-type (position 47:10 47:11) L (position 47:10 47:11))) (expr
+      (new (position 47:17 47:27) (
+        (literal (position 47:22 47:26) la))))))
+  (var-def (position 48:1 48:20)
+    (variable (position 48:1 48:20) lb (position 48:12 48:14) (type
+      (user-defined-type (position 48:10 48:11) L (position 48:10 48:11))) (expr
+      (simple-var-ref (position 48:17 48:19) la (position 48:17 48:19)))))
   (service (position 52:1 53:2)
     (on
     (simple-var-ref (position 52:12 52:14) lb (position 52:12 52:14))))

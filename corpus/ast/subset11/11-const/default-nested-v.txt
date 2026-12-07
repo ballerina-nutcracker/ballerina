@@ -45,12 +45,14 @@
             (user-defined-type (position 31:9 31:13) Leaf (position 31:9 31:13))) dimensions: 1 ([
           (literal (position 31:15 31:16) 2)]))
         (list-constructor-expr (position 31:26 31:28)))))
-  (const (position 34:1 34:19) A (position 34:12 34:13) (
-    (user-defined-type (position 34:7 34:11) Root (position 34:7 34:11))) (
-    (mapping-constructor-expr (position 34:16 34:18))))
-  (const (position 35:1 35:19) B (position 35:12 35:13) (
-    (user-defined-type (position 35:7 35:11) Root (position 35:7 35:11))) (
-    (mapping-constructor-expr (position 35:16 35:18))))
+  (var-def (position 34:1 34:19)
+    (const (position 34:1 34:19) A (position 34:12 34:13) (
+      (user-defined-type (position 34:7 34:11) Root (position 34:7 34:11))) (
+      (mapping-constructor-expr (position 34:16 34:18)))))
+  (var-def (position 35:1 35:19)
+    (const (position 35:1 35:19) B (position 35:12 35:13) (
+      (user-defined-type (position 35:7 35:11) Root (position 35:7 35:11))) (
+      (mapping-constructor-expr (position 35:16 35:18)))))
   (function (position 37:1 47:2) main (position 37:17 37:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

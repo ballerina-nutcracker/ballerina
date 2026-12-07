@@ -28,24 +28,26 @@
       (field (position 33:5 33:15) y
         (value-type (position 33:5 33:8) int)
         (literal (position 33:13 33:14) 2))))
-  (const (position 36:1 36:26) A (position 36:15 36:16) (
-    (user-defined-type (position 36:7 36:14) Runtime (position 36:7 36:14))) (
-    (mapping-constructor-expr (position 36:19 36:25)
-      (key-value (position 36:20 36:24)
-        (key (position 36:20 36:21)
-          (literal (position 36:20 36:21) x))
-        (literal (position 36:23 36:24) 7)))))
-  (const (position 37:1 37:33) B (position 37:13 37:14) (
-    (user-defined-type (position 37:7 37:12) Outer (position 37:7 37:12))) (
-    (mapping-constructor-expr (position 37:17 37:32)
-      (key-value (position 37:18 37:31)
-        (key (position 37:18 37:23)
-          (literal (position 37:18 37:23) inner))
-        (mapping-constructor-expr (position 37:25 37:31)
-          (key-value (position 37:26 37:30)
-            (key (position 37:26 37:27)
-              (literal (position 37:26 37:27) x))
-            (literal (position 37:29 37:30) 1)))))))
+  (var-def (position 36:1 36:26)
+    (const (position 36:1 36:26) A (position 36:15 36:16) (
+      (user-defined-type (position 36:7 36:14) Runtime (position 36:7 36:14))) (
+      (mapping-constructor-expr (position 36:19 36:25)
+        (key-value (position 36:20 36:24)
+          (key (position 36:20 36:21)
+            (literal (position 36:20 36:21) x))
+          (literal (position 36:23 36:24) 7))))))
+  (var-def (position 37:1 37:33)
+    (const (position 37:1 37:33) B (position 37:13 37:14) (
+      (user-defined-type (position 37:7 37:12) Outer (position 37:7 37:12))) (
+      (mapping-constructor-expr (position 37:17 37:32)
+        (key-value (position 37:18 37:31)
+          (key (position 37:18 37:23)
+            (literal (position 37:18 37:23) inner))
+          (mapping-constructor-expr (position 37:25 37:31)
+            (key-value (position 37:26 37:30)
+              (key (position 37:26 37:27)
+                (literal (position 37:26 37:27) x))
+              (literal (position 37:29 37:30) 1))))))))
   (function (position 39:1 46:2) main (position 39:17 39:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
