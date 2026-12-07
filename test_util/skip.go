@@ -166,10 +166,6 @@ var UnsupportedTests = []string{
 	// 	https://github.com/ballerina-nutcracker/ballerina/issues/162
 	"subset8/08-list/10-e.bal",
 	"subset8/08-mapping/9-e.bal",
-	// BEGIN pending: Support lang.value cloneReadOnly
-	"subset11/11-langlibs/value-clone-read-only-xml-p.bal",
-	"subset11/11-langlibs/value-clone-read-only-xml-v.bal",
-	// END pending: Support lang.value cloneReadOnly
 }
 
 // IsUnsupported reports whether the given corpus test path is in

@@ -1,0 +1,141 @@
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 23:5 23:52)
+      (variable (position 23:5 23:52) element (position 23:9 23:16) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (xml-element-literal (position 23:24 23:50) p
+          (xml-attribute (position 23:27 23:33) id
+            (literal (position 23:30 23:33) 1))
+          (xml-sequence-literal (position 23:24 23:50)
+            (xml-text-literal (position 23:34 23:38) text)
+            (xml-comment-literal (position 23:38 23:46) c))))))
+    (var-def (position 24:5 24:56)
+      (variable (position 24:5 24:56) elementRo (position 24:20 24:29) (type
+        (intersection-type (position 24:5 24:19)
+          (value-type (position 24:5 24:8) xml)
+          (value-type (position 24:11 24:19) readonly))) (expr
+        (invocation (position 24:32 24:55) lang.value (position 24:32 24:55) cloneReadOnly (position 24:40 24:53) (
+          (simple-var-ref (position 24:32 24:39) element (position 24:32 24:39)))))))
+    (expression-stmt (position 25:5 25:27)
+      (invocation (position 25:5 25:26) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:25) elementRo (position 25:16 25:25)))))
+    (expression-stmt (position 26:5 26:38)
+      (invocation (position 26:5 26:37) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (binary-expr (position 26:16 26:36) ==
+          (simple-var-ref (position 26:16 26:25) elementRo (position 26:16 26:25))
+          (simple-var-ref (position 26:29 26:36) element (position 26:29 26:36))))))
+    (expression-stmt (position 27:5 27:39)
+      (invocation (position 27:5 27:38) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (binary-expr (position 27:16 27:37) ===
+          (simple-var-ref (position 27:16 27:25) elementRo (position 27:16 27:25))
+          (simple-var-ref (position 27:30 27:37) element (position 27:30 27:37))))))
+    (var-def (position 28:5 28:24)
+      (variable (position 28:5 28:24) ae (position 28:9 28:11) (type
+        (value-type (position 28:5 28:8) any)) (expr
+        (simple-var-ref (position 28:14 28:23) elementRo (position 28:14 28:23)))))
+    (expression-stmt (position 29:5 29:38)
+      (invocation (position 29:5 29:37) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (type-test-expr is (position 29:16 29:36)
+          (simple-var-ref (position 29:16 29:18) ae (position 29:16 29:18))
+          (intersection-type (position 29:22 29:36)
+            (value-type (position 29:22 29:25) xml)
+            (value-type (position 29:28 29:36) readonly))))))
+    (expression-stmt (position 30:5 30:37)
+      (invocation (position 30:5 30:36) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (type-test-expr is (position 30:16 30:35)
+          (simple-var-ref (position 30:16 30:23) element (position 30:16 30:23))
+          (value-type (position 30:27 30:35) readonly)))))
+    (type-test-expr is (position 31:8 31:35)
+      (simple-var-ref (position 31:8 31:17) elementRo (position 31:8 31:17))
+      (user-defined-type (position 31:21 31:35) xmllib (position 31:21 31:27) Element (position 31:28 31:35)))
+  )
+  (bb1 (bb0) (bb2)
+    (expression-stmt (position 32:9 32:57)
+      (invocation (position 32:9 32:56) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (type-test-expr is (position 32:20 32:55)
+          (invocation (position 32:20 32:43) lang.xml (position 32:20 32:43) getChildren (position 32:30 32:41) (
+            (simple-var-ref (position 32:20 32:29) elementRo (position 32:20 32:29))))
+          (value-type (position 32:47 32:55) readonly)))))
+    (expression-stmt (position 33:9 33:59)
+      (invocation (position 33:9 33:58) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (type-test-expr is (position 33:20 33:57)
+          (invocation (position 33:20 33:45) lang.xml (position 33:20 33:45) getAttributes (position 33:30 33:43) (
+            (simple-var-ref (position 33:20 33:29) elementRo (position 33:20 33:29))))
+          (value-type (position 33:49 33:57) readonly)))))
+  )
+  (bb2 (bb1 bb0) (bb3)
+    (var-def (position 36:5 36:63)
+      (variable (position 36:5 36:63) sequence (position 36:9 36:17) (type
+        (value-type (position 36:5 36:8) xml)) (expr
+        (binary-expr (position 36:20 36:62) +
+          (invocation (position 36:20 36:45) xmllib (position 36:20 36:26) createElement (position 36:27 36:40) (
+            (literal (position 36:41 36:44) a) <default> (position 36:20 36:45) <default> (position 36:20 36:45)))
+          (xml-comment-literal (position 36:53 36:61) b)))))
+    (var-def (position 37:5 37:58)
+      (variable (position 37:5 37:58) sequenceRo (position 37:20 37:30) (type
+        (intersection-type (position 37:5 37:19)
+          (value-type (position 37:5 37:8) xml)
+          (value-type (position 37:11 37:19) readonly))) (expr
+        (invocation (position 37:33 37:57) lang.value (position 37:33 37:57) cloneReadOnly (position 37:42 37:55) (
+          (simple-var-ref (position 37:33 37:41) sequence (position 37:33 37:41)))))))
+    (expression-stmt (position 38:5 38:28)
+      (invocation (position 38:5 38:27) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:26) sequenceRo (position 38:16 38:26)))))
+    (var-def (position 39:5 39:27)
+      (variable (position 39:5 39:27) aseq (position 39:9 39:13) (type
+        (value-type (position 39:5 39:8) any)) (expr
+        (simple-var-ref (position 39:16 39:26) sequenceRo (position 39:16 39:26)))))
+    (expression-stmt (position 40:5 40:40)
+      (invocation (position 40:5 40:39) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (type-test-expr is (position 40:16 40:38)
+          (simple-var-ref (position 40:16 40:20) aseq (position 40:16 40:20))
+          (intersection-type (position 40:24 40:38)
+            (value-type (position 40:24 40:27) xml)
+            (value-type (position 40:30 40:38) readonly))))))
+  )
+  (bb3 (bb2 bb4) (bb4 bb5)
+    (simple-var-ref (position 41:25 41:35) sequenceRo (position 41:25 41:35))
+    (var-def (position 41:13 41:21)
+      (variable (position 41:13 41:21) item (position 41:17 41:21) (type
+        (value-type (position 41:13 41:16) xml))))
+  )
+  (bb4 (bb3) (bb3)
+    (expression-stmt (position 42:9 42:38)
+      (invocation (position 42:9 42:37) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (type-test-expr is (position 42:20 42:36)
+          (simple-var-ref (position 42:20 42:24) item (position 42:20 42:24))
+          (value-type (position 42:28 42:36) readonly)))))
+  )
+  (bb5 (bb3) ()
+    (var-def (position 46:5 46:68)
+      (variable (position 46:5 46:68) instruction (position 46:9 46:20) (type
+        (value-type (position 46:5 46:8) xml)) (expr
+        (invocation (position 46:23 46:67) xmllib (position 46:23 46:29) createProcessingInstruction (position 46:30 46:57) (
+          (literal (position 46:58 46:61) t)
+          (literal (position 46:63 46:66) d))))))
+    (var-def (position 47:5 47:42)
+      (variable (position 47:5 47:42) ai (position 47:9 47:11) (type
+        (value-type (position 47:5 47:8) any)) (expr
+        (invocation (position 47:14 47:41) lang.value (position 47:14 47:41) cloneReadOnly (position 47:26 47:39) (
+          (simple-var-ref (position 47:14 47:25) instruction (position 47:14 47:25)))))))
+    (expression-stmt (position 48:5 48:63)
+      (invocation (position 48:5 48:62) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:61)
+          (simple-var-ref (position 48:16 48:18) ai (position 48:16 48:18))
+          (intersection-type (position 48:22 48:61)
+            (user-defined-type (position 48:22 48:50) xmllib (position 48:22 48:28) ProcessingInstruction (position 48:29 48:50))
+            (value-type (position 48:53 48:61) readonly))))))
+    (var-def (position 50:5 50:39)
+      (variable (position 50:5 50:39) text (position 50:20 50:24) (type
+        (intersection-type (position 50:5 50:19)
+          (value-type (position 50:5 50:8) xml)
+          (value-type (position 50:11 50:19) readonly))) (expr
+        (xml-text-literal (position 50:32 50:37) hello))))
+    (expression-stmt (position 51:5 51:47)
+      (invocation (position 51:5 51:46) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (binary-expr (position 51:16 51:45) ===
+          (invocation (position 51:16 51:36) lang.value (position 51:16 51:36) cloneReadOnly (position 51:21 51:34) (
+            (simple-var-ref (position 51:16 51:20) text (position 51:16 51:20))))
+          (simple-var-ref (position 51:41 51:45) text (position 51:41 51:45))))))
+  )
+)
