@@ -1,7 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 24:1 26:3) moduleLambda (position 24:5 24:17))
-  (variable (position 27:1 27:38) moduleLambdaAlias (position 27:5 27:22))
+  (var-def (position 24:1 26:3)
+    (variable (position 24:1 26:3) moduleLambda (position 24:5 24:17)))
+  (var-def (position 27:1 27:38)
+    (variable (position 27:1 27:38) moduleLambdaAlias (position 27:5 27:22)))
   (type-definition (position 19:1 22:4) Pair (position 19:6 19:10)
     (record-type (position 19:11 22:3)
       (field (position 20:5 20:14) left

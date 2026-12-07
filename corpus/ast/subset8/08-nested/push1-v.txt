@@ -7,8 +7,9 @@
         (value-type (position 20:5 20:10) float))
       (field (position 21:5 21:13) y
         (value-type (position 21:5 21:10) float))))
-  (const (position 24:1 24:14) N (position 24:7 24:8) () (
-    (literal (position 24:11 24:13) 10)))
+  (var-def (position 24:1 24:14)
+    (const (position 24:1 24:14) N (position 24:7 24:8) () (
+      (literal (position 24:11 24:13) 10))))
   (function (position 26:1 44:2) main (position 26:17 26:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

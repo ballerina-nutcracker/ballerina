@@ -8,24 +8,28 @@
   (annotation (position 21:1 21:30) info (position 21:17 21:21)
     (user-defined-type (position 21:12 21:16) Info (position 21:12 21:16))
     (attach-point type))
-  (const (position 25:5 25:8) RED (position 25:5 25:8) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 25:5 25:8) RED)))
-  (const (position 26:5 26:10) GREEN (position 26:5 26:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 26:5 26:10) GREEN)))
+  (var-def (position 25:5 25:8)
+    (const (position 25:5 25:8) RED (position 25:5 25:8) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 25:5 25:8) RED))))
+  (var-def (position 26:5 26:10)
+    (const (position 26:5 26:10) GREEN (position 26:5 26:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 26:5 26:10) GREEN))))
   (type-definition (position 23:1 27:2) Color (position 24:6 24:11) enum
     (annotation-attachment (position 23:1 23:12) deprecated (position 23:2 23:12)
       (literal (position 23:1 23:12) true))
     (union-type (position 23:1 27:2)
       (user-defined-type (position 25:5 25:8) RED (position 25:5 25:8))
       (user-defined-type (position 26:5 26:10) GREEN (position 26:5 26:10))))
-  (const (position 33:5 33:16) SMALL (position 33:5 33:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 33:13 33:16) s)))
-  (const (position 34:5 34:16) LARGE (position 34:5 34:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 34:13 34:16) l)))
+  (var-def (position 33:5 33:16)
+    (const (position 33:5 33:16) SMALL (position 33:5 33:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 33:13 33:16) s))))
+  (var-def (position 34:5 34:16)
+    (const (position 34:5 34:16) LARGE (position 34:5 34:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 34:13 34:16) l))))
   (type-definition (position 32:1 35:2) Size (position 32:13 32:17) enum
     (annotation-attachment (position 29:1 29:16) info (position 29:2 29:6)
       (mapping-constructor-expr (position 29:7 29:16)

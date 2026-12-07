@@ -1,26 +1,30 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:54) moduleSource (position 18:5 18:17) (type
-    (value-type (position 18:1 18:4) xml)) (expr
-    (xml-element-literal (position 18:25 18:52) root
-      (xml-element-literal (position 18:31 18:45) item
-        (xml-text-literal (position 18:37 18:38) A)))))
-  (variable (position 19:1 19:40) moduleResult (position 19:5 19:17) (type
-    (value-type (position 19:1 19:4) xml)) (expr
-    (xml-step-expression (position 19:20 19:39)
-      (simple-var-ref (position 19:20 19:32) moduleSource (position 19:20 19:32))
-      (xml-step-element-children (position 19:32 19:39)
-        (xml-name-pattern-identifier item (position 19:34 19:38))))))
-  (variable (position 20:1 20:43) inferredModuleResult (position 20:5 20:25) (expr
-    (xml-step-expression (position 20:28 20:42)
-      (simple-var-ref (position 20:28 20:40) moduleSource (position 20:28 20:40))
-      (xml-step-all-children (position 20:40 20:42)))))
-  (variable (position 21:1 21:48) publicModuleResult (position 21:12 21:30) (type
-    (value-type (position 21:8 21:11) xml)) (expr
-    (xml-step-expression (position 21:33 21:47)
-      (simple-var-ref (position 21:33 21:45) moduleSource (position 21:33 21:45))
-      (xml-step-all-children (position 21:45 21:47)))))
+  (var-def (position 18:1 18:54)
+    (variable (position 18:1 18:54) moduleSource (position 18:5 18:17) (type
+      (value-type (position 18:1 18:4) xml)) (expr
+      (xml-element-literal (position 18:25 18:52) root
+        (xml-element-literal (position 18:31 18:45) item
+          (xml-text-literal (position 18:37 18:38) A))))))
+  (var-def (position 19:1 19:40)
+    (variable (position 19:1 19:40) moduleResult (position 19:5 19:17) (type
+      (value-type (position 19:1 19:4) xml)) (expr
+      (xml-step-expression (position 19:20 19:39)
+        (simple-var-ref (position 19:20 19:32) moduleSource (position 19:20 19:32))
+        (xml-step-element-children (position 19:32 19:39)
+          (xml-name-pattern-identifier item (position 19:34 19:38)))))))
+  (var-def (position 20:1 20:43)
+    (variable (position 20:1 20:43) inferredModuleResult (position 20:5 20:25) (expr
+      (xml-step-expression (position 20:28 20:42)
+        (simple-var-ref (position 20:28 20:40) moduleSource (position 20:28 20:40))
+        (xml-step-all-children (position 20:40 20:42))))))
+  (var-def (position 21:1 21:48)
+    (variable (position 21:1 21:48) publicModuleResult (position 21:12 21:30) (type
+      (value-type (position 21:8 21:11) xml)) (expr
+      (xml-step-expression (position 21:33 21:47)
+        (simple-var-ref (position 21:33 21:45) moduleSource (position 21:33 21:45))
+        (xml-step-all-children (position 21:45 21:47))))))
   (class-definition (position 23:1 25:2) Holder (position 23:7 23:13)
     (variable (position 24:5 24:32) items (position 24:9 24:14) (type
       (value-type (position 24:5 24:8) xml)) (expr

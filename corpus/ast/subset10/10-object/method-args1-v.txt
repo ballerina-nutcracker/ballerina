@@ -76,17 +76,18 @@
       (block-function-body (position 47:57 49:6)
         (return (position 48:9 48:25)
           (simple-var-ref (position 48:16 48:24) fallback (position 48:16 48:24))))))
-  (variable (position 56:1 58:43) moduleCalculator (position 58:3 58:19) (type
-    (object-type (position 56:1 58:2)
-      (method-decl (position 57:5 57:55) add public (
-        (param (position 57:25 57:30) x (position 57:29 57:30)
-          (value-type (position 57:25 57:28) int))
-        (param (position 57:32 57:41) y (position 57:36 57:37)
-          (value-type (position 57:32 57:35) int)
-          (literal (position 57:40 57:41) 2))) (
-        (value-type (position 57:51 57:54) int))))) (expr
-    (new (position 58:22 58:42)
-      (user-defined-type (position 58:26 58:40) CalculatorImpl (position 58:26 58:40)) ())))
+  (var-def (position 56:1 58:43)
+    (variable (position 56:1 58:43) moduleCalculator (position 58:3 58:19) (type
+      (object-type (position 56:1 58:2)
+        (method-decl (position 57:5 57:55) add public (
+          (param (position 57:25 57:30) x (position 57:29 57:30)
+            (value-type (position 57:25 57:28) int))
+          (param (position 57:32 57:41) y (position 57:36 57:37)
+            (value-type (position 57:32 57:35) int)
+            (literal (position 57:40 57:41) 2))) (
+          (value-type (position 57:51 57:54) int))))) (expr
+      (new (position 58:22 58:42)
+        (user-defined-type (position 58:26 58:40) CalculatorImpl (position 58:26 58:40)) ()))))
   (function (position 60:1 64:2) useInline (position 60:10 60:19) (
     (variable (position 60:20 62:8) value (position 62:3 62:8) (type
       (object-type (position 60:20 62:2)

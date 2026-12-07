@@ -49,19 +49,20 @@
       (block-function-body (position 36:36 38:6)
         (return (position 37:9 37:24)
           (literal (position 37:16 37:23) StrFn)))))
-  (variable (position 41:1 41:37) f (position 41:13 41:14) (type
-    (union-type (position 41:1 41:12)
-      (user-defined-type (position 41:1 41:6) IntFn (position 41:1 41:6))
-      (user-defined-type (position 41:7 41:12) StrFn (position 41:7 41:12)))) (expr
-    (new (position 41:17 41:36) (
-      (lambda (position 41:22 41:32)
-        (function (position 41:22 41:32) $anonFunc$_0 (position <built-in>) (
-          (variable (position 41:22 41:23) v (position 41:22 41:23))) ()
-          (expr-function-body (position 41:27 41:32)
-            (binary-expr (position 41:27 41:32) +
-              (simple-var-ref (position 41:27 41:28) v (position 41:27 41:28))
-              (literal (position 41:31 41:32) 1)))))
-      (literal (position 41:34 41:35) 1)))))
+  (var-def (position 41:1 41:37)
+    (variable (position 41:1 41:37) f (position 41:13 41:14) (type
+      (union-type (position 41:1 41:12)
+        (user-defined-type (position 41:1 41:6) IntFn (position 41:1 41:6))
+        (user-defined-type (position 41:7 41:12) StrFn (position 41:7 41:12)))) (expr
+      (new (position 41:17 41:36) (
+        (lambda (position 41:22 41:32)
+          (function (position 41:22 41:32) $anonFunc$_0 (position <built-in>) (
+            (variable (position 41:22 41:23) v (position 41:22 41:23))) ()
+            (expr-function-body (position 41:27 41:32)
+              (binary-expr (position 41:27 41:32) +
+                (simple-var-ref (position 41:27 41:28) v (position 41:27 41:28))
+                (literal (position 41:31 41:32) 1)))))
+        (literal (position 41:34 41:35) 1))))))
   (function (position 43:1 45:2) main (position 43:17 43:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

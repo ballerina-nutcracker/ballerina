@@ -17,17 +17,18 @@
   (annotation (position 31:1 31:62) SourceFieldInfo (position 31:23 31:38) const
     (user-defined-type (position 31:18 31:22) Meta (position 31:18 31:22))
     (attach-point source recordfield))
-  (variable (position 33:1 33:59) moduleVar (position 33:40 33:49) (type
-    (record-type (position 33:1 33:39)
-      (field (position 33:11 33:36) x
-        (annotation-attachment (position 33:11 33:29) RecordFieldMarker (position 33:12 33:29)
-          (literal (position 33:11 33:29) true))
-        (value-type (position 33:30 33:33) int)))) (expr
-    (mapping-constructor-expr (position 33:52 33:58)
-      (key-value (position 33:53 33:57)
-        (key (position 33:53 33:54)
-          (literal (position 33:53 33:54) x))
-        (literal (position 33:56 33:57) 1)))))
+  (var-def (position 33:1 33:59)
+    (variable (position 33:1 33:59) moduleVar (position 33:40 33:49) (type
+      (record-type (position 33:1 33:39)
+        (field (position 33:11 33:36) x
+          (annotation-attachment (position 33:11 33:29) RecordFieldMarker (position 33:12 33:29)
+            (literal (position 33:11 33:29) true))
+          (value-type (position 33:30 33:33) int)))) (expr
+      (mapping-constructor-expr (position 33:52 33:58)
+        (key-value (position 33:53 33:57)
+          (key (position 33:53 33:54)
+            (literal (position 33:53 33:54) x))
+          (literal (position 33:56 33:57) 1))))))
   (type-definition (position 35:1 37:4) Nested (position 35:6 35:12)
     (record-type (position 35:13 37:3)
       (field (position 36:5 36:50) inner
@@ -79,8 +80,9 @@
                     (literal (position 50:33 50:37) name))
                   (simple-var-ref (position 50:39 50:43) LATE (position 50:39 50:43)))))
             (value-type (position 50:45 50:48) int))))))
-  (const (position 53:1 53:30) LATE (position 53:7 53:11) () (
-    (literal (position 53:14 53:29) declaredLater)))
+  (var-def (position 53:1 53:30)
+    (const (position 53:1 53:30) LATE (position 53:7 53:11) () (
+      (literal (position 53:14 53:29) declaredLater))))
   (class-definition (position 55:1 57:2) Point (position 55:7 55:12)
     (variable (position 56:5 56:15) x (position 56:9 56:10) (type
       (value-type (position 56:5 56:8) int)) (expr

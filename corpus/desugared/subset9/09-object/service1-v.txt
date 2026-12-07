@@ -2,9 +2,11 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 60:1 60:32) l (position 60:21 60:22) (type
-    (user-defined-type (position 60:10 60:20) MyListener (position 60:10 60:20))))
-  (variable (position 60:25 60:31) $moduleListeners (position <built-in>))
+  (var-def (position 60:1 60:32)
+    (variable (position 60:1 60:32) l (position 60:21 60:22) (type
+      (user-defined-type (position 60:10 60:20) MyListener (position 60:10 60:20)))))
+  (var-def (position 60:25 60:31)
+    (variable (position 60:25 60:31) $moduleListeners (position <built-in>)))
   (type-definition (position 19:1 23:3) serviceLifeCycle (position 19:13 19:29)
     (object-type (position 19:30 23:2) service
       (method-decl (position 20:5 20:46) onAttach public (

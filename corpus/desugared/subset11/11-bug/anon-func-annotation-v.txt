@@ -1,10 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 39:1 39:103) moduleFn (position 39:28 39:36) (type
-    (function-type (position 39:1 39:27) (
-      (function-type-param (position 39:11 39:14)
-        (value-type (position 39:11 39:14) int))) (
-      (value-type (position 39:24 39:27) int)))))
+  (var-def (position 39:1 39:103)
+    (variable (position 39:1 39:103) moduleFn (position 39:28 39:36) (type
+      (function-type (position 39:1 39:27) (
+        (function-type-param (position 39:11 39:14)
+          (value-type (position 39:11 39:14) int))) (
+        (value-type (position 39:24 39:27) int))))))
   (annotation (position 25:1 25:37) ParamMarker (position 25:12 25:23)
     (attach-point parameter))
   (annotation (position 27:1 27:35) ReturnMarker (position 27:12 27:24)

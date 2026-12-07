@@ -63,9 +63,10 @@
           (error-type (position 34:38 34:43))
           (value-type (position 34:43 34:44) null))))
       (block-function-body (position 34:45 35:6))))
-  (variable (position 44:1 44:27) l (position 44:19 44:20) (type
-    (user-defined-type (position 44:10 44:18) Listener (position 44:10 44:18))) (expr
-    (new (position 44:23 44:26) ())))
+  (var-def (position 44:1 44:27)
+    (variable (position 44:1 44:27) l (position 44:19 44:20) (type
+      (user-defined-type (position 44:10 44:18) Listener (position 44:10 44:18))) (expr
+      (new (position 44:23 44:26) ()))))
   (service (position 46:1 56:2)
     (absolute-resource-path /)
     (on
@@ -147,9 +148,10 @@
           (error-type (position 70:38 70:43))
           (value-type (position 70:43 70:44) null))))
       (block-function-body (position 70:45 71:6))))
-  (variable (position 80:1 80:50) explicitListener (position 80:27 80:43) (type
-    (user-defined-type (position 80:10 80:26) ExplicitListener (position 80:10 80:26))) (expr
-    (new (position 80:46 80:49) ())))
+  (var-def (position 80:1 80:50)
+    (variable (position 80:1 80:50) explicitListener (position 80:27 80:43) (type
+      (user-defined-type (position 80:10 80:26) ExplicitListener (position 80:10 80:26))) (expr
+      (new (position 80:46 80:49) ()))))
   (service (position 82:1 92:2)
     (user-defined-type (position 82:9 82:20) ServiceType (position 82:9 82:20))
     (absolute-resource-path /)

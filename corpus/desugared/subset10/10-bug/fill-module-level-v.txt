@@ -1,11 +1,13 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 23:1 23:15) g (position 23:8 23:9) (type
-    (user-defined-type (position 23:1 23:7) Holder (position 23:1 23:7))))
-  (variable (position 25:1 25:21) gm (position 25:13 25:15) (type
-    (constrained-type (position 25:1 25:12)
-      (builtin-ref-type (position 25:1 25:12) map)
-      (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11)))))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) g (position 23:8 23:9) (type
+      (user-defined-type (position 23:1 23:7) Holder (position 23:1 23:7)))))
+  (var-def (position 25:1 25:21)
+    (variable (position 25:1 25:21) gm (position 25:13 25:15) (type
+      (constrained-type (position 25:1 25:12)
+        (builtin-ref-type (position 25:1 25:12) map)
+        (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11))))))
   (type-definition (position 19:1 21:4) Holder (position 19:6 19:12)
     (record-type (position 19:13 21:3)
       (field (position 20:5 20:17) m optional

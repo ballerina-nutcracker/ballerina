@@ -9,9 +9,10 @@
     (record-type (position 22:8 24:3)
       (field (position 23:5 23:14) x
         (value-type (position 23:5 23:11) string))))
-  (variable (position 26:1 26:22) v (position 26:16 26:17) (type
-    (value-type (position 26:7 26:15) readonly)) (expr
-    (literal (position 26:20 26:21) 1)))
+  (var-def (position 26:1 26:22)
+    (variable (position 26:1 26:22) v (position 26:16 26:17) (type
+      (value-type (position 26:7 26:15) readonly)) (expr
+      (literal (position 26:20 26:21) 1))))
   (type-definition (position 28:1 30:4) R (position 28:6 28:7)
     (record-type (position 28:8 30:3)
       (field (position 29:5 29:38) f

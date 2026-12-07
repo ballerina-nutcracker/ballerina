@@ -2,8 +2,9 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 107:9 109:11) lang (position 107:9 109:11) array (position 107:9 109:11) (as lang.array (position 107:9 109:11)))
   (import-package (position unknown) ballerina (position 81:28 81:38) lang (position 81:28 81:38) string (position 81:28 81:38) (as lang.string (position 81:28 81:38)))
-  (variable (position 23:1 23:15) calls (position 23:5 23:10) (type
-    (value-type (position 23:1 23:4) int)))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) calls (position 23:5 23:10) (type
+      (value-type (position 23:1 23:4) int))))
   (type-definition (position 21:1 21:21) Pair (position 21:6 21:10)
     (union-type (position 21:11 21:20)
       (finite-type (position 21:11 21:15)

@@ -1,34 +1,40 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (const (position 20:1 20:20) A (position 20:7 20:8) () (
-    (type-conversion-expr (position 20:11 20:19)
-      (literal (position 20:16 20:19) 1.0)
-      (value-type (position 20:12 20:15) int))))
-  (const (position 21:1 21:21) B (position 21:7 21:8) () (
-    (type-conversion-expr (position 21:11 21:20)
-      (unary-expr (position 21:16 21:20) -
-        (literal (position 21:17 21:20) 2.0))
-      (value-type (position 21:12 21:15) int))))
-  (const (position 22:1 22:28) C (position 22:7 22:8) () (
-    (type-conversion-expr (position 22:11 22:27)
-      (group-expr (position 22:16 22:27)
-        (binary-expr (position 22:17 22:26) /
-          (literal (position 22:17 22:20) 9.0)
-          (literal (position 22:23 22:26) 3.0)))
-      (value-type (position 22:12 22:15) int))))
-  (const (position 23:1 23:20) D (position 23:7 23:8) () (
-    (type-conversion-expr (position 23:11 23:19)
-      (literal (position 23:16 23:19) 2.5)
-      (value-type (position 23:12 23:15) int))))
-  (const (position 24:1 24:20) E (position 24:7 24:8) () (
-    (type-conversion-expr (position 24:11 24:19)
-      (literal (position 24:16 24:19) 3.5)
-      (value-type (position 24:12 24:15) int))))
-  (const (position 25:1 25:35) F (position 25:7 25:8) () (
-    (type-conversion-expr (position 25:11 25:34)
-      (literal (position 25:16 25:34) 9007199254740992.0)
-      (value-type (position 25:12 25:15) int))))
+  (var-def (position 20:1 20:20)
+    (const (position 20:1 20:20) A (position 20:7 20:8) () (
+      (type-conversion-expr (position 20:11 20:19)
+        (literal (position 20:16 20:19) 1.0)
+        (value-type (position 20:12 20:15) int)))))
+  (var-def (position 21:1 21:21)
+    (const (position 21:1 21:21) B (position 21:7 21:8) () (
+      (type-conversion-expr (position 21:11 21:20)
+        (unary-expr (position 21:16 21:20) -
+          (literal (position 21:17 21:20) 2.0))
+        (value-type (position 21:12 21:15) int)))))
+  (var-def (position 22:1 22:28)
+    (const (position 22:1 22:28) C (position 22:7 22:8) () (
+      (type-conversion-expr (position 22:11 22:27)
+        (group-expr (position 22:16 22:27)
+          (binary-expr (position 22:17 22:26) /
+            (literal (position 22:17 22:20) 9.0)
+            (literal (position 22:23 22:26) 3.0)))
+        (value-type (position 22:12 22:15) int)))))
+  (var-def (position 23:1 23:20)
+    (const (position 23:1 23:20) D (position 23:7 23:8) () (
+      (type-conversion-expr (position 23:11 23:19)
+        (literal (position 23:16 23:19) 2.5)
+        (value-type (position 23:12 23:15) int)))))
+  (var-def (position 24:1 24:20)
+    (const (position 24:1 24:20) E (position 24:7 24:8) () (
+      (type-conversion-expr (position 24:11 24:19)
+        (literal (position 24:16 24:19) 3.5)
+        (value-type (position 24:12 24:15) int)))))
+  (var-def (position 25:1 25:35)
+    (const (position 25:1 25:35) F (position 25:7 25:8) () (
+      (type-conversion-expr (position 25:11 25:34)
+        (literal (position 25:16 25:34) 9007199254740992.0)
+        (value-type (position 25:12 25:15) int)))))
   (function (position 27:1 34:2) main (position 27:17 27:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

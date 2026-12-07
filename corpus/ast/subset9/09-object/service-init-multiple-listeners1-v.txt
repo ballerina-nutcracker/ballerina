@@ -65,14 +65,16 @@
           (error-type (position 36:38 36:43))
           (value-type (position 36:43 36:44) null))))
       (block-function-body (position 36:45 37:6))))
-  (variable (position 46:1 46:36) l1 (position 46:19 46:21) (type
-    (user-defined-type (position 46:10 46:18) Listener (position 46:10 46:18))) (expr
-    (new (position 46:24 46:35) (
-      (literal (position 46:29 46:34) one)))))
-  (variable (position 47:1 47:36) l2 (position 47:19 47:21) (type
-    (user-defined-type (position 47:10 47:18) Listener (position 47:10 47:18))) (expr
-    (new (position 47:24 47:35) (
-      (literal (position 47:29 47:34) two)))))
+  (var-def (position 46:1 46:36)
+    (variable (position 46:1 46:36) l1 (position 46:19 46:21) (type
+      (user-defined-type (position 46:10 46:18) Listener (position 46:10 46:18))) (expr
+      (new (position 46:24 46:35) (
+        (literal (position 46:29 46:34) one))))))
+  (var-def (position 47:1 47:36)
+    (variable (position 47:1 47:36) l2 (position 47:19 47:21) (type
+      (user-defined-type (position 47:10 47:18) Listener (position 47:10 47:18))) (expr
+      (new (position 47:24 47:35) (
+        (literal (position 47:29 47:34) two))))))
   (service (position 49:1 55:2)
     (on
     (simple-var-ref (position 49:12 49:14) l1 (position 49:12 49:14))

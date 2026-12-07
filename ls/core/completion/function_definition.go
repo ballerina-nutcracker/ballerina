@@ -55,7 +55,12 @@ func moduleLevelRecoveredDeclarationAt(c *cursor) (ast.BLangNode, bool) {
 		default:
 			continue
 		}
-		_, inModule := c.chain[i-1].(*ast.BLangPackage)
+		parent := i - 1
+		if _, isDef := c.chain[parent].(*ast.BLangVariableDef); isDef && parent > 0 {
+			// A module variable is held by its definition
+			parent--
+		}
+		_, inModule := c.chain[parent].(*ast.BLangPackage)
 		return node, inModule && locationContains(node.GetPosition(), c.req.Offset)
 	}
 	return nil, false

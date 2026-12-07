@@ -8,9 +8,10 @@
           (builtin-ref-type (position 19:5 19:13) map)
           (value-type (position 19:9 19:12) int))
         (mapping-constructor-expr (position 19:18 19:20)))))
-  (const (position 22:1 22:21) A (position 22:14 22:15) (
-    (user-defined-type (position 22:7 22:13) Holder (position 22:7 22:13))) (
-    (mapping-constructor-expr (position 22:18 22:20))))
+  (var-def (position 22:1 22:21)
+    (const (position 22:1 22:21) A (position 22:14 22:15) (
+      (user-defined-type (position 22:7 22:13) Holder (position 22:7 22:13))) (
+      (mapping-constructor-expr (position 22:18 22:20)))))
   (function (position 24:1 29:2) main (position 24:17 24:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

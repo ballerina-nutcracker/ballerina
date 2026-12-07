@@ -14,16 +14,18 @@
       (field (position 25:5 25:20) leaf
         (user-defined-type (position 25:5 25:9) Leaf (position 25:5 25:9))
         (mapping-constructor-expr (position 25:17 25:19)))))
-  (const (position 28:1 28:16) A (position 28:9 28:10) (
-    (user-defined-type (position 28:7 28:8) R (position 28:7 28:8))) (
-    (mapping-constructor-expr (position 28:13 28:15))))
-  (const (position 29:1 29:20) B (position 29:9 29:10) (
-    (user-defined-type (position 29:7 29:8) R (position 29:7 29:8))) (
-    (mapping-constructor-expr (position 29:13 29:19)
-      (key-value (position 29:14 29:18)
-        (key (position 29:14 29:15)
-          (literal (position 29:14 29:15) x))
-        (literal (position 29:17 29:18) 6)))))
+  (var-def (position 28:1 28:16)
+    (const (position 28:1 28:16) A (position 28:9 28:10) (
+      (user-defined-type (position 28:7 28:8) R (position 28:7 28:8))) (
+      (mapping-constructor-expr (position 28:13 28:15)))))
+  (var-def (position 29:1 29:20)
+    (const (position 29:1 29:20) B (position 29:9 29:10) (
+      (user-defined-type (position 29:7 29:8) R (position 29:7 29:8))) (
+      (mapping-constructor-expr (position 29:13 29:19)
+        (key-value (position 29:14 29:18)
+          (key (position 29:14 29:15)
+            (literal (position 29:14 29:15) x))
+          (literal (position 29:17 29:18) 6))))))
   (type-definition (position 31:1 31:17) DefaultR (position 31:6 31:14)
     (user-defined-type (position 31:15 31:16) A (position 31:15 31:16)))
   (function (position 33:1 42:2) describe (position 33:10 33:18) (

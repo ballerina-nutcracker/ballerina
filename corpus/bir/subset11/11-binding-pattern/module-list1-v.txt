@@ -1,0 +1,23 @@
+module $anon.. v 0.0.0;
+$bp$0  [string, int, never...];
+host  string;
+port  int;
+endpoint() -> [string, int, never...]{
+  bb0 {
+    %1 = ConstantLoad localhost
+    %2 = ConstantLoad 8080
+    %3 = ConstantLoad 2
+    %4 = newArray [string, int, never...][%3]{%1, %2}
+    %0 = %4;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad :
+    %2 = println(host,%1,port) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

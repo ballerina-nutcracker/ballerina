@@ -12,13 +12,14 @@
         (value-type (position 25:5 25:8) int)
         (field-based-access (position 25:16 25:27) port (position 25:23 25:27)
           (simple-var-ref (position 25:16 25:22) CONFIG (position 25:16 25:22))))))
-  (const (position 28:1 28:36) CONFIG (position 28:14 28:20) (
-    (user-defined-type (position 28:7 28:13) Config (position 28:7 28:13))) (
-    (mapping-constructor-expr (position 28:23 28:35)
-      (key-value (position 28:24 28:34)
-        (key (position 28:24 28:28)
-          (literal (position 28:24 28:28) port))
-        (literal (position 28:30 28:34) 8080)))))
+  (var-def (position 28:1 28:36)
+    (const (position 28:1 28:36) CONFIG (position 28:14 28:20) (
+      (user-defined-type (position 28:7 28:13) Config (position 28:7 28:13))) (
+      (mapping-constructor-expr (position 28:23 28:35)
+        (key-value (position 28:24 28:34)
+          (key (position 28:24 28:28)
+            (literal (position 28:24 28:28) port))
+          (literal (position 28:30 28:34) 8080))))))
   (type-definition (position 30:1 32:4) Config (position 30:6 30:12)
     (record-type (position 30:13 32:3)
       (field (position 31:5 31:14) port

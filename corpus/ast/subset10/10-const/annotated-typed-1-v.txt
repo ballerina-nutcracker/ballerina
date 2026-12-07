@@ -12,19 +12,20 @@
   (annotation (position 24:1 24:49) constInfo (position 24:23 24:32) const
     (user-defined-type (position 24:18 24:22) Meta (position 24:18 24:22))
     (attach-point source const))
-  (const (position 28:1 29:22) LIMIT (position 29:11 29:16) (
-    (value-type (position 29:7 29:10) int)) (
-    (literal (position 29:19 29:21) 10))
-    (annotation-attachment (position 28:1 28:36) constInfo (position 28:2 28:11)
-      (mapping-constructor-expr (position 28:12 28:36)
-        (key-value (position 28:13 28:26)
-          (key (position 28:13 28:17)
-            (literal (position 28:13 28:17) name))
-          (literal (position 28:19 28:26) limit))
-        (key-value (position 28:28 28:35)
-          (key (position 28:28 28:32)
-            (literal (position 28:28 28:32) code))
-          (literal (position 28:34 28:35) 1)))))
+  (var-def (position 28:1 29:22)
+    (const (position 28:1 29:22) LIMIT (position 29:11 29:16) (
+      (value-type (position 29:7 29:10) int)) (
+      (literal (position 29:19 29:21) 10))
+      (annotation-attachment (position 28:1 28:36) constInfo (position 28:2 28:11)
+        (mapping-constructor-expr (position 28:12 28:36)
+          (key-value (position 28:13 28:26)
+            (key (position 28:13 28:17)
+              (literal (position 28:13 28:17) name))
+            (literal (position 28:19 28:26) limit))
+          (key-value (position 28:28 28:35)
+            (key (position 28:28 28:32)
+              (literal (position 28:28 28:32) code))
+            (literal (position 28:34 28:35) 1))))))
   (function (position 31:1 33:2) main (position 31:17 31:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

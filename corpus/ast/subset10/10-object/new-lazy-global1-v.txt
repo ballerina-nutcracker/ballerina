@@ -21,14 +21,16 @@
         (var-def (position 20:51 20:65)
           (variable (position 20:51 20:65) _ (position 20:55 20:56) (expr
             (simple-var-ref (position 20:59 20:64) value (position 20:59 20:64))))))))
-  (variable (position 22:1 22:45) selected (position 22:22 22:30) (type
-    (union-type (position 22:1 22:21)
-      (user-defined-type (position 22:1 22:9) IntValue (position 22:1 22:9))
-      (user-defined-type (position 22:10 22:21) StringValue (position 22:10 22:21)))) (expr
-    (new (position 22:33 22:44) (
-      (simple-var-ref (position 22:38 22:43) later (position 22:38 22:43))))))
-  (variable (position 23:1 23:15) later (position 23:5 23:10) (expr
-    (literal (position 23:13 23:14) 1)))
+  (var-def (position 22:1 22:45)
+    (variable (position 22:1 22:45) selected (position 22:22 22:30) (type
+      (union-type (position 22:1 22:21)
+        (user-defined-type (position 22:1 22:9) IntValue (position 22:1 22:9))
+        (user-defined-type (position 22:10 22:21) StringValue (position 22:10 22:21)))) (expr
+      (new (position 22:33 22:44) (
+        (simple-var-ref (position 22:38 22:43) later (position 22:38 22:43)))))))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) later (position 23:5 23:10) (expr
+      (literal (position 23:13 23:14) 1))))
   (function (position 25:1 27:2) main (position 25:17 25:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

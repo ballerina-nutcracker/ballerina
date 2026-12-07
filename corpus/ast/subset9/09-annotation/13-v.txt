@@ -44,12 +44,13 @@
     (record-type (position 37:21 39:3)
       (field (position 38:5 38:15) id
         (value-type (position 38:5 38:11) string))))
-  (variable (position 41:1 41:37) moduleMetadata (position 41:7 41:21) (type
-    (union-type (position 41:1 41:6)
-      (user-defined-type (position 41:1 41:5) Info (position 41:1 41:5))
-      (value-type (position 41:5 41:6) null))) (expr
-    (annot-access-expr (position 41:24 41:36) info (position 41:32 41:36)
-      (simple-var-ref (position 41:24 41:30) Target (position 41:24 41:30)))))
+  (var-def (position 41:1 41:37)
+    (variable (position 41:1 41:37) moduleMetadata (position 41:7 41:21) (type
+      (union-type (position 41:1 41:6)
+        (user-defined-type (position 41:1 41:5) Info (position 41:1 41:5))
+        (value-type (position 41:5 41:6) null))) (expr
+      (annot-access-expr (position 41:24 41:36) info (position 41:32 41:36)
+        (simple-var-ref (position 41:24 41:30) Target (position 41:24 41:30))))))
   (function (position 43:1 58:2) main (position 43:17 43:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (variable (position 20:1 20:24) moduleKey (position 20:8 20:17) (type
-    (value-type (position 20:1 20:7) string)) (expr
-    (literal (position 20:20 20:23) a)))
+  (var-def (position 20:1 20:24)
+    (variable (position 20:1 20:24) moduleKey (position 20:8 20:17) (type
+      (value-type (position 20:1 20:7) string)) (expr
+      (literal (position 20:20 20:23) a))))
   (function (position 22:1 28:2) main (position 22:17 22:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

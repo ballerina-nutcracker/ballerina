@@ -53,11 +53,13 @@
     (block-function-body (position 34:41 36:2)
       (return (position 35:5 35:16)
         (literal (position 35:12 35:15) s))))
-  (variable (position 38:1 38:17) n (position 38:11 38:12) (type
-    (value-type (position 38:7 38:10) int)) (expr
-    (literal (position 38:15 38:16) 1)))
-  (const (position 40:1 40:15) S (position 40:7 40:8) () (
-    (literal (position 40:11 40:14) c)))
+  (var-def (position 38:1 38:17)
+    (variable (position 38:1 38:17) n (position 38:11 38:12) (type
+      (value-type (position 38:7 38:10) int)) (expr
+      (literal (position 38:15 38:16) 1))))
+  (var-def (position 40:1 40:15)
+    (const (position 40:1 40:15) S (position 40:7 40:8) () (
+      (literal (position 40:11 40:14) c))))
   (function (position 42:1 48:2) main (position 42:17 42:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

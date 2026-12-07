@@ -1,6 +1,7 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 48:1 48:36) moduleFunction (position 48:5 48:19))
+  (var-def (position 48:1 48:36)
+    (variable (position 48:1 48:36) moduleFunction (position 48:5 48:19)))
   (type-definition (position 19:1 19:67) ReturnedFunction (position 19:6 19:22)
     (function-type (position 19:23 19:66) (
       (function-type-param (position 19:33 19:53) returnedArg (position 19:37 19:48)

@@ -1,22 +1,26 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 45:14 45:28) lang (position 45:14 45:28) string (position 45:14 45:28) (as lang.string (position 45:14 45:28)))
-  (variable (position 43:1 43:22) g1 (position 43:5 43:7) (type
-    (union-type (position 43:1 43:4)
-      (user-defined-type (position 43:1 43:2) A (position 43:1 43:2))
-      (user-defined-type (position 43:3 43:4) B (position 43:3 43:4)))))
-  (variable (position 45:1 45:30) g2 (position 45:5 45:7) (type
-    (union-type (position 45:1 45:4)
-      (user-defined-type (position 45:1 45:2) A (position 45:1 45:2))
-      (user-defined-type (position 45:3 45:4) B (position 45:3 45:4)))))
-  (variable (position 47:1 47:52) g3 (position 47:5 47:7) (type
-    (union-type (position 47:1 47:4)
-      (user-defined-type (position 47:1 47:2) C (position 47:1 47:2))
-      (user-defined-type (position 47:3 47:4) E (position 47:3 47:4)))))
-  (variable (position 49:1 49:19) g4 (position 49:5 49:7) (type
-    (union-type (position 49:1 49:4)
-      (user-defined-type (position 49:1 49:2) D (position 49:1 49:2))
-      (user-defined-type (position 49:3 49:4) B (position 49:3 49:4)))))
+  (var-def (position 43:1 43:22)
+    (variable (position 43:1 43:22) g1 (position 43:5 43:7) (type
+      (union-type (position 43:1 43:4)
+        (user-defined-type (position 43:1 43:2) A (position 43:1 43:2))
+        (user-defined-type (position 43:3 43:4) B (position 43:3 43:4))))))
+  (var-def (position 45:1 45:30)
+    (variable (position 45:1 45:30) g2 (position 45:5 45:7) (type
+      (union-type (position 45:1 45:4)
+        (user-defined-type (position 45:1 45:2) A (position 45:1 45:2))
+        (user-defined-type (position 45:3 45:4) B (position 45:3 45:4))))))
+  (var-def (position 47:1 47:52)
+    (variable (position 47:1 47:52) g3 (position 47:5 47:7) (type
+      (union-type (position 47:1 47:4)
+        (user-defined-type (position 47:1 47:2) C (position 47:1 47:2))
+        (user-defined-type (position 47:3 47:4) E (position 47:3 47:4))))))
+  (var-def (position 49:1 49:19)
+    (variable (position 49:1 49:19) g4 (position 49:5 49:7) (type
+      (union-type (position 49:1 49:4)
+        (user-defined-type (position 49:1 49:2) D (position 49:1 49:2))
+        (user-defined-type (position 49:3 49:4) B (position 49:3 49:4))))))
   (type-definition (position 19:1 21:4) A (position 19:6 19:7)
     (record-type (position 19:8 21:3)
       (field (position 20:5 20:11) x

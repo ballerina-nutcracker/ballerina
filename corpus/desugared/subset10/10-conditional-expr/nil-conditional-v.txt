@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:18) lhsCalls (position 19:5 19:13) (type
-    (value-type (position 19:1 19:4) int)))
-  (variable (position 20:1 20:18) rhsCalls (position 20:5 20:13) (type
-    (value-type (position 20:1 20:4) int)))
+  (var-def (position 19:1 19:18)
+    (variable (position 19:1 19:18) lhsCalls (position 19:5 19:13) (type
+      (value-type (position 19:1 19:4) int))))
+  (var-def (position 20:1 20:18)
+    (variable (position 20:1 20:18) rhsCalls (position 20:5 20:13) (type
+      (value-type (position 20:1 20:4) int))))
   (function (position 19:16 19:17) init (position <built-in>) () ()
     (block-function-body (position 19:16 19:17)
       (assignment (position 19:16 19:17)

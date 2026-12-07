@@ -32,19 +32,21 @@
   (annotation (position 34:1 34:34) markup (position 34:19 34:25)
     (user-defined-type (position 34:12 34:18) Markup (position 34:12 34:18))
     (attach-point type))
-  (variable (position 36:1 36:20) mut (position 36:7 36:10) (type
-    (array-type (position 36:1 36:6)
-      (value-type (position 36:1 36:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 36:13 36:19)
-      (literal (position 36:14 36:15) 1)
-      (literal (position 36:17 36:18) 2))))
-  (variable (position 37:1 37:30) fixed (position 37:18 37:23) (type
-    (intersection-type (position 37:1 37:17)
-      (value-type (position 37:1 37:9) readonly)
-      (array-type (position 37:12 37:17)
-        (value-type (position 37:12 37:15) int) dimensions: 1 ([])))) (expr
-    (list-constructor-expr (position 37:26 37:29)
-      (literal (position 37:27 37:28) 7))))
+  (var-def (position 36:1 36:20)
+    (variable (position 36:1 36:20) mut (position 36:7 36:10) (type
+      (array-type (position 36:1 36:6)
+        (value-type (position 36:1 36:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 36:13 36:19)
+        (literal (position 36:14 36:15) 1)
+        (literal (position 36:17 36:18) 2)))))
+  (var-def (position 37:1 37:30)
+    (variable (position 37:1 37:30) fixed (position 37:18 37:23) (type
+      (intersection-type (position 37:1 37:17)
+        (value-type (position 37:1 37:9) readonly)
+        (array-type (position 37:12 37:17)
+          (value-type (position 37:12 37:15) int) dimensions: 1 ([])))) (expr
+      (list-constructor-expr (position 37:26 37:29)
+        (literal (position 37:27 37:28) 7)))))
   (function (position 39:1 41:2) fresh (position 39:19 39:24) () (
     (return-type-desc (position 39:35 39:40)
       (array-type (position 39:35 39:40)
