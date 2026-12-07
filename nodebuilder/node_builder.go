@@ -2994,6 +2994,18 @@ func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags mod
 		list := &ast.BLangListBindingPattern{}
 		list.SetPosition(pos)
 		for member, separator := range n.unit.Separated(cst.GetListBindingPatternBindingPatterns(n.unit, bindingPattern)) {
+			if list.Rest != nil {
+				n.rejectNode(member, "binding pattern after a rest binding pattern")
+				return nil, false
+			}
+			if cst.TypeOf(member.Kind()) == cst.TypeRestBindingPatternNode {
+				rest, ok := n.transformRestBindingPattern(member, flags)
+				if !ok || !n.expectOptionalToken(separator) {
+					return nil, false
+				}
+				list.Rest = rest
+				continue
+			}
 			memberPattern, ok := n.transformBindingPattern(member, flags)
 			if !ok || !n.expectOptionalToken(separator) {
 				return nil, false
@@ -3011,6 +3023,25 @@ func (n *nodeBuilder) transformBindingPattern(bindingPattern cst.Node, flags mod
 		n.internalError("syntax kind is not a valid binding pattern", bindingPattern)
 		return nil, false
 	}
+}
+
+// transformRestBindingPattern builds the rest binding pattern of a declaration; its variable gets flags.
+func (n *nodeBuilder) transformRestBindingPattern(restBindingPattern cst.Node, flags model.Flag) (*ast.BLangRestBindingPattern, bool) {
+	if !n.expectNode(restBindingPattern) || !n.expectToken(cst.GetRestBindingPatternEllipsisToken(n.unit, restBindingPattern)) {
+		return nil, false
+	}
+	nameRef := cst.GetRestBindingPatternVariableName(n.unit, restBindingPattern)
+	if cst.TypeOf(nameRef.Kind()) != cst.TypeSimpleNameReferenceNode {
+		n.rejectNode(nameRef, "rest binding pattern variable is not a name")
+		return nil, false
+	}
+	if !n.expectNode(nameRef) {
+		return nil, false
+	}
+	name := n.transformIdentifier(cst.GetSimpleNameReferenceName(n.unit, nameRef))
+	rest := &ast.BLangRestBindingPattern{Var: ast.NewBLangVariable(n.getPosition(nameRef), name, nil, nil, false, flags)}
+	rest.SetPosition(n.getPosition(restBindingPattern))
+	return rest, true
 }
 
 func (n *nodeBuilder) transformBlockStatement(blockStatementNode cst.Node) (*ast.BLangBlockStmt, bool) {

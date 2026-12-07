@@ -801,9 +801,7 @@ func Walk(v Visitor, node BLangNode) {
 		}
 
 	case *BLangRestBindingPattern:
-		if node.VariableName != nil {
-			Walk(v, node.VariableName)
-		}
+		Walk(v, node.Var)
 
 	// Section 10: Clauses
 	case *BLangFromClause:

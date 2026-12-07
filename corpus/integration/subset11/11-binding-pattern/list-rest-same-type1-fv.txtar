@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: rest binding pattern on a non-atomic type is not supported
+  --> list-rest-same-type1-fv.bal:25:13
+   |
+25 |     var [a, ...r] = cond() ? [1, 2] : [3, 4]; // @error rest binding pattern on a non-atomic type is not supported
+   |             ^^^^

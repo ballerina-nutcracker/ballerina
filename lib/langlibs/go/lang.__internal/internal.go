@@ -116,6 +116,22 @@ func initInternalModule(rt *runtime.Runtime) {
 	registry := &listenerRegistry{registered: make(map[values.BalValue]struct{})}
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "configurableValue", configurableValue)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "listRest", listRest)
+}
+
+// listRest returns a new list holding the members of a list from an index on, with the inherent type of a
+// typedesc. The compiler passes a typedesc whose type is atomic and contains every member it is given.
+func listRest(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	list := args[0].(*values.List)
+	from := int(args[1].(int64))
+	ty := args[2].(*values.TypeDesc).Constraint()
+	atomic := semtypes.ToListAtomicType(ctx.TypeEnv(), ty)
+	members := make([]values.BalValue, list.Len()-from)
+	for i := range members {
+		members[i] = list.Get(from + i)
+	}
+	filler, _ := values.FillerFactoryFor(ctx.TypeCtx(), atomic.Rest())
+	return values.NewList(ty, atomic, false, filler, 0, members), nil
 }
 
 // listenerRegistry records every listener object registered with any module

@@ -81,9 +81,11 @@ type (
 		BindingPattern BindingPatternNode
 	}
 
+	// BLangRestBindingPattern binds the members (or fields) its enclosing pattern does not match to a new
+	// variable Var.
 	BLangRestBindingPattern struct {
 		bLangBindingPatternBase
-		VariableName *BLangIdentifier
+		Var *BLangVariable
 	}
 
 	BLangWildCardBindingPattern struct {
@@ -105,8 +107,12 @@ type patternVariableCollector struct {
 }
 
 func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
-	if capture, ok := node.(*BLangCaptureBindingPattern); ok {
-		c.vars = append(c.vars, capture.Var)
+	switch node := node.(type) {
+	case *BLangCaptureBindingPattern:
+		c.vars = append(c.vars, node.Var)
+		return nil
+	case *BLangRestBindingPattern:
+		c.vars = append(c.vars, node.Var)
 		return nil
 	}
 	return c
@@ -115,11 +121,11 @@ func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
 func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }
 
 var (
-	_ BindingPatternNode     = &BLangCaptureBindingPattern{}
-	_ BindingPatternNode     = &BLangListBindingPattern{}
-	_ BindingPatternNode     = &BLangWildCardBindingPattern{}
-	_ BindingPatternNode     = &BLangErrorMessageBindingPattern{}
-	_ RestBindingPatternNode = &BLangRestBindingPattern{}
+	_ BindingPatternNode = &BLangCaptureBindingPattern{}
+	_ BindingPatternNode = &BLangListBindingPattern{}
+	_ BindingPatternNode = &BLangWildCardBindingPattern{}
+	_ BindingPatternNode = &BLangErrorMessageBindingPattern{}
+	_ BindingPatternNode = &BLangRestBindingPattern{}
 )
 
 var (
@@ -175,7 +181,7 @@ func (b *BLangErrorFieldBindingPatterns) GetNamedArgBindingPatterns() []BLangNam
 	return b.NamedArgBindingPatterns
 }
 
-func (b *BLangErrorFieldBindingPatterns) GetRestBindingPattern() RestBindingPatternNode {
+func (b *BLangErrorFieldBindingPatterns) GetRestBindingPattern() *BLangRestBindingPattern {
 	return b.RestBindingPattern
 }
 
@@ -185,10 +191,6 @@ func (b *BLangNamedArgBindingPattern) GetIdentifier() *BLangIdentifier {
 
 func (b *BLangNamedArgBindingPattern) GetBindingPattern() BindingPatternNode {
 	return b.BindingPattern
-}
-
-func (b *BLangRestBindingPattern) GetIdentifier() *BLangIdentifier {
-	return b.VariableName
 }
 
 func (*BLangWildCardBindingPattern) actionOrExpression() {}
