@@ -17,6 +17,7 @@
 package values
 
 import (
+	"math"
 	"reflect"
 	"strings"
 
@@ -37,35 +38,98 @@ type Table interface {
 	// nothing.
 	Get(key BalValue) (*Map, bool)
 	// withRows returns a table of the same implementation, inherent type, key sequence and readonly bit, whose
-	// members are rows in order. The table aliases rows, so later writes to rows change its members.
+	// members are rows in order. The table aliases rows, so later writes to rows change its members. Before the
+	// table is used, rows must hold members with the same key values, in the same order, as t's members.
 	withRows(rows []*Map) Table
 }
 
-// genericTable keeps its members in order; it is the implementation of InstructionKindNewGenericTable.
-type genericTable struct {
+// tableBase holds what every table implementation shares and implements SemType, IsReadonly, KeySequence, Len and
+// Member.
+type tableBase struct {
 	ty          semtypes.SemType
 	keySequence []string
 	readonly    bool
 	rows        []*Map
 }
 
+func (t *tableBase) SemType() semtypes.SemType { return t.ty }
+
+func (t *tableBase) IsReadonly() bool { return t.readonly }
+
+func (t *tableBase) KeySequence() []string { return t.keySequence }
+
+func (t *tableBase) Len() int { return len(t.rows) }
+
+func (t *tableBase) Member(i int) *Map { return t.rows[i] }
+
+// genericTable keeps its members in order; it is the implementation of InstructionKindNewGenericTable.
+type genericTable struct{ tableBase }
+
 var _ Table = &genericTable{}
 
 // NewGenericTable builds a table with the members rows in order. rows already have distinct keys (the compiler
 // guarantees it).
 func NewGenericTable(ty semtypes.SemType, keySequence []string, readonly bool, rows []*Map) Table {
-	return &genericTable{ty: ty, keySequence: keySequence, readonly: readonly, rows: rows}
+	return &genericTable{tableBase{ty: ty, keySequence: keySequence, readonly: readonly, rows: rows}}
 }
 
-func (t *genericTable) SemType() semtypes.SemType { return t.ty }
+// hashTable indexes its members by the value of its single key field.
+type hashTable struct {
+	tableBase
+	// index maps the hashKey of each member's key value to the member's position in rows. It is derived from rows so
+	// that Get takes constant time. It is never written after construction, so clones share it.
+	index map[BalValue]int
+}
 
-func (t *genericTable) IsReadonly() bool { return t.readonly }
+var _ Table = &hashTable{}
 
-func (t *genericTable) KeySequence() []string { return t.keySequence }
+// hashKeyType is the key type of the tables that use the hash implementation.
+var hashKeyType = semtypes.Union(semtypes.Union(semtypes.Nil, semtypes.Boolean),
+	semtypes.Union(semtypes.Union(semtypes.Int, semtypes.Float), semtypes.String))
 
-func (t *genericTable) Len() int { return len(t.rows) }
+// NewHashTable builds a table with the members rows in order and the single key field keyField, which indexes its
+// members by key value. rows already have distinct keys. Precondition: IsHashTableType(ty).
+func NewHashTable(ty semtypes.SemType, keyField string, readonly bool, rows []*Map) Table {
+	index := make(map[BalValue]int, len(rows))
+	for i, row := range rows {
+		value, _ := row.Get(keyField)
+		index[hashKey(value)] = i
+	}
+	return &hashTable{tableBase{ty: ty, keySequence: []string{keyField}, readonly: readonly, rows: rows}, index}
+}
 
-func (t *genericTable) Member(i int) *Map { return t.rows[i] }
+// IsHashTableType reports whether tables of type ty use the hash implementation: ty has a definite key sequence of
+// exactly one field, and its key type is a subtype of ()|boolean|int|float|string.
+func IsHashTableType(cx semtypes.Context, ty semtypes.SemType) bool {
+	keySequence, ok := semtypes.TableKeySequence(cx, ty)
+	if !ok || len(keySequence) != 1 {
+		return false
+	}
+	return semtypes.IsSubtype(cx, semtypes.TableKeyConstraint(cx, ty), hashKeyType)
+}
+
+// nanKey is the index key of every NaN float, because a NaN map key never equals itself.
+type nanKey struct{}
+
+// hashKey returns the index key of the key value v: nanKey{} for a NaN float, v otherwise.
+func hashKey(v BalValue) BalValue {
+	if f, ok := v.(float64); ok && math.IsNaN(f) {
+		return nanKey{}
+	}
+	return v
+}
+
+func (t *hashTable) withRows(rows []*Map) Table {
+	return &hashTable{tableBase{t.ty, t.keySequence, t.readonly, rows}, t.index}
+}
+
+func (t *hashTable) Get(key BalValue) (*Map, bool) {
+	i, ok := t.index[hashKey(key)]
+	if !ok {
+		return nil, false
+	}
+	return t.rows[i], true
+}
 
 func (t *genericTable) withRows(rows []*Map) Table {
 	return NewGenericTable(t.ty, t.keySequence, t.readonly, rows)

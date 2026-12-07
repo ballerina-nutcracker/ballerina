@@ -10,7 +10,7 @@ main() -> nil{
     %7 = ConstantLoad 1
     %8 = newArray [string...][%7]{%6}
     %9 = newMap {| id: int, name: string, tags: readonly&[string...], never... |}{%1=%2, %3=%4, %5=%8}
-    %10 = newGenericTable readonly&table<readonly&{| id: int, name: string, tags: [string...], never... |}> key(id) [%9]
+    %10 = newHashTable readonly&table<readonly&{| id: int, name: string, tags: [string...], never... |}> key(id) [%9]
     t = %10;
     v = t;
     %13 = v is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
@@ -29,7 +29,7 @@ main() -> nil{
     %22 = ConstantLoad 0
     %23 = newArray [string...][%22]{}
     %24 = newMap {| id: int, name: string, tags: [string...], never... |}{%17=%18, %19=%20, %21=%23}
-    %25 = newGenericTable table<{| id: int, name: string, tags: [string...], never... |}> key(id) [%24]
+    %25 = newHashTable table<{| id: int, name: string, tags: [string...], never... |}> key(id) [%24]
     m = %25;
     w = m;
     %28 = w is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly

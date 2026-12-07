@@ -316,6 +316,9 @@ const (
 	InstructionKindNewGenericTable
 	// InstructionKindTableLoad is a FieldAccess that looks up the member of table RhsOp with key KeyOp, or nil.
 	InstructionKindTableLoad
+	// InstructionKindNewHashTable builds a table that indexes its members by the value of its single key field (see
+	// values.NewHashTable).
+	InstructionKindNewHashTable
 )
 
 func BB(number int) BIRBasicBlock {
