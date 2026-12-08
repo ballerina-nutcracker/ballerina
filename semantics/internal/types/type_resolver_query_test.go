@@ -37,6 +37,8 @@ type unsupportedBType struct {
 var queryTestPos = diagnostics.NewBuiltinLocation()
 
 func TestResolveQueryExprErrorCases(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		name    string
 		query   *ast.BLangQueryExpr
@@ -94,6 +96,8 @@ func TestResolveQueryExprErrorCases(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+
 			resolver, cx := newTestQueryResolver()
 			_, _, ok := resolveQueryExpr(resolver, nil, testCase.query, semtypes.SemType{})
 			if ok {
@@ -105,6 +109,8 @@ func TestResolveQueryExprErrorCases(t *testing.T) {
 }
 
 func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		name    string
 		clause  ast.BLangNode
@@ -277,6 +283,8 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+
 			query := newQueryExpr(
 				newFromClause(newIntListLiteral(1), nil, true),
 				testCase.clause,
@@ -715,6 +723,8 @@ func TestResolveQueryExprMapConstructTypeOnConflictNil(t *testing.T) {
 }
 
 func TestResolveQueryExprMapConstructTypeOnConflictError(t *testing.T) {
+	t.Parallel()
+
 	resolver, cx := newTestQueryResolver()
 	query := newQueryExpr(
 		newFromClause(newIntListLiteral(1), nil, true),
