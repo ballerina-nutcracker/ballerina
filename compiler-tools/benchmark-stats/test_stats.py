@@ -14,7 +14,9 @@ from scipy.stats import binom, chi2, nct, t
 from manifest import COLOMBO, validate_manifest
 from stats import (
     SampleSet,
+    SuiteResult,
     analyze,
+    cap_plans,
     decode,
     plan_counts,
     planning_power,
@@ -214,6 +216,34 @@ class StreamTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_samples(self.path, allow_partial=True)
 
+    def test_partial_case_infers_on_balanced_prefix(self):
+        plans = plan_counts(sample_set(cases={"a": [0.0] * 8}), 0.05 / 3)
+        plans["a"].planned_n = 20
+        for value, acquired, status, observed in (
+            (0.2, 13, "regression", 12),
+            # A deadline-stopped sample size depends on run time, so a partial
+            # case never claims no_regression.
+            (0.0, 13, "inconclusive", 12),
+            (0.2, 11, "incomplete", None),
+        ):
+            samples = sample_set(phase="final", cases={"a": [value] * acquired}, complete=False)
+            samples.metadata["counts"] = {"a": 20}
+            case = analyze(samples, plans).cases[0]
+            self.assertEqual(case.status, status)
+            self.assertEqual(case.observed_n, acquired)
+            if observed is None:
+                self.assertIsNone(case.message)
+            else:
+                self.assertEqual(
+                    case.message, f"partial: inference on {observed} of 20 planned pairs"
+                )
+                self.assertEqual(case.statistics["inference_n"], observed)
+                row = render_report(SuiteResult(1, {}, "time", "incomplete", [case]))
+                self.assertIn(
+                    f"| {status} (partial: inference on {observed} of 20 planned pairs) | {acquired}/20 |",
+                    row,
+                )
+
     def test_unterminated_completion_is_diagnostic(self):
         path = self.write(stream_events(sample_set()))
         path.write_text(path.read_text().rstrip("\n"))
@@ -301,6 +331,43 @@ class InferenceTests(unittest.TestCase):
             sample_set(cases={"a": shape * 0.1, "b": shape * 0.1}), 0.05 / 3
         )
         self.assertGreaterEqual(family["a"].planned_n, counts[-1])
+
+    def test_budget_caps_all_cases_at_one_even_count(self):
+        def plans():
+            result = plan_counts(
+                sample_set(
+                    cases={
+                        "a": [0.0, 0.1] * 4,
+                        "b": [0.0, 0.08] * 4,
+                        "c": [0.0] * 8,
+                    }
+                ),
+                0.05 / 3,
+            )
+            return result, {case: p.planned_n for case, p in result.items()}
+
+        reference, counts = plans()
+        self.assertEqual(counts["c"], 12)
+        self.assertGreater(counts["a"], counts["b"])
+        self.assertEqual(counts, {"a": 48, "b": 32, "c": 12})
+        total = sum(counts.values())
+        self.assertIsNone(cap_plans(reference, 1.0, total))
+        self.assertEqual({c: p.planned_n for c, p in reference.items()}, counts)
+
+        capped, _ = plans()
+        self.assertEqual(cap_plans(capped, 1.0, 12 + 2 * 31), 30)
+        self.assertEqual(
+            {c: p.planned_n for c, p in capped.items()}, {"a": 30, "b": 30, "c": 12}
+        )
+        self.assertLess(capped["a"].estimated_power, reference["a"].estimated_power)
+        self.assertEqual(capped["c"], reference["c"])
+
+        floor, _ = plans()
+        self.assertEqual(cap_plans(floor, 1.0, 0), 12)
+        self.assertEqual({p.planned_n for p in floor.values()}, {12})
+        for per_pair, budget in ((0, 1), (1, -1), (1, math.inf), (1, None)):
+            with self.assertRaises(ValueError):
+                cap_plans(plans()[0], per_pair, budget)
 
     def test_planning_rejects_partial_wrong_phase_and_numerical_errors(self):
         for pilot in (
@@ -464,7 +531,9 @@ class InferenceTests(unittest.TestCase):
                 analyze(bad, plans)
         result = analyze(final, plans)
         self.assertEqual(result.completion, "complete")
+        self.assertEqual(result.cases[0].statistics["inference_n"], 12)
         text = render_report(result)
+        self.assertIn("| a.bal | regression | 12/12 |", text)
         self.assertIn("geometric", text)
         self.assertIn("not clean passes", text)
         self.assertIn("stationarity", text)
