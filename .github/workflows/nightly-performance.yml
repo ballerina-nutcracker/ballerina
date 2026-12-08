@@ -106,6 +106,10 @@ jobs:
       - name: Acquire independent pilot and final samples
         env:
           SUITE: ${{ matrix.suite }}
+          # Below the job's timeout-minutes so the coordinator sizes the final
+          # phase to fit and stops it itself, leaving time to publish results.
+          # It also ends before the run monitor's 330-minute warning.
+          DEADLINE_SECONDS: '19200'
         shell: bash
         run: |
           set -o pipefail
@@ -113,6 +117,7 @@ jobs:
           python3 compiler-tools/benchmark-stats/run.py \
             --suite "$SUITE" --manifest manifest/manifest.json \
             --output "measurements/$SUITE" --tool /tmp/nightly-benchmark \
+            --deadline-seconds "$DEADLINE_SECONDS" \
             2>&1 | tee "measurements/$SUITE/full.log"
       - name: Retain incremental measurements and diagnostics
         if: always()

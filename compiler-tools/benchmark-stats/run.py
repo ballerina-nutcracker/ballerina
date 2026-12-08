@@ -26,6 +26,7 @@ from stats import (
     CasePlan,
     SuiteResult,
     analyze,
+    cap_plans,
     decode,
     plan_counts,
     plan_document,
@@ -34,6 +35,16 @@ from stats import (
     same_derived_statistics,
     write_json,
 )
+
+
+# Planning keeps this much of the deadline in reserve for the estimate's error.
+BUDGET_MARGIN_SECONDS = 600
+# How long the benchmark tool may take to exit after SIGTERM at the deadline.
+STOP_GRACE_SECONDS = 30
+
+
+class DeadlineExceeded(TimeoutError):
+    pass
 
 
 def _environment():
@@ -55,7 +66,7 @@ def _signal_child(child, *, force=False):
         pass
 
 
-def _command(argv, *, cwd=None, capture=False):
+def _command(argv, *, cwd=None, capture=False, timeout=None):
     print("+ " + shlex.join(map(str, argv)), flush=True)
     env = _environment()
     with subprocess.Popen(
@@ -67,7 +78,19 @@ def _command(argv, *, cwd=None, capture=False):
         start_new_session=os.name == "posix",
     ) as child:
         try:
-            stdout, _ = child.communicate()
+            stdout, _ = child.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            _signal_child(child)
+            try:
+                child.communicate(timeout=STOP_GRACE_SECONDS)
+            except subprocess.TimeoutExpired:
+                _signal_child(child, force=True)
+                child.wait()
+            except BaseException:
+                _signal_child(child, force=True)
+                child.wait()
+                raise
+            raise DeadlineExceeded("final phase stopped at deadline") from None
         except (Exception, KeyboardInterrupt):
             _signal_child(child)
             try:
@@ -79,6 +102,14 @@ def _command(argv, *, cwd=None, capture=False):
         if child.returncode:
             raise subprocess.CalledProcessError(child.returncode, argv, stdout)
         return stdout
+
+
+def _has_metadata(path):
+    try:
+        with path.open("rb") as stream:
+            return stream.readline().endswith(b"\n")
+    except FileNotFoundError:
+        return False
 
 
 def validate_identity(samples, suite, manifest, phase):
@@ -106,6 +137,38 @@ def reconstruct(suite: str, manifest: dict, output: Path) -> SuiteResult:
     ):
         raise ValueError("plan manifest/schema mismatch")
     plans = {case: CasePlan(**value) for case, value in document["plans"].items()}
+    estimate = document["runtime_estimate"]
+    if not isinstance(estimate, dict) or set(estimate) != {
+        "pilot_wall_seconds",
+        "final_seconds",
+        "method",
+        "deadline_seconds",
+        "planning_elapsed_seconds",
+        "budget_seconds",
+        "cap",
+    }:
+        raise ValueError("invalid runtime estimate schema")
+    elapsed = estimate["pilot_wall_seconds"]
+    if type(elapsed) not in (int, float) or not 0 < elapsed < float("inf"):
+        raise ValueError("invalid pilot wall duration")
+    deadline = estimate["deadline_seconds"]
+    planning = estimate["planning_elapsed_seconds"]
+    budget = estimate["budget_seconds"]
+    cap = None
+    if deadline is None:
+        if planning is not None or budget is not None:
+            raise ValueError("runtime budget without a deadline")
+    else:
+        if any(
+            type(value) not in (int, float) or not 0 <= value < float("inf")
+            for value in (deadline, planning)
+        ) or not deadline > 0:
+            raise ValueError("invalid deadline or planning duration")
+        if budget != max(deadline - planning - BUDGET_MARGIN_SECONDS, 0):
+            raise ValueError("budget differs from recorded deadline and planning time")
+        cap = cap_plans(expected, elapsed / (8 * len(expected)), budget)
+    if estimate["cap"] != cap or type(estimate["cap"]) not in (int, type(None)):
+        raise ValueError("budget cap differs from independent reconstruction")
     counts = document["counts"]
     if (
         not isinstance(counts, dict)
@@ -114,16 +177,6 @@ def reconstruct(suite: str, manifest: dict, output: Path) -> SuiteResult:
         or counts != {case: p.planned_n for case, p in expected.items()}
     ):
         raise ValueError("tampered plan counts")
-    estimate = document["runtime_estimate"]
-    if not isinstance(estimate, dict) or set(estimate) != {
-        "pilot_wall_seconds",
-        "final_seconds",
-        "method",
-    }:
-        raise ValueError("invalid runtime estimate schema")
-    elapsed = estimate["pilot_wall_seconds"]
-    if type(elapsed) not in (int, float) or not 0 < elapsed < float("inf"):
-        raise ValueError("invalid pilot wall duration")
     if estimate["final_seconds"] != sum(p.estimated_seconds for p in plans.values()):
         raise ValueError("runtime total mismatch")
     for case, expected_plan in expected.items():
@@ -180,7 +233,11 @@ def _versions():
     return versions
 
 
-def run_suite(suite: str, manifest: dict, output: Path, tool: Path) -> int:
+def run_suite(
+    suite: str, manifest: dict, output: Path, tool: Path, deadline: float | None = None
+) -> int:
+    """Run one suite; the final phase is sized to end `deadline` seconds from now and stopped there."""
+    run_started = time.monotonic()
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     for name in ("pilot.jsonl", "final.jsonl", "plan.json"):
@@ -201,12 +258,19 @@ def run_suite(suite: str, manifest: dict, output: Path, tool: Path) -> int:
         if os.path.lexists(output / "manifest.json"):
             print("nightly suite error: output manifest already exists", file=sys.stderr)
             return 1
-        return _run_claimed_suite(suite, manifest, output, tool)
+        return _run_claimed_suite(suite, manifest, output, tool, deadline, run_started)
     finally:
         claim.rmdir()
 
 
-def _run_claimed_suite(suite: str, manifest: dict, output: Path, tool: Path) -> int:
+def _run_claimed_suite(
+    suite: str,
+    manifest: dict,
+    output: Path,
+    tool: Path,
+    deadline: float | None,
+    run_started: float,
+) -> int:
     result = SuiteResult(1, manifest, suite, "error", [], "suite did not complete")
     worktree = None
     root = None
@@ -239,6 +303,8 @@ def _run_claimed_suite(suite: str, manifest: dict, output: Path, tool: Path) -> 
                 "http_warmup": "30s",
                 "http_duration": "330s",
                 "http_connections": 50,
+                "final_budget": "deadline minus elapsed minus "
+                f"{BUDGET_MARGIN_SECONDS}s; every case capped at one shared even count",
             },
             exclusive=True,
         )
@@ -294,7 +360,12 @@ def _run_claimed_suite(suite: str, manifest: dict, output: Path, tool: Path) -> 
                     if phase == "pilot"
                     else ["--runs-file", output / "plan.json"]
                 )
-            _command(argv + refs + ([] if target is None else [target]))
+            timeout = None
+            if phase == "final" and deadline is not None:
+                timeout = max(run_started + deadline - time.monotonic(), 0)
+            _command(
+                argv + refs + ([] if target is None else [target]), timeout=timeout
+            )
 
         started = time.monotonic()
         acquire("pilot", 8)
@@ -303,6 +374,11 @@ def _run_claimed_suite(suite: str, manifest: dict, output: Path, tool: Path) -> 
         validate_identity(pilot, suite, manifest, "pilot")
         plans = plan_counts(pilot, 0.05 / 3)
         per_pair = elapsed / (8 * len(plans))
+        planning = budget = cap = None
+        if deadline is not None:
+            planning = time.monotonic() - run_started
+            budget = max(deadline - planning - BUDGET_MARGIN_SECONDS, 0)
+            cap = cap_plans(plans, per_pair, budget)
         for plan in plans.values():
             plan.estimated_seconds = per_pair * plan.planned_n
         document = plan_document(plans, manifest)
@@ -310,13 +386,33 @@ def _run_claimed_suite(suite: str, manifest: dict, output: Path, tool: Path) -> 
             "pilot_wall_seconds": elapsed,
             "final_seconds": sum(p.estimated_seconds for p in plans.values()),
             "method": "pilot wall time per case/pair, including builds, warmups and repeated hyperfine calibration; rough extrapolation",
+            "deadline_seconds": deadline,
+            "planning_elapsed_seconds": planning,
+            "budget_seconds": budget,
+            "cap": cap,
         }
         write_json(output / "plan.json", document, exclusive=True)
-        acquire("final", plans["hello"].planned_n if suite == "http" else None)
-        final = read_samples(output / "final.jsonl")
-        validate_identity(final, suite, manifest, "final")
-        result = analyze(final, plans)
-        result.manifest = manifest
+        stopped = None
+        try:
+            acquire("final", plans["hello"].planned_n if suite == "http" else None)
+        except DeadlineExceeded as exc:
+            stopped = exc
+            print(f"nightly suite: {exc}", file=sys.stderr, flush=True)
+        if stopped is not None and not _has_metadata(output / "final.jsonl"):
+            # The tool was stopped before it wrote the final stream's metadata.
+            result = SuiteResult(1, manifest, suite, "incomplete", [], str(stopped))
+        else:
+            final = read_samples(
+                output / "final.jsonl", allow_partial=stopped is not None
+            )
+            validate_identity(final, suite, manifest, "final")
+            result = analyze(final, plans)
+            result.manifest = manifest
+        if stopped is not None:
+            # A stop after the stream completed still keeps the case verdicts.
+            if result.completion == "complete":
+                result.completion = "incomplete"
+            result.message = str(stopped)
     except (Exception, KeyboardInterrupt) as exc:
         operational_error = exc
         print(f"nightly suite error: {exc}", file=sys.stderr, flush=True)
@@ -353,7 +449,14 @@ def main():
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--tool", required=True, type=Path)
+    parser.add_argument(
+        "--deadline-seconds",
+        type=float,
+        help="wall-time budget for this run; the final phase is sized to fit and stopped at it",
+    )
     args = parser.parse_args()
+    if args.deadline_seconds is not None and not 0 < args.deadline_seconds < float("inf"):
+        parser.error("--deadline-seconds must be a positive finite number")
     try:
         manifest = validate_manifest(decode(args.manifest.read_text()))
     except Exception as exc:
@@ -367,7 +470,9 @@ def main():
                 render_report(result), encoding="utf-8"
             )
         return 1
-    return run_suite(args.suite, manifest, args.output, args.tool)
+    return run_suite(
+        args.suite, manifest, args.output, args.tool, args.deadline_seconds
+    )
 
 
 if __name__ == "__main__":

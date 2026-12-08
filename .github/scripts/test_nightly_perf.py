@@ -27,7 +27,14 @@ import zipfile
 import nightly_perf as perf
 
 sys.path.insert(0, str(perf.STATS))
-from stats import analyze, plan_counts, plan_document, write_json, threshold
+from stats import (
+    SuiteResult,
+    analyze,
+    plan_counts,
+    plan_document,
+    write_json,
+    threshold,
+)
 from test_stats import manifest, sample_set, stream_events
 
 REPO = "owner/repo"
@@ -969,7 +976,13 @@ class ReportTests(ServerFixture, unittest.TestCase):
             )
         document = plan_document(plans, self.manifest)
         document["runtime_estimate"] = dict(
-            pilot_wall_seconds=8.0, final_seconds=12.0, method="fixture"
+            pilot_wall_seconds=8.0,
+            final_seconds=12.0,
+            method="fixture",
+            deadline_seconds=None,
+            planning_elapsed_seconds=None,
+            budget_seconds=None,
+            cap=None,
         )
         for case in document["plans"].values():
             case["estimated_seconds"] = 12.0
@@ -1001,6 +1014,41 @@ class ReportTests(ServerFixture, unittest.TestCase):
         self.assertEqual(perf.publish_report(REPO, self.manifest, results), 1)
         self.assertEqual(len(self.state.issues), 1)
         self.assertEqual(self.state.comments, {})
+
+    def test_partial_regression_reports_marker_and_inference_count(self):
+        self.suite("time", 0.2)
+        self.suite("memory", 0.0)
+        self.suite("http", 0.0)
+        results = perf.ingest_results(self.manifest, self.root, jobs_at(10))
+        case = results[0]["cases"][0]
+        case["observed_n"] = 13
+        case["message"] = "partial: inference on 12 of 20 planned pairs"
+        perf.publish_report(REPO, self.manifest, results)
+        body = self.state.issues[0]["body"]
+        self.assertIn(": regression (partial: inference on 12 of 20 planned pairs)", body)
+        self.assertIn("| 12 of 13 acquired (partial) |", body)
+
+    def test_deadline_stop_before_final_stream_keeps_saved_message(self):
+        path = self.suite("time", 0.2)
+        (path / "final.jsonl").unlink()
+        write_json(
+            path / "result.json",
+            asdict(
+                SuiteResult(
+                    1,
+                    self.manifest,
+                    "time",
+                    "incomplete",
+                    [],
+                    "final phase stopped at deadline",
+                )
+            ),
+        )
+        jobs = jobs_at(10)
+        jobs[1]["conclusion"] = "failure"
+        result = perf.ingest_results(self.manifest, self.root, jobs)[0]
+        self.assertEqual(result["completion"], "incomplete")
+        self.assertEqual(result["message"], "final phase stopped at deadline")
 
     def test_raw_reconstruction_rejects_truncated_result_at_final_path(self):
         path = self.suite("time", 0.2)

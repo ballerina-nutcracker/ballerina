@@ -8,8 +8,11 @@ NumPy 2.3.4 and SciPy 1.16.3. No dependency is added to the interpreter.
 python3 -m pip install -r compiler-tools/benchmark-stats/requirements.txt
 python3 compiler-tools/benchmark-stats/run.py \
   --suite time --manifest manifest.json --output measurements/time \
-  --tool /absolute/path/to/bal-bench
+  --tool /absolute/path/to/bal-bench --deadline-seconds 20400
 ```
+
+`--deadline-seconds` is optional; without it the final phase is neither capped
+nor stopped.
 
 Suites are `time`, `memory`, and `http`. Run from the trusted control checkout
 whose HEAD equals the manifest's control SHA. The manifest fixes repository,
@@ -49,7 +52,21 @@ alternative means a 10.25% increase in elapsed time/RSS or a 19% throughput
 decrease. It does not change the alert thresholds. Pilot effect means do not
 affect counts.
 
-Only completed fresh final cases enter inference. A separately one-sided lower
+With `--deadline-seconds`, the final phase must fit in the time left after the
+pilot, minus a 600-second margin, at the pilot's per-pair wall time. If the plan
+does not fit, every case is capped at the largest shared even count (at least
+12) that fits. Cases below the cap keep their counts, and capped cases record
+their lower power. Fewer pairs widen the bounds, so an underpowered case tends
+towards `inconclusive`, not a false `no_regression`. `plan.json` records the
+deadline, the time spent before planning, the budget and the cap, and
+reconstruction derives the budget and cap again.
+
+Completed fresh final cases enter inference. If acquisition stops early, a case
+with at least 12 final pairs is analyzed on its longest even (balanced AB/BA)
+prefix and labelled `partial`. The stop depends on wall time or failure, and
+wall time includes the measured runs, so the prefix size can depend on the
+measurements. A partial case can confirm a regression but reports `inconclusive`
+instead of `no_regression`. A separately one-sided lower
 t bound strictly above the practical threshold confirms a regression; a
 separately one-sided upper bound strictly below resolves `no_regression`.
 Otherwise the outcome is `inconclusive`. These bounds are not a simultaneous
@@ -81,7 +98,10 @@ control when sampling stops.
 Malformed schema, wrong identity, unknown/duplicate roles, wrong counts, or
 nonfinite measurements invalidate a stream. Diagnostic partial reading permits
 an interrupted tail or missing stream completion, and recovers verdicts only for
-earlier fully validated completed cases with exactly their frozen final counts.
+earlier fully validated completed cases with exactly their frozen final counts,
+plus partial verdicts for cases with at least 12 acquired pairs. With a deadline,
+the coordinator sends SIGTERM to the tool when the deadline passes, waits 30
+seconds, and reports the suite `incomplete` with the verdicts acquired so far.
 The independent pilot and plan can reconstruct results if the coordinator died
 before writing them. `incomplete`, `error`, and `inconclusive` are distinct from
 `no_regression`. A malformed input manifest writes `coordinator-error.json` and preserves any
