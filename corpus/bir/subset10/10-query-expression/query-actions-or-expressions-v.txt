@@ -1,6 +1,12 @@
 module $anon.. v 0.0.0;
 class NumberClient {
 
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
   $remote$checkedFactor() -> int|error{
     bb0 {
       %2 = ConstantLoad 3
@@ -123,12 +129,6 @@ class NumberClient {
       return;
     }
   }
-
-  init() -> nil{
-    bb0 {
-      return;
-    }
-  }
 }
 class NumberResourceClient {
 
@@ -168,7 +168,7 @@ class NumberResourceClient {
     }
   }
 }
-checkedQuery(client object { private remote function $remote$checkedFactor() returns int|error; private remote function $remote$checkedValues() returns error|[int...]; private remote function $remote$factor() returns int; private remote function $remote$fallible(int) returns int|error; private remote function $remote$pair(int) returns [string, int, never...]; private remote function $remote$scale(int, int) returns int; private remote function $remote$values() returns [int...]; public function init() returns nil }) -> error|[int...]{
+checkedQuery(client object { public remote function $remote$checkedFactor() returns int|error; public remote function $remote$checkedValues() returns error|[int...]; public remote function $remote$factor() returns int; public remote function $remote$fallible(int) returns int|error; public remote function $remote$pair(int) returns [string, int, never...]; public remote function $remote$scale(int, int) returns int; public remote function $remote$values() returns [int...]; public function init() returns nil }) -> error|[int...]{
   bb0 {
     %2 = ConstantLoad 0
     %3 = newArray list[%2]{}
@@ -259,7 +259,7 @@ checkedQuery(client object { private remote function $remote$checkedFactor() ret
     GOTO bb6;
   }
 }
-failingCheckedQuery(client object { private remote function $remote$checkedFactor() returns int|error; private remote function $remote$checkedValues() returns error|[int...]; private remote function $remote$factor() returns int; private remote function $remote$fallible(int) returns int|error; private remote function $remote$pair(int) returns [string, int, never...]; private remote function $remote$scale(int, int) returns int; private remote function $remote$values() returns [int...]; public function init() returns nil }) -> error|[int...]{
+failingCheckedQuery(client object { public remote function $remote$checkedFactor() returns int|error; public remote function $remote$checkedValues() returns error|[int...]; public remote function $remote$factor() returns int; public remote function $remote$fallible(int) returns int|error; public remote function $remote$pair(int) returns [string, int, never...]; public remote function $remote$scale(int, int) returns int; public remote function $remote$values() returns [int...]; public function init() returns nil }) -> error|[int...]{
   bb0 {
     %2 = ConstantLoad 0
     %3 = newArray list[%2]{}

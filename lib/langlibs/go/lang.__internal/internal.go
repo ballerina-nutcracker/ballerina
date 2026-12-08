@@ -27,6 +27,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"unsafe"
 )
 
@@ -91,11 +92,80 @@ func initInternalModule(rt *runtime.Runtime) {
 		return queryCollect(ctx, rows, int(slotCount), flattenFlags)
 	})
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "escapeXMLContent", func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-		return values.EscapeXMLContent(values.String(args[0], nil)), nil
+		return values.EscapeXMLTemplateContent(values.String(args[0], nil)), nil
 	})
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "escapeXMLAttribute", func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-		return values.EscapeXMLAttribute(values.String(args[0], nil)), nil
+		return values.EscapeXMLTemplateAttribute(values.String(args[0], nil)), nil
 	})
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "createLatch", createLatch)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "waitOnLatch", waitOnLatch)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "openLatch", openLatch)
+	registry := &listenerRegistry{registered: make(map[values.BalValue]struct{})}
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
+}
+
+// listenerRegistry records every listener object registered with any module
+// of the program. A module listener is a listener object, so its lifecycle
+// methods are called once however many modules register it (spec 8.3).
+type listenerRegistry struct {
+	mu         sync.Mutex
+	registered map[values.BalValue]struct{}
+}
+
+// register appends a listener object to the module listener list unless the
+// object is already registered with this or another module. It then stays in
+// the list of the first module that registered it, which starts it in module
+// initialization order. Listener values are objects, so identity is pointer
+// equality.
+func (r *listenerRegistry) register(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	listeners := args[0].(*values.List)
+	value := args[1]
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if _, ok := r.registered[value]; ok {
+		return nil, nil
+	}
+	r.registered[value] = struct{}{}
+	listeners.Append(ctx.TypeCtx(), value)
+	return nil, nil
+}
+
+// latch is a one-shot barrier: strands that wait on it are held until it is
+// opened.
+type latch struct {
+	opened chan struct{}
+}
+
+func (l *latch) isOpen() bool {
+	select {
+	case <-l.opened:
+		return true
+	default:
+		return false
+	}
+}
+
+func createLatch(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	return &latch{opened: make(chan struct{})}, nil
+}
+
+// waitOnLatch returns once the latch is open.
+func waitOnLatch(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	l := args[0].(*latch)
+	// Yield rather than block on the channel so the strand never holds a logical
+	// thread's execution permission: a single-threaded target would deadlock on
+	// a latch another strand has yet to open. A requested yield is always awaited.
+	for !l.isOpen() {
+		<-ctx.Yield()
+	}
+	return nil, nil
+}
+
+// openLatch releases every strand waiting on the latch. Closing the channel
+// also publishes everything the opener wrote beforehand.
+func openLatch(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	close(args[0].(*latch).opened)
+	return nil, nil
 }
 
 type queryGroupState struct {

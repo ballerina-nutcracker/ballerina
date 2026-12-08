@@ -1,0 +1,1374 @@
+module $anon.. v 0.0.0;
+sorted0([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list0() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 0
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted1([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list1() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted2([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list2() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 2
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted3([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list3() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 3
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted4([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list4() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 4
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted5([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list5() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 5
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted6([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list6() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 6
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted7([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list7() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 7
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted8([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list8() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 8
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted9([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list9() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 9
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted10([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list10() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 10
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+sorted11([int...]) -> [int...]{
+  bb0 {
+    %2 = ConstantLoad 0
+    %3 = newArray list[%2]{}
+    $desugar$0 = %3;
+    $desugar$1 = xs;
+    %7 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %7;
+    %9 = ConstantLoad 0
+    %10 = newArray list[%9]{}
+    $desugar$3 = %10;
+    %12 = ConstantLoad 0
+    %13 = newArray list[%12]{}
+    $desugar$4 = %13;
+    %15 = ConstantLoad 0
+    $desugar$5 = %15;
+    GOTO bb2;
+  }
+  bb2 {
+    %18 = $desugar$5;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 11
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, x)}
+    %3 = push((1, $desugar$3),%2) -> bb5;
+  }
+  bb4 {
+    %20 = ConstantLoad false
+    %21 = ConstantLoad 1
+    %22 = newArray list[%21]{%20}
+    %23 = querySort($desugar$4,%22,$desugar$3) -> bb7;
+  }
+  bb5 {
+    %4 = ConstantLoad 1
+    %5 = newArray list[%4]{(1, x)}
+    %6 = push((1, $desugar$4),%5) -> bb6;
+  }
+  bb6 {
+    %8 = (1, $desugar$5);
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %7 = + %8 %10;
+    (1, $desugar$5) = %7;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    %24 = length($desugar$3) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %24;
+    %26 = ConstantLoad 0
+    $desugar$7 = %26;
+    GOTO bb9;
+  }
+  bb9 {
+    %29 = $desugar$7;
+    %30 = $desugar$6;
+    %28 = < %29 %30;
+    %28 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 10
+    %0 = (1, $desugar$3)[(1, $desugar$7)];
+    $desugar$8 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$8[%3];
+    (1, x) = %2;
+    %4 = (1, x);
+    %5 = push((1, $desugar$0),%4) -> bb12;
+  }
+  bb11 {
+    %0 = $desugar$0;
+    return;
+  }
+  bb12 {
+    %7 = (1, $desugar$7);
+    %8 = ConstantLoad 1
+    %9 = %8;
+    %6 = + %7 %9;
+    (1, $desugar$7) = %6;
+    PopScopeFrame
+    GOTO bb9;
+  }
+}
+list11() -> [int...]{
+  bb0 {
+    %1 = ConstantLoad 11
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad 2
+    %4 = ConstantLoad 3
+    %5 = newArray [int...][%4]{%1, %2, %3}
+    xs = %5;
+    %0 = xs;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = list0() -> bb1;
+  }
+  bb1 {
+    %2 = sorted0(%1) -> bb2;
+  }
+  bb2 {
+    %3 = println(%2) -> bb3;
+  }
+  bb3 {
+    %4 = list1() -> bb4;
+  }
+  bb4 {
+    %5 = sorted1(%4) -> bb5;
+  }
+  bb5 {
+    %6 = println(%5) -> bb6;
+  }
+  bb6 {
+    %7 = list2() -> bb7;
+  }
+  bb7 {
+    %8 = sorted2(%7) -> bb8;
+  }
+  bb8 {
+    %9 = println(%8) -> bb9;
+  }
+  bb9 {
+    %10 = list3() -> bb10;
+  }
+  bb10 {
+    %11 = sorted3(%10) -> bb11;
+  }
+  bb11 {
+    %12 = println(%11) -> bb12;
+  }
+  bb12 {
+    %13 = list4() -> bb13;
+  }
+  bb13 {
+    %14 = sorted4(%13) -> bb14;
+  }
+  bb14 {
+    %15 = println(%14) -> bb15;
+  }
+  bb15 {
+    %16 = list5() -> bb16;
+  }
+  bb16 {
+    %17 = sorted5(%16) -> bb17;
+  }
+  bb17 {
+    %18 = println(%17) -> bb18;
+  }
+  bb18 {
+    %19 = list6() -> bb19;
+  }
+  bb19 {
+    %20 = sorted6(%19) -> bb20;
+  }
+  bb20 {
+    %21 = println(%20) -> bb21;
+  }
+  bb21 {
+    %22 = list7() -> bb22;
+  }
+  bb22 {
+    %23 = sorted7(%22) -> bb23;
+  }
+  bb23 {
+    %24 = println(%23) -> bb24;
+  }
+  bb24 {
+    %25 = list8() -> bb25;
+  }
+  bb25 {
+    %26 = sorted8(%25) -> bb26;
+  }
+  bb26 {
+    %27 = println(%26) -> bb27;
+  }
+  bb27 {
+    %28 = list9() -> bb28;
+  }
+  bb28 {
+    %29 = sorted9(%28) -> bb29;
+  }
+  bb29 {
+    %30 = println(%29) -> bb30;
+  }
+  bb30 {
+    %31 = list10() -> bb31;
+  }
+  bb31 {
+    %32 = sorted10(%31) -> bb32;
+  }
+  bb32 {
+    %33 = println(%32) -> bb33;
+  }
+  bb33 {
+    %34 = list11() -> bb34;
+  }
+  bb34 {
+    %35 = sorted11(%34) -> bb35;
+  }
+  bb35 {
+    %36 = println(%35) -> bb36;
+  }
+  bb36 {
+    return;
+  }
+}

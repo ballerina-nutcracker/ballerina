@@ -48,14 +48,16 @@ type Location = diagnostics.Location
 
 type BLangNode interface {
 	Node
-	SetDeterminedType(ty semtypes.SemType)
 	SetPosition(pos diagnostics.Location)
 }
 
 type (
 	bLangNodeBase struct {
-		DeterminedType semtypes.SemType
-		pos            diagnostics.Location
+		pos diagnostics.Location
+	}
+
+	nodeWithTypeBase struct {
+		Ty semtypes.SemType
 	}
 
 	BLangAnnotation struct {
@@ -82,6 +84,44 @@ type (
 	bLangFunctionBodyBase struct {
 		bLangNodeBase
 	}
+
+	captureOwnerBase struct {
+		captureGroup model.CaptureGroupRef
+	}
+)
+
+// CaptureGroupOwner is a node whose evaluation makes a capture group effective.
+type CaptureGroupOwner interface {
+	BLangNode
+	CaptureGroup() model.CaptureGroupRef
+	SetCaptureGroup(group model.CaptureGroupRef)
+}
+
+func (b *captureOwnerBase) CaptureGroup() model.CaptureGroupRef {
+	return b.captureGroup
+}
+
+func (b *captureOwnerBase) SetCaptureGroup(group model.CaptureGroupRef) {
+	if b.captureGroup != 0 {
+		panic("capture group is already set")
+	}
+	b.captureGroup = group
+}
+
+var (
+	_ CaptureGroupOwner = &BLangFunction{}
+	_ CaptureGroupOwner = &BLangResourceMethod{}
+	_ CaptureGroupOwner = &BLangNamedWorkerDeclaration{}
+	// A defaulted parameter owns the group of its default expression, which is
+	// evaluated like a closure over the preceding parameters. BLangFunctionTypeParam
+	// and BField own their default expressions the same way.
+	_ CaptureGroupOwner = &BLangVariable{}
+	_ CaptureGroupOwner = &BLangWhile{}
+	_ CaptureGroupOwner = &BLangForeach{}
+	_ CaptureGroupOwner = &BLangQueryExpr{}
+	_ CaptureGroupOwner = &BLangQueryAction{}
+	_ CaptureGroupOwner = &BLangFunctionTypeParam{}
+	_ CaptureGroupOwner = &BField{}
 )
 
 func (*bLangFunctionBodyBase) isFunctionBody() {}
@@ -89,7 +129,20 @@ func (*bLangFunctionBodyBase) isFunctionBody() {}
 type (
 	BLangBlockFunctionBody struct {
 		bLangFunctionBodyBase
-		Stmts []StatementNode
+		InitStmts []StatementNode
+		Workers   []*BLangNamedWorkerDeclaration
+		Stmts     []StatementNode
+	}
+
+	BLangNamedWorkerDeclaration struct {
+		bLangNodeBase
+		captureOwnerBase
+		Name           string
+		AnnAttachments []BLangAnnotationAttachment
+		ReturnType     *BLangReturnTypeDescriptor
+		Body           *BLangBlockFunctionBody
+		symbol         model.SymbolRef
+		scope          model.Scope
 	}
 
 	BLangExprFunctionBody struct {
@@ -131,6 +184,7 @@ type (
 		Methods                         map[string]*BLangFunction
 		ResourceMethods                 []*BLangResourceMethod
 		Fields                          []*BLangVariable
+		BadTopLevelNodes                []*BLangBadTopLevelNode
 		Inclusions                      []model.SymbolRef      // This needs to be symbol because it could be a class definition as well
 		InclusionPositions              []diagnostics.Location // Positions of each inclusion, parallel to Inclusions
 		flags                           model.Flag
@@ -162,6 +216,9 @@ type (
 		Name          string
 		Scope         model.Scope
 		packageID     *model.PackageID
+		// IsTest mirrors st.SyntaxTree.IsTest: true if built from a tests/
+		// directory. Used by nodebuilder to set model.FlagTestable.
+		IsTest bool
 	}
 
 	BLangPackage struct {
@@ -176,6 +233,7 @@ type (
 		Annotations      []*BLangAnnotation
 		InitFunction     *BLangFunction
 		ClassDefinitions []*BLangClassDefinition
+		BadTopLevelNodes []*BLangBadTopLevelNode
 		PackageID        *model.PackageID
 		Scope            model.Scope
 	}
@@ -219,6 +277,7 @@ type (
 
 	BLangVariable struct {
 		bLangVariableBase
+		captureOwnerBase
 		Name IdentifierNode
 	}
 
@@ -228,6 +287,7 @@ type (
 
 	bLangInvokableNodeBase struct {
 		bLangNodeBase
+		captureOwnerBase
 		Name                            IdentifierNode
 		symbol                          model.SymbolRef
 		AnnAttachments                  []BLangAnnotationAttachment
@@ -271,6 +331,7 @@ type (
 
 // bLangInvokableNodeBase flag methods
 func (b *bLangInvokableNodeBase) IsPublic() bool        { return b.flags.Has(model.FlagPublic) }
+func (b *bLangInvokableNodeBase) IsPrivate() bool       { return b.flags.Has(model.FlagPrivate) }
 func (b *bLangInvokableNodeBase) IsRemote() bool        { return b.flags.Has(model.FlagRemote) }
 func (b *bLangInvokableNodeBase) IsTransactional() bool { return b.flags.Has(model.FlagTransactional) }
 func (b *bLangInvokableNodeBase) IsResource() bool      { return b.flags.Has(model.FlagResource) }
@@ -279,12 +340,21 @@ func (b *bLangInvokableNodeBase) IsInterface() bool     { return b.flags.Has(mod
 func (b *bLangInvokableNodeBase) IsNative() bool        { return b.flags.Has(model.FlagNative) }
 func (b *bLangInvokableNodeBase) IsAnonymous() bool     { return b.flags.Has(model.FlagLambda) }
 func (b *bLangInvokableNodeBase) IsAttached() bool      { return b.flags.Has(model.FlagAttached) }
+func (b *bLangInvokableNodeBase) IsTestable() bool      { return b.flags.Has(model.FlagTestable) }
 
 func (b *bLangInvokableNodeBase) SetAttached()      { b.flags |= model.FlagAttached }
+func (b *bLangInvokableNodeBase) SetTestable()      { b.flags |= model.FlagTestable }
 func (b *bLangInvokableNodeBase) Flags() model.Flag { return b.flags }
 
 func (b *bLangInvokableNodeBase) FuncSymbolFlags() model.FuncSymbolFlags {
-	return model.FuncSymbolFlags(b.flags)
+	var flags model.FuncSymbolFlags
+	if b.IsIsolated() {
+		flags |= model.FuncSymbolFlagIsolated
+	}
+	if b.IsTransactional() {
+		flags |= model.FuncSymbolFlagTransactional
+	}
+	return flags
 }
 
 func (b *bLangInvokableNodeBase) Parameters() []Param {
@@ -312,6 +382,7 @@ func (b *bLangInvokableNodeBase) ReturnType() TypeDescriptor {
 
 // bLangVariableBase flag methods
 func (b *bLangVariableBase) IsPublic() bool           { return b.flags.Has(model.FlagPublic) }
+func (b *bLangVariableBase) IsPrivate() bool          { return b.flags.Has(model.FlagPrivate) }
 func (b *bLangVariableBase) IsFinal() bool            { return b.flags.Has(model.FlagFinal) }
 func (b *bLangVariableBase) IsConfigurable() bool     { return b.flags.Has(model.FlagConfigurable) }
 func (b *bLangVariableBase) IsDefaultableParam() bool { return b.flags.Has(model.FlagDefaultableParam) }
@@ -342,6 +413,7 @@ func (b *classDefnBase) Flags() model.Flag { return b.flags }
 func (b *BLangTypeDefinition) IsPublic() bool    { return b.flags.Has(model.FlagPublic) }
 func (b *BLangTypeDefinition) IsAnonymous() bool { return b.flags.Has(model.FlagAnonymous) }
 func (b *BLangTypeDefinition) IsDistinct() bool  { return b.flags.Has(model.FlagDistinct) }
+func (b *BLangTypeDefinition) IsEnum() bool      { return b.flags.Has(model.FlagEnum) }
 func (b *BLangAnnotation) IsPublic() bool        { return b.flags.Has(model.FlagPublic) }
 func (b *BLangAnnotation) IsConst() bool         { return b.flags.Has(model.FlagConstant) }
 
@@ -349,12 +421,8 @@ func (b *BLangAnnotation) IsConst() bool         { return b.flags.Has(model.Flag
 func (b *BLangService) IsPublic() bool        { return false }
 func (b *BLangMemberTypeDesc) IsPublic() bool { return false }
 
-func (b *bLangNodeBase) SetDeterminedType(ty semtypes.SemType) {
-	b.DeterminedType = ty
-}
-
-func (b *bLangNodeBase) GetDeterminedType() semtypes.SemType {
-	return b.DeterminedType
+func (b *nodeWithTypeBase) Type() semtypes.SemType {
+	return b.Ty
 }
 
 func (b *bLangNodeBase) GetPosition() diagnostics.Location {
@@ -452,9 +520,40 @@ func (n *BLangAnnotationAttachment) SetSymbol(symbolRef model.SymbolRef) {
 	n.symbol = symbolRef
 }
 
+func (n *BLangNamedWorkerDeclaration) Symbol() model.SymbolRef {
+	return n.symbol
+}
+
+func (n *BLangNamedWorkerDeclaration) SetSymbol(symbolRef model.SymbolRef) {
+	n.symbol = symbolRef
+}
+
+func (n *BLangNamedWorkerDeclaration) Scope() model.Scope {
+	return n.scope
+}
+
+func (n *BLangNamedWorkerDeclaration) SetScope(scope model.Scope) {
+	n.scope = scope
+}
+
+// IsPublic satisfies AnnotatableNode. A named worker is never a public symbol.
+func (n *BLangNamedWorkerDeclaration) IsPublic() bool {
+	return false
+}
+
+func (n *BLangNamedWorkerDeclaration) GetAnnotationAttachments() []BLangAnnotationAttachment {
+	return n.AnnAttachments
+}
+
+func (n *BLangNamedWorkerDeclaration) AddAnnotationAttachment(attachment BLangAnnotationAttachment) {
+	n.AnnAttachments = append(n.AnnAttachments, attachment)
+}
+
 var (
 	_ BNodeWithSymbol   = &BLangAnnotation{}
 	_ BNodeWithSymbol   = &BLangAnnotationAttachment{}
+	_ BNodeWithSymbol   = &BLangNamedWorkerDeclaration{}
+	_ NodeWithScope     = &BLangNamedWorkerDeclaration{}
 	_ BNodeWithSymbol   = &BLangXMLNS{}
 	_ NodeWithScope     = &BLangClassDefinition{}
 	_ FunctionBodyNode  = &BLangExternFunctionBody{}
@@ -502,7 +601,7 @@ var (
 
 func NewBLangAnnotation(pos Location, name IdentifierNode, typeDescriptor TypeDescriptor, flags model.Flag) *BLangAnnotation {
 	return &BLangAnnotation{
-		bLangNodeBase:  bLangNodeBase{pos: pos},
+		pos:            pos,
 		Name:           name,
 		typeDescriptor: typeDescriptor,
 		flags:          flags,
@@ -572,7 +671,7 @@ func (b *BLangExprFunctionBody) GetExpr() BLangExpression {
 
 func NewBLangIdentifier(pos Location, value, originalValue string) BLangIdentifier {
 	return BLangIdentifier{
-		bLangNodeBase: bLangNodeBase{pos: pos},
+		pos:           pos,
 		Value:         value,
 		OriginalValue: originalValue,
 	}
@@ -580,14 +679,12 @@ func NewBLangIdentifier(pos Location, value, originalValue string) BLangIdentifi
 
 func NewBLangVariable(pos Location, name IdentifierNode, typeNode BType, expr BLangActionOrExpression, isDeclaredWithVar bool, flags model.Flag) *BLangVariable {
 	return &BLangVariable{
-		bLangVariableBase: bLangVariableBase{
-			bLangNodeBase:     bLangNodeBase{pos: pos},
-			typeNode:          typeNode,
-			Expr:              expr,
-			flags:             flags,
-			IsDeclaredWithVar: isDeclaredWithVar,
-		},
-		Name: name,
+		pos:               pos,
+		typeNode:          typeNode,
+		Expr:              expr,
+		flags:             flags,
+		IsDeclaredWithVar: isDeclaredWithVar,
+		Name:              name,
 	}
 }
 
@@ -622,18 +719,10 @@ func newClassDefnBase() classDefnBase {
 	return b
 }
 
-func NewBLangClassDefinition() BLangClassDefinition {
-	return NewBLangClassDefinitionWithFlags(0)
-}
-
 func NewBLangClassDefinitionWithFlags(flags model.Flag) BLangClassDefinition {
 	b := BLangClassDefinition{classDefnBase: newClassDefnBase()}
 	b.flags = flags | model.FlagClass
 	return b
-}
-
-func NewBLangService() BLangService {
-	return NewBLangServiceWithFlags(0)
 }
 
 func NewBLangServiceWithFlags(flags model.Flag) BLangService {
@@ -761,7 +850,7 @@ func (b *BLangVariable) GetMarkdownDocumentationAttachment() *BLangMarkdownDocum
 
 func (b *BLangVariable) GetAssociatedType() semtypes.SemType {
 	if b.TypeNode() != nil {
-		return b.TypeNode().GetTypeData().Type
+		return b.TypeNode().Type()
 	}
 	return semtypes.SemType{}
 }
@@ -893,13 +982,13 @@ func newBLangInvokableNodeBase(data InvokableData) bLangInvokableNodeBase {
 	var returnTypeDescriptor *BLangReturnTypeDescriptor
 	if data.ReturnTypeDescriptor != nil {
 		returnTypeDescriptor = &BLangReturnTypeDescriptor{
-			bLangNodeBase:  bLangNodeBase{pos: data.ReturnTypeDescriptor.GetPosition()},
+			pos:            data.ReturnTypeDescriptor.GetPosition(),
 			TypeDescriptor: data.ReturnTypeDescriptor,
 			AnnAttachments: data.ReturnAnnotationAttachments,
 		}
 	}
 	return bLangInvokableNodeBase{
-		bLangNodeBase:        bLangNodeBase{pos: data.Position},
+		pos:                  data.Position,
 		Name:                 data.Name,
 		RequiredParams:       data.RequiredParams,
 		RestParam:            restParam,
@@ -972,6 +1061,8 @@ func (r *BLangReturnTypeDescriptor) IsGrouped() bool { return r.innerType().IsGr
 func (r *BLangReturnTypeDescriptor) SetTypeData(ty TypeData) { r.innerType().SetTypeData(ty) }
 
 func (r *BLangReturnTypeDescriptor) GetTypeData() TypeData { return r.innerType().GetTypeData() }
+
+func (r *BLangReturnTypeDescriptor) Type() semtypes.SemType { return r.innerType().Type() }
 
 func (r *BLangReturnTypeDescriptor) bTypeGetName() model.Name { return r.innerType().bTypeGetName() }
 
@@ -1061,13 +1152,9 @@ func (m *bLangVariableBase) SetInitialExpression(expr BLangActionOrExpression) {
 
 // BLangTypeDefinition methods
 
-func NewBLangTypeDefinition() *BLangTypeDefinition {
-	return NewBLangTypeDefinitionWithData(Location{}, nil, TypeData{}, nil, 0)
-}
-
 func NewBLangTypeDefinitionWithData(pos Location, name IdentifierNode, typeData TypeData, documentation *BLangMarkdownDocumentation, flags model.Flag) *BLangTypeDefinition {
 	return &BLangTypeDefinition{
-		bLangNodeBase:                   bLangNodeBase{pos: pos},
+		pos:                             pos,
 		Name:                            name,
 		typeData:                        typeData,
 		annAttachments:                  []BLangAnnotationAttachment{},
@@ -1110,7 +1197,7 @@ func (b *BLangTypeDefinition) SetCycleDepth(depth int) {
 }
 
 func NewBLangXMLNS(pos Location, namespaceURI BLangExpression, prefix *BLangIdentifier) *BLangXMLNS {
-	return &BLangXMLNS{bLangNodeBase: bLangNodeBase{pos: pos}, namespaceURI: namespaceURI, prefix: prefix}
+	return &BLangXMLNS{pos: pos, namespaceURI: namespaceURI, prefix: prefix}
 }
 
 func (b *BLangXMLNS) GetNamespaceURI() BLangExpression {

@@ -20,12 +20,8 @@ type Member struct {
 	Name       string
 	ValueType  SemType
 	Kind       MemberKind
-	Visibility Visibility
+	Visibility string
 	Immutable  bool
-}
-
-func newMember(name string, valueTy SemType, kind MemberKind, visibility Visibility, immutable bool) *Member {
-	return &Member{Name: name, ValueType: valueTy, Kind: kind, Visibility: visibility, Immutable: immutable}
 }
 
 type memberTag interface {
@@ -70,28 +66,13 @@ func allMethodField() Field {
 	return Field{name: "kind", typeOf: ty, readonly: true, optional: false}
 }
 
-type Visibility uint8
+// VisibilityPublic is the visibility region of public members.
+const VisibilityPublic = "public"
 
-const (
-	VisibilityPublic Visibility = iota
-	VisibilityPrivate
-)
+var visibilityAll = Field{name: "visibility", typeOf: String, readonly: true, optional: false}
 
-var (
-	visibilityPublicTag  = StringConst("public")
-	visibilityPrivateTag = StringConst("private")
-	visibilityAll        = Field{name: "visibility", typeOf: Union(visibilityPublicTag, visibilityPrivateTag), readonly: true, optional: false}
-)
-
-func (v *Visibility) field() Field {
-	switch *v {
-	case VisibilityPublic:
-		return Field{name: "visibility", typeOf: visibilityPublicTag, readonly: true, optional: false}
-	case VisibilityPrivate:
-		return Field{name: "visibility", typeOf: visibilityPrivateTag, readonly: true, optional: false}
-	default:
-		panic("invalid visibility")
-	}
+func visibilityField(region string) Field {
+	return Field{name: "visibility", typeOf: StringConst(region), readonly: true, optional: false}
 }
 
 // ObjectMemberKind returns the kind of the member as a subtype of "field"|"method"|"remote-method"|"resource-method"
@@ -104,8 +85,16 @@ func ObjectMemberKind(ctx Context, name, ty SemType) SemType {
 	return mappingMemberTypeInner(ctx, memberMap, StringConst("kind"))
 }
 
-// ObjectMemberVisibility returns the visibility of the member as a subtype of "public"|"private"
+// ObjectMemberVisibility returns the type of the member's visibility region string
 func ObjectMemberVisibility(ctx Context, name, ty SemType) SemType {
+	// Reading the member off the sole object atom is much cheaper than projecting the object type.
+	if shape := SingleShape(name); shape.IsPresent() {
+		if memberName, ok := shape.Get().Value.(string); ok {
+			if atom, ok := ObjectPositiveAtom(ctx, ty); ok {
+				return MappingMemberTypeInner(ctx, atom.FieldInnerVal(memberName), StringConst("visibility"))
+			}
+		}
+	}
 	objectTy := convertObjectToMappingTy(ctx, ty)
 	if IsZero(objectTy) {
 		return SemType{}
@@ -122,6 +111,29 @@ func ObjectMemberType(ctx Context, name, ty SemType) SemType {
 	}
 	memberMap := mappingMemberTypeInner(ctx, objectTy, name)
 	return mappingMemberTypeInner(ctx, memberMap, StringConst("value"))
+}
+
+// ObjectMemberIsImmutable reports whether the member selected by name is an immutable cell in
+// every alternative of the object type ty. Members of a readonly object are immutable cells.
+func ObjectMemberIsImmutable(ctx Context, name string, ty SemType) bool {
+	mappingTy := convertObjectToMappingTy(ctx, ty)
+	if IsZero(mappingTy) {
+		return false
+	}
+	alts := MappingAlternatives(ctx, mappingTy)
+	if len(alts) == 0 {
+		return false
+	}
+	for _, alt := range alts {
+		atomic := alt.Atomic()
+		if atomic == nil {
+			return false
+		}
+		if CellMut(atomic.FieldCell(name)) != CellMutabilityNone {
+			return false
+		}
+	}
+	return true
 }
 
 // convertObjectToMappingTy structurally reinterprets the object component as a mapping type.

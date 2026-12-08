@@ -71,7 +71,7 @@ class NumberGenerator {
     }
   }
 
-  iterator() -> object { private int index; public function init() returns nil; private [int...] items; public function next() returns nil|{| value: int, never... |} }{
+  iterator() -> object { int index; public function init() returns nil; [int...] items; public function next() returns nil|{| value: int, never... |} }{
     bb0 {
       %2 = newObject $anon/.:NumberIterator
       %3 = %2.init() -> bb1;
@@ -135,36 +135,6 @@ capturedSum([function() returns int...]) -> int{
     (1, $desugar$1) = %6;
     PopScopeFrame
     GOTO bb2;
-  }
-}
-$anonFunc$_0() -> int{
-  bb0 {
-    %0 = (2, value);
-    return;
-  }
-}
-$anonFunc$_1() -> int{
-  bb0 {
-    %0 = (1, value);
-    return;
-  }
-}
-$anonFunc$_2() -> int{
-  bb0 {
-    %0 = (1, value);
-    return;
-  }
-}
-$anonFunc$_3() -> int{
-  bb0 {
-    %0 = (1, value);
-    return;
-  }
-}
-$anonFunc$_4() -> xml{
-  bb0 {
-    %0 = (1, item);
-    return;
   }
 }
 main() -> nil{
@@ -477,5 +447,35 @@ main() -> nil{
     (1, $desugar$19) = %4;
     PopScopeFrame
     GOTO bb47;
+  }
+}
+$anonFunc$_0() -> int{
+  bb0 {
+    %0 = (2, value);
+    return;
+  }
+}
+$anonFunc$_1() -> int{
+  bb0 {
+    %0 = (1, value);
+    return;
+  }
+}
+$anonFunc$_2() -> int{
+  bb0 {
+    %0 = (1, value);
+    return;
+  }
+}
+$anonFunc$_3() -> int{
+  bb0 {
+    %0 = (1, value);
+    return;
+  }
+}
+$anonFunc$_4() -> xml{
+  bb0 {
+    %0 = (1, item);
+    return;
   }
 }

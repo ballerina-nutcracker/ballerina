@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/common/tomlparser"
+	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
@@ -33,12 +34,21 @@ type ProjectLoadConfig struct {
 	// Repositories specifies custom repositories for package resolution.
 	// If nil, default repositories will be created from BallerinaEnvFs.
 	Repositories []Repository
+	// CompilerEnvironment is the compiler environment shared by the root
+	// package, workspace members, and every dependency compiled during this
+	// load. If nil, a tracing-disabled environment is created.
+	CompilerEnvironment *context.CompilerEnvironment
 	// BallerinaEnvFs is the filesystem containing the Ballerina home directory.
 	// Used to locate default repositories (central cache) when Repositories is nil.
 	// If nil, defaults to fs.Sub(projectFs, ".ballerina") — which resolves to
 	// <project-path>/.ballerina for build projects and <file-path-parent>/.ballerina
 	// for single-file projects.
 	BallerinaEnvFs fs.FS
+	// TestTargetMember, a workspace member's path relative to the workspace
+	// root, limits BuildOptions.SkipTests to that member; the other members
+	// use their own manifest's SkipTests. Ignored for non-workspace projects;
+	// the other BuildOptions still apply to every member.
+	TestTargetMember string
 }
 
 // ProjectLoader loads Ballerina projects from the filesystem.
@@ -146,6 +156,7 @@ func (l *ProjectLoader) createWorkspaceEnvironment(cfg ProjectLoadConfig, worksp
 	env := NewProjectEnvironmentBuilder(l.projectFs).
 		WithRepositories(repos).
 		WithBuildOptions(buildOpts).
+		withCompilerEnvironment(cfg.CompilerEnvironment).
 		Build()
 	env.setCustomRepos(customRepos)
 	return env
@@ -200,6 +211,7 @@ func (l *ProjectLoader) createEnvironmentWithRepositories(cfg ProjectLoadConfig,
 	env := NewProjectEnvironmentBuilder(l.projectFs).
 		WithRepositories(repos).
 		WithBuildOptions(buildOpts).
+		withCompilerEnvironment(cfg.CompilerEnvironment).
 		Build()
 	env.setCustomRepos(customRepos)
 	return env
@@ -419,8 +431,18 @@ func (l *ProjectLoader) loadWorkspaceProject(projectPath string, cfg ProjectLoad
 	for _, pkgPath := range workspaceManifest.Packages() {
 		fullPkgPath := path.Join(projectPath, pkgPath)
 
+		// Scope the SkipTests override to the member under test (see
+		// ProjectLoadConfig.TestTargetMember): every other member loads
+		// with its own manifest's SkipTests instead of this config's.
+		memberCfg := cfg
+		if cfg.TestTargetMember != "" && path.Clean(pkgPath) != path.Clean(cfg.TestTargetMember) && cfg.BuildOptions != nil {
+			scoped := *cfg.BuildOptions
+			scoped.skipTests = optionalBoolUnknown
+			memberCfg.BuildOptions = &scoped
+		}
+
 		// Load as build project with shared environment
-		result, err := l.loadBuildProjectInWorkspace(fullPkgPath, cfg, env)
+		result, err := l.loadBuildProjectInWorkspace(fullPkgPath, memberCfg, env)
 		if err != nil {
 			allDiags = append(allDiags, createSimpleDiagnostic(
 				diagnostics.Error,

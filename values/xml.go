@@ -118,13 +118,13 @@ func (e *XMLElement) SetXMLChildren(children XMLValue) {
 		panic(NewErrorWithMessage("cannot mutate readonly XML element"))
 	}
 	normalized := NewNormalizedXMLSequence([]XMLValue{children})
-	if XMLContainsElement(normalized, e) {
+	if xmlContainsElement(normalized, e) {
 		panic(NewErrorWithMessage("XML child cycle"))
 	}
 	e.Children = normalized
 }
 
-func XMLContainsElement(value XMLValue, target *XMLElement) bool {
+func xmlContainsElement(value XMLValue, target *XMLElement) bool {
 	visited := map[*XMLElement]bool{}
 	var contains func(XMLValue) bool
 	contains = func(value XMLValue) bool {
@@ -166,14 +166,40 @@ var xmlAttributeEscaper = strings.NewReplacer(
 	"\"", "&quot;",
 )
 
-// EscapeXMLContent escapes characters in XML text node bodies.
-func EscapeXMLContent(s string) string {
+var xmlTemplateContentEscaper = strings.NewReplacer(
+	"&", "&amp;",
+	"<", "&lt;",
+	">", "&gt;",
+	"\r", "&#13;",
+)
+
+var xmlTemplateAttributeEscaper = strings.NewReplacer(
+	"&", "&amp;",
+	"<", "&lt;",
+	"\"", "&quot;",
+	"'", "&apos;",
+	"\t", "&#9;",
+	"\n", "&#10;",
+	"\r", "&#13;",
+)
+
+func escapeXMLContent(s string) string {
 	return xmlContentEscaper.Replace(s)
 }
 
 // EscapeXMLAttribute escapes characters in XML attribute values quoted with `"`.
 func EscapeXMLAttribute(s string) string {
 	return xmlAttributeEscaper.Replace(s)
+}
+
+// EscapeXMLTemplateContent escapes an xml template insertion into character data.
+func EscapeXMLTemplateContent(s string) string {
+	return xmlTemplateContentEscaper.Replace(s)
+}
+
+// EscapeXMLTemplateAttribute escapes an xml template insertion into an attribute value quoted with either `"` or `'`.
+func EscapeXMLTemplateAttribute(s string) string {
+	return xmlTemplateAttributeEscaper.Replace(s)
 }
 
 func (s *XMLSequence) Type() semtypes.SemType { return s.semType }
@@ -215,7 +241,7 @@ func (t *XMLText) IterItems() []XMLValue {
 }
 
 func (t *XMLText) XMLString() string {
-	return EscapeXMLContent(t.Body)
+	return escapeXMLContent(t.Body)
 }
 
 func (c *XMLComment) Type() semtypes.SemType { return c.semType }
@@ -301,13 +327,18 @@ func NewXMLProcessingInstruction(target, data string, isReadonly bool) *XMLProce
 }
 
 func NewValidatedXMLProcessingInstruction(target, data string, isReadonly bool) *XMLProcessingInstruction {
-	if err := ValidateXMLProcessingInstruction(target, data); err != nil {
+	if err := validateXMLProcessingInstruction(target, data); err != nil {
 		panic(NewErrorWithMessage(err.Error()))
 	}
 	return NewXMLProcessingInstruction(target, data, isReadonly)
 }
 
+var xmlNeverType = semtypes.XMLSequence(semtypes.Never)
+
 func NewXMLText(body string) *XMLText {
+	if body == "" {
+		return &XMLText{Body: body, semType: xmlNeverType}
+	}
 	return &XMLText{Body: body, semType: semtypes.XMLText}
 }
 
@@ -320,7 +351,7 @@ func NewXMLComment(body string, isReadonly bool) *XMLComment {
 }
 
 func NewValidatedXMLComment(body string, isReadonly bool) *XMLComment {
-	if err := ValidateXMLComment(body); err != nil {
+	if err := validateXMLComment(body); err != nil {
 		panic(NewErrorWithMessage(err.Error()))
 	}
 	return NewXMLComment(body, isReadonly)

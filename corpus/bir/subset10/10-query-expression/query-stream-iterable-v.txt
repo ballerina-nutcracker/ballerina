@@ -283,7 +283,7 @@ main() -> nil{
     GOTO bb19;
   }
   bb19 {
-    %31 = newStream stream %29
+    %31 = newStream stream<int> %29
     numbers = %31;
     %33 = ConstantLoad 0
     %34 = newArray list[%33]{}
@@ -526,7 +526,7 @@ main() -> nil{
     GOTO bb60;
   }
   bb60 {
-    %85 = newStream stream %83
+    %85 = newStream stream<int, nil|error> %83
     failing = %85;
     %87 = ConstantLoad 0
     $desugar$32 = %87;

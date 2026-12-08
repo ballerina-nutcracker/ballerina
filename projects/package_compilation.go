@@ -17,8 +17,10 @@
 package projects
 
 import (
+	"fmt"
 	"sync"
 
+	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
@@ -35,7 +37,7 @@ type PackageCompilation struct {
 	diagnosticResult      DiagnosticResult
 	compilerEnv           *context.CompilerEnvironment
 	compileOnce           sync.Once
-	compilerPluginManager any // TODO(P6): CompilerPluginManager once plugin system is migrated
+	compilerPluginManager *compilerPluginResolver
 }
 
 // newPackageCompilation creates a PackageCompilation and triggers compilation.
@@ -51,7 +53,6 @@ func newPackageCompilation(rootPkgCtx *packageContext, compilationOptions Compil
 
 	compilation.compile()
 
-	// TODO(P6): CompilerPluginManager.from(compilation)
 	// TODO(P6): Run code analyzers if project has updated only
 
 	return compilation
@@ -87,6 +88,12 @@ func (c *PackageCompilation) compileModulesInternal() {
 			for _, docCtx := range moduleCtx.srcDocContextMap {
 				de.RegisterFile(docCtx.registrationKey(), docCtx.getTextDocument())
 			}
+			// Register test documents only when they are compiled (SkipTests false).
+			if !moduleCtx.project.BuildOptions().SkipTests() {
+				for _, docCtx := range moduleCtx.testDocContextMap {
+					de.RegisterFile(docCtx.registrationKey(), docCtx.getTextDocument())
+				}
+			}
 		}
 
 		// Build descriptor -> moduleContext lookup so we can propagate errors
@@ -110,12 +117,21 @@ func (c *PackageCompilation) compileModulesInternal() {
 			return false
 		}
 
-		// Phase 1: Parse, AST, symbol resolution, top-level type resolution.
-		// Sequential because symbol/type resolution of a module needs its dependencies
-		// to have published their public symbol spaces. We still run Phase 1 for every
-		// module (even after some errored) so we collect all top-level diagnostics in
-		// one shot, but a dependent of an errored module is skipped to avoid cascading
-		// noise (its imports would not resolve).
+		// Phase 1a: Parse, AST build. No cross-module dependency, so this runs
+		// concurrently across the whole package regardless of topological order.
+		//
+		// Exception: --dump-tokens/--dump-st/--dump-ast/--dump-recovered-ast write straight
+		// to stderr with no ordering between modules, so concurrent parsing would interleave
+		// dumped output nondeterministically. Parse sequentially when any is set instead.
+		opts := c.compilationOptions
+		runPerModule(c.packageResolution.topologicallySortedModuleList,
+			!opts.DumpTokens() && !opts.DumpST() && !opts.DumpAST() && !opts.DumpRecoveredAST(),
+			parseModule)
+
+		// Phase 1b: import, symbol, and top-level type resolution. Sequential, since a
+		// module's resolution needs its dependencies' published symbols. Runs for every
+		// module so all top-level diagnostics are collected in one shot, but a dependent
+		// of an errored module is skipped to avoid cascading noise.
 		for _, moduleCtx := range c.packageResolution.topologicallySortedModuleList {
 			if moduleCtx.getCompilationState() != moduleCompilationStateLoadedFromSources {
 				// TODO: Handle LOADED_FROM_CACHE state - load symbols from BIR
@@ -125,7 +141,7 @@ func (c *PackageCompilation) compileModulesInternal() {
 				erroredModules[moduleCtx.getModuleID()] = struct{}{}
 				continue
 			}
-			resolveTypesAndSymbols(moduleCtx)
+			resolveSymbolsAndTypes(moduleCtx)
 			if moduleCtx.compilerCtx.HasErrors() {
 				erroredModules[moduleCtx.getModuleID()] = struct{}{}
 			}
@@ -137,58 +153,168 @@ func (c *PackageCompilation) compileModulesInternal() {
 		// resolved across the whole package; running them now produces noisy
 		// cascading diagnostics or panics on nil types.
 		if len(erroredModules) > 0 {
-			c.collectModuleDiagnostics(&allDiagnostics)
+			c.collectModuleDiagnostics(&allDiagnostics, false)
 			c.diagnosticResult = NewDiagnosticResult(allDiagnostics)
 			return
 		}
 
-		// Phase 2: local node resolution, semantic analysis, CFG, desugar, BIR
-		// (parallel - no cross-module dependencies).
-		// Each goroutine has panic recovery to convert panics to diagnostics.
-		var wg sync.WaitGroup
-		var panicsMu sync.Mutex
-		var panics []any
-		for _, moduleCtx := range c.packageResolution.topologicallySortedModuleList {
-			if moduleCtx.getCompilationState() != moduleCompilationStateLoadedFromSources {
-				continue
+		modules := c.packageResolution.topologicallySortedModuleList
+		// Phase 2: local node resolution, semantic analysis, and CFG analysis (parallel -
+		// no cross-module dependencies).
+		runPerModule(modules, true, analyzeAndCreateCFG)
+		if modulesHaveErrors(modules) {
+			c.collectModuleDiagnostics(&allDiagnostics, false)
+			c.diagnosticResult = NewDiagnosticResult(allDiagnostics)
+			return
+		}
+
+		// Phase 3: compiler plugins. This is a package-wide barrier before desugaring.
+		c.compilerPluginManager = newCompilerPluginResolver(modules)
+		if modulesHaveErrors(modules) {
+			c.collectModuleDiagnostics(&allDiagnostics, false)
+			c.diagnosticResult = NewDiagnosticResult(allDiagnostics)
+			return
+		}
+		runPerModule(modules, true, func(module *moduleContext) {
+			c.runCompilerPlugins(module)
+		})
+		if modulesHaveErrors(modules) {
+			c.collectModuleDiagnostics(&allDiagnostics, false)
+			c.diagnosticResult = NewDiagnosticResult(allDiagnostics)
+			return
+		}
+
+		// Phase 4: desugar (parallel - no cross-module dependencies, and every module
+		// completed plugins without errors), pipelined with BIR generation when
+		// GenerateCode is set.
+		generateCode := c.compilationOptions.GenerateCode()
+		runPerModule(modules, true, func(m *moduleContext) {
+			desugarModule(m)
+			if generateCode && m.getCompilationState() == moduleCompilationStateCompiled {
+				generateCodeInternal(m)
 			}
-			wg.Add(1)
-			go func(m *moduleContext) {
-				defer wg.Done()
-				defer func() {
-					if r := recover(); r != nil {
-						panicsMu.Lock()
-						panics = append(panics, r)
-						panicsMu.Unlock()
-					}
-				}()
-				analyzeAndDesugar(m)
-			}(moduleCtx)
-		}
-		wg.Wait()
+		})
 
-		// Re-panic if any Phase 2 goroutine panicked.
-		// This preserves the original behavior where semantic errors cause panics.
-		if len(panics) > 0 {
-			// TODO: report diagnostics for panics instead of crashing the process.
-			panic(panics[0])
+		phase4Errored := false
+		for _, moduleCtx := range modules {
+			// A module with no bLangPkg (no source files) never reaches Compiled and
+			// never attempts BIR generation; it isn't a Phase 4 failure.
+			if moduleCtx.bLangPkg != nil && moduleCtx.getCompilationState() != moduleCompilationStateCompiled {
+				phase4Errored = true
+				break
+			}
 		}
 
-		// Collect diagnostics from all modules
-		c.collectModuleDiagnostics(&allDiagnostics)
+		// Collect diagnostics from all modules. dropBIRDiags drops BIR-gen diagnostics if a
+		// sibling failed Phase 4, since they'd only be noise from an unreliable context.
+		c.collectModuleDiagnostics(&allDiagnostics, phase4Errored)
 	}
-
-	// TODO(P6): Run plugin code analysis (runPluginCodeAnalysis)
 
 	c.diagnosticResult = NewDiagnosticResult(allDiagnostics)
 }
 
-// collectModuleDiagnostics appends per-module compilation diagnostics to dst,
-// applying severity filtering for bala projects.
-func (c *PackageCompilation) collectModuleDiagnostics(dst *[]diagnostics.Diagnostic) {
+// runPerModule runs fn once per module, in parallel when concurrent is true. A panic in
+// one module doesn't stop the others; the first one is re-raised after all finish.
+func runPerModule(modules []*moduleContext, concurrent bool, fn func(*moduleContext)) {
+	var wg sync.WaitGroup
+	var panicsMu sync.Mutex
+	var panics []any
+	run := func(m *moduleContext) {
+		defer func() {
+			if r := recover(); r != nil {
+				panicsMu.Lock()
+				panics = append(panics, r)
+				panicsMu.Unlock()
+			}
+		}()
+		fn(m)
+	}
+	for _, moduleCtx := range modules {
+		// A module not freshly loaded from sources was already compiled on an
+		// earlier Compilation() and is being reused; rerunning fn on it would
+		// redo work on an already-desugared module and report false errors.
+		if moduleCtx.getCompilationState() != moduleCompilationStateLoadedFromSources {
+			continue
+		}
+		if !concurrent {
+			run(moduleCtx)
+			continue
+		}
+		wg.Add(1)
+		go func(m *moduleContext) {
+			defer wg.Done()
+			run(m)
+		}(moduleCtx)
+	}
+	wg.Wait()
+	if len(panics) > 0 {
+		// TODO: report diagnostics for panics instead of crashing the process.
+		panic(panics[0])
+	}
+}
+
+func modulesHaveErrors(modules []*moduleContext) bool {
+	for _, module := range modules {
+		if module.compilerCtx != nil && module.compilerCtx.HasErrors() {
+			return true
+		}
+	}
+	return false
+}
+
+func (c *PackageCompilation) runCompilerPlugins(module *moduleContext) {
+	if !runsCompilerPlugins(module) {
+		return
+	}
+	plugins := c.compilerPluginManager.pluginsFor(module)
+	if len(plugins) == 0 {
+		return
+	}
+	span := module.compilerCtx.StartPackageSpan("Compiler Plugin", module.bLangPkg.PackageID)
+	defer span.End()
+	for _, resolved := range plugins {
+		exported, ok := c.rootPackageContext.project.Environment().publicSymbols[resolved.provider.exported]
+		if !ok {
+			module.compilerCtx.InternalError(
+				fmt.Sprintf("compiler plugin symbol space not found for %s/%s", resolved.provider.org, resolved.provider.pkg),
+				resolved.position.position,
+			)
+			return
+		}
+		transformed, err := resolved.plugin.PackageTransformer(module.compilerCtx, exported, module.bLangPkg)
+		if err != nil {
+			module.compilerCtx.InternalError(
+				fmt.Sprintf("compiler plugin %s/%s:%s failed: %v", resolved.provider.org, resolved.provider.pkg, resolved.declaration.function, err),
+				resolved.position.position,
+			)
+			return
+		}
+		if transformed == nil {
+			module.compilerCtx.InternalError(
+				fmt.Sprintf("compiler plugin %s/%s:%s returned a nil package", resolved.provider.org, resolved.provider.pkg, resolved.declaration.function),
+				resolved.position.position,
+			)
+			return
+		}
+		module.bLangPkg = transformed
+		if module.compilerCtx.HasErrors() {
+			return
+		}
+	}
+}
+
+// collectModuleDiagnostics appends per-module compilation diagnostics to dst, applying
+// severity filtering for bala projects. dropBIRDiags, when true, truncates a module's
+// diagnostics to those recorded before its (pipelined) BIR generation ran — see the call
+// site in compileModulesInternal for why.
+func (c *PackageCompilation) collectModuleDiagnostics(dst *[]diagnostics.Diagnostic, dropBIRDiags bool) {
 	isBala := c.getPackageContext().getProject().Kind() == ProjectKindBala
 	for _, moduleCtx := range c.packageResolution.topologicallySortedModuleList {
-		for _, diag := range moduleCtx.getDiagnostics() {
+		diags := moduleCtx.getDiagnostics()
+		if dropBIRDiags && moduleCtx.birGenAttempted {
+			diags = diags[:moduleCtx.birGenDiagStart]
+		}
+		for _, diag := range diags {
 			severity := diag.DiagnosticInfo().Severity()
 			if isBala && severity != diagnostics.Error && severity != diagnostics.Fatal {
 				continue
@@ -226,6 +352,18 @@ func (c *PackageCompilation) SemanticModel(moduleID ModuleID) any {
 	return nil
 }
 
+// ModuleAST returns the compiled AST for the given module, for tooling that
+// needs direct access ahead of a real SemanticModel (e.g. bal test's
+// annotation-discovery step). Returns nil if the module doesn't exist or
+// hasn't reached a compiled state.
+func (c *PackageCompilation) ModuleAST(moduleID ModuleID) *ast.BLangPackage {
+	modCtx := c.rootPackageContext.getModuleContext(moduleID)
+	if modCtx == nil {
+		return nil
+	}
+	return modCtx.getBLangPackage()
+}
+
 // CodeActionManager returns the code action manager.
 // TODO(P6): Implement when CompilerPluginManager is migrated.
 // Java source: PackageCompilation.getCodeActionManager()
@@ -242,28 +380,6 @@ func (c *PackageCompilation) CompletionManager() any {
 	return nil
 }
 
-// StatsReport returns a formatted compilation stats report with per-module breakdown.
-// Returns empty string if stats were not enabled.
-func (c *PackageCompilation) StatsReport() string {
-	return formatStatsReport(collectModuleStats(c.packageResolution.topologicallySortedModuleList))
-}
-
-// StatsReportOneline returns a compact stats report showing only per-stage totals.
-// Returns empty string if stats were not enabled.
-func (c *PackageCompilation) StatsReportOneline() string {
-	return formatStatsReportOneline(collectModuleStats(c.packageResolution.topologicallySortedModuleList))
-}
-
-func collectModuleStats(moduleList []*moduleContext) []*context.ModuleStats {
-	var allStats []*context.ModuleStats
-	for _, m := range moduleList {
-		if s := m.compilerCtx.GetModuleStats(); s != nil {
-			allStats = append(allStats, s)
-		}
-	}
-	return allStats
-}
-
 // getCompilationOptions returns the compilation options.
 // Java source: PackageCompilation.compilationOptions()
 func (c *PackageCompilation) getCompilationOptions() CompilationOptions {
@@ -277,9 +393,7 @@ func (c *PackageCompilation) getPackageContext() *packageContext {
 }
 
 // getCompilerPluginManager returns the compiler plugin manager.
-// TODO(P6): Return CompilerPluginManager once the type is implemented.
-// Java source: PackageCompilation.compilerPluginManager()
-func (c *PackageCompilation) getCompilerPluginManager() any {
+func (c *PackageCompilation) getCompilerPluginManager() *compilerPluginResolver {
 	return c.compilerPluginManager
 }
 

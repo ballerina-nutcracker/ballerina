@@ -221,11 +221,11 @@ func (br *birReader) readGlobalVars(pkgID *model.PackageID) map[string]bir.BIRGl
 		gv := bir.BIRGlobalVariableDcl{
 			Flags:              flags,
 			GlobalVarLookupKey: lookupKey,
+			Pos:                pos,
+			Name:               name,
+			Type:               ty,
+			PkgID:              pkgID,
 		}
-		gv.Pos = pos
-		gv.Name = name
-		gv.Type = ty
-		gv.PkgID = pkgID
 
 		variables[lookupKey] = gv
 	}
@@ -259,6 +259,7 @@ func (br *birReader) readClassDef(classDef *bir.BIRClassDef) {
 		}
 	}
 	classDef.Fields = fields
+	br.read(&classDef.IsReadonly)
 
 	methodCount := br.readLength()
 	vTable := make(map[string]*bir.BIRFunction, methodCount)
@@ -465,9 +466,7 @@ func (br *birReader) readFunction() *bir.BIRFunction {
 	}
 
 	return &bir.BIRFunction{
-		BIRNodeBase: bir.BIRNodeBase{
-			Pos: pos,
-		},
+		Pos:               pos,
 		Name:              name,
 		OriginalName:      originalName,
 		Flags:             flag,
@@ -521,10 +520,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		rhsOp := br.readOperand(varMap)
 		lhsOp := br.readOperand(varMap)
 		return &bir.Move{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:   pos,
+			LhsOp: lhsOp,
 			RhsOp: rhsOp,
 		}
 	case bir.InstructionKindAdd, bir.InstructionKindSub, bir.InstructionKindMul,
@@ -541,10 +538,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		rhsOp2 := br.readOperand(varMap)
 		lhsOp := br.readOperand(varMap)
 		return &bir.BinaryOp{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:    pos,
+			LhsOp:  lhsOp,
 			Kind:   instructionKind,
 			RhsOp1: *rhsOp1,
 			RhsOp2: *rhsOp2,
@@ -553,10 +548,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		rhsOp := br.readOperand(varMap)
 		lhsOp := br.readOperand(varMap)
 		return &bir.UnaryOp{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:   pos,
+			LhsOp: lhsOp,
 			Kind:  instructionKind,
 			RhsOp: rhsOp,
 		}
@@ -579,37 +572,25 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		}
 
 		return &bir.ConstantLoad{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:   pos,
+			LhsOp: lhsOp,
 			Value: value,
 		}
 	case bir.InstructionKindMapStore, bir.InstructionKindMapLoad,
 		bir.InstructionKindArrayStore, bir.InstructionKindArrayLoad,
 		bir.InstructionKindArrayFillingLoad,
 		bir.InstructionKindMapFillingLoad,
-		bir.InstructionKindObjectStore, bir.InstructionKindObjectLoad:
+		bir.InstructionKindObjectStore, bir.InstructionKindObjectLoad,
+		bir.InstructionKindStringLoad:
 		lhsOp := br.readOperand(varMap)
 		keyOp := br.readOperand(varMap)
 		rhsOp := br.readOperand(varMap)
-		var filler values.FillerFactory
-		if instructionKind == bir.InstructionKindMapFillingLoad && lhsOp != nil && lhsOp.VariableDcl != nil {
-			// After filling, the loaded value is guaranteed non-nil, so strip NIL
-			// from the operand type before looking up the filler factory.
-			tyCx := semtypes.TypeCheckContext(br.ctx.GetTypeEnv())
-			valueType := semtypes.Diff(lhsOp.VariableDcl.GetType(), semtypes.Nil)
-			filler, _ = values.FillerFactoryFor(tyCx, valueType)
-		}
 		return &bir.FieldAccess{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
-			Kind:   instructionKind,
-			KeyOp:  keyOp,
-			RhsOp:  rhsOp,
-			Filler: filler,
+			Pos:   pos,
+			LhsOp: lhsOp,
+			Kind:  instructionKind,
+			KeyOp: keyOp,
+			RhsOp: rhsOp,
 		}
 	case bir.InstructionKindNewArray:
 		ty := br.readType()
@@ -623,10 +604,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			arrayValues[k] = br.readOperand(varMap)
 		}
 		return &bir.NewArray{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:        pos,
+			LhsOp:      lhsOp,
 			Type:       ty,
 			SizeOp:     sizeOp,
 			Values:     arrayValues,
@@ -639,10 +618,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		ty := br.readType()
 
 		return &bir.TypeCast{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:   pos,
+			LhsOp: lhsOp,
 			RhsOp: rhsOp,
 			Type:  ty,
 		}
@@ -653,10 +630,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		var isNegation bool
 		br.read(&isNegation)
 		return &bir.TypeTest{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:        pos,
+			LhsOp:      lhsOp,
 			RhsOp:      rhsOp,
 			Type:       ty,
 			IsNegation: isNegation,
@@ -672,11 +647,18 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			var isKeyValuePair bool
 			br.read(&isKeyValuePair)
 			if !isKeyValuePair {
-				panic("spread entries in mapping constructors are not supported")
+				values[k] = bir.NewMappingConstructorSpreadEntry(br.readOperand(varMap))
+				continue
 			}
+			var isComputed bool
+			br.read(&isComputed)
 			keyOp := br.readOperand(varMap)
 			valueOp := br.readOperand(varMap)
-			values[k] = bir.NewMappingConstructorKeyValueEntry(keyOp, valueOp)
+			if isComputed {
+				values[k] = bir.NewComputedMappingConstructorKeyValueEntry(keyOp, valueOp)
+			} else {
+				values[k] = bir.NewMappingConstructorKeyValueEntry(keyOp, valueOp)
+			}
 		}
 		defaultsCount := br.readLength()
 		defaults := make([]bir.MappingConstructorDefaultEntry, defaultsCount)
@@ -687,10 +669,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			}
 		}
 		return &bir.NewMap{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:        pos,
+			LhsOp:      lhsOp,
 			Type:       ty,
 			Values:     values,
 			Defaults:   defaults,
@@ -714,10 +694,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 			detailOp = br.readOperand(varMap)
 		}
 		return &bir.NewError{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:       pos,
+			LhsOp:     lhsOp,
 			Type:      ty,
 			TypeName:  string(typeName),
 			MessageOp: messageOp,
@@ -728,10 +706,8 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		classDefRef := br.readStringCPEntry()
 		lhsOp := br.readOperand(varMap)
 		return &bir.NewObject{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				LhsOp:       lhsOp,
-			},
+			Pos:         pos,
+			LhsOp:       lhsOp,
 			ClassDefRef: classDefRef.Value(),
 		}
 	case bir.InstructionKindNewStream:
@@ -760,16 +736,12 @@ func (br *birReader) readInstruction(varMap map[int32]*bir.BIRLocalVariableDcl) 
 		var numLocals int32
 		br.read(&numLocals)
 		return &bir.PushScopeFrame{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-			},
+			Pos:       pos,
 			NumLocals: int(numLocals),
 		}
 	case bir.InstructionKindPopScope:
 		return &bir.PopScopeFrame{
-			BIRInstructionBase: bir.BIRInstructionBase{
-				BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-			},
+			Pos: pos,
 		}
 	case bir.InstructionKindNewXMLElement:
 		prefix := string(br.readStringCPEntry())
@@ -867,23 +839,15 @@ func (br *birReader) readTerminator(varMap map[int32]*bir.BIRLocalVariableDcl) b
 	switch termInstructionKind {
 	case bir.InstructionKindReturn:
 		return &bir.Return{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-			},
+			Pos: pos,
 		}
 
 	case bir.InstructionKindGoto:
 		id := br.readStringCPEntry()
 		return &bir.Goto{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-				ThenBB: &bir.BIRBasicBlock{
-					ID: id,
-				},
+			Pos: pos,
+			ThenBB: &bir.BIRBasicBlock{
+				ID: id,
 			},
 		}
 	case bir.InstructionKindBranch:
@@ -892,12 +856,8 @@ func (br *birReader) readTerminator(varMap map[int32]*bir.BIRLocalVariableDcl) b
 		falseBBId := br.readStringCPEntry()
 
 		return &bir.Branch{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-			},
-			Op: op,
+			Pos: pos,
+			Op:  op,
 			TrueBB: &bir.BIRBasicBlock{
 				ID: trueBBId,
 			},
@@ -944,23 +904,15 @@ func (br *birReader) readTerminator(varMap map[int32]*bir.BIRLocalVariableDcl) b
 	case bir.InstructionKindPanic:
 		errorOp := br.readOperand(varMap)
 		return &bir.Panic{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-			},
+			Pos:     pos,
 			ErrorOp: errorOp,
 		}
 	case bir.InstructionKindLock:
 		key := br.readStringCPEntry()
 		thenBBId := br.readStringCPEntry()
 		return &bir.LockStart{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-				ThenBB: &bir.BIRBasicBlock{ID: thenBBId},
-			},
+			Pos:     pos,
+			ThenBB:  &bir.BIRBasicBlock{ID: thenBBId},
 			LockKey: string(key),
 		}
 	case bir.InstructionKindResourceCall:
@@ -971,12 +923,8 @@ func (br *birReader) readTerminator(varMap map[int32]*bir.BIRLocalVariableDcl) b
 		key := br.readStringCPEntry()
 		thenBBId := br.readStringCPEntry()
 		return &bir.LockEnd{
-			BIRTerminatorBase: bir.BIRTerminatorBase{
-				BIRInstructionBase: bir.BIRInstructionBase{
-					BIRNodeBase: bir.BIRNodeBase{Pos: pos},
-				},
-				ThenBB: &bir.BIRBasicBlock{ID: thenBBId},
-			},
+			Pos:     pos,
+			ThenBB:  &bir.BIRBasicBlock{ID: thenBBId},
 			LockKey: string(key),
 		}
 	default:
@@ -1004,6 +952,8 @@ func (br *birReader) readCallSite(varMap map[int32]*bir.BIRLocalVariableDcl) bir
 			fpOperand = br.readOperand(varMap)
 		case bir.CallKindMethod:
 			receiver = br.readOperand(varMap)
+		case bir.CallKindFunction,
+			bir.CallKindResource:
 		}
 		return bir.CallSite{
 			Kind:              kind,
@@ -1198,7 +1148,7 @@ func (br *birReader) readConstValueByTag(tag typeTag) any {
 			field := string(br.readStringCPEntry())
 			fieldAnnotations[field] = br.readAnnotationValues()
 		}
-		return values.NewTypeDescWithFieldAnnotations(ty, annotations, fieldAnnotations)
+		return values.NewTypeDescWithFieldAnnotations(br.ctx.GetTypeEnv(), ty, annotations, fieldAnnotations)
 	case typeTagRuntimeRef:
 		return &values.RuntimeAnnotationValueRef{
 			Organization: string(br.readStringCPEntry()),

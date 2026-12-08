@@ -70,6 +70,9 @@ func Walk(v Visitor, node BLangNode) {
 		for i := range node.ClassDefinitions {
 			Walk(v, node.ClassDefinitions[i])
 		}
+		for i := range node.BadTopLevelNodes {
+			Walk(v, node.BadTopLevelNodes[i])
+		}
 
 	case *BLangCompilationUnit:
 		for _, topLevelNode := range node.TopLevelNodes {
@@ -131,7 +134,7 @@ func Walk(v Visitor, node BLangNode) {
 		if node.Name != nil {
 			Walk(v, node.Name)
 		}
-		WalkTypeData(v, &node.typeData)
+		walkTypeData(v, &node.typeData)
 		for i := range node.annAttachments {
 			Walk(v, &node.annAttachments[i])
 		}
@@ -214,9 +217,23 @@ func Walk(v Visitor, node BLangNode) {
 		walkTypeDescriptor(v, node.TypeDescriptor)
 
 	case *BLangBlockFunctionBody:
+		for _, stmt := range node.InitStmts {
+			Walk(v, stmt.(BLangNode))
+		}
+		for _, worker := range node.Workers {
+			Walk(v, worker)
+		}
 		for _, stmt := range node.Stmts {
 			Walk(v, stmt.(BLangNode))
 		}
+
+	case *BLangNamedWorkerDeclaration:
+		attachments := node.GetAnnotationAttachments()
+		for i := range attachments {
+			Walk(v, &attachments[i])
+		}
+		Walk(v, node.ReturnType)
+		Walk(v, node.Body)
 
 	case *BLangExprFunctionBody:
 		if node.Expr != nil {
@@ -409,12 +426,17 @@ func Walk(v Visitor, node BLangNode) {
 		}
 	case *BLangMappingConstructorExpr:
 		for _, f := range node.Fields {
-			if kv, ok := f.(*BLangMappingKeyValueField); ok {
-				if kv.Key != nil && kv.Key.Expr != nil {
-					Walk(v, kv.Key.Expr.(BLangNode))
+			switch field := f.(type) {
+			case *BLangMappingKeyValueField:
+				if field.Key != nil && field.Key.Expr != nil {
+					Walk(v, field.Key.Expr.(BLangNode))
 				}
-				if kv.ValueExpr != nil {
-					Walk(v, kv.ValueExpr.(BLangNode))
+				if field.ValueExpr != nil {
+					Walk(v, field.ValueExpr.(BLangNode))
+				}
+			case *BLangMappingSpreadField:
+				if field.Expr != nil {
+					Walk(v, field.Expr.(BLangNode))
 				}
 			}
 		}
@@ -487,7 +509,7 @@ func Walk(v Visitor, node BLangNode) {
 		if node.Expr != nil {
 			Walk(v, node.Expr.(BLangNode))
 		}
-		WalkTypeData(v, &node.Type)
+		walkTypeData(v, &node.TestedType)
 
 	case *BLangCommitExpr:
 		panic("unimplemented")
@@ -596,7 +618,7 @@ func Walk(v Visitor, node BLangNode) {
 
 	// Section 8: Type Nodes
 	case *BLangArrayType:
-		WalkTypeData(v, &node.Elemtype)
+		walkTypeData(v, &node.Elemtype)
 		for i := range node.Sizes {
 			if node.Sizes[i] != nil {
 				Walk(v, node.Sizes[i].(BLangNode))
@@ -619,22 +641,22 @@ func Walk(v Visitor, node BLangNode) {
 		}
 
 	case *BLangUnionTypeNode:
-		WalkTypeData(v, &node.lhs)
-		WalkTypeData(v, &node.rhs)
+		walkTypeData(v, &node.lhs)
+		walkTypeData(v, &node.rhs)
 
 	case *BLangIntersectionTypeNode:
-		WalkTypeData(v, &node.lhs)
-		WalkTypeData(v, &node.rhs)
+		walkTypeData(v, &node.lhs)
+		walkTypeData(v, &node.rhs)
 
 	case *BLangErrorTypeNode:
-		WalkTypeData(v, &node.DetailType)
+		walkTypeData(v, &node.DetailType)
 
 	case *BLangConstrainedType:
-		WalkTypeData(v, &node.Type)
-		WalkTypeData(v, &node.Constraint)
+		walkTypeData(v, &node.BaseType)
+		walkTypeData(v, &node.Constraint)
 	case *BLangStreamType:
-		WalkTypeData(v, &node.ValueType)
-		WalkTypeData(v, &node.CompletionType)
+		walkTypeData(v, &node.ValueType)
+		walkTypeData(v, &node.CompletionType)
 	case *BLangTupleTypeNode:
 		for i := range node.Members {
 			for j := range node.Members[i].AnnAttachments {
@@ -657,8 +679,8 @@ func Walk(v Visitor, node BLangNode) {
 				Walk(v, &attachments[j])
 			}
 			Walk(v, field.Type.(BLangNode))
-			if field.DefaultExpr != nil {
-				Walk(v, field.DefaultExpr.(BLangNode))
+			if field.Default != nil {
+				Walk(v, field.Default.Expr.(BLangNode))
 			}
 		}
 		if node.RestType != nil {
@@ -669,6 +691,9 @@ func Walk(v Visitor, node BLangNode) {
 		for member := range node.Members() {
 			Walk(v, member.(BLangNode))
 		}
+		for i := range node.BadMembers {
+			Walk(v, node.BadMembers[i])
+		}
 
 	case *BObjectField:
 		attachments := node.GetAnnotationAttachments()
@@ -678,23 +703,10 @@ func Walk(v Visitor, node BLangNode) {
 		Walk(v, node.Ty.(BLangNode))
 
 	case *BMethodDecl:
-		for _, param := range node.RequiredParams {
-			Walk(v, param.TypeDesc.(BLangNode))
-		}
-		if node.ReturnTypeDescriptor != nil {
-			Walk(v, node.ReturnTypeDescriptor.(BLangNode))
-		}
+		walkFunctionTypeSignature(v, &node.BLangFunctionType)
 
 	case *BLangFunctionType:
-		for i := range node.RequiredParams {
-			Walk(v, node.RequiredParams[i])
-		}
-		if node.RestParam != nil {
-			Walk(v, node.RestParam)
-		}
-		if node.ReturnTypeDescriptor != nil {
-			Walk(v, node.ReturnTypeDescriptor.(BLangNode))
-		}
+		walkFunctionTypeSignature(v, node)
 
 	case *BLangFunctionTypeParam:
 		if node.Name != nil {
@@ -989,7 +1001,7 @@ func Walk(v Visitor, node BLangNode) {
 
 // We need to do this because TypeData is not a ast node but within it there can be ast nodes. Need to think if this is
 // the correct appraoch.
-func WalkTypeData(v Visitor, typeData *TypeData) {
+func walkTypeData(v Visitor, typeData *TypeData) {
 	if w := v.VisitTypeData(typeData); w != nil {
 		v = w
 	}
@@ -1002,6 +1014,18 @@ func WalkTypeData(v Visitor, typeData *TypeData) {
 		Walk(v, tdNode)
 	}
 	v.Visit(nil)
+}
+
+func walkFunctionTypeSignature(v Visitor, fnType *BLangFunctionType) {
+	for i := range fnType.RequiredParams {
+		Walk(v, fnType.RequiredParams[i])
+	}
+	if fnType.RestParam != nil {
+		Walk(v, fnType.RestParam)
+	}
+	if fnType.ReturnTypeDescriptor != nil {
+		Walk(v, fnType.ReturnTypeDescriptor.(BLangNode))
+	}
 }
 
 func walkClassDefnBody(v Visitor, b *classDefnBase) {
@@ -1020,7 +1044,10 @@ func walkClassDefnBody(v Visitor, b *classDefnBase) {
 	for _, field := range b.Fields {
 		Walk(v, field)
 	}
-	WalkTypeData(v, &b.typeData)
+	for _, badNode := range b.BadTopLevelNodes {
+		Walk(v, badNode)
+	}
+	walkTypeData(v, &b.typeData)
 }
 
 func walkTypeDescriptor(v Visitor, td TypeDescriptor) {

@@ -20,6 +20,8 @@ import (
 	"strconv"
 	"sync"
 
+	"github.com/ballerina-nutcracker/ballerina/common/constants"
+	"github.com/ballerina-nutcracker/ballerina/context/internal/capturegroups"
 	"github.com/ballerina-nutcracker/ballerina/context/internal/functionsignatures"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -95,6 +97,7 @@ func (t *distinctTypeTracker) symbolRef(id int) (model.SymbolRef, bool) {
 
 // CompilerEnvironment maintain the shared state of the frontend.
 type CompilerEnvironment struct {
+	anonCountMu                sync.Mutex // guards anonTypeCount and anonFuncCount only
 	anonTypeCount              map[*model.PackageID]int
 	anonFuncCount              map[*model.PackageID]int
 	packageInterner            *model.PackageIDInterner
@@ -103,6 +106,7 @@ type CompilerEnvironment struct {
 	typeEnv                    semtypes.Env
 	underlyingSymbol           sync.Map
 	functionSignatures         functionsignatures.Store
+	captureGroups              capturegroups.Store
 	distinctTypes              distinctTypeTracker
 	langLibDistinctTypeSymbols langLibDistinctTypeRegistry
 	mappingDefaults            sync.Map // *semtypes.MappingAtomicType -> []model.FieldDefault
@@ -116,7 +120,7 @@ type CompilerEnvironment struct {
 	// record fields, keyed by the enclosing type definition's symbol ref. Record
 	// types are structural, so a field has no symbol of its own to key on.
 	recordFieldAnnotations sync.Map // model.SymbolRef -> values.FieldAnnotationValues
-	statsEnabled           bool
+	traceState             traceState
 	diagnosticContext      *diagnostics.DiagnosticEnv
 }
 
@@ -239,19 +243,15 @@ func (c *CompilerEnvironment) NewModuleScope(pkg model.PackageID, prefixes map[s
 
 func (c *CompilerEnvironment) NewFunctionScope(parent model.Scope, pkg model.PackageID) *model.FunctionScope {
 	return &model.FunctionScope{
-		BlockScopeBase: model.BlockScopeBase{
-			Parent: parent,
-			Main:   c.NewSymbolSpace(pkg),
-		},
+		Parent: parent,
+		Main:   c.NewSymbolSpace(pkg),
 	}
 }
 
 func (c *CompilerEnvironment) NewBlockScope(parent model.Scope, pkg model.PackageID) *model.BlockScope {
 	return &model.BlockScope{
-		BlockScopeBase: model.BlockScopeBase{
-			Parent: parent,
-			Main:   c.NewSymbolSpace(pkg),
-		},
+		Parent: parent,
+		Main:   c.NewSymbolSpace(pkg),
 	}
 }
 
@@ -268,7 +268,7 @@ func (c *CompilerEnvironment) symbolSpace(index int) *model.SymbolSpace {
 
 func (c *CompilerEnvironment) SymbolPackage(symbol model.SymbolRef) model.PackageIdentifier {
 	if symbol.IsEmpty() {
-		panic("cannot get package for empty symbol ref")
+		panic("cannot get package for empty symbol ref") //nolint:forbidigo // Empty symbol references violate a compiler invariant.
 	}
 	return c.symbolSpace(symbol.SpaceIndex).Pkg
 }
@@ -429,6 +429,7 @@ type ValueSymbolMetadata struct {
 	Const        bool
 	Configurable bool
 	Isolated     bool
+	TopLevel     bool
 }
 
 func (c *CompilerEnvironment) ValueSymbolMetadata(symbol model.SymbolRef) (ValueSymbolMetadata, bool) {
@@ -442,7 +443,20 @@ func (c *CompilerEnvironment) ValueSymbolMetadata(symbol model.SymbolRef) (Value
 		Const:        valueSymbol.IsConst(),
 		Configurable: valueSymbol.IsConfigurable(),
 		Isolated:     valueSymbol.IsIsolated(),
+		TopLevel:     valueSymbol.IsTopLevel(),
 	}, true
+}
+
+func (c *CompilerEnvironment) newCaptureGroup() model.CaptureGroupRef {
+	return c.captureGroups.Allocate()
+}
+
+func (c *CompilerEnvironment) addToCaptureGroup(group model.CaptureGroupRef, ref model.SymbolRef) {
+	c.captureGroups.Add(group, ref)
+}
+
+func (c *CompilerEnvironment) captureGroupContains(group model.CaptureGroupRef, ref model.SymbolRef) bool {
+	return c.captureGroups.Contains(group, ref)
 }
 
 func (c *CompilerEnvironment) SetSymbolType(symbol model.SymbolRef, ty semtypes.SemType) {
@@ -473,16 +487,30 @@ func (c *CompilerEnvironment) NewPackageID(orgName model.Name, nameComps []model
 	return model.NewPackageID(c.packageInterner, orgName, nameComps, version)
 }
 
-func NewCompilerEnvironment(typeEnv semtypes.Env, statsEnabled bool) *CompilerEnvironment {
+// TraceMode selects what the frontend trace recorder records.
+type TraceMode uint8
+
+const (
+	// TraceOff records nothing.
+	TraceOff TraceMode = iota
+	// TracePhases records a span for every frontend invocation.
+	TracePhases
+	// TraceNested records the TracePhases spans and the children each phase
+	// starts, giving a span tree instead of one span per phase.
+	TraceNested
+)
+
+func NewCompilerEnvironment(typeEnv semtypes.Env, traceMode TraceMode) *CompilerEnvironment {
 	return &CompilerEnvironment{
 		anonTypeCount:              make(map[*model.PackageID]int),
 		anonFuncCount:              make(map[*model.PackageID]int),
 		packageInterner:            model.DefaultPackageIDInterner,
 		functionSignatures:         functionsignatures.NewStore(),
+		captureGroups:              capturegroups.NewStore(),
 		distinctTypes:              newDistinctTypeTracker(),
 		langLibDistinctTypeSymbols: newLangLibDistinctTypeRegistry(),
 		typeEnv:                    typeEnv,
-		statsEnabled:               statsEnabled,
+		traceState:                 newTraceState(traceMode),
 		diagnosticContext:          diagnostics.NewDiagnosticEnv(),
 	}
 }
@@ -499,14 +527,18 @@ const (
 )
 
 func (c *CompilerEnvironment) GetNextAnonymousFunctionKey(packageID *model.PackageID) string {
+	c.anonCountMu.Lock()
 	nextValue := c.anonFuncCount[packageID]
 	c.anonFuncCount[packageID] = nextValue + 1
-	return anonPrefix + "Func$_" + strconv.Itoa(nextValue)
+	c.anonCountMu.Unlock()
+	return constants.AnonFunctionPrefix + "_" + strconv.Itoa(nextValue)
 }
 
 func (c *CompilerEnvironment) GetNextAnonymousTypeKey(packageID *model.PackageID) string {
+	c.anonCountMu.Lock()
 	nextValue := c.anonTypeCount[packageID]
 	c.anonTypeCount[packageID] = nextValue + 1
+	c.anonCountMu.Unlock()
 	if packageID != nil && model.ANNOTATIONS_PKG != packageID {
 		return builtinAnonType + "_" + strconv.Itoa(nextValue)
 	}

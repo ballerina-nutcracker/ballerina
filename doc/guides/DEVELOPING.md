@@ -19,13 +19,15 @@ go build -tags debug -o bal-debug ./cli/cmd
 | `--dump-ast` | Dump the abstract syntax tree | |
 | `--dump-recovered-ast` | Dump the AST after error recovery | |
 | `--dump-cfg` | Dump the control flow graph | |
+| `--dump-desugared-ast` | Dump the AST after desugaring | |
 | `--dump-bir` | Dump the generated BIR | |
 | `--format dot` | Render `--dump-cfg` output as Graphviz `.dot` | |
-| `--stats` / `--stats-oneline` | Print per-stage compilation timing | |
 | `--dump-tokens` | Dump lexer tokens | yes |
 | `--dump-st` | Dump the syntax tree | yes |
 | `--trace-recovery` | Trace parser error recovery | yes |
 | `--log-file <path>` | Write debug output to a file instead of stdout | yes |
+
+A debug build's `bal run` also accepts `--trace[=<path>]`, which writes frontend compilation traces, and `--nested`, which adds the child spans within each traced phase. Release builds reject both flags. See [trace-frontend](../../.agents/skills/trace-frontend/SKILL.md) for usage.
 
 E.g., visualize a CFG:
 
@@ -96,15 +98,15 @@ Most interpreter behavior is validated with **corpus tests** rather than hand-wr
 | `*-p.bal` | Runtime panic — first panicking line marked with `// @panic` |
 | `*-f{v,e,p}.bal` | Valid in principle, intentionally unsupported for now — must raise an *unimplemented* error at each marked line |
 
-Prefer adding a corpus test over a unit test when validating interpreter behavior. See [AGENTS.md](../../AGENTS.md#tests) for the full layout and conventions.
+Prefer adding a corpus test over a unit test when validating interpreter behavior. See the [manage-corpus-tests skill](../../.agents/skills/manage-corpus-tests/SKILL.md) for the full layout and conventions.
 
 Refresh golden output after an intentional change:
 
 ```bash
-go test ./ast/... ./bir/... ./parser/... ./semantics/... ./desugar/... ./corpus ./corpus/extern/... -update
+go test ./parser ./nodebuilder ./semantics/internal/cfg ./desugar ./birgen ./corpus ./corpus/extern ./ls/corpus -update
 ```
 
-These are the packages that register the `-update` flag for refreshing golden output. `corpus/package-resolution` is deliberately left out of the command above: its tests check fixed fixtures rather than golden output, so it doesn't register `-update` — folding it in via a recursive `./corpus/...` would fail with `flag provided but not defined: -update`. Running `-update` against `./...` fails the same way for every other package that doesn't register it (a few unrelated packages, like `projects/centralclient`, do register their own `-update` flag for different fixtures, but that doesn't change which packages participate in golden-output refresh).
+These are the packages whose tests compare against golden output and register the `-update` flag to refresh it: `parser` (`corpus/parser` and `parser/testdata/parser`), `nodebuilder` (`corpus/ast`), `semantics/internal/cfg` (`corpus/cfg`), `desugar` (`corpus/desugared`), `birgen` (`corpus/bir`), `corpus` (end-to-end `.txtar` goldens such as `corpus/integration` and `corpus/recovery`), `corpus/extern` (`.txtar` goldens under `corpus/extern/testdata/expected`) and `ls/corpus` (JSON language-server transcripts). Some of these tests (for example `parser`, `nodebuilder` and `birgen`) report a failure for every golden they write, so the command can exit nonzero even when the refresh succeeded; rerun the same packages without `-update` to confirm nothing still fails. Afterward, review `git diff` and revert any drift in goldens you did not mean to change, and check `git status --short` for newly created goldens, which `git diff` does not show. The parser JSON goldens are gitignored, so neither command shows their changes; run `go test ./parser` without `-update` first to list the ones that differ. `corpus/package-resolution` is deliberately left out of the command above: its tests check fixed fixtures rather than golden output, so it doesn't register `-update` — folding it in via a recursive `./corpus/...` would fail with `flag provided but not defined: -update`. Running `-update` against `./...` fails the same way for every other package that doesn't register it (a few unrelated packages, like `projects/centralclient`, do register their own `-update` flag for different fixtures, but that doesn't change which packages participate in golden-output refresh).
 
 ### Benchmarks
 
@@ -112,7 +114,10 @@ These are the packages that register the `-update` flag for refreshing golden ou
 go test -run='^$' -bench=. -benchtime=1x -timeout 2h ./corpus
 ```
 
-Pull requests get automatic time and memory benchmark comparisons against `main`.
+Time, memory, and HTTP revision comparisons run nightly on the default branch in
+the [Nightly Performance workflow](../../.github/workflows/nightly-performance.yml).
+See [statistical coordination and recovery](../../compiler-tools/benchmark-stats/README.md)
+for the comparison policy and manual recovery instructions.
 
 ### WASM
 
@@ -156,7 +161,7 @@ Install the repository's commit hook after cloning:
 make install-hooks
 ```
 
-The hook requires Python 3 and validates commit subjects, license headers on new Go and Ballerina files, and Go formatting, then runs `make -j4 build lint`. Merge, `fixup!`, and `squash!` commit subjects are exempt from local message validation, but still run the remaining checks. Set `SKIP_COMMIT_HOOKS` to bypass all checks for a single commit:
+The hook requires Python 3 and validates commit subjects, license headers on new Go and Ballerina files, and Go formatting, then runs `make -j4 build lint`. Only merge commit subjects are exempt from message validation, matching CI. `fixup!` and `squash!` subjects are rejected. Set `SKIP_COMMIT_HOOKS` to bypass all checks for a single commit:
 
 ```bash
 SKIP_COMMIT_HOOKS=1 git commit
@@ -165,7 +170,7 @@ SKIP_COMMIT_HOOKS=1 git commit
 The hook requires `golangci-lint`. Install the version used by CI if it is not already available:
 
 ```bash
-go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.2
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 ```
 
 ## Code generation

@@ -1,6 +1,12 @@
 module $anon.. v 0.0.0;
 class NumberClient {
 
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
   $remote$checkedOffset() -> int|error{
     bb0 {
       %2 = ConstantLoad 20
@@ -73,12 +79,6 @@ class NumberClient {
       return;
     }
   }
-
-  init() -> nil{
-    bb0 {
-      return;
-    }
-  }
 }
 class NumberResourceClient {
 
@@ -118,7 +118,7 @@ class NumberResourceClient {
     }
   }
 }
-runCheckedAction(client object { private remote function $remote$checkedOffset() returns int|error; private remote function $remote$checkedValues() returns error|[int...]; private remote function $remote$fallible(int) returns int|error; private remote function $remote$offset() returns int; private remote function $remote$scale(int, int) returns int; private remote function $remote$values() returns [int...]; public function init() returns nil },[int...]) -> nil|error{
+runCheckedAction(client object { public remote function $remote$checkedOffset() returns int|error; public remote function $remote$checkedValues() returns error|[int...]; public remote function $remote$fallible(int) returns int|error; public remote function $remote$offset() returns int; public remote function $remote$scale(int, int) returns int; public remote function $remote$values() returns [int...]; public function init() returns nil },[int...]) -> nil|error{
   bb0 {
     %3 = ConstantLoad <nil>
     $desugar$0 = %3;
@@ -192,7 +192,7 @@ runCheckedAction(client object { private remote function $remote$checkedOffset()
     GOTO bb6;
   }
 }
-runFailingAction(client object { private remote function $remote$checkedOffset() returns int|error; private remote function $remote$checkedValues() returns error|[int...]; private remote function $remote$fallible(int) returns int|error; private remote function $remote$offset() returns int; private remote function $remote$scale(int, int) returns int; private remote function $remote$values() returns [int...]; public function init() returns nil },[int...]) -> nil|error{
+runFailingAction(client object { public remote function $remote$checkedOffset() returns int|error; public remote function $remote$checkedValues() returns error|[int...]; public remote function $remote$fallible(int) returns int|error; public remote function $remote$offset() returns int; public remote function $remote$scale(int, int) returns int; public remote function $remote$values() returns [int...]; public function init() returns nil },[int...]) -> nil|error{
   bb0 {
     %3 = ConstantLoad <nil>
     $desugar$0 = %3;

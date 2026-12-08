@@ -18,30 +18,13 @@ package centralclient
 
 import (
 	"io/fs"
-	"os"
 	"path"
 	"strings"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/common/bfs"
+	"github.com/ballerina-nutcracker/ballerina/test_util/memfs"
 )
-
-var tempBalaCache string
-
-func TestMain(t *testing.M) {
-	tempBalaCache = path.Join("build", "temp-test-utils-bala-cache")
-	if err := os.MkdirAll(tempBalaCache, 0o755); err != nil {
-		panic(err)
-	}
-
-	code := t.Run()
-
-	if err := os.RemoveAll(tempBalaCache); err != nil {
-		panic(err)
-	}
-
-	os.Exit(code)
-}
 
 func TestGetAsList(t *testing.T) {
 	tests := []struct {
@@ -223,7 +206,7 @@ func TestGetPlatformFromBala(t *testing.T) {
 }
 
 func TestCreateBalaFileDirectory(t *testing.T) {
-	fsys := bfs.NewMemFS()
+	fsys := memfs.New()
 	ctx := ClientContext{}
 
 	tests := []struct {
@@ -254,7 +237,7 @@ func TestCreateBalaFileDirectory(t *testing.T) {
 }
 
 func TestCheckHashInternal(t *testing.T) {
-	fsys := bfs.NewMemFS()
+	fsys := memfs.New()
 
 	tests := []struct {
 		name     string
@@ -320,7 +303,7 @@ func TestHandleNightlyBuild(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			fsys := bfs.NewMemFS()
+			fsys := memfs.New()
 			ctx := ClientContext{}
 			balaCachePath := "bala/org/pkg/1.0.0/any"
 
@@ -365,7 +348,7 @@ func TestHandlePackageDeprecation(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			fsys := bfs.NewMemFS()
+			fsys := memfs.New()
 			ctx := ClientContext{}
 			balaCachePath := "bala/org/pkg/1.0.0/any"
 
@@ -413,7 +396,7 @@ func TestWriteDeprecatedMsg(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			fsys := bfs.NewMemFS()
+			fsys := memfs.New()
 			ctx := ClientContext{}
 			metaFilePath := "bala/deprecated.txt"
 
@@ -453,7 +436,7 @@ func TestCreateMetaFile(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			fsys := bfs.NewMemFS()
+			fsys := memfs.New()
 			ctx := ClientContext{}
 
 			err := createMetaFile(fsys, tt.filePath, tt.errMsg, ctx)

@@ -35,39 +35,36 @@ type MappingConstructorEntry interface {
 
 type (
 	Move struct {
-		BIRInstructionBase
+		birInstructionBase
 		RhsOp *BIROperand
 	}
 	BinaryOp struct {
-		BIRInstructionBase
+		birInstructionBase
 		Kind   InstructionKind
 		RhsOp1 BIROperand
 		RhsOp2 BIROperand
 	}
 
 	UnaryOp struct {
-		BIRInstructionBase
+		birInstructionBase
 		Kind  InstructionKind
 		RhsOp *BIROperand
 	}
 
 	ConstantLoad struct {
-		BIRInstructionBase
+		birInstructionBase
 		Value any
 	}
 
 	FieldAccess struct {
-		BIRInstructionBase
+		birInstructionBase
 		Kind  InstructionKind
 		KeyOp *BIROperand
 		RhsOp *BIROperand
-		// Filler is set for filling load instructions on maps so the
-		// runtime can insert a fresh filler value for absent keys.
-		Filler values.FillerFactory
 	}
 
 	NewArray struct {
-		BIRInstructionBase
+		birInstructionBase
 		SizeOp     *BIROperand
 		Type       semtypes.SemType
 		Values     []*BIROperand
@@ -77,7 +74,7 @@ type (
 
 	NewMap struct {
 		// JBallerina call this NewStruct but prints as NewMap
-		BIRInstructionBase
+		birInstructionBase
 		Type       semtypes.SemType
 		Values     []MappingConstructorEntry
 		Defaults   []MappingConstructorDefaultEntry
@@ -90,7 +87,7 @@ type (
 	}
 
 	NewError struct {
-		BIRInstructionBase
+		birInstructionBase
 		Type      semtypes.SemType
 		TypeName  string
 		MessageOp *BIROperand
@@ -99,7 +96,7 @@ type (
 	}
 
 	TypeCast struct {
-		BIRInstructionBase
+		birInstructionBase
 		RhsOp *BIROperand
 		// I don't think you need to the type desc part given only way you need to create a new value is with
 		// numeric conversions, which can be done with pure types
@@ -107,51 +104,51 @@ type (
 	}
 
 	TypeTest struct {
-		BIRInstructionBase
+		birInstructionBase
 		RhsOp      *BIROperand
 		Type       semtypes.SemType
 		IsNegation bool
 	}
 
 	NewObject struct {
-		BIRInstructionBase
+		birInstructionBase
 		ClassDefRef string
 	}
 
 	NewStream struct {
-		BIRInstructionBase
+		birInstructionBase
 		StreamType semtypes.SemType
 		ImplOp     *BIROperand
 	}
 
 	StreamNext struct {
-		BIRInstructionBase
+		birInstructionBase
 		StreamOp *BIROperand
 	}
 
 	StreamClose struct {
-		BIRInstructionBase
+		birInstructionBase
 		StreamOp *BIROperand
 	}
 
 	FPLoad struct {
-		BIRInstructionBase
+		birInstructionBase
 		FunctionLookupKey string
 		Type              semtypes.SemType
 		IsClosure         bool
 	}
 
 	PushScopeFrame struct {
-		BIRInstructionBase
+		birInstructionBase
 		NumLocals int
 	}
 
 	PopScopeFrame struct {
-		BIRInstructionBase
+		birInstructionBase
 	}
 
 	NewXMLElement struct {
-		BIRInstructionBase
+		birInstructionBase
 		Prefix       string
 		LocalName    string
 		NamespaceURI string
@@ -161,28 +158,28 @@ type (
 	}
 
 	NewXMLPI struct {
-		BIRInstructionBase
+		birInstructionBase
 		TargetOp *BIROperand
 		DataOp   *BIROperand
 	}
 
 	NewXMLComment struct {
-		BIRInstructionBase
+		birInstructionBase
 		BodyOp *BIROperand
 	}
 
 	NewXMLText struct {
-		BIRInstructionBase
+		birInstructionBase
 		BodyOp *BIROperand
 	}
 
 	NewXMLSequence struct {
-		BIRInstructionBase
+		birInstructionBase
 		Children []*BIROperand
 	}
 
 	EvalTemplateExpr struct {
-		BIRInstructionBase
+		birInstructionBase
 		Kind             TemplateKind
 		Strings          []string
 		LiteralsTotalLen int
@@ -190,7 +187,7 @@ type (
 	}
 
 	XMLFilter struct {
-		BIRInstructionBase
+		birInstructionBase
 		Source  *BIROperand
 		Filters []XMLNamePattern
 	}
@@ -221,7 +218,14 @@ const (
 
 type (
 	MappingConstructorKeyValueEntry struct {
-		keyOp   *BIROperand
+		keyOp      *BIROperand
+		valueOp    *BIROperand
+		isComputed bool
+	}
+
+	// MappingConstructorSpreadEntry expands an already evaluated source mapping into the
+	// mapping under construction, in the source mapping's own iteration order.
+	MappingConstructorSpreadEntry struct {
 		valueOp *BIROperand
 	}
 )
@@ -252,6 +256,7 @@ var (
 	_ BIRAssignInstruction    = &EvalTemplateExpr{}
 	_ BIRAssignInstruction    = &XMLFilter{}
 	_ MappingConstructorEntry = &MappingConstructorKeyValueEntry{}
+	_ MappingConstructorEntry = &MappingConstructorSpreadEntry{}
 )
 
 func (m *Move) GetLhsOperand() *BIROperand {
@@ -264,12 +269,8 @@ func (m *Move) GetKind() InstructionKind {
 
 func NewMove(fromOperand, toOperand *BIROperand, pos Location) *Move {
 	return &Move{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: toOperand,
-		},
+		Pos:   pos,
+		LhsOp: toOperand,
 		RhsOp: fromOperand,
 	}
 }
@@ -284,12 +285,8 @@ func (b *BinaryOp) GetKind() InstructionKind {
 
 func NewBinaryOp(kind InstructionKind, lhsOp, rhsOp1, rhsOp2 *BIROperand, pos Location) *BinaryOp {
 	return &BinaryOp{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:    pos,
+		LhsOp:  lhsOp,
 		Kind:   kind,
 		RhsOp1: *rhsOp1,
 		RhsOp2: *rhsOp2,
@@ -306,12 +303,8 @@ func (u *UnaryOp) GetKind() InstructionKind {
 
 func NewUnaryOp(kind InstructionKind, lhsOp, rhsOp *BIROperand, pos Location) *UnaryOp {
 	return &UnaryOp{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:   pos,
+		LhsOp: lhsOp,
 		Kind:  kind,
 		RhsOp: rhsOp,
 	}
@@ -327,12 +320,8 @@ func (c *ConstantLoad) GetKind() InstructionKind {
 
 func NewConstantLoad(lhsOp *BIROperand, value any, pos Location) *ConstantLoad {
 	return &ConstantLoad{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:   pos,
+		LhsOp: lhsOp,
 		Value: value,
 	}
 }
@@ -347,12 +336,8 @@ func (f *FieldAccess) GetKind() InstructionKind {
 
 func NewFieldAccess(kind InstructionKind, lhsOp, keyOp, rhsOp *BIROperand, pos Location) *FieldAccess {
 	return &FieldAccess{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:   pos,
+		LhsOp: lhsOp,
 		Kind:  kind,
 		KeyOp: keyOp,
 		RhsOp: rhsOp,
@@ -369,12 +354,8 @@ func (n *NewArray) GetKind() InstructionKind {
 
 func NewArrayConstructor(typ semtypes.SemType, lhsOp, sizeOp *BIROperand, values []*BIROperand, filler values.FillerFactory, isReadonly bool, pos Location) *NewArray {
 	return &NewArray{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:        pos,
+		LhsOp:      lhsOp,
 		Type:       typ,
 		SizeOp:     sizeOp,
 		Values:     values,
@@ -393,12 +374,8 @@ func (t *TypeCast) GetKind() InstructionKind {
 
 func NewTypeCast(typ semtypes.SemType, lhsOp, rhsOp *BIROperand, pos Location) *TypeCast {
 	return &TypeCast{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:   pos,
+		LhsOp: lhsOp,
 		Type:  typ,
 		RhsOp: rhsOp,
 	}
@@ -414,12 +391,8 @@ func (t *TypeTest) GetKind() InstructionKind {
 
 func NewTypeTest(typ semtypes.SemType, lhsOp, rhsOp *BIROperand, pos Location) *TypeTest {
 	return &TypeTest{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:   pos,
+		LhsOp: lhsOp,
 		Type:  typ,
 		RhsOp: rhsOp,
 	}
@@ -439,12 +412,8 @@ func (n *NewMap) GetKind() InstructionKind {
 
 func NewMapConstructor(typ semtypes.SemType, lhsOp *BIROperand, values []MappingConstructorEntry, defaults []MappingConstructorDefaultEntry, isReadonly bool, pos Location) *NewMap {
 	return &NewMap{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:        pos,
+		LhsOp:      lhsOp,
 		Type:       typ,
 		Values:     values,
 		Defaults:   defaults,
@@ -462,12 +431,8 @@ func (n *NewError) GetLhsOperand() *BIROperand {
 
 func NewErrorConstructor(typ semtypes.SemType, typeName string, lhsOp, messageOp, causeOp, detailOp *BIROperand, pos Location) *NewError {
 	return &NewError{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:       pos,
+		LhsOp:     lhsOp,
 		Type:      typ,
 		TypeName:  typeName,
 		MessageOp: messageOp,
@@ -490,12 +455,8 @@ func (n *NewObject) GetLhsOperand() *BIROperand {
 
 func NewObjectConstructor(classDefRef string, lhsOp *BIROperand, pos Location) *NewObject {
 	return &NewObject{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:         pos,
+		LhsOp:       lhsOp,
 		ClassDefRef: classDefRef,
 	}
 }
@@ -510,10 +471,8 @@ func (n *NewStream) GetLhsOperand() *BIROperand {
 
 func NewStreamConstructor(streamType semtypes.SemType, lhsOp, implOp *BIROperand, pos Location) *NewStream {
 	return &NewStream{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:        pos,
+		LhsOp:      lhsOp,
 		StreamType: streamType,
 		ImplOp:     implOp,
 	}
@@ -529,10 +488,8 @@ func (n *StreamNext) GetLhsOperand() *BIROperand {
 
 func NewStreamNext(lhsOp, streamOp *BIROperand, pos Location) *StreamNext {
 	return &StreamNext{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:      pos,
+		LhsOp:    lhsOp,
 		StreamOp: streamOp,
 	}
 }
@@ -547,10 +504,8 @@ func (n *StreamClose) GetLhsOperand() *BIROperand {
 
 func NewStreamClose(lhsOp, streamOp *BIROperand, pos Location) *StreamClose {
 	return &StreamClose{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:      pos,
+		LhsOp:    lhsOp,
 		StreamOp: streamOp,
 	}
 }
@@ -573,12 +528,8 @@ func (p *PopScopeFrame) GetLhsOperand() *BIROperand {
 
 func NewFPLoad(functionLookupKey string, typ semtypes.SemType, lhsOp *BIROperand, pos Location) *FPLoad {
 	return &FPLoad{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{
-				Pos: pos,
-			},
-			LhsOp: lhsOp,
-		},
+		Pos:               pos,
+		LhsOp:             lhsOp,
 		FunctionLookupKey: functionLookupKey,
 		Type:              typ,
 	}
@@ -586,9 +537,24 @@ func NewFPLoad(functionLookupKey string, typ semtypes.SemType, lhsOp *BIROperand
 
 func NewMappingConstructorKeyValueEntry(keyOp, valueOp *BIROperand) *MappingConstructorKeyValueEntry {
 	return &MappingConstructorKeyValueEntry{
-		keyOp:   keyOp,
-		valueOp: valueOp,
+		keyOp:      keyOp,
+		valueOp:    valueOp,
+		isComputed: false,
 	}
+}
+
+// NewComputedMappingConstructorKeyValueEntry creates an entry whose key is only known at
+// runtime, so the runtime must check it against the other keys and the inherent type.
+func NewComputedMappingConstructorKeyValueEntry(keyOp, valueOp *BIROperand) *MappingConstructorKeyValueEntry {
+	return &MappingConstructorKeyValueEntry{
+		keyOp:      keyOp,
+		valueOp:    valueOp,
+		isComputed: true,
+	}
+}
+
+func (m *MappingConstructorKeyValueEntry) IsComputed() bool {
+	return m.isComputed
 }
 
 func (m *MappingConstructorKeyValueEntry) IsKeyValuePair() bool {
@@ -603,15 +569,27 @@ func (m *MappingConstructorKeyValueEntry) KeyOp() *BIROperand {
 	return m.keyOp
 }
 
+func NewMappingConstructorSpreadEntry(valueOp *BIROperand) *MappingConstructorSpreadEntry {
+	return &MappingConstructorSpreadEntry{
+		valueOp: valueOp,
+	}
+}
+
+func (m *MappingConstructorSpreadEntry) IsKeyValuePair() bool {
+	return false
+}
+
+func (m *MappingConstructorSpreadEntry) ValueOp() *BIROperand {
+	return m.valueOp
+}
+
 func (n *NewXMLElement) GetLhsOperand() *BIROperand { return n.LhsOp }
 func (n *NewXMLElement) GetKind() InstructionKind   { return InstructionKindNewXMLElement }
 
 func NewXMLElementInstr(lhsOp *BIROperand, prefix, localName, namespaceURI string, childrenOp, attrsOp, namespacesOp *BIROperand, pos Location) *NewXMLElement {
 	return &NewXMLElement{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:          pos,
+		LhsOp:        lhsOp,
 		Prefix:       prefix,
 		LocalName:    localName,
 		NamespaceURI: namespaceURI,
@@ -626,10 +604,8 @@ func (x *XMLFilter) GetKind() InstructionKind   { return InstructionKindXMLFilte
 
 func NewXMLFilterInstr(lhsOp, source *BIROperand, filters []XMLNamePattern, pos Location) *XMLFilter {
 	return &XMLFilter{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:     pos,
+		LhsOp:   lhsOp,
 		Source:  source,
 		Filters: filters,
 	}
@@ -640,10 +616,8 @@ func (n *NewXMLPI) GetKind() InstructionKind   { return InstructionKindNewXMLPI 
 
 func NewXMLPIInstr(lhsOp, targetOp, dataOp *BIROperand, pos Location) *NewXMLPI {
 	return &NewXMLPI{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:      pos,
+		LhsOp:    lhsOp,
 		TargetOp: targetOp,
 		DataOp:   dataOp,
 	}
@@ -654,10 +628,8 @@ func (n *NewXMLComment) GetKind() InstructionKind   { return InstructionKindNewX
 
 func NewXMLCommentInstr(lhsOp, bodyOp *BIROperand, pos Location) *NewXMLComment {
 	return &NewXMLComment{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:    pos,
+		LhsOp:  lhsOp,
 		BodyOp: bodyOp,
 	}
 }
@@ -667,10 +639,8 @@ func (n *NewXMLText) GetKind() InstructionKind   { return InstructionKindNewXMLT
 
 func NewXMLTextInstr(lhsOp, bodyOp *BIROperand, pos Location) *NewXMLText {
 	return &NewXMLText{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:    pos,
+		LhsOp:  lhsOp,
 		BodyOp: bodyOp,
 	}
 }
@@ -680,10 +650,8 @@ func (n *NewXMLSequence) GetKind() InstructionKind   { return InstructionKindNew
 
 func NewXMLSequenceInstr(lhsOp *BIROperand, children []*BIROperand, pos Location) *NewXMLSequence {
 	return &NewXMLSequence{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:      pos,
+		LhsOp:    lhsOp,
 		Children: children,
 	}
 }
@@ -697,10 +665,8 @@ func NewEvalTemplateExpr(kind TemplateKind, strings []string, insertions []*BIRO
 		literalTotalLen += len(each)
 	}
 	return &EvalTemplateExpr{
-		BIRInstructionBase: BIRInstructionBase{
-			BIRNodeBase: BIRNodeBase{Pos: pos},
-			LhsOp:       lhsOp,
-		},
+		Pos:              pos,
+		LhsOp:            lhsOp,
 		Kind:             kind,
 		Strings:          strings,
 		LiteralsTotalLen: literalTotalLen,

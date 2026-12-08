@@ -1,0 +1,272 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad 3
+    %5 = ConstantLoad 2
+    %6 = ConstantLoad 5
+    %7 = newArray [int...][%6]{%1, %2, %3, %4, %5}
+    xs = %7;
+    %9 = ConstantLoad v
+    %10 = ConstantLoad 0
+    %11 = newArray list[%10]{}
+    $desugar$0 = %11;
+    $desugar$1 = xs;
+    %15 = length($desugar$1) -> bb1;
+  }
+  bb1 {
+    $desugar$2 = %15;
+    %17 = ConstantLoad 0
+    %18 = newArray list[%17]{}
+    $desugar$3 = %18;
+    %20 = ConstantLoad 0
+    %21 = newArray list[%20]{}
+    $desugar$4 = %21;
+    %24 = ConstantLoad 0
+    $desugar$5 = %24;
+    GOTO bb2;
+  }
+  bb2 {
+    %27 = $desugar$5;
+    %28 = $desugar$2;
+    %26 = < %27 %28;
+    %26 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 15
+    %0 = (1, $desugar$1)[(1, $desugar$5)];
+    (1, x) = %0;
+    %2 = (1, x);
+    %3 = ConstantLoad 10
+    %4 = %3;
+    %1 = + %2 %4;
+    (1, n) = %1;
+    %5 = ConstantLoad 2
+    %6 = newArray list[%5]{(1, x), (1, n)}
+    %7 = push((1, $desugar$3),%6) -> bb5;
+  }
+  bb4 {
+    %29 = ConstantLoad true
+    %30 = ConstantLoad false
+    %31 = ConstantLoad 2
+    %32 = newArray list[%31]{%29, %30}
+    %33 = queryGroup($desugar$3,$desugar$4,%32) -> bb7;
+  }
+  bb5 {
+    %8 = ConstantLoad 1
+    %9 = newArray list[%8]{(1, x)}
+    %10 = push((1, $desugar$4),%9) -> bb6;
+  }
+  bb6 {
+    %12 = (1, $desugar$5);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, $desugar$5) = %11;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb7 {
+    $desugar$6 = %33;
+    %35 = length($desugar$6) -> bb8;
+  }
+  bb8 {
+    $desugar$7 = %35;
+    %37 = ConstantLoad 0
+    $desugar$8 = %37;
+    GOTO bb9;
+  }
+  bb9 {
+    %40 = $desugar$8;
+    %41 = $desugar$7;
+    %39 = < %40 %41;
+    %39 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 19
+    %0 = (1, $desugar$6)[(1, $desugar$8)];
+    $desugar$9 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$9[%3];
+    (1, x) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$9[%5];
+    (1, n) = %4;
+    %8 = ConstantLoad 0
+    %7 = (1, n)[%8];
+    %9 = %7;
+    %10 = (1, n);
+    %11 = length(%10) -> bb12;
+  }
+  bb11 {
+    %42 = ConstantLoad m
+    %43 = ConstantLoad 1
+    %44 = newMap {| m: int, v: [int...], never... |}{%9=$desugar$0, %42=%43}
+    r = %44;
+    %46 = println(r) -> bb14;
+  }
+  bb12 {
+    %12 = %11;
+    %6 = + %9 %12;
+    %13 = %6;
+    %14 = push((1, $desugar$0),%13) -> bb13;
+  }
+  bb13 {
+    %16 = (1, $desugar$8);
+    %17 = ConstantLoad 1
+    %18 = %17;
+    %15 = + %16 %18;
+    (1, $desugar$8) = %15;
+    PopScopeFrame
+    GOTO bb9;
+  }
+  bb14 {
+    %47 = r is {| m: int, v: [int...], never... |}
+    %48 = %47;
+    %49 = println(%48) -> bb15;
+  }
+  bb15 {
+    %50 = ConstantLoad v
+    %51 = ConstantLoad <nil>
+    $desugar$10 = %51;
+    %53 = ConstantLoad 0
+    %54 = newArray list[%53]{}
+    $desugar$11 = %54;
+    $desugar$12 = xs;
+    %58 = length($desugar$12) -> bb16;
+  }
+  bb16 {
+    $desugar$13 = %58;
+    %60 = ConstantLoad 0
+    %61 = newArray list[%60]{}
+    $desugar$14 = %61;
+    %63 = ConstantLoad 0
+    %64 = newArray list[%63]{}
+    $desugar$15 = %64;
+    %67 = ConstantLoad 0
+    $desugar$16 = %67;
+    GOTO bb17;
+  }
+  bb17 {
+    %70 = $desugar$16;
+    %71 = $desugar$13;
+    %69 = < %70 %71;
+    %69 ? bb18 : bb19;
+  }
+  bb18 {
+    PushScopeFrame 15
+    %0 = (1, $desugar$12)[(1, $desugar$16)];
+    (1, x) = %0;
+    %2 = (1, x);
+    %3 = ConstantLoad 10
+    %4 = %3;
+    %1 = + %2 %4;
+    (1, n) = %1;
+    %5 = ConstantLoad 2
+    %6 = newArray list[%5]{(1, x), (1, n)}
+    %7 = push((1, $desugar$14),%6) -> bb20;
+  }
+  bb19 {
+    %72 = ConstantLoad true
+    %73 = ConstantLoad false
+    %74 = ConstantLoad 2
+    %75 = newArray list[%74]{%72, %73}
+    %76 = queryGroup($desugar$14,$desugar$15,%75) -> bb22;
+  }
+  bb20 {
+    %8 = ConstantLoad 1
+    %9 = newArray list[%8]{(1, x)}
+    %10 = push((1, $desugar$15),%9) -> bb21;
+  }
+  bb21 {
+    %12 = (1, $desugar$16);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, $desugar$16) = %11;
+    PopScopeFrame
+    GOTO bb17;
+  }
+  bb22 {
+    $desugar$17 = %76;
+    %78 = length($desugar$17) -> bb23;
+  }
+  bb23 {
+    $desugar$18 = %78;
+    %80 = ConstantLoad 0
+    $desugar$19 = %80;
+    GOTO bb24;
+  }
+  bb24 {
+    %83 = $desugar$19;
+    %84 = $desugar$18;
+    %82 = < %83 %84;
+    %82 ? bb25 : bb26;
+  }
+  bb25 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$17)[(1, $desugar$19)];
+    $desugar$20 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$20[%3];
+    (1, x) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$20[%5];
+    (1, n) = %4;
+    %6 = ConstantLoad 2
+    %7 = newArray list[%6]{(1, x), (1, n)}
+    %8 = push((1, $desugar$11),%7) -> bb27;
+  }
+  bb26 {
+    %85 = ConstantLoad 2
+    %86 = %85;
+    %87 = ConstantLoad false
+    %88 = ConstantLoad true
+    %89 = ConstantLoad 2
+    %90 = newArray list[%89]{%87, %88}
+    %91 = queryCollect($desugar$11,%86,%90) -> bb28;
+  }
+  bb27 {
+    %10 = (1, $desugar$19);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$19) = %9;
+    PopScopeFrame
+    GOTO bb24;
+  }
+  bb28 {
+    $desugar$21 = %91;
+    %94 = ConstantLoad 0
+    %93 = $desugar$21[%94];
+    x = %93;
+    %96 = ConstantLoad 1
+    %95 = $desugar$21[%96];
+    n = %95;
+    %99 = ConstantLoad 0
+    %98 = n[%99];
+    %100 = %98;
+    %101 = n;
+    %102 = length(%101) -> bb29;
+  }
+  bb29 {
+    %103 = %102;
+    %97 = + %100 %103;
+    $desugar$10 = %97;
+    %104 = ConstantLoad m
+    %105 = ConstantLoad 1
+    %106 = newMap {| m: int, v: int, never... |}{%50=$desugar$10, %104=%105}
+    c = %106;
+    %108 = println(c) -> bb30;
+  }
+  bb30 {
+    %109 = c is {| m: int, v: int, never... |}
+    %110 = %109;
+    %111 = println(%110) -> bb31;
+  }
+  bb31 {
+    return;
+  }
+}

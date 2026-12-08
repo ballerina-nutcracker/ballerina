@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/ballerina-nutcracker/ballerina/decimal"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
@@ -30,7 +31,7 @@ func CastValue(typeCtx semtypes.Context, value BalValue, targetType semtypes.Sem
 		return value, nil
 	}
 
-	converted, err := ConvertNumericValue(value, targetType)
+	converted, err := convertNumericValue(typeCtx, value, targetType)
 	if err != nil {
 		return nil, err
 	}
@@ -40,25 +41,32 @@ func CastValue(typeCtx semtypes.Context, value BalValue, targetType semtypes.Sem
 	return converted, nil
 }
 
-// ConvertNumericValue performs the numeric conversion behind the `<Type>` cast
+// convertNumericValue performs the numeric conversion behind the `<Type>` cast
 // operator, sharing the same NumericConvertTo* rules used by cloneWithType and
 // fromJsonWithType. Any conversion failure is reported as a bad-type-cast error.
-func ConvertNumericValue(value BalValue, targetType semtypes.SemType) (BalValue, error) {
+// Only a numeric value converts to a target that also admits non-numeric types,
+// such as `int?`.
+func convertNumericValue(typeCtx semtypes.Context, value BalValue, targetType semtypes.SemType) (BalValue, error) {
+	numericType := semtypes.Intersect(targetType, semtypes.Number)
 	switch {
-	case semtypes.IsSubtypeSimple(targetType, semtypes.Int):
-		n, err := NumericConvertToInt(value)
+	case semtypes.IsEmpty(typeCtx, numericType):
+		return nil, ErrBadTypeCast
+	case !isNumericValue(value) && !semtypes.IsSubtype(typeCtx, targetType, semtypes.Number):
+		return nil, ErrBadTypeCast
+	case semtypes.IsSubtype(typeCtx, numericType, semtypes.Int):
+		n, err := numericConvertToInt(value)
 		if err != nil {
 			return nil, fmt.Errorf("bad type cast: %w", err)
 		}
 		return n, nil
-	case semtypes.IsSubtypeSimple(targetType, semtypes.Float):
-		f, err := NumericConvertToFloat(value)
+	case semtypes.IsSubtype(typeCtx, numericType, semtypes.Float):
+		f, err := numericConvertToFloat(value)
 		if err != nil {
 			return nil, fmt.Errorf("bad type cast: %w", err)
 		}
 		return f, nil
-	case semtypes.IsSubtypeSimple(targetType, semtypes.Decimal):
-		d, err := NumericConvertToDecimal(value)
+	case semtypes.IsSubtype(typeCtx, numericType, semtypes.Decimal):
+		d, err := numericConvertToDecimal(value)
 		if err != nil {
 			return nil, fmt.Errorf("bad type cast: %w", err)
 		}
@@ -66,4 +74,12 @@ func ConvertNumericValue(value BalValue, targetType semtypes.SemType) (BalValue,
 	default:
 		return nil, ErrBadTypeCast
 	}
+}
+
+func isNumericValue(value BalValue) bool {
+	switch value.(type) {
+	case int64, float64, *decimal.Decimal:
+		return true
+	}
+	return false
 }

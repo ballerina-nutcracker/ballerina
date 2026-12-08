@@ -18,9 +18,13 @@ package native
 
 import (
 	"context"
+	"crypto/x509"
 	"encoding/json"
+	"encoding/pem"
+	"errors"
 	"fmt"
 	"io"
+	iofs "io/fs"
 	"net/http"
 	"sort"
 	"strings"
@@ -84,7 +88,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 		func(_ *extern.Context, _ []values.BalValue) (values.BalValue, error) { return nil, nil })
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Listener.initNative",
-		func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
 			port := int(args[1].(int64))
 			state := &listenerState{
@@ -119,8 +123,12 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 					if v, ok := cfg.Get("secureSocket"); ok {
 						if ssMap, ok := v.(*values.Map); ok {
 							tlsCfg, err := buildListenerTLSConfig(ssMap, rt.Platform().FS)
+							var pemErr *listenerPEMError
+							if errors.Is(err, errKeyFilesNotFound) || errors.As(err, &pemErr) {
+								return httpError(ctx, genericListenerError, err.Error(), nil), nil
+							}
 							if err != nil {
-								return values.NewErrorWithMessage("Listener.init secureSocket: " + err.Error()), nil
+								return httpError(ctx, genericListenerError, "Listener.init secureSocket: "+err.Error(), nil), nil
 							}
 							state.tlsCfg = tlsCfg
 						}
@@ -132,11 +140,11 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Listener.attach",
-		func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
 			svcObj, ok := args[1].(*values.Object)
 			if !ok {
-				return values.NewErrorWithMessage("Listener.attach: expected service object"), nil
+				return httpError(ctx, genericListenerError, "Listener.attach: expected service object", nil), nil
 			}
 			var attachArg values.BalValue
 			if len(args) > 2 {
@@ -147,7 +155,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 			state := stateVal.(*listenerState)
 
 			if msg := validateServiceForHTTP(svcObj); msg != "" {
-				return values.NewErrorWithMessage("Listener.attach: " + msg), nil
+				return httpError(ctx, genericListenerError, "Listener.attach: "+msg, nil), nil
 			}
 
 			state.mu.Lock()
@@ -156,7 +164,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 			// not pick between them deterministically.
 			for _, e := range state.services {
 				if e.basePath == basePath {
-					return values.NewErrorWithMessage("Listener.attach: a service is already attached to base path " + basePath), nil
+					return httpError(ctx, genericListenerError, "Listener.attach: a service is already attached to base path "+basePath, nil), nil
 				}
 			}
 			entry := &serviceEntry{basePath: basePath, svcObj: svcObj}
@@ -188,7 +196,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 	// Listener.start creates and starts the HTTP server. It is invoked by the
 	// module's $start lifecycle hook after all services have been attached.
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Listener.start",
-		func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
 			stateVal, _ := self.Get("$state")
 			state := stateVal.(*listenerState)
@@ -203,7 +211,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 			}
 			server, err := startHTTPServer(rt, state)
 			if err != nil {
-				return values.NewErrorWithMessage("Listener.start: " + err.Error()), nil
+				return httpError(ctx, genericListenerError, "Listener.start: "+err.Error(), nil), nil
 			}
 			state.server = server
 			return nil, nil
@@ -218,7 +226,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 	// the handler returns, but the handler is blocked on the drain) — caller error,
 	// not a case to special-case.
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Listener.gracefulStop",
-		func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
 			stateVal, _ := self.Get("$state")
 			state := stateVal.(*listenerState)
@@ -233,7 +241,7 @@ func registerListenerExterns(rt *runtime.Runtime, types *httpTypes) {
 			shutdownCtx, cancel := context.WithTimeout(context.Background(), timeout)
 			defer cancel()
 			if err := server.Shutdown(shutdownCtx); err != nil {
-				return values.NewErrorWithMessage("Listener.gracefulStop: " + err.Error()), nil
+				return httpError(ctx, genericListenerError, "Listener.gracefulStop: "+err.Error(), nil), nil
 			}
 			return nil, nil
 		})
@@ -284,6 +292,54 @@ func extractAttachPath(v values.BalValue) string {
 	return "/"
 }
 
+// errKeyFilesNotFound carries jBallerina's message for a missing server certificate or key file.
+var errKeyFilesNotFound = errors.New("Key file or server certificates file not found") //nolint:staticcheck // jBallerina's message verbatim
+
+// listenerPEMError reports a listener certificate or key file that cannot be read or holds no usable PEM data.
+type listenerPEMError struct {
+	what, path string
+}
+
+func (e *listenerPEMError) Error() string {
+	return "File does not contain valid " + e.what + ": " + e.path
+}
+
+// hasCertificates reports whether data holds at least one certificate and every certificate block parses.
+func hasCertificates(data []byte) bool {
+	found := false
+	for block, rest := pem.Decode(data); block != nil; block, rest = pem.Decode(rest) {
+		if block.Type != "CERTIFICATE" {
+			continue
+		}
+		if _, err := x509.ParseCertificate(block.Bytes); err != nil {
+			return false
+		}
+		found = true
+	}
+	return found
+}
+
+// hasPrivateKey reports whether data holds a PKCS #8, PKCS #1 or EC private key.
+func hasPrivateKey(data []byte) bool {
+	for block, rest := pem.Decode(data); block != nil; block, rest = pem.Decode(rest) {
+		switch block.Type {
+		case "PRIVATE KEY":
+			if _, err := x509.ParsePKCS8PrivateKey(block.Bytes); err == nil {
+				return true
+			}
+		case "RSA PRIVATE KEY":
+			if _, err := x509.ParsePKCS1PrivateKey(block.Bytes); err == nil {
+				return true
+			}
+		case "EC PRIVATE KEY":
+			if _, err := x509.ParseECPrivateKey(block.Bytes); err == nil {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // buildListenerTLSConfig builds a pal.ServerTLSConfig from a ListenerSecureSocket
 // map, reading all PEM material via fs. The concrete *tls.Config is assembled by
 // the platform (palnative), keeping this code free of crypto/tls so it stays
@@ -303,13 +359,16 @@ func buildListenerTLSConfig(ssMap *values.Map, fs pal.FS) (*pal.ServerTLSConfig,
 	certFilePath, _ := certFileVal.(string)
 	keyFilePath, _ := keyFileVal.(string)
 
-	certPEM, err := fs.ReadFile(certFilePath)
-	if err != nil {
-		return nil, fmt.Errorf("key.certFile: %w", err)
+	certPEM, certErr := fs.ReadFile(certFilePath)
+	keyPEM, keyErr := fs.ReadFile(keyFilePath)
+	if errors.Is(certErr, iofs.ErrNotExist) || errors.Is(keyErr, iofs.ErrNotExist) {
+		return nil, errKeyFilesNotFound
 	}
-	keyPEM, err := fs.ReadFile(keyFilePath)
-	if err != nil {
-		return nil, fmt.Errorf("key.keyFile: %w", err)
+	if certErr != nil || !hasCertificates(certPEM) {
+		return nil, &listenerPEMError{"certificates", certFilePath}
+	}
+	if keyErr != nil || !hasPrivateKey(keyPEM) {
+		return nil, &listenerPEMError{"private key", keyFilePath}
 	}
 
 	cfg := &pal.ServerTLSConfig{CertPEM: certPEM, KeyPEM: keyPEM}
@@ -326,8 +385,8 @@ func buildListenerTLSConfig(ssMap *values.Map, fs pal.FS) (*pal.ServerTLSConfig,
 				return nil, fmt.Errorf("secureSocket.cert is required when mutualSsl is enabled")
 			}
 			caCertPEM, err := fs.ReadFile(caCertPath)
-			if err != nil {
-				return nil, fmt.Errorf("secureSocket.cert (CA): %w", err)
+			if err != nil || !hasCertificates(caCertPEM) {
+				return nil, &listenerPEMError{"certificates", caCertPath}
 			}
 			cfg.ClientCACertPEM = caCertPEM
 		}
@@ -492,7 +551,7 @@ func dispatchRequest(rt *runtime.Runtime, state *listenerState, w http.ResponseW
 			writeErrorJSON(rt, w, r, http.StatusInternalServerError, err.Error())
 			return
 		}
-		writeResult(rt, ctx.TypeCtx(), state.types, w, r, accessorKey, result)
+		writeResult(rt, ctx, state.types, w, r, accessorKey, result)
 		return
 	}
 	// The path matched a service but no resource under the requested method. If
@@ -616,7 +675,7 @@ func writeErrorJSON(rt *runtime.Runtime, w http.ResponseWriter, r *http.Request,
 
 // writeResult writes a Ballerina resource method return value as an HTTP response,
 // following jBallerina's Caller.returnResponse (http_connection.bal:141-196).
-func writeResult(rt *runtime.Runtime, tc semtypes.Context, types *httpTypes,
+func writeResult(rt *runtime.Runtime, ctx *extern.Context, types *httpTypes,
 	w http.ResponseWriter, r *http.Request, accessor string, result values.BalValue) {
 	switch v := result.(type) {
 	case nil:
@@ -630,14 +689,24 @@ func writeResult(rt *runtime.Runtime, tc semtypes.Context, types *httpTypes,
 				"unexpected return type from resource method")
 			return
 		}
-		writeResponseObject(w, v, holder)
+		wireContentType := ""
+		if holder.parts != nil {
+			data, ct, err := encodeMultipartBody(ctx, holder.parts, responseContentType(v))
+			if err != nil {
+				writeErrorJSON(rt, w, r, http.StatusInternalServerError, err.Error())
+				return
+			}
+			holder = &responseBodyHolder{buf: data}
+			wireContentType = ct
+		}
+		writeResponseObject(w, v, holder, wireContentType)
 	default:
-		writeAnydataResult(rt, tc, types, w, r, accessor, v)
+		writeAnydataResult(rt, ctx, types, w, r, accessor, v)
 	}
 }
 
-// An http:Response is identified by its internal body slot rather than by its type, which is
-// a bare semtypes.Object for every object. The holder type is private to this package, so no
+// An http:Response is identified by its internal body slot rather than by its type, which the
+// server side has no handle on. The holder type is private to this package, so no
 // Ballerina-defined object can forge it.
 func responseBodyOf(obj *values.Object) (*responseBodyHolder, bool) {
 	bodyVal, ok := obj.Get("body")
@@ -650,9 +719,9 @@ func responseBodyOf(obj *values.Object) (*responseBodyHolder, bool) {
 
 // The 201 rule keys on the declared accessor, not the request method, so a `default`
 // resource reached by a POST stays 200 — matching jBallerina.
-func writeAnydataResult(rt *runtime.Runtime, tc semtypes.Context, types *httpTypes,
+func writeAnydataResult(rt *runtime.Runtime, ctx *extern.Context, types *httpTypes,
 	w http.ResponseWriter, r *http.Request, accessor string, v values.BalValue) {
-	body, contentType, err := outboundPayload(tc, types, v)
+	body, contentType, err := outboundPayload(ctx, types, v, "")
 	if err != nil {
 		writeErrorJSON(rt, w, r, http.StatusInternalServerError,
 			"failed to serialize resource return value: "+err.Error())
@@ -669,7 +738,9 @@ func writeAnydataResult(rt *runtime.Runtime, tc semtypes.Context, types *httpTyp
 	_, _ = w.Write(body)
 }
 
-func writeResponseObject(w http.ResponseWriter, resp *values.Object, holder *responseBodyHolder) {
+// wireContentType, when non-empty, replaces the Content-Type header, carrying the boundary a
+// multipart body was encoded with.
+func writeResponseObject(w http.ResponseWriter, resp *values.Object, holder *responseBodyHolder, wireContentType string) {
 	statusCodeVal, _ := resp.Get("statusCode")
 	statusCode := http.StatusOK
 	// Go's WriteHeader panics outside [100, 999]; fall back to 200 for an
@@ -701,6 +772,11 @@ func writeResponseObject(w http.ResponseWriter, resp *values.Object, holder *res
 				}
 			}
 		}
+	}
+	if wireContentType != "" {
+		// The body parts were re-encoded, so a Content-Length copied from a backend no longer holds.
+		w.Header().Del("Content-Length")
+		w.Header().Set("Content-Type", wireContentType)
 	}
 	// WriteHeader must be called before writing the body; once body bytes
 	// start flowing via writeStream, headers are already committed, so a write error here

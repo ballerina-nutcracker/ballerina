@@ -1,0 +1,26 @@
+-- stdout --
+
+Running Tests
+
+	multimodpkg
+		[pass] testDefaultModule
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	multimodpkg.submod
+		[pass] testSubmodule
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+-- stderr --
+-- exitcode --
+0

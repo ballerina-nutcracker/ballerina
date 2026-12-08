@@ -30,11 +30,14 @@ import (
 	"fmt"
 	"io"
 	"math/big"
+	"mime"
+	"mime/multipart"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -79,12 +82,12 @@ func (c *rewritingHTTPClient) Execute(ctx context.Context, method, url string, b
 
 // rewriteClient returns a NewClient factory that forwards every request to
 // serverURL via rewritingHTTPClient.
-func rewriteClient(serverURL string) func(pal.ClientConfig) pal.HTTPClient {
-	return func(cfg pal.ClientConfig) pal.HTTPClient {
+func rewriteClient(serverURL string) func(pal.ClientConfig) (pal.HTTPClient, error) {
+	return func(cfg pal.ClientConfig) (pal.HTTPClient, error) {
 		return &rewritingHTTPClient{
 			serverURL: serverURL,
 			client:    &http.Client{Timeout: cfg.Timeout},
-		}
+		}, nil
 	}
 }
 
@@ -190,6 +193,63 @@ func TestHttpClientBinaryLocal(t *testing.T) {
 	runExtern(t, fileCase("http-client-binary-local-v"), newHTTPPal(rewriteClient(server.URL)), nil)
 }
 
+// TestHttpClientMultipartLocal exercises multipart request bodies: a mime:Entity[] message, a
+// nested multipart part, an empty Entity[] and a Request built with setBodyParts. The server
+// parses each body with Go's mime/multipart reader and echoes a boundary-independent summary.
+func TestHttpClientMultipartLocal(t *testing.T) {
+	t.Parallel()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/echo-multipart" || r.Method != http.MethodPost {
+			w.WriteHeader(404)
+			return
+		}
+		summary, err := summarizeMultipart(r.Header.Get("Content-Type"), r.Body)
+		if err != nil {
+			w.WriteHeader(400)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain")
+		w.WriteHeader(200)
+		_, _ = io.WriteString(w, summary)
+	}))
+	defer server.Close()
+	runExtern(t, fileCase("http-client-multipart-local-v"), newHTTPPal(rewriteClient(server.URL)), nil)
+}
+
+// summarizeMultipart describes a multipart body as "<media type> count=<n> <i>:<body> ...",
+// summarizing a nested multipart part recursively in brackets.
+func summarizeMultipart(contentType string, body io.Reader) (string, error) {
+	mediaType, params, err := mime.ParseMediaType(contentType)
+	if err != nil {
+		return "", err
+	}
+	mr := multipart.NewReader(body, params["boundary"])
+	var sb strings.Builder
+	count := 0
+	for {
+		part, err := mr.NextPart()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return "", err
+		}
+		count++
+		partType := part.Header.Get("Content-Type")
+		if strings.HasPrefix(partType, "multipart/") {
+			nested, err := summarizeMultipart(partType, part)
+			if err != nil {
+				return "", err
+			}
+			fmt.Fprintf(&sb, " %d:[%s]", count, nested)
+			continue
+		}
+		data, _ := io.ReadAll(part)
+		fmt.Fprintf(&sb, " %d:%s", count, data)
+	}
+	return fmt.Sprintf("%s count=%d%s", mediaType, count, sb.String()), nil
+}
+
 // TestHttpClientCompressionLocal exercises transparent gzip/deflate response
 // decompression (decompressResponseBody + the gzip/deflate ReadClosers). The
 // client factory disables Go's automatic decompression so the compressed body
@@ -224,11 +284,11 @@ func TestHttpClientCompressionLocal(t *testing.T) {
 	}))
 	defer server.Close()
 
-	noAutoDecompress := func(cfg pal.ClientConfig) pal.HTTPClient {
+	noAutoDecompress := func(cfg pal.ClientConfig) (pal.HTTPClient, error) {
 		return &rewritingHTTPClient{
 			serverURL: server.URL,
 			client:    &http.Client{Timeout: cfg.Timeout, Transport: &http.Transport{DisableCompression: true}},
-		}
+		}, nil
 	}
 	runExtern(t, fileCase("http-client-compression-local-v"), newHTTPPal(noAutoDecompress), nil)
 }
@@ -254,6 +314,28 @@ func TestHttpClientHeadersLocal(t *testing.T) {
 	runExtern(t, fileCase("http-client-headers-local-v"), newHTTPPal(rewriteClient(server.URL)), nil)
 }
 
+// TestHttpClientRequestMessageHeadersLocal checks that the headers of an http:Request message are
+// sent, merged with the headers and mediaType arguments the way jBallerina's populateOptions does.
+func TestHttpClientRequestMessageHeadersLocal(t *testing.T) {
+	t.Parallel()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var wantTE []string
+		if r.Header.Get("X-Test") == "te-kept" {
+			wantTE = []string{"trailers"}
+		}
+		if r.Header.Get("Upgrade") != "" || r.Header.Get("Keep-Alive") != "" || strings.Contains(r.Header.Get("Connection"), "X-Test") ||
+			!slices.Equal(r.Header.Values("Te"), wantTE) || r.Close {
+			w.WriteHeader(400)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain")
+		w.Header().Set("Server", "echo-server")
+		_, _ = fmt.Fprintf(w, "%s %v %v", r.Header.Get("Content-Type"), r.Header.Values("X-Test"), r.Header.Values("X-Multi"))
+	}))
+	defer server.Close()
+	runExtern(t, fileCase("http-client-request-headers-local-v"), newHTTPPal(rewriteClient(server.URL)), nil)
+}
+
 // TestHttpClientTLSInsecure: A client without InsecureSkipVerify would fail
 // the handshake against a self-signed httptest TLS server. This verifies
 // secureSocket: {enable: false} propagates InsecureSkipVerify through PAL.
@@ -264,7 +346,7 @@ func TestHttpClientTLSInsecure(t *testing.T) {
 	}))
 	defer server.Close()
 
-	clientFactory := func(cfg pal.ClientConfig) pal.HTTPClient {
+	clientFactory := func(cfg pal.ClientConfig) (pal.HTTPClient, error) {
 		serverTLSConfig := server.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
 		if cfg.TLS.InsecureSkipVerify {
 			serverTLSConfig.InsecureSkipVerify = true //nolint:gosec
@@ -273,7 +355,7 @@ func TestHttpClientTLSInsecure(t *testing.T) {
 		return &rewritingHTTPClient{
 			serverURL: server.URL,
 			client:    &http.Client{Timeout: cfg.Timeout, Transport: &http.Transport{TLSClientConfig: serverTLSConfig}},
-		}
+		}, nil
 	}
 	runExtern(t, fileCase("http-client-tls-v"), newHTTPPal(clientFactory), nil)
 }
@@ -389,6 +471,14 @@ public function main() returns error? {
 		ExpectedPath: filepath.Join(expectedDir, "http-client-mtls-v.txtar"),
 	}
 	runExtern(t, tc, newHTTPPal(palnative.NewHTTPClient).withRealFS(), nil)
+}
+
+// TestHttpClientMalformedTLS verifies that malformed CA or client key PEM
+// material fails Client.init. The check lives in the native TLS config builder,
+// which the stub HTTP client used by the lib corpus never reaches.
+func TestHttpClientMalformedTLS(t *testing.T) {
+	t.Parallel()
+	runExtern(t, fileCase("http-client-malformed-tls-v"), newHTTPPal(palnative.NewHTTPClient).withRealFS(), nil)
 }
 
 func TestHttpClientForward(t *testing.T) {

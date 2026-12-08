@@ -19,6 +19,7 @@ package exec
 import (
 	"errors"
 	"fmt"
+	"unicode/utf8"
 	"unsafe"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
@@ -51,12 +52,33 @@ func execNewArray(ctx *extern.Context, newArray *bir.NewArray, frame *Frame) {
 }
 
 func execNewMap(ctx *extern.Context, newMap *bir.NewMap, frame *Frame) {
+	atomic := semtypes.ToMappingAtomicType(ctx.TypeCtx(), newMap.Type)
+	if atomic == nil {
+		panic("mapping inherent type has no atomic representation")
+	}
 	seen := make(map[string]struct{}, len(newMap.Values))
 	entries := make([]values.MapEntry, 0, len(newMap.Values)+len(newMap.Defaults))
+	var computedEntries []values.MapEntry
 	for _, entry := range newMap.Values {
+		if !entry.IsKeyValuePair() {
+			// The assertion is unchecked because semantic analysis has already
+			// rejected any spread operand whose static type is not a mapping,
+			// so the operand always evaluates to a *values.Map here.
+			source := getOperandValue(ctx, entry.ValueOp(), frame).(*values.Map)
+			for _, key := range source.Keys() {
+				value, _ := source.Get(key)
+				seen[key] = struct{}{}
+				entries = append(entries, values.MapEntry{Key: key, Value: value})
+			}
+			continue
+		}
 		kv := entry.(*bir.MappingConstructorKeyValueEntry)
 		keyStr := getOperandValue(ctx, kv.KeyOp(), frame).(string)
 		valueVal := getOperandValue(ctx, kv.ValueOp(), frame)
+		if kv.IsComputed() {
+			computedEntries = append(computedEntries, values.MapEntry{Key: keyStr, Value: valueVal})
+			continue
+		}
 		seen[keyStr] = struct{}{}
 		entries = append(entries, values.MapEntry{Key: keyStr, Value: valueVal})
 	}
@@ -68,9 +90,11 @@ func execNewMap(ctx *extern.Context, newMap *bir.NewMap, frame *Frame) {
 		val := executeFunction(ctx, fn, nil, frame)
 		entries = append(entries, values.MapEntry{Key: def.FieldName, Value: val})
 	}
-	atomic := semtypes.ToMappingAtomicType(ctx.TypeCtx(), newMap.Type)
-	if atomic == nil {
-		panic("mapping inherent type has no atomic representation")
+	for _, entry := range computedEntries {
+		if !semtypes.IsSubtype(ctx.TypeCtx(), values.SemTypeForValue(entry.Value), atomic.FieldInnerVal(entry.Key)) {
+			panic(values.NewErrorWithMessage("inherent type violation"))
+		}
+		entries = append(entries, entry)
 	}
 	m := values.NewMap(newMap.Type, atomic, newMap.IsReadonly, entries)
 	setOperandValue(ctx, newMap.GetLhsOperand(), frame, m)
@@ -101,7 +125,7 @@ func execNewObject(ctx *extern.Context, newObject *bir.NewObject, frame *Frame) 
 	tmpl := ctx.Env.Registry.(*modules.Registry).GetClassTemplate(newObject.ClassDefRef)
 	fieldValues := make(map[string]values.BalValue, tmpl.FieldCount)
 	objType := newObject.GetLhsOperand().VariableDcl.GetType()
-	obj := values.NewObject(objType, fieldValues, tmpl.MethodKeys, tmpl.RTable, tmpl.Annotations)
+	obj := values.NewObjectWithReadonly(objType, fieldValues, tmpl.MethodKeys, tmpl.RTable, tmpl.Annotations, tmpl.IsReadonly)
 	setOperandValue(ctx, newObject.GetLhsOperand(), frame, obj)
 }
 
@@ -153,7 +177,7 @@ func execMapFillingLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Fra
 	if container == nil {
 		panic(values.NewErrorWithMessage(fmt.Sprintf("missing key: %q", key)))
 	}
-	setOperandValue(ctx, access.LhsOp, frame, container.(*values.Map).FillingGet(ctx.TypeCtx(), key, access.Filler))
+	setOperandValue(ctx, access.LhsOp, frame, container.(*values.Map).FillingGet(ctx.TypeCtx(), key))
 }
 
 func execMapLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
@@ -171,7 +195,24 @@ func execObjectStore(ctx *extern.Context, access *bir.FieldAccess, frame *Frame)
 	obj := getOperandValue(ctx, access.LhsOp, frame).(*values.Object)
 	field := getOperandValue(ctx, access.KeyOp, frame).(string)
 	value := getOperandValue(ctx, access.RhsOp, frame)
+	if obj.IsReadonly() && !isInitializingStore(obj, access.LhsOp.Address, frame) {
+		panic(values.NewErrorWithMessage("inherent type violation: cannot mutate readonly value"))
+	}
 	obj.Put(field, value)
+}
+
+// isInitializingStore reports whether the store target at address is the self of
+// obj's own init method, the only place fields of a readonly object may be stored.
+func isInitializingStore(obj *values.Object, address bir.Address, frame *Frame) bool {
+	if address.FrameIndex != selfLocalIndex {
+		return false
+	}
+	initKey, ok := obj.MethodLookupKey("init")
+	if !ok {
+		return false
+	}
+	owner := resolveFrame(frame, address)
+	return owner.FunctionKey() == initKey && owner.Local(selfLocalIndex) == values.BalValue(obj)
 }
 
 func execObjectLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
@@ -179,6 +220,30 @@ func execObjectLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) 
 	field := getOperandValue(ctx, access.KeyOp, frame).(string)
 	value, _ := obj.Get(field)
 	setOperandValue(ctx, access.LhsOp, frame, value)
+}
+
+func execStringLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
+	s := getOperandValue(ctx, access.RhsOp, frame).(string)
+	idx := getOperandValue(ctx, access.KeyOp, frame).(int64)
+	char, ok := codePointAt(s, idx)
+	if !ok {
+		panic(values.NewErrorWithMessage(fmt.Sprintf("string index out of range: index: %d, size: %d", idx, utf8.RuneCountInString(s))))
+	}
+	setOperandValue(ctx, access.LhsOp, frame, char)
+}
+
+func codePointAt(s string, idx int64) (string, bool) {
+	if idx < 0 || idx >= int64(len(s)) {
+		return "", false
+	}
+	for offset := range s {
+		if idx == 0 {
+			_, size := utf8.DecodeRuneInString(s[offset:])
+			return s[offset : offset+size], true
+		}
+		idx--
+	}
+	return "", false
 }
 
 func execTypeCast(ctx *extern.Context, typeCast *bir.TypeCast, frame *Frame) {
@@ -271,7 +336,7 @@ func xmlResultReadonly(ctx *extern.Context, op *bir.BIROperand) bool {
 func execEvalTemplateExpr(ctx *extern.Context, instr *bir.EvalTemplateExpr, frame *Frame) {
 	n := len(instr.Insertions)
 	buf := make([]byte, 0, instr.LiteralsTotalLen+8*n)
-	for i := 0; i < n; i++ {
+	for i := range n {
 		buf = append(buf, instr.Strings[i]...)
 		buf = append(buf, values.String(getOperandValue(ctx, instr.Insertions[i], frame), nil)...)
 	}

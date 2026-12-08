@@ -12,6 +12,9 @@ use (
 	./compiler-tools/benchmark
 	./compiler-tools/benchmark-http
 	./compiler-tools/tree-gen
+	./compiler-tools/walkpurity
+	./compilerplugin
+	./compilerpluginregistry
 	./context
 	./decimal
 	./desugar
@@ -20,11 +23,14 @@ use (
 	./nodebuilder
 	./parser
 	./platform
+	./prettyprint
 	./projects
 	./runtime
 	./semantics
 	./semtypes
 	./st
+	./testplan
+	./testrunner
 	./tools
 	./values
 )
@@ -40,6 +46,10 @@ replace github.com/ballerina-nutcracker/ballerina/birgen v0.7.0 => ./birgen
 replace github.com/ballerina-nutcracker/ballerina/cli v0.7.0 => ./cli
 
 replace github.com/ballerina-nutcracker/ballerina/common v0.7.0 => ./common
+
+replace github.com/ballerina-nutcracker/ballerina/compilerplugin v0.7.0 => ./compilerplugin
+
+replace github.com/ballerina-nutcracker/ballerina/compilerpluginregistry v0.7.0 => ./compilerpluginregistry
 
 replace github.com/ballerina-nutcracker/ballerina/context v0.7.0 => ./context
 
@@ -57,6 +67,8 @@ replace github.com/ballerina-nutcracker/ballerina/parser v0.7.0 => ./parser
 
 replace github.com/ballerina-nutcracker/ballerina/platform v0.7.0 => ./platform
 
+replace github.com/ballerina-nutcracker/ballerina/prettyprint v0.7.0 => ./prettyprint
+
 replace github.com/ballerina-nutcracker/ballerina/projects v0.7.0 => ./projects
 
 replace github.com/ballerina-nutcracker/ballerina/runtime v0.7.0 => ./runtime
@@ -66,6 +78,10 @@ replace github.com/ballerina-nutcracker/ballerina/semantics v0.7.0 => ./semantic
 replace github.com/ballerina-nutcracker/ballerina/semtypes v0.7.0 => ./semtypes
 
 replace github.com/ballerina-nutcracker/ballerina/st v0.7.0 => ./st
+
+replace github.com/ballerina-nutcracker/ballerina/testplan v0.7.0 => ./testplan
+
+replace github.com/ballerina-nutcracker/ballerina/testrunner v0.7.0 => ./testrunner
 
 replace github.com/ballerina-nutcracker/ballerina/tools v0.7.0 => ./tools
 

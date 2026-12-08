@@ -18,6 +18,8 @@ package semtypes
 
 import (
 	"fmt"
+	"math"
+	"strconv"
 	"strings"
 )
 
@@ -87,7 +89,7 @@ func basicTypeToString(ty basicTypeBitSet) string {
 
 func basicTypeBitSetToString(bits basicTypeBitSet) string {
 	var parts []string
-	for i := 0; i < int(valueTypeCount); i++ {
+	for i := range int(valueTypeCount) {
 		if bits&(1<<i) != 0 {
 			code := basicTypeCodeFrom(i)
 			name := strings.TrimPrefix(code.String(), "BT_")
@@ -137,6 +139,8 @@ func (s *toStringState) subtypeToString(sub basicSubtype) string {
 			return s.bddTypedescToString(st)
 		case btFuture:
 			return s.bddFutureToString(st)
+		case btStream:
+			return s.bddStreamToString(st)
 		default:
 			name := strings.TrimPrefix(sub.basicTypeCode.String(), "BT_")
 			return strings.ToLower(name)
@@ -307,6 +311,32 @@ func (s *toStringState) bddFutureToString(bdd bdd) string {
 	return "future<" + s.semTypeToString(eventualType) + ">"
 }
 
+func (s *toStringState) bddStreamToString(bdd bdd) string {
+	return bddFormulaToString(s.cx, bdd, s.streamAtomToString)
+}
+
+func (s *toStringState) streamAtomToString(atom atom) string {
+	if atom == atomListStreamTop {
+		return "stream"
+	}
+	key := atom.canonicalKey()
+	if s.visited[key] {
+		return "..."
+	}
+	s.visited[key] = true
+	defer delete(s.visited, key)
+	atomic := s.cx.ListAtomType(atom)
+	valueTy := CellInnerVal(listMemberAt(atomic.members, atomic.rest, 0))
+	completionTy := CellInnerVal(listMemberAt(atomic.members, atomic.rest, 1))
+	if IsSameType(s.cx, valueTy, Val) && IsSameType(s.cx, completionTy, Union(Error, Nil)) {
+		return "stream"
+	}
+	if IsSameType(s.cx, completionTy, Nil) {
+		return "stream<" + s.semTypeToString(valueTy) + ">"
+	}
+	return "stream<" + s.semTypeToString(valueTy) + ", " + s.semTypeToString(completionTy) + ">"
+}
+
 func (s *toStringState) bddMappingToString(bdd bdd) string {
 	return bddFormulaToString(s.cx, bdd, s.mappingAtomToString)
 }
@@ -403,14 +433,22 @@ func (s *toStringState) objectAtomicTypeToString(atom atom) string {
 	return result
 }
 
-func visibilityToString(cx Context, visibilityTy SemType) string {
-	if IsSameType(cx, visibilityTy, StringConst("public")) {
+// visibilityToString prints a member's visibility region as its source qualifier: "public", "<module>:<owner>"
+// (private) or "<module>" (no qualifier).
+func visibilityToString(_ Context, visibilityTy SemType) string {
+	shape := SingleShape(visibilityTy)
+	if shape.IsEmpty() {
+		return ""
+	}
+	region := shape.Get().Value.(string)
+	switch {
+	case region == VisibilityPublic:
 		return "public "
-	}
-	if IsSameType(cx, visibilityTy, StringConst("private")) {
+	case strings.Contains(region, ":"):
 		return "private "
+	default:
+		return ""
 	}
-	return ""
 }
 
 func (s *toStringState) objectMethodToString(name string, kindTy SemType, fnTy SemType) string {
@@ -467,14 +505,27 @@ func intSubtypeToString(st intSubtype) string {
 			}
 		}
 	}
-	// Individual values or ranges
 	var parts []string
 	for _, r := range st.Ranges {
-		for v := r.Min; v <= r.Max; v++ {
-			parts = append(parts, fmt.Sprintf("%d", v))
-		}
+		parts = append(parts, intRangeToString(r)...)
 	}
 	return strings.Join(parts, "|")
+}
+
+const minCompactedIntRangeValues = 256
+
+func intRangeToString(r intRange) []string {
+	// Unsigned so the width of ranges near the int64 limits doesn't overflow.
+	if uint64(r.Max)-uint64(r.Min) >= minCompactedIntRangeValues-1 {
+		return []string{fmt.Sprintf("int(%d..%d)", r.Min, r.Max)}
+	}
+	var parts []string
+	for v := r.Min; ; v++ {
+		parts = append(parts, fmt.Sprintf("%d", v))
+		if v == r.Max {
+			return parts
+		}
+	}
 }
 
 func booleanSubtypeToString(st booleanSubtype) string {
@@ -485,19 +536,48 @@ func booleanSubtypeToString(st booleanSubtype) string {
 }
 
 func floatSubtypeToString(st floatSubtype) string {
-	var parts []string
+	var values []string
 	for _, v := range st.values {
-		parts = append(parts, fmt.Sprintf("%g", v.value))
+		values = append(values, floatValueToString(v.value))
 	}
-	return strings.Join(parts, "|")
+	return enumerableToString("float", st.allowed, values)
+}
+
+func floatValueToString(v float64) string {
+	switch {
+	case math.IsNaN(v):
+		return "float:NaN"
+	case math.IsInf(v, 1):
+		return "float:Infinity"
+	case math.IsInf(v, -1):
+		return "-float:Infinity"
+	}
+	str := strconv.FormatFloat(v, 'g', -1, 64)
+	if !strings.ContainsAny(str, ".e") {
+		str += ".0"
+	}
+	return str
 }
 
 func decimalSubtypeToString(st decimalSubtype) string {
-	var parts []string
+	var values []string
 	for _, v := range st.values {
-		parts = append(parts, v.value.String())
+		values = append(values, v.value.String()+"d")
 	}
-	return strings.Join(parts, "|")
+	return enumerableToString("decimal", st.allowed, values)
+}
+
+func enumerableToString(universe string, allowed bool, values []string) string {
+	if allowed {
+		return strings.Join(values, "|")
+	}
+	var sb strings.Builder
+	sb.WriteString(universe)
+	for _, v := range values {
+		sb.WriteString("&¬")
+		sb.WriteString(v)
+	}
+	return sb.String()
 }
 
 func (s *toStringState) xmlSubtypeToString(st *xmlSubtype) string {
@@ -534,17 +614,27 @@ func xmlConstituentName(bits int) string {
 }
 
 func stringSubtypeToString(st stringSubtype) string {
-	// Check for Char type: charData.allowed=false, no char values, nonCharData.allowed=true, no nonChar values
-	if !st.charData.allowed && len(st.charData.values) == 0 &&
-		st.nonCharData.allowed && len(st.nonCharData.values) == 0 {
-		return "string:Char"
+	charValues := quotedStrings(st.charData.values)
+	nonCharValues := quotedStrings(st.nonCharData.values)
+	if !st.charData.allowed && !st.nonCharData.allowed {
+		return enumerableToString("string", false, append(charValues, nonCharValues...))
 	}
 	var parts []string
-	for _, v := range st.charData.values {
-		parts = append(parts, fmt.Sprintf("%q", v.Value()))
-	}
-	for _, v := range st.nonCharData.values {
-		parts = append(parts, fmt.Sprintf("%q", v.Value()))
+	for _, part := range []string{
+		enumerableToString("string:Char", st.charData.allowed, charValues),
+		enumerableToString("string&¬string:Char", st.nonCharData.allowed, nonCharValues),
+	} {
+		if part != "" {
+			parts = append(parts, part)
+		}
 	}
 	return strings.Join(parts, "|")
+}
+
+func quotedStrings(values []enumerableType[string]) []string {
+	var quoted []string
+	for _, v := range values {
+		quoted = append(quoted, fmt.Sprintf("%q", v.Value()))
+	}
+	return quoted
 }

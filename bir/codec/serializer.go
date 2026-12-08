@@ -41,7 +41,7 @@ type birWriter struct {
 
 func Marshal(tyEnv semtypes.Env, pkg *bir.BIRPackage) ([]byte, error) {
 	writer := &birWriter{
-		cp:  NewConstantPool(),
+		cp:  newConstantPool(),
 		tp:  semtypes.NewTypePool(),
 		env: tyEnv,
 	}
@@ -121,6 +121,7 @@ func (bw *birWriter) writeClassDef(buf *bytes.Buffer, classDef *bir.BIRClassDef)
 		bw.writeStringCPEntry(buf, field.Name)
 		bw.writeType(buf, field.Ty)
 	}
+	write(buf, classDef.IsReadonly)
 	var methodNames []string
 	for name := range classDef.VTable {
 		methodNames = append(methodNames, name)
@@ -322,8 +323,11 @@ func (bw *birWriter) writeInstruction(buf *bytes.Buffer, instr bir.BIRInstructio
 			write(buf, entry.IsKeyValuePair())
 			if entry.IsKeyValuePair() {
 				kvEntry := entry.(*bir.MappingConstructorKeyValueEntry)
+				write(buf, kvEntry.IsComputed())
 				bw.writeOperand(buf, kvEntry.KeyOp())
 				bw.writeOperand(buf, kvEntry.ValueOp())
+			} else {
+				bw.writeOperand(buf, entry.ValueOp())
 			}
 		}
 		bw.writeLength(buf, len(instr.Defaults))
@@ -435,7 +439,7 @@ func (bw *birWriter) writeTerminator(buf *bytes.Buffer, term bir.BIRTerminator) 
 		bw.writeStringCPEntry(buf, term.FalseBB.ID.Value())
 	case *bir.Call:
 		bw.writeCallSite(buf, term.CallSite)
-		bw.writeCallContinuation(buf, &term.BIRTerminatorBase)
+		bw.writeCallContinuation(buf, term.LhsOp, term.ThenBB)
 	case *bir.Return:
 	case *bir.Panic:
 		bw.writeOperand(buf, term.ErrorOp)
@@ -448,7 +452,7 @@ func (bw *birWriter) writeTerminator(buf *bytes.Buffer, term bir.BIRTerminator) 
 	case *bir.StartAction:
 		bw.writeCallSite(buf, term.Call)
 		write(buf, term.IsIsolated)
-		bw.writeCallContinuation(buf, &term.BIRTerminatorBase)
+		bw.writeCallContinuation(buf, term.LhsOp, term.ThenBB)
 	case *bir.SingleWaitAction:
 		bw.writeOperand(buf, &term.Future)
 		bw.writeOperand(buf, term.LhsOp)
@@ -471,7 +475,7 @@ func (bw *birWriter) writeTerminator(buf *bytes.Buffer, term bir.BIRTerminator) 
 		bw.writeStringCPEntry(buf, term.ThenBB.ID.Value())
 	case *bir.ResourceFunctionCall:
 		bw.writeCallSite(buf, term.CallSite)
-		bw.writeCallContinuation(buf, &term.BIRTerminatorBase)
+		bw.writeCallContinuation(buf, term.LhsOp, term.ThenBB)
 	default:
 		panic(fmt.Sprintf("unsupported terminator type: %T", term))
 	}
@@ -493,6 +497,8 @@ func (bw *birWriter) writeCallSite(buf *bytes.Buffer, call bir.CallSite) {
 			bw.writeOperand(buf, call.FpOperand)
 		case bir.CallKindMethod:
 			bw.writeOperand(buf, call.Receiver)
+		case bir.CallKindFunction,
+			bir.CallKindResource:
 		}
 	case bir.CallKindResource:
 		bw.writeOperand(buf, call.Receiver)
@@ -506,12 +512,12 @@ func (bw *birWriter) writeCallSite(buf *bytes.Buffer, call bir.CallSite) {
 	}
 }
 
-func (bw *birWriter) writeCallContinuation(buf *bytes.Buffer, term *bir.BIRTerminatorBase) {
-	write(buf, term.LhsOp != nil)
-	if term.LhsOp != nil {
-		bw.writeOperand(buf, term.LhsOp)
+func (bw *birWriter) writeCallContinuation(buf *bytes.Buffer, lhsOp *bir.BIROperand, thenBB *bir.BIRBasicBlock) {
+	write(buf, lhsOp != nil)
+	if lhsOp != nil {
+		bw.writeOperand(buf, lhsOp)
 	}
-	bw.writeStringCPEntry(buf, term.ThenBB.ID.Value())
+	bw.writeStringCPEntry(buf, thenBB.ID.Value())
 }
 
 func (bw *birWriter) writeOperand(buf *bytes.Buffer, op *bir.BIROperand) {
@@ -685,7 +691,7 @@ func (bw *birWriter) writeConstValueByTag(buf *bytes.Buffer, tag typeTag, value 
 		if !ok {
 			panic(fmt.Sprintf("expected typedesc for tag %v, got %T", tag, value))
 		}
-		bw.writeType(buf, td.Type)
+		bw.writeType(buf, td.Constraint())
 		bw.writeAnnotationValues(buf, td.Annotations)
 		fields := make([]string, 0, len(td.FieldAnnotations))
 		for field := range td.FieldAnnotations {

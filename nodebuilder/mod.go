@@ -21,24 +21,31 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/st"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
-func GetCompilationUnit(cx *context.CompilerContext, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
-	builder := newNodeBuilder(cx)
-	compilationUnit := builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
-	return compilationUnit.(*ast.BLangCompilationUnit)
+// GetCompilationUnit builds the AST of a syntax tree, reporting its syntax errors and substituting bad nodes for
+// the constructs that contain them.
+func GetCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
+	span := cx.StartNamedSpan("AST Build", syntaxTree.FilePath())
+	defer span.End()
+	builder := newNodeBuilder(cx, pkgID, st.Node.TextRange)
+	return builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
 }
 
-// GetRecoveredCompilationUnit builds an AST while preserving malformed syntax as bad nodes.
-func GetRecoveredCompilationUnit(cx *context.CompilerContext, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
-	builder := newRecoveringNodeBuilder(cx)
-	compilationUnit := builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
-	return compilationUnit.(*ast.BLangCompilationUnit)
+// GetRecoveredCompilationUnit is GetCompilationUnit with node positions that include surrounding minutiae.
+func GetRecoveredCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
+	span := cx.StartNamedSpan("AST Build (recovered)", syntaxTree.FilePath())
+	defer span.End()
+	builder := newNodeBuilder(cx, pkgID, st.Node.TextRangeWithMinutiae)
+	return builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
 }
 
 func ToPackageFromCompilationUnits(cx *context.CompilerContext, compilationUnits []*ast.BLangCompilationUnit) *ast.BLangPackage {
+	span := cx.StartPackageSpan("Package Assembly", packageAssemblyID(compilationUnits))
+	defer span.End()
 	pkg := ast.NewBLangPackage()
 	for _, compilationUnit := range compilationUnits {
 		packageID := compilationUnit.GetPackageID()
@@ -53,9 +60,20 @@ func ToPackageFromCompilationUnits(cx *context.CompilerContext, compilationUnits
 	return pkg
 }
 
+// packageAssemblyID returns the package identity of the compilation units, or
+// nil when there are none.
+func packageAssemblyID(compilationUnits []*ast.BLangCompilationUnit) *model.PackageID {
+	if len(compilationUnits) == 0 {
+		return nil
+	}
+	return compilationUnits[0].GetPackageID()
+}
+
 func addCompilationUnitNodesToPackage(cx *context.CompilerContext, pkg *ast.BLangPackage, compilationUnit *ast.BLangCompilationUnit) {
 	for _, node := range compilationUnit.GetTopLevelNodes() {
 		switch node := node.(type) {
+		case *ast.BLangBadTopLevelNode:
+			pkg.BadTopLevelNodes = append(pkg.BadTopLevelNodes, node)
 		case *ast.BLangImportPackage:
 			pkg.Imports = append(pkg.Imports, node)
 		case *ast.BLangVariable:
@@ -67,6 +85,9 @@ func addCompilationUnitNodesToPackage(cx *context.CompilerContext, pkg *ast.BLan
 		case *ast.BLangService:
 			pkg.Services = append(pkg.Services, node)
 		case *ast.BLangFunction:
+			if compilationUnit.IsTest {
+				node.SetTestable()
+			}
 			if node.Name.GetValue() == "init" {
 				pkg.InitFunction = node
 			} else {

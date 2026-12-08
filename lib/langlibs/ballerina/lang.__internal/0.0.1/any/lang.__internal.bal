@@ -23,3 +23,18 @@ public isolated function queryCollect(any[] rows, int slotCount, any[] flattenFl
 public isolated function escapeXMLContent(string|boolean|int|float|decimal value) returns string = external;
 
 public isolated function escapeXMLAttribute(string|boolean|int|float|decimal value) returns string = external;
+
+# Creates a fresh closed one-shot latch. Strands that wait on it are held until
+# it is opened, and it can never be closed again.
+public isolated function createLatch() returns handle = external;
+
+# Returns only after the latch opens, yielding cooperatively while it is closed.
+public isolated function waitOnLatch(handle latch) = external;
+
+# Opens the latch, releasing every waiting strand. A latch may be opened once.
+public isolated function openLatch(handle latch) = external;
+
+# Appends `value` to `listeners` unless `value` is already registered with any
+# module of the program, so a listener object registered more than once, by
+# one module or by several, is started and stopped only once.
+public isolated function registerListener(any[] listeners, any value) = external;

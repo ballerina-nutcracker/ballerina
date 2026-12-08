@@ -83,7 +83,7 @@ class FailingIterable {
     }
   }
 
-  iterator() -> object { private int index; public function init() returns nil; public isolated function next() returns nil|error|{| value: int, never... |} }{
+  iterator() -> object { int index; public function init() returns nil; public isolated function next() returns nil|error|{| value: int, never... |} }{
     bb0 {
       %2 = newObject $anon/.:FailingIterator
       %3 = %2.init() -> bb1;
@@ -162,7 +162,7 @@ class CompleteIterable {
     }
   }
 
-  iterator() -> object { private int index; public function init() returns nil; public isolated function next() returns nil|{| value: int, never... |} }{
+  iterator() -> object { int index; public function init() returns nil; public isolated function next() returns nil|{| value: int, never... |} }{
     bb0 {
       %2 = newObject $anon/.:CompleteIterator
       %3 = %2.init() -> bb1;
@@ -249,7 +249,7 @@ class TrackedFailingIterable {
     }
   }
 
-  iterator() -> object { private [int...] events; public function init([int...], int) returns nil; private int marker; public function next() returns nil|error|{| value: int, never... |} }{
+  iterator() -> object { [int...] events; public function init([int...], int) returns nil; int marker; public function next() returns nil|error|{| value: int, never... |} }{
     bb0 {
       %3 = ConstantLoad events
       %2 = self[%3];
@@ -288,7 +288,7 @@ class TrackedFailingIterable {
     }
   }
 }
-trackedFailingIterable([int...],int) -> object&object { private [int...] events; public function init([int...], int) returns nil; public function iterator() returns object { private [int...] events; public function init([int...], int) returns nil; private int marker; public function next() returns nil|error|{| value: int, never... |} }; private int marker }{
+trackedFailingIterable([int...],int) -> object&object { [int...] events; public function init([int...], int) returns nil; public function iterator() returns object { [int...] events; public function init([int...], int) returns nil; int marker; public function next() returns nil|error|{| value: int, never... |} }; int marker }{
   bb0 {
     %4 = marker;
     %5 = ConstantLoad 20
@@ -1068,7 +1068,7 @@ main() -> nil{
     GOTO bb122;
   }
   bb122 {
-    %132 = newStream stream %130
+    %132 = newStream stream<int, nil|error> %130
     secondJoinValues = %132;
     %134 = ConstantLoad 0
     multiJoinTotal = %134;
@@ -2140,7 +2140,7 @@ main() -> nil{
     GOTO bb294;
   }
   bb294 {
-    %65 = newStream stream %63
+    %65 = newStream stream<int, nil|error> %63
     values = %65;
     %67 = ConstantLoad 0
     streamTotal = %67;

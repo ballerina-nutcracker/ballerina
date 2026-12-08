@@ -1,6 +1,6 @@
 (package
+  (import-package ballerina lang __internal (as lang.__internal))
   (import-package ballerina lang array (as lang.array))
-  (variable $desugar$0)
   (variable $moduleListeners)
   (class-definition FailingListener
     (function init () ()
@@ -51,7 +51,8 @@
       (block-function-body)))
   (service
     (on
-    (simple-var-ref $desugar$0))
+    (new
+      (user-defined-type FailingListener) ()))
     (function init () ()
       (block-function-body)))
   (function init () ()
@@ -59,22 +60,22 @@
       (assignment
         (simple-var-ref $moduleListeners)
         (list-constructor-expr))
-      (assignment
-        (simple-var-ref $desugar$0)
-        (new
-          (user-defined-type FailingListener) ()))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref $moduleListeners)
-          (simple-var-ref $desugar$0))))
+      (var-def
+        (variable $desugar$0 (expr
+          (service-init))))
       (var-def
         (variable $desugar$1 (expr
-          (service-init))))
+          (new
+            (user-defined-type FailingListener) ()))))
+      (expression-stmt
+        (invocation lang.__internal registerListener (
+          (simple-var-ref $moduleListeners)
+          (simple-var-ref $desugar$1))))
       (expression-stmt
         (checked-expr
           (invocation attach expr:
-            (simple-var-ref $desugar$0) (
-            (simple-var-ref $desugar$1)
+            (simple-var-ref $desugar$1) (
+            (simple-var-ref $desugar$0)
             (literal <nil>)))))))
   (function main () (
     (value-type null))
@@ -85,37 +86,6 @@
     (block-function-body
       (return
         (literal <nil>))))
-  (function $start () ()
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (simple-var-ref $moduleListeners))))
-      (var-def
-        (variable $desugar$1 (expr
-          (numeric-literal 0))))
-      (var-def
-        (variable $desugar$2 (expr
-          (invocation lang.array length (
-            (simple-var-ref $desugar$0))))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$1)
-          (simple-var-ref $desugar$2))
-        (block-stmt
-          (var-def
-            (variable $listener (expr
-              (index-based-access
-                (simple-var-ref $desugar$0)
-                (simple-var-ref $desugar$1)))))
-          (expression-stmt
-            (checked-expr
-              (invocation start expr:
-                (simple-var-ref $listener) ())))
-          (assignment
-            (simple-var-ref $desugar$1)
-            (binary-expr +
-              (simple-var-ref $desugar$1)
-              (numeric-literal 1)))))))
   (function $gracefulStop () ()
     (block-function-body
       (var-def
@@ -172,6 +142,37 @@
           (expression-stmt
             (checked-expr
               (invocation immediateStop expr:
+                (simple-var-ref $listener) ())))
+          (assignment
+            (simple-var-ref $desugar$1)
+            (binary-expr +
+              (simple-var-ref $desugar$1)
+              (numeric-literal 1)))))))
+  (function $start () ()
+    (block-function-body
+      (var-def
+        (variable $desugar$0 (expr
+          (simple-var-ref $moduleListeners))))
+      (var-def
+        (variable $desugar$1 (expr
+          (numeric-literal 0))))
+      (var-def
+        (variable $desugar$2 (expr
+          (invocation lang.array length (
+            (simple-var-ref $desugar$0))))))
+      (while
+        (binary-expr <
+          (simple-var-ref $desugar$1)
+          (simple-var-ref $desugar$2))
+        (block-stmt
+          (var-def
+            (variable $listener (expr
+              (index-based-access
+                (simple-var-ref $desugar$0)
+                (simple-var-ref $desugar$1)))))
+          (expression-stmt
+            (checked-expr
+              (invocation start expr:
                 (simple-var-ref $listener) ())))
           (assignment
             (simple-var-ref $desugar$1)

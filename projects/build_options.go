@@ -198,6 +198,12 @@ func (b BuildOptions) DumpCFG() bool {
 	return b.compilationOptions.DumpCFG()
 }
 
+// DumpDesugaredAST returns whether desugared AST dumping is enabled.
+// Delegated to CompilationOptions.
+func (b BuildOptions) DumpDesugaredAST() bool {
+	return b.compilationOptions.DumpDesugaredAST()
+}
+
 // DumpCFGFormat returns the CFG dump format.
 // Delegated to CompilationOptions.
 func (b BuildOptions) DumpCFGFormat() CFGFormat {
@@ -232,12 +238,6 @@ func (b BuildOptions) DumpST() bool {
 // Delegated to CompilationOptions.
 func (b BuildOptions) TraceRecovery() bool {
 	return b.compilationOptions.TraceRecovery()
-}
-
-// Stats returns whether compilation stats collection is enabled.
-// Delegated to CompilationOptions.
-func (b BuildOptions) Stats() bool {
-	return b.compilationOptions.Stats()
 }
 
 // AcceptTheirs merges the given build options by favoring theirs if there are conflicts.
@@ -417,6 +417,13 @@ func (b *BuildOptionsBuilder) WithDumpCFG(value bool) *BuildOptionsBuilder {
 	return b
 }
 
+// WithDumpDesugaredAST sets whether desugared AST dumping is enabled.
+// Delegates to CompilationOptionsBuilder.
+func (b *BuildOptionsBuilder) WithDumpDesugaredAST(value bool) *BuildOptionsBuilder {
+	b.compilationOptionsBuilder.WithDumpDesugaredAST(value)
+	return b
+}
+
 // WithDumpCFGFormat sets the CFG dump format.
 // Delegates to CompilationOptionsBuilder.
 func (b *BuildOptionsBuilder) WithDumpCFGFormat(value CFGFormat) *BuildOptionsBuilder {
@@ -459,13 +466,6 @@ func (b *BuildOptionsBuilder) WithTraceRecovery(value bool) *BuildOptionsBuilder
 	return b
 }
 
-// WithStats sets whether compilation stats collection is enabled.
-// Delegates to CompilationOptionsBuilder.
-func (b *BuildOptionsBuilder) WithStats(value bool) *BuildOptionsBuilder {
-	b.compilationOptionsBuilder.WithStats(value)
-	return b
-}
-
 // WithConfigSchemaGen sets whether config schema generation is enabled.
 // Delegates to CompilationOptionsBuilder.
 func (b *BuildOptionsBuilder) WithConfigSchemaGen(value bool) *BuildOptionsBuilder {
@@ -498,6 +498,13 @@ func (b *BuildOptionsBuilder) WithOptimizeDependencyCompilation(value bool) *Bui
 // Delegates to CompilationOptionsBuilder.
 func (b *BuildOptionsBuilder) WithLockingMode(mode PackageLockingMode) *BuildOptionsBuilder {
 	b.compilationOptionsBuilder.WithLockingMode(mode)
+	return b
+}
+
+// WithGenerateCode sets whether BIR generation is pipelined into Compilation.
+// Delegates to CompilationOptionsBuilder.
+func (b *BuildOptionsBuilder) WithGenerateCode(value bool) *BuildOptionsBuilder {
+	b.compilationOptionsBuilder.WithGenerateCode(value)
 	return b
 }
 

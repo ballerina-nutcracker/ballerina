@@ -18,8 +18,8 @@
 package context
 
 import (
+	"slices"
 	"sync"
-	"time"
 
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -27,44 +27,11 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
-type CompilationStage string
-
-const (
-	StageParse                  CompilationStage = "Parse"
-	StageASTBuild               CompilationStage = "AST Build"
-	StageImportResolution       CompilationStage = "Import Resolution"
-	StageSymbolResolution       CompilationStage = "Symbol Resolution"
-	StageTopLevelTypeResolution CompilationStage = "Top-Level Type Resolution"
-	StageLocalNodeResolution    CompilationStage = "Local Type Resolution"
-	StageSemanticAnalysis       CompilationStage = "Semantic Analysis"
-	StageCFGCreation            CompilationStage = "CFG Creation"
-	StageCFGAnalysis            CompilationStage = "CFG Analysis"
-	StageDesugaring             CompilationStage = "Desugaring"
-	StageBIRGeneration          CompilationStage = "BIR Generation"
-)
-
-type StageTiming struct {
-	Name     CompilationStage
-	Duration time.Duration
-}
-
-type ModuleStats struct {
-	ModuleName string
-	Stages     []StageTiming
-}
-
-type activeStage struct {
-	name  CompilationStage
-	start time.Time
-}
-
 // CompilerContext maintains frontend stage state for a package.
 type CompilerContext struct {
 	env         *CompilerEnvironment
 	mu          sync.Mutex
 	diagnostics []diagnostics.Diagnostic
-	moduleStats *ModuleStats
-	stage       activeStage
 }
 
 func (c *CompilerContext) DiagnosticEnv() *diagnostics.DiagnosticEnv {
@@ -181,12 +148,34 @@ func (c *CompilerContext) SymbolIsPublic(symbol model.SymbolRef) bool {
 	return c.env.SymbolIsPublic(symbol)
 }
 
+// SymbolMembers returns the members of a record, object type or class
+// symbol, including those added by type inclusion.
+func (c *CompilerContext) SymbolMembers(symbol model.SymbolRef) []model.InclusionMember {
+	carrier, ok := c.env.GetSymbol(symbol).(model.MemberCarrier)
+	if !ok {
+		return nil
+	}
+	return carrier.Members()
+}
+
 func (c *CompilerContext) SymbolIsClass(symbol model.SymbolRef) bool {
 	return c.env.SymbolIsClass(symbol)
 }
 
 func (c *CompilerContext) ValueSymbolMetadata(symbol model.SymbolRef) (ValueSymbolMetadata, bool) {
 	return c.env.ValueSymbolMetadata(symbol)
+}
+
+func (c *CompilerContext) NewCaptureGroup() model.CaptureGroupRef {
+	return c.env.newCaptureGroup()
+}
+
+func (c *CompilerContext) AddToCaptureGroup(group model.CaptureGroupRef, ref model.SymbolRef) {
+	c.env.addToCaptureGroup(group, ref)
+}
+
+func (c *CompilerContext) CaptureGroupContains(group model.CaptureGroupRef, ref model.SymbolRef) bool {
+	return c.env.captureGroupContains(group, ref)
 }
 
 func (c *CompilerContext) SetSymbolType(symbol model.SymbolRef, ty semtypes.SemType) {
@@ -282,21 +271,28 @@ func (c *CompilerContext) addDiagnostic(code string, severity diagnostics.Diagno
 }
 
 func (c *CompilerContext) HasDiagnostics() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
 	return len(c.diagnostics) > 0
 }
 
 func (c *CompilerContext) HasErrors() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
 	for _, diag := range c.diagnostics {
 		switch diag.DiagnosticInfo().Severity() {
 		case diagnostics.Error, diagnostics.Fatal:
 			return true
+		case diagnostics.Warning:
 		}
 	}
 	return false
 }
 
 func (c *CompilerContext) Diagnostics() []diagnostics.Diagnostic {
-	return c.diagnostics
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return slices.Clone(c.diagnostics)
 }
 
 func NewCompilerContext(env *CompilerEnvironment) *CompilerContext {
@@ -316,48 +312,4 @@ func (c *CompilerContext) GetNextAnonymousFunctionKey(packageID *model.PackageID
 
 func (c *CompilerContext) GetNextAnonymousTypeKey(packageID *model.PackageID) string {
 	return c.env.GetNextAnonymousTypeKey(packageID)
-}
-
-func (c *CompilerContext) InitModuleStats(moduleName string) {
-	if !c.env.statsEnabled {
-		return
-	}
-	if c.moduleStats != nil {
-		return
-	}
-	c.moduleStats = &ModuleStats{ModuleName: moduleName}
-}
-
-func (c *CompilerContext) StartStage(name CompilationStage) {
-	if !c.env.statsEnabled {
-		return
-	}
-	c.stage = activeStage{name: name, start: time.Now()}
-}
-
-func (c *CompilerContext) EndStage() {
-	if !c.env.statsEnabled {
-		return
-	}
-	c.RecordStageDuration(c.stage.name, time.Since(c.stage.start))
-}
-
-func (c *CompilerContext) RecordStageDuration(name CompilationStage, duration time.Duration) {
-	if !c.CanRecordStageDuration() {
-		return
-	}
-	c.mu.Lock()
-	c.moduleStats.Stages = append(c.moduleStats.Stages, StageTiming{
-		Name:     name,
-		Duration: duration,
-	})
-	c.mu.Unlock()
-}
-
-func (c *CompilerContext) CanRecordStageDuration() bool {
-	return c != nil && c.env.statsEnabled && c.moduleStats != nil
-}
-
-func (c *CompilerContext) GetModuleStats() *ModuleStats {
-	return c.moduleStats
 }

@@ -91,6 +91,8 @@ var (
 		"subset9/09-template-expr/template-query-xml-sequence-fv.bal",
 		// https://github.com/ballerina-nutcracker/ballerina/issues/538
 		"subset9/09-object/readonly-distinct-object-fe.bal",
+		// https://github.com/ballerina-nutcracker/ballerina/issues/987
+		"subset10/10-bug/lock-module-var-outside-computed-key-1-e.bal",
 	}
 
 	// Skip project-level integration tests with non-deterministic output.
@@ -253,6 +255,16 @@ func normalizeIntegrationStderr(stderr string) string {
 	return strings.Join(diagnostics, "\n\n") + "\n"
 }
 
+// testExecutionTimePattern mirrors test_util/testharness's own copy — see
+// its doc comment. Duplicated here (like normalizeIntegrationStderr/
+// logTimestampPattern above) because bir_reserialization_test.go's
+// comparison is a separate, non-testharness-based path in this package.
+var testExecutionTimePattern = regexp.MustCompile(`Test execution time : \S+s`)
+
+func normalizeIntegrationStdout(stdout string) string {
+	return testExecutionTimePattern.ReplaceAllString(stdout, "Test execution time : <DURATION>s")
+}
+
 func isTestSkipped(tc test_util.TestCase) bool {
 	return isSkipKey(filepath.ToSlash(tc.Name))
 }
@@ -270,11 +282,12 @@ func isProjectTestSkipped(dirName string) bool {
 }
 
 func evaluateTestResult(expectedStdout, expectedStderr, actualStdout, actualStderr string) testResult {
+	normalizedActualStdout := normalizeIntegrationStdout(actualStdout)
 	stderrMatch := expectedStderr == normalizeIntegrationStderr(actualStderr)
 	return testResult{
-		success:        actualStdout == expectedStdout && stderrMatch,
+		success:        normalizedActualStdout == expectedStdout && stderrMatch,
 		expectedStdout: expectedStdout,
-		actualStdout:   actualStdout,
+		actualStdout:   normalizedActualStdout,
 		expectedStderr: expectedStderr,
 		actualStderr:   actualStderr,
 	}
@@ -566,7 +579,7 @@ func runProjectSerializationRoundtrip(projectDir string) (stdout, stderr string)
 	}
 
 	// Step 2: Create fresh compiler and deserialize dep symbols + BIR
-	freshEnv := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), false)
+	freshEnv := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	publicSymbols := make(map[semantics.PackageIdentifier]model.ExportedSymbolSpace)
 	deserialized := make([]*bir.BIRPackage, 0, len(birPkgs))
 
@@ -670,7 +683,7 @@ func compileModuleFromSource(env *context.CompilerEnvironment, project projects.
 		if cx.HasDiagnostics() {
 			return nil, fmt.Errorf("parsing %s produced diagnostics", relPath)
 		}
-		cu := nodebuilder.GetCompilationUnit(cx, st)
+		cu := nodebuilder.GetCompilationUnit(cx, cx.GetDefaultPackage(), st)
 		syntaxTrees = append(syntaxTrees, cu)
 	}
 

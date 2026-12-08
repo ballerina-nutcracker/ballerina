@@ -1,6 +1,12 @@
 module $anon.. v 0.0.0;
 class NumberClient {
 
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
   $remote$failing() -> int|error{
     bb0 {
       %2 = ConstantLoad remote failed
@@ -14,12 +20,6 @@ class NumberClient {
     bb0 {
       %2 = ConstantLoad 7
       %0 = %2;
-      return;
-    }
-  }
-
-  init() -> nil{
-    bb0 {
       return;
     }
   }
@@ -198,7 +198,7 @@ collectBraced([int...]) -> nil|error{
     return;
   }
 }
-callBraced(client object { private remote function $remote$failing() returns int|error; private remote function $remote$value() returns int|error; public function init() returns nil }) -> nil|error{
+callBraced(client object { public remote function $remote$failing() returns int|error; public remote function $remote$value() returns int|error; public function init() returns nil }) -> nil|error{
   bb0 {
     %3 = numbers.$remote$value() -> bb1;
   }

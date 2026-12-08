@@ -28,6 +28,9 @@ import (
 
 const maxRecursionDepth = 5000
 
+// selfLocalIndex is the frame slot holding the receiver of a method.
+const selfLocalIndex = 1
+
 func executeFunction(ctx *extern.Context, birFunc *bir.BIRFunction, args []values.BalValue, parentFrame *Frame) values.BalValue {
 	frame := createFunctionFrame(ctx, birFunc, args, parentFrame)
 	bb := &birFunc.BasicBlocks[0]
@@ -81,7 +84,7 @@ func initLocalsForFunction(ctx *extern.Context, birFunc *bir.BIRFunction, args [
 		panic(values.NewErrorWithMessage("not enough arguments"))
 	}
 	if argOffset != 0 {
-		frame.SetLocal(1, args[0])
+		frame.SetLocal(selfLocalIndex, args[0])
 	}
 	for i := range requiredCount {
 		frame.SetLocal(i+paramLocalOffset, args[i+argOffset])
@@ -214,6 +217,8 @@ func execInstruction(ctx *extern.Context, inst bir.BIRNonTerminator, frame *Fram
 			execObjectStore(ctx, v, frame)
 		case bir.InstructionKindObjectLoad:
 			execObjectLoad(ctx, v, frame)
+		case bir.InstructionKindStringLoad:
+			execStringLoad(ctx, v, frame)
 		default:
 			fmt.Printf("UNKNOWN_FIELD_ACCESS_KIND(%d)\n", v.GetKind())
 		}

@@ -20,6 +20,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -195,8 +196,7 @@ func parseXML(bc *xmlBuildCtx, content string, mode XMLParseMode) (XMLValue, err
 				return nil, fmt.Errorf("mismatched XML end element")
 			}
 			frame.e.Children = NewNormalizedXMLSequence(frame.children)
-			for i := len(frame.undos) - 1; i >= 0; i-- {
-				undo := frame.undos[i]
+			for _, undo := range slices.Backward(frame.undos) {
 				if undo.hadValue {
 					ctx[undo.prefix] = undo.previous
 				} else {
@@ -214,7 +214,7 @@ func parseXML(bc *xmlBuildCtx, content string, mode XMLParseMode) (XMLValue, err
 			}
 			appendItem(NewXMLText(body))
 		case xml.Comment:
-			if err := ValidateXMLComment(string(t)); err != nil {
+			if err := validateXMLComment(string(t)); err != nil {
 				return nil, err
 			}
 			appendItem(NewXMLComment(string(t), bc.readonly))
@@ -223,7 +223,7 @@ func parseXML(bc *xmlBuildCtx, content string, mode XMLParseMode) (XMLValue, err
 				return nil, fmt.Errorf("reserved XML processing-instruction target %q", t.Target)
 			}
 			if mode != XMLLenientMode {
-				if err := ValidateXMLProcessingInstruction(t.Target, string(t.Inst)); err != nil {
+				if err := validateXMLProcessingInstruction(t.Target, string(t.Inst)); err != nil {
 					return nil, err
 				}
 			}

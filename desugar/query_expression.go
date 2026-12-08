@@ -121,7 +121,7 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 		onConflictClause = clause
 		finalClauseIndex--
 	}
-	queryTy := expr.GetDeterminedType()
+	queryTy := expr.Type()
 	basePos := expr.GetPosition()
 	q := &queryLowering{cx: cx, pos: basePos}
 	pipeline := clauses[:finalClauseIndex]
@@ -159,7 +159,7 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 func walkQueryAction(cx *functionContext, action *ast.BLangQueryAction) desugaredNode[ast.BLangActionOrExpression] {
 	basePos := action.GetPosition()
 	q := &queryLowering{cx: cx, pos: basePos}
-	q.resultRef = q.declareResult(action.GetDeterminedType(), createQueryNilLiteral(basePos), basePos)
+	q.resultRef = q.declareResult(action.Type(), createQueryNilLiteral(basePos), basePos)
 	doStmts, controlInfo := q.lowerDoBody(action.DoClause.Body)
 	if _, ok := q.lowerPipeline(action.QueryClauseList, queryTerminal{kind: queryTerminalDo, doStmts: doStmts}); !ok {
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: action}
@@ -182,11 +182,11 @@ func (q *queryLowering) finish() desugaredNode[ast.BLangActionOrExpression] {
 func createQueryResultInitializer(constructType ast.TypeKind, queryTy semtypes.SemType) ast.BLangExpression {
 	if constructType == ast.TypeKindMap {
 		emptyMap := &ast.BLangMappingConstructorExpr{Fields: []ast.MappingField{}}
-		emptyMap.SetDeterminedType(semtypes.Intersect(queryTy, semtypes.Mapping))
+		emptyMap.Ty = semtypes.Intersect(queryTy, semtypes.Mapping)
 		return emptyMap
 	}
 	emptyList := &ast.BLangListConstructorExpr{Exprs: []ast.BLangExpression{}}
-	emptyList.SetDeterminedType(semtypes.List)
+	emptyList.Ty = semtypes.List
 	emptyList.AtomicType = semtypes.ListAtomicInner
 	return emptyList
 }
@@ -198,18 +198,15 @@ func (q *queryLowering) declareResult(
 ) *ast.BLangVarRef {
 	resultName, resultSymbol := q.cx.addDesugardSymbol(resultTy, model.SymbolKindVariable, pos)
 	resultVar := &ast.BLangVariable{Name: newIdentifier(resultName)}
-	resultVar.Name.SetDeterminedType(semtypes.Never)
-	resultVar.SetDeterminedType(semtypes.Never)
 	resultVar.SetInitialExpression(initExpr)
 	resultVar.SetSymbol(resultSymbol)
 	resultVarDef := &ast.BLangVariableDef{Var: resultVar}
-	resultVarDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(resultVarDef, pos)
 	q.initStmts = append(q.initStmts, resultVarDef)
 
 	resultRef := &ast.BLangVarRef{VariableName: resultVar.Name}
 	resultRef.SetSymbol(resultSymbol)
-	resultRef.SetDeterminedType(resultTy)
+	resultRef.Ty = resultTy
 	setPositionIfMissing(resultRef, pos)
 	return resultRef
 }
@@ -232,7 +229,6 @@ func (q *queryLowering) setState(state int64, pos diagnostics.Location) ast.Stat
 		VarRef: createQueryVarRefAt(q.state(), pos),
 		Expr:   createIntLiteral(state),
 	}
-	assign.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assign, pos)
 	return assign
 }
@@ -263,12 +259,10 @@ func (q *queryLowering) lowerDoBody(body *ast.BLangBlockStmt) ([]ast.StatementNo
 func (q *queryLowering) appendControlDispatch(controlInfo queryActionControlFlowInfo, pos diagnostics.Location) {
 	if controlInfo.hasBreak {
 		breakStmt := &ast.BLangBreak{}
-		breakStmt.SetDeterminedType(semtypes.Never)
 		q.appendControlTransfer(queryStateBreak, breakStmt, pos)
 	}
 	if controlInfo.hasContinue {
 		continueStmt := &ast.BLangContinue{}
-		continueStmt.SetDeterminedType(semtypes.Never)
 		q.appendControlTransfer(queryStateContinue, continueStmt, pos)
 	}
 }
@@ -607,13 +601,13 @@ func (q *queryLowering) onConflictStmts(terminal queryTerminal, keyAccess ast.BL
 	pos := onConflictClause.GetPosition()
 	seenLookup := &ast.BLangIndexBasedAccess{IndexExpr: keyAccess}
 	seenLookup.Expr = terminal.seenKeysRef
-	seenLookup.SetDeterminedType(semtypes.Any)
+	seenLookup.Ty = semtypes.Any
 	conflictCond := &ast.BLangBinaryExpr{
 		LhsExpr: seenLookup,
 		RhsExpr: createBoolLiteral(true, pos),
 		OpKind:  model.OperatorKind_EQUAL,
 	}
-	conflictCond.SetDeterminedType(semtypes.Boolean)
+	conflictCond.Ty = semtypes.Boolean
 
 	conflictVarDef, conflictRef := assignToLocal(cx, walkExpression(cx, onConflictClause.Expression), pos)
 	isErrorExpr := createQueryActionTypeTest(conflictRef, semtypes.Error, pos)
@@ -724,7 +718,7 @@ func (q *queryLowering) prepareJoin(clause *ast.BLangJoinClause) (queryJoin, boo
 			return queryJoin{}, false
 		}
 	}
-	keyTy := rhsExpr.GetDeterminedType()
+	keyTy := rhsExpr.Type()
 	if semtypes.IsZero(keyTy) {
 		keyTy = semtypes.Any
 	}
@@ -753,7 +747,7 @@ func (q *queryLowering) buildJoinScan(
 		RhsExpr: createQueryRowSlotAccess(rowRef, 1, join.keyTy, pos),
 		OpKind:  model.OperatorKind_EQUAL,
 	}
-	matchCond.SetDeterminedType(semtypes.Boolean)
+	matchCond.Ty = semtypes.Boolean
 
 	if !clause.IsOuterJoinFlag {
 		innerBody := []ast.StatementNode{rowVarDef, bindValue, q.ifStmt(matchCond, nextStmts, clause.GetPosition()), createIncrementStmt(innerCounterRef)}
@@ -771,7 +765,7 @@ func (q *queryLowering) buildJoinScan(
 	}
 	realIterationBody := []ast.StatementNode{rowVarDef, bindValue, q.ifStmt(matchCond, markMatch, pos)}
 	notMatched := &ast.BLangUnaryExpr{Expr: createQueryVarRefAt(matchedRef, pos), Operator: model.OperatorKind_NOT}
-	notMatched.SetDeterminedType(semtypes.Boolean)
+	notMatched.Ty = semtypes.Boolean
 	unmatchedBody := []ast.StatementNode{
 		createQueryBindingAssignment(join.binding, createQueryNilLiteral(pos), pos),
 		createQueryBoolAssignment(emitRef, pos),
@@ -795,7 +789,7 @@ func (q *queryLowering) collectionSource(
 	cx := q.cx
 	tyCtx := cx.typeCtx()
 	collectionValue := walkExpression(cx, collectionExpr)
-	collectionTy := collectionValue.GetDeterminedType()
+	collectionTy := collectionValue.Type()
 	collectionVarDef, collectionRef := assignToLocal(cx, collectionValue, pos)
 	*out = append(*out, collectionVarDef)
 
@@ -823,7 +817,7 @@ func (q *queryLowering) collectionSource(
 		}
 		iteratorVarDef, iteratorRef := assignToLocal(cx, iteratorInvocation, pos)
 		*out = append(*out, iteratorVarDef)
-		return queryCollectionSource{nextReceiverRef: iteratorRef, nextReceiverTy: iteratorInvocation.GetDeterminedType()}, true
+		return queryCollectionSource{nextReceiverRef: iteratorRef, nextReceiverTy: iteratorInvocation.Type()}, true
 	default:
 		cx.internalError("query collection type should have been validated during type resolution", collectionExpr.GetPosition())
 		return queryCollectionSource{}, false
@@ -884,7 +878,7 @@ func (q *queryLowering) appendIteratorLoop(
 	*out = append(*out, doneVarDef)
 
 	nextInvocation := createQueryActionNextInvocation(cx, source.nextReceiverRef, source.nextReceiverTy)
-	nextReturnTy := nextInvocation.GetDeterminedType()
+	nextReturnTy := nextInvocation.Type()
 	nextVarDef, nextRef := assignToLocal(cx, nextInvocation, pos)
 	loopBody := []ast.StatementNode{nextVarDef}
 	markDone := createQueryBoolAssignment(doneRef, pos)
@@ -893,7 +887,7 @@ func (q *queryLowering) appendIteratorLoop(
 	errorTy := semtypes.Intersect(nextReturnTy, semtypes.Error)
 	if !semtypes.IsEmpty(cx.typeCtx(), errorTy) {
 		errorValueRef := createQueryVarRefAt(nextRef, pos)
-		errorValueRef.SetDeterminedType(errorTy)
+		errorValueRef.Ty = errorTy
 		firstErrorBody := []ast.StatementNode{
 			createQueryResultAssignment(q.resultRef, errorValueRef, pos),
 			q.setState(queryStateFailed, pos),
@@ -903,17 +897,17 @@ func (q *queryLowering) appendIteratorLoop(
 	}
 
 	nextValueRef := createQueryVarRefAt(nextRef, pos)
-	nextValueRef.SetDeterminedType(semtypes.Mapping)
+	nextValueRef.Ty = semtypes.Mapping
 	valueAccess := &ast.BLangIndexBasedAccess{IndexExpr: createStringLiteral("value", pos)}
 	valueAccess.Expr = nextValueRef
-	valueAccess.SetDeterminedType(binding.valueTy)
+	valueAccess.Ty = binding.valueTy
 	setPositionIfMissing(valueAccess, pos)
 	valueBody := []ast.StatementNode{createQueryBindingAssignment(binding, valueAccess, pos)}
 	valueBody = append(valueBody, bodyStmts...)
 	loopBody = append(loopBody, q.ifStmt(createQueryActionTypeTest(nextRef, semtypes.Mapping, pos), valueBody, pos))
 
 	notDone := &ast.BLangUnaryExpr{Expr: createQueryVarRefAt(doneRef, pos), Operator: model.OperatorKind_NOT}
-	notDone.SetDeterminedType(semtypes.Boolean)
+	notDone.Ty = semtypes.Boolean
 	q.appendWhile(out, notDone, loopBody, pos, checkState)
 }
 
@@ -960,7 +954,6 @@ func (q *queryLowering) appendWhile(
 		Body: ast.BLangBlockStmt{Stmts: bodyStmts},
 	}
 	whileStmt.SetScope(q.cx.currentScope())
-	whileStmt.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(whileStmt, pos)
 	*out = append(*out, whileStmt)
 }
@@ -971,7 +964,6 @@ func (q *queryLowering) ifStmt(cond ast.BLangExpression, bodyStmts []ast.Stateme
 		Body: ast.BLangBlockStmt{Stmts: bodyStmts},
 	}
 	ifStmt.SetScope(q.cx.currentScope())
-	ifStmt.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(ifStmt, pos)
 	return ifStmt
 }
@@ -989,9 +981,6 @@ func (q *queryLowering) pushStmt(listRef *ast.BLangVarRef, valueExpr ast.BLangEx
 func (q *queryLowering) bindingFor(varDef *ast.BLangVariableDef) queryRowBinding {
 	valueTy := q.cx.symbolType(varDef.Var.Symbol())
 	if semtypes.IsZero(valueTy) {
-		valueTy = varDef.Var.GetDeterminedType()
-	}
-	if semtypes.IsZero(valueTy) {
 		valueTy = semtypes.Any
 	}
 	return queryRowBinding{
@@ -1005,10 +994,7 @@ func (q *queryLowering) bindingFor(varDef *ast.BLangVariableDef) queryRowBinding
 func (q *queryLowering) declareBinding(binding queryRowBinding, pos diagnostics.Location) {
 	variable := &ast.BLangVariable{Name: binding.varName}
 	variable.SetSymbol(binding.symbol)
-	variable.Name.SetDeterminedType(semtypes.Never)
-	variable.SetDeterminedType(semtypes.Never)
 	varDef := &ast.BLangVariableDef{Var: variable}
-	varDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(varDef, pos)
 	q.initStmts = append(q.initStmts, varDef)
 }
@@ -1023,10 +1009,10 @@ func createQueryActionTypeTest(
 	pos diagnostics.Location,
 ) *ast.BLangTypeTestExpr {
 	test := &ast.BLangTypeTestExpr{
-		Expr: createQueryVarRefAt(expr, pos),
-		Type: ast.TypeData{Type: ty},
+		Expr:       createQueryVarRefAt(expr, pos),
+		TestedType: ast.TypeData{Type: ty},
 	}
-	test.SetDeterminedType(semtypes.Boolean)
+	test.Ty = semtypes.Boolean
 	setPositionIfMissing(test, pos)
 	return test
 }
@@ -1093,7 +1079,6 @@ func createQueryBindingAssignment(
 		VarRef: createQueryBindingVarRef(binding),
 		Expr:   expr,
 	}
-	assign.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assign, pos)
 	return assign
 }
@@ -1107,7 +1092,6 @@ func createQueryResultAssignment(
 		VarRef: createQueryVarRefAt(resultRef, pos),
 		Expr:   expr,
 	}
-	assign.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assign, pos)
 	return assign
 }
@@ -1118,7 +1102,6 @@ func createQueryBoolAssignment(ref *ast.BLangVarRef, pos diagnostics.Location) *
 		VarRef: createQueryVarRefAt(ref, pos),
 		Expr:   createBoolLiteral(true, pos),
 	}
-	assign.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assign, pos)
 	return assign
 }
@@ -1133,7 +1116,7 @@ func createQueryRowSlotAccess(
 		IndexExpr: createIntLiteral(int64(slot)),
 	}
 	access.Expr = rowExpr
-	access.SetDeterminedType(valueTy)
+	access.Ty = valueTy
 	setPositionIfMissing(access, pos)
 	return access
 }
@@ -1217,10 +1200,8 @@ func walkQueryActionLoopControl(
 		VarRef: createQueryVarRefAt(state.stateRef, pos),
 		Expr:   createIntLiteral(transfer),
 	}
-	recordTransfer.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(recordTransfer, pos)
 	controlStmt := &ast.BLangContinue{}
-	controlStmt.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(controlStmt, pos)
 	return desugaredNode[ast.StatementNode]{
 		initStmts:       []ast.StatementNode{recordTransfer},
@@ -1243,7 +1224,7 @@ func createQueryRowTupleExpr(
 
 func createQueryListExpr(exprs []ast.BLangExpression, pos diagnostics.Location) *ast.BLangListConstructorExpr {
 	listExpr := &ast.BLangListConstructorExpr{Exprs: exprs}
-	listExpr.SetDeterminedType(semtypes.List)
+	listExpr.Ty = semtypes.List
 	listExpr.AtomicType = semtypes.ListAtomicInner
 	setPositionIfMissing(listExpr, pos)
 	return listExpr
@@ -1251,7 +1232,7 @@ func createQueryListExpr(exprs []ast.BLangExpression, pos diagnostics.Location) 
 
 func createQueryNilLiteral(pos diagnostics.Location) *ast.BLangLiteral {
 	nilLit := &ast.BLangLiteral{Value: nil}
-	nilLit.SetDeterminedType(semtypes.Nil)
+	nilLit.Ty = semtypes.Nil
 	setPositionIfMissing(nilLit, pos)
 	return nilLit
 }
@@ -1263,14 +1244,14 @@ func createQueryIntComparison(
 	pos diagnostics.Location,
 ) *ast.BLangBinaryExpr {
 	cond := &ast.BLangBinaryExpr{LhsExpr: lhs, RhsExpr: rhs, OpKind: op}
-	cond.SetDeterminedType(semtypes.Boolean)
+	cond.Ty = semtypes.Boolean
 	setPositionIfMissing(cond, pos)
 	return cond
 }
 
 func createQueryAnd(lhs ast.BLangExpression, rhs ast.BLangExpression, pos diagnostics.Location) *ast.BLangBinaryExpr {
 	andExpr := &ast.BLangBinaryExpr{LhsExpr: lhs, RhsExpr: rhs, OpKind: model.OperatorKind_AND}
-	andExpr.SetDeterminedType(semtypes.Boolean)
+	andExpr.Ty = semtypes.Boolean
 	setPositionIfMissing(andExpr, pos)
 	return andExpr
 }
@@ -1284,18 +1265,15 @@ func createQueryCounterRef(
 	counterVar := &ast.BLangVariable{
 		Name: newIdentifier(counterName),
 	}
-	counterVar.Name.SetDeterminedType(semtypes.Never)
-	counterVar.SetDeterminedType(semtypes.Never)
 	counterVar.SetInitialExpression(createIntLiteral(0))
 	counterVar.SetSymbol(counterSymbol)
 	counterVarDef := &ast.BLangVariableDef{Var: counterVar}
-	counterVarDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(counterVarDef, pos)
 	*initStmts = append(*initStmts, counterVarDef)
 
 	counterRef := &ast.BLangVarRef{VariableName: counterVar.Name}
 	counterRef.SetSymbol(counterSymbol)
-	counterRef.SetDeterminedType(semtypes.Int)
+	counterRef.Ty = semtypes.Int
 	setPositionIfMissing(counterRef, pos)
 	return counterRef
 }
@@ -1306,23 +1284,20 @@ func createQueryLengthRef(
 	source ast.BLangExpression,
 	pos diagnostics.Location,
 ) (*ast.BLangVarRef, bool) {
-	lengthInvocation := createLengthInvocation(cx, source)
+	lengthInvocation := createLengthInvocation(cx, "array", source)
 	if lengthInvocation == nil {
 		return nil, false
 	}
 	lengthName, lengthSymbol := cx.addDesugardSymbol(semtypes.Int, model.SymbolKindVariable, pos)
 	lengthVar := &ast.BLangVariable{Name: newIdentifier(lengthName)}
-	lengthVar.Name.SetDeterminedType(semtypes.Never)
-	lengthVar.SetDeterminedType(semtypes.Never)
 	lengthVar.SetInitialExpression(lengthInvocation)
 	lengthVar.SetSymbol(lengthSymbol)
 	lengthVarDef := &ast.BLangVariableDef{Var: lengthVar}
-	lengthVarDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(lengthVarDef, pos)
 	*initStmts = append(*initStmts, lengthVarDef)
 	lengthRef := &ast.BLangVarRef{VariableName: lengthVar.Name}
 	lengthRef.SetSymbol(lengthSymbol)
-	lengthRef.SetDeterminedType(semtypes.Int)
+	lengthRef.Ty = semtypes.Int
 	return lengthRef, true
 }
 
@@ -1334,18 +1309,15 @@ func createQueryListStore(
 	listName, listSymbol := cx.addDesugardSymbol(semtypes.List, model.SymbolKindVariable, pos)
 	emptyList := createQueryListExpr([]ast.BLangExpression{}, pos)
 	listVar := &ast.BLangVariable{Name: newIdentifier(listName)}
-	listVar.Name.SetDeterminedType(semtypes.Never)
-	listVar.SetDeterminedType(semtypes.Never)
 	listVar.SetInitialExpression(emptyList)
 	listVar.SetSymbol(listSymbol)
 	setPositionIfMissing(listVar, pos)
 	listVarDef := &ast.BLangVariableDef{Var: listVar}
-	listVarDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(listVarDef, pos)
 	*initStmts = append(*initStmts, listVarDef)
 	listRef := &ast.BLangVarRef{VariableName: listVar.Name}
 	listRef.SetSymbol(listSymbol)
-	listRef.SetDeterminedType(semtypes.List)
+	listRef.Ty = semtypes.List
 	setPositionIfMissing(listRef, pos)
 	return listRef
 }
@@ -1357,27 +1329,24 @@ func createQueryMapStore(
 ) *ast.BLangVarRef {
 	mapName, mapSymbol := cx.addDesugardSymbol(semtypes.Mapping, model.SymbolKindVariable, pos)
 	emptyMap := &ast.BLangMappingConstructorExpr{Fields: []ast.MappingField{}}
-	emptyMap.SetDeterminedType(semtypes.Mapping)
+	emptyMap.Ty = semtypes.Mapping
 	setPositionIfMissing(emptyMap, pos)
 	mapVar := &ast.BLangVariable{Name: newIdentifier(mapName)}
-	mapVar.Name.SetDeterminedType(semtypes.Never)
-	mapVar.SetDeterminedType(semtypes.Never)
 	mapVar.SetInitialExpression(emptyMap)
 	mapVar.SetSymbol(mapSymbol)
 	setPositionIfMissing(mapVar, pos)
 	mapVarDef := &ast.BLangVariableDef{Var: mapVar}
-	mapVarDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(mapVarDef, pos)
 	*initStmts = append(*initStmts, mapVarDef)
 	mapRef := &ast.BLangVarRef{VariableName: mapVar.Name}
 	mapRef.SetSymbol(mapSymbol)
-	mapRef.SetDeterminedType(semtypes.Mapping)
+	mapRef.Ty = semtypes.Mapping
 	setPositionIfMissing(mapRef, pos)
 	return mapRef
 }
 
 func createQueryVarRefAt(ref *ast.BLangVarRef, pos diagnostics.Location) *ast.BLangVarRef {
-	varRef := createVarRef(ref.VariableName, ref.Symbol(), ref.GetDeterminedType())
+	varRef := createVarRef(ref.VariableName, ref.Symbol(), ref.Type())
 	setPositionIfMissing(varRef, pos)
 	return varRef
 }
@@ -1394,7 +1363,6 @@ func createNegativeLimitPanicIf(
 	panicStmt := &ast.BLangPanic{
 		Expr: createErrorWithMessage("limit cannot be negative", pos),
 	}
-	panicStmt.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(panicStmt, pos)
 
 	negativeLimitIf := &ast.BLangIf{
@@ -1404,7 +1372,6 @@ func createNegativeLimitPanicIf(
 		},
 	}
 	negativeLimitIf.SetScope(cx.currentScope())
-	negativeLimitIf.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(negativeLimitIf, pos)
 	return negativeLimitIf
 }
@@ -1437,30 +1404,28 @@ func queryElementAccess(
 			IndexExpr: indexExpr,
 		}
 		listAccess.Expr = collRef
-		listAccess.SetDeterminedType(elementTy)
+		listAccess.Ty = elementTy
 		return listAccess
 	}
 	keyAccess := &ast.BLangIndexBasedAccess{
 		IndexExpr: indexExpr,
 	}
 	keyAccess.Expr = keysRef
-	keyAccess.SetDeterminedType(semtypes.String)
+	keyAccess.Ty = semtypes.String
 	mapAccess := &ast.BLangIndexBasedAccess{
 		IndexExpr: keyAccess,
 	}
 	mapAccess.Expr = collRef
-	mapAccess.SetDeterminedType(elementTy)
+	mapAccess.Ty = elementTy
 	return mapAccess
 }
 
 func createIntLiteral(value int64) *ast.BLangNumericLiteral {
 	lit := &ast.BLangNumericLiteral{
-		BLangLiteral: ast.BLangLiteral{
-			Value:         value,
-			OriginalValue: fmt.Sprintf("%d", value),
-		},
+		Value:         value,
+		OriginalValue: fmt.Sprintf("%d", value),
 	}
-	lit.SetDeterminedType(semtypes.Int)
+	lit.Ty = semtypes.Int
 	return lit
 }
 
@@ -1473,7 +1438,7 @@ func createBoolLiteral(value bool, pos diagnostics.Location) *ast.BLangLiteral {
 		Value:         value,
 		OriginalValue: originalValue,
 	}
-	lit.SetDeterminedType(semtypes.Boolean)
+	lit.Ty = semtypes.Boolean
 	setPositionIfMissing(lit, pos)
 	return lit
 }
@@ -1483,7 +1448,7 @@ func createStringLiteral(value string, pos diagnostics.Location) *ast.BLangLiter
 		Value:         value,
 		OriginalValue: value,
 	}
-	lit.SetDeterminedType(semtypes.String)
+	lit.Ty = semtypes.String
 	setPositionIfMissing(lit, pos)
 	return lit
 }
@@ -1494,7 +1459,7 @@ func createErrorWithMessage(message string, pos diagnostics.Location) *ast.BLang
 			createStringLiteral(message, pos),
 		},
 	}
-	errorExpr.SetDeterminedType(semtypes.Error)
+	errorExpr.Ty = semtypes.Error
 	setPositionIfMissing(errorExpr, pos)
 	return errorExpr
 }
@@ -1504,12 +1469,11 @@ func createMapPutAssignment(mapExpr ast.BLangExpression, keyExpr ast.BLangExpres
 		IndexExpr: keyExpr,
 	}
 	mapAccess.Expr = mapExpr
-	mapAccess.SetDeterminedType(semtypes.Any)
+	mapAccess.Ty = semtypes.Any
 	assign := &ast.BLangAssignment{
 		VarRef: mapAccess,
 		Expr:   valueExpr,
 	}
-	assign.SetDeterminedType(semtypes.Never)
 	return assign
 }
 
@@ -1540,7 +1504,7 @@ func createQuerySortInvocation(
 	inv.Name = newIdentifier("querySort")
 	inv.ArgExprs = []ast.BLangExpression{keysExpr, directionsExpr, rowsExpr}
 	inv.SetSymbol(symbolRef)
-	inv.SetDeterminedType(semtypes.Nil)
+	inv.Ty = semtypes.Nil
 	setPositionIfMissing(inv, keysExpr.GetPosition())
 	return inv
 }
@@ -1566,16 +1530,17 @@ func createQueryCollectInvocation(
 }
 
 func createLangInternalInvocation(
-	cx *functionContext,
+	cx desugarContext,
 	name string,
 	returnTy semtypes.SemType,
 	args []ast.BLangExpression,
 	pos diagnostics.Location,
 ) *ast.BLangInvocation {
+	pkgCtx := cx.packageContext()
 	pkgName := langInternalPackageName
-	space, _ := cx.getImportedSymbolSpace(pkgName)
+	space, _ := pkgCtx.getImportedSymbolSpace(pkgName)
 	symbolRef, _ := space.GetSymbol(name)
-	cx.addImplicitImport(pkgName, ast.BLangImportPackage{
+	pkgCtx.addImplicitImport(pkgName, ast.BLangImportPackage{
 		OrgName:      newIdentifier("ballerina"),
 		PkgNameComps: []ast.BLangIdentifier{{Value: "lang"}, {Value: "__internal"}},
 		Alias:        newIdentifier(pkgName),
@@ -1584,7 +1549,7 @@ func createLangInternalInvocation(
 	inv.Name = newIdentifier(name)
 	inv.ArgExprs = args
 	inv.SetSymbol(symbolRef)
-	inv.SetDeterminedType(returnTy)
+	inv.Ty = returnTy
 	setPositionIfMissing(inv, pos)
 	return inv
 }
@@ -1610,7 +1575,7 @@ func createPushInvocation(cx *functionContext, listExpr ast.BLangExpression, val
 	inv.Name = newIdentifier("push")
 	inv.ArgExprs = []ast.BLangExpression{listExpr, valueExpr}
 	inv.SetSymbol(symbolRef)
-	inv.SetDeterminedType(semtypes.Nil)
+	inv.Ty = semtypes.Nil
 	setPositionIfMissing(inv, listExpr.GetPosition())
 	return inv
 }

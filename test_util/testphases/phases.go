@@ -104,19 +104,25 @@ func subModuleEntry(pkg, subModuleDir, version, platform string) stdlibEntry {
 // builtinStdlibs is the ordered list of standard-library modules baked into the
 // binary that are still seeded manually for hand-rolled compile drivers.
 // Order matters: a module must appear after all modules it imports
-// (e.g. io before os, time before crypto; a package's root module before its
-// sub-modules).
+// (e.g. io before os, time before crypto, protobuf before protobuf.types.any,
+// http.httpscerr before http).
 var builtinStdlibs = []stdlibEntry{
 	flatEntry("io", "0.0.1", "go1.27"),
+	subModuleEntry("http", "httpscerr", "0.0.1", "go1.27"),
 	flatEntry("http", "0.0.1", "go1.27"),
 	flatEntry("log", "0.0.1", "go1.27"),
 	flatEntry("math.vector", "0.0.1", "go1.27"),
+	flatEntry("mime", "0.0.1", "go1.27"),
 	flatEntry("os", "0.0.1", "go1.27"),
 	flatEntry("random", "0.0.1", "go1.27"),
 	flatEntry("time", "0.0.1", "go1.27"),
 	flatEntry("url", "0.0.1", "go1.27"),
 	flatEntry("crypto", "0.0.1", "go1.27"),
 	flatEntry("avro", "0.0.1", "go1.27"),
+	flatEntry("file", "0.0.1", "go1.27"),
+	flatEntry("uuid", "0.0.1", "go1.27"),
+	flatEntry("task", "0.0.1", "go1.27"),
+	flatEntry("mqtt", "0.0.1", "go1.27"),
 	flatEntry("protobuf", "0.0.1", "go1.27"),
 	subModuleEntry("protobuf", "types.any", "0.0.1", "go1.27"),
 	subModuleEntry("protobuf", "types.duration", "0.0.1", "go1.27"),
@@ -124,6 +130,10 @@ var builtinStdlibs = []stdlibEntry{
 	subModuleEntry("protobuf", "types.struct", "0.0.1", "go1.27"),
 	subModuleEntry("protobuf", "types.timestamp", "0.0.1", "go1.27"),
 	subModuleEntry("protobuf", "types.wrappers", "0.0.1", "go1.27"),
+	flatEntry("ldap", "0.0.1", "go1.27"),
+	flatEntry("auth", "0.0.1", "go1.27"),
+	flatEntry("udp", "0.0.1", "go1.27"),
+	flatEntry("data.csv", "0.0.1", "go1.27"),
 }
 
 // moduleBalFiles returns the sorted list of .bal file paths (embed-FS relative)
@@ -176,13 +186,13 @@ func loadBuiltinPublicSymbols(env *context.CompilerEnvironment) map[semantics.Pa
 			cx.DiagnosticEnv().RegisterFile(virtualPath, text.NewStringTextDocument(content))
 
 			st, err := parser.GetSyntaxTree(cx, virtualPath, content)
-			if err != nil || cx.HasDiagnostics() {
+			if err != nil || cx.HasErrors() {
 				ok = false
 				break
 			}
 
-			cu := nodebuilder.GetCompilationUnit(cx, st)
-			if cu == nil || cx.HasDiagnostics() {
+			cu := nodebuilder.GetCompilationUnit(cx, cx.GetDefaultPackage(), st)
+			if cu == nil || cx.HasErrors() {
 				ok = false
 				break
 			}
@@ -275,8 +285,8 @@ func RunPipelineWithContent(env *context.CompilerEnvironment, cx *context.Compil
 	}
 
 	// Phase 2: AST
-	result.CompilationUnit = nodebuilder.GetCompilationUnit(cx, syntaxTree)
-	if result.CompilationUnit == nil || cx.HasDiagnostics() {
+	result.CompilationUnit = nodebuilder.GetCompilationUnit(cx, cx.GetDefaultPackage(), syntaxTree)
+	if result.CompilationUnit == nil || cx.HasErrors() {
 		return nil, fmt.Errorf("AST generation failed: compilation unit is nil")
 	}
 	if phase == PhaseAST {
@@ -308,43 +318,43 @@ func RunPipelineWithContent(env *context.CompilerEnvironment, cx *context.Compil
 	result.Package = nodebuilder.ToPackageFromCompilationUnits(cx, compilationUnits)
 	result.Package.PackageID = pkgID
 	result.Package.Scope = pkgScope
-	if phase == PhaseSymbolResolution || cx.HasDiagnostics() {
+	if phase == PhaseSymbolResolution || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 4: Type Resolution (top level nodes)
 	semantics.ResolvePublicNodeTypes(cx, result.Package, importedSymbols)
-	if phase == PhaseTypeResolution || cx.HasDiagnostics() {
+	if phase == PhaseTypeResolution || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 5: Type Resolution (inner nodes)
 	semantics.ResolvePrivateNodesTypes(cx, result.Package, importedSymbols)
-	if phase == PhaseTypeNarrowing || cx.HasDiagnostics() {
+	if phase == PhaseTypeNarrowing || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 6: Semantic Analysis
 	semantics.AnalyzeSemantics(cx, result.Package, importedSymbols)
-	if phase == PhaseSemanticAnalysis || cx.HasDiagnostics() {
+	if phase == PhaseSemanticAnalysis || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 7: CFG Generation
 	result.CFG = semantics.CreateControlFlowGraph(cx, result.Package)
-	if phase == PhaseCFG || cx.HasDiagnostics() {
+	if phase == PhaseCFG || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 8: CFG Analysis
 	semantics.AnalyzeCFG(cx, result.Package, result.CFG)
-	if phase == PhaseCFGAnalysis || cx.HasDiagnostics() {
+	if phase == PhaseCFGAnalysis || cx.HasErrors() {
 		return result, nil
 	}
 
 	// Phase 9: Desugar
 	result.Package = desugar.DesugarPackage(cx, result.Package, importedSymbols)
-	if phase == PhaseDesugar || cx.HasDiagnostics() {
+	if phase == PhaseDesugar || cx.HasErrors() {
 		return result, nil
 	}
 

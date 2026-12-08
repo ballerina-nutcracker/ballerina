@@ -96,12 +96,12 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 	case *ast.BLangNumericLiteral:
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	case *ast.BLangVarRef:
-		if replacement := materializeConstantRef(cx, expr); replacement != nil {
+		if replacement := rewriteReference(cx, expr); replacement != nil {
 			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: replacement}
 		}
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	case *ast.BLangConstRef:
-		if replacement := materializeConstantRef(cx, &expr.BLangVarRef); replacement != nil {
+		if replacement := rewriteReference(cx, &expr.BLangVarRef); replacement != nil {
 			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: replacement}
 		}
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
@@ -170,16 +170,23 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 		}
 		return walkExpressionInner(cx, expr.LoweredExpression)
-	default:
+	case *ast.BLangAlternateWorkerReceive,
+		*ast.BLangBadExprOrAction,
+		*ast.BLangCommitExpr,
+		*ast.BLangDefaultArg,
+		*ast.BLangInferredTypedescDefault,
+		*ast.BLangWorkerReceive,
+		*ast.AbstractExpression:
 		cx.internalError(fmt.Sprintf("unexpected expression type: %T", node), node.GetPosition())
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: node}
 	}
+	panic("unreachable: unhandled expression in desugar") //nolint:forbidigo // Every supported and rejected expression variant is handled above.
 }
 
 func createExpressionThunk(lowered desugaredNode[ast.BLangActionOrExpression]) *BLangExpressionThunk {
 	pos := lowered.replacementNode.GetPosition()
 	thunk := &BLangExpressionThunk{InitStmts: lowered.initStmts, Expr: lowered.replacementNode}
-	thunk.SetDeterminedType(lowered.replacementNode.GetDeterminedType())
+	thunk.Ty = lowered.replacementNode.Type()
 	thunk.SetPosition(pos)
 	return thunk
 }
@@ -274,7 +281,7 @@ func walkFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess) de
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	}
 
-	indexAccess := createFieldIndexAccess(expr.Expr, expr.Field.GetValue(), expr.GetDeterminedType(), expr.GetPosition())
+	indexAccess := createFieldIndexAccess(expr.Expr, expr.Field.GetValue(), expr.Type(), expr.GetPosition())
 
 	return desugaredNode[ast.BLangActionOrExpression]{replacementNode: indexAccess}
 }
@@ -282,9 +289,9 @@ func walkFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess) de
 func walkLaxFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess) desugaredNode[ast.BLangActionOrExpression] {
 	var initStmts []ast.StatementNode
 	pos := expr.GetPosition()
-	resultTy := expr.GetDeterminedType()
+	resultTy := expr.Type()
 	memberTy := semtypes.Diff(resultTy, semtypes.Error)
-	baseTy := expr.Expr.GetDeterminedType()
+	baseTy := expr.Expr.Type()
 
 	receiver := walkExpression(cx, expr.Expr).(ast.BLangExpression)
 	receiverName, receiverSymbol, initStmts := createOperandTempVar(cx, baseTy, receiver, pos, initStmts)
@@ -301,7 +308,7 @@ func walkLaxFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess)
 		ref := createVarRef(receiverName, receiverSymbol, baseTy)
 		setPositionIfMissing(ref, pos)
 		test := ast.NewBLangTypeTestExpr(pos, ref, ast.TypeData{Type: ty}, negated)
-		test.SetDeterminedType(semtypes.Boolean)
+		test.Ty = semtypes.Boolean
 		setPositionIfMissing(test, pos)
 		return test
 	}
@@ -315,13 +322,11 @@ func walkLaxFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess)
 	}
 	block := func(stmts ...ast.StatementNode) ast.BLangBlockStmt {
 		body := ast.BLangBlockStmt{Stmts: stmts}
-		body.SetDeterminedType(semtypes.Never)
 		setPositionIfMissing(&body, pos)
 		return body
 	}
 	newIf := func(test ast.BLangExpression, body ast.BLangBlockStmt, elseStmt ast.StatementNode) *ast.BLangIf {
 		stmt := &ast.BLangIf{Expr: test, Body: body, ElseStmt: elseStmt}
-		stmt.SetDeterminedType(semtypes.Never)
 		stmt.SetScope(cx.currentScope())
 		setPositionIfMissing(stmt, pos)
 		return stmt
@@ -334,7 +339,7 @@ func walkLaxFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess)
 	getInvocation := createLangMapGetInvocation(cx, mapRef, keyExpr, memberTy, pos)
 	lookupTy := semtypes.Union(memberTy, semtypes.Error)
 	trapExpr := &ast.BLangTrapExpr{Expr: getInvocation}
-	trapExpr.SetDeterminedType(lookupTy)
+	trapExpr.Ty = lookupTy
 	setPositionIfMissing(trapExpr, pos)
 	lookupName, lookupSymbol, lookupStmts := createOperandTempVar(cx, lookupTy, trapExpr, pos, nil)
 
@@ -347,7 +352,7 @@ func walkLaxFieldBaseAccess(cx *functionContext, expr *ast.BLangFieldBaseAccess)
 	lookupTestRef := createVarRef(lookupName, lookupSymbol, lookupTy)
 	setPositionIfMissing(lookupTestRef, pos)
 	lookupMemberTest := ast.NewBLangTypeTestExpr(pos, lookupTestRef, ast.TypeData{Type: memberTy}, false)
-	lookupMemberTest.SetDeterminedType(semtypes.Boolean)
+	lookupMemberTest.Ty = semtypes.Boolean
 	setPositionIfMissing(lookupMemberTest, pos)
 	invalidMemberBody := block(assignError("invalid lax field member"))
 	memberIf := newIf(lookupMemberTest, block(lookupValueAssign), &invalidMemberBody)
@@ -393,23 +398,21 @@ func createLangMapGetInvocation(cx *functionContext, mapExpr ast.BLangExpression
 		Alias:        &ast.BLangIdentifier{Value: pkgName},
 	})
 	pkgAlias := &ast.BLangIdentifier{Value: pkgName}
-	pkgAlias.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(pkgAlias, pos)
 	name := &ast.BLangIdentifier{Value: "get"}
-	name.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(name, pos)
 	inv := &ast.BLangInvocation{PkgAlias: pkgAlias}
 	inv.Name = name
 	inv.ArgExprs = []ast.BLangExpression{mapExpr, keyExpr}
 	inv.SetSymbol(symbolRef)
-	inv.SetDeterminedType(returnTy)
+	inv.Ty = returnTy
 	setPositionIfMissing(inv, pos)
 	return inv
 }
 
 func createNilLiteral(pos diagnostics.Location) *ast.BLangLiteral {
 	lit := &ast.BLangLiteral{Value: nil}
-	lit.SetDeterminedType(semtypes.Nil)
+	lit.Ty = semtypes.Nil
 	setPositionIfMissing(lit, pos)
 	return lit
 }
@@ -420,14 +423,14 @@ func createFieldIndexAccess(expr ast.BLangExpression, fieldName string, ty semty
 		OriginalValue: fieldName,
 	}
 	lit.SetPosition(pos)
-	lit.SetDeterminedType(semtypes.String)
+	lit.Ty = semtypes.String
 
 	indexAccess := &ast.BLangIndexBasedAccess{
 		IndexExpr: lit,
 	}
 	indexAccess.Expr = expr
 	indexAccess.SetPosition(pos)
-	indexAccess.SetDeterminedType(ty)
+	indexAccess.Ty = ty
 	return indexAccess
 }
 
@@ -435,7 +438,7 @@ func walkTemplateExpr(cx *functionContext, expr *ast.BLangTemplateExpr) desugare
 	if len(expr.Insertions) == 0 {
 		lit := &ast.BLangLiteral{Value: expr.Strings[0], OriginalValue: expr.Strings[0]}
 		lit.SetPosition(expr.GetPosition())
-		lit.SetDeterminedType(semtypes.StringConst(expr.Strings[0]))
+		lit.Ty = semtypes.StringConst(expr.Strings[0])
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: lit}
 	}
 	for i, ins := range expr.Insertions {
@@ -492,7 +495,7 @@ func walkXMLTemplateExpr(cx *functionContext, expr *ast.BLangXMLTemplateExpr) de
 	expr.Strings = spliceXMLTemplateNamespaces(cx, expr.Strings, expr.NamespaceInsertions)
 	plain := &ast.BLangTemplateExpr{Kind: ast.TemplateExprKindXML, Strings: expr.Strings, Insertions: expr.Insertions}
 	plain.SetPosition(expr.GetPosition())
-	plain.SetDeterminedType(expr.GetDeterminedType())
+	plain.Ty = expr.Type()
 	return desugaredNode[ast.BLangActionOrExpression]{replacementNode: plain}
 }
 
@@ -501,7 +504,7 @@ func shouldEscapeXMLTemplateInsertion(insert ast.BLangExpression, kind ast.XMLTe
 		return true
 	}
 	// content needs to be escaped if they are not xml
-	return !semtypes.IsSubtype(semtypes.ContextFrom(cx.typeEnv()), insert.GetDeterminedType(), semtypes.XML)
+	return !semtypes.IsSubtype(semtypes.ContextFrom(cx.typeEnv()), insert.Type(), semtypes.XML)
 }
 
 func escapeXMLTemplateInsertion(cx *functionContext, insert ast.BLangExpression, kind ast.XMLTemplateInsertionKind) ast.BLangExpression {
@@ -653,7 +656,7 @@ func hoistAndAddDefaultInvocations(cx *functionContext, args []ast.BLangExpressi
 			defaultCall.Name = newIdentifier(cx.pkgCtx.compilerCtx.SymbolName(defaultCallSym))
 			defaultCall.ArgExprs = append([]ast.BLangExpression(nil), hoistedArgs[:i]...)
 			defaultCall.SetSymbol(defaultCallSym)
-			defaultCall.SetDeterminedType(cx.getSymbol(defaultClosureSym).(model.FunctionSymbol).TypedSignature().ReturnType)
+			defaultCall.Ty = cx.getSymbol(defaultClosureSym).(model.FunctionSymbol).TypedSignature().ReturnType
 			setPositionIfMissing(defaultCall, pos)
 			result := walkExpression(cx, defaultCall)
 			varDef, varRef := assignToLocal(cx, result.(ast.BLangExpression), pos)
@@ -675,51 +678,19 @@ func hoistAndAddDefaultInvocations(cx *functionContext, args []ast.BLangExpressi
 	return hoistInit, hoistedArgs
 }
 
-func invocationSymbol(cx *functionContext, expr invocable) (model.SymbolRef, bool) {
-	switch e := expr.(type) {
-	case *ast.BLangInvocation:
-		if e.RawSymbol == nil {
-			return model.SymbolRef{}, false
-		}
-		return e.ResolvedSymbol(), true
-	case *ast.BLangRemoteMethodCallAction:
-		if e.RawSymbol == nil {
-			return model.SymbolRef{}, false
-		}
-		return e.ResolvedSymbol(), true
-	default:
-		cx.internalError(fmt.Sprintf("unexpected invocation type: %T", expr), expr.GetPosition())
-		return model.SymbolRef{}, false
-	}
-}
-
-// synthesizeInferredTypedescArg builds the typedesc expression that fills a
-// `typedesc param = <>` slot. The monomorphized signature's param type is
-// typedesc<T>; we unwrap it to recover T as the constraint.
-func synthesizeInferredTypedescArg(cx *functionContext, tdTy semtypes.SemType, pos diagnostics.Location) *ast.BLangTypedescExpr {
-	tyCtx := cx.typeCtx()
-	tdExpr := &ast.BLangTypedescExpr{Constraint: semtypes.TypedescConstraint(tyCtx, tdTy)}
-	tdExpr.SetPosition(pos)
-	tdExpr.SetDeterminedType(tdTy)
-	return tdExpr
-}
-
 func assignToLocal(cx *functionContext, initExpr ast.BLangActionOrExpression, pos diagnostics.Location) (ast.StatementNode, *ast.BLangVarRef) {
-	ty := initExpr.GetDeterminedType()
+	ty := initExpr.Type()
 	tempName, tempSymRef := cx.addDesugardSymbol(ty, model.SymbolKindVariable, pos)
 	tempVar := &ast.BLangVariable{Name: newIdentifier(tempName)}
-	tempVar.Name.SetDeterminedType(semtypes.Never)
-	tempVar.SetDeterminedType(semtypes.Never)
 	tempVar.SetInitialExpression(initExpr)
 	tempVar.SetSymbol(tempSymRef)
 	varDef := &ast.BLangVariableDef{}
 	varDef.SetVariable(tempVar)
-	varDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(varDef, pos)
 
 	varRef := &ast.BLangVarRef{VariableName: tempVar.Name}
 	varRef.SetSymbol(tempSymRef)
-	varRef.SetDeterminedType(ty)
+	varRef.Ty = ty
 	setPositionIfMissing(varRef, pos)
 	return varDef, varRef
 }
@@ -744,7 +715,7 @@ func desugarListConstructorWithSpread(
 ) desugaredNode[ast.BLangActionOrExpression] {
 	pos := expr.GetPosition()
 	emptyList := &ast.BLangListConstructorExpr{Exprs: []ast.BLangExpression{}}
-	emptyList.SetDeterminedType(expr.GetDeterminedType())
+	emptyList.Ty = expr.Type()
 	emptyList.AtomicType = semtypes.ListAtomicInner
 	setPositionIfMissing(emptyList, pos)
 
@@ -765,7 +736,7 @@ func desugarListConstructorWithSpread(
 		initStmts = appendSpreadListPushStmts(cx, initStmts, resultRef, memberExpr, pos)
 	}
 
-	resultRef.SetDeterminedType(expr.GetDeterminedType())
+	resultRef.Ty = expr.Type()
 	return desugaredNode[ast.BLangActionOrExpression]{
 		initStmts:       initStmts,
 		replacementNode: resultRef,
@@ -788,12 +759,12 @@ func appendSpreadListPushStmts(
 	}
 	counterRef := createQueryCounterRef(cx, &initStmts, pos)
 	tyCtx := semtypes.ContextFrom(cx.typeEnv())
-	elemTy := semtypes.ListProj(tyCtx, spreadExpr.GetDeterminedType(), semtypes.Int)
+	elemTy := semtypes.ListProj(tyCtx, spreadExpr.Type(), semtypes.Int)
 	spreadAccess := &ast.BLangIndexBasedAccess{
 		IndexExpr: counterRef,
 	}
 	spreadAccess.Expr = spreadRef
-	spreadAccess.SetDeterminedType(elemTy)
+	spreadAccess.Ty = elemTy
 	setPositionIfMissing(spreadAccess, pos)
 
 	pushMember := createPushInvocation(cx, resultRef, spreadAccess)
@@ -811,13 +782,12 @@ func appendSpreadListPushStmts(
 		RhsExpr: lengthRef,
 		OpKind:  model.OperatorKind_LESS_THAN,
 	}
-	cond.SetDeterminedType(semtypes.Boolean)
+	cond.Ty = semtypes.Boolean
 	whileStmt := &ast.BLangWhile{
 		Expr: cond,
 		Body: ast.BLangBlockStmt{Stmts: bodyStmts},
 	}
 	whileStmt.SetScope(cx.currentScope())
-	whileStmt.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(whileStmt, pos)
 	initStmts = append(initStmts, whileStmt)
 	return initStmts
@@ -885,8 +855,7 @@ func walkTypeConversionExpr(cx *functionContext, expr *ast.BLangTypeConversionEx
 	var initStmts []ast.StatementNode
 
 	if expr.Expression != nil {
-		result := walkExpression(cx, expr.Expression)
-		expr.Expression = result.(ast.BLangExpression)
+		expr.Expression = walkExpression(cx, expr.Expression)
 	}
 	if fnType, ok := expr.TypeDescriptor.(*ast.BLangFunctionType); ok {
 		result := desugarFunctionTypeDesc(cx, fnType, cx.currentScope())
@@ -909,7 +878,7 @@ func walkTypeTestExpr(cx *functionContext, expr *ast.BLangTypeTestExpr) desugare
 		result := walkExpression(cx, expr.Expr)
 		expr.Expr = result.(ast.BLangExpression)
 	}
-	if fnType, ok := expr.Type.TypeDescriptor.(*ast.BLangFunctionType); ok {
+	if fnType, ok := expr.TestedType.TypeDescriptor.(*ast.BLangFunctionType); ok {
 		result := desugarFunctionTypeDesc(cx, fnType, cx.currentScope())
 		initStmts = append(initStmts, desugarLocalTypeDescDefaults(cx, result.functions)...)
 		for _, field := range result.recordFields {
@@ -979,23 +948,18 @@ func initFunctionSymbol(cx *functionContext, expr *ast.BLangNewExpression) (mode
 
 func walkMappingConstructorExpr(cx *functionContext, expr *ast.BLangMappingConstructorExpr) desugaredNode[ast.BLangActionOrExpression] {
 	for _, field := range expr.Fields {
-		kv := field.(*ast.BLangMappingKeyValueField)
-
-		if kv.Key.Kind != ast.MappingKeyComputed {
-			if varRef, ok := kv.Key.Expr.(*ast.BLangVarRef); ok {
-				name := varRef.VariableName.GetValue()
-				lit := &ast.BLangLiteral{
-					Value:         name,
-					OriginalValue: name,
-				}
-				lit.SetPosition(varRef.GetPosition())
-				lit.SetDeterminedType(semtypes.String)
-				kv.Key.Expr = lit
+		switch f := field.(type) {
+		case *ast.BLangMappingKeyValueField:
+			if f.Key.Kind == ast.MappingKeyComputed {
+				f.Key.Expr = walkExpression(cx, f.Key.Expr).(ast.BLangExpression)
 			}
-		}
 
-		result := walkExpression(cx, kv.ValueExpr)
-		kv.ValueExpr = result.(ast.BLangExpression)
+			result := walkExpression(cx, f.ValueExpr)
+			f.ValueExpr = result.(ast.BLangExpression)
+		case *ast.BLangMappingSpreadField:
+			result := walkExpression(cx, f.Expr)
+			f.Expr = result.(ast.BLangExpression)
+		}
 	}
 
 	return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
@@ -1005,12 +969,9 @@ func createOperandTempVar(cx *functionContext, ty semtypes.SemType, initExpr ast
 	name, symbol := cx.addDesugardSymbol(ty, model.SymbolKindVariable, pos)
 	varName := newIdentifier(name)
 	tempVar := &ast.BLangVariable{Name: varName}
-	tempVar.Name.SetDeterminedType(semtypes.Never)
-	tempVar.SetDeterminedType(semtypes.Never)
 	tempVar.SetInitialExpression(initExpr)
 	tempVar.SetSymbol(symbol)
 	varDef := &ast.BLangVariableDef{Var: tempVar}
-	varDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(varDef, pos)
 	return varName, symbol, append(initStmts, varDef)
 }
@@ -1018,7 +979,6 @@ func createOperandTempVar(cx *functionContext, ty semtypes.SemType, initExpr ast
 func createResultAssignment(resultVarName ast.IdentifierNode, resultSymbol model.SymbolRef, resultTy semtypes.SemType, valueExpr ast.BLangActionOrExpression, pos diagnostics.Location) *ast.BLangAssignment {
 	varRef := createVarRef(resultVarName, resultSymbol, resultTy)
 	assign := &ast.BLangAssignment{VarRef: varRef, Expr: valueExpr}
-	assign.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assign, pos)
 	return assign
 }
@@ -1027,13 +987,13 @@ func createErrorTypeTest(varName *ast.BLangIdentifier, symbol model.SymbolRef, t
 	ref := createVarRef(varName, symbol, ty)
 	setPositionIfMissing(ref, pos)
 	typeTest := ast.NewBLangTypeTestExpr(pos, ref, ast.TypeData{Type: semtypes.Error}, false)
-	typeTest.SetDeterminedType(semtypes.Boolean)
+	typeTest.Ty = semtypes.Boolean
 	return typeTest
 }
 
 func createVarRef(varName ast.IdentifierNode, symbol model.SymbolRef, ty semtypes.SemType) *ast.BLangVarRef {
 	ref := &ast.BLangVarRef{VariableName: varName}
 	ref.SetSymbol(symbol)
-	ref.SetDeterminedType(ty)
+	ref.Ty = ty
 	return ref
 }

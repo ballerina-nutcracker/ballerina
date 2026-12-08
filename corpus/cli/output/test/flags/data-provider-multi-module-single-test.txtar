@@ -1,0 +1,19 @@
+-- stdout --
+
+Running Tests
+
+	dataproviders
+	No tests found
+
+	dataproviders.module1
+		[pass] stringDataProviderMod1Test#1
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+-- stderr --
+-- exitcode --
+0

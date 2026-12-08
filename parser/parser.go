@@ -307,10 +307,7 @@ type ballerinaParser struct {
 }
 
 func newBallerinaParserFromTokenReader(tokenReader *tokenReader) ballerinaParser {
-	this := ballerinaParser{}
-	// Default field initializations
-
-	this.abstractParser = abstractParser{
+	this := ballerinaParser{
 		tokenReader:          tokenReader,
 		invalidNodeInfoStack: make([]invalidNodeInfo, 0),
 		insertedToken:        nil,
@@ -6782,6 +6779,7 @@ func (b *ballerinaParser) parseAnnotation() st.STNode {
 	if b.isPredeclaredIdentifier(b.peek().Kind()) {
 		annotReference = b.parseQualifiedIdentifier(common.PARSER_RULE_CONTEXT_ANNOT_REFERENCE)
 	} else {
+		atToken = st.AddDiagnostic(atToken, &common.ERROR_MISSING_ANNOTATION_NAME)
 		annotReference = st.CreateMissingToken(st.IDENTIFIER_TOKEN, nil)
 		annotReference = st.CreateSimpleNameReferenceNode(annotReference)
 	}
@@ -14771,6 +14769,8 @@ func (b *ballerinaParser) isSpecialMethodName(token st.STToken) bool {
 // GetSyntaxTree parses content into a syntax tree, attributing it to fileName
 // (used for diagnostics and the syntax tree's text document).
 func GetSyntaxTree(ctx *context.CompilerContext, fileName string, content string) (*st.SyntaxTree, error) {
+	span := ctx.StartNamedSpan("Parse", fileName)
+	defer span.End()
 	textDocument := text.TextDocumentFromText(content)
 	ctx.DiagnosticEnv().RegisterFile(fileName, textDocument)
 	reader := text.CharReaderFromText(content)

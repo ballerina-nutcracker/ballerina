@@ -75,7 +75,7 @@ main() -> nil{
   }
   bb6 {
     defaulted = %7;
-    %10 = defaulted is object { private int count; private function describe() returns string; public function init(string, int) returns nil|error; private string label }
+    %10 = defaulted is object { private int count; function describe() returns string; public function init(string, int) returns nil|error; private string label }
     %10 ? bb7 : bb10;
   }
   bb7 {
@@ -110,7 +110,7 @@ main() -> nil{
   }
   bb14 {
     named = %4;
-    %7 = named is object { private int count; private function describe() returns string; public function init(string, int) returns nil|error; private string label }
+    %7 = named is object { private int count; function describe() returns string; public function init(string, int) returns nil|error; private string label }
     %7 ? bb15 : bb18;
   }
   bb15 {
@@ -131,7 +131,7 @@ main() -> nil{
   bb19 {
     $desugar$2 = %0;
     %2 = ConstantLoad 1
-    %3 = unknown %2;
+    %3 = - %2;
     $desugar$3 = %3;
     %5 = newObject $anon/.:Counter
     %6 = %5.init($desugar$2,$desugar$3) -> bb20;

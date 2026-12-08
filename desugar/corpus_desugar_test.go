@@ -18,7 +18,6 @@ package desugar_test
 
 import (
 	"flag"
-	"fmt"
 	"sort"
 	"strings"
 	"testing"
@@ -77,6 +76,7 @@ func (v *walkTestVisitor) Visit(node ast.BLangNode) ast.Visitor {
 		return nil
 	case *ast.BLangVariable:
 		v.checkSymbolLocation(n)
+		v.checkSymbolType(n)
 	case *ast.BLangFunction:
 		name := n.Name.GetValue()
 		if name == "init" || name == desugar.StartFunctionName || name == desugar.GracefulStopFunctionName || name == desugar.ImmediateStopFunctionName {
@@ -98,6 +98,12 @@ func (v *walkTestVisitor) checkSymbolLocation(node ast.NodeWithSymbol) {
 	}
 }
 
+func (v *walkTestVisitor) checkSymbolType(node ast.NodeWithSymbol) {
+	if semtypes.IsZero(v.cx.SymbolType(node.Symbol())) {
+		v.t.Errorf("symbol with no type: %s", v.cx.GetSymbol(node.Symbol()).Name())
+	}
+}
+
 func testDesugar(t *testing.T, testCase test_util.TestCase) {
 	if test_util.IsUnsupported(testCase.InputPath) || test_util.MatchesSkip(testCase.InputPath, desugarSkipList) {
 		t.Skipf("Skipping desugar test for %s", testCase.InputPath)
@@ -110,7 +116,7 @@ func testDesugar(t *testing.T, testCase test_util.TestCase) {
 		}
 	}()
 
-	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), false)
+	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	cx := context.NewCompilerContext(env)
 	langlibs, err := testphases.LoadLanglibs(env, cx)
 	if err != nil {
@@ -124,7 +130,7 @@ func testDesugar(t *testing.T, testCase test_util.TestCase) {
 	}
 
 	// Serialize AST after desugaring
-	prettyPrinter := ast.PrettyPrinter{Fallback: prettyPrintFallback}
+	prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback}
 	actualAST := prettyPrinter.Print(result.Package)
 
 	// If update flag is set, update expected file
@@ -140,10 +146,8 @@ func testDesugar(t *testing.T, testCase test_util.TestCase) {
 
 	// The synthetic init function emits assignments in a topo order whose
 	// peer-statement order depends on Go's map iteration; commuting statements
-	// that share no dependency edge produces an equivalent program. Import
-	// declaration order can also vary. Compare these order-insensitive regions in
-	// canonical order so the test is stable regardless of frontend collection
-	// order.
+	// that share no dependency edge produces an equivalent program. Compare init
+	// bodies in canonical order so the test is stable regardless of that order.
 	if normalizeDesugaredAST(actualAST) != normalizeDesugaredAST(expectedAST) {
 		t.Errorf("Desugared AST mismatch for %s\nExpected file: %s\n%s",
 			testCase.InputPath, testCase.ExpectedPath, getDiff(expectedAST, actualAST))
@@ -235,29 +239,6 @@ func printSExp(e *sexp) string {
 	return "(" + strings.Join(parts, " ") + ")"
 }
 
-// canonicalisePackageImports sorts top-level import-package nodes by their
-// printed form while leaving every non-import package child in place.
-func canonicalisePackageImports(e *sexp) {
-	if e.isAtom || !isPackageSExp(e) {
-		return
-	}
-
-	imports := make([]*sexp, 0)
-	importSlots := make([]int, 0)
-	for i := 1; i < len(e.list); i++ {
-		if isImportPackageSExp(e.list[i]) {
-			imports = append(imports, e.list[i])
-			importSlots = append(importSlots, i)
-		}
-	}
-	sort.Slice(imports, func(i, j int) bool {
-		return printSExp(imports[i]) < printSExp(imports[j])
-	})
-	for i, slot := range importSlots {
-		e.list[slot] = imports[i]
-	}
-}
-
 // canonicaliseInitFnBodies finds every (function init () () (block-function-body ...))
 // node in the AST and sorts its block-function-body's child statements by
 // their printed form. The synthetic init function's assignments commute as
@@ -300,14 +281,6 @@ func isInitFnSExp(e *sexp) bool {
 	return true
 }
 
-func isPackageSExp(e *sexp) bool {
-	return !e.isAtom && len(e.list) > 0 && e.list[0].isAtom && e.list[0].atom == "package"
-}
-
-func isImportPackageSExp(e *sexp) bool {
-	return !e.isAtom && len(e.list) > 0 && e.list[0].isAtom && e.list[0].atom == "import-package"
-}
-
 func normalizeDesugaredAST(s string) string {
 	toks := tokenizeSExp(s)
 	if len(toks) == 0 {
@@ -317,70 +290,6 @@ func normalizeDesugaredAST(s string) string {
 	if !ok {
 		return s
 	}
-	canonicalisePackageImports(root)
-	canonicaliseGeneratedFns(root)
 	canonicaliseInitFnBodies(root)
 	return printSExp(root)
-}
-
-// canonicaliseGeneratedFns sorts the compiler-generated top level functions
-// ($default$N, $desugar$N and friends) among themselves. They are appended to
-// the package while ranging over maps keyed by symbol, so their relative order
-// varies between runs even though each function body is identical. Only the
-// slots already holding a generated function are rewritten, leaving the
-// user written functions where the frontend put them so a genuine reordering
-// of those still fails the comparison.
-func canonicaliseGeneratedFns(e *sexp) {
-	if e.isAtom || !isPackageSExp(e) {
-		return
-	}
-
-	generated := make([]*sexp, 0)
-	slots := make([]int, 0)
-	for i := 1; i < len(e.list); i++ {
-		if isGeneratedFnSExp(e.list[i]) {
-			generated = append(generated, e.list[i])
-			slots = append(slots, i)
-		}
-	}
-	sort.Slice(generated, func(i, j int) bool {
-		return printSExp(generated[i]) < printSExp(generated[j])
-	})
-	for i, slot := range slots {
-		e.list[slot] = generated[i]
-	}
-}
-
-// isGeneratedFnSExp reports whether e is a function whose name is in the "$"
-// prefixed namespace the compiler reserves for the names it synthesises.
-func isGeneratedFnSExp(e *sexp) bool {
-	if e.isAtom || len(e.list) < 2 {
-		return false
-	}
-	if !e.list[0].isAtom || e.list[0].atom != "function" {
-		return false
-	}
-	return e.list[1].isAtom && strings.HasPrefix(e.list[1].atom, "$")
-}
-
-// prettyPrintFallback handles desugar-introduced AST nodes when serializing a
-// desugared package via ast.PrettyPrinter. Wire it in by setting
-// PrettyPrinter.Fallback to this function.
-func prettyPrintFallback(p *ast.PrettyPrinter, node ast.BLangNode) {
-	switch n := node.(type) {
-	case *desugar.BLangServiceInit:
-		p.StartNode()
-		p.PrintString("service-init")
-		p.EndNode()
-	case *desugar.BLangExpressionThunk:
-		p.StartNode()
-		p.PrintString("expression-thunk")
-		for _, stmt := range n.InitStmts {
-			p.PrintInner(stmt.(ast.BLangNode))
-		}
-		p.PrintInner(n.Expr)
-		p.EndNode()
-	default:
-		panic(fmt.Sprintf("desugar pretty printer: unsupported node %T", n)) //nolint:forbidigo // Fail when the test printer misses a desugar-owned node.
-	}
 }

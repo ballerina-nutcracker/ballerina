@@ -57,7 +57,7 @@ func (d *Document) Module() *Module {
 // SyntaxTree returns the parsed syntax tree for this document.
 // The syntax tree is lazily parsed and cached.
 func (d *Document) SyntaxTree() *st.SyntaxTree {
-	return d.documentCtx.parseWithStats(d.module.moduleCtx.compilerCtx)
+	return d.documentCtx.parse(d.module.moduleCtx.compilerCtx)
 }
 
 // TextDocument returns the text document representation.
@@ -109,7 +109,8 @@ func (dm *DocumentModifier) Apply() *Document {
 	disableSyntaxTree := dm.oldModule.Project().BuildOptions().CompilationOptions().DisableSyntaxTree()
 
 	// Create new documentContext with the updated config
-	newDocContext := newDocumentContext(newDocConfig, disableSyntaxTree, buildDiagKeyPrefix(dm.oldModule.Project(), dm.oldModule.Descriptor()))
+	isTest := dm.oldModule.moduleCtx.isTestDocument(dm.documentID)
+	newDocContext := newDocumentContext(newDocConfig, disableSyntaxTree, buildDiagKeyPrefix(dm.oldModule.Project(), dm.oldModule.Descriptor(), isTest))
 
 	// Update the module with the new document context
 	// This triggers module modification which cascades to package

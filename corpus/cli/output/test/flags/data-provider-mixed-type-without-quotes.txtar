@@ -1,0 +1,20 @@
+-- stdout --
+
+Running Tests
+
+	dataproviders
+		[pass] testFunction1#CaseNew1
+		[pass] testFunction1#CaseNew2
+
+
+		2 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	dataproviders.module1
+	No tests found
+-- stderr --
+-- exitcode --
+0

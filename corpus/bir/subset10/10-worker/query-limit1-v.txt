@@ -1,0 +1,620 @@
+module $anon.. v 0.0.0;
+observe(future<int>) -> int{
+  bb0 {
+    %3 = f is future<int>
+    %3 ? bb1 : bb2;
+  }
+  bb1 {
+    %4 = ConstantLoad 1
+    %2 = %4;
+    GOTO bb3;
+  }
+  bb2 {
+    %5 = ConstantLoad 2
+    %2 = %5;
+    GOTO bb3;
+  }
+  bb3 {
+    %0 = %2;
+    return;
+  }
+}
+limitAfterFrom() -> nil{
+  bb0 {
+    %1 = createLatch() -> bb1;
+  }
+  bb1 {
+    $desugar$0 = %1;
+    %4 = closure_fp $anon/.:$worker:limitAfterFrom:w
+    $desugar$2 = %4;
+    %6 = start $desugar$2() isolated=false -> bb2;
+  }
+  bb2 {
+    $desugar$1 = %6;
+    %7 = openLatch($desugar$0) -> bb3;
+  }
+  bb3 {
+    %8 = ConstantLoad 0
+    $desugar$8 = %8;
+    %10 = ConstantLoad 0
+    %11 = newArray list[%10]{}
+    $desugar$3 = %11;
+    %14 = ConstantLoad 10
+    %15 = ConstantLoad 20
+    %16 = ConstantLoad 30
+    %17 = ConstantLoad 3
+    %18 = newArray [int, int, int, never...][%17]{%14, %15, %16}
+    $desugar$4 = %18;
+    %20 = length($desugar$4) -> bb4;
+  }
+  bb4 {
+    $desugar$5 = %20;
+    %22 = observe($desugar$1) -> bb5;
+  }
+  bb5 {
+    $desugar$6 = %22;
+    %25 = $desugar$6;
+    %26 = ConstantLoad 0
+    %27 = %26;
+    %24 = < %25 %27;
+    %24 ? bb6 : bb7;
+  }
+  bb6 {
+    PushScopeFrame 2
+    %0 = ConstantLoad limit cannot be negative
+    %1 = newError error(%0)
+    (1, %28) = %1;
+    PopScopeFrame
+    panic %28;
+  }
+  bb7 {
+    %29 = ConstantLoad 0
+    $desugar$7 = %29;
+    %33 = $desugar$8;
+    %34 = ConstantLoad 0
+    %35 = %34;
+    %32 = == %33 %35;
+    %31 = %32;
+    %32 ? bb8 : bb9;
+  }
+  bb8 {
+    %37 = $desugar$6;
+    %38 = ConstantLoad 0
+    %39 = %38;
+    %36 = == %37 %39;
+    %31 = %36;
+    GOTO bb9;
+  }
+  bb9 {
+    %31 ? bb10 : bb11;
+  }
+  bb10 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (1, $desugar$8) = %0;
+    PopScopeFrame
+    GOTO bb11;
+  }
+  bb11 {
+    %40 = ConstantLoad 0
+    $desugar$9 = %40;
+    GOTO bb12;
+  }
+  bb12 {
+    %44 = $desugar$9;
+    %45 = $desugar$5;
+    %43 = < %44 %45;
+    %42 = %43;
+    %43 ? bb13 : bb14;
+  }
+  bb13 {
+    %47 = $desugar$8;
+    %48 = ConstantLoad 0
+    %49 = %48;
+    %46 = == %47 %49;
+    %42 = %46;
+    GOTO bb14;
+  }
+  bb14 {
+    %42 ? bb15 : bb16;
+  }
+  bb15 {
+    PushScopeFrame 8
+    %0 = (1, $desugar$4)[(1, $desugar$9)];
+    (1, i) = %0;
+    %2 = (1, $desugar$7);
+    %3 = (1, $desugar$6);
+    %1 = < %2 %3;
+    %1 ? bb17 : bb23;
+  }
+  bb16 {
+    r = $desugar$3;
+    %51 = println(r) -> bb24;
+  }
+  bb17 {
+    PushScopeFrame 14
+    %1 = (2, $desugar$7);
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %0 = + %1 %3;
+    (2, $desugar$7) = %0;
+    %4 = (2, i);
+    %5 = push((2, $desugar$3),%4) -> bb18;
+  }
+  bb18 {
+    %8 = (2, $desugar$8);
+    %9 = ConstantLoad 0
+    %10 = %9;
+    %7 = == %8 %10;
+    %6 = %7;
+    %7 ? bb19 : bb20;
+  }
+  bb19 {
+    %12 = (2, $desugar$7);
+    %13 = (2, $desugar$6);
+    %11 = >= %12 %13;
+    %6 = %11;
+    GOTO bb20;
+  }
+  bb20 {
+    %6 ? bb21 : bb22;
+  }
+  bb21 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (3, $desugar$8) = %0;
+    PopScopeFrame
+    GOTO bb22;
+  }
+  bb22 {
+    PopScopeFrame
+    GOTO bb23;
+  }
+  bb23 {
+    %5 = (1, $desugar$9);
+    %6 = ConstantLoad 1
+    %7 = %6;
+    %4 = + %5 %7;
+    (1, $desugar$9) = %4;
+    PopScopeFrame
+    GOTO bb12;
+  }
+  bb24 {
+    return;
+  }
+}
+limitAfterJoin() -> nil{
+  bb0 {
+    %1 = createLatch() -> bb1;
+  }
+  bb1 {
+    $desugar$0 = %1;
+    %4 = closure_fp $anon/.:$worker:limitAfterJoin:w
+    $desugar$2 = %4;
+    %6 = start $desugar$2() isolated=false -> bb2;
+  }
+  bb2 {
+    $desugar$1 = %6;
+    %7 = openLatch($desugar$0) -> bb3;
+  }
+  bb3 {
+    %8 = ConstantLoad 0
+    $desugar$12 = %8;
+    %10 = ConstantLoad 0
+    %11 = newArray list[%10]{}
+    $desugar$3 = %11;
+    %14 = ConstantLoad 1
+    %15 = ConstantLoad 2
+    %16 = ConstantLoad 3
+    %17 = ConstantLoad 3
+    %18 = newArray [int, int, int, never...][%17]{%14, %15, %16}
+    $desugar$4 = %18;
+    %20 = length($desugar$4) -> bb4;
+  }
+  bb4 {
+    $desugar$5 = %20;
+    %23 = ConstantLoad 0
+    %24 = newArray list[%23]{}
+    $desugar$6 = %24;
+    %26 = ConstantLoad 1
+    %27 = ConstantLoad 2
+    %28 = ConstantLoad 3
+    %29 = ConstantLoad 3
+    %30 = newArray [int, int, int, never...][%29]{%26, %27, %28}
+    $desugar$7 = %30;
+    %32 = length($desugar$7) -> bb5;
+  }
+  bb5 {
+    $desugar$8 = %32;
+    %34 = ConstantLoad 0
+    $desugar$9 = %34;
+    GOTO bb6;
+  }
+  bb6 {
+    %37 = $desugar$9;
+    %38 = $desugar$8;
+    %36 = < %37 %38;
+    %36 ? bb7 : bb8;
+  }
+  bb7 {
+    PushScopeFrame 8
+    %0 = (1, $desugar$7)[(1, $desugar$9)];
+    (1, j) = %0;
+    %1 = ConstantLoad 2
+    %2 = newArray list[%1]{(1, j), (1, j)}
+    %3 = push((1, $desugar$6),%2) -> bb9;
+  }
+  bb8 {
+    %39 = observe($desugar$1) -> bb10;
+  }
+  bb9 {
+    %5 = (1, $desugar$9);
+    %6 = ConstantLoad 1
+    %7 = %6;
+    %4 = + %5 %7;
+    (1, $desugar$9) = %4;
+    PopScopeFrame
+    GOTO bb6;
+  }
+  bb10 {
+    $desugar$10 = %39;
+    %42 = $desugar$10;
+    %43 = ConstantLoad 0
+    %44 = %43;
+    %41 = < %42 %44;
+    %41 ? bb11 : bb12;
+  }
+  bb11 {
+    PushScopeFrame 2
+    %0 = ConstantLoad limit cannot be negative
+    %1 = newError error(%0)
+    (1, %45) = %1;
+    PopScopeFrame
+    panic %45;
+  }
+  bb12 {
+    %46 = ConstantLoad 0
+    $desugar$11 = %46;
+    %50 = $desugar$12;
+    %51 = ConstantLoad 0
+    %52 = %51;
+    %49 = == %50 %52;
+    %48 = %49;
+    %49 ? bb13 : bb14;
+  }
+  bb13 {
+    %54 = $desugar$10;
+    %55 = ConstantLoad 0
+    %56 = %55;
+    %53 = == %54 %56;
+    %48 = %53;
+    GOTO bb14;
+  }
+  bb14 {
+    %48 ? bb15 : bb16;
+  }
+  bb15 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (1, $desugar$12) = %0;
+    PopScopeFrame
+    GOTO bb16;
+  }
+  bb16 {
+    %57 = ConstantLoad 0
+    $desugar$16 = %57;
+    GOTO bb17;
+  }
+  bb17 {
+    %61 = $desugar$16;
+    %62 = $desugar$5;
+    %60 = < %61 %62;
+    %59 = %60;
+    %60 ? bb18 : bb19;
+  }
+  bb18 {
+    %64 = $desugar$12;
+    %65 = ConstantLoad 0
+    %66 = %65;
+    %63 = == %64 %66;
+    %59 = %63;
+    GOTO bb19;
+  }
+  bb19 {
+    %59 ? bb20 : bb21;
+  }
+  bb20 {
+    PushScopeFrame 16
+    %0 = (1, $desugar$4)[(1, $desugar$16)];
+    (1, i) = %0;
+    $desugar$13 = (1, i);
+    %2 = ConstantLoad 0
+    $desugar$14 = %2;
+    GOTO bb22;
+  }
+  bb21 {
+    r = $desugar$3;
+    %68 = println(r) -> bb38;
+  }
+  bb22 {
+    %6 = $desugar$14;
+    %7 = (1, $desugar$8);
+    %5 = < %6 %7;
+    %4 = %5;
+    %5 ? bb23 : bb24;
+  }
+  bb23 {
+    %9 = (1, $desugar$12);
+    %10 = ConstantLoad 0
+    %11 = %10;
+    %8 = == %9 %11;
+    %4 = %8;
+    GOTO bb24;
+  }
+  bb24 {
+    %4 ? bb25 : bb26;
+  }
+  bb25 {
+    PushScopeFrame 13
+    %0 = (2, $desugar$6)[(1, $desugar$14)];
+    $desugar$15 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$15[%3];
+    (2, j) = %2;
+    %5 = (1, $desugar$13);
+    %7 = ConstantLoad 1
+    %6 = $desugar$15[%7];
+    %8 = %6;
+    %4 = == %5 %8;
+    %4 ? bb27 : bb37;
+  }
+  bb26 {
+    %13 = (1, $desugar$16);
+    %14 = ConstantLoad 1
+    %15 = %14;
+    %12 = + %13 %15;
+    (1, $desugar$16) = %12;
+    PopScopeFrame
+    GOTO bb17;
+  }
+  bb27 {
+    PushScopeFrame 4
+    %1 = (3, i);
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %0 = > %1 %3;
+    %0 ? bb28 : bb36;
+  }
+  bb28 {
+    PushScopeFrame 3
+    %1 = (4, $desugar$11);
+    %2 = (4, $desugar$10);
+    %0 = < %1 %2;
+    %0 ? bb29 : bb35;
+  }
+  bb29 {
+    PushScopeFrame 14
+    %1 = (5, $desugar$11);
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %0 = + %1 %3;
+    (5, $desugar$11) = %0;
+    %4 = (5, i);
+    %5 = push((5, $desugar$3),%4) -> bb30;
+  }
+  bb30 {
+    %8 = (5, $desugar$12);
+    %9 = ConstantLoad 0
+    %10 = %9;
+    %7 = == %8 %10;
+    %6 = %7;
+    %7 ? bb31 : bb32;
+  }
+  bb31 {
+    %12 = (5, $desugar$11);
+    %13 = (5, $desugar$10);
+    %11 = >= %12 %13;
+    %6 = %11;
+    GOTO bb32;
+  }
+  bb32 {
+    %6 ? bb33 : bb34;
+  }
+  bb33 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (6, $desugar$12) = %0;
+    PopScopeFrame
+    GOTO bb34;
+  }
+  bb34 {
+    PopScopeFrame
+    GOTO bb35;
+  }
+  bb35 {
+    PopScopeFrame
+    GOTO bb36;
+  }
+  bb36 {
+    PopScopeFrame
+    GOTO bb37;
+  }
+  bb37 {
+    %10 = (1, $desugar$14);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$14) = %9;
+    PopScopeFrame
+    GOTO bb22;
+  }
+  bb38 {
+    return;
+  }
+}
+inCollect() -> nil{
+  bb0 {
+    %1 = createLatch() -> bb1;
+  }
+  bb1 {
+    $desugar$0 = %1;
+    %4 = closure_fp $anon/.:$worker:inCollect:w
+    $desugar$2 = %4;
+    %6 = start $desugar$2() isolated=false -> bb2;
+  }
+  bb2 {
+    $desugar$1 = %6;
+    %7 = openLatch($desugar$0) -> bb3;
+  }
+  bb3 {
+    %8 = ConstantLoad <nil>
+    $desugar$3 = %8;
+    %10 = ConstantLoad 0
+    %11 = newArray list[%10]{}
+    $desugar$4 = %11;
+    %14 = ConstantLoad 1
+    %15 = ConstantLoad 2
+    %16 = ConstantLoad 3
+    %17 = ConstantLoad 3
+    %18 = newArray [int, int, int, never...][%17]{%14, %15, %16}
+    $desugar$5 = %18;
+    %20 = length($desugar$5) -> bb4;
+  }
+  bb4 {
+    $desugar$6 = %20;
+    %22 = ConstantLoad 0
+    $desugar$7 = %22;
+    GOTO bb5;
+  }
+  bb5 {
+    %25 = $desugar$7;
+    %26 = $desugar$6;
+    %24 = < %25 %26;
+    %24 ? bb6 : bb7;
+  }
+  bb6 {
+    PushScopeFrame 8
+    %0 = (1, $desugar$5)[(1, $desugar$7)];
+    (1, i) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, i)}
+    %3 = push((1, $desugar$4),%2) -> bb8;
+  }
+  bb7 {
+    %27 = ConstantLoad 1
+    %28 = %27;
+    %29 = ConstantLoad false
+    %30 = ConstantLoad 1
+    %31 = newArray list[%30]{%29}
+    %32 = queryCollect($desugar$4,%28,%31) -> bb9;
+  }
+  bb8 {
+    %5 = (1, $desugar$7);
+    %6 = ConstantLoad 1
+    %7 = %6;
+    %4 = + %5 %7;
+    (1, $desugar$7) = %4;
+    PopScopeFrame
+    GOTO bb5;
+  }
+  bb9 {
+    $desugar$8 = %32;
+    %35 = ConstantLoad 0
+    %34 = $desugar$8[%35];
+    i = %34;
+    %37 = ConstantLoad 0
+    %38 = newArray [int...][%37]{}
+    $desugar$9 = %38;
+    $desugar$10 = i;
+    %41 = length($desugar$10) -> bb10;
+  }
+  bb10 {
+    $desugar$11 = %41;
+    %43 = ConstantLoad 0
+    $desugar$12 = %43;
+    GOTO bb11;
+  }
+  bb11 {
+    %46 = $desugar$12;
+    %47 = $desugar$11;
+    %45 = < %46 %47;
+    %45 ? bb12 : bb13;
+  }
+  bb12 {
+    PushScopeFrame 7
+    %0 = (1, $desugar$10)[(1, $desugar$12)];
+    %1 = %0;
+    %2 = push((1, $desugar$9),%1) -> bb14;
+  }
+  bb13 {
+    %48 = length($desugar$9) -> bb15;
+  }
+  bb14 {
+    %4 = (1, $desugar$12);
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %3 = + %4 %6;
+    (1, $desugar$12) = %3;
+    PopScopeFrame
+    GOTO bb11;
+  }
+  bb15 {
+    %49 = %48;
+    %50 = observe($desugar$1) -> bb16;
+  }
+  bb16 {
+    %51 = %50;
+    %36 = + %49 %51;
+    $desugar$3 = %36;
+    total = $desugar$3;
+    %53 = total;
+    %54 = println(%53) -> bb17;
+  }
+  bb17 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = limitAfterFrom() -> bb1;
+  }
+  bb1 {
+    %2 = limitAfterJoin() -> bb2;
+  }
+  bb2 {
+    %3 = inCollect() -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}
+$worker:inCollect:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = ConstantLoad 1
+    %0 = %2;
+    return;
+  }
+}
+$worker:limitAfterFrom:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = ConstantLoad 1
+    %0 = %2;
+    return;
+  }
+}
+$worker:limitAfterJoin:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = ConstantLoad 1
+    %0 = %2;
+    return;
+  }
+}

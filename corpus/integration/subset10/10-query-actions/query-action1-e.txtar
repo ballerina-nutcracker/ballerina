@@ -1,6 +1,6 @@
 -- stdout --
 -- stderr --
-error[SEMANTIC_ERROR]: cannot assign to constant
+error[SEMANTIC_ERROR]: cannot assign a value to final variable 'x'
   --> query-action1-e.bal:21:13
    |
 21 |             x = 4; // @error

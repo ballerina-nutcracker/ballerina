@@ -35,10 +35,12 @@ type Function struct {
 	ParentFrame any // *exec.Frame at runtime, nil for non-closures
 }
 
-// TypeDesc is the runtime representation of a typedesc value: the semtype it
-// denotes together with the runtime-visible annotations of that type.
+// TypeDesc is the runtime representation of a typedesc value: the type it
+// describes together with the runtime-visible annotations of that type.
 type TypeDesc struct {
+	// Type is the type of the typedesc value itself, typedesc<constraint>.
 	Type        semtypes.SemType
+	constraint  semtypes.SemType
 	Annotations AnnotationValues
 	// FieldAnnotations holds the runtime-visible annotations attached to the
 	// individual fields of a record type, keyed by field name. Fields without
@@ -46,15 +48,16 @@ type TypeDesc struct {
 	FieldAnnotations FieldAnnotationValues
 }
 
-// NewTypeDesc returns a fully initialized TypeDesc.
-func NewTypeDesc(ty semtypes.SemType, annotations AnnotationValues) *TypeDesc {
-	return NewTypeDescWithFieldAnnotations(ty, annotations, nil)
+// NewTypeDesc returns a fully initialized TypeDesc describing constraint.
+func NewTypeDesc(env semtypes.Env, constraint semtypes.SemType, annotations AnnotationValues) *TypeDesc {
+	return NewTypeDescWithFieldAnnotations(env, constraint, annotations, nil)
 }
 
-// NewTypeDescWithFieldAnnotations returns a fully initialized TypeDesc carrying
-// per-record-field annotations.
+// NewTypeDescWithFieldAnnotations returns a fully initialized TypeDesc
+// describing constraint and carrying per-record-field annotations.
 func NewTypeDescWithFieldAnnotations(
-	ty semtypes.SemType,
+	env semtypes.Env,
+	constraint semtypes.SemType,
 	annotations AnnotationValues,
 	fieldAnnotations FieldAnnotationValues,
 ) *TypeDesc {
@@ -65,10 +68,16 @@ func NewTypeDescWithFieldAnnotations(
 		fieldAnnotations = NewFieldAnnotationValues()
 	}
 	return &TypeDesc{
-		Type:             ty,
+		Type:             semtypes.TypedescContaining(env, constraint),
+		constraint:       constraint,
 		Annotations:      annotations,
 		FieldAnnotations: fieldAnnotations,
 	}
+}
+
+// Constraint returns the type this typedesc value describes.
+func (td *TypeDesc) Constraint() semtypes.SemType {
+	return td.constraint
 }
 
 // FillerFactory produces a fresh filler value each time it is invoked.
@@ -103,12 +112,12 @@ func fillerFactoryFromDesc(cx semtypes.Context, f semtypes.Filler) (FillerFactor
 	case semtypes.MappingFiller:
 		ty := f.Type
 		atomic := f.Atomic
-		readonly := semtypes.IsSubtype(cx, ty, semtypes.ValReadonly)
+		readonly := f.Readonly
 		return func() BalValue { return NewMap(ty, atomic, readonly, nil) }, true
 	case semtypes.ListFiller:
 		return listFillerFactory(cx, f)
 	case semtypes.XMLFiller:
-		return func() BalValue { return &XMLText{} }, true
+		return func() BalValue { return NewXMLText("") }, true
 	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.TableFiller:
 		return nil, false
 	default:
@@ -127,7 +136,7 @@ func listFillerFactory(cx semtypes.Context, f semtypes.ListFiller) (FillerFactor
 	}
 	ty := f.Type
 	atomic := f.Atomic
-	readonly := semtypes.IsSubtype(cx, ty, semtypes.ValReadonly)
+	readonly := f.Readonly
 	restType := f.Atomic.Rest()
 	// Resolve the rest filler factory lazily so that recursive types (e.g.
 	// `type A A[]`) do not blow the stack while building the factory graph.
@@ -180,7 +189,7 @@ func SemTypeForValue(v BalValue) semtypes.SemType {
 	case XMLValue:
 		return v.Type()
 	case *TypeDesc:
-		return semtypes.Typedesc
+		return v.Type
 	default:
 		return semtypes.Any
 	}
@@ -236,7 +245,8 @@ func toString(v BalValue, visited map[uintptr]bool, isDirect bool) string {
 // BalString renders v in Ballerina's expression style, as used by
 // lang.value:toBalString: unlike String, strings are quoted at every level
 // (including the top), nil renders as "()" rather than the empty string,
-// decimals carry a trailing "d", and non-finite floats carry a "float:" prefix.
+// decimals carry a trailing "d", and non-finite floats are written as
+// float:NaN, float:Infinity and -float:Infinity.
 func BalString(v BalValue, visited map[uintptr]bool) string {
 	switch t := v.(type) {
 	case nil:
@@ -248,8 +258,10 @@ func BalString(v BalValue, visited map[uintptr]bool) string {
 	case float64:
 		formatted := FormatFloat(t)
 		switch formatted {
-		case "NaN", "Infinity", "-Infinity":
+		case "NaN", "Infinity":
 			return "float:" + formatted
+		case "-Infinity":
+			return "-float:Infinity"
 		default:
 			return formatted
 		}

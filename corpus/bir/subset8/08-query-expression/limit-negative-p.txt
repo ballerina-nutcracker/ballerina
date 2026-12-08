@@ -18,7 +18,7 @@ main() -> nil{
   bb1 {
     $desugar$2 = %14;
     %16 = ConstantLoad 1
-    %17 = unknown %16;
+    %17 = - %16;
     $desugar$3 = %17;
     %20 = $desugar$3;
     %21 = ConstantLoad 0

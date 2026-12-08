@@ -44,6 +44,7 @@ const (
 type BType interface {
 	BLangNode
 	TypeDescriptor
+	NodeWithType
 	SetTypeData(ty TypeData)
 	GetTypeData() TypeData
 	bTypeGetName() model.Name
@@ -100,12 +101,22 @@ type (
 	BField struct {
 		// TODO: think how to align this with BLangMemberTypeDesc. Ideally this should be an inclusion on that
 		bLangNodeBase
+		captureOwnerBase
 		bFieldAnnotationBase
-		Name         model.Name
-		Type         BType
-		flags        model.Flag
-		DefaultExpr  BLangExpression
-		DefaultFnRef model.SymbolRef
+		Name    model.Name
+		Type    BType
+		Default *BFieldDefault
+		flags   model.Flag
+	}
+
+	// BFieldDefault holds a record field's default expression together with the function
+	// symbol and scope of the closure desugar generates to evaluate it. FnRef and FnScope are
+	// allocated during symbol resolution so desugar, which runs concurrently, does not have
+	// to allocate symbol spaces. See model.DefaultableParam for the equivalent on parameters.
+	BFieldDefault struct {
+		Expr    BLangExpression
+		FnRef   model.SymbolRef
+		FnScope model.Scope
 	}
 
 	bObjectFieldBase struct {
@@ -133,6 +144,7 @@ type (
 		Inclusions         []model.SymbolRef      // This needs to be symbol because it could be a class definition as well
 		InclusionPositions []diagnostics.Location // Positions of each inclusion, parallel to Inclusions
 		members            map[string]ObjectMember
+		BadMembers         []*BLangBadTopLevelNode
 		Definition         semtypes.Definition
 		Isolated           bool
 		NetworkQuals       ObjectNetworkQuals
@@ -162,14 +174,15 @@ type (
 
 	BLangConstrainedType struct {
 		bLangTypeBase
-		Type       TypeData
+		BaseType   TypeData
 		Constraint TypeData
 		Definition semtypes.Definition
 	}
 
 	BLangStreamType struct {
 		bLangTypeBase
-		ValueType      TypeData
+		ValueType TypeData
+		// TypeDescriptor is nil when the completion type is omitted, which means ()
 		CompletionType TypeData
 		Definition     semtypes.Definition
 	}
@@ -192,10 +205,11 @@ type (
 	BLangRecordType struct {
 		bLangTypeBase
 		bStructureTypeBase
-		Inclusions []model.SymbolRef
-		Definition semtypes.Definition
-		RestType   BType
-		IsOpen     bool
+		Inclusions         []model.SymbolRef
+		InclusionPositions []diagnostics.Location // Positions of each inclusion, parallel to Inclusions
+		Definition         semtypes.Definition
+		RestType           BType
+		IsOpen             bool
 	}
 
 	BLangFunctionType struct {
@@ -210,6 +224,7 @@ type (
 
 	BLangFunctionTypeParam struct {
 		bLangNodeBase
+		captureOwnerBase
 		Name                IdentifierNode
 		TypeDesc            BType
 		InitExpr            BLangExpression
@@ -364,8 +379,9 @@ func (b *bObjectFieldBase) IsReadonly() bool {
 
 func NewBObjectField(pos Location, name string, ty BType, isPublic bool) *BObjectField {
 	field := &BObjectField{
-		bObjectFieldBase: bObjectFieldBase{bLangNodeBase: bLangNodeBase{pos: pos}, name: name},
-		Ty:               ty,
+		pos:  pos,
+		name: name,
+		Ty:   ty,
 	}
 	if isPublic {
 		field.flags |= model.FlagPublic
@@ -379,9 +395,10 @@ func (b *BObjectField) MemberKind() ObjectMemberKind {
 
 func NewBMethodDecl(pos Location, name string, kind ObjectMemberKind, isPublic bool, functionFlags model.Flag) *BMethodDecl {
 	method := &BMethodDecl{
-		bObjectFieldBase:  bObjectFieldBase{bLangNodeBase: bLangNodeBase{pos: pos}, name: name},
-		BLangFunctionType: BLangFunctionType{bLangTypeBase: bLangTypeBase{flags: functionFlags}},
-		memberKind:        kind,
+		pos:           pos,
+		name:          name,
+		bLangTypeBase: bLangTypeBase{flags: functionFlags},
+		memberKind:    kind,
 	}
 	if isPublic {
 		method.flags |= model.FlagPublic
@@ -405,6 +422,10 @@ func (b *bLangTypeBase) GetTypeData() TypeData {
 	return b.ty
 }
 
+func (b *bLangTypeBase) Type() semtypes.SemType {
+	return b.ty.Type
+}
+
 func (b *bLangTypeBase) SetTypeData(ty TypeData) {
 	b.ty = ty
 }
@@ -426,27 +447,31 @@ func (b *bLangTypeBase) bTypeSetFlags(flags model.Flag) {
 }
 
 func NewBField(pos Location, name model.Name, ty BType, defaultExpr BLangExpression, flags model.Flag) BField {
+	var def *BFieldDefault
+	if defaultExpr != nil {
+		def = &BFieldDefault{Expr: defaultExpr}
+	}
 	return BField{
-		bLangNodeBase: bLangNodeBase{pos: pos},
-		Name:          name,
-		Type:          ty,
-		flags:         flags,
-		DefaultExpr:   defaultExpr,
+		pos:     pos,
+		Name:    name,
+		Type:    ty,
+		flags:   flags,
+		Default: def,
 	}
 }
 
 func NewBLangUnionTypeNode(pos Location, lhs, rhs TypeData) *BLangUnionTypeNode {
-	return &BLangUnionTypeNode{bLangTypeBase: bLangTypeBase{bLangNodeBase: bLangNodeBase{pos: pos}}, lhs: lhs, rhs: rhs}
+	return &BLangUnionTypeNode{pos: pos, lhs: lhs, rhs: rhs}
 }
 
 func NewBLangIntersectionTypeNode(pos Location, lhs, rhs TypeData) *BLangIntersectionTypeNode {
-	return &BLangIntersectionTypeNode{bLangTypeBase: bLangTypeBase{bLangNodeBase: bLangNodeBase{pos: pos}}, lhs: lhs, rhs: rhs}
+	return &BLangIntersectionTypeNode{pos: pos, lhs: lhs, rhs: rhs}
 }
 
 func NewBLangErrorTypeNode(pos Location, detailType TypeData, distinct bool) *BLangErrorTypeNode {
 	node := &BLangErrorTypeNode{
-		bLangTypeBase: bLangTypeBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		DetailType:    detailType,
+		pos:        pos,
+		DetailType: detailType,
 	}
 	if distinct {
 		node.flags |= model.FlagDistinct
@@ -494,7 +519,8 @@ func (b *BLangErrorTypeNode) IsDistinct() bool {
 
 func NewBLangFunctionType(pos Location, requiredParams []*BLangFunctionTypeParam, restParam *BLangFunctionTypeParam, returnType BType, paramListPos Location, flags model.Flag) *BLangFunctionType {
 	return &BLangFunctionType{
-		bLangTypeBase:        bLangTypeBase{bLangNodeBase: bLangNodeBase{pos: pos}, flags: flags},
+		pos:                  pos,
+		flags:                flags,
 		RequiredParams:       requiredParams,
 		RestParam:            restParam,
 		ReturnTypeDescriptor: returnType,
@@ -543,7 +569,7 @@ func (b *BLangFunctionType) IsTransactional() bool {
 }
 
 func (b *BLangConstrainedType) GetType() TypeData {
-	return b.Type
+	return b.BaseType
 }
 
 func (b *BLangConstrainedType) GetConstraint() TypeData {
@@ -554,13 +580,13 @@ func (b *BLangConstrainedType) GetConstraint() TypeData {
 // before the type parameter), e.g. TypeKindMap for `map<T>` or
 // TypeKindTypeDesc for `typedesc<T>`.
 func (b *BLangConstrainedType) ConstraintKind() TypeKind {
-	switch t := b.Type.TypeDescriptor.(type) {
+	switch t := b.BaseType.TypeDescriptor.(type) {
 	case *BLangBuiltInRefTypeNode:
 		return t.TypeKind
 	case *BLangValueType:
 		return t.TypeKind
 	}
-	panic("BLangConstrainedType.Type has unexpected type descriptor")
+	panic("BLangConstrainedType.BaseType has unexpected type descriptor")
 }
 
 func NewBLangStreamType(valueType, completionType TypeData) *BLangStreamType {
@@ -684,8 +710,8 @@ func (b *BLangRecordType) GetFields() iter.Seq2[string, *BField] {
 
 func NewBLangObjectType(pos Location) *BLangObjectType {
 	return &BLangObjectType{
-		bLangTypeBase: bLangTypeBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		members:       make(map[string]ObjectMember),
+		pos:     pos,
+		members: make(map[string]ObjectMember),
 	}
 }
 

@@ -1,0 +1,26 @@
+-- stdout --
+
+Running Tests
+
+	sourcelessmods.module1
+		[pass] test1
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	sourcelessmods.module2
+		[pass] test2
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+-- stderr --
+-- exitcode --
+0

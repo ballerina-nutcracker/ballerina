@@ -130,6 +130,7 @@ type CompilationOptions struct {
 	dumpBIR                       optionalBool
 	dumpBIRFile                   optionalBool
 	dumpCFG                       optionalBool
+	dumpDesugaredAST              optionalBool
 	dumpGraph                     optionalBool
 	dumpRawGraphs                 optionalBool
 	dumpTokens                    optionalBool
@@ -145,7 +146,7 @@ type CompilationOptions struct {
 	remoteManagement              optionalBool
 	optimizeDependencyCompilation optionalBool
 	traceRecovery                 optionalBool
-	stats                         optionalBool
+	generateCode                  optionalBool
 	cloud                         *string
 	dumpCFGFormat                 CFGFormat
 	lockingMode                   PackageLockingMode
@@ -194,6 +195,11 @@ func (c CompilationOptions) DumpBIRFile() bool {
 // DumpCFG returns whether CFG dumping is enabled.
 func (c CompilationOptions) DumpCFG() bool {
 	return c.dumpCFG.valueOr(false)
+}
+
+// DumpDesugaredAST returns whether desugared AST dumping is enabled.
+func (c CompilationOptions) DumpDesugaredAST() bool {
+	return c.dumpDesugaredAST.valueOr(false)
 }
 
 // DumpCFGFormat returns the CFG dump format.
@@ -287,9 +293,15 @@ func (c CompilationOptions) TraceRecovery() bool {
 	return c.traceRecovery.valueOr(false)
 }
 
-// Stats returns whether compilation stats collection is enabled.
-func (c CompilationOptions) Stats() bool {
-	return c.stats.valueOr(false)
+// GenerateCode returns whether BIR generation runs as part of Compilation, pipelined per
+// module after desugaring. Defaults to true. Eager BIR-gen diagnostics enter the
+// compilation's own diagnostic result; they're excluded from it (not skipped) when a
+// sibling module fails desugaring, since they'd only be noise from an unreliable context —
+// the BIR-gen work itself still runs. Callers that only need diagnostics/symbols per
+// compile (e.g. a language server) can set this false; NewBallerinaBackend still
+// generates any missing BIR on demand afterward.
+func (c CompilationOptions) GenerateCode() bool {
+	return c.generateCode.valueOr(true)
 }
 
 // LockingMode returns the package locking mode.
@@ -317,6 +329,7 @@ func (c CompilationOptions) AcceptTheirs(theirs CompilationOptions) CompilationO
 		dumpBIR:                       acceptOptionalBool(c.dumpBIR, theirs.dumpBIR),
 		dumpBIRFile:                   acceptOptionalBool(c.dumpBIRFile, theirs.dumpBIRFile),
 		dumpCFG:                       acceptOptionalBool(c.dumpCFG, theirs.dumpCFG),
+		dumpDesugaredAST:              acceptOptionalBool(c.dumpDesugaredAST, theirs.dumpDesugaredAST),
 		dumpGraph:                     acceptOptionalBool(c.dumpGraph, theirs.dumpGraph),
 		dumpRawGraphs:                 acceptOptionalBool(c.dumpRawGraphs, theirs.dumpRawGraphs),
 		dumpTokens:                    acceptOptionalBool(c.dumpTokens, theirs.dumpTokens),
@@ -332,7 +345,7 @@ func (c CompilationOptions) AcceptTheirs(theirs CompilationOptions) CompilationO
 		remoteManagement:              acceptOptionalBool(c.remoteManagement, theirs.remoteManagement),
 		optimizeDependencyCompilation: acceptOptionalBool(c.optimizeDependencyCompilation, theirs.optimizeDependencyCompilation),
 		traceRecovery:                 acceptOptionalBool(c.traceRecovery, theirs.traceRecovery),
-		stats:                         acceptOptionalBool(c.stats, theirs.stats),
+		generateCode:                  acceptOptionalBool(c.generateCode, theirs.generateCode),
 	}
 
 	// Cloud (*string)
@@ -419,6 +432,12 @@ func (b *CompilationOptionsBuilder) WithDumpBIRFile(value bool) *CompilationOpti
 // WithDumpCFG sets CFG dumping flag.
 func (b *CompilationOptionsBuilder) WithDumpCFG(value bool) *CompilationOptionsBuilder {
 	b.options.dumpCFG = optionalBoolOf(value)
+	return b
+}
+
+// WithDumpDesugaredAST sets desugared AST dumping flag.
+func (b *CompilationOptionsBuilder) WithDumpDesugaredAST(value bool) *CompilationOptionsBuilder {
+	b.options.dumpDesugaredAST = optionalBoolOf(value)
 	return b
 }
 
@@ -525,9 +544,11 @@ func (b *CompilationOptionsBuilder) WithTraceRecovery(value bool) *CompilationOp
 	return b
 }
 
-// WithStats sets compilation stats collection flag.
-func (b *CompilationOptionsBuilder) WithStats(value bool) *CompilationOptionsBuilder {
-	b.options.stats = optionalBoolOf(value)
+// WithGenerateCode sets whether BIR generation is pipelined into Compilation. Set false for
+// diagnostics/symbol-only use (e.g. a language server) to skip it during compilation;
+// NewBallerinaBackend can still generate it later, on demand.
+func (b *CompilationOptionsBuilder) WithGenerateCode(value bool) *CompilationOptionsBuilder {
+	b.options.generateCode = optionalBoolOf(value)
 	return b
 }
 

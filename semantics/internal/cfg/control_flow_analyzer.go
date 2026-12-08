@@ -40,6 +40,8 @@ type basicBlock struct {
 	children []int
 	// Nodes inside this block.
 	nodes []ast.Node
+	// true if this block ends by panicking (panic statement or a checkpanic that always panics)
+	panics bool
 }
 
 type bbRef int
@@ -65,9 +67,26 @@ type functionCFG struct {
 	topoOrder []int // block IDs in topological order (non-backedge DAG); computed by markBackedges
 }
 
+// lambdaCFG holds the graph of an anonymous function, which is collected by
+// walking the AST rather than a package level declaration list.
+type lambdaCFG struct {
+	fn  *ast.BLangFunction
+	cfg functionCFG
+}
+
 type PackageCFG struct {
 	funcCfgs   map[model.SymbolRef]functionCFG
 	methodCfgs map[model.SymbolRef]map[model.SymbolRef]functionCFG
+	lambdaCfgs []lambdaCFG
+	// workers maps worker symbols to their independent control-flow graphs.
+	workers map[model.SymbolRef]workerCFG
+}
+
+// workerCFG is a named worker body's graph together with its declaration,
+// which the explicit-return analysis needs for the worker's return type.
+type workerCFG struct {
+	cfg  functionCFG
+	decl *ast.BLangNamedWorkerDeclaration
 }
 
 func (cfg *PackageCFG) lookupFunctionCfg(ref model.SymbolRef) (functionCFG, bool) {
@@ -88,6 +107,11 @@ func (cfg *PackageCFG) allFunctionCfgs(yield func(model.SymbolRef, *functionCFG)
 			return
 		}
 	}
+	for ref, worker := range cfg.workers {
+		if !yield(ref, &worker.cfg) {
+			return
+		}
+	}
 	for _, classMethods := range cfg.methodCfgs {
 		for ref, fcfg := range classMethods {
 			if !yield(ref, &fcfg) {
@@ -95,43 +119,60 @@ func (cfg *PackageCFG) allFunctionCfgs(yield func(model.SymbolRef, *functionCFG)
 			}
 		}
 	}
+	for i := range cfg.lambdaCfgs {
+		lambda := &cfg.lambdaCfgs[i]
+		if !yield(lambda.fn.Symbol(), &lambda.cfg) {
+			return
+		}
+	}
 }
 
 // Build creates the control flow graph for the given pkg
-func Build(ctx *context.CompilerContext, pkg *ast.BLangPackage) *PackageCFG {
+func Build(ctx *context.CompilerContext, pkg *ast.BLangPackage, parent context.TraceSpan) *PackageCFG {
 	cfg := &PackageCFG{
 		funcCfgs:   make(map[model.SymbolRef]functionCFG),
 		methodCfgs: make(map[model.SymbolRef]map[model.SymbolRef]functionCFG),
+		workers:    make(map[model.SymbolRef]workerCFG),
 	}
 	var wg sync.WaitGroup
 	var mu sync.Mutex
+	addWorkers := func(workers []workerCFG) {
+		for _, worker := range workers {
+			cfg.workers[worker.decl.Symbol()] = worker
+		}
+	}
 	for _, fn := range pkg.Functions {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			fnCfg := analyzeFunction(ctx, fn)
+		wg.Go(func() {
+			span := parent.StartChild("Function", fn.Name.GetValue())
+			fnCfg, workers := analyzeFunction(ctx, fn)
+			span.End()
 			mu.Lock()
 			cfg.funcCfgs[fn.Symbol()] = fnCfg
+			addWorkers(workers)
 			mu.Unlock()
-		}()
+		})
 	}
 	if pkg.InitFunction != nil {
-		wg.Add(1)
 		initFn := pkg.InitFunction
-		go func() {
-			defer wg.Done()
-			fnCfg := analyzeFunction(ctx, initFn)
+		wg.Go(func() {
+			span := parent.StartChild("Init Function", initFn.Name.GetValue())
+			fnCfg, workers := analyzeFunction(ctx, initFn)
+			span.End()
 			mu.Lock()
 			cfg.funcCfgs[initFn.Symbol()] = fnCfg
+			addWorkers(workers)
 			mu.Unlock()
-		}()
+		})
 	}
 	analyzeClassBody := func(dest map[model.SymbolRef]functionCFG, initFn *ast.BLangFunction, methods map[string]*ast.BLangFunction, resourceMethods []*ast.BLangResourceMethod) {
 		analyzeMethod := func(sym model.SymbolRef, body ast.FunctionBodyNode) {
 			wg.Go(func() {
-				fnCfg := analyzeFunctionBody(ctx, body)
+				span := parent.StartChildFunc("Method", func() string { return ctx.SymbolName(sym) })
+				fnCfg, workers := analyzeFunctionBody(ctx, body)
+				span.End()
 				mu.Lock()
 				dest[sym] = fnCfg
+				addWorkers(workers)
 				mu.Unlock()
 			})
 		}
@@ -155,28 +196,64 @@ func Build(ctx *context.CompilerContext, pkg *ast.BLangPackage) *PackageCFG {
 		s := pkg.Services[i]
 		analyzeClassBody(cfg.funcCfgs, s.InitFunction, s.Methods, s.ResourceMethods)
 	}
+	for _, fn := range collectLambdaFunctions(pkg) {
+		wg.Go(func() {
+			fnCfg, workers := analyzeFunction(ctx, fn)
+			mu.Lock()
+			cfg.lambdaCfgs = append(cfg.lambdaCfgs, lambdaCFG{fn: fn, cfg: fnCfg})
+			addWorkers(workers)
+			mu.Unlock()
+		})
+	}
 	wg.Wait()
 	return cfg
 }
 
-func analyzeFunction(ctx *context.CompilerContext, fn *ast.BLangFunction) functionCFG {
+// collectLambdaFunctions returns the underlying function of every anonymous
+// function expression in the package, including nested ones.
+func collectLambdaFunctions(pkg *ast.BLangPackage) []*ast.BLangFunction {
+	collector := &lambdaCollector{}
+	ast.Walk(collector, pkg)
+	return collector.fns
+}
+
+type lambdaCollector struct {
+	fns []*ast.BLangFunction
+}
+
+func (c *lambdaCollector) Visit(node ast.BLangNode) ast.Visitor {
+	if node == nil {
+		return nil
+	}
+	if lambda, ok := node.(*ast.BLangLambdaFunction); ok && lambda.Function != nil {
+		c.fns = append(c.fns, lambda.Function)
+	}
+	return c
+}
+
+func (c *lambdaCollector) VisitTypeData(*ast.TypeData) ast.Visitor { return c }
+
+func analyzeFunction(ctx *context.CompilerContext, fn *ast.BLangFunction) (functionCFG, []workerCFG) {
 	return analyzeFunctionBody(ctx, fn.Body)
 }
 
-func analyzeFunctionBody(ctx *context.CompilerContext, body ast.FunctionBodyNode) functionCFG {
+// analyzeFunctionBody returns the graph of body together with the graphs of
+// the named workers it declares.
+func analyzeFunctionBody(ctx *context.CompilerContext, body ast.FunctionBodyNode) (functionCFG, []workerCFG) {
 	tyCtx := semtypes.ContextFrom(ctx.GetTypeEnv())
 	analyzer := functionControlFlowAnalyzer{
 		ctx:   ctx,
 		tyCtx: tyCtx,
 	}
-	return analyzer.analyzeBody(body)
+	return analyzer.analyzeBody(body), analyzer.workers
 }
 
 type functionControlFlowAnalyzer struct {
-	ctx   *context.CompilerContext
-	tyCtx semtypes.Context
-	bbs   []basicBlock
-	loops []loopControlFlowData
+	ctx     *context.CompilerContext
+	tyCtx   semtypes.Context
+	bbs     []basicBlock
+	loops   []loopControlFlowData
+	workers []workerCFG
 }
 
 type loopControlFlowData struct {
@@ -231,7 +308,31 @@ func (analyzer *functionControlFlowAnalyzer) analyzeExprFunctionBody(fnBody *ast
 func (analyzer *functionControlFlowAnalyzer) analyzeBlockFunctionBody(fnBody *ast.BLangBlockFunctionBody) {
 	rootBB := basicBlock{}
 	analyzer.bbs = append(analyzer.bbs, rootBB)
-	_ = analyzer.analyzeStatements(rootBB.ref(), fnBody.Stmts)
+	curBB := rootBB.ref()
+	if len(fnBody.InitStmts) > 0 {
+		curBB = analyzer.analyzeStatements(curBB, fnBody.InitStmts).nextBB
+	}
+	curBB = analyzer.analyzeNamedWorkers(curBB, fnBody.Workers)
+	_ = analyzer.analyzeStatements(curBB, fnBody.Stmts)
+}
+
+// analyzeNamedWorkers records the worker startup point in the default worker's
+// graph and builds a separate graph for each worker body; no edge joins a
+// worker body back to the default worker.
+func (analyzer *functionControlFlowAnalyzer) analyzeNamedWorkers(
+	curBB bbRef,
+	workers []*ast.BLangNamedWorkerDeclaration,
+) bbRef {
+	for _, worker := range workers {
+		if curBB == terminalBB {
+			analyzer.ctx.SemanticError("Unreachable code", worker.GetPosition())
+			curBB = analyzer.createNewBB()
+		}
+		analyzer.addNode(curBB, worker)
+		workerAnalyzer := functionControlFlowAnalyzer{ctx: analyzer.ctx, tyCtx: analyzer.tyCtx}
+		analyzer.workers = append(analyzer.workers, workerCFG{cfg: workerAnalyzer.analyzeBody(worker.Body), decl: worker})
+	}
+	return curBB
 }
 
 func (analyzer *functionControlFlowAnalyzer) analyzeStatements(curBB bbRef, statements []ast.StatementNode) stmtEffect {
@@ -300,6 +401,7 @@ func (analyzer *functionControlFlowAnalyzer) analyzeStatement(curBB bbRef, stmt 
 	case *ast.BLangExpressionStmt:
 		analyzer.addNode(curBB, stmt)
 		if expr, ok := s.Expr.(ast.BLangExpression); ok && alwaysTerminatesViaCheck(analyzer.tyCtx, expr) {
+			analyzer.bbs[curBB].panics = isCheckPanic(expr)
 			return terminatedEffect()
 		}
 		return continueEffect(curBB)
@@ -368,6 +470,54 @@ func queryActionInStatement(stmt ast.StatementNode) *ast.BLangQueryAction {
 			expr = e.Expr
 		case *ast.BLangTrapExpr:
 			expr = e.Expr
+		case *ast.BLangAlternateWaitAction,
+			*ast.BLangAlternateWorkerReceive,
+			*ast.BLangAnnotAccessExpr,
+			*ast.BLangArrowFunction,
+			*ast.BLangBadExprOrAction,
+			*ast.BLangBinaryExpr,
+			*ast.BLangClientResourceAccessAction,
+			*ast.BLangCommitExpr,
+			*ast.BLangConstRef,
+			*ast.BLangDefaultArg,
+			*ast.BLangErrorConstructorExpr,
+			*ast.BLangFieldBaseAccess,
+			*ast.BLangGroupExpr,
+			*ast.BLangIndexBasedAccess,
+			*ast.BLangInferredTypedescDefault,
+			*ast.BLangInvocation,
+			*ast.BLangLambdaFunction,
+			*ast.BLangListConstructorExpr,
+			*ast.BLangLiteral,
+			*ast.BLangMappingConstructorExpr,
+			*ast.BLangMultipleWaitAction,
+			*ast.BLangNamedArgsExpression,
+			*ast.BLangNewExpression,
+			*ast.BLangNilConditionalExpr,
+			*ast.BLangNumericLiteral,
+			*ast.BLangQueryExpr,
+			*ast.BLangRemoteMethodCallAction,
+			*ast.BLangSingleWaitAction,
+			*ast.BLangStartAction,
+			*ast.BLangTemplateExpr,
+			*ast.BLangTernaryExpr,
+			*ast.BLangTypeConversionExpr,
+			*ast.BLangTypeTestExpr,
+			*ast.BLangTypedescExpr,
+			*ast.BLangUnaryExpr,
+			*ast.BLangVarRef,
+			*ast.BLangWildCardBindingPattern,
+			*ast.BLangWorkerReceive,
+			*ast.BLangXMLCommentLiteral,
+			*ast.BLangXMLElementLiteral,
+			*ast.BLangXMLFilterExpression,
+			*ast.BLangXMLPILiteral,
+			*ast.BLangXMLSequenceLiteral,
+			*ast.BLangXMLStepExpression,
+			*ast.BLangXMLTemplateExpr,
+			*ast.BLangXMLTextLiteral,
+			*ast.AbstractExpression:
+			return nil
 		default:
 			return nil
 		}
@@ -399,12 +549,21 @@ func (analyzer *functionControlFlowAnalyzer) analyzeQueryAction(curBB bbRef, act
 
 func (analyzer *functionControlFlowAnalyzer) analyzeReturn(curBB bbRef, stmt *ast.BLangReturn) stmtEffect {
 	analyzer.addNode(curBB, stmt)
+	if expr, ok := stmt.Expr.(ast.BLangExpression); ok && isCheckPanic(expr) {
+		analyzer.bbs[curBB].panics = alwaysTerminatesViaCheck(analyzer.tyCtx, expr)
+	}
 	// Return terminates execution - current block has no children
 	return terminatedEffect()
 }
 
+func isCheckPanic(expr ast.BLangExpression) bool {
+	_, ok := expr.(*ast.BLangCheckPanickedExpr)
+	return ok
+}
+
 func (analyzer *functionControlFlowAnalyzer) analyzePanic(curBB bbRef, stmt *ast.BLangPanic) stmtEffect {
 	analyzer.addNode(curBB, stmt)
+	analyzer.bbs[curBB].panics = true
 	return terminatedEffect()
 }
 
@@ -427,7 +586,7 @@ func alwaysTerminatesViaCheck(tyCtx semtypes.Context, expr ast.BLangExpression) 
 	if inner == nil {
 		return false
 	}
-	return semtypes.IsSubtype(tyCtx, inner.GetDeterminedType(), semtypes.Error)
+	return semtypes.IsSubtype(tyCtx, inner.Type(), semtypes.Error)
 }
 
 // Branching statement handlers
@@ -470,11 +629,11 @@ func (analyzer *functionControlFlowAnalyzer) analyzeIf(curBB bbRef, stmt *ast.BL
 }
 
 func (analyzer *functionControlFlowAnalyzer) isFalse(node ast.BLangExpression) bool {
-	return semtypes.IsSameType(analyzer.tyCtx, node.GetDeterminedType(), falseTy)
+	return semtypes.IsSameType(analyzer.tyCtx, node.Type(), falseTy)
 }
 
 func (analyzer *functionControlFlowAnalyzer) isTrue(node ast.BLangExpression) bool {
-	return semtypes.IsSameType(analyzer.tyCtx, node.GetDeterminedType(), trueTy)
+	return semtypes.IsSameType(analyzer.tyCtx, node.Type(), trueTy)
 }
 
 func (analyzer *functionControlFlowAnalyzer) analyzeWhile(curBB bbRef, stmt *ast.BLangWhile) stmtEffect {
@@ -561,8 +720,8 @@ func (cfg *functionCFG) markBackedges() {
 	dfs(0)
 	// Reverse post-order gives a topological ordering of the non-backedge DAG.
 	cfg.topoOrder = make([]int, 0, len(cfg.bbs))
-	for i := len(postOrder) - 1; i >= 0; i-- {
-		cfg.topoOrder = append(cfg.topoOrder, postOrder[i])
+	for _, p := range slices.Backward(postOrder) {
+		cfg.topoOrder = append(cfg.topoOrder, p)
 	}
 	// Append any unreachable blocks (not visited by DFS from root) at the end.
 	for i := range cfg.bbs {

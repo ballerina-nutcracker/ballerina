@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+ballerina: unknown flag: --cloud
+-- exitcode --
+1

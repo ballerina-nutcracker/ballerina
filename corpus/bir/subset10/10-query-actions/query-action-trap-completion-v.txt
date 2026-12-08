@@ -76,7 +76,7 @@ main() -> nil{
     GOTO bb4;
   }
   bb4 {
-    %5 = newStream stream %3
+    %5 = newStream stream<int, nil|error> %3
     values = %5;
     GOTO bb5;
   }

@@ -22,13 +22,10 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
+	"strconv"
 	"strings"
 	"testing"
 )
-
-type unsupportedExpr struct {
-	ast.BLangLiteral
-}
 
 type unsupportedBType struct {
 	ast.BLangValueType
@@ -38,20 +35,11 @@ var queryTestPos = diagnostics.NewBuiltinLocation()
 
 func TestResolveQueryExprErrorCases(t *testing.T) {
 	t.Parallel()
-
 	testCases := []struct {
 		name    string
 		query   *ast.BLangQueryExpr
 		diagSub string
 	}{
-		{
-			name: "from collection resolution fails",
-			query: newQueryExpr(
-				newFromClause(newUnsupportedExprNode(), nil, true),
-				newSelectClause(newIntLiteral(1)),
-			),
-			diagSub: "unsupported expression type",
-		},
 		{
 			name: "from collection is not a list",
 			query: newQueryExpr(
@@ -84,20 +72,11 @@ func TestResolveQueryExprErrorCases(t *testing.T) {
 			),
 			diagSub: "from clause variable type is incompatible with collection member type",
 		},
-		{
-			name: "select expression resolution fails",
-			query: newQueryExpr(
-				newFromClause(newIntListLiteral(1), nil, true),
-				newSelectClause(newUnsupportedExprNode()),
-			),
-			diagSub: "unsupported expression type",
-		},
 	}
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
-
 			resolver, cx := newTestQueryResolver()
 			_, _, ok := resolveQueryExpr(resolver, nil, testCase.query, semtypes.SemType{})
 			if ok {
@@ -110,7 +89,6 @@ func TestResolveQueryExprErrorCases(t *testing.T) {
 
 func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 	t.Parallel()
-
 	testCases := []struct {
 		name    string
 		clause  ast.BLangNode
@@ -131,13 +109,6 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 			diagSub: "let clause variable declaration requires an initializer",
 		},
 		{
-			name: "let initializer resolution fails",
-			clause: newLetClause(
-				newSimpleVarDef("y", nil, newUnsupportedExprNode()),
-			),
-			diagSub: "unsupported expression type",
-		},
-		{
 			name: "let declared type resolution fails",
 			clause: newLetClause(
 				newSimpleVarDef("y", newUnsupportedTypeNode(), newIntLiteral(1)),
@@ -152,41 +123,19 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 			diagSub: "let clause variable type is incompatible with initializer expression",
 		},
 		{
-			name:    "where expression resolution fails",
-			clause:  newWhereClause(newUnsupportedExprNode()),
-			diagSub: "unsupported expression type",
-		},
-		{
 			name:    "where expression non-boolean",
 			clause:  newWhereClause(newIntLiteral(1)),
 			diagSub: "where clause expression must be boolean",
 		},
 		{
-			name:    "limit expression resolution fails",
-			clause:  newLimitClause(newUnsupportedExprNode()),
-			diagSub: "unsupported expression type",
-		},
-		{
 			name:    "limit expression non-int",
 			clause:  newLimitClause(newStringLiteral("x")),
 			diagSub: "limit clause expression must be int",
 		},
 		{
-			name:    "limit expression resolution fails",
-			clause:  newLimitClause(newUnsupportedExprNode()),
-			diagSub: "unsupported expression type",
-		},
-		{
 			name:    "limit expression non-int",
 			clause:  newLimitClause(newStringLiteral("x")),
 			diagSub: "limit clause expression must be int",
-		},
-		{
-			name: "order by key resolution fails",
-			clause: newOrderByClause(
-				newOrderKey(newUnsupportedExprNode(), true),
-			),
-			diagSub: "unsupported expression type",
 		},
 		{
 			name: "order by key non-ordered type",
@@ -201,13 +150,6 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 				newGroupingKeyVarDef(newSimpleVarDef("g", nil, nil)),
 			),
 			diagSub: "group by variable declaration requires an initializer",
-		},
-		{
-			name: "group by initializer resolution fails",
-			clause: newGroupByClause(
-				newGroupingKeyVarDef(newSimpleVarDef("g", nil, newUnsupportedExprNode())),
-			),
-			diagSub: "unsupported expression type",
 		},
 		{
 			name: "group by declared type resolution fails",
@@ -284,14 +226,15 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
-
 			query := newQueryExpr(
 				newFromClause(newIntListLiteral(1), nil, true),
 				testCase.clause,
 				newSelectClause(newIntLiteral(1)),
 			)
 			resolver, cx := newTestQueryResolver()
-			_, _, ok := resolveQueryIntermediateClauses(resolver, nil, query.QueryClauseList, len(query.QueryClauseList)-1)
+			_, _, ok := resolveQueryIntermediateClauses(
+				resolver, nil, newQueryResolution(query.QueryClauseList), len(query.QueryClauseList)-1,
+			)
 			if ok {
 				t.Fatalf("expected resolveQueryIntermediateClauses to fail")
 			}
@@ -407,8 +350,8 @@ func TestResolveQueryExprCollectAggregatesVariables(t *testing.T) {
 	if !semtypes.IsSubtypeSimple(queryTy, semtypes.List) {
 		t.Fatalf("expected collect result type to be a list, got %v", queryTy)
 	}
-	if !semtypes.IsSubtypeSimple(collectXRef.GetDeterminedType(), semtypes.List) {
-		t.Fatalf("expected collect variable reference to be aggregated as a list, got %v", collectXRef.GetDeterminedType())
+	if !semtypes.IsSubtypeSimple(collectXRef.Type(), semtypes.List) {
+		t.Fatalf("expected collect variable reference to be aggregated as a list, got %v", collectXRef.Type())
 	}
 	if len(cx.Diagnostics()) > 0 {
 		t.Fatalf("expected no diagnostics, got %v", cx.Diagnostics())
@@ -442,11 +385,11 @@ func TestResolveQueryExprGroupByClauseAggregatesNonGroupingVars(t *testing.T) {
 	if !semtypes.IsSubtypeSimple(queryTy, semtypes.List) {
 		t.Fatalf("expected query result type to be a list, got %v", queryTy)
 	}
-	if !semtypes.IsSubtypeSimple(groupXRef.GetDeterminedType(), semtypes.Int) {
-		t.Fatalf("expected grouping key variable to remain int, got %v", groupXRef.GetDeterminedType())
+	if !semtypes.IsSubtypeSimple(groupXRef.Type(), semtypes.Int) {
+		t.Fatalf("expected grouping key variable to remain int, got %v", groupXRef.Type())
 	}
-	if !semtypes.IsSubtypeSimple(selectYRef.GetDeterminedType(), semtypes.List) {
-		t.Fatalf("expected non-grouping variable to be aggregated as a non-empty list, got %v", selectYRef.GetDeterminedType())
+	if !semtypes.IsSubtypeSimple(selectYRef.Type(), semtypes.List) {
+		t.Fatalf("expected non-grouping variable to be aggregated as a non-empty list, got %v", selectYRef.Type())
 	}
 	if len(cx.Diagnostics()) > 0 {
 		t.Fatalf("expected no diagnostics, got %v", cx.Diagnostics())
@@ -481,7 +424,7 @@ func TestResolveQueryExprCollectDoesNotReaggregateGroupByVars(t *testing.T) {
 		t.Fatalf("expected collect result type to be a list, got %v", queryTy)
 	}
 	tyCtx := semtypes.ContextFrom(cx.GetTypeEnv())
-	collectYTy := collectYRef.GetDeterminedType()
+	collectYTy := collectYRef.Type()
 	if !semtypes.IsSubtypeSimple(collectYTy, semtypes.List) {
 		t.Fatalf("expected grouped non-key variable to remain a list, got %v", collectYTy)
 	}
@@ -522,8 +465,8 @@ func TestResolveQueryExprGroupByVarDeclaration(t *testing.T) {
 	if !semtypes.IsSubtypeSimple(queryTy, semtypes.List) {
 		t.Fatalf("expected query result type to be a list, got %v", queryTy)
 	}
-	if !semtypes.IsSubtypeSimple(selectNRef.GetDeterminedType(), semtypes.Int) {
-		t.Fatalf("expected grouping variable declaration to be int, got %v", selectNRef.GetDeterminedType())
+	if !semtypes.IsSubtypeSimple(selectNRef.Type(), semtypes.Int) {
+		t.Fatalf("expected grouping variable declaration to be int, got %v", selectNRef.Type())
 	}
 	if len(cx.Diagnostics()) > 0 {
 		t.Fatalf("expected no diagnostics, got %v", cx.Diagnostics())
@@ -724,7 +667,6 @@ func TestResolveQueryExprMapConstructTypeOnConflictNil(t *testing.T) {
 
 func TestResolveQueryExprMapConstructTypeOnConflictError(t *testing.T) {
 	t.Parallel()
-
 	resolver, cx := newTestQueryResolver()
 	query := newQueryExpr(
 		newFromClause(newIntListLiteral(1), nil, true),
@@ -744,9 +686,9 @@ func TestResolveQueryExprMapConstructTypeOnConflictError(t *testing.T) {
 }
 
 func newTestQueryResolver() (*packageTypeResolver, *context.CompilerContext) {
-	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), false)
+	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	cx := context.NewCompilerContext(env)
-	return newPackageTypeResolver(cx, &ast.BLangPackage{}, nil, nil), cx
+	return newPackageTypeResolver(cx, &ast.BLangPackage{}, nil, nil, context.TraceSpan{}), cx
 }
 
 func assertDiagnosticContains(t *testing.T, cx *context.CompilerContext, substr string) {
@@ -769,9 +711,8 @@ func assertDiagnosticContains(t *testing.T, cx *context.CompilerContext, substr 
 }
 
 func newQueryExpr(clauses ...ast.BLangNode) *ast.BLangQueryExpr {
-	query := &ast.BLangQueryExpr{}
-	for _, clause := range clauses {
-		query.AddQueryClause(clause)
+	query := &ast.BLangQueryExpr{
+		QueryClauseList: clauses,
 	}
 	query.SetPosition(queryTestPos)
 	return query
@@ -939,7 +880,7 @@ func newUnsupportedTypeNode() ast.BType {
 }
 
 func newIntLiteral(value int64) *ast.BLangLiteral {
-	return ast.NewBLangLiteral(queryTestPos, ast.LiteralKindInt, value, "", false)
+	return ast.NewBLangLiteral(queryTestPos, ast.LiteralKindInt, value, strconv.FormatInt(value, 10), false)
 }
 
 func newIntListLiteral(values ...int64) *ast.BLangListConstructorExpr {
@@ -986,10 +927,4 @@ func newErrorConstructorExpr() *ast.BLangErrorConstructorExpr {
 	errExpr := &ast.BLangErrorConstructorExpr{}
 	errExpr.SetPosition(queryTestPos)
 	return errExpr
-}
-
-func newUnsupportedExprNode() ast.BLangExpression {
-	expr := &unsupportedExpr{}
-	expr.SetPosition(queryTestPos)
-	return expr
 }

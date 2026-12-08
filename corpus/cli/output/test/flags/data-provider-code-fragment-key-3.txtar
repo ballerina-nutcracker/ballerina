@@ -1,0 +1,19 @@
+-- stdout --
+
+Running Tests
+
+	dataproviders
+		[pass] testFunction3#(x * 1) != (y / 3) || (a ^ b) == (b & c) >> (1 % 2)
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	dataproviders.module1
+	No tests found
+-- stderr --
+-- exitcode --
+0

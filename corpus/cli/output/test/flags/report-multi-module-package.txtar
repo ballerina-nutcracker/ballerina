@@ -1,0 +1,29 @@
+-- stdout --
+
+Running Tests
+
+	multimodpkg
+		[pass] testDefaultModule
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	multimodpkg.submod
+		[pass] testSubmodule
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+Generating Test Report
+	<ROOT>/target/report/test_results.json
+-- stderr --
+-- exitcode --
+0

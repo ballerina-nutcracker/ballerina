@@ -17,11 +17,15 @@
 package bir
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/model"
+	"github.com/ballerina-nutcracker/ballerina/prettyprint"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/values"
 )
@@ -93,30 +97,14 @@ func (p *PrettyPrinter) Print(tyCtx semtypes.Context, node BIRPackage) string {
 	return p.sb.String()
 }
 
-// functionsInPrintOrder sorts the compiler-generated top level functions
-// ($default$N, $anonFunc$_N and friends) among themselves. They are appended to
-// the package while ranging over maps keyed by method name, so their relative
-// order varies between runs even though each function body is identical. Only
-// the slots already holding a generated function are rewritten, leaving the
-// user written functions where the frontend put them so a genuine reordering of
-// those is still visible.
+// functionsInPrintOrder orders the top level functions for printing. The
+// compiler emits generated functions in no particular order, so the printer
+// fixes one.
 func functionsInPrintOrder(functions []BIRFunction) []BIRFunction {
-	ordered := make([]BIRFunction, len(functions))
-	copy(ordered, functions)
-	slots := make([]int, 0, len(ordered))
-	generated := make([]BIRFunction, 0, len(ordered))
-	for i := range ordered {
-		if strings.HasPrefix(ordered[i].Name.Value(), "$") {
-			slots = append(slots, i)
-			generated = append(generated, ordered[i])
-		}
-	}
-	sort.Slice(generated, func(i, j int) bool {
-		return generated[i].FunctionLookupKey < generated[j].FunctionLookupKey
+	ordered := slices.Clone(functions)
+	slices.SortStableFunc(ordered, func(a, b BIRFunction) int {
+		return prettyprint.CompareFunctionPrintOrder(a.Name.Value(), b.Name.Value())
 	})
-	for i, slot := range slots {
-		ordered[slot] = generated[i]
-	}
 	return ordered
 }
 
@@ -328,10 +316,15 @@ func (p *PrettyPrinter) PrintNewMap(m *NewMap) string {
 		}
 		if entry.IsKeyValuePair() {
 			kv := entry.(*MappingConstructorKeyValueEntry)
-			values.WriteString(p.PrintOperand(*kv.KeyOp()))
+			if kv.IsComputed() {
+				values.WriteString("[" + p.PrintOperand(*kv.KeyOp()) + "]")
+			} else {
+				values.WriteString(p.PrintOperand(*kv.KeyOp()))
+			}
 			values.WriteString("=")
 			values.WriteString(p.PrintOperand(*kv.ValueOp()))
 		} else {
+			values.WriteString("...")
 			values.WriteString(p.PrintOperand(*entry.ValueOp()))
 		}
 	}
@@ -365,7 +358,7 @@ func (p *PrettyPrinter) PrintFieldAccess(access *FieldAccess) string {
 	switch access.Kind {
 	case InstructionKindMapStore, InstructionKindArrayStore, InstructionKindObjectStore:
 		return fmt.Sprintf("%s[%s] = %s;", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.KeyOp), p.PrintOperand(*access.RhsOp))
-	case InstructionKindMapLoad, InstructionKindArrayLoad, InstructionKindObjectLoad:
+	case InstructionKindMapLoad, InstructionKindArrayLoad, InstructionKindObjectLoad, InstructionKindStringLoad:
 		return fmt.Sprintf("%s = %s[%s];", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.RhsOp), p.PrintOperand(*access.KeyOp))
 	case InstructionKindArrayFillingLoad, InstructionKindMapFillingLoad:
 		return fmt.Sprintf("%s = %s[%s] (fill);", p.PrintOperand(*access.LhsOp), p.PrintOperand(*access.RhsOp), p.PrintOperand(*access.KeyOp))
@@ -399,11 +392,9 @@ func (p *PrettyPrinter) PrintClassDef(classDef BIRClassDef) {
 	for _, field := range classDef.Fields {
 		p.writeLine(fmt.Sprintf("%s %s", field.Name, p.PrintSemType(field.Ty)))
 	}
-	var methodNames []string
-	for name := range classDef.VTable {
-		methodNames = append(methodNames, name)
-	}
-	sort.Strings(methodNames)
+	methodNames := slices.SortedFunc(maps.Keys(classDef.VTable), func(a, b string) int {
+		return cmp.Or(prettyprint.CompareFunctionPrintOrder(a, b), cmp.Compare(a, b))
+	})
 	for _, name := range methodNames {
 		p.write("\n")
 		p.writeIndent()
@@ -614,12 +605,116 @@ func (p *PrettyPrinter) PrintInstructionKind(kind InstructionKind) string {
 		return "=="
 	case InstructionKindNotEqual:
 		return "!="
+	case InstructionKindRefEqual:
+		return "==="
+	case InstructionKindRefNotEqual:
+		return "!=="
 	case InstructionKindNot:
 		return "!"
+	case InstructionKindNegate:
+		return "-"
+	case InstructionKindBitwiseAnd:
+		return "&"
+	case InstructionKindBitwiseOr:
+		return "|"
+	case InstructionKindBitwiseXor:
+		return "^"
+	case InstructionKindBitwiseLeftShift:
+		return "<<"
+	case InstructionKindBitwiseRightShift:
+		return ">>"
+	case InstructionKindBitwiseUnsignedRightShift:
+		return ">>>"
 	case InstructionKindBitwiseComplement:
 		return "~"
 	case InstructionKindAnnotAccess:
 		return ".@"
+	case InstructionKindGoto:
+		return "goto"
+	case InstructionKindCall:
+		return "call"
+	case InstructionKindBranch:
+		return "branch"
+	case InstructionKindReturn:
+		return "return"
+	case InstructionKindAsyncCall:
+		return "asyncCall"
+	case InstructionKindWait:
+		return "wait"
+	case InstructionKindFPCall:
+		return "fpCall"
+	case InstructionKindLock:
+		return "lock"
+	case InstructionKindUnlock:
+		return "unlock"
+	case InstructionKindResourceCall:
+		return "resourceCall"
+	case InstructionKindAlternateWait:
+		return "alternateWait"
+	case InstructionKindMove:
+		return "move"
+	case InstructionKindConstLoad:
+		return "constLoad"
+	case InstructionKindNewStructure:
+		return "newStructure"
+	case InstructionKindMapStore:
+		return "mapStore"
+	case InstructionKindMapLoad:
+		return "mapLoad"
+	case InstructionKindNewArray:
+		return "newArray"
+	case InstructionKindArrayStore:
+		return "arrayStore"
+	case InstructionKindArrayLoad:
+		return "arrayLoad"
+	case InstructionKindNewError:
+		return "newError"
+	case InstructionKindTypeCast:
+		return "typeCast"
+	case InstructionKindTypeTest:
+		return "typeTest"
+	case InstructionKindNewInstance:
+		return "newInstance"
+	case InstructionKindObjectStore:
+		return "objectStore"
+	case InstructionKindObjectLoad:
+		return "objectLoad"
+	case InstructionKindPanic:
+		return "panic"
+	case InstructionKindFPLoad:
+		return "fpLoad"
+	case InstructionKindNewXMLElement:
+		return "newXMLElement"
+	case InstructionKindNewXMLText:
+		return "newXMLText"
+	case InstructionKindNewXMLComment:
+		return "newXMLComment"
+	case InstructionKindNewXMLPI:
+		return "newXMLPI"
+	case InstructionKindNewXMLSequence:
+		return "newXMLSequence"
+	case InstructionKindNewStream:
+		return "newStream"
+	case InstructionKindStreamNext:
+		return "streamNext"
+	case InstructionKindStreamClose:
+		return "streamClose"
+	case InstructionKindArrayFillingLoad:
+		return "arrayFillingLoad"
+	case InstructionKindMapFillingLoad:
+		return "mapFillingLoad"
+	case InstructionKindEvalTemplateExpr:
+		return "evalTemplateExpr"
+	case InstructionKindPushScope:
+		return "pushScope"
+	case InstructionKindPopScope:
+		return "popScope"
+	case InstructionKindWaitAll:
+		return "waitAll"
+	case InstructionKindXMLFilter:
+		return "xmlFilter"
+	case InstructionKindStringLoad:
+		return "stringLoad"
 	}
 	return "unknown"
 }

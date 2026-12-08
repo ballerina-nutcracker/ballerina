@@ -51,10 +51,9 @@ type buildOptions struct {
 	dumpAST          bool
 	dumpRecoveredAST bool
 	dumpCFG          bool
+	dumpDesugaredAST bool
 	dumpBIR          bool
 	traceRecovery    bool
-	stats            bool
-	statsOneline     bool
 	logFile          string
 	format           string
 	output           string // -o: explicit output path
@@ -91,10 +90,9 @@ func createBuildCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&opts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpRecoveredAST, "dump-recovered-ast", false, "Dump recovered abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpCFG, "dump-cfg", false, "Dump control flow graph")
+	cmd.Flags().BoolVar(&opts.dumpDesugaredAST, "dump-desugared-ast", false, "Dump abstract syntax tree after desugaring")
 	cmd.Flags().BoolVar(&opts.dumpBIR, "dump-bir", false, "Dump Ballerina Intermediate Representation")
 	cmd.Flags().BoolVar(&opts.traceRecovery, "trace-recovery", false, "Enable error recovery tracing")
-	cmd.Flags().BoolVar(&opts.stats, "stats", false, "Print per-stage compilation timing statistics")
-	cmd.Flags().BoolVar(&opts.statsOneline, "stats-oneline", false, "Print per-stage compilation timing totals only")
 	cmd.Flags().StringVar(&opts.logFile, "log-file", "", "Write debug output to specified file")
 	cmd.Flags().StringVar(&opts.format, "format", "", "Output format for dump operations (dot)")
 	cmd.Flags().StringVarP(&opts.output, "output", "o", "", "Output path (default: target/bin/<package-name>)")
@@ -130,11 +128,11 @@ func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 		WithDumpRecoveredAST(opts.dumpRecoveredAST).
 		WithDumpBIR(opts.dumpBIR).
 		WithDumpCFG(opts.dumpCFG).
+		WithDumpDesugaredAST(opts.dumpDesugaredAST).
 		WithDumpCFGFormat(projects.ParseCFGFormat(opts.format)).
 		WithDumpTokens(opts.dumpTokens).
 		WithDumpST(opts.dumpST).
 		WithTraceRecovery(opts.traceRecovery).
-		WithStats(opts.stats || opts.statsOneline).
 		WithTargetDir(targetDirOverride).
 		Build()
 
@@ -296,10 +294,9 @@ func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 				return buildError("no package found at path %s within workspace %s", memberDir, absBaseDir)
 			}
 
-			// Stop at the first member that fails, matching jballerina
-			// (which aborts the whole process on a compile error) instead
-			// of continuing to later members. targetDirOverride is always ""
-			// here since it was rejected above for the all-members case.
+			// Stop at the first member that fails, rather than continuing
+			// to later members. targetDirOverride is always "" here since
+			// it was rejected above for the all-members case.
 			if err := buildOneProject(cmd, opts, stderr, fsys, memberProject, memberDir, targetDirOverride); err != nil {
 				return err
 			}
@@ -328,18 +325,9 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 		}
 	}
 
-	if opts.statsOneline {
-		_, _ = fmt.Fprint(stderr, compilation.StatsReportOneline())
-	} else if opts.stats {
-		_, _ = fmt.Fprint(stderr, compilation.StatsReport())
-	}
-
+	// BIR was already generated above (the CLI never opts out via WithGenerateCode(false)),
+	// so a failure would already have been caught by cd.HasErrors() above.
 	backend := projects.NewBallerinaBackend(compilation)
-	backendDiags := backend.DiagnosticResult()
-	if backendDiags.HasErrors() {
-		printDiagnostics(fsys, stderr, backendDiags, !isTerminal(), compilation.DiagnosticEnv())
-		return buildError("BIR generation failed; executable not produced")
-	}
 	birPkgs := backend.BIRPackages()
 	if len(birPkgs) == 0 {
 		return buildError("BIR generation failed: no BIR package produced")

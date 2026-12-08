@@ -69,16 +69,8 @@ func IsIsolatedObject(ctx Context, ty SemType) bool {
 	return IsSubtype(ctx, isolatedTy, BooleanConst(true))
 }
 
-func IsNetworkInteractionObject(ctx Context, ty SemType) bool {
-	return IsClientObject(ctx, ty) || IsServiceObject(ctx, ty)
-}
-
 func IsClientObject(ctx Context, ty SemType) bool {
 	return objectHasNetworkQualifier(ctx, ty, networkQualifierClientTag)
-}
-
-func IsServiceObject(ctx Context, ty SemType) bool {
-	return objectHasNetworkQualifier(ctx, ty, networkQualifierServiceTag)
 }
 
 func objectHasNetworkQualifier(ctx Context, ty SemType, qualifierTag SemType) bool {
@@ -118,7 +110,7 @@ func defaultQualifiers() ObjectQualifiers {
 // ObjectQualifiersFrom creates an ObjectQualifiers instance with the given parameters
 // Migrated from ObjectQualifiers.java:51
 func ObjectQualifiersFrom(isolated bool, readonly bool, networkQualifier NetworkQualifier) ObjectQualifiers {
-	if networkQualifier == NetworkQualifierNone && !isolated {
+	if networkQualifier == NetworkQualifierNone && !isolated && !readonly {
 		return defaultQualifiers()
 	}
 	return ObjectQualifiers{isolated: isolated, readonly: readonly, networkQualifier: networkQualifier}

@@ -307,6 +307,56 @@ func (p *testPal) Platform() pal.Platform {
 				}
 				return os.OpenFile(path, flag, 0o644)
 			},
+			Getwd: os.Getwd,
+			Abs: func(path string) (string, error) {
+				return palnative.Abs(normalizePath(path))
+			},
+			Mkdir: func(path string) error {
+				return os.Mkdir(normalizePath(path), 0o755)
+			},
+			MkdirAll: func(path string) error {
+				return os.MkdirAll(normalizePath(path), 0o755)
+			},
+			Remove: func(path string) error {
+				return os.Remove(normalizePath(path))
+			},
+			RemoveAll: func(path string) error {
+				return os.RemoveAll(normalizePath(path))
+			},
+			Rename: func(oldPath, newPath string) error {
+				return palnative.Rename(normalizePath(oldPath), normalizePath(newPath))
+			},
+			CreateFile: func(path string) error {
+				f, err := os.OpenFile(normalizePath(path), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+				if err != nil {
+					return err
+				}
+				return f.Close()
+			},
+			Stat: func(path string) (*pal.FileInfo, error) {
+				return palnative.Stat(normalizePath(path))
+			},
+			Lstat: func(path string) (*pal.FileInfo, error) {
+				return palnative.Lstat(normalizePath(path))
+			},
+			ReadDir: func(path string) ([]pal.FileInfo, error) {
+				return palnative.ReadDir(normalizePath(path))
+			},
+			Copy: func(src, dst string, opts pal.CopyOptions) error {
+				return palnative.CopyFS(normalizePath(src), normalizePath(dst), opts)
+			},
+			CreateTemp: func(prefix, suffix, dir string) (string, error) {
+				return palnative.CreateTemp(prefix, suffix, normalizePath(dir))
+			},
+			CreateTempDir: func(prefix, suffix, dir string) (string, error) {
+				return palnative.CreateTempDir(prefix, suffix, normalizePath(dir))
+			},
+			Readlink: func(path string) (string, error) {
+				return os.Readlink(normalizePath(path))
+			},
+			Watch: func(path string, recursive bool, handler pal.WatchHandler) (pal.WatchHandle, error) {
+				return palnative.Watch(normalizePath(path), recursive, handler)
+			},
 		},
 		OS: pal.OS{
 			GetEnv:      os.Getenv,
@@ -339,10 +389,11 @@ func (p *testPal) Platform() pal.Platform {
 		Time: pal.Time{
 			Now:          time.Now,
 			MonotonicNow: func() time.Duration { return time.Since(testProcessStart) },
+			AfterFunc:    palnative.AfterFunc,
 		},
 		HTTP: pal.HTTP{
-			NewClient: func(_ pal.ClientConfig) pal.HTTPClient {
-				return &stubHTTP{}
+			NewClient: func(_ pal.ClientConfig) (pal.HTTPClient, error) {
+				return &stubHTTP{}, nil
 			},
 		},
 		Signals: p.signalSrc,
@@ -605,7 +656,7 @@ func Validate(t *testing.T, tc test_util.TestCase, pal TestPal) {
 	}
 	checkExpectedOutputInvariants(t, tc, expectedStdout, expectedStderr)
 
-	actualStdout := pal.Stdout()
+	actualStdout := normalizeIntegrationStdout(pal.Stdout())
 	actualStderr := normalizeIntegrationStderr(pal.Stderr())
 
 	stdoutMismatch := expectedStdout != actualStdout
@@ -633,7 +684,7 @@ func Validate(t *testing.T, tc test_util.TestCase, pal TestPal) {
 // Runs invariants against the new content; does NOT fail the test on change.
 func Update(t *testing.T, tc test_util.TestCase, pal TestPal) {
 	t.Helper()
-	stdout := pal.Stdout()
+	stdout := normalizeIntegrationStdout(pal.Stdout())
 	stderr := normalizeIntegrationStderr(pal.Stderr())
 	checkExpectedOutputInvariants(t, tc, stdout, stderr)
 	_ = test_util.UpdateTxtarArchiveIfNeeded(t, tc.ExpectedPath, test_util.TxtarFilesStdoutStderr(stdout, stderr))
@@ -713,6 +764,17 @@ func normalizeIntegrationStderr(stderr string) string {
 	diags := splitStderrDiagnostics(stderr)
 	slices.Sort(diags)
 	return strings.Join(diags, "\n\n") + "\n"
+}
+
+// testExecutionTimePattern matches ballerina/test's startSuite() console
+// report trailer ("Test execution time : 0.003s") so it can be normalized to
+// a stable token — same rationale as logTimestampPattern: this value is
+// necessarily wall-clock-derived, so leaving it raw would make any corpus
+// test exercising ballerina/test:startSuite() flaky by construction.
+var testExecutionTimePattern = regexp.MustCompile(`Test execution time : \S+s`)
+
+func normalizeIntegrationStdout(stdout string) string {
+	return testExecutionTimePattern.ReplaceAllString(stdout, "Test execution time : <DURATION>s")
 }
 
 // ---------------------------------------------------------------------------
@@ -893,6 +955,21 @@ func buildExpectedStdout(outputs []outputAnn) string {
 		b.WriteByte('\n')
 	}
 	return b.String()
+}
+
+// ValidateErrorMarkers checks source-located diagnostics and @error markers in both directions.
+// Unlike suffix-based validation, it also accepts a source with neither errors nor markers.
+func ValidateErrorMarkers(t *testing.T, inputPath, content string, result projects.DiagnosticResult, de *diagnostics.DiagnosticEnv) {
+	t.Helper()
+	anns := annotations{}
+	if fa := parseAnnotationsInFile(content); fa != nil {
+		anns[inputPath] = fa
+	}
+	diags := resolveErrorDiagnostics(result, de)
+	if !hasErrorAnnotation(anns) && len(diags) == 0 {
+		return
+	}
+	assertErrorAnnotations(t, anns, diags)
 }
 
 func assertErrorAnnotations(t *testing.T, anns annotations, diags []ResolvedDiag) {

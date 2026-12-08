@@ -18,6 +18,7 @@ package ast
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -57,8 +58,10 @@ const (
 	XMLStepStartKindElementDescendants
 )
 
+//sumtype:decl
 type BLangActionOrExpression interface {
 	BLangNode
+	NodeWithType
 	actionOrExpression()
 }
 
@@ -78,47 +81,49 @@ type Channel struct {
 }
 
 func (c *Channel) WorkerPairId() string {
-	return WorkerPairId(c.Sender, c.Receiver)
+	return workerPairId(c.Sender, c.Receiver)
 }
 
 func (c *Channel) ChannelId() string {
 	return c.Sender + "->" + c.Receiver + ":" + strconv.Itoa(c.EventIndex)
 }
 
-func WorkerPairId(sender, receiver string) string {
+func workerPairId(sender, receiver string) string {
 	return sender + "->" + receiver
 }
 
 type (
 	BLangMarkdownDocumentationLine struct {
-		bLangExpressionBase
+		bLangNodeBase
 		Text string
 	}
 	BLangMarkdownParameterDocumentation struct {
-		bLangExpressionBase
+		bLangNodeBase
 		ParameterName               *BLangIdentifier
 		ParameterDocumentationLines []string
 	}
 	BLangMarkdownReturnParameterDocumentation struct {
-		bLangExpressionBase
+		bLangNodeBase
 		ReturnParameterDocumentationLines []string
 		ReturnType                        *BLangValueType
 	}
 	BLangMarkDownDeprecationDocumentation struct {
-		bLangExpressionBase
+		bLangNodeBase
 		DeprecationDocumentationLines []string
 		DeprecationLines              []string
 		IsCorrectDeprecationLine      bool
 	}
 	BLangMarkDownDeprecatedParametersDocumentation struct {
-		bLangExpressionBase
+		bLangNodeBase
 		Parameters []BLangMarkdownParameterDocumentation
 	}
 	bLangExpressionBase struct {
 		bLangNodeBase
+		nodeWithTypeBase
 	}
 	bLangActionBase struct {
 		bLangNodeBase
+		nodeWithTypeBase
 	}
 )
 
@@ -131,11 +136,11 @@ func (*bLangExpressionBase) expressionNode()     {}
 
 func NewBLangLiteral(pos diagnostics.Location, kind LiteralKind, value any, originalValue string, isConstant bool) *BLangLiteral {
 	return &BLangLiteral{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		literalKind:         kind,
-		Value:               value,
-		OriginalValue:       originalValue,
-		IsConstant:          isConstant,
+		pos:           pos,
+		literalKind:   kind,
+		Value:         value,
+		OriginalValue: originalValue,
+		IsConstant:    isConstant,
 	}
 }
 
@@ -147,16 +152,16 @@ func NewBLangNumericLiteral(pos diagnostics.Location, kind LiteralKind, value an
 
 func NewBLangTypedescExpr(pos diagnostics.Location, typeDescriptor TypeDescriptor) *BLangTypedescExpr {
 	return &BLangTypedescExpr{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		typeDescriptor:      typeDescriptor,
+		pos:            pos,
+		typeDescriptor: typeDescriptor,
 	}
 }
 
 func NewBLangNamedArgsExpression(pos diagnostics.Location, name IdentifierNode, expr BLangExpression) *BLangNamedArgsExpression {
 	return &BLangNamedArgsExpression{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		Name:                name,
-		Expr:                expr,
+		pos:  pos,
+		Name: name,
+		Expr: expr,
 	}
 }
 
@@ -185,20 +190,20 @@ func NewBLangAssignmentLExpr(expr BLangExpression, compound bool) LExpr {
 	return result
 }
 
-func (b *BLangValueExpressionBase) IsCompoundAssignmentLValue() bool {
+func (b *bLangValueExpressionBase) IsCompoundAssignmentLValue() bool {
 	return b.flags.Has(valueExpressionFlagCompoundAssignmentLValue)
 }
 
-func (b *BLangValueExpressionBase) IsLexpr() bool {
+func (b *bLangValueExpressionBase) IsLexpr() bool {
 	return b.flags.Has(valueExpressionFlagLexpr)
 }
 
-func (b *BLangValueExpressionBase) IsOptionalAccess() bool {
+func (b *bLangValueExpressionBase) IsOptionalAccess() bool {
 	return b.flags.Has(valueExpressionFlagOptionalAccess)
 }
 
 // IsLax reports whether this field access requires lax runtime semantics.
-func (b *BLangValueExpressionBase) IsLax() bool {
+func (b *bLangValueExpressionBase) IsLax() bool {
 	return b.flags.Has(valueExpressionFlagLax)
 }
 
@@ -259,19 +264,19 @@ const (
 type (
 	BLangTypeConversionExpr struct {
 		bLangExpressionBase
-		Expression     BLangExpression
+		Expression     BLangActionOrExpression
 		TypeDescriptor BType
 	}
 
 	BLangValueExpressionFlags byte
 
-	BLangValueExpressionBase struct {
+	bLangValueExpressionBase struct {
 		bLangExpressionBase
 		flags BLangValueExpressionFlags
 	}
 
 	bLangAccessExpressionBase struct {
-		BLangValueExpressionBase
+		bLangValueExpressionBase
 		Expr         BLangExpression
 		OriginalType BType
 	}
@@ -279,6 +284,8 @@ type (
 	BLangFieldBaseAccess struct {
 		bLangAccessExpressionBase
 		Field IdentifierNode
+		// PkgAlias is the prefix of a qualified field name (an xml attribute name), nil otherwise
+		PkgAlias IdentifierNode
 		// I think this need a symbol to got to the field definition in type but Expr could be non atomic and
 		// this should still work
 	}
@@ -330,11 +337,13 @@ type (
 	}
 	BLangQueryAction struct {
 		bLangActionBase
+		captureOwnerBase
 		bLangQueryClauseListBase
 		DoClause *BLangDoClause
 	}
 	BLangQueryExpr struct {
 		bLangExpressionBase
+		captureOwnerBase
 		bLangQueryClauseListBase
 		QueryConstructType TypeKind
 	}
@@ -359,13 +368,13 @@ type (
 	BLangCommitExpr struct {
 		bLangExpressionBase
 	}
-	BLangVariableReferenceBase struct {
-		BLangValueExpressionBase
+	bLangVariableReferenceBase struct {
+		bLangValueExpressionBase
 		symbol model.SymbolRef
 	}
 
 	BLangVarRef struct {
-		BLangVariableReferenceBase
+		bLangVariableReferenceBase
 		PkgAlias     IdentifierNode
 		VariableName IdentifierNode
 	}
@@ -392,7 +401,7 @@ type (
 		RhsExpr BLangExpression
 	}
 
-	BLangWorkerSendReceiveExprBase struct {
+	bLangWorkerSendReceiveExprBase struct {
 		bLangExpressionBase
 		WorkerType       BType
 		WorkerIdentifier *BLangIdentifier
@@ -400,13 +409,13 @@ type (
 	}
 
 	BLangWorkerReceive struct {
-		BLangWorkerSendReceiveExprBase
-		Send               *BLangWorkerSendExprBase
+		bLangWorkerSendReceiveExprBase
+		Send               *bLangWorkerSendExprBase
 		MatchingSendsError BType
 	}
 
-	BLangWorkerSendExprBase struct {
-		BLangWorkerSendReceiveExprBase
+	bLangWorkerSendExprBase struct {
+		bLangWorkerSendReceiveExprBase
 		Expr                     BLangExpression
 		Receive                  *BLangWorkerReceive
 		SendType                 BType
@@ -433,6 +442,7 @@ type (
 
 	BLangRemoteMethodCallAction struct {
 		bLangNodeBase
+		nodeWithTypeBase
 		bLangInvocationBase
 	}
 
@@ -445,9 +455,14 @@ type (
 
 	BLangClientResourceAccessAction struct {
 		bLangNodeBase
+		nodeWithTypeBase
 		bLangInvocationBase
 		Path       []BLangResourceAccessSegment
 		MethodName string
+		// resourceMethod is the resource method selected by path dispatch. It is kept
+		// apart from RawSymbol because, for a dependently-typed resource method,
+		// RawSymbol is replaced with the monomorphized function that is actually called.
+		resourceMethod model.SymbolRef
 	}
 
 	BLangStartAction struct {
@@ -518,12 +533,13 @@ type (
 		ErrorTypeRef   *BLangUserDefinedType
 		PositionalArgs []BLangExpression
 		NamedArgs      []BLangNamedArgsExpression
+		FieldDefaults  []model.FieldDefault
 	}
 
 	BLangTypeTestExpr struct {
 		bLangExpressionBase
 		Expr       BLangExpression
-		Type       TypeData
+		TestedType TypeData
 		isNegation bool
 	}
 
@@ -539,11 +555,19 @@ type (
 		ValueExpr BLangExpression
 	}
 
+	// BLangMappingSpreadField is a `...expr` field of a mapping constructor. The field itself
+	// produces no value, so its own type is never; Expr keeps its resolved mapping type.
+	BLangMappingSpreadField struct {
+		bLangNodeBase
+		Expr BLangExpression
+	}
+
 	BLangMappingConstructorExpr struct {
 		bLangExpressionBase
-		Fields        []MappingField
-		AtomicType    semtypes.MappingAtomicType
-		FieldDefaults []model.FieldDefault
+		Fields             []MappingField
+		ReadonlyFields     []string
+		SelectedAtomicType semtypes.MappingAtomicType
+		FieldDefaults      []model.FieldDefault
 	}
 
 	BLangNamedArgsExpression struct {
@@ -597,7 +621,7 @@ type (
 	}
 
 	BLangXMLAttribute struct {
-		bLangExpressionBase
+		bLangNodeBase
 		Name            string
 		NamespaceSymbol model.SymbolRef
 		Value           BLangExpression
@@ -642,7 +666,8 @@ type (
 		// resolved against the result type of the preceding extension. Desugaring is
 		// too late to type-check and monomorphize those generated calls. Since type
 		// resolution cannot replace this node in its parent, desugaring uses this
-		// fully typed lowering.
+		// fully typed lowering. The first type resolution to reach the step sets it,
+		// including a candidate trial, and later resolutions reuse it.
 		LoweredExpression BLangExpression
 	}
 
@@ -749,6 +774,7 @@ var (
 	_ BLangNode       = &BLangTypeConversionExpr{}
 	_ BLangNode       = &BLangMappingConstructorExpr{}
 	_ BLangNode       = &BLangMappingKeyValueField{}
+	_ BLangNode       = &BLangMappingSpreadField{}
 	_ BLangNode       = &BLangTrapExpr{}
 	_ BLangNode       = &BLangNewExpression{}
 )
@@ -763,7 +789,7 @@ var (
 
 // Symbol methods for BNodeWithSymbol interface
 
-func (*BLangVariableReferenceBase) isVariableReference() {}
+func (*bLangVariableReferenceBase) isVariableReference() {}
 
 func (*BLangVarRef) isLExpr()               {}
 func (*bLangAccessExpressionBase) isLExpr() {}
@@ -771,11 +797,11 @@ func (*bLangAccessExpressionBase) isLExpr() {}
 func (*BLangCommitExpr) isAction()    {}
 func (*BLangWorkerReceive) isAction() {}
 
-func (n *BLangVariableReferenceBase) Symbol() model.SymbolRef {
+func (n *bLangVariableReferenceBase) Symbol() model.SymbolRef {
 	return n.symbol
 }
 
-func (n *BLangVariableReferenceBase) SetSymbol(symbolRef model.SymbolRef) {
+func (n *bLangVariableReferenceBase) SetSymbol(symbolRef model.SymbolRef) {
 	n.symbol = symbolRef
 }
 
@@ -804,7 +830,7 @@ func (n *BLangRemoteMethodCallAction) MethodSymbol() model.SymbolRef {
 
 func NewBLangRemoteMethodCallAction(invocation *BLangInvocation, receiver BLangExpression, pos diagnostics.Location) *BLangRemoteMethodCallAction {
 	action := &BLangRemoteMethodCallAction{
-		bLangNodeBase:       bLangNodeBase{pos: pos},
+		pos:                 pos,
 		bLangInvocationBase: invocation.bLangInvocationBase,
 	}
 	action.Expr = receiver
@@ -816,11 +842,11 @@ func (n *BLangRemoteMethodCallAction) SetMethodSymbol(symbolRef model.SymbolRef)
 }
 
 func (n *BLangClientResourceAccessAction) MethodSymbol() model.SymbolRef {
-	return *n.RawSymbol.(*model.SymbolRef)
+	return n.resourceMethod
 }
 
 func (n *BLangClientResourceAccessAction) SetMethodSymbol(symbolRef model.SymbolRef) {
-	n.RawSymbol = &symbolRef
+	n.resourceMethod = symbolRef
 }
 
 func (b *BLangGroupExpr) GetExpression() BLangExpression {
@@ -893,10 +919,10 @@ func NewBLangTernaryExpr(
 	elseExpr BLangExpression,
 ) *BLangTernaryExpr {
 	return &BLangTernaryExpr{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		Condition:           condition,
-		ThenExpr:            thenExpr,
-		ElseExpr:            elseExpr,
+		pos:       pos,
+		Condition: condition,
+		ThenExpr:  thenExpr,
+		ElseExpr:  elseExpr,
 	}
 }
 
@@ -996,9 +1022,9 @@ func NewBLangNilConditionalExpr(
 	rhsExpr BLangExpression,
 ) *BLangNilConditionalExpr {
 	return &BLangNilConditionalExpr{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		LhsExpr:             lhsExpr,
-		RhsExpr:             rhsExpr,
+		pos:     pos,
+		LhsExpr: lhsExpr,
+		RhsExpr: rhsExpr,
 	}
 }
 
@@ -1054,11 +1080,11 @@ func (b *BLangMarkDownDeprecatedParametersDocumentation) GetParameters() []BLang
 	return b.Parameters
 }
 
-func (b *BLangWorkerSendExprBase) GetExpr() BLangExpression {
+func (b *bLangWorkerSendExprBase) GetExpr() BLangExpression {
 	return b.Expr
 }
 
-func (b *BLangWorkerSendExprBase) GetWorkerName() *BLangIdentifier {
+func (b *bLangWorkerSendExprBase) GetWorkerName() *BLangIdentifier {
 	return b.WorkerIdentifier
 }
 
@@ -1099,7 +1125,7 @@ func (b *BLangInvocation) GetPackageAlias() IdentifierNode {
 	return b.PkgAlias
 }
 
-func (b *BLangTypeConversionExpr) GetExpression() BLangExpression {
+func (b *BLangTypeConversionExpr) GetExpression() BLangActionOrExpression {
 	return b.Expression
 }
 
@@ -1153,9 +1179,9 @@ func (b *BLangFieldBaseAccess) SetLax() {
 
 func NewBLangListConstructorExpr(pos Location, exprs []BLangExpression, spreadMembers []bool) *BLangListConstructorExpr {
 	return &BLangListConstructorExpr{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		Exprs:               exprs,
-		SpreadMembers:       spreadMembers,
+		pos:           pos,
+		Exprs:         exprs,
+		SpreadMembers: spreadMembers,
 	}
 }
 
@@ -1194,22 +1220,19 @@ func (b *BLangErrorConstructorExpr) GetNamedArgs() []NamedArgNode {
 
 func NewBLangTypeTestExpr(pos Location, expr BLangExpression, ty TypeData, isNegation bool) *BLangTypeTestExpr {
 	return &BLangTypeTestExpr{
-		bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		Expr:                expr,
-		Type:                ty,
-		isNegation:          isNegation,
+		pos:        pos,
+		Expr:       expr,
+		TestedType: ty,
+		isNegation: isNegation,
 	}
 }
 
-func NewBLangFieldBaseAccess(pos diagnostics.Location, expr BLangExpression, field IdentifierNode, optional bool) *BLangFieldBaseAccess {
+func NewBLangFieldBaseAccess(pos diagnostics.Location, expr BLangExpression, pkgAlias IdentifierNode, field IdentifierNode, optional bool) *BLangFieldBaseAccess {
 	access := &BLangFieldBaseAccess{
-		bLangAccessExpressionBase: bLangAccessExpressionBase{
-			BLangValueExpressionBase: BLangValueExpressionBase{
-				bLangExpressionBase: bLangExpressionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-			},
-			Expr: expr,
-		},
-		Field: field,
+		pos:      pos,
+		Expr:     expr,
+		Field:    field,
+		PkgAlias: pkgAlias,
 	}
 	if optional {
 		access.flags |= valueExpressionFlagOptionalAccess
@@ -1226,7 +1249,7 @@ func (b *BLangTypeTestExpr) GetExpression() BLangExpression {
 }
 
 func (b *BLangTypeTestExpr) GetType() TypeData {
-	return b.Type
+	return b.TestedType
 }
 
 func (b *BLangMappingKeyValueField) GetKey() BLangExpression {
@@ -1242,6 +1265,15 @@ func (b *BLangMappingKeyValueField) GetValue() BLangExpression {
 
 func (b *BLangMappingKeyValueField) IsKeyValueField() bool {
 	return true
+}
+
+func (b *BLangMappingSpreadField) IsKeyValueField() bool {
+	return false
+}
+
+// IsReadonly reports whether the named field carried an explicit readonly prefix.
+func (b *BLangMappingConstructorExpr) IsReadonly(name string) bool {
+	return slices.Contains(b.ReadonlyFields, name)
 }
 
 func (b *BLangMappingConstructorExpr) GetFields() []MappingField {
@@ -1263,12 +1295,12 @@ func (b *BLangTrapExpr) GetExpression() BLangActionOrExpression {
 // IsStreamOperation use to distinguish stream operations from method calls.
 func IsStreamOperation(inv interface{ Receiver() BLangExpression }) bool {
 	recv := inv.Receiver()
-	return recv != nil && semtypes.IsSubtypeSimple(recv.GetDeterminedType(), semtypes.Stream)
+	return recv != nil && semtypes.IsSubtypeSimple(recv.Type(), semtypes.Stream)
 }
 
 // IsStreamNewExpression returns true when the new expression constructs a stream value.
 func IsStreamNewExpression(expr *BLangNewExpression) bool {
-	return semtypes.IsSubtypeSimple(expr.GetDeterminedType(), semtypes.Stream)
+	return semtypes.IsSubtypeSimple(expr.Type(), semtypes.Stream)
 }
 
 func NewBLangUnaryExpr(location diagnostics.Location, operator model.OperatorKind, expr BLangExpression) *BLangUnaryExpr {
@@ -1284,7 +1316,6 @@ var (
 	_ BLangExpression = &BLangTemplateExpr{}
 	_ BLangExpression = &BLangXMLTemplateExpr{}
 	_ BLangExpression = &BLangXMLElementLiteral{}
-	_ BLangExpression = &BLangXMLAttribute{}
 	_ BLangExpression = &BLangXMLPILiteral{}
 	_ BLangExpression = &BLangXMLCommentLiteral{}
 	_ BLangExpression = &BLangXMLTextLiteral{}
@@ -1300,7 +1331,7 @@ var (
 
 func NewBLangQueryAction(pos Location, doClause *BLangDoClause) *BLangQueryAction {
 	return &BLangQueryAction{
-		bLangActionBase: bLangActionBase{bLangNodeBase: bLangNodeBase{pos: pos}},
-		DoClause:        doClause,
+		pos:      pos,
+		DoClause: doClause,
 	}
 }

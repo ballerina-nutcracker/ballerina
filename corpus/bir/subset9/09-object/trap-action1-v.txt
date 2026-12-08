@@ -1,6 +1,12 @@
 module $anon.. v 0.0.0;
 class Client {
 
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
   $remote$broken() -> int{
     bb0 {
       %2 = ConstantLoad remote panic
@@ -20,12 +26,6 @@ class Client {
     bb0 {
       %2 = ConstantLoad 1
       %0 = %2;
-      return;
-    }
-  }
-
-  init() -> nil{
-    bb0 {
       return;
     }
   }
@@ -170,7 +170,7 @@ main() -> nil{
   }
   bb29 {
     remoteError = %3;
-    %6 = unknown remoteError failure;
+    %6 = === remoteError failure;
     %7 = %6;
     %8 = println(%7) -> bb30;
   }
@@ -187,7 +187,7 @@ main() -> nil{
   }
   bb33 {
     resourceError = %9;
-    %13 = unknown resourceError failure;
+    %13 = === resourceError failure;
     %14 = %13;
     %15 = println(%14) -> bb34;
   }

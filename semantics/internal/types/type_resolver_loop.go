@@ -48,6 +48,14 @@ func (l *loopTypeResolver) expectedReturnType() semtypes.SemType {
 	return l.parentResolver.expectedReturnType()
 }
 func (l *loopTypeResolver) parent() typeResolver { return l.parentResolver }
+func (l *loopTypeResolver) traceSpan() context.TraceSpan {
+	return l.parentResolver.traceSpan()
+}
+
+func (l *loopTypeResolver) setTraceSpan(span context.TraceSpan) {
+	l.parentResolver.setTraceSpan(span)
+}
+
 func (l *loopTypeResolver) nextMonoFnName(origName string) string {
 	return l.parentResolver.nextMonoFnName(origName)
 }
@@ -71,10 +79,6 @@ func (l *loopTypeResolver) internalError(msg string, loc diagnostics.Location) {
 
 func (l *loopTypeResolver) unimplemented(msg string, loc diagnostics.Location) {
 	l.parentResolver.unimplemented(msg, loc)
-}
-
-func (l *loopTypeResolver) syntaxError(msg string, loc diagnostics.Location) {
-	l.parentResolver.syntaxError(msg, loc)
 }
 
 func (l *loopTypeResolver) symbolType(ref model.SymbolRef) semtypes.SemType {
@@ -149,20 +153,8 @@ func (l *loopTypeResolver) hasImplicitImport(name string) bool {
 	return l.parentResolver.hasImplicitImport(name)
 }
 
-func (l *loopTypeResolver) trackCapturedVar(ref model.SymbolRef) {
-	l.parentResolver.trackCapturedVar(ref)
-}
-
-func (l *loopTypeResolver) getCapturedVars() map[model.SymbolRef]bool {
-	return l.parentResolver.getCapturedVars()
-}
-
-func (l *loopTypeResolver) setCapturedVars(vars map[model.SymbolRef]bool) {
-	l.parentResolver.setCapturedVars(vars)
-}
-
-func (l *loopTypeResolver) ensureResolved(ref model.SymbolRef, depth int) bool {
-	return l.parentResolver.ensureResolved(ref, depth)
+func (l *loopTypeResolver) ensureResolved(ref model.SymbolRef) bool {
+	return l.parentResolver.ensureResolved(ref)
 }
 
 func (l *loopTypeResolver) setMappingDefaults(atom *semtypes.MappingAtomicType, defaults []model.FieldDefault) {
@@ -200,4 +192,8 @@ func validateLoopAssignments(t typeResolver, loopT *loopTypeResolver, bodyEffect
 	}
 	chains = append(chains, loopT.continues...)
 	reportOutsideLoopAssignments(t, chains, loopEntry)
+}
+
+func (l *loopTypeResolver) resolutionContext() *typeResolutionContext {
+	return l.parentResolver.resolutionContext()
 }

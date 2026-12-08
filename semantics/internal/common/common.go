@@ -27,17 +27,56 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
-func IsSelfFieldAccess(n *ast.BLangFieldBaseAccess) bool {
-	varRef, ok := n.Expr.(*ast.BLangVarRef)
-	return ok && varRef.VariableName.GetValue() == "self"
+// ClassFieldDescriptor returns the descriptor of a field declared in a class
+// or service body, whose type is ty.
+func ClassFieldDescriptor(field *ast.BLangVariable, ty semtypes.SemType) model.FieldDescriptor {
+	var flags model.FieldDescriptorFlag
+	if field.IsFinal() {
+		flags |= model.FieldDescriptorFinal
+	}
+	if field.Expr != nil {
+		flags |= model.FieldDescriptorHasDefault
+	}
+	fd := model.NewFieldDescriptor(field.Name.GetValue(), flags, field.IsPublic())
+	fd.SetMemberType(ty)
+	return fd
 }
 
-func IterableType(ctx *context.CompilerContext, symbolType func(model.SymbolRef) semtypes.SemType) (semtypes.SemType, bool) {
+func IsSelfFieldAccess(n *ast.BLangFieldBaseAccess) bool {
+	varRef, ok := n.Expr.(*ast.BLangVarRef)
+	return ok && n.PkgAlias == nil && varRef.VariableName.GetValue() == "self"
+}
+
+// AssignmentTargetError returns the reason a symbol of the given kind cannot be assigned to, if any.
+func AssignmentTargetError(kind model.SymbolKind) (string, bool) {
+	switch kind {
+	case model.SymbolKindConstant:
+		return "cannot assign to constant", true
+	case model.SymbolKindParemeter:
+		return "cannot assign to parameter", true
+	case model.SymbolKindFunction:
+		return "cannot assign to function", true
+	case model.SymbolKindType:
+		return "cannot assign to type", true
+	case model.SymbolKindWorker:
+		return "cannot assign to worker", true
+	default:
+		return "", false
+	}
+}
+
+func IterableType(ctx *context.CompilerContext) (semtypes.SemType, bool) {
 	ref, ok := ctx.LangLibDistinctTypeSymbol("lang.object", "Iterable")
 	if !ok {
 		return semtypes.SemType{}, false
 	}
-	return symbolType(ref), true
+	return ctx.SymbolType(ref), true
+}
+
+// DeclaredNodes returns the nodes that declare a symbol. A declaration with a bad name declares none, so it has
+// no type.
+func DeclaredNodes[N ast.NodeWithSymbol](nodes []N) []N {
+	return slices.DeleteFunc(slices.Clone(nodes), func(node N) bool { return !ast.SymbolIsSet(node) })
 }
 
 type NamedClassMethod struct {
@@ -112,20 +151,53 @@ func mapQuerySelectExpectedTypeWithValue(env semtypes.Env, valueTy semtypes.SemT
 	return ld.Define(env, []semtypes.SemType{semtypes.String, valueTy})
 }
 
-func MappingKeyName(ctx *context.CompilerContext, key *ast.BLangMappingKey) (string, bool) {
+// StaticMappingKeyName reads a mapping key that is known without evaluation,
+// reporting no diagnostic for a key of any other shape.
+func StaticMappingKeyName(key *ast.BLangMappingKey) (string, bool) {
+	if key.Kind == ast.MappingKeyComputed {
+		return "", false
+	}
 	switch expr := key.Expr.(type) {
 	case *ast.BLangLiteral:
-		return expr.Value.(string), true
+		name, ok := expr.Value.(string)
+		return name, ok
 	case *ast.BLangVarRef:
 		return expr.VariableName.GetValue(), true
 	default:
-		ctx.InternalError(fmt.Sprintf("unexpected record key expression type: %T", key.Expr), key.GetPosition())
 		return "", false
 	}
 }
 
+// MappingKeyName returns the field name of a literal or identifier key. A
+// computed key has no static name; its value is only known at runtime.
+func MappingKeyName(ctx *context.CompilerContext, key *ast.BLangMappingKey) (string, bool) {
+	if key.Kind == ast.MappingKeyComputed {
+		ctx.InternalError("computed mapping key has no static name", key.GetPosition())
+		return "", false
+	}
+	if name, ok := StaticMappingKeyName(key); ok {
+		return name, true
+	}
+	ctx.InternalError(fmt.Sprintf("unexpected record key expression type: %T", key.Expr), key.GetPosition())
+	return "", false
+}
+
+// ComputedMappingFieldType returns the type inherentType requires for the value of a computed name
+// field whose key has type keyTy. A key that is not a string is an error reported on the key; the
+// value is then resolved as if the key were any string so that no follow-on error is reported.
+func ComputedMappingFieldType(cx semtypes.Context, inherentType, keyTy semtypes.SemType) semtypes.SemType {
+	if !semtypes.IsSubtype(cx, keyTy, semtypes.String) {
+		keyTy = semtypes.String
+	}
+	return semtypes.MappingMemberTypeInnerValProj(cx, inherentType, keyTy)
+}
+
 func FormatIncompatibleTypeMessage(ctx semtypes.Context, expectedType, actualType semtypes.SemType) string {
 	return fmt.Sprintf("incompatible type: expected %s, got %s", semtypes.ToString(ctx, expectedType), semtypes.ToString(ctx, actualType))
+}
+
+func FormatMissingFillerMessage(ctx semtypes.Context, index int, memberType semtypes.SemType) string {
+	return fmt.Sprintf("missing required member at index %d: type '%s' has no filler value", index, semtypes.ToString(ctx, memberType))
 }
 
 var TemplateInsertionAllowedTypes = semtypes.Diff(semtypes.SimpleOrString, semtypes.Nil)
@@ -135,54 +207,4 @@ func XMLTemplateInsertionAllowedTypes(kind ast.XMLTemplateInsertionKind) semtype
 		return semtypes.Union(TemplateInsertionAllowedTypes, semtypes.XML)
 	}
 	return TemplateInsertionAllowedTypes
-}
-
-func ValidateConstantExpr(ctx *context.CompilerContext, expr ast.BLangExpression, onNonConst func(ast.BLangExpression)) {
-	switch e := expr.(type) {
-	case *ast.BLangLiteral, *ast.BLangNumericLiteral, *ast.BLangConstRef:
-	case *ast.BLangVarRef:
-		sym := ctx.GetSymbol(e.Symbol())
-		if vs, ok := sym.(model.ValueSymbol); ok && vs.IsConst() {
-			return
-		}
-		onNonConst(expr)
-	case *ast.BLangUnaryExpr:
-		ValidateConstantExpr(ctx, e.Expr, onNonConst)
-	case *ast.BLangTypeConversionExpr:
-		ValidateConstantExpr(ctx, e.Expression, onNonConst)
-	case *ast.BLangGroupExpr:
-		ValidateConstantExpr(ctx, e.Expression, onNonConst)
-	case *ast.BLangBinaryExpr:
-		ValidateConstantExpr(ctx, e.LhsExpr, onNonConst)
-		ValidateConstantExpr(ctx, e.RhsExpr, onNonConst)
-	case *ast.BLangTernaryExpr:
-		ValidateConstantExpr(ctx, e.Condition, onNonConst)
-		ValidateConstantExpr(ctx, e.ThenExpr, onNonConst)
-		ValidateConstantExpr(ctx, e.ElseExpr, onNonConst)
-	case *ast.BLangNilConditionalExpr:
-		ValidateConstantExpr(ctx, e.LhsExpr, onNonConst)
-		ValidateConstantExpr(ctx, e.RhsExpr, onNonConst)
-	case *ast.BLangListConstructorExpr:
-		for _, member := range e.Exprs {
-			ValidateConstantExpr(ctx, member, onNonConst)
-		}
-	case *ast.BLangMappingConstructorExpr:
-		for _, field := range e.Fields {
-			if kv, ok := field.(*ast.BLangMappingKeyValueField); ok {
-				ValidateConstantExpr(ctx, kv.ValueExpr, onNonConst)
-			}
-		}
-	case *ast.BLangTemplateExpr:
-		for _, ins := range e.Insertions {
-			ValidateConstantExpr(ctx, ins, onNonConst)
-		}
-	case *ast.BLangAnnotAccessExpr:
-		ValidateConstantExpr(ctx, e.Expr, onNonConst)
-	case *ast.BLangXMLTemplateExpr:
-		for _, ins := range e.Insertions {
-			ValidateConstantExpr(ctx, ins, onNonConst)
-		}
-	default:
-		onNonConst(expr)
-	}
 }

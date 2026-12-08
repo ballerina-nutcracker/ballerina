@@ -86,7 +86,6 @@ func (ctx *packageContext) addImplicitImport(pkgName string, imp ast.BLangImport
 
 func newIdentifier(value string) *ast.BLangIdentifier {
 	identifier := &ast.BLangIdentifier{Value: value}
-	identifier.SetDeterminedType(semtypes.Never)
 	identifier.SetPosition(diagnostics.NewBuiltinLocation())
 	return identifier
 }
@@ -114,9 +113,61 @@ func inferredLambda(expr ast.BLangActionOrExpression) *ast.BLangLambdaFunction {
 		return inferredLambda(expr.Expression)
 	case *ast.BLangLambdaFunction:
 		return expr
-	default:
+	case nil,
+		*BLangServiceInit,
+		*BLangExpressionThunk,
+		*ast.BLangAlternateWaitAction,
+		*ast.BLangAlternateWorkerReceive,
+		*ast.BLangAnnotAccessExpr,
+		*ast.BLangArrowFunction,
+		*ast.BLangBadExprOrAction,
+		*ast.BLangBinaryExpr,
+		*ast.BLangCheckPanickedExpr,
+		*ast.BLangCheckedExpr,
+		*ast.BLangClientResourceAccessAction,
+		*ast.BLangCommitExpr,
+		*ast.BLangConstRef,
+		*ast.BLangDefaultArg,
+		*ast.BLangErrorConstructorExpr,
+		*ast.BLangFieldBaseAccess,
+		*ast.BLangIndexBasedAccess,
+		*ast.BLangInferredTypedescDefault,
+		*ast.BLangInvocation,
+		*ast.BLangListConstructorExpr,
+		*ast.BLangLiteral,
+		*ast.BLangMappingConstructorExpr,
+		*ast.BLangMultipleWaitAction,
+		*ast.BLangNamedArgsExpression,
+		*ast.BLangNewExpression,
+		*ast.BLangNilConditionalExpr,
+		*ast.BLangNumericLiteral,
+		*ast.BLangQueryAction,
+		*ast.BLangQueryExpr,
+		*ast.BLangRemoteMethodCallAction,
+		*ast.BLangSingleWaitAction,
+		*ast.BLangStartAction,
+		*ast.BLangTemplateExpr,
+		*ast.BLangTernaryExpr,
+		*ast.BLangTrapExpr,
+		*ast.BLangTypeConversionExpr,
+		*ast.BLangTypeTestExpr,
+		*ast.BLangTypedescExpr,
+		*ast.BLangUnaryExpr,
+		*ast.BLangVarRef,
+		*ast.BLangWildCardBindingPattern,
+		*ast.BLangWorkerReceive,
+		*ast.BLangXMLCommentLiteral,
+		*ast.BLangXMLElementLiteral,
+		*ast.BLangXMLFilterExpression,
+		*ast.BLangXMLPILiteral,
+		*ast.BLangXMLSequenceLiteral,
+		*ast.BLangXMLStepExpression,
+		*ast.BLangXMLTemplateExpr,
+		*ast.BLangXMLTextLiteral,
+		*ast.AbstractExpression:
 		return nil
 	}
+	panic("unreachable: unhandled expression in inferredLambda") //nolint:forbidigo // Every AST and desugar expression variant and nil are handled above.
 }
 
 func (ctx *packageContext) getImportedSymbolSpace(pkgName string) (model.ExportedSymbolSpace, bool) {
@@ -134,6 +185,10 @@ func (ctx *packageContext) newFunctionScope(parent model.Scope) *model.FunctionS
 
 func (ctx *packageContext) getSymbol(ref model.SymbolRef) model.Symbol {
 	return ctx.compilerCtx.GetSymbol(ref)
+}
+
+func (ctx *packageContext) unnarrowedSymbol(ref model.SymbolRef) model.SymbolRef {
+	return ctx.compilerCtx.UnnarrowedSymbol(ref)
 }
 
 func (ctx *packageContext) functionSignature(ref model.SymbolRef) (model.UntypedFunctionSignature, bool) {
@@ -199,10 +254,20 @@ type functionContext struct {
 	queryActionControls  []queryActionControlFlowState
 	defaultClosureVars   map[model.SymbolRef]model.SymbolRef
 	generatedFunctions   []*ast.BLangFunction
-	trapDepth            int
+	workerFutureSlots    map[model.SymbolRef]*ast.BLangVarRef
+	// uniqueNamePrefix is unique within the module. Append to it to build
+	// unique names for generated functions, prefixing the result with a
+	// `$<kind>` tag (see constants.WorkerClosurePrefix) so generated names group by
+	// the construct they came from and never collide with source names.
+	uniqueNamePrefix string
+	isIsolated       bool
+	trapDepth        int
 	// typeContext is the non-shared type context for this function. It is owned
 	// by the goroutine desugaring this function and must not be shared.
 	typeContext semtypes.Context
+	// span is this function's trace span. Nested functions desugared from this
+	// context attach beneath it. Like typeContext it is goroutine-confined.
+	span context.TraceSpan
 }
 
 // typeCtx returns the function-local type context, lazily creating it on first
@@ -337,6 +402,10 @@ func (ctx *functionContext) getSymbol(ref model.SymbolRef) model.Symbol {
 	return ctx.pkgCtx.getSymbol(ref)
 }
 
+func (ctx *functionContext) unnarrowedSymbol(ref model.SymbolRef) model.SymbolRef {
+	return ctx.pkgCtx.unnarrowedSymbol(ref)
+}
+
 func (ctx *functionContext) typeEnv() semtypes.Env {
 	return ctx.pkgCtx.typeEnv()
 }
@@ -349,6 +418,7 @@ type desugarContext interface {
 	setSymbolType(ref model.SymbolRef, ty semtypes.SemType)
 	symbolType(ref model.SymbolRef) semtypes.SemType
 	getSymbol(ref model.SymbolRef) model.Symbol
+	unnarrowedSymbol(ref model.SymbolRef) model.SymbolRef
 	functionSignature(ref model.SymbolRef) (model.UntypedFunctionSignature, bool)
 	functionSignatureByRef(ref model.FunctionSignatureRef) model.UntypedFunctionSignature
 	associateFunctionSignature(source, target model.SymbolRef)
@@ -574,25 +644,24 @@ func buildInitAssignment(compilerCtx *context.CompilerContext, node moduleInitNo
 		VariableName: node.name,
 	}
 	varRef.SetSymbol(node.sym)
-	varRef.SetDeterminedType(compilerCtx.SymbolType(node.sym))
+	varRef.Ty = compilerCtx.SymbolType(node.sym)
 	assignment := &ast.BLangAssignment{
 		VarRef: varRef,
 		Expr:   initExpr,
 	}
-	assignment.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assignment, basePos)
 	return assignment
 }
 
 // wrapInCheck wraps an expression with a check (check <expr>).
 func wrapInCheck(expr ast.BLangExpression) ast.BLangExpression {
-	exprTy := expr.GetDeterminedType()
+	exprTy := expr.Type()
 	if !semtypes.ContainsBasicType(exprTy, semtypes.Error) {
 		return expr
 	}
 	narrowed := semtypes.Diff(exprTy, semtypes.Error)
 	checked := &ast.BLangCheckedExpr{Expr: expr}
-	checked.SetDeterminedType(narrowed)
+	checked.Ty = narrowed
 	checked.SetPosition(expr.GetPosition())
 	return checked
 }
@@ -600,7 +669,6 @@ func wrapInCheck(expr ast.BLangExpression) ast.BLangExpression {
 // createExpressionStmt wraps the given expression into a BLangExpressionStmt
 func createExpressionStmt(expr ast.BLangExpression, pos diagnostics.Location) *ast.BLangExpressionStmt {
 	stmt := &ast.BLangExpressionStmt{Expr: expr}
-	stmt.SetDeterminedType(semtypes.Never)
 	stmt.SetPosition(pos)
 	return stmt
 }
@@ -621,7 +689,14 @@ func serviceInitResultType(pkgCtx *packageContext, svc *ast.BLangService, svcTy 
 	return semtypes.Union(errComponent, svcTy)
 }
 
-func desugarInitFn(pkgCtx *packageContext, compilerCtx *context.CompilerContext, pkg *ast.BLangPackage) []*ast.BLangFunction {
+func desugarInitFn(
+	pkgCtx *packageContext,
+	compilerCtx *context.CompilerContext,
+	pkg *ast.BLangPackage,
+	parent context.TraceSpan,
+) []*ast.BLangFunction {
+	span := parent.StartChild("Module Init", "")
+	defer span.End()
 	nodes := collectModuleInitNodes(pkg)
 	order, ok := toplogicallySortInits(compilerCtx, nodes)
 	if !ok {
@@ -677,17 +752,16 @@ func desugarInitFn(pkgCtx *packageContext, compilerCtx *context.CompilerContext,
 	clearModuleInitExprs(pkg)
 
 	for i := range pkg.Services {
-		initStmts = append(initStmts, buildServiceInitStmts(pkgCtx, pkg, pkg.Services[i])...)
+		initStmts = append(initStmts, buildServiceInitStmts(pkgCtx, pkg, pkg.Services[i], moduleListenersRef)...)
 	}
 	body := pkg.InitFunction.Body.(*ast.BLangBlockFunctionBody)
-	if initFnCreated {
-		body.Stmts = initStmts
-	} else {
-		// We prepend desugard statements before users init statments.
-		body.Stmts = append(initStmts, body.Stmts...)
-	}
+	// The generated module initialization runs before anything the user wrote.
+	// It goes in the initialization region rather than ahead of the trailing
+	// statements, because a named worker declared in the user's `init` is
+	// started between the two regions and may read module state.
+	body.InitStmts = append(initStmts, body.InitStmts...)
 
-	initFn, generatedFunctions := desugarFunction(pkgCtx, pkg.InitFunction)
+	initFn, generatedFunctions := desugarFunction(pkgCtx, "", pkg.InitFunction, span)
 	*pkg.InitFunction = *initFn
 
 	if hasListeners {
@@ -699,14 +773,14 @@ func desugarInitFn(pkgCtx *packageContext, compilerCtx *context.CompilerContext,
 // createLifeCycleHooks generates `$start`, `$gracefulStop` and `$immediateStop`
 // for the module and appends them to pkg.Functions. Each function iterates
 // the `$moduleListeners` array and invokes the listener method that
-// ListenerMethodFor returns for the function name, propagating errors via
+// listenerMethodFor returns for the function name, propagating errors via
 // `check`.
 func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleListenersRef *ast.BLangVarRef, initPos diagnostics.Location) {
 	compilerCtx := pkgCtx.compilerCtx
 	errorOrNil := semtypes.Union(semtypes.Nil, semtypes.Error)
 	pkgID := pkg.PackageID
 	tyCtx := pkgCtx.typeCtx()
-	elementTy := semtypes.ListMemberTypeInnerVal(tyCtx, moduleListenersRef.GetDeterminedType(), semtypes.Int)
+	elementTy := semtypes.ListMemberTypeInnerVal(tyCtx, moduleListenersRef.Type(), semtypes.Int)
 
 	buildMethodCallStmt := func(scope model.Scope, listenerRef ast.BLangExpression, methodName string) ast.StatementNode {
 		fnTy := semtypes.ObjectMemberType(tyCtx, semtypes.StringConst(methodName), elementTy)
@@ -727,7 +801,7 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 		inv.Name = newIdentifier(methodName)
 		inv.Expr = listenerRef
 		inv.SetSymbol(fnSymRef)
-		inv.SetDeterminedType(retTy)
+		inv.Ty = retTy
 		inv.SetPosition(initPos)
 		return createExpressionStmt(wrapInCheck(inv), initPos)
 	}
@@ -742,16 +816,14 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 		loopVarIdent := newIdentifier(loopVarName)
 		loopVarIdent.SetPosition(initPos)
 		loopVar := &ast.BLangVariable{Name: loopVarIdent}
-		loopVar.SetDeterminedType(semtypes.Never)
 		loopVar.SetSymbol(loopSymRef)
 		loopVar.SetPosition(initPos)
 		loopVarDef := &ast.BLangVariableDef{Var: loopVar}
-		loopVarDef.SetDeterminedType(semtypes.Never)
 		loopVarDef.SetPosition(initPos)
 
 		loopVarRef := &ast.BLangVarRef{VariableName: loopVarIdent}
 		loopVarRef.SetSymbol(loopSymRef)
-		loopVarRef.SetDeterminedType(elementTy)
+		loopVarRef.Ty = elementTy
 		loopVarRef.SetPosition(initPos)
 
 		collectionRef := *moduleListenersRef
@@ -763,10 +835,8 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 			Collection:  &collectionRef,
 			Body:        ast.BLangBlockStmt{Stmts: []ast.StatementNode{bodyStmt}},
 		}
-		foreach.Body.SetDeterminedType(semtypes.Never)
 		foreach.Body.SetPosition(initPos)
 		foreach.SetScope(foreachScope)
-		foreach.SetDeterminedType(semtypes.Never)
 		foreach.SetPosition(initPos)
 		return foreach
 	}
@@ -774,8 +844,6 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 	buildLifecycleFn := func(fnName string) *ast.BLangFunction {
 		fn := &ast.BLangFunction{}
 		fn.Name = newIdentifier(fnName)
-		fn.Name.SetDeterminedType(semtypes.Never)
-		fn.SetDeterminedType(semtypes.Never)
 		fn.SetPosition(initPos)
 
 		signature := model.TypedFunctionSignature{ReturnType: errorOrNil}
@@ -787,10 +855,9 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 		fnScope := compilerCtx.NewFunctionScope(nil, *pkgID)
 		fn.SetScope(fnScope)
 
-		foreachStmt := buildForeach(fnScope, ListenerMethodFor(fnName))
+		foreachStmt := buildForeach(fnScope, listenerMethodFor(fnName))
 
 		body := &ast.BLangBlockFunctionBody{Stmts: []ast.StatementNode{foreachStmt}}
-		body.SetDeterminedType(semtypes.Never)
 		body.SetPosition(initPos)
 		fn.Body = body
 		return fn
@@ -803,16 +870,16 @@ func createLifeCycleHooks(pkgCtx *packageContext, pkg *ast.BLangPackage, moduleL
 
 // Names of the per-module lifecycle dispatch functions emitted by desugar.
 // Each one iterates the module's listener array and invokes the matching
-// listener method (see ListenerMethodFor).
+// listener method (see listenerMethodFor).
 const (
 	StartFunctionName         = model.ModuleStartFunctionName
 	GracefulStopFunctionName  = model.ModuleGracefulStopFunctionName
 	ImmediateStopFunctionName = model.ModuleImmediateStopFunctionName
 )
 
-// ListenerMethodFor returns the listener method name that the given lifecycle
+// listenerMethodFor returns the listener method name that the given lifecycle
 // dispatch function calls. Returns "" if name is not a lifecycle function.
-func ListenerMethodFor(name string) string {
+func listenerMethodFor(name string) string {
 	switch name {
 	case StartFunctionName:
 		return "start"
@@ -840,7 +907,7 @@ func buildModuleInitVarRef(compilerCtx *context.CompilerContext, node moduleInit
 	}
 	listenerVarRef := &ast.BLangVarRef{VariableName: node.name}
 	listenerVarRef.SetSymbol(node.sym)
-	listenerVarRef.SetDeterminedType(compilerCtx.SymbolType(node.sym))
+	listenerVarRef.Ty = compilerCtx.SymbolType(node.sym)
 	listenerVarRef.SetPosition(pos)
 	return listenerVarRef
 }
@@ -851,19 +918,22 @@ func buildListnerInit(pkgCtx *packageContext, node moduleInitNode, moduleListene
 	listenerVarRef := buildModuleInitVarRef(compilerCtx, node)
 
 	assign := &ast.BLangAssignment{VarRef: listenerVarRef, Expr: wrapInCheck(node.expr)}
-	assign.SetDeterminedType(semtypes.Never)
 	assign.SetPosition(pos)
 
-	stmts := []ast.StatementNode{assign}
+	registerStmt := buildListenerRegistration(pkgCtx, moduleListenersRef, listenerVarRef, pos)
+	return []ast.StatementNode{assign, registerStmt}
+}
 
+// buildListenerRegistration builds the statement that registers a listener
+// value in `$moduleListeners`. Registration is idempotent (spec 8.3.2):
+// `lang.__internal:registerListener` skips an object that is already
+// registered with this or any other module, which can only be decided at
+// runtime.
+func buildListenerRegistration(pkgCtx *packageContext, moduleListenersRef, listenerRef *ast.BLangVarRef, pos diagnostics.Location) ast.StatementNode {
 	mlRef := *moduleListenersRef
-	pushSrc := *listenerVarRef
-	inv := createArrayPushInvocation(pkgCtx, &mlRef, &pushSrc)
-	if inv == nil {
-		pkgCtx.internalError("failed to create array:push invocation for module listener", pos)
-		return stmts
-	}
-	return append(stmts, createExpressionStmt(inv, pos))
+	valueRef := *listenerRef
+	inv := createLangInternalInvocation(pkgCtx, "registerListener", semtypes.Nil, []ast.BLangExpression{&mlRef, &valueRef}, pos)
+	return createExpressionStmt(inv, pos)
 }
 
 func pickInitFunctionPosition(nodes []moduleInitNode, pkg *ast.BLangPackage) diagnostics.Location {
@@ -898,12 +968,9 @@ func widenInitReturnTypeToErrorOptional(compilerCtx *context.CompilerContext, in
 func createInitFunction(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, initPos diagnostics.Location) {
 	pkg.InitFunction = &ast.BLangFunction{}
 	pkg.InitFunction.Name = newIdentifier("init")
-	pkg.InitFunction.Name.SetDeterminedType(semtypes.Never)
 	body := &ast.BLangBlockFunctionBody{}
-	body.SetDeterminedType(semtypes.Never)
 	body.SetPosition(initPos)
 	pkg.InitFunction.Body = body
-	pkg.InitFunction.SetDeterminedType(semtypes.Never)
 	pkg.InitFunction.SetPosition(initPos)
 	pkgID := pkg.PackageID
 	signature := model.TypedFunctionSignature{ReturnType: semtypes.Nil}
@@ -944,49 +1011,53 @@ func addModuleListenersGlobal(pkgCtx *packageContext, pkg *ast.BLangPackage, pos
 	global := &ast.BLangVariable{}
 	global.SetName(newIdentifier(moduleListenersGlobalName))
 	global.SetSymbol(symRef)
-	global.SetDeterminedType(semtypes.Never)
 	global.SetPosition(pos)
 	pkg.AddGlobalVariable(global)
 
 	ref := &ast.BLangVarRef{VariableName: newIdentifier(moduleListenersGlobalName)}
 	ref.VariableName.SetPosition(pos)
 	ref.SetSymbol(symRef)
-	ref.SetDeterminedType(arrTy)
+	ref.Ty = arrTy
 	ref.SetPosition(pos)
 
 	emptyList := &ast.BLangListConstructorExpr{Exprs: []ast.BLangExpression{}}
-	emptyList.SetDeterminedType(arrTy)
+	emptyList.Ty = arrTy
 	emptyList.AtomicType = semtypes.ListAtomicInner
 	emptyList.SetPosition(pos)
 
 	assignRef := *ref
 	assign := &ast.BLangAssignment{VarRef: &assignRef, Expr: emptyList}
-	assign.SetDeterminedType(semtypes.Never)
 	assign.SetPosition(pos)
 	return ref, assign
 }
 
 // buildServiceInitStmts produces the statements that, for each service
 // declaration in the module, construct the service instance into a synthetic
-// local in the init function and call `attach` on each listener in the
-// service's `on` clause. The statements run in the module init function
-// after all module-level variable initializers.
-func buildServiceInitStmts(pkgCtx *packageContext, pkg *ast.BLangPackage, svc *ast.BLangService) []ast.StatementNode {
+// local in the init function and then, for each expression in the service's
+// `on` clause in order, evaluate it, register the listener and call `attach`
+// on it (spec 8.3.2). The statements run in the module init function after
+// all module-level variable initializers.
+func buildServiceInitStmts(pkgCtx *packageContext, pkg *ast.BLangPackage, svc *ast.BLangService, moduleListenersRef *ast.BLangVarRef) []ast.StatementNode {
 	svcTy := svc.GetTypeData().Type
 	if semtypes.IsZero(svcTy) || semtypes.IsZero(svc.ObjectBodyType) {
 		pkgCtx.internalError("service types unresolved at desugar", svc.GetPosition())
 		return nil
 	}
 	initExpr := &BLangServiceInit{Service: svc}
-	initExpr.SetDeterminedType(serviceInitResultType(pkgCtx, svc, svc.ObjectBodyType))
+	initExpr.Ty = serviceInitResultType(pkgCtx, svc, svc.ObjectBodyType)
 	initExpr.SetPosition(svc.GetPosition())
 
 	varDef, svcRef := createDesugaredLocal(pkgCtx, pkg.InitFunction.Scope(), svcTy, wrapInCheck(initExpr), svc.GetPosition())
 	stmts := []ast.StatementNode{varDef}
 
 	for _, listenerExpr := range svc.AttachedExprs {
+		listenerRef, listenerStmts := buildServiceListenerInit(pkgCtx, pkg, listenerExpr, moduleListenersRef)
+		if listenerRef == nil {
+			continue
+		}
+		stmts = append(stmts, listenerStmts...)
 		refCopy := *svcRef
-		attachInv := buildListenerAttachInvocation(pkgCtx, svc, listenerExpr, &refCopy)
+		attachInv := buildListenerAttachInvocation(pkgCtx, svc, listenerRef, &refCopy)
 		if attachInv == nil {
 			continue
 		}
@@ -995,48 +1066,30 @@ func buildServiceInitStmts(pkgCtx *packageContext, pkg *ast.BLangPackage, svc *a
 	return stmts
 }
 
-// hoistInlineServiceListeners replaces each inline listener expression in
-// the `on` clause of a service with a reference to a synthetic module-level
-// `listener` variable initialized to that expression.
-func hoistInlineServiceListeners(pkgCtx *packageContext, pkg *ast.BLangPackage) {
-	for i := range pkg.Services {
-		svc := pkg.Services[i]
-		for j, listenerExpr := range svc.AttachedExprs {
-			_, ok := listenerExpr.(*ast.BLangVarRef)
-			if ok {
-				continue
-			}
-
-			pos := listenerExpr.GetPosition()
-			exprTy := listenerExpr.GetDeterminedType()
-			if semtypes.IsZero(exprTy) {
-				pkgCtx.internalError("inline listener expression has no determined type at desugar", pos)
-				return
-			}
-			ty := semtypes.Diff(exprTy, semtypes.Error)
-			name := pkgCtx.nextDesugarSymbolName()
-			sym := model.NewVariableSymbol(name, false, false, false, pos)
-			sym.SetListener()
-			symRef := pkgCtx.addModuleSymbol(name, &sym)
-			pkgCtx.setSymbolType(symRef, ty)
-
-			ident := newIdentifier(name)
-			ident.SetPosition(pos)
-
-			gv := &ast.BLangVariable{Name: ident}
-			gv.SetDeterminedType(semtypes.Never)
-			gv.SetSymbol(symRef)
-			gv.SetInitialExpression(listenerExpr)
-			gv.SetPosition(pos)
-			pkg.AddGlobalVariable(gv)
-
-			ref := &ast.BLangVarRef{VariableName: ident}
-			ref.SetSymbol(symRef)
-			ref.SetDeterminedType(ty)
-			ref.SetPosition(pos)
-			svc.AttachedExprs[j] = ref
+// buildServiceListenerInit returns the expression a service attaches to for
+// one expression in its `on` clause, with the statements that must run first.
+// A reference to a `listener` variable is used as is: its declaration has
+// already registered the object. Any other expression is evaluated into a
+// synthetic local in the init function and the resulting listener is
+// registered in `$moduleListeners`, which skips an object that is already
+// registered with any module.
+func buildServiceListenerInit(pkgCtx *packageContext, pkg *ast.BLangPackage, listenerExpr ast.BLangExpression, moduleListenersRef *ast.BLangVarRef) (ast.BLangExpression, []ast.StatementNode) {
+	if ref, ok := listenerExpr.(*ast.BLangVarRef); ok {
+		if vs, ok := pkgCtx.getSymbol(ref.Symbol()).(*model.VariableSymbol); ok && vs.IsListener() {
+			return listenerExpr, nil
 		}
 	}
+	pos := listenerExpr.GetPosition()
+	exprTy := listenerExpr.Type()
+	if semtypes.IsZero(exprTy) {
+		pkgCtx.internalError("listener expression has no type at desugar", pos)
+		return nil, nil
+	}
+	listenerTy := semtypes.Diff(exprTy, semtypes.Error)
+	varDef, listenerRef := createDesugaredLocal(pkgCtx, pkg.InitFunction.Scope(), listenerTy, wrapInCheck(listenerExpr), pos)
+
+	registerStmt := buildListenerRegistration(pkgCtx, moduleListenersRef, listenerRef, pos)
+	return listenerRef, []ast.StatementNode{varDef, registerStmt}
 }
 
 func createDesugaredLocal(pkgCtx *packageContext, scope model.Scope, ty semtypes.SemType, initExpr ast.BLangExpression, pos diagnostics.Location) (*ast.BLangVariableDef, *ast.BLangVarRef) {
@@ -1049,18 +1102,16 @@ func createDesugaredLocal(pkgCtx *packageContext, scope model.Scope, ty semtypes
 	ident.SetPosition(pos)
 
 	variable := &ast.BLangVariable{Name: ident}
-	variable.SetDeterminedType(semtypes.Never)
 	variable.SetSymbol(symRef)
 	variable.SetInitialExpression(initExpr)
 	variable.SetPosition(pos)
 
 	varDef := &ast.BLangVariableDef{Var: variable}
-	varDef.SetDeterminedType(semtypes.Never)
 	varDef.SetPosition(pos)
 
 	ref := &ast.BLangVarRef{VariableName: ident}
 	ref.SetSymbol(symRef)
-	ref.SetDeterminedType(ty)
+	ref.Ty = ty
 	ref.SetPosition(pos)
 	return varDef, ref
 }
@@ -1092,29 +1143,8 @@ func createArrayPushInvocation(pkgCtx *packageContext, listExpr, valueExpr ast.B
 	inv.Name = newIdentifier(pushSym.Name())
 	inv.ArgExprs = []ast.BLangExpression{listExpr, valueExpr}
 	inv.SetSymbol(pushRef)
-	inv.SetDeterminedType(semtypes.Nil)
+	inv.Ty = semtypes.Nil
 	inv.SetPosition(valueExpr.GetPosition())
-	return inv
-}
-
-func buildListenerStartInvocation(pkgCtx *packageContext, listenerExpr ast.BLangExpression) *ast.BLangInvocation {
-	listenerTy := listenerExpr.GetDeterminedType()
-	if semtypes.IsZero(listenerTy) {
-		pkgCtx.internalError("listener expression has no determined type at desugar", listenerExpr.GetPosition())
-		return nil
-	}
-	startFnTy := semtypes.ObjectMemberType(pkgCtx.typeCtx(), semtypes.StringConst("start"), listenerTy)
-	if semtypes.IsZero(startFnTy) {
-		pkgCtx.internalError("listener type has no start method type at desugar", listenerExpr.GetPosition())
-		return nil
-	}
-	inv := &ast.BLangInvocation{}
-	inv.Name = newIdentifier("start")
-	inv.Expr = listenerExpr
-	argListDefn := semtypes.NewListDefinition()
-	argListTy := argListDefn.Define(pkgCtx.typeEnv(), nil, semtypes.ListMutability(semtypes.CellMutabilityNone))
-	inv.SetDeterminedType(semtypes.FunctionReturnType(pkgCtx.typeCtx(), startFnTy, argListTy))
-	inv.SetPosition(listenerExpr.GetPosition())
 	return inv
 }
 
@@ -1122,9 +1152,9 @@ func buildListenerStartInvocation(pkgCtx *packageContext, listenerExpr ast.BLang
 // `<listenerExpr>.attach(<svcRef>, <attachPoint>)` corresponding to a single
 // (listener, service) pair.
 func buildListenerAttachInvocation(pkgCtx *packageContext, svc *ast.BLangService, listenerExpr ast.BLangExpression, svcRef ast.BLangExpression) *ast.BLangInvocation {
-	listenerTy := listenerExpr.GetDeterminedType()
+	listenerTy := listenerExpr.Type()
 	if semtypes.IsZero(listenerTy) {
-		pkgCtx.internalError("listener expression has no determined type at desugar", listenerExpr.GetPosition())
+		pkgCtx.internalError("listener expression has no type at desugar", listenerExpr.GetPosition())
 		return nil
 	}
 	tyCtx := pkgCtx.typeCtx()
@@ -1145,13 +1175,13 @@ func buildListenerAttachInvocation(pkgCtx *packageContext, svc *ast.BLangService
 	inv.ArgExprs = []ast.BLangExpression{svcRef, attachPointExpr}
 	argListDefn := semtypes.NewListDefinition()
 	argListTy := argListDefn.Define(pkgCtx.typeEnv(),
-		[]semtypes.SemType{svcRef.GetDeterminedType(), attachPointExpr.GetDeterminedType()},
+		[]semtypes.SemType{svcRef.Type(), attachPointExpr.Type()},
 		semtypes.ListMutability(semtypes.CellMutabilityNone))
 	if !semtypes.IsSubtype(tyCtx, argListTy, paramListTy) {
 		pkgCtx.internalError("desugared listener attach arguments do not match the listener parameter types", svc.GetPosition())
 		return nil
 	}
-	inv.SetDeterminedType(semtypes.FunctionReturnType(tyCtx, attachFnTy, argListTy))
+	inv.Ty = semtypes.FunctionReturnType(tyCtx, attachFnTy, argListTy)
 	inv.SetPosition(svc.GetPosition())
 	return inv
 }
@@ -1166,12 +1196,12 @@ func buildAttachPointExpression(pkgCtx *packageContext, svc *ast.BLangService, a
 		return nil
 	}
 	if svc.AttachPointLiteral != nil {
-		svc.AttachPointLiteral.SetDeterminedType(attachPointTy)
+		svc.AttachPointLiteral.Ty = attachPointTy
 		return svc.AttachPointLiteral
 	}
 	if svc.AbsoluteResourcePath == nil {
 		lit := &ast.BLangLiteral{Value: nil}
-		lit.SetDeterminedType(attachPointTy)
+		lit.Ty = attachPointTy
 		lit.SetPosition(svc.GetPosition())
 		return lit
 	}
@@ -1179,10 +1209,10 @@ func buildAttachPointExpression(pkgCtx *packageContext, svc *ast.BLangService, a
 	members := make([]semtypes.ListMemberInfo, len(elements))
 	for i := range svc.AbsoluteResourcePath {
 		lit := &ast.BLangLiteral{Value: svc.AbsoluteResourcePath[i].Value}
-		lit.SetDeterminedType(semtypes.StringConst(svc.AbsoluteResourcePath[i].Value))
+		lit.Ty = semtypes.StringConst(svc.AbsoluteResourcePath[i].Value)
 		lit.SetPosition(svc.AbsoluteResourcePath[i].GetPosition())
 		elements[i] = lit
-		members[i] = semtypes.ListMemberInfo{Index: i, ValueType: lit.GetDeterminedType()}
+		members[i] = semtypes.ListMemberInfo{Index: i, ValueType: lit.Type()}
 	}
 	listTy := semtypes.Intersect(attachPointParamTy, semtypes.List)
 	var arrayTy semtypes.SemType
@@ -1208,7 +1238,7 @@ func buildAttachPointExpression(pkgCtx *packageContext, svc *ast.BLangService, a
 		return nil
 	}
 	arr := &ast.BLangListConstructorExpr{Exprs: elements, AtomicType: *lat}
-	arr.SetDeterminedType(arrayTy)
+	arr.Ty = arrayTy
 	arr.SetPosition(svc.GetPosition())
 	return arr
 }
@@ -1218,17 +1248,14 @@ func newSimpleVariable(name string, ty semtypes.SemType) *ast.BLangVariable {
 	typeNode.SetTypeData(ast.TypeData{Type: ty})
 	v := &ast.BLangVariable{Name: newIdentifier(name)}
 	v.SetTypeNode(typeNode)
-	v.SetDeterminedType(semtypes.Never)
 	return v
 }
 
 func createDefaultValueFunction(name string, defaultExpr ast.BLangExpression, requiredParams []ast.BLangVariable) *ast.BLangFunction {
 	pos := defaultExpr.GetPosition()
 	retStmt := &ast.BLangReturn{Expr: defaultExpr}
-	retStmt.SetDeterminedType(semtypes.Never)
 	retStmt.SetPosition(pos)
 	body := &ast.BLangBlockFunctionBody{Stmts: []ast.StatementNode{retStmt}}
-	body.SetDeterminedType(semtypes.Never)
 	body.SetPosition(pos)
 	nameNode := newIdentifier(name)
 	nameNode.SetPosition(pos)
@@ -1239,14 +1266,13 @@ func createDefaultValueFunction(name string, defaultExpr ast.BLangExpression, re
 		RequiredParams: requiredParams,
 		Body:           body,
 	})
-	fn.Name.SetDeterminedType(semtypes.Never)
-	fn.SetDeterminedType(semtypes.Never)
 	return fn
 }
 
 type desugaredRecordFieldResult struct {
-	fn     *ast.BLangFunction
-	symRef model.SymbolRef
+	fn      *ast.BLangFunction
+	symRef  model.SymbolRef
+	fieldTy semtypes.SemType
 }
 
 type desugaredTypeDescResult struct {
@@ -1262,7 +1288,7 @@ type localDefaultClosure struct {
 func desugarLocalDefaultClosure(cx *functionContext, fn *ast.BLangFunction) localDefaultClosure {
 	fnType := cx.symbolType(fn.Symbol())
 	lambda := &ast.BLangLambdaFunction{Function: fn}
-	lambda.SetDeterminedType(fnType)
+	lambda.Ty = fnType
 	setPositionIfMissing(lambda, fn.GetPosition())
 
 	result := walkExpression(cx, lambda)
@@ -1272,7 +1298,6 @@ func desugarLocalDefaultClosure(cx *functionContext, fn *ast.BLangFunction) loca
 	declaration.Var.SetInitialExpression(nil)
 
 	assignment := &ast.BLangAssignment{VarRef: varRef, Expr: lambdaExpr}
-	assignment.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(assignment, fn.GetPosition())
 	if cx.defaultClosureVars == nil {
 		cx.defaultClosureVars = make(map[model.SymbolRef]model.SymbolRef)
@@ -1292,21 +1317,27 @@ func desugarLocalTypeDescDefaults(cx *functionContext, functions []*ast.BLangFun
 	return append(declarations, assignments...)
 }
 
+// recordFieldDefaultFnType builds the type of a record field default function, `function () returns fieldTy`.
+func recordFieldDefaultFnType(env semtypes.Env, fieldTy semtypes.SemType) semtypes.SemType {
+	paramListDefn := semtypes.NewListDefinition()
+	paramListTy := paramListDefn.Define(env, nil, semtypes.ListMutability(semtypes.CellMutabilityNone))
+	fnDefn := semtypes.NewFunctionDefinition()
+	return fnDefn.Define(env, paramListTy, fieldTy, semtypes.FunctionQualifiersFrom(env, false, false))
+}
+
 func desugarRecordFieldDefault(cx *functionContext, field desugaredRecordFieldResult) ast.StatementNode {
 	fn := desugarNestedFunction(cx, field.fn)
-	fnType := cx.symbolType(field.symRef)
+	fnType := recordFieldDefaultFnType(cx.typeEnv(), field.fieldTy)
 	lambda := &ast.BLangLambdaFunction{Function: fn}
-	lambda.SetDeterminedType(fnType)
+	lambda.Ty = fnType
 	setPositionIfMissing(lambda, fn.GetPosition())
 
 	varName, varSymRef := cx.addDesugardSymbol(fnType, model.SymbolKindVariable, fn.GetPosition())
 	varIdent := newIdentifier(varName)
 	simpleVar := &ast.BLangVariable{Name: varIdent}
 	simpleVar.Expr = lambda
-	simpleVar.SetDeterminedType(semtypes.Never)
 	simpleVar.SetSymbol(varSymRef)
 	varDef := &ast.BLangVariableDef{Var: simpleVar}
-	varDef.SetDeterminedType(semtypes.Never)
 	setPositionIfMissing(varDef, fn.GetPosition())
 	return varDef
 }
@@ -1331,6 +1362,10 @@ func desugarTypeDesc(ctx desugarContext, typeDesc ast.BType, parentScope model.S
 	case *ast.BLangConstrainedType:
 		if constraint, ok := td.Constraint.TypeDescriptor.(ast.BType); ok {
 			return desugarTypeDesc(ctx, constraint, parentScope)
+		}
+	case *ast.BLangErrorTypeNode:
+		if detail, ok := td.DetailType.TypeDescriptor.(ast.BType); ok {
+			return desugarTypeDesc(ctx, detail, parentScope)
 		}
 	case *ast.BLangTupleTypeNode:
 		var result desugaredTypeDescResult
@@ -1366,7 +1401,7 @@ func desugarTypeDesc(ctx desugarContext, typeDesc ast.BType, parentScope model.S
 }
 
 func desugarFunctionTypeDesc(ctx desugarContext, fnType *ast.BLangFunctionType, parentScope model.Scope) desugaredTypeDescResult {
-	result := desugaredTypeDescResult{functions: desugarFunctionTypeParamDefaults(ctx, fnType, parentScope)}
+	result := desugaredTypeDescResult{functions: desugarFunctionTypeParamDefaults(ctx, fnType)}
 	for i := range fnType.RequiredParams {
 		result.append(desugarTypeDesc(ctx, fnType.RequiredParams[i].TypeDesc, parentScope))
 	}
@@ -1378,36 +1413,31 @@ func desugarFunctionTypeDesc(ctx desugarContext, fnType *ast.BLangFunctionType, 
 	return result
 }
 
+// setRecordDefaultFnSignature populates the signature of the record field default function symbol
+// allocated during symbol resolution.
+func setRecordDefaultFnSignature(ctx *packageContext, fnRef model.SymbolRef, fieldTy semtypes.SemType, loc diagnostics.Location) {
+	ctx.compilerCtx.SetFunctionTypedSignature(fnRef, model.TypedFunctionSignature{ReturnType: fieldTy})
+	handle := ctx.compilerCtx.AllocateFunctionSignature(nil, false)
+	if !ctx.compilerCtx.AssociateFunctionSignature(fnRef, handle) {
+		ctx.internalError("function signature already set", loc)
+	}
+}
+
 func desugarRecordTypeDesc(ctx desugarContext, recType *ast.BLangRecordType, parentScope model.Scope) desugaredTypeDescResult {
 	var result desugaredTypeDescResult
 	for _, field := range recType.FieldPtrs() {
 		result.append(desugarTypeDesc(ctx, field.Type, parentScope))
-		if field.DefaultExpr == nil {
+		if field.Default == nil {
 			continue
 		}
-		symRef := field.DefaultFnRef
-		fnScope := ctx.newFunctionScope(parentScope)
-		fnCtx := &functionContext{pkgCtx: ctx.packageContext()}
-		fnCtx.pushScope(fnScope)
-		// Use the inner walk so setup statements are hoisted into the default
-		// value function body instead of being wrapped in a thunk: the body
-		// runs them unconditionally before returning, which is the same
-		// evaluation order with a simpler shape.
-		defaultExpr := walkExpressionInner(fnCtx, field.DefaultExpr)
-		fnCtx.popScope()
-		field.DefaultExpr = defaultExpr.replacementNode.(ast.BLangExpression)
-
-		fn := createDefaultValueFunction(ctx.getSymbol(symRef).Name(), field.DefaultExpr, nil)
-		if len(defaultExpr.initStmts) > 0 {
-			body := fn.Body.(*ast.BLangBlockFunctionBody)
-			body.Stmts = append(defaultExpr.initStmts, body.Stmts...)
-		}
+		symRef := field.Default.FnRef
+		fieldTy := field.Type.Type()
+		setRecordDefaultFnSignature(ctx.packageContext(), symRef, fieldTy, field.GetPosition())
+		// Not walked here: desugarFunction desugars the generated function exactly once, and walkReturn hoists its setup statements.
+		fn := createDefaultValueFunction(ctx.getSymbol(symRef).Name(), field.Default.Expr, nil)
 		fn.SetSymbol(symRef)
-		fn.SetScope(fnScope)
-
-		result.functions = append(result.functions, fnCtx.generatedFunctions...)
-		result.recordFields = append(result.recordFields, desugaredRecordFieldResult{fn: fn, symRef: symRef})
-
+		fn.SetScope(field.Default.FnScope)
+		result.recordFields = append(result.recordFields, desugaredRecordFieldResult{fn: fn, symRef: symRef, fieldTy: fieldTy})
 	}
 	if recType.RestType != nil {
 		result.append(desugarTypeDesc(ctx, recType.RestType, parentScope))
@@ -1446,7 +1476,6 @@ func desugarTopLevelTypeDescs(cx *packageContext, pkg *ast.BLangPackage) {
 
 func createDefaultClosures(ctx desugarContext, sig model.UntypedFunctionSignature,
 	paramTypeSupplier func(int) semtypes.SemType, paramExprSupplier func(int) ast.BLangExpression, paramSymbolSupplier func(int) model.SymbolRef,
-	scope model.Scope,
 ) []*ast.BLangFunction {
 	var prevParamNames []string
 	var prevParamTypes []semtypes.SemType
@@ -1460,7 +1489,7 @@ func createDefaultClosures(ctx desugarContext, sig model.UntypedFunctionSignatur
 				ctx.internalError("missing expression for defaultable param", ctx.getSymbol(def.Symbol).Location())
 				return nil
 			}
-			defaultClosure := createDefaultClosure(ctx, def.Symbol, expr, scope, prevParamNames, prevParamTypes, prevParamSymbol)
+			defaultClosure := createDefaultClosure(ctx, def, expr, prevParamNames, prevParamTypes, prevParamSymbol)
 			defaultClosures = append(defaultClosures, defaultClosure)
 		}
 		prevParamNames = append(prevParamNames, sig.ParamNames[i])
@@ -1470,11 +1499,16 @@ func createDefaultClosures(ctx desugarContext, sig model.UntypedFunctionSignatur
 	return defaultClosures
 }
 
-func createDefaultClosure(ctx desugarContext, symRef model.SymbolRef, expr ast.BLangExpression, scope model.Scope,
+func createDefaultClosure(ctx desugarContext, def *model.DefaultableParam, expr ast.BLangExpression,
 	prevParamNames []string, prevParamTypes []semtypes.SemType, prevParamSymbol []model.SymbolRef,
 ) *ast.BLangFunction {
+	symRef := def.Symbol
 	fnName := ctx.getSymbol(symRef).Name()
-	fnScope := ctx.newFunctionScope(scope)
+	fnScope := def.Scope
+	if fnScope == nil {
+		ctx.internalError("default value closure scope not allocated", ctx.getSymbol(symRef).Location())
+		return nil
+	}
 	symbolMapping := make(map[model.SymbolRef]model.SymbolRef)
 	requiredParams := make([]ast.BLangVariable, 0, len(prevParamNames))
 	for j := range len(prevParamNames) {
@@ -1493,7 +1527,7 @@ func createDefaultClosure(ctx desugarContext, symRef model.SymbolRef, expr ast.B
 	defaultClosure := createDefaultValueFunction(fnName, expr, requiredParams)
 	defaultClosure.SetSymbol(symRef)
 	defaultClosure.SetScope(fnScope)
-	remapSymbolRefs(defaultClosure.Body.(ast.BLangNode), symbolMapping)
+	remapSymbolRefs(ctx, defaultClosure.Body.(ast.BLangNode), symbolMapping)
 	return defaultClosure
 }
 
@@ -1517,7 +1551,6 @@ func desugarFunctionParamDefaults(ctx desugarContext, fn ast.FunctionSignature, 
 		func(i int) model.SymbolRef {
 			return params[i].Symbol()
 		},
-		scope,
 	)
 	appendTypeDefaults := func(typeDesc ast.BType) {
 		if typeDesc == nil {
@@ -1548,14 +1581,14 @@ func desugarFunctionParamDefaults(ctx desugarContext, fn ast.FunctionSignature, 
 	return functions
 }
 
-func desugarFunctionTypeParamDefaults(ctx desugarContext, fnType *ast.BLangFunctionType, scope model.Scope) []*ast.BLangFunction {
+func desugarFunctionTypeParamDefaults(ctx desugarContext, fnType *ast.BLangFunctionType) []*ast.BLangFunction {
 	if fnType.IsAnyFunction() {
 		return nil
 	}
 	sig := ctx.functionSignatureByRef(fnType.SignatureRef())
 	return createDefaultClosures(ctx, sig,
 		func(i int) semtypes.SemType {
-			return fnType.RequiredParams[i].GetDeterminedType()
+			return fnType.RequiredParams[i].TypeDesc.Type()
 		},
 		func(i int) ast.BLangExpression {
 			return fnType.RequiredParams[i].InitExpr
@@ -1563,7 +1596,6 @@ func desugarFunctionTypeParamDefaults(ctx desugarContext, fnType *ast.BLangFunct
 		func(i int) model.SymbolRef {
 			return fnType.RequiredParams[i].SymbolRef
 		},
-		scope,
 	)
 }
 
@@ -1613,13 +1645,14 @@ func desugarClassMethodDefaults(pkgCtx *packageContext, pkg *ast.BLangPackage) {
 }
 
 type symbolRemapper struct {
+	ctx     desugarContext
 	mapping map[model.SymbolRef]model.SymbolRef
 }
 
 func (r symbolRemapper) Visit(node ast.BLangNode) ast.Visitor {
 	if ref, ok := node.(ast.BNodeWithSymbol); ok {
 		oldSym := ref.Symbol()
-		if newSym, found := r.mapping[oldSym]; found {
+		if newSym, found := r.mapping[r.ctx.unnarrowedSymbol(oldSym)]; found {
 			ref.SetSymbol(newSym)
 		}
 	}
@@ -1631,17 +1664,26 @@ func (r symbolRemapper) VisitTypeData(_ *ast.TypeData) ast.Visitor {
 }
 
 // remapSymbolRefs updates symbols based on the mapping given
-func remapSymbolRefs(node ast.BLangNode, mapping map[model.SymbolRef]model.SymbolRef) {
+func remapSymbolRefs(ctx desugarContext, node ast.BLangNode, mapping map[model.SymbolRef]model.SymbolRef) {
 	if len(mapping) == 0 {
 		return
 	}
 	// This runs on source defaults before desugaring, so the tree cannot yet
 	// contain desugar-only nodes that ast.Walk does not know about.
-	ast.Walk(symbolRemapper{mapping: mapping}, node)
+	ast.Walk(symbolRemapper{ctx: ctx, mapping: mapping}, node)
+}
+
+// runPreludeStep brackets one sequential desugaring step with its own span.
+func runPreludeStep(parent context.TraceSpan, operation string, step func()) {
+	span := parent.StartChild(operation, "")
+	defer span.End()
+	step()
 }
 
 // DesugarPackage returns a desugared package (may be new or same instance)
 func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, importedSymbols map[string]model.ExportedSymbolSpace) *ast.BLangPackage {
+	span := compilerCtx.StartPackageSpan("Desugaring", pkg.PackageID)
+	defer span.End()
 	if importedSymbols == nil {
 		importedSymbols = make(map[string]model.ExportedSymbolSpace)
 	}
@@ -1656,48 +1698,54 @@ func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage,
 	}
 
 	// Desugar type definition default expressions into standalone functions
-	desugarTopLevelTypeDescs(pkgCtx, pkg)
-
-	desugarGlobalVars(pkgCtx, pkg)
-	desugarTopLevelFunctionDefaults(pkgCtx, pkg)
-	desugarClassMethodDefaults(pkgCtx, pkg)
+	runPreludeStep(span, "Type Descriptors", func() { desugarTopLevelTypeDescs(pkgCtx, pkg) })
+	runPreludeStep(span, "Global Variables", func() { desugarGlobalVars(pkgCtx, pkg) })
+	runPreludeStep(span, "Function Defaults", func() { desugarTopLevelFunctionDefaults(pkgCtx, pkg) })
+	runPreludeStep(span, "Class Method Defaults", func() { desugarClassMethodDefaults(pkgCtx, pkg) })
 
 	desugarObject := func(class *ast.BLangClassDefinition) []*ast.BLangFunction {
-		desugarClassDefinition(pkgCtx, class)
+		classSpan := span.StartChild("Class", class.Name.GetValue())
+		defer classSpan.End()
+		desugarClassDefinition(pkgCtx, class, classSpan)
+		className := class.Name.GetValue()
 		var generatedFunctions []*ast.BLangFunction
 		for name, method := range class.Methods {
-			fn, generated := desugarFunction(pkgCtx, method)
+			fn, generated := desugarFunction(pkgCtx, className, method, classSpan)
 			class.Methods[name] = fn
 			generatedFunctions = append(generatedFunctions, generated...)
 		}
 		for _, rm := range class.ResourceMethods {
-			generatedFunctions = append(generatedFunctions, desugarResourceMethod(pkgCtx, rm)...)
+			generatedFunctions = append(generatedFunctions, desugarResourceMethod(pkgCtx, className, rm, classSpan)...)
 		}
-		fn, generated := desugarFunction(pkgCtx, class.InitFunction)
+		fn, generated := desugarFunction(pkgCtx, className, class.InitFunction, classSpan)
 		*class.InitFunction = *fn
 		return append(generatedFunctions, generated...)
 	}
 	desugarService := func(svc *ast.BLangService) []*ast.BLangFunction {
-		desugarServiceDefinition(pkgCtx, svc)
+		svcSpan := span.StartChildFunc("Service", func() string { return compilerCtx.SymbolName(svc.Symbol()) })
+		defer svcSpan.End()
+		desugarServiceDefinition(pkgCtx, svc, svcSpan)
+		serviceName := pkgCtx.compilerCtx.SymbolName(svc.Symbol())
 		var generatedFunctions []*ast.BLangFunction
 		for name, method := range svc.Methods {
-			fn, generated := desugarFunction(pkgCtx, method)
+			fn, generated := desugarFunction(pkgCtx, serviceName, method, svcSpan)
 			svc.Methods[name] = fn
 			generatedFunctions = append(generatedFunctions, generated...)
 		}
 		for _, rm := range svc.ResourceMethods {
-			generatedFunctions = append(generatedFunctions, desugarResourceMethod(pkgCtx, rm)...)
+			generatedFunctions = append(generatedFunctions, desugarResourceMethod(pkgCtx, serviceName, rm, svcSpan)...)
 		}
-		fn, generated := desugarFunction(pkgCtx, svc.InitFunction)
+		fn, generated := desugarFunction(pkgCtx, serviceName, svc.InitFunction, svcSpan)
 		*svc.InitFunction = *fn
 		return append(generatedFunctions, generated...)
 	}
-	for i := range pkg.Services {
-		ensureServiceDefaultInitFunction(pkgCtx, pkg.Services[i])
-	}
+	runPreludeStep(span, "Service Init Synthesis", func() {
+		for i := range pkg.Services {
+			ensureServiceDefaultInitFunction(pkgCtx, pkg.Services[i])
+		}
+	})
 
-	hoistInlineServiceListeners(pkgCtx, pkg)
-	generatedFunctions := desugarInitFn(pkgCtx, compilerCtx, pkg)
+	generatedFunctions := desugarInitFn(pkgCtx, compilerCtx, pkg, span)
 
 	// Each worker writes generated functions to its own result slot. The slots
 	// are merged only after all workers finish, so generation never blocks on
@@ -1709,7 +1757,7 @@ func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage,
 			defer recoverPanic(&pos)
 			function := pkg.Functions[i]
 			pos = function.GetPosition()
-			fn, generated := desugarFunction(pkgCtx, function)
+			fn, generated := desugarFunction(pkgCtx, "", function, span)
 			pkg.Functions[i] = fn
 			functionResults[i] = generated
 		})
@@ -1752,14 +1800,19 @@ func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage,
 	return pkg
 }
 
-func desugarClassDefinition(pkgCtx *packageContext, class *ast.BLangClassDefinition) {
+func desugarClassDefinition(
+	pkgCtx *packageContext, class *ast.BLangClassDefinition, parent context.TraceSpan) {
+	span := parent.StartChild("Class Body Init", "")
+	defer span.End()
 	if class.InitFunction == nil {
 		class.InitFunction = synthesizeDefaultInitFunction(pkgCtx, class.Scope(), class.GetPosition())
 	}
 	desugarClassBodyInit(pkgCtx, class.Scope(), class.Fields, class.InitFunction)
 }
 
-func desugarServiceDefinition(pkgCtx *packageContext, svc *ast.BLangService) {
+func desugarServiceDefinition(pkgCtx *packageContext, svc *ast.BLangService, parent context.TraceSpan) {
+	span := parent.StartChild("Class Body Init", "")
+	defer span.End()
 	// svc.InitFunction is guaranteed non-nil by the ensureServiceDefaultInitFunction pre-pass.
 	desugarClassBodyInit(pkgCtx, svc.Scope(), svc.Fields, svc.InitFunction)
 }
@@ -1771,7 +1824,6 @@ func synthesizeDefaultInitFunction(pkgCtx *packageContext, classScope model.Scop
 	body := &ast.BLangBlockFunctionBody{}
 	body.SetPosition(pos)
 	fn.Body = body
-	fn.SetDeterminedType(semtypes.Never)
 	fn.SetScope(pkgCtx.newFunctionScope(classScope))
 	fn.SetPosition(pos)
 	initSymbol := model.NewFunctionSymbol("init", model.TypedFunctionSignature{ReturnType: semtypes.Nil}, false, pos)
@@ -1810,20 +1862,18 @@ func desugarClassBodyInit(pkgCtx *packageContext, classScope model.Scope, fields
 			VariableName: newIdentifier("self"),
 		}
 		selfVarRef.SetSymbol(selfRef)
-		selfVarRef.SetDeterminedType(classType)
+		selfVarRef.Ty = classType
 
 		fieldAccess := &ast.BLangFieldBaseAccess{
 			Field: newIdentifier(field.GetName().GetValue()),
 		}
-		fieldAccess.Field.SetDeterminedType(semtypes.Never)
 		fieldAccess.Expr = selfVarRef
-		fieldAccess.SetDeterminedType(pkgCtx.getSymbolType(field.Symbol()))
+		fieldAccess.Ty = pkgCtx.getSymbolType(field.Symbol())
 
 		assignment := &ast.BLangAssignment{
 			VarRef: fieldAccess,
 			Expr:   initExprBal,
 		}
-		assignment.SetDeterminedType(semtypes.Never)
 		setPositionIfMissing(assignment, basePos)
 
 		initStmts = append(initStmts, assignment)
@@ -1832,15 +1882,28 @@ func desugarClassBodyInit(pkgCtx *packageContext, classScope model.Scope, fields
 
 	if len(initStmts) > 0 {
 		body := initFn.Body.(*ast.BLangBlockFunctionBody)
-		body.Stmts = append(initStmts, body.Stmts...)
+		// Field initializers belong to the initialization region: the named
+		// workers of `init` are started after that region and a worker body
+		// may read `self.f`.
+		body.InitStmts = append(initStmts, body.InitStmts...)
 	}
 }
 
-func desugarResourceMethod(pkgCtx *packageContext, rm *ast.BLangResourceMethod) []*ast.BLangFunction {
+func desugarResourceMethod(
+	pkgCtx *packageContext, typeName string, rm *ast.BLangResourceMethod, parent context.TraceSpan,
+) []*ast.BLangFunction {
 	if rm.Body == nil {
 		return nil
 	}
-	cx := &functionContext{pkgCtx: pkgCtx, owner: rm.Symbol()}
+	span := parent.StartChild("Resource Method", rm.Name.GetValue())
+	defer span.End()
+	cx := &functionContext{
+		pkgCtx:           pkgCtx,
+		owner:            rm.Symbol(),
+		uniqueNamePrefix: uniqueName(pkgCtx, typeName, rm.Symbol()),
+		isIsolated:       rm.IsIsolated(),
+		span:             span,
+	}
 	cx.pushScope(rm.Scope())
 	defer cx.popScope()
 	switch body := rm.Body.(type) {
@@ -1853,15 +1916,44 @@ func desugarResourceMethod(pkgCtx *packageContext, rm *ast.BLangResourceMethod) 
 }
 
 // desugarFunction returns a desugared function and functions generated while
-// desugaring it.
-func desugarFunction(pkgCtx *packageContext, fn *ast.BLangFunction) (*ast.BLangFunction, []*ast.BLangFunction) {
-	cx := &functionContext{pkgCtx: pkgCtx, owner: fn.Symbol()}
+// desugaring it. parentPrefix is the enclosing class or service name, empty for a
+// function that is not a method.
+func desugarFunction(
+	pkgCtx *packageContext, parentPrefix string, fn *ast.BLangFunction, parent context.TraceSpan,
+) (*ast.BLangFunction, []*ast.BLangFunction) {
+	span := parent.StartChild("Function", fn.Name.GetValue())
+	defer span.End()
+	cx := &functionContext{
+		pkgCtx:           pkgCtx,
+		owner:            fn.Symbol(),
+		uniqueNamePrefix: uniqueName(pkgCtx, parentPrefix, fn.Symbol()),
+		isIsolated:       fn.IsIsolated(),
+		span:             span,
+	}
 	return desugarFunctionWithContext(cx, fn), cx.generatedFunctions
 }
 
+func uniqueName(pkgCtx *packageContext, parentPrefix string, owner model.SymbolRef) string {
+	name := pkgCtx.compilerCtx.SymbolName(owner)
+	if parentPrefix == "" {
+		return name
+	}
+	return parentPrefix + "." + name
+}
+
 func desugarNestedFunction(cx *functionContext, fn *ast.BLangFunction) *ast.BLangFunction {
-	fn, generated := desugarFunction(cx.pkgCtx, fn)
-	cx.generatedFunctions = append(cx.generatedFunctions, generated...)
+	span := cx.span.StartChild("Function", fn.Name.GetValue())
+	defer span.End()
+	nested := &functionContext{
+		pkgCtx:            cx.pkgCtx,
+		owner:             fn.Symbol(),
+		uniqueNamePrefix:  uniqueName(cx.pkgCtx, cx.uniqueNamePrefix, fn.Symbol()),
+		workerFutureSlots: cx.workerFutureSlots,
+		isIsolated:        fn.IsIsolated(),
+		span:              span,
+	}
+	fn = desugarFunctionWithContext(nested, fn)
+	cx.generatedFunctions = append(cx.generatedFunctions, nested.generatedFunctions...)
 	return fn
 }
 

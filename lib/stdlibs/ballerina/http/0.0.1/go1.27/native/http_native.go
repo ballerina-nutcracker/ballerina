@@ -18,13 +18,14 @@ package native
 
 import (
 	"bytes"
+	"cmp"
 	"compress/flate"
 	"compress/gzip"
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -32,6 +33,7 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
 	"github.com/ballerina-nutcracker/ballerina/decimal"
+	mimenative "github.com/ballerina-nutcracker/ballerina/lib/stdlibs/ballerina/mime/0.0.1/go1.27/native"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/platform/pal"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
@@ -97,14 +99,32 @@ func init() {
 	runtime.RegisterModuleInitializer(initHttpModule)
 }
 
-// httpTypes holds the semtypes used by the http runtime. They are built once
-// in initHttpModule (single-threaded) and captured by the handler closures.
+// httpTypes holds the semtypes used by the http runtime. They are built once in initHttpModule and
+// captured by the handler closures; responseTy is filled lazily on the first client call.
 type httpTypes struct {
 	byteArrTy   semtypes.SemType
 	strArrTy    semtypes.SemType
 	jsonListTy  semtypes.SemType
 	jsonMapTy   semtypes.SemType
 	mapStringTy semtypes.SemType
+	anydataTy   semtypes.SemType
+
+	responseTyOnce sync.Once
+	responseTy     semtypes.SemType
+}
+
+// responseType returns the http:Response class type. A native cannot look up a class type by
+// name, so it is read off the declared Response|error return type of the client's head method.
+func (t *httpTypes) responseType(tc semtypes.Context, client *values.Object) semtypes.SemType {
+	t.responseTyOnce.Do(func() {
+		headTy := semtypes.ObjectMemberType(tc, semtypes.StringConst(model.RemoteMethodName("head")), client.Type)
+		retTy := semtypes.FunctionReturnType(tc, headTy, semtypes.FunctionParamListType(tc, headTy))
+		t.responseTy = semtypes.Intersect(retTy, semtypes.Object)
+		if semtypes.IsEmpty(tc, t.responseTy) {
+			t.responseTy = semtypes.Object
+		}
+	})
+	return t.responseTy
 }
 
 // 8 KB matches Netty's HttpObjectDecoder.maxChunkSize used by jBallerina's transport.
@@ -115,6 +135,10 @@ const eagerBufferThreshold = 8192
 // lazy — stream (io.ReadCloser) has not been read yet;
 // materialized — the body has been read into buf.
 type requestBodyHolder struct {
+	bodyPartsBase
+	// payloadSet marks a byte payload set through a set*Payload method, so an empty one reads
+	// back as "" or empty xml rather than as no content. Body parts do not set it.
+	payloadSet    bool
 	once          sync.Once
 	stream        io.ReadCloser
 	buf           []byte
@@ -157,10 +181,13 @@ func (h *requestBodyHolder) takeStream() io.ReadCloser {
 // streaming — stream (io.ReadCloser) is available;
 // materialized — the body has been read into buf.
 type responseBodyHolder struct {
-	once    sync.Once
-	stream  io.ReadCloser
-	buf     []byte
-	readErr error // set if the stream returned an error during materialization
+	bodyPartsBase
+	// payloadSet: see requestBodyHolder.
+	payloadSet bool
+	once       sync.Once
+	stream     io.ReadCloser
+	buf        []byte
+	readErr    error // set if the stream returned an error during materialization
 }
 
 func (h *responseBodyHolder) materialize() ([]byte, error) {
@@ -359,11 +386,12 @@ func goCtxOrBackground(_ *extern.Context) context.Context {
 // only reads methodKeys (never mutates it), so sharing one map is safe and
 // avoids re-allocating it on every request.
 var requestMethodKeyCache = makeMethodKeys("ballerina/http:Request.", []string{
-	"setTextPayload", "setJsonPayload", "setXmlPayload", "setBinaryPayload",
+	"setTextPayload", "setJsonPayload", "setXmlPayload", "setBinaryPayload", "setBodyParts", "getBodyParts",
 	"setHeader", "addHeader", "removeHeader", "removeAllHeaders", "getHeaderNames",
 	"setContentType", "getContentType", "getTextPayload", "getJsonPayload", "getXmlPayload",
 	"getBinaryPayload",
 	"getHeader", "getHeaders", "hasHeader", "getQueryParams", "getQueryParamValue", "getQueryParamValues",
+	"setPayload", "getFormParams",
 })
 
 func requestMethodKeys() map[string]string { return requestMethodKeyCache }
@@ -394,75 +422,63 @@ func initHttpModule(rt *runtime.Runtime) {
 	jsonTy := semtypes.CreateJSON(semtypes.ContextFrom(env))
 	byteArrLd := semtypes.NewListDefinition()
 	strArrLd := semtypes.NewListDefinition()
+	strMapMd := semtypes.NewMappingDefinition()
 	jsonMapMd := semtypes.NewMappingDefinition()
 	jsonListLd := semtypes.NewListDefinition()
-	strMapMd := semtypes.NewMappingDefinition()
 	types := httpTypes{
 		byteArrTy:   byteArrLd.Define(env, nil, semtypes.ListRest(semtypes.Byte)),
 		strArrTy:    strArrLd.Define(env, nil, semtypes.ListRest(semtypes.String)),
 		jsonMapTy:   jsonMapMd.Define(env, nil, jsonTy),
 		jsonListTy:  jsonListLd.Define(env, nil, semtypes.ListRest(jsonTy)),
 		mapStringTy: strMapMd.Define(env, nil, semtypes.String),
+		anydataTy:   semtypes.CreateAnydata(semtypes.ContextFrom(env)),
 	}
 
 	// msgToBody converts a Ballerina RequestMessage value to (io.Reader, contentLength, contentType).
-	msgToBody := func(tc semtypes.Context, msg values.BalValue) (io.Reader, int64, string) {
-		// An http:Request carries its own body and content-type; every other
-		// RequestMessage is serialised the same way a resource return value is. jBallerina
-		// uses the Request object as-is (http_commons.bal:97-99), so an absent Content-Type
-		// stays absent rather than being defaulted.
+	// A non-empty contentType replaces the inferred one, and multipart parts are encoded with its boundary.
+	msgToBody := func(ctx *extern.Context, msg values.BalValue, contentType string) (io.Reader, int64, string, error) {
+		// An http:Request carries its own body; every other RequestMessage is serialised the same
+		// way a resource return value is. jBallerina uses the Request object as-is
+		// (http_commons.bal:97-99), so an absent Content-Type stays absent rather than being defaulted.
 		if req, ok := msg.(*values.Object); ok {
-			ct := ""
-			if cts := rawRequestHeaders(req)["content-type"]; len(cts) > 0 {
-				ct = cts[0]
-			}
 			bodyVal, _ := req.Get("$body")
 			holder, ok := bodyVal.(*requestBodyHolder)
 			if !ok {
-				return bytes.NewReader([]byte{}), 0, ct
+				return bytes.NewReader([]byte{}), 0, contentType, nil
+			}
+			if holder.parts != nil {
+				data, wireCT, err := encodeMultipartBody(ctx, holder.parts, contentType)
+				if err != nil {
+					return nil, 0, "", err
+				}
+				setRequestHeader(req, "content-type", wireCT, ctx.TypeCtx())
+				return bytes.NewReader(data), int64(len(data)), wireCT, nil
 			}
 			buf := holder.materialize()
 			if holder.readErr != nil {
-				return nil, 0, "json_error"
+				return nil, 0, "", fmt.Errorf("failed to read request body: %w", holder.readErr)
 			}
-			return bytes.NewReader(buf), int64(len(buf)), ct
+			return bytes.NewReader(buf), int64(len(buf)), contentType, nil
 		}
-		b, ct, err := outboundPayload(tc, &types, msg)
+		b, ct, err := outboundPayload(ctx, &types, msg, contentType)
 		if err != nil {
-			return nil, 0, "json_error"
+			return nil, 0, "", err
 		}
-		return bytes.NewReader(b), int64(len(b)), ct
+		return bytes.NewReader(b), int64(len(b)), ct, nil
 	}
 
-	// execBody serves post, put, patch and delete, whose parameter lists are identical:
-	// [self, path, message, headers, mediaType, targetType].
-	execBody := func(ctx *extern.Context, verb string, args []values.BalValue) (values.BalValue, error) {
-		self := args[0].(*values.Object)
-		path := args[1].(string)
+	// send issues a request and returns the raw Response; msg, headersArg and mediaTypeArg may
+	// be nil. Exactly one of the two results is non-nil.
+	send := func(ctx *extern.Context, verb, path string, self *values.Object,
+		msg, headersArg, mediaTypeArg values.BalValue) (*values.Object, values.BalValue) {
+		reqHeaders, contentType := outboundHeaders(msg, headersArg, mediaTypeArg)
 		var bodyReader io.Reader
 		var contentLength int64
-		contentType := ""
-		if len(args) > 2 && args[2] != nil {
-			var ct string
-			bodyReader, contentLength, ct = msgToBody(ctx.TypeCtx(), args[2])
-			if bodyReader == nil && ct == "json_error" {
-				return values.NewErrorWithMessage("failed to serialize body to JSON"), nil
-			}
-			contentType = ct
-		}
-		var reqHeaders map[string][]string
-		if len(args) > 3 {
-			reqHeaders = extractHeaders(args[3])
-			for hdrKey, hdrVals := range reqHeaders {
-				if strings.EqualFold(hdrKey, "content-type") && len(hdrVals) > 0 {
-					contentType = hdrVals[0]
-					break
-				}
-			}
-		}
-		if len(args) > 4 {
-			if mt, ok := args[4].(string); ok && mt != "" {
-				contentType = mt
+		if msg != nil {
+			var err error
+			bodyReader, contentLength, contentType, err = msgToBody(ctx, msg, contentType)
+			if err != nil {
+				return nil, values.NewErrorWithMessage(err.Error())
 			}
 		}
 		reqHeaders = applyCompressionHeaders(compressionModeOf(self), reqHeaders)
@@ -471,10 +487,46 @@ func initHttpModule(rt *runtime.Runtime) {
 		statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
 			goCtxOrBackground(ctx), verb, urlVal.(string)+path, bodyReader, contentLength, contentType, reqHeaders)
 		if err != nil {
-			return values.NewErrorWithMessage(err.Error()), nil
+			return nil, values.NewErrorWithMessage(err.Error())
 		}
-		resp := buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream)
+		return buildResponse(ctx.TypeCtx(), types.responseType(ctx.TypeCtx(), self), statusCode, respHeaders, respBodyStream), nil
+	}
+
+	// execBody serves the remote post, put, patch and delete methods, whose parameter lists
+	// are identical: [self, path, message, headers, mediaType, targetType].
+	execBody := func(ctx *extern.Context, verb string, args []values.BalValue) (values.BalValue, error) {
+		resp, errVal := send(ctx, verb, args[1].(string), args[0].(*values.Object),
+			args[2], args[3], args[4])
+		if errVal != nil {
+			return errVal, nil
+		}
 		return bindResponse(ctx, &types, resp, args[5]), nil
+	}
+
+	// resourceMethod implements a client resource accessor. Its args are [self, path], then the
+	// matching remote method's parameters after its path, then the *QueryParams record.
+	resourceMethod := func(accessor string) extern.NativeFunc {
+		verb := strings.ToUpper(accessor)
+		return func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			var msg, headers, mediaType, target, params values.BalValue
+			switch accessor {
+			case "head":
+				headers, params = args[2], args[3]
+			case "get", "options":
+				headers, target, params = args[2], args[3], args[4]
+			default:
+				msg, headers, mediaType, target, params = args[2], args[3], args[4], args[5], args[6]
+			}
+			path := resourceRequestPath(args[1].(*values.List), params)
+			resp, errVal := send(ctx, verb, path, args[0].(*values.Object), msg, headers, mediaType)
+			if errVal != nil {
+				return errVal, nil
+			}
+			if target == nil {
+				return resp, nil
+			}
+			return bindResponse(ctx, &types, resp, target), nil
+		}
 	}
 
 	// Client class def.
@@ -503,6 +555,11 @@ func initHttpModule(rt *runtime.Runtime) {
 	}
 	runtime.RegisterExternClassDef(rt, clientClassDef)
 
+	for idx, accessor := range clientResourceAccessors {
+		runtime.RegisterExternFunction(rt, orgName, moduleName, clientResourceExternKey(accessor, idx),
+			resourceMethod(accessor))
+	}
+
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "parseHeader",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			input, ok := args[0].(string)
@@ -511,7 +568,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			}
 			result, err := parseHeader(ctx.TypeCtx(), input)
 			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
+				return httpError(ctx, genericClientError, "failed to parse: "+err.Error(), nil), nil
 			}
 			return result, nil
 		})
@@ -757,7 +814,7 @@ func initHttpModule(rt *runtime.Runtime) {
 					}
 				}
 			}
-			httpClient := rt.Platform().HTTP.NewClient(pal.ClientConfig{
+			httpClient, err := rt.Platform().HTTP.NewClient(pal.ClientConfig{
 				Timeout:         decimalToDuration(timeout),
 				FollowRedirects: followRedirects,
 				HTTPVersion:     httpVersion,
@@ -766,6 +823,9 @@ func initHttpModule(rt *runtime.Runtime) {
 				ResponseLimits:  responseLimits,
 				Proxy:           proxyCfg,
 			})
+			if err != nil {
+				return values.NewErrorWithMessage("secureSocket: " + err.Error()), nil
+			}
 			self.Put("url", url)
 			self.Put("timeout", timeout)
 			self.Put("followRedirects", nil)
@@ -777,21 +837,10 @@ func initHttpModule(rt *runtime.Runtime) {
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Client.$remote$get",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-			self := args[0].(*values.Object)
-			path := args[1].(string)
-			var reqHeaders map[string][]string
-			if len(args) > 2 {
-				reqHeaders = extractHeaders(args[2])
+			resp, errVal := send(ctx, "GET", args[1].(string), args[0].(*values.Object), nil, args[2], nil)
+			if errVal != nil {
+				return errVal, nil
 			}
-			reqHeaders = applyCompressionHeaders(compressionModeOf(self), reqHeaders)
-			urlVal, _ := self.Get("url")
-			clientHandle, _ := self.Get("$httpClient")
-			statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
-				goCtxOrBackground(ctx), "GET", urlVal.(string)+path, nil, 0, "", reqHeaders)
-			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
-			}
-			resp := buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream)
 			return bindResponse(ctx, &types, resp, args[3]), nil
 		})
 
@@ -802,40 +851,19 @@ func initHttpModule(rt *runtime.Runtime) {
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Client.$remote$head",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-			self := args[0].(*values.Object)
-			path := args[1].(string)
-			var reqHeaders map[string][]string
-			if len(args) > 2 {
-				reqHeaders = extractHeaders(args[2])
+			resp, errVal := send(ctx, "HEAD", args[1].(string), args[0].(*values.Object), nil, args[2], nil)
+			if errVal != nil {
+				return errVal, nil
 			}
-			reqHeaders = applyCompressionHeaders(compressionModeOf(self), reqHeaders)
-			urlVal, _ := self.Get("url")
-			clientHandle, _ := self.Get("$httpClient")
-			statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
-				goCtxOrBackground(ctx), "HEAD", urlVal.(string)+path, nil, 0, "", reqHeaders)
-			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
-			}
-			return buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream), nil
+			return resp, nil
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Client.$remote$options",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-			self := args[0].(*values.Object)
-			path := args[1].(string)
-			var reqHeaders map[string][]string
-			if len(args) > 2 {
-				reqHeaders = extractHeaders(args[2])
+			resp, errVal := send(ctx, "OPTIONS", args[1].(string), args[0].(*values.Object), nil, args[2], nil)
+			if errVal != nil {
+				return errVal, nil
 			}
-			reqHeaders = applyCompressionHeaders(compressionModeOf(self), reqHeaders)
-			urlVal, _ := self.Get("url")
-			clientHandle, _ := self.Get("$httpClient")
-			statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
-				goCtxOrBackground(ctx), "OPTIONS", urlVal.(string)+path, nil, 0, "", reqHeaders)
-			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
-			}
-			resp := buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream)
 			return bindResponse(ctx, &types, resp, args[3]), nil
 		})
 
@@ -857,45 +885,11 @@ func initHttpModule(rt *runtime.Runtime) {
 	// execute: args = [self, httpVerb, path, message, headers, mediaType, targetType]
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Client.$remote$execute",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-			self := args[0].(*values.Object)
-			verb := args[1].(string)
-			path := args[2].(string)
-
-			var bodyReader io.Reader
-			var contentLength int64
-			contentType := ""
-			if len(args) > 3 && args[3] != nil {
-				var ct string
-				bodyReader, contentLength, ct = msgToBody(ctx.TypeCtx(), args[3])
-				if bodyReader == nil && ct == "json_error" {
-					return values.NewErrorWithMessage("failed to serialize body to JSON"), nil
-				}
-				contentType = ct
+			resp, errVal := send(ctx, args[1].(string), args[2].(string), args[0].(*values.Object),
+				args[3], args[4], args[5])
+			if errVal != nil {
+				return errVal, nil
 			}
-			var reqHeaders map[string][]string
-			if len(args) > 4 {
-				reqHeaders = extractHeaders(args[4])
-				for hdrKey, hdrVals := range reqHeaders {
-					if strings.EqualFold(hdrKey, "content-type") && len(hdrVals) > 0 {
-						contentType = hdrVals[0]
-						break
-					}
-				}
-			}
-			if len(args) > 5 {
-				if mt, ok := args[5].(string); ok && mt != "" {
-					contentType = mt
-				}
-			}
-			reqHeaders = applyCompressionHeaders(compressionModeOf(self), reqHeaders)
-			urlVal, _ := self.Get("url")
-			clientHandle, _ := self.Get("$httpClient")
-			statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
-				goCtxOrBackground(ctx), verb, urlVal.(string)+path, bodyReader, contentLength, contentType, reqHeaders)
-			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
-			}
-			resp := buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream)
 			return bindResponse(ctx, &types, resp, args[6]), nil
 		})
 
@@ -924,7 +918,21 @@ func initHttpModule(rt *runtime.Runtime) {
 			bodyVal, _ := reqObj.Get("$body")
 			var bodyReader io.Reader
 			var forwardContentLength int64
-			if holder, ok := bodyVal.(*requestBodyHolder); ok {
+			contentType := ""
+			if cts, ok := reqHeaders["content-type"]; ok && len(cts) > 0 {
+				contentType = cts[0]
+			}
+			if holder, ok := bodyVal.(*requestBodyHolder); ok && holder.parts != nil {
+				data, wireCT, err := encodeMultipartBody(ctx, holder.parts, contentType)
+				if err != nil {
+					return values.NewErrorWithMessage(err.Error()), nil
+				}
+				bodyReader = bytes.NewReader(data)
+				forwardContentLength = int64(len(data))
+				contentType = wireCT
+				reqHeaders["content-type"] = []string{contentType}
+				setRequestHeader(reqObj, "content-type", contentType, ctx.TypeCtx())
+			} else if ok {
 				if stream := holder.takeStream(); stream != nil {
 					bodyReader = stream
 					forwardContentLength = holder.contentLength
@@ -940,11 +948,6 @@ func initHttpModule(rt *runtime.Runtime) {
 				}
 			}
 
-			contentType := ""
-			if cts, ok := reqHeaders["content-type"]; ok && len(cts) > 0 {
-				contentType = cts[0]
-			}
-
 			urlVal, _ := self.Get("url")
 			clientHandle, _ := self.Get("$httpClient")
 			statusCode, respHeaders, respBodyStream, err := clientHandle.(pal.HTTPClient).Execute(
@@ -952,7 +955,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if err != nil {
 				return values.NewErrorWithMessage(err.Error()), nil
 			}
-			resp := buildResponse(ctx.TypeCtx(), statusCode, respHeaders, respBodyStream)
+			resp := buildResponse(ctx.TypeCtx(), types.responseType(ctx.TypeCtx(), self), statusCode, respHeaders, respBodyStream)
 			return bindResponse(ctx, &types, resp, args[3]), nil
 		})
 
@@ -1006,7 +1009,7 @@ func initHttpModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Response.setTextPayload",
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
-			self.Put("body", &responseBodyHolder{buf: []byte(args[1].(string))})
+			self.Put("body", &responseBodyHolder{payloadSet: true, buf: []byte(args[1].(string))})
 			ct := payloadContentType(responseContentType(self), optionalArg(args, 2), "text/plain")
 			responseHeaders(self).Put(ctx.TypeCtx(), "content-type", newListValue([]values.BalValue{ct}))
 			return nil, nil
@@ -1019,7 +1022,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if err != nil {
 				return values.NewErrorWithMessage("setJsonPayload: " + err.Error()), nil
 			}
-			self.Put("body", &responseBodyHolder{buf: b})
+			self.Put("body", &responseBodyHolder{payloadSet: true, buf: b})
 			ct := payloadContentType(responseContentType(self), optionalArg(args, 2), "application/json")
 			responseHeaders(self).Put(ctx.TypeCtx(), "content-type", newListValue([]values.BalValue{ct}))
 			return nil, nil
@@ -1032,7 +1035,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if payload, ok := args[1].(values.XMLValue); ok {
 				body = payload.XMLString()
 			}
-			self.Put("body", &responseBodyHolder{buf: []byte(body)})
+			self.Put("body", &responseBodyHolder{payloadSet: true, buf: []byte(body)})
 			ct := payloadContentType(responseContentType(self), optionalArg(args, 2), "application/xml")
 			responseHeaders(self).Put(ctx.TypeCtx(), "content-type", newListValue([]values.BalValue{ct}))
 			return nil, nil
@@ -1046,10 +1049,39 @@ func initHttpModule(rt *runtime.Runtime) {
 				return values.NewErrorWithMessage("setBinaryPayload: expected byte[]"), nil
 			}
 			b := list.ToByteSlice()
-			self.Put("body", &responseBodyHolder{buf: b})
+			self.Put("body", &responseBodyHolder{payloadSet: true, buf: b})
 			ct := payloadContentType(responseContentType(self), optionalArg(args, 2), "application/octet-stream")
 			responseHeaders(self).Put(ctx.TypeCtx(), "content-type", newListValue([]values.BalValue{ct}))
 			return nil, nil
+		})
+
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "Response.setBodyParts",
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			self := args[0].(*values.Object)
+			contentType := payloadContentType(responseContentType(self), optionalArg(args, 2), "multipart/form-data")
+			self.Put("body", &responseBodyHolder{bodyPartsBase: bodyPartsBase{parts: args[1].(*values.List)}})
+			responseHeaders(self).Put(ctx.TypeCtx(), "content-type", newListValue([]values.BalValue{contentType}))
+			return nil, nil
+		})
+
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "Response.getBodyParts",
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			self := args[0].(*values.Object)
+			bodyVal, _ := self.Get("body")
+			holder, ok := bodyVal.(*responseBodyHolder)
+			if !ok {
+				return getMultipartBodyParts(ctx, nil, responseContentType(self), "response"), nil
+			}
+			if holder.parts != nil {
+				return holder.parts, nil
+			}
+			raw, err := holder.materialize()
+			if err != nil {
+				return bodyPartsError(ctx, "response", err), nil
+			}
+			result := getMultipartBodyParts(ctx, raw, responseContentType(self), "response")
+			holder.cacheDecodedParts(raw, result)
+			return result, nil
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Response.setHeader",
@@ -1118,7 +1150,10 @@ func initHttpModule(rt *runtime.Runtime) {
 			if holder, ok := bodyVal.(*responseBodyHolder); ok {
 				buf, err := holder.materialize()
 				if err != nil {
-					return values.NewErrorWithMessage(err.Error()), nil
+					return payloadError(ctx, "text", "response", errorCause(err)), nil
+				}
+				if len(buf) == 0 && !holder.payloadSet {
+					return noContent(ctx, "text"), nil
 				}
 				return string(buf), nil
 			}
@@ -1138,18 +1173,12 @@ func initHttpModule(rt *runtime.Runtime) {
 				var err error
 				body, err = holder.materialize()
 				if err != nil {
-					return values.NewErrorWithMessage(err.Error()), nil
+					return payloadError(ctx, "json", "response", errorCause(err)), nil
 				}
 			} else if s, ok := bodyVal.(string); ok {
 				body = []byte(s)
 			}
-			// Shared with client data binding, so the same body decodes to the same value and
-			// trailing data after a well-formed JSON value is rejected here too.
-			payload, jsonErr := decodeJSONBody(ctx, &types, body)
-			if jsonErr != nil {
-				return jsonErr, nil
-			}
-			return payload, nil
+			return jsonPayload(ctx, &types, body, "response"), nil
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Response.getXmlPayload",
@@ -1159,9 +1188,9 @@ func initHttpModule(rt *runtime.Runtime) {
 			holder := bodyVal.(*responseBodyHolder)
 			body, err := holder.materialize()
 			if err != nil {
-				return values.NewErrorWithMessage(err.Error()), nil
+				return payloadError(ctx, "xml", "response", errorCause(err)), nil
 			}
-			payload, xmlErr := decodeXMLBody(ctx, body, "response")
+			payload, xmlErr := decodeXMLBody(ctx, body, "response", holder.payloadSet)
 			if xmlErr != nil {
 				return xmlErr, nil
 			}
@@ -1177,7 +1206,7 @@ func initHttpModule(rt *runtime.Runtime) {
 				var err error
 				raw, err = holder.materialize()
 				if err != nil {
-					return values.NewErrorWithMessage(err.Error()), nil
+					return payloadError(ctx, "binary", "response", errorCause(err)), nil
 				}
 			} else if s, ok := bodyVal.(string); ok {
 				raw = []byte(s)
@@ -1204,11 +1233,11 @@ func initHttpModule(rt *runtime.Runtime) {
 			name := strings.ToLower(args[1].(string))
 			v, ok := responseHeaders(self).Get(name)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			list := v.(*values.List)
 			if list.Len() == 0 {
-				return values.NewErrorWithMessage("header has no values: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			return list.Get(0), nil
 		})
@@ -1219,7 +1248,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			name := strings.ToLower(args[1].(string))
 			v, ok := responseHeaders(self).Get(name)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			return v.(*values.List), nil
 		})
@@ -1266,7 +1295,7 @@ func initHttpModule(rt *runtime.Runtime) {
 		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
 			self := args[0].(*values.Object)
 			payload, _ := args[1].(string)
-			self.Put("$body", &requestBodyHolder{buf: []byte(payload)})
+			self.Put("$body", &requestBodyHolder{payloadSet: true, buf: []byte(payload)})
 			tc := ctx.TypeCtx()
 			ct := payloadContentType(requestContentType(tc, self), optionalArg(args, 2), "text/plain")
 			setRequestHeader(self, "content-type", ct, tc)
@@ -1280,7 +1309,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if err != nil {
 				return values.NewErrorWithMessage("setJsonPayload: " + err.Error()), nil
 			}
-			self.Put("$body", &requestBodyHolder{buf: b})
+			self.Put("$body", &requestBodyHolder{payloadSet: true, buf: b})
 			tc := ctx.TypeCtx()
 			ct := payloadContentType(requestContentType(tc, self), optionalArg(args, 2), "application/json")
 			setRequestHeader(self, "content-type", ct, tc)
@@ -1294,7 +1323,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if payload, ok := args[1].(values.XMLValue); ok {
 				body = payload.XMLString()
 			}
-			self.Put("$body", &requestBodyHolder{buf: []byte(body)})
+			self.Put("$body", &requestBodyHolder{payloadSet: true, buf: []byte(body)})
 			tc := ctx.TypeCtx()
 			ct := payloadContentType(requestContentType(tc, self), optionalArg(args, 2), "application/xml")
 			setRequestHeader(self, "content-type", ct, tc)
@@ -1314,11 +1343,41 @@ func initHttpModule(rt *runtime.Runtime) {
 					raw[i] = byte(b)
 				}
 			}
-			self.Put("$body", &requestBodyHolder{buf: raw})
+			self.Put("$body", &requestBodyHolder{payloadSet: true, buf: raw})
 			tc := ctx.TypeCtx()
 			ct := payloadContentType(requestContentType(tc, self), optionalArg(args, 2), "application/octet-stream")
 			setRequestHeader(self, "content-type", ct, tc)
 			return nil, nil
+		})
+
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "Request.setBodyParts",
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			self := args[0].(*values.Object)
+			tc := ctx.TypeCtx()
+			contentType := payloadContentType(requestContentType(tc, self), optionalArg(args, 2), "multipart/form-data")
+			self.Put("$body", &requestBodyHolder{bodyPartsBase: bodyPartsBase{parts: args[1].(*values.List)}})
+			setRequestHeader(self, "content-type", contentType, tc)
+			return nil, nil
+		})
+
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "Request.getBodyParts",
+		func(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			self := args[0].(*values.Object)
+			bodyVal, _ := self.Get("$body")
+			holder, ok := bodyVal.(*requestBodyHolder)
+			if !ok {
+				return getMultipartBodyParts(ctx, nil, requestContentType(ctx.TypeCtx(), self), "request"), nil
+			}
+			if holder.parts != nil {
+				return holder.parts, nil
+			}
+			raw := holder.materialize()
+			if holder.readErr != nil {
+				return bodyPartsError(ctx, "request", holder.readErr), nil
+			}
+			result := getMultipartBodyParts(ctx, raw, requestContentType(ctx.TypeCtx(), self), "request")
+			holder.cacheDecodedParts(raw, result)
+			return result, nil
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Request.setHeader",
@@ -1405,11 +1464,14 @@ func initHttpModule(rt *runtime.Runtime) {
 			bodyVal, _ := self.Get("$body")
 			holder, _ := bodyVal.(*requestBodyHolder)
 			if holder == nil {
-				return "", nil
+				return noContent(ctx, "text"), nil
 			}
 			buf := holder.materialize()
 			if holder.readErr != nil {
-				return values.NewErrorWithMessage("failed to read request body: " + holder.readErr.Error()), nil
+				return payloadError(ctx, "text", "request", errorCause(holder.readErr)), nil
+			}
+			if len(buf) == 0 && !holder.payloadSet {
+				return noContent(ctx, "text"), nil
 			}
 			return string(buf), nil
 		})
@@ -1424,16 +1486,10 @@ func initHttpModule(rt *runtime.Runtime) {
 			if holder != nil {
 				body = holder.materialize()
 				if holder.readErr != nil {
-					return values.NewErrorWithMessage("failed to read request body: " + holder.readErr.Error()), nil
+					return payloadError(ctx, "json", "request", errorCause(holder.readErr)), nil
 				}
 			}
-			dec := json.NewDecoder(bytes.NewReader(body))
-			dec.UseNumber()
-			var v interface{}
-			if err := dec.Decode(&v); err != nil {
-				return values.NewErrorWithMessage("getJsonPayload: " + err.Error()), nil
-			}
-			return values.GoToBalValue(ctx.TypeCtx(), v, types.jsonListTy, types.jsonMapTy), nil
+			return jsonPayload(ctx, &types, body, "request"), nil
 		})
 
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "Request.getXmlPayload",
@@ -1445,10 +1501,10 @@ func initHttpModule(rt *runtime.Runtime) {
 			if holder != nil {
 				body = holder.materialize()
 				if holder.readErr != nil {
-					return values.NewErrorWithMessage("failed to read request body: " + holder.readErr.Error()), nil
+					return payloadError(ctx, "xml", "request", errorCause(holder.readErr)), nil
 				}
 			}
-			payload, xmlErr := decodeXMLBody(ctx, body, "request")
+			payload, xmlErr := decodeXMLBody(ctx, body, "request", holder != nil && holder.payloadSet)
 			if xmlErr != nil {
 				return xmlErr, nil
 			}
@@ -1465,7 +1521,7 @@ func initHttpModule(rt *runtime.Runtime) {
 			if holder != nil {
 				raw = holder.materialize()
 				if holder.readErr != nil {
-					return values.NewErrorWithMessage("failed to read request body: " + holder.readErr.Error()), nil
+					return payloadError(ctx, "binary", "request", errorCause(holder.readErr)), nil
 				}
 			}
 			items := make([]values.BalValue, len(raw))
@@ -1481,15 +1537,15 @@ func initHttpModule(rt *runtime.Runtime) {
 			name := strings.ToLower(args[1].(string))
 			hdrs, ok := requestHeadersMap(ctx.TypeCtx(), self)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			v, ok := hdrs.Get(name)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			list := v.(*values.List)
 			if list.Len() == 0 {
-				return values.NewErrorWithMessage("header has no values: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			return list.Get(0), nil
 		})
@@ -1500,11 +1556,11 @@ func initHttpModule(rt *runtime.Runtime) {
 			name := strings.ToLower(args[1].(string))
 			hdrs, ok := requestHeadersMap(ctx.TypeCtx(), self)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			v, ok := hdrs.Get(name)
 			if !ok {
-				return values.NewErrorWithMessage("header not found: " + name), nil
+				return httpError(ctx, headerNotFoundError, "Http header does not exist", nil), nil
 			}
 			return v.(*values.List), nil
 		})
@@ -1608,7 +1664,7 @@ func parseHeader(tc semtypes.Context, input string) (*values.List, error) {
 		parts := splitOutsideQuotes(seg, ';')
 		headerVal := strings.TrimSpace(parts[0])
 		if headerVal == "" {
-			return nil, fmt.Errorf("invalid header value: missing value before parameters")
+			return nil, fmt.Errorf("error InvalidHeaderValueError (\"invalid header value: %s\")", seg)
 		}
 		params := newMappingValue()
 		for _, param := range parts[1:] {
@@ -1738,32 +1794,66 @@ func (d *deflateReadCloser) Close() error {
 	return d.underlying.Close()
 }
 
-// extractHeaders converts a Ballerina map<string|string[]>? value to Go request headers.
-func extractHeaders(arg values.BalValue) map[string][]string {
-	if arg == nil {
-		return nil
+// outboundHeaders merges request and argument headers, returning Content-Type separately.
+// String arguments replace headers; string arrays append. A non-empty mediaTypeArg overrides Content-Type.
+func outboundHeaders(msg values.BalValue, headersArg, mediaTypeArg values.BalValue) (map[string][]string, string) {
+	var headers map[string][]string
+	if req, ok := msg.(*values.Object); ok {
+		headers = rawRequestHeaders(req)
 	}
-	hdrMap, ok := arg.(*values.Map)
-	if !ok {
-		return nil
+	if headers == nil {
+		headers = make(map[string][]string)
 	}
-	result := make(map[string][]string, hdrMap.Len())
+	if hdrMap, ok := headersArg.(*values.Map); ok {
+		mergeHeaderArgs(headers, hdrMap)
+	}
+	removeTransportOwnedHeaders(headers)
+	// jBallerina sends the last Content-Type value, so an appended string[] value wins.
+	contentType := ""
+	if cts := headers["content-type"]; len(cts) > 0 {
+		contentType = cts[len(cts)-1]
+	}
+	if mt, ok := mediaTypeArg.(string); ok && mt != "" {
+		contentType = mt
+	}
+	delete(headers, "content-type")
+	return headers, contentType
+}
+
+// transportOwnedHeaders are set by Go's transport, and its HTTP/2 transport rejects a request carrying any of them.
+var transportOwnedHeaders = []string{"connection", "keep-alive", "proxy-connection", "transfer-encoding", "upgrade"}
+
+func removeTransportOwnedHeaders(headers map[string][]string) {
+	for name, vals := range headers {
+		lower := strings.ToLower(name)
+		if slices.Contains(transportOwnedHeaders, lower) || lower == "te" && !onlyTrailers(vals) {
+			delete(headers, name)
+		}
+	}
+}
+
+// onlyTrailers reports whether a TE header is the single `trailers` value that Go's HTTP/2 server accepts (RFC 9113 §8.2.2).
+func onlyTrailers(vals []string) bool {
+	return slices.Equal(vals, []string{"trailers"})
+}
+
+func mergeHeaderArgs(headers map[string][]string, hdrMap *values.Map) {
 	for _, key := range hdrMap.Keys() {
+		name := strings.ToLower(key)
 		val, _ := hdrMap.Get(key)
 		switch v := val.(type) {
 		case string:
-			result[key] = []string{v}
+			headers[name] = []string{v}
 		case *values.List:
-			strs := make([]string, v.Len())
+			// Cloned because rawRequestHeaders may share the inbound request's slices.
+			vals := slices.Clone(headers[name])
 			for i := range v.Len() {
-				if s, ok := v.Get(i).(string); ok {
-					strs[i] = s
-				}
+				s, _ := v.Get(i).(string)
+				vals = append(vals, s)
 			}
-			result[key] = strs
+			headers[name] = vals
 		}
 	}
-	return result
 }
 
 // responseMethodKeys lists every public Response instance method (excluding initNative,
@@ -1775,11 +1865,11 @@ func extractHeaders(arg values.BalValue) map[string][]string {
 // responseMethodKeyCache mirrors requestMethodKeyCache for Response objects:
 // a constant map built once and shared read-only across all Response objects.
 var responseMethodKeyCache = makeMethodKeys("ballerina/http:Response.", []string{
-	"setTextPayload", "setJsonPayload", "setXmlPayload", "setBinaryPayload",
+	"setTextPayload", "setJsonPayload", "setXmlPayload", "setBinaryPayload", "setBodyParts", "getBodyParts",
 	"setHeader", "addHeader", "removeHeader", "removeAllHeaders",
 	"setContentType", "getContentType", "getTextPayload", "getJsonPayload", "getXmlPayload",
 	"getBinaryPayload",
-	"hasHeader", "getHeader", "getHeaders", "getHeaderNames",
+	"hasHeader", "getHeader", "getHeaders", "getHeaderNames", "setPayload",
 })
 
 func responseMethodKeys() map[string]string { return responseMethodKeyCache }
@@ -1788,10 +1878,14 @@ func responseMethodKeys() map[string]string { return responseMethodKeyCache }
 // All header values are stored as *values.List under the internal "$headers" key.
 // Content-Encoding (gzip/deflate) is transparently decoded, mirroring jBallerina's
 // Netty pipeline behaviour; the Content-Encoding header is removed from the response.
-func buildResponse(tc semtypes.Context, statusCode int, respHeaders map[string][]string, bodyStream io.ReadCloser) *values.Object {
+func buildResponse(tc semtypes.Context, responseTy semtypes.SemType, statusCode int, respHeaders map[string][]string, bodyStream io.ReadCloser) *values.Object {
 	bodyStream = decompressResponseBody(respHeaders, bodyStream)
 	headersMap := newMappingValue()
+	server := ""
 	for k, vals := range respHeaders {
+		if server == "" && len(vals) > 0 && strings.EqualFold(k, "server") {
+			server = vals[0]
+		}
 		items := make([]values.BalValue, len(vals))
 		for i, v := range vals {
 			items[i] = v
@@ -1800,11 +1894,14 @@ func buildResponse(tc semtypes.Context, statusCode int, respHeaders map[string][
 	}
 	holder := eagerBufferResponse(respHeaders, bodyStream)
 	return values.NewObject(
-		semtypes.Object,
+		responseTy,
 		map[string]values.BalValue{
-			"statusCode": int64(statusCode),
-			"$headers":   headersMap,
-			"body":       holder,
+			"statusCode":           int64(statusCode),
+			"reasonPhrase":         reasonPhrase(statusCode),
+			"server":               server,
+			"resolvedRequestedURI": "",
+			"$headers":             headersMap,
+			"body":                 holder,
 		},
 		responseMethodKeys(),
 		nil,
@@ -1839,4 +1936,167 @@ func headerListValues(hdrs *values.Map, name string) []string {
 // toJSONBytes serializes a Ballerina value to JSON bytes.
 func toJSONBytes(v values.BalValue) ([]byte, error) {
 	return values.ToJSONByteArray(v)
+}
+
+// clientResourceAccessors lists the resource methods on the `Client` class in http.bal declaration
+// order: each extern key is `$resource$<accessor>$<declIndex>`, so a mismatch leaves the method unbound.
+var clientResourceAccessors = []string{"get", "post", "put", "patch", "delete", "head", "options"}
+
+func clientResourceExternKey(accessor string, idx int) string {
+	return fmt.Sprintf("Client.$resource$%s$%d", accessor, idx)
+}
+
+// resourceRequestPath renders client resource access path segments and query parameters into a
+// request path: segments are joined with "/", then any query parameters are appended after "?".
+// An empty segment list yields "/". Every segment and query value is rendered with Ballerina's
+// own `toString` semantics, then each segment is percent-encoded by writeEscapedPathSegment and
+// each query key and value with url.QueryEscape — see the README's "Notable Behavioural Changes"
+// for how both differ from jBallerina's wire format.
+func resourceRequestPath(segments *values.List, params values.BalValue) string {
+	var sb strings.Builder
+	for i := range segments.Len() {
+		sb.WriteByte('/')
+		writeEscapedPathSegment(&sb, balString(segments.Get(i)))
+	}
+	if sb.Len() == 0 {
+		sb.WriteByte('/')
+	}
+	if query := queryParamString(params); query != "" {
+		sb.WriteByte('?')
+		sb.WriteString(query)
+	}
+	return sb.String()
+}
+
+// writeEscapedPathSegment percent-encodes every byte outside RFC 3986 pchar, so `/`, `?`, `#`, `%`
+// and space are escaped while sub-delims such as `,` and `;` go out raw, as jBallerina sends them.
+func writeEscapedPathSegment(sb *strings.Builder, seg string) {
+	const upperHex = "0123456789ABCDEF"
+	for i := 0; i < len(seg); i++ {
+		c := seg[i]
+		if isPathSegmentChar(c) {
+			sb.WriteByte(c)
+			continue
+		}
+		sb.WriteByte('%')
+		sb.WriteByte(upperHex[c>>4])
+		sb.WriteByte(upperHex[c&0xF])
+	}
+}
+
+func isPathSegmentChar(c byte) bool {
+	switch {
+	case 'a' <= c && c <= 'z', 'A' <= c && c <= 'Z', '0' <= c && c <= '9':
+		return true
+	}
+	return strings.IndexByte("-._~!$&'()*+,;=:@", c) >= 0
+}
+
+// queryParamString renders a `QueryParams` record as "k=v" pairs joined with "&", in field
+// insertion order. An array-valued field becomes a single comma-joined pair ("k=a,b,c") rather
+// than a repeated key, matching jBallerina's constructQueryString.
+func queryParamString(params values.BalValue) string {
+	// The compiler always materialises the included record, even when the call
+	// supplies no query arguments, so this is never anything but a map.
+	paramMap := params.(*values.Map)
+	pairs := make([]string, 0, paramMap.Len())
+	for _, key := range paramMap.Keys() {
+		val, _ := paramMap.Get(key)
+		pairs = append(pairs, url.QueryEscape(key)+"="+queryParamValueString(val))
+	}
+	return strings.Join(pairs, "&")
+}
+
+// queryParamValueString escapes each element separately so the comma joining array elements
+// stays a delimiter rather than becoming part of an escaped value.
+func queryParamValueString(v values.BalValue) string {
+	list, ok := v.(*values.List)
+	if !ok {
+		return url.QueryEscape(balString(v))
+	}
+	parts := make([]string, list.Len())
+	for i := range list.Len() {
+		parts[i] = url.QueryEscape(balString(list.Get(i)))
+	}
+	return strings.Join(parts, ",")
+}
+
+// balString renders a PathParamType or SimpleQueryParamType value the way Ballerina's own
+// `toString` would. The visited set is only consulted for structured values, which these
+// never are.
+func balString(v values.BalValue) string {
+	return values.String(v, nil)
+}
+
+// bodyPartsBase keeps the parts given to setBodyParts or decoded by getBodyParts. As in
+// jBallerina, getBodyParts returns them as-is and they are serialized only when the message is
+// sent, against the Content-Type it is sent with.
+type bodyPartsBase struct {
+	parts *values.List
+}
+
+// cacheDecodedParts keeps parts decoded from a non-empty body, as jBallerina does, so edits to
+// them are seen by later getBodyParts calls and sent by forward. An empty body stays as it is.
+func (b *bodyPartsBase) cacheDecodedParts(raw []byte, result values.BalValue) {
+	if parts, ok := result.(*values.List); ok && len(raw) > 0 {
+		b.parts = parts
+	}
+}
+
+// withBoundary adds boundary to a multipart contentType that does not carry one yet.
+func withBoundary(contentType, boundary string) string {
+	baseType, existing, _ := mimenative.MultipartBoundary(contentType)
+	if boundary == "" || existing != "" || !strings.HasPrefix(baseType, "multipart/") {
+		return contentType
+	}
+	return contentType + "; boundary=" + boundary
+}
+
+// encodeMultipartBody serializes a mime:Entity[] for the wire, using the boundary in
+// contentType or generating one, and returns contentType carrying the boundary used. An empty
+// contentType defaults to multipart/form-data so the receiver is always told the boundary.
+func encodeMultipartBody(ctx *extern.Context, list *values.List, contentType string) (data []byte, wireContentType string, err error) {
+	parts := make([]*values.Object, list.Len())
+	for i := range parts {
+		part, ok := list.Get(i).(*values.Object)
+		if !ok {
+			return nil, "", fmt.Errorf("failed to encode multipart body: member %d is not a mime:Entity", i)
+		}
+		parts[i] = part
+	}
+	contentType = cmp.Or(contentType, "multipart/form-data")
+	_, boundary, _ := mimenative.MultipartBoundary(contentType)
+	data, usedBoundary, err := mimenative.EncodeMultipart(ctx, parts, boundary)
+	if err != nil {
+		return nil, "", fmt.Errorf("failed to encode multipart body: %w", err)
+	}
+	return data, withBoundary(contentType, usedBoundary), nil
+}
+
+// bodyPartsError mirrors jBallerina, which keeps the mime error as the cause and, for a
+// response only, also appends its message. kind is "request" or "response".
+func bodyPartsError(ctx *extern.Context, kind string, cause error) *values.Error {
+	msg := "Error occurred while retrieving body parts from the " + kind
+	if kind == "response" {
+		msg += ": " + cause.Error()
+	}
+	return httpError(ctx, genericClientError, msg, errorCause(cause))
+}
+
+// getMultipartBodyParts decodes a raw request/response body into mime:Entity[] body parts.
+func getMultipartBodyParts(ctx *extern.Context, raw []byte, contentType, kind string) values.BalValue {
+	baseType, boundary, isComposite := mimenative.MultipartBoundary(contentType)
+	if !isComposite {
+		// jBallerina prints a missing content type as Java's null.
+		received := cmp.Or(baseType, "null")
+		//nolint:staticcheck // error text mirrors jBallerina's runtime message verbatim
+		return bodyPartsError(ctx, kind, fmt.Errorf("Entity body is not a type of composite media type. "+
+			"Received content-type : %s", received))
+	}
+	parts, err := mimenative.DecodeMultipart(ctx, raw, boundary)
+	if err != nil {
+		//nolint:staticcheck // error text mirrors jBallerina's runtime message verbatim
+		return bodyPartsError(ctx, kind, fmt.Errorf("Error occurred while extracting body parts from entity: %w", err))
+	}
+	return parts
 }

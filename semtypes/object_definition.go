@@ -80,19 +80,22 @@ func stripDistinctAtomsFromSemType(ty SemType, typeCode basicTypeCode, stripBdd 
 //	  },
 //	   [field_name]: {
 //	     "field"|"method"|"remote-method"|"resource-method" kind,
-//	     "public"|"private" visibility,
+//	     string visibility,
 //	      Val value;
 //	   }
 //	   ...{
 //	     "field" kind,
-//	     "public"|"private" visibility,
+//	     string visibility,
 //	      Val value;
 //	   } | {
 //	      "method"|"remote-method"|"resource-method" kind,
-//	      "public"|"private" visibility,
+//	      string visibility,
 //	      Function value;
 //	   }
 //	}
+//
+// For a readonly object every member and the rest member are immutable cells, and each
+// field's value type (Val above) is intersected with readonly.
 func (o *ObjectDefinition) Define(env Env, qualifiers ObjectQualifiers, members []Member) SemType {
 	common.Assert(func() bool { return objectDefinitionValidateMembers(members) })
 	var mut CellMutability
@@ -103,7 +106,7 @@ func (o *ObjectDefinition) Define(env Env, qualifiers ObjectQualifiers, members 
 	}
 	var memberStream []cellField
 	for _, member := range members {
-		memberStream = append(memberStream, memberField(env, &member, mut))
+		memberStream = append(memberStream, memberField(env, &member, mut, qualifiers.readonly))
 	}
 	qualifierStream := []cellField{qualifiers.Field(env)}
 	var cellFields []cellField
@@ -115,10 +118,10 @@ func (o *ObjectDefinition) Define(env Env, qualifiers ObjectQualifiers, members 
 }
 
 func objectDefinitionValidateMembers(members []Member) bool {
-	// Check if there are two members with same name
+	// Check if there are two members with same name or a member without a visibility region
 	nameMap := make(map[string]bool)
 	for _, member := range members {
-		if nameMap[member.Name] {
+		if nameMap[member.Name] || member.Visibility == "" {
 			return false
 		}
 		nameMap[member.Name] = true
@@ -160,10 +163,15 @@ func (o *ObjectDefinition) restMemberType(env Env, mut CellMutability, immutable
 	return cellContainingWithEnvSemTypeCellMutability(env, Union(fieldMemberType, methodMemberType), mut)
 }
 
-func memberField(env Env, member *Member, mut CellMutability) cellField {
+func memberField(env Env, member *Member, mut CellMutability, immutableObject bool) cellField {
 	md := NewMappingDefinition()
+	immutable := member.Immutable || immutableObject
+	valueTy := member.ValueType
+	if immutableObject {
+		valueTy = Intersect(valueTy, ValReadonly)
+	}
 	var fieldMut CellMutability
-	if member.Immutable {
+	if immutable {
 		fieldMut = CellMutabilityNone
 	} else {
 		fieldMut = mut
@@ -171,9 +179,9 @@ func memberField(env Env, member *Member, mut CellMutability) cellField {
 	semtype := md.Define(
 		env,
 		[]Field{
-			FieldFrom("value", member.ValueType, member.Immutable, false),
+			FieldFrom("value", valueTy, immutable, false),
 			(&member.Kind).field(),
-			(&member.Visibility).field(),
+			visibilityField(member.Visibility),
 		},
 		Never)
 	return cellFieldFrom(member.Name, cellContainingWithEnvSemTypeCellMutability(env, semtype, fieldMut))

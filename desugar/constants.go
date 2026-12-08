@@ -29,13 +29,13 @@ const langInternalPackageName = "lang.__internal"
 
 // materializeConstantRef replaces a reference to a folded constant with a
 // literal carrying the folded value.
-func materializeConstantRef(cx *functionContext, ref *ast.BLangVarRef) ast.BLangExpression {
-	constSym, ok := cx.getSymbol(ref.Symbol()).(*model.ConstantValueSymbol)
-	if !ok {
-		return nil
-	}
+func materializeConstantRef(
+	cx *functionContext,
+	constSym *model.ConstantValueSymbol,
+	ref *ast.BLangVarRef,
+) ast.BLangExpression {
 	value := constSym.ConstantValue()
-	ty := ref.GetDeterminedType()
+	ty := ref.Type()
 	if semtypes.IsZero(ty) {
 		cx.pkgCtx.compilerCtx.InternalError("constant reference type is not resolved", ref.GetPosition())
 		return nil
@@ -56,7 +56,7 @@ func constantValueLiteral(value values.BalValue, pos diagnostics.Location, ty se
 		lit = ast.NewBLangLiteral(pos, info.kind, value, originalValue, true)
 		expr = lit
 	}
-	lit.SetDeterminedType(ty)
+	lit.Ty = ty
 	return expr
 }
 

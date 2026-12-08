@@ -60,19 +60,35 @@ type moduleContext struct {
 	bPackageSymbol  any // TODO(S3): BPackageSymbol once compiler symbol types are migrated
 	compilerCtx     *context.CompilerContext
 	importedSymbols map[string]model.ExportedSymbolSpace
+	explicitImports []moduleImport
 	birPkg          *bir.BIRPackage
+	// birGenAttempted distinguishes "never ran" from "ran and failed" (birPkg
+	// is nil either way), so generateCodeInternal doesn't retry and duplicate
+	// diagnostics.
+	birGenAttempted bool
+	// birGenDiagStart is the diagnostic count recorded just before BIR generation
+	// ran, so a caller that only observes the cached result of an earlier attempt
+	// (birGenAttempted already true) can still recover the diagnostics that attempt
+	// added, by slicing getDiagnostics() from this index.
+	birGenDiagStart int
+
+	// compilationUnits and pkgID bridge parseModule (Phase 1a) to
+	// resolveSymbolsAndTypes (Phase 1b).
+	compilationUnits []*ast.BLangCompilationUnit
+	pkgID            *model.PackageID
 }
 
 // newModuleContext creates a moduleContext from ModuleConfig.
 func newModuleContext(project Project, moduleConfig ModuleConfig, disableSyntaxTree bool) *moduleContext {
-	diagKeyPrefix := buildDiagKeyPrefix(project, moduleConfig.ModuleDescriptor())
+	srcDiagKeyPrefix := buildDiagKeyPrefix(project, moduleConfig.ModuleDescriptor(), false)
+	testDiagKeyPrefix := buildDiagKeyPrefix(project, moduleConfig.ModuleDescriptor(), true)
 
 	// Build source document context map
 	srcDocContextMap := make(map[DocumentID]*documentContext)
 	srcDocIDs := make([]DocumentID, 0, len(moduleConfig.SourceDocs()))
 	for _, srcDocConfig := range moduleConfig.SourceDocs() {
 		docID := srcDocConfig.DocumentID()
-		srcDocContextMap[docID] = newDocumentContext(srcDocConfig, disableSyntaxTree, diagKeyPrefix)
+		srcDocContextMap[docID] = newDocumentContext(srcDocConfig, disableSyntaxTree, srcDiagKeyPrefix)
 		srcDocIDs = append(srcDocIDs, docID)
 	}
 
@@ -81,7 +97,7 @@ func newModuleContext(project Project, moduleConfig ModuleConfig, disableSyntaxT
 	testSrcDocIDs := make([]DocumentID, 0, len(moduleConfig.TestSourceDocs()))
 	for _, testDocConfig := range moduleConfig.TestSourceDocs() {
 		docID := testDocConfig.DocumentID()
-		testDocContextMap[docID] = newDocumentContext(testDocConfig, disableSyntaxTree, diagKeyPrefix)
+		testDocContextMap[docID] = newDocumentContext(testDocConfig, disableSyntaxTree, testDiagKeyPrefix)
 		testSrcDocIDs = append(testSrcDocIDs, docID)
 	}
 
@@ -98,7 +114,7 @@ func newModuleContext(project Project, moduleConfig ModuleConfig, disableSyntaxT
 		testDocContextMap:      testDocContextMap,
 		testSrcDocIDs:          testSrcDocIDs,
 		moduleDescDependencies: depsCopy,
-		compilerCtx:            newModuleCompilerContext(project.Environment().compilerEnvironment(), moduleConfig.ModuleDescriptor().Name()),
+		compilerCtx:            context.NewCompilerContext(project.Environment().compilerEnvironment()),
 	}
 }
 
@@ -109,7 +125,9 @@ func newModuleContext(project Project, moduleConfig ModuleConfig, disableSyntaxT
 //   - workspace member:   "<member-dir>/[modules/<moduleNamePart>/]"
 //   - build named module: "modules/<moduleNamePart>/"
 //   - default module:     ""
-func buildDiagKeyPrefix(project Project, md ModuleDescriptor) string {
+//
+// isTest appends "tests/" so a test document's key matches its path on disk.
+func buildDiagKeyPrefix(project Project, md ModuleDescriptor, isTest bool) string {
 	if project.Kind() == ProjectKindBala {
 		return md.Org().Value() + "/" + md.Name().String() + "/" + md.Version().String() + "::"
 	}
@@ -125,6 +143,9 @@ func buildDiagKeyPrefix(project Project, md ModuleDescriptor) string {
 	}
 	if !md.Name().IsDefaultModuleName() {
 		prefix += ModulesDir + "/" + md.Name().ModuleNamePart() + "/"
+	}
+	if isTest {
+		prefix += "tests/"
 	}
 	return prefix
 }
@@ -160,14 +181,8 @@ func newModuleContextFromMaps(
 		testDocContextMap:      testDocContextMap,
 		testSrcDocIDs:          testSrcDocIDs,
 		moduleDescDependencies: slices.Clone(moduleDescDependencies),
-		compilerCtx:            newModuleCompilerContext(project.Environment().compilerEnvironment(), moduleDescriptor.Name()),
+		compilerCtx:            context.NewCompilerContext(project.Environment().compilerEnvironment()),
 	}
-}
-
-func newModuleCompilerContext(env *context.CompilerEnvironment, name ModuleName) *context.CompilerContext {
-	compilerCtx := context.NewCompilerContext(env)
-	compilerCtx.InitModuleStats(name.String())
-	return compilerCtx
 }
 
 // getModuleID returns the module identifier.
@@ -231,20 +246,30 @@ func (m *moduleContext) getModuleDescDependencies() []ModuleDescriptor {
 	return slices.Clone(m.moduleDescDependencies)
 }
 
-// resolveTypesAndSymbols performs parsing, AST building, symbol resolution, and type resolution.
-// This phase must run sequentially respecting module dependencies.
-func resolveTypesAndSymbols(moduleCtx *moduleContext) {
+// parseModule performs parsing and AST building. Unlike resolveSymbolsAndTypes,
+// it has no dependency on other modules, so it can run concurrently package-wide.
+func parseModule(moduleCtx *moduleContext) {
 	moduleCtx.moduleDiagnostics = nil
 
 	compilerCtx := moduleCtx.compilerCtx
 
-	// Parse all source and test documents in parallel.
+	// Per-module package ID so anonymous-name counters don't interleave across concurrently built modules.
+	pkgID := createModelPackageID(compilerCtx, moduleCtx.moduleDescriptor)
+
+	// Parse all documents in parallel; test documents are included only when
+	// SkipTests is false (bal test).
+	includeTestTrees := !moduleCtx.project.BuildOptions().SkipTests()
+	// A single-file project has no tests/ dir — its one file plays both
+	// roles, so its functions must be testable too.
+	treatSourceAsTestable := includeTestTrees && moduleCtx.project.Kind() == ProjectKindSingleFile
 	syntaxTrees := parseDocumentsParallel(
 		compilerCtx,
 		moduleCtx.srcDocIDs,
 		moduleCtx.srcDocContextMap,
 		moduleCtx.testSrcDocIDs,
 		moduleCtx.testDocContextMap,
+		includeTestTrees,
+		treatSourceAsTestable,
 	)
 
 	if compilerCtx.HasDiagnostics() || len(syntaxTrees) == 0 {
@@ -252,19 +277,32 @@ func resolveTypesAndSymbols(moduleCtx *moduleContext) {
 	}
 
 	// Build compilation units from syntax trees.
-	compilerCtx.StartStage(context.StageASTBuild)
 	compilationOptions := moduleCtx.project.BuildOptions().CompilationOptions()
-	compilationUnits := buildCompilationUnits(compilerCtx, syntaxTrees, compilationOptions)
+	compilationUnits := buildCompilationUnits(compilerCtx, pkgID, syntaxTrees, compilationOptions)
+	moduleCtx.explicitImports = collectExplicitImports(compilationUnits, moduleCtx.moduleDescriptor.Org().Value())
 
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
-	pkgID := createModelPackageID(compilerCtx, moduleCtx.moduleDescriptor)
 	for _, cu := range compilationUnits {
 		cu.SetPackageID(pkgID)
 	}
-	compilerCtx.EndStage()
+
+	moduleCtx.compilationUnits = compilationUnits
+	moduleCtx.pkgID = pkgID
+}
+
+// resolveSymbolsAndTypes performs import, symbol, and top-level type resolution.
+// Runs sequentially in topological order, after every dependency has published
+// its symbols.
+func resolveSymbolsAndTypes(moduleCtx *moduleContext) {
+	compilerCtx := moduleCtx.compilerCtx
+	if moduleCtx.compilationUnits == nil || compilerCtx.HasDiagnostics() {
+		return
+	}
+	compilationUnits := moduleCtx.compilationUnits
+	pkgID := moduleCtx.pkgID
 
 	// Resolve symbols and imports before type resolution.
 	publicSymbols := moduleCtx.getProject().Environment().publicSymbols
@@ -272,7 +310,6 @@ func resolveTypesAndSymbols(moduleCtx *moduleContext) {
 	// PR-TODO: remove this after migration all lang libraries
 	implicitImports := make(map[string]model.ExportedSymbolSpace)
 	seedMigratedLangLibs(implicitImports, publicSymbols)
-	compilerCtx.StartStage(context.StageSymbolResolution)
 	pkgScope, exported, importedSymbols := semantics.ResolveSymbols(
 		compilerCtx,
 		*pkgID,
@@ -289,7 +326,6 @@ func resolveTypesAndSymbols(moduleCtx *moduleContext) {
 	pkgNode.PackageID = pkgID
 	pkgNode.Scope = pkgScope
 	moduleCtx.bLangPkg = pkgNode
-	compilerCtx.EndStage()
 
 	if compilerCtx.HasErrors() {
 		// Do not publish a half-built symbol space; dependents would otherwise
@@ -310,14 +346,11 @@ func resolveTypesAndSymbols(moduleCtx *moduleContext) {
 	}
 
 	// Add type resolution step (this only resolve types of top level nodes)
-	compilerCtx.StartStage(context.StageTopLevelTypeResolution)
 	semantics.ResolvePublicNodeTypes(compilerCtx, pkgNode, moduleCtx.importedSymbols)
-	compilerCtx.EndStage()
 }
 
-// analyzeAndDesugar performs CFG creation, semantic analysis, CFG analysis, and desugaring.
-// This phase can run in parallel across modules after all modules complete Phase 1.
-func analyzeAndDesugar(moduleCtx *moduleContext) {
+// analyzeAndCreateCFG performs local type resolution, semantic analysis, and CFG analysis.
+func analyzeAndCreateCFG(moduleCtx *moduleContext) {
 	if moduleCtx.bLangPkg == nil || moduleCtx.compilerCtx == nil {
 		return
 	}
@@ -326,30 +359,24 @@ func analyzeAndDesugar(moduleCtx *moduleContext) {
 	compilerCtx := moduleCtx.compilerCtx
 	compilationOptions := moduleCtx.project.BuildOptions().CompilationOptions()
 
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
 	// Resolve types of function bodies and inner nodes
-	compilerCtx.StartStage(context.StageLocalNodeResolution)
 	semantics.ResolvePrivateNodesTypes(compilerCtx, pkgNode, moduleCtx.importedSymbols)
-	compilerCtx.EndStage()
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
-	compilerCtx.StartStage(context.StageSemanticAnalysis)
 	semantics.AnalyzeSemantics(moduleCtx.compilerCtx, pkgNode, moduleCtx.importedSymbols)
-	compilerCtx.EndStage()
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
 	// Create control flow graph after semantic analysis.
-	compilerCtx.StartStage(context.StageCFGCreation)
 	cfg := semantics.CreateControlFlowGraph(compilerCtx, pkgNode)
-	compilerCtx.EndStage()
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
@@ -365,82 +392,137 @@ func analyzeAndDesugar(moduleCtx *moduleContext) {
 		fmt.Fprintln(os.Stderr, "===================END CFG===================")
 	}
 
-	if compilerCtx.HasDiagnostics() {
+	if compilerCtx.HasErrors() {
 		return
 	}
 
 	// Run CFG analyses (reachability and explicit return) after semantic analysis.
-	compilerCtx.StartStage(context.StageCFGAnalysis)
 	semantics.AnalyzeCFG(moduleCtx.compilerCtx, pkgNode, cfg)
-	compilerCtx.EndStage()
-	if compilerCtx.HasDiagnostics() {
+}
+
+func desugarModule(moduleCtx *moduleContext) {
+	if moduleCtx.bLangPkg == nil || moduleCtx.compilerCtx == nil {
+		return
+	}
+	compilerCtx := moduleCtx.compilerCtx
+	// Desugar package "lowering" AST to an AST that BIR gen can handle.
+	moduleCtx.bLangPkg = desugar.DesugarPackage(moduleCtx.compilerCtx, moduleCtx.bLangPkg, moduleCtx.importedSymbols)
+	if compilerCtx.HasErrors() {
 		return
 	}
 
-	// Desugar package "lowering" AST to an AST that BIR gen can handle.
-	compilerCtx.StartStage(context.StageDesugaring)
-	moduleCtx.bLangPkg = desugar.DesugarPackage(moduleCtx.compilerCtx, moduleCtx.bLangPkg, moduleCtx.importedSymbols)
-	compilerCtx.EndStage()
-	if compilerCtx.HasDiagnostics() {
-		return
+	compilationOptions := moduleCtx.project.BuildOptions().CompilationOptions()
+	if compilationOptions.DumpDesugaredAST() {
+		prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback}
+		// Single write so concurrently compiled modules do not interleave.
+		fmt.Fprintf(os.Stderr, "\n==================BEGIN DESUGARED AST==================\n%s\n===================END DESUGARED AST===================\n",
+			strings.TrimSpace(prettyPrinter.Print(moduleCtx.bLangPkg)))
 	}
 
 	moduleCtx.compilationState = moduleCompilationStateCompiled
 }
 
-// parseDocumentsParallel parses source and test documents in parallel.
-// Returns syntax trees from source documents only (test docs are parsed but not returned).
+type moduleImport struct {
+	org        string
+	moduleName string
+	position   diagnostics.Location
+}
+
+func collectExplicitImports(compilationUnits []*ast.BLangCompilationUnit, defaultOrg string) []moduleImport {
+	var imports []moduleImport
+	for _, unit := range compilationUnits {
+		for _, node := range unit.GetTopLevelNodes() {
+			importNode, ok := node.(*ast.BLangImportPackage)
+			if !ok {
+				continue
+			}
+			org := defaultOrg
+			if importNode.OrgName != nil && importNode.OrgName.Value != "" {
+				org = importNode.OrgName.Value
+			}
+			parts := make([]string, len(importNode.PkgNameComps))
+			for i := range importNode.PkgNameComps {
+				parts[i] = importNode.PkgNameComps[i].Value
+			}
+			imports = append(imports, moduleImport{
+				org:        org,
+				moduleName: strings.Join(parts, "."),
+				position:   importNode.GetPosition(),
+			})
+		}
+	}
+	return imports
+}
+
+// parseDocumentsParallel parses source and test documents in parallel,
+// returning test trees too only when includeTestTrees is set (otherwise
+// test docs are still parsed for diagnostics, but their trees are dropped).
 func parseDocumentsParallel(
 	compilerCtx *context.CompilerContext,
 	srcDocIDs []DocumentID,
 	srcDocContextMap map[DocumentID]*documentContext,
 	testDocIDs []DocumentID,
 	testDocContextMap map[DocumentID]*documentContext,
+	includeTestTrees bool,
+	treatSourceAsTestable bool,
 ) []*st.SyntaxTree {
-	var (
-		mu          sync.Mutex
-		wg          sync.WaitGroup
-		syntaxTrees []*st.SyntaxTree
-	)
+	var wg sync.WaitGroup
 
-	// Parse source documents - collect syntax trees
-	for _, docID := range srcDocIDs {
+	// One slot per document so results stay in document order.
+	treesBySlot := make([]*st.SyntaxTree, len(srcDocIDs))
+	for i, docID := range srcDocIDs {
 		docCtx := srcDocContextMap[docID]
 		if docCtx == nil {
 			continue
 		}
 
 		wg.Add(1)
-		go func(dc *documentContext) {
+		go func(dc *documentContext, slot int) {
 			defer wg.Done()
-			st := dc.parseWithStats(compilerCtx)
-			if st != nil {
-				mu.Lock()
-				syntaxTrees = append(syntaxTrees, st)
-				mu.Unlock()
+			tree := dc.parse(compilerCtx)
+			if tree != nil {
+				tree.IsTest = treatSourceAsTestable
 			}
-		}(docCtx)
+			treesBySlot[slot] = tree
+		}(docCtx, i)
 	}
 
-	// Parse test documents - no syntax trees collected
-	for _, docID := range testDocIDs {
+	// Parse test documents - only collect syntax trees if requested
+	testTreesBySlot := make([]*st.SyntaxTree, len(testDocIDs))
+	for i, docID := range testDocIDs {
 		docCtx := testDocContextMap[docID]
 		if docCtx == nil {
 			continue
 		}
 
 		wg.Add(1)
-		go func(dc *documentContext) {
+		go func(dc *documentContext, slot int) {
 			defer wg.Done()
-			dc.parseWithStats(compilerCtx)
-		}(docCtx)
+			tree := dc.parse(compilerCtx)
+			if includeTestTrees && tree != nil {
+				tree.IsTest = true
+				testTreesBySlot[slot] = tree
+			}
+		}(docCtx, i)
 	}
 
 	wg.Wait()
+
+	syntaxTrees := make([]*st.SyntaxTree, 0, len(treesBySlot)+len(testTreesBySlot))
+	for _, tree := range treesBySlot {
+		if tree != nil {
+			syntaxTrees = append(syntaxTrees, tree)
+		}
+	}
+	for _, tree := range testTreesBySlot {
+		if tree != nil {
+			syntaxTrees = append(syntaxTrees, tree)
+		}
+	}
 	return syntaxTrees
 }
 
-func buildCompilationUnits(cx *context.CompilerContext, syntaxTrees []*st.SyntaxTree, compilationOptions CompilationOptions) []*ast.BLangCompilationUnit {
+func buildCompilationUnits(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTrees []*st.SyntaxTree, compilationOptions CompilationOptions) []*ast.BLangCompilationUnit {
 	dumpRecoveredAST := compilationOptions.DumpRecoveredAST()
 	dumpAST := compilationOptions.DumpAST() || dumpRecoveredAST
 	var prettyPrinter ast.PrettyPrinter
@@ -455,10 +537,11 @@ func buildCompilationUnits(cx *context.CompilerContext, syntaxTrees []*st.Syntax
 	for _, st := range syntaxTrees {
 		var cu *ast.BLangCompilationUnit
 		if dumpRecoveredAST {
-			cu = nodebuilder.GetRecoveredCompilationUnit(cx, st)
+			cu = nodebuilder.GetRecoveredCompilationUnit(cx, pkgID, st)
 		} else {
-			cu = nodebuilder.GetCompilationUnit(cx, st)
+			cu = nodebuilder.GetCompilationUnit(cx, pkgID, st)
 		}
+		cu.IsTest = st.IsTest
 		if dumpAST {
 			fmt.Fprintln(os.Stderr, prettyPrinter.Print(cu))
 		}
@@ -497,13 +580,19 @@ func createModelPackageID(compilerCtx *context.CompilerContext, desc ModuleDescr
 
 // generateCodeInternal generates BIR for this module from the compiled BLangPackage.
 // -> CompilerPhaseRunner.performBirGenPhases(bLangPackage)
+// Idempotent: returns the prior outcome if already attempted, so performCodeGen can
+// safely call this as a backfill without retrying (and duplicating diagnostics for)
+// a failed attempt.
 func generateCodeInternal(moduleCtx *moduleContext) bool {
+	if moduleCtx.birGenAttempted {
+		return moduleCtx.birPkg != nil
+	}
 	if moduleCtx.bLangPkg == nil || moduleCtx.compilerCtx == nil {
 		return false
 	}
-	moduleCtx.compilerCtx.StartStage(context.StageBIRGeneration)
+	moduleCtx.birGenAttempted = true
+	moduleCtx.birGenDiagStart = len(moduleCtx.getDiagnostics())
 	moduleCtx.birPkg = birgen.GenBir(moduleCtx.compilerCtx, moduleCtx.bLangPkg)
-	moduleCtx.compilerCtx.EndStage()
 	return moduleCtx.birPkg != nil
 }
 

@@ -102,7 +102,7 @@ main() -> nil{
     nan = %40;
     %46 = ConstantLoad 1
     %47 = ConstantLoad 0
-    %48 = unknown %47;
+    %48 = - %47;
     %49 = ConstantLoad 0
     %51 = ConstantLoad 0
     %52 = %51;

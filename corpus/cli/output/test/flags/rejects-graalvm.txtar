@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+ballerina: unknown flag: --graalvm
+-- exitcode --
+1

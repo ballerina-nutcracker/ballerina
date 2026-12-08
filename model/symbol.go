@@ -77,6 +77,7 @@ type ValueSymbol interface {
 	IsIsolated() bool
 	IsFinal() bool
 	IsConfigurable() bool
+	IsTopLevel() bool
 }
 
 // symbolTypeSetter is a private interface for updating symbol types during type resolution.
@@ -101,7 +102,11 @@ const (
 	valueSymbolFlagFinal
 	valueSymbolFlagConfigurable
 	valueSymbolFlagListener
+	valueSymbolFlagTopLevel
 )
+
+// CaptureGroupRef identifies a capture group in the compiler environment. Zero means no group.
+type CaptureGroupRef int
 
 type FunctionSymbol interface {
 	Symbol
@@ -255,6 +260,7 @@ const (
 	SymbolKindFunction
 	SymbolKindAnnotation
 	SymbolKindXMLNS
+	SymbolKindWorker
 )
 
 const sourceAnnotationAttachPointPrefix = "source:"
@@ -318,7 +324,7 @@ type (
 		AnnotationSpaces []*SymbolSpace
 	}
 
-	BlockScopeBase struct {
+	blockScopeBase struct {
 		Parent Scope
 		Main   *SymbolSpace
 		Prefix map[string]ExportedSymbolSpace
@@ -327,11 +333,11 @@ type (
 	// This is a delimiter to help detect if we need to capture a symbol as a closure
 	// TODO: need to think how to implement closures correctly
 	FunctionScope struct {
-		BlockScopeBase
+		blockScopeBase
 	}
 
 	BlockScope struct {
-		BlockScopeBase
+		blockScopeBase
 	}
 
 	SymbolSpace struct {
@@ -350,6 +356,12 @@ type (
 	}
 
 	TypeSymbol struct {
+		symbolBase
+	}
+
+	// workerSymbol is the symbol of a named worker declaration. Its resolved
+	// type is future<T> where T is the worker's return type.
+	workerSymbol struct {
 		symbolBase
 	}
 
@@ -401,9 +413,15 @@ type (
 		distinctTypeBase
 	}
 
+	// FieldDefault is a record field's default. FnRef is the closure that
+	// computes it and is always set. When the default is a constant expression,
+	// IsConst is set and Value holds its folded value, which compile-time
+	// evaluation uses instead of the closure; a nil Value is a folded ().
 	FieldDefault struct {
 		FieldName string
 		FnRef     SymbolRef
+		Value     values.BalValue
+		IsConst   bool
 	}
 
 	// MethodTable associates an object mapping atom with the symbols that
@@ -499,6 +517,11 @@ type (
 	DefaultableParam struct {
 		Symbol SymbolRef
 		Kind   DefaultableParamKind
+		// Scope owns the closure desugar generates for this default expression. It is
+		// allocated during symbol resolution so desugar, which runs concurrently, does
+		// not have to allocate symbol spaces. It is nil for signatures read from a
+		// symbol pool since those closures were desugared in their defining module.
+		Scope Scope
 	}
 
 	DefaultableParamInfo struct {
@@ -666,14 +689,14 @@ const (
 	FieldDescriptorReadonly FieldDescriptorFlag = 1 << iota
 	FieldDescriptorOptional
 	FieldDescriptorHasDefault
+	FieldDescriptorFinal
 )
 
 type FieldDescriptor struct {
-	name         string
-	ty           semtypes.SemType
-	flags        FieldDescriptorFlag
-	DefaultFnRef SymbolRef
-	isPublic     bool
+	name     string
+	ty       semtypes.SemType
+	flags    FieldDescriptorFlag
+	isPublic bool
 }
 
 func NewFieldDescriptor(name string, flags FieldDescriptorFlag, isPublic bool) FieldDescriptor {
@@ -690,6 +713,24 @@ func (f *FieldDescriptor) IsReadonly() bool                  { return f.flags&Fi
 func (f *FieldDescriptor) IsOptional() bool { return f.flags&FieldDescriptorOptional != 0 }
 
 func (f *FieldDescriptor) HasDefault() bool { return f.flags&FieldDescriptorHasDefault != 0 }
+
+func (f *FieldDescriptor) IsFinal() bool { return f.flags&FieldDescriptorFinal != 0 }
+
+// WithoutDefault returns a copy of f that has no default value. Type inclusion copies a field's
+// declaration but not its initializer, so a class including f's type must initialize the field
+// itself. The copy leaves the included type's own descriptor unchanged.
+func (f *FieldDescriptor) WithoutDefault() *FieldDescriptor {
+	fd := *f
+	fd.flags &^= FieldDescriptorHasDefault
+	return &fd
+}
+
+// WithFinal returns a final copy of f, leaving the original descriptor unchanged.
+func (f *FieldDescriptor) WithFinal() *FieldDescriptor {
+	fd := *f
+	fd.flags |= FieldDescriptorFinal
+	return &fd
+}
 
 type MethodDescriptor struct {
 	name      string
@@ -867,6 +908,8 @@ func mapToLangPrefixIfNeeded(prefix string) string {
 		return "lang.boolean"
 	case "decimal":
 		return "lang.decimal"
+	case "error":
+		return "lang.error"
 	case "float":
 		return "lang.float"
 	case "array":
@@ -1002,7 +1045,7 @@ func (space *ExportedSymbolSpace) GetAnnotationSymbol(name string) (SymbolRef, b
 	return SymbolRef{}, false
 }
 
-func (bs *BlockScopeBase) GetSymbol(name string) (SymbolRef, bool) {
+func (bs *blockScopeBase) GetSymbol(name string) (SymbolRef, bool) {
 	ref, ok := bs.Main.GetSymbol(name)
 	if ok {
 		return ref, true
@@ -1010,7 +1053,7 @@ func (bs *BlockScopeBase) GetSymbol(name string) (SymbolRef, bool) {
 	return bs.Parent.GetSymbol(name)
 }
 
-func (bs *BlockScopeBase) GetPrefixedSymbol(prefix, name string) (SymbolRef, bool) {
+func (bs *blockScopeBase) GetPrefixedSymbol(prefix, name string) (SymbolRef, bool) {
 	if bs.Prefix != nil {
 		if exported, ok := bs.Prefix[prefix]; ok {
 			return exported.GetSymbol(name)
@@ -1019,11 +1062,11 @@ func (bs *BlockScopeBase) GetPrefixedSymbol(prefix, name string) (SymbolRef, boo
 	return bs.Parent.GetPrefixedSymbol(prefix, name)
 }
 
-func (bs *BlockScopeBase) AddSymbol(name string, symbol Symbol) {
+func (bs *blockScopeBase) AddSymbol(name string, symbol Symbol) {
 	bs.Main.AddSymbol(name, symbol)
 }
 
-func (bs *BlockScopeBase) MainSpace() *SymbolSpace {
+func (bs *blockScopeBase) MainSpace() *SymbolSpace {
 	return bs.Main
 }
 
@@ -1113,25 +1156,12 @@ func (as *AnnotationSymbol) AllowsAttachPoint(point string) bool {
 	if as.attachPoints == 0 {
 		return true
 	}
-	if as.hasAttachPoint(point) {
-		return true
-	}
-	if point == "recordfield" || point == "objectfield" {
-		if as.hasAttachPoint("field") || as.hasSourceAttachPoint("field") {
-			return true
-		}
-	}
-	return as.hasSourceAttachPoint(point)
+	points := compatibleAnnotationAttachPoints(point)
+	return as.attachPoints.has(points | points<<sourceAnnotationAttachPointShift)
 }
 
 func (as *AnnotationSymbol) IsRuntimeVisibleAt(point string) bool {
-	if as.attachPoints == 0 {
-		return true
-	}
-	if point == "recordfield" || point == "objectfield" {
-		return as.hasAttachPoint(point) || as.hasAttachPoint("field")
-	}
-	return as.hasAttachPoint(point)
+	return as.attachPoints == 0 || as.attachPoints.has(compatibleAnnotationAttachPoints(point))
 }
 
 func AnnotationKey(pkg PackageIdentifier, name string) string {
@@ -1142,14 +1172,18 @@ func SourceAnnotationAttachPointKey(point string) string {
 	return sourceAnnotationAttachPointPrefix + point
 }
 
-func (as *AnnotationSymbol) hasAttachPoint(point string) bool {
-	bit, ok := annotationAttachPointBit(point)
-	return ok && as.attachPoints.has(bit)
-}
-
-func (as *AnnotationSymbol) hasSourceAttachPoint(point string) bool {
-	bit, ok := annotationAttachPointBit(point)
-	return ok && as.attachPoints.has(bit<<sourceAnnotationAttachPointShift)
+func compatibleAnnotationAttachPoints(point string) annotationAttachPointSet {
+	bit, _ := annotationAttachPointBit(point)
+	switch point {
+	case "serviceremotefunction":
+		objectFunction, _ := annotationAttachPointBit("objectfunction")
+		return bit | objectFunction
+	case "recordfield", "objectfield":
+		field, _ := annotationAttachPointBit("field")
+		return bit | field
+	default:
+		return bit
+	}
 }
 
 func (s annotationAttachPointSet) has(bit annotationAttachPointSet) bool {
@@ -1204,7 +1238,6 @@ func annotationAttachPointBit(point string) (annotationAttachPointSet, bool) {
 type MemberCarrier interface {
 	Members() []InclusionMember
 	AddMember(InclusionMember)
-	FieldDefaults() []FieldDefault
 }
 
 type ObjectType interface {
@@ -1223,16 +1256,6 @@ type ClassSymbol interface {
 func (m *memberHolderBase) Members() []InclusionMember { return m.members }
 func (m *memberHolderBase) AddMember(im InclusionMember) {
 	m.members = append(m.members, im)
-}
-
-func (m *memberHolderBase) FieldDefaults() []FieldDefault {
-	var defaults []FieldDefault
-	for _, im := range m.members {
-		if fd, ok := im.(*FieldDescriptor); ok && !fd.DefaultFnRef.IsEmpty() {
-			defaults = append(defaults, FieldDefault{FieldName: fd.name, FnRef: fd.DefaultFnRef})
-		}
-	}
-	return defaults
 }
 
 func (d *distinctTypeBase) DistinctTypeIDs() []int {
@@ -1309,6 +1332,10 @@ func (vs *VariableSymbol) SetConfigurable() { vs.setFlag(valueSymbolFlagConfigur
 func (vs *VariableSymbol) IsListener() bool { return vs.hasFlag(valueSymbolFlagListener) }
 
 func (vs *VariableSymbol) SetListener() { vs.setFlag(valueSymbolFlagListener) }
+
+func (vs *VariableSymbol) IsTopLevel() bool { return vs.hasFlag(valueSymbolFlagTopLevel) }
+
+func (vs *VariableSymbol) SetTopLevel() { vs.setFlag(valueSymbolFlagTopLevel) }
 
 func (vs *VariableSymbol) hasFlag(flag valueSymbolFlags) bool { return vs.flags&flag != 0 }
 
@@ -1395,7 +1422,9 @@ func (fs *functionSymbol) SetTypedSignature(sig TypedFunctionSignature) {
 
 func NewFunctionSymbol(name string, signature TypedFunctionSignature, isPublic bool, location diagnostics.Location) FunctionSymbol {
 	return &functionSymbol{
-		symbolBase:     symbolBase{name: name, isPublic: isPublic, location: location},
+		name:           name,
+		isPublic:       isPublic,
+		location:       location,
 		typedSignature: signature,
 	}
 }
@@ -1477,8 +1506,10 @@ func NewVariableSymbol(name string, isPublic bool, isConst bool, isParameter boo
 		flags |= valueSymbolFlagParameter
 	}
 	return VariableSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		flags:      flags,
+		name:     name,
+		isPublic: isPublic,
+		location: location,
+		flags:    flags,
 	}
 }
 
@@ -1490,7 +1521,9 @@ func NewConstantValueSymbol(name string, isPublic bool, location diagnostics.Loc
 
 func NewTypeSymbol(name string, isPublic bool, location diagnostics.Location) TypeSymbol {
 	return TypeSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
@@ -1512,7 +1545,9 @@ func NewAnnotationSymbol(name string, isPublic bool, isConst bool, attachPoints 
 		attachPointSet |= bit
 	}
 	return AnnotationSymbol{
-		symbolBase:   symbolBase{name: name, isPublic: isPublic, location: location},
+		name:         name,
+		isPublic:     isPublic,
+		location:     location,
 		isConst:      isConst,
 		attachPoints: attachPointSet,
 	}
@@ -1520,8 +1555,28 @@ func NewAnnotationSymbol(name string, isPublic bool, isConst bool, attachPoints 
 
 func NewXMLNSSymbol(prefix, uri string, location diagnostics.Location) *XMLNSSymbol {
 	return &XMLNSSymbol{
-		symbolBase: symbolBase{name: prefix, isPublic: true, location: location},
-		uri:        uri,
+		name:     prefix,
+		isPublic: true,
+		location: location,
+		uri:      uri,
+	}
+}
+
+func (ws *workerSymbol) Kind() SymbolKind {
+	return SymbolKindWorker
+}
+
+// Copy exists only to satisfy Symbol. The one caller is narrowing, which never
+// targets a worker reference, so nothing copies a worker symbol.
+func (ws *workerSymbol) Copy() Symbol {
+	cp := *ws
+	return &cp
+}
+
+func NewWorkerSymbol(name string, location diagnostics.Location) Symbol {
+	return &workerSymbol{
+		name:     name,
+		location: location,
 	}
 }
 
@@ -1541,9 +1596,9 @@ func NewNetworkClassSymbol(name string, isPublic bool, location diagnostics.Loca
 
 func newClassSymbolBase(name string, isPublic bool, location diagnostics.Location) classSymbolBase {
 	return classSymbolBase{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
@@ -1557,20 +1612,20 @@ func (c *classSymbolBase) AddResourceMethod(ref SymbolRef) {
 
 func NewResourceMethodSymbol(name, methodName string, isPublic bool, location diagnostics.Location) ResourceMethodSymbol {
 	return &resourceMethodSymbol{
-		functionSymbol: functionSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
-		resourceMethodBase: resourceMethodBase{methodName: methodName},
+		name:       name,
+		isPublic:   isPublic,
+		location:   location,
+		methodName: methodName,
 	}
 }
 
 func NewDependentlyTypedResourceMethodSymbol(name, methodName string, flags FuncSymbolFlags, isPublic bool, location diagnostics.Location) DependentlyTypedResourceMethodSymbol {
 	return &dependentlyTypedResourceMethodSymbol{
-		dependentlyTypedFunctionSymbol: dependentlyTypedFunctionSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-			Flags:      flags,
-		},
-		resourceMethodBase: resourceMethodBase{methodName: methodName},
+		name:       name,
+		isPublic:   isPublic,
+		location:   location,
+		Flags:      flags,
+		methodName: methodName,
 	}
 }
 
@@ -1606,32 +1661,34 @@ func (r *dependentlyTypedResourceMethodSymbol) Copy() Symbol {
 
 func NewRecordSymbol(name string, isPublic bool, location diagnostics.Location) RecordSymbol {
 	return RecordSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewObjectTypeSymbol(name string, isPublic bool, location diagnostics.Location) ObjectTypeSymbol {
 	return ObjectTypeSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewErrorTypeSymbol(name string, isPublic bool, location diagnostics.Location) ErrorTypeSymbol {
 	return ErrorTypeSymbol{
-		TypeSymbol: TypeSymbol{
-			symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		},
+		name:     name,
+		isPublic: isPublic,
+		location: location,
 	}
 }
 
 func NewDependentlyTypedFunctionSymbol(name string, flags FuncSymbolFlags, isPublic bool, location diagnostics.Location) DependentlyTypedFunctionSymbol {
 	return &dependentlyTypedFunctionSymbol{
-		symbolBase: symbolBase{name: name, isPublic: isPublic, location: location},
-		Flags:      flags,
+		name:     name,
+		isPublic: isPublic,
+		location: location,
+		Flags:    flags,
 	}
 }
 
@@ -1687,11 +1744,10 @@ func (s *dependentlyTypedFunctionSymbol) Monomorphize(ctx semtypes.Context, name
 		Flags:         s.Flags,
 	}
 	return &monomorphicFunctionSymbol{
-		functionSymbol: functionSymbol{
-			symbolBase:     symbolBase{name: name, isPublic: s.isPublic},
-			typedSignature: sig,
-		},
-		polymorhpicFn: origRef,
+		name:           name,
+		isPublic:       s.isPublic,
+		typedSignature: sig,
+		polymorhpicFn:  origRef,
 	}
 }
 

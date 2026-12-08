@@ -40,10 +40,9 @@ type packOptions struct {
 	dumpAST          bool
 	dumpRecoveredAST bool
 	dumpCFG          bool
+	dumpDesugaredAST bool
 	dumpBIR          bool
 	traceRecovery    bool
-	stats            bool
-	statsOneline     bool
 	logFile          string
 	format           string
 	targetDir        string
@@ -79,10 +78,9 @@ func createPackCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&opts.dumpAST, "dump-ast", false, "Dump abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpRecoveredAST, "dump-recovered-ast", false, "Dump recovered abstract syntax tree")
 	cmd.Flags().BoolVar(&opts.dumpCFG, "dump-cfg", false, "Dump control flow graph")
+	cmd.Flags().BoolVar(&opts.dumpDesugaredAST, "dump-desugared-ast", false, "Dump abstract syntax tree after desugaring")
 	cmd.Flags().BoolVar(&opts.dumpBIR, "dump-bir", false, "Dump Ballerina Intermediate Representation")
 	cmd.Flags().BoolVar(&opts.traceRecovery, "trace-recovery", false, "Enable error recovery tracing")
-	cmd.Flags().BoolVar(&opts.stats, "stats", false, "Print per-stage compilation timing statistics")
-	cmd.Flags().BoolVar(&opts.statsOneline, "stats-oneline", false, "Print per-stage compilation timing totals only")
 	cmd.Flags().StringVar(&opts.logFile, "log-file", "", "Write debug output to specified file")
 	cmd.Flags().StringVar(&opts.format, "format", "", "Output format for dump operations (dot)")
 	cmd.Flags().StringVar(&opts.targetDir, "target-dir", "", "target directory path")
@@ -117,11 +115,11 @@ func runPack(cmd *cobra.Command, args []string, opts *packOptions) error {
 		WithDumpRecoveredAST(opts.dumpRecoveredAST).
 		WithDumpBIR(opts.dumpBIR).
 		WithDumpCFG(opts.dumpCFG).
+		WithDumpDesugaredAST(opts.dumpDesugaredAST).
 		WithDumpCFGFormat(projects.ParseCFGFormat(opts.format)).
 		WithDumpTokens(opts.dumpTokens).
 		WithDumpST(opts.dumpST).
 		WithTraceRecovery(opts.traceRecovery).
-		WithStats(opts.stats || opts.statsOneline).
 		WithTargetDir(targetDirOverride).
 		Build()
 
@@ -243,12 +241,9 @@ func runPack(cmd *cobra.Command, args []string, opts *packOptions) error {
 		targetDir = filepath.Join(absPath, projects.TargetDir)
 	}
 	balaDir := filepath.Join(targetDir, balaSubdir)
+	// BIR was already generated above (the CLI never opts out via WithGenerateCode(false)),
+	// so a failure would already have been caught by cd.HasErrors() above.
 	backend := projects.NewBallerinaBackend(compilation)
-	backendDiags := backend.DiagnosticResult()
-	if backendDiags.HasErrors() {
-		printDiagnostics(fsys, stderr, backendDiags, !isTerminal(), compilation.DiagnosticEnv())
-		return packError("BIR generation failed; .bala not produced")
-	}
 	balaPath, err := backend.EmitBala(balaDir)
 	if err != nil {
 		return packError("write bala: %w", err)
