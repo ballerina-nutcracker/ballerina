@@ -26,7 +26,11 @@ go build -tags debug -o bal-debug ./cli/cmd
 | `--trace-recovery` | Trace parser error recovery | yes |
 | `--log-file <path>` | Write debug output to a file instead of stdout | yes |
 
-A debug build's `bal run` also accepts `--trace[=<path>]`, which writes frontend compilation traces, and `--nested`, which adds the child spans within each traced phase. Release builds reject both flags. See [trace-frontend](../../.agents/skills/trace-frontend/SKILL.md) for usage.
+A debug build's `bal run` also accepts `--trace[=<path>]`, which writes frontend compilation traces, and `--nested`, which adds the child spans within each traced phase. Release builds reject both flags. The output is Chrome Trace Event JSON, written to `traces.json` in the current directory by default:
+
+```bash
+./bal-debug run --trace --nested corpus/bal/subset1/01-boolean/equal1-v.bal
+```
 
 E.g., visualize a CFG:
 
