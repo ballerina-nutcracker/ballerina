@@ -1,0 +1,37 @@
+module $anon.. v 0.0.0;
+$annotation$0  any;
+base  int;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad typedesc
+    %2 = ConstantLoad $anon/.:0.0.0:info
+    %3 = .@ %1 %2;
+    v = %3;
+    %5 = v is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %6 = %5;
+    %7 = println(%6) -> bb1;
+  }
+  bb1 {
+    %8 = v is {| code: int, never... |}
+    %8 ? bb2 : bb4;
+  }
+  bb2 {
+    PushScopeFrame 6
+    %0 = ConstantLoad 42
+    %1 = ConstantLoad code
+    (1, v)[%1] = %0;
+    %3 = ConstantLoad code
+    %2 = (1, v)[%3];
+    %4 = %2;
+    %5 = println(%4) -> bb3;
+  }
+  bb3 {
+    PopScopeFrame
+    GOTO bb4;
+  }
+  bb4 {
+    PushScopeFrame 0
+    PopScopeFrame
+    return;
+  }
+}
