@@ -1,0 +1,39 @@
+(main
+  (bb0 () ()
+    (var-def (position 28:5 28:30)
+      (variable (position 28:5 28:30) inner (position 28:7 28:12) (type
+        (user-defined-type (position 28:5 28:6) E (position 28:5 28:6))) (expr
+        (error-constructor-expr (position 28:15 28:29) (
+          (literal (position 28:21 28:28) inner))))))
+    (var-def (position 29:5 29:50)
+      (variable (position 29:5 29:50) wrapper (position 29:7 29:14) (type
+        (user-defined-type (position 29:5 29:6) E (position 29:5 29:6))) (expr
+        (error-constructor-expr (position 29:17 29:49) (
+          (literal (position 29:23 29:32) wrapper)) (
+          (named-arg (position 29:34 29:48) nested (position 29:34 29:40)
+            (simple-var-ref (position 29:43 29:48) inner (position 29:43 29:48))))))))
+    (var-def (position 30:5 30:25)
+      (variable (position 30:5 30:25) err (position 30:11 30:14) (type
+        (error-type (position 30:5 30:10))) (expr
+        (simple-var-ref (position 30:17 30:24) wrapper (position 30:17 30:24)))))
+    (expression-stmt (position 31:5 31:26)
+      (invocation (position 31:5 31:25) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (type-test-expr is (position 31:16 31:24)
+          (simple-var-ref (position 31:16 31:19) err (position 31:16 31:19))
+          (user-defined-type (position 31:23 31:24) E (position 31:23 31:24))))))
+    (var-def (position 32:5 32:19)
+      (variable (position 32:5 32:19) r (position 32:7 32:8) (type
+        (user-defined-type (position 32:5 32:6) R (position 32:5 32:6))) (expr
+        (mapping-constructor-expr (position 32:11 32:18)
+          (key-value (position 32:12 32:17)
+            (key (position 32:12 32:13)
+              (literal (position 32:12 32:13) t))
+            (literal (position 32:15 32:17) <nil>))))))
+    (expression-stmt (position 33:5 33:27)
+      (invocation (position 33:5 33:26) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (type-test-expr is (position 33:16 33:25)
+          (field-based-access (position 33:16 33:19) t (position 33:18 33:19)
+            (simple-var-ref (position 33:16 33:17) r (position 33:16 33:17)))
+          (value-type (position 33:23 33:25) null)))))
+  )
+)
