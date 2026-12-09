@@ -24,6 +24,12 @@ fi
 commit_message_file=$1
 subject=$(head -n 1 "$commit_message_file" | tr -d '\r')
 
+# An autosquash commit is checked by the subject of its target. CI rejects the prefixes, so these
+# commits must be squashed before they can land.
+while [[ "$subject" =~ ^(fixup|squash|amend)!\ (.*)$ ]]; do
+    subject=${BASH_REMATCH[2]}
+done
+
 if ! git rev-parse --quiet --verify MERGE_HEAD >/dev/null 2>&1; then
     repo_root=$(git rev-parse --show-toplevel)
     python3 "$repo_root/.github/scripts/validate_commits.py" "$subject"
