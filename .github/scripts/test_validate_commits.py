@@ -67,6 +67,7 @@ class CommitMessageHookTest(unittest.TestCase):
         scripts = self.repo / ".github" / "scripts"
         scripts.mkdir(parents=True)
         shutil.copy(source_root / ".github/scripts/validate_commits.py", scripts)
+        shutil.copy(source_root / ".github/scripts/check_repo_policy.py", scripts)
         self.hook = self.repo / "commit-msg"
         shutil.copy(source_root / ".githooks/commit-msg", self.hook)
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
@@ -94,8 +95,6 @@ class CommitMessageHookTest(unittest.TestCase):
     def test_hook_matches_validator_for_non_merge_subjects(self):
         for subject in (
             "fix(semantics): apply detail record defaults in error constructor",
-            "fixup! fix(semantics): apply detail record defaults in error constructor",
-            "squash! fix: change code",
             "fix: Change code",
             "fix: " + "a" * 68,
         ):
@@ -105,6 +104,39 @@ class CommitMessageHookTest(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stderr)
                 if expected:
                     self.assertIn("Invalid title or subject", result.stderr)
+
+    def test_hook_checks_the_target_subject_of_autosquash_commits(self):
+        longest = "fix: " + "a" * (validate_commits.MAX_SUBJECT_LENGTH - len("fix: "))
+        for prefix in ("fixup! ", "squash! ", "amend! ", "fixup! fixup! "):
+            for subject, expected in (
+                (longest, 0), (longest + "a", 1), ("fix: Change code", 1), ("", 1),
+            ):
+                with self.subTest(prefix=prefix, subject=subject):
+                    result = self.run_hook(prefix + subject)
+                    self.assertEqual(result.returncode, expected, result.stderr)
+
+    def test_hook_rejects_new_files_without_a_license_header(self):
+        for name in ("a.go", "projects/testdata/a/main.bal"):
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("package a\n")
+        subprocess.run(["git", "add", "."], cwd=self.repo, check=True)
+        result = self.run_hook("fix: change code")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("  a.go\n", result.stderr)
+        self.assertNotIn("testdata", result.stderr)
+
+    def test_hook_fails_when_the_license_header_policy_fails(self):
+        (self.repo / ".github/scripts/check_repo_policy.py").unlink()
+        (self.repo / "a.go").write_text("package a\n")
+        subprocess.run(["git", "add", "."], cwd=self.repo, check=True)
+        result = self.run_hook("fix: change code")
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+
+    def test_validator_used_by_ci_rejects_autosquash_commits(self):
+        for prefix in ("fixup! ", "squash! ", "amend! "):
+            with self.subTest(prefix=prefix):
+                self.assertTrue(validate_commits.validation_errors(prefix + "fix: change code"))
 
     def test_merge_commit_subject_is_exempt(self):
         merge_head = subprocess.run(
