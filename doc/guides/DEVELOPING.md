@@ -4,7 +4,7 @@ This guide covers debugging, profiling, testing, and linting the interpreter its
 
 ## Debug build
 
-Debugging and profiling both require a debug build. The `debug` build tag enables the profiling flags, runtime assertions, the lexer/parser dump and trace machinery, and more detailed type-error diagnostics:
+The `debug` build tag enables runtime assertions, syntax tree dumps, parser recovery and compilation traces, and the profiling flags:
 
 ```bash
 go build -tags debug -o bal-debug ./cli/cmd
@@ -12,83 +12,62 @@ go build -tags debug -o bal-debug ./cli/cmd
 
 ## Debugging
 
-`bal run` and `bal pack` accept flags to inspect any stage of the compilation pipeline. Flags marked **debug only** are silently ignored in a release build:
+`bal run`, `bal pack`, `bal build` and `bal test` accept `--dump-*` flags that print the result of a compilation stage; `--help` on each command lists the ones it has. What the help does not say:
 
-| Flag | Purpose | Debug only |
-| --- | --- | --- |
-| `--dump-ast` | Dump the abstract syntax tree | |
-| `--dump-recovered-ast` | Dump the AST after error recovery | |
-| `--dump-cfg` | Dump the control flow graph | |
-| `--dump-desugared-ast` | Dump the AST after desugaring | |
-| `--dump-bir` | Dump the generated BIR | |
-| `--format dot` | Render `--dump-cfg` output as Graphviz `.dot` | |
-| `--dump-st` | Dump the syntax tree | yes |
-| `--trace-recovery` | Trace parser error recovery | yes |
-| `--log-file <path>` | Write debug output to a file instead of stdout | yes |
+- Dumps go to stderr, so they stay separate from the program's stdout.
+- `--dump-bir` prints only under `bal run`. The other commands accept it and ignore it.
+- `--dump-st` and `--trace-recovery` print only in a debug build. A release build accepts them and prints nothing.
+- `--log-file` redirects only the output of `--dump-st` and `--trace-recovery`.
+- `--format dot` affects only `--dump-cfg`.
 
-A debug build's `bal run` also accepts `--trace[=<path>]`, which writes frontend compilation traces, and `--nested`, which adds the child spans within each traced phase. Release builds reject both flags. The output is Chrome Trace Event JSON, written to `traces.json` in the current directory by default:
+To render a CFG as an image, use [`cfgviz`](../../compiler-tools/cfgviz/README.md):
+
+```bash
+python3 compiler-tools/cfgviz/cfgviz.py corpus/bal/subset1/01-boolean/equal1-v.bal -o cfg.png
+```
+
+To see where the frontend spends its time, trace a run with a debug build. This writes Chrome Trace Event JSON to `traces.json`; `--trace=<path>` changes the path, and `--nested` adds the child spans within each phase:
 
 ```bash
 ./bal-debug run --trace --nested corpus/bal/subset1/01-boolean/equal1-v.bal
 ```
 
-E.g., visualize a CFG:
-
-```bash
-./bal run --dump-cfg --format dot corpus/bal/subset1/01-boolean/equal1-v.bal 2>&1 >/dev/null | sed -n '/^digraph/,/^}/p' | dot -Tpng -o cfg.png
-```
-
 ## Profiling
 
-Profiling flags are only compiled into debug builds.
-
-### Enable profiling
+The profiling flags exist only in debug builds, on `bal run`, `bal pack` and `bal build`. For a short program, write the profiles to files:
 
 ```bash
-# Default profiling port (:6060)
-./bal-debug run --prof corpus/bal/subset1/01-boolean/equal1-v.bal
-
-# Custom port
-./bal-debug run --prof --prof-addr=:8080 corpus/bal/subset1/01-boolean/equal1-v.bal
-
-# Write profiles directly to a file instead of serving them
 ./bal-debug run --cpuprofile=cpu.prof --memprofile=mem.prof corpus/bal/subset1/01-boolean/equal1-v.bal
+go tool pprof -http=:8081 cpu.prof
 ```
 
-### Access profiling data
-
-- Web UI: http://localhost:6060/debug/pprof/
-- CPU Profile: http://localhost:6060/debug/pprof/profile?seconds=30
-- Heap Profile: http://localhost:6060/debug/pprof/heap
-- Goroutines: http://localhost:6060/debug/pprof/goroutine
-
-### Analyze with pprof tool
+For a long-running program, `--prof` serves the standard [`net/http/pprof`](https://pkg.go.dev/net/http/pprof) endpoints until the program exits, on port 6060 unless `--prof-addr` says otherwise:
 
 ```bash
-# CPU profiling (30 second sample)
-go tool pprof http://localhost:6060/debug/pprof/profile?seconds=30
+./bal-debug run --prof <path to bal file>
 
-# Heap profiling
-go tool pprof http://localhost:6060/debug/pprof/heap
-
-# Interactive web UI
-go tool pprof -http=:8081 http://localhost:6060/debug/pprof/profile?seconds=30
+# In another terminal: a 30-second CPU sample, or the heap
+go tool pprof -http=:8081 'http://localhost:6060/debug/pprof/profile?seconds=30'
+go tool pprof -http=:8081 http://localhost:6060/debug/pprof/heap
 ```
 
 ## Testing
 
-Run the root module's tests:
+The repository is a Go workspace of many modules, listed in [`go.work`](../../go.work). `go test ./...` covers only the module it runs in, and in the repository root that leaves out most of the compiler and the runtime. While working on a package, name it from the root:
 
 ```bash
-go test ./...
+go test ./semantics/...
 ```
 
-The repository has four Go modules (root, `compiler-tools/tree-gen`, `compiler-tools/benchmark`, `compiler-tools/benchmark-http`). To test all of them the way CI does — including coverage and the race detector:
+To test every module:
 
 ```bash
-python3 .github/scripts/run_native_tests.py --with-coverage
-python3 .github/scripts/run_native_tests.py --race
+make test           # what CI runs on Windows
+make test-coverage  # what CI runs on Linux
+make test-race      # what CI runs nightly
 ```
+
+These also run the benchmark tools' tests, for which CI installs `hyperfine` and, on Linux, `wrk`.
 
 ### Corpus tests
 
@@ -107,24 +86,21 @@ Some of these tests fail whenever they write a golden, so rerun the command with
 ### Benchmarks
 
 ```bash
-go test -run='^$' -bench=. -benchtime=1x -timeout 2h ./corpus
+make benchmark-corpus
 ```
 
-Time, memory, and HTTP revision comparisons run nightly on the default branch in
-the [Nightly Performance workflow](../../.github/workflows/nightly-performance.yml).
-See [statistical coordination and recovery](../../compiler-tools/benchmark-stats/README.md)
-for the comparison policy and manual recovery instructions.
+This runs each corpus benchmark once, as CI does on every PR. Time, memory, and HTTP revision comparisons run nightly on the default branch in the [Nightly Performance workflow](../../.github/workflows/nightly-performance.yml). See [statistical coordination and recovery](../../compiler-tools/benchmark-stats/README.md) for the comparison policy and manual recovery instructions.
 
 ### WASM
 
-The interpreter also builds and runs under `js/wasm`:
+The interpreter also builds and runs under `js/wasm`. Running the tests needs Node.js; the [WASM CI workflow](../../.github/workflows/wasm-ci.yml) pins a version because Node 24 can hang after the tests pass. To test one package:
 
 ```bash
 GOOS=js GOARCH=wasm go test -p=1 -timeout 30m \
   -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./parser/...
 ```
 
-WASM runs are slow. CI excludes `./corpus` from the main pass, skips `TestJBalUnitBIRTests`, and shards the corpus integration tests per `corpus/bal` subset — see [`.github/workflows/wasm-ci.yml`](../../.github/workflows/wasm-ci.yml).
+WASM runs are slow, so CI splits them into the `test-wasm*` targets of the [`Makefile`](../../Makefile). To run those locally, set `GOOS` and `GOARCH` as above.
 
 ### Coverage
 
@@ -132,62 +108,57 @@ Code coverage is tracked via [Codecov](https://codecov.io/gh/ballerina-nutcracke
 
 ## Linting and formatting
 
-```bash
-gofmt -l -s .
-make -j4 lint
-```
-
-The `build`, `vet`, and `lint` targets run per-module commands and support Make parallelism:
-
-```bash
-make -j4 build
-make -j4 vet
-make -j4 lint
-```
-
-Linting uses a module's `.golangci.yml` when present and otherwise falls back to the shared [root configuration](../../.golangci.yml). Individual module configurations opt into stricter checks as appropriate.
-
-CI runs `golangci-lint` v2.13, and the Native CI workflow fails on any file not formatted with `gofmt -s`.
-
-## Git hooks
-
-Install the repository's commit hook after cloning:
-
-```bash
-make install-hooks
-```
-
-The hook requires Python 3 and validates commit subjects, license headers on new Go and Ballerina files, and Go formatting, then runs `make -j4 build lint`. Only merge commit subjects are exempt from message validation, matching CI. `fixup!` and `squash!` subjects are rejected. Set `SKIP_COMMIT_HOOKS` to bypass all checks for a single commit:
-
-```bash
-SKIP_COMMIT_HOOKS=1 git commit
-```
-
-The hook requires `golangci-lint`. Install the version used by CI if it is not already available:
+Linting needs `golangci-lint`. Install the version CI uses:
 
 ```bash
 go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 ```
 
-## Code generation
-
-The syntax tree's node types and accessors (`cst/accessors_gen.go`) and the builder's constructors and getters (`cst/build/accessors_gen.go`) are generated by `tree-gen` from `cst/nodes.json`. Build `tree-gen` into the repository root, refresh the golden files and regenerate after changing `nodes.json` or a template:
+CI runs both of these, and fails if `gofmt` lists any file:
 
 ```bash
-./init.sh
+gofmt -l -s .
+make -j4 lint
+```
+
+`make lint` runs `golangci-lint` on every module and then the repository's own checkers. To lint one module, use `make lint-module/<module>`, for example `make lint-module/parser`. Some modules have stricter rules than the [root configuration](../../.golangci.yml); to see which rules apply to which module, run:
+
+```bash
+python3 .github/scripts/check_lint_configs.py --tiers
+```
+
+## Git hooks
+
+Install the repository's hooks after cloning:
+
+```bash
+make install-hooks
+```
+
+- [`commit-msg`](../../.githooks/commit-msg) checks the commit subject, the license headers of new Go and Ballerina files and Go formatting, then runs `make -j4 build lint`. It needs Python 3 and [`golangci-lint`](#linting-and-formatting). It rejects `fixup!` and `squash!` subjects.
+- [`pre-push`](../../.githooks/pre-push) checks that the generated language and standard library docs are up to date when the pushed commits touch their inputs.
+
+Set `SKIP_COMMIT_HOOKS` to bypass either hook once:
+
+```bash
+SKIP_COMMIT_HOOKS=1 git commit
+```
+
+## Code generation
+
+The syntax tree's node types, accessors and builder are generated from `cst/nodes.json` by [`tree-gen`](../../compiler-tools/tree-gen/README.md). After changing `nodes.json` or a template, build `tree-gen` into the repository root and regenerate:
+
+```bash
+(cd compiler-tools/tree-gen && go build -o ../../tree-gen)
 go generate ./cst ./cst/build
 ```
 
-`./init.sh` builds `tree-gen` into the repository root and runs `go test ./... -update` (failures are ignored — see [Corpus tests](#corpus-tests)).
+`./init.sh` also builds `tree-gen`, but then refreshes the golden files of every module, which takes much longer and ignores test failures.
 
 ## Cross-compiling
 
 ```bash
-CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o dist/bal ./cli/cmd
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-X main.Version=0.7.0" -o dist/bal ./cli/cmd
 ```
 
-Releases are produced for `linux/amd64`, `linux/arm64`, `darwin/amd64`, `darwin/arm64`, `windows/amd64`, and `windows/arm64`. Set the version string reported by `bal version` with:
-
-```bash
-go build -ldflags="-s -w -X main.Version=0.7.0" -o bal ./cli/cmd
-```
+`main.Version` is the version that `bal version` reports; without it, that is `dev`. The [distribution workflow](../../.github/workflows/build-dist.yml) lists the platforms released and builds the other binaries a release contains.
