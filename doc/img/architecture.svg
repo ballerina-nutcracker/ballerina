@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1140" width="1000" height="1140" font-family="Helvetica, Arial, sans-serif" fill="#3f4246">
+<defs>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#3bb3b1" stroke-width="1.8"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#55585c" stroke-width="1.8"/></marker>
+</defs>
+<rect width="1000" height="1140" fill="#ffffff"/>
+<text x="500" y="42" font-size="28" text-anchor="middle" font-weight="600">How a .bal file becomes a running program</text>
+<rect x="205" y="60" width="14" height="14" rx="3" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="226" y="72" font-size="13" text-anchor="start">inside the bal binary</text>
+<rect x="372" y="60" width="14" height="14" rx="3" fill="#ffffff" stroke="#55585c" stroke-width="2"/>
+<text x="393" y="72" font-size="13" text-anchor="start">outside</text>
+<path d="M462 67H496" fill="none" stroke="#3bb3b1" stroke-width="3" marker-end="url(#t)"/>
+<text x="508" y="72" font-size="13" text-anchor="start">main flow</text>
+<path d="M592 67H626" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="636" y="72" font-size="13" text-anchor="start">supporting link</text>
+<rect x="24" y="92" width="610" height="150" rx="12" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="329.0" y="122" font-size="21" text-anchor="middle" font-weight="600">Developer interface</text>
+<text x="329.0" y="142" font-size="14" text-anchor="middle">cli/  ·  projects/</text>
+<rect x="36.0" y="154" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="91.4" y="175.0" font-size="14" text-anchor="middle">bal new</text>
+<rect x="154.8" y="154" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="210.2" y="175.0" font-size="14" text-anchor="middle">bal add</text>
+<rect x="273.6" y="154" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="329.0" y="175.0" font-size="14" text-anchor="middle">bal run</text>
+<rect x="392.4" y="154" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="447.8" y="175.0" font-size="14" text-anchor="middle">bal test</text>
+<rect x="511.2" y="154" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="566.6" y="175.0" font-size="14" text-anchor="middle">bal build</text>
+<rect x="36.0" y="194" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="91.4" y="215.0" font-size="14" text-anchor="middle">bal pack</text>
+<rect x="154.8" y="194" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="210.2" y="215.0" font-size="14" text-anchor="middle">bal push</text>
+<rect x="273.6" y="194" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="329.0" y="215.0" font-size="14" text-anchor="middle">bal clean</text>
+<rect x="392.4" y="194" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="447.8" y="215.0" font-size="14" text-anchor="middle">bal version</text>
+<rect x="511.2" y="194" width="110.8" height="32" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="566.6" y="214" font-size="10.5" text-anchor="middle">start-language-server</text>
+<rect x="690" y="92" width="286" height="150" rx="12" fill="#ffffff" stroke="#55585c" stroke-width="2"/>
+<text x="833.0" y="122" font-size="21" text-anchor="middle" font-weight="600">Repositories</text>
+<text x="833.0" y="142" font-size="14" text-anchor="middle">~/.ballerina/repositories/</text>
+<rect x="702" y="154" width="262" height="34" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="833.0" y="176" font-size="13" text-anchor="middle">Local: local/bala</text>
+<rect x="702" y="196" width="262" height="34" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="833.0" y="218" font-size="13" text-anchor="middle">Central cache: central.ballerina.io/bala</text>
+<path d="M634 171H699" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="662" y="162" font-size="13" text-anchor="middle">push</text>
+<rect x="24" y="292" width="610" height="330" rx="12" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="329.0" y="322" font-size="21" text-anchor="middle" font-weight="600">Compilation pipeline</text>
+<text x="329.0" y="342" font-size="14" text-anchor="middle">stages 1–11, driven by projects/</text>
+<rect x="36.0" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="78.2" y="378" font-size="13" text-anchor="middle">1</text>
+<text x="78.2" y="400" font-size="14" text-anchor="middle" font-weight="600">Parse</text>
+<text x="78.2" y="488" font-size="11.5" text-anchor="middle">parser/</text>
+<text x="78.2" y="504" font-size="11.5" text-anchor="middle">cst/</text>
+<path d="M120.3 438h13" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="136.3" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="178.5" y="378" font-size="13" text-anchor="middle">2</text>
+<text x="178.5" y="400" font-size="14" text-anchor="middle" font-weight="600">AST</text>
+<text x="178.5" y="488" font-size="11.5" text-anchor="middle">nodebuilder/</text>
+<text x="178.5" y="504" font-size="11.5" text-anchor="middle">ast/</text>
+<path d="M220.6 438h13" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="236.7" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="278.9" y="378" font-size="13" text-anchor="middle">3–8</text>
+<text x="278.9" y="400" font-size="14" text-anchor="middle" font-weight="600">Symbols,</text>
+<text x="278.9" y="417" font-size="14" text-anchor="middle" font-weight="600">types &amp;</text>
+<text x="278.9" y="434" font-size="14" text-anchor="middle" font-weight="600">analysis</text>
+<text x="278.9" y="488" font-size="11.5" text-anchor="middle">semantics/</text>
+<path d="M321.0 438h13" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="337.0" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="379.2" y="378" font-size="13" text-anchor="middle">9</text>
+<text x="379.2" y="400" font-size="14" text-anchor="middle" font-weight="600">Compiler</text>
+<text x="379.2" y="417" font-size="14" text-anchor="middle" font-weight="600">plugins</text>
+<text x="379.2" y="488" font-size="11.5" text-anchor="middle">compilerplugin/</text>
+<path d="M421.3 438h13" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="437.3" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="479.5" y="378" font-size="13" text-anchor="middle">10</text>
+<text x="479.5" y="400" font-size="14" text-anchor="middle" font-weight="600">Desugar</text>
+<text x="479.5" y="488" font-size="11.5" text-anchor="middle">desugar/</text>
+<path d="M521.6 438h13" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="537.7" y="358" width="84.3" height="160" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="579.9" y="378" font-size="13" text-anchor="middle">11</text>
+<text x="579.9" y="400" font-size="14" text-anchor="middle" font-weight="600">Generate</text>
+<text x="579.9" y="417" font-size="14" text-anchor="middle" font-weight="600">BIR</text>
+<text x="579.9" y="488" font-size="11.5" text-anchor="middle">birgen/</text>
+<text x="579.9" y="504" font-size="11.5" text-anchor="middle">bir/</text>
+<rect x="36" y="532" width="586" height="76" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="329.0" y="564" font-size="15" text-anchor="middle" font-weight="600">Compiler context: context/</text>
+<text x="329.0" y="586" font-size="12.5" text-anchor="middle">environment, symbols and diagnostics shared by every stage</text>
+<path d="M329.0 242V288" fill="none" stroke="#3bb3b1" stroke-width="3" marker-end="url(#t)"/>
+<text x="341.0" y="272" font-size="13" text-anchor="start">source</text>
+<path d="M750 242V266H560V289" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="760" y="272" font-size="13" text-anchor="start">resolve dependencies</text>
+<rect x="690" y="292" width="286" height="330" rx="12" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="833.0" y="322" font-size="21" text-anchor="middle" font-weight="600">Runtime</text>
+<text x="833.0" y="342" font-size="14" text-anchor="middle">runtime/</text>
+<rect x="702" y="354" width="262" height="70" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="375" font-size="15" text-anchor="middle" font-weight="600">12. Interpreter</text>
+<text x="833.0" y="395" font-size="12.5" text-anchor="middle">dispatch loop, strands and frames,</text>
+<text x="833.0" y="412" font-size="12.5" text-anchor="middle">module lifecycle</text>
+<rect x="702" y="434" width="262" height="106" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="453" font-size="15" text-anchor="middle" font-weight="600">Values: values/</text>
+<rect x="710.0" y="462" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="748.7" y="482.5" font-size="13" text-anchor="middle">list</text>
+<rect x="794.3" y="462" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="482.5" font-size="13" text-anchor="middle">map</text>
+<rect x="878.7" y="462" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="917.3" y="482.5" font-size="13" text-anchor="middle">xml</text>
+<rect x="710.0" y="500" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="748.7" y="520.5" font-size="13" text-anchor="middle">object</text>
+<rect x="794.3" y="500" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="520.5" font-size="13" text-anchor="middle">error</text>
+<rect x="878.7" y="500" width="77.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="917.3" y="520.5" font-size="13" text-anchor="middle">stream</text>
+<rect x="702" y="550" width="262" height="60" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="573" font-size="15" text-anchor="middle" font-weight="600">Extern bridge: runtime/extern</text>
+<text x="833.0" y="594" font-size="12.5" text-anchor="middle">BIR calls to native Go</text>
+<path d="M634 442H686" fill="none" stroke="#3bb3b1" stroke-width="3" marker-end="url(#t)"/>
+<text x="662" y="432" font-size="13" text-anchor="middle">BIR</text>
+<rect x="24" y="664" width="952" height="40" rx="10" fill="#e9edee" stroke="#3bb3b1" stroke-width="2"/>
+<text x="500" y="690" font-size="16" text-anchor="middle" font-weight="600">Type system: semtypes/</text>
+<path d="M300 622V661" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M920 622V661" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="24" y="748" width="610" height="218" rx="12" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="329.0" y="778" font-size="21" text-anchor="middle" font-weight="600">Library</text>
+<text x="329.0" y="798" font-size="14" text-anchor="middle">lib/</text>
+<rect x="36" y="810" width="586" height="68" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="329.0" y="830" font-size="15" text-anchor="middle" font-weight="600">Language library: lib/langlibs/</text>
+<rect x="44.0" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="88.2" y="859.5" font-size="13" text-anchor="middle">lang.array</text>
+<rect x="140.3" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="184.5" y="859.5" font-size="13" text-anchor="middle">lang.map</text>
+<rect x="236.7" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="280.8" y="859.5" font-size="13" text-anchor="middle">lang.string</text>
+<rect x="333.0" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="377.2" y="859.5" font-size="13" text-anchor="middle">lang.int</text>
+<rect x="429.3" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="473.5" y="859.5" font-size="13" text-anchor="middle">lang.error</text>
+<rect x="525.7" y="839" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="569.8" y="859.5" font-size="13" text-anchor="middle">…</text>
+<rect x="36" y="886" width="586" height="68" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="329.0" y="906" font-size="15" text-anchor="middle" font-weight="600">Standard library: lib/stdlibs/</text>
+<rect x="44.0" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="88.2" y="935.5" font-size="13" text-anchor="middle">http</text>
+<rect x="140.3" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="184.5" y="935.5" font-size="13" text-anchor="middle">io</text>
+<rect x="236.7" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="280.8" y="935.5" font-size="13" text-anchor="middle">os</text>
+<rect x="333.0" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="377.2" y="935.5" font-size="13" text-anchor="middle">crypto</text>
+<rect x="429.3" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="473.5" y="935.5" font-size="13" text-anchor="middle">log</text>
+<rect x="525.7" y="915" width="88.3" height="31" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="569.8" y="935.5" font-size="13" text-anchor="middle">…</text>
+<rect x="195.5" y="662" width="9" height="44" fill="#ffffff"/>
+<path d="M200 748V625" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="212" y="727" font-size="13" text-anchor="start">resolved at compile time</text>
+<rect x="657.5" y="662" width="9" height="44" fill="#ffffff"/>
+<path d="M614 748V722H662V580H699" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="604" y="727" font-size="13" text-anchor="end">extern calls</text>
+<rect x="690" y="748" width="286" height="218" rx="12" fill="#ffffff" stroke="#3bb3b1" stroke-width="2"/>
+<text x="833.0" y="778" font-size="19" text-anchor="middle" font-weight="600">Platform Abstraction Layer</text>
+<text x="833.0" y="798" font-size="14" text-anchor="middle">platform/pal</text>
+<rect x="702" y="810" width="262" height="144" rx="9" fill="#e9edee" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="833.0" y="834" font-size="15" text-anchor="middle" font-weight="600">Capabilities: pal.Platform</text>
+<rect x="710.0" y="852" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="737.8" y="877.0" font-size="13" text-anchor="middle">IO</text>
+<rect x="773.5" y="852" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="801.2" y="877.0" font-size="13" text-anchor="middle">FS</text>
+<rect x="837.0" y="852" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="864.8" y="877.0" font-size="13" text-anchor="middle">OS</text>
+<rect x="900.5" y="852" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="928.2" y="877.0" font-size="13" text-anchor="middle">Time</text>
+<rect x="710.0" y="900" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="737.8" y="925.0" font-size="13" text-anchor="middle">HTTP</text>
+<rect x="773.5" y="900" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="801.2" y="925.0" font-size="13" text-anchor="middle">Net</text>
+<rect x="837.0" y="900" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="864.8" y="925.0" font-size="13" text-anchor="middle">Signals</text>
+<rect x="900.5" y="900" width="55.5" height="40" rx="7" fill="#ffffff" stroke="#3bb3b1" stroke-width="1.2"/>
+<text x="928.2" y="925.0" font-size="13" text-anchor="middle">Config</text>
+<rect x="828.5" y="662" width="9" height="44" fill="#ffffff"/>
+<path d="M833.0 622V744" fill="none" stroke="#3bb3b1" stroke-width="3" marker-end="url(#t)"/>
+<text x="845.0" y="727" font-size="13" text-anchor="start">platform calls</text>
+<path d="M634 878H687" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="662" y="869" font-size="13" text-anchor="middle">to PAL</text>
+<rect x="24" y="1016" width="610" height="108" rx="12" fill="#ffffff" stroke="#55585c" stroke-width="2"/>
+<text x="329.0" y="1046" font-size="21" text-anchor="middle" font-weight="600">Host OS</text>
+<text x="329.0" y="1066" font-size="14" text-anchor="middle">platform/palnative</text>
+<rect x="36.0" y="1078" width="140.5" height="32" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="106.2" y="1099.0" font-size="14" text-anchor="middle">filesystem</text>
+<rect x="184.5" y="1078" width="140.5" height="32" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="254.8" y="1099.0" font-size="14" text-anchor="middle">network</text>
+<rect x="333.0" y="1078" width="140.5" height="32" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="403.2" y="1099.0" font-size="14" text-anchor="middle">environment</text>
+<rect x="481.5" y="1078" width="140.5" height="32" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="551.8" y="1099.0" font-size="14" text-anchor="middle">signals</text>
+<rect x="690" y="1016" width="286" height="108" rx="12" fill="#ffffff" stroke="#55585c" stroke-width="2"/>
+<text x="833.0" y="1046" font-size="21" text-anchor="middle" font-weight="600">Browser</text>
+<text x="833.0" y="1066" font-size="14" text-anchor="middle">pal_wasm.go</text>
+<rect x="702.0" y="1078" width="262.0" height="32" rx="7" fill="#e9edee" stroke="#55585c" stroke-width="1.2"/>
+<text x="833.0" y="1099.0" font-size="14" text-anchor="middle">WASM Playground</text>
+<path d="M750 966V991H329.0V1013" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M833.0 966V1013" fill="none" stroke="#55585c" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>
