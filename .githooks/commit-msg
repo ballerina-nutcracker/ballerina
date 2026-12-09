@@ -50,12 +50,14 @@ EOF
 )
 license_header_lines=$(printf '%s\n' "$license_header" | wc -l)
 
+# check_repo_policy.py defines which files need a header.
 missing_license=()
 while IFS= read -r -d '' file; do
     if [[ -f "$file" ]] && [[ "$(head -n "$license_header_lines" -- "$file")" != "$license_header" ]]; then
         missing_license+=("$file")
     fi
-done < <(git diff --cached --name-only --diff-filter=A -z -- '*.go' '*.bal')
+done < <(git diff --cached --name-only --diff-filter=A -z -- '*.go' '*.bal' |
+    python3 "$(git rev-parse --show-toplevel)/.github/scripts/check_repo_policy.py" --needs-header)
 
 if (( ${#missing_license[@]} > 0 )); then
     printf 'The following new files are missing license headers:\n' >&2
