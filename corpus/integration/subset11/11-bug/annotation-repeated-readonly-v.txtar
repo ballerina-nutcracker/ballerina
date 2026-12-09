@@ -1,0 +1,8 @@
+-- stdout --
+[{"code":1},{"code":2}]
+true
+[{"code":1},{"code":2}]
+true
+[{"code":1}]
+true
+-- stderr --
