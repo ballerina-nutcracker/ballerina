@@ -1,6 +1,7 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position 30:7 30:33) lang (position 30:7 30:33) value (position 30:7 30:33) (as lang.value (position 30:7 30:33)))
   (variable (position 30:7 30:33) $annotation$0 (position 30:7 30:33))
   (annotation (position 26:1 26:30) info (position 26:17 26:21)
     (user-defined-type (position 26:12 26:16) Info (position 26:12 26:16))
@@ -25,15 +26,16 @@
     (block-function-body (position 30:7 30:33)
       (assignment (position 30:7 30:33)
         (simple-var-ref (position 30:7 30:33) $annotation$0 (position 30:7 30:33))
-        (mapping-constructor-expr (position 30:7 30:33)
-          (key-value (position 30:8 30:32)
-            (key (position 30:8 30:13)
-              (literal (position 30:8 30:13) value))
-            (xml-template-literal (position 30:15 30:32)
-              (template-string "<a>")
-              (invocation (position 30:25 30:26) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
-                (numeric-literal (position 30:25 30:26) 1)))
-              (template-string "</a>")))))))
+        (invocation (position 30:7 30:33) lang.value (position 30:7 30:33) cloneReadOnly (position 30:7 30:33) (
+          (mapping-constructor-expr (position 30:7 30:33)
+            (key-value (position 30:8 30:32)
+              (key (position 30:8 30:13)
+                (literal (position 30:8 30:13) value))
+              (xml-template-literal (position 30:15 30:32)
+                (template-string "<a>")
+                (invocation (position 30:25 30:26) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+                  (numeric-literal (position 30:25 30:26) 1)))
+                (template-string "</a>")))))))))
   (function (position 33:1 38:2) main (position 33:17 33:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

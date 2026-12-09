@@ -1,0 +1,44 @@
+module $anon.. v 0.0.0;
+$annotation$0  any;
+base  int;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad typedesc
+    %2 = ConstantLoad $anon/.:0.0.0:infos
+    %3 = .@ %1 %2;
+    r = %3;
+    %5 = println(r) -> bb1;
+  }
+  bb1 {
+    %6 = r is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %7 = %6;
+    %8 = println(%7) -> bb2;
+  }
+  bb2 {
+    %9 = ConstantLoad typedesc
+    %10 = ConstantLoad $anon/.:0.0.0:infos
+    %11 = .@ %9 %10;
+    c = %11;
+    %13 = println(c) -> bb3;
+  }
+  bb3 {
+    %14 = c is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %15 = %14;
+    %16 = println(%15) -> bb4;
+  }
+  bb4 {
+    %17 = ConstantLoad typedesc
+    %18 = ConstantLoad $anon/.:0.0.0:constInfos
+    %19 = .@ %17 %18;
+    k = %19;
+    %21 = println(k) -> bb5;
+  }
+  bb5 {
+    %22 = k is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %23 = %22;
+    %24 = println(%23) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}
