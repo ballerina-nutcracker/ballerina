@@ -24,6 +24,12 @@ fi
 commit_message_file=$1
 subject=$(head -n 1 "$commit_message_file" | tr -d '\r')
 
+# An autosquash commit is checked by the subject of its target. CI rejects the prefixes, so these
+# commits must be squashed before they can land.
+while [[ "$subject" =~ ^(fixup|squash|amend)!\ (.*)$ ]]; do
+    subject=${BASH_REMATCH[2]}
+done
+
 if ! git rev-parse --quiet --verify MERGE_HEAD >/dev/null 2>&1; then
     repo_root=$(git rev-parse --show-toplevel)
     python3 "$repo_root/.github/scripts/validate_commits.py" "$subject"
@@ -51,13 +57,16 @@ EOF
 license_header_lines=$(printf '%s\n' "$license_header" | wc -l)
 
 # check_repo_policy.py defines which files need a header.
+needs_header=$(mktemp)
+trap 'rm -f "$needs_header"' EXIT
+git diff --cached --name-only --diff-filter=A -z -- '*.go' '*.bal' |
+    python3 "$(git rev-parse --show-toplevel)/.github/scripts/check_repo_policy.py" --needs-header >"$needs_header"
 missing_license=()
 while IFS= read -r -d '' file; do
     if [[ -f "$file" ]] && [[ "$(head -n "$license_header_lines" -- "$file")" != "$license_header" ]]; then
         missing_license+=("$file")
     fi
-done < <(git diff --cached --name-only --diff-filter=A -z -- '*.go' '*.bal' |
-    python3 "$(git rev-parse --show-toplevel)/.github/scripts/check_repo_policy.py" --needs-header)
+done <"$needs_header"
 
 if (( ${#missing_license[@]} > 0 )); then
     printf 'The following new files are missing license headers:\n' >&2

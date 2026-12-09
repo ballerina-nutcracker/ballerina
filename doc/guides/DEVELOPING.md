@@ -135,7 +135,7 @@ Install the repository's hooks after cloning:
 make install-hooks
 ```
 
-- [`commit-msg`](../../.githooks/commit-msg) checks the commit subject, the license headers of new Go and Ballerina files and Go formatting, then runs `make -j4 build lint`. It needs Python 3 and [`golangci-lint`](#linting-and-formatting). It rejects `fixup!` and `squash!` subjects.
+- [`commit-msg`](../../.githooks/commit-msg) checks the commit subject, the license headers of new Go and Ballerina files and Go formatting, then runs `make -j4 build lint`. It needs Python 3 and [`golangci-lint`](#linting-and-formatting). It accepts `fixup!`, `squash!` and `amend!` commits if the subject after the prefix is valid, but CI rejects them, so autosquash them before opening a PR.
 - [`pre-push`](../../.githooks/pre-push) checks that the generated language and standard library docs are up to date when the pushed commits touch their inputs.
 
 Set `SKIP_COMMIT_HOOKS` to bypass either hook once:
