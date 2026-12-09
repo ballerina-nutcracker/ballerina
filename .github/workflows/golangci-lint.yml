@@ -31,3 +31,19 @@ jobs:
         run: go test ./compiler-tools/shallow/...
       - name: Run linters
         run: make -j4 lint
+
+  new-fixtures:
+    name: Check new corpus fixtures
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The check needs the merge base with the target branch.
+          fetch-depth: 0
+      - name: Test new fixture checker
+        run: python3 .github/scripts/test_check_new_fixtures.py
+      - name: Check new fixtures
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 .github/scripts/check_new_fixtures.py "origin/$BASE_REF"
