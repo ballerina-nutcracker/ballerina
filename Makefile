@@ -30,7 +30,7 @@ VET_MODULE_TARGETS := $(addprefix vet-module/,$(WORKSPACE_MODULES))
 LINT_MODULE_TARGETS := $(addprefix lint-module/,$(LINT_MODULES))
 TEST_RUNNER = .github/scripts/run_native_tests.py
 
-.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names lint-langlib-deps force test test-coverage test-race check update-testdata release install-hooks \
+.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names lint-langlib-deps update-fixture force test test-coverage test-race check update-testdata release install-hooks \
 	test-wasm test-wasm-corpus-light test-wasm-corpus-integration benchmark-corpus
 
 force:
@@ -121,6 +121,11 @@ update-testdata:
 		case "$$dir" in */compiler-tools/*) continue ;; esac; \
 		(cd "$$dir" && go test ./... -update) || true; \
 	done < <($(LIST_WORKSPACE_MODULES))
+
+# Regenerate and verify the goldens of one corpus fixture: make update-fixture F=<path to fixture>
+# The recipe reads F from the environment so the shell never parses the path.
+update-fixture:
+	@$(PYTHON) .github/scripts/update_fixture.py "$$F"
 
 test-wasm:
 	@set -euo pipefail; \
