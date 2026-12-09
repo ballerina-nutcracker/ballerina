@@ -18,7 +18,8 @@ class WasmPackageSelectionTest(unittest.TestCase):
         tools = [
             PACKAGE + "compiler-tools/" + name
             for name in (
-                "funcusage", "nodebase", "plugin-gen", "shallow", "shallow/cmd/shallow"
+                "funcusage", "nodebase", "plugin-gen", "shallow", "shallow/cmd/shallow",
+                "symbolkey", "symbolkey/cmd/symbolkey",
             )
         ]
         retained = [PACKAGE + name for name in ("ast", "runtime", "corpus/extern")]
