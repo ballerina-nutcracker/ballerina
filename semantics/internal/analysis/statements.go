@@ -314,7 +314,7 @@ func validateAssignment(cx scope.Context, a ast.AssignmentNode) {
 			isolatedField = true
 		}
 	}
-	lhs, ok := dispatchTarget(cx, a.GetVariable())
+	lhs, ok := dispatchTarget(cx, a.GetVariable(), !compound)
 	if !ok {
 		return
 	}
@@ -366,7 +366,7 @@ func validateDestructuringAssignment(cx scope.Context, stmt *ast.BLangDestructur
 	refs := ast.BindingPatternRefs(stmt.Pattern)
 	targets := make([]scope.LValue, len(refs))
 	for i, ref := range refs {
-		lhs, ok := validateTargetVar(cx, ref)
+		lhs, ok := validateTargetVar(cx, ref, true)
 		if !ok {
 			return
 		}
@@ -457,10 +457,13 @@ func assignmentExpectedType(compound bool, targetType semtypes.SemType) semtypes
 
 // dispatchTarget validates an assignment target top-down and builds its
 // LValue; a receiver that is not itself a target is an ordinary expression.
-func dispatchTarget(cx scope.Context, e ast.BLangExpression) (scope.LValue, bool) {
+// assigned is true when e is a variable the assignment only writes: the whole
+// left-hand side of `=`, but not of a compound assignment, which reads it, nor
+// the container of a field or member target, which is read to be mutated.
+func dispatchTarget(cx scope.Context, e ast.BLangExpression, assigned bool) (scope.LValue, bool) {
 	switch e := e.(type) {
 	case *ast.BLangVarRef:
-		return validateTargetVar(cx, e)
+		return validateTargetVar(cx, e, assigned)
 	case *ast.BLangWildCardBindingPattern:
 		return validateTargetWildcard(cx, e)
 	case *ast.BLangFieldBaseAccess:
@@ -476,8 +479,8 @@ func dispatchTarget(cx scope.Context, e ast.BLangExpression) (scope.LValue, bool
 	}
 }
 
-func validateTargetVar(cx scope.Context, ref *ast.BLangVarRef) (scope.LValue, bool) {
-	scope.ApplyVarRef(cx, ref)
+func validateTargetVar(cx scope.Context, ref *ast.BLangVarRef, assigned bool) (scope.LValue, bool) {
+	scope.ApplyVarRef(cx, ref, !assigned)
 	lv := scope.TargetVar(ref)
 	if !validateResolvedType(cx, ref, semtypes.SemType{}) {
 		return lv, false
@@ -494,7 +497,7 @@ func validateTargetWildcard(cx scope.Context, p *ast.BLangWildCardBindingPattern
 }
 
 func validateTargetField(cx scope.Context, access *ast.BLangFieldBaseAccess) (scope.LValue, bool) {
-	inner, ok := dispatchTarget(cx, access.Expr)
+	inner, ok := dispatchTarget(cx, access.Expr, false)
 	if !ok {
 		return inner, false
 	}
@@ -511,7 +514,7 @@ func validateTargetField(cx scope.Context, access *ast.BLangFieldBaseAccess) (sc
 }
 
 func validateTargetIndex(cx scope.Context, access *ast.BLangIndexBasedAccess) (scope.LValue, bool) {
-	inner, ok := dispatchTarget(cx, access.Expr)
+	inner, ok := dispatchTarget(cx, access.Expr, false)
 	if !ok {
 		return inner, false
 	}
