@@ -9343,7 +9343,7 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType) (_ semty
 		if ty.IsTop() {
 			return semtypes.Error, chain, true
 		} else {
-			detailTy, chain, ok := resolveBTypeNested(t, chain, ty.DetailType.TypeDescriptor.(ast.BType))
+			detailTy, chain, ok := resolveBType(t, chain, ty.DetailType.TypeDescriptor.(ast.BType))
 			if !ok {
 				return semtypes.SemType{}, chain, false
 			}
@@ -9391,7 +9391,7 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType) (_ semty
 				semType := d.Define(t.typeEnv(), nil, rest)
 				return semType, chain, true
 			case ast.TypeKindTypeDesc:
-				constraint, chain, ok := resolveTypeDataPairNested(t, chain, &ty.Constraint)
+				constraint, chain, ok := resolveTypeDataPair(t, chain, &ty.Constraint)
 				if !ok {
 					return semtypes.SemType{}, chain, false
 				}
@@ -9407,7 +9407,7 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType) (_ semty
 				}
 				return d.Define(t.typeEnv(), constraint), chain, true
 			case ast.TypeKindXML:
-				constraint, chain, ok := resolveTypeDataPairNested(t, chain, &ty.Constraint)
+				constraint, chain, ok := resolveTypeDataPair(t, chain, &ty.Constraint)
 				if !ok {
 					return semtypes.SemType{}, chain, false
 				}
