@@ -1,41 +1,42 @@
 # Architecture
 
-Ballerina Nutcracker compiles a `.bal` program to **Ballerina Intermediate Representation (BIR)** and then interprets that BIR (`bal run`), or embeds the BIR with the runtime into a standalone binary (`bal build`). Almost everything below is a Go package that ships in the `bal` binary; the central cache, the local repository, the host OS, and the browser sit outside it.
+Ballerina Nutcracker compiles a `.bal` program to **Ballerina Intermediate Representation (BIR)** and then interprets that BIR (`bal run`), or embeds the BIR with the runtime into a standalone binary (`bal build`). Most of what follows is a Go package that ships in the `bal` binary; the central cache, the local repository, the host OS, and the browser sit outside it.
 
-![Ballerina Nutcracker architecture: the bal CLI (new, run, pack, build, push, version) is the entry point. parser/ produces st/; nodebuilder/ produces ast/. semantics/ resolves types; desugar/ and birgen/ lower to BIR. The runtime interprets BIR. Native stdlib uses extern calls; pure-Ballerina modules run as BIR. PAL is platform/pal; palnative is on the host OS and pal_wasm.go on the browser. The central cache is the on-disk default for dependency resolution; bal push writes the local repository.](../img/architecture.png)
+![Ballerina Nutcracker architecture: the bal CLI (new, run, pack, build, push, version) is the entry point. parser/ produces cst/; nodebuilder/ produces ast/. semantics/ resolves types; desugar/ and birgen/ lower to BIR. The runtime interprets BIR. Native stdlib uses extern calls; pure-Ballerina modules run as BIR. PAL is platform/pal; palnative is on the host OS and pal_wasm.go on the browser. The central cache is the on-disk default for dependency resolution; bal push writes the local repository.](../img/architecture.png)
 
 ## Compilation pipeline
 
-Source becomes BIR in five phases:
+Stages 1–11 compile source to BIR; stage 12 interprets it.
 
-| Phase | Directory | What happens |
-| --- | --- | --- |
-| Parse | [`parser/`](../../parser/), [`cst/`](../../cst/) | `parser/` lexes and parses, with error recovery; `cst/` is the flat concrete syntax tree it builds. See [Parser design](PARSER_DESIGN.md). |
-| AST | [`nodebuilder/`](../../nodebuilder/), [`ast/`](../../ast/) | `nodebuilder/` lowers the syntax tree to `ast/` nodes. `ast/` stores `SemType` fields; it does not resolve types. |
-| Symbols, types & analysis | [`semantics/`](../../semantics/) | Symbol resolution, type resolution, semantic analysis, CFG construction and analysis. Uses `semtypes/` and `values/`. |
-| Desugar | [`desugar/`](../../desugar/) | Syntactic sugar lowered to core constructs; uses `values/` for compile-time constants |
-| Generate BIR | [`birgen/`](../../birgen/), [`bir/`](../../bir/) | `birgen/` generates BIR; `bir/` is the model and codec. Uses `values/` when building type descriptors |
+| Stage | Directory |
+| --- | --- |
+| 1. Generate the concrete syntax tree, with error recovery (see [Parser design](PARSER_DESIGN.md)) | [`parser/`](../../parser/), [`cst/`](../../cst/) |
+| 2. Generate the abstract syntax tree (AST) | [`nodebuilder/`](../../nodebuilder/), [`ast/`](../../ast/) |
+| 3. Resolve symbols | [`semantics/`](../../semantics/) |
+| 4. Resolve types of top-level nodes | `semantics/` |
+| 5. Resolve types of inner nodes (function bodies, type narrowing) | `semantics/` |
+| 6. Semantic analysis | `semantics/` |
+| 7. Generate the control flow graph (CFG) | `semantics/` |
+| 8. Analyze the CFG (reachability, explicit return, initialization, assignment to `final` variables) | `semantics/` |
+| 9. Run compiler plugins | [`compilerplugin/`](../../compilerplugin/), [`compilerpluginregistry/`](../../compilerpluginregistry/) |
+| 10. Desugar the AST to core constructs | [`desugar/`](../../desugar/) |
+| 11. Generate BIR | [`birgen/`](../../birgen/), [`bir/`](../../bir/) (model and codec) |
+| 12. Interpret BIR | [`runtime/`](../../runtime/) |
 
-Twelve stages run that work (1–11 produce BIR; 12 interprets it):
+### Ordering and error barriers
 
-1. Generate syntax tree
-2. Generate abstract syntax tree (AST)
-3. Symbol resolution
-4. Type resolution of top-level nodes
-5. Type resolution of inner nodes (function bodies, type narrowing)
-6. Semantic analysis
-7. Generate control flow graph (CFG)
-8. Analyze CFG (reachability, explicit return)
-9. Run compiler plugins
-10. Desugar AST
-11. Generate BIR
-12. Interpret BIR
+A compilation covers every module of the package and of its dependencies, including the language library. A stage reports an error through an `*Error` method on the compiler context, such as `SyntaxError` or `SemanticError`, and errors stop the pipeline as follows:
 
-Stage 1 parses each file in a module in parallel; modules themselves parse concurrently with each other too, since parsing has no cross-module dependency. Stage 2 builds a compilation unit per file, in sequence within a module, but still concurrently across modules. Stages 3–4 then run one module at a time, in dependency order, because they need each dependency’s symbols and types first. Stage 3 resolves imports, merges those compilation units into one module AST, and resolves symbols. If any module errors in stages 1–4, the package stops before stage 5.
+- **Stages 1–2** have no cross-module dependency, so modules run concurrently. Within a module, files parse in parallel, then their compilation units are built in sequence.
+- **Stages 3–4** run one module at a time in dependency order, because a module needs the published symbols and types of its dependencies. Dependents of a failed module are skipped; unrelated modules still run, so their errors are reported together. If any module has an error from stages 1–4, no module may proceed to stage 5: later stages assume that top-level types are resolved everywhere.
+- **Stages 5–8** run concurrently across modules. A module checks for errors after each stage and must not continue past a failed one.
+- **Stage 9** starts only when every module has finished stage 8 without errors, and stage 10 starts only when stage 9 has finished everywhere without errors. A module runs the plugins declared in the `CompilerPlugin.toml` of each package it explicitly imports; plugins are linked statically into `bal`.
+- **Stages 10–11** run concurrently across modules, with no barrier between them: each module that desugars without errors goes straight on to BIR generation. If any module fails stage 10, the BIR generation diagnostics of the others are dropped.
+- **Stage 12** must not run if compilation has errors.
 
-Stages 5–8 run in parallel across modules. After each of those stages, a module checks diagnostics and stops on error. Stage 9 runs, only in the projects pipeline, the plugins declared in the `CompilerPlugin.toml` of each package a module explicitly imports; it starts only after every module has finished stage 8 with no errors, and is itself a package-wide barrier before stage 10 (desugar). Stage 10 then runs in parallel across modules, pipelined with stage 11 (BIR) for each module that finishes stage 10 with no errors — there is no package-wide barrier between desugar and BIR. Callers that only need diagnostics/symbols per compile (e.g. a language server) can defer stage 11; `projects/ballerina_backend.go` backfills it on demand. Stage 12 interprets BIR for a package that compiled, and generated BIR, with no errors.
+A caller that needs only diagnostics or symbols can turn off stage 11 during compilation (`WithGenerateCode(false)`); `projects/ballerina_backend.go` then generates the BIR on demand.
 
-The driver is `projects/package_compilation.go`: stages 1–2 run concurrently across the whole package, then stages 3–4 run one module at a time in dependency order, stopping the package if those fail. Stages 5–8 then run in parallel across modules, stopping the package if those fail; stage 9 (compiler plugins) is a package-wide barrier before stage 10 (desugar), which runs in parallel across modules pipelined with stage 11 (BIR generation, via `birgen.GenBir`) when enabled, with no barrier between the two. Each module’s stages 1–8 and 10–11 live in `projects/module_context.go`; stage 9 (`runCompilerPlugins`) lives in `projects/package_compilation.go`. `cli/cmd/run.go` stops if compilation reported errors; otherwise it asks `projects/ballerina_backend.go` for BIR (already generated in the common case, or backfilled there on demand) and interprets it. Corpus tests run stages 1–11 via `test_util/testphases/phases.go`, which skips stage 9. See [AGENTS.md](../../AGENTS.md) for the error-handling rules.
+`projects/package_compilation.go` drives this pipeline, and `projects/module_context.go` holds the per-module steps. Two other drivers run parts of it, without plugins: `test_util/testphases/phases.go` runs up to stage 11 on a single file for corpus tests, and `ls/core/compile` runs up to stage 8 for the language server, with its own rules for continuing after errors.
 
 ## Runtime
 
@@ -45,72 +46,61 @@ The driver is `projects/package_compilation.go`: stages 1–2 run concurrently a
 
 The runtime maps Ballerina concurrency onto Go as follows:
 
-- Each strand executes in a separate goroutine and has its own runtime context.
+- Each started strand executes in its own goroutine and has its own runtime context.
 - Each strand belongs to a Ballerina thread. A Ballerina thread is a logical scheduling group, not an operating-system thread or a Go thread. See the Ballerina specification on [threads and strands](https://ballerina.io/spec/lang/master/#section_7.2).
 - An isolated `start` action creates a strand on a separate Ballerina thread, allowing it to execute in parallel with the current strand. A non-isolated `start` action creates a strand on the current strand's Ballerina thread; these strands can make progress concurrently, but never execute in parallel. See the specification for the [`start` action](https://ballerina.io/spec/lang/master/#section_7.6).
-  - Two strands belonging to the same thread will never be executed in parallel, whereas strands belonging to different threads may execute in parallel
-- Scheduling within a Ballerina thread is cooperative. A strand yields at a yield point, allowing another strand on the same thread to continue. An `extern` function can yield explicitly with `<-ctx.Yield()`.
-  - When a non-isolated started function completes, the runtime calls `ctx.Complete()`, allowing the next queued strand on the same thread to continue.
+- Scheduling within a Ballerina thread is cooperative. A strand runs until it yields, for example at a `wait` action, and the next queued strand on the same thread then continues. The same happens when a strand created by a non-isolated `start` completes. An `extern` function can yield explicitly with `<-ctx.Yield()`.
 - The runtime does not guarantee how different Ballerina threads are scheduled relative to one another; their goroutines are scheduled by Go.
 
 ## Values and the Type System
 
-[`values/`](../../values/) is the representation of Ballerina values (lists, maps, XML, objects, errors, streams). `runtime/` and `runtime/extern` use it at execute time. `semantics/` and `desugar/` also use it for compile-time constants, and `birgen/` when building type descriptors.
+[`values/`](../../values/) is the representation of Ballerina values (lists, maps, XML, objects, errors, streams). It is not only a runtime package: the compiler also uses it for compile-time constants and annotation values.
 
-[`semtypes/`](../../semtypes/) is the structural type system. `semantics/` uses it to **resolve** types. `desugar/`, `birgen/`, `runtime/`, and `values/` query it afterward (subtype checks, attaching types). [`parser/`](../../parser/) and [`cst/`](../../cst/) are syntax only. Stages share [`context/`](../../context/) for environment and diagnostics.
+[`semtypes/`](../../semtypes/) is the structural type system. `semantics/` uses it to **resolve** types and stores the results on AST nodes and symbols; later stages and the runtime query it, for example for subtype checks. `parser/` and `cst/` are syntax only.
 
 ## Library
 
-[`lib/langlibs/`](../../lib/langlibs/) is the **language library** (`lang.array`, `lang.map`, `lang.string`, …) — built-in operations on core types, required by every program. It includes `lang.__internal`, a bundled Ballerina module for compiler-generated calls whose `external` functions are implemented under `lib/langlibs/go/lang.__internal`. [`lib/stdlibs/`](../../lib/stdlibs/) is the **standard library** (`http`, `io`, `os`, `crypto`, …) — optional capability modules, versioned like regular packages.
+[`lib/langlibs/`](../../lib/langlibs/) is the **language library** (`lang.array`, `lang.map`, `lang.string`, …) — built-in operations on core types, compiled with every program. It includes `lang.__internal`, a module that exists for compiler-generated calls. [`lib/stdlibs/`](../../lib/stdlibs/) is the **standard library** (`http`, `io`, `os`, `crypto`, …) — optional capability modules, versioned like regular packages.
 
-Both libraries are Ballerina source. The compiler resolves against them during symbol and type resolution, not only at runtime.
+Both libraries are Ballerina source embedded in the binary. The compiler resolves against them during symbol and type resolution, not only at runtime.
 
-Where a module needs native code, its Go implementation is registered by [`lib/rt`](../../lib/rt/). Some modules (`lang.object`, `math.vector`) are pure Ballerina with no `external` functions at all.
+Where a module needs native code, [`lib/rt`](../../lib/rt/) links in its Go implementation, which registers itself with the runtime. Some modules (`lang.object`, `math.vector`) are pure Ballerina with no `external` functions at all.
 
 ## Platform Abstraction Layer
 
-[`platform/pal/`](../../platform/pal/) is the interface — `pal.Platform` has six fields: `IO`, `FS`, `OS`, `Time`, `HTTP`, and `Signals`. The native code is not in that package: [`platform/palnative/`](../../platform/palnative/) on the host OS, and `pal_wasm.go` in the [Playground](https://github.com/ballerina-nutcracker/playground) for the browser.
+[`platform/pal/`](../../platform/pal/) defines the interface, `pal.Platform`: standard output and error, the filesystem, the OS, time, HTTP, raw sockets, shutdown signals, and the values of `configurable` variables. PAL exists so that a non-native host can be swapped in. [`platform/palnative/`](../../platform/palnative/) implements it for the host OS, and `pal_wasm.go` in the [Playground](https://github.com/ballerina-nutcracker/playground) implements it for the browser.
 
-Everything the **runtime and the library** do to the outside world goes through this layer rather than calling the OS or the Go standard library directly.
+Everything the **runtime and the library** do to the outside world must go through this layer rather than calling the OS or the Go standard library directly. The rule does not cover the toolchain: `projects/` reads package sources through an `fs.FS` that the caller provides, but `cli/` and the code in `projects/` that writes `.bala` files and debug dumps use `os` directly.
 
-That rule applies to the runtime and the library, not the toolchain, which uses the Go standard library directly.
-
-`projects/` reads package sources through an `fs.FS` the caller provides: `cli/` passes `os.DirFS`, and the language and standard libraries pass bundled `embed.FS` trees. `projects/` still uses `os` directly to write `.bala` files and debug dumps.
-
-PAL exists so a non-native host can be swapped in. This repo’s implementation is `palnative`; the Playground uses `pal_wasm.go` (`syscall/js` and the Fetch API). CI runs most tests under `GOOS=js GOARCH=wasm`; see [DEVELOPING.md](DEVELOPING.md#wasm).
+CI runs most tests under `GOOS=js GOARCH=wasm`; see [DEVELOPING.md](DEVELOPING.md#wasm).
 
 ## Supporting packages
 
 | Path | Role |
 | --- | --- |
 | [`cli/`](../../cli/) | The `bal` command-line entry point |
-| [`projects/`](../../projects/) | Manifest parsing, package and dependency resolution, `.bala` archives |
-| [`model/`](../../model/) | Symbols, package and flag metadata |
-| [`decimal/`](../../decimal/) | Ballerina `decimal` (IEEE 754 decimal128) used by `semtypes/` and `values/` |
-| [`common/`](../../common/) | TOML parser, virtual filesystem, and shared helpers |
+| [`projects/`](../../projects/) | Manifest parsing, package and dependency resolution, the compilation driver, `.bala` archives |
 | [`context/`](../../context/) | Compiler context and environment shared across stages |
-| [`cst/`](../../cst/) | Flat concrete syntax tree produced by `parser/`, with generated node accessors |
-| [`nodebuilder/`](../../nodebuilder/) | Lowers `cst/` to `ast/` |
-| [`birgen/`](../../birgen/) | BIR generation from the desugared AST |
+| [`model/`](../../model/) | Symbols, package and flag metadata |
 | [`tools/diagnostics/`](../../tools/diagnostics/) | Errors and warnings surfaced by every stage |
+| [`decimal/`](../../decimal/) | Ballerina `decimal` (IEEE 754 decimal128) |
+| [`common/`](../../common/) | TOML parser, virtual filesystem, and shared helpers |
+| [`testplan/`](../../testplan/), [`testrunner/`](../../testrunner/) | Test plan and runner behind `bal test` |
+| [`ls/`](../../ls/) | Language server, a separate binary that `bal start-language-server` launches |
 | [`corpus/`](../../corpus/) | Ballerina test sources and per-stage golden files |
-| [`compiler-tools/`](../../compiler-tools/) | Standalone tools: the `tree-gen` generator, `cfgviz`, and the benchmark harness |
-| [`cli/internal/nativeexec/`](../../cli/internal/nativeexec/) | Defines the interface for building and running a project-specific interpreter that embeds a dependency's native Go code |
-| [`cli/internal/nativerunner/`](../../cli/internal/nativerunner/) | Implements that interface: builds a custom `cli/cmd` or `cli/internal/balrt` binary with the local Go toolchain, adds native `.bala` payload modules through a generated workspace and overlay, and runs or packages it |
+| [`compiler-tools/`](../../compiler-tools/) | Development tools: code generators, custom linters, `cfgviz`, and benchmark harnesses |
 
 ## Native dependency builds
 
-Released `bal` ships source for the `cli` driver only. If a dependency includes native Go, the CLI unpacks that driver and rebuilds `cli/cmd` (`bal run`) or `cli/internal/balrt` (`bal build`). Each native `.bala` payload is a temporary Go module, blank-imported through a build overlay.
+The native code of the bundled libraries is already linked into `bal`. If any other dependency includes native Go, the CLI uses the local Go toolchain to build a custom binary that contains it: `cli/cmd` for `bal run`, which then re-executes itself through that binary, or the runtime-only stub `cli/internal/balrt` for `bal build`. Each native `.bala` payload becomes a temporary Go module, blank-imported through a build overlay. [`cli/internal/nativerunner/`](../../cli/internal/nativerunner/) implements this.
 
-Modules such as `ast`, `projects`, `runtime`, and `semtypes` stay as normal `cli/go.mod` requirements. Local development uses `go.work`; releases resolve tags through the Go module cache and proxy.
+Of the compiler and runtime modules, `bal` embeds only the source of `cli`, and unpacks it for these builds. The other modules, such as `projects` and `runtime`, stay normal `cli/go.mod` requirements that resolve through the Go module cache and proxy. To build against a local checkout and its `go.work` instead, set `BALLERINA_SRC` to the repository root.
 
 ## Boundaries
 
-Teal outlines are packages that ship in the `bal` binary. Gray outlines sit outside it. Teal arrows are the main compile-and-run path (source → BIR → runtime → PAL). Gray arrows are supporting links such as dependency resolution, extern calls, and PAL reaching the host or browser.
+These sit outside the `bal` binary. Both repositories are under `~/.ballerina`, or under `BAL_ENV` if it is set.
 
-Things that sit outside the binary:
-
-- **The central cache** — on-disk under `repositories/central.ballerina.io/bala`. `projects.RemoteRepository` wraps it as the last entry in the resolver chain: a package already in the cache resolves, and a miss ends the lookup.
-- **Local repository** — on-disk under `repositories/local/bala`, written by `bal push --repository=local` so other packages can depend on `repository = "local"`.
+- **The central cache** — `repositories/central.ballerina.io/bala`, searched after the libraries bundled in the binary. Nothing is downloaded from Ballerina Central yet, so a package missing from the cache does not resolve.
+- **Local repository** — `repositories/local/bala`, written by `bal push --repository=local`. Only dependencies declared with `repository = "local"` use it. If one is missing there, the resolver warns and falls back to the default chain, including the central cache.
 - **The host OS** — filesystem, network, environment and signals, reached by the runtime through `platform/palnative`.
 - **The browser** — the [Ballerina Playground](https://github.com/ballerina-nutcracker/playground) implements the same `pal.Platform` for WebAssembly (`pal_wasm.go`), so the same program can run in a tab without changing Ballerina source.
