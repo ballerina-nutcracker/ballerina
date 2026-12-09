@@ -39,6 +39,7 @@ const (
 type ruleSet struct {
 	kind           ruleKind
 	varRef         func(cx Context, ref *ast.BLangVarRef)
+	readVarRef     func(cx Context, ref *ast.BLangVarRef) // not applied to a variable an assignment only writes
 	fieldAccess    func(cx Context, access *ast.BLangFieldBaseAccess, receiver model.SymbolRef)
 	invocation     func(cx Context, inv *ast.BLangInvocation, f Facts)
 	remoteCall     func(cx Context, call *ast.BLangRemoteMethodCallAction, f Facts)
@@ -73,7 +74,7 @@ func lockCandidateRules() ruleSet {
 func lockTransferRules() ruleSet {
 	return ruleSet{
 		kind:          lockTransfer,
-		varRef:        lockTransferVarRef,
+		readVarRef:    lockTransferVarRef,
 		assignment:    lockAssignment,
 		destructuring: lockDestructuring,
 		returnStmt:    lockReturn,
@@ -89,9 +90,12 @@ func lockCallRules() ruleSet {
 	}
 }
 
-func (r ruleSet) applyVarRef(cx Context, ref *ast.BLangVarRef) {
+func (r ruleSet) applyVarRef(cx Context, ref *ast.BLangVarRef, read bool) {
 	if r.varRef != nil {
 		r.varRef(cx, ref)
+	}
+	if read && r.readVarRef != nil {
+		r.readVarRef(cx, ref)
 	}
 }
 
@@ -150,12 +154,14 @@ func (r ruleSet) applyReturnStmt(cx Context, ret *ast.BLangReturn, f Facts, hasE
 }
 
 // ApplyVarRef runs the active rules for a variable reference, innermost set
-// first.
-func ApplyVarRef(cx Context, ref *ast.BLangVarRef) {
+// first. read is false for a variable an assignment only writes: the whole
+// left-hand side of `=` or a variable of a destructuring pattern, to which
+// rules on values read from the variable do not apply.
+func ApplyVarRef(cx Context, ref *ast.BLangVarRef, read bool) {
 	rules := cx.rules()
 	common.Assert(func() bool { return activationConsistent(cx, rules) })
 	for _, rule := range slices.Backward(rules) {
-		rule.applyVarRef(cx, ref)
+		rule.applyVarRef(cx, ref, read)
 	}
 }
 
