@@ -535,7 +535,7 @@ func (q *queryLowering) groupingKeyStmts(
 			q.declareBinding(binding, pos)
 			stmts = append(stmts, createQueryBindingAssignment(binding, keyExpr, pos))
 			rowBindings = append(rowBindings, binding)
-			keyExpr = createQueryBindingVarRef(binding)
+			keyExpr = createVarRef(binding.varName, binding.symbol, binding.valueTy)
 		}
 		keyExprs = append(keyExprs, keyExpr)
 	}
@@ -705,7 +705,7 @@ func (q *queryLowering) prepareJoin(clause *ast.BLangJoinClause) (queryJoin, boo
 		return queryJoin{}, false
 	}
 	rhsExpr := walkExpression(cx, clause.OnClause.EqualsExpr).(ast.BLangExpression)
-	rowTuple := createQueryRowTupleExpr(nil, []ast.BLangExpression{createQueryBindingVarRef(binding), rhsExpr}, pos)
+	rowTuple := createQueryRowTupleExpr(nil, []ast.BLangExpression{createVarRef(binding.varName, binding.symbol, binding.valueTy), rhsExpr}, pos)
 	pushStmt, ok := q.pushStmt(rowsRef, rowTuple, pos)
 	if !ok {
 		return queryJoin{}, false
@@ -1066,17 +1066,13 @@ func queryListValueType(env semtypes.Env, elemTy semtypes.SemType, nonEmpty bool
 	return ld.Define(env, nil, semtypes.ListRest(elemTy))
 }
 
-func createQueryBindingVarRef(binding queryRowBinding) *ast.BLangVarRef {
-	return createVarRef(binding.varName, binding.symbol, binding.valueTy)
-}
-
 func createQueryBindingAssignment(
 	binding queryRowBinding,
 	expr ast.BLangActionOrExpression,
 	pos diagnostics.Location,
 ) *ast.BLangAssignment {
 	assign := &ast.BLangAssignment{
-		VarRef: createQueryBindingVarRef(binding),
+		VarRef: createVarRef(binding.varName, binding.symbol, binding.valueTy),
 		Expr:   expr,
 	}
 	setPositionIfMissing(assign, pos)
@@ -1216,7 +1212,7 @@ func createQueryRowTupleExpr(
 ) *ast.BLangListConstructorExpr {
 	exprs := make([]ast.BLangExpression, 0, len(bindings)+len(extraExprs))
 	for _, binding := range bindings {
-		exprs = append(exprs, createQueryBindingVarRef(binding))
+		exprs = append(exprs, createVarRef(binding.varName, binding.symbol, binding.valueTy))
 	}
 	exprs = append(exprs, extraExprs...)
 	return createQueryListExpr(exprs, pos)

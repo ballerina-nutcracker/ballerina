@@ -1,0 +1,239 @@
+{
+  "source": "",
+  "sources": {
+    "main.bal": "import ballerina/io;\nimport ballerina/time;\n\npublic function main() {\n    time:Utc instant = time:utcNow();\n    string unrelatedLocal = \"local\";\n    io:\n}\n"
+  },
+  "messages": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "initialized",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "textDocument/didOpen",
+      "params": {
+        "textDocument": {
+          "uri": "${root}/main.bal",
+          "languageId": "ballerina",
+          "version": 1,
+          "text": "import ballerina/io;\nimport ballerina/time;\n\npublic function main() {\n    time:Utc instant = time:utcNow();\n    string unrelatedLocal = \"local\";\n    io:\n}\n"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "$test/flush",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "textDocument/completion",
+      "params": {
+        "textDocument": {
+          "uri": "${root}/main.bal"
+        },
+        "position": {
+          "line": 6,
+          "character": 7
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "$test/flushRequests",
+      "params": {}
+    }
+  ],
+  "expected": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "capabilities": {
+          "textDocumentSync": {
+            "openClose": true,
+            "change": 2,
+            "save": true
+          },
+          "completionProvider": {
+            "triggerCharacters": [
+              ":",
+              "."
+            ]
+          },
+          "signatureHelpProvider": {
+            "triggerCharacters": [
+              "(",
+              ","
+            ]
+          }
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "textDocument/publishDiagnostics",
+      "params": {
+        "uri": "${root}/main.bal",
+        "diagnostics": [
+          {
+            "range": {
+              "start": {
+                "line": 6,
+                "character": 0
+              },
+              "end": {
+                "line": 7,
+                "character": 0
+              }
+            },
+            "severity": 1,
+            "code": "SYNTAX_ERROR",
+            "source": "ballerina",
+            "message": "invalid expression statement"
+          }
+        ]
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": [
+        {
+          "label": "createReadableChannel",
+          "kind": 3,
+          "detail": "isolated function([int:Unsigned8...]) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
+          "insertText": "createReadableChannel"
+        },
+        {
+          "label": "fileReadBlocksAsStream",
+          "kind": 3,
+          "detail": "isolated function(string, int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e",
+          "insertText": "fileReadBlocksAsStream"
+        },
+        {
+          "label": "fileReadBytes",
+          "kind": 3,
+          "detail": "isolated function(string) returns error|readonly\u0026[int:Unsigned8...]",
+          "insertText": "fileReadBytes"
+        },
+        {
+          "label": "fileReadJson",
+          "kind": 3,
+          "detail": "isolated function(string) returns nil|boolean|int|float|decimal|string|error|[json...]|{| json... |}",
+          "insertText": "fileReadJson"
+        },
+        {
+          "label": "fileReadLines",
+          "kind": 3,
+          "detail": "isolated function(string) returns error|[string...]",
+          "insertText": "fileReadLines"
+        },
+        {
+          "label": "fileReadLinesAsStream",
+          "kind": 3,
+          "detail": "isolated function(string) returns error|stream\u003cstring, nil|error\u003e",
+          "insertText": "fileReadLinesAsStream"
+        },
+        {
+          "label": "fileReadString",
+          "kind": 3,
+          "detail": "isolated function(string) returns string|error",
+          "insertText": "fileReadString"
+        },
+        {
+          "label": "fileReadXml",
+          "kind": 3,
+          "detail": "isolated function(string) returns error|xml",
+          "insertText": "fileReadXml"
+        },
+        {
+          "label": "fileWriteBlocksFromStream",
+          "kind": 3,
+          "detail": "isolated function(string, stream\u003c[int:Unsigned8...], nil|error\u003e, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteBlocksFromStream"
+        },
+        {
+          "label": "fileWriteBytes",
+          "kind": 3,
+          "detail": "isolated function(string, [int:Unsigned8...], \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteBytes"
+        },
+        {
+          "label": "fileWriteJson",
+          "kind": 3,
+          "detail": "isolated function(string, json) returns nil|error",
+          "insertText": "fileWriteJson"
+        },
+        {
+          "label": "fileWriteLines",
+          "kind": 3,
+          "detail": "isolated function(string, [string...], \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteLines"
+        },
+        {
+          "label": "fileWriteLinesFromStream",
+          "kind": 3,
+          "detail": "isolated function(string, stream\u003cstring, nil|error\u003e, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteLinesFromStream"
+        },
+        {
+          "label": "fileWriteString",
+          "kind": 3,
+          "detail": "isolated function(string, string, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteString"
+        },
+        {
+          "label": "fileWriteXml",
+          "kind": 3,
+          "detail": "isolated function(string, xml, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+          "insertText": "fileWriteXml"
+        },
+        {
+          "label": "fprint",
+          "kind": 3,
+          "detail": "isolated function(1|2, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+          "insertText": "fprint"
+        },
+        {
+          "label": "fprintln",
+          "kind": 3,
+          "detail": "isolated function(1|2, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+          "insertText": "fprintln"
+        },
+        {
+          "label": "openReadableFile",
+          "kind": 3,
+          "detail": "isolated function(string) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
+          "insertText": "openReadableFile"
+        },
+        {
+          "label": "openWritableFile",
+          "kind": 3,
+          "detail": "isolated function(string, \"APPEND\"|\"OVERWRITE\") returns error|object { isolated function attachFile(string, \"APPEND\"|\"OVERWRITE\") returns nil|error; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function write([int:Unsigned8...], int) returns int|error }",
+          "insertText": "openWritableFile"
+        },
+        {
+          "label": "print",
+          "kind": 3,
+          "detail": "isolated function(nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+          "insertText": "print"
+        },
+        {
+          "label": "println",
+          "kind": 3,
+          "detail": "isolated function(nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+          "insertText": "println"
+        }
+      ]
+    }
+  ]
+}
