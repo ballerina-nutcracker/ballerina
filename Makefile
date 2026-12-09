@@ -30,7 +30,7 @@ VET_MODULE_TARGETS := $(addprefix vet-module/,$(WORKSPACE_MODULES))
 LINT_MODULE_TARGETS := $(addprefix lint-module/,$(LINT_MODULES))
 TEST_RUNNER = .github/scripts/run_native_tests.py
 
-.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-symbol-keys lint-corpus-names lint-langlib-deps force test test-coverage test-race check update-testdata update-fixture release install-hooks \
+.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-symbol-keys lint-corpus-names lint-langlib-deps lint-repo-policy force test test-coverage test-race check update-testdata update-fixture release install-hooks \
 	test-wasm test-wasm-corpus-light test-wasm-corpus-integration benchmark-corpus
 
 force:
@@ -63,7 +63,7 @@ vet-module/%: force
 	@echo "Vetting $*"
 	@(cd "$*" && go vet ./...)
 
-lint: $(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow lint-symbol-keys lint-corpus-names lint-langlib-deps
+lint: $(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow lint-symbol-keys lint-corpus-names lint-langlib-deps lint-repo-policy
 
 lint-configs:
 	@$(PYTHON) .github/scripts/check_lint_configs.py
@@ -103,6 +103,10 @@ lint-symbol-keys:
 lint-langlib-deps:
 	@echo "Checking lang library dependencies"
 	@$(PYTHON) .github/scripts/check_langlib_deps.py
+
+lint-repo-policy:
+	@echo "Checking repository policies"
+	@$(PYTHON) .github/scripts/check_repo_policy.py
 
 lint-walks:
 	@echo "Checking AST walk purity"
