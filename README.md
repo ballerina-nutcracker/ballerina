@@ -31,7 +31,7 @@
 
 ## Architecture
 
-![Ballerina Nutcracker architecture: the bal CLI (new, run, pack, build, push, version) is the entry point. parser/ produces cst/; nodebuilder/ produces ast/. semantics/ resolves types; desugar/ and birgen/ lower to BIR. The runtime interprets BIR. Native stdlib uses extern calls; pure-Ballerina modules run as BIR. PAL is platform/pal; palnative is on the host OS and pal_wasm.go on the browser. The central cache is the on-disk default for dependency resolution; bal push writes the local repository.](doc/img/architecture.png)
+![Ballerina Nutcracker architecture: the bal CLI (new, add, run, test, build, pack, push, clean, version, start-language-server) is the entry point. parser/ produces cst/; nodebuilder/ produces ast/. semantics/ resolves symbols and types and analyzes the program; semtypes/, the type system, is shared by the compiler and the runtime; compiler plugins run next; desugar/ and birgen/ lower to BIR. The runtime interprets BIR. Native library functions use extern calls; pure-Ballerina modules run as BIR. PAL is platform/pal, with IO, FS, OS, Time, HTTP, Net, Signals and Config; palnative implements it on the host OS and pal_wasm.go in the browser. Dependencies resolve from the on-disk central cache or the local repository, which bal push writes.](doc/img/architecture.svg)
 
 Almost everything that ships in the `bal` binary is a Go package. The central cache, the local repository, the host OS, and the browser sit outside it. See [ARCHITECTURE.md](doc/guides/ARCHITECTURE.md) for how the diagram maps onto source directories.
 
