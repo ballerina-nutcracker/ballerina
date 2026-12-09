@@ -23,6 +23,7 @@ import (
 	"fmt"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
+	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
@@ -50,7 +51,7 @@ func tryLoadFrom(exe string) ([]*bir.BIRPackage, semtypes.Env, error) {
 		return nil, nil, fmt.Errorf("reading embedded payload section: %w", err)
 	}
 
-	pkgs, tyEnv, err := unmarshalPayload(payload)
+	pkgs, tyEnv, err := bircodec.UnmarshalProgram(payload)
 	if err != nil {
 		return nil, nil, fmt.Errorf("corrupt embedded program: %w", err)
 	}

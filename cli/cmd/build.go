@@ -24,6 +24,7 @@ import (
 	"os"
 	"path/filepath"
 
+	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/executable"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/nativeexec"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/splice"
@@ -385,7 +386,7 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 		stubPath = sp
 	}
 
-	payload, mErr := executable.MarshalPayload(birPkgs, tyEnv)
+	payload, mErr := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if mErr != nil {
 		return buildError("%w", mErr)
 	}

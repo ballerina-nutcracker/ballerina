@@ -24,17 +24,13 @@
 package executable
 
 import (
-	"encoding/binary"
 	"fmt"
-	"math"
 	"os"
 	"path/filepath"
 	goruntime "runtime"
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
-	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
-	balctx "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -181,77 +177,4 @@ func Run(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env) int {
 		return 1
 	}
 	return int(<-rt.ExitStatus)
-}
-
-// MarshalPayload serializes birPkgs into the payload format
-// cli/internal/splice's EmbedELF/EmbedPE/EmbedMachO all embed as-is:
-// [uint32 BE count]([uint32 BE len][BIR bytes])*.
-func MarshalPayload(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env) ([]byte, error) {
-	if len(birPkgs) == 0 {
-		return nil, fmt.Errorf("no BIR packages to embed")
-	}
-	// Format: [uint32 count] ([uint32 len] [BIR bytes])*
-	if len(birPkgs) > math.MaxUint32 {
-		return nil, fmt.Errorf("too many BIR packages: %d", len(birPkgs))
-	}
-	count := make([]byte, 4)
-	binary.BigEndian.PutUint32(count, uint32(len(birPkgs)))
-	buf := append([]byte(nil), count...)
-
-	for _, pkg := range birPkgs {
-		data, err := bircodec.Marshal(tyEnv, pkg)
-		if err != nil {
-			return nil, fmt.Errorf("serializing %s: %w", pkg.PackageID.PkgName.Value(), err)
-		}
-		if len(data) > math.MaxUint32 {
-			return nil, fmt.Errorf("serialized BIR package too large: %d bytes", len(data))
-		}
-		lenBytes := make([]byte, 4)
-		binary.BigEndian.PutUint32(lenBytes, uint32(len(data)))
-		buf = append(buf, lenBytes...)
-		buf = append(buf, data...)
-	}
-	return buf, nil
-}
-
-func unmarshalPayload(payload []byte) ([]*bir.BIRPackage, semtypes.Env, error) {
-	if len(payload) < 4 {
-		return nil, nil, fmt.Errorf("payload too short")
-	}
-
-	tyEnv := semtypes.CreateTypeEnv()
-	env := balctx.NewCompilerEnvironment(tyEnv, balctx.TraceOff)
-	ctx := balctx.NewCompilerContext(env)
-
-	count := int(binary.BigEndian.Uint32(payload[:4]))
-	if count == 0 {
-		return nil, nil, fmt.Errorf("payload contains no BIR packages")
-	}
-	if count > (len(payload)-4)/4 {
-		return nil, nil, fmt.Errorf("invalid package count %d", count)
-	}
-	pos := 4
-	pkgs := make([]*bir.BIRPackage, 0, count)
-
-	for i := range count {
-		if pos+4 > len(payload) {
-			return nil, nil, fmt.Errorf("truncated at package %d", i)
-		}
-		pkgLen := int(binary.BigEndian.Uint32(payload[pos : pos+4]))
-		pos += 4
-
-		if pos+pkgLen > len(payload) {
-			return nil, nil, fmt.Errorf("truncated BIR at package %d", i)
-		}
-		pkg, err := bircodec.Unmarshal(ctx, payload[pos:pos+pkgLen])
-		if err != nil {
-			return nil, nil, fmt.Errorf("deserializing package %d: %w", i, err)
-		}
-		pos += pkgLen
-		pkgs = append(pkgs, pkg)
-	}
-	if pos != len(payload) {
-		return nil, nil, fmt.Errorf("unexpected trailing payload data")
-	}
-	return pkgs, tyEnv, nil
 }
