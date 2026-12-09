@@ -32,6 +32,7 @@ type (
 		VariableDefinitionNode *BLangVariableDef
 		IsDeclaredWithVarFlag  bool
 	}
+	//shallow:allow marker struct
 	BLangFromClause struct {
 		// Match jBallerina, which accepts actions as from-clause collections.
 		bLangInputClauseBase[BLangActionOrExpression]
