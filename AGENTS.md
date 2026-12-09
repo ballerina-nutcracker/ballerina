@@ -54,7 +54,7 @@ Stages 5–8 then run concurrently across modules. After each of those stages, a
 ## Tests
 
 - Prefer corpus tests for behaviour reachable from Ballerina source. Use focused Go tests for infrastructure, failure injection, and external interface contracts that corpus tests cannot exercise. Do not add tests or guards for states the compiler/runtime guarantees are impossible.
-- Use the [manage-corpus-tests skill](.agents/skills/manage-corpus-tests/SKILL.md) as the authoritative source for corpus layout, naming, markers, golden regeneration, and validation.
+- Follow the [corpus README](corpus/README.md) when adding or changing corpus tests.
 
 Choose the corpus category that matches the behaviour:
 
