@@ -11,7 +11,7 @@ Follow [the coding-style guide](doc/guides/CODING_STYLE.md) when adding or editi
 
 ## Scripts
 
-- Use Python, shell, or a Windows script format (`.ps1`, `.bat`, or `.cmd`) for scripts; do not add JavaScript scripts
+- Use Python, shell, or a Windows script format (`.ps1`, `.bat`, or `.cmd`) for scripts
 - Prefer Python unless a script is expected to run only on Unix systems
 
 ## PAL (Platform Abstraction Layer)
