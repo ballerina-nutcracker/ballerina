@@ -37,6 +37,63 @@ class CheckDocLinksTest(unittest.TestCase):
             ["https://example.com/badge.svg", "https://example.com/ci"],
         )
 
+    def code_paths(self, content):
+        tracked = ["README.md", "runtime/runtime.go", "doc/lang/subset1.md", ".github/scripts/check.py"]
+        return check_doc_links.extract_code_paths([self.write("doc.md", content)], tracked)
+
+    def test_code_paths_are_extracted(self):
+        cases = {
+            "`runtime/gone.go`": "runtime/gone.go",
+            "`runtime/internal/`": "runtime/internal/",
+            "`.github/scripts/gone.py`": ".github/scripts/gone.py",
+            "`runtime/gone.go:12`": "runtime/gone.go",
+            "`runtime/gone.go:12-20`": "runtime/gone.go",
+            "[`runtime/gone.go`](x.md)": "runtime/gone.go",
+        }
+        for content, expected in cases.items():
+            with self.subTest(content=content):
+                self.assertEqual([link.target for link in self.code_paths(content)], [expected])
+
+    def test_ambiguous_code_is_not_a_path(self):
+        cases = [
+            "runtime/gone.go",
+            "`doc/lang/subset<N>.md`",
+            "`doc/lang/subset*.md`",
+            "`doc/lang/subset{1,2}.md`",
+            "`doc/lang/subset1..9/`",
+            "`runtime/...`",
+            "`./runtime/...`",
+            "`go run runtime/gone.go`",
+            "`runtime/debug`",
+            "`runtime/debug.Stack`",
+            "`github.com/org/repo/runtime/gone.go`",
+            "`native/gone.go`",
+            "`../runtime/gone.go`",
+            "```\n`runtime/gone.go`\n```",
+        ]
+        for content in cases:
+            with self.subTest(content=content):
+                self.assertEqual(self.code_paths(content), [])
+
+    def check_code_path(self, target):
+        link = check_doc_links.Link(self.write("doc.md", ""), 1, target)
+        return check_doc_links.check_code_paths([link])
+
+    def test_missing_code_path_is_an_error(self):
+        errors = self.check_code_path(".github/scripts/gone.py")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("doc.md:1: .github/scripts/gone.py: no such file", errors[0])
+
+    def test_code_path_resolves_from_root_or_document(self):
+        (Path(self.tmp.name) / "lib").mkdir()
+        self.write("lib/local.bal", "")
+        for target in [".github/scripts/check_doc_links.py", ".github/scripts/", "lib/local.bal"]:
+            with self.subTest(target=target):
+                self.assertEqual(self.check_code_path(target), [])
+
+    def test_git_ignored_code_path_is_not_an_error(self):
+        self.assertEqual(self.check_code_path("corpus/gone/target/"), [])
+
     def test_links_in_code_are_ignored(self):
         self.assertEqual(self.targets("`[a](x.md)` and `<https://example.com>`\n"), [])
 

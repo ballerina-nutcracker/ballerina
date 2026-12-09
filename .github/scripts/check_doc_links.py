@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-"""Validate links in the repository's Markdown files.
+"""Validate links and repository paths in the repository's Markdown files.
 
 Relative links must point to an existing file or directory, and a fragment on a
 link to a Markdown file must match one of its headings. External links must
 respond successfully, and a fragment on an external HTML page must match an
 element id or name on that page.
+
+An inline code span that is a repository path must name an existing file or
+directory, relative to the repository root or to the document. A span is a
+repository path only if it starts with a tracked top-level directory and ends
+with either a slash or the extension of some tracked file, optionally followed by
+a line number. Everything else is ignored, including:
+
+- placeholders and patterns, such as `doc/lang/subset<N>.md`, `lib/*.go` and `./corpus/...`
+- command lines and fenced code
+- names with neither a trailing slash nor an extension, such as `runtime/debug`,
+  which may be Go import paths
+- paths that git ignores, such as build outputs
 """
 from __future__ import annotations
 
@@ -28,7 +40,8 @@ FETCH_ATTEMPTS = 3
 FETCH_TIMEOUT_SECONDS = 30
 
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-INLINE_CODE_RE = re.compile(r"(`+).+?\1")
+INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
+CODE_PATH_RE = re.compile(r"((?:[\w.+-]+/)+(?:[\w.+-]*(\.\w+))?)(?::\d+(?:[:-]\d+)?)?")
 INLINE_LINK_RE = re.compile(
     r"!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*"
     r"(?:<([^<>\n]*)>|((?:[^()\s\\]|\\.|\([^()\s]*\))+))"
@@ -64,21 +77,26 @@ def main() -> int:
 
     files = [path.resolve() for path in args.files] or tracked_markdown_files()
     links = [link for path in files for link in extract_links(path)]
-    errors = check_local_links(links)
+    code_paths = extract_code_paths(files, tracked_files())
+    errors = check_local_links(links) + check_code_paths(code_paths)
     if not args.offline:
         errors += check_external_links(links)
 
     for error in sorted(errors):
         print(error, file=sys.stderr)
-    print(f"Checked {len(links)} links in {len(files)} files: {len(errors)} broken")
+    print(f"Checked {len(links)} links and {len(code_paths)} code paths in {len(files)} files: {len(errors)} broken")
     return 1 if errors else 0
 
 
 def tracked_markdown_files() -> list[Path]:
+    return [REPO_ROOT / name for name in tracked_files("*.md")]
+
+
+def tracked_files(*patterns: str) -> list[str]:
     output = subprocess.run(
-        ["git", "ls-files", "-z", "*.md"], cwd=REPO_ROOT, check=True, capture_output=True, text=True
+        ["git", "ls-files", "-z", *patterns], cwd=REPO_ROOT, check=True, capture_output=True, text=True
     ).stdout
-    return [REPO_ROOT / name for name in output.split("\0") if name]
+    return [name for name in output.split("\0") if name]
 
 
 def extract_links(path: Path) -> list[Link]:
@@ -125,6 +143,48 @@ def markdown_lines(path: Path) -> list[tuple[int, str]]:
 def closes_fence(fence: str, marker: re.Match[str]) -> bool:
     closing = marker.group(1)
     return closing[0] == fence[0] and len(closing) >= len(fence) and not marker.group(2).strip()
+
+
+def extract_code_paths(files: list[Path], tracked: list[str]) -> list[Link]:
+    directories = {name.partition("/")[0] for name in tracked if "/" in name}
+    extensions = {Path(name).suffix for name in tracked}
+    code_paths = []
+    for path in files:
+        for number, line in markdown_lines(path):
+            for _, code in INLINE_CODE_RE.findall(line):
+                match = CODE_PATH_RE.fullmatch(code)
+                if not match or ".." in code or code.partition("/")[0] not in directories:
+                    continue
+                if match.group(2) is None or match.group(2) in extensions:
+                    code_paths.append(Link(path, number, match.group(1)))
+    return code_paths
+
+
+def check_code_paths(code_paths: list[Link]) -> list[str]:
+    missing = [
+        link
+        for link in code_paths
+        if not (REPO_ROOT / link.target).exists() and not (link.source.parent / link.target).exists()
+    ]
+    ignored = git_ignored({link.target for link in missing})
+    return [
+        describe(link, "no such file or directory in the repository (write placeholders as <name>)")
+        for link in missing
+        if link.target not in ignored
+    ]
+
+
+def git_ignored(paths: set[str]) -> set[str]:
+    result = subprocess.run(
+        ["git", "check-ignore", "-z", "--stdin"],
+        cwd=REPO_ROOT,
+        input="\0".join(paths),
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode > 1:  # 1 means that no path is ignored
+        result.check_returncode()
+    return set(result.stdout.split("\0"))
 
 
 def check_local_links(links: list[Link]) -> list[str]:
