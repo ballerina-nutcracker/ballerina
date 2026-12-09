@@ -1,9 +1,9 @@
 # Task
 
-Convert the selected Java source into idiomatic Go **with minimal semantic drift**.
+Convert the selected Java source into idiomatic Go **with minimal semantic drift**. Follow the [coding-style guide](../../doc/guides/CODING_STYLE.md).
 
 - Map packages to directories and package names.
-- Map classes (including abstract) and their fields/methods to Go **interface** and **unexported implementation structs**.
+- Map classes and their fields/methods to Go **structs**, and abstract classes to an **interface** and an **unexported base struct**.
 - Preserve logic while adapting to Go naming, encapsulation and error handling.
 - Keep diffs focused: one Java file -> one Go file (small support code if strictly necessary).
 
@@ -20,8 +20,9 @@ Convert the selected Java source into idiomatic Go **with minimal semantic drift
 ## Package & File Mapping
 
 1. **One-to-one element mapping**
-   - **Files**: Map each Java source file `<Name>.java` to one go file, named `lowercase-with-dashes.go` (e.g., `FooBar.java` -> `foo-bar.go`). Be consistent within the package.
-   - **Classes/Interfaces**: For each Java class or interface, define a **Go interface** named after the Java type (exported) and an **unexported implementation struct**.
+   - **Files**: Map each Java source file `<Name>.java` to one go file, named `lowercase_with_underscores.go` (e.g., `FooBar.java` -> `foo_bar.go`).
+   - **Classes**: Map each Java class to a Go struct named after it, exported only if callers outside the package need it.
+   - **Interfaces**: Map a Java interface to a Go interface when it has several implementations or serves a real boundary; otherwise use the concrete struct.
    - **Methods**: Map each Java method to a Go method or function. For overloads, pick distinct names (e.g., `Advance`, `AdvanceN`).
 
 2. **Package structure**
@@ -30,24 +31,23 @@ Convert the selected Java source into idiomatic Go **with minimal semantic drift
 
 ## Types & Encapsulation
 
-### Classes -> Interface + Impl Struct
+### Classes -> Structs
 
-- Define an **interface** named exactly after the Java class, e.g. `Foo`.
-- Define a constructor `NewFoo(...) Foo` returning the interface.
-- Define an **unexported** struct `fooImpl` that implements the interface. Prefer composition/embedding for reuse.
+- Define a struct named after the Java class, e.g. `Foo`, and a constructor `NewFoo(...) *Foo`.
+- Prefer composition/embedding for reuse.
 
 ### Fields -> Struct Fields
 
 - Private/encapsulated state lives in unexported struct fields (e.g., `bar int`).
-- Provide getters/setters as interface methods only if the Java API requires them to be public. Avoid exporting fields directly unless they are immutable configuration.
+- Provide getters/setters only if the Java API requires them to be public. Avoid exporting fields directly unless they are immutable configuration.
 
 ### Constructors
 
 For each Java public constructor:
 
 ```go
-func NewFoo(params) Foo {
-    return &fooImpl{/* initialize fields */}
+func NewFoo(params) *Foo {
+    return &Foo{/* initialize fields */}
 }
 ```
 
@@ -68,13 +68,15 @@ type Foo interface {
 
 type fooBase struct {/* shared fields */}
 
-func (b fooBase) GetX() T { return b.x }
+func (b *fooBase) GetX() T { return b.x }
 
-type fooImpl struct {
+// one struct per concrete subclass
+type BarFoo struct {
     fooBase
 }
-func NewFoo(params) Foo {
-    return &fooImpl{
+
+func NewBarFoo(params) *BarFoo {
+    return &BarFoo{
         fooBase: fooBase{/* initialize shared fields */},
     }
 }
@@ -92,8 +94,8 @@ void advance(int n);
 Go:
 
 ```go
-func (r *readerImpl) Advance() {}
-func (r *readerImpl) AdvanceN(n int) {}
+func (r *Reader) Advance() {}
+func (r *Reader) AdvanceN(n int) {}
 ```
 
 ### Equality / Hashing
@@ -104,7 +106,7 @@ func (r *readerImpl) AdvanceN(n int) {}
 
     ```go
     type FooLookupKey struct { Bar int; Baz string }
-    func (f *fooImpl) FooLookupKey() FooLookupKey { return FooLookupKey{f.bar, f.baz} }
+    func (f *Foo) FooLookupKey() FooLookupKey { return FooLookupKey{f.bar, f.baz} }
     ```
 
 ## Naming & Comments
@@ -114,31 +116,14 @@ func (r *readerImpl) AdvanceN(n int) {}
 
 ## Error Handling
 
-- Always return `(T, error)` for fallible operations. Don't use `panic` for normal control flow.
+- Return `(T, error)` for fallible operations, and only when failure is possible. Don't use `panic` for normal control flow.
+- In compiler stages, report errors in the Ballerina source and broken invariants as diagnostics through the compiler context (`SemanticError`, `InternalError`, etc. in `context/context.go`). Lint forbids `panic` in the modules listed in `NO_PANIC` in `.github/scripts/check_lint_configs.py`.
 - Wrap lower-level errors with context using `fmt.Errorf("op: %w", err)` so callers can use `errors.Is/As`.
 - Match errors with `errors.Is` (sentinels) or `errors.As` (typed errors with additional context).
 
 ### Java exceptions -> Go typed errors
 
-- Define Java-specific exceptions as typed errors in `common/errors/errors.go` (package `errors`).
-
-```go
-package errors
-
-import "fmt"
-
-type IndexOutOfBoundsError struct {
-	index  int
-	length int
-}
-
-func (e IndexOutOfBoundsError) Error() string {
-	return fmt.Sprintf("Index %d out of bounds for length %d", e.index, e.length)
-}
-
-func (e IndexOutOfBoundsError) GetIndex() int  { return e.index }
-func (e IndexOutOfBoundsError) GetLength() int { return e.length }
-```
+- Define a typed error in the package that returns it, e.g. `projects/centralclient/errors.go`. `common/errors/errors.go` holds the shared `IndexOutOfBoundsError`.
 
 ## Generics
 
@@ -146,6 +131,6 @@ func (e IndexOutOfBoundsError) GetLength() int { return e.length }
 
 ## Guardrails & Non goals
 
-- **Do not** add file headers or license comments.
+- **Do not** copy the Java file header. Start each new Go file with the license header that `.githooks/commit-msg` checks.
 - **Do not** introduce new public APIs unless required by the Java surface.
-- **Do not** add comments unless the Java source has them.
+- **Do not** add comments the Java source lacks, unless the coding-style guide calls for them.
