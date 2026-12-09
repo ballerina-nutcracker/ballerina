@@ -52,7 +52,7 @@ Scan the jBallerina source for `import ballerina/<X>` statements.
 - For each `<X>` already present: read `lib/stdlibs/ballerina/<X>/0.0.1/go1.27/README.md` and note every row whose status is **Not Yet Supported**, **Partially Supported**, or **Cannot Support**, plus anything under **Notable Behavioural Changes**. If our in-scope features depend on any of those gaps or divergences, surface them in the plan (Step 4) under a **Dependency Limitations** section.
 - **Exception**: `ballerina/jballerina.java.arrays` will not get a Go equivalent. Plan to replace its uses with Go-native equivalents inside the `native/` layer.
 - **Cross-stdlib imports must be declared in `Dependencies.toml`** — see `templates/manifests.md` for the format and why missing entries cause `Unknown import: ballerina/<dep>` at runtime.
-- **Langlib imports need compiler wiring**: if the `.bal` source imports a langlib (`import ballerina/lang.<x>;`), that import only resolves through the `isLangImport` switch in `semantics/symbol_resolver.go` — check the langlib in question is wired there before assuming it works.
+- **Langlib imports need compiler wiring**: if the `.bal` source imports a langlib (`import ballerina/lang.<x>;`), that import resolves because the compiler loads the langlibs in the `bundledLangLibs` list in `projects/package_resolution.go` before other modules — check the langlib in question is listed there before assuming it works.
 
 Do not silently drop features because of a missing import or inherited dependency gap — always flag and confirm.
 
