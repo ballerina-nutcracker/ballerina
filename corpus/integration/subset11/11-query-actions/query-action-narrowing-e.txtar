@@ -1,13 +1,19 @@
 -- stdout --
 -- stderr --
-error[SEMANTIC_ERROR]: incompatible type: expected int, got int|string
-  --> query-action-narrowing-e.bal:25:17
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the enclosing loop
+  --> query-action-narrowing-e.bal:42:17
    |
-25 |         int y = x; // @error x is int|string after the do body assigns it
+42 |                 v = "c"; // @error continue carries the assignment to the next foreach iteration
    |                 ^
 
-error[SEMANTIC_ERROR]: incompatible type: expected int, got int|string
-  --> query-action-narrowing-e.bal:36:17
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the query action
+  --> query-action-narrowing-e.bal:23:13
    |
-36 |         int w = z; // @error z is int|string after the do body assigns it
+23 |             x = "a"; // @error x is narrowed outside the query action
+   |             ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the query action
+  --> query-action-narrowing-e.bal:31:17
+   |
+31 |                 z = "b"; // @error z is narrowed outside the query action
    |                 ^

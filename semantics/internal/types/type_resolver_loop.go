@@ -191,7 +191,7 @@ func validateLoopAssignments(t typeResolver, loopT *loopTypeResolver, bodyEffect
 		chains = append(chains, bodyEffect.binding)
 	}
 	chains = append(chains, loopT.continues...)
-	reportOutsideLoopAssignments(t, chains, loopEntry)
+	reportOutsideLoopAssignments(t, chains, loopEntry, "enclosing loop")
 }
 
 func (l *loopTypeResolver) resolutionContext() *typeResolutionContext {

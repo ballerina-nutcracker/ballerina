@@ -5716,6 +5716,7 @@ func resolveQueryAction(
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
 	queryChain = addCaptureGroup(queryChain, action.CaptureGroup())
+	actionEntry := queryChain
 	q := newQueryResolution(action.QueryClauseList)
 	queryChain, intermediateCompletionErrorTy, ok := resolveQueryIntermediateClauses(
 		t, queryChain, q, len(action.QueryClauseList),
@@ -5726,6 +5727,9 @@ func resolveQueryAction(
 	bodyEffect := resolveBlockStatements(t, queryChain, action.DoClause.Body.Stmts)
 	resultChain := chain
 	if !bodyEffect.nonCompletion {
+		// The body runs again for the next frame, so an assignment that survives
+		// its normal completion would invalidate a narrowing made before the action.
+		reportOutsideLoopAssignments(t, []*binding{bodyEffect.binding}, actionEntry, "query action")
 		resultChain = mergeChains(t, chain, bodyEffect.binding, semtypes.Union)
 	}
 	completionErrorTy := semtypes.Union(fromCompletionErrorTy, intermediateCompletionErrorTy)

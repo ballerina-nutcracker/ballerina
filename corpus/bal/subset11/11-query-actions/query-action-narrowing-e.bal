@@ -18,22 +18,30 @@ public function main() {
     int|string x = 1;
     if x is int {
         from int i in [1, 2] do {
-            if i == 1 {
-                x = "a";
-            }
+            int k = x;
+            _ = k + i;
+            x = "a"; // @error x is narrowed outside the query action
         };
-        int y = x; // @error x is int|string after the do body assigns it
-        _ = y;
     }
 
     int|string z = 1;
     if z is int {
-        error? result = from int i in [1] do {
-            z = "b";
-            _ = i;
+        error? result = from int i in [1, 2] do {
+            if i == 2 {
+                z = "b"; // @error z is narrowed outside the query action
+            }
         };
         boolean _ = result is ();
-        int w = z; // @error z is int|string after the do body assigns it
-        _ = w;
+    }
+
+    int|string v = 1;
+    if v is int {
+        foreach int n in [1, 2] {
+            from int i in [n] do {
+                _ = i;
+                v = "c"; // @error continue carries the assignment to the next foreach iteration
+                continue;
+            };
+        }
     }
 }

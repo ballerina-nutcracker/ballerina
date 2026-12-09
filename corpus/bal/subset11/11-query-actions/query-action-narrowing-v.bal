@@ -17,21 +17,6 @@
 import ballerina/io;
 
 public function main() {
-    int|string x = 1;
-    if x is int {
-        from int i in [1, 2] do {
-            if i == 2 {
-                x = "a";
-            }
-        };
-        io:println(x is string); // @output true
-        if x is int {
-            io:println(x + 1);
-        } else {
-            io:println(x); // @output a
-        }
-    }
-
     int|string y = 5;
     if y is int {
         from int i in [1] do {
@@ -39,4 +24,40 @@ public function main() {
         };
         io:println(y + 1); // @output 6
     }
+
+    io:println(assignThenReturn()); // @output a
+    io:println(assignThenBreak()); // @output b
+
+    int|string z = 1;
+    from int i in [1, 2] where z is int do {
+        io:println(z + i); // @output 2
+        z = "c";
+    };
+    io:println(z); // @output c
+}
+
+function assignThenReturn() returns int|string {
+    int|string x = 1;
+    if x is int {
+        from int i in [1, 2] do {
+            _ = i;
+            x = "a";
+            return x;
+        };
+    }
+    return x;
+}
+
+function assignThenBreak() returns int|string {
+    int|string x = 1;
+    foreach int n in [1, 2] {
+        if x is int {
+            from int i in [n] do {
+                _ = i;
+                x = "b";
+                break;
+            };
+        }
+    }
+    return x;
 }
