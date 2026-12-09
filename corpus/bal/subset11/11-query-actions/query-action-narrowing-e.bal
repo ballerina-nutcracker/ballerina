@@ -20,7 +20,7 @@ public function main() {
         from int i in [1, 2] do {
             int k = x;
             _ = k + i;
-            x = "a"; // @error x is narrowed outside the query action
+            x = "a"; // @error x is narrowed before the query action
         };
     }
 
@@ -28,11 +28,35 @@ public function main() {
     if z is int {
         error? result = from int i in [1, 2] do {
             if i == 2 {
-                z = "b"; // @error z is narrowed outside the query action
+                z = "b"; // @error z is narrowed before the query action
             }
         };
         boolean _ = result is ();
     }
+
+    int|string a = 1;
+    from int i in [1, 2] where a is int order by i do {
+        _ = a + i;
+        a = "d"; // @error order by does not run the where clause again for each frame
+    };
+
+    int|string b = 1;
+    from int i in [1, 2] where b is int from int j in [1, 2] do {
+        _ = b + i + j;
+        b = "e"; // @error the second from does not run the where clause again for each frame
+    };
+
+    int|string c = 1;
+    from int i in [1, 2] where c is int join int j in [1, 2] on i equals j do {
+        _ = c + i + j;
+        c = "f"; // @error join does not run the where clause again for each frame
+    };
+
+    int|string d = 1;
+    from int i in [1, 2] where d is int group by i do {
+        _ = d + i;
+        d = "g"; // @error group by does not run the where clause again for each frame
+    };
 
     int|string v = 1;
     if v is int {

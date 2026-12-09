@@ -118,7 +118,158 @@
           (simple-var-ref $desugar$4))
         (expression-stmt
           (invocation io println (
-            (simple-var-ref z)))))))
+            (simple-var-ref z))))
+        (var-def
+          (variable w (type
+            (union-type
+              (value-type int)
+              (value-type string))) (expr
+            (literal 1))))
+        (var-def
+          (variable $desugar$13 (expr
+            (numeric-literal 0))))
+        (var-def
+          (variable $desugar$8 (expr
+            (literal <nil>))))
+        (var-def
+          (variable i))
+        (var-def
+          (variable $desugar$9 (expr
+            (list-constructor-expr
+              (literal 1)
+              (literal 2)))))
+        (var-def
+          (variable $desugar$10 (expr
+            (invocation lang.array length (
+              (simple-var-ref $desugar$9))))))
+        (var-def
+          (variable j))
+        (var-def
+          (variable k))
+        (var-def
+          (variable $desugar$11 (expr
+            (literal 3))))
+        (if
+          (binary-expr <
+            (simple-var-ref $desugar$11)
+            (numeric-literal 0))
+          (block-stmt
+            (panic
+              (error-constructor-expr (
+                (literal limit cannot be negative))))) ())
+        (var-def
+          (variable $desugar$12 (expr
+            (numeric-literal 0))))
+        (if
+          (binary-expr &&
+            (binary-expr ==
+              (simple-var-ref $desugar$13)
+              (numeric-literal 0))
+            (binary-expr ==
+              (simple-var-ref $desugar$11)
+              (numeric-literal 0)))
+          (block-stmt
+            (assignment
+              (simple-var-ref $desugar$13)
+              (numeric-literal 1))) ())
+        (var-def
+          (variable $desugar$17 (expr
+            (numeric-literal 0))))
+        (while
+          (binary-expr &&
+            (binary-expr <
+              (simple-var-ref $desugar$17)
+              (simple-var-ref $desugar$10))
+            (binary-expr ==
+              (simple-var-ref $desugar$13)
+              (numeric-literal 0)))
+          (block-stmt
+            (assignment
+              (simple-var-ref i)
+              (index-based-access
+                (simple-var-ref $desugar$9)
+                (simple-var-ref $desugar$17)))
+            (var-def
+              (variable $desugar$14 (expr
+                (list-constructor-expr
+                  (literal 1)
+                  (literal 2)))))
+            (var-def
+              (variable $desugar$15 (expr
+                (invocation lang.array length (
+                  (simple-var-ref $desugar$14))))))
+            (var-def
+              (variable $desugar$16 (expr
+                (numeric-literal 0))))
+            (while
+              (binary-expr &&
+                (binary-expr <
+                  (simple-var-ref $desugar$16)
+                  (simple-var-ref $desugar$15))
+                (binary-expr ==
+                  (simple-var-ref $desugar$13)
+                  (numeric-literal 0)))
+              (block-stmt
+                (assignment
+                  (simple-var-ref j)
+                  (index-based-access
+                    (simple-var-ref $desugar$14)
+                    (simple-var-ref $desugar$16)))
+                (if
+                  (type-test-expr is
+                    (simple-var-ref w)
+                    (value-type int))
+                  (block-stmt
+                    (assignment
+                      (simple-var-ref k)
+                      (simple-var-ref w))
+                    (if
+                      (binary-expr <
+                        (simple-var-ref $desugar$12)
+                        (simple-var-ref $desugar$11))
+                      (block-stmt
+                        (assignment
+                          (simple-var-ref $desugar$12)
+                          (binary-expr +
+                            (simple-var-ref $desugar$12)
+                            (numeric-literal 1)))
+                        (expression-stmt
+                          (invocation io println (
+                            (binary-expr +
+                              (binary-expr +
+                                (simple-var-ref k)
+                                (simple-var-ref i))
+                              (simple-var-ref j)))))
+                        (assignment
+                          (simple-var-ref w)
+                          (literal d))
+                        (if
+                          (binary-expr &&
+                            (binary-expr ==
+                              (simple-var-ref $desugar$13)
+                              (numeric-literal 0))
+                            (binary-expr >=
+                              (simple-var-ref $desugar$12)
+                              (simple-var-ref $desugar$11)))
+                          (block-stmt
+                            (assignment
+                              (simple-var-ref $desugar$13)
+                              (numeric-literal 1))) ())) ())) ())
+                (assignment
+                  (simple-var-ref $desugar$16)
+                  (binary-expr +
+                    (simple-var-ref $desugar$16)
+                    (numeric-literal 1)))))
+            (assignment
+              (simple-var-ref $desugar$17)
+              (binary-expr +
+                (simple-var-ref $desugar$17)
+                (numeric-literal 1)))))
+        (expression-stmt
+          (simple-var-ref $desugar$8))
+        (expression-stmt
+          (invocation io println (
+            (simple-var-ref w)))))))
   (function assignThenReturn () (
     (union-type
       (value-type int)

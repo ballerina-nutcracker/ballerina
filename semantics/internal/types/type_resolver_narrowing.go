@@ -239,11 +239,11 @@ func unnarrowSymbolAt(t typeResolver, chain *binding, symbol model.SymbolRef, po
 }
 
 // reportOutsideLoopAssignments walks chains that flow back to the top of an
-// enclosing loop or query action (the body's natural completion and every
-// continue path) and emits a semantic error for each assignment-introduced
+// enclosing loop or query action do block (the body's natural completion and
+// every continue path) and emits a semantic error for each assignment-introduced
 // unnarrowing entry whose target is narrowed in the entry chain. The walk
 // stops at loopEntry: anything below it belongs to the surrounding scope.
-// construct names the repeating statement in the diagnostic.
+// construct names the repeating block in the diagnostic.
 func reportOutsideLoopAssignments(t typeResolver, chains []*binding, loopEntry *binding, construct string) {
 	for _, chain := range chains {
 		seen := make(map[model.SymbolRef]bool)

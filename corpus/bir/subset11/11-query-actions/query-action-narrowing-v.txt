@@ -53,7 +53,7 @@ main() -> nil{
     GOTO bb7;
   }
   bb7 {
-    PushScopeFrame 22
+    PushScopeFrame 66
     %0 = assignThenReturn() -> bb8;
   }
   bb8 {
@@ -122,6 +122,212 @@ main() -> nil{
     GOTO bb13;
   }
   bb19 {
+    %22 = ConstantLoad 1
+    w = %22;
+    %24 = ConstantLoad 0
+    $desugar$13 = %24;
+    %26 = ConstantLoad <nil>
+    $desugar$8 = %26;
+    %29 = ConstantLoad 1
+    %30 = ConstantLoad 2
+    %31 = ConstantLoad 2
+    %32 = newArray [int, int, never...][%31]{%29, %30}
+    $desugar$9 = %32;
+    %34 = length($desugar$9) -> bb20;
+  }
+  bb20 {
+    $desugar$10 = %34;
+    %38 = ConstantLoad 3
+    $desugar$11 = %38;
+    %41 = $desugar$11;
+    %42 = ConstantLoad 0
+    %43 = %42;
+    %40 = < %41 %43;
+    %40 ? bb21 : bb22;
+  }
+  bb21 {
+    PushScopeFrame 2
+    %0 = ConstantLoad limit cannot be negative
+    %1 = newError error(%0)
+    (2, %4) = %1;
+    PopScopeFrame
+    PopScopeFrame
+    panic %4;
+  }
+  bb22 {
+    %44 = ConstantLoad 0
+    $desugar$12 = %44;
+    %48 = $desugar$13;
+    %49 = ConstantLoad 0
+    %50 = %49;
+    %47 = == %48 %50;
+    %46 = %47;
+    %47 ? bb23 : bb24;
+  }
+  bb23 {
+    %52 = $desugar$11;
+    %53 = ConstantLoad 0
+    %54 = %53;
+    %51 = == %52 %54;
+    %46 = %51;
+    GOTO bb24;
+  }
+  bb24 {
+    %46 ? bb25 : bb26;
+  }
+  bb25 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (1, $desugar$13) = %0;
+    PopScopeFrame
+    GOTO bb26;
+  }
+  bb26 {
+    %55 = ConstantLoad 0
+    $desugar$17 = %55;
+    GOTO bb27;
+  }
+  bb27 {
+    %59 = $desugar$17;
+    %60 = $desugar$10;
+    %58 = < %59 %60;
+    %57 = %58;
+    %58 ? bb28 : bb29;
+  }
+  bb28 {
+    %62 = $desugar$13;
+    %63 = ConstantLoad 0
+    %64 = %63;
+    %61 = == %62 %64;
+    %57 = %61;
+    GOTO bb29;
+  }
+  bb29 {
+    %57 ? bb30 : bb31;
+  }
+  bb30 {
+    PushScopeFrame 22
+    %0 = (1, $desugar$9)[(1, $desugar$17)];
+    (1, i) = %0;
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 2
+    %4 = newArray [int, int, never...][%3]{%1, %2}
+    $desugar$14 = %4;
+    %6 = length($desugar$14) -> bb32;
+  }
+  bb31 {
+    %65 = println(w) -> bb47;
+  }
+  bb32 {
+    $desugar$15 = %6;
+    %8 = ConstantLoad 0
+    $desugar$16 = %8;
+    GOTO bb33;
+  }
+  bb33 {
+    %12 = $desugar$16;
+    %13 = $desugar$15;
+    %11 = < %12 %13;
+    %10 = %11;
+    %11 ? bb34 : bb35;
+  }
+  bb34 {
+    %15 = (1, $desugar$13);
+    %16 = ConstantLoad 0
+    %17 = %16;
+    %14 = == %15 %17;
+    %10 = %14;
+    GOTO bb35;
+  }
+  bb35 {
+    %10 ? bb36 : bb37;
+  }
+  bb36 {
+    PushScopeFrame 6
+    %0 = (1, $desugar$14)[(1, $desugar$16)];
+    (2, j) = %0;
+    %1 = (2, w) is int
+    %1 ? bb38 : bb46;
+  }
+  bb37 {
+    %19 = (1, $desugar$17);
+    %20 = ConstantLoad 1
+    %21 = %20;
+    %18 = + %19 %21;
+    (1, $desugar$17) = %18;
+    PopScopeFrame
+    GOTO bb27;
+  }
+  bb38 {
+    PushScopeFrame 3
+    (3, k) = (3, w);
+    %1 = (3, $desugar$12);
+    %2 = (3, $desugar$11);
+    %0 = < %1 %2;
+    %0 ? bb39 : bb45;
+  }
+  bb39 {
+    PushScopeFrame 21
+    %1 = (4, $desugar$12);
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %0 = + %1 %3;
+    (4, $desugar$12) = %0;
+    %6 = (4, k);
+    %7 = (4, i);
+    %5 = + %6 %7;
+    %8 = %5;
+    %9 = (4, j);
+    %4 = + %8 %9;
+    %10 = %4;
+    %11 = println(%10) -> bb40;
+  }
+  bb40 {
+    %12 = ConstantLoad d
+    (4, w) = %12;
+    %15 = (4, $desugar$13);
+    %16 = ConstantLoad 0
+    %17 = %16;
+    %14 = == %15 %17;
+    %13 = %14;
+    %14 ? bb41 : bb42;
+  }
+  bb41 {
+    %19 = (4, $desugar$12);
+    %20 = (4, $desugar$11);
+    %18 = >= %19 %20;
+    %13 = %18;
+    GOTO bb42;
+  }
+  bb42 {
+    %13 ? bb43 : bb44;
+  }
+  bb43 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 1
+    (5, $desugar$13) = %0;
+    PopScopeFrame
+    GOTO bb44;
+  }
+  bb44 {
+    PopScopeFrame
+    GOTO bb45;
+  }
+  bb45 {
+    PopScopeFrame
+    GOTO bb46;
+  }
+  bb46 {
+    %3 = (1, $desugar$16);
+    %4 = ConstantLoad 1
+    %5 = %4;
+    %2 = + %3 %5;
+    (1, $desugar$16) = %2;
+    PopScopeFrame
+    GOTO bb33;
+  }
+  bb47 {
     PopScopeFrame
     return;
   }

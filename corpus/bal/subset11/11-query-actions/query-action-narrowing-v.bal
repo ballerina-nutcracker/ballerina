@@ -34,6 +34,13 @@ public function main() {
         z = "c";
     };
     io:println(z); // @output c
+
+    int|string w = 1;
+    from int i in [1, 2] from int j in [1, 2] where w is int let int k = w limit 3 do {
+        io:println(k + i + j); // @output 3
+        w = "d";
+    };
+    io:println(w); // @output d
 }
 
 function assignThenReturn() returns int|string {

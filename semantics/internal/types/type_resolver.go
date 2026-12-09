@@ -5567,6 +5567,10 @@ type queryResolution struct {
 	clauses []ast.BLangNode
 	// nonGroupingKeys holds, per group by clause, the names of the query variables the clause aggregated.
 	nonGroupingKeys map[*ast.BLangGroupByClause]*balCommon.OrderedSet[string]
+	// frameSource is the chain after the last from, join, group by or order by clause resolved so
+	// far. Such a clause emits several frames, or reordered frames, for one run of the clauses
+	// before it, so an earlier where clause is not evaluated again for each frame it emits.
+	frameSource *binding
 }
 
 func newQueryResolution(clauses []ast.BLangNode) *queryResolution {
@@ -5716,8 +5720,8 @@ func resolveQueryAction(
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
 	queryChain = addCaptureGroup(queryChain, action.CaptureGroup())
-	actionEntry := queryChain
 	q := newQueryResolution(action.QueryClauseList)
+	q.frameSource = queryChain
 	queryChain, intermediateCompletionErrorTy, ok := resolveQueryIntermediateClauses(
 		t, queryChain, q, len(action.QueryClauseList),
 	)
@@ -5727,9 +5731,10 @@ func resolveQueryAction(
 	bodyEffect := resolveBlockStatements(t, queryChain, action.DoClause.Body.Stmts)
 	resultChain := chain
 	if !bodyEffect.nonCompletion {
-		// The body runs again for the next frame, so an assignment that survives
-		// its normal completion would invalidate a narrowing made before the action.
-		reportOutsideLoopAssignments(t, []*binding{bodyEffect.binding}, actionEntry, "query action")
+		// The body runs again for the next frame without evaluating anything before
+		// the last frame source, so an assignment that survives its normal completion
+		// would invalidate a narrowing made up to that point.
+		reportOutsideLoopAssignments(t, []*binding{bodyEffect.binding}, q.frameSource, "do block")
 		resultChain = mergeChains(t, chain, bodyEffect.binding, semtypes.Union)
 	}
 	completionErrorTy := semtypes.Union(fromCompletionErrorTy, intermediateCompletionErrorTy)
@@ -6076,6 +6081,7 @@ func resolveQueryIntermediateClauses(
 				return currentChain, semtypes.SemType{}, false
 			}
 			completionErrorTy = semtypes.Union(completionErrorTy, clauseCompletionErrorTy)
+			q.frameSource = currentChain
 		case *ast.BLangJoinClause:
 			collectionResult, ok := resolveActionOrExpression(t, currentChain, clause.Collection, semtypes.SemType{})
 			if !ok {
@@ -6137,6 +6143,7 @@ func resolveQueryIntermediateClauses(
 				t.semanticError(common.FormatIncompatibleTypeMessage(t.typeContext(), rhsTy, lhsTy), clause.OnClause.EqualsExpr.GetPosition())
 				return currentChain, semtypes.SemType{}, false
 			}
+			q.frameSource = currentChain
 		case *ast.BLangLetClause:
 			for i := range clause.LetVarDeclarations {
 				varDef := &clause.LetVarDeclarations[i]
@@ -6191,6 +6198,7 @@ func resolveQueryIntermediateClauses(
 			if !ok {
 				return currentChain, semtypes.SemType{}, false
 			}
+			q.frameSource = currentChain
 		case *ast.BLangLimitClause:
 			limitResult, ok := resolveActionOrExpression(t, currentChain, clause.Expression, semtypes.Int)
 			if !ok {
@@ -6218,6 +6226,7 @@ func resolveQueryIntermediateClauses(
 					return currentChain, semtypes.SemType{}, false
 				}
 			}
+			q.frameSource = currentChain
 		default:
 			t.unimplemented("only from + join + let + where + group by + order by + limit clauses are supported as intermediate query clauses", clause.GetPosition())
 			return currentChain, semtypes.SemType{}, false
