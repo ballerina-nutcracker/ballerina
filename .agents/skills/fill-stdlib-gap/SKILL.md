@@ -78,7 +78,7 @@ You are editing existing files, **not** creating new ones. In particular:
 - **Do not** modify `lib/rt/libs.go` — the blank import is already there.
 - **Do not** modify `test_util/testphases/phases.go` — the `builtinStdlibs` entry is already there.
 - **Exception — `Dependencies.toml`**: if the gap being filled adds a new `import ballerina/<dep>;` to the `.bal` source that was not there before, you **must** declare the dependency in `Dependencies.toml` — format and rationale in `../add-stdlib-support/templates/manifests.md` (missing entries cause `Unknown import: ballerina/<dep>` at runtime). Also verify `<dep>` appears before this package in the `builtinStdlibs` list in `test_util/testphases/phases.go` (it almost certainly already does).
-- **Langlib imports**: if the gap adds an `import ballerina/lang.<x>;`, that import only resolves through the `isLangImport` switch in `semantics/symbol_resolver.go` — check the langlib is wired there.
+- **Langlib imports**: if the gap adds an `import ballerina/lang.<x>;`, that import resolves because the compiler loads the langlibs in the `bundledLangLibs` list in `projects/package_resolution.go` before other modules — check the langlib is listed there.
 
 What you *do* edit:
 
