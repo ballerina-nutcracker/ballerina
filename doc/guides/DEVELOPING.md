@@ -92,24 +92,17 @@ python3 .github/scripts/run_native_tests.py --race
 
 ### Corpus tests
 
-Most interpreter behavior is validated with **corpus tests** rather than hand-written unit tests: `.bal` fixtures under [`corpus/bal/`](../../corpus/bal/) are compiled and interpreted end to end and checked against golden output.
+Most interpreter behavior is validated with **corpus tests**: Ballerina fixtures compiled and run end to end and checked against golden output. See the [corpus README](../../corpus/README.md) for where fixtures go, how to name and mark them, and how to update the goldens of one fixture with `make update-fixture`.
 
-| Suffix | Meaning |
-| --- | --- |
-| `*-v.bal` | Valid — runs end to end; expected output marked with `// @output` |
-| `*-e.bal` | Compile error — expected error lines marked with `// @error` |
-| `*-p.bal` | Runtime panic — first panicking line marked with `// @panic` |
-| `*-f{v,e,p}.bal` | Valid in principle, intentionally unsupported for now — must raise an *unimplemented* error at each marked line |
-
-Prefer adding a corpus test over a unit test when validating interpreter behavior. See the [manage-corpus-tests skill](../../.agents/skills/manage-corpus-tests/SKILL.md) for the full layout and conventions.
-
-Refresh golden output after an intentional change:
+After an intentional change that affects many fixtures, refresh all of their goldens:
 
 ```bash
-go test ./nodebuilder ./semantics/internal/cfg ./desugar ./birgen ./corpus ./corpus/extern ./ls/corpus -update
+go test ./nodebuilder ./semantics/internal/cfg ./desugar ./birgen ./corpus -update
 ```
 
-These are the packages whose tests compare against golden output and register the `-update` flag to refresh it: `nodebuilder` (`corpus/ast`), `semantics/internal/cfg` (`corpus/cfg`), `desugar` (`corpus/desugared`), `birgen` (`corpus/bir`), `corpus` (end-to-end `.txtar` goldens such as `corpus/integration` and `corpus/recovery`), `corpus/extern` (`.txtar` goldens under `corpus/extern/testdata/expected`) and `ls/corpus` (JSON language-server transcripts). Some of these tests (for example `nodebuilder` and `birgen`) report a failure for every golden they write, so the command can exit nonzero even when the refresh succeeded; rerun the same packages without `-update` to confirm nothing still fails. Afterward, review `git diff` and revert any drift in goldens you did not mean to change, and check `git status --short` for newly created goldens, which `git diff` does not show. `corpus/package-resolution` is deliberately left out of the command above: its tests check fixed fixtures rather than golden output, so it doesn't register `-update` — folding it in via a recursive `./corpus/...` would fail with `flag provided but not defined: -update`. Running `-update` against `./...` fails the same way for every other package that doesn't register it (a few unrelated packages, like `projects/centralclient`, do register their own `-update` flag for different fixtures, but that doesn't change which packages participate in golden-output refresh).
+Some of these tests fail whenever they write a golden, so rerun the command without `-update` to check the result. Then review `git diff` and `git status --short`, and revert any change you did not intend.
+
+`make update-testdata` also refreshes the goldens outside these packages, such as those of `corpus/extern` and `ls/corpus`. It ignores all failures, including those of packages that have no `-update` flag.
 
 ### Benchmarks
 
