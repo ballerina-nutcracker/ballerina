@@ -1,28 +1,27 @@
 <!--
-PR title must follow Conventional Commits format: type(scope): subject
-Scope is optional and subject must start with a lowercase letter.
-
-Examples:
-  feat(cli): add recovered AST dump
-  fix(ast): recover missing identifier nodes
-  docs: update contributor guide
-  chore(deps): bump golang.org/x/tools
-
-See CONTRIBUTING.md for the full commit message guidelines.
+PR title: <type>(<optional scope>): <description>, for example "fix(ast): recover missing identifier nodes".
+See CONTRIBUTING.md for the rules. Remove sections that do not apply.
 -->
 
-## Purpose
-> Briefly describe the problem or need driving this PR and how it resolves the issue. Include links to related issues if applicable.
+- Closes #<issue>
 
-Fixes #<Issue Number>
+## Goals
+<!-- One sentence on why the change exists, then what it does. -->
 
-## Approach
-> Summarize the solution and implementation details.
+## Non goals
+<!-- What the change leaves out on purpose, with issue links. -->
 
-## Checklist
-- [ ] Read the [Contributing Guide](https://github.com/ballerina-nutcracker/ballerina/blob/main/CONTRIBUTING.md)
-- [ ] Added or updated [corpus tests](https://github.com/ballerina-nutcracker/ballerina/tree/main/corpus)
-- [ ] Updated `doc/lang/subset<N>.md` for compiler language features or fixes
+## Design
+<!-- An outline of the call trees, types or APIs that change, and any decision a reviewer would not guess. -->
 
-## Remarks
-> Add any additional context, known issues, or TODOs related to this PR.
+## Blast radius
+<!-- Public API changes by package, whether only internals are affected, and what users will notice. -->
+
+## Foot guns
+<!-- Inputs or usage that could fail or give wrong results, and known limitations left for later. -->
+
+## Tests
+<!-- Tests added, and why any existing test changed. -->
+
+## For human review
+<!-- Decisions, spec deviations and trade-offs the reviewer should confirm. -->
