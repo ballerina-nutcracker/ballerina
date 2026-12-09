@@ -31,6 +31,8 @@ jobs:
         run: go test ./compiler-tools/funcusage
       - name: Test shallow declaration checker
         run: go test ./compiler-tools/shallow/...
+      - name: Test symbol map key checker
+        run: go test ./compiler-tools/symbolkey/...
       - name: Run linters
         env:
           CORPUS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

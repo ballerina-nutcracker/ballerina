@@ -20,7 +20,6 @@ Follow [the coding-style guide](doc/guides/CODING_STYLE.md) when adding or editi
 
 ## Symbols
 
-- IMPORTANT: never store `model.Symbol` as the key in a map, always use a `model.SymbolRef`
 - Don't call operations on symbols directly instead call them via compiler context
 
 ## Interpreter stages
