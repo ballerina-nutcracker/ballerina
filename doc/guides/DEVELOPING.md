@@ -35,7 +35,7 @@ A debug build's `bal run` also accepts `--trace[=<path>]`, which writes frontend
 E.g., visualize a CFG:
 
 ```bash
-./bal run --dump-cfg --format dot corpus/bal/subset1/01-boolean/equal1-v.bal | dot -Tpng -o cfg.png
+./bal run --dump-cfg --format dot corpus/bal/subset1/01-boolean/equal1-v.bal 2>&1 >/dev/null | sed -n '/^digraph/,/^}/p' | dot -Tpng -o cfg.png
 ```
 
 ## Profiling

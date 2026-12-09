@@ -6,10 +6,10 @@ This script generates visualizations of Control Flow Graphs (CFGs) from Ballerin
 It orchestrates the Ballerina interpreter (to generate DOT format) and Graphviz (to render images).
 
 Usage:
-    python3 cfgviz.py <source-file.bal> [options]
-    python3 cfgviz.py corpus/bal/subset1/01-loop/while2-v.bal
-    python3 cfgviz.py myfile.bal -f svg -o output.svg
-    python3 cfgviz.py myfile.bal --no-open
+    python3 compiler-tools/cfgviz/cfgviz.py <source-file.bal> [options]
+    python3 compiler-tools/cfgviz/cfgviz.py corpus/bal/subset1/01-loop/while2-v.bal
+    python3 compiler-tools/cfgviz/cfgviz.py myfile.bal -f svg -o output.svg
+    python3 compiler-tools/cfgviz/cfgviz.py myfile.bal --no-open
 
 Requirements:
     - Graphviz (dot command) must be installed
@@ -23,6 +23,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# Written to stderr around each module's graph; see projects/module_context.go.
+BEGIN_MARKER = "==================BEGIN CFG==================\n"
+END_MARKER = "===================END CFG===================\n"
 
 
 def check_graphviz():
@@ -71,7 +75,7 @@ def run_interpreter(project_root, source_file):
     Run the Ballerina interpreter with --dump-cfg --format=dot.
 
     Returns:
-        tuple: (stdout, stderr, returncode)
+        str: the interpreter's stderr, which carries the CFG dump
     """
     # Convert source file to absolute path
     source_path = Path(source_file).resolve()
@@ -95,60 +99,39 @@ def run_interpreter(project_root, source_file):
 
     try:
         result = subprocess.run(cmd, cwd=project_root, capture_output=True, text=True)
-        return result.stdout, result.stderr, result.returncode
+        return result.stderr
     except Exception as e:
         print(f"Error running interpreter: {e}", file=sys.stderr)
         sys.exit(1)
 
 
-def extract_dot_content(stdout, stderr):
+def extract_dot_content(stderr):
     """
-    Extract DOT content from interpreter output.
+    Split the interpreter's stderr into the CFG graph and everything else.
 
-    The DOT content is in stdout, between BEGIN CFG and END CFG markers in stderr.
-    We need to check if the CFG was generated (markers present in stderr).
-    The program output may also be in stdout after the DOT content, so we need
-    to extract only the DOT graph part.
+    Exits with an error unless exactly one module was dumped. Dumps do not name
+    their module, and modules compiled concurrently can interleave their markers,
+    so the graphs of a multi-module package cannot be told apart.
 
     Returns:
-        str: DOT content, or None if not found
+        tuple: (DOT content, remaining stderr)
     """
-    # Check if CFG was generated (look for markers in stderr)
-    if "BEGIN CFG" not in stderr or "END CFG" not in stderr:
+    dump_count = stderr.count(BEGIN_MARKER)
+    if dump_count == 0:
+        print(stderr, file=sys.stderr)
         print("Error: No CFG output found in interpreter output", file=sys.stderr)
-        return None
+        sys.exit(1)
+    if dump_count > 1:
+        print(
+            f"Error: Found CFGs for {dump_count} modules; "
+            "only single-module programs are supported",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
-    # DOT content is in stdout, but program output may also be there
-    # Extract from "digraph CFG {" to the closing "}"
-    stdout = stdout.strip()
-
-    if not stdout or not stdout.startswith("digraph"):
-        print("Error: Invalid DOT content in stdout", file=sys.stderr)
-        print(f"stdout preview: {stdout[:200]}", file=sys.stderr)
-        return None
-
-    # Find the DOT graph boundaries
-    # Count braces to find the matching closing brace
-    brace_count = 0
-    in_graph = False
-    end_pos = 0
-
-    for i, char in enumerate(stdout):
-        if char == "{":
-            brace_count += 1
-            in_graph = True
-        elif char == "}":
-            brace_count -= 1
-            if in_graph and brace_count == 0:
-                end_pos = i + 1
-                break
-
-    if end_pos == 0:
-        print("Error: Could not find complete DOT graph", file=sys.stderr)
-        return None
-
-    dot_content = stdout[:end_pos].strip()
-    return dot_content
+    before, _, rest = stderr.partition(BEGIN_MARKER)
+    dot_content, _, after = rest.partition(END_MARKER)
+    return dot_content, before + after
 
 
 def render_dot(dot_content, output_file, output_format):
@@ -251,19 +234,11 @@ Examples:
         source_path = Path(args.source_file)
         output_file = source_path.parent / f"{source_path.stem}.cfg.{args.format}"
 
-    # Run interpreter
-    stdout, stderr, returncode = run_interpreter(project_root, args.source_file)
-
-    # Print stderr (compiler messages)
-    if stderr:
-        print(stderr, file=sys.stderr)
-
-    # Extract DOT content (proceed even if interpreter had errors)
-    dot_content = extract_dot_content(stdout, stderr)
-
-    if not dot_content:
-        print("Error: Could not extract DOT content", file=sys.stderr)
-        sys.exit(1)
+    # The CFG is dumped before the program runs, so a failed run can still have one
+    stderr = run_interpreter(project_root, args.source_file)
+    dot_content, messages = extract_dot_content(stderr)
+    if messages.strip():
+        print(messages.strip(), file=sys.stderr)
 
     # Render to image
     render_dot(dot_content, output_file, args.format)
