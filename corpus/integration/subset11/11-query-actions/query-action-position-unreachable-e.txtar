@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Unreachable code
+  --> query-action-position-unreachable-e.bal:22:9
+   |
+22 |         io:println("unreachable"); // @error unreachable code
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: Unreachable code
+  --> query-action-position-unreachable-e.bal:33:9
+   |
+33 |         io:println("unreachable"); // @error unreachable code
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^

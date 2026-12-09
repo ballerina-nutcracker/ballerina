@@ -391,15 +391,13 @@ func (analyzer *functionControlFlowAnalyzer) addNode(bb bbRef, node ast.Node) {
 
 // analyzeStatement dispatches to the appropriate handler based on statement type
 func (analyzer *functionControlFlowAnalyzer) analyzeStatement(curBB bbRef, stmt ast.StatementNode) stmtEffect {
-	if action := queryActionInStatement(stmt); action != nil {
-		curBB = analyzer.analyzeQueryAction(curBB, action)
-	}
 	switch s := stmt.(type) {
 	case *ast.BLangReturn:
-		return analyzer.analyzeReturn(curBB, s)
+		return analyzer.analyzeReturn(analyzer.analyzeQueryActionsIn(curBB, s), s)
 	case *ast.BLangPanic:
-		return analyzer.analyzePanic(curBB, s)
+		return analyzer.analyzePanic(analyzer.analyzeQueryActionsIn(curBB, s), s)
 	case *ast.BLangExpressionStmt:
+		curBB = analyzer.analyzeQueryActionsIn(curBB, s)
 		analyzer.addNode(curBB, stmt)
 		if expr, ok := s.Expr.(ast.BLangExpression); ok && alwaysTerminatesViaCheck(analyzer.tyCtx, expr) {
 			analyzer.bbs[curBB].panics = isCheckPanic(expr)
@@ -415,7 +413,7 @@ func (analyzer *functionControlFlowAnalyzer) analyzeStatement(curBB bbRef, stmt 
 	case *ast.BLangWhile:
 		return analyzer.analyzeWhile(curBB, s)
 	case *ast.BLangForeach:
-		return analyzer.analyzeForeach(curBB, s)
+		return analyzer.analyzeForeach(analyzer.analyzeQueryActionsIn(curBB, s.Collection), s)
 	// These should be handled while handling while statement
 	case *ast.BLangBreak:
 		analyzer.addNode(curBB, stmt)
@@ -436,109 +434,67 @@ func (analyzer *functionControlFlowAnalyzer) analyzeStatement(curBB bbRef, stmt 
 		analyzer.addEdge(curBB, loopData.loopHead)
 		return terminatedEffect()
 	case *ast.BLangMatchStatement:
-		return analyzer.analyzeMatch(curBB, s)
+		return analyzer.analyzeMatch(analyzer.analyzeQueryActionsIn(curBB, s.Expr), s)
 	default:
 		// For unimplemented statement types, just add to current block and continue
+		curBB = analyzer.analyzeQueryActionsIn(curBB, stmt.(ast.BLangNode))
 		analyzer.addNode(curBB, stmt)
 		return continueEffect(curBB)
 	}
 }
 
-// queryActionInStatement returns the query action a statement evaluates: an action statement,
-// the initializer of a variable definition, the value of an assignment or a return value,
-// possibly under check, checkpanic or trap. Actions take no other position in a statement.
-func queryActionInStatement(stmt ast.StatementNode) *ast.BLangQueryAction {
-	var expr ast.BLangActionOrExpression
-	switch s := stmt.(type) {
-	case *ast.BLangExpressionStmt:
-		expr = s.Expr
-	case *ast.BLangVariableDef:
-		expr = s.Var.Expr
-	case *ast.BLangAssignment:
-		expr = s.Expr
-	case *ast.BLangReturn:
-		expr = s.Expr
-	default:
-		return nil
+// analyzeQueryActionsIn adds the graph of each query action that evaluating node runs, in
+// source order, and returns the block in which the rest of node is evaluated. A query action
+// can sit anywhere an action can, and inside the clauses of a query in any of those places.
+// The parser rejects actions in if and while conditions and in expression function bodies.
+func (analyzer *functionControlFlowAnalyzer) analyzeQueryActionsIn(curBB bbRef, node ast.BLangNode) bbRef {
+	collector := queryActionCollector{}
+	ast.Walk(&collector, node)
+	for _, action := range collector.actions {
+		curBB = analyzer.analyzeQueryAction(curBB, action)
 	}
-	for {
-		switch e := expr.(type) {
-		case *ast.BLangQueryAction:
-			return e
-		case *ast.BLangCheckedExpr:
-			expr = e.Expr
-		case *ast.BLangCheckPanickedExpr:
-			expr = e.Expr
-		case *ast.BLangTrapExpr:
-			expr = e.Expr
-		case *ast.BLangAlternateWaitAction,
-			*ast.BLangAlternateWorkerReceive,
-			*ast.BLangAnnotAccessExpr,
-			*ast.BLangArrowFunction,
-			*ast.BLangBadExprOrAction,
-			*ast.BLangBinaryExpr,
-			*ast.BLangClientResourceAccessAction,
-			*ast.BLangCommitExpr,
-			*ast.BLangConstRef,
-			*ast.BLangDefaultArg,
-			*ast.BLangErrorConstructorExpr,
-			*ast.BLangFieldBaseAccess,
-			*ast.BLangGroupExpr,
-			*ast.BLangIndexBasedAccess,
-			*ast.BLangInferredTypedescDefault,
-			*ast.BLangInvocation,
-			*ast.BLangLambdaFunction,
-			*ast.BLangListConstructorExpr,
-			*ast.BLangLiteral,
-			*ast.BLangMappingConstructorExpr,
-			*ast.BLangMultipleWaitAction,
-			*ast.BLangNamedArgsExpression,
-			*ast.BLangNewExpression,
-			*ast.BLangNilConditionalExpr,
-			*ast.BLangNumericLiteral,
-			*ast.BLangQueryExpr,
-			*ast.BLangRemoteMethodCallAction,
-			*ast.BLangSingleWaitAction,
-			*ast.BLangStartAction,
-			*ast.BLangTemplateExpr,
-			*ast.BLangTernaryExpr,
-			*ast.BLangTypeConversionExpr,
-			*ast.BLangTypeTestExpr,
-			*ast.BLangTypedescExpr,
-			*ast.BLangUnaryExpr,
-			*ast.BLangVarRef,
-			*ast.BLangWildCardBindingPattern,
-			*ast.BLangWorkerReceive,
-			*ast.BLangXMLCommentLiteral,
-			*ast.BLangXMLElementLiteral,
-			*ast.BLangXMLFilterExpression,
-			*ast.BLangXMLPILiteral,
-			*ast.BLangXMLSequenceLiteral,
-			*ast.BLangXMLStepExpression,
-			*ast.BLangXMLTemplateExpr,
-			*ast.BLangXMLTextLiteral,
-			*ast.AbstractExpression:
-			return nil
-		default:
-			return nil
-		}
+	return curBB
+}
+
+// queryActionCollector collects the outermost query actions under a node. Nested blocks and
+// anonymous functions are skipped: their statements get graph nodes of their own.
+type queryActionCollector struct {
+	actions []*ast.BLangQueryAction
+}
+
+var _ ast.Visitor = &queryActionCollector{}
+
+func (c *queryActionCollector) Visit(node ast.BLangNode) ast.Visitor {
+	switch n := node.(type) {
+	case *ast.BLangQueryAction:
+		c.actions = append(c.actions, n)
+		return nil
+	case *ast.BLangBlockStmt, *ast.BLangLambdaFunction:
+		return nil
+	default:
+		return c
 	}
 }
 
-// analyzeQueryAction models a query action like a foreach: the clauses form the header block,
+func (c *queryActionCollector) VisitTypeData(*ast.TypeData) ast.Visitor { return c }
+
+// analyzeQueryAction models a query action like a foreach: the clauses form the header,
 // the do body is the loop body with a back edge to the header, and the enclosing statement
-// continues in the exit block. break and continue in the body target the enclosing loop, so
-// the action is not pushed on the loop stack.
+// continues in the exit block. A query action nested in a clause runs as part of the header.
+// break and continue in the body target the enclosing loop, so the action is not pushed on
+// the loop stack.
 func (analyzer *functionControlFlowAnalyzer) analyzeQueryAction(curBB bbRef, action *ast.BLangQueryAction) bbRef {
 	loopHead := analyzer.createNewBB()
 	loopBody := analyzer.createNewBB()
 	loopEnd := analyzer.createNewBB()
 	analyzer.addEdge(curBB, loopHead)
+	headerEnd := loopHead
 	for _, clause := range action.QueryClauseList {
-		analyzer.addNode(loopHead, clause)
+		headerEnd = analyzer.analyzeQueryActionsIn(headerEnd, clause)
+		analyzer.addNode(headerEnd, clause)
 	}
-	analyzer.addEdge(loopHead, loopBody)
-	analyzer.addEdge(loopHead, loopEnd)
+	analyzer.addEdge(headerEnd, loopBody)
+	analyzer.addEdge(headerEnd, loopEnd)
 	bodyEffect := analyzer.analyzeBlockStmt(loopBody, action.DoClause.Body)
 	if !bodyEffect.isTerminal() {
 		analyzer.addEdge(bodyEffect.nextBB, loopHead)

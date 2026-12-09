@@ -157,7 +157,7 @@
   )
 )
 (main
-  (bb0 () ()
+  (bb0 () (bb1)
     (var-def
       (variable numbers (type
         (user-defined-type NumberClient)) (expr
@@ -269,6 +269,23 @@
       (variable nestedTotal (type
         (value-type int)) (expr
         (literal 0))))
+  )
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (from-clause
+      (var-def
+        (variable nestedValue))
+      (list-constructor-expr
+        (simple-var-ref value)
+        (binary-expr +
+          (simple-var-ref value)
+          (literal 1))))
+  )
+  (bb2 (bb1) (bb1)
+    (compound-assignment +
+      (simple-var-ref nestedTotal)
+      (simple-var-ref nestedValue))
+  )
+  (bb3 (bb1) ()
     (var-def
       (variable actionResults (type
         (array-type
