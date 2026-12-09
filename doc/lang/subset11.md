@@ -160,7 +160,6 @@ These are intentional departures from the [language specification](https://balle
   - For each member of the union, we check whether the `init` method of that member's class accepts the passed-in arguments.
   - If exactly one member does, that member is selected as the contextually expected type.
   - The following argument expressions are currently unsupported when the applicable contextually expected type is a union of class types:
-    - Calls to dependently-typed functions, including nested calls
     - Query expressions with multiple `from` clauses
     - Query expressions over collections other than lists or mappings
     - Optional XML attribute access
@@ -351,7 +350,7 @@ These are intentional departures from the [language specification](https://balle
 
 ### Other invocation restrictions
 
-- Langlib functions whose type depends on their arguments (for example `value:clone` and `map:remove`) can only be called; they cannot be used as function values.
+- Functions whose type depends on their arguments can only be called; a reference to one cannot be used as a function value. This covers dependently-typed functions, which have a `typedesc` parameter referred to by the return type, and langlib functions such as `value:clone` and `map:remove`. Method values of dependently-typed methods are not affected.
 - Client resource access actions require an atomic client receiver. Dispatch is not supported when more than one resource method matches the access path.
 - Method call syntax can be used for calling the following langlib functions:
   - `array:length`
