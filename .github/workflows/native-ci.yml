@@ -24,6 +24,9 @@ jobs:
       - name: Test commit-message validator
         run: python3 .github/scripts/test_validate_commits.py
 
+      - name: Test corpus fixture updater
+        run: python3 .github/scripts/test_update_fixture.py
+
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
