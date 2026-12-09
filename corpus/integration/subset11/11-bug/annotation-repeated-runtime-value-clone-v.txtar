@@ -1,0 +1,7 @@
+-- stdout --
+[{"list":[1,2]},{"list":[1,2]},{"list":[9]}]
+true
+true
+true
+false
+-- stderr --

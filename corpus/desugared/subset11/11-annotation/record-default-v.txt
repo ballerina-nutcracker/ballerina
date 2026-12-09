@@ -1,5 +1,6 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 32:12 32:32) lang (position 32:12 32:32) value (position 32:12 32:32) (as lang.value (position 32:12 32:32)))
   (variable (position 32:12 32:32) $annotation$0 (position 32:12 32:32))
   (variable (position 27:1 27:22) runtimeCode (position 27:5 27:16) (type
     (value-type (position 27:1 27:4) int)))
@@ -33,11 +34,12 @@
         (literal (position 27:19 27:21) 77))
       (assignment (position 32:12 32:32)
         (simple-var-ref (position 32:12 32:32) $annotation$0 (position 32:12 32:32))
-        (mapping-constructor-expr (position 32:12 32:32)
-          (key-value (position 32:13 32:31)
-            (key (position 32:13 32:18)
-              (literal (position 32:13 32:18) value))
-            (simple-var-ref (position 32:20 32:31) runtimeCode (position 32:20 32:31)))))))
+        (invocation (position 32:12 32:32) lang.value (position 32:12 32:32) cloneReadOnly (position 32:12 32:32) (
+          (mapping-constructor-expr (position 32:12 32:32)
+            (key-value (position 32:13 32:31)
+              (key (position 32:13 32:18)
+                (literal (position 32:13 32:18) value))
+              (simple-var-ref (position 32:20 32:31) runtimeCode (position 32:20 32:31)))))))))
   (function (position 35:1 44:2) main (position 35:17 35:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
