@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> lock-compound-assign-outside-mutable-1-e.bal:24:9
+   |
+24 |         x += xml `b`; // @error a compound assignment reads x, which is not isolated
+   |         ^
