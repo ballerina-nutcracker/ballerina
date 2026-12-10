@@ -1,0 +1,10 @@
+(main
+  (bb0 () ())
+)
+(stop
+  (bb0 () ()
+    (panic (position 18:5 18:25)
+      (error-constructor-expr (position 18:11 18:24) (
+        (literal (position 18:17 18:23) stop))))
+  )
+)

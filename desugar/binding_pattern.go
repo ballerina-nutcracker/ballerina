@@ -83,24 +83,26 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 	case *ast.BLangListBindingPattern:
 		var stmts []ast.StatementNode
 		for i, member := range p.Members {
-			if _, ok := member.(*ast.BLangWildCardBindingPattern); ok {
-				continue
-			}
-			pos := member.GetPosition()
 			access := &ast.BLangIndexBasedAccess{IndexExpr: createIntLiteral(int64(i))}
 			access.Expr = createVarRef(src.VariableName, src.Symbol(), src.Ty)
 			access.Ty = member.Type()
-			setPositionIfMissing(access, pos)
-			if capture, ok := member.(*ast.BLangCaptureBindingPattern); ok {
-				stmts = append(stmts, bindPatternVariable(cx, capture, capture.Var, capture.Ref, access, mode))
-				continue
-			}
-			tempDef, tempRef := assignToLocal(cx, access, pos)
-			stmts = append(stmts, tempDef)
-			stmts = append(stmts, expandPattern(cx, member, tempRef, mode)...)
+			setPositionIfMissing(access, member.GetPosition())
+			stmts = append(stmts, expandMember(cx, member, access, mode)...)
 		}
 		if p.Rest != nil {
 			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createListRestInvocation(cx, src, len(p.Members), p.Rest), mode))
+		}
+		return stmts
+	case *ast.BLangMappingBindingPattern:
+		var stmts []ast.StatementNode
+		for _, field := range p.Fields {
+			pos := field.GetPosition()
+			access := createFieldIndexAccess(createVarRef(src.VariableName, src.Symbol(), src.Ty), field.FieldName.GetValue(), field.Type(), pos)
+			setPositionIfMissing(access, pos)
+			stmts = append(stmts, expandMember(cx, field.Pattern, access, mode)...)
+		}
+		if p.Rest != nil {
+			stmts = append(stmts, bindPatternVariable(cx, p.Rest, p.Rest.Var, p.Rest.Ref, createMappingRestInvocation(cx, src, p), mode))
 		}
 		return stmts
 	default:
@@ -109,18 +111,52 @@ func expandPattern(cx *functionContext, p ast.BindingPatternNode, src *ast.BLang
 	}
 }
 
+// expandMember returns the statements that bind the variables of p, a member of a list or mapping pattern, from
+// access, the member's value: a capture binds it directly, a structured pattern from a temporary holding it.
+func expandMember(cx *functionContext, p ast.BindingPatternNode, access *ast.BLangIndexBasedAccess, mode patternMode) []ast.StatementNode {
+	switch p := p.(type) {
+	case *ast.BLangWildCardBindingPattern:
+		return nil
+	case *ast.BLangCaptureBindingPattern:
+		return []ast.StatementNode{bindPatternVariable(cx, p, p.Var, p.Ref, access, mode)}
+	}
+	tempDef, tempRef := assignToLocal(cx, access, p.GetPosition())
+	return append([]ast.StatementNode{tempDef}, expandPattern(cx, p, tempRef, mode)...)
+}
+
 // createListRestInvocation returns `lang.__internal:listRest(src, from, typedesc<T>)`, where T is the type of rest.
 func createListRestInvocation(cx *functionContext, src *ast.BLangVarRef, from int, rest *ast.BLangRestBindingPattern) *ast.BLangInvocation {
+	index := createIntLiteral(int64(from))
+	setPositionIfMissing(index, rest.GetPosition())
+	return createRestInvocation(cx, "listRest", src, index, rest)
+}
+
+// createMappingRestInvocation returns `lang.__internal:mappingRest(src, ["f1", …], typedesc<T>)`, where f1, … are
+// the field names of p and T is the type of its rest.
+func createMappingRestInvocation(cx *functionContext, src *ast.BLangVarRef, p *ast.BLangMappingBindingPattern) *ast.BLangInvocation {
+	pos := p.Rest.GetPosition()
+	names := []ast.BLangExpression{}
+	for _, name := range p.FieldNames() {
+		names = append(names, createStringLiteral(name, pos))
+	}
+	ld := semtypes.NewListDefinition()
+	keys := &ast.BLangListConstructorExpr{Exprs: names}
+	keys.Ty = ld.Define(cx.typeEnv(), nil, semtypes.ListRest(semtypes.String))
+	keys.AtomicType = *semtypes.ToListAtomicType(cx.typeEnv(), keys.Ty)
+	setPositionIfMissing(keys, pos)
+	return createRestInvocation(cx, "mappingRest", src, keys, p.Rest)
+}
+
+// createRestInvocation returns `lang.__internal:<name>(src, arg, typedesc<T>)`, where T is the type of rest.
+func createRestInvocation(cx *functionContext, name string, src *ast.BLangVarRef, arg ast.BLangExpression, rest *ast.BLangRestBindingPattern) *ast.BLangInvocation {
 	pos := rest.GetPosition()
 	restTy := rest.Type()
-	list := createVarRef(src.VariableName, src.Symbol(), src.Ty)
-	setPositionIfMissing(list, pos)
-	index := createIntLiteral(int64(from))
-	setPositionIfMissing(index, pos)
+	value := createVarRef(src.VariableName, src.Symbol(), src.Ty)
+	setPositionIfMissing(value, pos)
 	typedesc := &ast.BLangTypedescExpr{Constraint: restTy}
 	typedesc.Ty = semtypes.TypedescContaining(cx.typeEnv(), restTy)
 	typedesc.SetPosition(pos)
-	return createLangInternalInvocation(cx, "listRest", restTy, []ast.BLangExpression{list, index, typedesc}, pos)
+	return createLangInternalInvocation(cx, name, restTy, []ast.BLangExpression{value, arg, typedesc}, pos)
 }
 
 // bindPatternVariable binds the variable of capture or rest pattern p to value: it defines v with value as its

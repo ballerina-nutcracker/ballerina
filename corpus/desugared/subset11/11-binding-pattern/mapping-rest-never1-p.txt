@@ -1,0 +1,30 @@
+(package (position unknown)
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (var-def (position 22:1 22:36)
+    (variable (position 22:1 22:36) $bp$0 (position 22:14 22:26) (type
+      (value-type (position 22:8 22:13) never))))
+  (var-def (position 22:24 22:25)
+    (variable (position 22:24 22:25) r (position 22:24 22:25)))
+  (function (position 22:29 22:35) init (position <built-in>) () ()
+    (block-function-body (position 22:29 22:35)
+      (assignment (position 22:29 22:35)
+        (simple-var-ref (position 22:29 22:35) $bp$0 (position 22:14 22:26))
+        (invocation (position 22:29 22:35) stop (position 22:29 22:33) ()))
+      (assignment (position 22:21 22:25)
+        (simple-var-ref (position unknown) r (position 22:24 22:25))
+        (invocation (position 22:21 22:25) lang.__internal (position <built-in>) mappingRest (position <built-in>) (
+          (simple-var-ref (position 22:21 22:25) $bp$0 (position 22:14 22:26))
+          (list-constructor-expr (position 22:21 22:25)
+            (literal (position 22:21 22:25) a))
+          (typedesc-expr (position 22:21 22:25)))))))
+  (function (position 17:1 19:2) stop (position 17:10 17:14) () (
+    (return-type-desc (position 17:25 17:30)
+      (value-type (position 17:25 17:30) never)))
+    (block-function-body (position 17:31 19:2)
+      (panic (position 18:5 18:25)
+        (error-constructor-expr (position 18:11 18:24) (
+          (literal (position 18:17 18:23) stop))))))
+  (function (position 24:1 25:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 25:2))))

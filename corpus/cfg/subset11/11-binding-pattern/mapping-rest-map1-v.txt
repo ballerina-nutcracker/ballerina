@@ -1,0 +1,35 @@
+(main
+  (bb0 () ()
+    (var-def (position 20:5 20:31)
+      (variable (position 20:5 20:31) m (position 20:14 20:15) (type
+        (constrained-type (position 20:5 20:13)
+          (builtin-ref-type (position 20:5 20:13) map)
+          (value-type (position 20:9 20:12) int))) (expr
+        (mapping-constructor-expr (position 20:18 20:30)
+          (key-value (position 20:19 20:23)
+            (key (position 20:19 20:20)
+              (literal (position 20:19 20:20) a))
+            (literal (position 20:22 20:23) 1))
+          (key-value (position 20:25 20:29)
+            (key (position 20:25 20:26)
+              (literal (position 20:25 20:26) b))
+            (literal (position 20:28 20:29) 2))))))
+    (var-def (position 21:5 21:20)
+      (variable (position 21:5 21:20) $bp$0 (position 21:9 21:15) (expr
+        (simple-var-ref (position 21:18 21:19) m (position 21:18 21:19))))
+      (mapping-binding-pattern (position 21:9 21:15)
+        (rest-binding-pattern (position 21:10 21:14)
+          (variable (position 21:13 21:14) r (position 21:13 21:14)))))
+    (assignment (position 22:5 22:16)
+      (index-based-access (position 22:5 22:11)
+        (simple-var-ref (position 22:5 22:6) r (position 22:5 22:6))
+        (literal (position 22:7 22:10) c))
+      (literal (position 22:14 22:15) 3))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) m (position 23:16 23:17)))))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17)))))
+  )
+)

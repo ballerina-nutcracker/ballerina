@@ -1,0 +1,62 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:35) R (position 19:6 19:7)
+    (record-type (position 19:8 19:34)
+      (field (position 19:18 19:24) a
+        (value-type (position 19:18 19:21) int))
+      (field (position 19:25 19:31) b
+        (value-type (position 19:25 19:28) int))))
+  (function (position 21:1 28:2) assign (position 21:10 21:16) (
+    (variable (position 21:17 21:32) y (position 21:31 21:32) (type
+      (union-type (position 21:17 21:30)
+        (user-defined-type (position 21:17 21:18) R (position 21:17 21:18))
+        (constrained-type (position 21:19 21:30)
+          (builtin-ref-type (position 21:19 21:30) map)
+          (value-type (position 21:23 21:29) string)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:34 28:2)
+      (if (position 22:5 27:6)
+        (type-test-expr !is (position 22:8 22:25)
+          (simple-var-ref (position 22:8 22:9) y (position 22:8 22:9))
+          (constrained-type (position 22:14 22:25)
+            (builtin-ref-type (position 22:14 22:25) map)
+            (value-type (position 22:18 22:24) string)))
+        (block-stmt (position 22:26 27:6)
+          (var-def (position 23:9 23:15)
+            (variable (position 23:9 23:15) a (position 23:13 23:14) (type
+              (value-type (position 23:9 23:12) int))))
+          (var-def (position 25:9 25:17)
+            (variable (position 25:9 25:17) $desugar$0 (position <built-in>) (expr
+              (simple-var-ref (position 25:15 25:16) y (position 25:15 25:16)))))
+          (assignment (position 25:10 25:11)
+            (simple-var-ref (position 25:10 25:11) a (position 25:10 25:11))
+            (index-based-access (position 25:10 25:11)
+              (simple-var-ref (position 25:10 25:11) $desugar$0 (position <built-in>))
+              (literal (position 25:10 25:11) a)))
+          (expression-stmt (position 26:9 26:23)
+            (invocation (position 26:9 26:22) io (position 26:9 26:11) println (position 26:12 26:19) (
+              (simple-var-ref (position 26:20 26:21) a (position 26:20 26:21)))))) ())
+      (block-stmt (position 22:5 28:2))))
+  (function (position 30:1 33:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 33:2)
+      (expression-stmt (position 31:5 31:26)
+        (invocation (position 31:5 31:25) assign (position 31:5 31:11) (
+          (mapping-constructor-expr (position 31:12 31:24)
+            (key-value (position 31:13 31:17)
+              (key (position 31:13 31:14)
+                (literal (position 31:13 31:14) a))
+              (literal (position 31:16 31:17) 1))
+            (key-value (position 31:19 31:23)
+              (key (position 31:19 31:20)
+                (literal (position 31:19 31:20) b))
+              (literal (position 31:22 31:23) 2))))))
+      (expression-stmt (position 32:5 32:24)
+        (invocation (position 32:5 32:23) assign (position 32:5 32:11) (
+          (mapping-constructor-expr (position 32:12 32:22)
+            (key-value (position 32:13 32:21)
+              (key (position 32:13 32:16)
+                (literal (position 32:13 32:16) a))
+              (literal (position 32:18 32:21) x)))))))))

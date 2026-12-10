@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '{| a: int, b: int, never... |}'
+  --> mapping-rest-refutable1-e.bal:19:9
+   |
+19 |     var {a, ...others} = r; // @error
+   |         ^^^^^^^^^^^^^^

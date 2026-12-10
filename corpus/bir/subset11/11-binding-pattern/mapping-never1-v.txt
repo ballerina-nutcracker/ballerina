@@ -1,0 +1,26 @@
+module $anon.. v 0.0.0;
+stop() -> never{
+  bb0 {
+    %1 = ConstantLoad stop
+    %2 = newError error(%1)
+    panic %2;
+  }
+}
+bind() -> nil{
+  bb0 {
+    %1 = stop() -> bb1;
+  }
+  bb1 {
+    $bp$0 = %1;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad done
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
