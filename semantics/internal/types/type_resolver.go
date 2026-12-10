@@ -807,6 +807,7 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 			if c.Name != nil {
 				pos = c.Name.GetPosition()
 			}
+			t.lazyResolutionStatus[ref] = resolutionFailed
 			t.semanticError(fmt.Sprintf("invalid cycle detected for %s", t.symbolName(ref)), pos)
 			return false
 		default:
@@ -1390,7 +1391,7 @@ func (t *packageTypeResolver) resolveDeferredAnnotationSites(pkg *ast.BLangPacka
 // type of an anonymous function, or a local variable declaration. Their values
 // are checked but not kept: nothing reads them at runtime.
 func resolveAnnotationSite(t typeResolver, site ast.BLangNode) {
-	if t.isEphemeral() || t.deferAnnotationSite(site) {
+	if t.deferAnnotationSite(site) {
 		return
 	}
 	resolveAnnotationSiteAttachments(t, site)
@@ -4673,11 +4674,6 @@ func resolveNewExpr(t typeResolver, chain *binding, e *ast.BLangNewExpression, e
 }
 
 func resolveObjectNewExpr(t typeResolver, chain *binding, e *ast.BLangNewExpression, determinedTy semtypes.SemType) (semtypes.SemType, expressionEffect, bool) {
-	// An expression inside a trial is part of the root of an outer trial, whose dependencies were resolved before that
-	// trial started.
-	if !t.isEphemeral() && !resolveTrialDependencies(t, e.ArgsExprs) {
-		return semtypes.SemType{}, expressionEffect{}, false
-	}
 	candidates, ok := constructibleAlternatives(t, e, determinedTy)
 	if !ok {
 		return semtypes.SemType{}, expressionEffect{}, false
@@ -4797,15 +4793,6 @@ func resolveObjectInitArgs(t typeResolver, chain *binding, e *ast.BLangNewExpres
 		return nil, semtypes.SemType{}, chain, false
 	}
 	return args, semtypes.FunctionReturnType(cx, initTy, argList), chain, true
-}
-
-func resolveTrialDependencies(t typeResolver, roots []ast.BLangExpression) bool {
-	for _, ref := range collectTrialDependencyRefs(roots) {
-		if !t.ensureResolved(ref) {
-			return false
-		}
-	}
-	return true
 }
 
 func resolveStreamNewExpr(t typeResolver, chain *binding, e *ast.BLangNewExpression, streamTy semtypes.SemType) (semtypes.SemType, expressionEffect, bool) {
@@ -5041,10 +5028,6 @@ func resolveMappingConstructorExpr(t typeResolver, chain *binding, e *ast.BLangM
 	}
 	if len(candidates) == 1 {
 		return finishMappingConstructor(t, chain, e, candidates[0])
-	}
-	// A constructor inside a trial is part of an outer trial root, whose dependencies are already resolved.
-	if !t.isEphemeral() && !resolveTrialDependencies(t, []ast.BLangExpression{e}) {
-		return expressionResult{}, false
 	}
 	selected, outcome := selectCandidate(t, candidates, func(t typeResolver, candidate mappingCandidate) bool {
 		_, ok := finishMappingConstructor(t, chain, e, candidate)
@@ -6477,10 +6460,6 @@ func resolveListConstructorExpr(t typeResolver, chain *binding, expr *ast.BLangL
 	spread := listSpreadMembers(chain, expr)
 	if len(candidates) == 1 {
 		return finishListConstructor(t, chain, expr, spread, candidates[0])
-	}
-	// A constructor inside a trial is part of an outer trial root, whose dependencies are already resolved.
-	if !t.isEphemeral() && !resolveTrialDependencies(t, []ast.BLangExpression{expr}) {
-		return expressionResult{}, false
 	}
 	selected, outcome := selectCandidate(t, candidates, func(t typeResolver, candidate listCandidate) bool {
 		_, ok := finishListConstructor(t, chain, expr, spread, candidate)
