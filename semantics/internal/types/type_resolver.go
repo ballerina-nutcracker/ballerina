@@ -1710,7 +1710,9 @@ func resolveAnnotationAttachments(
 		}
 		if runtimeValue {
 			if storeValue {
-				sink(key, createRuntimeAnnotationGlobal(t, ann.Expr))
+				if expr, ok := immutableCloneCall(t, ann.Expr); ok {
+					sink(key, createRuntimeAnnotationGlobal(t, expr))
+				}
 			}
 			continue
 		}
@@ -1721,24 +1723,18 @@ func resolveAnnotationAttachments(
 
 	for _, key := range repeatedOrder {
 		group := repeatedValues[key]
-		atomic := semtypes.ToListAtomicType(t.typeEnv(), group.listType)
-		if atomic == nil {
-			t.internalError("repeated annotation type is not an atomic list", diagnostics.Location{})
-			continue
-		}
 		if group.runtime {
-			expr := &ast.BLangListConstructorExpr{
-				Exprs:      group.expressions,
-				AtomicType: *atomic,
+			if expr, ok := repeatedAnnotationExpr(t, group); ok {
+				sink(key, createRuntimeAnnotationGlobal(t, expr))
 			}
-			expr.SetPosition(group.expressions[0].GetPosition())
-			setNodeType(t, expr, group.listType)
-			sink(key, createRuntimeAnnotationGlobal(t, expr))
 			continue
 		}
-		restFiller, _ := values.FillerFactoryFor(t.typeContext(), atomic.Rest())
-		value := values.NewList(group.listType, atomic, true, restFiller, len(group.values), group.values)
-		sink(key, value)
+		listType, listAtomic, err := readonlyListShapeType(t, group.values)
+		if err != nil {
+			t.internalError(err.Error(), group.expressions[0].GetPosition())
+			continue
+		}
+		sink(key, values.NewList(listType, listAtomic, true, nil, len(group.values), group.values))
 	}
 }
 
@@ -1816,6 +1812,75 @@ func annotationAttachmentValue(t typeResolver, isConst bool, expr ast.BLangExpre
 		unfoldable.report(t)
 	}
 	return nil, false, false
+}
+
+// repeatedAnnotationExpr builds the expression for the effective value of a
+// repeated annotation: a read-only array of the annotations' values. Spec 9.1
+// applies ImmutableClone to the value of each annotation, so each member is
+// cloned separately and members share no copies.
+func repeatedAnnotationExpr(t typeResolver, group *repeatedAnnotationValue) (ast.BLangExpression, bool) {
+	pos := group.expressions[0].GetPosition()
+	atomic := semtypes.ToListAtomicType(t.typeEnv(), group.listType)
+	if atomic == nil {
+		t.internalError("repeated annotation type is not an atomic list", pos)
+		return nil, false
+	}
+	members := make([]ast.BLangExpression, len(group.expressions))
+	for i, expr := range group.expressions {
+		member, ok := immutableCloneCall(t, expr)
+		if !ok {
+			return nil, false
+		}
+		members[i] = member
+	}
+	list := &ast.BLangListConstructorExpr{
+		Exprs:      members,
+		AtomicType: *atomic,
+	}
+	list.SetPosition(pos)
+	setNodeType(t, list, group.listType)
+	return immutableCloneCall(t, list)
+}
+
+// immutableCloneCall returns a call to lang.value:cloneReadOnly, which performs
+// ImmutableClone (spec 5.9.2.2), on expr. The type of expr must already be
+// resolved and be a subtype of Cloneable.
+func immutableCloneCall(t typeResolver, expr ast.BLangExpression) (ast.BLangExpression, bool) {
+	const pkgName, name = "lang.value", "cloneReadOnly"
+	pos := expr.GetPosition()
+	space, pkgAlias, ok := ensureLangLibImport(t, pkgName, pos)
+	if !ok {
+		return nil, false
+	}
+	ref, ok := space.GetSymbol(name)
+	if !ok {
+		t.internalError(pkgName+" symbol not found: "+name, pos)
+		return nil, false
+	}
+	sym := t.getSymbol(ref).(*model.OpaqueFunctionSymbol)
+	pkg := t.compilerContext().SymbolPackage(ref)
+	defn, ok := opaque.LookupFunction(pkg.Organization, pkg.Package, sym.OpaqueID())
+	if !ok {
+		t.internalError("no definition for opaque function", pos)
+		return nil, false
+	}
+	args := []ast.BLangExpression{expr}
+	resolve := func(arg ast.BLangExpression, _ semtypes.SemType) (semtypes.SemType, bool) {
+		return arg.Type(), true
+	}
+	materialize := func(sig model.TypedFunctionSignature) (model.SymbolRef, bool) {
+		return materializeOpaqueFn(t, sym, ref, sig, pos)
+	}
+	callee, ok := defn.Monomorphize(t.opaqueContext(), resolve, materialize, t.semanticError,
+		opaqueCallIsolated(t, args), args, semtypes.SemType{}, pos)
+	if !ok {
+		return nil, false
+	}
+	call := newResolvedInvocation(ref, &pkgAlias, name, args, pos)
+	setInvocationCallArgs(t, call, args)
+	setInvocationResolvedSymbol(t, call, callee)
+	setNodeType(t, call, t.getSymbol(callee).(model.FunctionSymbol).TypedSignature().ReturnType)
+	return call, true
 }
 
 func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *values.RuntimeAnnotationValueRef {
@@ -10665,7 +10730,7 @@ func newDirectLangXMLInvocation(t typeResolver, name string, args []ast.BLangExp
 		t.internalError("lang.xml symbol not found: "+name, pos)
 		return nil, false
 	}
-	return newResolvedXMLInvocation(ref, &pkgAlias, name, args, pos), true
+	return newResolvedInvocation(ref, &pkgAlias, name, args, pos), true
 }
 
 // newDirectLangXMLInternalInvocation builds a call to a lang.xml symbol that is
@@ -10681,10 +10746,10 @@ func newDirectLangXMLInternalInvocation(t typeResolver, name string, args []ast.
 		t.internalError("lang.xml internal symbol not found: "+name, pos)
 		return nil, false
 	}
-	return newResolvedXMLInvocation(ref, &pkgAlias, name, args, pos), true
+	return newResolvedInvocation(ref, &pkgAlias, name, args, pos), true
 }
 
-func newResolvedXMLInvocation(ref model.SymbolRef, pkgAlias ast.IdentifierNode, name string, args []ast.BLangExpression, pos diagnostics.Location) *ast.BLangInvocation {
+func newResolvedInvocation(ref model.SymbolRef, pkgAlias ast.IdentifierNode, name string, args []ast.BLangExpression, pos diagnostics.Location) *ast.BLangInvocation {
 	invocation := &ast.BLangInvocation{}
 	invocation.PkgAlias = pkgAlias
 	invocation.Name = xmlStepIdentifier(name, pos)

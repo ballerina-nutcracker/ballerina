@@ -1,0 +1,5 @@
+-- stdout --
+true
+-- stderr --
+error: inherent type violation: cannot mutate readonly value
+        at main(annotation-runtime-value-readonly-p.bal:34)

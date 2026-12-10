@@ -1,0 +1,150 @@
+(fresh
+  (bb0 () ()
+    (return (position 40:5 40:16)
+      (list-constructor-expr (position 40:12 40:15)
+        (literal (position 40:13 40:14) 5)))
+  )
+)
+(main
+  (bb0 () (bb1 bb2)
+    (expression-stmt (position 66:5 66:17)
+      (invocation (position 66:5 66:16) lang.array (position 66:5 66:16) push (position 66:9 66:13) (
+        (simple-var-ref (position 66:5 66:8) mut (position 66:5 66:8))
+        (literal (position 66:14 66:15) 3))))
+    (var-def (position 68:5 68:23)
+      (variable (position 68:5 68:23) a (position 68:11 68:12) (type
+        (union-type (position 68:5 68:10)
+          (user-defined-type (position 68:5 68:9) Info (position 68:5 68:9))
+          (value-type (position 68:9 68:10) null))) (expr
+        (annot-access-expr (position 68:15 68:22) info (position 68:18 68:22)
+          (simple-var-ref (position 68:15 68:16) A (position 68:15 68:16))))))
+    (expression-stmt (position 69:5 69:19)
+      (invocation (position 69:5 69:18) io (position 69:5 69:7) println (position 69:8 69:15) (
+        (simple-var-ref (position 69:16 69:17) a (position 69:16 69:17)))))
+    (expression-stmt (position 70:5 70:31)
+      (invocation (position 70:5 70:30) io (position 70:5 70:7) println (position 70:8 70:15) (
+        (type-test-expr is (position 70:16 70:29)
+          (simple-var-ref (position 70:16 70:17) a (position 70:16 70:17))
+          (value-type (position 70:21 70:29) readonly)))))
+    (type-test-expr is (position 71:8 71:17)
+      (simple-var-ref (position 71:8 71:9) a (position 71:8 71:9))
+      (user-defined-type (position 71:13 71:17) Info (position 71:13 71:17)))
+  )
+  (bb1 (bb0) (bb2)
+    (expression-stmt (position 72:9 72:40)
+      (invocation (position 72:9 72:39) io (position 72:9 72:11) println (position 72:12 72:19) (
+        (type-test-expr is (position 72:20 72:38)
+          (field-based-access (position 72:20 72:26) list (position 72:22 72:26)
+            (simple-var-ref (position 72:20 72:21) a (position 72:20 72:21)))
+          (value-type (position 72:30 72:38) readonly)))))
+  )
+  (bb2 (bb1 bb0) (bb3 bb4)
+    (expression-stmt (position 74:5 74:31)
+      (invocation (position 74:5 74:30) io (position 74:5 74:7) println (position 74:8 74:15) (
+        (binary-expr (position 74:16 74:29) ===
+          (simple-var-ref (position 74:16 74:17) a (position 74:16 74:17))
+          (annot-access-expr (position 74:22 74:29) info (position 74:25 74:29)
+            (simple-var-ref (position 74:22 74:23) A (position 74:22 74:23)))))))
+    (var-def (position 76:5 76:28)
+      (variable (position 76:5 76:28) n (position 76:11 76:12) (type
+        (union-type (position 76:5 76:10)
+          (user-defined-type (position 76:5 76:9) Info (position 76:5 76:9))
+          (value-type (position 76:9 76:10) null))) (expr
+        (annot-access-expr (position 76:15 76:27) info (position 76:23 76:27)
+          (simple-var-ref (position 76:15 76:21) Nested (position 76:15 76:21))))))
+    (expression-stmt (position 77:5 77:19)
+      (invocation (position 77:5 77:18) io (position 77:5 77:7) println (position 77:8 77:15) (
+        (simple-var-ref (position 77:16 77:17) n (position 77:16 77:17)))))
+    (expression-stmt (position 78:5 78:31)
+      (invocation (position 78:5 78:30) io (position 78:5 78:7) println (position 78:8 78:15) (
+        (type-test-expr is (position 78:16 78:29)
+          (simple-var-ref (position 78:16 78:17) n (position 78:16 78:17))
+          (value-type (position 78:21 78:29) readonly)))))
+    (type-test-expr is (position 79:8 79:17)
+      (simple-var-ref (position 79:8 79:9) n (position 79:8 79:9))
+      (user-defined-type (position 79:13 79:17) Info (position 79:13 79:17)))
+  )
+  (bb3 (bb2) (bb4)
+    (expression-stmt (position 81:9 81:46)
+      (invocation (position 81:9 81:45) io (position 81:9 81:11) println (position 81:12 81:19) (
+        (binary-expr (position 81:20 81:44) ===
+          (field-based-access (position 81:20 81:26) list (position 81:22 81:26)
+            (simple-var-ref (position 81:20 81:21) n (position 81:20 81:21)))
+          (index-based-access (position 81:31 81:44)
+            (field-based-access (position 81:31 81:39) nested (position 81:33 81:39)
+              (simple-var-ref (position 81:31 81:32) n (position 81:31 81:32)))
+            (literal (position 81:40 81:43) a))))))
+  )
+  (bb4 (bb3 bb2) (bb5 bb6)
+    (var-def (position 84:5 84:23)
+      (variable (position 84:5 84:23) c (position 84:11 84:12) (type
+        (union-type (position 84:5 84:10)
+          (user-defined-type (position 84:5 84:9) Info (position 84:5 84:9))
+          (value-type (position 84:9 84:10) null))) (expr
+        (annot-access-expr (position 84:15 84:22) info (position 84:18 84:22)
+          (simple-var-ref (position 84:15 84:16) C (position 84:15 84:16))))))
+    (expression-stmt (position 85:5 85:19)
+      (invocation (position 85:5 85:18) io (position 85:5 85:7) println (position 85:8 85:15) (
+        (simple-var-ref (position 85:16 85:17) c (position 85:16 85:17)))))
+    (expression-stmt (position 86:5 86:31)
+      (invocation (position 86:5 86:30) io (position 86:5 86:7) println (position 86:8 86:15) (
+        (type-test-expr is (position 86:16 86:29)
+          (simple-var-ref (position 86:16 86:17) c (position 86:16 86:17))
+          (value-type (position 86:21 86:29) readonly)))))
+    (var-def (position 88:5 88:27)
+      (variable (position 88:5 88:27) f (position 88:11 88:12) (type
+        (union-type (position 88:5 88:10)
+          (user-defined-type (position 88:5 88:9) Info (position 88:5 88:9))
+          (value-type (position 88:9 88:10) null))) (expr
+        (annot-access-expr (position 88:15 88:26) info (position 88:22 88:26)
+          (simple-var-ref (position 88:15 88:20) Fixed (position 88:15 88:20))))))
+    (expression-stmt (position 89:5 89:31)
+      (invocation (position 89:5 89:30) io (position 89:5 89:7) println (position 89:8 89:15) (
+        (type-test-expr is (position 89:16 89:29)
+          (simple-var-ref (position 89:16 89:17) f (position 89:16 89:17))
+          (value-type (position 89:21 89:29) readonly)))))
+    (type-test-expr is (position 90:8 90:17)
+      (simple-var-ref (position 90:8 90:9) f (position 90:8 90:9))
+      (user-defined-type (position 90:13 90:17) Info (position 90:13 90:17)))
+  )
+  (bb5 (bb4) (bb6)
+    (expression-stmt (position 92:9 92:38)
+      (invocation (position 92:9 92:37) io (position 92:9 92:11) println (position 92:12 92:19) (
+        (binary-expr (position 92:20 92:36) ===
+          (field-based-access (position 92:20 92:26) list (position 92:22 92:26)
+            (simple-var-ref (position 92:20 92:21) f (position 92:20 92:21)))
+          (simple-var-ref (position 92:31 92:36) fixed (position 92:31 92:36))))))
+  )
+  (bb6 (bb5 bb4) ()
+    (var-def (position 95:5 95:33)
+      (variable (position 95:5 95:33) d (position 95:16 95:17) (type
+        (union-type (position 95:5 95:15)
+          (user-defined-type (position 95:5 95:14) Defaulted (position 95:5 95:14))
+          (value-type (position 95:14 95:15) null))) (expr
+        (annot-access-expr (position 95:20 95:32) defaulted (position 95:23 95:32)
+          (simple-var-ref (position 95:20 95:21) D (position 95:20 95:21))))))
+    (expression-stmt (position 96:5 96:19)
+      (invocation (position 96:5 96:18) io (position 96:5 96:7) println (position 96:8 96:15) (
+        (simple-var-ref (position 96:16 96:17) d (position 96:16 96:17)))))
+    (expression-stmt (position 97:5 97:31)
+      (invocation (position 97:5 97:30) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (type-test-expr is (position 97:16 97:29)
+          (simple-var-ref (position 97:16 97:17) d (position 97:16 97:17))
+          (value-type (position 97:21 97:29) readonly)))))
+    (var-def (position 99:5 99:27)
+      (variable (position 99:5 99:27) m (position 99:13 99:14) (type
+        (union-type (position 99:5 99:12)
+          (user-defined-type (position 99:5 99:11) Markup (position 99:5 99:11))
+          (value-type (position 99:11 99:12) null))) (expr
+        (annot-access-expr (position 99:17 99:26) markup (position 99:20 99:26)
+          (simple-var-ref (position 99:17 99:18) M (position 99:17 99:18))))))
+    (expression-stmt (position 100:5 100:31)
+      (invocation (position 100:5 100:30) io (position 100:5 100:7) println (position 100:8 100:15) (
+        (type-test-expr is (position 100:16 100:29)
+          (simple-var-ref (position 100:16 100:17) m (position 100:16 100:17))
+          (value-type (position 100:21 100:29) readonly)))))
+    (expression-stmt (position 103:5 103:21)
+      (invocation (position 103:5 103:20) io (position 103:5 103:7) println (position 103:8 103:15) (
+        (simple-var-ref (position 103:16 103:19) mut (position 103:16 103:19)))))
+  )
+)
