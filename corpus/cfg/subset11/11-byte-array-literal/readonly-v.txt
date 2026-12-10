@@ -1,0 +1,86 @@
+(isByteArray1
+  (bb0 () ()
+    (return (position 24:5 24:25)
+      (type-test-expr is (position 24:12 24:24)
+        (simple-var-ref (position 24:12 24:13) v (position 24:12 24:13))
+        (array-type (position 24:17 24:24)
+          (value-type (position 24:17 24:21) byte) dimensions: 1 ([
+          (literal (position 24:22 24:23) 1)]))))
+  )
+)
+(isReadonly
+  (bb0 () ()
+    (return (position 20:5 20:26)
+      (type-test-expr is (position 20:12 20:25)
+        (simple-var-ref (position 20:12 20:13) v (position 20:12 20:13))
+        (value-type (position 20:17 20:25) readonly)))
+  )
+)
+(isSingleton171
+  (bb0 () ()
+    (return (position 28:5 28:23)
+      (type-test-expr is (position 28:12 28:22)
+        (simple-var-ref (position 28:12 28:13) v (position 28:12 28:13))
+        (tuple-type (position 28:17 28:22)
+          (member (position 28:18 28:21)
+            (finite-type (position 28:18 28:21)
+              (literal (position 28:18 28:21) 171))))))
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 32:5 32:30)
+      (variable (position 32:5 32:30) r (position 32:14 32:15) (type
+        (value-type (position 32:5 32:13) readonly)) (expr
+        (literal (position 32:18 32:29) [171]))))
+    (expression-stmt (position 33:5 33:77)
+      (invocation (position 33:5 33:76) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:29) isReadonly (position 33:16 33:26) (
+          (simple-var-ref (position 33:27 33:28) r (position 33:27 33:28))))
+        (literal (position 33:31 33:34)  )
+        (invocation (position 33:36 33:51) isByteArray1 (position 33:36 33:48) (
+          (simple-var-ref (position 33:49 33:50) r (position 33:49 33:50))))
+        (literal (position 33:53 33:56)  )
+        (invocation (position 33:58 33:75) isSingleton171 (position 33:58 33:72) (
+          (simple-var-ref (position 33:73 33:74) r (position 33:73 33:74)))))))
+    (var-def (position 34:5 34:42)
+      (variable (position 34:5 34:42) rb (position 34:23 34:25) (type
+        (intersection-type (position 34:5 34:22)
+          (value-type (position 34:5 34:13) readonly)
+          (array-type (position 34:16 34:22)
+            (value-type (position 34:16 34:20) byte) dimensions: 1 ([])))) (expr
+        (literal (position 34:28 34:41) [72,105]))))
+    (expression-stmt (position 35:5 35:41)
+      (invocation (position 35:5 35:40) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (simple-var-ref (position 35:16 35:18) rb (position 35:16 35:18))
+        (literal (position 35:20 35:23)  )
+        (invocation (position 35:25 35:39) isReadonly (position 35:25 35:35) (
+          (simple-var-ref (position 35:36 35:38) rb (position 35:36 35:38)))))))
+    (var-def (position 36:5 36:46)
+      (variable (position 36:5 36:46) fixed (position 36:24 36:29) (type
+        (intersection-type (position 36:5 36:23)
+          (array-type (position 36:5 36:12)
+            (value-type (position 36:5 36:9) byte) dimensions: 1 ([
+            (literal (position 36:10 36:11) 1)]))
+          (value-type (position 36:15 36:23) readonly))) (expr
+        (literal (position 36:32 36:45) [171]))))
+    (expression-stmt (position 37:5 37:51)
+      (invocation (position 37:5 37:50) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:21) fixed (position 37:16 37:21))
+        (literal (position 37:23 37:26)  )
+        (invocation (position 37:28 37:49) isSingleton171 (position 37:28 37:42) (
+          (simple-var-ref (position 37:43 37:48) fixed (position 37:43 37:48)))))))
+    (var-def (position 38:5 38:42)
+      (variable (position 38:5 38:42) exact (position 38:22 38:27) (type
+        (intersection-type (position 38:5 38:21)
+          (value-type (position 38:5 38:13) readonly)
+          (tuple-type (position 38:16 38:21)
+            (member (position 38:17 38:20)
+              (finite-type (position 38:17 38:20)
+                (literal (position 38:17 38:20) 171)))))) (expr
+        (literal (position 38:30 38:41) [171]))))
+    (expression-stmt (position 39:5 39:23)
+      (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:21) exact (position 39:16 39:21)))))
+  )
+)

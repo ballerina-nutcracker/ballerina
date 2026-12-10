@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected readonly&[1, never...], got [171, never...]
+  --> readonly-singleton-e.bal:20:24
+   |
+20 |     readonly & [1] x = base16 `AB`; // @error the static type is the singleton [171]
+   |                        ^^^^^^^^^^^
