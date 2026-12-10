@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid cycle detected for M
+  --> constant-union-mapping-cycle-e.bal:16:41
+   |
+16 | const map<int>|map<string>|map<boolean> M = {a: 1, b: M.a}; // @error cycle reported once, not once per candidate
+   |                                         ^
