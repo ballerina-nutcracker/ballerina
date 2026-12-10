@@ -714,6 +714,8 @@ func memberAccessInstructionKinds(tyCtx semtypes.Context, containerType semtypes
 		return bir.InstructionKindObjectLoad, bir.InstructionKindObjectStore
 	case semtypes.IsSubtype(tyCtx, containerType, semtypes.String):
 		return bir.InstructionKindStringLoad, bir.InstructionKindMapStore
+	case semtypes.ContainsBasicType(containerType, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerType, semtypes.XML):
+		return bir.InstructionKindXMLLoad, 0
 	default:
 		return bir.InstructionKindMapLoad, bir.InstructionKindMapStore
 	}

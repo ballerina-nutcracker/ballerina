@@ -107,6 +107,51 @@ func XMLItemType(t SemType) SemType {
 	return itemTy
 }
 
+// XMLMemberType projects an XML subtype to the singleton kinds a member read
+// can select, together with empty XML for an out-of-range index.
+func XMLMemberType(receiver SemType) SemType {
+	switch subtype := getComplexSubtypeData(receiver, btXML).(type) {
+	case allOrNothingSubtype:
+		if subtype.IsAllSubtype() {
+			return xmlSingleton(xmlPrimitiveAllMask)
+		}
+		return Never
+	case *xmlSubtype:
+		primitives := subtype.Primitives
+		if !isNothing(subtype.Sequence) {
+			for kinds := xmlPrimitiveSingleton; kinds != 0; kinds = (kinds - 1) & xmlPrimitiveSingleton {
+				// Adjacent text items coalesce, so a sequence with only text is a singleton.
+				if kinds == xmlPrimitiveText || kinds&^primitives == 0 {
+					continue
+				}
+				if xmlSequenceAllowsKinds(subtype.Sequence, kinds) {
+					primitives |= kinds
+				}
+			}
+		}
+		if primitives == 0 {
+			return Never
+		}
+		return xmlSingleton(primitives | xmlPrimitiveNever)
+	default:
+		panic("unexpected XML subtype data")
+	}
+}
+
+func xmlSequenceAllowsKinds(sequence bdd, kinds int) bool {
+	if terminal, ok := sequence.(*bddAllOrNothing); ok {
+		return terminal.IsAll()
+	}
+	node := sequence.(bddNode)
+	if xmlSequenceAllowsKinds(node.middle(), kinds) {
+		return true
+	}
+	if mask := node.atom().(*recAtom).index(); kinds&^mask == 0 {
+		return xmlSequenceAllowsKinds(node.left(), kinds)
+	}
+	return xmlSequenceAllowsKinds(node.right(), kinds)
+}
+
 func makeXmlSequence(d *xmlSubtype) subtypeData {
 	primitives := (xmlPrimitiveNever | d.Primitives)
 	atom := (d.Primitives & xmlPrimitiveSingleton)
