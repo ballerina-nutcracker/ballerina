@@ -1,0 +1,183 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 18:42) E (position 18:6 18:7)
+    (error-type (position 18:8 18:41)
+      (record-type (position 18:14 18:40)
+        (field (position 18:24 18:30) a
+          (value-type (position 18:24 18:27) int))
+        (field (position 18:31 18:37) b
+          (value-type (position 18:31 18:34) int)))))
+  (type-definition (position 20:1 20:19) F (position 20:6 20:7)
+    (user-defined-type (position 20:17 20:18) E (position 20:17 20:18)))
+  (function (position 22:1 43:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 43:2)
+      (var-def (position 23:5 23:38)
+        (variable (position 23:5 23:38) e (position 23:7 23:8) (type
+          (user-defined-type (position 23:5 23:6) E (position 23:5 23:6))) (expr
+          (error-constructor-expr (position 23:11 23:37)
+            (user-defined-type (position 23:17 23:18) E (position 23:17 23:18)) (
+            (literal (position 23:19 23:22) x)) (
+            (named-arg (position 23:24 23:29) a (position 23:24 23:25)
+              (literal (position 23:28 23:29) 1))
+            (named-arg (position 23:31 23:36) b (position 23:31 23:32)
+              (literal (position 23:35 23:36) 2)))))))
+      (var-def (position 24:5 24:33)
+        (variable (position 24:5 24:33) $bp$0 (position 24:9 24:28) (expr
+          (simple-var-ref (position 24:31 24:32) e (position 24:31 24:32))))
+        (error-binding-pattern (position 24:9 24:28)
+          (wildcard-binding-pattern (position 24:9 24:28))
+          (named-arg-binding-pattern (position 24:15 24:20) a (position 24:15 24:16)
+            (capture-binding-pattern (position 24:19 24:20)
+              (variable (position 24:19 24:20) x (position 24:19 24:20))))
+          (named-arg-binding-pattern (position 24:22 24:27) a (position 24:22 24:23)
+            (capture-binding-pattern (position 24:26 24:27)
+              (variable (position 24:26 24:27) y (position 24:26 24:27))))))
+      (expression-stmt (position 25:5 25:22)
+        (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17))
+          (simple-var-ref (position 25:19 25:20) y (position 25:19 25:20)))))
+      (var-def (position 26:5 26:15)
+        (variable (position 26:5 26:15) p (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int)) (expr
+          (literal (position 26:13 26:14) 0))))
+      (destructuring-assignment (position 27:5 27:22)
+        (error-binding-pattern (position 27:5 27:17)
+          (wildcard-binding-pattern (position 27:5 27:17))
+          (named-arg-binding-pattern (position 27:11 27:16) b (position 27:11 27:12)
+            (capture-binding-pattern (position 27:15 27:16)
+              (simple-var-ref (position 27:15 27:16) p (position 27:15 27:16)))))
+        (simple-var-ref (position 27:20 27:21) e (position 27:20 27:21)))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) p (position 28:16 28:17)))))
+      (var-def (position 29:5 29:38)
+        (variable (position 29:5 29:38) f (position 29:7 29:8) (type
+          (user-defined-type (position 29:5 29:6) F (position 29:5 29:6))) (expr
+          (error-constructor-expr (position 29:11 29:37)
+            (user-defined-type (position 29:17 29:18) F (position 29:17 29:18)) (
+            (literal (position 29:19 29:22) f)) (
+            (named-arg (position 29:24 29:29) a (position 29:24 29:25)
+              (literal (position 29:28 29:29) 3))
+            (named-arg (position 29:31 29:36) b (position 29:31 29:32)
+              (literal (position 29:35 29:36) 4)))))))
+      (var-def (position 30:5 30:29)
+        (variable (position 30:5 30:29) $bp$1 (position 30:7 30:24) (type
+          (user-defined-type (position 30:5 30:6) E (position 30:5 30:6))) (expr
+          (simple-var-ref (position 30:27 30:28) f (position 30:27 30:28))))
+        (error-binding-pattern (position 30:7 30:24)
+          (capture-binding-pattern (position 30:13 30:15)
+            (variable (position 30:13 30:15) fm (position 30:13 30:15)))
+          (named-arg-binding-pattern (position 30:17 30:23) a (position 30:17 30:18)
+            (capture-binding-pattern (position 30:21 30:23)
+              (variable (position 30:21 30:23) fa (position 30:21 30:23))))))
+      (expression-stmt (position 31:5 31:24)
+        (invocation (position 31:5 31:23) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:18) fm (position 31:16 31:18))
+          (simple-var-ref (position 31:20 31:22) fa (position 31:20 31:22)))))
+      (var-def (position 32:5 32:32)
+        (variable (position 32:5 32:32) $bp$2 (position 32:9 32:27) (expr
+          (simple-var-ref (position 32:30 32:31) f (position 32:30 32:31))))
+        (error-binding-pattern (position 32:9 32:27)
+          (user-defined-type (position 32:15 32:16) E (position 32:15 32:16))
+          (wildcard-binding-pattern (position 32:17 32:18))
+          (named-arg-binding-pattern (position 32:20 32:26) b (position 32:20 32:21)
+            (capture-binding-pattern (position 32:24 32:26)
+              (variable (position 32:24 32:26) fb (position 32:24 32:26))))))
+      (expression-stmt (position 33:5 33:20)
+        (invocation (position 33:5 33:19) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:18) fb (position 33:16 33:18)))))
+      (var-def (position 34:5 34:19)
+        (variable (position 34:5 34:19) c (position 34:12 34:13) (type
+          (union-type (position 34:5 34:11)
+            (error-type (position 34:5 34:10))
+            (value-type (position 34:10 34:11) null))) (expr
+          (literal (position 34:16 34:18) <nil>))))
+      (destructuring-assignment (position 35:5 35:33)
+        (error-binding-pattern (position 35:5 35:16)
+          (wildcard-binding-pattern (position 35:11 35:12))
+          (capture-binding-pattern (position 35:14 35:15)
+            (simple-var-ref (position 35:14 35:15) c (position 35:14 35:15))))
+        (error-constructor-expr (position 35:19 35:32) (
+          (literal (position 35:25 35:28) o)
+          (simple-var-ref (position 35:30 35:31) e (position 35:30 35:31)))))
+      (expression-stmt (position 36:5 36:24)
+        (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (type-test-expr is (position 36:16 36:22)
+            (simple-var-ref (position 36:16 36:17) c (position 36:16 36:17))
+            (user-defined-type (position 36:21 36:22) E (position 36:21 36:22))))))
+      (var-def (position 37:5 37:71)
+        (variable (position 37:5 37:71) es (position 37:9 37:11) (type
+          (array-type (position 37:5 37:8)
+            (user-defined-type (position 37:5 37:6) E (position 37:5 37:6)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 37:14 37:70)
+            (error-constructor-expr (position 37:15 37:41)
+              (user-defined-type (position 37:21 37:22) E (position 37:21 37:22)) (
+              (literal (position 37:23 37:26) x)) (
+              (named-arg (position 37:28 37:33) a (position 37:28 37:29)
+                (literal (position 37:32 37:33) 1))
+              (named-arg (position 37:35 37:40) b (position 37:35 37:36)
+                (literal (position 37:39 37:40) 0))))
+            (error-constructor-expr (position 37:43 37:69)
+              (user-defined-type (position 37:49 37:50) E (position 37:49 37:50)) (
+              (literal (position 37:51 37:54) y)) (
+              (named-arg (position 37:56 37:61) a (position 37:56 37:57)
+                (literal (position 37:60 37:61) 2))
+              (named-arg (position 37:63 37:68) b (position 37:63 37:64)
+                (literal (position 37:67 37:68) 0))))))))
+      (var-def (position 38:5 41:47)
+        (variable (position 38:5 41:47) r (position 38:14 38:15) (type
+          (array-type (position 38:5 38:13)
+            (value-type (position 38:5 38:11) string) dimensions: 1 ([]))) (expr
+          (query-expr (position 38:18 41:46)
+            (from-clause (position 38:18 38:48)
+              (var-def (position 38:23 38:42)
+                (variable (position 38:23 38:42) $bp$3 (position 38:27 38:42))
+                (error-binding-pattern (position 38:27 38:42)
+                  (capture-binding-pattern (position 38:33 38:34)
+                    (variable (position 38:33 38:34) m (position 38:33 38:34)))
+                  (named-arg-binding-pattern (position 38:36 38:41) a (position 38:36 38:37)
+                    (capture-binding-pattern (position 38:40 38:41)
+                      (variable (position 38:40 38:41) i (position 38:40 38:41))))))
+              (simple-var-ref (position 38:46 38:48) es (position 38:46 38:48)))
+            (join-clause (position 39:9 39:53)
+              (var-def (position 39:14 39:33)
+                (variable (position 39:14 39:33) $bp$4 (position 39:18 39:33))
+                (error-binding-pattern (position 39:18 39:33)
+                  (capture-binding-pattern (position 39:24 39:25)
+                    (variable (position 39:24 39:25) n (position 39:24 39:25)))
+                  (named-arg-binding-pattern (position 39:27 39:32) a (position 39:27 39:28)
+                    (capture-binding-pattern (position 39:31 39:32)
+                      (variable (position 39:31 39:32) j (position 39:31 39:32))))))
+              (simple-var-ref (position 39:37 39:39) es (position 39:37 39:39))
+              (on-clause (position 39:40 39:53)
+                (simple-var-ref (position 39:43 39:44) i (position 39:43 39:44))
+                (simple-var-ref (position 39:52 39:53) j (position 39:52 39:53))))
+            (let-clause (position 40:9 40:40)
+              (var-def (position 40:13 40:40)
+                (variable (position 40:13 40:40) $bp$5 (position 40:17 40:32) (expr
+                  (index-based-access (position 40:35 40:40)
+                    (simple-var-ref (position 40:35 40:37) es (position 40:35 40:37))
+                    (literal (position 40:38 40:39) 0))))
+                (error-binding-pattern (position 40:17 40:32)
+                  (wildcard-binding-pattern (position 40:23 40:24))
+                  (named-arg-binding-pattern (position 40:26 40:31) a (position 40:26 40:27)
+                    (capture-binding-pattern (position 40:30 40:31)
+                      (variable (position 40:30 40:31) k (position 40:30 40:31)))))))
+            (select-clause (position 41:9 41:46)
+              (binary-expr (position 41:16 41:46) +
+                (binary-expr (position 41:16 41:21) +
+                  (simple-var-ref (position 41:16 41:17) m (position 41:16 41:17))
+                  (simple-var-ref (position 41:20 41:21) n (position 41:20 41:21)))
+                (invocation (position 41:24 41:46) toString (position 41:36 41:44) expr:
+                  (group-expr (position 41:24 41:35)
+                    (binary-expr (position 41:25 41:34) +
+                      (binary-expr (position 41:25 41:30) +
+                        (simple-var-ref (position 41:25 41:26) i (position 41:25 41:26))
+                        (simple-var-ref (position 41:29 41:30) j (position 41:29 41:30)))
+                      (simple-var-ref (position 41:33 41:34) k (position 41:33 41:34)))) ())))))))
+      (expression-stmt (position 42:5 42:19)
+        (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (simple-var-ref (position 42:16 42:17) r (position 42:16 42:17))))))))

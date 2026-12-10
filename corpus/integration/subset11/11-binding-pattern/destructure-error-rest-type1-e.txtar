@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid rest binding pattern variable type '[boolean...]': expected a mapping type
+  --> destructure-error-rest-type1-e.bal:22:21
+   |
+22 |     error(code = c, ...rest) = e; // @error
+   |                     ^^^^^^^

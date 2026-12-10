@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type 'error<readonly&{| a: int, anydata... |}>'
+  --> error-detail-open1-e.bal:20:9
+   |
+20 |     var error(m, b = x) = e; // @error
+   |         ^^^^^^^^^^^^^^^

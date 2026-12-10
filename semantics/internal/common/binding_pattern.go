@@ -27,9 +27,11 @@ import (
 // variable references are typed: a capture implies its variable's type, a wildcard any, a list pattern a closed
 // tuple of its members' implied types, followed by the members of its rest variable's list type, a mapping pattern
 // a record of its fields' implied types, with the other fields and the rest of its rest variable's mapping type, or
-// any other fields without a rest. When some sub-pattern implies no type, ImpliedType returns it as failed: a list
-// or mapping pattern whose rest variable's type has no list or mapping part, or one that is not atomic, or a
-// mapping part that requires a field the pattern names.
+// any other fields without a rest, and an error pattern an error of its type reference whose detail is such a
+// record of its detail fields. When some sub-pattern implies no type, ImpliedType returns it as failed: a list,
+// mapping or error pattern whose rest variable's type has no list or mapping part, or one that is not atomic, or a
+// mapping part that requires a field the pattern names, and an error pattern whose message or cause does not imply
+// a supertype of the message's or cause's type.
 func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.SemType, failed ast.BindingPatternNode) {
 	switch p := p.(type) {
 	case *ast.BLangCaptureBindingPattern:
@@ -63,36 +65,68 @@ func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.Sem
 				return semtypes.SemType{}, failed
 			}
 		}
-		fields := MappingPatternFields(p, fieldTypes)
-		// Without a rest, a field the pattern does not name is not assigned, so it may have any value
-		rest := semtypes.Val
-		if p.Rest != nil {
-			atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.Mapping))
-			if atomic == nil || RestRequiredField(cx, p, atomic) != "" {
+		ty, ok := impliedMappingType(cx, p.FieldNames(), fieldTypes, p.Rest)
+		if !ok {
+			return semtypes.SemType{}, p
+		}
+		return ty, nil
+	case *ast.BLangErrorBindingPattern:
+		for _, part := range ErrorPatternParts(p) {
+			partTy, failed := ImpliedType(cx, part.Pattern)
+			if failed != nil {
+				return semtypes.SemType{}, failed
+			}
+			if !semtypes.IsSubtype(cx, part.Type, partTy) {
 				return semtypes.SemType{}, p
 			}
-			names := p.FieldNames()
-			for _, name := range atomic.FieldNames() {
-				if !slices.Contains(names, name) {
-					fields = append(fields, semtypes.FieldFrom(name, atomic.FieldInnerVal(name), false, atomic.IsOptional(cx, name)))
-				}
-			}
-			rest = atomic.Rest()
 		}
-		md := semtypes.NewMappingDefinition()
-		return md.Define(cx.Env(), fields, rest), nil
+		fieldTypes := make([]semtypes.SemType, len(p.Fields))
+		for i, field := range p.Fields {
+			if fieldTypes[i], failed = ImpliedType(cx, field.BindingPattern); failed != nil {
+				return semtypes.SemType{}, failed
+			}
+		}
+		detail, ok := impliedMappingType(cx, p.FieldNames(), fieldTypes, p.Rest)
+		if !ok {
+			return semtypes.SemType{}, p
+		}
+		return ErrorPatternType(p, detail), nil
 	default:
 		return semtypes.SemType{}, p
 	}
 }
 
-// MappingPatternFields returns the required fields named by the fields of p, with the given types. A field named
-// more than once has the intersection of its types, since the value of the field matches each of its patterns.
-func MappingPatternFields(p *ast.BLangMappingBindingPattern, fieldTypes []semtypes.SemType) []semtypes.Field {
+// impliedMappingType returns the type implied by a mapping pattern, or by the detail of an error pattern, whose
+// fields have the given names and implied types and whose rest is rest, if any: a record of the fields, with the
+// other fields and the rest of the mapping type of rest's variable. Without a rest, a field the pattern does not
+// name is not assigned, so it may have any value. ok is false when that mapping type is not atomic or requires a
+// field the pattern names.
+func impliedMappingType(cx semtypes.Context, names []string, fieldTypes []semtypes.SemType, rest *ast.BLangRestBindingPattern) (ty semtypes.SemType, ok bool) {
+	fields := MappingPatternFields(names, fieldTypes)
+	restTy := semtypes.Val
+	if rest != nil {
+		atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(rest.Ref.Type(), semtypes.Mapping))
+		if atomic == nil || RestRequiredField(cx, names, atomic) != "" {
+			return semtypes.SemType{}, false
+		}
+		for _, name := range atomic.FieldNames() {
+			if !slices.Contains(names, name) {
+				fields = append(fields, semtypes.FieldFrom(name, atomic.FieldInnerVal(name), false, atomic.IsOptional(cx, name)))
+			}
+		}
+		restTy = atomic.Rest()
+	}
+	md := semtypes.NewMappingDefinition()
+	return md.Define(cx.Env(), fields, restTy), true
+}
+
+// MappingPatternFields returns the required fields with the given names and types, the fields of a mapping
+// pattern or the detail fields of an error pattern. A field named more than once has the intersection of its
+// types, since the value of the field matches each of its patterns.
+func MappingPatternFields(fieldNames []string, fieldTypes []semtypes.SemType) []semtypes.Field {
 	var names []string
-	types := make(map[string]semtypes.SemType, len(p.Fields))
-	for i, field := range p.Fields {
-		name := field.FieldName.GetValue()
+	types := make(map[string]semtypes.SemType, len(fieldNames))
+	for i, name := range fieldNames {
 		if ty, ok := types[name]; ok {
 			types[name] = semtypes.Intersect(ty, fieldTypes[i])
 			continue
@@ -107,10 +141,37 @@ func MappingPatternFields(p *ast.BLangMappingBindingPattern, fieldTypes []semtyp
 	return fields
 }
 
-// RestRequiredField returns a field that restTy, the mapping type of the rest variable of p, requires and p names,
-// or "" if there is none. The rest mapping never has a field the pattern names.
-func RestRequiredField(cx semtypes.Context, p *ast.BLangMappingBindingPattern, restTy *semtypes.MappingAtomicType) string {
-	for _, name := range p.FieldNames() {
+// ErrorPatternType returns the type of the errors of p's type reference, or of any error without one, whose detail
+// has type detail.
+func ErrorPatternType(p *ast.BLangErrorBindingPattern, detail semtypes.SemType) semtypes.SemType {
+	ty := semtypes.ErrorWithDetail(detail)
+	if p.TypeRef != nil {
+		ty = semtypes.Intersect(ty, p.TypeRef.Type())
+	}
+	return ty
+}
+
+// ErrorPatternPart is the message or cause pattern of an error pattern, with the type of the value it matches.
+type ErrorPatternPart struct {
+	Pattern ast.BindingPatternNode
+	Type    semtypes.SemType
+}
+
+// ErrorPatternParts returns the message pattern of p, matched against a string, and its cause pattern, if any,
+// matched against an error or nil.
+func ErrorPatternParts(p *ast.BLangErrorBindingPattern) []ErrorPatternPart {
+	parts := []ErrorPatternPart{{p.Message, semtypes.String}}
+	if p.Cause != nil {
+		parts = append(parts, ErrorPatternPart{p.Cause, semtypes.Union(semtypes.Error, semtypes.Nil)})
+	}
+	return parts
+}
+
+// RestRequiredField returns a field of names, the field names of a mapping or error pattern, that restTy, the
+// mapping type of the pattern's rest variable, requires, or "" if there is none. The rest mapping never has a field
+// the pattern names.
+func RestRequiredField(cx semtypes.Context, names []string, restTy *semtypes.MappingAtomicType) string {
+	for _, name := range names {
 		if !restTy.IsOptional(cx, name) {
 			return name
 		}

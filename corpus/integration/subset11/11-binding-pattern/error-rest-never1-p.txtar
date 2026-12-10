@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+error: stop
+        at stop(error-rest-never1-p.bal:18)
+           init(error-rest-never1-p.bal:22)

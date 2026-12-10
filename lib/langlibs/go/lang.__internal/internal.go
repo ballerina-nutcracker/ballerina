@@ -118,6 +118,7 @@ func initInternalModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "configurableValue", configurableValue)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "listRest", listRest)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "mappingRest", mappingRest)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "errorDetail", errorDetail)
 }
 
 // listRest returns a new list holding the members of a list from an index on, with the inherent type of a
@@ -182,6 +183,11 @@ func mappingRest(ctx *extern.Context, args []values.BalValue) (values.BalValue, 
 		}
 	}
 	return values.NewMap(ty, semtypes.ToMappingAtomicType(ctx.TypeCtx(), ty), false, entries), nil
+}
+
+// errorDetail returns the detail record of an error.
+func errorDetail(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	return args[0].(*values.Error).Detail, nil
 }
 
 // configurableValue returns the value configured through the platform for a configurable

@@ -44,8 +44,13 @@ func acceptedType(cx semtypes.Context, p ast.BindingPatternNode) semtypes.SemTyp
 		for i, field := range p.Fields {
 			fields[i] = acceptedType(cx, field.Pattern)
 		}
-		md := semtypes.NewMappingDefinition()
-		return md.Define(cx.Env(), common.MappingPatternFields(p, fields), semtypes.Val, semtypes.MappingMutability(semtypes.CellMutabilityUnlimited))
+		return mappingAcceptedType(cx, p.FieldNames(), fields)
+	case *ast.BLangErrorBindingPattern:
+		fields := make([]semtypes.SemType, len(p.Fields))
+		for i, field := range p.Fields {
+			fields[i] = acceptedType(cx, field.BindingPattern)
+		}
+		return common.ErrorPatternType(p, mappingAcceptedType(cx, p.FieldNames(), fields))
 	default:
 		// Unreachable: bindPattern reports any other pattern as an internal error before it computes accepted types
 		return semtypes.Never
@@ -61,6 +66,12 @@ func listAcceptedType(cx semtypes.Context, members []semtypes.SemType, hasRest b
 	}
 	ld := semtypes.NewListDefinition()
 	return ld.Define(cx.Env(), members, semtypes.ListRest(rest), semtypes.ListMutability(semtypes.CellMutabilityUnlimited))
+}
+
+// mappingAcceptedType returns the mapping type with the given required fields and any other fields.
+func mappingAcceptedType(cx semtypes.Context, names []string, fields []semtypes.SemType) semtypes.SemType {
+	md := semtypes.NewMappingDefinition()
+	return md.Define(cx.Env(), common.MappingPatternFields(names, fields), semtypes.Val, semtypes.MappingMutability(semtypes.CellMutabilityUnlimited))
 }
 
 // listRestType returns the type of the list of the members of a list of type t from index n on; ok is false
@@ -91,12 +102,37 @@ func mappingRestType(cx semtypes.Context, t semtypes.SemType, names []string) (s
 		// No value is matched, as in unreachable code
 		return semtypes.Never, true
 	}
-	atomic := semtypes.ToMappingAtomicType(cx, mapping)
+	return mappingRestTypeOf(cx, semtypes.ToMappingAtomicType(cx, mapping), names)
+}
+
+// errorDetailRestType returns the type of the mapping of the fields of detail, the readonly detail of an error,
+// whose names are not in names; ok is false when detail is not atomic. The mapping is new, so its fields are not
+// readonly.
+func errorDetailRestType(cx semtypes.Context, detail semtypes.SemType, names []string) (semtypes.SemType, bool) {
+	if semtypes.IsNever(detail) {
+		// No value is matched, as in unreachable code
+		return semtypes.Never, true
+	}
+	// The detail is the intersection of the detail record's atom with readonly, so it has no single atom
+	alternatives := semtypes.MappingAlternatives(cx, detail)
+	if len(alternatives) != 1 || alternatives[0].HasNegativeAtoms() {
+		return semtypes.SemType{}, false
+	}
+	return mappingRestTypeOf(cx, alternatives[0].Atomic(), names)
+}
+
+// mappingRestTypeOf returns the type of the mapping of the fields of a mapping of atomic type atomic whose names are
+// not in names; ok is false when atomic is nil.
+func mappingRestTypeOf(cx semtypes.Context, atomic *semtypes.MappingAtomicType, names []string) (semtypes.SemType, bool) {
 	if atomic == nil {
 		return semtypes.SemType{}, false
 	}
 	var fields []semtypes.Field
-	for _, name := range names {
+	for i, name := range names {
+		if slices.Contains(names[:i], name) {
+			// A pattern may name a field more than once
+			continue
+		}
 		// Readonly, so that the field's cell is the same as that of a field a closed record does not have, and the
 		// rest is a subtype of the record type without the field
 		fields = append(fields, semtypes.FieldFrom(name, semtypes.Never, true, true))
@@ -112,11 +148,18 @@ func mappingRestType(cx semtypes.Context, t semtypes.SemType, names []string) (s
 
 // bindDefinitionPattern binds the pattern of def, if it has one, against the type of its root variable.
 func bindDefinitionPattern(t typeResolver, def *ast.BLangVariableDef) bool {
-	return def.Pattern == nil || bindPattern(t, def.Pattern, t.symbolType(def.Var.Symbol()))
+	return def.Pattern == nil || bindRootPattern(t, def.Pattern, t.symbolType(def.Var.Symbol()))
+}
+
+// bindRootPattern resolves the error type references of p, the pattern of a declaration, then binds p against a
+// value of type matched.
+func bindRootPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) bool {
+	return resolveErrorTypeRefs(t, p) && bindPattern(t, p, matched)
 }
 
 // bindPattern matches p against a value of type matched: it reports refutability, records
-// each sub-pattern's matched type and sets each capture and rest variable's symbol type.
+// each sub-pattern's matched type and sets each capture and rest variable's symbol type. The error type references
+// in p are already resolved.
 func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) bool {
 	cx := t.typeContext()
 	switch p := p.(type) {
@@ -149,17 +192,10 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 		for i, member := range p.Members {
 			ok = bindPattern(t, member, semtypes.ListProj(cx, matched, semtypes.IntConst(int64(i)))) && ok
 		}
-		if p.Rest != nil && p.Rest.Ref != nil {
-			// The rest list is created with the list type of the variable it is assigned to
-			setPatternType(t, p.Rest, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.List))
-		} else if p.Rest != nil {
-			restTy, isAtomic := listRestType(cx, matched, len(p.Members))
-			if !isAtomic {
-				t.unimplemented("rest binding pattern on a non-atomic type is not supported", p.Rest.GetPosition())
-				return false
-			}
-			setPatternType(t, p.Rest, restTy)
-			updateSymbolType(t, p.Rest.Var, restTy)
+		if p.Rest != nil && !bindRest(t, p.Rest, semtypes.List, func() (semtypes.SemType, bool) {
+			return listRestType(cx, matched, len(p.Members))
+		}) {
+			return false
 		}
 		if ok && !semtypes.IsSubtype(cx, matched, acceptedType(cx, p)) {
 			// Each member's projection matches its sub-pattern, so the list matches the pattern
@@ -172,7 +208,7 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 		// A mapping with the pattern's fields; whether each field matches is checked by its sub-pattern. Each field
 		// is checked on its own, as the subtype test against the shallow accepted type wrongly holds for some
 		// records with a rest field, such as `record {| int a; anydata...; |}` against `{| a: Val, b: Val, Val... |}`
-		if !hasRequiredFields(cx, matched, p) {
+		if !semtypes.IsSubtype(cx, matched, semtypes.Mapping) || !hasRequiredFields(cx, matched, p.FieldNames()) {
 			reportRefutablePattern(t, p, matched)
 			return false
 		}
@@ -182,19 +218,44 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 			setPatternType(t, field, fieldTy)
 			ok = bindPattern(t, field.Pattern, fieldTy) && ok
 		}
-		if p.Rest != nil && p.Rest.Ref != nil {
-			// The rest mapping is created with the mapping type of the variable it is assigned to
-			setPatternType(t, p.Rest, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.Mapping))
-		} else if p.Rest != nil {
-			restTy, isAtomic := mappingRestType(cx, matched, p.FieldNames())
-			if !isAtomic {
-				t.unimplemented("rest binding pattern on a non-atomic type is not supported", p.Rest.GetPosition())
-				return false
-			}
-			setPatternType(t, p.Rest, restTy)
-			updateSymbolType(t, p.Rest.Var, restTy)
+		if p.Rest != nil && !bindRest(t, p.Rest, semtypes.Mapping, func() (semtypes.SemType, bool) {
+			return mappingRestType(cx, matched, p.FieldNames())
+		}) {
+			return false
 		}
 		// The matched type is not checked against the accepted type as a whole, for the same reason
+		return ok
+	case *ast.BLangErrorBindingPattern:
+		setPatternType(t, p, matched)
+		errorTy := semtypes.Error
+		if p.TypeRef != nil {
+			errorTy = p.TypeRef.Type()
+		}
+		// An error of the type reference with the pattern's detail fields; the detail fields are checked one by one,
+		// as for a mapping pattern
+		if !semtypes.IsSubtype(cx, matched, errorTy) {
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		detail := errorDetailType(t, p, matched)
+		if !hasRequiredFields(cx, detail, p.FieldNames()) {
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		ok := true
+		for _, part := range common.ErrorPatternParts(p) {
+			ok = bindPattern(t, part.Pattern, part.Type) && ok
+		}
+		for _, field := range p.Fields {
+			fieldTy := semtypes.MappingMemberTypeInnerValProj(cx, detail, semtypes.StringConst(field.ArgName.GetValue()))
+			setPatternType(t, field, fieldTy)
+			ok = bindPattern(t, field.BindingPattern, fieldTy) && ok
+		}
+		if p.Rest != nil && !bindRest(t, p.Rest, semtypes.Mapping, func() (semtypes.SemType, bool) {
+			return errorDetailRestType(cx, detail, p.FieldNames())
+		}) {
+			return false
+		}
 		return ok
 	default:
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
@@ -202,26 +263,70 @@ func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemT
 	}
 }
 
-// hasRequiredFields reports whether every value of type matched is a mapping that has each field p names.
-func hasRequiredFields(cx semtypes.Context, matched semtypes.SemType, p *ast.BLangMappingBindingPattern) bool {
-	if semtypes.IsNever(matched) {
+// bindRest binds rest, the rest of a list, mapping or error pattern, whose new list or mapping, of basic type basic,
+// has the type restType returns, or, in a destructuring assignment, the basic part of the type of the variable it
+// is assigned to. restType's ok is false when the type is not atomic, which is not supported.
+func bindRest(t typeResolver, rest *ast.BLangRestBindingPattern, basic semtypes.SemType, restType func() (semtypes.SemType, bool)) bool {
+	if rest.Ref != nil {
+		setPatternType(t, rest, semtypes.Intersect(rest.Ref.Type(), basic))
+		return true
+	}
+	restTy, isAtomic := restType()
+	if !isAtomic {
+		t.unimplemented("rest binding pattern on a non-atomic type is not supported", rest.GetPosition())
+		return false
+	}
+	setPatternType(t, rest, restTy)
+	updateSymbolType(t, rest.Var, restTy)
+	return true
+}
+
+// hasRequiredFields reports whether every value of type mapping, a mapping type, has each field of names.
+func hasRequiredFields(cx semtypes.Context, mapping semtypes.SemType, names []string) bool {
+	if semtypes.IsNever(mapping) {
 		// No value is matched, as in unreachable code
 		return true
 	}
-	if !semtypes.IsSubtype(cx, matched, semtypes.Mapping) {
-		return false
-	}
 	// Each alternative is checked on its own: an alternative that its negative atoms make empty, such as `map<string>`
 	// in `R|map<string>` narrowed by `!is map<string>`, has no value but would make every field possibly absent
-	for _, alt := range semtypes.MappingAlternatives(cx, matched) {
-		part := semtypes.Intersect(matched, alt.Type())
+	for _, alt := range semtypes.MappingAlternatives(cx, mapping) {
+		part := semtypes.Intersect(mapping, alt.Type())
 		if semtypes.IsEmpty(cx, part) {
 			continue
 		}
-		for _, field := range p.Fields {
-			if semtypes.ContainsUndef(semtypes.MappingMemberTypeInner(cx, part, semtypes.StringConst(field.FieldName.GetValue()))) {
+		for _, name := range names {
+			if semtypes.ContainsUndef(semtypes.MappingMemberTypeInner(cx, part, semtypes.StringConst(name))) {
 				return false
 			}
+		}
+	}
+	return true
+}
+
+// errorDetailType returns the type of the detail of an error of type matched, an error type, which p matches.
+func errorDetailType(t typeResolver, p *ast.BLangErrorBindingPattern, matched semtypes.SemType) semtypes.SemType {
+	if semtypes.IsNever(matched) {
+		// No value is matched, as in unreachable code
+		return semtypes.Never
+	}
+	detail, ok := semtypes.ErrorDetailType(t.typeContext(), matched)
+	if !ok {
+		t.internalError("error type has no detail type", p.GetPosition())
+		return semtypes.Never
+	}
+	return detail
+}
+
+// resolveErrorTypeRefs resolves the type references of the error patterns in p, which must be error types.
+func resolveErrorTypeRefs(t typeResolver, p ast.BindingPatternNode) bool {
+	for _, typeRef := range ast.BindingPatternTypeRefs(p) {
+		ty, _, ok := resolveBType(t, nil, typeRef)
+		if !ok {
+			return false
+		}
+		if !semtypes.IsSubtype(t.typeContext(), ty, semtypes.Error) {
+			t.semanticError("error type reference must be a subtype of error", typeRef.GetPosition())
+			return false
 		}
 	}
 	return true
@@ -236,19 +341,50 @@ func impliedType(t typeResolver, p ast.BindingPatternNode) semtypes.SemType {
 		return ty
 	case *ast.BLangListBindingPattern:
 		reportInvalidRest(t, failed.Rest, semtypes.List, "list")
-	case *ast.BLangMappingBindingPattern:
-		cx := t.typeContext()
-		refTy := failed.Rest.Ref.Type()
-		if atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(refTy, semtypes.Mapping)); atomic != nil {
-			name := common.RestRequiredField(cx, failed, atomic)
-			t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': required field '%s' is bound by the pattern", semtypes.ToString(cx, refTy), name), failed.Rest.GetPosition())
-		} else {
-			reportInvalidRest(t, failed.Rest, semtypes.Mapping, "mapping")
+	case *ast.BLangErrorBindingPattern:
+		if !reportErrorPatternPart(t, failed) {
+			reportInvalidMappingRest(t, failed.Rest, failed.FieldNames())
 		}
+	case *ast.BLangMappingBindingPattern:
+		reportInvalidMappingRest(t, failed.Rest, failed.FieldNames())
 	default:
 		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", failed), failed.GetPosition())
 	}
 	return semtypes.Never
+}
+
+// reportInvalidMappingRest reports why the type of the variable of rest, the rest of a mapping or error pattern with
+// field names names, implies no type: its mapping part requires a field the pattern names, or reportInvalidRest's
+// reasons.
+func reportInvalidMappingRest(t typeResolver, rest *ast.BLangRestBindingPattern, names []string) {
+	cx := t.typeContext()
+	refTy := rest.Ref.Type()
+	if atomic := semtypes.ToMappingAtomicType(cx, semtypes.Intersect(refTy, semtypes.Mapping)); atomic != nil {
+		name := common.RestRequiredField(cx, names, atomic)
+		t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': required field '%s' is bound by the pattern", semtypes.ToString(cx, refTy), name), rest.GetPosition())
+	} else {
+		reportInvalidRest(t, rest, semtypes.Mapping, "mapping")
+	}
+}
+
+// reportErrorPatternPart reports the message or cause pattern of p whose implied type does not contain the type of
+// the value it matches: the type of a variable it assigns, or a wildcard or error pattern for the cause, which may
+// be nil. It returns false when there is none, so the rest of p implies no type.
+func reportErrorPatternPart(t typeResolver, p *ast.BLangErrorBindingPattern) bool {
+	cx := t.typeContext()
+	for _, part := range common.ErrorPatternParts(p) {
+		partTy, _ := common.ImpliedType(cx, part.Pattern)
+		if semtypes.IsSubtype(cx, part.Type, partTy) {
+			continue
+		}
+		if capture, ok := part.Pattern.(*ast.BLangCaptureBindingPattern); ok {
+			t.semanticError(common.FormatIncompatibleTypeMessage(cx, capture.Ref.Type(), part.Type), capture.GetPosition())
+		} else {
+			reportRefutablePattern(t, part.Pattern, part.Type)
+		}
+		return true
+	}
+	return false
 }
 
 // reportInvalidRest reports why the type of the variable of rest implies no type: it has no part of type basic, or
@@ -266,6 +402,9 @@ func reportInvalidRest(t typeResolver, rest *ast.BLangRestBindingPattern, basic 
 // its expected type, records each sub-pattern's matched type, and ends the narrowing of each variable assigned.
 // Whether the right-hand side has the implied type is checked by semantic analysis.
 func resolveDestructuringAssignment(t typeResolver, chain *binding, s *ast.BLangDestructuringAssignment) (statementEffect, bool) {
+	if !resolveErrorTypeRefs(t, s.Pattern) {
+		return statementEffect{}, false
+	}
 	refs := ast.BindingPatternRefs(s.Pattern)
 	for _, ref := range refs {
 		// The variable's own type, not its narrowed type, is what may be assigned to it

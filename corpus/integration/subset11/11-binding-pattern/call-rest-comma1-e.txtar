@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: rest arg followed by another arg
+  --> call-rest-comma1-e.bal:26:17
+   |
+26 |     _ = sum(...r,); // @error
+   |                 ^
