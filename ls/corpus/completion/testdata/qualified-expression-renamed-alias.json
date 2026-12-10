@@ -110,7 +110,7 @@
         {
           "label": "createReadableChannel",
           "kind": 3,
-          "detail": "isolated function([int:Unsigned8...]) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
+          "detail": "isolated function([int:Unsigned8...]) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
           "insertText": "createReadableChannel"
         },
         {
@@ -212,13 +212,13 @@
         {
           "label": "openReadableFile",
           "kind": 3,
-          "detail": "isolated function(string) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
+          "detail": "isolated function(string) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream\u003creadonly\u0026[int:Unsigned8...], nil|error\u003e; public isolated function close() returns nil|error; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly\u0026[int:Unsigned8...] }",
           "insertText": "openReadableFile"
         },
         {
           "label": "openWritableFile",
           "kind": 3,
-          "detail": "isolated function(string, \"APPEND\"|\"OVERWRITE\") returns error|object { isolated function attachFile(string, \"APPEND\"|\"OVERWRITE\") returns nil|error; public isolated function close() returns nil|error; public isolated function init() returns nil; public isolated function write([int:Unsigned8...], int) returns int|error }",
+          "detail": "isolated function(string, \"APPEND\"|\"OVERWRITE\") returns error|object { isolated function attachFile(string, \"APPEND\"|\"OVERWRITE\") returns nil|error; public isolated function close() returns nil|error; public isolated function write([int:Unsigned8...], int) returns int|error }",
           "insertText": "openWritableFile"
         },
         {

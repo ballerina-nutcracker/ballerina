@@ -6,6 +6,12 @@
           (simple-var-ref value))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal First))
+    )
+  )
 )
 (Second
   (init
@@ -13,6 +19,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref value))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Second))
     )
   )
 )
@@ -36,11 +48,7 @@
                 (literal 1)))))))))
     (expression-stmt
       (invocation io println (
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref a)
-            (user-defined-type First))
-          (literal First)
-          (literal Second)))))
+        (invocation kind expr:
+          (simple-var-ref a) ()))))
   )
 )

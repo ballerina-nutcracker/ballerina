@@ -2,7 +2,7 @@ module $anon.. v 0.0.0;
 class A {
   x int
 
-  adder() -> function(object { function adder() returns ...; private function double() returns int; public function init(int) returns nil; function sum(...) returns int; function sumAll([......]) returns int; private int x }) returns int{
+  adder() -> function(object { function adder() returns ...; private function double() returns int; function sum(...) returns int; function sumAll([......]) returns int; private int x }) returns int{
     bb0 {
       %2 = closure_fp $anon/.:$anonFunc$_0
       %0 = %2;
@@ -31,7 +31,7 @@ class A {
     }
   }
 
-  sum(object { function adder() returns function(...) returns int; private function double() returns int; public function init(int) returns nil; function sum(...) returns int; function sumAll([......]) returns int; private int x }) -> int{
+  sum(object { function adder() returns function(...) returns int; private function double() returns int; function sum(...) returns int; function sumAll([......]) returns int; private int x }) -> int{
     bb0 {
       %6 = ConstantLoad x
       %5 = self[%6];
@@ -51,7 +51,7 @@ class A {
     }
   }
 
-  sumAll([object { function adder() returns function(...) returns int; private function double() returns int; public function init(int) returns nil; function sum(...) returns int; function sumAll(...) returns int; private int x }...]) -> int{
+  sumAll([object { function adder() returns function(...) returns int; private function double() returns int; function sum(...) returns int; function sumAll(...) returns int; private int x }...]) -> int{
     bb0 {
       %3 = ConstantLoad 0
       total = %3;
@@ -140,7 +140,7 @@ main() -> nil{
   }
   bb10 {
     %16 = ConstantLoad 2
-    %17 = newArray [object { function adder() returns function(...) returns int; private function double() returns int; public function init(int) returns nil; function sum(...) returns int; function sumAll(...) returns int; private int x }...][%16]{a, b}
+    %17 = newArray [object { function adder() returns function(...) returns int; private function double() returns int; function sum(...) returns int; function sumAll(...) returns int; private int x }...][%16]{a, b}
     %18 = a.sumAll(%17) -> bb11;
   }
   bb11 {
@@ -162,7 +162,7 @@ main() -> nil{
     return;
   }
 }
-$anonFunc$_0(object { function adder() returns function(...) returns int; private function double() returns int; public function init(int) returns nil; function sum(...) returns int; function sumAll([......]) returns int; private int x }) -> int{
+$anonFunc$_0(object { function adder() returns function(...) returns int; private function double() returns int; function sum(...) returns int; function sumAll([......]) returns int; private int x }) -> int{
   bb0 {
     %4 = ConstantLoad x
     %3 = (1, self)[%4];

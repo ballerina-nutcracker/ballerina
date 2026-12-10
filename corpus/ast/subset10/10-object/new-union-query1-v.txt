@@ -15,7 +15,12 @@
             (simple-var-ref values))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntList)))))
   (class-definition StringList
     (function init (
       (variable values (type
@@ -30,7 +35,12 @@
             (simple-var-ref values))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal StringList)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -61,6 +71,5 @@
             (literal 1))))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref l)
-            (user-defined-type IntList))))))))
+          (invocation kind expr:
+            (simple-var-ref l) ())))))))

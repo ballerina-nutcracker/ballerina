@@ -8,6 +8,14 @@ class Named {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Named
+      %0 = %2;
+      return;
+    }
+  }
 }
 class ByID {
 
@@ -15,6 +23,14 @@ class ByID {
     bb0 {
       _ = id;
       _ = label;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad ByID
+      %0 = %2;
       return;
     }
   }
@@ -27,12 +43,28 @@ class Required {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Required
+      %0 = %2;
+      return;
+    }
+  }
 }
 class Defaulted {
 
   init(string) -> nil{
     bb0 {
       _ = value;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Defaulted
+      %0 = %2;
       return;
     }
   }
@@ -45,12 +77,28 @@ class Configured {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Configured
+      %0 = %2;
+      return;
+    }
+  }
 }
 class Numeric {
 
   init(int) -> nil{
     bb0 {
       _ = id;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad Numeric
+      %0 = %2;
       return;
     }
   }
@@ -64,6 +112,14 @@ class DecimalFirst {
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad DecimalFirst
+      %0 = %2;
+      return;
+    }
+  }
 }
 class FloatSecond {
 
@@ -71,6 +127,14 @@ class FloatSecond {
     bb0 {
       _ = value;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad FloatSecond
+      %0 = %2;
       return;
     }
   }
@@ -93,20 +157,36 @@ class InnerB {
 }
 class OuterA {
 
-  init(object { public function init() returns nil },int) -> nil{
+  init(object,int) -> nil{
     bb0 {
       _ = value;
       _ = marker;
       return;
     }
   }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad OuterA
+      %0 = %2;
+      return;
+    }
+  }
 }
 class OuterB {
 
-  init(object { public function init() returns nil },string) -> nil{
+  init(object,string) -> nil{
     bb0 {
       _ = value;
       _ = marker;
+      return;
+    }
+  }
+
+  kind() -> string{
+    bb0 {
+      %2 = ConstantLoad OuterB
+      %0 = %2;
       return;
     }
   }
@@ -136,182 +216,189 @@ main() -> nil{
   }
   bb5 {
     named = %7;
-    %10 = named is object { public function init(string, int) returns nil }
-    %11 = %10;
-    %12 = println(%11) -> bb6;
+    %10 = named.kind() -> bb6;
   }
   bb6 {
-    %13 = $default$2() -> bb7;
+    %11 = println(%10) -> bb7;
   }
   bb7 {
-    $desugar$2 = %13;
-    %15 = newObject $anon/.:Defaulted
-    %16 = %15.init($desugar$2) -> bb8;
+    %12 = $default$2() -> bb8;
   }
   bb8 {
-    %18 = %16 is nil
-    %18 ? bb9 : bb10;
+    $desugar$2 = %12;
+    %14 = newObject $anon/.:Defaulted
+    %15 = %14.init($desugar$2) -> bb9;
   }
   bb9 {
-    %17 = %15;
-    GOTO bb11;
+    %17 = %15 is nil
+    %17 ? bb10 : bb11;
   }
   bb10 {
-    %17 = %16;
-    GOTO bb11;
+    %16 = %14;
+    GOTO bb12;
   }
   bb11 {
-    defaulted = %17;
-    %20 = defaulted is object { public function init(string) returns nil }
-    %21 = %20;
-    %22 = println(%21) -> bb12;
+    %16 = %15;
+    GOTO bb12;
   }
   bb12 {
-    %23 = newObject $anon/.:Configured
-    %24 = ConstantLoad path
-    %25 = ConstantLoad /tmp
-    %26 = newMap {| path: string, recursive: boolean, never... |}{%24=%25} defaults{recursive=$anon/.:$default$3}
-    %27 = %23.init(%26) -> bb13;
+    defaulted = %16;
+    %19 = defaulted.kind() -> bb13;
   }
   bb13 {
-    %29 = %27 is nil
-    %29 ? bb14 : bb15;
+    %20 = println(%19) -> bb14;
   }
   bb14 {
-    %28 = %23;
-    GOTO bb16;
+    %21 = newObject $anon/.:Configured
+    %22 = ConstantLoad path
+    %23 = ConstantLoad /tmp
+    %24 = newMap {| path: string, recursive: boolean, never... |}{%22=%23} defaults{recursive=$anon/.:$default$3}
+    %25 = %21.init(%24) -> bb15;
   }
   bb15 {
-    %28 = %27;
-    GOTO bb16;
+    %27 = %25 is nil
+    %27 ? bb16 : bb17;
   }
   bb16 {
-    configured = %28;
-    %31 = configured is object { public function init({| path: string, recursive: boolean, never... |}) returns nil }
-    %32 = %31;
-    %33 = println(%32) -> bb17;
+    %26 = %21;
+    GOTO bb18;
   }
   bb17 {
-    %34 = newObject $anon/.:FloatSecond
-    %35 = ConstantLoad 1
-    %36 = ConstantLoad float
-    %37 = %34.init(%35,%36) -> bb18;
+    %26 = %25;
+    GOTO bb18;
   }
   bb18 {
-    %39 = %37 is nil
-    %39 ? bb19 : bb20;
+    configured = %26;
+    %29 = configured.kind() -> bb19;
   }
   bb19 {
-    %38 = %34;
-    GOTO bb21;
+    %30 = println(%29) -> bb20;
   }
   bb20 {
-    %38 = %37;
-    GOTO bb21;
+    %31 = newObject $anon/.:FloatSecond
+    %32 = ConstantLoad 1
+    %33 = ConstantLoad float
+    %34 = %31.init(%32,%33) -> bb21;
   }
   bb21 {
-    literal = %38;
-    %41 = literal is object { public function init(float, string) returns nil }
-    %42 = %41;
-    %43 = println(%42) -> bb22;
+    %36 = %34 is nil
+    %36 ? bb22 : bb23;
   }
   bb22 {
-    %44 = newObject $anon/.:OuterB
-    %45 = newObject $anon/.:InnerB
-    %46 = %45.init() -> bb23;
+    %35 = %31;
+    GOTO bb24;
   }
   bb23 {
-    %48 = %46 is nil
-    %48 ? bb24 : bb25;
+    %35 = %34;
+    GOTO bb24;
   }
   bb24 {
-    %47 = %45;
-    GOTO bb26;
+    literal = %35;
+    %38 = literal.kind() -> bb25;
   }
   bb25 {
-    %47 = %46;
-    GOTO bb26;
+    %39 = println(%38) -> bb26;
   }
   bb26 {
-    %49 = ConstantLoad outer
-    %50 = %44.init(%47,%49) -> bb27;
+    %40 = newObject $anon/.:OuterB
+    %41 = newObject $anon/.:InnerB
+    %42 = %41.init() -> bb27;
   }
   bb27 {
-    %52 = %50 is nil
-    %52 ? bb28 : bb29;
+    %44 = %42 is nil
+    %44 ? bb28 : bb29;
   }
   bb28 {
-    %51 = %44;
+    %43 = %41;
     GOTO bb30;
   }
   bb29 {
-    %51 = %50;
+    %43 = %42;
     GOTO bb30;
   }
   bb30 {
-    nested = %51;
-    %54 = nested is object { public function init(object { public function init() returns nil }, string) returns nil }
-    %55 = %54;
-    %56 = println(%55) -> bb31;
+    %45 = ConstantLoad outer
+    %46 = %40.init(%43,%45) -> bb31;
   }
   bb31 {
-    %57 = ConstantLoad name
-    $desugar$3 = %57;
-    %59 = $default$0($desugar$3) -> bb32;
+    %48 = %46 is nil
+    %48 ? bb32 : bb33;
   }
   bb32 {
-    $desugar$4 = %59;
-    %61 = newObject $anon/.:Named
-    %62 = %61.init($desugar$3,$desugar$4) -> bb33;
+    %47 = %40;
+    GOTO bb34;
   }
   bb33 {
-    %64 = %62 is nil
-    %64 ? bb34 : bb35;
+    %47 = %46;
+    GOTO bb34;
   }
   bb34 {
-    %63 = %61;
-    GOTO bb36;
+    nested = %47;
+    %50 = nested.kind() -> bb35;
   }
   bb35 {
-    %63 = %62;
-    GOTO bb36;
+    %51 = println(%50) -> bb36;
   }
   bb36 {
-    explicit = %63;
-    %66 = explicit is object { public function init(string, int) returns nil }
-    %67 = %66;
-    %68 = println(%67) -> bb37;
+    %52 = ConstantLoad name
+    $desugar$3 = %52;
+    %54 = $default$0($desugar$3) -> bb37;
   }
   bb37 {
-    %69 = ConstantLoad 1
-    $desugar$5 = %69;
-    %71 = $desugar$5;
-    %72 = $default$1(%71) -> bb38;
+    $desugar$4 = %54;
+    %56 = newObject $anon/.:Named
+    %57 = %56.init($desugar$3,$desugar$4) -> bb38;
   }
   bb38 {
-    $desugar$6 = %72;
-    %74 = newObject $anon/.:ByID
-    %75 = %74.init($desugar$5,$desugar$6) -> bb39;
+    %59 = %57 is nil
+    %59 ? bb39 : bb40;
   }
   bb39 {
-    %77 = %75 is nil
-    %77 ? bb40 : bb41;
+    %58 = %56;
+    GOTO bb41;
   }
   bb40 {
-    %76 = %74;
-    GOTO bb42;
+    %58 = %57;
+    GOTO bb41;
   }
   bb41 {
-    %76 = %75;
-    GOTO bb42;
+    explicit = %58;
+    %61 = explicit.kind() -> bb42;
   }
   bb42 {
-    positional = %76;
-    %79 = positional is object { public function init(int, string) returns nil }
-    %80 = %79;
-    %81 = println(%80) -> bb43;
+    %62 = println(%61) -> bb43;
   }
   bb43 {
+    %63 = ConstantLoad 1
+    $desugar$5 = %63;
+    %65 = $desugar$5;
+    %66 = $default$1(%65) -> bb44;
+  }
+  bb44 {
+    $desugar$6 = %66;
+    %68 = newObject $anon/.:ByID
+    %69 = %68.init($desugar$5,$desugar$6) -> bb45;
+  }
+  bb45 {
+    %71 = %69 is nil
+    %71 ? bb46 : bb47;
+  }
+  bb46 {
+    %70 = %68;
+    GOTO bb48;
+  }
+  bb47 {
+    %70 = %69;
+    GOTO bb48;
+  }
+  bb48 {
+    positional = %70;
+    %73 = positional.kind() -> bb49;
+  }
+  bb49 {
+    %74 = println(%73) -> bb50;
+  }
+  bb50 {
     return;
   }
 }
