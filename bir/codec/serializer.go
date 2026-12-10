@@ -366,6 +366,10 @@ func (bw *birWriter) writeInstruction(buf *bytes.Buffer, instr bir.BIRInstructio
 		bw.writeType(buf, instr.Type)
 		bw.writeOperand(buf, instr.LhsOp)
 		write(buf, instr.IsClosure)
+	case *bir.MethodValueLoad:
+		bw.writeStringCPEntry(buf, instr.Name)
+		bw.writeOperand(buf, instr.LhsOp)
+		bw.writeOperand(buf, instr.ReceiverOp)
 	case *bir.PushScopeFrame:
 		write(buf, int32(instr.NumLocals))
 	case *bir.PopScopeFrame:
