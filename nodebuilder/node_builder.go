@@ -18,6 +18,8 @@
 package nodebuilder
 
 import (
+	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"iter"
 	"slices"
@@ -1421,10 +1423,6 @@ func (n *nodeBuilder) createSimpleLiteralFromText(literal cst.Node, textValue st
 	} else if kind == cst.NULL_LITERAL {
 		originalValue = new("null")
 		literalKind = ast.LiteralKindNil
-	} else if kind == cst.BINARY_EXPRESSION { // Should be base16 and base64
-		literalKind = ast.LiteralKindByteArray
-		value = textValue
-		originalValue = &textValue
 	} else {
 		n.internalError(fmt.Sprintf("unexpected simple literal kind: %v", kind), literal)
 		return nil, false
@@ -6279,8 +6277,31 @@ func (n *nodeBuilder) transformByteArrayLiteral(byteArrayLiteralNode cst.Node) (
 	if !n.expectNode(byteArrayLiteralNode) {
 		return nil, false
 	}
-	n.unimplemented("transformByteArrayLiteral unimplemented", byteArrayLiteralNode)
-	return nil, false
+	// Invalid content is moved into the start backtick's minutiae, so expectNode does not see its diagnostic.
+	if byteArrayLiteralNode.HasDiagnostics() {
+		n.reportDiagnosticSites(byteArrayLiteralNode)
+		return nil, false
+	}
+	content := strings.Map(func(r rune) rune {
+		switch r {
+		case '\t', '\n', '\r', ' ':
+			return -1
+		}
+		return r
+	}, n.unit.Text(cst.GetByteArrayLiteralContent(n.unit, byteArrayLiteralNode)))
+	var bytes []byte
+	var err error
+	if cst.GetByteArrayLiteralType(n.unit, byteArrayLiteralNode).Kind() == cst.BASE16_KEYWORD {
+		bytes, err = hex.DecodeString(content)
+	} else {
+		bytes, err = base64.StdEncoding.DecodeString(content)
+	}
+	if err != nil {
+		n.internalError(fmt.Sprintf("invalid byte array literal content: %v", err), byteArrayLiteralNode)
+		return nil, false
+	}
+	return ast.NewBLangLiteral(n.getPosition(byteArrayLiteralNode), ast.LiteralKindByteArray, bytes,
+		n.unit.SourceText(byteArrayLiteralNode), false), true
 }
 
 func (n *nodeBuilder) transformRequiredExpression(requiredExpression cst.Node) (ast.BLangExpression, bool) {
