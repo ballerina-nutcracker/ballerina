@@ -1,0 +1,218 @@
+module $anon.. v 0.0.0;
+class Square {
+
+  area() -> int{
+    bb0 {
+      %2 = ConstantLoad 4
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+}
+class Circle {
+
+  area() -> int{
+    bb0 {
+      %2 = ConstantLoad 3
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+}
+inc(int) -> int{
+  bb0 {
+    %3 = x;
+    %4 = ConstantLoad 1
+    %5 = %4;
+    %2 = + %3 %5;
+    %0 = %2;
+    return;
+  }
+}
+work(object { isolated function area() returns int }) -> int{
+  bb0 {
+    %2 = ConstantLoad 0
+    total = %2;
+    %4 = ConstantLoad 0
+    j = %4;
+    GOTO bb1;
+  }
+  bb1 {
+    %7 = j;
+    %8 = ConstantLoad 200
+    %9 = %8;
+    %6 = < %7 %9;
+    %6 ? bb2 : bb3;
+  }
+  bb2 {
+    PushScopeFrame 15
+    %1 = (1, total);
+    %3 = (1, shape).area() -> bb4;
+  }
+  bb3 {
+    %0 = total;
+    return;
+  }
+  bb4 {
+    %4 = %3;
+    %5 = inc(%4) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = ConstantLoad x
+    %8 = length(%7) -> bb6;
+  }
+  bb6 {
+    %9 = %8;
+    %2 = + %6 %9;
+    %10 = %2;
+    %0 = + %1 %10;
+    (1, total) = %0;
+    %12 = (1, j);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, j) = %11;
+    PopScopeFrame
+    GOTO bb1;
+  }
+}
+main() -> nil|error{
+  bb0 {
+    %1 = ConstantLoad 0
+    %2 = newArray [future<int>...][%1]{}
+    futures = %2;
+    %4 = ConstantLoad 0
+    i = %4;
+    GOTO bb1;
+  }
+  bb1 {
+    %7 = i;
+    %8 = ConstantLoad 200
+    %9 = %8;
+    %6 = < %7 %9;
+    %6 ? bb2 : bb3;
+  }
+  bb2 {
+    PushScopeFrame 17
+    %0 = newObject $anon/.:Square
+    %1 = %0.init() -> bb4;
+  }
+  bb3 {
+    %10 = ConstantLoad 0
+    total = %10;
+    $desugar$0 = futures;
+    %13 = ConstantLoad 0
+    $desugar$1 = %13;
+    %15 = length($desugar$0) -> bb15;
+  }
+  bb4 {
+    %3 = %1 is nil
+    %3 ? bb5 : bb6;
+  }
+  bb5 {
+    %2 = %0;
+    GOTO bb7;
+  }
+  bb6 {
+    %2 = %1;
+    GOTO bb7;
+  }
+  bb7 {
+    %4 = start work(%2) isolated=true -> bb8;
+  }
+  bb8 {
+    square = %4;
+    %6 = newObject $anon/.:Circle
+    %7 = %6.init() -> bb9;
+  }
+  bb9 {
+    %9 = %7 is nil
+    %9 ? bb10 : bb11;
+  }
+  bb10 {
+    %8 = %6;
+    GOTO bb12;
+  }
+  bb11 {
+    %8 = %7;
+    GOTO bb12;
+  }
+  bb12 {
+    %10 = start work(%8) isolated=true -> bb13;
+  }
+  bb13 {
+    circle = %10;
+    %12 = push((1, futures),square,circle) -> bb14;
+  }
+  bb14 {
+    %14 = (1, i);
+    %15 = ConstantLoad 1
+    %16 = %15;
+    %13 = + %14 %16;
+    (1, i) = %13;
+    PopScopeFrame
+    GOTO bb1;
+  }
+  bb15 {
+    $desugar$2 = %15;
+    GOTO bb16;
+  }
+  bb16 {
+    %18 = $desugar$1;
+    %19 = $desugar$2;
+    %17 = < %18 %19;
+    %17 ? bb17 : bb18;
+  }
+  bb17 {
+    PushScopeFrame 12
+    %0 = (1, $desugar$0)[(1, $desugar$1)];
+    f = %0;
+    %3 = (1, total);
+    %5 = wait f -> bb19;
+  }
+  bb18 {
+    %20 = total;
+    %21 = println(%20) -> bb23;
+  }
+  bb19 {
+    %6 = %5 is error
+    %6 ? bb20 : bb21;
+  }
+  bb20 {
+    (1, %0) = %5;
+    PopScopeFrame
+    return;
+  }
+  bb21 {
+    %4 = %5;
+    GOTO bb22;
+  }
+  bb22 {
+    %7 = %4;
+    %2 = + %3 %7;
+    (1, total) = %2;
+    %9 = (1, $desugar$1);
+    %10 = ConstantLoad 1
+    %11 = %10;
+    %8 = + %9 %11;
+    (1, $desugar$1) = %8;
+    PopScopeFrame
+    GOTO bb16;
+  }
+  bb23 {
+    return;
+  }
+}

@@ -2888,12 +2888,10 @@ func emitObjectInit(ctx context, curBB *bir.BIRBasicBlock, classLookupKey string
 		args = append(args, *argEffect.result)
 	}
 
-	initMethodLookupKey := classLookupKey + ".init"
 	initResult := ctx.addTempVar(semtypes.Union(semtypes.Nil, semtypes.Error))
 	initDoneBB := ctx.function().addBB()
 	callSite := bir.CallSite{Kind: bir.CallKindMethod, Args: args, Receiver: &args[0], Name: model.Name("init")}
 	call := bir.NewCall(callSite, initDoneBB, initResult, ctx.function().loc(pos))
-	call.CachedMethodLookupKey = initMethodLookupKey
 	curBB.Terminator = call
 
 	result := ctx.addTempVar(resultTy)

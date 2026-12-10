@@ -17,6 +17,8 @@
 package bir
 
 import (
+	"sync/atomic"
+
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -58,11 +60,15 @@ type (
 	Call struct {
 		birTerminatorBase
 		CallSite
-		CachedBIRFunc *BIRFunction
-		// CachedMethodLookupKey is used only for method calls. It ensures CachedBIRFunc
-		// matches the receiver object's resolved method lookup key for this call site.
-		CachedMethodLookupKey string
-		CachedNativeFunc      extern.NativeFunc
+		CachedTarget atomic.Pointer[CallTarget]
+	}
+
+	// CallTarget is shared by concurrent strands and must not be mutated once stored.
+	// Exactly one of BIRFunc and NativeFunc is set.
+	CallTarget struct {
+		LookupKey  string
+		BIRFunc    *BIRFunction
+		NativeFunc extern.NativeFunc
 	}
 
 	Return struct {
