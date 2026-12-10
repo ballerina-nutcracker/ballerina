@@ -2,9 +2,10 @@
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position 18:1 18:31) ballerina (position 18:8 18:18) lang (position 18:18 18:22) runtime (position 18:23 18:30) (as runtime (position 18:23 18:30)))
-  (variable (position 20:1 20:31) woke (position 20:18 20:22) (type
-    (value-type (position 20:10 20:17) boolean)) (expr
-    (literal (position 20:25 20:30) false)))
+  (var-def (position 20:1 20:31)
+    (variable (position 20:1 20:31) woke (position 20:18 20:22) (type
+      (value-type (position 20:10 20:17) boolean)) (expr
+      (literal (position 20:25 20:30) false))))
   (function (position 22:1 27:2) sleeper (position 22:10 22:17) (
     (variable (position 22:18 22:33) seconds (position 22:26 22:33) (type
       (value-type (position 22:18 22:25) decimal)))) (

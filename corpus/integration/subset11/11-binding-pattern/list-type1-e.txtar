@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got string
+  --> list-type1-e.bal:23:13
+   |
+23 |     int i = b; // @error
+   |             ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected string, got int
+  --> list-type1-e.bal:22:16
+   |
+22 |     string s = a; // @error
+   |                ^

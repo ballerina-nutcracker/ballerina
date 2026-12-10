@@ -32,6 +32,9 @@ public isolated function escapeXMLAttribute(string|boolean|int|float|decimal val
 public function configurableValue(string org, string pkg, string module, string name,
         (function () returns anydata)? defaultSupplier, typedesc<anydata> td) returns anydata = external;
 
+# Returns a new list with inherent type `td` holding the members of `list` from index `'from` on.
+public isolated function listRest((any|error)[] list, int 'from, typedesc<(any|error)[]> td) returns (any|error)[] = external;
+
 # Creates a fresh closed one-shot latch. Strands that wait on it are held until
 # it is opened, and it can never be closed again.
 public isolated function createLatch() returns handle = external;

@@ -1,0 +1,48 @@
+module $anon.. v 0.0.0;
+isIntList(any) -> boolean{
+  bb0 {
+    %2 = v is [int...]
+    %0 = %2;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 3
+    %4 = ConstantLoad 3
+    %5 = newArray [int, int...][%4]{%1, %2, %3}
+    ints = %5;
+    xs = ints;
+    $bp$0 = xs;
+    %10 = ConstantLoad 0
+    %9 = $bp$0[%10];
+    h = %9;
+    %12 = ConstantLoad 1
+    %13 = %12;
+    %14 = ConstantLoad typedesc
+    %15 = listRest($bp$0,%13,%14) -> bb1;
+  }
+  bb1 {
+    tl = %15;
+    %17 = println(h) -> bb2;
+  }
+  bb2 {
+    %18 = isIntList(tl) -> bb3;
+  }
+  bb3 {
+    %19 = %18;
+    %20 = println(%19) -> bb4;
+  }
+  bb4 {
+    %21 = ConstantLoad s
+    %22 = push(tl,%21) -> bb5;
+  }
+  bb5 {
+    %23 = println(tl) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}

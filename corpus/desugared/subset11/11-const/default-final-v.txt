@@ -1,7 +1,8 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 20:1 20:20) SEED (position 20:11 20:15) (type
-    (value-type (position 20:7 20:10) int)))
+  (var-def (position 20:1 20:20)
+    (variable (position 20:1 20:20) SEED (position 20:11 20:15) (type
+      (value-type (position 20:7 20:10) int))))
   (type-definition (position 22:1 25:4) FromFinal (position 22:6 22:15)
     (record-type (position 22:16 25:3)
       (field (position 23:5 23:18) x

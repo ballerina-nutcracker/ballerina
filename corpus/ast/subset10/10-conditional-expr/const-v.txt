@@ -1,39 +1,48 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:24) CONDITION (position 19:7 19:16) () (
-    (literal (position 19:19 19:23) true)))
-  (const (position 20:1 20:17) THEN (position 20:7 20:11) () (
-    (literal (position 20:14 20:16) 10)))
-  (const (position 21:1 21:17) ELSE (position 21:7 21:11) () (
-    (literal (position 21:14 21:16) 20)))
-  (const (position 22:1 22:42) SELECTED (position 22:7 22:15) () (
-    (ternary-expr (position 22:18 22:41)
-      (simple-var-ref (position 22:18 22:27) CONDITION (position 22:18 22:27))
-      (simple-var-ref (position 22:30 22:34) THEN (position 22:30 22:34))
-      (simple-var-ref (position 22:37 22:41) ELSE (position 22:37 22:41)))))
-  (const (position 23:1 23:47) FALSE_SELECTED (position 23:7 23:21) () (
-    (ternary-expr (position 23:24 23:46)
-      (literal (position 23:24 23:29) false)
-      (literal (position 23:32 23:39) wrong)
-      (simple-var-ref (position 23:42 23:46) THEN (position 23:42 23:46)))))
-  (const (position 24:1 24:16) NIL (position 24:7 24:10) () (
-    (literal (position 24:13 24:15) <nil>)))
-  (const (position 25:1 25:32) NIL_SELECTED (position 25:7 25:19) () (
-    (nil-conditional-expr (position 25:22 25:31)
-      (simple-var-ref (position 25:22 25:25) NIL (position 25:22 25:25))
-      (literal (position 25:29 25:31) 30))))
-  (const (position 26:1 26:40) NON_NIL_SELECTED (position 26:7 26:23) () (
-    (nil-conditional-expr (position 26:26 26:39)
-      (literal (position 26:26 26:33) value)
-      (literal (position 26:37 26:39) 40))))
-  (const (position 27:1 27:49) NESTED_NIL_SELECTED (position 27:7 27:26) () (
-    (nil-conditional-expr (position 27:29 27:48)
-      (group-expr (position 27:29 27:40)
-        (nil-conditional-expr (position 27:30 27:39)
-          (literal (position 27:30 27:32) <nil>)
-          (simple-var-ref (position 27:36 27:39) NIL (position 27:36 27:39))))
-      (simple-var-ref (position 27:44 27:48) THEN (position 27:44 27:48)))))
+  (var-def (position 19:1 19:24)
+    (const (position 19:1 19:24) CONDITION (position 19:7 19:16) () (
+      (literal (position 19:19 19:23) true))))
+  (var-def (position 20:1 20:17)
+    (const (position 20:1 20:17) THEN (position 20:7 20:11) () (
+      (literal (position 20:14 20:16) 10))))
+  (var-def (position 21:1 21:17)
+    (const (position 21:1 21:17) ELSE (position 21:7 21:11) () (
+      (literal (position 21:14 21:16) 20))))
+  (var-def (position 22:1 22:42)
+    (const (position 22:1 22:42) SELECTED (position 22:7 22:15) () (
+      (ternary-expr (position 22:18 22:41)
+        (simple-var-ref (position 22:18 22:27) CONDITION (position 22:18 22:27))
+        (simple-var-ref (position 22:30 22:34) THEN (position 22:30 22:34))
+        (simple-var-ref (position 22:37 22:41) ELSE (position 22:37 22:41))))))
+  (var-def (position 23:1 23:47)
+    (const (position 23:1 23:47) FALSE_SELECTED (position 23:7 23:21) () (
+      (ternary-expr (position 23:24 23:46)
+        (literal (position 23:24 23:29) false)
+        (literal (position 23:32 23:39) wrong)
+        (simple-var-ref (position 23:42 23:46) THEN (position 23:42 23:46))))))
+  (var-def (position 24:1 24:16)
+    (const (position 24:1 24:16) NIL (position 24:7 24:10) () (
+      (literal (position 24:13 24:15) <nil>))))
+  (var-def (position 25:1 25:32)
+    (const (position 25:1 25:32) NIL_SELECTED (position 25:7 25:19) () (
+      (nil-conditional-expr (position 25:22 25:31)
+        (simple-var-ref (position 25:22 25:25) NIL (position 25:22 25:25))
+        (literal (position 25:29 25:31) 30)))))
+  (var-def (position 26:1 26:40)
+    (const (position 26:1 26:40) NON_NIL_SELECTED (position 26:7 26:23) () (
+      (nil-conditional-expr (position 26:26 26:39)
+        (literal (position 26:26 26:33) value)
+        (literal (position 26:37 26:39) 40)))))
+  (var-def (position 27:1 27:49)
+    (const (position 27:1 27:49) NESTED_NIL_SELECTED (position 27:7 27:26) () (
+      (nil-conditional-expr (position 27:29 27:48)
+        (group-expr (position 27:29 27:40)
+          (nil-conditional-expr (position 27:30 27:39)
+            (literal (position 27:30 27:32) <nil>)
+            (simple-var-ref (position 27:36 27:39) NIL (position 27:36 27:39))))
+        (simple-var-ref (position 27:44 27:48) THEN (position 27:44 27:48))))))
   (function (position 29:1 35:2) main (position 29:17 29:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

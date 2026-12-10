@@ -1,15 +1,18 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (const (position 18:1 18:20) A (position 18:13 18:14) (
-    (user-defined-type (position 18:7 18:12) Later (position 18:7 18:12))) (
-    (mapping-constructor-expr (position 18:17 18:19))))
-  (const (position 19:1 19:20) B (position 19:13 19:14) (
-    (user-defined-type (position 19:7 19:12) Alias (position 19:7 19:12))) (
-    (mapping-constructor-expr (position 19:17 19:19))))
-  (const (position 20:1 20:21) C (position 20:14 20:15) (
-    (user-defined-type (position 20:7 20:13) Inline (position 20:7 20:13))) (
-    (mapping-constructor-expr (position 20:18 20:20))))
+  (var-def (position 18:1 18:20)
+    (const (position 18:1 18:20) A (position 18:13 18:14) (
+      (user-defined-type (position 18:7 18:12) Later (position 18:7 18:12))) (
+      (mapping-constructor-expr (position 18:17 18:19)))))
+  (var-def (position 19:1 19:20)
+    (const (position 19:1 19:20) B (position 19:13 19:14) (
+      (user-defined-type (position 19:7 19:12) Alias (position 19:7 19:12))) (
+      (mapping-constructor-expr (position 19:17 19:19)))))
+  (var-def (position 20:1 20:21)
+    (const (position 20:1 20:21) C (position 20:14 20:15) (
+      (user-defined-type (position 20:7 20:13) Inline (position 20:7 20:13))) (
+      (mapping-constructor-expr (position 20:18 20:20)))))
   (type-definition (position 22:1 24:4) Later (position 22:6 22:11)
     (record-type (position 22:12 24:3)
       (field (position 23:5 23:19) x
@@ -25,14 +28,16 @@
             (value-type (position 29:14 29:17) int)
             (simple-var-ref (position 29:22 29:27) STEP1 (position 29:22 29:27))))
         (mapping-constructor-expr (position 29:40 29:42)))))
-  (const (position 32:1 32:21) STEP1 (position 32:11 32:16) (
-    (value-type (position 32:7 32:10) int)) (
-    (literal (position 32:19 32:20) 3)))
-  (const (position 33:1 33:29) STEP2 (position 33:11 33:16) (
-    (value-type (position 33:7 33:10) int)) (
-    (binary-expr (position 33:19 33:28) *
-      (simple-var-ref (position 33:19 33:24) STEP1 (position 33:19 33:24))
-      (literal (position 33:27 33:28) 2))))
+  (var-def (position 32:1 32:21)
+    (const (position 32:1 32:21) STEP1 (position 32:11 32:16) (
+      (value-type (position 32:7 32:10) int)) (
+      (literal (position 32:19 32:20) 3))))
+  (var-def (position 33:1 33:29)
+    (const (position 33:1 33:29) STEP2 (position 33:11 33:16) (
+      (value-type (position 33:7 33:10) int)) (
+      (binary-expr (position 33:19 33:28) *
+        (simple-var-ref (position 33:19 33:24) STEP1 (position 33:19 33:24))
+        (literal (position 33:27 33:28) 2)))))
   (function (position 35:1 40:2) main (position 35:17 35:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

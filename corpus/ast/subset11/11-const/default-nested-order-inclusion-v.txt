@@ -27,12 +27,14 @@
       (field (position 33:5 33:24) middle
         (user-defined-type (position 33:5 33:11) Middle (position 33:5 33:11))
         (mapping-constructor-expr (position 33:21 33:23)))))
-  (const (position 36:1 36:20) C (position 36:13 36:14) (
-    (user-defined-type (position 36:7 36:12) Outer (position 36:7 36:12))) (
-    (mapping-constructor-expr (position 36:17 36:19))))
-  (const (position 37:1 37:21) M (position 37:14 37:15) (
-    (user-defined-type (position 37:7 37:13) Middle (position 37:7 37:13))) (
-    (mapping-constructor-expr (position 37:18 37:20))))
+  (var-def (position 36:1 36:20)
+    (const (position 36:1 36:20) C (position 36:13 36:14) (
+      (user-defined-type (position 36:7 36:12) Outer (position 36:7 36:12))) (
+      (mapping-constructor-expr (position 36:17 36:19)))))
+  (var-def (position 37:1 37:21)
+    (const (position 37:1 37:21) M (position 37:14 37:15) (
+      (user-defined-type (position 37:7 37:13) Middle (position 37:7 37:13))) (
+      (mapping-constructor-expr (position 37:18 37:20)))))
   (function (position 39:1 44:2) main (position 39:17 39:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

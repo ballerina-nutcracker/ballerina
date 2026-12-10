@@ -2,8 +2,9 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (xmlns (position 22:1 22:18)
     (simple-var-ref (position 22:7 22:10) URI (position 22:7 22:10)) as bar (position 22:14 22:17))
-  (variable (position 24:1 24:49) elem (position 24:5 24:9) (type
-    (value-type (position 24:1 24:4) xml)))
+  (var-def (position 24:1 24:49)
+    (variable (position 24:1 24:49) elem (position 24:5 24:9) (type
+      (value-type (position 24:1 24:4) xml))))
   (function (position 24:17 24:47) init (position <built-in>) () ()
     (block-function-body (position 24:17 24:47)
       (assignment (position 24:17 24:47)

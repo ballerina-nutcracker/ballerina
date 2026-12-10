@@ -524,7 +524,7 @@ func (p *predefinedTypeEnv) atomMappingObjectMember() *typeAtom {
 // cellAtomicObjectMember returns the cellAtomicType for object member
 func (p *predefinedTypeEnv) cellAtomicObjectMember() *cellAtomicType {
 	if p._cellAtomicObjectMember == nil {
-		val := cellAtomicTypeFrom(mappingSemtypeObjectMember, cellMutabilityUnlimited)
+		val := cellAtomicTypeFrom(mappingSemtypeObjectMember, CellMutabilityUnlimited)
 		p._cellAtomicObjectMember = &val
 		p.addInitializedCellAtom(&val)
 	}

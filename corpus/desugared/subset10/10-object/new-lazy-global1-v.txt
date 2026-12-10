@@ -1,10 +1,12 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 22:1 22:45) selected (position 22:22 22:30) (type
-    (union-type (position 22:1 22:21)
-      (user-defined-type (position 22:1 22:9) IntValue (position 22:1 22:9))
-      (user-defined-type (position 22:10 22:21) StringValue (position 22:10 22:21)))))
-  (variable (position 23:1 23:15) later (position 23:5 23:10))
+  (var-def (position 22:1 22:45)
+    (variable (position 22:1 22:45) selected (position 22:22 22:30) (type
+      (union-type (position 22:1 22:21)
+        (user-defined-type (position 22:1 22:9) IntValue (position 22:1 22:9))
+        (user-defined-type (position 22:10 22:21) StringValue (position 22:10 22:21))))))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) later (position 23:5 23:10)))
   (class-definition (position 19:1 19:63) IntValue (position 19:7 19:15)
     (function (position 19:18 19:61) init (position 19:27 19:31) (
       (variable (position 19:32 19:41) value (position 19:36 19:41) (type

@@ -1,18 +1,22 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:12) x (position 19:5 19:6) (type
-    (value-type (position 19:1 19:4) int)) (expr
-    (literal (position 19:9 19:11) 42)))
-  (variable (position 20:1 20:20) s (position 20:8 20:9) (type
-    (value-type (position 20:1 20:7) string)) (expr
-    (literal (position 20:12 20:19) hello)))
-  (variable (position 21:1 21:18) b (position 21:9 21:10) (type
-    (value-type (position 21:1 21:8) boolean)) (expr
-    (literal (position 21:13 21:17) true)))
-  (variable (position 22:1 22:16) f (position 22:7 22:8) (type
-    (value-type (position 22:1 22:6) float)) (expr
-    (literal (position 22:11 22:15) 3.14)))
+  (var-def (position 19:1 19:12)
+    (variable (position 19:1 19:12) x (position 19:5 19:6) (type
+      (value-type (position 19:1 19:4) int)) (expr
+      (literal (position 19:9 19:11) 42))))
+  (var-def (position 20:1 20:20)
+    (variable (position 20:1 20:20) s (position 20:8 20:9) (type
+      (value-type (position 20:1 20:7) string)) (expr
+      (literal (position 20:12 20:19) hello))))
+  (var-def (position 21:1 21:18)
+    (variable (position 21:1 21:18) b (position 21:9 21:10) (type
+      (value-type (position 21:1 21:8) boolean)) (expr
+      (literal (position 21:13 21:17) true))))
+  (var-def (position 22:1 22:16)
+    (variable (position 22:1 22:16) f (position 22:7 22:8) (type
+      (value-type (position 22:1 22:6) float)) (expr
+      (literal (position 22:11 22:15) 3.14))))
   (function (position 24:1 29:2) main (position 24:17 24:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

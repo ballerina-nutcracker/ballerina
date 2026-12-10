@@ -1515,8 +1515,9 @@
             (simple-var-ref (position 280:12 280:19) results (position 280:12 280:19))
             (literal (position 280:20 280:22) 17))
           (xml-sequence-literal (position 280:25 280:31)))))))
-  (const (position 283:1 283:13) i (position 283:7 283:8) () (
-    (literal (position 283:11 283:12) 0)))
+  (var-def (position 283:1 283:13)
+    (const (position 283:1 283:13) i (position 283:7 283:8) () (
+      (literal (position 283:11 283:12) 0))))
   (function (position 285:1 378:2) testXmlIndexedStepExtend (position 285:10 285:34) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

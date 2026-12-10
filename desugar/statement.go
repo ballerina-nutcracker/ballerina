@@ -30,6 +30,8 @@ func walkStatement(cx *functionContext, node ast.StatementNode) desugaredNode[as
 		return walkBlockStmt(cx, stmt)
 	case *ast.BLangAssignment:
 		return walkAssignment(cx, stmt)
+	case *ast.BLangDestructuringAssignment:
+		return walkDestructuringAssignment(cx, stmt)
 	case *ast.BLangCompoundAssignment:
 		return walkCompoundAssignment(cx, stmt)
 	case *ast.BLangExpressionStmt:
@@ -248,6 +250,9 @@ func walkSimpleVariableDef(cx *functionContext, stmt *ast.BLangVariableDef) desu
 			stmt.Var.Expr = result.replacementNode
 		}
 	}
+	if stmt.Pattern != nil {
+		return walkPatternVariableDef(cx, stmt, initStmts)
+	}
 
 	return desugaredNode[ast.StatementNode]{
 		initStmts:       initStmts,
@@ -331,6 +336,8 @@ func walkContinue(cx *functionContext, stmt *ast.BLangContinue) desugaredNode[as
 func visitForEach(cx *functionContext, stmt *ast.BLangForeach) desugaredNode[ast.StatementNode] {
 	cx.pushScope(stmt.Scope())
 	defer cx.popScope()
+	// Each lowering puts the loop variable definition first in the new body and walks the body, so a binding pattern
+	// on the loop variable is bound right after it in every iteration.
 	if isRangeExpr(stmt.Collection) {
 		rangeExpr := stmt.Collection.(*ast.BLangBinaryExpr)
 		return desugarForEachOnRange(cx, rangeExpr, stmt.VariableDef, &stmt.Body, stmt.Scope())

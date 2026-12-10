@@ -17,33 +17,36 @@
       (field (position 26:5 26:22) f
         (value-type (position 26:5 26:12) boolean)
         (literal (position 26:17 26:21) true))))
-  (const (position 29:1 29:24) A (position 29:13 29:14) (
-    (union-type (position 29:8 29:11)
-      (user-defined-type (position 29:8 29:9) P (position 29:8 29:9))
-      (user-defined-type (position 29:10 29:11) Q (position 29:10 29:11)))) (
-    (mapping-constructor-expr (position 29:17 29:23)
-      (key-value (position 29:18 29:22)
-        (key (position 29:18 29:19)
-          (literal (position 29:18 29:19) x))
-        (literal (position 29:21 29:22) 3)))))
-  (const (position 30:1 30:24) B (position 30:13 30:14) (
-    (union-type (position 30:8 30:11)
-      (user-defined-type (position 30:8 30:9) P (position 30:8 30:9))
-      (user-defined-type (position 30:10 30:11) Q (position 30:10 30:11)))) (
-    (mapping-constructor-expr (position 30:17 30:23)
-      (key-value (position 30:18 30:22)
-        (key (position 30:18 30:19)
-          (literal (position 30:18 30:19) y))
-        (literal (position 30:21 30:22) 4)))))
-  (const (position 31:1 31:26) C (position 31:13 31:14) (
-    (union-type (position 31:8 31:11)
-      (user-defined-type (position 31:8 31:9) P (position 31:8 31:9))
-      (user-defined-type (position 31:10 31:11) Q (position 31:10 31:11)))) (
-    (mapping-constructor-expr (position 31:17 31:25)
-      (key-value (position 31:18 31:24)
-        (key (position 31:18 31:19)
-          (literal (position 31:18 31:19) s))
-        (literal (position 31:21 31:24) z)))))
+  (var-def (position 29:1 29:24)
+    (const (position 29:1 29:24) A (position 29:13 29:14) (
+      (union-type (position 29:8 29:11)
+        (user-defined-type (position 29:8 29:9) P (position 29:8 29:9))
+        (user-defined-type (position 29:10 29:11) Q (position 29:10 29:11)))) (
+      (mapping-constructor-expr (position 29:17 29:23)
+        (key-value (position 29:18 29:22)
+          (key (position 29:18 29:19)
+            (literal (position 29:18 29:19) x))
+          (literal (position 29:21 29:22) 3))))))
+  (var-def (position 30:1 30:24)
+    (const (position 30:1 30:24) B (position 30:13 30:14) (
+      (union-type (position 30:8 30:11)
+        (user-defined-type (position 30:8 30:9) P (position 30:8 30:9))
+        (user-defined-type (position 30:10 30:11) Q (position 30:10 30:11)))) (
+      (mapping-constructor-expr (position 30:17 30:23)
+        (key-value (position 30:18 30:22)
+          (key (position 30:18 30:19)
+            (literal (position 30:18 30:19) y))
+          (literal (position 30:21 30:22) 4))))))
+  (var-def (position 31:1 31:26)
+    (const (position 31:1 31:26) C (position 31:13 31:14) (
+      (union-type (position 31:8 31:11)
+        (user-defined-type (position 31:8 31:9) P (position 31:8 31:9))
+        (user-defined-type (position 31:10 31:11) Q (position 31:10 31:11)))) (
+      (mapping-constructor-expr (position 31:17 31:25)
+        (key-value (position 31:18 31:24)
+          (key (position 31:18 31:19)
+            (literal (position 31:18 31:19) s))
+          (literal (position 31:21 31:24) z))))))
   (function (position 33:1 39:2) main (position 33:17 33:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

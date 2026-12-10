@@ -8,9 +8,10 @@
   (annotation (position 26:1 26:30) info (position 26:17 26:21)
     (user-defined-type (position 26:12 26:16) Info (position 26:12 26:16))
     (attach-point type))
-  (const (position 28:1 28:17) I (position 28:11 28:12) (
-    (value-type (position 28:7 28:10) int)) (
-    (literal (position 28:15 28:16) 1)))
+  (var-def (position 28:1 28:17)
+    (const (position 28:1 28:17) I (position 28:11 28:12) (
+      (value-type (position 28:7 28:10) int)) (
+      (literal (position 28:15 28:16) 1))))
   (type-definition (position 30:1 31:12) T (position 31:6 31:7)
     (annotation-attachment (position 30:1 30:33) info (position 30:2 30:6)
       (mapping-constructor-expr (position 30:7 30:33)

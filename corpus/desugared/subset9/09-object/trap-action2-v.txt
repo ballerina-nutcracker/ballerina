@@ -2,8 +2,9 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 51:16 51:31) lang (position 51:16 51:31) array (position 51:16 51:31) (as lang.array (position 51:16 51:31)))
   (import-package (position unknown) ballerina (position 56:30 56:46) lang (position 56:30 56:46) error (position 56:30 56:46) (as lang.error (position 56:30 56:46)))
-  (variable (position 19:1 19:15) calls (position 19:5 19:10) (type
-    (value-type (position 19:1 19:4) int)))
+  (var-def (position 19:1 19:15)
+    (variable (position 19:1 19:15) calls (position 19:5 19:10) (type
+      (value-type (position 19:1 19:4) int))))
   (class-definition (position 33:1 53:2) Client (position 33:14 33:20)
     (function (position 33:1 53:2) init (position <built-in>) () ()
       (block-function-body (position 33:1 53:2)))

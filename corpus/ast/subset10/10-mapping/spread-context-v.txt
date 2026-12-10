@@ -15,30 +15,32 @@
         (value-type (position 26:5 26:8) int))
       (field (position 27:5 27:11) z
         (value-type (position 27:5 27:8) int))))
-  (variable (position 30:1 30:51) modulePoint (position 30:24 30:35) (type
-    (intersection-type (position 30:7 30:23)
-      (user-defined-type (position 30:7 30:12) Point (position 30:7 30:12))
-      (value-type (position 30:15 30:23) readonly))) (expr
-    (mapping-constructor-expr (position 30:38 30:50)
-      (key-value (position 30:39 30:43)
-        (key (position 30:39 30:40)
-          (literal (position 30:39 30:40) x))
-        (literal (position 30:42 30:43) 1))
-      (key-value (position 30:45 30:49)
-        (key (position 30:45 30:46)
-          (literal (position 30:45 30:46) y))
-        (literal (position 30:48 30:49) 2)))))
-  (variable (position 31:1 31:48) moduleSpread (position 31:10 31:22) (type
-    (constrained-type (position 31:1 31:9)
-      (builtin-ref-type (position 31:1 31:9) map)
-      (value-type (position 31:5 31:8) int))) (expr
-    (mapping-constructor-expr (position 31:25 31:47)
-      (mapping-spread-field (position 31:26 31:40)
-        (simple-var-ref (position 31:29 31:40) modulePoint (position 31:29 31:40)))
-      (key-value (position 31:42 31:46)
-        (key (position 31:42 31:43)
-          (literal (position 31:42 31:43) z))
-        (literal (position 31:45 31:46) 3)))))
+  (var-def (position 30:1 30:51)
+    (variable (position 30:1 30:51) modulePoint (position 30:24 30:35) (type
+      (intersection-type (position 30:7 30:23)
+        (user-defined-type (position 30:7 30:12) Point (position 30:7 30:12))
+        (value-type (position 30:15 30:23) readonly))) (expr
+      (mapping-constructor-expr (position 30:38 30:50)
+        (key-value (position 30:39 30:43)
+          (key (position 30:39 30:40)
+            (literal (position 30:39 30:40) x))
+          (literal (position 30:42 30:43) 1))
+        (key-value (position 30:45 30:49)
+          (key (position 30:45 30:46)
+            (literal (position 30:45 30:46) y))
+          (literal (position 30:48 30:49) 2))))))
+  (var-def (position 31:1 31:48)
+    (variable (position 31:1 31:48) moduleSpread (position 31:10 31:22) (type
+      (constrained-type (position 31:1 31:9)
+        (builtin-ref-type (position 31:1 31:9) map)
+        (value-type (position 31:5 31:8) int))) (expr
+      (mapping-constructor-expr (position 31:25 31:47)
+        (mapping-spread-field (position 31:26 31:40)
+          (simple-var-ref (position 31:29 31:40) modulePoint (position 31:29 31:40)))
+        (key-value (position 31:42 31:46)
+          (key (position 31:42 31:43)
+            (literal (position 31:42 31:43) z))
+          (literal (position 31:45 31:46) 3))))))
   (type-definition (position 33:1 36:4) Defaulted (position 33:6 33:15)
     (record-type (position 33:16 36:3)
       (field (position 34:5 34:38) base

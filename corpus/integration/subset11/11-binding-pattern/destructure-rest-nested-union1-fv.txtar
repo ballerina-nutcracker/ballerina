@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: rest binding pattern on a non-atomic type is not supported
+  --> destructure-rest-nested-union1-fv.bal:23:13
+   |
+23 |     [a, [b, ...r]] = [1, [2, 3]]; // @error rest binding pattern on a non-atomic type is not supported
+   |             ^^^^

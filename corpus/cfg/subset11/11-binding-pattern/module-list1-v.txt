@@ -1,0 +1,17 @@
+(endpoint
+  (bb0 () ()
+    (return (position 20:5 20:32)
+      (list-constructor-expr (position 20:12 20:31)
+        (literal (position 20:13 20:24) localhost)
+        (literal (position 20:26 20:30) 8080)))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 26:5 26:33)
+      (invocation (position 26:5 26:32) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (simple-var-ref (position 26:16 26:20) host (position 26:16 26:20))
+        (literal (position 26:22 26:25) :)
+        (simple-var-ref (position 26:27 26:31) port (position 26:27 26:31)))))
+  )
+)
