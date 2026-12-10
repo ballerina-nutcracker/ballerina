@@ -89,7 +89,7 @@ func NewClassInfo(cx Context, name string, isolated bool, fields []*ast.BLangVar
 			name:      fieldName,
 			sym:       sym,
 			lockKey:   fieldLockKey(ctx.SymbolPackage(sym), name, sym, fieldName),
-			immutable: IsImmutableField(cx, field),
+			immutable: isImmutableField(cx, field),
 		})
 	}
 	slices.SortFunc(info.fields, func(a, b fieldInfo) int { return strings.Compare(a.name, b.name) })
@@ -99,8 +99,8 @@ func NewClassInfo(cx Context, name string, isolated bool, fields []*ast.BLangVar
 	return info
 }
 
-// IsImmutableField reports whether field is final and of a readonly type.
-func IsImmutableField(cx Context, field *ast.BLangVariable) bool {
+// isImmutableField reports whether field is final and of a readonly type.
+func isImmutableField(cx Context, field *ast.BLangVariable) bool {
 	return field.IsFinal() && semtypes.IsSubtype(cx.TyCtx(), cx.CompilerCtx().SymbolType(field.Symbol()), semtypes.ValReadonly)
 }
 
@@ -245,6 +245,22 @@ func ReadonlyObjectFieldUpdated(cx Context, access *ast.BLangFieldBaseAccess) bo
 	fn, ok := EnclosingFunction(cx)
 	receiver, isRef := access.Expr.(*ast.BLangVarRef)
 	return !ok || !isRef || !fn.isSelf(receiver.Symbol()) || !fn.isClassInit()
+}
+
+// IsolatedObjectFieldTarget reports whether access is `self.f` for a field f,
+// declared or included, of the enclosing isolated class or service, assigned in its init method.
+// Only init needs the isolated-value rule (spec §6.8.1.5); other methods
+// access self in a lock, whose rules already govern the assigned value.
+func IsolatedObjectFieldTarget(cx Context, access *ast.BLangFieldBaseAccess) bool {
+	fn, ok := EnclosingFunction(cx)
+	receiver, isRef := access.Expr.(*ast.BLangVarRef)
+	if !ok || !isRef || !fn.isSelf(receiver.Symbol()) || !fn.class.IsIsolated() || !fn.isClassInit() {
+		return false
+	}
+	name := access.Field.GetValue()
+	return slices.ContainsFunc(fn.class.fieldDescriptors, func(field *model.FieldDescriptor) bool {
+		return field.MemberName() == name
+	})
 }
 
 // TargetIndex is a member of inner.

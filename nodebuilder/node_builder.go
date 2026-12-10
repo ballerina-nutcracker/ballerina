@@ -574,9 +574,13 @@ func (n *nodeBuilder) createBLangIdentifierWith(token st.Token, underscoreMessag
 		return ast.BLangIdentifier{}, false
 	}
 	identifierName := token.Text()
-	if identifierName == "_" || identifierName == "'_" {
+	if identifierName == "_" {
 		n.cx.SyntaxError(underscoreMessage, pos)
 		return ast.BLangIdentifier{}, false
+	}
+	if identifierName == "'_" {
+		// `'_` keeps its quote so that it stays distinct from the wildcard model.IGNORE.
+		return ast.NewBLangIdentifier(pos, identifierName, identifierName), true
 	}
 	return createIdentifier(pos, &identifierName, &identifierName), true
 }
@@ -1897,7 +1901,8 @@ func (n *nodeBuilder) populateServiceAttachPoint(service *ast.BLangService, node
 		}
 		switch tok.Kind() {
 		case st.IDENTIFIER_TOKEN:
-			ident, ok := n.createBLangIdentifier(tok)
+			// A path segment is a string, so `'_` is the segment `_`.
+			ident, ok := n.createUnquotedBLangIdentifier(tok)
 			if !ok {
 				return false
 			}
@@ -2376,7 +2381,8 @@ func (n *nodeBuilder) transformXMLNamespaceDeclarationNode(node xmlNamespaceDecl
 	}
 	var prefix *ast.BLangIdentifier
 	if prefixTok := asToken(node.NamespacePrefix()); prefixTok != nil {
-		identifier, ok := n.createBLangIdentifier(prefixTok)
+		// The prefix is an XML name, so `'_` declares the prefix `_`.
+		identifier, ok := n.createUnquotedBLangIdentifier(prefixTok)
 		if !ok {
 			return nil, false
 		}
@@ -2489,12 +2495,11 @@ func (n *nodeBuilder) transformEnumMember(enumMemberNode *st.EnumMemberNode, pub
 		}
 		expr = literal
 	}
-	memberTypeName := identifierToken.Text()
 	emptyStr := ""
 	memberType := createUserDefinedType(
 		n.getPosition(identifierToken),
 		createIdentifier(diagnostics.NewBuiltinLocation(), &emptyStr, &emptyStr),
-		createIdentifier(n.getPosition(identifierToken), &memberTypeName, &memberTypeName),
+		ast.NewBLangIdentifier(n.getPosition(identifierToken), identifier.GetValue(), identifierToken.Text()),
 	)
 	stringType := &ast.BLangValueType{TypeKind: ast.TypeKindString}
 	stringType.SetPosition(diagnostics.NewBuiltinLocation())
@@ -3442,7 +3447,7 @@ func (n *nodeBuilder) createSpecificFieldNameLiteral(fieldName st.Node) (*ast.BL
 		n.internalError(fmt.Sprintf("unexpected mapping field name node %T", fieldName), fieldName)
 		return nil, false
 	}
-	identifier, ok := n.createBLangIdentifier(nameToken)
+	identifier, ok := n.createUnquotedBLangIdentifier(nameToken)
 	if !ok {
 		return nil, false
 	}
@@ -3497,12 +3502,20 @@ func transformBraced[T any](n *nodeBuilder, braced *st.BracedExpressionNode, tra
 	return inner, true
 }
 
-// transformAccessContainer transforms the container of a field access, dropping any enclosing parentheses.
+// transformAccessContainer transforms the container of a field access, dropping all enclosing parentheses.
 func (n *nodeBuilder) transformAccessContainer(containerExpr st.Node) (ast.BLangExpression, bool) {
-	if bracedExpr, ok := containerExpr.(*st.BracedExpressionNode); ok {
-		return n.transformBracedInnerExpression(bracedExpr)
+	bracedExpr, ok := containerExpr.(*st.BracedExpressionNode)
+	if !ok {
+		return n.transformExpr(containerExpr), true
 	}
-	return n.transformExpr(containerExpr), true
+	if !n.expectNode(bracedExpr) || !n.expectToken(bracedExpr.OpenParen()) {
+		return nil, false
+	}
+	inner, ok := n.transformAccessContainer(bracedExpr.Expression())
+	if !ok || !n.expectToken(bracedExpr.CloseParen()) {
+		return nil, false
+	}
+	return inner, true
 }
 
 func (n *nodeBuilder) transformBinaryExpression(binaryExpression *st.BinaryExpressionNode) (ast.BLangExpression, bool) {
@@ -5636,7 +5649,7 @@ func (n *nodeBuilder) transformInferredParam(paramNode *st.SimpleNameReferenceNo
 	if !n.expectNode(paramNode) {
 		return inferredParam{}, false
 	}
-	return inferredParam{node: paramNode, name: n.transformIdentifierWith(paramNode.Name(), nil, "'_' cannot be used as an identifier")}, true
+	return inferredParam{node: paramNode, name: n.transformIdentifier(paramNode.Name())}, true
 }
 
 func (n *nodeBuilder) transformStartAction(startActionNode *st.StartActionNode) (*ast.BLangStartAction, bool) {
@@ -5776,7 +5789,7 @@ func (n *nodeBuilder) transformWaitField(field st.Node) (string, ast.BLangExpres
 		if !n.expectNode(field) || !n.expectNode(nameRef) {
 			return "", nil, false
 		}
-		identifier, ok := n.createBLangIdentifier(nameRef.Name())
+		identifier, ok := n.createUnquotedBLangIdentifier(nameRef.Name())
 		if !ok || !n.expectToken(field.Colon()) {
 			return "", nil, false
 		}
@@ -5909,8 +5922,24 @@ func (n *nodeBuilder) createXMLNamePatterns(chain *st.XMLNamePatternChainingNode
 	return patterns, true
 }
 
+// createUnquotedBLangIdentifier is createBLangIdentifier for a name used as a string (a key, path segment or
+// XML name), so `'_` gives `_`.
+func (n *nodeBuilder) createUnquotedBLangIdentifier(token st.Token) (ast.BLangIdentifier, bool) {
+	identifier, ok := n.createBLangIdentifier(token)
+	if ok {
+		identifier.Value = identifierTokenValue(token)
+	}
+	return identifier, ok
+}
+
+// transformXMLIdentifier transforms an XML name, which is the identifier's unquoted value: `'_` names `_`.
 func (n *nodeBuilder) transformXMLIdentifier(token st.Token) ast.IdentifierNode {
-	return n.transformIdentifierWith(token, unescapeIdentifier, underscoreKeywordMessage)
+	identifier, ok := n.createUnquotedBLangIdentifier(token)
+	if !ok {
+		return n.recoverIdentifier(token)
+	}
+	identifier.Value = unescapeIdentifier(identifier.Value)
+	return &identifier
 }
 
 func (n *nodeBuilder) createXMLAtomicNamePattern(node st.Node) (ast.BLangAtomicNamePattern, bool) {
@@ -6099,6 +6128,11 @@ func (n *nodeBuilder) transformErrorConstructorExpression(errorConstructorExpres
 			namedArg, ok := n.transformNamedArgument(arg)
 			if !ok {
 				return nil, false
+			}
+			if namedArg.Name.GetValue() == "'_" {
+				nameToken := arg.ArgumentName().Name()
+				name := ast.NewBLangIdentifier(n.getPosition(nameToken), identifierTokenValue(nameToken), nameToken.Text())
+				namedArg.Name = &name
 			}
 			namedArgs = append(namedArgs, *namedArg)
 		case *st.RestArgumentNode:
@@ -6289,7 +6323,8 @@ func (n *nodeBuilder) addObjectTypeField(objectType *ast.BLangObjectType, object
 	}
 	fieldType := n.transformType(objectField.TypeName())
 	fieldNameToken := objectField.FieldName()
-	if !n.expectToken(fieldNameToken) || !n.expectOptionalToken(objectField.EqualsToken()) {
+	fieldIdentifier, ok := n.createBLangIdentifier(fieldNameToken)
+	if !ok || !n.expectOptionalToken(objectField.EqualsToken()) {
 		return false
 	}
 	if expression := objectField.Expression(); expression != nil {
@@ -6298,7 +6333,7 @@ func (n *nodeBuilder) addObjectTypeField(objectType *ast.BLangObjectType, object
 	if !n.expectToken(objectField.SemicolonToken()) {
 		return false
 	}
-	fieldName, _ := normalizedIdentifierValue(fieldNameToken.Text())
+	fieldName := fieldIdentifier.Value
 	bField := ast.NewBObjectField(
 		n.getPosition(objectField),
 		fieldName,
@@ -6361,13 +6396,14 @@ func (n *nodeBuilder) addObjectTypeMethod(objectType *ast.BLangObjectType, metho
 		return false
 	}
 	methodNameToken := asToken(methodDecl.MethodName())
-	if !n.expectToken(methodNameToken) {
+	methodIdentifier, ok := n.createBLangIdentifier(methodNameToken)
+	if !ok {
 		return false
 	}
 	if _, ok := n.createResourcePathSegments(methodDecl.RelativeResourcePath()); !ok {
 		return false
 	}
-	methodName, _ := normalizedIdentifierValue(methodNameToken.Text())
+	methodName := methodIdentifier.Value
 	if qualifiers.kind == ast.ObjectMemberKindRemoteMethod {
 		methodName = model.RemoteMethodName(methodName)
 	}

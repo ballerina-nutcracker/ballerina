@@ -151,6 +151,8 @@ func hasSingleApplicableAttachPointListType(tyCtx semtypes.Context, segments []s
 // member that reports is abandoned and the next one runs.
 func validateClassInner(cx scope.Context, info scope.ClassInfo, fields []*ast.BLangVariable, initFn *ast.BLangFunction,
 	methods []common.NamedClassMethod, resourceMethods []*ast.BLangResourceMethod) {
+	// A field initializer of an isolated class is not yet required to be an
+	// isolated expression (#1629).
 	for _, field := range fields {
 		validateVariable(cx, field, cx.CompilerCtx().SymbolType(field.Symbol()))
 	}
@@ -175,11 +177,16 @@ func validateClassInner(cx scope.Context, info scope.ClassInfo, fields []*ast.BL
 	}
 }
 
-// validateIsolatedClassField: a public field of an isolated object must be
-// final and of a readonly type.
+// validateIsolatedClassField checks that a non-private field of an isolated
+// object is final and has a type that is a subtype of
+// readonly | isolated object {}.
 func validateIsolatedClassField(cx scope.Context, field *ast.BLangVariable) {
-	if field.IsPublic() && !scope.IsImmutableField(cx, field) {
-		cx.SemanticErr("public field of an isolated object must be \"final\" and have a type that is a subtype of \"readonly\"", field.GetPosition())
+	if field.IsPrivate() {
+		return
+	}
+	tyCtx := cx.TyCtx()
+	if !field.IsFinal() || !semtypes.IsSubtype(tyCtx, cx.CompilerCtx().SymbolType(field.Symbol()), semtypes.CreateIsolated(tyCtx)) {
+		cx.SemanticErr("non-private field of an isolated object must be \"final\" and have a type that is a subtype of \"readonly|isolated object {}\"", field.GetPosition())
 	}
 }
 
