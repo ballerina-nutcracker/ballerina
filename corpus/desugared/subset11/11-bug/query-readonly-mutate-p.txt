@@ -1,0 +1,62 @@
+(package (position unknown)
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) value (position unknown) (as lang.value (position <built-in>)))
+  (function (position 17:1 21:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 21:2)
+      (var-def (position 18:27 18:56)
+        (variable (position 18:27 18:56) $desugar$0 (position <built-in>) (expr
+          (list-constructor-expr (position 18:41 18:47)
+            (literal (position 18:42 18:43) 1)
+            (literal (position 18:45 18:46) 2)))))
+      (var-def (position 18:27 18:56)
+        (variable (position 18:27 18:56) $desugar$1 (position <built-in>) (expr
+          (invocation (position 18:27 18:56) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 18:27 18:56) $desugar$0 (position <built-in>)))))))
+      (var-def (position 18:27 18:56)
+        (variable (position 18:27 18:56) $desugar$2 (position <built-in>) (expr
+          (list-constructor-expr (position 18:27 18:56)))))
+      (var-def (position 18:27 18:56)
+        (variable (position 18:27 18:56) x (position 18:36 18:37)))
+      (var-def (position 18:27 18:56)
+        (variable (position 18:27 18:56) $desugar$3 (position <built-in>) (expr
+          (numeric-literal (position 18:27 18:56) 0))))
+      (while (position 18:27 18:56)
+        (binary-expr (position 18:27 18:56) <
+          (simple-var-ref (position 18:27 18:56) $desugar$3 (position <built-in>))
+          (simple-var-ref (position 18:27 18:56) $desugar$1 (position <built-in>)))
+        (block-stmt (position 18:27 18:56)
+          (assignment (position 18:27 18:56)
+            (simple-var-ref (position 18:27 18:56) x (position 18:36 18:37))
+            (index-based-access (position 18:27 18:56)
+              (simple-var-ref (position 18:27 18:56) $desugar$0 (position <built-in>))
+              (simple-var-ref (position 18:27 18:56) $desugar$3 (position <built-in>))))
+          (expression-stmt (position 18:27 18:56)
+            (invocation (position 18:55 18:56) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 18:27 18:56) $desugar$2 (position <built-in>))
+              (simple-var-ref (position 18:55 18:56) x (position 18:55 18:56)))))
+          (assignment (position 18:27 18:56)
+            (simple-var-ref (position 18:27 18:56) $desugar$3 (position <built-in>))
+            (binary-expr (position 18:27 18:56) +
+              (simple-var-ref (position 18:27 18:56) $desugar$3 (position <built-in>))
+              (numeric-literal (position 18:27 18:56) 1))))
+        (on-fail (position 18:27 18:56)))
+      (var-def (position 18:5 18:57)
+        (variable (position 18:5 18:57) xs (position 18:22 18:24) (type
+          (intersection-type (position 18:5 18:21)
+            (array-type (position 18:5 18:10)
+              (value-type (position 18:5 18:8) int) dimensions: 1 ([]))
+            (value-type (position 18:13 18:21) readonly))) (expr
+          (invocation (position 18:27 18:56) lang.value (position <built-in>) cloneReadOnly (position <built-in>) (
+            (simple-var-ref (position 18:27 18:56) $desugar$2 (position <built-in>)))))))
+      (var-def (position 19:5 19:22)
+        (variable (position 19:5 19:22) alias (position 19:11 19:16) (type
+          (array-type (position 19:5 19:10)
+            (value-type (position 19:5 19:8) int) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 19:19 19:21) xs (position 19:19 19:21)))))
+      (assignment (position 20:5 20:18)
+        (index-based-access (position 20:5 20:13)
+          (simple-var-ref (position 20:5 20:10) alias (position 20:5 20:10))
+          (literal (position 20:11 20:12) 0))
+        (literal (position 20:16 20:17) 3)))))
