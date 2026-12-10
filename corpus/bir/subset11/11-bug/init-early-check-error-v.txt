@@ -1,0 +1,106 @@
+module $anon.. v 0.0.0;
+class B {
+  v int
+
+  init(int) -> nil|error{
+    bb0 {
+      %4 = v;
+      %5 = ConstantLoad 0
+      %6 = %5;
+      %3 = < %4 %6;
+      %3 ? bb1 : bb5;
+    }
+    bb1 {
+      PushScopeFrame 5
+      %0 = ConstantLoad neg
+      %1 = newError error(%0)
+      e = %1;
+      %4 = e is error
+      %4 ? bb2 : bb3;
+    }
+    bb2 {
+      (1, %0) = e;
+      PopScopeFrame
+      return;
+    }
+    bb3 {
+      %3 = e;
+      GOTO bb4;
+    }
+    bb4 {
+      PopScopeFrame
+      GOTO bb5;
+    }
+    bb5 {
+      PushScopeFrame 1
+      %0 = ConstantLoad v
+      (1, self)[%0] = (1, v);
+      PopScopeFrame
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:B
+    %2 = ConstantLoad 3
+    %3 = %1.init(%2) -> bb1;
+  }
+  bb1 {
+    %5 = %3 is nil
+    %5 ? bb2 : bb3;
+  }
+  bb2 {
+    %4 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %4 = %3;
+    GOTO bb4;
+  }
+  bb4 {
+    b = %4;
+    %7 = b is object { int v }
+    %8 = %7;
+    %9 = println(%8) -> bb5;
+  }
+  bb5 {
+    %10 = newObject $anon/.:B
+    %11 = ConstantLoad 1
+    %12 = - %11;
+    %13 = %10.init(%12) -> bb6;
+  }
+  bb6 {
+    %15 = %13 is nil
+    %15 ? bb7 : bb8;
+  }
+  bb7 {
+    %14 = %10;
+    GOTO bb9;
+  }
+  bb8 {
+    %14 = %13;
+    GOTO bb9;
+  }
+  bb9 {
+    b2 = %14;
+    %17 = b2 is error
+    %17 ? bb10 : bb13;
+  }
+  bb10 {
+    PushScopeFrame 2
+    %0 = message((1, b2)) -> bb11;
+  }
+  bb11 {
+    %1 = println(%0) -> bb12;
+  }
+  bb12 {
+    PopScopeFrame
+    GOTO bb13;
+  }
+  bb13 {
+    PushScopeFrame 0
+    PopScopeFrame
+    return;
+  }
+}
