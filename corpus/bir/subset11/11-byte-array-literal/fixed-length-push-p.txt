@@ -1,0 +1,19 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 72
+    %2 = ConstantLoad 105
+    %3 = ConstantLoad 2
+    %4 = newArray [int:Unsigned8, int:Unsigned8, never...][%3]{%1, %2}
+    b = %4;
+    %6 = println(b) -> bb1;
+  }
+  bb1 {
+    %7 = ConstantLoad 1
+    %8 = %7;
+    %9 = push(b,%8) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

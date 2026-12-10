@@ -1,0 +1,15 @@
+(package (position unknown)
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:27)
+        (variable (position 18:5 18:27) a (position 18:11 18:12) (type
+          (array-type (position 18:5 18:10)
+            (value-type (position 18:5 18:8) int) dimensions: 1 ([]))) (expr
+          (literal (position 18:15 18:26) [1]))))
+      (assignment (position 19:5 19:16)
+        (index-based-access (position 19:5 19:9)
+          (simple-var-ref (position 19:5 19:6) a (position 19:5 19:6))
+          (literal (position 19:7 19:8) 0))
+        (literal (position 19:12 19:15) 300)))))

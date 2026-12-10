@@ -22,6 +22,7 @@ import (
 	"maps"
 	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/model"
@@ -845,9 +846,15 @@ func (p *PrettyPrinter) printLiteral(node *BLangLiteral) {
 }
 
 func literalValueString(value any) string {
-	switch value.(type) {
+	switch value := value.(type) {
 	case *values.Map, *values.List, *values.TypeDesc:
 		return values.String(value, make(map[uintptr]bool))
+	case []byte:
+		members := make([]string, len(value))
+		for i, b := range value {
+			members[i] = strconv.Itoa(int(b))
+		}
+		return "[" + strings.Join(members, ",") + "]"
 	default:
 		return fmt.Sprintf("%v", value)
 	}

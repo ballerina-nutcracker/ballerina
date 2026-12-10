@@ -1,0 +1,29 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad typedesc
+    %2 = ConstantLoad $anon/.:0.0.0:Ann
+    %3 = .@ %1 %2;
+    a = %3;
+    %5 = a is {| b: [int:Unsigned8...], never... |}
+    %5 ? bb1 : bb3;
+  }
+  bb1 {
+    PushScopeFrame 6
+    %0 = ConstantLoad  
+    %2 = ConstantLoad b
+    %1 = (1, a)[%2];
+    %3 = %1 is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %4 = %3;
+    %5 = println((1, a),%0,%4) -> bb2;
+  }
+  bb2 {
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb3 {
+    PushScopeFrame 0
+    PopScopeFrame
+    return;
+  }
+}

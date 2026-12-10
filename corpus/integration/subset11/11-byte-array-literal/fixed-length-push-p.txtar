@@ -1,0 +1,5 @@
+-- stdout --
+[72,105]
+-- stderr --
+error: inherent type violation
+        at main(fixed-length-push-p.bal:22)

@@ -1,0 +1,107 @@
+module $anon.. v 0.0.0;
+isByteArray2(any) -> boolean{
+  bb0 {
+    %2 = v is [int:Unsigned8, int:Unsigned8, never...]
+    %0 = %2;
+    return;
+  }
+}
+isReadonly(any) -> boolean{
+  bb0 {
+    %2 = v is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %0 = %2;
+    return;
+  }
+}
+isSingleton171(any) -> boolean{
+  bb0 {
+    %2 = v is [171, never...]
+    %0 = %2;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 72
+    %2 = ConstantLoad 105
+    %3 = ConstantLoad 2
+    %4 = newArray [int:Unsigned8, int:Unsigned8, never...][%3]{%1, %2}
+    inferred = %4;
+    %6 = isByteArray2(inferred) -> bb1;
+  }
+  bb1 {
+    %7 = %6;
+    %8 = ConstantLoad  
+    %9 = isReadonly(inferred) -> bb2;
+  }
+  bb2 {
+    %10 = %9;
+    %11 = println(%7,%8,%10) -> bb3;
+  }
+  bb3 {
+    %12 = ConstantLoad 72
+    %13 = ConstantLoad 105
+    %14 = ConstantLoad 2
+    %15 = newArray [int:Unsigned8, int:Unsigned8, never...][%14]{%12, %13}
+    open = %15;
+    %17 = isByteArray2(open) -> bb4;
+  }
+  bb4 {
+    %18 = %17;
+    %19 = ConstantLoad  
+    %20 = isReadonly(open) -> bb5;
+  }
+  bb5 {
+    %21 = %20;
+    %22 = println(%18,%19,%21) -> bb6;
+  }
+  bb6 {
+    %23 = ConstantLoad 72
+    %24 = ConstantLoad 105
+    %25 = ConstantLoad 2
+    %26 = newArray [int:Unsigned8, int:Unsigned8, never...][%25]{%23, %24}
+    wider = %26;
+    %28 = isByteArray2(wider) -> bb7;
+  }
+  bb7 {
+    %29 = %28;
+    %30 = println(%29) -> bb8;
+  }
+  bb8 {
+    %31 = ConstantLoad 72
+    %32 = ConstantLoad 105
+    %33 = ConstantLoad 2
+    %34 = newArray [int:Unsigned8, int:Unsigned8, never...][%33]{%31, %32}
+    top = %34;
+    %36 = isByteArray2(top) -> bb9;
+  }
+  bb9 {
+    %37 = %36;
+    %38 = ConstantLoad  
+    %39 = isReadonly(top) -> bb10;
+  }
+  bb10 {
+    %40 = %39;
+    %41 = println(%37,%38,%40) -> bb11;
+  }
+  bb11 {
+    %42 = ConstantLoad 171
+    %43 = ConstantLoad 1
+    %44 = newArray [int:Unsigned8, never...][%43]{%42}
+    single = %44;
+    %46 = isSingleton171(single) -> bb12;
+  }
+  bb12 {
+    %47 = %46;
+    %48 = println(%47) -> bb13;
+  }
+  bb13 {
+    %49 = ConstantLoad 1
+    %50 = ConstantLoad 0
+    open[%50] = %49;
+    %51 = println(open) -> bb14;
+  }
+  bb14 {
+    return;
+  }
+}
