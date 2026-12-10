@@ -209,21 +209,10 @@ func executeCall(ctx *extern.Context, callInfo *bir.Call, args []values.BalValue
 	if callInfo.Kind == bir.CallKindMethod {
 		return dispatchMethodCall(ctx, callInfo, args)
 	}
-	if callInfo.CachedBIRFunc != nil {
-		return executeFunction(ctx, callInfo.CachedBIRFunc, args, nil)
+	if target := callInfo.CachedTarget.Load(); target != nil {
+		return executeTarget(ctx, target, args)
 	}
-	if callInfo.CachedNativeFunc != nil {
-		result, err := callInfo.CachedNativeFunc(ctx, args)
-		if err != nil {
-			panicWithExternError(err)
-		}
-		return result
-	}
-	result, err := lookupAndExecute(ctx, callInfo, args, callInfo.FunctionLookupKey)
-	if err != nil {
-		panicWithExternError(err)
-	}
-	return result
+	return lookupAndExecute(ctx, callInfo, args, callInfo.FunctionLookupKey)
 }
 
 func dispatchMethodCall(ctx *extern.Context, callInfo *bir.Call, args []values.BalValue) values.BalValue {
@@ -234,46 +223,44 @@ func dispatchMethodCall(ctx *extern.Context, callInfo *bir.Call, args []values.B
 		panic(values.NewError(semtypes.Error, message, nil, "", nil))
 	}
 	// The same call site can be polymorphic across executions (e.g., iterating over a list
-	// of objects with different concrete types). Cache only when it matches the receiver.
-	if callInfo.CachedMethodLookupKey == lookupKey {
-		if callInfo.CachedBIRFunc != nil {
-			return executeFunction(ctx, callInfo.CachedBIRFunc, args, nil)
-		}
-		if callInfo.CachedNativeFunc != nil {
-			result, err := callInfo.CachedNativeFunc(ctx, args)
-			if err != nil {
-				panicWithExternError(err)
-			}
-			return result
-		}
+	// of objects with different concrete types). Use the cache only when it matches the receiver.
+	if target := callInfo.CachedTarget.Load(); target != nil && target.LookupKey == lookupKey {
+		return executeTarget(ctx, target, args)
 	}
-	callInfo.CachedBIRFunc = nil
-	callInfo.CachedNativeFunc = nil
-	callInfo.CachedMethodLookupKey = lookupKey
-	result, err := lookupAndExecute(ctx, callInfo, args, lookupKey)
+	return lookupAndExecute(ctx, callInfo, args, lookupKey)
+}
+
+func executeTarget(ctx *extern.Context, target *bir.CallTarget, args []values.BalValue) values.BalValue {
+	if target.BIRFunc != nil {
+		return executeFunction(ctx, target.BIRFunc, args, nil)
+	}
+	result, err := target.NativeFunc(ctx, args)
 	if err != nil {
 		panicWithExternError(err)
 	}
 	return result
 }
 
-func lookupAndExecute(ctx *extern.Context, callInfo *bir.Call, args []values.BalValue, lookupKey string) (values.BalValue, error) {
+func lookupAndExecute(ctx *extern.Context, callInfo *bir.Call, args []values.BalValue, lookupKey string) values.BalValue {
 	reg := ctx.Env.Registry.(*modules.Registry)
 	if builtin := reg.GetRuntimeBuiltin(lookupKey); builtin != nil {
-		return builtin(ctx, args)
+		result, err := builtin(ctx, args)
+		if err != nil {
+			panicWithExternError(err)
+		}
+		return result
 	}
-	fn := reg.GetBIRFunction(lookupKey)
-	if fn != nil {
-		callInfo.CachedBIRFunc = fn
-		return executeFunction(ctx, fn, args, nil), nil
+	target := &bir.CallTarget{LookupKey: lookupKey}
+	if fn := reg.GetBIRFunction(lookupKey); fn != nil {
+		target.BIRFunc = fn
+	} else if externFn := reg.GetNativeFunction(lookupKey); externFn != nil {
+		target.NativeFunc = externFn.Impl
+	} else {
+		message := "function not found: " + callInfo.Name.Value()
+		panic(values.NewError(semtypes.Error, message, nil, "", nil))
 	}
-	externFn := reg.GetNativeFunction(lookupKey)
-	if externFn != nil {
-		callInfo.CachedNativeFunc = externFn.Impl
-		return externFn.Impl(ctx, args)
-	}
-	message := "function not found: " + callInfo.Name.Value()
-	panic(values.NewError(semtypes.Error, message, nil, "", nil))
+	callInfo.CachedTarget.Store(target)
+	return executeTarget(ctx, target, args)
 }
 
 func execResourceCall(ctx *extern.Context, instr *bir.ResourceFunctionCall, frame *Frame) *bir.BIRBasicBlock {
