@@ -1,0 +1,31 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid xml character reference '&#0;'
+  --> xml-invalid-ref-e.bal:21:24
+   |
+21 |     xml b = xml `<e a="&#0;"/>`; // @error
+   |                        ^^^^
+
+error[SEMANTIC_ERROR]: invalid xml character reference '&#x;'
+  --> xml-invalid-ref-e.bal:24:21
+   |
+24 |     xml f = xml `<e>&#x;</e>`; // @error
+   |                     ^^^^
+
+error[SEMANTIC_ERROR]: invalid xml character reference '&#xD800;'
+  --> xml-invalid-ref-e.bal:22:21
+   |
+22 |     xml c = xml `<e>&#xD800;</e>`; // @error
+   |                     ^^^^^^^^
+
+error[SEMANTIC_ERROR]: undefined xml entity reference '&bar;'
+  --> xml-invalid-ref-e.bal:23:18
+   |
+23 |     xml d = xml `&bar;${""}`; // @error
+   |                  ^^^^^
+
+error[SEMANTIC_ERROR]: undefined xml entity reference '&foo;'
+  --> xml-invalid-ref-e.bal:20:18
+   |
+20 |     xml a = xml `&foo;`; // @error
+   |                  ^^^^^
