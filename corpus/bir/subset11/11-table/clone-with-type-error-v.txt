@@ -118,7 +118,7 @@ main() -> nil{
     %63 = ConstantLoad id
     %64 = ConstantLoad 1
     %65 = newMap {| id: int, next: anydata, never... |}{%63=%64} defaults{next=$anon/.:$default$0}
-    %66 = newGenericTable table<{| id: int, next: anydata, never... |}> key(id) [%65]
+    %66 = newHashTable table<{| id: int, next: anydata, never... |}> key(id) [%65]
     cyclic = %66;
     %69 = ConstantLoad 1
     %68 = cyclic[%69];

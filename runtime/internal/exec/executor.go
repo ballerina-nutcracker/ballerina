@@ -193,6 +193,8 @@ func execInstruction(ctx *extern.Context, inst bir.BIRNonTerminator, frame *Fram
 		switch v.Kind {
 		case bir.InstructionKindNewGenericTable:
 			execNewGenericTable(ctx, v, frame)
+		case bir.InstructionKindNewHashTable:
+			execNewHashTable(ctx, v, frame)
 		default:
 			panic(fmt.Sprintf("unexpected table instruction kind %d", v.Kind))
 		}
