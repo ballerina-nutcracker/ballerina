@@ -23,11 +23,31 @@ jobs:
         run: python3 .github/scripts/test_check_lint_configs.py
       - name: Test lang library dependency checker
         run: python3 .github/scripts/test_check_langlib_deps.py
+      - name: Test repository policy checker
+        run: python3 .github/scripts/test_check_repo_policy.py
       - name: Test node base visibility checker
         run: go test ./compiler-tools/nodebase
       - name: Test function usage checker
         run: go test ./compiler-tools/funcusage
       - name: Test shallow declaration checker
         run: go test ./compiler-tools/shallow/...
+      - name: Test symbol map key checker
+        run: go test ./compiler-tools/symbolkey/...
       - name: Run linters
         run: make -j4 lint
+
+  new-fixtures:
+    name: Check new corpus fixtures
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The check needs the merge base with the target branch.
+          fetch-depth: 0
+      - name: Test new fixture checker
+        run: python3 .github/scripts/test_check_new_fixtures.py
+      - name: Check new fixtures
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 .github/scripts/check_new_fixtures.py "origin/$BASE_REF"
