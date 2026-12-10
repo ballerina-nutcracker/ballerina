@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value2-fe.bal:22:13
+   |
+22 |     any f = inferred; // @error dependently-typed function used as a value
+   |             ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value2-fe.bal:25:17
+   |
+25 | any moduleVar = inferred; // @error dependently-typed function used as a value
+   |                 ^^^^^^^^

@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: 'cloneWithType' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:42:13
+   |
+42 |     any e = value:cloneWithType; // @error dependently-typed langlib function used as a value
+   |             ^^^^^^^^^^^^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:29:12
+   |
+29 |     return inferred; // @error dependently-typed function used as a value
+   |            ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:33:13
+   |
+33 |     any a = inferred; // @error dependently-typed function used as a value
+   |             ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:35:59
+   |
+35 |     function (int, typedesc<anydata>) returns anydata b = inferred; // @error dependently-typed function used as a value
+   |                                                           ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:37:13
+   |
+37 |     var c = inferred; // @error dependently-typed function used as a value
+   |             ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:39:27
+   |
+39 |     io:println(isFunction(inferred)); // @error dependently-typed function used as a value
+   |                           ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'required' cannot be used as a function value
+  --> dependent-fn-value1-fe.bal:40:13
+   |
+40 |     any d = required; // @error dependently-typed function used as a value
+   |             ^^^^^^^^
