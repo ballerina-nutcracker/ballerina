@@ -17,6 +17,7 @@
 package langinternalruntime
 
 import (
+	"errors"
 	"github.com/ballerina-nutcracker/ballerina/decimal"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
@@ -114,6 +115,7 @@ func initInternalModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "openLatch", openLatch)
 	registry := &listenerRegistry{registered: make(map[values.BalValue]struct{})}
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "registerListener", registry.register)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "configurableValue", configurableValue)
 }
 
 // listenerRegistry records every listener object registered with any module
@@ -140,6 +142,12 @@ func (r *listenerRegistry) register(ctx *extern.Context, args []values.BalValue)
 	r.registered[value] = struct{}{}
 	listeners.Append(ctx.TypeCtx(), value)
 	return nil, nil
+}
+
+// configurableValue returns the value of a configurable module variable. Reading
+// configuration is not supported yet, so it always fails.
+func configurableValue(_ *extern.Context, _ []values.BalValue) (values.BalValue, error) {
+	return nil, errors.New("configurable variables are not supported yet")
 }
 
 // latch is a one-shot barrier: strands that wait on it are held until it is
