@@ -1,14 +1,15 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-element-literal a))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation slice expr:
-          (simple-var-ref x) (
-          (literal 2)))))))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:24)
+        (variable (position 18:5 18:24) x (position 18:9 18:10) (type
+          (value-type (position 18:5 18:8) xml)) (expr
+          (xml-element-literal (position 18:18 18:22) a))))
+      (assignment (position 19:5 19:20)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (invocation (position 19:9 19:19) slice (position 19:11 19:16) expr:
+          (simple-var-ref (position 19:9 19:10) x (position 19:9 19:10)) (
+          (literal (position 19:17 19:18) 2)))))))

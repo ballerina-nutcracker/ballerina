@@ -1,90 +1,90 @@
 (Counter
   (init
     (bb0 () (bb1 bb2)
-      (binary-expr <
-        (simple-var-ref count)
-        (literal 0))
+      (binary-expr (position 24:12 24:21) <
+        (simple-var-ref (position 24:12 24:17) count (position 24:12 24:17))
+        (literal (position 24:20 24:21) 0))
     )
     (bb1 (bb0) ()
-      (return
-        (error-constructor-expr (
-          (literal negative count))))
+      (return (position 25:13 25:44)
+        (error-constructor-expr (position 25:20 25:43) (
+          (literal (position 25:26 25:42) negative count))))
     )
     (bb2 (bb0) ()
-      (assignment
-        (field-based-access label
-          (simple-var-ref self))
-        (simple-var-ref label))
-      (assignment
-        (field-based-access count
-          (simple-var-ref self))
-        (simple-var-ref count))
+      (assignment (position 27:9 27:28)
+        (field-based-access (position 27:9 27:19) label (position 27:14 27:19)
+          (simple-var-ref (position 27:9 27:13) self (position 27:9 27:13)))
+        (simple-var-ref (position 27:22 27:27) label (position 27:22 27:27)))
+      (assignment (position 28:9 28:28)
+        (field-based-access (position 28:9 28:19) count (position 28:14 28:19)
+          (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13)))
+        (simple-var-ref (position 28:22 28:27) count (position 28:22 28:27)))
     )
   )
   (describe
     (bb0 () ()
-      (return
-        (string-template-literal
+      (return (position 32:9 32:53)
+        (string-template-literal (position 32:16 32:52)
           (template-string "")
-          (field-based-access label
-            (simple-var-ref self))
+          (field-based-access (position 32:26 32:36) label (position 32:31 32:36)
+            (simple-var-ref (position 32:26 32:30) self (position 32:26 32:30)))
           (template-string ":")
-          (field-based-access count
-            (simple-var-ref self))
+          (field-based-access (position 32:40 32:50) count (position 32:45 32:50)
+            (simple-var-ref (position 32:40 32:44) self (position 32:40 32:44)))
           (template-string "")))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable defaulted (type
-        (union-type
-          (user-defined-type Counter)
-          (error-type))) (expr
-        (new ( <default> <default>)))))
-    (type-test-expr is
-      (simple-var-ref defaulted)
-      (user-defined-type Counter))
+    (var-def (position 37:5 37:38)
+      (variable (position 37:5 37:38) defaulted (position 37:19 37:28) (type
+        (union-type (position 37:5 37:18)
+          (user-defined-type (position 37:5 37:12) Counter (position 37:5 37:12))
+          (error-type (position 37:13 37:18)))) (expr
+        (new (position 37:31 37:37) ( <default> (position 37:31 37:37) <default> (position 37:31 37:37))))))
+    (type-test-expr is (position 38:8 38:28)
+      (simple-var-ref (position 38:8 38:17) defaulted (position 38:8 38:17))
+      (user-defined-type (position 38:21 38:28) Counter (position 38:21 38:28)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation describe expr:
-          (simple-var-ref defaulted) ()))))
+    (expression-stmt (position 39:9 39:42)
+      (invocation (position 39:9 39:41) io (position 39:9 39:11) println (position 39:12 39:19) (
+        (invocation (position 39:20 39:40) describe (position 39:30 39:38) expr:
+          (simple-var-ref (position 39:20 39:29) defaulted (position 39:20 39:29)) ()))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable named (type
-        (union-type
-          (user-defined-type Counter)
-          (error-type))) (expr
-        (new (
-          (literal named)
-          (literal 7))))))
-    (type-test-expr is
-      (simple-var-ref named)
-      (user-defined-type Counter))
+    (var-def (position 42:5 42:60)
+      (variable (position 42:5 42:60) named (position 42:19 42:24) (type
+        (union-type (position 42:5 42:18)
+          (user-defined-type (position 42:5 42:12) Counter (position 42:5 42:12))
+          (error-type (position 42:13 42:18)))) (expr
+        (new (position 42:27 42:59) (
+          (literal (position 42:40 42:47) named)
+          (literal (position 42:57 42:58) 7))))))
+    (type-test-expr is (position 43:8 43:24)
+      (simple-var-ref (position 43:8 43:13) named (position 43:8 43:13))
+      (user-defined-type (position 43:17 43:24) Counter (position 43:17 43:24)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (invocation describe expr:
-          (simple-var-ref named) ()))))
+    (expression-stmt (position 44:9 44:38)
+      (invocation (position 44:9 44:37) io (position 44:9 44:11) println (position 44:12 44:19) (
+        (invocation (position 44:20 44:36) describe (position 44:26 44:34) expr:
+          (simple-var-ref (position 44:20 44:25) named (position 44:20 44:25)) ()))))
   )
   (bb4 (bb3 bb2) ()
-    (var-def
-      (variable failed (type
-        (union-type
-          (user-defined-type Counter)
-          (error-type))) (expr
-        (new ( <default>
-          (unary-expr -
-            (literal 1)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref failed)
-          (error-type)))))
+    (var-def (position 47:5 47:45)
+      (variable (position 47:5 47:45) failed (position 47:19 47:25) (type
+        (union-type (position 47:5 47:18)
+          (user-defined-type (position 47:5 47:12) Counter (position 47:5 47:12))
+          (error-type (position 47:13 47:18)))) (expr
+        (new (position 47:28 47:44) ( <default> (position 47:28 47:44)
+          (unary-expr (position 47:41 47:43) -
+            (literal (position 47:42 47:43) 1)))))))
+    (expression-stmt (position 48:5 48:33)
+      (invocation (position 48:5 48:32) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (type-test-expr is (position 48:16 48:31)
+          (simple-var-ref (position 48:16 48:22) failed (position 48:16 48:22))
+          (error-type (position 48:26 48:31))))))
   )
 )

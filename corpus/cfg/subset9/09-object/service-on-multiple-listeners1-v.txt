@@ -1,32 +1,32 @@
 (TaggedListener
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access tag
-          (simple-var-ref self))
-        (simple-var-ref tag))
+      (assignment (position 23:9 23:24)
+        (field-based-access (position 23:9 23:17) tag (position 23:14 23:17)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:20 23:23) tag (position 23:20 23:23)))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation io println (
-          (literal attached: )
-          (field-based-access tag
-            (simple-var-ref self)))))
+      (var-def (position 27:9 27:21)
+        (variable (position 27:9 27:21) _ (position 27:13 27:14) (expr
+          (simple-var-ref (position 27:17 27:20) svc (position 27:17 27:20)))))
+      (var-def (position 28:9 28:29)
+        (variable (position 28:9 28:29) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:28) attachPoint (position 28:17 28:28)))))
+      (expression-stmt (position 29:9 29:44)
+        (invocation (position 29:9 29:43) io (position 29:9 29:11) println (position 29:12 29:19) (
+          (literal (position 29:20 29:32) attached: )
+          (field-based-access (position 29:34 29:42) tag (position 29:39 29:42)
+            (simple-var-ref (position 29:34 29:38) self (position 29:34 29:38))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 33:9 33:21)
+        (variable (position 33:9 33:21) _ (position 33:13 33:14) (expr
+          (simple-var-ref (position 33:17 33:20) svc (position 33:17 33:20)))))
     )
   )
   (gracefulStop
@@ -44,9 +44,9 @@
 )
 (makeListener
   (bb0 () ()
-    (return
-      (new
-        (user-defined-type TaggedListener) (
-        (simple-var-ref tag))))
+    (return (position 47:5 47:36)
+      (new (position 47:12 47:35)
+        (user-defined-type (position 47:16 47:30) TaggedListener (position 47:16 47:30)) (
+        (simple-var-ref (position 47:31 47:34) tag (position 47:31 47:34)))))
   )
 )

@@ -1,42 +1,42 @@
 (Base
   (describe
     (bb0 () ()
-      (return
-        (field-based-access name
-          (simple-var-ref self)))
+      (return (position 23:9 23:26)
+        (field-based-access (position 23:16 23:25) name (position 23:21 23:25)
+          (simple-var-ref (position 23:16 23:20) self (position 23:16 23:20))))
     )
   )
 )
 (Derived
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref n))
+      (assignment (position 31:9 31:23)
+        (field-based-access (position 31:9 31:18) name (position 31:14 31:18)
+          (simple-var-ref (position 31:9 31:13) self (position 31:9 31:13)))
+        (simple-var-ref (position 31:21 31:22) n (position 31:21 31:22)))
     )
   )
   (describe
     (bb0 () ()
-      (return
-        (binary-expr +
-          (literal derived )
-          (field-based-access name
-            (simple-var-ref self))))
+      (return (position 35:9 35:39)
+        (binary-expr (position 35:16 35:38) +
+          (literal (position 35:16 35:26) derived )
+          (field-based-access (position 35:29 35:38) name (position 35:34 35:38)
+            (simple-var-ref (position 35:29 35:33) self (position 35:29 35:33)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type Base)) (expr
-        (new
-          (user-defined-type Derived) (
-          (literal d))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation describe expr:
-          (simple-var-ref b) ()))))
+    (var-def (position 40:5 40:31)
+      (variable (position 40:5 40:31) b (position 40:10 40:11) (type
+        (user-defined-type (position 40:5 40:9) Base (position 40:5 40:9))) (expr
+        (new (position 40:14 40:30)
+          (user-defined-type (position 40:18 40:25) Derived (position 40:18 40:25)) (
+          (literal (position 40:26 40:29) d))))))
+    (expression-stmt (position 41:5 41:30)
+      (invocation (position 41:5 41:29) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:28) describe (position 41:18 41:26) expr:
+          (simple-var-ref (position 41:16 41:17) b (position 41:16 41:17)) ()))))
   )
 )

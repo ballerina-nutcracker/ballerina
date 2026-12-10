@@ -1,30 +1,33 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Strings
-    (record-type
-      (field id
-        (value-type int))
-      (field count optional
-        (value-type int))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 23:4) Strings (position 19:6 19:13)
+    (record-type (position 19:14 23:3)
+      (field (position 20:5 20:12) id
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:16) count optional
+        (value-type (position 21:5 21:8) int))
       (rest
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable k (type
-          (value-type string)) (expr
-          (literal count))))
-      (var-def
-        (variable s (type
-          (user-defined-type Strings)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 1))
-            (computed-key-value
-              (simple-var-ref k)
-              (literal s))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s)))))))
+        (value-type (position 22:5 22:11) string))))
+  (function (position 25:1 29:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 29:2)
+      (var-def (position 26:5 26:24)
+        (variable (position 26:5 26:24) k (position 26:12 26:13) (type
+          (value-type (position 26:5 26:11) string)) (expr
+          (literal (position 26:16 26:23) count))))
+      (var-def (position 27:5 27:35)
+        (variable (position 27:5 27:35) s (position 27:13 27:14) (type
+          (user-defined-type (position 27:5 27:12) Strings (position 27:5 27:12))) (expr
+          (mapping-constructor-expr (position 27:17 27:34)
+            (key-value (position 27:18 27:23)
+              (key (position 27:18 27:20)
+                (literal (position 27:18 27:20) id))
+              (literal (position 27:22 27:23) 1))
+            (computed-key-value (position 27:25 27:33)
+              (key (position 27:26 27:27)
+                (simple-var-ref (position 27:26 27:27) k (position 27:26 27:27)))
+              (literal (position 27:30 27:33) s))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) s (position 28:16 28:17))))))))

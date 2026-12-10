@@ -1,125 +1,125 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable unaryValue (type
-        (union-type
-          (user-defined-type IntInfo)
-          (value-type null))) (expr
-        (annot-access-expr unaryInfo
-          (simple-var-ref UnaryTarget)))))
-    (type-test-expr is
-      (simple-var-ref unaryValue)
-      (user-defined-type IntInfo))
+    (var-def (position 68:5 68:50)
+      (variable (position 68:5 68:50) unaryValue (position 68:14 68:24) (type
+        (union-type (position 68:5 68:13)
+          (user-defined-type (position 68:5 68:12) IntInfo (position 68:5 68:12))
+          (value-type (position 68:12 68:13) null))) (expr
+        (annot-access-expr (position 68:27 68:49) unaryInfo (position 68:40 68:49)
+          (simple-var-ref (position 68:27 68:38) UnaryTarget (position 68:27 68:38))))))
+    (type-test-expr is (position 69:8 69:29)
+      (simple-var-ref (position 69:8 69:18) unaryValue (position 69:8 69:18))
+      (user-defined-type (position 69:22 69:29) IntInfo (position 69:22 69:29)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref unaryValue)))))
+    (expression-stmt (position 70:9 70:38)
+      (invocation (position 70:9 70:37) io (position 70:9 70:11) println (position 70:12 70:19) (
+        (field-based-access (position 70:20 70:36) value (position 70:31 70:36)
+          (simple-var-ref (position 70:20 70:30) unaryValue (position 70:20 70:30))))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable logicalValue (type
-        (union-type
-          (user-defined-type BooleanInfo)
-          (value-type null))) (expr
-        (annot-access-expr logicalInfo
-          (simple-var-ref LogicalTarget)))))
-    (type-test-expr is
-      (simple-var-ref logicalValue)
-      (user-defined-type BooleanInfo))
+    (var-def (position 73:5 73:60)
+      (variable (position 73:5 73:60) logicalValue (position 73:18 73:30) (type
+        (union-type (position 73:5 73:17)
+          (user-defined-type (position 73:5 73:16) BooleanInfo (position 73:5 73:16))
+          (value-type (position 73:16 73:17) null))) (expr
+        (annot-access-expr (position 73:33 73:59) logicalInfo (position 73:48 73:59)
+          (simple-var-ref (position 73:33 73:46) LogicalTarget (position 73:33 73:46))))))
+    (type-test-expr is (position 74:8 74:35)
+      (simple-var-ref (position 74:8 74:20) logicalValue (position 74:8 74:20))
+      (user-defined-type (position 74:24 74:35) BooleanInfo (position 74:24 74:35)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref logicalValue)))))
+    (expression-stmt (position 75:9 75:40)
+      (invocation (position 75:9 75:39) io (position 75:9 75:11) println (position 75:12 75:19) (
+        (field-based-access (position 75:20 75:38) value (position 75:33 75:38)
+          (simple-var-ref (position 75:20 75:32) logicalValue (position 75:20 75:32))))))
   )
   (bb4 (bb3 bb2) (bb5 bb6)
-    (var-def
-      (variable conversionValue (type
-        (union-type
-          (user-defined-type IntInfo)
-          (value-type null))) (expr
-        (annot-access-expr conversionInfo
-          (simple-var-ref ConversionTarget)))))
-    (type-test-expr is
-      (simple-var-ref conversionValue)
-      (user-defined-type IntInfo))
+    (var-def (position 78:5 78:65)
+      (variable (position 78:5 78:65) conversionValue (position 78:14 78:29) (type
+        (union-type (position 78:5 78:13)
+          (user-defined-type (position 78:5 78:12) IntInfo (position 78:5 78:12))
+          (value-type (position 78:12 78:13) null))) (expr
+        (annot-access-expr (position 78:32 78:64) conversionInfo (position 78:50 78:64)
+          (simple-var-ref (position 78:32 78:48) ConversionTarget (position 78:32 78:48))))))
+    (type-test-expr is (position 79:8 79:34)
+      (simple-var-ref (position 79:8 79:23) conversionValue (position 79:8 79:23))
+      (user-defined-type (position 79:27 79:34) IntInfo (position 79:27 79:34)))
   )
   (bb5 (bb4) (bb6)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref conversionValue)))))
+    (expression-stmt (position 80:9 80:43)
+      (invocation (position 80:9 80:42) io (position 80:9 80:11) println (position 80:12 80:19) (
+        (field-based-access (position 80:20 80:41) value (position 80:36 80:41)
+          (simple-var-ref (position 80:20 80:35) conversionValue (position 80:20 80:35))))))
   )
   (bb6 (bb5 bb4) (bb7 bb8)
-    (var-def
-      (variable listValue (type
-        (union-type
-          (user-defined-type IntListInfo)
-          (value-type null))) (expr
-        (annot-access-expr listInfo
-          (simple-var-ref ListTarget)))))
-    (type-test-expr is
-      (simple-var-ref listValue)
-      (user-defined-type IntListInfo))
+    (var-def (position 83:5 83:51)
+      (variable (position 83:5 83:51) listValue (position 83:18 83:27) (type
+        (union-type (position 83:5 83:17)
+          (user-defined-type (position 83:5 83:16) IntListInfo (position 83:5 83:16))
+          (value-type (position 83:16 83:17) null))) (expr
+        (annot-access-expr (position 83:30 83:50) listInfo (position 83:42 83:50)
+          (simple-var-ref (position 83:30 83:40) ListTarget (position 83:30 83:40))))))
+    (type-test-expr is (position 84:8 84:32)
+      (simple-var-ref (position 84:8 84:17) listValue (position 84:8 84:17))
+      (user-defined-type (position 84:21 84:32) IntListInfo (position 84:21 84:32)))
   )
   (bb7 (bb6) (bb8)
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access values
-            (simple-var-ref listValue))
-          (literal 0)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access values
-            (simple-var-ref listValue))
-          (literal 2)))))
+    (expression-stmt (position 85:9 85:41)
+      (invocation (position 85:9 85:40) io (position 85:9 85:11) println (position 85:12 85:19) (
+        (index-based-access (position 85:20 85:39)
+          (field-based-access (position 85:20 85:36) values (position 85:30 85:36)
+            (simple-var-ref (position 85:20 85:29) listValue (position 85:20 85:29)))
+          (literal (position 85:37 85:38) 0)))))
+    (expression-stmt (position 86:9 86:41)
+      (invocation (position 86:9 86:40) io (position 86:9 86:11) println (position 86:12 86:19) (
+        (index-based-access (position 86:20 86:39)
+          (field-based-access (position 86:20 86:36) values (position 86:30 86:36)
+            (simple-var-ref (position 86:20 86:29) listValue (position 86:20 86:29)))
+          (literal (position 86:37 86:38) 2)))))
   )
   (bb8 (bb7 bb6) (bb9 bb10)
-    (var-def
-      (variable templateValue (type
-        (union-type
-          (user-defined-type StringInfo)
-          (value-type null))) (expr
-        (annot-access-expr templateInfo
-          (simple-var-ref TemplateTarget)))))
-    (type-test-expr is
-      (simple-var-ref templateValue)
-      (user-defined-type StringInfo))
+    (var-def (position 89:5 89:62)
+      (variable (position 89:5 89:62) templateValue (position 89:17 89:30) (type
+        (union-type (position 89:5 89:16)
+          (user-defined-type (position 89:5 89:15) StringInfo (position 89:5 89:15))
+          (value-type (position 89:15 89:16) null))) (expr
+        (annot-access-expr (position 89:33 89:61) templateInfo (position 89:49 89:61)
+          (simple-var-ref (position 89:33 89:47) TemplateTarget (position 89:33 89:47))))))
+    (type-test-expr is (position 90:8 90:35)
+      (simple-var-ref (position 90:8 90:21) templateValue (position 90:8 90:21))
+      (user-defined-type (position 90:25 90:35) StringInfo (position 90:25 90:35)))
   )
   (bb9 (bb8) (bb10)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref templateValue)))))
+    (expression-stmt (position 91:9 91:41)
+      (invocation (position 91:9 91:40) io (position 91:9 91:11) println (position 91:12 91:19) (
+        (field-based-access (position 91:20 91:39) value (position 91:34 91:39)
+          (simple-var-ref (position 91:20 91:33) templateValue (position 91:20 91:33))))))
   )
   (bb10 (bb9 bb8) (bb11 bb12)
-    (var-def
-      (variable stringAdditionValue (type
-        (union-type
-          (user-defined-type StringInfo)
-          (value-type null))) (expr
-        (annot-access-expr templateInfo
-          (simple-var-ref StringAdditionTarget)))))
-    (type-test-expr is
-      (simple-var-ref stringAdditionValue)
-      (user-defined-type StringInfo))
+    (var-def (position 94:5 94:74)
+      (variable (position 94:5 94:74) stringAdditionValue (position 94:17 94:36) (type
+        (union-type (position 94:5 94:16)
+          (user-defined-type (position 94:5 94:15) StringInfo (position 94:5 94:15))
+          (value-type (position 94:15 94:16) null))) (expr
+        (annot-access-expr (position 94:39 94:73) templateInfo (position 94:61 94:73)
+          (simple-var-ref (position 94:39 94:59) StringAdditionTarget (position 94:39 94:59))))))
+    (type-test-expr is (position 95:8 95:41)
+      (simple-var-ref (position 95:8 95:27) stringAdditionValue (position 95:8 95:27))
+      (user-defined-type (position 95:31 95:41) StringInfo (position 95:31 95:41)))
   )
   (bb11 (bb10) (bb12)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref stringAdditionValue)))))
+    (expression-stmt (position 96:9 96:47)
+      (invocation (position 96:9 96:46) io (position 96:9 96:11) println (position 96:12 96:19) (
+        (field-based-access (position 96:20 96:45) value (position 96:40 96:45)
+          (simple-var-ref (position 96:20 96:39) stringAdditionValue (position 96:20 96:39))))))
   )
   (bb12 (bb11 bb10) ())
 )
 (runtimeBoolean
   (bb0 () ()
-    (return
-      (literal true))
+    (return (position 46:5 46:17)
+      (literal (position 46:12 46:16) true))
   )
 )

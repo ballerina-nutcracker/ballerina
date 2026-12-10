@@ -1,262 +1,267 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable max (type
-          (value-type int)) (expr
-          (literal 16))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type any))) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation populate (
-          (simple-var-ref m)
-          (simple-var-ref max))))
-      (expression-stmt
-        (invocation io println (
-          (invocation retrieve (
-            (simple-var-ref m)
-            (simple-var-ref max))))))))
-  (function populate (
-    (variable m (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type any))))
-    (variable max (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type string)) (expr
-          (literal x))))
-      (var-def
-        (variable xLen (type
-          (value-type int)) (expr
-          (literal 1))))
-      (var-def
-        (variable $desugar$0 (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$1 (expr
-          (simple-var-ref max))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$0)
-          (simple-var-ref $desugar$1))
-        (block-stmt
-          (var-def
-            (variable _ (type
-              (value-type int)) (expr
-              (simple-var-ref $desugar$0))))
-          (assignment
-            (simple-var-ref x)
-            (binary-expr +
-              (simple-var-ref x)
-              (simple-var-ref x)))
-          (assignment
-            (simple-var-ref xLen)
-            (binary-expr *
-              (simple-var-ref xLen)
-              (literal 2)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal )))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 0)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal a)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 1)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal ab)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 2)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal abc)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 3)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal abcd)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 4)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal abcde)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 5)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal abcdef)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 6)))
-          (assignment
-            (index-based-access
-              (simple-var-ref m)
-              (binary-expr +
-                (simple-var-ref x)
-                (literal abcdefg)))
-            (binary-expr +
-              (simple-var-ref xLen)
-              (literal 7)))
-          (assignment
-            (simple-var-ref $desugar$0)
-            (binary-expr +
-              (simple-var-ref $desugar$0)
-              (numeric-literal 1)))))))
-  (function retrieve (
-    (variable m (type
-      (constrained-type
-        (builtin-ref-type map)
-        (value-type any))))
-    (variable max (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type string)) (expr
-          (literal x))))
-      (var-def
-        (variable res (type
-          (value-type int)) (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$0 (expr
-          (literal 0))))
-      (var-def
-        (variable $desugar$1 (expr
-          (simple-var-ref max))))
-      (while
-        (binary-expr <
-          (simple-var-ref $desugar$0)
-          (simple-var-ref $desugar$1))
-        (block-stmt
-          (var-def
-            (variable _ (type
-              (value-type int)) (expr
-              (simple-var-ref $desugar$0))))
-          (assignment
-            (simple-var-ref x)
-            (binary-expr +
-              (simple-var-ref x)
-              (simple-var-ref x)))
-          (assignment
-            (simple-var-ref res)
-            (binary-expr +
-              (binary-expr +
-                (binary-expr +
-                  (binary-expr +
-                    (binary-expr +
-                      (binary-expr +
-                        (binary-expr +
-                          (binary-expr +
-                            (simple-var-ref res)
-                            (group-expr
-                              (type-conversion-expr
-                                (index-based-access
-                                  (simple-var-ref m)
-                                  (binary-expr +
-                                    (simple-var-ref x)
-                                    (literal )))
-                                (value-type int))))
-                          (group-expr
-                            (type-conversion-expr
-                              (index-based-access
-                                (simple-var-ref m)
-                                (binary-expr +
-                                  (simple-var-ref x)
-                                  (literal a)))
-                              (value-type int))))
-                        (group-expr
-                          (type-conversion-expr
-                            (index-based-access
-                              (simple-var-ref m)
-                              (binary-expr +
-                                (simple-var-ref x)
-                                (literal ab)))
-                            (value-type int))))
-                      (group-expr
-                        (type-conversion-expr
-                          (index-based-access
-                            (simple-var-ref m)
-                            (binary-expr +
-                              (simple-var-ref x)
-                              (literal abc)))
-                          (value-type int))))
-                    (group-expr
-                      (type-conversion-expr
-                        (index-based-access
-                          (simple-var-ref m)
-                          (binary-expr +
-                            (simple-var-ref x)
-                            (literal abcd)))
-                        (value-type int))))
-                  (group-expr
-                    (type-conversion-expr
-                      (index-based-access
-                        (simple-var-ref m)
-                        (binary-expr +
-                          (simple-var-ref x)
-                          (literal abcde)))
-                      (value-type int))))
-                (group-expr
-                  (type-conversion-expr
-                    (index-based-access
-                      (simple-var-ref m)
-                      (binary-expr +
-                        (simple-var-ref x)
-                        (literal abcdef)))
-                    (value-type int))))
-              (group-expr
-                (type-conversion-expr
-                  (index-based-access
-                    (simple-var-ref m)
-                    (binary-expr +
-                      (simple-var-ref x)
-                      (literal abcdefg)))
-                  (value-type int)))))
-          (assignment
-            (simple-var-ref $desugar$0)
-            (binary-expr +
-              (simple-var-ref $desugar$0)
-              (numeric-literal 1)))))
-      (return
-        (simple-var-ref res)))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 25:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 25:2)
+      (var-def (position 21:5 21:18)
+        (variable (position 21:5 21:18) max (position 21:9 21:12) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (literal (position 21:15 21:17) 16))))
+      (var-def (position 22:5 22:21)
+        (variable (position 22:5 22:21) m (position 22:14 22:15) (type
+          (constrained-type (position 22:5 22:13)
+            (builtin-ref-type (position 22:5 22:13) map)
+            (value-type (position 22:9 22:12) any))) (expr
+          (mapping-constructor-expr (position 22:18 22:20)))))
+      (expression-stmt (position 23:5 23:22)
+        (invocation (position 23:5 23:21) populate (position 23:5 23:13) (
+          (simple-var-ref (position 23:14 23:15) m (position 23:14 23:15))
+          (simple-var-ref (position 23:17 23:20) max (position 23:17 23:20)))))
+      (expression-stmt (position 24:5 24:34)
+        (invocation (position 24:5 24:33) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:32) retrieve (position 24:16 24:24) (
+            (simple-var-ref (position 24:25 24:26) m (position 24:25 24:26))
+            (simple-var-ref (position 24:28 24:31) max (position 24:28 24:31)))))))))
+  (function (position 27:1 43:2) populate (position 27:10 27:18) (
+    (variable (position 27:19 27:29) m (position 27:28 27:29) (type
+      (constrained-type (position 27:19 27:27)
+        (builtin-ref-type (position 27:19 27:27) map)
+        (value-type (position 27:23 27:26) any))))
+    (variable (position 27:31 27:38) max (position 27:35 27:38) (type
+      (value-type (position 27:31 27:34) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:40 43:2)
+      (var-def (position 28:5 28:20)
+        (variable (position 28:5 28:20) x (position 28:12 28:13) (type
+          (value-type (position 28:5 28:11) string)) (expr
+          (literal (position 28:16 28:19) x))))
+      (var-def (position 29:5 29:18)
+        (variable (position 29:5 29:18) xLen (position 29:9 29:13) (type
+          (value-type (position 29:5 29:8) int)) (expr
+          (literal (position 29:16 29:17) 1))))
+      (var-def (position 31:22 31:31)
+        (variable (position 31:22 31:31) $desugar$0 (position <built-in>) (expr
+          (literal (position 31:22 31:23) 0))))
+      (var-def (position 31:22 31:31)
+        (variable (position 31:22 31:31) $desugar$1 (position <built-in>) (expr
+          (simple-var-ref (position 31:28 31:31) max (position 31:28 31:31)))))
+      (while (position 31:22 31:31)
+        (binary-expr (position 31:22 31:31) <
+          (simple-var-ref (position 31:22 31:31) $desugar$0 (position <built-in>))
+          (simple-var-ref (position 31:22 31:31) $desugar$1 (position <built-in>)))
+        (block-stmt (position 31:32 42:6)
+          (var-def (position 31:13 31:18)
+            (variable (position 31:13 31:18) _ (position 31:17 31:18) (type
+              (value-type (position 31:13 31:16) int)) (expr
+              (simple-var-ref (position 31:22 31:31) $desugar$0 (position <built-in>)))))
+          (assignment (position 32:9 32:19)
+            (simple-var-ref (position 32:9 32:10) x (position 32:9 32:10))
+            (binary-expr (position 32:13 32:18) +
+              (simple-var-ref (position 32:13 32:14) x (position 32:13 32:14))
+              (simple-var-ref (position 32:17 32:18) x (position 32:17 32:18))))
+          (assignment (position 33:9 33:25)
+            (simple-var-ref (position 33:9 33:13) xLen (position 33:9 33:13))
+            (binary-expr (position 33:16 33:24) *
+              (simple-var-ref (position 33:16 33:20) xLen (position 33:16 33:20))
+              (literal (position 33:23 33:24) 2)))
+          (assignment (position 34:9 34:30)
+            (index-based-access (position 34:9 34:18)
+              (simple-var-ref (position 34:9 34:10) m (position 34:9 34:10))
+              (binary-expr (position 34:11 34:17) +
+                (simple-var-ref (position 34:11 34:12) x (position 34:11 34:12))
+                (literal (position 34:15 34:17) )))
+            (binary-expr (position 34:21 34:29) +
+              (simple-var-ref (position 34:21 34:25) xLen (position 34:21 34:25))
+              (literal (position 34:28 34:29) 0)))
+          (assignment (position 35:9 35:31)
+            (index-based-access (position 35:9 35:19)
+              (simple-var-ref (position 35:9 35:10) m (position 35:9 35:10))
+              (binary-expr (position 35:11 35:18) +
+                (simple-var-ref (position 35:11 35:12) x (position 35:11 35:12))
+                (literal (position 35:15 35:18) a)))
+            (binary-expr (position 35:22 35:30) +
+              (simple-var-ref (position 35:22 35:26) xLen (position 35:22 35:26))
+              (literal (position 35:29 35:30) 1)))
+          (assignment (position 36:9 36:32)
+            (index-based-access (position 36:9 36:20)
+              (simple-var-ref (position 36:9 36:10) m (position 36:9 36:10))
+              (binary-expr (position 36:11 36:19) +
+                (simple-var-ref (position 36:11 36:12) x (position 36:11 36:12))
+                (literal (position 36:15 36:19) ab)))
+            (binary-expr (position 36:23 36:31) +
+              (simple-var-ref (position 36:23 36:27) xLen (position 36:23 36:27))
+              (literal (position 36:30 36:31) 2)))
+          (assignment (position 37:9 37:33)
+            (index-based-access (position 37:9 37:21)
+              (simple-var-ref (position 37:9 37:10) m (position 37:9 37:10))
+              (binary-expr (position 37:11 37:20) +
+                (simple-var-ref (position 37:11 37:12) x (position 37:11 37:12))
+                (literal (position 37:15 37:20) abc)))
+            (binary-expr (position 37:24 37:32) +
+              (simple-var-ref (position 37:24 37:28) xLen (position 37:24 37:28))
+              (literal (position 37:31 37:32) 3)))
+          (assignment (position 38:9 38:34)
+            (index-based-access (position 38:9 38:22)
+              (simple-var-ref (position 38:9 38:10) m (position 38:9 38:10))
+              (binary-expr (position 38:11 38:21) +
+                (simple-var-ref (position 38:11 38:12) x (position 38:11 38:12))
+                (literal (position 38:15 38:21) abcd)))
+            (binary-expr (position 38:25 38:33) +
+              (simple-var-ref (position 38:25 38:29) xLen (position 38:25 38:29))
+              (literal (position 38:32 38:33) 4)))
+          (assignment (position 39:9 39:35)
+            (index-based-access (position 39:9 39:23)
+              (simple-var-ref (position 39:9 39:10) m (position 39:9 39:10))
+              (binary-expr (position 39:11 39:22) +
+                (simple-var-ref (position 39:11 39:12) x (position 39:11 39:12))
+                (literal (position 39:15 39:22) abcde)))
+            (binary-expr (position 39:26 39:34) +
+              (simple-var-ref (position 39:26 39:30) xLen (position 39:26 39:30))
+              (literal (position 39:33 39:34) 5)))
+          (assignment (position 40:9 40:36)
+            (index-based-access (position 40:9 40:24)
+              (simple-var-ref (position 40:9 40:10) m (position 40:9 40:10))
+              (binary-expr (position 40:11 40:23) +
+                (simple-var-ref (position 40:11 40:12) x (position 40:11 40:12))
+                (literal (position 40:15 40:23) abcdef)))
+            (binary-expr (position 40:27 40:35) +
+              (simple-var-ref (position 40:27 40:31) xLen (position 40:27 40:31))
+              (literal (position 40:34 40:35) 6)))
+          (assignment (position 41:9 41:37)
+            (index-based-access (position 41:9 41:25)
+              (simple-var-ref (position 41:9 41:10) m (position 41:9 41:10))
+              (binary-expr (position 41:11 41:24) +
+                (simple-var-ref (position 41:11 41:12) x (position 41:11 41:12))
+                (literal (position 41:15 41:24) abcdefg)))
+            (binary-expr (position 41:28 41:36) +
+              (simple-var-ref (position 41:28 41:32) xLen (position 41:28 41:32))
+              (literal (position 41:35 41:36) 7)))
+          (assignment (position 31:22 31:31)
+            (simple-var-ref (position 31:22 31:31) $desugar$0 (position <built-in>))
+            (binary-expr (position 31:22 31:31) +
+              (simple-var-ref (position 31:22 31:31) $desugar$0 (position <built-in>))
+              (numeric-literal (position 31:22 31:31) 1))))
+        (on-fail (position 31:22 31:31)))))
+  (function (position 45:1 61:2) retrieve (position 45:10 45:18) (
+    (variable (position 45:19 45:29) m (position 45:28 45:29) (type
+      (constrained-type (position 45:19 45:27)
+        (builtin-ref-type (position 45:19 45:27) map)
+        (value-type (position 45:23 45:26) any))))
+    (variable (position 45:31 45:38) max (position 45:35 45:38) (type
+      (value-type (position 45:31 45:34) int)))) (
+    (return-type-desc (position 45:48 45:51)
+      (value-type (position 45:48 45:51) int)))
+    (block-function-body (position 45:52 61:2)
+      (var-def (position 46:5 46:20)
+        (variable (position 46:5 46:20) x (position 46:12 46:13) (type
+          (value-type (position 46:5 46:11) string)) (expr
+          (literal (position 46:16 46:19) x))))
+      (var-def (position 47:5 47:17)
+        (variable (position 47:5 47:17) res (position 47:9 47:12) (type
+          (value-type (position 47:5 47:8) int)) (expr
+          (literal (position 47:15 47:16) 0))))
+      (var-def (position 49:22 49:31)
+        (variable (position 49:22 49:31) $desugar$0 (position <built-in>) (expr
+          (literal (position 49:22 49:23) 0))))
+      (var-def (position 49:22 49:31)
+        (variable (position 49:22 49:31) $desugar$1 (position <built-in>) (expr
+          (simple-var-ref (position 49:28 49:31) max (position 49:28 49:31)))))
+      (while (position 49:22 49:31)
+        (binary-expr (position 49:22 49:31) <
+          (simple-var-ref (position 49:22 49:31) $desugar$0 (position <built-in>))
+          (simple-var-ref (position 49:22 49:31) $desugar$1 (position <built-in>)))
+        (block-stmt (position 49:32 59:6)
+          (var-def (position 49:13 49:18)
+            (variable (position 49:13 49:18) _ (position 49:17 49:18) (type
+              (value-type (position 49:13 49:16) int)) (expr
+              (simple-var-ref (position 49:22 49:31) $desugar$0 (position <built-in>)))))
+          (assignment (position 50:9 50:19)
+            (simple-var-ref (position 50:9 50:10) x (position 50:9 50:10))
+            (binary-expr (position 50:13 50:18) +
+              (simple-var-ref (position 50:13 50:14) x (position 50:13 50:14))
+              (simple-var-ref (position 50:17 50:18) x (position 50:17 50:18))))
+          (assignment (position 51:9 58:43)
+            (simple-var-ref (position 51:9 51:12) res (position 51:9 51:12))
+            (binary-expr (position 51:15 58:42) +
+              (binary-expr (position 51:15 57:41) +
+                (binary-expr (position 51:15 56:40) +
+                  (binary-expr (position 51:15 55:39) +
+                    (binary-expr (position 51:15 54:38) +
+                      (binary-expr (position 51:15 53:37) +
+                        (binary-expr (position 51:15 52:36) +
+                          (binary-expr (position 51:15 51:37) +
+                            (simple-var-ref (position 51:15 51:18) res (position 51:15 51:18))
+                            (group-expr (position 51:21 51:37)
+                              (type-conversion-expr (position 51:22 51:36)
+                                (index-based-access (position 51:27 51:36)
+                                  (simple-var-ref (position 51:27 51:28) m (position 51:27 51:28))
+                                  (binary-expr (position 51:29 51:35) +
+                                    (simple-var-ref (position 51:29 51:30) x (position 51:29 51:30))
+                                    (literal (position 51:33 51:35) )))
+                                (value-type (position 51:23 51:26) int))))
+                          (group-expr (position 52:19 52:36)
+                            (type-conversion-expr (position 52:20 52:35)
+                              (index-based-access (position 52:25 52:35)
+                                (simple-var-ref (position 52:25 52:26) m (position 52:25 52:26))
+                                (binary-expr (position 52:27 52:34) +
+                                  (simple-var-ref (position 52:27 52:28) x (position 52:27 52:28))
+                                  (literal (position 52:31 52:34) a)))
+                              (value-type (position 52:21 52:24) int))))
+                        (group-expr (position 53:19 53:37)
+                          (type-conversion-expr (position 53:20 53:36)
+                            (index-based-access (position 53:25 53:36)
+                              (simple-var-ref (position 53:25 53:26) m (position 53:25 53:26))
+                              (binary-expr (position 53:27 53:35) +
+                                (simple-var-ref (position 53:27 53:28) x (position 53:27 53:28))
+                                (literal (position 53:31 53:35) ab)))
+                            (value-type (position 53:21 53:24) int))))
+                      (group-expr (position 54:19 54:38)
+                        (type-conversion-expr (position 54:20 54:37)
+                          (index-based-access (position 54:25 54:37)
+                            (simple-var-ref (position 54:25 54:26) m (position 54:25 54:26))
+                            (binary-expr (position 54:27 54:36) +
+                              (simple-var-ref (position 54:27 54:28) x (position 54:27 54:28))
+                              (literal (position 54:31 54:36) abc)))
+                          (value-type (position 54:21 54:24) int))))
+                    (group-expr (position 55:19 55:39)
+                      (type-conversion-expr (position 55:20 55:38)
+                        (index-based-access (position 55:25 55:38)
+                          (simple-var-ref (position 55:25 55:26) m (position 55:25 55:26))
+                          (binary-expr (position 55:27 55:37) +
+                            (simple-var-ref (position 55:27 55:28) x (position 55:27 55:28))
+                            (literal (position 55:31 55:37) abcd)))
+                        (value-type (position 55:21 55:24) int))))
+                  (group-expr (position 56:19 56:40)
+                    (type-conversion-expr (position 56:20 56:39)
+                      (index-based-access (position 56:25 56:39)
+                        (simple-var-ref (position 56:25 56:26) m (position 56:25 56:26))
+                        (binary-expr (position 56:27 56:38) +
+                          (simple-var-ref (position 56:27 56:28) x (position 56:27 56:28))
+                          (literal (position 56:31 56:38) abcde)))
+                      (value-type (position 56:21 56:24) int))))
+                (group-expr (position 57:19 57:41)
+                  (type-conversion-expr (position 57:20 57:40)
+                    (index-based-access (position 57:25 57:40)
+                      (simple-var-ref (position 57:25 57:26) m (position 57:25 57:26))
+                      (binary-expr (position 57:27 57:39) +
+                        (simple-var-ref (position 57:27 57:28) x (position 57:27 57:28))
+                        (literal (position 57:31 57:39) abcdef)))
+                    (value-type (position 57:21 57:24) int))))
+              (group-expr (position 58:19 58:42)
+                (type-conversion-expr (position 58:20 58:41)
+                  (index-based-access (position 58:25 58:41)
+                    (simple-var-ref (position 58:25 58:26) m (position 58:25 58:26))
+                    (binary-expr (position 58:27 58:40) +
+                      (simple-var-ref (position 58:27 58:28) x (position 58:27 58:28))
+                      (literal (position 58:31 58:40) abcdefg)))
+                  (value-type (position 58:21 58:24) int)))))
+          (assignment (position 49:22 49:31)
+            (simple-var-ref (position 49:22 49:31) $desugar$0 (position <built-in>))
+            (binary-expr (position 49:22 49:31) +
+              (simple-var-ref (position 49:22 49:31) $desugar$0 (position <built-in>))
+              (numeric-literal (position 49:22 49:31) 1))))
+        (on-fail (position 49:22 49:31)))
+      (return (position 60:5 60:16)
+        (simple-var-ref (position 60:12 60:15) res (position 60:12 60:15))))))

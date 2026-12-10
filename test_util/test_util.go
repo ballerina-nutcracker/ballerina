@@ -30,7 +30,6 @@ type TestKind int
 
 const (
 	AST TestKind = iota
-	Parser
 	BIR
 	CFG
 	Desugar
@@ -132,9 +131,6 @@ func GetTests(t testing.TB, kind TestKind, filterFunc func(string) bool) []TestC
 	case AST:
 		outputBaseDir = "ast"
 		outputExt = ".txt"
-	case Parser:
-		outputBaseDir = "parser"
-		outputExt = ".json"
 	case BIR:
 		outputBaseDir = "bir"
 		outputExt = ".txt"

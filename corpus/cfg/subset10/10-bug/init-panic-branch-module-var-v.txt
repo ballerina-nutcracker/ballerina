@@ -1,23 +1,23 @@
 (init
   (bb0 () (bb1 bb3)
-    (simple-var-ref flag)
+    (simple-var-ref (position 25:8 25:12) flag (position 25:8 25:12))
   )
   (bb1 (bb0) (bb2)
-    (assignment
-      (simple-var-ref value)
-      (literal 1))
+    (assignment (position 26:9 26:19)
+      (simple-var-ref (position 26:9 26:14) value (position 26:9 26:14))
+      (literal (position 26:17 26:18) 1))
   )
   (bb2 (bb1) ())
   (bb3 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal cannot initialize))))
+    (panic (position 28:9 28:42)
+      (error-constructor-expr (position 28:15 28:41) (
+        (literal (position 28:21 28:40) cannot initialize))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref value))))
+    (expression-stmt (position 33:5 33:23)
+      (invocation (position 33:5 33:22) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:21) value (position 33:16 33:21)))))
   )
 )

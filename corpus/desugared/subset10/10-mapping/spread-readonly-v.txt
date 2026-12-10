@@ -1,124 +1,131 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition ReadonlyPoint
-    (intersection-type
-      (value-type readonly)
-      (user-defined-type Point)))
-  (type-definition Inner
-    (record-type
-      (field v
-        (value-type int))))
-  (type-definition Wrapper
-    (record-type
-      (field inner
-        (user-defined-type Inner))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mutable (type
-          (user-defined-type Point)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (var-def
-        (variable frozen (type
-          (user-defined-type ReadonlyPoint)) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref mutable))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref frozen))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref frozen)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref mutable)
-            (value-type readonly)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref mutable)
-          (literal x))
-        (literal 5))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref mutable)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref frozen)
-            (literal x)))))
-      (var-def
-        (variable src (type
-          (user-defined-type ReadonlyPoint)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 3))
-            (key-value
-              (literal y)
-              (literal 4))))))
-      (var-def
-        (variable copied (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref src))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref copied)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref copied))))
-      (var-def
-        (variable roInner (type
-          (intersection-type
-            (value-type readonly)
-            (user-defined-type Inner))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal v)
-              (literal 1))))))
-      (var-def
-        (variable roWrapper (type
-          (intersection-type
-            (value-type readonly)
-            (user-defined-type Wrapper))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal inner)
-              (simple-var-ref roInner))))))
-      (var-def
-        (variable rebuilt (type
-          (intersection-type
-            (value-type readonly)
-            (user-defined-type Wrapper))) (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref roWrapper))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref rebuilt))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref rebuilt)
-            (value-type readonly))))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:4) Point (position 18:6 18:11)
+    (record-type (position 18:12 21:3)
+      (field (position 19:5 19:11) x
+        (value-type (position 19:5 19:8) int))
+      (field (position 20:5 20:11) y
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 23:37) ReadonlyPoint (position 23:6 23:19)
+    (intersection-type (position 23:20 23:36)
+      (value-type (position 23:20 23:28) readonly)
+      (user-defined-type (position 23:31 23:36) Point (position 23:31 23:36))))
+  (type-definition (position 25:1 27:4) Inner (position 25:6 25:11)
+    (record-type (position 25:12 27:3)
+      (field (position 26:5 26:11) v
+        (value-type (position 26:5 26:8) int))))
+  (type-definition (position 29:1 31:4) Wrapper (position 29:6 29:13)
+    (record-type (position 29:14 31:3)
+      (field (position 30:5 30:17) inner
+        (user-defined-type (position 30:5 30:10) Inner (position 30:5 30:10)))))
+  (function (position 33:1 54:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 54:2)
+      (var-def (position 34:5 34:34)
+        (variable (position 34:5 34:34) mutable (position 34:11 34:18) (type
+          (user-defined-type (position 34:5 34:10) Point (position 34:5 34:10))) (expr
+          (mapping-constructor-expr (position 34:21 34:33)
+            (key-value (position 34:22 34:26)
+              (key (position 34:22 34:23)
+                (literal (position 34:22 34:23) x))
+              (literal (position 34:25 34:26) 1))
+            (key-value (position 34:28 34:32)
+              (key (position 34:28 34:29)
+                (literal (position 34:28 34:29) y))
+              (literal (position 34:31 34:32) 2))))))
+      (var-def (position 35:5 35:41)
+        (variable (position 35:5 35:41) frozen (position 35:19 35:25) (type
+          (user-defined-type (position 35:5 35:18) ReadonlyPoint (position 35:5 35:18))) (expr
+          (mapping-constructor-expr (position 35:28 35:40)
+            (mapping-spread-field (position 35:29 35:39)
+              (simple-var-ref (position 35:32 35:39) mutable (position 35:32 35:39)))))))
+      (expression-stmt (position 36:5 36:24)
+        (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (simple-var-ref (position 36:16 36:22) frozen (position 36:16 36:22)))))
+      (expression-stmt (position 37:5 37:36)
+        (invocation (position 37:5 37:35) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (type-test-expr is (position 37:16 37:34)
+            (simple-var-ref (position 37:16 37:22) frozen (position 37:16 37:22))
+            (value-type (position 37:26 37:34) readonly)))))
+      (expression-stmt (position 39:5 39:37)
+        (invocation (position 39:5 39:36) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (type-test-expr is (position 39:16 39:35)
+            (simple-var-ref (position 39:16 39:23) mutable (position 39:16 39:23))
+            (value-type (position 39:27 39:35) readonly)))))
+      (assignment (position 40:5 40:19)
+        (index-based-access (position 40:5 40:14)
+          (simple-var-ref (position 40:5 40:12) mutable (position 40:5 40:12))
+          (literal (position 40:5 40:14) x))
+        (literal (position 40:17 40:18) 5))
+      (expression-stmt (position 41:5 41:27)
+        (invocation (position 41:5 41:26) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (index-based-access (position 41:16 41:25)
+            (simple-var-ref (position 41:16 41:23) mutable (position 41:16 41:23))
+            (literal (position 41:16 41:25) x)))))
+      (expression-stmt (position 42:5 42:26)
+        (invocation (position 42:5 42:25) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (index-based-access (position 42:16 42:24)
+            (simple-var-ref (position 42:16 42:22) frozen (position 42:16 42:22))
+            (literal (position 42:16 42:24) x)))))
+      (var-def (position 44:5 44:38)
+        (variable (position 44:5 44:38) src (position 44:19 44:22) (type
+          (user-defined-type (position 44:5 44:18) ReadonlyPoint (position 44:5 44:18))) (expr
+          (mapping-constructor-expr (position 44:25 44:37)
+            (key-value (position 44:26 44:30)
+              (key (position 44:26 44:27)
+                (literal (position 44:26 44:27) x))
+              (literal (position 44:29 44:30) 3))
+            (key-value (position 44:32 44:36)
+              (key (position 44:32 44:33)
+                (literal (position 44:32 44:33) y))
+              (literal (position 44:35 44:36) 4))))))
+      (var-def (position 45:5 45:27)
+        (variable (position 45:5 45:27) copied (position 45:9 45:15) (expr
+          (mapping-constructor-expr (position 45:18 45:26)
+            (mapping-spread-field (position 45:19 45:25)
+              (simple-var-ref (position 45:22 45:25) src (position 45:22 45:25)))))))
+      (expression-stmt (position 46:5 46:36)
+        (invocation (position 46:5 46:35) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:34)
+            (simple-var-ref (position 46:16 46:22) copied (position 46:16 46:22))
+            (value-type (position 46:26 46:34) readonly)))))
+      (expression-stmt (position 47:5 47:24)
+        (invocation (position 47:5 47:23) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:22) copied (position 47:16 47:22)))))
+      (var-def (position 49:5 49:39)
+        (variable (position 49:5 49:39) roInner (position 49:22 49:29) (type
+          (intersection-type (position 49:5 49:21)
+            (value-type (position 49:5 49:13) readonly)
+            (user-defined-type (position 49:16 49:21) Inner (position 49:16 49:21)))) (expr
+          (mapping-constructor-expr (position 49:32 49:38)
+            (key-value (position 49:33 49:37)
+              (key (position 49:33 49:34)
+                (literal (position 49:33 49:34) v))
+              (literal (position 49:36 49:37) 1))))))
+      (var-def (position 50:5 50:53)
+        (variable (position 50:5 50:53) roWrapper (position 50:24 50:33) (type
+          (intersection-type (position 50:5 50:23)
+            (value-type (position 50:5 50:13) readonly)
+            (user-defined-type (position 50:16 50:23) Wrapper (position 50:16 50:23)))) (expr
+          (mapping-constructor-expr (position 50:36 50:52)
+            (key-value (position 50:37 50:51)
+              (key (position 50:37 50:42)
+                (literal (position 50:37 50:42) inner))
+              (simple-var-ref (position 50:44 50:51) roInner (position 50:44 50:51)))))))
+      (var-def (position 51:5 51:49)
+        (variable (position 51:5 51:49) rebuilt (position 51:24 51:31) (type
+          (intersection-type (position 51:5 51:23)
+            (value-type (position 51:5 51:13) readonly)
+            (user-defined-type (position 51:16 51:23) Wrapper (position 51:16 51:23)))) (expr
+          (mapping-constructor-expr (position 51:34 51:48)
+            (mapping-spread-field (position 51:35 51:47)
+              (simple-var-ref (position 51:38 51:47) roWrapper (position 51:38 51:47)))))))
+      (expression-stmt (position 52:5 52:25)
+        (invocation (position 52:5 52:24) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (simple-var-ref (position 52:16 52:23) rebuilt (position 52:16 52:23)))))
+      (expression-stmt (position 53:5 53:37)
+        (invocation (position 53:5 53:36) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (type-test-expr is (position 53:16 53:35)
+            (simple-var-ref (position 53:16 53:23) rebuilt (position 53:16 53:23))
+            (value-type (position 53:27 53:35) readonly))))))))

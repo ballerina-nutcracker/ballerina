@@ -1,26 +1,27 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field next
-        (union-type
-          (user-defined-type R)
-          (value-type null))
-        (ternary-expr
-          (group-expr
-            (binary-expr ==
-              (literal 1)
-              (literal 1)))
-          (literal <nil>)
-          (mapping-constructor-expr)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 17:1 17:51) R (position 17:6 17:7)
+    (record-type (position 17:8 17:50)
+      (field (position 17:18 17:47) next
+        (union-type (position 17:18 17:20)
+          (user-defined-type (position 17:18 17:19) R (position 17:18 17:19))
+          (value-type (position 17:19 17:20) null))
+        (ternary-expr (position 17:28 17:46)
+          (group-expr (position 17:28 17:36)
+            (binary-expr (position 17:29 17:35) ==
+              (literal (position 17:29 17:30) 1)
+              (literal (position 17:34 17:35) 1)))
+          (literal (position 17:39 17:41) <nil>)
+          (mapping-constructor-expr (position 17:44 17:46))))))
+  (function (position 18:1 21:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 21:2)
+      (var-def (position 19:5 19:14)
+        (variable (position 19:5 19:14) r (position 19:7 19:8) (type
+          (user-defined-type (position 19:5 19:6) R (position 19:5 19:6))) (expr
+          (mapping-constructor-expr (position 19:11 19:13)))))
+      (expression-stmt (position 20:5 20:19)
+        (invocation (position 20:5 20:18) io (position 20:5 20:7) println (position 20:8 20:15) (
+          (simple-var-ref (position 20:16 20:17) r (position 20:16 20:17))))))))

@@ -1,25 +1,25 @@
 (evaluate
   (bb0 () ()
-    (return
-      (invocation f ()))
+    (return (position 23:5 23:16)
+      (invocation (position 23:12 23:15) f (position 23:12 23:13) ()))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation evaluate ( <default>)))))
+    (expression-stmt (position 27:5 27:28)
+      (invocation (position 27:5 27:27) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:26) evaluate (position 27:16 27:24) ( <default> (position 27:16 27:26))))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type int))))
-    (assignment
-      (simple-var-ref x)
-      (literal 9))
-    (return
-      (simple-var-ref x))
+    (var-def (position 19:5 19:17)
+      (variable (position 19:5 19:17) x (position 19:15 19:16) (type
+        (value-type (position 19:11 19:14) int))))
+    (assignment (position 20:5 20:11)
+      (simple-var-ref (position 20:5 20:6) x (position 20:5 20:6))
+      (literal (position 20:9 20:10) 9))
+    (return (position 21:5 21:14)
+      (simple-var-ref (position 21:12 21:13) x (position 21:12 21:13)))
   )
 )

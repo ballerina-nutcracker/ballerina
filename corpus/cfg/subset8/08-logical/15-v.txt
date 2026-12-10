@@ -1,39 +1,39 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable x (type
-        (union-type
-          (union-type
-            (value-type int)
-            (value-type string))
-          (value-type float))) (expr
-        (literal 1))))
-    (binary-expr &&
-      (unary-expr !
-        (group-expr
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type string))))
-      (unary-expr !
-        (group-expr
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type int)))))
+    (var-def (position 18:5 18:28)
+      (variable (position 18:5 18:28) x (position 18:22 18:23) (type
+        (union-type (position 18:5 18:21)
+          (union-type (position 18:5 18:15)
+            (value-type (position 18:5 18:8) int)
+            (value-type (position 18:9 18:15) string))
+          (value-type (position 18:16 18:21) float))) (expr
+        (literal (position 18:26 18:27) 1))))
+    (binary-expr (position 19:8 19:37) &&
+      (unary-expr (position 19:8 19:22) !
+        (group-expr (position 19:9 19:22)
+          (type-test-expr is (position 19:10 19:21)
+            (simple-var-ref (position 19:10 19:11) x (position 19:10 19:11))
+            (value-type (position 19:15 19:21) string))))
+      (unary-expr (position 19:26 19:37) !
+        (group-expr (position 19:27 19:37)
+          (type-test-expr is (position 19:28 19:36)
+            (simple-var-ref (position 19:28 19:29) x (position 19:28 19:29))
+            (value-type (position 19:33 19:36) int)))))
   )
   (bb1 (bb0) ()
-    (var-def
-      (variable _ (type
-        (value-type float)) (expr
-        (simple-var-ref x))))
-    (return
-      (literal <nil>))
+    (var-def (position 20:9 20:21)
+      (variable (position 20:9 20:21) _ (position 20:15 20:16) (type
+        (value-type (position 20:9 20:14) float)) (expr
+        (simple-var-ref (position 20:19 20:20) x (position 20:19 20:20)))))
+    (return (position 21:9 21:16)
+      (literal (position 21:9 21:16) <nil>))
   )
   (bb2 (bb0) ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (simple-var-ref x))))
+    (var-def (position 23:5 23:22)
+      (variable (position 23:5 23:22) _ (position 23:16 23:17) (type
+        (union-type (position 23:5 23:15)
+          (value-type (position 23:5 23:8) int)
+          (value-type (position 23:9 23:15) string))) (expr
+        (simple-var-ref (position 23:20 23:21) x (position 23:20 23:21)))))
   )
 )

@@ -1,38 +1,41 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field foo optional
-        (value-type int))
-      (field bar optional
-        (union-type
-          (value-type int)
-          (value-type null)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 10))
-            (key-value
-              (literal bar)
-              (literal 10))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (assignment
-        (field-based-access foo
-          (simple-var-ref r))
-        (literal <nil>))
-      (assignment
-        (field-based-access bar
-          (simple-var-ref r))
-        (literal <nil>))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r)))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) R (position 19:6 19:7)
+    (record-type (position 19:8 22:2)
+      (field (position 20:5 20:14) foo optional
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:15) bar optional
+        (union-type (position 21:5 21:9)
+          (value-type (position 21:5 21:8) int)
+          (value-type (position 21:8 21:9) null)))))
+  (function (position 24:1 30:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:2)
+      (var-def (position 25:5 25:30)
+        (variable (position 25:5 25:30) r (position 25:7 25:8) (type
+          (user-defined-type (position 25:5 25:6) R (position 25:5 25:6))) (expr
+          (mapping-constructor-expr (position 25:11 25:29)
+            (key-value (position 25:12 25:19)
+              (key (position 25:12 25:15)
+                (literal (position 25:12 25:15) foo))
+              (literal (position 25:17 25:19) 10))
+            (key-value (position 25:21 25:28)
+              (key (position 25:21 25:24)
+                (literal (position 25:21 25:24) bar))
+              (literal (position 25:26 25:28) 10))))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) r (position 26:16 26:17)))))
+      (assignment (position 27:5 27:16)
+        (field-based-access (position 27:5 27:10) foo (position 27:7 27:10)
+          (simple-var-ref (position 27:5 27:6) r (position 27:5 27:6)))
+        (literal (position 27:13 27:15) <nil>))
+      (assignment (position 28:5 28:16)
+        (field-based-access (position 28:5 28:10) bar (position 28:7 28:10)
+          (simple-var-ref (position 28:5 28:6) r (position 28:5 28:6)))
+        (literal (position 28:13 28:15) <nil>))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))))))))

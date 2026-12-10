@@ -1,341 +1,380 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (type-definition Pair
-    (record-type
-      (field left
-        (value-type int))
-      (field right
-        (value-type int))))
-  (type-definition F
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable $desugar$0))
-      (assignment
-        (simple-var-ref $desugar$0)
-        (lambda
-          (function $default$1 () ()
-            (block-function-body
-              (return
-                (literal 5))))))
-      (var-def
-        (variable base (type
-          (function-type (
-            (value-type int)) (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 (
-              (variable x (type
-                (value-type int)) (expr
-                (literal 10)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (simple-var-ref x))))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$1 (expr
-              (invocation $desugar$0 ()))))
-          (invocation base (
-            (simple-var-ref $desugar$1)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation base (
-            (literal 6))))))
-      (var-def
-        (variable $desugar$2))
-      (assignment
-        (simple-var-ref $desugar$2)
-        (lambda
-          (function $default$3 (
-            (variable first (type
-              (value-type )))) ()
-            (block-function-body
-              (return
-                (binary-expr +
-                  (simple-var-ref first)
-                  (literal 3)))))))
-      (var-def
-        (variable localFn (type
-          (function-type (
-            (value-type int)
-            (value-type int)) (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_1 (
-              (variable x (type
-                (value-type int)))
-              (variable y (type
-                (value-type int)) (expr
-                (literal 100)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (simple-var-ref x)
-                    (simple-var-ref y)))))))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$3 (expr
-              (literal 4))))
-          (var-def
-            (variable $desugar$4 (expr
-              (invocation $desugar$2 (
-                (simple-var-ref $desugar$3))))))
-          (invocation localFn (
-            (simple-var-ref $desugar$3)
-            (simple-var-ref $desugar$4)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation localFn (
-            (literal 4)
-            (literal 5))))))
-      (var-def
-        (variable $desugar$5))
-      (assignment
-        (simple-var-ref $desugar$5)
-        (lambda
-          (function $default$5 () ()
-            (block-function-body
-              (return
-                (literal 7))))))
-      (var-def
-        (variable copied (type
-          (function-type (
-            (value-type int)) (
-            (value-type int)))) (expr
-          (simple-var-ref base))))
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$6 (expr
-              (invocation $desugar$5 ()))))
-          (invocation copied (
-            (simple-var-ref $desugar$6)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation takesFn (
-            (simple-var-ref base))))))
-      (var-def
-        (variable recordFn (type
-          (function-type (
-            (user-defined-type Pair)) (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_2 (
-              (variable q (type
-                (user-defined-type Pair)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (index-based-access
-                      (simple-var-ref q)
-                      (literal left))
-                    (index-based-access
-                      (simple-var-ref q)
-                      (literal right))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation recordFn (
-            (mapping-constructor-expr
-              (key-value
-                (literal left)
-                (literal 8))
-              (key-value
-                (literal right)
-                (literal 9))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation applyFns (
-            (literal 10)
-            (lambda
-              (function $anonFunc$_3 (
-                (variable b (type
-                  (value-type int)) (expr
-                  (literal 10)))) (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (simple-var-ref b)))))
-            (lambda
-              (function $anonFunc$_4 (
-                (variable c (type
-                  (value-type int)) (expr
-                  (literal 6)))) (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (binary-expr +
-                      (simple-var-ref c)
-                      (literal 1)))))))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation applyInlineFns (
-            (literal 10)
-            (lambda
-              (function $anonFunc$_5 (
-                (variable b (type
-                  (value-type int)) (expr
-                  (literal 10)))) (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (simple-var-ref b)))))
-            (lambda
-              (function $anonFunc$_6 (
-                (variable c (type
-                  (value-type int)) (expr
-                  (literal 6)))) (
-                (value-type int))
-                (block-function-body
-                  (return
-                    (binary-expr +
-                      (simple-var-ref c)
-                      (literal 1)))))))))))))
-  (function takesFn (
-    (variable f (type
-      (function-type (
-        (value-type int)) (
-        (value-type int)))))) (
-    (value-type int))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation $default$10 ()))))
-      (return
-        (invocation f (
-          (simple-var-ref $desugar$0))))))
-  (function applyFns (
-    (variable a (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (invocation lang.array length (
-            (simple-var-ref fns)))
-          (literal 0))
-        (block-stmt
-          (return
-            (simple-var-ref a))) ())
-      (block-stmt
-        (var-def
-          (variable res (type
-            (value-type int)) (expr
-            (simple-var-ref a))))
-        (var-def
-          (variable $desugar$0 (expr
-            (simple-var-ref fns))))
-        (var-def
-          (variable $desugar$1 (expr
-            (numeric-literal 0))))
-        (var-def
-          (variable $desugar$2 (expr
-            (invocation lang.array length (
-              (simple-var-ref $desugar$0))))))
-        (while
-          (binary-expr <
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$2))
-          (block-stmt
-            (var-def
-              (variable fn (type
-                (user-defined-type F)) (expr
-                (index-based-access
-                  (simple-var-ref $desugar$0)
-                  (simple-var-ref $desugar$1)))))
-            (assignment
-              (simple-var-ref res)
-              (invocation fn (
-                (simple-var-ref res))))
-            (assignment
-              (simple-var-ref $desugar$1)
-              (binary-expr +
-                (simple-var-ref $desugar$1)
-                (numeric-literal 1)))))
-        (return
-          (simple-var-ref res)))))
-  (function applyInlineFns (
-    (variable a (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (invocation lang.array length (
-            (simple-var-ref fns)))
-          (literal 0))
-        (block-stmt
-          (return
-            (simple-var-ref a))) ())
-      (block-stmt
-        (var-def
-          (variable res (type
-            (value-type int)) (expr
-            (simple-var-ref a))))
-        (var-def
-          (variable $desugar$0 (expr
-            (simple-var-ref fns))))
-        (var-def
-          (variable $desugar$1 (expr
-            (numeric-literal 0))))
-        (var-def
-          (variable $desugar$2 (expr
-            (invocation lang.array length (
-              (simple-var-ref $desugar$0))))))
-        (while
-          (binary-expr <
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$2))
-          (block-stmt
-            (var-def
-              (variable $desugar$3))
-            (assignment
-              (simple-var-ref $desugar$3)
-              (lambda
-                (function $default$12 () ()
-                  (block-function-body
-                    (return
-                      (literal 5))))))
-            (var-def
-              (variable fn (type
-                (function-type (
-                  (value-type int)) (
-                  (value-type int)))) (expr
-                (index-based-access
-                  (simple-var-ref $desugar$0)
-                  (simple-var-ref $desugar$1)))))
-            (assignment
-              (simple-var-ref res)
-              (invocation fn (
-                (simple-var-ref res))))
-            (assignment
-              (simple-var-ref $desugar$1)
-              (binary-expr +
-                (simple-var-ref $desugar$1)
-                (numeric-literal 1)))))
-        (return
-          (simple-var-ref res)))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5))))
-  (function $default$10 () ()
-    (block-function-body
-      (return
-        (literal 20))))
-  (function $default$11 () ()
-    (block-function-body
-      (return
-        (literal 5)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 78:8 78:20) lang (position 78:8 78:20) array (position 78:8 78:20) (as lang.array (position 78:8 78:20)))
+  (type-definition (position 19:1 22:4) Pair (position 19:6 19:10)
+    (record-type (position 19:11 22:3)
+      (field (position 20:5 20:14) left
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:15) right
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 24:41) F (position 24:6 24:7)
+    (function-type (position 24:8 24:40) (
+      (function-type-param (position 24:18 24:27) a (position 24:22 24:23)
+        (value-type (position 24:18 24:21) int)
+        (literal (position 24:26 24:27) 5))) (
+      (value-type (position 24:37 24:40) int))))
+  (function (position 26:1 60:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 60:2)
+      (var-def (position 27:22 27:23)
+        (variable (position 27:22 27:23) $desugar$0 (position <built-in>)))
+      (assignment (position 27:22 27:23)
+        (simple-var-ref (position 27:22 27:23) $desugar$0 (position <built-in>))
+        (lambda (position 27:22 27:23)
+          (function (position 27:22 27:23) $default$1 (position 27:22 27:23) () ()
+            (block-function-body (position 27:22 27:23)
+              (return (position 27:22 27:23)
+                (literal (position 27:22 27:23) 5))))))
+      (var-def (position 27:5 29:7)
+        (variable (position 27:5 29:7) base (position 27:37 27:41) (type
+          (function-type (position 27:5 27:36) (
+            (function-type-param (position 27:14 27:23) a (position 27:18 27:19)
+              (value-type (position 27:14 27:17) int)
+              (literal (position 27:22 27:23) 5))) (
+            (value-type (position 27:33 27:36) int)))) (expr
+          (lambda (position 27:44 29:6)
+            (function (position 27:44 29:6) $anonFunc$_0 (position <built-in>) (
+              (variable (position 27:53 27:63) x (position 27:57 27:58) (type
+                (value-type (position 27:53 27:56) int)) (expr
+                (literal (position 27:61 27:63) 10)))) (
+              (return-type-desc (position 27:73 27:76)
+                (value-type (position 27:73 27:76) int)))
+              (block-function-body (position 27:77 29:6)
+                (return (position 28:9 28:18)
+                  (simple-var-ref (position 28:16 28:17) x (position 28:16 28:17)))))))))
+      (expression-stmt (position 30:5 30:24)
+        (invocation (position 30:5 30:23) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (expression-thunk (position 30:16 30:22)
+          (var-def (position 30:16 30:22)
+            (variable (position 30:16 30:22) $desugar$1 (position <built-in>) (expr
+              (invocation (position 30:16 30:22) $desugar$0 (position <built-in>) ()))))
+          (invocation (position 30:16 30:22) base (position 30:16 30:20) (
+            (simple-var-ref (position 30:16 30:22) $desugar$1 (position <built-in>))))))))
+      (expression-stmt (position 31:5 31:29)
+        (invocation (position 31:5 31:28) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:27) base (position 31:16 31:20) (
+            (literal (position 31:25 31:26) 6))))))
+      (var-def (position 33:38 33:47)
+        (variable (position 33:38 33:47) $desugar$2 (position <built-in>)))
+      (assignment (position 33:38 33:47)
+        (simple-var-ref (position 33:38 33:47) $desugar$2 (position <built-in>))
+        (lambda (position 33:38 33:47)
+          (function (position 33:38 33:47) $default$3 (position 33:38 33:47) (
+            (variable (position 33:38 33:47) first (position <built-in>) (type
+              (value-type (position 33:38 33:47) )))) ()
+            (block-function-body (position 33:38 33:47)
+              (return (position 33:38 33:47)
+                (binary-expr (position 33:38 33:47) +
+                  (simple-var-ref (position 33:38 33:43) first (position 33:38 33:43))
+                  (literal (position 33:46 33:47) 3)))))))
+      (var-def (position 33:5 35:7)
+        (variable (position 33:5 35:7) localFn (position 33:61 33:68) (type
+          (function-type (position 33:5 33:60) (
+            (function-type-param (position 33:14 33:23) first (position 33:18 33:23)
+              (value-type (position 33:14 33:17) int))
+            (function-type-param (position 33:25 33:47) second (position 33:29 33:35)
+              (value-type (position 33:25 33:28) int)
+              (binary-expr (position 33:38 33:47) +
+                (simple-var-ref (position 33:38 33:43) first (position 33:38 33:43))
+                (literal (position 33:46 33:47) 3)))) (
+            (value-type (position 33:57 33:60) int)))) (expr
+          (lambda (position 33:71 35:6)
+            (function (position 33:71 35:6) $anonFunc$_1 (position <built-in>) (
+              (variable (position 33:80 33:85) x (position 33:84 33:85) (type
+                (value-type (position 33:80 33:83) int)))
+              (variable (position 33:87 33:98) y (position 33:91 33:92) (type
+                (value-type (position 33:87 33:90) int)) (expr
+                (literal (position 33:95 33:98) 100)))) (
+              (return-type-desc (position 33:108 33:111)
+                (value-type (position 33:108 33:111) int)))
+              (block-function-body (position 33:112 35:6)
+                (return (position 34:9 34:22)
+                  (binary-expr (position 34:16 34:21) +
+                    (simple-var-ref (position 34:16 34:17) x (position 34:16 34:17))
+                    (simple-var-ref (position 34:20 34:21) y (position 34:20 34:21))))))))))
+      (expression-stmt (position 36:5 36:28)
+        (invocation (position 36:5 36:27) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (expression-thunk (position 36:16 36:26)
+          (var-def (position 36:24 36:25)
+            (variable (position 36:24 36:25) $desugar$3 (position <built-in>) (expr
+              (literal (position 36:24 36:25) 4))))
+          (var-def (position 36:16 36:26)
+            (variable (position 36:16 36:26) $desugar$4 (position <built-in>) (expr
+              (invocation (position 36:16 36:26) $desugar$2 (position <built-in>) (
+                (simple-var-ref (position 36:24 36:25) $desugar$3 (position <built-in>)))))))
+          (invocation (position 36:16 36:26) localFn (position 36:16 36:23) (
+            (simple-var-ref (position 36:24 36:25) $desugar$3 (position <built-in>))
+            (simple-var-ref (position 36:16 36:26) $desugar$4 (position <built-in>))))))))
+      (expression-stmt (position 37:5 37:48)
+        (invocation (position 37:5 37:47) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:46) localFn (position 37:16 37:23) (
+            (literal (position 37:32 37:33) 4)
+            (literal (position 37:44 37:45) 5))))))
+      (var-def (position 39:22 39:23)
+        (variable (position 39:22 39:23) $desugar$5 (position <built-in>)))
+      (assignment (position 39:22 39:23)
+        (simple-var-ref (position 39:22 39:23) $desugar$5 (position <built-in>))
+        (lambda (position 39:22 39:23)
+          (function (position 39:22 39:23) $default$5 (position 39:22 39:23) () ()
+            (block-function-body (position 39:22 39:23)
+              (return (position 39:22 39:23)
+                (literal (position 39:22 39:23) 7))))))
+      (var-def (position 39:5 39:51)
+        (variable (position 39:5 39:51) copied (position 39:37 39:43) (type
+          (function-type (position 39:5 39:36) (
+            (function-type-param (position 39:14 39:23) z (position 39:18 39:19)
+              (value-type (position 39:14 39:17) int)
+              (literal (position 39:22 39:23) 7))) (
+            (value-type (position 39:33 39:36) int)))) (expr
+          (simple-var-ref (position 39:46 39:50) base (position 39:46 39:50)))))
+      (expression-stmt (position 40:5 40:26)
+        (invocation (position 40:5 40:25) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (expression-thunk (position 40:16 40:24)
+          (var-def (position 40:16 40:24)
+            (variable (position 40:16 40:24) $desugar$6 (position <built-in>) (expr
+              (invocation (position 40:16 40:24) $desugar$5 (position <built-in>) ()))))
+          (invocation (position 40:16 40:24) copied (position 40:16 40:22) (
+            (simple-var-ref (position 40:16 40:24) $desugar$6 (position <built-in>))))))))
+      (expression-stmt (position 42:5 42:31)
+        (invocation (position 42:5 42:30) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:29) takesFn (position 42:16 42:23) (
+            (simple-var-ref (position 42:24 42:28) base (position 42:24 42:28)))))))
+      (var-def (position 44:5 46:7)
+        (variable (position 44:5 46:7) recordFn (position 44:35 44:43) (type
+          (function-type (position 44:5 44:34) (
+            (function-type-param (position 44:14 44:21) p (position 44:20 44:21)
+              (user-defined-type (position 44:15 44:19) Pair (position 44:15 44:19)))) (
+            (value-type (position 44:31 44:34) int)))) (expr
+          (lambda (position 44:46 46:6)
+            (function (position 44:46 46:6) $anonFunc$_2 (position <built-in>) (
+              (variable (position 44:55 44:61) q (position 44:60 44:61) (type
+                (user-defined-type (position 44:55 44:59) Pair (position 44:55 44:59))))) (
+              (return-type-desc (position 44:71 44:74)
+                (value-type (position 44:71 44:74) int)))
+              (block-function-body (position 44:75 46:6)
+                (return (position 45:9 45:33)
+                  (binary-expr (position 45:16 45:32) +
+                    (index-based-access (position 45:16 45:22)
+                      (simple-var-ref (position 45:16 45:17) q (position 45:16 45:17))
+                      (literal (position 45:16 45:22) left))
+                    (index-based-access (position 45:25 45:32)
+                      (simple-var-ref (position 45:25 45:26) q (position 45:25 45:26))
+                      (literal (position 45:25 45:32) right))))))))))
+      (expression-stmt (position 47:5 47:47)
+        (invocation (position 47:5 47:46) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:45) recordFn (position 47:16 47:24) (
+            (mapping-constructor-expr (position 47:16 47:45)
+              (key-value (position 47:25 47:33)
+                (key (position 47:25 47:33)
+                  (literal (position 47:25 47:33) left))
+                (literal (position 47:32 47:33) 8))
+              (key-value (position 47:35 47:44)
+                (key (position 47:35 47:44)
+                  (literal (position 47:35 47:44) right))
+                (literal (position 47:43 47:44) 9))))))))
+      (expression-stmt (position 49:5 53:9)
+        (invocation (position 49:5 53:8) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 53:7) applyFns (position 49:16 49:24) (
+            (literal (position 49:25 49:27) 10)
+            (lambda (position 49:29 51:6)
+              (function (position 49:29 51:6) $anonFunc$_3 (position <built-in>) (
+                (variable (position 49:38 49:48) b (position 49:42 49:43) (type
+                  (value-type (position 49:38 49:41) int)) (expr
+                  (literal (position 49:46 49:48) 10)))) (
+                (return-type-desc (position 49:58 49:61)
+                  (value-type (position 49:58 49:61) int)))
+                (block-function-body (position 49:62 51:6)
+                  (return (position 50:9 50:18)
+                    (simple-var-ref (position 50:16 50:17) b (position 50:16 50:17))))))
+            (lambda (position 51:8 53:6)
+              (function (position 51:8 53:6) $anonFunc$_4 (position <built-in>) (
+                (variable (position 51:17 51:26) c (position 51:21 51:22) (type
+                  (value-type (position 51:17 51:20) int)) (expr
+                  (literal (position 51:25 51:26) 6)))) (
+                (return-type-desc (position 51:36 51:39)
+                  (value-type (position 51:36 51:39) int)))
+                (block-function-body (position 51:40 53:6)
+                  (return (position 52:9 52:22)
+                    (binary-expr (position 52:16 52:21) +
+                      (simple-var-ref (position 52:16 52:17) c (position 52:16 52:17))
+                      (literal (position 52:20 52:21) 1)))))))))))
+      (expression-stmt (position 55:5 59:9)
+        (invocation (position 55:5 59:8) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (invocation (position 55:16 59:7) applyInlineFns (position 55:16 55:30) (
+            (literal (position 55:31 55:33) 10)
+            (lambda (position 55:35 57:6)
+              (function (position 55:35 57:6) $anonFunc$_5 (position <built-in>) (
+                (variable (position 55:44 55:54) b (position 55:48 55:49) (type
+                  (value-type (position 55:44 55:47) int)) (expr
+                  (literal (position 55:52 55:54) 10)))) (
+                (return-type-desc (position 55:64 55:67)
+                  (value-type (position 55:64 55:67) int)))
+                (block-function-body (position 55:68 57:6)
+                  (return (position 56:9 56:18)
+                    (simple-var-ref (position 56:16 56:17) b (position 56:16 56:17))))))
+            (lambda (position 57:8 59:6)
+              (function (position 57:8 59:6) $anonFunc$_6 (position <built-in>) (
+                (variable (position 57:17 57:26) c (position 57:21 57:22) (type
+                  (value-type (position 57:17 57:20) int)) (expr
+                  (literal (position 57:25 57:26) 6)))) (
+                (return-type-desc (position 57:36 57:39)
+                  (value-type (position 57:36 57:39) int)))
+                (block-function-body (position 57:40 59:6)
+                  (return (position 58:9 58:22)
+                    (binary-expr (position 58:16 58:21) +
+                      (simple-var-ref (position 58:16 58:17) c (position 58:16 58:17))
+                      (literal (position 58:20 58:21) 1)))))))))))))
+  (function (position 62:1 64:2) takesFn (position 62:10 62:17) (
+    (variable (position 62:18 62:52) f (position 62:51 62:52) (type
+      (function-type (position 62:18 62:50) (
+        (function-type-param (position 62:27 62:37) g (position 62:31 62:32)
+          (value-type (position 62:27 62:30) int)
+          (literal (position 62:35 62:37) 20))) (
+        (value-type (position 62:47 62:50) int)))))) (
+    (return-type-desc (position 62:62 62:65)
+      (value-type (position 62:62 62:65) int)))
+    (block-function-body (position 62:66 64:2)
+      (var-def (position 63:12 63:15)
+        (variable (position 63:12 63:15) $desugar$0 (position <built-in>) (expr
+          (invocation (position 63:12 63:15) $default$10 (position <built-in>) ()))))
+      (return (position 63:5 63:16)
+        (invocation (position 63:12 63:15) f (position 63:12 63:13) (
+          (simple-var-ref (position 63:12 63:15) $desugar$0 (position <built-in>)))))))
+  (function (position 66:1 75:2) applyFns (position 66:10 66:18) (
+    (variable (position 66:19 66:24) a (position 66:23 66:24) (type
+      (value-type (position 66:19 66:22) int)))
+    (variable (position 66:26 66:34) fns (position 66:31 66:34) (type
+      (user-defined-type (position 66:26 66:27) F (position 66:26 66:27))))) (
+    (return-type-desc (position 66:44 66:47)
+      (value-type (position 66:44 66:47) int)))
+    (block-function-body (position 66:48 75:2)
+      (if (position 67:5 69:6)
+        (binary-expr (position 67:8 67:25) ==
+          (invocation (position 67:8 67:20) lang.array (position 67:8 67:20) length (position 67:12 67:18) (
+            (simple-var-ref (position 67:8 67:11) fns (position 67:8 67:11))))
+          (literal (position 67:24 67:25) 0))
+        (block-stmt (position 67:26 69:6)
+          (return (position 68:9 68:18)
+            (simple-var-ref (position 68:16 68:17) a (position 68:16 68:17)))) ())
+      (block-stmt (position 70:5 75:2)
+        (var-def (position 70:5 70:17)
+          (variable (position 70:5 70:17) res (position 70:9 70:12) (type
+            (value-type (position 70:5 70:8) int)) (expr
+            (simple-var-ref (position 70:15 70:16) a (position 70:15 70:16)))))
+        (var-def (position 71:21 71:24)
+          (variable (position 71:21 71:24) $desugar$0 (position <built-in>) (expr
+            (simple-var-ref (position 71:21 71:24) fns (position 71:21 71:24)))))
+        (var-def (position 71:21 71:24)
+          (variable (position 71:21 71:24) $desugar$1 (position <built-in>) (expr
+            (numeric-literal (position 71:21 71:24) 0))))
+        (var-def (position 71:21 71:24)
+          (variable (position 71:21 71:24) $desugar$2 (position <built-in>) (expr
+            (invocation (position 71:21 71:24) lang.array (position <built-in>) length (position <built-in>) (
+              (simple-var-ref (position 71:21 71:24) $desugar$0 (position <built-in>)))))))
+        (while (position 71:21 71:24)
+          (binary-expr (position 71:21 71:24) <
+            (simple-var-ref (position 71:21 71:24) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 71:21 71:24) $desugar$2 (position <built-in>)))
+          (block-stmt (position 71:25 73:6)
+            (var-def (position 71:13 71:17)
+              (variable (position 71:13 71:17) fn (position 71:15 71:17) (type
+                (user-defined-type (position 71:13 71:14) F (position 71:13 71:14))) (expr
+                (index-based-access (position 71:21 71:24)
+                  (simple-var-ref (position 71:21 71:24) $desugar$0 (position <built-in>))
+                  (simple-var-ref (position 71:21 71:24) $desugar$1 (position <built-in>))))))
+            (assignment (position 72:9 72:23)
+              (simple-var-ref (position 72:9 72:12) res (position 72:9 72:12))
+              (invocation (position 72:15 72:22) fn (position 72:15 72:17) (
+                (simple-var-ref (position 72:18 72:21) res (position 72:18 72:21)))))
+            (assignment (position 71:21 71:24)
+              (simple-var-ref (position 71:21 71:24) $desugar$1 (position <built-in>))
+              (binary-expr (position 71:21 71:24) +
+                (simple-var-ref (position 71:21 71:24) $desugar$1 (position <built-in>))
+                (numeric-literal (position 71:21 71:24) 1))))
+          (on-fail (position 71:21 71:24)))
+        (return (position 74:5 74:16)
+          (simple-var-ref (position 74:12 74:15) res (position 74:12 74:15))))))
+  (function (position 77:1 86:2) applyInlineFns (position 77:10 77:24) (
+    (variable (position 77:25 77:30) a (position 77:29 77:30) (type
+      (value-type (position 77:25 77:28) int)))
+    (variable (position 77:32 77:70) fns (position 77:67 77:70) (type
+      (function-type (position 77:32 77:63) (
+        (function-type-param (position 77:41 77:50) a (position 77:45 77:46)
+          (value-type (position 77:41 77:44) int)
+          (literal (position 77:49 77:50) 5))) (
+        (value-type (position 77:60 77:63) int)))))) (
+    (return-type-desc (position 77:80 77:83)
+      (value-type (position 77:80 77:83) int)))
+    (block-function-body (position 77:84 86:2)
+      (if (position 78:5 80:6)
+        (binary-expr (position 78:8 78:25) ==
+          (invocation (position 78:8 78:20) lang.array (position 78:8 78:20) length (position 78:12 78:18) (
+            (simple-var-ref (position 78:8 78:11) fns (position 78:8 78:11))))
+          (literal (position 78:24 78:25) 0))
+        (block-stmt (position 78:26 80:6)
+          (return (position 79:9 79:18)
+            (simple-var-ref (position 79:16 79:17) a (position 79:16 79:17)))) ())
+      (block-stmt (position 81:5 86:2)
+        (var-def (position 81:5 81:17)
+          (variable (position 81:5 81:17) res (position 81:9 81:12) (type
+            (value-type (position 81:5 81:8) int)) (expr
+            (simple-var-ref (position 81:15 81:16) a (position 81:15 81:16)))))
+        (var-def (position 82:51 82:54)
+          (variable (position 82:51 82:54) $desugar$0 (position <built-in>) (expr
+            (simple-var-ref (position 82:51 82:54) fns (position 82:51 82:54)))))
+        (var-def (position 82:51 82:54)
+          (variable (position 82:51 82:54) $desugar$1 (position <built-in>) (expr
+            (numeric-literal (position 82:51 82:54) 0))))
+        (var-def (position 82:51 82:54)
+          (variable (position 82:51 82:54) $desugar$2 (position <built-in>) (expr
+            (invocation (position 82:51 82:54) lang.array (position <built-in>) length (position <built-in>) (
+              (simple-var-ref (position 82:51 82:54) $desugar$0 (position <built-in>)))))))
+        (while (position 82:51 82:54)
+          (binary-expr (position 82:51 82:54) <
+            (simple-var-ref (position 82:51 82:54) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 82:51 82:54) $desugar$2 (position <built-in>)))
+          (block-stmt (position 82:55 84:6)
+            (var-def (position 82:30 82:31)
+              (variable (position 82:30 82:31) $desugar$3 (position <built-in>)))
+            (assignment (position 82:30 82:31)
+              (simple-var-ref (position 82:30 82:31) $desugar$3 (position <built-in>))
+              (lambda (position 82:30 82:31)
+                (function (position 82:30 82:31) $default$12 (position 82:30 82:31) () ()
+                  (block-function-body (position 82:30 82:31)
+                    (return (position 82:30 82:31)
+                      (literal (position 82:30 82:31) 5))))))
+            (var-def (position 82:13 82:47)
+              (variable (position 82:13 82:47) fn (position 82:45 82:47) (type
+                (function-type (position 82:13 82:44) (
+                  (function-type-param (position 82:22 82:31) a (position 82:26 82:27)
+                    (value-type (position 82:22 82:25) int)
+                    (literal (position 82:30 82:31) 5))) (
+                  (value-type (position 82:41 82:44) int)))) (expr
+                (index-based-access (position 82:51 82:54)
+                  (simple-var-ref (position 82:51 82:54) $desugar$0 (position <built-in>))
+                  (simple-var-ref (position 82:51 82:54) $desugar$1 (position <built-in>))))))
+            (assignment (position 83:9 83:23)
+              (simple-var-ref (position 83:9 83:12) res (position 83:9 83:12))
+              (invocation (position 83:15 83:22) fn (position 83:15 83:17) (
+                (simple-var-ref (position 83:18 83:21) res (position 83:18 83:21)))))
+            (assignment (position 82:51 82:54)
+              (simple-var-ref (position 82:51 82:54) $desugar$1 (position <built-in>))
+              (binary-expr (position 82:51 82:54) +
+                (simple-var-ref (position 82:51 82:54) $desugar$1 (position <built-in>))
+                (numeric-literal (position 82:51 82:54) 1))))
+          (on-fail (position 82:51 82:54)))
+        (return (position 85:5 85:16)
+          (simple-var-ref (position 85:12 85:15) res (position 85:12 85:15))))))
+  (function (position 24:26 24:27) $default$0 (position 24:26 24:27) () ()
+    (block-function-body (position 24:26 24:27)
+      (return (position 24:26 24:27)
+        (literal (position 24:26 24:27) 5))))
+  (function (position 62:35 62:37) $default$10 (position 62:35 62:37) () ()
+    (block-function-body (position 62:35 62:37)
+      (return (position 62:35 62:37)
+        (literal (position 62:35 62:37) 20))))
+  (function (position 77:49 77:50) $default$11 (position 77:49 77:50) () ()
+    (block-function-body (position 77:49 77:50)
+      (return (position 77:49 77:50)
+        (literal (position 77:49 77:50) 5)))))

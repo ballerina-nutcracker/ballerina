@@ -1,42 +1,42 @@
 (bare
   (bb0 () ()
-    (simple-var-ref n)
+    (simple-var-ref (position 30:44 30:45) n (position 30:44 30:45))
   )
 )
 (fromPreceding
   (bb0 () ()
-    (binary-expr +
-      (simple-var-ref x)
-      (simple-var-ref y))
+    (binary-expr (position 37:61 37:66) +
+      (simple-var-ref (position 37:61 37:62) x (position 37:61 37:62))
+      (simple-var-ref (position 37:65 37:66) y (position 37:65 37:66)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation bare ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation bare (
-          (literal 9))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref doubled))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromPreceding (
-          (literal 1) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fromPreceding (
-          (literal 1)
-          (literal 5))))))
+    (expression-stmt (position 40:5 40:24)
+      (invocation (position 40:5 40:23) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:22) bare (position 40:16 40:20) ( <default> (position 40:16 40:22))))))
+    (expression-stmt (position 41:5 41:25)
+      (invocation (position 41:5 41:24) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (invocation (position 41:16 41:23) bare (position 41:16 41:20) (
+          (literal (position 41:21 41:22) 9))))))
+    (expression-stmt (position 42:5 42:25)
+      (invocation (position 42:5 42:24) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:23) doubled (position 42:16 42:23)))))
+    (expression-stmt (position 43:5 43:34)
+      (invocation (position 43:5 43:33) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (invocation (position 43:16 43:32) fromPreceding (position 43:16 43:29) (
+          (literal (position 43:30 43:31) 1) <default> (position 43:16 43:32))))))
+    (expression-stmt (position 44:5 44:37)
+      (invocation (position 44:5 44:36) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (invocation (position 44:16 44:35) fromPreceding (position 44:16 44:29) (
+          (literal (position 44:30 44:31) 1)
+          (literal (position 44:33 44:34) 5))))))
   )
 )
 (twice
   (bb0 () ()
-    (binary-expr *
-      (simple-var-ref x)
-      (literal 2))
+    (binary-expr (position 27:47 27:52) *
+      (simple-var-ref (position 27:47 27:48) x (position 27:47 27:48))
+      (literal (position 27:51 27:52) 2))
   )
 )

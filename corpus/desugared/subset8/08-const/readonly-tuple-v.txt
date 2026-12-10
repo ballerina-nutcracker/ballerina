@@ -1,52 +1,58 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (value-type any)) (expr
-          (literal [1,"two"]))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (tuple-type
-              (finite-type
-                (literal 1))
-              (finite-type
-                (literal two)))))))
-      (var-def
-        (variable r (type
-          (intersection-type
-            (value-type readonly)
-            (tuple-type
-              (value-type int)
-              (value-type string)))) (expr
-          (literal [1,"two"]))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))
-      (var-def
-        (variable b (type
-          (value-type any)) (expr
-          (literal [1,2,3]))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref b)
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref b)
-            (intersection-type
-              (value-type readonly)
-              (tuple-type
-                (value-type int) (rest
-                  (value-type int)))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 31:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 31:2)
+      (var-def (position 23:5 23:15)
+        (variable (position 23:5 23:15) a (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) any)) (expr
+          (literal (position 23:13 23:14) [1,"two"]))))
+      (expression-stmt (position 24:5 24:31)
+        (invocation (position 24:5 24:30) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (type-test-expr is (position 24:16 24:29)
+            (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17))
+            (value-type (position 24:21 24:29) readonly)))))
+      (expression-stmt (position 25:5 25:33)
+        (invocation (position 25:5 25:32) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (type-test-expr is (position 25:16 25:31)
+            (simple-var-ref (position 25:16 25:17) a (position 25:16 25:17))
+            (tuple-type (position 25:21 25:31)
+              (member (position 25:22 25:23)
+                (finite-type (position 25:22 25:23)
+                  (literal (position 25:22 25:23) 1)))
+              (member (position 25:25 25:30)
+                (finite-type (position 25:25 25:30)
+                  (literal (position 25:25 25:30) two))))))))
+      (var-def (position 26:5 26:36)
+        (variable (position 26:5 26:36) r (position 26:30 26:31) (type
+          (intersection-type (position 26:5 26:29)
+            (value-type (position 26:5 26:13) readonly)
+            (tuple-type (position 26:16 26:29)
+              (member (position 26:17 26:20)
+                (value-type (position 26:17 26:20) int))
+              (member (position 26:22 26:28)
+                (value-type (position 26:22 26:28) string))))) (expr
+          (literal (position 26:34 26:35) [1,"two"]))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17)))))
+      (var-def (position 28:5 28:15)
+        (variable (position 28:5 28:15) b (position 28:9 28:10) (type
+          (value-type (position 28:5 28:8) any)) (expr
+          (literal (position 28:13 28:14) [1,2,3]))))
+      (expression-stmt (position 29:5 29:31)
+        (invocation (position 29:5 29:30) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:29)
+            (simple-var-ref (position 29:16 29:17) b (position 29:16 29:17))
+            (value-type (position 29:21 29:29) readonly)))))
+      (expression-stmt (position 30:5 30:47)
+        (invocation (position 30:5 30:46) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (type-test-expr is (position 30:16 30:45)
+            (simple-var-ref (position 30:16 30:17) b (position 30:16 30:17))
+            (intersection-type (position 30:21 30:45)
+              (value-type (position 30:21 30:29) readonly)
+              (tuple-type (position 30:32 30:45)
+                (member (position 30:33 30:36)
+                  (value-type (position 30:33 30:36) int)) (rest
+                  (value-type (position 30:38 30:41) int)))))))))))

@@ -1,62 +1,62 @@
 (display
   (bb0 () (bb1 bb3)
-    (type-test-expr is
-      (simple-var-ref result)
-      (value-type int))
+    (type-test-expr is (position 28:8 28:21)
+      (simple-var-ref (position 28:8 28:14) result (position 28:8 28:14))
+      (value-type (position 28:18 28:21) int))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref result)
-          (simple-var-ref result)))))
+    (expression-stmt (position 29:9 29:37)
+      (invocation (position 29:9 29:36) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (binary-expr (position 29:20 29:35) +
+          (simple-var-ref (position 29:20 29:26) result (position 29:20 29:26))
+          (simple-var-ref (position 29:29 29:35) result (position 29:29 29:35))))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (var-def
-      (variable e (type
-        (error-type)) (expr
-        (simple-var-ref result))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e))))
+    (var-def (position 32:9 32:26)
+      (variable (position 32:9 32:26) e (position 32:15 32:16) (type
+        (error-type (position 32:9 32:14))) (expr
+        (simple-var-ref (position 32:19 32:25) result (position 32:19 32:25)))))
+    (expression-stmt (position 33:9 33:23)
+      (invocation (position 33:9 33:22) io (position 33:9 33:11) println (position 33:12 33:19) (
+        (simple-var-ref (position 33:20 33:21) e (position 33:20 33:21)))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable result (type
-        (union-type
-          (value-type int)
-          (error-type))) (expr
-        (invocation positive (
-          (unary-expr -
-            (literal 1)))))))
-    (expression-stmt
-      (invocation display (
-        (simple-var-ref result))))
-    (assignment
-      (simple-var-ref result)
-      (invocation positive (
-        (literal 4))))
-    (expression-stmt
-      (invocation display (
-        (simple-var-ref result))))
+    (var-def (position 21:5 21:37)
+      (variable (position 21:5 21:37) result (position 21:15 21:21) (type
+        (union-type (position 21:5 21:14)
+          (value-type (position 21:5 21:8) int)
+          (error-type (position 21:9 21:14)))) (expr
+        (invocation (position 21:24 21:36) positive (position 21:24 21:32) (
+          (unary-expr (position 21:33 21:35) -
+            (literal (position 21:34 21:35) 1)))))))
+    (expression-stmt (position 22:5 22:21)
+      (invocation (position 22:5 22:20) display (position 22:5 22:12) (
+        (simple-var-ref (position 22:13 22:19) result (position 22:13 22:19)))))
+    (assignment (position 23:5 23:26)
+      (simple-var-ref (position 23:5 23:11) result (position 23:5 23:11))
+      (invocation (position 23:14 23:25) positive (position 23:14 23:22) (
+        (literal (position 23:23 23:24) 4))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) display (position 24:5 24:12) (
+        (simple-var-ref (position 24:13 24:19) result (position 24:13 24:19)))))
   )
 )
 (positive
   (bb0 () (bb1 bb2)
-    (binary-expr >=
-      (simple-var-ref n)
-      (literal 0))
+    (binary-expr (position 38:8 38:14) >=
+      (simple-var-ref (position 38:8 38:9) n (position 38:8 38:9))
+      (literal (position 38:13 38:14) 0))
   )
   (bb1 (bb0) ()
-    (return
-      (simple-var-ref n))
+    (return (position 39:9 39:18)
+      (simple-var-ref (position 39:16 39:17) n (position 39:16 39:17)))
   )
   (bb2 (bb0) ()
-    (return
-      (error-constructor-expr (
-        (literal negative))))
+    (return (position 42:9 42:34)
+      (error-constructor-expr (position 42:16 42:33) (
+        (literal (position 42:22 42:32) negative))))
   )
 )

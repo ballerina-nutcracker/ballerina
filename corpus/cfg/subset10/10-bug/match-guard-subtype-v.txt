@@ -1,47 +1,47 @@
 (classify
   (bb0 () (bb2 bb3 bb1)
-    (var-def
-      (variable y (type
-        (user-defined-type Yes)) (expr
-        (literal true))))
-    (simple-var-ref v)
+    (var-def (position 32:5 32:18)
+      (variable (position 32:5 32:18) y (position 32:9 32:10) (type
+        (user-defined-type (position 32:5 32:8) Yes (position 32:5 32:8))) (expr
+        (literal (position 32:13 32:17) true))))
+    (simple-var-ref (position 33:11 33:12) v (position 33:11 33:12))
   )
   (bb1 (bb0) ()
-    (return
-      (literal other))
+    (return (position 41:5 41:20)
+      (literal (position 41:12 41:19) other))
   )
   (bb2 (bb0) ()
-    (simple-var-ref f)
-    (return
-      (literal flag))
+    (simple-var-ref (position 34:14 34:15) f (position 34:14 34:15))
+    (return (position 35:13 35:27)
+      (literal (position 35:20 35:26) flag))
   )
   (bb3 (bb0) ()
-    (simple-var-ref y)
-    (return
-      (literal yes))
+    (simple-var-ref (position 37:14 37:15) y (position 37:14 37:15))
+    (return (position 38:13 38:26)
+      (literal (position 38:20 38:25) yes))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal 1)
-          (literal true))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal 1)
-          (literal false))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal 2)
-          (literal false))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation classify (
-          (literal 3)
-          (literal true))))))
+    (expression-stmt (position 25:5 25:35)
+      (invocation (position 25:5 25:34) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (invocation (position 25:16 25:33) classify (position 25:16 25:24) (
+          (literal (position 25:25 25:26) 1)
+          (literal (position 25:28 25:32) true))))))
+    (expression-stmt (position 26:5 26:36)
+      (invocation (position 26:5 26:35) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:34) classify (position 26:16 26:24) (
+          (literal (position 26:25 26:26) 1)
+          (literal (position 26:28 26:33) false))))))
+    (expression-stmt (position 27:5 27:36)
+      (invocation (position 27:5 27:35) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:34) classify (position 27:16 27:24) (
+          (literal (position 27:25 27:26) 2)
+          (literal (position 27:28 27:33) false))))))
+    (expression-stmt (position 28:5 28:35)
+      (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:33) classify (position 28:16 28:24) (
+          (literal (position 28:25 28:26) 3)
+          (literal (position 28:28 28:32) true))))))
   )
 )

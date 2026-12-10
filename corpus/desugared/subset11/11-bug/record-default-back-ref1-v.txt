@@ -1,47 +1,50 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition A
-    (record-type
-      (field x
-        (value-type int))
-      (field next
-        (union-type
-          (user-defined-type R)
-          (value-type null))
-        (literal <nil>))))
-  (type-definition R
-    (record-type
-      (field f
-        (user-defined-type A)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (simple-var-ref r)
-              (literal f))
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref r))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal <nil>))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:42) A (position 19:6 19:7)
+    (record-type (position 19:8 19:41)
+      (field (position 19:18 19:24) x
+        (value-type (position 19:18 19:21) int))
+      (field (position 19:25 19:38) next
+        (union-type (position 19:25 19:27)
+          (user-defined-type (position 19:25 19:26) R (position 19:25 19:26))
+          (value-type (position 19:26 19:27) null))
+        (literal (position 19:35 19:37) <nil>))))
+  (type-definition (position 21:1 23:4) R (position 21:6 21:7)
+    (record-type (position 21:8 23:3)
+      (field (position 22:5 22:18) f
+        (user-defined-type (position 22:5 22:6) A (position 22:5 22:6))
+        (mapping-constructor-expr (position 22:11 22:17)
+          (key-value (position 22:12 22:16)
+            (key (position 22:12 22:13)
+              (literal (position 22:12 22:13) x))
+            (literal (position 22:15 22:16) 1))))))
+  (function (position 25:1 29:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 29:2)
+      (var-def (position 26:5 26:14)
+        (variable (position 26:5 26:14) r (position 26:7 26:8) (type
+          (user-defined-type (position 26:5 26:6) R (position 26:5 26:6))) (expr
+          (mapping-constructor-expr (position 26:11 26:13)))))
+      (expression-stmt (position 27:5 27:23)
+        (invocation (position 27:5 27:22) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:21)
+            (index-based-access (position 27:16 27:19)
+              (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17))
+              (literal (position 27:16 27:19) f))
+            (literal (position 27:16 27:21) x)))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) r (position 28:16 28:17)))))))
+  (function (position 19:35 19:37) $default$0 (position 19:35 19:37) () ()
+    (block-function-body (position 19:35 19:37)
+      (return (position 19:35 19:37)
+        (literal (position 19:35 19:37) <nil>))))
+  (function (position 22:11 22:17) $default$1 (position 22:11 22:17) () ()
+    (block-function-body (position 22:11 22:17)
+      (return (position 22:11 22:17)
+        (mapping-constructor-expr (position 22:11 22:17)
+          (key-value (position 22:12 22:16)
+            (key (position 22:12 22:13)
+              (literal (position 22:12 22:13) x))
+            (literal (position 22:15 22:16) 1)))))))

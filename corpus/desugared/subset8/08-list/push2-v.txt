@@ -1,22 +1,23 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable v (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref v)
-          (literal 17))))
-      (expression-stmt
-        (invocation lang.array push (
-          (simple-var-ref v)
-          (literal 21))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 21:5 21:15) lang (position 21:5 21:15) array (position 21:5 21:15) (as lang.array (position 21:5 21:15)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (var-def (position 20:5 20:18)
+        (variable (position 20:5 20:18) v (position 20:11 20:12) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:15 20:17)))))
+      (expression-stmt (position 21:5 21:16)
+        (invocation (position 21:5 21:15) lang.array (position 21:5 21:15) push (position 21:7 21:11) (
+          (simple-var-ref (position 21:5 21:6) v (position 21:5 21:6))
+          (literal (position 21:12 21:14) 17))))
+      (expression-stmt (position 22:5 22:16)
+        (invocation (position 22:5 22:15) lang.array (position 22:5 22:15) push (position 22:7 22:11) (
+          (simple-var-ref (position 22:5 22:6) v (position 22:5 22:6))
+          (literal (position 22:12 22:14) 21))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) v (position 23:16 23:17))))))))

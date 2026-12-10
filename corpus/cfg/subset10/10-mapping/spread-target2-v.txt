@@ -1,57 +1,61 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable extra (type
-        (record-type
-          (field x
-            (value-type int))
-          (field z
-            (value-type int)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal z)
-            (literal 2))))))
-    (var-def
-      (variable open (type
-        (user-defined-type OpenTarget)) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref extra))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref open))))
-    (var-def
-      (variable d (type
-        (user-defined-type Defaulted)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal y)
-            (literal hi))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
-    (var-def
-      (variable src (type
-        (user-defined-type Excluded)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))))))
-    (var-def
-      (variable target (type
-        (record-type
-          (field x
-            (value-type int))
-          (field y optional
-            (value-type string)))) (expr
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (simple-var-ref src))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref target))))
+    (var-def (position 36:5 36:53)
+      (variable (position 36:5 36:53) extra (position 36:32 36:37) (type
+        (record-type (position 36:5 36:31)
+          (field (position 36:15 36:21) x
+            (value-type (position 36:15 36:18) int))
+          (field (position 36:22 36:28) z
+            (value-type (position 36:22 36:25) int)))) (expr
+        (mapping-constructor-expr (position 36:40 36:52)
+          (key-value (position 36:41 36:45)
+            (key (position 36:41 36:42)
+              (literal (position 36:41 36:42) x))
+            (literal (position 36:44 36:45) 1))
+          (key-value (position 36:47 36:51)
+            (key (position 36:47 36:48)
+              (literal (position 36:47 36:48) z))
+            (literal (position 36:50 36:51) 2))))))
+    (var-def (position 37:5 37:34)
+      (variable (position 37:5 37:34) open (position 37:16 37:20) (type
+        (user-defined-type (position 37:5 37:15) OpenTarget (position 37:5 37:15))) (expr
+        (mapping-constructor-expr (position 37:23 37:33)
+          (mapping-spread-field (position 37:24 37:32)
+            (simple-var-ref (position 37:27 37:32) extra (position 37:27 37:32)))))))
+    (expression-stmt (position 38:5 38:22)
+      (invocation (position 38:5 38:21) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (simple-var-ref (position 38:16 38:20) open (position 38:16 38:20)))))
+    (var-def (position 41:5 41:29)
+      (variable (position 41:5 41:29) d (position 41:15 41:16) (type
+        (user-defined-type (position 41:5 41:14) Defaulted (position 41:5 41:14))) (expr
+        (mapping-constructor-expr (position 41:19 41:28)
+          (key-value (position 41:20 41:27)
+            (key (position 41:20 41:21)
+              (literal (position 41:20 41:21) y))
+            (literal (position 41:23 41:27) hi))))))
+    (expression-stmt (position 42:5 42:19)
+      (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:17) d (position 42:16 42:17)))))
+    (var-def (position 45:5 45:27)
+      (variable (position 45:5 45:27) src (position 45:14 45:17) (type
+        (user-defined-type (position 45:5 45:13) Excluded (position 45:5 45:13))) (expr
+        (mapping-constructor-expr (position 45:20 45:26)
+          (key-value (position 45:21 45:25)
+            (key (position 45:21 45:22)
+              (literal (position 45:21 45:22) x))
+            (literal (position 45:24 45:25) 1))))))
+    (var-def (position 46:5 46:54)
+      (variable (position 46:5 46:54) target (position 46:36 46:42) (type
+        (record-type (position 46:5 46:35)
+          (field (position 46:15 46:21) x
+            (value-type (position 46:15 46:18) int))
+          (field (position 46:22 46:32) y optional
+            (value-type (position 46:22 46:28) string)))) (expr
+        (mapping-constructor-expr (position 46:45 46:53)
+          (mapping-spread-field (position 46:46 46:52)
+            (simple-var-ref (position 46:49 46:52) src (position 46:49 46:52)))))))
+    (expression-stmt (position 47:5 47:24)
+      (invocation (position 47:5 47:23) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (simple-var-ref (position 47:16 47:22) target (position 47:16 47:22)))))
   )
 )

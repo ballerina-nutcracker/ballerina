@@ -1,28 +1,30 @@
-(package
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (union-type
-            (record-type
-              (field x
-                (value-type int)))
-            (intersection-type
-              (record-type
-                (field y
-                  (union-type
-                    (value-type int)
-                    (value-type string))))
-              (record-type
-                (field y
-                  (union-type
-                    (value-type int)
-                    (value-type null))))))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal y)
-              (literal 1))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref r)))))
+(package (position unknown)
+  (function (position 17:1 22:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 22:2)
+      (var-def (position 19:5 20:12)
+        (variable (position 19:5 20:12) r (position 19:71 19:72) (type
+          (union-type (position 19:5 19:70)
+            (record-type (position 19:5 19:22)
+              (field (position 19:14 19:20) x
+                (value-type (position 19:14 19:17) int)))
+            (intersection-type (position 19:24 19:69)
+              (record-type (position 19:24 19:48)
+                (field (position 19:33 19:46) y
+                  (union-type (position 19:33 19:43)
+                    (value-type (position 19:33 19:36) int)
+                    (value-type (position 19:37 19:43) string))))
+              (record-type (position 19:51 19:69)
+                (field (position 19:60 19:67) y
+                  (union-type (position 19:60 19:64)
+                    (value-type (position 19:60 19:63) int)
+                    (value-type (position 19:63 19:64) null))))))) (expr
+          (mapping-constructor-expr (position 20:5 20:11)
+            (key-value (position 20:6 20:10)
+              (key (position 20:6 20:7)
+                (literal (position 20:6 20:7) y))
+              (literal (position 20:9 20:10) 1))))))
+      (assignment (position 21:5 21:11)
+        (wildcard-binding-pattern (position 21:5 21:6))
+        (simple-var-ref (position 21:9 21:10) r (position 21:9 21:10))))))

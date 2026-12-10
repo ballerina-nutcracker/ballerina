@@ -1,34 +1,34 @@
 (isX
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (user-defined-type X)))
+    (return (position 44:5 44:19)
+      (type-test-expr is (position 44:12 44:18)
+        (simple-var-ref (position 44:12 44:13) v (position 44:12 44:13))
+        (user-defined-type (position 44:17 44:18) X (position 44:17 44:18))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable b (type
-        (user-defined-type B)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access f
-          (simple-var-ref b)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isX (
-          (field-based-access f
-            (simple-var-ref b)))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access g
-          (simple-var-ref b)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isX (
-          (field-based-access g
-            (simple-var-ref b)))))))
+    (var-def (position 48:5 48:14)
+      (variable (position 48:5 48:14) b (position 48:7 48:8) (type
+        (user-defined-type (position 48:5 48:6) B (position 48:5 48:6))) (expr
+        (mapping-constructor-expr (position 48:11 48:13)))))
+    (expression-stmt (position 49:5 49:21)
+      (invocation (position 49:5 49:20) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (field-based-access (position 49:16 49:19) f (position 49:18 49:19)
+          (simple-var-ref (position 49:16 49:17) b (position 49:16 49:17))))))
+    (expression-stmt (position 50:5 50:26)
+      (invocation (position 50:5 50:25) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (invocation (position 50:16 50:24) isX (position 50:16 50:19) (
+          (field-based-access (position 50:20 50:23) f (position 50:22 50:23)
+            (simple-var-ref (position 50:20 50:21) b (position 50:20 50:21))))))))
+    (expression-stmt (position 51:5 51:21)
+      (invocation (position 51:5 51:20) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (field-based-access (position 51:16 51:19) g (position 51:18 51:19)
+          (simple-var-ref (position 51:16 51:17) b (position 51:16 51:17))))))
+    (expression-stmt (position 52:5 52:26)
+      (invocation (position 52:5 52:25) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (invocation (position 52:16 52:24) isX (position 52:16 52:19) (
+          (field-based-access (position 52:20 52:23) g (position 52:22 52:23)
+            (simple-var-ref (position 52:20 52:21) b (position 52:20 52:21))))))))
   )
 )

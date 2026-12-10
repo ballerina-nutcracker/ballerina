@@ -1,48 +1,52 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R1
-    (record-type
-      (field a
-        (value-type int))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R1 (position 19:6 19:8)
+    (record-type (position 19:9 22:3)
+      (field (position 20:5 20:11) a
+        (value-type (position 20:5 20:8) int))
       (rest
-        (value-type string))))
-  (type-definition R2
-    (record-type
-      (field b
-        (value-type string))
+        (value-type (position 21:5 21:11) string))))
+  (type-definition (position 24:1 27:4) R2 (position 24:6 24:8)
+    (record-type (position 24:9 27:3)
+      (field (position 25:5 25:14) b
+        (value-type (position 25:5 25:11) string))
       (rest
-        (value-type int))))
-  (function isR1 (
-    (variable v (type
-      (value-type any)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type R1)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable k (type
-          (value-type string)) (expr
-          (literal c))))
-      (var-def
-        (variable r (type
-          (union-type
-            (user-defined-type R1)
-            (user-defined-type R2))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1))
-            (computed-key-value
-              (simple-var-ref k)
-              (literal x))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isR1 (
-            (simple-var-ref r)))
-          (simple-var-ref r)))))))
+        (value-type (position 26:5 26:8) int))))
+  (function (position 29:1 31:2) isR1 (position 29:10 29:14) (
+    (variable (position 29:15 29:20) v (position 29:19 29:20) (type
+      (value-type (position 29:15 29:18) any)))) (
+    (return-type-desc (position 29:30 29:37)
+      (value-type (position 29:30 29:37) boolean)))
+    (block-function-body (position 29:38 31:2)
+      (return (position 30:5 30:20)
+        (type-test-expr is (position 30:12 30:19)
+          (simple-var-ref (position 30:12 30:13) v (position 30:12 30:13))
+          (user-defined-type (position 30:17 30:19) R1 (position 30:17 30:19))))))
+  (function (position 33:1 37:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 37:2)
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) k (position 34:12 34:13) (type
+          (value-type (position 34:5 34:11) string)) (expr
+          (literal (position 34:16 34:19) c))))
+      (var-def (position 35:5 35:32)
+        (variable (position 35:5 35:32) r (position 35:11 35:12) (type
+          (union-type (position 35:5 35:10)
+            (user-defined-type (position 35:5 35:7) R1 (position 35:5 35:7))
+            (user-defined-type (position 35:8 35:10) R2 (position 35:8 35:10)))) (expr
+          (mapping-constructor-expr (position 35:15 35:31)
+            (key-value (position 35:16 35:20)
+              (key (position 35:16 35:17)
+                (literal (position 35:16 35:17) a))
+              (literal (position 35:19 35:20) 1))
+            (computed-key-value (position 35:22 35:30)
+              (key (position 35:23 35:24)
+                (simple-var-ref (position 35:23 35:24) k (position 35:23 35:24)))
+              (literal (position 35:27 35:30) x))))))
+      (expression-stmt (position 36:5 36:28)
+        (invocation (position 36:5 36:27) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (invocation (position 36:16 36:23) isR1 (position 36:16 36:20) (
+            (simple-var-ref (position 36:21 36:22) r (position 36:21 36:22))))
+          (simple-var-ref (position 36:25 36:26) r (position 36:25 36:26))))))))

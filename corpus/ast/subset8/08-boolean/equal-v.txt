@@ -1,74 +1,77 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function checkEquality (
-    (variable b1 (type
-      (value-type boolean)))
-    (variable b2 (type
-      (value-type boolean)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (binary-expr ==
-          (simple-var-ref b1)
-          (simple-var-ref b2)))))
-  (function checkInEquality (
-    (variable b1 (type
-      (value-type boolean)))
-    (variable b2 (type
-      (value-type boolean)))) (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (binary-expr !=
-          (simple-var-ref b1)
-          (simple-var-ref b2)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (value-type boolean)) (expr
-          (invocation checkEquality (
-            (literal true)
-            (literal true))))))
-      (if
-        (simple-var-ref b)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 4))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 5)))))))
-      (assignment
-        (simple-var-ref b)
-        (invocation checkEquality (
-          (literal false)
-          (literal false))))
-      (if
-        (simple-var-ref b)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 6))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 7)))))))
-      (assignment
-        (simple-var-ref b)
-        (invocation checkInEquality (
-          (literal true)
-          (literal true))))
-      (if
-        (simple-var-ref b)
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 8))))) (
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 9))))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 22:2) checkEquality (position 20:10 20:23) (
+    (variable (position 20:24 20:34) b1 (position 20:32 20:34) (type
+      (value-type (position 20:24 20:31) boolean)))
+    (variable (position 20:36 20:46) b2 (position 20:44 20:46) (type
+      (value-type (position 20:36 20:43) boolean)))) (
+    (return-type-desc (position 20:56 20:63)
+      (value-type (position 20:56 20:63) boolean)))
+    (block-function-body (position 20:64 22:2)
+      (return (position 21:5 21:21)
+        (binary-expr (position 21:12 21:20) ==
+          (simple-var-ref (position 21:12 21:14) b1 (position 21:12 21:14))
+          (simple-var-ref (position 21:18 21:20) b2 (position 21:18 21:20))))))
+  (function (position 24:1 26:2) checkInEquality (position 24:10 24:25) (
+    (variable (position 24:26 24:36) b1 (position 24:34 24:36) (type
+      (value-type (position 24:26 24:33) boolean)))
+    (variable (position 24:38 24:48) b2 (position 24:46 24:48) (type
+      (value-type (position 24:38 24:45) boolean)))) (
+    (return-type-desc (position 24:58 24:65)
+      (value-type (position 24:58 24:65) boolean)))
+    (block-function-body (position 24:66 26:2)
+      (return (position 25:5 25:21)
+        (binary-expr (position 25:12 25:20) !=
+          (simple-var-ref (position 25:12 25:14) b1 (position 25:12 25:14))
+          (simple-var-ref (position 25:18 25:20) b2 (position 25:18 25:20))))))
+  (function (position 28:1 50:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 50:2)
+      (var-def (position 29:5 29:43)
+        (variable (position 29:5 29:43) b (position 29:13 29:14) (type
+          (value-type (position 29:5 29:12) boolean)) (expr
+          (invocation (position 29:17 29:42) checkEquality (position 29:17 29:30) (
+            (literal (position 29:31 29:35) true)
+            (literal (position 29:37 29:41) true))))))
+      (if (position 30:5 35:6)
+        (simple-var-ref (position 30:8 30:9) b (position 30:8 30:9))
+        (block-stmt (position 30:10 32:6)
+          (expression-stmt (position 31:9 31:23)
+            (invocation (position 31:9 31:22) io (position 31:9 31:11) println (position 31:12 31:19) (
+              (literal (position 31:20 31:21) 4))))) (
+        (block-stmt (position 33:10 35:6)
+          (expression-stmt (position 34:9 34:23)
+            (invocation (position 34:9 34:22) io (position 34:9 34:11) println (position 34:12 34:19) (
+              (literal (position 34:20 34:21) 5)))))))
+      (assignment (position 36:5 36:37)
+        (simple-var-ref (position 36:5 36:6) b (position 36:5 36:6))
+        (invocation (position 36:9 36:36) checkEquality (position 36:9 36:22) (
+          (literal (position 36:23 36:28) false)
+          (literal (position 36:30 36:35) false))))
+      (if (position 37:5 42:6)
+        (simple-var-ref (position 37:8 37:9) b (position 37:8 37:9))
+        (block-stmt (position 37:10 39:6)
+          (expression-stmt (position 38:9 38:23)
+            (invocation (position 38:9 38:22) io (position 38:9 38:11) println (position 38:12 38:19) (
+              (literal (position 38:20 38:21) 6))))) (
+        (block-stmt (position 40:10 42:6)
+          (expression-stmt (position 41:9 41:23)
+            (invocation (position 41:9 41:22) io (position 41:9 41:11) println (position 41:12 41:19) (
+              (literal (position 41:20 41:21) 7)))))))
+      (assignment (position 43:5 43:37)
+        (simple-var-ref (position 43:5 43:6) b (position 43:5 43:6))
+        (invocation (position 43:9 43:36) checkInEquality (position 43:9 43:24) (
+          (literal (position 43:25 43:29) true)
+          (literal (position 43:31 43:35) true))))
+      (if (position 44:5 49:6)
+        (simple-var-ref (position 44:8 44:9) b (position 44:8 44:9))
+        (block-stmt (position 44:10 46:6)
+          (expression-stmt (position 45:9 45:23)
+            (invocation (position 45:9 45:22) io (position 45:9 45:11) println (position 45:12 45:19) (
+              (literal (position 45:20 45:21) 8))))) (
+        (block-stmt (position 47:10 49:6)
+          (expression-stmt (position 48:9 48:23)
+            (invocation (position 48:9 48:22) io (position 48:9 48:11) println (position 48:12 48:19) (
+              (literal (position 48:20 48:21) 9))))))))))

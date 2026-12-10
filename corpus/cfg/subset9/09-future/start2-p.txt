@@ -1,21 +1,21 @@
 (crash
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal started))))
+    (panic (position 17:5 17:28)
+      (error-constructor-expr (position 17:11 17:27) (
+        (literal (position 17:17 17:26) started))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (constrained-type
-          (builtin-ref-type future)
-          (value-type null))) (expr
-        (start-action isolated
-          (invocation crash ())))))
-    (return
-      (single-wait-action
-        (simple-var-ref f)))
+    (var-def (position 21:5 21:34)
+      (variable (position 21:5 21:34) f (position 21:16 21:17) (type
+        (constrained-type (position 21:5 21:15)
+          (builtin-ref-type (position 21:5 21:15) future)
+          (value-type (position 21:12 21:14) null))) (expr
+        (start-action (position 21:20 21:33) isolated
+          (invocation (position 21:26 21:33) crash (position 21:26 21:31) ())))))
+    (return (position 22:5 22:19)
+      (single-wait-action (position 22:12 22:18)
+        (simple-var-ref (position 22:17 22:18) f (position 22:17 22:18))))
   )
 )

@@ -1,34 +1,35 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition Node
-    (variable id (type
-      (value-type int)))
-    (variable next (type
-      (union-type
-        (user-defined-type Node)
-        (value-type null))))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal id))
-          (literal 1))
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal next))
-          (literal <nil>)))))
-  (class-definition Child
-    (function init () ()
-      (block-function-body)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (user-defined-type Child)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (literal ok)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 22:2) Node (position 19:7 19:11)
+    (variable (position 20:5 20:23) id (position 20:16 20:18) (type
+      (value-type (position 20:12 20:15) int)))
+    (variable (position 21:5 21:21) next (position 21:11 21:15) (type
+      (union-type (position 21:5 21:10)
+        (user-defined-type (position 21:5 21:9) Node (position 21:5 21:9))
+        (value-type (position 21:9 21:10) null))))
+    (function (position 19:1 22:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 22:2)
+        (assignment (position 20:21 20:22)
+          (index-based-access (position 20:21 20:22)
+            (simple-var-ref (position 20:21 20:22) self (position <built-in>))
+            (literal (position 20:21 20:22) id))
+          (literal (position 20:21 20:22) 1))
+        (assignment (position 21:18 21:20)
+          (index-based-access (position 21:18 21:20)
+            (simple-var-ref (position 21:18 21:20) self (position <built-in>))
+            (literal (position 21:18 21:20) next))
+          (literal (position 21:18 21:20) <nil>)))))
+  (class-definition (position 24:1 26:2) Child (position 24:7 24:12)
+    (function (position 24:1 26:2) init (position <built-in>) () ()
+      (block-function-body (position 24:1 26:2))))
+  (function (position 28:1 31:2) main (position 28:17 28:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 28:24 31:2)
+      (var-def (position 29:5 29:22)
+        (variable (position 29:5 29:22) _ (position 29:11 29:12) (type
+          (user-defined-type (position 29:5 29:10) Child (position 29:5 29:10))) (expr
+          (new (position 29:15 29:21) ()))))
+      (expression-stmt (position 30:5 30:22)
+        (invocation (position 30:5 30:21) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (literal (position 30:16 30:20) ok)))))))

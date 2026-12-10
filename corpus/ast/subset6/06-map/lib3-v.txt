@@ -1,49 +1,52 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable foo (type
-          (union-type
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int))
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type string)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal a))
-            (key-value
-              (literal b)
-              (literal b))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (simple-var-ref foo) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation keys expr:
-            (simple-var-ref foo) ()))))
-      (var-def
-        (variable b (type
-          (union-type
-            (value-type int)
-            (value-type string))) (expr
-          (invocation remove expr:
-            (simple-var-ref foo) (
-            (literal b))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (expression-stmt
-        (invocation io println (
-          (invocation length expr:
-            (simple-var-ref foo) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation keys expr:
-            (simple-var-ref foo) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 27:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 27:2)
+      (var-def (position 20:5 20:49)
+        (variable (position 20:5 20:49) foo (position 20:26 20:29) (type
+          (union-type (position 20:5 20:25)
+            (constrained-type (position 20:5 20:13)
+              (builtin-ref-type (position 20:5 20:13) map)
+              (value-type (position 20:9 20:12) int))
+            (constrained-type (position 20:14 20:25)
+              (builtin-ref-type (position 20:14 20:25) map)
+              (value-type (position 20:18 20:24) string)))) (expr
+          (mapping-constructor-expr (position 20:32 20:48)
+            (key-value (position 20:33 20:39)
+              (key (position 20:33 20:34)
+                (literal (position 20:33 20:34) a))
+              (literal (position 20:36 20:39) a))
+            (key-value (position 20:41 20:47)
+              (key (position 20:41 20:42)
+                (literal (position 20:41 20:42) b))
+              (literal (position 20:44 20:47) b))))))
+      (expression-stmt (position 21:5 21:30)
+        (invocation (position 21:5 21:29) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:28) length (position 21:20 21:26) expr:
+            (simple-var-ref (position 21:16 21:19) foo (position 21:16 21:19)) ()))))
+      (expression-stmt (position 22:5 22:28)
+        (invocation (position 22:5 22:27) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:26) keys (position 22:20 22:24) expr:
+            (simple-var-ref (position 22:16 22:19) foo (position 22:16 22:19)) ()))))
+      (var-def (position 23:5 23:36)
+        (variable (position 23:5 23:36) b (position 23:16 23:17) (type
+          (union-type (position 23:5 23:15)
+            (value-type (position 23:5 23:8) int)
+            (value-type (position 23:9 23:15) string))) (expr
+          (invocation (position 23:20 23:35) remove (position 23:24 23:30) expr:
+            (simple-var-ref (position 23:20 23:23) foo (position 23:20 23:23)) (
+            (literal (position 23:31 23:34) b))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) b (position 24:16 24:17)))))
+      (expression-stmt (position 25:5 25:30)
+        (invocation (position 25:5 25:29) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:28) length (position 25:20 25:26) expr:
+            (simple-var-ref (position 25:16 25:19) foo (position 25:16 25:19)) ()))))
+      (expression-stmt (position 26:5 26:28)
+        (invocation (position 26:5 26:27) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:26) keys (position 26:20 26:24) expr:
+            (simple-var-ref (position 26:16 26:19) foo (position 26:16 26:19)) ())))))))

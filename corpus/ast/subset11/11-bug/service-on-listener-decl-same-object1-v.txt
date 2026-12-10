@@ -1,87 +1,94 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition L
-    (variable n (type
-      (value-type string)))
-    (function init (
-      (variable n (type
-        (value-type string)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access n
-            (simple-var-ref self))
-          (simple-var-ref n))))
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (expression-stmt
-          (invocation io println (
-            (literal attach )
-            (field-based-access n
-              (simple-var-ref self)))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal gracefulStop )
-            (field-based-access n
-              (simple-var-ref self)))))))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal start )
-            (field-based-access n
-              (simple-var-ref self))))))))
-  (variable la (type
-    (user-defined-type L)) (expr
-    (new (
-      (literal la)))))
-  (variable lb (type
-    (user-defined-type L)) (expr
-    (simple-var-ref la)))
-  (service
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 45:2) L (position 18:7 18:8)
+    (variable (position 19:5 19:14) n (position 19:12 19:13) (type
+      (value-type (position 19:5 19:11) string)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) (
+      (variable (position 21:19 21:27) n (position 21:26 21:27) (type
+        (value-type (position 21:19 21:25) string)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:29 23:6)
+        (assignment (position 22:9 22:20)
+          (field-based-access (position 22:9 22:15) n (position 22:14 22:15)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+          (simple-var-ref (position 22:18 22:19) n (position 22:18 22:19)))))
+    (function (position 25:5 29:6) attach (position 25:21 25:27) (
+      (variable (position 25:28 25:49) svc (position 25:46 25:49) (type
+        (object-type (position 25:28 25:45) service)))
+      (variable (position 25:51 25:70) attachPoint (position 25:54 25:65) (type
+        (value-type (position 25:51 25:53) null)) (expr
+        (literal (position 25:68 25:70) <nil>)))) (
+      (return-type-desc (position 25:80 25:86)
+        (union-type (position 25:80 25:86)
+          (error-type (position 25:80 25:85))
+          (value-type (position 25:85 25:86) null))))
+      (block-function-body (position 25:87 29:6)
+        (var-def (position 26:9 26:21)
+          (variable (position 26:9 26:21) _ (position 26:13 26:14) (expr
+            (simple-var-ref (position 26:17 26:20) svc (position 26:17 26:20)))))
+        (var-def (position 27:9 27:29)
+          (variable (position 27:9 27:29) _ (position 27:13 27:14) (expr
+            (simple-var-ref (position 27:17 27:28) attachPoint (position 27:17 27:28)))))
+        (expression-stmt (position 28:9 28:39)
+          (invocation (position 28:9 28:38) io (position 28:9 28:11) println (position 28:12 28:19) (
+            (literal (position 28:20 28:29) attach )
+            (field-based-access (position 28:31 28:37) n (position 28:36 28:37)
+              (simple-var-ref (position 28:31 28:35) self (position 28:31 28:35))))))))
+    (function (position 31:5 33:6) detach (position 31:21 31:27) (
+      (variable (position 31:28 31:49) svc (position 31:46 31:49) (type
+        (object-type (position 31:28 31:45) service)))) (
+      (return-type-desc (position 31:59 31:65)
+        (union-type (position 31:59 31:65)
+          (error-type (position 31:59 31:64))
+          (value-type (position 31:64 31:65) null))))
+      (block-function-body (position 31:66 33:6)
+        (var-def (position 32:9 32:21)
+          (variable (position 32:9 32:21) _ (position 32:13 32:14) (expr
+            (simple-var-ref (position 32:17 32:20) svc (position 32:17 32:20)))))))
+    (function (position 39:5 41:6) gracefulStop (position 39:21 39:33) () (
+      (return-type-desc (position 39:44 39:50)
+        (union-type (position 39:44 39:50)
+          (error-type (position 39:44 39:49))
+          (value-type (position 39:49 39:50) null))))
+      (block-function-body (position 39:51 41:6)
+        (expression-stmt (position 40:9 40:45)
+          (invocation (position 40:9 40:44) io (position 40:9 40:11) println (position 40:12 40:19) (
+            (literal (position 40:20 40:35) gracefulStop )
+            (field-based-access (position 40:37 40:43) n (position 40:42 40:43)
+              (simple-var-ref (position 40:37 40:41) self (position 40:37 40:41))))))))
+    (function (position 43:5 44:6) immediateStop (position 43:21 43:34) () (
+      (return-type-desc (position 43:45 43:51)
+        (union-type (position 43:45 43:51)
+          (error-type (position 43:45 43:50))
+          (value-type (position 43:50 43:51) null))))
+      (block-function-body (position 43:52 44:6)))
+    (function (position 35:5 37:6) start (position 35:21 35:27) () (
+      (return-type-desc (position 35:38 35:44)
+        (union-type (position 35:38 35:44)
+          (error-type (position 35:38 35:43))
+          (value-type (position 35:43 35:44) null))))
+      (block-function-body (position 35:45 37:6)
+        (expression-stmt (position 36:9 36:38)
+          (invocation (position 36:9 36:37) io (position 36:9 36:11) println (position 36:12 36:19) (
+            (literal (position 36:20 36:28) start )
+            (field-based-access (position 36:30 36:36) n (position 36:35 36:36)
+              (simple-var-ref (position 36:30 36:34) self (position 36:30 36:34)))))))))
+  (variable (position 47:1 47:28) la (position 47:12 47:14) (type
+    (user-defined-type (position 47:10 47:11) L (position 47:10 47:11))) (expr
+    (new (position 47:17 47:27) (
+      (literal (position 47:22 47:26) la)))))
+  (variable (position 48:1 48:20) lb (position 48:12 48:14) (type
+    (user-defined-type (position 48:10 48:11) L (position 48:10 48:11))) (expr
+    (simple-var-ref (position 48:17 48:19) la (position 48:17 48:19))))
+  (service (position 52:1 53:2)
     (on
-    (simple-var-ref lb)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal main)))))))
+    (simple-var-ref (position 52:12 52:14) lb (position 52:12 52:14))))
+  (function (position 55:1 59:2) main (position 55:17 55:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 55:24 59:2)
+      (expression-stmt (position 56:5 56:24)
+        (invocation (position 56:5 56:23) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (literal (position 56:16 56:22) main)))))))

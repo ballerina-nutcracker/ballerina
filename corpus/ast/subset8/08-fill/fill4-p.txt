@@ -1,32 +1,33 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition R2
-    (record-type
-      (field x
-        (user-defined-type R1))))
-  (type-definition R1
-    (record-type
-      (field y
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (user-defined-type R2))) (expr
-          (mapping-constructor-expr))))
-      (assignment
-        (field-based-access y
-          (field-based-access x
-            (index-based-access
-              (simple-var-ref m)
-              (literal foo))))
-        (literal 42))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref m)
-            (literal foo))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) R2 (position 19:6 19:8)
+    (record-type (position 19:9 21:3)
+      (field (position 20:5 20:10) x
+        (user-defined-type (position 20:5 20:7) R1 (position 20:5 20:7)))))
+  (type-definition (position 23:1 25:4) R1 (position 23:6 23:8)
+    (record-type (position 23:9 25:3)
+      (field (position 24:5 24:11) y
+        (value-type (position 24:5 24:8) int))))
+  (function (position 27:1 31:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 31:2)
+      (var-def (position 28:5 28:20)
+        (variable (position 28:5 28:20) m (position 28:13 28:14) (type
+          (constrained-type (position 28:5 28:12)
+            (builtin-ref-type (position 28:5 28:12) map)
+            (user-defined-type (position 28:9 28:11) R2 (position 28:9 28:11)))) (expr
+          (mapping-constructor-expr (position 28:17 28:19)))))
+      (assignment (position 29:5 29:23)
+        (field-based-access (position 29:5 29:17) y (position 29:16 29:17)
+          (field-based-access (position 29:5 29:15) x (position 29:14 29:15)
+            (index-based-access (position 29:5 29:13)
+              (simple-var-ref (position 29:5 29:6) m (position 29:5 29:6))
+              (literal (position 29:7 29:12) foo))))
+        (literal (position 29:20 29:22) 42))
+      (expression-stmt (position 30:5 30:26)
+        (invocation (position 30:5 30:25) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (index-based-access (position 30:16 30:24)
+            (simple-var-ref (position 30:16 30:17) m (position 30:16 30:17))
+            (literal (position 30:18 30:23) foo))))))))

@@ -1,18 +1,18 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (value-type null)) (expr
-        (literal <nil>))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref n)
-          (value-type null)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (literal <nil>)
-          (user-defined-type MyNil)))))
+    (var-def (position 22:5 22:15)
+      (variable (position 22:5 22:15) n (position 22:8 22:9) (type
+        (value-type (position 22:5 22:7) null)) (expr
+        (literal (position 22:12 22:14) <nil>))))
+    (expression-stmt (position 23:5 23:25)
+      (invocation (position 23:5 23:24) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-test-expr is (position 23:16 23:23)
+          (simple-var-ref (position 23:16 23:17) n (position 23:16 23:17))
+          (value-type (position 23:21 23:23) null)))))
+    (expression-stmt (position 24:5 24:29)
+      (invocation (position 24:5 24:28) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:27)
+          (literal (position 24:16 24:18) <nil>)
+          (user-defined-type (position 24:22 24:27) MyNil (position 24:22 24:27))))))
   )
 )

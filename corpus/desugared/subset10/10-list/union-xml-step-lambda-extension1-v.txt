@@ -1,396 +1,442 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang xml (as lang.xml))
-  (type-definition A
-    (record-type
-      (field v
-        (value-type xml))
-      (field m
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field v
-        (value-type xml))
-      (field m
-        (value-type string))))
-  (type-definition C
-    (record-type
-      (field v
-        (value-type xml))
-      (field m
-        (value-type float))))
-  (function kind (
-    (variable v (type
-      (value-type any)))) (
-    (value-type string))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref v)
-          (user-defined-type A))
-        (block-stmt
-          (return
-            (literal A))) ())
-      (block-stmt
-        (if
-          (type-test-expr is
-            (simple-var-ref v)
-            (user-defined-type B))
-          (block-stmt
-            (return
-              (literal B))) ())
-        (block-stmt
-          (if
-            (type-test-expr is
-              (simple-var-ref v)
-              (user-defined-type C))
-            (block-stmt
-              (return
-                (literal C))) ())
-          (block-stmt
-            (if
-              (type-test-expr is
-                (simple-var-ref v)
-                (tuple-type
-                  (value-type xml)
-                  (value-type int)))
-              (block-stmt
-                (return
-                  (literal [xml, int]))) ())
-            (block-stmt
-              (if
-                (type-test-expr is
-                  (simple-var-ref v)
-                  (tuple-type
-                    (value-type xml)
-                    (value-type string)))
-                (block-stmt
-                  (return
-                    (literal [xml, string]))) ())
-              (block-stmt
-                (if
-                  (type-test-expr is
-                    (simple-var-ref v)
-                    (tuple-type
-                      (function-type (
-                        (value-type xml)) (
-                        (array-type
-                          (value-type xml) dimensions: 1 ([]))))
-                      (value-type int)))
-                  (block-stmt
-                    (return
-                      (literal [function (xml) returns xml[], int]))) ())
-                (block-stmt
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref v)
-                      (tuple-type
-                        (function-type (
-                          (value-type xml)
-                          (value-type int)) (
-                          (value-type xml)))
-                        (value-type int)))
-                    (block-stmt
-                      (return
-                        (literal [function (xml, int) returns xml, int]))) ())
-                  (block-stmt
-                    (return
-                      (literal other)))))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-element-literal root
-            (xml-sequence-literal
-              (xml-element-literal a
-                (xml-element-literal b
-                  (xml-text-literal 1)))
-              (xml-element-literal a
-                (xml-element-literal b
-                  (xml-text-literal 2))))))))
-      (var-def
-        (variable m (type
-          (union-type
-            (union-type
-              (user-defined-type A)
-              (user-defined-type B))
-            (user-defined-type C))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal v)
-              (invocation lang.xml map (
-                (invocation lang.xml elements (
-                  (simple-var-ref x)
-                  (literal <nil>)))
-                (lambda
-                  (function $xmlStep$main$0 (
-                    (variable $xmlStepItem)) ()
-                    (expr-function-body
-                      (xml-filter-expression
-                        (invocation lang.xml getChildren (
-                          (simple-var-ref $xmlStepItem)))
-                        (xml-name-pattern-identifier a))))))))
-            (key-value
-              (literal m)
-              (literal 1.5))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind (
-            (simple-var-ref m))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref m))))
-      (var-def
-        (variable l (type
-          (union-type
-            (union-type
-              (tuple-type
-                (value-type xml)
-                (value-type int))
-              (tuple-type
-                (value-type xml)
-                (value-type string)))
-            (tuple-type
-              (value-type xml)
-              (value-type float)))) (expr
-          (list-constructor-expr
-            (invocation lang.xml map (
-              (invocation lang.xml elements (
-                (simple-var-ref x)
-                (literal <nil>)))
-              (lambda
-                (function $xmlStep$main$1 (
-                  (variable $xmlStepItem)) ()
-                  (expr-function-body
-                    (invocation lang.xml $stepIndex (
-                      (xml-filter-expression
-                        (invocation lang.xml getChildren (
-                          (simple-var-ref $xmlStepItem)))
-                        (xml-name-pattern-identifier a))
-                      (literal 1))))))))
-            (literal s)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind (
-            (simple-var-ref l))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref l))))
-      (var-def
-        (variable mapped (type
-          (union-type
-            (tuple-type
-              (value-type xml)
-              (value-type int))
-            (tuple-type
-              (value-type xml)
-              (value-type string)))) (expr
-          (list-constructor-expr
-            (invocation lang.xml map (
-              (invocation lang.xml elements (
-                (simple-var-ref x)
-                (literal <nil>)))
-              (lambda
-                (function $xmlStep$main$2 (
-                  (variable $xmlStepItem)) ()
-                  (expr-function-body
-                    (invocation lang.xml map (
-                      (xml-filter-expression
-                        (invocation lang.xml getChildren (
-                          (simple-var-ref $xmlStepItem)))
-                        (xml-name-pattern-identifier a))
-                      (lambda
-                        (function $anonFunc$_0 (
-                          (variable e)) ()
-                          (expr-function-body
-                            (invocation lang.xml map (
-                              (invocation lang.xml elements (
-                                (simple-var-ref e)
-                                (literal <nil>)))
-                              (lambda
-                                (function $xmlStep$$anonFunc$_0$0 (
-                                  (variable $xmlStepItem)) ()
-                                  (expr-function-body
-                                    (xml-filter-expression
-                                      (invocation lang.xml getChildren (
-                                        (simple-var-ref $xmlStepItem)))
-                                      (xml-name-pattern-identifier b)))))))))))))))))
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind (
-            (simple-var-ref mapped))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref mapped))))
-      (var-def
-        (variable nested (type
-          (union-type
-            (tuple-type
-              (function-type (
-                (value-type string)) (
-                (array-type
-                  (value-type string) dimensions: 1 ([]))))
-              (value-type int))
-            (tuple-type
-              (function-type (
-                (value-type xml)) (
-                (array-type
-                  (value-type xml) dimensions: 1 ([]))))
-              (value-type int)))) (expr
-          (list-constructor-expr
-            (lambda
-              (function $anonFunc$_1 (
-                (variable s)) ()
-                (expr-function-body
-                  (list-constructor-expr
-                    (invocation lang.xml map (
-                      (invocation lang.xml elements (
-                        (simple-var-ref s)
-                        (literal <nil>)))
-                      (lambda
-                        (function $xmlStep$$anonFunc$_1$0 (
-                          (variable $xmlStepItem)) ()
-                          (expr-function-body
-                            (invocation lang.xml map (
-                              (xml-filter-expression
-                                (invocation lang.xml getChildren (
-                                  (simple-var-ref $xmlStepItem)))
-                                (xml-name-pattern-identifier a))
-                              (lambda
-                                (function $anonFunc$_2 (
-                                  (variable e)) ()
-                                  (expr-function-body
-                                    (invocation lang.xml map (
-                                      (invocation lang.xml elements (
-                                        (simple-var-ref e)
-                                        (literal <nil>)))
-                                      (lambda
-                                        (function $xmlStep$$anonFunc$_2$0 (
-                                          (variable $xmlStepItem)) ()
-                                          (expr-function-body
-                                            (xml-filter-expression
-                                              (invocation lang.xml getChildren (
-                                                (simple-var-ref $xmlStepItem)))
-                                              (xml-name-pattern-identifier b)))))))))))))))))
-                    (invocation lang.xml map (
-                      (invocation lang.xml elements (
-                        (simple-var-ref s)
-                        (literal <nil>)))
-                      (lambda
-                        (function $xmlStep$$anonFunc$_1$1 (
-                          (variable $xmlStepItem)) ()
-                          (expr-function-body
-                            (invocation lang.xml filter (
-                              (xml-filter-expression
-                                (invocation lang.xml getChildren (
-                                  (simple-var-ref $xmlStepItem)))
-                                (xml-name-pattern-identifier a))
-                              (lambda
-                                (function $anonFunc$_3 (
-                                  (variable e)) ()
-                                  (expr-function-body
-                                    (binary-expr >
-                                      (invocation lang.xml length (
-                                        (group-expr
-                                          (invocation lang.xml map (
-                                            (invocation lang.xml elements (
-                                              (simple-var-ref e)
-                                              (literal <nil>)))
-                                            (lambda
-                                              (function $xmlStep$$anonFunc$_3$0 (
-                                                (variable $xmlStepItem)) ()
-                                                (expr-function-body
-                                                  (xml-filter-expression
-                                                    (invocation lang.xml getChildren (
-                                                      (simple-var-ref $xmlStepItem)))
-                                                    (xml-name-pattern-identifier b))))))))))
-                                      (literal 0))))))))))))))))
-            (literal 1)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation kind (
-            (simple-var-ref nested))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref nested)
-          (tuple-type
-            (function-type (
-              (value-type xml)) (
-              (array-type
-                (value-type xml) dimensions: 1 ([]))))
-            (value-type int)))
-        (block-stmt
-          (var-def
-            (variable f (expr
-              (index-based-access
-                (simple-var-ref nested)
-                (literal 0)))))
-          (expression-stmt
-            (invocation io println (
-              (invocation f (
-                (simple-var-ref x))))))) ())
-      (block-stmt
-        (var-def
-          (variable pair (type
-            (union-type
-              (tuple-type
-                (function-type (
-                  (value-type string)
-                  (value-type int)) (
-                  (value-type string)))
-                (value-type int))
-              (tuple-type
-                (function-type (
-                  (value-type xml)
-                  (value-type int)) (
-                  (value-type xml)))
-                (value-type int)))) (expr
-            (list-constructor-expr
-              (lambda
-                (function $anonFunc$_4 (
-                  (variable s)
-                  (variable i)) ()
-                  (expr-function-body
-                    (invocation lang.xml map (
-                      (invocation lang.xml elements (
-                        (simple-var-ref s)
-                        (literal <nil>)))
-                      (lambda
-                        (function $xmlStep$$anonFunc$_4$0 (
-                          (variable $xmlStepItem)) ()
-                          (expr-function-body
-                            (invocation lang.xml $stepIndex (
-                              (xml-filter-expression
-                                (invocation lang.xml getChildren (
-                                  (simple-var-ref $xmlStepItem)))
-                                (xml-name-pattern-identifier a))
-                              (simple-var-ref i)))))))))))
-              (literal 1)))))
-        (expression-stmt
-          (invocation io println (
-            (invocation kind (
-              (simple-var-ref pair))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref pair)
-            (tuple-type
-              (function-type (
-                (value-type xml)
-                (value-type int)) (
-                (value-type xml)))
-              (value-type int)))
-          (block-stmt
-            (var-def
-              (variable g (expr
-                (index-based-access
-                  (simple-var-ref pair)
-                  (literal 0)))))
-            (expression-stmt
-              (invocation io println (
-                (invocation g (
-                  (simple-var-ref x)
-                  (literal 1))))))) ())
-        (block-stmt)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 62:19 62:24) lang (position 62:19 62:24) xml (position 62:19 62:24) (as lang.xml (position 62:19 62:24)))
+  (type-definition (position 19:1 22:4) A (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:11) v
+        (value-type (position 20:5 20:8) xml))
+      (field (position 21:5 21:11) m
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 27:4) B (position 24:6 24:7)
+    (record-type (position 24:8 27:3)
+      (field (position 25:5 25:11) v
+        (value-type (position 25:5 25:8) xml))
+      (field (position 26:5 26:14) m
+        (value-type (position 26:5 26:11) string))))
+  (type-definition (position 29:1 32:4) C (position 29:6 29:7)
+    (record-type (position 29:8 32:3)
+      (field (position 30:5 30:11) v
+        (value-type (position 30:5 30:8) xml))
+      (field (position 31:5 31:13) m
+        (value-type (position 31:5 31:10) float))))
+  (function (position 34:1 57:2) kind (position 34:10 34:14) (
+    (variable (position 34:15 34:20) v (position 34:19 34:20) (type
+      (value-type (position 34:15 34:18) any)))) (
+    (return-type-desc (position 34:30 34:36)
+      (value-type (position 34:30 34:36) string)))
+    (block-function-body (position 34:37 57:2)
+      (if (position 35:5 37:6)
+        (type-test-expr is (position 35:8 35:14)
+          (simple-var-ref (position 35:8 35:9) v (position 35:8 35:9))
+          (user-defined-type (position 35:13 35:14) A (position 35:13 35:14)))
+        (block-stmt (position 35:15 37:6)
+          (return (position 36:9 36:20)
+            (literal (position 36:16 36:19) A))) ())
+      (block-stmt (position 38:5 57:2)
+        (if (position 38:5 40:6)
+          (type-test-expr is (position 38:8 38:14)
+            (simple-var-ref (position 38:8 38:9) v (position 38:8 38:9))
+            (user-defined-type (position 38:13 38:14) B (position 38:13 38:14)))
+          (block-stmt (position 38:15 40:6)
+            (return (position 39:9 39:20)
+              (literal (position 39:16 39:19) B))) ())
+        (block-stmt (position 41:5 57:2)
+          (if (position 41:5 43:6)
+            (type-test-expr is (position 41:8 41:14)
+              (simple-var-ref (position 41:8 41:9) v (position 41:8 41:9))
+              (user-defined-type (position 41:13 41:14) C (position 41:13 41:14)))
+            (block-stmt (position 41:15 43:6)
+              (return (position 42:9 42:20)
+                (literal (position 42:16 42:19) C))) ())
+          (block-stmt (position 44:5 57:2)
+            (if (position 44:5 46:6)
+              (type-test-expr is (position 44:8 44:23)
+                (simple-var-ref (position 44:8 44:9) v (position 44:8 44:9))
+                (tuple-type (position 44:13 44:23)
+                  (member (position 44:14 44:17)
+                    (value-type (position 44:14 44:17) xml))
+                  (member (position 44:19 44:22)
+                    (value-type (position 44:19 44:22) int))))
+              (block-stmt (position 44:24 46:6)
+                (return (position 45:9 45:29)
+                  (literal (position 45:16 45:28) [xml, int]))) ())
+            (block-stmt (position 47:5 57:2)
+              (if (position 47:5 49:6)
+                (type-test-expr is (position 47:8 47:26)
+                  (simple-var-ref (position 47:8 47:9) v (position 47:8 47:9))
+                  (tuple-type (position 47:13 47:26)
+                    (member (position 47:14 47:17)
+                      (value-type (position 47:14 47:17) xml))
+                    (member (position 47:19 47:25)
+                      (value-type (position 47:19 47:25) string))))
+                (block-stmt (position 47:27 49:6)
+                  (return (position 48:9 48:32)
+                    (literal (position 48:16 48:31) [xml, string]))) ())
+              (block-stmt (position 50:5 57:2)
+                (if (position 50:5 52:6)
+                  (type-test-expr is (position 50:8 50:48)
+                    (simple-var-ref (position 50:8 50:9) v (position 50:8 50:9))
+                    (tuple-type (position 50:13 50:48)
+                      (member (position 50:14 50:42)
+                        (function-type (position 50:14 50:42) (
+                          (function-type-param (position 50:24 50:27)
+                            (value-type (position 50:24 50:27) xml))) (
+                          (array-type (position 50:37 50:42)
+                            (value-type (position 50:37 50:40) xml) dimensions: 1 ([])))))
+                      (member (position 50:44 50:47)
+                        (value-type (position 50:44 50:47) int))))
+                  (block-stmt (position 50:49 52:6)
+                    (return (position 51:9 51:54)
+                      (literal (position 51:16 51:53) [function (xml) returns xml[], int]))) ())
+                (block-stmt (position 53:5 57:2)
+                  (if (position 53:5 55:6)
+                    (type-test-expr is (position 53:8 53:51)
+                      (simple-var-ref (position 53:8 53:9) v (position 53:8 53:9))
+                      (tuple-type (position 53:13 53:51)
+                        (member (position 53:14 53:45)
+                          (function-type (position 53:14 53:45) (
+                            (function-type-param (position 53:24 53:27)
+                              (value-type (position 53:24 53:27) xml))
+                            (function-type-param (position 53:29 53:32)
+                              (value-type (position 53:29 53:32) int))) (
+                            (value-type (position 53:42 53:45) xml))))
+                        (member (position 53:47 53:50)
+                          (value-type (position 53:47 53:50) int))))
+                    (block-stmt (position 53:52 55:6)
+                      (return (position 54:9 54:57)
+                        (literal (position 54:16 54:56) [function (xml, int) returns xml, int]))) ())
+                  (block-stmt (position 56:5 57:2)
+                    (return (position 56:5 56:20)
+                      (literal (position 56:12 56:19) other)))))))))))
+  (function (position 60:1 84:2) main (position 60:17 60:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 60:24 84:2)
+      (var-def (position 61:5 61:63)
+        (variable (position 61:5 61:63) x (position 61:9 61:10) (type
+          (value-type (position 61:5 61:8) xml)) (expr
+          (xml-element-literal (position 61:18 61:61) root
+            (xml-sequence-literal (position 61:18 61:61)
+              (xml-element-literal (position 61:24 61:39) a
+                (xml-element-literal (position 61:27 61:35) b
+                  (xml-text-literal (position 61:30 61:31) 1)))
+              (xml-element-literal (position 61:39 61:54) a
+                (xml-element-literal (position 61:42 61:50) b
+                  (xml-text-literal (position 61:45 61:46) 2))))))))
+      (var-def (position 62:5 62:34)
+        (variable (position 62:5 62:34) m (position 62:11 62:12) (type
+          (union-type (position 62:5 62:10)
+            (union-type (position 62:5 62:8)
+              (user-defined-type (position 62:5 62:6) A (position 62:5 62:6))
+              (user-defined-type (position 62:7 62:8) B (position 62:7 62:8)))
+            (user-defined-type (position 62:9 62:10) C (position 62:9 62:10)))) (expr
+          (mapping-constructor-expr (position 62:15 62:33)
+            (key-value (position 62:16 62:24)
+              (key (position 62:16 62:17)
+                (literal (position 62:16 62:17) v))
+              (invocation (position 62:19 62:24) lang.xml (position 62:19 62:24) map (position 62:19 62:24) (
+                (invocation (position 62:19 62:24) lang.xml (position 62:19 62:24) elements (position 62:19 62:24) (
+                  (simple-var-ref (position 62:19 62:20) x (position 62:19 62:20))
+                  (literal (position 62:19 62:24) <nil>)))
+                (lambda (position 62:19 62:24)
+                  (function (position 62:19 62:24) $xmlStep$main$0 (position 62:19 62:24) (
+                    (variable (position 62:19 62:24) $xmlStepItem (position 62:19 62:24))) ()
+                    (expr-function-body (position 62:19 62:24)
+                      (xml-filter-expression (position 62:20 62:24)
+                        (invocation (position 62:19 62:24) lang.xml (position 62:19 62:24) getChildren (position 62:19 62:24) (
+                          (simple-var-ref (position 62:19 62:24) $xmlStepItem (position 62:19 62:24))))
+                        (xml-name-pattern-identifier a (position 62:22 62:23)))))))))
+            (key-value (position 62:26 62:32)
+              (key (position 62:26 62:27)
+                (literal (position 62:26 62:27) m))
+              (literal (position 62:29 62:32) 1.5))))))
+      (expression-stmt (position 63:5 63:25)
+        (invocation (position 63:5 63:24) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (invocation (position 63:16 63:23) kind (position 63:16 63:20) (
+            (simple-var-ref (position 63:21 63:22) m (position 63:21 63:22)))))))
+      (expression-stmt (position 64:5 64:19)
+        (invocation (position 64:5 64:18) io (position 64:5 64:7) println (position 64:8 64:15) (
+          (simple-var-ref (position 64:16 64:17) m (position 64:16 64:17)))))
+      (var-def (position 65:5 65:63)
+        (variable (position 65:5 65:63) l (position 65:43 65:44) (type
+          (union-type (position 65:5 65:42)
+            (union-type (position 65:5 65:29)
+              (tuple-type (position 65:5 65:15)
+                (member (position 65:6 65:9)
+                  (value-type (position 65:6 65:9) xml))
+                (member (position 65:11 65:14)
+                  (value-type (position 65:11 65:14) int)))
+              (tuple-type (position 65:16 65:29)
+                (member (position 65:17 65:20)
+                  (value-type (position 65:17 65:20) xml))
+                (member (position 65:22 65:28)
+                  (value-type (position 65:22 65:28) string))))
+            (tuple-type (position 65:30 65:42)
+              (member (position 65:31 65:34)
+                (value-type (position 65:31 65:34) xml))
+              (member (position 65:36 65:41)
+                (value-type (position 65:36 65:41) float))))) (expr
+          (list-constructor-expr (position 65:47 65:62)
+            (invocation (position 65:48 65:56) lang.xml (position 65:48 65:56) map (position 65:48 65:56) (
+              (invocation (position 65:48 65:56) lang.xml (position 65:48 65:56) elements (position 65:48 65:56) (
+                (simple-var-ref (position 65:48 65:49) x (position 65:48 65:49))
+                (literal (position 65:48 65:56) <nil>)))
+              (lambda (position 65:48 65:56)
+                (function (position 65:48 65:56) $xmlStep$main$1 (position 65:48 65:56) (
+                  (variable (position 65:48 65:56) $xmlStepItem (position 65:48 65:56))) ()
+                  (expr-function-body (position 65:48 65:56)
+                    (invocation (position 65:53 65:56) lang.xml (position 65:53 65:56) $stepIndex (position 65:53 65:56) (
+                      (xml-filter-expression (position 65:49 65:53)
+                        (invocation (position 65:48 65:56) lang.xml (position 65:48 65:56) getChildren (position 65:48 65:56) (
+                          (simple-var-ref (position 65:48 65:56) $xmlStepItem (position 65:48 65:56))))
+                        (xml-name-pattern-identifier a (position 65:51 65:52)))
+                      (literal (position 65:54 65:55) 1))))))))
+            (literal (position 65:58 65:61) s)))))
+      (expression-stmt (position 66:5 66:25)
+        (invocation (position 66:5 66:24) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (invocation (position 66:16 66:23) kind (position 66:16 66:20) (
+            (simple-var-ref (position 66:21 66:22) l (position 66:21 66:22)))))))
+      (expression-stmt (position 67:5 67:19)
+        (invocation (position 67:5 67:18) io (position 67:5 67:7) println (position 67:8 67:15) (
+          (simple-var-ref (position 67:16 67:17) l (position 67:16 67:17)))))
+      (var-def (position 68:5 68:66)
+        (variable (position 68:5 68:66) mapped (position 68:30 68:36) (type
+          (union-type (position 68:5 68:29)
+            (tuple-type (position 68:5 68:15)
+              (member (position 68:6 68:9)
+                (value-type (position 68:6 68:9) xml))
+              (member (position 68:11 68:14)
+                (value-type (position 68:11 68:14) int)))
+            (tuple-type (position 68:16 68:29)
+              (member (position 68:17 68:20)
+                (value-type (position 68:17 68:20) xml))
+              (member (position 68:22 68:28)
+                (value-type (position 68:22 68:28) string))))) (expr
+          (list-constructor-expr (position 68:39 68:65)
+            (invocation (position 68:40 68:61) lang.xml (position 68:40 68:61) map (position 68:40 68:61) (
+              (invocation (position 68:40 68:61) lang.xml (position 68:40 68:61) elements (position 68:40 68:61) (
+                (simple-var-ref (position 68:40 68:41) x (position 68:40 68:41))
+                (literal (position 68:40 68:61) <nil>)))
+              (lambda (position 68:40 68:61)
+                (function (position 68:40 68:61) $xmlStep$main$2 (position 68:40 68:61) (
+                  (variable (position 68:40 68:61) $xmlStepItem (position 68:40 68:61))) ()
+                  (expr-function-body (position 68:40 68:61)
+                    (invocation (position 68:45 68:61) lang.xml (position 68:45 68:61) map (position 68:46 68:49) (
+                      (xml-filter-expression (position 68:41 68:45)
+                        (invocation (position 68:40 68:61) lang.xml (position 68:40 68:61) getChildren (position 68:40 68:61) (
+                          (simple-var-ref (position 68:40 68:61) $xmlStepItem (position 68:40 68:61))))
+                        (xml-name-pattern-identifier a (position 68:43 68:44)))
+                      (lambda (position 68:50 68:60)
+                        (function (position 68:50 68:60) $anonFunc$_0 (position <built-in>) (
+                          (variable (position 68:50 68:51) e (position 68:50 68:51))) ()
+                          (expr-function-body (position 68:55 68:60)
+                            (invocation (position 68:55 68:60) lang.xml (position 68:55 68:60) map (position 68:55 68:60) (
+                              (invocation (position 68:55 68:60) lang.xml (position 68:55 68:60) elements (position 68:55 68:60) (
+                                (simple-var-ref (position 68:55 68:56) e (position 68:55 68:56))
+                                (literal (position 68:55 68:60) <nil>)))
+                              (lambda (position 68:55 68:60)
+                                (function (position 68:55 68:60) $xmlStep$$anonFunc$_0$0 (position 68:55 68:60) (
+                                  (variable (position 68:55 68:60) $xmlStepItem (position 68:55 68:60))) ()
+                                  (expr-function-body (position 68:55 68:60)
+                                    (xml-filter-expression (position 68:56 68:60)
+                                      (invocation (position 68:55 68:60) lang.xml (position 68:55 68:60) getChildren (position 68:55 68:60) (
+                                        (simple-var-ref (position 68:55 68:60) $xmlStepItem (position 68:55 68:60))))
+                                      (xml-name-pattern-identifier b (position 68:58 68:59))))))))))))))))))
+            (literal (position 68:63 68:64) 1)))))
+      (expression-stmt (position 69:5 69:30)
+        (invocation (position 69:5 69:29) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (invocation (position 69:16 69:28) kind (position 69:16 69:20) (
+            (simple-var-ref (position 69:21 69:27) mapped (position 69:21 69:27)))))))
+      (expression-stmt (position 70:5 70:24)
+        (invocation (position 70:5 70:23) io (position 70:5 70:7) println (position 70:8 70:15) (
+          (simple-var-ref (position 70:16 70:22) mapped (position 70:16 70:22)))))
+      (var-def (position 71:5 72:84)
+        (variable (position 71:5 72:84) nested (position 71:83 71:89) (type
+          (union-type (position 71:5 71:82)
+            (tuple-type (position 71:5 71:46)
+              (member (position 71:6 71:40)
+                (function-type (position 71:6 71:40) (
+                  (function-type-param (position 71:16 71:22)
+                    (value-type (position 71:16 71:22) string))) (
+                  (array-type (position 71:32 71:40)
+                    (value-type (position 71:32 71:38) string) dimensions: 1 ([])))))
+              (member (position 71:42 71:45)
+                (value-type (position 71:42 71:45) int)))
+            (tuple-type (position 71:47 71:82)
+              (member (position 71:48 71:76)
+                (function-type (position 71:48 71:76) (
+                  (function-type-param (position 71:58 71:61)
+                    (value-type (position 71:58 71:61) xml))) (
+                  (array-type (position 71:71 71:76)
+                    (value-type (position 71:71 71:74) xml) dimensions: 1 ([])))))
+              (member (position 71:78 71:81)
+                (value-type (position 71:78 71:81) int))))) (expr
+          (list-constructor-expr (position 72:9 72:83)
+            (lambda (position 72:10 72:79)
+              (function (position 72:10 72:79) $anonFunc$_1 (position <built-in>) (
+                (variable (position 72:10 72:11) s (position 72:10 72:11))) ()
+                (expr-function-body (position 72:15 72:79)
+                  (list-constructor-expr (position 72:15 72:79)
+                    (invocation (position 72:16 72:37) lang.xml (position 72:16 72:37) map (position 72:16 72:37) (
+                      (invocation (position 72:16 72:37) lang.xml (position 72:16 72:37) elements (position 72:16 72:37) (
+                        (simple-var-ref (position 72:16 72:17) s (position 72:16 72:17))
+                        (literal (position 72:16 72:37) <nil>)))
+                      (lambda (position 72:16 72:37)
+                        (function (position 72:16 72:37) $xmlStep$$anonFunc$_1$0 (position 72:16 72:37) (
+                          (variable (position 72:16 72:37) $xmlStepItem (position 72:16 72:37))) ()
+                          (expr-function-body (position 72:16 72:37)
+                            (invocation (position 72:21 72:37) lang.xml (position 72:21 72:37) map (position 72:22 72:25) (
+                              (xml-filter-expression (position 72:17 72:21)
+                                (invocation (position 72:16 72:37) lang.xml (position 72:16 72:37) getChildren (position 72:16 72:37) (
+                                  (simple-var-ref (position 72:16 72:37) $xmlStepItem (position 72:16 72:37))))
+                                (xml-name-pattern-identifier a (position 72:19 72:20)))
+                              (lambda (position 72:26 72:36)
+                                (function (position 72:26 72:36) $anonFunc$_2 (position <built-in>) (
+                                  (variable (position 72:26 72:27) e (position 72:26 72:27))) ()
+                                  (expr-function-body (position 72:31 72:36)
+                                    (invocation (position 72:31 72:36) lang.xml (position 72:31 72:36) map (position 72:31 72:36) (
+                                      (invocation (position 72:31 72:36) lang.xml (position 72:31 72:36) elements (position 72:31 72:36) (
+                                        (simple-var-ref (position 72:31 72:32) e (position 72:31 72:32))
+                                        (literal (position 72:31 72:36) <nil>)))
+                                      (lambda (position 72:31 72:36)
+                                        (function (position 72:31 72:36) $xmlStep$$anonFunc$_2$0 (position 72:31 72:36) (
+                                          (variable (position 72:31 72:36) $xmlStepItem (position 72:31 72:36))) ()
+                                          (expr-function-body (position 72:31 72:36)
+                                            (xml-filter-expression (position 72:32 72:36)
+                                              (invocation (position 72:31 72:36) lang.xml (position 72:31 72:36) getChildren (position 72:31 72:36) (
+                                                (simple-var-ref (position 72:31 72:36) $xmlStepItem (position 72:31 72:36))))
+                                              (xml-name-pattern-identifier b (position 72:34 72:35))))))))))))))))))
+                    (invocation (position 72:39 72:78) lang.xml (position 72:39 72:78) map (position 72:39 72:78) (
+                      (invocation (position 72:39 72:78) lang.xml (position 72:39 72:78) elements (position 72:39 72:78) (
+                        (simple-var-ref (position 72:39 72:40) s (position 72:39 72:40))
+                        (literal (position 72:39 72:78) <nil>)))
+                      (lambda (position 72:39 72:78)
+                        (function (position 72:39 72:78) $xmlStep$$anonFunc$_1$1 (position 72:39 72:78) (
+                          (variable (position 72:39 72:78) $xmlStepItem (position 72:39 72:78))) ()
+                          (expr-function-body (position 72:39 72:78)
+                            (invocation (position 72:44 72:78) lang.xml (position 72:44 72:78) filter (position 72:45 72:51) (
+                              (xml-filter-expression (position 72:40 72:44)
+                                (invocation (position 72:39 72:78) lang.xml (position 72:39 72:78) getChildren (position 72:39 72:78) (
+                                  (simple-var-ref (position 72:39 72:78) $xmlStepItem (position 72:39 72:78))))
+                                (xml-name-pattern-identifier a (position 72:42 72:43)))
+                              (lambda (position 72:52 72:77)
+                                (function (position 72:52 72:77) $anonFunc$_3 (position <built-in>) (
+                                  (variable (position 72:52 72:53) e (position 72:52 72:53))) ()
+                                  (expr-function-body (position 72:57 72:77)
+                                    (binary-expr (position 72:57 72:77) >
+                                      (invocation (position 72:57 72:73) lang.xml (position 72:57 72:73) length (position 72:65 72:71) (
+                                        (group-expr (position 72:57 72:64)
+                                          (invocation (position 72:58 72:63) lang.xml (position 72:58 72:63) map (position 72:58 72:63) (
+                                            (invocation (position 72:58 72:63) lang.xml (position 72:58 72:63) elements (position 72:58 72:63) (
+                                              (simple-var-ref (position 72:58 72:59) e (position 72:58 72:59))
+                                              (literal (position 72:58 72:63) <nil>)))
+                                            (lambda (position 72:58 72:63)
+                                              (function (position 72:58 72:63) $xmlStep$$anonFunc$_3$0 (position 72:58 72:63) (
+                                                (variable (position 72:58 72:63) $xmlStepItem (position 72:58 72:63))) ()
+                                                (expr-function-body (position 72:58 72:63)
+                                                  (xml-filter-expression (position 72:59 72:63)
+                                                    (invocation (position 72:58 72:63) lang.xml (position 72:58 72:63) getChildren (position 72:58 72:63) (
+                                                      (simple-var-ref (position 72:58 72:63) $xmlStepItem (position 72:58 72:63))))
+                                                    (xml-name-pattern-identifier b (position 72:61 72:62)))))))))))
+                                      (literal (position 72:76 72:77) 0))))))))))))))))
+            (literal (position 72:81 72:82) 1)))))
+      (expression-stmt (position 73:5 73:30)
+        (invocation (position 73:5 73:29) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (invocation (position 73:16 73:28) kind (position 73:16 73:20) (
+            (simple-var-ref (position 73:21 73:27) nested (position 73:21 73:27)))))))
+      (if (position 74:5 77:6)
+        (type-test-expr is (position 74:8 74:53)
+          (simple-var-ref (position 74:8 74:14) nested (position 74:8 74:14))
+          (tuple-type (position 74:18 74:53)
+            (member (position 74:19 74:47)
+              (function-type (position 74:19 74:47) (
+                (function-type-param (position 74:29 74:32)
+                  (value-type (position 74:29 74:32) xml))) (
+                (array-type (position 74:42 74:47)
+                  (value-type (position 74:42 74:45) xml) dimensions: 1 ([])))))
+            (member (position 74:49 74:52)
+              (value-type (position 74:49 74:52) int))))
+        (block-stmt (position 74:54 77:6)
+          (var-def (position 75:9 75:27)
+            (variable (position 75:9 75:27) f (position 75:13 75:14) (expr
+              (index-based-access (position 75:17 75:26)
+                (simple-var-ref (position 75:17 75:23) nested (position 75:17 75:23))
+                (literal (position 75:24 75:25) 0)))))
+          (expression-stmt (position 76:9 76:26)
+            (invocation (position 76:9 76:25) io (position 76:9 76:11) println (position 76:12 76:19) (
+              (invocation (position 76:20 76:24) f (position 76:20 76:21) (
+                (simple-var-ref (position 76:22 76:23) x (position 76:22 76:23)))))))) ())
+      (block-stmt (position 78:5 84:2)
+        (var-def (position 78:5 78:120)
+          (variable (position 78:5 78:120) pair (position 78:89 78:93) (type
+            (union-type (position 78:5 78:88)
+              (tuple-type (position 78:5 78:49)
+                (member (position 78:6 78:43)
+                  (function-type (position 78:6 78:43) (
+                    (function-type-param (position 78:16 78:22)
+                      (value-type (position 78:16 78:22) string))
+                    (function-type-param (position 78:24 78:27)
+                      (value-type (position 78:24 78:27) int))) (
+                    (value-type (position 78:37 78:43) string))))
+                (member (position 78:45 78:48)
+                  (value-type (position 78:45 78:48) int)))
+              (tuple-type (position 78:50 78:88)
+                (member (position 78:51 78:82)
+                  (function-type (position 78:51 78:82) (
+                    (function-type-param (position 78:61 78:64)
+                      (value-type (position 78:61 78:64) xml))
+                    (function-type-param (position 78:66 78:69)
+                      (value-type (position 78:66 78:69) int))) (
+                    (value-type (position 78:79 78:82) xml))))
+                (member (position 78:84 78:87)
+                  (value-type (position 78:84 78:87) int))))) (expr
+            (list-constructor-expr (position 78:96 78:119)
+              (lambda (position 78:97 78:115)
+                (function (position 78:97 78:115) $anonFunc$_4 (position <built-in>) (
+                  (variable (position 78:98 78:99) s (position 78:98 78:99))
+                  (variable (position 78:101 78:102) i (position 78:101 78:102))) ()
+                  (expr-function-body (position 78:107 78:115)
+                    (invocation (position 78:107 78:115) lang.xml (position 78:107 78:115) map (position 78:107 78:115) (
+                      (invocation (position 78:107 78:115) lang.xml (position 78:107 78:115) elements (position 78:107 78:115) (
+                        (simple-var-ref (position 78:107 78:108) s (position 78:107 78:108))
+                        (literal (position 78:107 78:115) <nil>)))
+                      (lambda (position 78:107 78:115)
+                        (function (position 78:107 78:115) $xmlStep$$anonFunc$_4$0 (position 78:107 78:115) (
+                          (variable (position 78:107 78:115) $xmlStepItem (position 78:107 78:115))) ()
+                          (expr-function-body (position 78:107 78:115)
+                            (invocation (position 78:112 78:115) lang.xml (position 78:112 78:115) $stepIndex (position 78:112 78:115) (
+                              (xml-filter-expression (position 78:108 78:112)
+                                (invocation (position 78:107 78:115) lang.xml (position 78:107 78:115) getChildren (position 78:107 78:115) (
+                                  (simple-var-ref (position 78:107 78:115) $xmlStepItem (position 78:107 78:115))))
+                                (xml-name-pattern-identifier a (position 78:110 78:111)))
+                              (simple-var-ref (position 78:113 78:114) i (position 78:113 78:114))))))))))))
+              (literal (position 78:117 78:118) 1)))))
+        (expression-stmt (position 79:5 79:28)
+          (invocation (position 79:5 79:27) io (position 79:5 79:7) println (position 79:8 79:15) (
+            (invocation (position 79:16 79:26) kind (position 79:16 79:20) (
+              (simple-var-ref (position 79:21 79:25) pair (position 79:21 79:25)))))))
+        (if (position 80:5 83:6)
+          (type-test-expr is (position 80:8 80:54)
+            (simple-var-ref (position 80:8 80:12) pair (position 80:8 80:12))
+            (tuple-type (position 80:16 80:54)
+              (member (position 80:17 80:48)
+                (function-type (position 80:17 80:48) (
+                  (function-type-param (position 80:27 80:30)
+                    (value-type (position 80:27 80:30) xml))
+                  (function-type-param (position 80:32 80:35)
+                    (value-type (position 80:32 80:35) int))) (
+                  (value-type (position 80:45 80:48) xml))))
+              (member (position 80:50 80:53)
+                (value-type (position 80:50 80:53) int))))
+          (block-stmt (position 80:55 83:6)
+            (var-def (position 81:9 81:25)
+              (variable (position 81:9 81:25) g (position 81:13 81:14) (expr
+                (index-based-access (position 81:17 81:24)
+                  (simple-var-ref (position 81:17 81:21) pair (position 81:17 81:21))
+                  (literal (position 81:22 81:23) 0)))))
+            (expression-stmt (position 82:9 82:29)
+              (invocation (position 82:9 82:28) io (position 82:9 82:11) println (position 82:12 82:19) (
+                (invocation (position 82:20 82:27) g (position 82:20 82:21) (
+                  (simple-var-ref (position 82:22 82:23) x (position 82:22 82:23))
+                  (literal (position 82:25 82:26) 1))))))) ())
+        (block-stmt (position 80:5 84:2))))))

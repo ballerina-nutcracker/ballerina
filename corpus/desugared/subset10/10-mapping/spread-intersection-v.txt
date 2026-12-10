@@ -1,95 +1,99 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition IntOptX
-    (record-type
-      (field x optional
-        (value-type int))))
-  (type-definition StringOptX
-    (record-type
-      (field x optional
-        (value-type string))))
-  (type-definition OpenInt
-    (record-type
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) IntOptX (position 19:6 19:13)
+    (record-type (position 19:14 21:3)
+      (field (position 20:5 20:12) x optional
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:4) StringOptX (position 23:6 23:16)
+    (record-type (position 23:17 25:3)
+      (field (position 24:5 24:15) x optional
+        (value-type (position 24:5 24:11) string))))
+  (type-definition (position 27:1 29:4) OpenInt (position 27:6 27:13)
+    (record-type (position 27:14 29:3)
       (rest
-        (value-type int))))
-  (type-definition HasY
-    (record-type
-      (field y
-        (value-type int))
+        (value-type (position 28:5 28:8) int))))
+  (type-definition (position 31:1 34:4) HasY (position 31:6 31:10)
+    (record-type (position 31:11 34:3)
+      (field (position 32:5 32:11) y
+        (value-type (position 32:5 32:8) int))
       (rest
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable noX (type
-          (intersection-type
-            (user-defined-type IntOptX)
-            (user-defined-type StringOptX))) (expr
-          (mapping-constructor-expr))))
-      (var-def
-        (variable a (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (mapping-spread-field
-              (simple-var-ref noX))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref a)
-            (record-type
-              (field x
-                (value-type int)))))))
-      (var-def
-        (variable restProvided (type
-          (intersection-type
-            (user-defined-type OpenInt)
-            (user-defined-type HasY))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (var-def
-        (variable b (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref restProvided))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref b)
-            (record-type
-              (field y
-                (value-type int))
+        (value-type (position 33:5 33:8) int))))
+  (function (position 36:1 51:2) main (position 36:17 36:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 36:24 51:2)
+      (var-def (position 37:5 37:35)
+        (variable (position 37:5 37:35) noX (position 37:26 37:29) (type
+          (intersection-type (position 37:5 37:25)
+            (user-defined-type (position 37:5 37:12) IntOptX (position 37:5 37:12))
+            (user-defined-type (position 37:15 37:25) StringOptX (position 37:15 37:25)))) (expr
+          (mapping-constructor-expr (position 37:32 37:34)))))
+      (var-def (position 38:5 38:28)
+        (variable (position 38:5 38:28) a (position 38:9 38:10) (expr
+          (mapping-constructor-expr (position 38:13 38:27)
+            (key-value (position 38:14 38:18)
+              (key (position 38:14 38:15)
+                (literal (position 38:14 38:15) x))
+              (literal (position 38:17 38:18) 1))
+            (mapping-spread-field (position 38:20 38:26)
+              (simple-var-ref (position 38:23 38:26) noX (position 38:23 38:26)))))))
+      (expression-stmt (position 39:5 39:19)
+        (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:17) a (position 39:16 39:17)))))
+      (expression-stmt (position 40:5 40:42)
+        (invocation (position 40:5 40:41) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (type-test-expr is (position 40:16 40:40)
+            (simple-var-ref (position 40:16 40:17) a (position 40:16 40:17))
+            (record-type (position 40:21 40:40)
+              (field (position 40:31 40:37) x
+                (value-type (position 40:31 40:34) int)))))))
+      (var-def (position 42:5 42:42)
+        (variable (position 42:5 42:42) restProvided (position 42:20 42:32) (type
+          (intersection-type (position 42:5 42:19)
+            (user-defined-type (position 42:5 42:12) OpenInt (position 42:5 42:12))
+            (user-defined-type (position 42:15 42:19) HasY (position 42:15 42:19)))) (expr
+          (mapping-constructor-expr (position 42:35 42:41)
+            (key-value (position 42:36 42:40)
+              (key (position 42:36 42:37)
+                (literal (position 42:36 42:37) y))
+              (literal (position 42:39 42:40) 2))))))
+      (var-def (position 43:5 43:31)
+        (variable (position 43:5 43:31) b (position 43:9 43:10) (expr
+          (mapping-constructor-expr (position 43:13 43:30)
+            (mapping-spread-field (position 43:14 43:29)
+              (simple-var-ref (position 43:17 43:29) restProvided (position 43:17 43:29)))))))
+      (expression-stmt (position 44:5 44:19)
+        (invocation (position 44:5 44:18) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:17) b (position 44:16 44:17)))))
+      (expression-stmt (position 45:5 45:50)
+        (invocation (position 45:5 45:49) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (type-test-expr is (position 45:16 45:48)
+            (simple-var-ref (position 45:16 45:17) b (position 45:16 45:17))
+            (record-type (position 45:21 45:48)
+              (field (position 45:31 45:37) y
+                (value-type (position 45:31 45:34) int))
               (rest
-                (value-type int)))))))
-      (var-def
-        (variable intOnly (type
-          (user-defined-type IntOptX)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 3))))))
-      (var-def
-        (variable c (expr
-          (mapping-constructor-expr
-            (mapping-spread-field
-              (simple-var-ref intOnly))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref c)
-            (record-type
-              (field x optional
-                (value-type int)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref c)))))))
+                (value-type (position 45:38 45:41) int)))))))
+      (var-def (position 47:5 47:30)
+        (variable (position 47:5 47:30) intOnly (position 47:13 47:20) (type
+          (user-defined-type (position 47:5 47:12) IntOptX (position 47:5 47:12))) (expr
+          (mapping-constructor-expr (position 47:23 47:29)
+            (key-value (position 47:24 47:28)
+              (key (position 47:24 47:25)
+                (literal (position 47:24 47:25) x))
+              (literal (position 47:27 47:28) 3))))))
+      (var-def (position 48:5 48:26)
+        (variable (position 48:5 48:26) c (position 48:9 48:10) (expr
+          (mapping-constructor-expr (position 48:13 48:25)
+            (mapping-spread-field (position 48:14 48:24)
+              (simple-var-ref (position 48:17 48:24) intOnly (position 48:17 48:24)))))))
+      (expression-stmt (position 49:5 49:43)
+        (invocation (position 49:5 49:42) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (type-test-expr is (position 49:16 49:41)
+            (simple-var-ref (position 49:16 49:17) c (position 49:16 49:17))
+            (record-type (position 49:21 49:41)
+              (field (position 49:31 49:38) x optional
+                (value-type (position 49:31 49:34) int)))))))
+      (expression-stmt (position 50:5 50:19)
+        (invocation (position 50:5 50:18) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:17) c (position 50:16 50:17))))))))

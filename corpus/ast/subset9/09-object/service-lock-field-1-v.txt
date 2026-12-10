@@ -1,145 +1,155 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition CounterService
-    (object-type isolated service
-      (method-decl get () (
-        (value-type int)))
-      (method-decl inc () (
-        (value-type null)))))
-  (class-definition SimpleListener
-    (variable s (type
-      (union-type
-        (user-defined-type CounterService)
-        (value-type null))) (expr
-      (literal <nil>)))
-    (function attach (
-      (variable svc (type
-        (user-defined-type CounterService)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (assignment
-          (field-based-access s
-            (simple-var-ref self))
-          (simple-var-ref svc))))
-    (function detach (
-      (variable svc (type
-        (user-defined-type CounterService)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (assignment
-          (field-based-access s
-            (simple-var-ref self))
-          (literal <nil>))))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable svc (expr
-            (field-based-access s
-              (simple-var-ref self)))))
-        (if
-          (binary-expr ==
-            (simple-var-ref svc)
-            (literal <nil>))
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal no service))))) ())
-        (block-stmt
-          (return
-            (invocation get expr:
-              (simple-var-ref svc) ())))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function inc () (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable svc (expr
-            (field-based-access s
-              (simple-var-ref self)))))
-        (if
-          (binary-expr ==
-            (simple-var-ref svc)
-            (literal <nil>))
-          (block-stmt
-            (panic
-              (error-constructor-expr (
-                (literal no service))))) ())
-        (block-stmt
-          (expression-stmt
-            (invocation inc expr:
-              (simple-var-ref svc) ())))))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (variable l (type
-    (user-defined-type SimpleListener)) (expr
-    (new ())))
-  (service isolated
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) CounterService (position 19:13 19:27)
+    (object-type (position 19:28 22:2) isolated service
+      (method-decl (position 21:5 21:41) get () (
+        (value-type (position 21:37 21:40) int)))
+      (method-decl (position 20:5 20:29) inc () (
+        (value-type (position <built-in>) null)))))
+  (class-definition (position 24:1 62:2) SimpleListener (position 24:7 24:21)
+    (variable (position 25:5 25:36) s (position 25:29 25:30) (type
+      (union-type (position 25:13 25:28)
+        (user-defined-type (position 25:13 25:27) CounterService (position 25:13 25:27))
+        (value-type (position 25:27 25:28) null))) (expr
+      (literal (position 25:33 25:35) <nil>)))
+    (function (position 27:5 31:6) attach (position 27:21 27:27) (
+      (variable (position 27:28 27:46) svc (position 27:43 27:46) (type
+        (user-defined-type (position 27:28 27:42) CounterService (position 27:28 27:42))))
+      (variable (position 27:48 27:67) attachPoint (position 27:51 27:62) (type
+        (value-type (position 27:48 27:50) null)) (expr
+        (literal (position 27:65 27:67) <nil>)))) (
+      (return-type-desc (position 27:77 27:79)
+        (value-type (position 27:77 27:79) null)))
+      (block-function-body (position 27:80 31:6)
+        (var-def (position 28:9 28:21)
+          (variable (position 28:9 28:21) _ (position 28:13 28:14) (expr
+            (simple-var-ref (position 28:17 28:20) svc (position 28:17 28:20)))))
+        (var-def (position 29:9 29:29)
+          (variable (position 29:9 29:29) _ (position 29:13 29:14) (expr
+            (simple-var-ref (position 29:17 29:28) attachPoint (position 29:17 29:28)))))
+        (assignment (position 30:9 30:22)
+          (field-based-access (position 30:9 30:15) s (position 30:14 30:15)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+          (simple-var-ref (position 30:18 30:21) svc (position 30:18 30:21)))))
+    (function (position 33:5 36:6) detach (position 33:21 33:27) (
+      (variable (position 33:28 33:46) svc (position 33:43 33:46) (type
+        (user-defined-type (position 33:28 33:42) CounterService (position 33:28 33:42))))) (
+      (return-type-desc (position 33:56 33:62)
+        (union-type (position 33:56 33:62)
+          (error-type (position 33:56 33:61))
+          (value-type (position 33:61 33:62) null))))
+      (block-function-body (position 33:63 36:6)
+        (var-def (position 34:9 34:21)
+          (variable (position 34:9 34:21) _ (position 34:13 34:14) (expr
+            (simple-var-ref (position 34:17 34:20) svc (position 34:17 34:20)))))
+        (assignment (position 35:9 35:21)
+          (field-based-access (position 35:9 35:15) s (position 35:14 35:15)
+            (simple-var-ref (position 35:9 35:13) self (position 35:9 35:13)))
+          (literal (position 35:18 35:20) <nil>))))
+    (function (position 55:5 61:6) get (position 55:14 55:17) () (
+      (return-type-desc (position 55:28 55:31)
+        (value-type (position 55:28 55:31) int)))
+      (block-function-body (position 55:32 61:6)
+        (var-def (position 56:9 56:26)
+          (variable (position 56:9 56:26) svc (position 56:13 56:16) (expr
+            (field-based-access (position 56:19 56:25) s (position 56:24 56:25)
+              (simple-var-ref (position 56:19 56:23) self (position 56:19 56:23))))))
+        (if (position 57:9 59:10)
+          (binary-expr (position 57:12 57:21) ==
+            (simple-var-ref (position 57:12 57:15) svc (position 57:12 57:15))
+            (literal (position 57:19 57:21) <nil>))
+          (block-stmt (position 57:22 59:10)
+            (panic (position 58:13 58:39)
+              (error-constructor-expr (position 58:19 58:38) (
+                (literal (position 58:25 58:37) no service))))) ())
+        (block-stmt (position 60:9 61:6)
+          (return (position 60:9 60:26)
+            (invocation (position 60:16 60:25) get (position 60:20 60:23) expr:
+              (simple-var-ref (position 60:16 60:19) svc (position 60:16 60:19)) ())))))
+    (function (position 41:5 42:6) gracefulStop (position 41:21 41:33) () (
+      (return-type-desc (position 41:44 41:50)
+        (union-type (position 41:44 41:50)
+          (error-type (position 41:44 41:49))
+          (value-type (position 41:49 41:50) null))))
+      (block-function-body (position 41:51 42:6)))
+    (function (position 44:5 45:6) immediateStop (position 44:21 44:34) () (
+      (return-type-desc (position 44:45 44:51)
+        (union-type (position 44:45 44:51)
+          (error-type (position 44:45 44:50))
+          (value-type (position 44:50 44:51) null))))
+      (block-function-body (position 44:52 45:6)))
+    (function (position 47:5 53:6) inc (position 47:14 47:17) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 47:20 53:6)
+        (var-def (position 48:9 48:26)
+          (variable (position 48:9 48:26) svc (position 48:13 48:16) (expr
+            (field-based-access (position 48:19 48:25) s (position 48:24 48:25)
+              (simple-var-ref (position 48:19 48:23) self (position 48:19 48:23))))))
+        (if (position 49:9 51:10)
+          (binary-expr (position 49:12 49:21) ==
+            (simple-var-ref (position 49:12 49:15) svc (position 49:12 49:15))
+            (literal (position 49:19 49:21) <nil>))
+          (block-stmt (position 49:22 51:10)
+            (panic (position 50:13 50:39)
+              (error-constructor-expr (position 50:19 50:38) (
+                (literal (position 50:25 50:37) no service))))) ())
+        (block-stmt (position 52:9 53:6)
+          (expression-stmt (position 52:9 52:19)
+            (invocation (position 52:9 52:18) inc (position 52:13 52:16) expr:
+              (simple-var-ref (position 52:9 52:12) svc (position 52:9 52:12)) ())))))
+    (function (position 38:5 39:6) start (position 38:21 38:27) () (
+      (return-type-desc (position 38:38 38:44)
+        (union-type (position 38:38 38:44)
+          (error-type (position 38:38 38:43))
+          (value-type (position 38:43 38:44) null))))
+      (block-function-body (position 38:45 39:6))))
+  (variable (position 64:1 64:36) l (position 64:25 64:26) (type
+    (user-defined-type (position 64:10 64:24) SimpleListener (position 64:10 64:24))) (expr
+    (new (position 64:29 64:35) ())))
+  (service (position 66:1 80:2) isolated
     (on
-    (simple-var-ref l))
-    (variable count (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function get () (
-      (value-type int))
-      (block-function-body
-        (lock
-          (block-stmt
-            (return
-              (field-based-access count
-                (simple-var-ref self)))))))
-    (function inc () (
-      (value-type null))
-      (block-function-body
-        (lock
-          (block-stmt
-            (assignment
-              (field-based-access count
-                (simple-var-ref self))
-              (binary-expr +
-                (field-based-access count
-                  (simple-var-ref self))
-                (literal 1))))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation inc expr:
-          (simple-var-ref l) ()))
-      (expression-stmt
-        (invocation inc expr:
-          (simple-var-ref l) ()))
-      (expression-stmt
-        (invocation inc expr:
-          (simple-var-ref l) ()))
-      (expression-stmt
-        (invocation io println (
-          (invocation get expr:
-            (simple-var-ref l) ())))))))
+    (simple-var-ref (position 66:21 66:22) l (position 66:21 66:22)))
+    (variable (position 67:5 67:27) count (position 67:17 67:22) (type
+      (value-type (position 67:13 67:16) int)) (expr
+      (literal (position 67:25 67:26) 0)))
+    (function (position 75:5 79:6) get (position 75:23 75:26) () (
+      (return-type-desc (position 75:37 75:40)
+        (value-type (position 75:37 75:40) int)))
+      (block-function-body (position 75:41 79:6)
+        (lock (position 76:9 78:10)
+          (block-stmt (position 76:14 78:10)
+            (return (position 77:13 77:31)
+              (field-based-access (position 77:20 77:30) count (position 77:25 77:30)
+                (simple-var-ref (position 77:20 77:24) self (position 77:20 77:24))))))))
+    (function (position 69:5 73:6) inc (position 69:23 69:26) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 69:29 73:6)
+        (lock (position 70:9 72:10)
+          (block-stmt (position 70:14 72:10)
+            (assignment (position 71:13 71:41)
+              (field-based-access (position 71:13 71:23) count (position 71:18 71:23)
+                (simple-var-ref (position 71:13 71:17) self (position 71:13 71:17)))
+              (binary-expr (position 71:26 71:40) +
+                (field-based-access (position 71:26 71:36) count (position 71:31 71:36)
+                  (simple-var-ref (position 71:26 71:30) self (position 71:26 71:30)))
+                (literal (position 71:39 71:40) 1))))))))
+  (function (position 82:1 87:2) main (position 82:17 82:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 82:24 87:2)
+      (expression-stmt (position 83:5 83:13)
+        (invocation (position 83:5 83:12) inc (position 83:7 83:10) expr:
+          (simple-var-ref (position 83:5 83:6) l (position 83:5 83:6)) ()))
+      (expression-stmt (position 84:5 84:13)
+        (invocation (position 84:5 84:12) inc (position 84:7 84:10) expr:
+          (simple-var-ref (position 84:5 84:6) l (position 84:5 84:6)) ()))
+      (expression-stmt (position 85:5 85:13)
+        (invocation (position 85:5 85:12) inc (position 85:7 85:10) expr:
+          (simple-var-ref (position 85:5 85:6) l (position 85:5 85:6)) ()))
+      (expression-stmt (position 86:5 86:25)
+        (invocation (position 86:5 86:24) io (position 86:5 86:7) println (position 86:8 86:15) (
+          (invocation (position 86:16 86:23) get (position 86:18 86:21) expr:
+            (simple-var-ref (position 86:16 86:17) l (position 86:16 86:17)) ())))))))

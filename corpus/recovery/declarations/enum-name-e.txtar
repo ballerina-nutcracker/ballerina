@@ -18,22 +18,23 @@
 enum { R, B } // @error
 function useMember() returns string { return R; }
 -- ast --
-(package
-  (const R enum-member (
-    (value-type string)) (
-    (literal R)))
-  (const B enum-member (
-    (value-type string)) (
-    (literal B)))
-  (type-definition (bad-identifier) enum
-    (union-type
-      (user-defined-type R)
-      (user-defined-type B)))
-  (function useMember () (
-    (value-type string))
-    (block-function-body
-      (return
-        (simple-var-ref R)))))
+(package (position unknown)
+  (const (position 17:8 17:9) R (position 17:8 17:9) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:8 17:9) R)))
+  (const (position 17:11 17:13) B (position 17:11 17:13) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 17:11 17:13) B)))
+  (type-definition (position 1:1 18:1) (bad-identifier) (position 17:6 17:6) enum
+    (union-type (position 1:1 18:1)
+      (user-defined-type (position 17:8 17:9) R (position 17:8 17:9))
+      (user-defined-type (position 17:11 17:13) B (position 17:11 17:13))))
+  (function (position 18:1 19:1) useMember (position 18:10 18:19) () (
+    (return-type-desc (position 18:30 18:37)
+      (value-type (position 18:30 18:37) string)))
+    (block-function-body (position 18:37 19:1)
+      (return (position 18:39 18:49)
+        (simple-var-ref (position 18:46 18:47) R (position 18:46 18:47))))))
 -- stderr --
 error[SYNTAX_ERROR]: missing identifier
   --> enum-name-e.bal:17:6

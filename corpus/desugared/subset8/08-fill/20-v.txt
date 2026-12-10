@@ -1,29 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (constrained-type
-              (builtin-ref-type map)
-              (value-type int)) dimensions: 1 ([
-            (literal 2)]))) (expr
-          (list-constructor-expr))))
-      (if
-        (type-test-expr is
-          (index-based-access
-            (simple-var-ref a)
-            (literal 0))
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal working))))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref a))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:24)
+        (variable (position 20:5 20:24) a (position 20:17 20:18) (type
+          (array-type (position 20:5 20:16)
+            (constrained-type (position 20:5 20:13)
+              (builtin-ref-type (position 20:5 20:13) map)
+              (value-type (position 20:9 20:12) int)) dimensions: 1 ([
+            (literal (position 20:14 20:15) 2)]))) (expr
+          (list-constructor-expr (position 20:21 20:23)))))
+      (if (position 21:5 23:6)
+        (type-test-expr is (position 21:8 21:24)
+          (index-based-access (position 21:8 21:12)
+            (simple-var-ref (position 21:8 21:9) a (position 21:8 21:9))
+            (literal (position 21:10 21:11) 0))
+          (constrained-type (position 21:16 21:24)
+            (builtin-ref-type (position 21:16 21:24) map)
+            (value-type (position 21:20 21:23) int)))
+        (block-stmt (position 21:25 23:6)
+          (expression-stmt (position 22:9 22:31)
+            (invocation (position 22:9 22:30) io (position 22:9 22:11) println (position 22:12 22:19) (
+              (literal (position 22:20 22:29) working))))) ())
+      (block-stmt (position 24:5 25:2)
+        (expression-stmt (position 24:5 24:19)
+          (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+            (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17)))))))))

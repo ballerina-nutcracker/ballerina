@@ -1,43 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition MR
-    (record-type
-      (field value readonly
-        (value-type int))
-      (field otherValue
-        (value-type int))
-      (field extra optional
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mr (type
-          (user-defined-type MR)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 5))
-            (key-value
-              (literal otherValue)
-              (literal 5))
-            (key-value
-              (literal extra)
-              (literal 7))))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (simple-var-ref mr))))
-      (expression-stmt
-        (invocation io println (
-          (invocation lang.map remove (
-            (simple-var-ref m)
-            (literal extra))))))
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation lang.map remove (
-          (simple-var-ref m)
-          (literal otherValue)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 28:16 28:33) lang (position 28:16 28:33) map (position 28:16 28:33) (as lang.map (position 28:16 28:33)))
+  (type-definition (position 19:1 23:4) MR (position 19:6 19:8)
+    (record-type (position 19:9 23:3)
+      (field (position 20:5 20:24) value readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:20) otherValue
+        (value-type (position 21:5 21:8) int))
+      (field (position 22:5 22:16) extra optional
+        (value-type (position 22:5 22:8) int))))
+  (function (position 25:1 30:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 30:2)
+      (var-def (position 26:5 26:49)
+        (variable (position 26:5 26:49) mr (position 26:8 26:10) (type
+          (user-defined-type (position 26:5 26:7) MR (position 26:5 26:7))) (expr
+          (mapping-constructor-expr (position 26:13 26:48)
+            (key-value (position 26:14 26:22)
+              (key (position 26:14 26:19)
+                (literal (position 26:14 26:19) value))
+              (literal (position 26:21 26:22) 5))
+            (key-value (position 26:24 26:37)
+              (key (position 26:24 26:34)
+                (literal (position 26:24 26:34) otherValue))
+              (literal (position 26:36 26:37) 5))
+            (key-value (position 26:39 26:47)
+              (key (position 26:39 26:44)
+                (literal (position 26:39 26:44) extra))
+              (literal (position 26:46 26:47) 7))))))
+      (var-def (position 27:5 27:21)
+        (variable (position 27:5 27:21) m (position 27:14 27:15) (type
+          (constrained-type (position 27:5 27:13)
+            (builtin-ref-type (position 27:5 27:13) map)
+            (value-type (position 27:9 27:12) int))) (expr
+          (simple-var-ref (position 27:18 27:20) mr (position 27:18 27:20)))))
+      (expression-stmt (position 28:5 28:35)
+        (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:33) lang.map (position 28:16 28:33) remove (position 28:18 28:24) (
+            (simple-var-ref (position 28:16 28:17) m (position 28:16 28:17))
+            (literal (position 28:25 28:32) extra))))))
+      (assignment (position 29:5 29:32)
+        (wildcard-binding-pattern (position 29:5 29:6))
+        (invocation (position 29:9 29:31) lang.map (position 29:9 29:31) remove (position 29:11 29:17) (
+          (simple-var-ref (position 29:9 29:10) m (position 29:9 29:10))
+          (literal (position 29:18 29:30) otherValue)))))))

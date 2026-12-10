@@ -1,88 +1,88 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 1.)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 1.e5)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 00.5)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 00)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal -01.5)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 1e+)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal NaN)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal Infinity)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal 1_000)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (invocation decimal fromString (
-            (literal  1)))
-          (error-type)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal 0))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal +12.30))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal .5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal -.5))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal 1e005))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation decimal fromString (
-          (literal 1.2E-3))))))
+    (expression-stmt (position 21:5 21:51)
+      (invocation (position 21:5 21:50) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (type-test-expr is (position 21:16 21:49)
+          (invocation (position 21:16 21:40) decimal (position 21:16 21:23) fromString (position 21:24 21:34) (
+            (literal (position 21:35 21:39) 1.)))
+          (error-type (position 21:44 21:49))))))
+    (expression-stmt (position 22:5 22:53)
+      (invocation (position 22:5 22:52) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:51)
+          (invocation (position 22:16 22:42) decimal (position 22:16 22:23) fromString (position 22:24 22:34) (
+            (literal (position 22:35 22:41) 1.e5)))
+          (error-type (position 22:46 22:51))))))
+    (expression-stmt (position 23:5 23:53)
+      (invocation (position 23:5 23:52) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-test-expr is (position 23:16 23:51)
+          (invocation (position 23:16 23:42) decimal (position 23:16 23:23) fromString (position 23:24 23:34) (
+            (literal (position 23:35 23:41) 00.5)))
+          (error-type (position 23:46 23:51))))))
+    (expression-stmt (position 24:5 24:51)
+      (invocation (position 24:5 24:50) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:49)
+          (invocation (position 24:16 24:40) decimal (position 24:16 24:23) fromString (position 24:24 24:34) (
+            (literal (position 24:35 24:39) 00)))
+          (error-type (position 24:44 24:49))))))
+    (expression-stmt (position 25:5 25:54)
+      (invocation (position 25:5 25:53) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:52)
+          (invocation (position 25:16 25:43) decimal (position 25:16 25:23) fromString (position 25:24 25:34) (
+            (literal (position 25:35 25:42) -01.5)))
+          (error-type (position 25:47 25:52))))))
+    (expression-stmt (position 26:5 26:52)
+      (invocation (position 26:5 26:51) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:50)
+          (invocation (position 26:16 26:41) decimal (position 26:16 26:23) fromString (position 26:24 26:34) (
+            (literal (position 26:35 26:40) 1e+)))
+          (error-type (position 26:45 26:50))))))
+    (expression-stmt (position 27:5 27:52)
+      (invocation (position 27:5 27:51) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-test-expr is (position 27:16 27:50)
+          (invocation (position 27:16 27:41) decimal (position 27:16 27:23) fromString (position 27:24 27:34) (
+            (literal (position 27:35 27:40) NaN)))
+          (error-type (position 27:45 27:50))))))
+    (expression-stmt (position 28:5 28:57)
+      (invocation (position 28:5 28:56) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (type-test-expr is (position 28:16 28:55)
+          (invocation (position 28:16 28:46) decimal (position 28:16 28:23) fromString (position 28:24 28:34) (
+            (literal (position 28:35 28:45) Infinity)))
+          (error-type (position 28:50 28:55))))))
+    (expression-stmt (position 29:5 29:54)
+      (invocation (position 29:5 29:53) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (type-test-expr is (position 29:16 29:52)
+          (invocation (position 29:16 29:43) decimal (position 29:16 29:23) fromString (position 29:24 29:34) (
+            (literal (position 29:35 29:42) 1_000)))
+          (error-type (position 29:47 29:52))))))
+    (expression-stmt (position 30:5 30:51)
+      (invocation (position 30:5 30:50) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (type-test-expr is (position 30:16 30:49)
+          (invocation (position 30:16 30:40) decimal (position 30:16 30:23) fromString (position 30:24 30:34) (
+            (literal (position 30:35 30:39)  1)))
+          (error-type (position 30:44 30:49))))))
+    (expression-stmt (position 32:5 32:41)
+      (invocation (position 32:5 32:40) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:39) decimal (position 32:16 32:23) fromString (position 32:24 32:34) (
+          (literal (position 32:35 32:38) 0))))))
+    (expression-stmt (position 33:5 33:46)
+      (invocation (position 33:5 33:45) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:44) decimal (position 33:16 33:23) fromString (position 33:24 33:34) (
+          (literal (position 33:35 33:43) +12.30))))))
+    (expression-stmt (position 34:5 34:42)
+      (invocation (position 34:5 34:41) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:40) decimal (position 34:16 34:23) fromString (position 34:24 34:34) (
+          (literal (position 34:35 34:39) .5))))))
+    (expression-stmt (position 35:5 35:43)
+      (invocation (position 35:5 35:42) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:41) decimal (position 35:16 35:23) fromString (position 35:24 35:34) (
+          (literal (position 35:35 35:40) -.5))))))
+    (expression-stmt (position 36:5 36:45)
+      (invocation (position 36:5 36:44) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:43) decimal (position 36:16 36:23) fromString (position 36:24 36:34) (
+          (literal (position 36:35 36:42) 1e005))))))
+    (expression-stmt (position 37:5 37:46)
+      (invocation (position 37:5 37:45) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:44) decimal (position 37:16 37:23) fromString (position 37:24 37:34) (
+          (literal (position 37:35 37:43) 1.2E-3))))))
   )
 )

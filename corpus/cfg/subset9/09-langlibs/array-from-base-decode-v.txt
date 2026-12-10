@@ -1,48 +1,48 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable b64 (type
-        (value-type string)) (expr
-        (literal SGVsbG8=))))
-    (var-def
-      (variable decoded (expr
-        (invocation array fromBase64 (
-          (simple-var-ref b64))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref decoded))))
-    (var-def
-      (variable hex (type
-        (value-type string)) (expr
-        (literal 48656c6c6f))))
-    (var-def
-      (variable decodedHex (expr
-        (invocation array fromBase16 (
-          (simple-var-ref hex))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref decodedHex))))
-    (var-def
-      (variable badB64 (type
-        (value-type string)) (expr
-        (literal SGVsbG8--))))
-    (var-def
-      (variable decodedBad (expr
-        (invocation array fromBase64 (
-          (simple-var-ref badB64))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref decodedBad))))
-    (var-def
-      (variable badHex (type
-        (value-type string)) (expr
-        (literal 48656c6c6f==))))
-    (var-def
-      (variable decodedBadHex (expr
-        (invocation array fromBase16 (
-          (simple-var-ref badHex))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref decodedBadHex))))
+    (var-def (position 4:5 4:29)
+      (variable (position 4:5 4:29) b64 (position 4:12 4:15) (type
+        (value-type (position 4:5 4:11) string)) (expr
+        (literal (position 4:18 4:28) SGVsbG8=))))
+    (var-def (position 5:5 5:41)
+      (variable (position 5:5 5:41) decoded (position 5:9 5:16) (expr
+        (invocation (position 5:19 5:40) array (position 5:19 5:24) fromBase64 (position 5:25 5:35) (
+          (simple-var-ref (position 5:36 5:39) b64 (position 5:36 5:39)))))))
+    (expression-stmt (position 6:5 6:25)
+      (invocation (position 6:5 6:24) io (position 6:5 6:7) println (position 6:8 6:15) (
+        (simple-var-ref (position 6:16 6:23) decoded (position 6:16 6:23)))))
+    (var-def (position 8:5 8:31)
+      (variable (position 8:5 8:31) hex (position 8:12 8:15) (type
+        (value-type (position 8:5 8:11) string)) (expr
+        (literal (position 8:18 8:30) 48656c6c6f))))
+    (var-def (position 9:5 9:44)
+      (variable (position 9:5 9:44) decodedHex (position 9:9 9:19) (expr
+        (invocation (position 9:22 9:43) array (position 9:22 9:27) fromBase16 (position 9:28 9:38) (
+          (simple-var-ref (position 9:39 9:42) hex (position 9:39 9:42)))))))
+    (expression-stmt (position 10:5 10:28)
+      (invocation (position 10:5 10:27) io (position 10:5 10:7) println (position 10:8 10:15) (
+        (simple-var-ref (position 10:16 10:26) decodedHex (position 10:16 10:26)))))
+    (var-def (position 13:5 13:33)
+      (variable (position 13:5 13:33) badB64 (position 13:12 13:18) (type
+        (value-type (position 13:5 13:11) string)) (expr
+        (literal (position 13:21 13:32) SGVsbG8--))))
+    (var-def (position 14:5 14:47)
+      (variable (position 14:5 14:47) decodedBad (position 14:9 14:19) (expr
+        (invocation (position 14:22 14:46) array (position 14:22 14:27) fromBase64 (position 14:28 14:38) (
+          (simple-var-ref (position 14:39 14:45) badB64 (position 14:39 14:45)))))))
+    (expression-stmt (position 15:5 15:28)
+      (invocation (position 15:5 15:27) io (position 15:5 15:7) println (position 15:8 15:15) (
+        (simple-var-ref (position 15:16 15:26) decodedBad (position 15:16 15:26)))))
+    (var-def (position 17:5 17:36)
+      (variable (position 17:5 17:36) badHex (position 17:12 17:18) (type
+        (value-type (position 17:5 17:11) string)) (expr
+        (literal (position 17:21 17:35) 48656c6c6f==))))
+    (var-def (position 18:5 18:50)
+      (variable (position 18:5 18:50) decodedBadHex (position 18:9 18:22) (expr
+        (invocation (position 18:25 18:49) array (position 18:25 18:30) fromBase16 (position 18:31 18:41) (
+          (simple-var-ref (position 18:42 18:48) badHex (position 18:42 18:48)))))))
+    (expression-stmt (position 19:5 19:31)
+      (invocation (position 19:5 19:30) io (position 19:5 19:7) println (position 19:8 19:15) (
+        (simple-var-ref (position 19:16 19:29) decodedBadHex (position 19:16 19:29)))))
   )
 )

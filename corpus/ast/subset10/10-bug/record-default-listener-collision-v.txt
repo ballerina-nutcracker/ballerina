@@ -1,76 +1,83 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition SimpleListener
-    (function init () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (expression-stmt
-          (invocation io println (
-            (literal listener initialized))))
-        (return
-          (literal <nil>))))
-    (function attach (
-      (variable svc (type
-        (object-type service)))
-      (variable attachPoint (type
-        (value-type null)) (expr
-        (literal <nil>)))) (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))
-        (var-def
-          (variable _ (expr
-            (simple-var-ref attachPoint))))
-        (expression-stmt
-          (invocation io println (
-            (literal attached))))))
-    (function detach (
-      (variable svc (type
-        (object-type service)))) (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body
-        (var-def
-          (variable _ (expr
-            (simple-var-ref svc))))))
-    (function gracefulStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function immediateStop () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body))
-    (function start () (
-      (union-type
-        (error-type)
-        (value-type null)))
-      (block-function-body)))
-  (service
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 43:2) SimpleListener (position 19:7 19:21)
+    (function (position 20:5 23:6) init (position 20:14 20:18) () (
+      (return-type-desc (position 20:29 20:35)
+        (union-type (position 20:29 20:35)
+          (error-type (position 20:29 20:34))
+          (value-type (position 20:34 20:35) null))))
+      (block-function-body (position 20:36 23:6)
+        (expression-stmt (position 21:9 21:44)
+          (invocation (position 21:9 21:43) io (position 21:9 21:11) println (position 21:12 21:19) (
+            (literal (position 21:20 21:42) listener initialized))))
+        (return (position 22:9 22:19)
+          (literal (position 22:16 22:18) <nil>))))
+    (function (position 25:5 29:6) attach (position 25:21 25:27) (
+      (variable (position 25:28 25:49) svc (position 25:46 25:49) (type
+        (object-type (position 25:28 25:45) service)))
+      (variable (position 25:51 25:70) attachPoint (position 25:54 25:65) (type
+        (value-type (position 25:51 25:53) null)) (expr
+        (literal (position 25:68 25:70) <nil>)))) (
+      (return-type-desc (position 25:80 25:82)
+        (value-type (position 25:80 25:82) null)))
+      (block-function-body (position 25:83 29:6)
+        (var-def (position 26:9 26:21)
+          (variable (position 26:9 26:21) _ (position 26:13 26:14) (expr
+            (simple-var-ref (position 26:17 26:20) svc (position 26:17 26:20)))))
+        (var-def (position 27:9 27:29)
+          (variable (position 27:9 27:29) _ (position 27:13 27:14) (expr
+            (simple-var-ref (position 27:17 27:28) attachPoint (position 27:17 27:28)))))
+        (expression-stmt (position 28:9 28:32)
+          (invocation (position 28:9 28:31) io (position 28:9 28:11) println (position 28:12 28:19) (
+            (literal (position 28:20 28:30) attached))))))
+    (function (position 31:5 33:6) detach (position 31:21 31:27) (
+      (variable (position 31:28 31:49) svc (position 31:46 31:49) (type
+        (object-type (position 31:28 31:45) service)))) (
+      (return-type-desc (position 31:59 31:65)
+        (union-type (position 31:59 31:65)
+          (error-type (position 31:59 31:64))
+          (value-type (position 31:64 31:65) null))))
+      (block-function-body (position 31:66 33:6)
+        (var-def (position 32:9 32:21)
+          (variable (position 32:9 32:21) _ (position 32:13 32:14) (expr
+            (simple-var-ref (position 32:17 32:20) svc (position 32:17 32:20)))))))
+    (function (position 38:5 39:6) gracefulStop (position 38:21 38:33) () (
+      (return-type-desc (position 38:44 38:50)
+        (union-type (position 38:44 38:50)
+          (error-type (position 38:44 38:49))
+          (value-type (position 38:49 38:50) null))))
+      (block-function-body (position 38:51 39:6)))
+    (function (position 41:5 42:6) immediateStop (position 41:21 41:34) () (
+      (return-type-desc (position 41:45 41:51)
+        (union-type (position 41:45 41:51)
+          (error-type (position 41:45 41:50))
+          (value-type (position 41:50 41:51) null))))
+      (block-function-body (position 41:52 42:6)))
+    (function (position 35:5 36:6) start (position 35:21 35:27) () (
+      (return-type-desc (position 35:38 35:44)
+        (union-type (position 35:38 35:44)
+          (error-type (position 35:38 35:43))
+          (value-type (position 35:43 35:44) null))))
+      (block-function-body (position 35:45 36:6))))
+  (service (position 45:1 46:2)
     (on
-    (new
-      (user-defined-type SimpleListener) ())))
-  (type-definition WithDefault
-    (record-type
-      (field a
-        (value-type int)
-        (literal 5))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type WithDefault)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access a
-            (simple-var-ref r))))))))
+    (new (position 45:12 45:32)
+      (user-defined-type (position 45:16 45:30) SimpleListener (position 45:16 45:30)) ())))
+  (type-definition (position 48:1 50:4) WithDefault (position 48:6 48:17)
+    (record-type (position 48:18 50:3)
+      (field (position 49:5 49:15) a
+        (value-type (position 49:5 49:8) int)
+        (literal (position 49:13 49:14) 5))))
+  (function (position 52:1 55:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 55:2)
+      (var-def (position 53:5 53:24)
+        (variable (position 53:5 53:24) r (position 53:17 53:18) (type
+          (user-defined-type (position 53:5 53:16) WithDefault (position 53:5 53:16))) (expr
+          (mapping-constructor-expr (position 53:21 53:23)))))
+      (expression-stmt (position 54:5 54:21)
+        (invocation (position 54:5 54:20) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (field-based-access (position 54:16 54:19) a (position 54:18 54:19)
+            (simple-var-ref (position 54:16 54:17) r (position 54:16 54:17)))))))))

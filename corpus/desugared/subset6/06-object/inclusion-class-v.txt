@@ -1,41 +1,44 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (object-type
-      (method-decl getX () (
-        (value-type int)))
-      (field x
-        (value-type int))))
-  (class-definition Bar
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable x (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))
-          (simple-var-ref x))))
-    (function getX () (
-      (value-type int))
-      (block-function-body
-        (return
-          (index-based-access
-            (simple-var-ref self)
-            (literal x))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type Foo)) (expr
-          (new
-            (user-defined-type Bar) (
-            (literal 42))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation getX expr:
-            (simple-var-ref f) ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:3) Foo (position 19:6 19:9)
+    (object-type (position 19:10 22:2)
+      (method-decl (position 21:5 21:33) getX () (
+        (value-type (position 21:29 21:32) int)))
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))))
+  (class-definition (position 24:1 35:2) Bar (position 24:7 24:10)
+    (variable (position 26:5 26:11) x (position 26:9 26:10) (type
+      (value-type (position 26:5 26:8) int)))
+    (function (position 28:5 30:6) init (position 28:14 28:18) (
+      (variable (position 28:19 28:24) x (position 28:23 28:24) (type
+        (value-type (position 28:19 28:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 28:26 30:6)
+        (assignment (position 29:9 29:20)
+          (index-based-access (position 29:9 29:15)
+            (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13))
+            (literal (position 29:9 29:15) x))
+          (simple-var-ref (position 29:18 29:19) x (position 29:18 29:19)))))
+    (function (position 32:5 34:6) getX (position 32:14 32:18) () (
+      (return-type-desc (position 32:29 32:32)
+        (value-type (position 32:29 32:32) int)))
+      (block-function-body (position 32:33 34:6)
+        (return (position 33:9 33:23)
+          (index-based-access (position 33:16 33:22)
+            (simple-var-ref (position 33:16 33:20) self (position 33:16 33:20))
+            (literal (position 33:16 33:22) x))))))
+  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 40:2)
+      (var-def (position 38:5 38:25)
+        (variable (position 38:5 38:25) f (position 38:9 38:10) (type
+          (user-defined-type (position 38:5 38:8) Foo (position 38:5 38:8))) (expr
+          (new (position 38:13 38:24)
+            (user-defined-type (position 38:17 38:20) Bar (position 38:17 38:20)) (
+            (literal (position 38:21 38:23) 42))))))
+      (expression-stmt (position 39:5 39:26)
+        (invocation (position 39:5 39:25) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:24) getX (position 39:18 39:22) expr:
+            (simple-var-ref (position 39:16 39:17) f (position 39:16 39:17)) ())))))))

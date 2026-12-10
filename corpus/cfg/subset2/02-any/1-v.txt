@@ -1,15 +1,15 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (value-type int)) (expr
-        (literal 1))))
-    (var-def
-      (variable v (type
-        (value-type any)) (expr
-        (simple-var-ref n))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref v))))
+    (var-def (position 21:5 21:15)
+      (variable (position 21:5 21:15) n (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:13 21:14) 1))))
+    (var-def (position 22:5 22:15)
+      (variable (position 22:5 22:15) v (position 22:9 22:10) (type
+        (value-type (position 22:5 22:8) any)) (expr
+        (simple-var-ref (position 22:13 22:14) n (position 22:13 22:14)))))
+    (expression-stmt (position 23:5 23:19)
+      (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:17) v (position 23:16 23:17)))))
   )
 )

@@ -1,77 +1,78 @@
 (WordIterator
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access data
-          (simple-var-ref self))
-        (simple-var-ref data))
-      (assignment
-        (field-based-access len
-          (simple-var-ref self))
-        (simple-var-ref len))
+      (assignment (position 25:9 25:26)
+        (field-based-access (position 25:9 25:18) data (position 25:14 25:18)
+          (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+        (simple-var-ref (position 25:21 25:25) data (position 25:21 25:25)))
+      (assignment (position 26:9 26:24)
+        (field-based-access (position 26:9 26:17) len (position 26:14 26:17)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (simple-var-ref (position 26:20 26:23) len (position 26:20 26:23)))
     )
   )
   (next
     (bb0 () (bb1 bb2)
-      (binary-expr >=
-        (field-based-access idx
-          (simple-var-ref self))
-        (field-based-access len
-          (simple-var-ref self)))
+      (binary-expr (position 30:12 30:32) >=
+        (field-based-access (position 30:12 30:20) idx (position 30:17 30:20)
+          (simple-var-ref (position 30:12 30:16) self (position 30:12 30:16)))
+        (field-based-access (position 30:24 30:32) len (position 30:29 30:32)
+          (simple-var-ref (position 30:24 30:28) self (position 30:24 30:28))))
     )
     (bb1 (bb0) ()
-      (return
-        (literal <nil>))
+      (return (position 31:13 31:23)
+        (literal (position 31:20 31:22) <nil>))
     )
     (bb2 (bb0) ()
-      (var-def
-        (variable val (type
-          (value-type string)) (expr
-          (index-based-access
-            (field-based-access data
-              (simple-var-ref self))
-            (field-based-access idx
-              (simple-var-ref self))))))
-      (compound-assignment +
-        (field-based-access idx
-          (simple-var-ref self))
-        (literal 1))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (simple-var-ref val))))
+      (var-def (position 33:9 33:42)
+        (variable (position 33:9 33:42) val (position 33:16 33:19) (type
+          (value-type (position 33:9 33:15) string)) (expr
+          (index-based-access (position 33:22 33:41)
+            (field-based-access (position 33:22 33:31) data (position 33:27 33:31)
+              (simple-var-ref (position 33:22 33:26) self (position 33:22 33:26)))
+            (field-based-access (position 33:32 33:40) idx (position 33:37 33:40)
+              (simple-var-ref (position 33:32 33:36) self (position 33:32 33:36)))))))
+      (compound-assignment (position 34:9 34:23) +
+        (field-based-access (position 34:9 34:17) idx (position 34:14 34:17)
+          (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13)))
+        (literal (position 34:21 34:22) 1))
+      (return (position 35:9 35:29)
+        (mapping-constructor-expr (position 35:16 35:28)
+          (key-value (position 35:17 35:27)
+            (key (position 35:17 35:22)
+              (literal (position 35:17 35:22) value))
+            (simple-var-ref (position 35:24 35:27) val (position 35:24 35:27)))))
     )
   )
 )
 (Words
   (iterator
     (bb0 () ()
-      (return
-        (new (
-          (field-based-access data
-            (simple-var-ref self))
-          (literal 2))))
+      (return (position 45:9 45:35)
+        (new (position 45:16 45:34) (
+          (field-based-access (position 45:21 45:30) data (position 45:26 45:30)
+            (simple-var-ref (position 45:21 45:25) self (position 45:21 45:25)))
+          (literal (position 45:32 45:33) 2))))
     )
   )
 )
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable w (type
-        (user-defined-type Words)) (expr
-        (new ()))))
+    (var-def (position 50:5 50:19)
+      (variable (position 50:5 50:19) w (position 50:11 50:12) (type
+        (user-defined-type (position 50:5 50:10) Words (position 50:5 50:10))) (expr
+        (new (position 50:15 50:18) ()))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (simple-var-ref w)
-    (var-def
-      (variable word (type
-        (value-type string))))
+    (simple-var-ref (position 51:28 51:29) w (position 51:28 51:29))
+    (var-def (position 51:13 51:24)
+      (variable (position 51:13 51:24) word (position 51:20 51:24) (type
+        (value-type (position 51:13 51:19) string))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref word))))
+    (expression-stmt (position 52:9 52:26)
+      (invocation (position 52:9 52:25) io (position 52:9 52:11) println (position 52:12 52:19) (
+        (simple-var-ref (position 52:20 52:24) word (position 52:20 52:24)))))
   )
   (bb3 (bb1) ())
 )

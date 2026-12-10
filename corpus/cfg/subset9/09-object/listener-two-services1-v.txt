@@ -1,29 +1,29 @@
 (CountingListener
   (init
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal listener init))))
+      (expression-stmt (position 21:9 21:37)
+        (invocation (position 21:9 21:36) io (position 21:9 21:11) println (position 21:12 21:19) (
+          (literal (position 21:20 21:35) listener init))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation io println (
-          (literal attach))))
+      (var-def (position 25:9 25:21)
+        (variable (position 25:9 25:21) _ (position 25:13 25:14) (expr
+          (simple-var-ref (position 25:17 25:20) svc (position 25:17 25:20)))))
+      (var-def (position 26:9 26:29)
+        (variable (position 26:9 26:29) _ (position 26:13 26:14) (expr
+          (simple-var-ref (position 26:17 26:28) attachPoint (position 26:17 26:28)))))
+      (expression-stmt (position 27:9 27:30)
+        (invocation (position 27:9 27:29) io (position 27:9 27:11) println (position 27:12 27:19) (
+          (literal (position 27:20 27:28) attach))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 31:9 31:21)
+        (variable (position 31:9 31:21) _ (position 31:13 31:14) (expr
+          (simple-var-ref (position 31:17 31:20) svc (position 31:17 31:20)))))
     )
   )
   (gracefulStop
@@ -34,9 +34,9 @@
   )
   (start
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (literal start))))
+      (expression-stmt (position 35:9 35:29)
+        (invocation (position 35:9 35:28) io (position 35:9 35:11) println (position 35:12 35:19) (
+          (literal (position 35:20 35:27) start))))
     )
   )
 )

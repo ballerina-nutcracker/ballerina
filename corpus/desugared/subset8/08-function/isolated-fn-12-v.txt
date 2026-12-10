@@ -1,61 +1,66 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition provider
-    (function-type (
-      (value-type int)) (
-      (value-type int))))
-  (function foo (
-    (variable base (type
-      (value-type int)))
-    (variable p (type
-      (user-defined-type provider)) (expr
-      (lambda
-        (function $anonFunc$_0 (
-          (variable b (type
-            (value-type int)) (expr
-            (simple-var-ref base)))) (
-          (value-type int))
-          (block-function-body
-            (return
-              (binary-expr *
-                (simple-var-ref b)
-                (literal 10))))))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref base)
-          (invocation p (
-            (simple-var-ref base)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (literal 10))))
-          (var-def
-            (variable $desugar$1 (expr
-              (invocation $default$1 (
-                (simple-var-ref $desugar$0))))))
-          (invocation foo (
-            (simple-var-ref $desugar$0)
-            (simple-var-ref $desugar$1)))))))))
-  (function $default$1 (
-    (variable base (type
-      (value-type )))) ()
-    (block-function-body
-      (return
-        (lambda
-          (function $anonFunc$_0 (
-            (variable b (type
-              (value-type int)) (expr
-              (simple-var-ref base)))) (
-            (value-type int))
-            (block-function-body
-              (return
-                (binary-expr *
-                  (simple-var-ref b)
-                  (literal 10))))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:51) provider (position 19:6 19:14)
+    (function-type (position 19:15 19:50) (
+      (function-type-param (position 19:34 19:37)
+        (value-type (position 19:34 19:37) int))) (
+      (value-type (position 19:47 19:50) int))))
+  (function (position 21:1 25:2) foo (position 21:19 21:22) (
+    (variable (position 21:23 21:31) base (position 21:27 21:31) (type
+      (value-type (position 21:23 21:26) int)))
+    (variable (position 21:33 23:2) p (position 21:42 21:43) (type
+      (user-defined-type (position 21:33 21:41) provider (position 21:33 21:41))) (expr
+      (lambda (position 21:46 23:2)
+        (function (position 21:46 23:2) $anonFunc$_0 (position <built-in>) (
+          (variable (position 21:64 21:76) b (position 21:68 21:69) (type
+            (value-type (position 21:64 21:67) int)) (expr
+            (simple-var-ref (position 21:72 21:76) base (position 21:72 21:76))))) (
+          (return-type-desc (position 21:86 21:89)
+            (value-type (position 21:86 21:89) int)))
+          (block-function-body (position 21:90 23:2)
+            (return (position 22:5 22:19)
+              (binary-expr (position 22:12 22:18) *
+                (simple-var-ref (position 22:12 22:13) b (position 22:12 22:13))
+                (literal (position 22:16 22:18) 10))))))))) (
+    (return-type-desc (position 23:12 23:15)
+      (value-type (position 23:12 23:15) int)))
+    (block-function-body (position 23:16 25:2)
+      (return (position 24:5 24:27)
+        (binary-expr (position 24:12 24:26) +
+          (simple-var-ref (position 24:12 24:16) base (position 24:12 24:16))
+          (invocation (position 24:19 24:26) p (position 24:19 24:20) (
+            (simple-var-ref (position 24:21 24:25) base (position 24:21 24:25))))))))
+  (function (position 27:1 29:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 29:2)
+      (expression-stmt (position 28:5 28:25)
+        (invocation (position 28:5 28:24) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (expression-thunk (position 28:16 28:23)
+          (var-def (position 28:20 28:22)
+            (variable (position 28:20 28:22) $desugar$0 (position <built-in>) (expr
+              (literal (position 28:20 28:22) 10))))
+          (var-def (position 28:16 28:23)
+            (variable (position 28:16 28:23) $desugar$1 (position <built-in>) (expr
+              (invocation (position 28:16 28:23) $default$1 (position <built-in>) (
+                (simple-var-ref (position 28:20 28:22) $desugar$0 (position <built-in>)))))))
+          (invocation (position 28:16 28:23) foo (position 28:16 28:19) (
+            (simple-var-ref (position 28:20 28:22) $desugar$0 (position <built-in>))
+            (simple-var-ref (position 28:16 28:23) $desugar$1 (position <built-in>))))))))))
+  (function (position 21:46 23:2) $default$1 (position 21:46 23:2) (
+    (variable (position unknown) base (position <built-in>) (type
+      (value-type (position unknown) )))) ()
+    (block-function-body (position 21:46 23:2)
+      (return (position 21:46 23:2)
+        (lambda (position 21:46 23:2)
+          (function (position 21:46 23:2) $anonFunc$_0 (position <built-in>) (
+            (variable (position 21:64 21:76) b (position 21:68 21:69) (type
+              (value-type (position 21:64 21:67) int)) (expr
+              (simple-var-ref (position 21:72 21:76) base (position 21:72 21:76))))) (
+            (return-type-desc (position 21:86 21:89)
+              (value-type (position 21:86 21:89) int)))
+            (block-function-body (position 21:90 23:2)
+              (return (position 22:5 22:19)
+                (binary-expr (position 22:12 22:18) *
+                  (simple-var-ref (position 22:12 22:13) b (position 22:12 22:13))
+                  (literal (position 22:16 22:18) 10))))))))))

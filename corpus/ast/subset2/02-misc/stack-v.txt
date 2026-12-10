@@ -1,44 +1,47 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal 0)
-          (literal 5))))))
-  (function inc (
-    (variable n (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref n)
-          (literal 1)))))
-  (function foo (
-    (variable depth (type
-      (value-type int)))
-    (variable maxDepth (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (binary-expr ==
-          (simple-var-ref depth)
-          (simple-var-ref maxDepth))
-        (block-stmt
-          (return
-            (literal <nil>))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (invocation inc (
-              (simple-var-ref depth))))))
-        (expression-stmt
-          (invocation foo (
-            (binary-expr +
-              (simple-var-ref depth)
-              (literal 1))
-            (simple-var-ref maxDepth))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 27:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 27:2)
+      (expression-stmt (position 26:5 26:15)
+        (invocation (position 26:5 26:14) foo (position 26:5 26:8) (
+          (literal (position 26:9 26:10) 0)
+          (literal (position 26:12 26:13) 5))))))
+  (function (position 29:1 31:2) inc (position 29:10 29:13) (
+    (variable (position 29:14 29:19) n (position 29:18 29:19) (type
+      (value-type (position 29:14 29:17) int)))) (
+    (return-type-desc (position 29:29 29:32)
+      (value-type (position 29:29 29:32) int)))
+    (block-function-body (position 29:33 31:2)
+      (return (position 30:5 30:18)
+        (binary-expr (position 30:12 30:17) +
+          (simple-var-ref (position 30:12 30:13) n (position 30:12 30:13))
+          (literal (position 30:16 30:17) 1)))))
+  (function (position 33:1 39:2) foo (position 33:10 33:13) (
+    (variable (position 33:14 33:23) depth (position 33:18 33:23) (type
+      (value-type (position 33:14 33:17) int)))
+    (variable (position 33:25 33:37) maxDepth (position 33:29 33:37) (type
+      (value-type (position 33:25 33:28) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:39 39:2)
+      (if (position 34:5 36:6)
+        (binary-expr (position 34:8 34:25) ==
+          (simple-var-ref (position 34:8 34:13) depth (position 34:8 34:13))
+          (simple-var-ref (position 34:17 34:25) maxDepth (position 34:17 34:25)))
+        (block-stmt (position 34:26 36:6)
+          (return (position 35:9 35:16)
+            (literal (position 35:9 35:16) <nil>))) ())
+      (block-stmt (position 37:5 39:2)
+        (expression-stmt (position 37:5 37:28)
+          (invocation (position 37:5 37:27) io (position 37:5 37:7) println (position 37:8 37:15) (
+            (invocation (position 37:16 37:26) inc (position 37:16 37:19) (
+              (simple-var-ref (position 37:20 37:25) depth (position 37:20 37:25)))))))
+        (expression-stmt (position 38:5 38:30)
+          (invocation (position 38:5 38:29) foo (position 38:5 38:8) (
+            (binary-expr (position 38:9 38:18) +
+              (simple-var-ref (position 38:9 38:14) depth (position 38:9 38:14))
+              (literal (position 38:17 38:18) 1))
+            (simple-var-ref (position 38:20 38:28) maxDepth (position 38:20 38:28)))))))))

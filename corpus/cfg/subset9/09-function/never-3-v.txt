@@ -1,30 +1,30 @@
 (foo
   (bb0 () (bb1 bb2)
-    (binary-expr <
-      (simple-var-ref a)
-      (literal 5))
+    (binary-expr (position 20:8 20:13) <
+      (simple-var-ref (position 20:8 20:9) a (position 20:8 20:9))
+      (literal (position 20:12 20:13) 5))
   )
   (bb1 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal less that five))))
+    (panic (position 21:9 21:39)
+      (error-constructor-expr (position 21:15 21:38) (
+        (literal (position 21:21 21:37) less that five))))
   )
   (bb2 (bb0) ()
-    (panic
-      (error-constructor-expr (
-        (literal greater than five))))
+    (panic (position 23:9 23:42)
+      (error-constructor-expr (position 23:15 23:41) (
+        (literal (position 23:21 23:40) greater than five))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (error-type)) (expr
-        (trap-expr
-          (invocation foo (
-            (literal 10)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e))))
+    (var-def (position 28:5 28:28)
+      (variable (position 28:5 28:28) e (position 28:11 28:12) (type
+        (error-type (position 28:5 28:10))) (expr
+        (trap-expr (position 28:15 28:27)
+          (invocation (position 28:20 28:27) foo (position 28:20 28:23) (
+            (literal (position 28:24 28:26) 10)))))))
+    (expression-stmt (position 29:5 29:19)
+      (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (simple-var-ref (position 29:16 29:17) e (position 29:16 29:17)))))
   )
 )

@@ -1,30 +1,30 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
-    (var-def
-      (variable r (type
-        (user-defined-type Runtime)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (var-def
-      (variable o (type
-        (user-defined-type Outer)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref o))))
+    (expression-stmt (position 40:5 40:19)
+      (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (simple-var-ref (position 40:16 40:17) A (position 40:16 40:17)))))
+    (expression-stmt (position 41:5 41:19)
+      (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:17) B (position 41:16 41:17)))))
+    (var-def (position 42:5 42:20)
+      (variable (position 42:5 42:20) r (position 42:13 42:14) (type
+        (user-defined-type (position 42:5 42:12) Runtime (position 42:5 42:12))) (expr
+        (mapping-constructor-expr (position 42:17 42:19)))))
+    (expression-stmt (position 43:5 43:19)
+      (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:17) r (position 43:16 43:17)))))
+    (var-def (position 44:5 44:18)
+      (variable (position 44:5 44:18) o (position 44:11 44:12) (type
+        (user-defined-type (position 44:5 44:10) Outer (position 44:5 44:10))) (expr
+        (mapping-constructor-expr (position 44:15 44:17)))))
+    (expression-stmt (position 45:5 45:19)
+      (invocation (position 45:5 45:18) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (simple-var-ref (position 45:16 45:17) o (position 45:16 45:17)))))
   )
 )
 (next
   (bb0 () ()
-    (return
-      (literal 42))
+    (return (position 19:5 19:15)
+      (literal (position 19:12 19:14) 42))
   )
 )

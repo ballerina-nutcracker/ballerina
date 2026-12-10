@@ -1,100 +1,102 @@
 (First
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access result
-          (simple-var-ref self))
-        (invocation run expr:
-          (simple-var-ref runner) (
-          (simple-var-ref marker))))
+      (assignment (position 32:9 32:42)
+        (field-based-access (position 32:9 32:20) result (position 32:14 32:20)
+          (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+        (invocation (position 32:23 32:41) run (position 32:30 32:33) expr:
+          (simple-var-ref (position 32:23 32:29) runner (position 32:23 32:29)) (
+          (simple-var-ref (position 32:34 32:40) marker (position 32:34 32:40)))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal First))
+      (return (position 36:9 36:24)
+        (literal (position 36:16 36:23) First))
     )
   )
 )
 (Runner
   (run
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref p)
-          (literal 1)))
+      (return (position 24:9 24:22)
+        (binary-expr (position 24:16 24:21) +
+          (simple-var-ref (position 24:16 24:17) p (position 24:16 24:17))
+          (literal (position 24:20 24:21) 1)))
     )
   )
 )
 (Second
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access result
-          (simple-var-ref self))
-        (invocation run expr:
-          (simple-var-ref runner) (
-          (invocation lang.string length (
-            (simple-var-ref marker))))))
+      (assignment (position 44:9 44:51)
+        (field-based-access (position 44:9 44:20) result (position 44:14 44:20)
+          (simple-var-ref (position 44:9 44:13) self (position 44:9 44:13)))
+        (invocation (position 44:23 44:50) run (position 44:30 44:33) expr:
+          (simple-var-ref (position 44:23 44:29) runner (position 44:23 44:29)) (
+          (invocation (position 44:34 44:49) lang.string (position 44:34 44:49) length (position 44:41 44:47) (
+            (simple-var-ref (position 44:34 44:40) marker (position 44:34 44:40)))))))
     )
   )
   (kind
     (bb0 () ()
-      (return
-        (literal Second))
+      (return (position 48:9 48:25)
+        (literal (position 48:16 48:24) Second))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (value-type any)) (expr
-        (new
-          (user-defined-type Runner) ()))))
-    (var-def
-      (variable a (type
-        (union-type
-          (user-defined-type First)
-          (user-defined-type Second))) (expr
-        (new (
-          (type-conversion-expr
-            (simple-var-ref v)
-            (object-type
-              (method-decl run (
-                (param p
-                  (value-type int))) (
-                (value-type int)))))
-          (literal 4))))))
-    (var-def
-      (variable b (type
-        (union-type
-          (user-defined-type First)
-          (user-defined-type Second))) (expr
-        (new (
-          (type-conversion-expr
-            (simple-var-ref v)
-            (object-type
-              (method-decl run (
-                (param p
-                  (value-type int))) (
-                (value-type int)))))
-          (literal ab))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref a) ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access result
-          (simple-var-ref a)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation kind expr:
-          (simple-var-ref b) ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access result
-          (simple-var-ref b)))))
+    (var-def (position 53:5 53:26)
+      (variable (position 53:5 53:26) v (position 53:9 53:10) (type
+        (value-type (position 53:5 53:8) any)) (expr
+        (new (position 53:13 53:25)
+          (user-defined-type (position 53:17 53:23) Runner (position 53:17 53:23)) ()))))
+    (var-def (position 54:5 54:82)
+      (variable (position 54:5 54:82) a (position 54:18 54:19) (type
+        (union-type (position 54:5 54:17)
+          (user-defined-type (position 54:5 54:10) First (position 54:5 54:10))
+          (user-defined-type (position 54:11 54:17) Second (position 54:11 54:17)))) (expr
+        (new (position 54:22 54:81) (
+          (type-conversion-expr (position 54:27 54:77)
+            (simple-var-ref (position 54:76 54:77) v (position 54:76 54:77))
+            (object-type (position 54:28 54:75)
+              (method-decl (position 54:37 54:73) run (
+                (param (position 54:50 54:59) p (position 54:54 54:55)
+                  (value-type (position 54:50 54:53) int)
+                  (literal (position 54:58 54:59) 3))) (
+                (value-type (position 54:69 54:72) int)))))
+          (literal (position 54:79 54:80) 4))))))
+    (var-def (position 55:5 55:85)
+      (variable (position 55:5 55:85) b (position 55:18 55:19) (type
+        (union-type (position 55:5 55:17)
+          (user-defined-type (position 55:5 55:10) First (position 55:5 55:10))
+          (user-defined-type (position 55:11 55:17) Second (position 55:11 55:17)))) (expr
+        (new (position 55:22 55:84) (
+          (type-conversion-expr (position 55:27 55:77)
+            (simple-var-ref (position 55:76 55:77) v (position 55:76 55:77))
+            (object-type (position 55:28 55:75)
+              (method-decl (position 55:37 55:73) run (
+                (param (position 55:50 55:59) p (position 55:54 55:55)
+                  (value-type (position 55:50 55:53) int)
+                  (literal (position 55:58 55:59) 3))) (
+                (value-type (position 55:69 55:72) int)))))
+          (literal (position 55:79 55:83) ab))))))
+    (expression-stmt (position 56:5 56:26)
+      (invocation (position 56:5 56:25) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:24) kind (position 56:18 56:22) expr:
+          (simple-var-ref (position 56:16 56:17) a (position 56:16 56:17)) ()))))
+    (expression-stmt (position 57:5 57:26)
+      (invocation (position 57:5 57:25) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (field-based-access (position 57:16 57:24) result (position 57:18 57:24)
+          (simple-var-ref (position 57:16 57:17) a (position 57:16 57:17))))))
+    (expression-stmt (position 58:5 58:26)
+      (invocation (position 58:5 58:25) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (invocation (position 58:16 58:24) kind (position 58:18 58:22) expr:
+          (simple-var-ref (position 58:16 58:17) b (position 58:16 58:17)) ()))))
+    (expression-stmt (position 59:5 59:26)
+      (invocation (position 59:5 59:25) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (field-based-access (position 59:16 59:24) result (position 59:18 59:24)
+          (simple-var-ref (position 59:16 59:17) b (position 59:16 59:17))))))
   )
 )

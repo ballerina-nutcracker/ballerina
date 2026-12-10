@@ -1,29 +1,29 @@
 (foo
   (foo.$resource$get$0
     (bb0 () ()
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref foo))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref bar))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref vals))))
+      (expression-stmt (position 20:9 20:25)
+        (invocation (position 20:9 20:24) io (position 20:9 20:11) println (position 20:12 20:19) (
+          (simple-var-ref (position 20:20 20:23) foo (position 20:20 20:23)))))
+      (expression-stmt (position 21:9 21:25)
+        (invocation (position 21:9 21:24) io (position 21:9 21:11) println (position 21:12 21:19) (
+          (simple-var-ref (position 21:20 21:23) bar (position 21:20 21:23)))))
+      (expression-stmt (position 22:9 22:26)
+        (invocation (position 22:9 22:25) io (position 22:9 22:11) println (position 22:12 22:19) (
+          (simple-var-ref (position 22:20 22:24) vals (position 22:20 22:24)))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type foo)) (expr
-        (new ()))))
-    (expression-stmt
-      (client-resource-access get expr:
-        (simple-var-ref f) name:test computed:
-        (literal foo) computed:
-        (literal 4)
-        (list-constructor-expr)))
+    (var-def (position 27:5 27:20)
+      (variable (position 27:5 27:20) f (position 27:9 27:10) (type
+        (user-defined-type (position 27:5 27:8) foo (position 27:5 27:8))) (expr
+        (new (position 27:13 27:19) ()))))
+    (expression-stmt (position 28:5 28:30)
+      (client-resource-access (position 28:5 28:29) get expr:
+        (simple-var-ref (position 28:5 28:6) f (position 28:5 28:6)) name:test (position 28:9 28:13) computed: (position 28:14 28:21)
+        (literal (position 28:15 28:20) foo) computed: (position 28:22 28:25)
+        (literal (position 28:23 28:24) 4)
+        (list-constructor-expr (position 28:26 28:28))))
   )
 )

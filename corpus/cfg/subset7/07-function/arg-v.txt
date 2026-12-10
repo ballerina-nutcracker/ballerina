@@ -1,41 +1,42 @@
 (exec
   (bb0 () ()
-    (return
-      (invocation f (
-        (simple-var-ref a)
-        (simple-var-ref b))))
+    (return (position 28:5 28:20)
+      (invocation (position 28:12 28:19) f (position 28:12 28:13) (
+        (simple-var-ref (position 28:14 28:15) a (position 28:14 28:15))
+        (simple-var-ref (position 28:17 28:18) b (position 28:17 28:18)))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable result (type
-        (value-type int)) (expr
-        (invocation exec (
-          (literal 1)
-          (literal 2)
-          (lambda
-            (function $anonFunc$_0 (
-              (variable a (type
-                (value-type int)))
-              (variable b (type
-                (value-type int)))) (
-              (value-type int))
-              (block-function-body
-                (return
-                  (binary-expr +
-                    (simple-var-ref a)
-                    (simple-var-ref b)))))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 21:5 23:8)
+      (variable (position 21:5 23:8) result (position 21:9 21:15) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (invocation (position 21:18 23:7) exec (position 21:18 21:22) (
+          (literal (position 21:23 21:24) 1)
+          (literal (position 21:26 21:27) 2)
+          (lambda (position 21:29 23:6)
+            (function (position 21:29 23:6) $anonFunc$_0 (position <built-in>) (
+              (variable (position 21:38 21:43) a (position 21:42 21:43) (type
+                (value-type (position 21:38 21:41) int)))
+              (variable (position 21:45 21:50) b (position 21:49 21:50) (type
+                (value-type (position 21:45 21:48) int)))) (
+              (return-type-desc (position 21:60 21:63)
+                (value-type (position 21:60 21:63) int)))
+              (block-function-body (position 21:64 23:6)
+                (return (position 22:9 22:22)
+                  (binary-expr (position 22:16 22:21) +
+                    (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+                    (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))))))))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:22) result (position 24:16 24:22)))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (return
-      (binary-expr +
-        (simple-var-ref a)
-        (simple-var-ref b)))
+    (return (position 22:9 22:22)
+      (binary-expr (position 22:16 22:21) +
+        (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+        (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))
   )
 )

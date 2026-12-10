@@ -1,37 +1,37 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable folded (type
-        (union-type
-          (user-defined-type Code)
-          (value-type null))) (expr
-        (annot-access-expr codeAnnot
-          (simple-var-ref FoldedTarget)))))
-    (type-test-expr is
-      (simple-var-ref folded)
-      (user-defined-type Code))
+    (var-def (position 36:5 36:44)
+      (variable (position 36:5 36:44) folded (position 36:11 36:17) (type
+        (union-type (position 36:5 36:10)
+          (user-defined-type (position 36:5 36:9) Code (position 36:5 36:9))
+          (value-type (position 36:9 36:10) null))) (expr
+        (annot-access-expr (position 36:20 36:43) codeAnnot (position 36:34 36:43)
+          (simple-var-ref (position 36:20 36:32) FoldedTarget (position 36:20 36:32))))))
+    (type-test-expr is (position 37:8 37:22)
+      (simple-var-ref (position 37:8 37:14) folded (position 37:8 37:14))
+      (user-defined-type (position 37:18 37:22) Code (position 37:18 37:22)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref folded))))
+    (expression-stmt (position 38:9 38:28)
+      (invocation (position 38:9 38:27) io (position 38:9 38:11) println (position 38:12 38:19) (
+        (simple-var-ref (position 38:20 38:26) folded (position 38:20 38:26)))))
   )
   (bb2 (bb1 bb0) (bb3 bb4)
-    (var-def
-      (variable runtimeValue (type
-        (union-type
-          (user-defined-type Code)
-          (value-type null))) (expr
-        (annot-access-expr codeAnnot
-          (simple-var-ref RuntimeTarget)))))
-    (type-test-expr is
-      (simple-var-ref runtimeValue)
-      (user-defined-type Code))
+    (var-def (position 40:5 40:51)
+      (variable (position 40:5 40:51) runtimeValue (position 40:11 40:23) (type
+        (union-type (position 40:5 40:10)
+          (user-defined-type (position 40:5 40:9) Code (position 40:5 40:9))
+          (value-type (position 40:9 40:10) null))) (expr
+        (annot-access-expr (position 40:26 40:50) codeAnnot (position 40:41 40:50)
+          (simple-var-ref (position 40:26 40:39) RuntimeTarget (position 40:26 40:39))))))
+    (type-test-expr is (position 41:8 41:28)
+      (simple-var-ref (position 41:8 41:20) runtimeValue (position 41:8 41:20))
+      (user-defined-type (position 41:24 41:28) Code (position 41:24 41:28)))
   )
   (bb3 (bb2) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref runtimeValue))))
+    (expression-stmt (position 42:9 42:34)
+      (invocation (position 42:9 42:33) io (position 42:9 42:11) println (position 42:12 42:19) (
+        (simple-var-ref (position 42:20 42:32) runtimeValue (position 42:20 42:32)))))
   )
   (bb4 (bb3 bb2) ())
 )

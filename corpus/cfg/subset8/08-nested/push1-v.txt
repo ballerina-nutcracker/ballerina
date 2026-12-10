@@ -1,105 +1,107 @@
 (main
   (bb0 () (bb1)
-    (var-def
-      (variable v (type
-        (array-type
-          (user-defined-type C) dimensions: 1 ([]))) (expr
-        (list-constructor-expr))))
+    (var-def (position 27:5 27:16)
+      (variable (position 27:5 27:16) v (position 27:9 27:10) (type
+        (array-type (position 27:5 27:8)
+          (user-defined-type (position 27:5 27:6) C (position 27:5 27:6)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 27:13 27:15)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref N))
-    (var-def
-      (variable _ (type
-        (value-type int))))
+    (binary-expr (position 28:22 28:29) ..<
+      (literal (position 28:22 28:23) 0)
+      (simple-var-ref (position 28:28 28:29) N (position 28:28 28:29)))
+    (var-def (position 28:13 28:18)
+      (variable (position 28:13 28:18) _ (position 28:17 28:18) (type
+        (value-type (position 28:13 28:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (expression-stmt
-      (invocation lang.array push (
-        (simple-var-ref v)
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 1))
-          (key-value
-            (literal y)
-            (literal 2))))))
+    (expression-stmt (position 29:9 29:30)
+      (invocation (position 29:9 29:29) lang.array (position 29:9 29:29) push (position 29:11 29:15) (
+        (simple-var-ref (position 29:9 29:10) v (position 29:9 29:10))
+        (mapping-constructor-expr (position 29:16 29:28)
+          (key-value (position 29:17 29:21)
+            (key (position 29:17 29:18)
+              (literal (position 29:17 29:18) x))
+            (literal (position 29:20 29:21) 1))
+          (key-value (position 29:23 29:27)
+            (key (position 29:23 29:24)
+              (literal (position 29:23 29:24) y))
+            (literal (position 29:26 29:27) 2))))))
   )
   (bb3 (bb1) (bb4))
   (bb4 (bb3 bb5) (bb5 bb6)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref N))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 31:22 31:29) ..<
+      (literal (position 31:22 31:23) 0)
+      (simple-var-ref (position 31:28 31:29) N (position 31:28 31:29)))
+    (var-def (position 31:13 31:18)
+      (variable (position 31:13 31:18) i (position 31:17 31:18) (type
+        (value-type (position 31:13 31:16) int))))
   )
   (bb5 (bb4) (bb4)
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (index-based-access
-          (simple-var-ref v)
-          (simple-var-ref i)))))
-    (compound-assignment *
-      (field-based-access x
-        (simple-var-ref c))
-      (type-conversion-expr
-        (simple-var-ref i)
-        (value-type float)))
-    (compound-assignment *
-      (field-based-access y
-        (simple-var-ref c))
-      (type-conversion-expr
-        (simple-var-ref i)
-        (value-type float)))
+    (var-def (position 32:9 32:20)
+      (variable (position 32:9 32:20) c (position 32:11 32:12) (type
+        (user-defined-type (position 32:9 32:10) C (position 32:9 32:10))) (expr
+        (index-based-access (position 32:15 32:19)
+          (simple-var-ref (position 32:15 32:16) v (position 32:15 32:16))
+          (simple-var-ref (position 32:17 32:18) i (position 32:17 32:18))))))
+    (compound-assignment (position 33:9 33:25) *
+      (field-based-access (position 33:9 33:12) x (position 33:11 33:12)
+        (simple-var-ref (position 33:9 33:10) c (position 33:9 33:10)))
+      (type-conversion-expr (position 33:16 33:24)
+        (simple-var-ref (position 33:23 33:24) i (position 33:23 33:24))
+        (value-type (position 33:17 33:22) float)))
+    (compound-assignment (position 34:9 34:25) *
+      (field-based-access (position 34:9 34:12) y (position 34:11 34:12)
+        (simple-var-ref (position 34:9 34:10) c (position 34:9 34:10)))
+      (type-conversion-expr (position 34:16 34:24)
+        (simple-var-ref (position 34:23 34:24) i (position 34:23 34:24))
+        (value-type (position 34:17 34:22) float)))
   )
   (bb6 (bb4) (bb7)
-    (var-def
-      (variable total1 (type
-        (value-type float)) (expr
-        (literal 0))))
-    (var-def
-      (variable total2 (type
-        (value-type float)) (expr
-        (literal 0))))
+    (var-def (position 36:5 36:22)
+      (variable (position 36:5 36:22) total1 (position 36:11 36:17) (type
+        (value-type (position 36:5 36:10) float)) (expr
+        (literal (position 36:20 36:21) 0))))
+    (var-def (position 37:5 37:22)
+      (variable (position 37:5 37:22) total2 (position 37:11 37:17) (type
+        (value-type (position 37:5 37:10) float)) (expr
+        (literal (position 37:20 37:21) 0))))
   )
   (bb7 (bb6 bb8) (bb8 bb9)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref N))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 38:22 38:29) ..<
+      (literal (position 38:22 38:23) 0)
+      (simple-var-ref (position 38:28 38:29) N (position 38:28 38:29)))
+    (var-def (position 38:13 38:18)
+      (variable (position 38:13 38:18) i (position 38:17 38:18) (type
+        (value-type (position 38:13 38:16) int))))
   )
   (bb8 (bb7) (bb7)
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (index-based-access
-          (simple-var-ref v)
-          (simple-var-ref i)))))
-    (compound-assignment +
-      (simple-var-ref total1)
-      (binary-expr +
-        (field-based-access x
-          (simple-var-ref c))
-        (field-based-access y
-          (simple-var-ref c))))
-    (compound-assignment +
-      (simple-var-ref total2)
-      (binary-expr *
-        (literal 3)
-        (type-conversion-expr
-          (simple-var-ref i)
-          (value-type float))))
+    (var-def (position 39:9 39:20)
+      (variable (position 39:9 39:20) c (position 39:11 39:12) (type
+        (user-defined-type (position 39:9 39:10) C (position 39:9 39:10))) (expr
+        (index-based-access (position 39:15 39:19)
+          (simple-var-ref (position 39:15 39:16) v (position 39:15 39:16))
+          (simple-var-ref (position 39:17 39:18) i (position 39:17 39:18))))))
+    (compound-assignment (position 40:9 40:29) +
+      (simple-var-ref (position 40:9 40:15) total1 (position 40:9 40:15))
+      (binary-expr (position 40:19 40:28) +
+        (field-based-access (position 40:19 40:22) x (position 40:21 40:22)
+          (simple-var-ref (position 40:19 40:20) c (position 40:19 40:20)))
+        (field-based-access (position 40:25 40:28) y (position 40:27 40:28)
+          (simple-var-ref (position 40:25 40:26) c (position 40:25 40:26)))))
+    (compound-assignment (position 41:9 41:34) +
+      (simple-var-ref (position 41:9 41:15) total2 (position 41:9 41:15))
+      (binary-expr (position 41:19 41:33) *
+        (literal (position 41:19 41:22) 3)
+        (type-conversion-expr (position 41:25 41:33)
+          (simple-var-ref (position 41:32 41:33) i (position 41:32 41:33))
+          (value-type (position 41:26 41:31) float))))
   )
   (bb9 (bb7) ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref total1)
-          (simple-var-ref total2)))))
+    (expression-stmt (position 43:5 43:34)
+      (invocation (position 43:5 43:33) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (binary-expr (position 43:16 43:32) ==
+          (simple-var-ref (position 43:16 43:22) total1 (position 43:16 43:22))
+          (simple-var-ref (position 43:26 43:32) total2 (position 43:26 43:32))))))
   )
 )

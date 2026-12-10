@@ -1,40 +1,42 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Code
-    (record-type
-      (field value
-        (value-type int))))
-  (annotation codeAnnot
-    (user-defined-type Code)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 22:1 24:4) Code (position 22:6 22:10)
+    (record-type (position 22:11 24:3)
+      (field (position 23:5 23:15) value
+        (value-type (position 23:5 23:8) int))))
+  (annotation (position 26:1 26:35) codeAnnot (position 26:17 26:26)
+    (user-defined-type (position 26:12 26:16) Code (position 26:12 26:16))
     (attach-point type))
-  (variable runtimeCode (type
-    (value-type int)) (expr
-    (literal 77)))
-  (type-definition RuntimeAnnotTarget
-    (annotation-attachment codeAnnot
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (simple-var-ref runtimeCode))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable c (type
-          (union-type
-            (user-defined-type Code)
-            (value-type null))) (expr
-          (annot-access-expr codeAnnot
-            (simple-var-ref RuntimeAnnotTarget)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref c)
-          (user-defined-type Code))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access value
-                (simple-var-ref c)))))) ())
-      (block-stmt))))
+  (variable (position 28:1 28:22) runtimeCode (position 28:5 28:16) (type
+    (value-type (position 28:1 28:4) int)) (expr
+    (literal (position 28:19 28:21) 77)))
+  (type-definition (position 30:1 31:29) RuntimeAnnotTarget (position 31:6 31:24)
+    (annotation-attachment (position 30:1 30:32) codeAnnot (position 30:2 30:11)
+      (mapping-constructor-expr (position 30:12 30:32)
+        (key-value (position 30:13 30:31)
+          (key (position 30:13 30:18)
+            (literal (position 30:13 30:18) value))
+          (simple-var-ref (position 30:20 30:31) runtimeCode (position 30:20 30:31)))))
+    (value-type (position 31:25 31:28) int))
+  (function (position 33:1 38:2) main (position 33:17 33:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:24 38:2)
+      (var-def (position 34:5 34:45)
+        (variable (position 34:5 34:45) c (position 34:11 34:12) (type
+          (union-type (position 34:5 34:10)
+            (user-defined-type (position 34:5 34:9) Code (position 34:5 34:9))
+            (value-type (position 34:9 34:10) null))) (expr
+          (annot-access-expr (position 34:15 34:44) codeAnnot (position 34:35 34:44)
+            (simple-var-ref (position 34:15 34:33) RuntimeAnnotTarget (position 34:15 34:33))))))
+      (if (position 35:5 37:6)
+        (type-test-expr is (position 35:8 35:17)
+          (simple-var-ref (position 35:8 35:9) c (position 35:8 35:9))
+          (user-defined-type (position 35:13 35:17) Code (position 35:13 35:17)))
+        (block-stmt (position 35:18 37:6)
+          (expression-stmt (position 36:9 36:29)
+            (invocation (position 36:9 36:28) io (position 36:9 36:11) println (position 36:12 36:19) (
+              (field-based-access (position 36:20 36:27) value (position 36:22 36:27)
+                (simple-var-ref (position 36:20 36:21) c (position 36:20 36:21))))))) ())
+      (block-stmt (position 35:5 38:2)))))

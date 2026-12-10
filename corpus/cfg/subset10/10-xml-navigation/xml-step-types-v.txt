@@ -1,187 +1,187 @@
 (checkReadonlyOperandType
   (bb0 () ()
-    (var-def
-      (variable readonlyResult (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref readonlyValue)
-          (xml-step-all-children)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref readonlyResult))
+    (var-def (position 43:5 43:42)
+      (variable (position 43:5 43:42) readonlyResult (position 43:9 43:23) (type
+        (value-type (position 43:5 43:8) xml)) (expr
+        (xml-step-expression (position 43:26 43:41)
+          (simple-var-ref (position 43:26 43:39) readonlyValue (position 43:26 43:39))
+          (xml-step-all-children (position 43:39 43:41))))))
+    (assignment (position 44:5 44:24)
+      (wildcard-binding-pattern (position 44:5 44:6))
+      (simple-var-ref (position 44:9 44:23) readonlyResult (position 44:9 44:23)))
   )
 )
 (checkSpecialOperandTypes
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref value)
-      (value-type xml))
+    (type-test-expr is (position 33:8 33:20)
+      (simple-var-ref (position 33:8 33:13) value (position 33:8 33:13))
+      (value-type (position 33:17 33:20) xml))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable narrowed (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-all-children)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref narrowed))
+    (var-def (position 34:9 34:32)
+      (variable (position 34:9 34:32) narrowed (position 34:13 34:21) (type
+        (value-type (position 34:9 34:12) xml)) (expr
+        (xml-step-expression (position 34:24 34:31)
+          (simple-var-ref (position 34:24 34:29) value (position 34:24 34:29))
+          (xml-step-all-children (position 34:29 34:31))))))
+    (assignment (position 35:9 35:22)
+      (wildcard-binding-pattern (position 35:9 35:10))
+      (simple-var-ref (position 35:13 35:21) narrowed (position 35:13 35:21)))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable aliased (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref alias)
-          (xml-step-all-children)))))
-    (var-def
-      (variable emptyResult (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref empty)
-          (xml-step-all-children)))))
-    (assignment
-      (wildcard-binding-pattern)
-      (list-constructor-expr
-        (simple-var-ref aliased)
-        (simple-var-ref emptyResult)))
+    (var-def (position 37:5 37:27)
+      (variable (position 37:5 37:27) aliased (position 37:9 37:16) (type
+        (value-type (position 37:5 37:8) xml)) (expr
+        (xml-step-expression (position 37:19 37:26)
+          (simple-var-ref (position 37:19 37:24) alias (position 37:19 37:24))
+          (xml-step-all-children (position 37:24 37:26))))))
+    (var-def (position 38:5 38:31)
+      (variable (position 38:5 38:31) emptyResult (position 38:9 38:20) (type
+        (value-type (position 38:5 38:8) xml)) (expr
+        (xml-step-expression (position 38:23 38:30)
+          (simple-var-ref (position 38:23 38:28) empty (position 38:23 38:28))
+          (xml-step-all-children (position 38:28 38:30))))))
+    (assignment (position 39:5 39:32)
+      (wildcard-binding-pattern (position 39:5 39:6))
+      (list-constructor-expr (position 39:9 39:31)
+        (simple-var-ref (position 39:10 39:17) aliased (position 39:10 39:17))
+        (simple-var-ref (position 39:19 39:30) emptyResult (position 39:19 39:30))))
   )
 )
 (checkStepTypes
   (bb0 () ()
-    (var-def
-      (variable allChildren (type
-        (value-type xml)) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-all-children)))))
-    (var-def
-      (variable filtered (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-all-children)
-          (xml-step-filter-extend
-            (xml-name-pattern-identifier item))))))
-    (var-def
-      (variable indexed (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-element-children
-            (xml-name-pattern-identifier item))
-          (xml-step-index-extend
-            (literal 0))))))
-    (var-def
-      (variable elementChildren (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-all-children)
-          (xml-step-method-call-extend elementChildren)))))
-    (var-def
-      (variable got (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-element-children
-            (xml-name-pattern-identifier item))
-          (xml-step-method-call-extend get
-            (literal 0))))))
-    (var-def
-      (variable mapped (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Element))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-element-children
-            (xml-name-pattern-identifier item))
-          (xml-step-method-call-extend map
-            (lambda
-              (function $anonFunc$_0 (
-                (variable item)) ()
-                (expr-function-body
-                  (simple-var-ref item)))))))))
-    (var-def
-      (variable text (type
-        (user-defined-type xml Text)) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-all-children)
-          (xml-step-method-call-extend text)))))
-    (var-def
-      (variable comments (type
-        (constrained-type
-          (builtin-ref-type xml)
-          (user-defined-type xml Comment))) (expr
-        (xml-step-expression
-          (simple-var-ref value)
-          (xml-step-element-children
-            (xml-name-pattern-identifier item))
-          (xml-step-method-call-extend map
-            (lambda
-              (function $anonFunc$_1 (
-                (variable item)) ()
-                (expr-function-body
-                  (invocation xml createComment (
-                    (invocation lang.xml data (
-                      (simple-var-ref item)))))))))))))
-    (assignment
-      (wildcard-binding-pattern)
-      (list-constructor-expr
-        (simple-var-ref allChildren)
-        (simple-var-ref filtered)
-        (simple-var-ref indexed)
-        (simple-var-ref elementChildren)
-        (simple-var-ref got)
-        (simple-var-ref mapped)
-        (simple-var-ref text)
-        (simple-var-ref comments)))
+    (var-def (position 21:5 21:31)
+      (variable (position 21:5 21:31) allChildren (position 21:9 21:20) (type
+        (value-type (position 21:5 21:8) xml)) (expr
+        (xml-step-expression (position 21:23 21:30)
+          (simple-var-ref (position 21:23 21:28) value (position 21:23 21:28))
+          (xml-step-all-children (position 21:28 21:30))))))
+    (var-def (position 22:5 22:48)
+      (variable (position 22:5 22:48) filtered (position 22:22 22:30) (type
+        (constrained-type (position 22:5 22:21)
+          (builtin-ref-type (position 22:5 22:21) xml)
+          (user-defined-type (position 22:9 22:20) xml (position 22:9 22:12) Element (position 22:13 22:20)))) (expr
+        (xml-step-expression (position 22:33 22:47)
+          (simple-var-ref (position 22:33 22:38) value (position 22:33 22:38))
+          (xml-step-all-children (position 22:38 22:40))
+          (xml-step-filter-extend (position 22:40 22:47)
+            (xml-name-pattern-identifier item (position 22:42 22:46)))))))
+    (var-def (position 23:5 23:48)
+      (variable (position 23:5 23:48) indexed (position 23:22 23:29) (type
+        (constrained-type (position 23:5 23:21)
+          (builtin-ref-type (position 23:5 23:21) xml)
+          (user-defined-type (position 23:9 23:20) xml (position 23:9 23:12) Element (position 23:13 23:20)))) (expr
+        (xml-step-expression (position 23:32 23:47)
+          (simple-var-ref (position 23:32 23:37) value (position 23:32 23:37))
+          (xml-step-element-children (position 23:37 23:44)
+            (xml-name-pattern-identifier item (position 23:39 23:43)))
+          (xml-step-index-extend (position 23:44 23:47)
+            (literal (position 23:45 23:46) 0))))))
+    (var-def (position 24:5 24:66)
+      (variable (position 24:5 24:66) elementChildren (position 24:22 24:37) (type
+        (constrained-type (position 24:5 24:21)
+          (builtin-ref-type (position 24:5 24:21) xml)
+          (user-defined-type (position 24:9 24:20) xml (position 24:9 24:12) Element (position 24:13 24:20)))) (expr
+        (xml-step-expression (position 24:40 24:65)
+          (simple-var-ref (position 24:40 24:45) value (position 24:40 24:45))
+          (xml-step-all-children (position 24:45 24:47))
+          (xml-step-method-call-extend (position 24:47 24:65) invocation (position 24:47 24:65) elementChildren (position 24:48 24:63))))))
+    (var-def (position 25:5 25:48)
+      (variable (position 25:5 25:48) got (position 25:22 25:25) (type
+        (constrained-type (position 25:5 25:21)
+          (builtin-ref-type (position 25:5 25:21) xml)
+          (user-defined-type (position 25:9 25:20) xml (position 25:9 25:12) Element (position 25:13 25:20)))) (expr
+        (xml-step-expression (position 25:28 25:47)
+          (simple-var-ref (position 25:28 25:33) value (position 25:28 25:33))
+          (xml-step-element-children (position 25:33 25:40)
+            (xml-name-pattern-identifier item (position 25:35 25:39)))
+          (xml-step-method-call-extend (position 25:40 25:47) invocation (position 25:40 25:47) get (position 25:41 25:44)
+            (literal (position 25:45 25:46) 0))))))
+    (var-def (position 26:5 26:62)
+      (variable (position 26:5 26:62) mapped (position 26:22 26:28) (type
+        (constrained-type (position 26:5 26:21)
+          (builtin-ref-type (position 26:5 26:21) xml)
+          (user-defined-type (position 26:9 26:20) xml (position 26:9 26:12) Element (position 26:13 26:20)))) (expr
+        (xml-step-expression (position 26:31 26:61)
+          (simple-var-ref (position 26:31 26:36) value (position 26:31 26:36))
+          (xml-step-element-children (position 26:36 26:43)
+            (xml-name-pattern-identifier item (position 26:38 26:42)))
+          (xml-step-method-call-extend (position 26:43 26:61) invocation (position 26:43 26:61) map (position 26:44 26:47)
+            (lambda (position 26:48 26:60)
+              (function (position 26:48 26:60) $anonFunc$_0 (position <built-in>) (
+                (variable (position 26:48 26:52) item (position 26:48 26:52))) ()
+                (expr-function-body (position 26:56 26:60)
+                  (simple-var-ref (position 26:56 26:60) item (position 26:56 26:60))))))))))
+    (var-def (position 27:5 27:36)
+      (variable (position 27:5 27:36) text (position 27:14 27:18) (type
+        (user-defined-type (position 27:5 27:13) xml (position 27:5 27:8) Text (position 27:9 27:13))) (expr
+        (xml-step-expression (position 27:21 27:35)
+          (simple-var-ref (position 27:21 27:26) value (position 27:21 27:26))
+          (xml-step-all-children (position 27:26 27:28))
+          (xml-step-method-call-extend (position 27:28 27:35) invocation (position 27:28 27:35) text (position 27:29 27:33))))))
+    (var-def (position 28:5 28:90)
+      (variable (position 28:5 28:90) comments (position 28:22 28:30) (type
+        (constrained-type (position 28:5 28:21)
+          (builtin-ref-type (position 28:5 28:21) xml)
+          (user-defined-type (position 28:9 28:20) xml (position 28:9 28:12) Comment (position 28:13 28:20)))) (expr
+        (xml-step-expression (position 28:33 28:89)
+          (simple-var-ref (position 28:33 28:38) value (position 28:33 28:38))
+          (xml-step-element-children (position 28:38 28:45)
+            (xml-name-pattern-identifier item (position 28:40 28:44)))
+          (xml-step-method-call-extend (position 28:45 28:89) invocation (position 28:45 28:89) map (position 28:46 28:49)
+            (lambda (position 28:50 28:88)
+              (function (position 28:50 28:88) $anonFunc$_1 (position <built-in>) (
+                (variable (position 28:50 28:54) item (position 28:50 28:54))) ()
+                (expr-function-body (position 28:58 28:88)
+                  (invocation (position 28:58 28:88) xml (position 28:58 28:61) createComment (position 28:62 28:75) (
+                    (invocation (position 28:76 28:87) lang.xml (position 28:76 28:87) data (position 28:81 28:85) (
+                      (simple-var-ref (position 28:76 28:80) item (position 28:76 28:80))))))))))))))
+    (assignment (position 29:5 29:88)
+      (wildcard-binding-pattern (position 29:5 29:6))
+      (list-constructor-expr (position 29:9 29:87)
+        (simple-var-ref (position 29:10 29:21) allChildren (position 29:10 29:21))
+        (simple-var-ref (position 29:23 29:31) filtered (position 29:23 29:31))
+        (simple-var-ref (position 29:33 29:40) indexed (position 29:33 29:40))
+        (simple-var-ref (position 29:42 29:57) elementChildren (position 29:42 29:57))
+        (simple-var-ref (position 29:59 29:62) got (position 29:59 29:62))
+        (simple-var-ref (position 29:64 29:70) mapped (position 29:64 29:70))
+        (simple-var-ref (position 29:72 29:76) text (position 29:72 29:76))
+        (simple-var-ref (position 29:78 29:86) comments (position 29:78 29:86))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation checkStepTypes (
-        (xml-element-literal root
-          (xml-sequence-literal
-            (xml-element-literal item
-              (xml-text-literal A))
-            (xml-element-literal item
-              (xml-text-literal B)))))))
-    (expression-stmt
-      (invocation checkSpecialOperandTypes (
-        (xml-element-literal root
-          (xml-element-literal item
-            (xml-text-literal A)))
-        (xml-element-literal root
-          (xml-element-literal item
-            (xml-text-literal B)))
-        (xml-sequence-literal))))
-    (expression-stmt
-      (invocation io println (
-        (literal xml-step-types ok))))
+    (expression-stmt (position 48:5 48:69)
+      (invocation (position 48:5 48:68) checkStepTypes (position 48:5 48:19) (
+        (xml-element-literal (position 48:25 48:66) root
+          (xml-sequence-literal (position 48:25 48:66)
+            (xml-element-literal (position 48:31 48:45) item
+              (xml-text-literal (position 48:37 48:38) A))
+            (xml-element-literal (position 48:45 48:59) item
+              (xml-text-literal (position 48:51 48:52) B)))))))
+    (expression-stmt (position 49:5 50:52)
+      (invocation (position 49:5 50:51) checkSpecialOperandTypes (position 49:5 49:29) (
+        (xml-element-literal (position 49:35 49:62) root
+          (xml-element-literal (position 49:41 49:55) item
+            (xml-text-literal (position 49:47 49:48) A)))
+        (xml-element-literal (position 50:14 50:41) root
+          (xml-element-literal (position 50:20 50:34) item
+            (xml-text-literal (position 50:26 50:27) B)))
+        (xml-sequence-literal (position 50:44 50:50)))))
+    (expression-stmt (position 51:5 51:37)
+      (invocation (position 51:5 51:36) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (literal (position 51:16 51:35) xml-step-types ok))))
   )
 )
 ($anonFunc$_0
   (bb0 () ()
-    (simple-var-ref item)
+    (simple-var-ref (position 26:56 26:60) item (position 26:56 26:60))
   )
 )
 ($anonFunc$_1
   (bb0 () ()
-    (invocation xml createComment (
-      (invocation lang.xml data (
-        (simple-var-ref item)))))
+    (invocation (position 28:58 28:88) xml (position 28:58 28:61) createComment (position 28:62 28:75) (
+      (invocation (position 28:76 28:87) lang.xml (position 28:76 28:87) data (position 28:81 28:85) (
+        (simple-var-ref (position 28:76 28:80) item (position 28:76 28:80))))))
   )
 )

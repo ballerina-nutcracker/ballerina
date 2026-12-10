@@ -1,28 +1,28 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable v (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal <nil>)
-          (literal 1234567890123456789)
-          (literal true)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref v)
-          (literal 2)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref v)
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (list-constructor-expr
-          (index-based-access
-            (simple-var-ref v)
-            (literal 0))))))
+    (var-def (position 20:5 20:47)
+      (variable (position 20:5 20:47) v (position 20:11 20:12) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) any) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:15 20:46)
+          (literal (position 20:16 20:18) <nil>)
+          (literal (position 20:20 20:39) 1234567890123456789)
+          (literal (position 20:41 20:45) true)))))
+    (expression-stmt (position 21:5 21:22)
+      (invocation (position 21:5 21:21) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (index-based-access (position 21:16 21:20)
+          (simple-var-ref (position 21:16 21:17) v (position 21:16 21:17))
+          (literal (position 21:18 21:19) 2)))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (index-based-access (position 22:16 22:20)
+          (simple-var-ref (position 22:16 22:17) v (position 22:16 22:17))
+          (literal (position 22:18 22:19) 1)))))
+    (expression-stmt (position 23:5 23:24)
+      (invocation (position 23:5 23:23) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (list-constructor-expr (position 23:16 23:22)
+          (index-based-access (position 23:17 23:21)
+            (simple-var-ref (position 23:17 23:18) v (position 23:17 23:18))
+            (literal (position 23:19 23:20) 0))))))
   )
 )

@@ -1,24 +1,26 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable d (type
-        (user-defined-type Derived)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal foo)
-            (literal 10))
-          (key-value
-            (literal bar)
-            (literal 20))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
-    (assignment
-      (field-based-access foo
-        (simple-var-ref d))
-      (literal <nil>))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref d))))
+    (var-def (position 29:5 29:36)
+      (variable (position 29:5 29:36) d (position 29:13 29:14) (type
+        (user-defined-type (position 29:5 29:12) Derived (position 29:5 29:12))) (expr
+        (mapping-constructor-expr (position 29:17 29:35)
+          (key-value (position 29:18 29:25)
+            (key (position 29:18 29:21)
+              (literal (position 29:18 29:21) foo))
+            (literal (position 29:23 29:25) 10))
+          (key-value (position 29:27 29:34)
+            (key (position 29:27 29:30)
+              (literal (position 29:27 29:30) bar))
+            (literal (position 29:32 29:34) 20))))))
+    (expression-stmt (position 30:5 30:19)
+      (invocation (position 30:5 30:18) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:17) d (position 30:16 30:17)))))
+    (assignment (position 31:5 31:16)
+      (field-based-access (position 31:5 31:10) foo (position 31:7 31:10)
+        (simple-var-ref (position 31:5 31:6) d (position 31:5 31:6)))
+      (literal (position 31:13 31:15) <nil>))
+    (expression-stmt (position 32:5 32:19)
+      (invocation (position 32:5 32:18) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (simple-var-ref (position 32:16 32:17) d (position 32:16 32:17)))))
   )
 )

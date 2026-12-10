@@ -1,38 +1,38 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type NumericInputError)) (expr
-        (error-constructor-expr (
-          (literal Numeric input error)) (
-          (named-arg value
-            (literal 5)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e1)
-          (user-defined-type InputError)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e1)
-          (user-defined-type DistinctInputError)))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type DistinctNumericInputError)) (expr
-        (error-constructor-expr (
-          (literal Distinct numeric input error)) (
-          (named-arg value
-            (literal 5)))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e2)
-          (user-defined-type InputError)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref e2)
-          (user-defined-type DistinctInputError)))))
+    (var-def (position 40:5 40:68)
+      (variable (position 40:5 40:68) e1 (position 40:23 40:25) (type
+        (user-defined-type (position 40:5 40:22) NumericInputError (position 40:5 40:22))) (expr
+        (error-constructor-expr (position 40:28 40:67) (
+          (literal (position 40:34 40:55) Numeric input error)) (
+          (named-arg (position 40:57 40:66) value (position 40:57 40:62)
+            (literal (position 40:65 40:66) 5)))))))
+    (expression-stmt (position 41:5 41:34)
+      (invocation (position 41:5 41:33) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (type-test-expr is (position 41:16 41:32)
+          (simple-var-ref (position 41:16 41:18) e1 (position 41:16 41:18))
+          (user-defined-type (position 41:22 41:32) InputError (position 41:22 41:32))))))
+    (expression-stmt (position 42:5 42:42)
+      (invocation (position 42:5 42:41) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (type-test-expr is (position 42:16 42:40)
+          (simple-var-ref (position 42:16 42:18) e1 (position 42:16 42:18))
+          (user-defined-type (position 42:22 42:40) DistinctInputError (position 42:22 42:40))))))
+    (var-def (position 44:5 44:85)
+      (variable (position 44:5 44:85) e2 (position 44:31 44:33) (type
+        (user-defined-type (position 44:5 44:30) DistinctNumericInputError (position 44:5 44:30))) (expr
+        (error-constructor-expr (position 44:36 44:84) (
+          (literal (position 44:42 44:72) Distinct numeric input error)) (
+          (named-arg (position 44:74 44:83) value (position 44:74 44:79)
+            (literal (position 44:82 44:83) 5)))))))
+    (expression-stmt (position 45:5 45:34)
+      (invocation (position 45:5 45:33) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (type-test-expr is (position 45:16 45:32)
+          (simple-var-ref (position 45:16 45:18) e2 (position 45:16 45:18))
+          (user-defined-type (position 45:22 45:32) InputError (position 45:22 45:32))))))
+    (expression-stmt (position 46:5 46:42)
+      (invocation (position 46:5 46:41) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (type-test-expr is (position 46:16 46:40)
+          (simple-var-ref (position 46:16 46:18) e2 (position 46:16 46:18))
+          (user-defined-type (position 46:22 46:40) DistinctInputError (position 46:22 46:40))))))
   )
 )

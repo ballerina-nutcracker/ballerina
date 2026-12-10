@@ -1,1522 +1,1542 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as map))
-  (variable evaluations (type
-    (value-type int)))
-  (type-definition OpenRecord
-    (record-type
-      (field fixed
-        (value-type int))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:27) ballerina (position 18:8 18:18) lang (position 18:18 18:22) map (position 18:23 18:26) (as map (position 18:23 18:26)))
+  (variable (position 20:1 20:21) evaluations (position 20:5 20:16) (type
+    (value-type (position 20:1 20:4) int)))
+  (type-definition (position 43:1 46:4) OpenRecord (position 43:6 43:16)
+    (record-type (position 43:17 46:3)
+      (field (position 44:5 44:15) fixed
+        (value-type (position 44:5 44:8) int))
       (rest
-        (builtin-ref-type json))))
-  (type-definition OpenJSONRecord
-    (record-type
-      (field required
-        (builtin-ref-type json))
+        (builtin-ref-type (position 45:5 45:9) json))))
+  (type-definition (position 48:1 51:4) OpenJSONRecord (position 48:6 48:20)
+    (record-type (position 48:21 51:3)
+      (field (position 49:5 49:19) required
+        (builtin-ref-type (position 49:5 49:9) json))
       (rest
-        (builtin-ref-type json))))
-  (class-definition Counter
-    (variable value (type
-      (value-type int)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal value))
-          (literal 9)))))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref evaluations)
-        (literal 0))))
-  (function receiver () (
-    (builtin-ref-type json))
-    (block-function-body
-      (compound-assignment +
-        (simple-var-ref evaluations)
-        (literal 1))
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 42))))))
-  (function printError (
-    (variable label (type
-      (value-type string)))
-    (variable value (type
-      (union-type
-        (builtin-ref-type json)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref value)
-          (error-type))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref label))))) ())
-      (block-stmt)))
-  (function printNil (
-    (variable label (type
-      (value-type string)))
-    (variable value (type
-      (union-type
-        (builtin-ref-type json)
-        (error-type))))) (
-    (value-type null))
-    (block-function-body
-      (if
-        (type-test-expr is
-          (simple-var-ref value)
-          (value-type null))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref label))))) ())
-      (block-stmt)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable j (type
-          (builtin-ref-type json)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (mapping-constructor-expr
-                (key-value
-                  (literal b)
-                  (literal 3))))
-            (key-value
-              (literal presentNil)
-              (literal <nil>))))))
-      (var-def
-        (variable $desugar$0 (expr
-          (simple-var-ref j))))
-      (var-def
-        (variable $desugar$1 (expr
-          (error-constructor-expr (
-            (literal lax field access failed))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref $desugar$0))
-        (block-stmt
-          (assignment
-            (simple-var-ref $desugar$1)
-            (simple-var-ref $desugar$0))) (
-        (if
-          (type-test-expr !is
-            (simple-var-ref $desugar$0))
-          (block-stmt
-            (assignment
-              (simple-var-ref $desugar$1)
-              (error-constructor-expr (
-                (literal lax field access receiver is not a mapping))))) (
-          (block-stmt
-            (var-def
-              (variable $desugar$2 (expr
-                (trap-expr
-                  (invocation lang.map get (
-                    (simple-var-ref $desugar$0)
-                    (literal a)))))))
-            (if
-              (type-test-expr is
-                (simple-var-ref $desugar$2))
-              (block-stmt
-                (assignment
-                  (simple-var-ref $desugar$1)
-                  (simple-var-ref $desugar$2))) (
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$2))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$1)
-                    (simple-var-ref $desugar$2))) (
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$1)
-                    (error-constructor-expr (
-                      (literal invalid lax field member))))))))))))))
-      (var-def
-        (variable required (type
-          (union-type
-            (builtin-ref-type json)
-            (error-type))) (expr
-          (simple-var-ref $desugar$1))))
-      (if
-        (type-test-expr is
-          (simple-var-ref required)
-          (builtin-ref-type json))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref required))))) ())
-      (block-stmt
-        (var-def
-          (variable $desugar$6 (expr
-            (expression-thunk
-            (var-def
-              (variable $desugar$3 (expr
-                (simple-var-ref j))))
-            (var-def
-              (variable $desugar$4 (expr
-                (error-constructor-expr (
-                  (literal lax field access failed))))))
-            (if
-              (type-test-expr is
-                (simple-var-ref $desugar$3))
-              (block-stmt
-                (assignment
-                  (simple-var-ref $desugar$4)
-                  (simple-var-ref $desugar$3))) (
-              (if
-                (type-test-expr !is
-                  (simple-var-ref $desugar$3))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$4)
-                    (error-constructor-expr (
-                      (literal lax field access receiver is not a mapping))))) (
-                (block-stmt
-                  (var-def
-                    (variable $desugar$5 (expr
-                      (trap-expr
-                        (invocation lang.map get (
-                          (simple-var-ref $desugar$3)
-                          (literal a)))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$5))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$4)
-                        (simple-var-ref $desugar$5))) (
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$5))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$4)
-                          (simple-var-ref $desugar$5))) (
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$4)
-                          (error-constructor-expr (
-                            (literal invalid lax field member))))))))))))))
-            (simple-var-ref $desugar$4)))))
-        (var-def
-          (variable $desugar$7 (expr
-            (error-constructor-expr (
-              (literal lax field access failed))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref $desugar$6))
-          (block-stmt
-            (assignment
-              (simple-var-ref $desugar$7)
-              (simple-var-ref $desugar$6))) (
-          (if
-            (type-test-expr !is
-              (simple-var-ref $desugar$6))
-            (block-stmt
-              (assignment
-                (simple-var-ref $desugar$7)
-                (error-constructor-expr (
-                  (literal lax field access receiver is not a mapping))))) (
-            (block-stmt
-              (var-def
-                (variable $desugar$8 (expr
-                  (trap-expr
-                    (invocation lang.map get (
-                      (simple-var-ref $desugar$6)
-                      (literal b)))))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$8))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$7)
-                    (simple-var-ref $desugar$8))) (
-                (if
-                  (type-test-expr is
-                    (simple-var-ref $desugar$8))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$7)
-                      (simple-var-ref $desugar$8))) (
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$7)
-                      (error-constructor-expr (
-                        (literal invalid lax field member))))))))))))))
-        (var-def
-          (variable nested (type
-            (union-type
-              (builtin-ref-type json)
-              (error-type))) (expr
-            (simple-var-ref $desugar$7))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref nested))))
-        (var-def
-          (variable $desugar$12 (expr
-            (expression-thunk
-            (var-def
-              (variable $desugar$9 (expr
-                (simple-var-ref j))))
-            (var-def
-              (variable $desugar$10 (expr
-                (error-constructor-expr (
-                  (literal lax field access failed))))))
-            (if
-              (type-test-expr is
-                (simple-var-ref $desugar$9))
-              (block-stmt
-                (assignment
-                  (simple-var-ref $desugar$10)
-                  (simple-var-ref $desugar$9))) (
-              (if
-                (type-test-expr !is
-                  (simple-var-ref $desugar$9))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$10)
-                    (error-constructor-expr (
-                      (literal lax field access receiver is not a mapping))))) (
-                (block-stmt
-                  (var-def
-                    (variable $desugar$11 (expr
-                      (trap-expr
-                        (invocation lang.map get (
-                          (simple-var-ref $desugar$9)
-                          (literal a)))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$11))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$10)
-                        (simple-var-ref $desugar$11))) (
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$11))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$10)
-                          (simple-var-ref $desugar$11))) (
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$10)
-                          (error-constructor-expr (
-                            (literal invalid lax field member))))))))))))))
-            (simple-var-ref $desugar$10)))))
-        (var-def
-          (variable $desugar$13 (expr
-            (error-constructor-expr (
-              (literal lax field access failed))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref $desugar$12))
-          (block-stmt
-            (assignment
-              (simple-var-ref $desugar$13)
-              (simple-var-ref $desugar$12))) (
-          (if
-            (type-test-expr !is
-              (simple-var-ref $desugar$12))
-            (block-stmt
-              (assignment
-                (simple-var-ref $desugar$13)
-                (error-constructor-expr (
-                  (literal lax field access receiver is not a mapping))))) (
-            (block-stmt
-              (var-def
-                (variable $desugar$14 (expr
-                  (trap-expr
-                    (invocation lang.map get (
-                      (simple-var-ref $desugar$12)
-                      (literal b)))))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$14))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$13)
-                    (simple-var-ref $desugar$14))) (
-                (if
-                  (type-test-expr is
-                    (simple-var-ref $desugar$14))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$13)
-                      (simple-var-ref $desugar$14))) (
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$13)
-                      (error-constructor-expr (
-                        (literal invalid lax field member))))))))))))))
-        (var-def
-          (variable parenthesized (type
-            (union-type
-              (builtin-ref-type json)
-              (error-type))) (expr
-            (simple-var-ref $desugar$13))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref parenthesized))))
-        (var-def
-          (variable outerMap (type
-            (constrained-type
-              (builtin-ref-type map)
-              (builtin-ref-type json))) (expr
-            (mapping-constructor-expr
-              (key-value
-                (literal a)
-                (mapping-constructor-expr
-                  (key-value
-                    (literal b)
-                    (literal 4))))))))
-        (var-def
-          (variable $desugar$18 (expr
-            (expression-thunk
-            (var-def
-              (variable $desugar$15 (expr
-                (simple-var-ref outerMap))))
-            (var-def
-              (variable $desugar$16 (expr
-                (error-constructor-expr (
-                  (literal lax field access failed))))))
-            (if
-              (type-test-expr is
-                (simple-var-ref $desugar$15))
-              (block-stmt
-                (assignment
-                  (simple-var-ref $desugar$16)
-                  (simple-var-ref $desugar$15))) (
-              (if
-                (type-test-expr !is
-                  (simple-var-ref $desugar$15))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$16)
-                    (error-constructor-expr (
-                      (literal lax field access receiver is not a mapping))))) (
-                (block-stmt
-                  (var-def
-                    (variable $desugar$17 (expr
-                      (trap-expr
-                        (invocation lang.map get (
-                          (simple-var-ref $desugar$15)
-                          (literal a)))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$17))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$16)
-                        (simple-var-ref $desugar$17))) (
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$17))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$16)
-                          (simple-var-ref $desugar$17))) (
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$16)
-                          (error-constructor-expr (
-                            (literal invalid lax field member))))))))))))))
-            (simple-var-ref $desugar$16)))))
-        (var-def
-          (variable $desugar$19 (expr
-            (error-constructor-expr (
-              (literal lax field access failed))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref $desugar$18))
-          (block-stmt
-            (assignment
-              (simple-var-ref $desugar$19)
-              (simple-var-ref $desugar$18))) (
-          (if
-            (type-test-expr !is
-              (simple-var-ref $desugar$18))
-            (block-stmt
-              (assignment
-                (simple-var-ref $desugar$19)
-                (error-constructor-expr (
-                  (literal lax field access receiver is not a mapping))))) (
-            (block-stmt
-              (var-def
-                (variable $desugar$20 (expr
-                  (trap-expr
-                    (invocation lang.map get (
-                      (simple-var-ref $desugar$18)
-                      (literal b)))))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$20))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$19)
-                    (simple-var-ref $desugar$20))) (
-                (if
-                  (type-test-expr is
-                    (simple-var-ref $desugar$20))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$19)
-                      (simple-var-ref $desugar$20))) (
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$19)
-                      (error-constructor-expr (
-                        (literal invalid lax field member))))))))))))))
-        (var-def
-          (variable nestedMap (type
-            (union-type
-              (builtin-ref-type json)
-              (error-type))) (expr
-            (simple-var-ref $desugar$19))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref nestedMap))))
-        (var-def
-          (variable getMap (type
-            (constrained-type
-              (builtin-ref-type map)
-              (union-type
-                (value-type int)
-                (value-type null)))) (expr
-            (mapping-constructor-expr
-              (key-value
-                (literal present)
-                (literal 7))
-              (key-value
-                (literal nilValue)
-                (literal <nil>))))))
-        (var-def
-          (variable getPresent (type
-            (union-type
-              (value-type int)
-              (value-type null))) (expr
-            (invocation map get (
-              (simple-var-ref getMap)
-              (literal present))))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref getPresent))))
-        (var-def
-          (variable getNil (type
-            (union-type
-              (union-type
-                (value-type int)
-                (value-type null))
-              (error-type))) (expr
-            (trap-expr
-              (invocation lang.map get (
-                (simple-var-ref getMap)
-                (literal nilValue)))))))
-        (if
-          (type-test-expr is
-            (simple-var-ref getNil)
-            (value-type null))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (literal map get present nil))))) ())
-        (block-stmt
-          (var-def
-            (variable getMissing (type
-              (union-type
-                (union-type
-                  (value-type int)
-                  (value-type null))
-                (error-type))) (expr
-              (trap-expr
-                (invocation lang.map get (
-                  (simple-var-ref getMap)
-                  (literal missing)))))))
-          (if
-            (type-test-expr is
-              (simple-var-ref getMissing)
-              (error-type))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (literal map get missing error))))) ())
-          (block-stmt
-            (var-def
-              (variable $desugar$21 (expr
-                (simple-var-ref j))))
-            (var-def
-              (variable $desugar$22 (expr
-                (literal <nil>))))
-            (if
-              (type-test-expr is
-                (simple-var-ref $desugar$21))
-              (block-stmt) (
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$21))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$22)
-                    (simple-var-ref $desugar$21))) (
-                (if
-                  (type-test-expr !is
-                    (simple-var-ref $desugar$21))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$22)
-                      (error-constructor-expr (
-                        (literal lax field access receiver is not a mapping))))) (
-                  (block-stmt
-                    (var-def
-                      (variable $desugar$23 (expr
-                        (trap-expr
-                          (invocation lang.map get (
-                            (simple-var-ref $desugar$21)
-                            (literal a)))))))
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$23))
-                      (block-stmt) (
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$23))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$22)
-                            (simple-var-ref $desugar$23))) (
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$22)
-                            (error-constructor-expr (
-                              (literal invalid lax field member))))))))))))))))
-            (var-def
-              (variable optionalPresent (type
-                (union-type
-                  (builtin-ref-type json)
-                  (error-type))) (expr
-                (simple-var-ref $desugar$22))))
-            (if
-              (type-test-expr is
-                (simple-var-ref optionalPresent)
-                (builtin-ref-type json))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (simple-var-ref optionalPresent))))) ())
-            (block-stmt
-              (expression-stmt
-                (invocation printError (
-                  (literal required missing)
-                  (expression-thunk
-                  (var-def
-                    (variable $desugar$24 (expr
-                      (simple-var-ref j))))
-                  (var-def
-                    (variable $desugar$25 (expr
-                      (error-constructor-expr (
-                        (literal lax field access failed))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$24))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$25)
-                        (simple-var-ref $desugar$24))) (
-                    (if
-                      (type-test-expr !is
-                        (simple-var-ref $desugar$24))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$25)
-                          (error-constructor-expr (
-                            (literal lax field access receiver is not a mapping))))) (
-                      (block-stmt
-                        (var-def
-                          (variable $desugar$26 (expr
-                            (trap-expr
-                              (invocation lang.map get (
-                                (simple-var-ref $desugar$24)
-                                (literal missing)))))))
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$26))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$25)
-                              (simple-var-ref $desugar$26))) (
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$26))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$25)
-                                (simple-var-ref $desugar$26))) (
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$25)
-                                (error-constructor-expr (
-                                  (literal invalid lax field member))))))))))))))
-                  (simple-var-ref $desugar$25)))))
-              (expression-stmt
-                (invocation printNil (
-                  (literal optional missing)
-                  (expression-thunk
-                  (var-def
-                    (variable $desugar$27 (expr
-                      (simple-var-ref j))))
-                  (var-def
-                    (variable $desugar$28 (expr
-                      (literal <nil>))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$27))
-                    (block-stmt) (
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$27))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$28)
-                          (simple-var-ref $desugar$27))) (
-                      (if
-                        (type-test-expr !is
-                          (simple-var-ref $desugar$27))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$28)
-                            (error-constructor-expr (
-                              (literal lax field access receiver is not a mapping))))) (
-                        (block-stmt
-                          (var-def
-                            (variable $desugar$29 (expr
-                              (trap-expr
-                                (invocation lang.map get (
-                                  (simple-var-ref $desugar$27)
-                                  (literal missing)))))))
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$29))
-                            (block-stmt) (
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$29))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$28)
-                                  (simple-var-ref $desugar$29))) (
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$28)
-                                  (error-constructor-expr (
-                                    (literal invalid lax field member))))))))))))))))
-                  (simple-var-ref $desugar$28)))))
-              (var-def
-                (variable $desugar$30 (expr
-                  (simple-var-ref j))))
-              (var-def
-                (variable $desugar$31 (expr
-                  (error-constructor-expr (
-                    (literal lax field access failed))))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref $desugar$30))
-                (block-stmt
-                  (assignment
-                    (simple-var-ref $desugar$31)
-                    (simple-var-ref $desugar$30))) (
-                (if
-                  (type-test-expr !is
-                    (simple-var-ref $desugar$30))
-                  (block-stmt
-                    (assignment
-                      (simple-var-ref $desugar$31)
-                      (error-constructor-expr (
-                        (literal lax field access receiver is not a mapping))))) (
-                  (block-stmt
-                    (var-def
-                      (variable $desugar$32 (expr
-                        (trap-expr
-                          (invocation lang.map get (
-                            (simple-var-ref $desugar$30)
-                            (literal presentNil)))))))
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$32))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$31)
-                          (simple-var-ref $desugar$32))) (
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$32))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$31)
-                            (simple-var-ref $desugar$32))) (
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$31)
-                            (error-constructor-expr (
-                              (literal invalid lax field member))))))))))))))
-              (var-def
-                (variable presentNil (type
-                  (union-type
-                    (builtin-ref-type json)
-                    (error-type))) (expr
-                  (simple-var-ref $desugar$31))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref presentNil)
-                  (value-type null))
-                (block-stmt
-                  (expression-stmt
-                    (invocation io println (
-                      (literal required present nil))))) ())
-              (block-stmt
-                (if
-                  (type-test-expr is
-                    (expression-thunk
-                    (var-def
-                      (variable $desugar$33 (expr
-                        (simple-var-ref j))))
-                    (var-def
-                      (variable $desugar$34 (expr
-                        (error-constructor-expr (
-                          (literal lax field access failed))))))
-                    (if
-                      (type-test-expr is
-                        (simple-var-ref $desugar$33))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$34)
-                          (simple-var-ref $desugar$33))) (
-                      (if
-                        (type-test-expr !is
-                          (simple-var-ref $desugar$33))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$34)
-                            (error-constructor-expr (
-                              (literal lax field access receiver is not a mapping))))) (
-                        (block-stmt
-                          (var-def
-                            (variable $desugar$35 (expr
-                              (trap-expr
-                                (invocation lang.map get (
-                                  (simple-var-ref $desugar$33)
-                                  (literal absent)))))))
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$35))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$34)
-                                (simple-var-ref $desugar$35))) (
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$35))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$34)
-                                  (simple-var-ref $desugar$35))) (
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$34)
-                                  (error-constructor-expr (
-                                    (literal invalid lax field member))))))))))))))
-                    (simple-var-ref $desugar$34))
-                    (error-type))
-                  (block-stmt
-                    (expression-stmt
-                      (invocation io println (
-                        (literal required absent differs))))) ())
-                (block-stmt
-                  (var-def
-                    (variable nilReceiver (type
-                      (builtin-ref-type json)) (expr
-                      (literal <nil>))))
-                  (expression-stmt
-                    (invocation printError (
-                      (literal required nil receiver)
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$36 (expr
-                          (simple-var-ref nilReceiver))))
-                      (var-def
-                        (variable $desugar$37 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$36))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$37)
-                            (simple-var-ref $desugar$36))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$36))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$37)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$38 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$36)
-                                    (literal value)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$38))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$37)
-                                  (simple-var-ref $desugar$38))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$38))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$37)
-                                    (simple-var-ref $desugar$38))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$37)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$37)))))
-                  (expression-stmt
-                    (invocation printNil (
-                      (literal optional nil receiver)
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$39 (expr
-                          (simple-var-ref nilReceiver))))
-                      (var-def
-                        (variable $desugar$40 (expr
-                          (literal <nil>))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$39))
-                        (block-stmt) (
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$39))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$40)
-                              (simple-var-ref $desugar$39))) (
-                          (if
-                            (type-test-expr !is
-                              (simple-var-ref $desugar$39))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$40)
-                                (error-constructor-expr (
-                                  (literal lax field access receiver is not a mapping))))) (
-                            (block-stmt
-                              (var-def
-                                (variable $desugar$41 (expr
-                                  (trap-expr
-                                    (invocation lang.map get (
-                                      (simple-var-ref $desugar$39)
-                                      (literal value)))))))
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$41))
-                                (block-stmt) (
-                                (if
-                                  (type-test-expr is
-                                    (simple-var-ref $desugar$41))
-                                  (block-stmt
-                                    (assignment
-                                      (simple-var-ref $desugar$40)
-                                      (simple-var-ref $desugar$41))) (
-                                  (block-stmt
-                                    (assignment
-                                      (simple-var-ref $desugar$40)
-                                      (error-constructor-expr (
-                                        (literal invalid lax field member))))))))))))))))
-                      (simple-var-ref $desugar$40)))))
-                  (var-def
-                    (variable scalarReceiver (type
-                      (builtin-ref-type json)) (expr
-                      (literal 1))))
-                  (expression-stmt
-                    (invocation printError (
-                      (literal required non-mapping receiver)
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$42 (expr
-                          (simple-var-ref scalarReceiver))))
-                      (var-def
-                        (variable $desugar$43 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$42))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$43)
-                            (simple-var-ref $desugar$42))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$42))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$43)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$44 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$42)
-                                    (literal value)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$44))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$43)
-                                  (simple-var-ref $desugar$44))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$44))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$43)
-                                    (simple-var-ref $desugar$44))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$43)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$43)))))
-                  (expression-stmt
-                    (invocation printError (
-                      (literal optional non-mapping receiver)
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$45 (expr
-                          (simple-var-ref scalarReceiver))))
-                      (var-def
-                        (variable $desugar$46 (expr
-                          (literal <nil>))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$45))
-                        (block-stmt) (
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$45))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$46)
-                              (simple-var-ref $desugar$45))) (
-                          (if
-                            (type-test-expr !is
-                              (simple-var-ref $desugar$45))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$46)
-                                (error-constructor-expr (
-                                  (literal lax field access receiver is not a mapping))))) (
-                            (block-stmt
-                              (var-def
-                                (variable $desugar$47 (expr
-                                  (trap-expr
-                                    (invocation lang.map get (
-                                      (simple-var-ref $desugar$45)
-                                      (literal value)))))))
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$47))
-                                (block-stmt) (
-                                (if
-                                  (type-test-expr is
-                                    (simple-var-ref $desugar$47))
-                                  (block-stmt
-                                    (assignment
-                                      (simple-var-ref $desugar$46)
-                                      (simple-var-ref $desugar$47))) (
-                                  (block-stmt
-                                    (assignment
-                                      (simple-var-ref $desugar$46)
-                                      (error-constructor-expr (
-                                        (literal invalid lax field member))))))))))))))))
-                      (simple-var-ref $desugar$46)))))
-                  (expression-stmt
-                    (invocation printError (
-                      (literal propagated earlier error)
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$51 (expr
-                          (expression-thunk
-                          (var-def
-                            (variable $desugar$48 (expr
-                              (simple-var-ref j))))
-                          (var-def
-                            (variable $desugar$49 (expr
-                              (error-constructor-expr (
-                                (literal lax field access failed))))))
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$48))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$49)
-                                (simple-var-ref $desugar$48))) (
-                            (if
-                              (type-test-expr !is
-                                (simple-var-ref $desugar$48))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$49)
-                                  (error-constructor-expr (
-                                    (literal lax field access receiver is not a mapping))))) (
-                              (block-stmt
-                                (var-def
-                                  (variable $desugar$50 (expr
-                                    (trap-expr
-                                      (invocation lang.map get (
-                                        (simple-var-ref $desugar$48)
-                                        (literal missing)))))))
-                                (if
-                                  (type-test-expr is
-                                    (simple-var-ref $desugar$50))
-                                  (block-stmt
-                                    (assignment
-                                      (simple-var-ref $desugar$49)
-                                      (simple-var-ref $desugar$50))) (
-                                  (if
-                                    (type-test-expr is
-                                      (simple-var-ref $desugar$50))
-                                    (block-stmt
-                                      (assignment
-                                        (simple-var-ref $desugar$49)
-                                        (simple-var-ref $desugar$50))) (
-                                    (block-stmt
-                                      (assignment
-                                        (simple-var-ref $desugar$49)
-                                        (error-constructor-expr (
-                                          (literal invalid lax field member))))))))))))))
-                          (simple-var-ref $desugar$49)))))
-                      (var-def
-                        (variable $desugar$52 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$51))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$52)
-                            (simple-var-ref $desugar$51))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$51))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$52)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$53 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$51)
-                                    (literal next)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$53))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$52)
-                                  (simple-var-ref $desugar$53))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$53))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$52)
-                                    (simple-var-ref $desugar$53))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$52)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$52)))))
-                  (var-def
-                    (variable openJSON (type
-                      (user-defined-type OpenJSONRecord)) (expr
-                      (mapping-constructor-expr
-                        (key-value
-                          (literal required)
-                          (literal 1))
-                        (key-value
-                          (literal nested)
-                          (mapping-constructor-expr
-                            (key-value
-                              (literal value)
-                              (literal 12))))))))
-                  (var-def
-                    (variable openJSONRequired (type
-                      (builtin-ref-type json)) (expr
-                      (index-based-access
-                        (simple-var-ref openJSON)
-                        (literal required)))))
-                  (expression-stmt
-                    (invocation io println (
-                      (simple-var-ref openJSONRequired))))
-                  (var-def
-                    (variable openJSONMap (type
-                      (constrained-type
-                        (builtin-ref-type map)
-                        (builtin-ref-type json))) (expr
-                      (simple-var-ref openJSON))))
-                  (var-def
-                    (variable $desugar$57 (expr
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$54 (expr
-                          (simple-var-ref openJSONMap))))
-                      (var-def
-                        (variable $desugar$55 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$54))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$55)
-                            (simple-var-ref $desugar$54))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$54))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$55)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$56 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$54)
-                                    (literal nested)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$56))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$55)
-                                  (simple-var-ref $desugar$56))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$56))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$55)
-                                    (simple-var-ref $desugar$56))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$55)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$55)))))
-                  (var-def
-                    (variable $desugar$58 (expr
-                      (error-constructor-expr (
-                        (literal lax field access failed))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$57))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$58)
-                        (simple-var-ref $desugar$57))) (
-                    (if
-                      (type-test-expr !is
-                        (simple-var-ref $desugar$57))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$58)
-                          (error-constructor-expr (
-                            (literal lax field access receiver is not a mapping))))) (
-                      (block-stmt
-                        (var-def
-                          (variable $desugar$59 (expr
-                            (trap-expr
-                              (invocation lang.map get (
-                                (simple-var-ref $desugar$57)
-                                (literal value)))))))
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$59))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$58)
-                              (simple-var-ref $desugar$59))) (
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$59))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$58)
-                                (simple-var-ref $desugar$59))) (
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$58)
-                                (error-constructor-expr (
-                                  (literal invalid lax field member))))))))))))))
-                  (var-def
-                    (variable openJSONValue (type
-                      (union-type
-                        (builtin-ref-type json)
-                        (error-type))) (expr
-                      (simple-var-ref $desugar$58))))
-                  (expression-stmt
-                    (invocation io println (
-                      (simple-var-ref openJSONValue))))
-                  (var-def
-                    (variable $desugar$60 (expr
-                      (invocation receiver ()))))
-                  (var-def
-                    (variable $desugar$61 (expr
-                      (error-constructor-expr (
-                        (literal lax field access failed))))))
-                  (if
-                    (type-test-expr is
-                      (simple-var-ref $desugar$60))
-                    (block-stmt
-                      (assignment
-                        (simple-var-ref $desugar$61)
-                        (simple-var-ref $desugar$60))) (
-                    (if
-                      (type-test-expr !is
-                        (simple-var-ref $desugar$60))
-                      (block-stmt
-                        (assignment
-                          (simple-var-ref $desugar$61)
-                          (error-constructor-expr (
-                            (literal lax field access receiver is not a mapping))))) (
-                      (block-stmt
-                        (var-def
-                          (variable $desugar$62 (expr
-                            (trap-expr
-                              (invocation lang.map get (
-                                (simple-var-ref $desugar$60)
-                                (literal value)))))))
-                        (if
-                          (type-test-expr is
-                            (simple-var-ref $desugar$62))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$61)
-                              (simple-var-ref $desugar$62))) (
-                          (if
-                            (type-test-expr is
-                              (simple-var-ref $desugar$62))
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$61)
-                                (simple-var-ref $desugar$62))) (
-                            (block-stmt
-                              (assignment
-                                (simple-var-ref $desugar$61)
-                                (error-constructor-expr (
-                                  (literal invalid lax field member))))))))))))))
-                  (var-def
-                    (variable evaluatedOnce (type
-                      (union-type
-                        (builtin-ref-type json)
-                        (error-type))) (expr
-                      (simple-var-ref $desugar$61))))
-                  (expression-stmt
-                    (invocation io println (
-                      (simple-var-ref evaluatedOnce))))
-                  (expression-stmt
-                    (invocation io println (
-                      (simple-var-ref evaluations))))
-                  (var-def
-                    (variable user (type
-                      (builtin-ref-type json)) (expr
-                      (mapping-constructor-expr
-                        (key-value
-                          (literal name)
-                          (literal Tharmigan))
-                        (key-value
-                          (literal age)
-                          (literal 30))))))
-                  (expression-stmt
-                    (invocation io println (
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$63 (expr
-                          (simple-var-ref user))))
-                      (var-def
-                        (variable $desugar$64 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$63))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$64)
-                            (simple-var-ref $desugar$63))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$63))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$64)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$65 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$63)
-                                    (literal name)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$65))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$64)
-                                  (simple-var-ref $desugar$65))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$65))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$64)
-                                    (simple-var-ref $desugar$65))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$64)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$64)))))
-                  (expression-stmt
-                    (invocation io println (
-                      (expression-thunk
-                      (var-def
-                        (variable $desugar$66 (expr
-                          (simple-var-ref user))))
-                      (var-def
-                        (variable $desugar$67 (expr
-                          (error-constructor-expr (
-                            (literal lax field access failed))))))
-                      (if
-                        (type-test-expr is
-                          (simple-var-ref $desugar$66))
-                        (block-stmt
-                          (assignment
-                            (simple-var-ref $desugar$67)
-                            (simple-var-ref $desugar$66))) (
-                        (if
-                          (type-test-expr !is
-                            (simple-var-ref $desugar$66))
-                          (block-stmt
-                            (assignment
-                              (simple-var-ref $desugar$67)
-                              (error-constructor-expr (
-                                (literal lax field access receiver is not a mapping))))) (
-                          (block-stmt
-                            (var-def
-                              (variable $desugar$68 (expr
-                                (trap-expr
-                                  (invocation lang.map get (
-                                    (simple-var-ref $desugar$66)
-                                    (literal age)))))))
-                            (if
-                              (type-test-expr is
-                                (simple-var-ref $desugar$68))
-                              (block-stmt
-                                (assignment
-                                  (simple-var-ref $desugar$67)
-                                  (simple-var-ref $desugar$68))) (
-                              (if
-                                (type-test-expr is
-                                  (simple-var-ref $desugar$68))
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$67)
-                                    (simple-var-ref $desugar$68))) (
-                                (block-stmt
-                                  (assignment
-                                    (simple-var-ref $desugar$67)
-                                    (error-constructor-expr (
-                                      (literal invalid lax field member))))))))))))))
-                      (simple-var-ref $desugar$67)))))
-                  (expression-stmt
-                    (invocation strictAccesses ()))))))))))
-  (function strictAccesses () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable rec (type
-          (record-type
-            (field value
-              (value-type int)))) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 8))))))
-      (var-def
-        (variable recordValue (type
-          (value-type int)) (expr
-          (index-based-access
-            (simple-var-ref rec)
-            (literal value)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref recordValue))))
-      (var-def
-        (variable counter (type
-          (user-defined-type Counter)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref counter)
-            (literal value)))))
-      (var-def
-        (variable openRecord (type
-          (user-defined-type OpenRecord)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal fixed)
-              (literal 10))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref openRecord)
-          (literal fixed))
-        (literal 11))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref openRecord)
-            (literal fixed))))))))
+        (builtin-ref-type (position 50:5 50:9) json))))
+  (class-definition (position 39:1 41:2) Counter (position 39:7 39:14)
+    (variable (position 40:5 40:26) value (position 40:16 40:21) (type
+      (value-type (position 40:12 40:15) int)))
+    (function (position 39:1 41:2) init (position <built-in>) () ()
+      (block-function-body (position 39:1 41:2)
+        (assignment (position 40:24 40:25)
+          (index-based-access (position 40:24 40:25)
+            (simple-var-ref (position 40:24 40:25) self (position <built-in>))
+            (literal (position 40:24 40:25) value))
+          (literal (position 40:24 40:25) 9)))))
+  (function (position 20:19 20:20) init (position <built-in>) () ()
+    (block-function-body (position 20:19 20:20)
+      (assignment (position 20:19 20:20)
+        (simple-var-ref (position 20:19 20:20) evaluations (position 20:5 20:16))
+        (literal (position 20:19 20:20) 0))))
+  (function (position 22:1 25:2) receiver (position 22:10 22:18) () (
+    (return-type-desc (position 22:29 22:33)
+      (builtin-ref-type (position 22:29 22:33) json)))
+    (block-function-body (position 22:34 25:2)
+      (compound-assignment (position 23:5 23:22) +
+        (simple-var-ref (position 23:5 23:16) evaluations (position 23:5 23:16))
+        (literal (position 23:20 23:21) 1))
+      (return (position 24:5 24:24)
+        (mapping-constructor-expr (position 24:12 24:23)
+          (key-value (position 24:13 24:22)
+            (key (position 24:13 24:18)
+              (literal (position 24:13 24:18) value))
+            (literal (position 24:20 24:22) 42))))))
+  (function (position 27:1 31:2) printError (position 27:10 27:20) (
+    (variable (position 27:21 27:33) label (position 27:28 27:33) (type
+      (value-type (position 27:21 27:27) string)))
+    (variable (position 27:35 27:51) value (position 27:46 27:51) (type
+      (union-type (position 27:35 27:45)
+        (builtin-ref-type (position 27:35 27:39) json)
+        (error-type (position 27:40 27:45)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:53 31:2)
+      (if (position 28:5 30:6)
+        (type-test-expr is (position 28:8 28:22)
+          (simple-var-ref (position 28:8 28:13) value (position 28:8 28:13))
+          (error-type (position 28:17 28:22)))
+        (block-stmt (position 28:23 30:6)
+          (expression-stmt (position 29:9 29:27)
+            (invocation (position 29:9 29:26) io (position 29:9 29:11) println (position 29:12 29:19) (
+              (simple-var-ref (position 29:20 29:25) label (position 29:20 29:25)))))) ())
+      (block-stmt (position 28:5 31:2))))
+  (function (position 33:1 37:2) printNil (position 33:10 33:18) (
+    (variable (position 33:19 33:31) label (position 33:26 33:31) (type
+      (value-type (position 33:19 33:25) string)))
+    (variable (position 33:33 33:49) value (position 33:44 33:49) (type
+      (union-type (position 33:33 33:43)
+        (builtin-ref-type (position 33:33 33:37) json)
+        (error-type (position 33:38 33:43)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:51 37:2)
+      (if (position 34:5 36:6)
+        (type-test-expr is (position 34:8 34:19)
+          (simple-var-ref (position 34:8 34:13) value (position 34:8 34:13))
+          (value-type (position 34:17 34:19) null))
+        (block-stmt (position 34:20 36:6)
+          (expression-stmt (position 35:9 35:27)
+            (invocation (position 35:9 35:26) io (position 35:9 35:11) println (position 35:12 35:19) (
+              (simple-var-ref (position 35:20 35:25) label (position 35:20 35:25)))))) ())
+      (block-stmt (position 34:5 37:2))))
+  (function (position 53:1 128:2) main (position 53:17 53:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 53:24 128:2)
+      (var-def (position 54:5 54:42)
+        (variable (position 54:5 54:42) j (position 54:10 54:11) (type
+          (builtin-ref-type (position 54:5 54:9) json)) (expr
+          (mapping-constructor-expr (position 54:14 54:41)
+            (key-value (position 54:15 54:24)
+              (key (position 54:15 54:16)
+                (literal (position 54:15 54:16) a))
+              (mapping-constructor-expr (position 54:18 54:24)
+                (key-value (position 54:19 54:23)
+                  (key (position 54:19 54:20)
+                    (literal (position 54:19 54:20) b))
+                  (literal (position 54:22 54:23) 3))))
+            (key-value (position 54:26 54:40)
+              (key (position 54:26 54:36)
+                (literal (position 54:26 54:36) presentNil))
+              (literal (position 54:38 54:40) <nil>))))))
+      (var-def (position 56:27 56:30)
+        (variable (position 56:27 56:30) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 56:27 56:28) j (position 56:27 56:28)))))
+      (var-def (position 56:27 56:30)
+        (variable (position 56:27 56:30) $desugar$1 (position <built-in>) (expr
+          (error-constructor-expr (position 56:27 56:30) (
+            (literal (position 56:27 56:30) lax field access failed))))))
+      (if (position 56:27 56:30)
+        (type-test-expr is (position 56:27 56:30)
+          (simple-var-ref (position 56:27 56:30) $desugar$0 (position <built-in>)))
+        (block-stmt (position 56:27 56:30)
+          (assignment (position 56:27 56:30)
+            (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>))
+            (simple-var-ref (position 56:27 56:30) $desugar$0 (position <built-in>)))) (
+        (if (position 56:27 56:30)
+          (type-test-expr !is (position 56:27 56:30)
+            (simple-var-ref (position 56:27 56:30) $desugar$0 (position <built-in>)))
+          (block-stmt (position 56:27 56:30)
+            (assignment (position 56:27 56:30)
+              (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>))
+              (error-constructor-expr (position 56:27 56:30) (
+                (literal (position 56:27 56:30) lax field access receiver is not a mapping))))) (
+          (block-stmt (position 56:27 56:30)
+            (var-def (position 56:27 56:30)
+              (variable (position 56:27 56:30) $desugar$2 (position <built-in>) (expr
+                (trap-expr (position 56:27 56:30)
+                  (invocation (position 56:27 56:30) lang.map (position 56:27 56:30) get (position 56:27 56:30) (
+                    (simple-var-ref (position 56:27 56:30) $desugar$0 (position <built-in>))
+                    (literal (position 56:27 56:30) a)))))))
+            (if (position 56:27 56:30)
+              (type-test-expr is (position 56:27 56:30)
+                (simple-var-ref (position 56:27 56:30) $desugar$2 (position <built-in>)))
+              (block-stmt (position 56:27 56:30)
+                (assignment (position 56:27 56:30)
+                  (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>))
+                  (simple-var-ref (position 56:27 56:30) $desugar$2 (position <built-in>)))) (
+              (if (position 56:27 56:30)
+                (type-test-expr is (position 56:27 56:30)
+                  (simple-var-ref (position 56:27 56:30) $desugar$2 (position <built-in>)))
+                (block-stmt (position 56:27 56:30)
+                  (assignment (position 56:27 56:30)
+                    (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>))
+                    (simple-var-ref (position 56:27 56:30) $desugar$2 (position <built-in>)))) (
+                (block-stmt (position 56:27 56:30)
+                  (assignment (position 56:27 56:30)
+                    (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>))
+                    (error-constructor-expr (position 56:27 56:30) (
+                      (literal (position 56:27 56:30) invalid lax field member))))))))))))))
+      (var-def (position 56:5 56:31)
+        (variable (position 56:5 56:31) required (position 56:16 56:24) (type
+          (union-type (position 56:5 56:15)
+            (builtin-ref-type (position 56:5 56:9) json)
+            (error-type (position 56:10 56:15)))) (expr
+          (simple-var-ref (position 56:27 56:30) $desugar$1 (position <built-in>)))))
+      (if (position 57:5 59:6)
+        (type-test-expr is (position 57:8 57:24)
+          (simple-var-ref (position 57:8 57:16) required (position 57:8 57:16))
+          (builtin-ref-type (position 57:20 57:24) json))
+        (block-stmt (position 57:25 59:6)
+          (expression-stmt (position 58:9 58:30)
+            (invocation (position 58:9 58:29) io (position 58:9 58:11) println (position 58:12 58:19) (
+              (simple-var-ref (position 58:20 58:28) required (position 58:20 58:28)))))) ())
+      (block-stmt (position 61:5 128:2)
+        (var-def (position 61:25 61:30)
+          (variable (position 61:25 61:30) $desugar$6 (position <built-in>) (expr
+            (expression-thunk (position 61:25 61:28)
+            (var-def (position 61:25 61:28)
+              (variable (position 61:25 61:28) $desugar$3 (position <built-in>) (expr
+                (simple-var-ref (position 61:25 61:26) j (position 61:25 61:26)))))
+            (var-def (position 61:25 61:28)
+              (variable (position 61:25 61:28) $desugar$4 (position <built-in>) (expr
+                (error-constructor-expr (position 61:25 61:28) (
+                  (literal (position 61:25 61:28) lax field access failed))))))
+            (if (position 61:25 61:28)
+              (type-test-expr is (position 61:25 61:28)
+                (simple-var-ref (position 61:25 61:28) $desugar$3 (position <built-in>)))
+              (block-stmt (position 61:25 61:28)
+                (assignment (position 61:25 61:28)
+                  (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))
+                  (simple-var-ref (position 61:25 61:28) $desugar$3 (position <built-in>)))) (
+              (if (position 61:25 61:28)
+                (type-test-expr !is (position 61:25 61:28)
+                  (simple-var-ref (position 61:25 61:28) $desugar$3 (position <built-in>)))
+                (block-stmt (position 61:25 61:28)
+                  (assignment (position 61:25 61:28)
+                    (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))
+                    (error-constructor-expr (position 61:25 61:28) (
+                      (literal (position 61:25 61:28) lax field access receiver is not a mapping))))) (
+                (block-stmt (position 61:25 61:28)
+                  (var-def (position 61:25 61:28)
+                    (variable (position 61:25 61:28) $desugar$5 (position <built-in>) (expr
+                      (trap-expr (position 61:25 61:28)
+                        (invocation (position 61:25 61:28) lang.map (position 61:25 61:28) get (position 61:25 61:28) (
+                          (simple-var-ref (position 61:25 61:28) $desugar$3 (position <built-in>))
+                          (literal (position 61:25 61:28) a)))))))
+                  (if (position 61:25 61:28)
+                    (type-test-expr is (position 61:25 61:28)
+                      (simple-var-ref (position 61:25 61:28) $desugar$5 (position <built-in>)))
+                    (block-stmt (position 61:25 61:28)
+                      (assignment (position 61:25 61:28)
+                        (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))
+                        (simple-var-ref (position 61:25 61:28) $desugar$5 (position <built-in>)))) (
+                    (if (position 61:25 61:28)
+                      (type-test-expr is (position 61:25 61:28)
+                        (simple-var-ref (position 61:25 61:28) $desugar$5 (position <built-in>)))
+                      (block-stmt (position 61:25 61:28)
+                        (assignment (position 61:25 61:28)
+                          (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))
+                          (simple-var-ref (position 61:25 61:28) $desugar$5 (position <built-in>)))) (
+                      (block-stmt (position 61:25 61:28)
+                        (assignment (position 61:25 61:28)
+                          (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))
+                          (error-constructor-expr (position 61:25 61:28) (
+                            (literal (position 61:25 61:28) invalid lax field member))))))))))))))
+            (simple-var-ref (position 61:25 61:28) $desugar$4 (position <built-in>))))))
+        (var-def (position 61:25 61:30)
+          (variable (position 61:25 61:30) $desugar$7 (position <built-in>) (expr
+            (error-constructor-expr (position 61:25 61:30) (
+              (literal (position 61:25 61:30) lax field access failed))))))
+        (if (position 61:25 61:30)
+          (type-test-expr is (position 61:25 61:30)
+            (simple-var-ref (position 61:25 61:30) $desugar$6 (position <built-in>)))
+          (block-stmt (position 61:25 61:30)
+            (assignment (position 61:25 61:30)
+              (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>))
+              (simple-var-ref (position 61:25 61:30) $desugar$6 (position <built-in>)))) (
+          (if (position 61:25 61:30)
+            (type-test-expr !is (position 61:25 61:30)
+              (simple-var-ref (position 61:25 61:30) $desugar$6 (position <built-in>)))
+            (block-stmt (position 61:25 61:30)
+              (assignment (position 61:25 61:30)
+                (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>))
+                (error-constructor-expr (position 61:25 61:30) (
+                  (literal (position 61:25 61:30) lax field access receiver is not a mapping))))) (
+            (block-stmt (position 61:25 61:30)
+              (var-def (position 61:25 61:30)
+                (variable (position 61:25 61:30) $desugar$8 (position <built-in>) (expr
+                  (trap-expr (position 61:25 61:30)
+                    (invocation (position 61:25 61:30) lang.map (position 61:25 61:30) get (position 61:25 61:30) (
+                      (simple-var-ref (position 61:25 61:30) $desugar$6 (position <built-in>))
+                      (literal (position 61:25 61:30) b)))))))
+              (if (position 61:25 61:30)
+                (type-test-expr is (position 61:25 61:30)
+                  (simple-var-ref (position 61:25 61:30) $desugar$8 (position <built-in>)))
+                (block-stmt (position 61:25 61:30)
+                  (assignment (position 61:25 61:30)
+                    (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>))
+                    (simple-var-ref (position 61:25 61:30) $desugar$8 (position <built-in>)))) (
+                (if (position 61:25 61:30)
+                  (type-test-expr is (position 61:25 61:30)
+                    (simple-var-ref (position 61:25 61:30) $desugar$8 (position <built-in>)))
+                  (block-stmt (position 61:25 61:30)
+                    (assignment (position 61:25 61:30)
+                      (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>))
+                      (simple-var-ref (position 61:25 61:30) $desugar$8 (position <built-in>)))) (
+                  (block-stmt (position 61:25 61:30)
+                    (assignment (position 61:25 61:30)
+                      (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>))
+                      (error-constructor-expr (position 61:25 61:30) (
+                        (literal (position 61:25 61:30) invalid lax field member))))))))))))))
+        (var-def (position 61:5 61:31)
+          (variable (position 61:5 61:31) nested (position 61:16 61:22) (type
+            (union-type (position 61:5 61:15)
+              (builtin-ref-type (position 61:5 61:9) json)
+              (error-type (position 61:10 61:15)))) (expr
+            (simple-var-ref (position 61:25 61:30) $desugar$7 (position <built-in>)))))
+        (expression-stmt (position 62:5 62:24)
+          (invocation (position 62:5 62:23) io (position 62:5 62:7) println (position 62:8 62:15) (
+            (simple-var-ref (position 62:16 62:22) nested (position 62:16 62:22)))))
+        (var-def (position 64:32 64:39)
+          (variable (position 64:32 64:39) $desugar$12 (position <built-in>) (expr
+            (expression-thunk (position 64:33 64:36)
+            (var-def (position 64:33 64:36)
+              (variable (position 64:33 64:36) $desugar$9 (position <built-in>) (expr
+                (simple-var-ref (position 64:33 64:34) j (position 64:33 64:34)))))
+            (var-def (position 64:33 64:36)
+              (variable (position 64:33 64:36) $desugar$10 (position <built-in>) (expr
+                (error-constructor-expr (position 64:33 64:36) (
+                  (literal (position 64:33 64:36) lax field access failed))))))
+            (if (position 64:33 64:36)
+              (type-test-expr is (position 64:33 64:36)
+                (simple-var-ref (position 64:33 64:36) $desugar$9 (position <built-in>)))
+              (block-stmt (position 64:33 64:36)
+                (assignment (position 64:33 64:36)
+                  (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))
+                  (simple-var-ref (position 64:33 64:36) $desugar$9 (position <built-in>)))) (
+              (if (position 64:33 64:36)
+                (type-test-expr !is (position 64:33 64:36)
+                  (simple-var-ref (position 64:33 64:36) $desugar$9 (position <built-in>)))
+                (block-stmt (position 64:33 64:36)
+                  (assignment (position 64:33 64:36)
+                    (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))
+                    (error-constructor-expr (position 64:33 64:36) (
+                      (literal (position 64:33 64:36) lax field access receiver is not a mapping))))) (
+                (block-stmt (position 64:33 64:36)
+                  (var-def (position 64:33 64:36)
+                    (variable (position 64:33 64:36) $desugar$11 (position <built-in>) (expr
+                      (trap-expr (position 64:33 64:36)
+                        (invocation (position 64:33 64:36) lang.map (position 64:33 64:36) get (position 64:33 64:36) (
+                          (simple-var-ref (position 64:33 64:36) $desugar$9 (position <built-in>))
+                          (literal (position 64:33 64:36) a)))))))
+                  (if (position 64:33 64:36)
+                    (type-test-expr is (position 64:33 64:36)
+                      (simple-var-ref (position 64:33 64:36) $desugar$11 (position <built-in>)))
+                    (block-stmt (position 64:33 64:36)
+                      (assignment (position 64:33 64:36)
+                        (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))
+                        (simple-var-ref (position 64:33 64:36) $desugar$11 (position <built-in>)))) (
+                    (if (position 64:33 64:36)
+                      (type-test-expr is (position 64:33 64:36)
+                        (simple-var-ref (position 64:33 64:36) $desugar$11 (position <built-in>)))
+                      (block-stmt (position 64:33 64:36)
+                        (assignment (position 64:33 64:36)
+                          (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))
+                          (simple-var-ref (position 64:33 64:36) $desugar$11 (position <built-in>)))) (
+                      (block-stmt (position 64:33 64:36)
+                        (assignment (position 64:33 64:36)
+                          (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))
+                          (error-constructor-expr (position 64:33 64:36) (
+                            (literal (position 64:33 64:36) invalid lax field member))))))))))))))
+            (simple-var-ref (position 64:33 64:36) $desugar$10 (position <built-in>))))))
+        (var-def (position 64:32 64:39)
+          (variable (position 64:32 64:39) $desugar$13 (position <built-in>) (expr
+            (error-constructor-expr (position 64:32 64:39) (
+              (literal (position 64:32 64:39) lax field access failed))))))
+        (if (position 64:32 64:39)
+          (type-test-expr is (position 64:32 64:39)
+            (simple-var-ref (position 64:32 64:39) $desugar$12 (position <built-in>)))
+          (block-stmt (position 64:32 64:39)
+            (assignment (position 64:32 64:39)
+              (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>))
+              (simple-var-ref (position 64:32 64:39) $desugar$12 (position <built-in>)))) (
+          (if (position 64:32 64:39)
+            (type-test-expr !is (position 64:32 64:39)
+              (simple-var-ref (position 64:32 64:39) $desugar$12 (position <built-in>)))
+            (block-stmt (position 64:32 64:39)
+              (assignment (position 64:32 64:39)
+                (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>))
+                (error-constructor-expr (position 64:32 64:39) (
+                  (literal (position 64:32 64:39) lax field access receiver is not a mapping))))) (
+            (block-stmt (position 64:32 64:39)
+              (var-def (position 64:32 64:39)
+                (variable (position 64:32 64:39) $desugar$14 (position <built-in>) (expr
+                  (trap-expr (position 64:32 64:39)
+                    (invocation (position 64:32 64:39) lang.map (position 64:32 64:39) get (position 64:32 64:39) (
+                      (simple-var-ref (position 64:32 64:39) $desugar$12 (position <built-in>))
+                      (literal (position 64:32 64:39) b)))))))
+              (if (position 64:32 64:39)
+                (type-test-expr is (position 64:32 64:39)
+                  (simple-var-ref (position 64:32 64:39) $desugar$14 (position <built-in>)))
+                (block-stmt (position 64:32 64:39)
+                  (assignment (position 64:32 64:39)
+                    (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>))
+                    (simple-var-ref (position 64:32 64:39) $desugar$14 (position <built-in>)))) (
+                (if (position 64:32 64:39)
+                  (type-test-expr is (position 64:32 64:39)
+                    (simple-var-ref (position 64:32 64:39) $desugar$14 (position <built-in>)))
+                  (block-stmt (position 64:32 64:39)
+                    (assignment (position 64:32 64:39)
+                      (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>))
+                      (simple-var-ref (position 64:32 64:39) $desugar$14 (position <built-in>)))) (
+                  (block-stmt (position 64:32 64:39)
+                    (assignment (position 64:32 64:39)
+                      (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>))
+                      (error-constructor-expr (position 64:32 64:39) (
+                        (literal (position 64:32 64:39) invalid lax field member))))))))))))))
+        (var-def (position 64:5 64:40)
+          (variable (position 64:5 64:40) parenthesized (position 64:16 64:29) (type
+            (union-type (position 64:5 64:15)
+              (builtin-ref-type (position 64:5 64:9) json)
+              (error-type (position 64:10 64:15)))) (expr
+            (simple-var-ref (position 64:32 64:39) $desugar$13 (position <built-in>)))))
+        (expression-stmt (position 65:5 65:31)
+          (invocation (position 65:5 65:30) io (position 65:5 65:7) println (position 65:8 65:15) (
+            (simple-var-ref (position 65:16 65:29) parenthesized (position 65:16 65:29)))))
+        (var-def (position 67:5 67:38)
+          (variable (position 67:5 67:38) outerMap (position 67:15 67:23) (type
+            (constrained-type (position 67:5 67:14)
+              (builtin-ref-type (position 67:5 67:14) map)
+              (builtin-ref-type (position 67:9 67:13) json))) (expr
+            (mapping-constructor-expr (position 67:26 67:37)
+              (key-value (position 67:27 67:36)
+                (key (position 67:27 67:28)
+                  (literal (position 67:27 67:28) a))
+                (mapping-constructor-expr (position 67:30 67:36)
+                  (key-value (position 67:31 67:35)
+                    (key (position 67:31 67:32)
+                      (literal (position 67:31 67:32) b))
+                    (literal (position 67:34 67:35) 4))))))))
+        (var-def (position 68:28 68:40)
+          (variable (position 68:28 68:40) $desugar$18 (position <built-in>) (expr
+            (expression-thunk (position 68:28 68:38)
+            (var-def (position 68:28 68:38)
+              (variable (position 68:28 68:38) $desugar$15 (position <built-in>) (expr
+                (simple-var-ref (position 68:28 68:36) outerMap (position 68:28 68:36)))))
+            (var-def (position 68:28 68:38)
+              (variable (position 68:28 68:38) $desugar$16 (position <built-in>) (expr
+                (error-constructor-expr (position 68:28 68:38) (
+                  (literal (position 68:28 68:38) lax field access failed))))))
+            (if (position 68:28 68:38)
+              (type-test-expr is (position 68:28 68:38)
+                (simple-var-ref (position 68:28 68:38) $desugar$15 (position <built-in>)))
+              (block-stmt (position 68:28 68:38)
+                (assignment (position 68:28 68:38)
+                  (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))
+                  (simple-var-ref (position 68:28 68:38) $desugar$15 (position <built-in>)))) (
+              (if (position 68:28 68:38)
+                (type-test-expr !is (position 68:28 68:38)
+                  (simple-var-ref (position 68:28 68:38) $desugar$15 (position <built-in>)))
+                (block-stmt (position 68:28 68:38)
+                  (assignment (position 68:28 68:38)
+                    (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))
+                    (error-constructor-expr (position 68:28 68:38) (
+                      (literal (position 68:28 68:38) lax field access receiver is not a mapping))))) (
+                (block-stmt (position 68:28 68:38)
+                  (var-def (position 68:28 68:38)
+                    (variable (position 68:28 68:38) $desugar$17 (position <built-in>) (expr
+                      (trap-expr (position 68:28 68:38)
+                        (invocation (position 68:28 68:38) lang.map (position 68:28 68:38) get (position 68:28 68:38) (
+                          (simple-var-ref (position 68:28 68:38) $desugar$15 (position <built-in>))
+                          (literal (position 68:28 68:38) a)))))))
+                  (if (position 68:28 68:38)
+                    (type-test-expr is (position 68:28 68:38)
+                      (simple-var-ref (position 68:28 68:38) $desugar$17 (position <built-in>)))
+                    (block-stmt (position 68:28 68:38)
+                      (assignment (position 68:28 68:38)
+                        (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))
+                        (simple-var-ref (position 68:28 68:38) $desugar$17 (position <built-in>)))) (
+                    (if (position 68:28 68:38)
+                      (type-test-expr is (position 68:28 68:38)
+                        (simple-var-ref (position 68:28 68:38) $desugar$17 (position <built-in>)))
+                      (block-stmt (position 68:28 68:38)
+                        (assignment (position 68:28 68:38)
+                          (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))
+                          (simple-var-ref (position 68:28 68:38) $desugar$17 (position <built-in>)))) (
+                      (block-stmt (position 68:28 68:38)
+                        (assignment (position 68:28 68:38)
+                          (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))
+                          (error-constructor-expr (position 68:28 68:38) (
+                            (literal (position 68:28 68:38) invalid lax field member))))))))))))))
+            (simple-var-ref (position 68:28 68:38) $desugar$16 (position <built-in>))))))
+        (var-def (position 68:28 68:40)
+          (variable (position 68:28 68:40) $desugar$19 (position <built-in>) (expr
+            (error-constructor-expr (position 68:28 68:40) (
+              (literal (position 68:28 68:40) lax field access failed))))))
+        (if (position 68:28 68:40)
+          (type-test-expr is (position 68:28 68:40)
+            (simple-var-ref (position 68:28 68:40) $desugar$18 (position <built-in>)))
+          (block-stmt (position 68:28 68:40)
+            (assignment (position 68:28 68:40)
+              (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>))
+              (simple-var-ref (position 68:28 68:40) $desugar$18 (position <built-in>)))) (
+          (if (position 68:28 68:40)
+            (type-test-expr !is (position 68:28 68:40)
+              (simple-var-ref (position 68:28 68:40) $desugar$18 (position <built-in>)))
+            (block-stmt (position 68:28 68:40)
+              (assignment (position 68:28 68:40)
+                (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>))
+                (error-constructor-expr (position 68:28 68:40) (
+                  (literal (position 68:28 68:40) lax field access receiver is not a mapping))))) (
+            (block-stmt (position 68:28 68:40)
+              (var-def (position 68:28 68:40)
+                (variable (position 68:28 68:40) $desugar$20 (position <built-in>) (expr
+                  (trap-expr (position 68:28 68:40)
+                    (invocation (position 68:28 68:40) lang.map (position 68:28 68:40) get (position 68:28 68:40) (
+                      (simple-var-ref (position 68:28 68:40) $desugar$18 (position <built-in>))
+                      (literal (position 68:28 68:40) b)))))))
+              (if (position 68:28 68:40)
+                (type-test-expr is (position 68:28 68:40)
+                  (simple-var-ref (position 68:28 68:40) $desugar$20 (position <built-in>)))
+                (block-stmt (position 68:28 68:40)
+                  (assignment (position 68:28 68:40)
+                    (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>))
+                    (simple-var-ref (position 68:28 68:40) $desugar$20 (position <built-in>)))) (
+                (if (position 68:28 68:40)
+                  (type-test-expr is (position 68:28 68:40)
+                    (simple-var-ref (position 68:28 68:40) $desugar$20 (position <built-in>)))
+                  (block-stmt (position 68:28 68:40)
+                    (assignment (position 68:28 68:40)
+                      (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>))
+                      (simple-var-ref (position 68:28 68:40) $desugar$20 (position <built-in>)))) (
+                  (block-stmt (position 68:28 68:40)
+                    (assignment (position 68:28 68:40)
+                      (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>))
+                      (error-constructor-expr (position 68:28 68:40) (
+                        (literal (position 68:28 68:40) invalid lax field member))))))))))))))
+        (var-def (position 68:5 68:41)
+          (variable (position 68:5 68:41) nestedMap (position 68:16 68:25) (type
+            (union-type (position 68:5 68:15)
+              (builtin-ref-type (position 68:5 68:9) json)
+              (error-type (position 68:10 68:15)))) (expr
+            (simple-var-ref (position 68:28 68:40) $desugar$19 (position <built-in>)))))
+        (expression-stmt (position 69:5 69:27)
+          (invocation (position 69:5 69:26) io (position 69:5 69:7) println (position 69:8 69:15) (
+            (simple-var-ref (position 69:16 69:25) nestedMap (position 69:16 69:25)))))
+        (var-def (position 71:5 71:51)
+          (variable (position 71:5 71:51) getMap (position 71:15 71:21) (type
+            (constrained-type (position 71:5 71:14)
+              (builtin-ref-type (position 71:5 71:14) map)
+              (union-type (position 71:9 71:13)
+                (value-type (position 71:9 71:12) int)
+                (value-type (position 71:12 71:13) null)))) (expr
+            (mapping-constructor-expr (position 71:24 71:50)
+              (key-value (position 71:25 71:35)
+                (key (position 71:25 71:32)
+                  (literal (position 71:25 71:32) present))
+                (literal (position 71:34 71:35) 7))
+              (key-value (position 71:37 71:49)
+                (key (position 71:37 71:45)
+                  (literal (position 71:37 71:45) nilValue))
+                (literal (position 71:47 71:49) <nil>))))))
+        (var-def (position 72:5 72:50)
+          (variable (position 72:5 72:50) getPresent (position 72:10 72:20) (type
+            (union-type (position 72:5 72:9)
+              (value-type (position 72:5 72:8) int)
+              (value-type (position 72:8 72:9) null))) (expr
+            (invocation (position 72:23 72:49) map (position 72:23 72:26) get (position 72:27 72:30) (
+              (simple-var-ref (position 72:31 72:37) getMap (position 72:31 72:37))
+              (literal (position 72:39 72:48) present))))))
+        (expression-stmt (position 73:5 73:28)
+          (invocation (position 73:5 73:27) io (position 73:5 73:7) println (position 73:8 73:15) (
+            (simple-var-ref (position 73:16 73:26) getPresent (position 73:16 73:26)))))
+        (var-def (position 74:5 74:53)
+          (variable (position 74:5 74:53) getNil (position 74:16 74:22) (type
+            (union-type (position 74:5 74:15)
+              (union-type (position 74:5 74:9)
+                (value-type (position 74:5 74:8) int)
+                (value-type (position 74:8 74:9) null))
+              (error-type (position 74:10 74:15)))) (expr
+            (trap-expr (position 74:25 74:52)
+              (invocation (position 74:30 74:52) lang.map (position 74:30 74:52) get (position 74:37 74:40) (
+                (simple-var-ref (position 74:30 74:36) getMap (position 74:30 74:36))
+                (literal (position 74:41 74:51) nilValue)))))))
+        (if (position 75:5 77:6)
+          (type-test-expr is (position 75:8 75:20)
+            (simple-var-ref (position 75:8 75:14) getNil (position 75:8 75:14))
+            (value-type (position 75:18 75:20) null))
+          (block-stmt (position 75:21 77:6)
+            (expression-stmt (position 76:9 76:43)
+              (invocation (position 76:9 76:42) io (position 76:9 76:11) println (position 76:12 76:19) (
+                (literal (position 76:20 76:41) map get present nil))))) ())
+        (block-stmt (position 78:5 128:2)
+          (var-def (position 78:5 78:56)
+            (variable (position 78:5 78:56) getMissing (position 78:16 78:26) (type
+              (union-type (position 78:5 78:15)
+                (union-type (position 78:5 78:9)
+                  (value-type (position 78:5 78:8) int)
+                  (value-type (position 78:8 78:9) null))
+                (error-type (position 78:10 78:15)))) (expr
+              (trap-expr (position 78:29 78:55)
+                (invocation (position 78:34 78:55) lang.map (position 78:34 78:55) get (position 78:41 78:44) (
+                  (simple-var-ref (position 78:34 78:40) getMap (position 78:34 78:40))
+                  (literal (position 78:45 78:54) missing)))))))
+          (if (position 79:5 81:6)
+            (type-test-expr is (position 79:8 79:27)
+              (simple-var-ref (position 79:8 79:18) getMissing (position 79:8 79:18))
+              (error-type (position 79:22 79:27)))
+            (block-stmt (position 79:28 81:6)
+              (expression-stmt (position 80:9 80:45)
+                (invocation (position 80:9 80:44) io (position 80:9 80:11) println (position 80:12 80:19) (
+                  (literal (position 80:20 80:43) map get missing error))))) ())
+          (block-stmt (position 83:5 128:2)
+            (var-def (position 83:34 83:38)
+              (variable (position 83:34 83:38) $desugar$21 (position <built-in>) (expr
+                (simple-var-ref (position 83:34 83:35) j (position 83:34 83:35)))))
+            (var-def (position 83:34 83:38)
+              (variable (position 83:34 83:38) $desugar$22 (position <built-in>) (expr
+                (literal (position 83:34 83:38) <nil>))))
+            (if (position 83:34 83:38)
+              (type-test-expr is (position 83:34 83:38)
+                (simple-var-ref (position 83:34 83:38) $desugar$21 (position <built-in>)))
+              (block-stmt (position 83:34 83:38)) (
+              (if (position 83:34 83:38)
+                (type-test-expr is (position 83:34 83:38)
+                  (simple-var-ref (position 83:34 83:38) $desugar$21 (position <built-in>)))
+                (block-stmt (position 83:34 83:38)
+                  (assignment (position 83:34 83:38)
+                    (simple-var-ref (position 83:34 83:38) $desugar$22 (position <built-in>))
+                    (simple-var-ref (position 83:34 83:38) $desugar$21 (position <built-in>)))) (
+                (if (position 83:34 83:38)
+                  (type-test-expr !is (position 83:34 83:38)
+                    (simple-var-ref (position 83:34 83:38) $desugar$21 (position <built-in>)))
+                  (block-stmt (position 83:34 83:38)
+                    (assignment (position 83:34 83:38)
+                      (simple-var-ref (position 83:34 83:38) $desugar$22 (position <built-in>))
+                      (error-constructor-expr (position 83:34 83:38) (
+                        (literal (position 83:34 83:38) lax field access receiver is not a mapping))))) (
+                  (block-stmt (position 83:34 83:38)
+                    (var-def (position 83:34 83:38)
+                      (variable (position 83:34 83:38) $desugar$23 (position <built-in>) (expr
+                        (trap-expr (position 83:34 83:38)
+                          (invocation (position 83:34 83:38) lang.map (position 83:34 83:38) get (position 83:34 83:38) (
+                            (simple-var-ref (position 83:34 83:38) $desugar$21 (position <built-in>))
+                            (literal (position 83:34 83:38) a)))))))
+                    (if (position 83:34 83:38)
+                      (type-test-expr is (position 83:34 83:38)
+                        (simple-var-ref (position 83:34 83:38) $desugar$23 (position <built-in>)))
+                      (block-stmt (position 83:34 83:38)) (
+                      (if (position 83:34 83:38)
+                        (type-test-expr is (position 83:34 83:38)
+                          (simple-var-ref (position 83:34 83:38) $desugar$23 (position <built-in>)))
+                        (block-stmt (position 83:34 83:38)
+                          (assignment (position 83:34 83:38)
+                            (simple-var-ref (position 83:34 83:38) $desugar$22 (position <built-in>))
+                            (simple-var-ref (position 83:34 83:38) $desugar$23 (position <built-in>)))) (
+                        (block-stmt (position 83:34 83:38)
+                          (assignment (position 83:34 83:38)
+                            (simple-var-ref (position 83:34 83:38) $desugar$22 (position <built-in>))
+                            (error-constructor-expr (position 83:34 83:38) (
+                              (literal (position 83:34 83:38) invalid lax field member))))))))))))))))
+            (var-def (position 83:5 83:39)
+              (variable (position 83:5 83:39) optionalPresent (position 83:16 83:31) (type
+                (union-type (position 83:5 83:15)
+                  (builtin-ref-type (position 83:5 83:9) json)
+                  (error-type (position 83:10 83:15)))) (expr
+                (simple-var-ref (position 83:34 83:38) $desugar$22 (position <built-in>)))))
+            (if (position 84:5 86:6)
+              (type-test-expr is (position 84:8 84:31)
+                (simple-var-ref (position 84:8 84:23) optionalPresent (position 84:8 84:23))
+                (builtin-ref-type (position 84:27 84:31) json))
+              (block-stmt (position 84:32 86:6)
+                (expression-stmt (position 85:9 85:37)
+                  (invocation (position 85:9 85:36) io (position 85:9 85:11) println (position 85:12 85:19) (
+                    (simple-var-ref (position 85:20 85:35) optionalPresent (position 85:20 85:35)))))) ())
+            (block-stmt (position 88:5 128:2)
+              (expression-stmt (position 88:5 88:47)
+                (invocation (position 88:5 88:46) printError (position 88:5 88:15) (
+                  (literal (position 88:16 88:34) required missing)
+                  (expression-thunk (position 88:36 88:45)
+                  (var-def (position 88:36 88:45)
+                    (variable (position 88:36 88:45) $desugar$24 (position <built-in>) (expr
+                      (simple-var-ref (position 88:36 88:37) j (position 88:36 88:37)))))
+                  (var-def (position 88:36 88:45)
+                    (variable (position 88:36 88:45) $desugar$25 (position <built-in>) (expr
+                      (error-constructor-expr (position 88:36 88:45) (
+                        (literal (position 88:36 88:45) lax field access failed))))))
+                  (if (position 88:36 88:45)
+                    (type-test-expr is (position 88:36 88:45)
+                      (simple-var-ref (position 88:36 88:45) $desugar$24 (position <built-in>)))
+                    (block-stmt (position 88:36 88:45)
+                      (assignment (position 88:36 88:45)
+                        (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))
+                        (simple-var-ref (position 88:36 88:45) $desugar$24 (position <built-in>)))) (
+                    (if (position 88:36 88:45)
+                      (type-test-expr !is (position 88:36 88:45)
+                        (simple-var-ref (position 88:36 88:45) $desugar$24 (position <built-in>)))
+                      (block-stmt (position 88:36 88:45)
+                        (assignment (position 88:36 88:45)
+                          (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))
+                          (error-constructor-expr (position 88:36 88:45) (
+                            (literal (position 88:36 88:45) lax field access receiver is not a mapping))))) (
+                      (block-stmt (position 88:36 88:45)
+                        (var-def (position 88:36 88:45)
+                          (variable (position 88:36 88:45) $desugar$26 (position <built-in>) (expr
+                            (trap-expr (position 88:36 88:45)
+                              (invocation (position 88:36 88:45) lang.map (position 88:36 88:45) get (position 88:36 88:45) (
+                                (simple-var-ref (position 88:36 88:45) $desugar$24 (position <built-in>))
+                                (literal (position 88:36 88:45) missing)))))))
+                        (if (position 88:36 88:45)
+                          (type-test-expr is (position 88:36 88:45)
+                            (simple-var-ref (position 88:36 88:45) $desugar$26 (position <built-in>)))
+                          (block-stmt (position 88:36 88:45)
+                            (assignment (position 88:36 88:45)
+                              (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))
+                              (simple-var-ref (position 88:36 88:45) $desugar$26 (position <built-in>)))) (
+                          (if (position 88:36 88:45)
+                            (type-test-expr is (position 88:36 88:45)
+                              (simple-var-ref (position 88:36 88:45) $desugar$26 (position <built-in>)))
+                            (block-stmt (position 88:36 88:45)
+                              (assignment (position 88:36 88:45)
+                                (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))
+                                (simple-var-ref (position 88:36 88:45) $desugar$26 (position <built-in>)))) (
+                            (block-stmt (position 88:36 88:45)
+                              (assignment (position 88:36 88:45)
+                                (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))
+                                (error-constructor-expr (position 88:36 88:45) (
+                                  (literal (position 88:36 88:45) invalid lax field member))))))))))))))
+                  (simple-var-ref (position 88:36 88:45) $desugar$25 (position <built-in>))))))
+              (expression-stmt (position 89:5 89:46)
+                (invocation (position 89:5 89:45) printNil (position 89:5 89:13) (
+                  (literal (position 89:14 89:32) optional missing)
+                  (expression-thunk (position 89:34 89:44)
+                  (var-def (position 89:34 89:44)
+                    (variable (position 89:34 89:44) $desugar$27 (position <built-in>) (expr
+                      (simple-var-ref (position 89:34 89:35) j (position 89:34 89:35)))))
+                  (var-def (position 89:34 89:44)
+                    (variable (position 89:34 89:44) $desugar$28 (position <built-in>) (expr
+                      (literal (position 89:34 89:44) <nil>))))
+                  (if (position 89:34 89:44)
+                    (type-test-expr is (position 89:34 89:44)
+                      (simple-var-ref (position 89:34 89:44) $desugar$27 (position <built-in>)))
+                    (block-stmt (position 89:34 89:44)) (
+                    (if (position 89:34 89:44)
+                      (type-test-expr is (position 89:34 89:44)
+                        (simple-var-ref (position 89:34 89:44) $desugar$27 (position <built-in>)))
+                      (block-stmt (position 89:34 89:44)
+                        (assignment (position 89:34 89:44)
+                          (simple-var-ref (position 89:34 89:44) $desugar$28 (position <built-in>))
+                          (simple-var-ref (position 89:34 89:44) $desugar$27 (position <built-in>)))) (
+                      (if (position 89:34 89:44)
+                        (type-test-expr !is (position 89:34 89:44)
+                          (simple-var-ref (position 89:34 89:44) $desugar$27 (position <built-in>)))
+                        (block-stmt (position 89:34 89:44)
+                          (assignment (position 89:34 89:44)
+                            (simple-var-ref (position 89:34 89:44) $desugar$28 (position <built-in>))
+                            (error-constructor-expr (position 89:34 89:44) (
+                              (literal (position 89:34 89:44) lax field access receiver is not a mapping))))) (
+                        (block-stmt (position 89:34 89:44)
+                          (var-def (position 89:34 89:44)
+                            (variable (position 89:34 89:44) $desugar$29 (position <built-in>) (expr
+                              (trap-expr (position 89:34 89:44)
+                                (invocation (position 89:34 89:44) lang.map (position 89:34 89:44) get (position 89:34 89:44) (
+                                  (simple-var-ref (position 89:34 89:44) $desugar$27 (position <built-in>))
+                                  (literal (position 89:34 89:44) missing)))))))
+                          (if (position 89:34 89:44)
+                            (type-test-expr is (position 89:34 89:44)
+                              (simple-var-ref (position 89:34 89:44) $desugar$29 (position <built-in>)))
+                            (block-stmt (position 89:34 89:44)) (
+                            (if (position 89:34 89:44)
+                              (type-test-expr is (position 89:34 89:44)
+                                (simple-var-ref (position 89:34 89:44) $desugar$29 (position <built-in>)))
+                              (block-stmt (position 89:34 89:44)
+                                (assignment (position 89:34 89:44)
+                                  (simple-var-ref (position 89:34 89:44) $desugar$28 (position <built-in>))
+                                  (simple-var-ref (position 89:34 89:44) $desugar$29 (position <built-in>)))) (
+                              (block-stmt (position 89:34 89:44)
+                                (assignment (position 89:34 89:44)
+                                  (simple-var-ref (position 89:34 89:44) $desugar$28 (position <built-in>))
+                                  (error-constructor-expr (position 89:34 89:44) (
+                                    (literal (position 89:34 89:44) invalid lax field member))))))))))))))))
+                  (simple-var-ref (position 89:34 89:44) $desugar$28 (position <built-in>))))))
+              (var-def (position 91:29 91:41)
+                (variable (position 91:29 91:41) $desugar$30 (position <built-in>) (expr
+                  (simple-var-ref (position 91:29 91:30) j (position 91:29 91:30)))))
+              (var-def (position 91:29 91:41)
+                (variable (position 91:29 91:41) $desugar$31 (position <built-in>) (expr
+                  (error-constructor-expr (position 91:29 91:41) (
+                    (literal (position 91:29 91:41) lax field access failed))))))
+              (if (position 91:29 91:41)
+                (type-test-expr is (position 91:29 91:41)
+                  (simple-var-ref (position 91:29 91:41) $desugar$30 (position <built-in>)))
+                (block-stmt (position 91:29 91:41)
+                  (assignment (position 91:29 91:41)
+                    (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>))
+                    (simple-var-ref (position 91:29 91:41) $desugar$30 (position <built-in>)))) (
+                (if (position 91:29 91:41)
+                  (type-test-expr !is (position 91:29 91:41)
+                    (simple-var-ref (position 91:29 91:41) $desugar$30 (position <built-in>)))
+                  (block-stmt (position 91:29 91:41)
+                    (assignment (position 91:29 91:41)
+                      (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>))
+                      (error-constructor-expr (position 91:29 91:41) (
+                        (literal (position 91:29 91:41) lax field access receiver is not a mapping))))) (
+                  (block-stmt (position 91:29 91:41)
+                    (var-def (position 91:29 91:41)
+                      (variable (position 91:29 91:41) $desugar$32 (position <built-in>) (expr
+                        (trap-expr (position 91:29 91:41)
+                          (invocation (position 91:29 91:41) lang.map (position 91:29 91:41) get (position 91:29 91:41) (
+                            (simple-var-ref (position 91:29 91:41) $desugar$30 (position <built-in>))
+                            (literal (position 91:29 91:41) presentNil)))))))
+                    (if (position 91:29 91:41)
+                      (type-test-expr is (position 91:29 91:41)
+                        (simple-var-ref (position 91:29 91:41) $desugar$32 (position <built-in>)))
+                      (block-stmt (position 91:29 91:41)
+                        (assignment (position 91:29 91:41)
+                          (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>))
+                          (simple-var-ref (position 91:29 91:41) $desugar$32 (position <built-in>)))) (
+                      (if (position 91:29 91:41)
+                        (type-test-expr is (position 91:29 91:41)
+                          (simple-var-ref (position 91:29 91:41) $desugar$32 (position <built-in>)))
+                        (block-stmt (position 91:29 91:41)
+                          (assignment (position 91:29 91:41)
+                            (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>))
+                            (simple-var-ref (position 91:29 91:41) $desugar$32 (position <built-in>)))) (
+                        (block-stmt (position 91:29 91:41)
+                          (assignment (position 91:29 91:41)
+                            (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>))
+                            (error-constructor-expr (position 91:29 91:41) (
+                              (literal (position 91:29 91:41) invalid lax field member))))))))))))))
+              (var-def (position 91:5 91:42)
+                (variable (position 91:5 91:42) presentNil (position 91:16 91:26) (type
+                  (union-type (position 91:5 91:15)
+                    (builtin-ref-type (position 91:5 91:9) json)
+                    (error-type (position 91:10 91:15)))) (expr
+                  (simple-var-ref (position 91:29 91:41) $desugar$31 (position <built-in>)))))
+              (if (position 92:5 94:6)
+                (type-test-expr is (position 92:8 92:24)
+                  (simple-var-ref (position 92:8 92:18) presentNil (position 92:8 92:18))
+                  (value-type (position 92:22 92:24) null))
+                (block-stmt (position 92:25 94:6)
+                  (expression-stmt (position 93:9 93:44)
+                    (invocation (position 93:9 93:43) io (position 93:9 93:11) println (position 93:12 93:19) (
+                      (literal (position 93:20 93:42) required present nil))))) ())
+              (block-stmt (position 95:5 128:2)
+                (if (position 95:5 97:6)
+                  (type-test-expr is (position 95:8 95:25)
+                    (expression-thunk (position 95:8 95:16)
+                    (var-def (position 95:8 95:16)
+                      (variable (position 95:8 95:16) $desugar$33 (position <built-in>) (expr
+                        (simple-var-ref (position 95:8 95:9) j (position 95:8 95:9)))))
+                    (var-def (position 95:8 95:16)
+                      (variable (position 95:8 95:16) $desugar$34 (position <built-in>) (expr
+                        (error-constructor-expr (position 95:8 95:16) (
+                          (literal (position 95:8 95:16) lax field access failed))))))
+                    (if (position 95:8 95:16)
+                      (type-test-expr is (position 95:8 95:16)
+                        (simple-var-ref (position 95:8 95:16) $desugar$33 (position <built-in>)))
+                      (block-stmt (position 95:8 95:16)
+                        (assignment (position 95:8 95:16)
+                          (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>))
+                          (simple-var-ref (position 95:8 95:16) $desugar$33 (position <built-in>)))) (
+                      (if (position 95:8 95:16)
+                        (type-test-expr !is (position 95:8 95:16)
+                          (simple-var-ref (position 95:8 95:16) $desugar$33 (position <built-in>)))
+                        (block-stmt (position 95:8 95:16)
+                          (assignment (position 95:8 95:16)
+                            (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>))
+                            (error-constructor-expr (position 95:8 95:16) (
+                              (literal (position 95:8 95:16) lax field access receiver is not a mapping))))) (
+                        (block-stmt (position 95:8 95:16)
+                          (var-def (position 95:8 95:16)
+                            (variable (position 95:8 95:16) $desugar$35 (position <built-in>) (expr
+                              (trap-expr (position 95:8 95:16)
+                                (invocation (position 95:8 95:16) lang.map (position 95:8 95:16) get (position 95:8 95:16) (
+                                  (simple-var-ref (position 95:8 95:16) $desugar$33 (position <built-in>))
+                                  (literal (position 95:8 95:16) absent)))))))
+                          (if (position 95:8 95:16)
+                            (type-test-expr is (position 95:8 95:16)
+                              (simple-var-ref (position 95:8 95:16) $desugar$35 (position <built-in>)))
+                            (block-stmt (position 95:8 95:16)
+                              (assignment (position 95:8 95:16)
+                                (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>))
+                                (simple-var-ref (position 95:8 95:16) $desugar$35 (position <built-in>)))) (
+                            (if (position 95:8 95:16)
+                              (type-test-expr is (position 95:8 95:16)
+                                (simple-var-ref (position 95:8 95:16) $desugar$35 (position <built-in>)))
+                              (block-stmt (position 95:8 95:16)
+                                (assignment (position 95:8 95:16)
+                                  (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>))
+                                  (simple-var-ref (position 95:8 95:16) $desugar$35 (position <built-in>)))) (
+                              (block-stmt (position 95:8 95:16)
+                                (assignment (position 95:8 95:16)
+                                  (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>))
+                                  (error-constructor-expr (position 95:8 95:16) (
+                                    (literal (position 95:8 95:16) invalid lax field member))))))))))))))
+                    (simple-var-ref (position 95:8 95:16) $desugar$34 (position <built-in>)))
+                    (error-type (position 95:20 95:25)))
+                  (block-stmt (position 95:26 97:6)
+                    (expression-stmt (position 96:9 96:47)
+                      (invocation (position 96:9 96:46) io (position 96:9 96:11) println (position 96:12 96:19) (
+                        (literal (position 96:20 96:45) required absent differs))))) ())
+                (block-stmt (position 99:5 128:2)
+                  (var-def (position 99:5 99:27)
+                    (variable (position 99:5 99:27) nilReceiver (position 99:10 99:21) (type
+                      (builtin-ref-type (position 99:5 99:9) json)) (expr
+                      (literal (position 99:24 99:26) <nil>))))
+                  (expression-stmt (position 100:5 100:60)
+                    (invocation (position 100:5 100:59) printError (position 100:5 100:15) (
+                      (literal (position 100:16 100:39) required nil receiver)
+                      (expression-thunk (position 100:41 100:58)
+                      (var-def (position 100:41 100:58)
+                        (variable (position 100:41 100:58) $desugar$36 (position <built-in>) (expr
+                          (simple-var-ref (position 100:41 100:52) nilReceiver (position 100:41 100:52)))))
+                      (var-def (position 100:41 100:58)
+                        (variable (position 100:41 100:58) $desugar$37 (position <built-in>) (expr
+                          (error-constructor-expr (position 100:41 100:58) (
+                            (literal (position 100:41 100:58) lax field access failed))))))
+                      (if (position 100:41 100:58)
+                        (type-test-expr is (position 100:41 100:58)
+                          (simple-var-ref (position 100:41 100:58) $desugar$36 (position <built-in>)))
+                        (block-stmt (position 100:41 100:58)
+                          (assignment (position 100:41 100:58)
+                            (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))
+                            (simple-var-ref (position 100:41 100:58) $desugar$36 (position <built-in>)))) (
+                        (if (position 100:41 100:58)
+                          (type-test-expr !is (position 100:41 100:58)
+                            (simple-var-ref (position 100:41 100:58) $desugar$36 (position <built-in>)))
+                          (block-stmt (position 100:41 100:58)
+                            (assignment (position 100:41 100:58)
+                              (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))
+                              (error-constructor-expr (position 100:41 100:58) (
+                                (literal (position 100:41 100:58) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 100:41 100:58)
+                            (var-def (position 100:41 100:58)
+                              (variable (position 100:41 100:58) $desugar$38 (position <built-in>) (expr
+                                (trap-expr (position 100:41 100:58)
+                                  (invocation (position 100:41 100:58) lang.map (position 100:41 100:58) get (position 100:41 100:58) (
+                                    (simple-var-ref (position 100:41 100:58) $desugar$36 (position <built-in>))
+                                    (literal (position 100:41 100:58) value)))))))
+                            (if (position 100:41 100:58)
+                              (type-test-expr is (position 100:41 100:58)
+                                (simple-var-ref (position 100:41 100:58) $desugar$38 (position <built-in>)))
+                              (block-stmt (position 100:41 100:58)
+                                (assignment (position 100:41 100:58)
+                                  (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))
+                                  (simple-var-ref (position 100:41 100:58) $desugar$38 (position <built-in>)))) (
+                              (if (position 100:41 100:58)
+                                (type-test-expr is (position 100:41 100:58)
+                                  (simple-var-ref (position 100:41 100:58) $desugar$38 (position <built-in>)))
+                                (block-stmt (position 100:41 100:58)
+                                  (assignment (position 100:41 100:58)
+                                    (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))
+                                    (simple-var-ref (position 100:41 100:58) $desugar$38 (position <built-in>)))) (
+                                (block-stmt (position 100:41 100:58)
+                                  (assignment (position 100:41 100:58)
+                                    (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))
+                                    (error-constructor-expr (position 100:41 100:58) (
+                                      (literal (position 100:41 100:58) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 100:41 100:58) $desugar$37 (position <built-in>))))))
+                  (expression-stmt (position 101:5 101:59)
+                    (invocation (position 101:5 101:58) printNil (position 101:5 101:13) (
+                      (literal (position 101:14 101:37) optional nil receiver)
+                      (expression-thunk (position 101:39 101:57)
+                      (var-def (position 101:39 101:57)
+                        (variable (position 101:39 101:57) $desugar$39 (position <built-in>) (expr
+                          (simple-var-ref (position 101:39 101:50) nilReceiver (position 101:39 101:50)))))
+                      (var-def (position 101:39 101:57)
+                        (variable (position 101:39 101:57) $desugar$40 (position <built-in>) (expr
+                          (literal (position 101:39 101:57) <nil>))))
+                      (if (position 101:39 101:57)
+                        (type-test-expr is (position 101:39 101:57)
+                          (simple-var-ref (position 101:39 101:57) $desugar$39 (position <built-in>)))
+                        (block-stmt (position 101:39 101:57)) (
+                        (if (position 101:39 101:57)
+                          (type-test-expr is (position 101:39 101:57)
+                            (simple-var-ref (position 101:39 101:57) $desugar$39 (position <built-in>)))
+                          (block-stmt (position 101:39 101:57)
+                            (assignment (position 101:39 101:57)
+                              (simple-var-ref (position 101:39 101:57) $desugar$40 (position <built-in>))
+                              (simple-var-ref (position 101:39 101:57) $desugar$39 (position <built-in>)))) (
+                          (if (position 101:39 101:57)
+                            (type-test-expr !is (position 101:39 101:57)
+                              (simple-var-ref (position 101:39 101:57) $desugar$39 (position <built-in>)))
+                            (block-stmt (position 101:39 101:57)
+                              (assignment (position 101:39 101:57)
+                                (simple-var-ref (position 101:39 101:57) $desugar$40 (position <built-in>))
+                                (error-constructor-expr (position 101:39 101:57) (
+                                  (literal (position 101:39 101:57) lax field access receiver is not a mapping))))) (
+                            (block-stmt (position 101:39 101:57)
+                              (var-def (position 101:39 101:57)
+                                (variable (position 101:39 101:57) $desugar$41 (position <built-in>) (expr
+                                  (trap-expr (position 101:39 101:57)
+                                    (invocation (position 101:39 101:57) lang.map (position 101:39 101:57) get (position 101:39 101:57) (
+                                      (simple-var-ref (position 101:39 101:57) $desugar$39 (position <built-in>))
+                                      (literal (position 101:39 101:57) value)))))))
+                              (if (position 101:39 101:57)
+                                (type-test-expr is (position 101:39 101:57)
+                                  (simple-var-ref (position 101:39 101:57) $desugar$41 (position <built-in>)))
+                                (block-stmt (position 101:39 101:57)) (
+                                (if (position 101:39 101:57)
+                                  (type-test-expr is (position 101:39 101:57)
+                                    (simple-var-ref (position 101:39 101:57) $desugar$41 (position <built-in>)))
+                                  (block-stmt (position 101:39 101:57)
+                                    (assignment (position 101:39 101:57)
+                                      (simple-var-ref (position 101:39 101:57) $desugar$40 (position <built-in>))
+                                      (simple-var-ref (position 101:39 101:57) $desugar$41 (position <built-in>)))) (
+                                  (block-stmt (position 101:39 101:57)
+                                    (assignment (position 101:39 101:57)
+                                      (simple-var-ref (position 101:39 101:57) $desugar$40 (position <built-in>))
+                                      (error-constructor-expr (position 101:39 101:57) (
+                                        (literal (position 101:39 101:57) invalid lax field member))))))))))))))))
+                      (simple-var-ref (position 101:39 101:57) $desugar$40 (position <built-in>))))))
+                  (var-def (position 103:5 103:29)
+                    (variable (position 103:5 103:29) scalarReceiver (position 103:10 103:24) (type
+                      (builtin-ref-type (position 103:5 103:9) json)) (expr
+                      (literal (position 103:27 103:28) 1))))
+                  (expression-stmt (position 104:5 104:71)
+                    (invocation (position 104:5 104:70) printError (position 104:5 104:15) (
+                      (literal (position 104:16 104:47) required non-mapping receiver)
+                      (expression-thunk (position 104:49 104:69)
+                      (var-def (position 104:49 104:69)
+                        (variable (position 104:49 104:69) $desugar$42 (position <built-in>) (expr
+                          (simple-var-ref (position 104:49 104:63) scalarReceiver (position 104:49 104:63)))))
+                      (var-def (position 104:49 104:69)
+                        (variable (position 104:49 104:69) $desugar$43 (position <built-in>) (expr
+                          (error-constructor-expr (position 104:49 104:69) (
+                            (literal (position 104:49 104:69) lax field access failed))))))
+                      (if (position 104:49 104:69)
+                        (type-test-expr is (position 104:49 104:69)
+                          (simple-var-ref (position 104:49 104:69) $desugar$42 (position <built-in>)))
+                        (block-stmt (position 104:49 104:69)
+                          (assignment (position 104:49 104:69)
+                            (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))
+                            (simple-var-ref (position 104:49 104:69) $desugar$42 (position <built-in>)))) (
+                        (if (position 104:49 104:69)
+                          (type-test-expr !is (position 104:49 104:69)
+                            (simple-var-ref (position 104:49 104:69) $desugar$42 (position <built-in>)))
+                          (block-stmt (position 104:49 104:69)
+                            (assignment (position 104:49 104:69)
+                              (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))
+                              (error-constructor-expr (position 104:49 104:69) (
+                                (literal (position 104:49 104:69) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 104:49 104:69)
+                            (var-def (position 104:49 104:69)
+                              (variable (position 104:49 104:69) $desugar$44 (position <built-in>) (expr
+                                (trap-expr (position 104:49 104:69)
+                                  (invocation (position 104:49 104:69) lang.map (position 104:49 104:69) get (position 104:49 104:69) (
+                                    (simple-var-ref (position 104:49 104:69) $desugar$42 (position <built-in>))
+                                    (literal (position 104:49 104:69) value)))))))
+                            (if (position 104:49 104:69)
+                              (type-test-expr is (position 104:49 104:69)
+                                (simple-var-ref (position 104:49 104:69) $desugar$44 (position <built-in>)))
+                              (block-stmt (position 104:49 104:69)
+                                (assignment (position 104:49 104:69)
+                                  (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))
+                                  (simple-var-ref (position 104:49 104:69) $desugar$44 (position <built-in>)))) (
+                              (if (position 104:49 104:69)
+                                (type-test-expr is (position 104:49 104:69)
+                                  (simple-var-ref (position 104:49 104:69) $desugar$44 (position <built-in>)))
+                                (block-stmt (position 104:49 104:69)
+                                  (assignment (position 104:49 104:69)
+                                    (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))
+                                    (simple-var-ref (position 104:49 104:69) $desugar$44 (position <built-in>)))) (
+                                (block-stmt (position 104:49 104:69)
+                                  (assignment (position 104:49 104:69)
+                                    (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))
+                                    (error-constructor-expr (position 104:49 104:69) (
+                                      (literal (position 104:49 104:69) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 104:49 104:69) $desugar$43 (position <built-in>))))))
+                  (expression-stmt (position 105:5 105:72)
+                    (invocation (position 105:5 105:71) printError (position 105:5 105:15) (
+                      (literal (position 105:16 105:47) optional non-mapping receiver)
+                      (expression-thunk (position 105:49 105:70)
+                      (var-def (position 105:49 105:70)
+                        (variable (position 105:49 105:70) $desugar$45 (position <built-in>) (expr
+                          (simple-var-ref (position 105:49 105:63) scalarReceiver (position 105:49 105:63)))))
+                      (var-def (position 105:49 105:70)
+                        (variable (position 105:49 105:70) $desugar$46 (position <built-in>) (expr
+                          (literal (position 105:49 105:70) <nil>))))
+                      (if (position 105:49 105:70)
+                        (type-test-expr is (position 105:49 105:70)
+                          (simple-var-ref (position 105:49 105:70) $desugar$45 (position <built-in>)))
+                        (block-stmt (position 105:49 105:70)) (
+                        (if (position 105:49 105:70)
+                          (type-test-expr is (position 105:49 105:70)
+                            (simple-var-ref (position 105:49 105:70) $desugar$45 (position <built-in>)))
+                          (block-stmt (position 105:49 105:70)
+                            (assignment (position 105:49 105:70)
+                              (simple-var-ref (position 105:49 105:70) $desugar$46 (position <built-in>))
+                              (simple-var-ref (position 105:49 105:70) $desugar$45 (position <built-in>)))) (
+                          (if (position 105:49 105:70)
+                            (type-test-expr !is (position 105:49 105:70)
+                              (simple-var-ref (position 105:49 105:70) $desugar$45 (position <built-in>)))
+                            (block-stmt (position 105:49 105:70)
+                              (assignment (position 105:49 105:70)
+                                (simple-var-ref (position 105:49 105:70) $desugar$46 (position <built-in>))
+                                (error-constructor-expr (position 105:49 105:70) (
+                                  (literal (position 105:49 105:70) lax field access receiver is not a mapping))))) (
+                            (block-stmt (position 105:49 105:70)
+                              (var-def (position 105:49 105:70)
+                                (variable (position 105:49 105:70) $desugar$47 (position <built-in>) (expr
+                                  (trap-expr (position 105:49 105:70)
+                                    (invocation (position 105:49 105:70) lang.map (position 105:49 105:70) get (position 105:49 105:70) (
+                                      (simple-var-ref (position 105:49 105:70) $desugar$45 (position <built-in>))
+                                      (literal (position 105:49 105:70) value)))))))
+                              (if (position 105:49 105:70)
+                                (type-test-expr is (position 105:49 105:70)
+                                  (simple-var-ref (position 105:49 105:70) $desugar$47 (position <built-in>)))
+                                (block-stmt (position 105:49 105:70)) (
+                                (if (position 105:49 105:70)
+                                  (type-test-expr is (position 105:49 105:70)
+                                    (simple-var-ref (position 105:49 105:70) $desugar$47 (position <built-in>)))
+                                  (block-stmt (position 105:49 105:70)
+                                    (assignment (position 105:49 105:70)
+                                      (simple-var-ref (position 105:49 105:70) $desugar$46 (position <built-in>))
+                                      (simple-var-ref (position 105:49 105:70) $desugar$47 (position <built-in>)))) (
+                                  (block-stmt (position 105:49 105:70)
+                                    (assignment (position 105:49 105:70)
+                                      (simple-var-ref (position 105:49 105:70) $desugar$46 (position <built-in>))
+                                      (error-constructor-expr (position 105:49 105:70) (
+                                        (literal (position 105:49 105:70) invalid lax field member))))))))))))))))
+                      (simple-var-ref (position 105:49 105:70) $desugar$46 (position <built-in>))))))
+                  (expression-stmt (position 107:5 107:60)
+                    (invocation (position 107:5 107:59) printError (position 107:5 107:15) (
+                      (literal (position 107:16 107:42) propagated earlier error)
+                      (expression-thunk (position 107:44 107:58)
+                      (var-def (position 107:44 107:58)
+                        (variable (position 107:44 107:58) $desugar$51 (position <built-in>) (expr
+                          (expression-thunk (position 107:44 107:53)
+                          (var-def (position 107:44 107:53)
+                            (variable (position 107:44 107:53) $desugar$48 (position <built-in>) (expr
+                              (simple-var-ref (position 107:44 107:45) j (position 107:44 107:45)))))
+                          (var-def (position 107:44 107:53)
+                            (variable (position 107:44 107:53) $desugar$49 (position <built-in>) (expr
+                              (error-constructor-expr (position 107:44 107:53) (
+                                (literal (position 107:44 107:53) lax field access failed))))))
+                          (if (position 107:44 107:53)
+                            (type-test-expr is (position 107:44 107:53)
+                              (simple-var-ref (position 107:44 107:53) $desugar$48 (position <built-in>)))
+                            (block-stmt (position 107:44 107:53)
+                              (assignment (position 107:44 107:53)
+                                (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))
+                                (simple-var-ref (position 107:44 107:53) $desugar$48 (position <built-in>)))) (
+                            (if (position 107:44 107:53)
+                              (type-test-expr !is (position 107:44 107:53)
+                                (simple-var-ref (position 107:44 107:53) $desugar$48 (position <built-in>)))
+                              (block-stmt (position 107:44 107:53)
+                                (assignment (position 107:44 107:53)
+                                  (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))
+                                  (error-constructor-expr (position 107:44 107:53) (
+                                    (literal (position 107:44 107:53) lax field access receiver is not a mapping))))) (
+                              (block-stmt (position 107:44 107:53)
+                                (var-def (position 107:44 107:53)
+                                  (variable (position 107:44 107:53) $desugar$50 (position <built-in>) (expr
+                                    (trap-expr (position 107:44 107:53)
+                                      (invocation (position 107:44 107:53) lang.map (position 107:44 107:53) get (position 107:44 107:53) (
+                                        (simple-var-ref (position 107:44 107:53) $desugar$48 (position <built-in>))
+                                        (literal (position 107:44 107:53) missing)))))))
+                                (if (position 107:44 107:53)
+                                  (type-test-expr is (position 107:44 107:53)
+                                    (simple-var-ref (position 107:44 107:53) $desugar$50 (position <built-in>)))
+                                  (block-stmt (position 107:44 107:53)
+                                    (assignment (position 107:44 107:53)
+                                      (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))
+                                      (simple-var-ref (position 107:44 107:53) $desugar$50 (position <built-in>)))) (
+                                  (if (position 107:44 107:53)
+                                    (type-test-expr is (position 107:44 107:53)
+                                      (simple-var-ref (position 107:44 107:53) $desugar$50 (position <built-in>)))
+                                    (block-stmt (position 107:44 107:53)
+                                      (assignment (position 107:44 107:53)
+                                        (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))
+                                        (simple-var-ref (position 107:44 107:53) $desugar$50 (position <built-in>)))) (
+                                    (block-stmt (position 107:44 107:53)
+                                      (assignment (position 107:44 107:53)
+                                        (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))
+                                        (error-constructor-expr (position 107:44 107:53) (
+                                          (literal (position 107:44 107:53) invalid lax field member))))))))))))))
+                          (simple-var-ref (position 107:44 107:53) $desugar$49 (position <built-in>))))))
+                      (var-def (position 107:44 107:58)
+                        (variable (position 107:44 107:58) $desugar$52 (position <built-in>) (expr
+                          (error-constructor-expr (position 107:44 107:58) (
+                            (literal (position 107:44 107:58) lax field access failed))))))
+                      (if (position 107:44 107:58)
+                        (type-test-expr is (position 107:44 107:58)
+                          (simple-var-ref (position 107:44 107:58) $desugar$51 (position <built-in>)))
+                        (block-stmt (position 107:44 107:58)
+                          (assignment (position 107:44 107:58)
+                            (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))
+                            (simple-var-ref (position 107:44 107:58) $desugar$51 (position <built-in>)))) (
+                        (if (position 107:44 107:58)
+                          (type-test-expr !is (position 107:44 107:58)
+                            (simple-var-ref (position 107:44 107:58) $desugar$51 (position <built-in>)))
+                          (block-stmt (position 107:44 107:58)
+                            (assignment (position 107:44 107:58)
+                              (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))
+                              (error-constructor-expr (position 107:44 107:58) (
+                                (literal (position 107:44 107:58) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 107:44 107:58)
+                            (var-def (position 107:44 107:58)
+                              (variable (position 107:44 107:58) $desugar$53 (position <built-in>) (expr
+                                (trap-expr (position 107:44 107:58)
+                                  (invocation (position 107:44 107:58) lang.map (position 107:44 107:58) get (position 107:44 107:58) (
+                                    (simple-var-ref (position 107:44 107:58) $desugar$51 (position <built-in>))
+                                    (literal (position 107:44 107:58) next)))))))
+                            (if (position 107:44 107:58)
+                              (type-test-expr is (position 107:44 107:58)
+                                (simple-var-ref (position 107:44 107:58) $desugar$53 (position <built-in>)))
+                              (block-stmt (position 107:44 107:58)
+                                (assignment (position 107:44 107:58)
+                                  (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))
+                                  (simple-var-ref (position 107:44 107:58) $desugar$53 (position <built-in>)))) (
+                              (if (position 107:44 107:58)
+                                (type-test-expr is (position 107:44 107:58)
+                                  (simple-var-ref (position 107:44 107:58) $desugar$53 (position <built-in>)))
+                                (block-stmt (position 107:44 107:58)
+                                  (assignment (position 107:44 107:58)
+                                    (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))
+                                    (simple-var-ref (position 107:44 107:58) $desugar$53 (position <built-in>)))) (
+                                (block-stmt (position 107:44 107:58)
+                                  (assignment (position 107:44 107:58)
+                                    (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))
+                                    (error-constructor-expr (position 107:44 107:58) (
+                                      (literal (position 107:44 107:58) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 107:44 107:58) $desugar$52 (position <built-in>))))))
+                  (var-def (position 109:5 109:68)
+                    (variable (position 109:5 109:68) openJSON (position 109:20 109:28) (type
+                      (user-defined-type (position 109:5 109:19) OpenJSONRecord (position 109:5 109:19))) (expr
+                      (mapping-constructor-expr (position 109:31 109:67)
+                        (key-value (position 109:32 109:43)
+                          (key (position 109:32 109:40)
+                            (literal (position 109:32 109:40) required))
+                          (literal (position 109:42 109:43) 1))
+                        (key-value (position 109:45 109:66)
+                          (key (position 109:45 109:53)
+                            (literal (position 109:45 109:53) nested))
+                          (mapping-constructor-expr (position 109:55 109:66)
+                            (key-value (position 109:56 109:65)
+                              (key (position 109:56 109:61)
+                                (literal (position 109:56 109:61) value))
+                              (literal (position 109:63 109:65) 12))))))))
+                  (var-def (position 110:5 110:47)
+                    (variable (position 110:5 110:47) openJSONRequired (position 110:10 110:26) (type
+                      (builtin-ref-type (position 110:5 110:9) json)) (expr
+                      (index-based-access (position 110:29 110:46)
+                        (simple-var-ref (position 110:29 110:37) openJSON (position 110:29 110:37))
+                        (literal (position 110:29 110:46) required)))))
+                  (expression-stmt (position 111:5 111:34)
+                    (invocation (position 111:5 111:33) io (position 111:5 111:7) println (position 111:8 111:15) (
+                      (simple-var-ref (position 111:16 111:32) openJSONRequired (position 111:16 111:32)))))
+                  (var-def (position 112:5 112:38)
+                    (variable (position 112:5 112:38) openJSONMap (position 112:15 112:26) (type
+                      (constrained-type (position 112:5 112:14)
+                        (builtin-ref-type (position 112:5 112:14) map)
+                        (builtin-ref-type (position 112:9 112:13) json))) (expr
+                      (simple-var-ref (position 112:29 112:37) openJSON (position 112:29 112:37)))))
+                  (var-def (position 113:32 113:56)
+                    (variable (position 113:32 113:56) $desugar$57 (position <built-in>) (expr
+                      (expression-thunk (position 113:32 113:50)
+                      (var-def (position 113:32 113:50)
+                        (variable (position 113:32 113:50) $desugar$54 (position <built-in>) (expr
+                          (simple-var-ref (position 113:32 113:43) openJSONMap (position 113:32 113:43)))))
+                      (var-def (position 113:32 113:50)
+                        (variable (position 113:32 113:50) $desugar$55 (position <built-in>) (expr
+                          (error-constructor-expr (position 113:32 113:50) (
+                            (literal (position 113:32 113:50) lax field access failed))))))
+                      (if (position 113:32 113:50)
+                        (type-test-expr is (position 113:32 113:50)
+                          (simple-var-ref (position 113:32 113:50) $desugar$54 (position <built-in>)))
+                        (block-stmt (position 113:32 113:50)
+                          (assignment (position 113:32 113:50)
+                            (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))
+                            (simple-var-ref (position 113:32 113:50) $desugar$54 (position <built-in>)))) (
+                        (if (position 113:32 113:50)
+                          (type-test-expr !is (position 113:32 113:50)
+                            (simple-var-ref (position 113:32 113:50) $desugar$54 (position <built-in>)))
+                          (block-stmt (position 113:32 113:50)
+                            (assignment (position 113:32 113:50)
+                              (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))
+                              (error-constructor-expr (position 113:32 113:50) (
+                                (literal (position 113:32 113:50) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 113:32 113:50)
+                            (var-def (position 113:32 113:50)
+                              (variable (position 113:32 113:50) $desugar$56 (position <built-in>) (expr
+                                (trap-expr (position 113:32 113:50)
+                                  (invocation (position 113:32 113:50) lang.map (position 113:32 113:50) get (position 113:32 113:50) (
+                                    (simple-var-ref (position 113:32 113:50) $desugar$54 (position <built-in>))
+                                    (literal (position 113:32 113:50) nested)))))))
+                            (if (position 113:32 113:50)
+                              (type-test-expr is (position 113:32 113:50)
+                                (simple-var-ref (position 113:32 113:50) $desugar$56 (position <built-in>)))
+                              (block-stmt (position 113:32 113:50)
+                                (assignment (position 113:32 113:50)
+                                  (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))
+                                  (simple-var-ref (position 113:32 113:50) $desugar$56 (position <built-in>)))) (
+                              (if (position 113:32 113:50)
+                                (type-test-expr is (position 113:32 113:50)
+                                  (simple-var-ref (position 113:32 113:50) $desugar$56 (position <built-in>)))
+                                (block-stmt (position 113:32 113:50)
+                                  (assignment (position 113:32 113:50)
+                                    (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))
+                                    (simple-var-ref (position 113:32 113:50) $desugar$56 (position <built-in>)))) (
+                                (block-stmt (position 113:32 113:50)
+                                  (assignment (position 113:32 113:50)
+                                    (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))
+                                    (error-constructor-expr (position 113:32 113:50) (
+                                      (literal (position 113:32 113:50) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 113:32 113:50) $desugar$55 (position <built-in>))))))
+                  (var-def (position 113:32 113:56)
+                    (variable (position 113:32 113:56) $desugar$58 (position <built-in>) (expr
+                      (error-constructor-expr (position 113:32 113:56) (
+                        (literal (position 113:32 113:56) lax field access failed))))))
+                  (if (position 113:32 113:56)
+                    (type-test-expr is (position 113:32 113:56)
+                      (simple-var-ref (position 113:32 113:56) $desugar$57 (position <built-in>)))
+                    (block-stmt (position 113:32 113:56)
+                      (assignment (position 113:32 113:56)
+                        (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>))
+                        (simple-var-ref (position 113:32 113:56) $desugar$57 (position <built-in>)))) (
+                    (if (position 113:32 113:56)
+                      (type-test-expr !is (position 113:32 113:56)
+                        (simple-var-ref (position 113:32 113:56) $desugar$57 (position <built-in>)))
+                      (block-stmt (position 113:32 113:56)
+                        (assignment (position 113:32 113:56)
+                          (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>))
+                          (error-constructor-expr (position 113:32 113:56) (
+                            (literal (position 113:32 113:56) lax field access receiver is not a mapping))))) (
+                      (block-stmt (position 113:32 113:56)
+                        (var-def (position 113:32 113:56)
+                          (variable (position 113:32 113:56) $desugar$59 (position <built-in>) (expr
+                            (trap-expr (position 113:32 113:56)
+                              (invocation (position 113:32 113:56) lang.map (position 113:32 113:56) get (position 113:32 113:56) (
+                                (simple-var-ref (position 113:32 113:56) $desugar$57 (position <built-in>))
+                                (literal (position 113:32 113:56) value)))))))
+                        (if (position 113:32 113:56)
+                          (type-test-expr is (position 113:32 113:56)
+                            (simple-var-ref (position 113:32 113:56) $desugar$59 (position <built-in>)))
+                          (block-stmt (position 113:32 113:56)
+                            (assignment (position 113:32 113:56)
+                              (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>))
+                              (simple-var-ref (position 113:32 113:56) $desugar$59 (position <built-in>)))) (
+                          (if (position 113:32 113:56)
+                            (type-test-expr is (position 113:32 113:56)
+                              (simple-var-ref (position 113:32 113:56) $desugar$59 (position <built-in>)))
+                            (block-stmt (position 113:32 113:56)
+                              (assignment (position 113:32 113:56)
+                                (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>))
+                                (simple-var-ref (position 113:32 113:56) $desugar$59 (position <built-in>)))) (
+                            (block-stmt (position 113:32 113:56)
+                              (assignment (position 113:32 113:56)
+                                (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>))
+                                (error-constructor-expr (position 113:32 113:56) (
+                                  (literal (position 113:32 113:56) invalid lax field member))))))))))))))
+                  (var-def (position 113:5 113:57)
+                    (variable (position 113:5 113:57) openJSONValue (position 113:16 113:29) (type
+                      (union-type (position 113:5 113:15)
+                        (builtin-ref-type (position 113:5 113:9) json)
+                        (error-type (position 113:10 113:15)))) (expr
+                      (simple-var-ref (position 113:32 113:56) $desugar$58 (position <built-in>)))))
+                  (expression-stmt (position 114:5 114:31)
+                    (invocation (position 114:5 114:30) io (position 114:5 114:7) println (position 114:8 114:15) (
+                      (simple-var-ref (position 114:16 114:29) openJSONValue (position 114:16 114:29)))))
+                  (var-def (position 116:32 116:48)
+                    (variable (position 116:32 116:48) $desugar$60 (position <built-in>) (expr
+                      (invocation (position 116:32 116:42) receiver (position 116:32 116:40) ()))))
+                  (var-def (position 116:32 116:48)
+                    (variable (position 116:32 116:48) $desugar$61 (position <built-in>) (expr
+                      (error-constructor-expr (position 116:32 116:48) (
+                        (literal (position 116:32 116:48) lax field access failed))))))
+                  (if (position 116:32 116:48)
+                    (type-test-expr is (position 116:32 116:48)
+                      (simple-var-ref (position 116:32 116:48) $desugar$60 (position <built-in>)))
+                    (block-stmt (position 116:32 116:48)
+                      (assignment (position 116:32 116:48)
+                        (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>))
+                        (simple-var-ref (position 116:32 116:48) $desugar$60 (position <built-in>)))) (
+                    (if (position 116:32 116:48)
+                      (type-test-expr !is (position 116:32 116:48)
+                        (simple-var-ref (position 116:32 116:48) $desugar$60 (position <built-in>)))
+                      (block-stmt (position 116:32 116:48)
+                        (assignment (position 116:32 116:48)
+                          (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>))
+                          (error-constructor-expr (position 116:32 116:48) (
+                            (literal (position 116:32 116:48) lax field access receiver is not a mapping))))) (
+                      (block-stmt (position 116:32 116:48)
+                        (var-def (position 116:32 116:48)
+                          (variable (position 116:32 116:48) $desugar$62 (position <built-in>) (expr
+                            (trap-expr (position 116:32 116:48)
+                              (invocation (position 116:32 116:48) lang.map (position 116:32 116:48) get (position 116:32 116:48) (
+                                (simple-var-ref (position 116:32 116:48) $desugar$60 (position <built-in>))
+                                (literal (position 116:32 116:48) value)))))))
+                        (if (position 116:32 116:48)
+                          (type-test-expr is (position 116:32 116:48)
+                            (simple-var-ref (position 116:32 116:48) $desugar$62 (position <built-in>)))
+                          (block-stmt (position 116:32 116:48)
+                            (assignment (position 116:32 116:48)
+                              (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>))
+                              (simple-var-ref (position 116:32 116:48) $desugar$62 (position <built-in>)))) (
+                          (if (position 116:32 116:48)
+                            (type-test-expr is (position 116:32 116:48)
+                              (simple-var-ref (position 116:32 116:48) $desugar$62 (position <built-in>)))
+                            (block-stmt (position 116:32 116:48)
+                              (assignment (position 116:32 116:48)
+                                (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>))
+                                (simple-var-ref (position 116:32 116:48) $desugar$62 (position <built-in>)))) (
+                            (block-stmt (position 116:32 116:48)
+                              (assignment (position 116:32 116:48)
+                                (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>))
+                                (error-constructor-expr (position 116:32 116:48) (
+                                  (literal (position 116:32 116:48) invalid lax field member))))))))))))))
+                  (var-def (position 116:5 116:49)
+                    (variable (position 116:5 116:49) evaluatedOnce (position 116:16 116:29) (type
+                      (union-type (position 116:5 116:15)
+                        (builtin-ref-type (position 116:5 116:9) json)
+                        (error-type (position 116:10 116:15)))) (expr
+                      (simple-var-ref (position 116:32 116:48) $desugar$61 (position <built-in>)))))
+                  (expression-stmt (position 117:5 117:31)
+                    (invocation (position 117:5 117:30) io (position 117:5 117:7) println (position 117:8 117:15) (
+                      (simple-var-ref (position 117:16 117:29) evaluatedOnce (position 117:16 117:29)))))
+                  (expression-stmt (position 118:5 118:29)
+                    (invocation (position 118:5 118:28) io (position 118:5 118:7) println (position 118:8 118:15) (
+                      (simple-var-ref (position 118:16 118:27) evaluations (position 118:16 118:27)))))
+                  (var-def (position 120:5 123:7)
+                    (variable (position 120:5 123:7) user (position 120:10 120:14) (type
+                      (builtin-ref-type (position 120:5 120:9) json)) (expr
+                      (mapping-constructor-expr (position 120:17 123:6)
+                        (key-value (position 121:9 121:26)
+                          (key (position 121:9 121:13)
+                            (literal (position 121:9 121:13) name))
+                          (literal (position 121:15 121:26) Tharmigan))
+                        (key-value (position 122:9 122:16)
+                          (key (position 122:9 122:12)
+                            (literal (position 122:9 122:12) age))
+                          (literal (position 122:14 122:16) 30))))))
+                  (expression-stmt (position 124:5 124:27)
+                    (invocation (position 124:5 124:26) io (position 124:5 124:7) println (position 124:8 124:15) (
+                      (expression-thunk (position 124:16 124:25)
+                      (var-def (position 124:16 124:25)
+                        (variable (position 124:16 124:25) $desugar$63 (position <built-in>) (expr
+                          (simple-var-ref (position 124:16 124:20) user (position 124:16 124:20)))))
+                      (var-def (position 124:16 124:25)
+                        (variable (position 124:16 124:25) $desugar$64 (position <built-in>) (expr
+                          (error-constructor-expr (position 124:16 124:25) (
+                            (literal (position 124:16 124:25) lax field access failed))))))
+                      (if (position 124:16 124:25)
+                        (type-test-expr is (position 124:16 124:25)
+                          (simple-var-ref (position 124:16 124:25) $desugar$63 (position <built-in>)))
+                        (block-stmt (position 124:16 124:25)
+                          (assignment (position 124:16 124:25)
+                            (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))
+                            (simple-var-ref (position 124:16 124:25) $desugar$63 (position <built-in>)))) (
+                        (if (position 124:16 124:25)
+                          (type-test-expr !is (position 124:16 124:25)
+                            (simple-var-ref (position 124:16 124:25) $desugar$63 (position <built-in>)))
+                          (block-stmt (position 124:16 124:25)
+                            (assignment (position 124:16 124:25)
+                              (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))
+                              (error-constructor-expr (position 124:16 124:25) (
+                                (literal (position 124:16 124:25) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 124:16 124:25)
+                            (var-def (position 124:16 124:25)
+                              (variable (position 124:16 124:25) $desugar$65 (position <built-in>) (expr
+                                (trap-expr (position 124:16 124:25)
+                                  (invocation (position 124:16 124:25) lang.map (position 124:16 124:25) get (position 124:16 124:25) (
+                                    (simple-var-ref (position 124:16 124:25) $desugar$63 (position <built-in>))
+                                    (literal (position 124:16 124:25) name)))))))
+                            (if (position 124:16 124:25)
+                              (type-test-expr is (position 124:16 124:25)
+                                (simple-var-ref (position 124:16 124:25) $desugar$65 (position <built-in>)))
+                              (block-stmt (position 124:16 124:25)
+                                (assignment (position 124:16 124:25)
+                                  (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))
+                                  (simple-var-ref (position 124:16 124:25) $desugar$65 (position <built-in>)))) (
+                              (if (position 124:16 124:25)
+                                (type-test-expr is (position 124:16 124:25)
+                                  (simple-var-ref (position 124:16 124:25) $desugar$65 (position <built-in>)))
+                                (block-stmt (position 124:16 124:25)
+                                  (assignment (position 124:16 124:25)
+                                    (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))
+                                    (simple-var-ref (position 124:16 124:25) $desugar$65 (position <built-in>)))) (
+                                (block-stmt (position 124:16 124:25)
+                                  (assignment (position 124:16 124:25)
+                                    (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))
+                                    (error-constructor-expr (position 124:16 124:25) (
+                                      (literal (position 124:16 124:25) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 124:16 124:25) $desugar$64 (position <built-in>))))))
+                  (expression-stmt (position 125:5 125:26)
+                    (invocation (position 125:5 125:25) io (position 125:5 125:7) println (position 125:8 125:15) (
+                      (expression-thunk (position 125:16 125:24)
+                      (var-def (position 125:16 125:24)
+                        (variable (position 125:16 125:24) $desugar$66 (position <built-in>) (expr
+                          (simple-var-ref (position 125:16 125:20) user (position 125:16 125:20)))))
+                      (var-def (position 125:16 125:24)
+                        (variable (position 125:16 125:24) $desugar$67 (position <built-in>) (expr
+                          (error-constructor-expr (position 125:16 125:24) (
+                            (literal (position 125:16 125:24) lax field access failed))))))
+                      (if (position 125:16 125:24)
+                        (type-test-expr is (position 125:16 125:24)
+                          (simple-var-ref (position 125:16 125:24) $desugar$66 (position <built-in>)))
+                        (block-stmt (position 125:16 125:24)
+                          (assignment (position 125:16 125:24)
+                            (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))
+                            (simple-var-ref (position 125:16 125:24) $desugar$66 (position <built-in>)))) (
+                        (if (position 125:16 125:24)
+                          (type-test-expr !is (position 125:16 125:24)
+                            (simple-var-ref (position 125:16 125:24) $desugar$66 (position <built-in>)))
+                          (block-stmt (position 125:16 125:24)
+                            (assignment (position 125:16 125:24)
+                              (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))
+                              (error-constructor-expr (position 125:16 125:24) (
+                                (literal (position 125:16 125:24) lax field access receiver is not a mapping))))) (
+                          (block-stmt (position 125:16 125:24)
+                            (var-def (position 125:16 125:24)
+                              (variable (position 125:16 125:24) $desugar$68 (position <built-in>) (expr
+                                (trap-expr (position 125:16 125:24)
+                                  (invocation (position 125:16 125:24) lang.map (position 125:16 125:24) get (position 125:16 125:24) (
+                                    (simple-var-ref (position 125:16 125:24) $desugar$66 (position <built-in>))
+                                    (literal (position 125:16 125:24) age)))))))
+                            (if (position 125:16 125:24)
+                              (type-test-expr is (position 125:16 125:24)
+                                (simple-var-ref (position 125:16 125:24) $desugar$68 (position <built-in>)))
+                              (block-stmt (position 125:16 125:24)
+                                (assignment (position 125:16 125:24)
+                                  (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))
+                                  (simple-var-ref (position 125:16 125:24) $desugar$68 (position <built-in>)))) (
+                              (if (position 125:16 125:24)
+                                (type-test-expr is (position 125:16 125:24)
+                                  (simple-var-ref (position 125:16 125:24) $desugar$68 (position <built-in>)))
+                                (block-stmt (position 125:16 125:24)
+                                  (assignment (position 125:16 125:24)
+                                    (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))
+                                    (simple-var-ref (position 125:16 125:24) $desugar$68 (position <built-in>)))) (
+                                (block-stmt (position 125:16 125:24)
+                                  (assignment (position 125:16 125:24)
+                                    (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))
+                                    (error-constructor-expr (position 125:16 125:24) (
+                                      (literal (position 125:16 125:24) invalid lax field member))))))))))))))
+                      (simple-var-ref (position 125:16 125:24) $desugar$67 (position <built-in>))))))
+                  (expression-stmt (position 127:5 127:22)
+                    (invocation (position 127:5 127:21) strictAccesses (position 127:5 127:19) ()))))))))))
+  (function (position 130:1 141:2) strictAccesses (position 130:10 130:24) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 130:27 141:2)
+      (var-def (position 131:5 131:46)
+        (variable (position 131:5 131:46) rec (position 131:29 131:32) (type
+          (record-type (position 131:5 131:28)
+            (field (position 131:15 131:25) value
+              (value-type (position 131:15 131:18) int)))) (expr
+          (mapping-constructor-expr (position 131:35 131:45)
+            (key-value (position 131:36 131:44)
+              (key (position 131:36 131:41)
+                (literal (position 131:36 131:41) value))
+              (literal (position 131:43 131:44) 8))))))
+      (var-def (position 132:5 132:33)
+        (variable (position 132:5 132:33) recordValue (position 132:9 132:20) (type
+          (value-type (position 132:5 132:8) int)) (expr
+          (index-based-access (position 132:23 132:32)
+            (simple-var-ref (position 132:23 132:26) rec (position 132:23 132:26))
+            (literal (position 132:23 132:32) value)))))
+      (expression-stmt (position 133:5 133:29)
+        (invocation (position 133:5 133:28) io (position 133:5 133:7) println (position 133:8 133:15) (
+          (simple-var-ref (position 133:16 133:27) recordValue (position 133:16 133:27)))))
+      (var-def (position 135:5 135:27)
+        (variable (position 135:5 135:27) counter (position 135:13 135:20) (type
+          (user-defined-type (position 135:5 135:12) Counter (position 135:5 135:12))) (expr
+          (new (position 135:23 135:26) ()))))
+      (expression-stmt (position 136:5 136:31)
+        (invocation (position 136:5 136:30) io (position 136:5 136:7) println (position 136:8 136:15) (
+          (index-based-access (position 136:16 136:29)
+            (simple-var-ref (position 136:16 136:23) counter (position 136:16 136:23))
+            (literal (position 136:16 136:29) value)))))
+      (var-def (position 138:5 138:41)
+        (variable (position 138:5 138:41) openRecord (position 138:16 138:26) (type
+          (user-defined-type (position 138:5 138:15) OpenRecord (position 138:5 138:15))) (expr
+          (mapping-constructor-expr (position 138:29 138:40)
+            (key-value (position 138:30 138:39)
+              (key (position 138:30 138:35)
+                (literal (position 138:30 138:35) fixed))
+              (literal (position 138:37 138:39) 10))))))
+      (assignment (position 139:5 139:27)
+        (index-based-access (position 139:5 139:21)
+          (simple-var-ref (position 139:5 139:15) openRecord (position 139:5 139:15))
+          (literal (position 139:5 139:21) fixed))
+        (literal (position 139:24 139:26) 11))
+      (expression-stmt (position 140:5 140:34)
+        (invocation (position 140:5 140:33) io (position 140:5 140:7) println (position 140:8 140:15) (
+          (index-based-access (position 140:16 140:32)
+            (simple-var-ref (position 140:16 140:26) openRecord (position 140:16 140:26))
+            (literal (position 140:16 140:32) fixed))))))))

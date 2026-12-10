@@ -1,44 +1,46 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (object-type
-      (field x
-        (union-type
-          (value-type int)
-          (value-type string)))))
-  (type-definition Baz
-    (object-type
-      (field x
-        (union-type
-          (value-type int)
-          (value-type boolean)))))
-  (type-definition Bar
-    (object-type
-      (field x
-        (value-type int))))
-  (class-definition Qux
-    (variable x (type
-      (value-type int)))
-    (function init (
-      (variable x (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access x
-            (simple-var-ref self))
-          (simple-var-ref x)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable q (type
-          (user-defined-type Qux)) (expr
-          (new
-            (user-defined-type Qux) (
-            (literal 7))))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access x
-            (simple-var-ref q))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Foo (position 19:6 19:9)
+    (object-type (position 19:10 21:2)
+      (field (position 20:5 20:18) x
+        (union-type (position 20:5 20:15)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:9 20:15) string)))))
+  (type-definition (position 23:1 25:3) Baz (position 23:6 23:9)
+    (object-type (position 23:10 25:2)
+      (field (position 24:5 24:19) x
+        (union-type (position 24:5 24:16)
+          (value-type (position 24:5 24:8) int)
+          (value-type (position 24:9 24:16) boolean)))))
+  (type-definition (position 27:1 31:3) Bar (position 27:6 27:9)
+    (object-type (position 27:10 31:2)
+      (field (position 30:5 30:11) x
+        (value-type (position 30:5 30:8) int))))
+  (class-definition (position 33:1 41:2) Qux (position 33:7 33:10)
+    (variable (position 36:5 36:11) x (position 36:9 36:10) (type
+      (value-type (position 36:5 36:8) int)))
+    (function (position 38:5 40:6) init (position 38:14 38:18) (
+      (variable (position 38:19 38:24) x (position 38:23 38:24) (type
+        (value-type (position 38:19 38:22) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 38:26 40:6)
+        (assignment (position 39:9 39:20)
+          (field-based-access (position 39:9 39:15) x (position 39:14 39:15)
+            (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+          (simple-var-ref (position 39:18 39:19) x (position 39:18 39:19))))))
+  (function (position 43:1 46:2) main (position 43:17 43:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 43:24 46:2)
+      (var-def (position 44:5 44:24)
+        (variable (position 44:5 44:24) q (position 44:9 44:10) (type
+          (user-defined-type (position 44:5 44:8) Qux (position 44:5 44:8))) (expr
+          (new (position 44:13 44:23)
+            (user-defined-type (position 44:17 44:20) Qux (position 44:17 44:20)) (
+            (literal (position 44:21 44:22) 7))))))
+      (expression-stmt (position 45:5 45:21)
+        (invocation (position 45:5 45:20) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (field-based-access (position 45:16 45:19) x (position 45:18 45:19)
+            (simple-var-ref (position 45:16 45:17) q (position 45:16 45:17)))))))))

@@ -1,25 +1,27 @@
-(package
-  (class-definition DummyObject
-    (variable testConst (type
-      (value-type string)))
-    (function init () ()
-      (block-function-body
-        (assignment
-          (index-based-access
-            (simple-var-ref self)
-            (literal testConst))
-          (literal TestConstantDocumentation))))
-    (function func1
-      (md-doc
+(package (position unknown)
+  (class-definition (position 17:1 41:2) DummyObject (position 17:7 17:18)
+    (variable (position 18:5 22:52) testConst (position 22:12 22:21) (type
+      (value-type (position 22:5 22:11) string)))
+    (function (position 17:1 41:2) init (position <built-in>) () ()
+      (block-function-body (position 17:1 41:2)
+        (assignment (position 22:24 22:51)
+          (index-based-access (position 22:24 22:51)
+            (simple-var-ref (position 22:24 22:51) self (position <built-in>))
+            (literal (position 22:24 22:51) testConst))
+          (literal (position 22:24 22:51) TestConstantDocumentation))))
+    (function (position 30:5 31:6) func1 (position 30:21 30:26)
+      (md-doc (position 24:5 29:10)
         (doc-lines
-          (md-doc-line "This is a test function")
-          (md-doc-line "```balPurpose of addingthis documentation isto check backtic documentations```"))) () (
-      (value-type null))
-      (block-function-body))
-    (function func2
-      (md-doc
+          (md-doc-line (position 24:5 24:30) "This is a test function")
+          (md-doc-line (position 25:5 25:6) "```balPurpose of addingthis documentation isto check backtic documentations```"))) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 30:29 31:6)))
+    (function (position 39:5 40:6) func2 (position 39:21 39:26)
+      (md-doc (position 33:5 38:10)
         (doc-lines
-          (md-doc-line "This is a test function")
-          (md-doc-line "```Purpose of addingthis documentation isto check backtic documentations```"))) () (
-      (value-type null))
-      (block-function-body))))
+          (md-doc-line (position 33:5 33:30) "This is a test function")
+          (md-doc-line (position 34:5 34:6) "```Purpose of addingthis documentation isto check backtic documentations```"))) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 39:29 40:6)))))

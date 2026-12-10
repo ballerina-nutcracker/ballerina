@@ -1,80 +1,84 @@
 (build
   (bb0 () ()
-    (return
-      (mapping-constructor-expr
-        (computed-key-value
-          (checked-expr
-            (invocation keyOrError (
-              (simple-var-ref bad))))
-          (literal 1))))
+    (return (position 37:5 37:41)
+      (mapping-constructor-expr (position 37:12 37:40)
+        (computed-key-value (position 37:13 37:39)
+          (key (position 37:14 37:35)
+            (checked-expr (position 37:14 37:35)
+              (invocation (position 37:20 37:35) keyOrError (position 37:20 37:30) (
+                (simple-var-ref (position 37:31 37:34) bad (position 37:31 37:34))))))
+          (literal (position 37:38 37:39) 1))))
   )
 )
 (key
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal key )
-        (simple-var-ref k))))
-    (return
-      (simple-var-ref k))
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (literal (position 20:16 20:22) key )
+        (simple-var-ref (position 20:24 20:25) k (position 20:24 20:25)))))
+    (return (position 21:5 21:14)
+      (simple-var-ref (position 21:12 21:13) k (position 21:12 21:13)))
   )
 )
 (keyOrError
   (bb0 () (bb1 bb2)
-    (simple-var-ref bad)
+    (simple-var-ref (position 30:8 30:11) bad (position 30:8 30:11))
   )
   (bb1 (bb0) ()
-    (return
-      (error-constructor-expr (
-        (literal bad key))))
+    (return (position 31:9 31:33)
+      (error-constructor-expr (position 31:16 31:32) (
+        (literal (position 31:22 31:31) bad key))))
   )
   (bb2 (bb0) ()
-    (return
-      (literal z))
+    (return (position 33:5 33:16)
+      (literal (position 33:12 33:15) z))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable m (type
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))) (expr
-        (mapping-constructor-expr
-          (computed-key-value
-            (invocation key (
-              (literal k1)))
-            (invocation val (
-              (literal 1))))
-          (key-value
-            (literal a)
-            (invocation val (
-              (literal 2))))
-          (computed-key-value
-            (invocation key (
-              (literal k2)))
-            (invocation val (
-              (literal 3))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref m))))
-    (expression-stmt
-      (invocation io println (
-        (invocation build (
-          (literal false))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation build (
-          (literal true))))))
+    (var-def (position 41:5 41:72)
+      (variable (position 41:5 41:72) m (position 41:14 41:15) (type
+        (constrained-type (position 41:5 41:13)
+          (builtin-ref-type (position 41:5 41:13) map)
+          (value-type (position 41:9 41:12) int))) (expr
+        (mapping-constructor-expr (position 41:18 41:71)
+          (computed-key-value (position 41:19 41:38)
+            (key (position 41:20 41:29)
+              (invocation (position 41:20 41:29) key (position 41:20 41:23) (
+                (literal (position 41:24 41:28) k1))))
+            (invocation (position 41:32 41:38) val (position 41:32 41:35) (
+              (literal (position 41:36 41:37) 1))))
+          (key-value (position 41:40 41:49)
+            (key (position 41:40 41:41)
+              (literal (position 41:40 41:41) a))
+            (invocation (position 41:43 41:49) val (position 41:43 41:46) (
+              (literal (position 41:47 41:48) 2))))
+          (computed-key-value (position 41:51 41:70)
+            (key (position 41:52 41:61)
+              (invocation (position 41:52 41:61) key (position 41:52 41:55) (
+                (literal (position 41:56 41:60) k2))))
+            (invocation (position 41:64 41:70) val (position 41:64 41:67) (
+              (literal (position 41:68 41:69) 3))))))))
+    (expression-stmt (position 47:5 47:19)
+      (invocation (position 47:5 47:18) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (simple-var-ref (position 47:16 47:17) m (position 47:16 47:17)))))
+    (expression-stmt (position 48:5 48:30)
+      (invocation (position 48:5 48:29) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (invocation (position 48:16 48:28) build (position 48:16 48:21) (
+          (literal (position 48:22 48:27) false))))))
+    (expression-stmt (position 49:5 49:29)
+      (invocation (position 49:5 49:28) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:27) build (position 49:16 49:21) (
+          (literal (position 49:22 49:26) true))))))
   )
 )
 (val
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal val )
-        (simple-var-ref v))))
-    (return
-      (simple-var-ref v))
+    (expression-stmt (position 25:5 25:27)
+      (invocation (position 25:5 25:26) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (literal (position 25:16 25:22) val )
+        (simple-var-ref (position 25:24 25:25) v (position 25:24 25:25)))))
+    (return (position 26:5 26:14)
+      (simple-var-ref (position 26:12 26:13) v (position 26:12 26:13)))
   )
 )

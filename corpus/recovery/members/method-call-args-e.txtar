@@ -28,97 +28,106 @@ function newNamedMissingValue() returns C => new C(1, b = ); // @error
 function newPositionalAfterNamed() returns C => new C(a = 1, 2); // @error
 function valid(C obj) returns C => new C(obj.m(1, b = 3));
 -- ast --
-(package
-  (class-definition C
-    (variable total (type
-      (value-type int)))
-    (function init (
-      (variable a (type
-        (value-type int)))
-      (variable b (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (field-based-access total
-            (simple-var-ref self))
-          (binary-expr +
-            (simple-var-ref a)
-            (simple-var-ref b)))))
-    (function m (
-      (variable a (type
-        (value-type int)))
-      (variable b (type
-        (value-type int)) (expr
-        (literal 2)))) (
-      (value-type int))
-      (expr-function-body
-        (binary-expr +
-          (simple-var-ref a)
-          (simple-var-ref b)))))
-  (function missingComma (
-    (variable obj (type
-      (user-defined-type C)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation m expr:
-        (simple-var-ref obj) (
-        (literal 1)
-        (literal 2)))))
-  (function namedMissingValue (
-    (variable obj (type
-      (user-defined-type C)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation m expr:
-        (simple-var-ref obj) (
-        (literal 1)
-        (named-arg b
-          (simple-var-ref (bad-identifier)))))))
-  (function positionalAfterNamed (
-    (variable obj (type
-      (user-defined-type C)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation m expr:
-        (simple-var-ref obj) (
-        (named-arg a
-          (bad-expr-or-action simple-literal))))))
-  (function newMissingComma () (
-    (user-defined-type C))
-    (expr-function-body
-      (new
-        (user-defined-type C) (
-        (literal 1)
-        (literal 2)))))
-  (function newNamedMissingValue () (
-    (user-defined-type C))
-    (expr-function-body
-      (new
-        (user-defined-type C) (
-        (literal 1)
-        (named-arg b
-          (simple-var-ref (bad-identifier)))))))
-  (function newPositionalAfterNamed () (
-    (user-defined-type C))
-    (expr-function-body
-      (new
-        (user-defined-type C) (
-        (named-arg a
-          (bad-expr-or-action simple-literal))))))
-  (function valid (
-    (variable obj (type
-      (user-defined-type C)))) (
-    (user-defined-type C))
-    (expr-function-body
-      (new
-        (user-defined-type C) (
-        (invocation m expr:
-          (simple-var-ref obj) (
-          (literal 1)
-          (named-arg b
-            (literal 3)))))))))
+(package (position unknown)
+  (class-definition (position 1:1 22:1) C (position 17:7 17:9)
+    (variable (position 18:1 19:1) total (position 18:9 18:14) (type
+      (value-type (position 18:1 18:9) int)))
+    (function (position 19:1 20:1) init (position 19:14 19:18) (
+      (variable (position 19:19 19:24) a (position 19:23 19:24) (type
+        (value-type (position 19:19 19:23) int)))
+      (variable (position 19:26 19:35) b (position 19:30 19:32) (type
+        (value-type (position 19:26 19:30) int)) (expr
+        (literal (position 19:34 19:35) 2)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 19:37 20:1)
+        (assignment (position 19:39 19:59)
+          (field-based-access (position 19:39 19:50) total (position 19:44 19:50)
+            (simple-var-ref (position 19:39 19:43) self (position 19:39 19:43)))
+          (binary-expr (position 19:52 19:57) +
+            (simple-var-ref (position 19:52 19:54) a (position 19:52 19:54))
+            (simple-var-ref (position 19:56 19:57) b (position 19:56 19:57))))))
+    (function (position 20:1 21:1) m (position 20:14 20:15) (
+      (variable (position 20:16 20:21) a (position 20:20 20:21) (type
+        (value-type (position 20:16 20:20) int)))
+      (variable (position 20:23 20:32) b (position 20:27 20:29) (type
+        (value-type (position 20:23 20:27) int)) (expr
+        (literal (position 20:31 20:32) 2)))) (
+      (return-type-desc (position 20:42 20:46)
+        (value-type (position 20:42 20:46) int)))
+      (expr-function-body (position 20:46 21:1)
+        (binary-expr (position 20:49 20:54) +
+          (simple-var-ref (position 20:49 20:51) a (position 20:49 20:51))
+          (simple-var-ref (position 20:53 20:54) b (position 20:53 20:54))))))
+  (function (position 22:1 23:1) missingComma (position 22:10 22:22) (
+    (variable (position 22:23 22:28) obj (position 22:25 22:28) (type
+      (user-defined-type (position 22:23 22:25) C (position 22:23 22:25))))) (
+    (return-type-desc (position 22:38 22:42)
+      (value-type (position 22:38 22:42) int)))
+    (expr-function-body (position 22:42 23:1)
+      (invocation (position 22:45 22:55) m (position 22:49 22:50) expr:
+        (simple-var-ref (position 22:45 22:48) obj (position 22:45 22:48)) (
+        (literal (position 22:51 22:53) 1)
+        (literal (position 22:53 22:54) 2)))))
+  (function (position 23:1 24:1) namedMissingValue (position 23:10 23:27) (
+    (variable (position 23:28 23:33) obj (position 23:30 23:33) (type
+      (user-defined-type (position 23:28 23:30) C (position 23:28 23:30))))) (
+    (return-type-desc (position 23:43 23:47)
+      (value-type (position 23:43 23:47) int)))
+    (expr-function-body (position 23:47 24:1)
+      (invocation (position 23:50 23:64) m (position 23:54 23:55) expr:
+        (simple-var-ref (position 23:50 23:53) obj (position 23:50 23:53)) (
+        (literal (position 23:56 23:57) 1)
+        (named-arg (position 23:59 23:63) b (position 23:59 23:61)
+          (simple-var-ref (position 23:63 23:63) (bad-identifier) (position 23:63 23:63)))))))
+  (function (position 24:1 25:1) positionalAfterNamed (position 24:10 24:30) (
+    (variable (position 24:31 24:36) obj (position 24:33 24:36) (type
+      (user-defined-type (position 24:31 24:33) C (position 24:31 24:33))))) (
+    (return-type-desc (position 24:46 24:50)
+      (value-type (position 24:46 24:50) int)))
+    (expr-function-body (position 24:50 25:1)
+      (invocation (position 24:53 24:68) m (position 24:57 24:58) expr:
+        (simple-var-ref (position 24:53 24:56) obj (position 24:53 24:56)) (
+        (named-arg (position 24:59 24:67) a (position 24:59 24:61)
+          (bad-expr-or-action simple-literal (position 24:63 24:67)))))))
+  (function (position 25:1 26:1) newMissingComma (position 25:10 25:25) () (
+    (return-type-desc (position 25:36 25:38)
+      (user-defined-type (position 25:36 25:38) C (position 25:36 25:38))))
+    (expr-function-body (position 25:38 26:1)
+      (new (position 25:41 25:51)
+        (user-defined-type (position 25:45 25:46) C (position 25:45 25:46)) (
+        (literal (position 25:47 25:49) 1)
+        (literal (position 25:49 25:50) 2)))))
+  (function (position 26:1 27:1) newNamedMissingValue (position 26:10 26:30) () (
+    (return-type-desc (position 26:41 26:43)
+      (user-defined-type (position 26:41 26:43) C (position 26:41 26:43))))
+    (expr-function-body (position 26:43 27:1)
+      (new (position 26:46 26:60)
+        (user-defined-type (position 26:50 26:51) C (position 26:50 26:51)) (
+        (literal (position 26:52 26:53) 1)
+        (named-arg (position 26:55 26:59) b (position 26:55 26:57)
+          (simple-var-ref (position 26:59 26:59) (bad-identifier) (position 26:59 26:59)))))))
+  (function (position 27:1 28:1) newPositionalAfterNamed (position 27:10 27:33) () (
+    (return-type-desc (position 27:44 27:46)
+      (user-defined-type (position 27:44 27:46) C (position 27:44 27:46))))
+    (expr-function-body (position 27:46 28:1)
+      (new (position 27:49 27:64)
+        (user-defined-type (position 27:53 27:54) C (position 27:53 27:54)) (
+        (named-arg (position 27:55 27:63) a (position 27:55 27:57)
+          (bad-expr-or-action simple-literal (position 27:59 27:63)))))))
+  (function (position 28:1 29:1) valid (position 28:10 28:15) (
+    (variable (position 28:16 28:21) obj (position 28:18 28:21) (type
+      (user-defined-type (position 28:16 28:18) C (position 28:16 28:18))))) (
+    (return-type-desc (position 28:31 28:33)
+      (user-defined-type (position 28:31 28:33) C (position 28:31 28:33))))
+    (expr-function-body (position 28:33 29:1)
+      (new (position 28:36 28:58)
+        (user-defined-type (position 28:40 28:41) C (position 28:40 28:41)) (
+        (invocation (position 28:42 28:57) m (position 28:46 28:47) expr:
+          (simple-var-ref (position 28:42 28:45) obj (position 28:42 28:45)) (
+          (literal (position 28:48 28:49) 1)
+          (named-arg (position 28:51 28:56) b (position 28:51 28:53)
+            (literal (position 28:55 28:56) 3)))))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> method-call-args-e.bal:23:63

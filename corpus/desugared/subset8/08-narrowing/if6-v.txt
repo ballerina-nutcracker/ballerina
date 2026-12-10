@@ -1,34 +1,35 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (union-type
-            (union-type
-              (value-type int)
-              (value-type boolean))
-            (value-type float))) (expr
-          (literal 0.1))))
-      (if
-        (type-test-expr is
-          (simple-var-ref x)
-          (value-type boolean))
-        (block-stmt
-          (return
-            (literal <nil>))) (
-        (if
-          (type-test-expr is
-            (simple-var-ref x)
-            (value-type int))
-          (block-stmt
-            (return
-              (literal <nil>))) ())))
-      (var-def
-        (variable f (type
-          (value-type float)) (expr
-          (simple-var-ref x))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref f)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 29:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 29:2)
+      (var-def (position 20:5 20:31)
+        (variable (position 20:5 20:31) x (position 20:23 20:24) (type
+          (union-type (position 20:5 20:22)
+            (union-type (position 20:5 20:16)
+              (value-type (position 20:5 20:8) int)
+              (value-type (position 20:9 20:16) boolean))
+            (value-type (position 20:17 20:22) float))) (expr
+          (literal (position 20:27 20:30) 0.1))))
+      (if (position 21:5 26:6)
+        (type-test-expr is (position 21:8 21:20)
+          (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+          (value-type (position 21:13 21:20) boolean))
+        (block-stmt (position 21:21 23:6)
+          (return (position 22:9 22:16)
+            (literal (position 22:9 22:16) <nil>))) (
+        (if (position 24:10 26:6)
+          (type-test-expr is (position 24:13 24:21)
+            (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+            (value-type (position 24:18 24:21) int))
+          (block-stmt (position 24:22 26:6)
+            (return (position 25:9 25:16)
+              (literal (position 25:9 25:16) <nil>))) ())))
+      (var-def (position 27:5 27:17)
+        (variable (position 27:5 27:17) f (position 27:11 27:12) (type
+          (value-type (position 27:5 27:10) float)) (expr
+          (simple-var-ref (position 27:15 27:16) x (position 27:15 27:16)))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) f (position 28:16 28:17))))))))

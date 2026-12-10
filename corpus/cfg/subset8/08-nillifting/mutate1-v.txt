@@ -1,32 +1,32 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref number)
-          (invocation mutateNumber ())))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref text)
-          (invocation mutateText ())))))
+    (expression-stmt (position 23:5 23:41)
+      (invocation (position 23:5 23:40) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (binary-expr (position 23:16 23:39) +
+          (simple-var-ref (position 23:16 23:22) number (position 23:16 23:22))
+          (invocation (position 23:25 23:39) mutateNumber (position 23:25 23:37) ())))))
+    (expression-stmt (position 24:5 24:37)
+      (invocation (position 24:5 24:36) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:35) +
+          (simple-var-ref (position 24:16 24:20) text (position 24:16 24:20))
+          (invocation (position 24:23 24:35) mutateText (position 24:23 24:33) ())))))
   )
 )
 (mutateNumber
   (bb0 () ()
-    (assignment
-      (simple-var-ref number)
-      (literal 100))
-    (return
-      (literal 1))
+    (assignment (position 28:5 28:18)
+      (simple-var-ref (position 28:5 28:11) number (position 28:5 28:11))
+      (literal (position 28:14 28:17) 100))
+    (return (position 29:5 29:14)
+      (literal (position 29:12 29:13) 1))
   )
 )
 (mutateText
   (bb0 () ()
-    (assignment
-      (simple-var-ref text)
-      (literal mutated))
-    (return
-      (literal b))
+    (assignment (position 33:5 33:22)
+      (simple-var-ref (position 33:5 33:9) text (position 33:5 33:9))
+      (literal (position 33:12 33:21) mutated))
+    (return (position 34:5 34:16)
+      (literal (position 34:12 34:15) b))
   )
 )

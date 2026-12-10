@@ -1,42 +1,46 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Tag
-    (finite-type
-      (literal ok)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable m (expr
-          (mapping-constructor-expr
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:15) Tag (position 19:6 19:9)
+    (finite-type (position 19:10 19:14)
+      (literal (position 19:10 19:14) ok)))
+  (function (position 21:1 28:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 28:2)
+      (var-def (position 22:5 22:40)
+        (variable (position 22:5 22:40) m (position 22:9 22:10) (expr
+          (mapping-constructor-expr (position 22:13 22:39)
             (readonly-fields tag)
-            (key-value
-              (literal tag)
-              (literal ok))
-            (key-value
-              (literal n)
-              (literal 1))))))
-      (var-def
-        (variable t (type
-          (user-defined-type Tag)) (expr
-          (field-based-access tag
-            (simple-var-ref m)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t))))
-      (var-def
-        (variable f (expr
-          (mapping-constructor-expr
+            (key-value (position 22:14 22:32)
+              (key (position 22:23 22:26)
+                (literal (position 22:23 22:26) tag))
+              (literal (position 22:28 22:32) ok))
+            (key-value (position 22:34 22:38)
+              (key (position 22:34 22:35)
+                (literal (position 22:34 22:35) n))
+              (literal (position 22:37 22:38) 1))))))
+      (var-def (position 23:5 23:19)
+        (variable (position 23:5 23:19) t (position 23:9 23:10) (type
+          (user-defined-type (position 23:5 23:8) Tag (position 23:5 23:8))) (expr
+          (field-based-access (position 23:13 23:18) tag (position 23:15 23:18)
+            (simple-var-ref (position 23:13 23:14) m (position 23:13 23:14))))))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) t (position 24:16 24:17)))))
+      (var-def (position 25:5 25:40)
+        (variable (position 25:5 25:40) f (position 25:15 25:16) (expr
+          (mapping-constructor-expr (position 25:19 25:39)
             (readonly-fields tag)
-            (key-value
-              (literal tag)
-              (literal ok))))))
-      (var-def
-        (variable u (type
-          (user-defined-type Tag)) (expr
-          (field-based-access tag
-            (simple-var-ref f)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref u)))))))
+            (key-value (position 25:20 25:38)
+              (key (position 25:29 25:32)
+                (literal (position 25:29 25:32) tag))
+              (literal (position 25:34 25:38) ok))))))
+      (var-def (position 26:5 26:19)
+        (variable (position 26:5 26:19) u (position 26:9 26:10) (type
+          (user-defined-type (position 26:5 26:8) Tag (position 26:5 26:8))) (expr
+          (field-based-access (position 26:13 26:18) tag (position 26:15 26:18)
+            (simple-var-ref (position 26:13 26:14) f (position 26:13 26:14))))))
+      (expression-stmt (position 27:5 27:19)
+        (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) u (position 27:16 27:17))))))))

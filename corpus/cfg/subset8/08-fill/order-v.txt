@@ -1,50 +1,50 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type EmptyTuple)) (expr
-        (list-constructor-expr))))
-    (var-def
-      (variable i (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr >
-          (simple-var-ref i)
-          (simple-var-ref e1)))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr >
-          (simple-var-ref e1)
-          (simple-var-ref i)))))
-    (var-def
-      (variable e2 (type
-        (user-defined-type EmptyTuple)) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <
-          (simple-var-ref e1)
-          (simple-var-ref e2)))))
-    (var-def
-      (variable b0 (type
-        (array-type
-          (value-type boolean) dimensions: 1 ([
-          (literal 0)]))) (expr
-        (list-constructor-expr))))
-    (var-def
-      (variable f0 (type
-        (array-type
-          (value-type float) dimensions: 1 ([
-          (literal 0)]))) (expr
-        (list-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr <
-          (simple-var-ref b0)
-          (simple-var-ref f0)))))
+    (var-def (position 22:5 22:24)
+      (variable (position 22:5 22:24) e1 (position 22:16 22:18) (type
+        (user-defined-type (position 22:5 22:15) EmptyTuple (position 22:5 22:15))) (expr
+        (list-constructor-expr (position 22:21 22:23)))))
+    (var-def (position 23:5 23:19)
+      (variable (position 23:5 23:19) i (position 23:11 23:12) (type
+        (array-type (position 23:5 23:10)
+          (value-type (position 23:5 23:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 23:15 23:18)
+          (literal (position 23:16 23:17) 1)))))
+    (expression-stmt (position 24:5 24:24)
+      (invocation (position 24:5 24:23) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (binary-expr (position 24:16 24:22) >
+          (simple-var-ref (position 24:16 24:17) i (position 24:16 24:17))
+          (simple-var-ref (position 24:20 24:22) e1 (position 24:20 24:22))))))
+    (expression-stmt (position 25:5 25:24)
+      (invocation (position 25:5 25:23) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (binary-expr (position 25:16 25:22) >
+          (simple-var-ref (position 25:16 25:18) e1 (position 25:16 25:18))
+          (simple-var-ref (position 25:21 25:22) i (position 25:21 25:22))))))
+    (var-def (position 27:5 27:24)
+      (variable (position 27:5 27:24) e2 (position 27:16 27:18) (type
+        (user-defined-type (position 27:5 27:15) EmptyTuple (position 27:5 27:15))) (expr
+        (list-constructor-expr (position 27:21 27:23)))))
+    (expression-stmt (position 28:5 28:25)
+      (invocation (position 28:5 28:24) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (binary-expr (position 28:16 28:23) <
+          (simple-var-ref (position 28:16 28:18) e1 (position 28:16 28:18))
+          (simple-var-ref (position 28:21 28:23) e2 (position 28:21 28:23))))))
+    (var-def (position 30:5 30:24)
+      (variable (position 30:5 30:24) b0 (position 30:16 30:18) (type
+        (array-type (position 30:5 30:15)
+          (value-type (position 30:5 30:12) boolean) dimensions: 1 ([
+          (literal (position 30:13 30:14) 0)]))) (expr
+        (list-constructor-expr (position 30:21 30:23)))))
+    (var-def (position 31:5 31:22)
+      (variable (position 31:5 31:22) f0 (position 31:14 31:16) (type
+        (array-type (position 31:5 31:13)
+          (value-type (position 31:5 31:10) float) dimensions: 1 ([
+          (literal (position 31:11 31:12) 0)]))) (expr
+        (list-constructor-expr (position 31:19 31:21)))))
+    (expression-stmt (position 32:5 32:25)
+      (invocation (position 32:5 32:24) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (binary-expr (position 32:16 32:23) <
+          (simple-var-ref (position 32:16 32:18) b0 (position 32:16 32:18))
+          (simple-var-ref (position 32:21 32:23) f0 (position 32:21 32:23))))))
   )
 )

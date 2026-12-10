@@ -1,37 +1,41 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function combined (
-    (variable input (type
-      (record-type
-        (field value
-          (value-type int)
-          (ternary-expr
-            (literal true)
-            (literal 50)
-            (literal 60))))) (expr
-      (ternary-expr
-        (literal true)
-        (mapping-constructor-expr)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (literal 70))))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (field-based-access value
-          (simple-var-ref input)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation combined ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation combined (
-            (mapping-constructor-expr
-              (key-value
-                (literal value)
-                (literal 80)))))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) combined (position 19:10 19:18) (
+    (variable (position 19:19 20:32) input (position 19:60 19:65) (type
+      (record-type (position 19:19 19:59)
+        (field (position 19:29 19:56) value
+          (value-type (position 19:29 19:32) int)
+          (ternary-expr (position 19:41 19:55)
+            (literal (position 19:41 19:45) true)
+            (literal (position 19:48 19:50) 50)
+            (literal (position 19:53 19:55) 60))))) (expr
+      (ternary-expr (position 20:9 20:32)
+        (literal (position 20:9 20:13) true)
+        (mapping-constructor-expr (position 20:16 20:18))
+        (mapping-constructor-expr (position 20:21 20:32)
+          (key-value (position 20:22 20:31)
+            (key (position 20:22 20:27)
+              (literal (position 20:22 20:27) value))
+            (literal (position 20:29 20:31) 70))))))) (
+    (return-type-desc (position 20:42 20:45)
+      (value-type (position 20:42 20:45) int)))
+    (block-function-body (position 20:46 22:2)
+      (return (position 21:5 21:24)
+        (field-based-access (position 21:12 21:23) value (position 21:18 21:23)
+          (simple-var-ref (position 21:12 21:17) input (position 21:12 21:17))))))
+  (function (position 24:1 27:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 27:2)
+      (expression-stmt (position 25:5 25:28)
+        (invocation (position 25:5 25:27) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:26) combined (position 25:16 25:24) ()))))
+      (expression-stmt (position 26:5 26:39)
+        (invocation (position 26:5 26:38) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:37) combined (position 26:16 26:24) (
+            (mapping-constructor-expr (position 26:25 26:36)
+              (key-value (position 26:26 26:35)
+                (key (position 26:26 26:31)
+                  (literal (position 26:26 26:31) value))
+                (literal (position 26:33 26:35) 80)))))))))))

@@ -1,18 +1,21 @@
-(package
-  (import-package ballerina lang array (as lang.array))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (tuple-type
-            (value-type int)
-            (value-type int) (rest
-              (value-type int)))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)))))
-      (expression-stmt
-        (invocation lang.array removeAll (
-          (simple-var-ref t)))))))
+(package (position unknown)
+  (import-package (position unknown) ballerina (position 19:5 19:18) lang (position 19:5 19:18) array (position 19:5 19:18) (as lang.array (position 19:5 19:18)))
+  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 20:2)
+      (var-def (position 18:5 18:38)
+        (variable (position 18:5 18:38) t (position 18:24 18:25) (type
+          (tuple-type (position 18:5 18:23)
+            (member (position 18:6 18:9)
+              (value-type (position 18:6 18:9) int))
+            (member (position 18:11 18:14)
+              (value-type (position 18:11 18:14) int)) (rest
+              (value-type (position 18:16 18:19) int)))) (expr
+          (list-constructor-expr (position 18:28 18:37)
+            (literal (position 18:29 18:30) 1)
+            (literal (position 18:32 18:33) 2)
+            (literal (position 18:35 18:36) 3)))))
+      (expression-stmt (position 19:5 19:19)
+        (invocation (position 19:5 19:18) lang.array (position 19:5 19:18) removeAll (position 19:7 19:16) (
+          (simple-var-ref (position 19:5 19:6) t (position 19:5 19:6))))))))

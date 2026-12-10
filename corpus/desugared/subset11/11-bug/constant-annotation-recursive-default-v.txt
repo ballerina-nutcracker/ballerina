@@ -1,39 +1,41 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang map (as lang.map))
-  (type-definition Rec
-    (record-type
-      (field r
-        (union-type
-          (user-defined-type Rec)
-          (value-type null)))
-      (field x
-        (value-type int)
-        (invocation lang.map length (
-          (literal {"a":null,"b":{"r":null,"x":7}}))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type Rec)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal r)
-              (literal <nil>))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (optional-field-based-access x
-            (index-based-access
-              (literal {"a":null,"b":{"r":null,"x":7}})
-              (literal b))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation lang.map length (
-          (literal {"a":null,"b":{"r":null,"x":7}})))))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (import-package (position unknown) ballerina (position 18:36 18:46) lang (position 18:36 18:46) map (position 18:36 18:46) (as lang.map (position 18:36 18:46)))
+  (type-definition (position 18:1 18:51) Rec (position 18:6 18:9)
+    (record-type (position 18:10 18:50)
+      (field (position 18:20 18:27) r
+        (union-type (position 18:20 18:24)
+          (user-defined-type (position 18:20 18:23) Rec (position 18:20 18:23))
+          (value-type (position 18:23 18:24) null)))
+      (field (position 18:28 18:47) x
+        (value-type (position 18:28 18:31) int)
+        (invocation (position 18:36 18:46) lang.map (position 18:36 18:46) length (position 18:38 18:44) (
+          (literal (position 18:36 18:37) {"a":null,"b":{"r":null,"x":7}}))))))
+  (function (position 22:1 26:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 26:2)
+      (var-def (position 23:5 23:21)
+        (variable (position 23:5 23:21) r (position 23:9 23:10) (type
+          (user-defined-type (position 23:5 23:8) Rec (position 23:5 23:8))) (expr
+          (mapping-constructor-expr (position 23:13 23:20)
+            (key-value (position 23:14 23:19)
+              (key (position 23:14 23:15)
+                (literal (position 23:14 23:15) r))
+              (literal (position 23:17 23:19) <nil>))))))
+      (expression-stmt (position 24:5 24:21)
+        (invocation (position 24:5 24:20) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (index-based-access (position 24:16 24:19)
+            (simple-var-ref (position 24:16 24:17) r (position 24:16 24:17))
+            (literal (position 24:16 24:19) x)))))
+      (expression-stmt (position 25:5 25:27)
+        (invocation (position 25:5 25:26) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (optional-field-based-access (position 25:16 25:25) x (position 25:24 25:25)
+            (index-based-access (position 25:16 25:22)
+              (literal (position 25:16 25:17) {"a":null,"b":{"r":null,"x":7}})
+              (literal (position 25:18 25:21) b))))))))
+  (function (position 18:36 18:46) $default$0 (position 18:36 18:46) () ()
+    (block-function-body (position 18:36 18:46)
+      (return (position 18:36 18:46)
+        (invocation (position 18:36 18:46) lang.map (position 18:36 18:46) length (position 18:38 18:44) (
+          (literal (position 18:36 18:37) {"a":null,"b":{"r":null,"x":7}})))))))

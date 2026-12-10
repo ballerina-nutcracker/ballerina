@@ -1,46 +1,47 @@
 (main
   (bb0 () ()
-    (named-worker w (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1))))
-    (var-def
-      (variable r (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (query-expr
-          (from-clause
-            (var-def
-              (variable i (type
-                (value-type int))))
-            (list-constructor-expr
-              (invocation observe (
-                (simple-var-ref w)))
-              (literal 5)))
-          (select-clause
-            (simple-var-ref i))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
+    (named-worker (position 26:5 28:6) w (
+      (return-type-desc (position 26:22 26:25)
+        (value-type (position 26:22 26:25) int)))
+      (block-function-body (position 26:26 28:6)
+        (return (position 27:9 27:18)
+          (literal (position 27:16 27:17) 1))))
+    (var-def (position 29:5 30:18)
+      (variable (position 29:5 30:18) r (position 29:11 29:12) (type
+        (array-type (position 29:5 29:10)
+          (value-type (position 29:5 29:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 29:15 30:17)
+          (from-clause (position 29:15 29:44)
+            (var-def (position 29:20 29:25)
+              (variable (position 29:20 29:25) i (position 29:24 29:25) (type
+                (value-type (position 29:20 29:23) int))))
+            (list-constructor-expr (position 29:29 29:44)
+              (invocation (position 29:30 29:40) observe (position 29:30 29:37) (
+                (simple-var-ref (position 29:38 29:39) w (position 29:38 29:39))))
+              (literal (position 29:42 29:43) 5)))
+          (select-clause (position 30:9 30:17)
+            (simple-var-ref (position 30:16 30:17) i (position 30:16 30:17)))))))
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) r (position 31:16 31:17)))))
   )
 )
 (observe
   (bb0 () ()
-    (return
-      (ternary-expr
-        (type-test-expr is
-          (simple-var-ref f)
-          (constrained-type
-            (builtin-ref-type future)
-            (value-type int)))
-        (literal 1)
-        (literal 2)))
+    (return (position 20:5 20:37)
+      (ternary-expr (position 20:12 20:36)
+        (type-test-expr is (position 20:12 20:28)
+          (simple-var-ref (position 20:12 20:13) f (position 20:12 20:13))
+          (constrained-type (position 20:17 20:28)
+            (builtin-ref-type (position 20:17 20:28) future)
+            (value-type (position 20:24 20:27) int)))
+        (literal (position 20:31 20:32) 1)
+        (literal (position 20:35 20:36) 2)))
   )
 )
 (worker w
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 27:9 27:18)
+      (literal (position 27:16 27:17) 1))
   )
 )

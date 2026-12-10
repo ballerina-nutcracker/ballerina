@@ -1,90 +1,90 @@
 (init
   (bb0 () (bb1 bb3)
-    (binary-expr >
-      (simple-var-ref n)
-      (literal 0))
+    (binary-expr (position 26:8 26:13) >
+      (simple-var-ref (position 26:8 26:9) n (position 26:8 26:9))
+      (literal (position 26:12 26:13) 0))
   )
   (bb1 (bb0) (bb2)
-    (assignment
-      (simple-var-ref inBranch)
-      (literal 1))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inBranch))))
+    (assignment (position 27:9 27:22)
+      (simple-var-ref (position 27:9 27:17) inBranch (position 27:9 27:17))
+      (literal (position 27:20 27:21) 1))
+    (expression-stmt (position 28:9 28:30)
+      (invocation (position 28:9 28:29) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (simple-var-ref (position 28:20 28:28) inBranch (position 28:20 28:28)))))
   )
   (bb2 (bb1 bb3) (bb4))
   (bb3 (bb0) (bb2)
-    (assignment
-      (simple-var-ref inBranch)
-      (literal 2))
+    (assignment (position 30:9 30:22)
+      (simple-var-ref (position 30:9 30:17) inBranch (position 30:9 30:17))
+      (literal (position 30:20 30:21) 2))
   )
   (bb4 (bb2) (bb5)
-    (literal true)
+    (literal (position 33:11 33:15) true)
   )
   (bb5 (bb4) (bb6)
-    (assignment
-      (simple-var-ref whileTrue)
-      (literal 3))
-    (break)
+    (assignment (position 34:9 34:23)
+      (simple-var-ref (position 34:9 34:18) whileTrue (position 34:9 34:18))
+      (literal (position 34:21 34:22) 3))
+    (break (position 35:9 35:15))
   )
   (bb6 (bb5) (bb7)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref whileTrue))))
-    (assignment
-      (simple-var-ref whileCond)
-      (simple-var-ref n))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
+    (expression-stmt (position 37:5 37:27)
+      (invocation (position 37:5 37:26) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:25) whileTrue (position 37:16 37:25)))))
+    (assignment (position 39:5 39:19)
+      (simple-var-ref (position 39:5 39:14) whileCond (position 39:5 39:14))
+      (simple-var-ref (position 39:17 39:18) n (position 39:17 39:18)))
+    (var-def (position 40:5 40:15)
+      (variable (position 40:5 40:15) i (position 40:9 40:10) (type
+        (value-type (position 40:5 40:8) int)) (expr
+        (literal (position 40:13 40:14) 0))))
   )
   (bb7 (bb6 bb8) (bb8 bb9)
-    (binary-expr <
-      (simple-var-ref i)
-      (simple-var-ref whileCond))
+    (binary-expr (position 41:11 41:24) <
+      (simple-var-ref (position 41:11 41:12) i (position 41:11 41:12))
+      (simple-var-ref (position 41:15 41:24) whileCond (position 41:15 41:24)))
   )
   (bb8 (bb7) (bb7)
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (compound-assignment (position 42:9 42:16) +
+      (simple-var-ref (position 42:9 42:10) i (position 42:9 42:10))
+      (literal (position 42:14 42:15) 1))
   )
   (bb9 (bb7) (bb10))
   (bb10 (bb9 bb11) (bb11 bb12)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref n))
-    (var-def
-      (variable j (type
-        (value-type int))))
+    (binary-expr (position 45:22 45:29) ..<
+      (literal (position 45:22 45:23) 0)
+      (simple-var-ref (position 45:28 45:29) n (position 45:28 45:29)))
+    (var-def (position 45:13 45:18)
+      (variable (position 45:13 45:18) j (position 45:17 45:18) (type
+        (value-type (position 45:13 45:16) int))))
   )
   (bb11 (bb10) (bb10)
-    (assignment
-      (simple-var-ref foreachBody)
-      (simple-var-ref j))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref foreachBody))))
+    (assignment (position 46:9 46:25)
+      (simple-var-ref (position 46:9 46:20) foreachBody (position 46:9 46:20))
+      (simple-var-ref (position 46:23 46:24) j (position 46:23 46:24)))
+    (expression-stmt (position 47:9 47:33)
+      (invocation (position 47:9 47:32) io (position 47:9 47:11) println (position 47:12 47:19) (
+        (simple-var-ref (position 47:20 47:31) foreachBody (position 47:20 47:31)))))
   )
   (bb12 (bb10) ()
-    (assignment
-      (simple-var-ref foreachBody)
-      (literal 5))
+    (assignment (position 50:5 50:21)
+      (simple-var-ref (position 50:5 50:16) foreachBody (position 50:5 50:16))
+      (literal (position 50:19 50:20) 5))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref inBranch))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref whileTrue))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref whileCond))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref foreachBody))))
+    (expression-stmt (position 54:5 54:26)
+      (invocation (position 54:5 54:25) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:24) inBranch (position 54:16 54:24)))))
+    (expression-stmt (position 55:5 55:27)
+      (invocation (position 55:5 55:26) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (simple-var-ref (position 55:16 55:25) whileTrue (position 55:16 55:25)))))
+    (expression-stmt (position 56:5 56:27)
+      (invocation (position 56:5 56:26) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (simple-var-ref (position 56:16 56:25) whileCond (position 56:16 56:25)))))
+    (expression-stmt (position 57:5 57:29)
+      (invocation (position 57:5 57:28) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (simple-var-ref (position 57:16 57:27) foreachBody (position 57:16 57:27)))))
   )
 )

@@ -1,46 +1,46 @@
 (E
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 1))
-      (assignment
-        (field-based-access b
-          (simple-var-ref self))
-        (literal 2))
-      (assignment
-        (field-based-access d
-          (simple-var-ref self))
-        (literal 3))
-      (assignment
-        (field-based-access e
-          (simple-var-ref self))
-        (literal 4))
+      (assignment (position 38:9 38:20)
+        (field-based-access (position 38:9 38:15) a (position 38:14 38:15)
+          (simple-var-ref (position 38:9 38:13) self (position 38:9 38:13)))
+        (literal (position 38:18 38:19) 1))
+      (assignment (position 39:9 39:20)
+        (field-based-access (position 39:9 39:15) b (position 39:14 39:15)
+          (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+        (literal (position 39:18 39:19) 2))
+      (assignment (position 40:9 40:20)
+        (field-based-access (position 40:9 40:15) d (position 40:14 40:15)
+          (simple-var-ref (position 40:9 40:13) self (position 40:9 40:13)))
+        (literal (position 40:18 40:19) 3))
+      (assignment (position 41:9 41:20)
+        (field-based-access (position 41:9 41:15) e (position 41:14 41:15)
+          (simple-var-ref (position 41:9 41:13) self (position 41:9 41:13)))
+        (literal (position 41:18 41:19) 4))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable e (type
-        (user-defined-type E)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref e)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access b
-          (simple-var-ref e)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access d
-          (simple-var-ref e)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access e
-          (simple-var-ref e)))))
+    (var-def (position 46:5 46:15)
+      (variable (position 46:5 46:15) e (position 46:7 46:8) (type
+        (user-defined-type (position 46:5 46:6) E (position 46:5 46:6))) (expr
+        (new (position 46:11 46:14) ()))))
+    (expression-stmt (position 47:5 47:21)
+      (invocation (position 47:5 47:20) io (position 47:5 47:7) println (position 47:8 47:15) (
+        (field-based-access (position 47:16 47:19) a (position 47:18 47:19)
+          (simple-var-ref (position 47:16 47:17) e (position 47:16 47:17))))))
+    (expression-stmt (position 48:5 48:21)
+      (invocation (position 48:5 48:20) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (field-based-access (position 48:16 48:19) b (position 48:18 48:19)
+          (simple-var-ref (position 48:16 48:17) e (position 48:16 48:17))))))
+    (expression-stmt (position 49:5 49:21)
+      (invocation (position 49:5 49:20) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (field-based-access (position 49:16 49:19) d (position 49:18 49:19)
+          (simple-var-ref (position 49:16 49:17) e (position 49:16 49:17))))))
+    (expression-stmt (position 50:5 50:21)
+      (invocation (position 50:5 50:20) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (field-based-access (position 50:16 50:19) e (position 50:18 50:19)
+          (simple-var-ref (position 50:16 50:17) e (position 50:16 50:17))))))
   )
 )

@@ -1,34 +1,37 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function boom () (
-    (value-type int))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal default blew up))))))
-  (type-definition Boom
-    (record-type
-      (field x
-        (value-type int)
-        (invocation boom ()))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable supplied (type
-          (user-defined-type Boom)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref supplied))))
-      (var-def
-        (variable missing (type
-          (user-defined-type Boom)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref missing)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 20:2) boom (position 18:19 18:23) () (
+    (return-type-desc (position 18:34 18:37)
+      (value-type (position 18:34 18:37) int)))
+    (block-function-body (position 18:38 20:2)
+      (panic (position 19:5 19:36)
+        (error-constructor-expr (position 19:11 19:35) (
+          (literal (position 19:17 19:34) default blew up))))))
+  (type-definition (position 22:1 24:4) Boom (position 22:6 22:10)
+    (record-type (position 22:11 24:3)
+      (field (position 23:5 23:20) x
+        (value-type (position 23:5 23:8) int)
+        (invocation (position 23:13 23:19) boom (position 23:13 23:17) ()))))
+  (function (position 26:1 31:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 31:2)
+      (var-def (position 27:5 27:28)
+        (variable (position 27:5 27:28) supplied (position 27:10 27:18) (type
+          (user-defined-type (position 27:5 27:9) Boom (position 27:5 27:9))) (expr
+          (mapping-constructor-expr (position 27:21 27:27)
+            (key-value (position 27:22 27:26)
+              (key (position 27:22 27:23)
+                (literal (position 27:22 27:23) x))
+              (literal (position 27:25 27:26) 1))))))
+      (expression-stmt (position 28:5 28:26)
+        (invocation (position 28:5 28:25) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:24) supplied (position 28:16 28:24)))))
+      (var-def (position 29:5 29:23)
+        (variable (position 29:5 29:23) missing (position 29:10 29:17) (type
+          (user-defined-type (position 29:5 29:9) Boom (position 29:5 29:9))) (expr
+          (mapping-constructor-expr (position 29:20 29:22)))))
+      (expression-stmt (position 30:5 30:25)
+        (invocation (position 30:5 30:24) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:23) missing (position 30:16 30:23))))))))

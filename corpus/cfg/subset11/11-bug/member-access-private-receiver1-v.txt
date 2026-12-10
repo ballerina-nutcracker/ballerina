@@ -1,171 +1,171 @@
 (A
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (simple-var-ref x))
+      (assignment (position 39:9 39:20)
+        (field-based-access (position 39:9 39:15) x (position 39:14 39:15)
+          (simple-var-ref (position 39:9 39:13) self (position 39:9 39:13)))
+        (simple-var-ref (position 39:18 39:19) x (position 39:18 39:19)))
     )
   )
   (dbl
     (bb0 () ()
-      (return
-        (binary-expr *
-          (field-based-access x
-            (simple-var-ref self))
-          (literal 2)))
+      (return (position 43:9 43:27)
+        (binary-expr (position 43:16 43:26) *
+          (field-based-access (position 43:16 43:22) x (position 43:21 43:22)
+            (simple-var-ref (position 43:16 43:20) self (position 43:16 43:20)))
+          (literal (position 43:25 43:26) 2)))
     )
   )
   (mixed
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref o)))
+      (return (position 62:9 62:20)
+        (field-based-access (position 62:16 62:19) x (position 62:18 62:19)
+          (simple-var-ref (position 62:16 62:17) o (position 62:16 62:17))))
     )
   )
   (nil
     (bb0 () (bb1 bb2)
-      (type-test-expr is
-        (simple-var-ref o)
-        (value-type null))
+      (type-test-expr is (position 51:12 51:19)
+        (simple-var-ref (position 51:12 51:13) o (position 51:12 51:13))
+        (value-type (position 51:17 51:19) null))
     )
     (bb1 (bb0) ()
-      (return
-        (unary-expr -
-          (literal 1)))
+      (return (position 52:13 52:23)
+        (unary-expr (position 52:20 52:22) -
+          (literal (position 52:21 52:22) 1)))
     )
     (bb2 (bb0) ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref o))
-          (invocation dbl expr:
-            (simple-var-ref o) ())))
+      (return (position 54:9 54:30)
+        (binary-expr (position 54:16 54:29) +
+          (field-based-access (position 54:16 54:19) x (position 54:18 54:19)
+            (simple-var-ref (position 54:16 54:17) o (position 54:16 54:17)))
+          (invocation (position 54:22 54:29) dbl (position 54:24 54:27) expr:
+            (simple-var-ref (position 54:22 54:23) o (position 54:22 54:23)) ())))
     )
   )
   (ro
     (bb0 () ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref o))
-          (invocation dbl expr:
-            (simple-var-ref o) ())))
+      (return (position 47:9 47:30)
+        (binary-expr (position 47:16 47:29) +
+          (field-based-access (position 47:16 47:19) x (position 47:18 47:19)
+            (simple-var-ref (position 47:16 47:17) o (position 47:16 47:17)))
+          (invocation (position 47:22 47:29) dbl (position 47:24 47:27) expr:
+            (simple-var-ref (position 47:22 47:23) o (position 47:22 47:23)) ())))
     )
   )
   (viaAlias
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref o)))
+      (return (position 58:9 58:20)
+        (field-based-access (position 58:16 58:19) x (position 58:18 58:19)
+          (simple-var-ref (position 58:16 58:17) o (position 58:16 58:17))))
     )
   )
 )
 (D
   (get
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref self)))
+      (return (position 72:9 72:23)
+        (field-based-access (position 72:16 72:22) x (position 72:21 72:22)
+          (simple-var-ref (position 72:16 72:20) self (position 72:16 72:20))))
     )
   )
   (peer
     (bb0 () ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref o))
-          (invocation get expr:
-            (simple-var-ref o) ())))
+      (return (position 76:9 76:30)
+        (binary-expr (position 76:16 76:29) +
+          (field-based-access (position 76:16 76:19) x (position 76:18 76:19)
+            (simple-var-ref (position 76:16 76:17) o (position 76:16 76:17)))
+          (invocation (position 76:22 76:29) get (position 76:24 76:27) expr:
+            (simple-var-ref (position 76:22 76:23) o (position 76:22 76:23)) ())))
     )
   )
 )
 (I
   (get
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref self)))
+      (return (position 85:13 85:27)
+        (field-based-access (position 85:20 85:26) x (position 85:25 85:26)
+          (simple-var-ref (position 85:20 85:24) self (position 85:20 85:24))))
     )
   )
 )
 (RO
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (simple-var-ref x))
+      (assignment (position 23:9 23:20)
+        (field-based-access (position 23:9 23:15) x (position 23:14 23:15)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:18 23:19) x (position 23:18 23:19)))
     )
   )
   (dbl
     (bb0 () ()
-      (return
-        (binary-expr *
-          (field-based-access x
-            (simple-var-ref self))
-          (literal 2)))
+      (return (position 27:9 27:27)
+        (binary-expr (position 27:16 27:26) *
+          (field-based-access (position 27:16 27:22) x (position 27:21 27:22)
+            (simple-var-ref (position 27:16 27:20) self (position 27:16 27:20)))
+          (literal (position 27:25 27:26) 2)))
     )
   )
   (peer
     (bb0 () ()
-      (return
-        (binary-expr +
-          (field-based-access x
-            (simple-var-ref o))
-          (invocation dbl expr:
-            (simple-var-ref o) ())))
+      (return (position 31:9 31:30)
+        (binary-expr (position 31:16 31:29) +
+          (field-based-access (position 31:16 31:19) x (position 31:18 31:19)
+            (simple-var-ref (position 31:16 31:17) o (position 31:16 31:17)))
+          (invocation (position 31:22 31:29) dbl (position 31:24 31:27) expr:
+            (simple-var-ref (position 31:22 31:23) o (position 31:22 31:23)) ())))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (user-defined-type A)) (expr
-        (new (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation peer expr:
-          (new
-            (user-defined-type RO) (
-            (literal 2))) (
-          (new
-            (user-defined-type RO) (
-            (literal 3))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation nil expr:
-          (simple-var-ref a) (
-          (simple-var-ref a))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation nil expr:
-          (simple-var-ref a) (
-          (literal <nil>))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation viaAlias expr:
-          (simple-var-ref a) (
-          (simple-var-ref a))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation mixed expr:
-          (simple-var-ref a) (
-          (new
-            (user-defined-type M) ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation peer expr:
-          (new
-            (user-defined-type D) ()) (
-          (new
-            (user-defined-type D) ()))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (new
-            (user-defined-type I) ()) ()))))
+    (var-def (position 95:5 95:19)
+      (variable (position 95:5 95:19) a (position 95:7 95:8) (type
+        (user-defined-type (position 95:5 95:6) A (position 95:5 95:6))) (expr
+        (new (position 95:11 95:18) (
+          (literal (position 95:16 95:17) 1))))))
+    (expression-stmt (position 96:5 96:43)
+      (invocation (position 96:5 96:42) io (position 96:5 96:7) println (position 96:8 96:15) (
+        (invocation (position 96:16 96:41) peer (position 96:26 96:30) expr:
+          (new (position 96:16 96:25)
+            (user-defined-type (position 96:20 96:22) RO (position 96:20 96:22)) (
+            (literal (position 96:23 96:24) 2))) (
+          (new (position 96:31 96:40)
+            (user-defined-type (position 96:35 96:37) RO (position 96:35 96:37)) (
+            (literal (position 96:38 96:39) 3))))))))
+    (expression-stmt (position 97:5 97:26)
+      (invocation (position 97:5 97:25) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (invocation (position 97:16 97:24) nil (position 97:18 97:21) expr:
+          (simple-var-ref (position 97:16 97:17) a (position 97:16 97:17)) (
+          (simple-var-ref (position 97:22 97:23) a (position 97:22 97:23)))))))
+    (expression-stmt (position 98:5 98:27)
+      (invocation (position 98:5 98:26) io (position 98:5 98:7) println (position 98:8 98:15) (
+        (invocation (position 98:16 98:25) nil (position 98:18 98:21) expr:
+          (simple-var-ref (position 98:16 98:17) a (position 98:16 98:17)) (
+          (literal (position 98:22 98:24) <nil>))))))
+    (expression-stmt (position 99:5 99:31)
+      (invocation (position 99:5 99:30) io (position 99:5 99:7) println (position 99:8 99:15) (
+        (invocation (position 99:16 99:29) viaAlias (position 99:18 99:26) expr:
+          (simple-var-ref (position 99:16 99:17) a (position 99:16 99:17)) (
+          (simple-var-ref (position 99:27 99:28) a (position 99:27 99:28)))))))
+    (expression-stmt (position 100:5 100:34)
+      (invocation (position 100:5 100:33) io (position 100:5 100:7) println (position 100:8 100:15) (
+        (invocation (position 100:16 100:32) mixed (position 100:18 100:23) expr:
+          (simple-var-ref (position 100:16 100:17) a (position 100:16 100:17)) (
+          (new (position 100:24 100:31)
+            (user-defined-type (position 100:28 100:29) M (position 100:28 100:29)) ()))))))
+    (expression-stmt (position 101:5 101:39)
+      (invocation (position 101:5 101:38) io (position 101:5 101:7) println (position 101:8 101:15) (
+        (invocation (position 101:16 101:37) peer (position 101:24 101:28) expr:
+          (new (position 101:16 101:23)
+            (user-defined-type (position 101:20 101:21) D (position 101:20 101:21)) ()) (
+          (new (position 101:29 101:36)
+            (user-defined-type (position 101:33 101:34) D (position 101:33 101:34)) ()))))))
+    (expression-stmt (position 102:5 102:31)
+      (invocation (position 102:5 102:30) io (position 102:5 102:7) println (position 102:8 102:15) (
+        (invocation (position 102:16 102:29) get (position 102:24 102:27) expr:
+          (new (position 102:16 102:23)
+            (user-defined-type (position 102:20 102:21) I (position 102:20 102:21)) ()) ()))))
   )
 )

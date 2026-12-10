@@ -1,49 +1,51 @@
-(package
-  (import-package ballerina io (as io))
-  (variable counter (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref counter)
-        (literal 0))))
-  (function bumpBy (
-    (variable amount (type
-      (value-type int)))) (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (var-def
-            (variable f (type
-              (constrained-type
-                (builtin-ref-type map)
-                (value-type int))) (expr
-              (mapping-constructor-expr))))
-          (assignment
-            (index-based-access
-              (simple-var-ref f)
-              (literal foo))
-            (simple-var-ref amount))
-          (assignment
-            (index-based-access
-              (simple-var-ref f)
-              (literal bar))
-            (simple-var-ref counter))
-          (compound-assignment +
-            (simple-var-ref counter)
-            (simple-var-ref amount))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation bumpBy (
-          (literal 3))))
-      (expression-stmt
-        (invocation bumpBy (
-          (literal 4))))
-      (lock
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref counter)))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:26) counter (position 19:14 19:21) (type
+    (value-type (position 19:10 19:13) int)))
+  (function (position 19:24 19:25) init (position <built-in>) () ()
+    (block-function-body (position 19:24 19:25)
+      (assignment (position 19:24 19:25)
+        (simple-var-ref (position 19:24 19:25) counter (position 19:14 19:21))
+        (literal (position 19:24 19:25) 0))))
+  (function (position 21:1 28:2) bumpBy (position 21:10 21:16) (
+    (variable (position 21:17 21:27) amount (position 21:21 21:27) (type
+      (value-type (position 21:17 21:20) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:29 28:2)
+      (lock (position 22:5 27:6)
+        (block-stmt (position 22:10 27:6)
+          (var-def (position 23:9 23:25)
+            (variable (position 23:9 23:25) f (position 23:18 23:19) (type
+              (constrained-type (position 23:9 23:17)
+                (builtin-ref-type (position 23:9 23:17) map)
+                (value-type (position 23:13 23:16) int))) (expr
+              (mapping-constructor-expr (position 23:22 23:24)))))
+          (assignment (position 24:9 24:27)
+            (index-based-access (position 24:9 24:17)
+              (simple-var-ref (position 24:9 24:10) f (position 24:9 24:10))
+              (literal (position 24:11 24:16) foo))
+            (simple-var-ref (position 24:20 24:26) amount (position 24:20 24:26)))
+          (assignment (position 25:9 25:28)
+            (index-based-access (position 25:9 25:17)
+              (simple-var-ref (position 25:9 25:10) f (position 25:9 25:10))
+              (literal (position 25:11 25:16) bar))
+            (simple-var-ref (position 25:20 25:27) counter (position 25:20 25:27)))
+          (compound-assignment (position 26:9 26:27) +
+            (simple-var-ref (position 26:9 26:16) counter (position 26:9 26:16))
+            (simple-var-ref (position 26:20 26:26) amount (position 26:20 26:26)))))))
+  (function (position 30:1 36:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 36:2)
+      (expression-stmt (position 31:5 31:15)
+        (invocation (position 31:5 31:14) bumpBy (position 31:5 31:11) (
+          (literal (position 31:12 31:13) 3))))
+      (expression-stmt (position 32:5 32:15)
+        (invocation (position 32:5 32:14) bumpBy (position 32:5 32:11) (
+          (literal (position 32:12 32:13) 4))))
+      (lock (position 33:5 35:6)
+        (block-stmt (position 33:10 35:6)
+          (expression-stmt (position 34:9 34:29)
+            (invocation (position 34:9 34:28) io (position 34:9 34:11) println (position 34:12 34:19) (
+              (simple-var-ref (position 34:20 34:27) counter (position 34:20 34:27))))))))))

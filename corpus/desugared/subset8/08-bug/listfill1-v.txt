@@ -1,30 +1,35 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a1 (type
-          (array-type
-            (value-type int) dimensions: 1 ([
-            (literal 5)]))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal 2)
-            (literal 3)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a1))))
-      (var-def
-        (variable t1 (type
-          (tuple-type
-            (value-type int)
-            (value-type string)
-            (value-type int)
-            (value-type boolean))) (expr
-          (list-constructor-expr
-            (literal 1)
-            (literal foo)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref t1)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:27)
+        (variable (position 20:5 20:27) a1 (position 20:12 20:14) (type
+          (array-type (position 20:5 20:11)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([
+            (literal (position 20:9 20:10) 5)]))) (expr
+          (list-constructor-expr (position 20:17 20:26)
+            (literal (position 20:18 20:19) 1)
+            (literal (position 20:21 20:22) 2)
+            (literal (position 20:24 20:25) 3)))))
+      (expression-stmt (position 21:5 21:20)
+        (invocation (position 21:5 21:19) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (simple-var-ref (position 21:16 21:18) a1 (position 21:16 21:18)))))
+      (var-def (position 23:5 23:49)
+        (variable (position 23:5 23:49) t1 (position 23:33 23:35) (type
+          (tuple-type (position 23:5 23:32)
+            (member (position 23:6 23:9)
+              (value-type (position 23:6 23:9) int))
+            (member (position 23:11 23:17)
+              (value-type (position 23:11 23:17) string))
+            (member (position 23:19 23:22)
+              (value-type (position 23:19 23:22) int))
+            (member (position 23:24 23:31)
+              (value-type (position 23:24 23:31) boolean)))) (expr
+          (list-constructor-expr (position 23:38 23:48)
+            (literal (position 23:39 23:40) 1)
+            (literal (position 23:42 23:47) foo)))))
+      (expression-stmt (position 24:5 24:20)
+        (invocation (position 24:5 24:19) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:18) t1 (position 24:16 24:18))))))))

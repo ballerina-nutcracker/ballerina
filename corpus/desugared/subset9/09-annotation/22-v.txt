@@ -1,347 +1,362 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang array (as lang.array))
-  (variable $annotation$0)
-  (variable $annotation$1)
-  (variable $annotation$2)
-  (variable $annotation$3)
-  (variable $annotation$4)
-  (variable runtimeInt (type
-    (value-type int)))
-  (variable runtimeFloat (type
-    (value-type float)))
-  (variable runtimeList (type
-    (array-type
-      (value-type int) dimensions: 1 ([]))))
-  (annotation unaryInfo
-    (user-defined-type IntInfo)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (variable (position 49:12 49:32) $annotation$0 (position 49:12 49:32))
+  (variable (position 52:14 52:47) $annotation$1 (position 52:14 52:47))
+  (variable (position 55:17 55:43) $annotation$2 (position 55:17 55:43))
+  (variable (position 58:11 58:40) $annotation$3 (position 58:11 58:40))
+  (variable (position 61:15 61:54) $annotation$4 (position 61:15 61:54))
+  (variable (position 41:1 41:20) runtimeInt (position 41:5 41:15) (type
+    (value-type (position 41:1 41:4) int)))
+  (variable (position 42:1 42:26) runtimeFloat (position 42:7 42:19) (type
+    (value-type (position 42:1 42:6) float)))
+  (variable (position 43:1 43:28) runtimeList (position 43:7 43:18) (type
+    (array-type (position 43:1 43:6)
+      (value-type (position 43:1 43:4) int) dimensions: 1 ([]))))
+  (annotation (position 35:1 35:38) unaryInfo (position 35:20 35:29)
+    (user-defined-type (position 35:12 35:19) IntInfo (position 35:12 35:19))
     (attach-point type))
-  (annotation logicalInfo
-    (user-defined-type BooleanInfo)
+  (annotation (position 36:1 36:44) logicalInfo (position 36:24 36:35)
+    (user-defined-type (position 36:12 36:23) BooleanInfo (position 36:12 36:23))
     (attach-point type))
-  (annotation conversionInfo
-    (user-defined-type IntInfo)
+  (annotation (position 37:1 37:43) conversionInfo (position 37:20 37:34)
+    (user-defined-type (position 37:12 37:19) IntInfo (position 37:12 37:19))
     (attach-point type))
-  (annotation listInfo
-    (user-defined-type IntListInfo)
+  (annotation (position 38:1 38:41) listInfo (position 38:24 38:32)
+    (user-defined-type (position 38:12 38:23) IntListInfo (position 38:12 38:23))
     (attach-point type))
-  (annotation templateInfo
-    (user-defined-type StringInfo)
+  (annotation (position 39:1 39:44) templateInfo (position 39:23 39:35)
+    (user-defined-type (position 39:12 39:22) StringInfo (position 39:12 39:22))
     (attach-point type))
-  (type-definition IntInfo
-    (record-type
-      (field value
-        (value-type int))))
-  (type-definition BooleanInfo
-    (record-type
-      (field value
-        (value-type boolean))))
-  (type-definition IntListInfo
-    (record-type
-      (field values
-        (array-type
-          (value-type int) dimensions: 1 ([])))))
-  (type-definition StringInfo
-    (record-type
-      (field value
-        (value-type string))))
-  (type-definition UnaryTarget
-    (annotation-attachment unaryInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (unary-expr -
-            (simple-var-ref runtimeInt)))))
-    (value-type int))
-  (type-definition LogicalTarget
-    (annotation-attachment logicalInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (binary-expr &&
-            (literal true)
-            (invocation runtimeBoolean ())))))
-    (value-type int))
-  (type-definition ConversionTarget
-    (annotation-attachment conversionInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (type-conversion-expr
-            (simple-var-ref runtimeFloat)
-            (value-type int)))))
-    (value-type int))
-  (type-definition ListTarget
-    (annotation-attachment listInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal values)
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (list-constructor-expr))))
-          (expression-stmt
-            (invocation lang.array push (
-              (simple-var-ref $desugar$0)
-              (literal 0))))
-          (var-def
-            (variable $desugar$1 (expr
-              (simple-var-ref runtimeList))))
-          (var-def
-            (variable $desugar$2 (expr
-              (invocation lang.array length (
-                (simple-var-ref $desugar$1))))))
-          (var-def
-            (variable $desugar$3 (expr
-              (numeric-literal 0))))
-          (while
-            (binary-expr <
-              (simple-var-ref $desugar$3)
-              (simple-var-ref $desugar$2))
-            (block-stmt
-              (expression-stmt
-                (invocation lang.array push (
-                  (simple-var-ref $desugar$0)
-                  (index-based-access
-                    (simple-var-ref $desugar$1)
-                    (simple-var-ref $desugar$3)))))
-              (assignment
-                (simple-var-ref $desugar$3)
-                (binary-expr +
-                  (simple-var-ref $desugar$3)
-                  (numeric-literal 1)))))
-          (simple-var-ref $desugar$0)))))
-    (value-type int))
-  (type-definition TemplateTarget
-    (annotation-attachment templateInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (string-template-literal
+  (type-definition (position 19:1 21:4) IntInfo (position 19:6 19:13)
+    (record-type (position 19:14 21:3)
+      (field (position 20:5 20:15) value
+        (value-type (position 20:5 20:8) int))))
+  (type-definition (position 23:1 25:4) BooleanInfo (position 23:6 23:17)
+    (record-type (position 23:18 25:3)
+      (field (position 24:5 24:19) value
+        (value-type (position 24:5 24:12) boolean))))
+  (type-definition (position 27:1 29:4) IntListInfo (position 27:6 27:17)
+    (record-type (position 27:18 29:3)
+      (field (position 28:5 28:18) values
+        (array-type (position 28:5 28:10)
+          (value-type (position 28:5 28:8) int) dimensions: 1 ([])))))
+  (type-definition (position 31:1 33:4) StringInfo (position 31:6 31:16)
+    (record-type (position 31:17 33:3)
+      (field (position 32:5 32:18) value
+        (value-type (position 32:5 32:11) string))))
+  (type-definition (position 49:1 50:22) UnaryTarget (position 50:6 50:17)
+    (annotation-attachment (position 49:1 49:32) unaryInfo (position 49:2 49:11)
+      (mapping-constructor-expr (position 49:12 49:32)
+        (key-value (position 49:13 49:31)
+          (key (position 49:13 49:18)
+            (literal (position 49:13 49:18) value))
+          (unary-expr (position 49:20 49:31) -
+            (simple-var-ref (position 49:21 49:31) runtimeInt (position 49:21 49:31))))))
+    (value-type (position 50:18 50:21) int))
+  (type-definition (position 52:1 53:24) LogicalTarget (position 53:6 53:19)
+    (annotation-attachment (position 52:1 52:47) logicalInfo (position 52:2 52:13)
+      (mapping-constructor-expr (position 52:14 52:47)
+        (key-value (position 52:15 52:46)
+          (key (position 52:15 52:20)
+            (literal (position 52:15 52:20) value))
+          (binary-expr (position 52:22 52:46) &&
+            (literal (position 52:22 52:26) true)
+            (invocation (position 52:30 52:46) runtimeBoolean (position 52:30 52:44) ())))))
+    (value-type (position 53:20 53:23) int))
+  (type-definition (position 55:1 56:27) ConversionTarget (position 56:6 56:22)
+    (annotation-attachment (position 55:1 55:43) conversionInfo (position 55:2 55:16)
+      (mapping-constructor-expr (position 55:17 55:43)
+        (key-value (position 55:18 55:42)
+          (key (position 55:18 55:23)
+            (literal (position 55:18 55:23) value))
+          (type-conversion-expr (position 55:25 55:42)
+            (simple-var-ref (position 55:30 55:42) runtimeFloat (position 55:30 55:42))
+            (value-type (position 55:26 55:29) int)))))
+    (value-type (position 56:23 56:26) int))
+  (type-definition (position 58:1 59:21) ListTarget (position 59:6 59:16)
+    (annotation-attachment (position 58:1 58:40) listInfo (position 58:2 58:10)
+      (mapping-constructor-expr (position 58:11 58:40)
+        (key-value (position 58:12 58:39)
+          (key (position 58:12 58:18)
+            (literal (position 58:12 58:18) values))
+          (expression-thunk (position 58:20 58:39)
+          (var-def (position 58:20 58:39)
+            (variable (position 58:20 58:39) $desugar$0 (position <built-in>) (expr
+              (list-constructor-expr (position 58:20 58:39)))))
+          (expression-stmt (position 58:20 58:39)
+            (invocation (position 58:20 58:39) lang.array (position <built-in>) push (position <built-in>) (
+              (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))
+              (literal (position 58:21 58:22) 0))))
+          (var-def (position 58:20 58:39)
+            (variable (position 58:20 58:39) $desugar$1 (position <built-in>) (expr
+              (simple-var-ref (position 58:27 58:38) runtimeList (position 58:27 58:38)))))
+          (var-def (position 58:20 58:39)
+            (variable (position 58:20 58:39) $desugar$2 (position <built-in>) (expr
+              (invocation (position 58:20 58:39) lang.array (position <built-in>) length (position <built-in>) (
+                (simple-var-ref (position 58:20 58:39) $desugar$1 (position <built-in>)))))))
+          (var-def (position 58:20 58:39)
+            (variable (position 58:20 58:39) $desugar$3 (position <built-in>) (expr
+              (numeric-literal (position 58:20 58:39) 0))))
+          (while (position 58:20 58:39)
+            (binary-expr (position 58:20 58:39) <
+              (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+              (simple-var-ref (position 58:20 58:39) $desugar$2 (position <built-in>)))
+            (block-stmt (position 58:20 58:39)
+              (expression-stmt (position 58:20 58:39)
+                (invocation (position 58:20 58:39) lang.array (position <built-in>) push (position <built-in>) (
+                  (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))
+                  (index-based-access (position 58:20 58:39)
+                    (simple-var-ref (position 58:20 58:39) $desugar$1 (position <built-in>))
+                    (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))))))
+              (assignment (position 58:20 58:39)
+                (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+                (binary-expr (position 58:20 58:39) +
+                  (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+                  (numeric-literal (position 58:20 58:39) 1))))
+            (on-fail (position 58:20 58:39)))
+          (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))))))
+    (value-type (position 59:17 59:20) int))
+  (type-definition (position 61:1 62:25) TemplateTarget (position 62:6 62:20)
+    (annotation-attachment (position 61:1 61:54) templateInfo (position 61:2 61:14)
+      (mapping-constructor-expr (position 61:15 61:54)
+        (key-value (position 61:16 61:53)
+          (key (position 61:16 61:21)
+            (literal (position 61:16 61:21) value))
+          (string-template-literal (position 61:23 61:53)
             (template-string "runtime-")
-            (simple-var-ref runtimeInt)
+            (simple-var-ref (position 61:41 61:51) runtimeInt (position 61:41 61:51))
             (template-string "")))))
-    (value-type int))
-  (type-definition StringAdditionTarget
-    (annotation-attachment templateInfo
-      (mapping-constructor-expr
-        (key-value
-          (literal value)
-          (binary-expr +
-            (type-conversion-expr
-              (literal coverage-)
-              (value-type string))
-            (type-conversion-expr
-              (literal margin)
-              (value-type string))))))
-    (value-type int))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref runtimeInt)
-        (literal 5))
-      (assignment
-        (simple-var-ref $annotation$0)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (unary-expr -
-              (simple-var-ref runtimeInt)))))
-      (assignment
-        (simple-var-ref $annotation$1)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (binary-expr &&
-              (literal true)
-              (invocation runtimeBoolean ())))))
-      (assignment
-        (simple-var-ref runtimeFloat)
-        (literal 6))
-      (assignment
-        (simple-var-ref $annotation$2)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (type-conversion-expr
-              (simple-var-ref runtimeFloat)
-              (value-type int)))))
-      (assignment
-        (simple-var-ref runtimeList)
-        (list-constructor-expr
-          (literal 7)
-          (literal 8)))
-      (assignment
-        (simple-var-ref $annotation$3)
-        (mapping-constructor-expr
-          (key-value
-            (literal values)
-            (expression-thunk
-            (var-def
-              (variable $desugar$0 (expr
-                (list-constructor-expr))))
-            (expression-stmt
-              (invocation lang.array push (
-                (simple-var-ref $desugar$0)
-                (literal 0))))
-            (var-def
-              (variable $desugar$1 (expr
-                (simple-var-ref runtimeList))))
-            (var-def
-              (variable $desugar$2 (expr
-                (invocation lang.array length (
-                  (simple-var-ref $desugar$1))))))
-            (var-def
-              (variable $desugar$3 (expr
-                (numeric-literal 0))))
-            (while
-              (binary-expr <
-                (simple-var-ref $desugar$3)
-                (simple-var-ref $desugar$2))
-              (block-stmt
-                (expression-stmt
-                  (invocation lang.array push (
-                    (simple-var-ref $desugar$0)
-                    (index-based-access
-                      (simple-var-ref $desugar$1)
-                      (simple-var-ref $desugar$3)))))
-                (assignment
-                  (simple-var-ref $desugar$3)
-                  (binary-expr +
-                    (simple-var-ref $desugar$3)
-                    (numeric-literal 1)))))
-            (simple-var-ref $desugar$0)))))
-      (assignment
-        (simple-var-ref $annotation$4)
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (string-template-literal
+    (value-type (position 62:21 62:24) int))
+  (type-definition (position 64:1 65:31) StringAdditionTarget (position 65:6 65:26)
+    (annotation-attachment (position 64:1 64:62) templateInfo (position 64:2 64:14)
+      (mapping-constructor-expr (position 64:15 64:62)
+        (key-value (position 64:16 64:61)
+          (key (position 64:16 64:21)
+            (literal (position 64:16 64:21) value))
+          (binary-expr (position 64:23 64:61) +
+            (type-conversion-expr (position 64:23 64:42)
+              (literal (position 64:31 64:42) coverage-)
+              (value-type (position 64:24 64:30) string))
+            (type-conversion-expr (position 64:45 64:61)
+              (literal (position 64:53 64:61) margin)
+              (value-type (position 64:46 64:52) string))))))
+    (value-type (position 65:27 65:30) int))
+  (function (position 49:12 49:32) init (position <built-in>) () ()
+    (block-function-body (position 49:12 49:32)
+      (assignment (position 41:18 41:19)
+        (simple-var-ref (position 41:18 41:19) runtimeInt (position 41:5 41:15))
+        (literal (position 41:18 41:19) 5))
+      (assignment (position 49:12 49:32)
+        (simple-var-ref (position 49:12 49:32) $annotation$0 (position 49:12 49:32))
+        (mapping-constructor-expr (position 49:12 49:32)
+          (key-value (position 49:13 49:31)
+            (key (position 49:13 49:18)
+              (literal (position 49:13 49:18) value))
+            (unary-expr (position 49:20 49:31) -
+              (simple-var-ref (position 49:21 49:31) runtimeInt (position 49:21 49:31))))))
+      (assignment (position 52:14 52:47)
+        (simple-var-ref (position 52:14 52:47) $annotation$1 (position 52:14 52:47))
+        (mapping-constructor-expr (position 52:14 52:47)
+          (key-value (position 52:15 52:46)
+            (key (position 52:15 52:20)
+              (literal (position 52:15 52:20) value))
+            (binary-expr (position 52:22 52:46) &&
+              (literal (position 52:22 52:26) true)
+              (invocation (position 52:30 52:46) runtimeBoolean (position 52:30 52:44) ())))))
+      (assignment (position 42:22 42:25)
+        (simple-var-ref (position 42:22 42:25) runtimeFloat (position 42:7 42:19))
+        (literal (position 42:22 42:25) 6))
+      (assignment (position 55:17 55:43)
+        (simple-var-ref (position 55:17 55:43) $annotation$2 (position 55:17 55:43))
+        (mapping-constructor-expr (position 55:17 55:43)
+          (key-value (position 55:18 55:42)
+            (key (position 55:18 55:23)
+              (literal (position 55:18 55:23) value))
+            (type-conversion-expr (position 55:25 55:42)
+              (simple-var-ref (position 55:30 55:42) runtimeFloat (position 55:30 55:42))
+              (value-type (position 55:26 55:29) int)))))
+      (assignment (position 43:21 43:27)
+        (simple-var-ref (position 43:21 43:27) runtimeList (position 43:7 43:18))
+        (list-constructor-expr (position 43:21 43:27)
+          (literal (position 43:22 43:23) 7)
+          (literal (position 43:25 43:26) 8)))
+      (assignment (position 58:11 58:40)
+        (simple-var-ref (position 58:11 58:40) $annotation$3 (position 58:11 58:40))
+        (mapping-constructor-expr (position 58:11 58:40)
+          (key-value (position 58:12 58:39)
+            (key (position 58:12 58:18)
+              (literal (position 58:12 58:18) values))
+            (expression-thunk (position 58:20 58:39)
+            (var-def (position 58:20 58:39)
+              (variable (position 58:20 58:39) $desugar$0 (position <built-in>) (expr
+                (list-constructor-expr (position 58:20 58:39)))))
+            (expression-stmt (position 58:20 58:39)
+              (invocation (position 58:20 58:39) lang.array (position <built-in>) push (position <built-in>) (
+                (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))
+                (literal (position 58:21 58:22) 0))))
+            (var-def (position 58:20 58:39)
+              (variable (position 58:20 58:39) $desugar$1 (position <built-in>) (expr
+                (simple-var-ref (position 58:27 58:38) runtimeList (position 58:27 58:38)))))
+            (var-def (position 58:20 58:39)
+              (variable (position 58:20 58:39) $desugar$2 (position <built-in>) (expr
+                (invocation (position 58:20 58:39) lang.array (position <built-in>) length (position <built-in>) (
+                  (simple-var-ref (position 58:20 58:39) $desugar$1 (position <built-in>)))))))
+            (var-def (position 58:20 58:39)
+              (variable (position 58:20 58:39) $desugar$3 (position <built-in>) (expr
+                (numeric-literal (position 58:20 58:39) 0))))
+            (while (position 58:20 58:39)
+              (binary-expr (position 58:20 58:39) <
+                (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+                (simple-var-ref (position 58:20 58:39) $desugar$2 (position <built-in>)))
+              (block-stmt (position 58:20 58:39)
+                (expression-stmt (position 58:20 58:39)
+                  (invocation (position 58:20 58:39) lang.array (position <built-in>) push (position <built-in>) (
+                    (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))
+                    (index-based-access (position 58:20 58:39)
+                      (simple-var-ref (position 58:20 58:39) $desugar$1 (position <built-in>))
+                      (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))))))
+                (assignment (position 58:20 58:39)
+                  (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+                  (binary-expr (position 58:20 58:39) +
+                    (simple-var-ref (position 58:20 58:39) $desugar$3 (position <built-in>))
+                    (numeric-literal (position 58:20 58:39) 1))))
+              (on-fail (position 58:20 58:39)))
+            (simple-var-ref (position 58:20 58:39) $desugar$0 (position <built-in>))))))
+      (assignment (position 61:15 61:54)
+        (simple-var-ref (position 61:15 61:54) $annotation$4 (position 61:15 61:54))
+        (mapping-constructor-expr (position 61:15 61:54)
+          (key-value (position 61:16 61:53)
+            (key (position 61:16 61:21)
+              (literal (position 61:16 61:21) value))
+            (string-template-literal (position 61:23 61:53)
               (template-string "runtime-")
-              (simple-var-ref runtimeInt)
+              (simple-var-ref (position 61:41 61:51) runtimeInt (position 61:41 61:51))
               (template-string "")))))))
-  (function runtimeBoolean () (
-    (value-type boolean))
-    (block-function-body
-      (return
-        (literal true))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable unaryValue (type
-          (union-type
-            (user-defined-type IntInfo)
-            (value-type null))) (expr
-          (annot-access-expr unaryInfo
-            (simple-var-ref UnaryTarget)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref unaryValue)
-          (user-defined-type IntInfo))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref unaryValue)
-                (literal value)))))) ())
-      (block-stmt
-        (var-def
-          (variable logicalValue (type
-            (union-type
-              (user-defined-type BooleanInfo)
-              (value-type null))) (expr
-            (annot-access-expr logicalInfo
-              (simple-var-ref LogicalTarget)))))
-        (if
-          (type-test-expr is
-            (simple-var-ref logicalValue)
-            (user-defined-type BooleanInfo))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (index-based-access
-                  (simple-var-ref logicalValue)
-                  (literal value)))))) ())
-        (block-stmt
-          (var-def
-            (variable conversionValue (type
-              (union-type
-                (user-defined-type IntInfo)
-                (value-type null))) (expr
-              (annot-access-expr conversionInfo
-                (simple-var-ref ConversionTarget)))))
-          (if
-            (type-test-expr is
-              (simple-var-ref conversionValue)
-              (user-defined-type IntInfo))
-            (block-stmt
-              (expression-stmt
-                (invocation io println (
-                  (index-based-access
-                    (simple-var-ref conversionValue)
-                    (literal value)))))) ())
-          (block-stmt
-            (var-def
-              (variable listValue (type
-                (union-type
-                  (user-defined-type IntListInfo)
-                  (value-type null))) (expr
-                (annot-access-expr listInfo
-                  (simple-var-ref ListTarget)))))
-            (if
-              (type-test-expr is
-                (simple-var-ref listValue)
-                (user-defined-type IntListInfo))
-              (block-stmt
-                (expression-stmt
-                  (invocation io println (
-                    (index-based-access
-                      (index-based-access
-                        (simple-var-ref listValue)
-                        (literal values))
-                      (literal 0)))))
-                (expression-stmt
-                  (invocation io println (
-                    (index-based-access
-                      (index-based-access
-                        (simple-var-ref listValue)
-                        (literal values))
-                      (literal 2)))))) ())
-            (block-stmt
-              (var-def
-                (variable templateValue (type
-                  (union-type
-                    (user-defined-type StringInfo)
-                    (value-type null))) (expr
-                  (annot-access-expr templateInfo
-                    (simple-var-ref TemplateTarget)))))
-              (if
-                (type-test-expr is
-                  (simple-var-ref templateValue)
-                  (user-defined-type StringInfo))
-                (block-stmt
-                  (expression-stmt
-                    (invocation io println (
-                      (index-based-access
-                        (simple-var-ref templateValue)
-                        (literal value)))))) ())
-              (block-stmt
-                (var-def
-                  (variable stringAdditionValue (type
-                    (union-type
-                      (user-defined-type StringInfo)
-                      (value-type null))) (expr
-                    (annot-access-expr templateInfo
-                      (simple-var-ref StringAdditionTarget)))))
-                (if
-                  (type-test-expr is
-                    (simple-var-ref stringAdditionValue)
-                    (user-defined-type StringInfo))
-                  (block-stmt
-                    (expression-stmt
-                      (invocation io println (
-                        (index-based-access
-                          (simple-var-ref stringAdditionValue)
-                          (literal value)))))) ())
-                (block-stmt)))))))))
+  (function (position 45:1 47:2) runtimeBoolean (position 45:10 45:24) () (
+    (return-type-desc (position 45:35 45:42)
+      (value-type (position 45:35 45:42) boolean)))
+    (block-function-body (position 45:43 47:2)
+      (return (position 46:5 46:17)
+        (literal (position 46:12 46:16) true))))
+  (function (position 67:1 98:2) main (position 67:17 67:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 67:24 98:2)
+      (var-def (position 68:5 68:50)
+        (variable (position 68:5 68:50) unaryValue (position 68:14 68:24) (type
+          (union-type (position 68:5 68:13)
+            (user-defined-type (position 68:5 68:12) IntInfo (position 68:5 68:12))
+            (value-type (position 68:12 68:13) null))) (expr
+          (annot-access-expr (position 68:27 68:49) unaryInfo (position 68:40 68:49)
+            (simple-var-ref (position 68:27 68:38) UnaryTarget (position 68:27 68:38))))))
+      (if (position 69:5 71:6)
+        (type-test-expr is (position 69:8 69:29)
+          (simple-var-ref (position 69:8 69:18) unaryValue (position 69:8 69:18))
+          (user-defined-type (position 69:22 69:29) IntInfo (position 69:22 69:29)))
+        (block-stmt (position 69:30 71:6)
+          (expression-stmt (position 70:9 70:38)
+            (invocation (position 70:9 70:37) io (position 70:9 70:11) println (position 70:12 70:19) (
+              (index-based-access (position 70:20 70:36)
+                (simple-var-ref (position 70:20 70:30) unaryValue (position 70:20 70:30))
+                (literal (position 70:20 70:36) value)))))) ())
+      (block-stmt (position 73:5 98:2)
+        (var-def (position 73:5 73:60)
+          (variable (position 73:5 73:60) logicalValue (position 73:18 73:30) (type
+            (union-type (position 73:5 73:17)
+              (user-defined-type (position 73:5 73:16) BooleanInfo (position 73:5 73:16))
+              (value-type (position 73:16 73:17) null))) (expr
+            (annot-access-expr (position 73:33 73:59) logicalInfo (position 73:48 73:59)
+              (simple-var-ref (position 73:33 73:46) LogicalTarget (position 73:33 73:46))))))
+        (if (position 74:5 76:6)
+          (type-test-expr is (position 74:8 74:35)
+            (simple-var-ref (position 74:8 74:20) logicalValue (position 74:8 74:20))
+            (user-defined-type (position 74:24 74:35) BooleanInfo (position 74:24 74:35)))
+          (block-stmt (position 74:36 76:6)
+            (expression-stmt (position 75:9 75:40)
+              (invocation (position 75:9 75:39) io (position 75:9 75:11) println (position 75:12 75:19) (
+                (index-based-access (position 75:20 75:38)
+                  (simple-var-ref (position 75:20 75:32) logicalValue (position 75:20 75:32))
+                  (literal (position 75:20 75:38) value)))))) ())
+        (block-stmt (position 78:5 98:2)
+          (var-def (position 78:5 78:65)
+            (variable (position 78:5 78:65) conversionValue (position 78:14 78:29) (type
+              (union-type (position 78:5 78:13)
+                (user-defined-type (position 78:5 78:12) IntInfo (position 78:5 78:12))
+                (value-type (position 78:12 78:13) null))) (expr
+              (annot-access-expr (position 78:32 78:64) conversionInfo (position 78:50 78:64)
+                (simple-var-ref (position 78:32 78:48) ConversionTarget (position 78:32 78:48))))))
+          (if (position 79:5 81:6)
+            (type-test-expr is (position 79:8 79:34)
+              (simple-var-ref (position 79:8 79:23) conversionValue (position 79:8 79:23))
+              (user-defined-type (position 79:27 79:34) IntInfo (position 79:27 79:34)))
+            (block-stmt (position 79:35 81:6)
+              (expression-stmt (position 80:9 80:43)
+                (invocation (position 80:9 80:42) io (position 80:9 80:11) println (position 80:12 80:19) (
+                  (index-based-access (position 80:20 80:41)
+                    (simple-var-ref (position 80:20 80:35) conversionValue (position 80:20 80:35))
+                    (literal (position 80:20 80:41) value)))))) ())
+          (block-stmt (position 83:5 98:2)
+            (var-def (position 83:5 83:51)
+              (variable (position 83:5 83:51) listValue (position 83:18 83:27) (type
+                (union-type (position 83:5 83:17)
+                  (user-defined-type (position 83:5 83:16) IntListInfo (position 83:5 83:16))
+                  (value-type (position 83:16 83:17) null))) (expr
+                (annot-access-expr (position 83:30 83:50) listInfo (position 83:42 83:50)
+                  (simple-var-ref (position 83:30 83:40) ListTarget (position 83:30 83:40))))))
+            (if (position 84:5 87:6)
+              (type-test-expr is (position 84:8 84:32)
+                (simple-var-ref (position 84:8 84:17) listValue (position 84:8 84:17))
+                (user-defined-type (position 84:21 84:32) IntListInfo (position 84:21 84:32)))
+              (block-stmt (position 84:33 87:6)
+                (expression-stmt (position 85:9 85:41)
+                  (invocation (position 85:9 85:40) io (position 85:9 85:11) println (position 85:12 85:19) (
+                    (index-based-access (position 85:20 85:39)
+                      (index-based-access (position 85:20 85:36)
+                        (simple-var-ref (position 85:20 85:29) listValue (position 85:20 85:29))
+                        (literal (position 85:20 85:36) values))
+                      (literal (position 85:37 85:38) 0)))))
+                (expression-stmt (position 86:9 86:41)
+                  (invocation (position 86:9 86:40) io (position 86:9 86:11) println (position 86:12 86:19) (
+                    (index-based-access (position 86:20 86:39)
+                      (index-based-access (position 86:20 86:36)
+                        (simple-var-ref (position 86:20 86:29) listValue (position 86:20 86:29))
+                        (literal (position 86:20 86:36) values))
+                      (literal (position 86:37 86:38) 2)))))) ())
+            (block-stmt (position 89:5 98:2)
+              (var-def (position 89:5 89:62)
+                (variable (position 89:5 89:62) templateValue (position 89:17 89:30) (type
+                  (union-type (position 89:5 89:16)
+                    (user-defined-type (position 89:5 89:15) StringInfo (position 89:5 89:15))
+                    (value-type (position 89:15 89:16) null))) (expr
+                  (annot-access-expr (position 89:33 89:61) templateInfo (position 89:49 89:61)
+                    (simple-var-ref (position 89:33 89:47) TemplateTarget (position 89:33 89:47))))))
+              (if (position 90:5 92:6)
+                (type-test-expr is (position 90:8 90:35)
+                  (simple-var-ref (position 90:8 90:21) templateValue (position 90:8 90:21))
+                  (user-defined-type (position 90:25 90:35) StringInfo (position 90:25 90:35)))
+                (block-stmt (position 90:36 92:6)
+                  (expression-stmt (position 91:9 91:41)
+                    (invocation (position 91:9 91:40) io (position 91:9 91:11) println (position 91:12 91:19) (
+                      (index-based-access (position 91:20 91:39)
+                        (simple-var-ref (position 91:20 91:33) templateValue (position 91:20 91:33))
+                        (literal (position 91:20 91:39) value)))))) ())
+              (block-stmt (position 94:5 98:2)
+                (var-def (position 94:5 94:74)
+                  (variable (position 94:5 94:74) stringAdditionValue (position 94:17 94:36) (type
+                    (union-type (position 94:5 94:16)
+                      (user-defined-type (position 94:5 94:15) StringInfo (position 94:5 94:15))
+                      (value-type (position 94:15 94:16) null))) (expr
+                    (annot-access-expr (position 94:39 94:73) templateInfo (position 94:61 94:73)
+                      (simple-var-ref (position 94:39 94:59) StringAdditionTarget (position 94:39 94:59))))))
+                (if (position 95:5 97:6)
+                  (type-test-expr is (position 95:8 95:41)
+                    (simple-var-ref (position 95:8 95:27) stringAdditionValue (position 95:8 95:27))
+                    (user-defined-type (position 95:31 95:41) StringInfo (position 95:31 95:41)))
+                  (block-stmt (position 95:42 97:6)
+                    (expression-stmt (position 96:9 96:47)
+                      (invocation (position 96:9 96:46) io (position 96:9 96:11) println (position 96:12 96:19) (
+                        (index-based-access (position 96:20 96:45)
+                          (simple-var-ref (position 96:20 96:39) stringAdditionValue (position 96:20 96:39))
+                          (literal (position 96:20 96:45) value)))))) ())
+                (block-stmt (position 95:5 98:2))))))))))

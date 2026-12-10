@@ -1,88 +1,92 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation info
-    (user-defined-type Info)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 24:1 24:30) info (position 24:17 24:21)
+    (user-defined-type (position 24:12 24:16) Info (position 24:12 24:16))
     (attach-point type))
-  (annotation marker
+  (annotation (position 25:1 25:27) marker (position 25:12 25:18)
     (attach-point type))
-  (type-definition Info
-    (record-type
-      (field name
-        (value-type string))
-      (field code
-        (value-type int))))
-  (type-definition Person
-    (annotation-attachment info
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal person))
-        (key-value
-          (literal code)
-          (literal 23))))
-    (annotation-attachment marker
-      (literal true))
-    (record-type
-      (field name
-        (value-type string))))
-  (function personType () (
-    (constrained-type
-      (value-type typedesc)
-      (user-defined-type Person)))
-    (block-function-body
-      (return
-        (simple-var-ref Person))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable descriptor (type
-          (constrained-type
-            (value-type typedesc)
-            (user-defined-type Person))) (expr
-          (invocation personType ()))))
-      (var-def
-        (variable copied (type
-          (constrained-type
-            (value-type typedesc)
-            (user-defined-type Person))) (expr
-          (simple-var-ref descriptor))))
-      (var-def
-        (variable infoValue (type
-          (union-type
-            (user-defined-type Info)
-            (value-type null))) (expr
-          (annot-access-expr info
-            (simple-var-ref copied)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref infoValue)
-          (user-defined-type Info))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref infoValue)
-                (literal name)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref infoValue)
-                (literal code)))))) ())
-      (block-stmt
-        (var-def
-          (variable markerValue (type
-            (union-type
-              (value-type boolean)
-              (value-type null))) (expr
-            (annot-access-expr marker
-              (simple-var-ref copied)))))
-        (if
-          (type-test-expr is
-            (simple-var-ref markerValue)
-            (value-type boolean))
-          (block-stmt
-            (expression-stmt
-              (invocation io println (
-                (simple-var-ref markerValue))))) ())
-        (block-stmt)))))
+  (type-definition (position 19:1 22:4) Info (position 19:6 19:10)
+    (record-type (position 19:11 22:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:14) code
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 27:1 31:4) Person (position 29:6 29:12)
+    (annotation-attachment (position 27:1 27:33) info (position 27:2 27:6)
+      (mapping-constructor-expr (position 27:7 27:33)
+        (key-value (position 27:8 27:22)
+          (key (position 27:8 27:12)
+            (literal (position 27:8 27:12) name))
+          (literal (position 27:14 27:22) person))
+        (key-value (position 27:24 27:32)
+          (key (position 27:24 27:28)
+            (literal (position 27:24 27:28) code))
+          (literal (position 27:30 27:32) 23))))
+    (annotation-attachment (position 28:1 28:8) marker (position 28:2 28:8)
+      (literal (position 28:1 28:8) true))
+    (record-type (position 29:13 31:3)
+      (field (position 30:5 30:17) name
+        (value-type (position 30:5 30:11) string))))
+  (function (position 33:1 35:2) personType (position 33:10 33:20) () (
+    (return-type-desc (position 33:31 33:47)
+      (constrained-type (position 33:31 33:47)
+        (value-type (position 33:31 33:47) typedesc)
+        (user-defined-type (position 33:40 33:46) Person (position 33:40 33:46)))))
+    (block-function-body (position 33:48 35:2)
+      (return (position 34:5 34:19)
+        (simple-var-ref (position 34:12 34:18) Person (position 34:12 34:18)))))
+  (function (position 37:1 51:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 51:2)
+      (var-def (position 38:5 38:48)
+        (variable (position 38:5 38:48) descriptor (position 38:22 38:32) (type
+          (constrained-type (position 38:5 38:21)
+            (value-type (position 38:5 38:21) typedesc)
+            (user-defined-type (position 38:14 38:20) Person (position 38:14 38:20)))) (expr
+          (invocation (position 38:35 38:47) personType (position 38:35 38:45) ()))))
+      (var-def (position 39:5 39:42)
+        (variable (position 39:5 39:42) copied (position 39:22 39:28) (type
+          (constrained-type (position 39:5 39:21)
+            (value-type (position 39:5 39:21) typedesc)
+            (user-defined-type (position 39:14 39:20) Person (position 39:14 39:20)))) (expr
+          (simple-var-ref (position 39:31 39:41) descriptor (position 39:31 39:41)))))
+      (var-def (position 41:5 41:36)
+        (variable (position 41:5 41:36) infoValue (position 41:11 41:20) (type
+          (union-type (position 41:5 41:10)
+            (user-defined-type (position 41:5 41:9) Info (position 41:5 41:9))
+            (value-type (position 41:9 41:10) null))) (expr
+          (annot-access-expr (position 41:23 41:35) info (position 41:31 41:35)
+            (simple-var-ref (position 41:23 41:29) copied (position 41:23 41:29))))))
+      (if (position 42:5 45:6)
+        (type-test-expr is (position 42:8 42:25)
+          (simple-var-ref (position 42:8 42:17) infoValue (position 42:8 42:17))
+          (user-defined-type (position 42:21 42:25) Info (position 42:21 42:25)))
+        (block-stmt (position 42:26 45:6)
+          (expression-stmt (position 43:9 43:36)
+            (invocation (position 43:9 43:35) io (position 43:9 43:11) println (position 43:12 43:19) (
+              (index-based-access (position 43:20 43:34)
+                (simple-var-ref (position 43:20 43:29) infoValue (position 43:20 43:29))
+                (literal (position 43:20 43:34) name)))))
+          (expression-stmt (position 44:9 44:36)
+            (invocation (position 44:9 44:35) io (position 44:9 44:11) println (position 44:12 44:19) (
+              (index-based-access (position 44:20 44:34)
+                (simple-var-ref (position 44:20 44:29) infoValue (position 44:20 44:29))
+                (literal (position 44:20 44:34) code)))))) ())
+      (block-stmt (position 47:5 51:2)
+        (var-def (position 47:5 47:43)
+          (variable (position 47:5 47:43) markerValue (position 47:14 47:25) (type
+            (union-type (position 47:5 47:13)
+              (value-type (position 47:5 47:12) boolean)
+              (value-type (position 47:12 47:13) null))) (expr
+            (annot-access-expr (position 47:28 47:42) marker (position 47:36 47:42)
+              (simple-var-ref (position 47:28 47:34) copied (position 47:28 47:34))))))
+        (if (position 48:5 50:6)
+          (type-test-expr is (position 48:8 48:30)
+            (simple-var-ref (position 48:8 48:19) markerValue (position 48:8 48:19))
+            (value-type (position 48:23 48:30) boolean))
+          (block-stmt (position 48:31 50:6)
+            (expression-stmt (position 49:9 49:33)
+              (invocation (position 49:9 49:32) io (position 49:9 49:11) println (position 49:12 49:19) (
+                (simple-var-ref (position 49:20 49:31) markerValue (position 49:20 49:31)))))) ())
+        (block-stmt (position 48:5 51:2))))))

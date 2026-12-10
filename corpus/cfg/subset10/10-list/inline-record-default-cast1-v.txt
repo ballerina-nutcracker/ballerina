@@ -1,50 +1,57 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (record-type
-          (field a
-            (value-type int)))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal 2))))))
-    (var-def
-      (variable y (type
-        (value-type any)) (expr
-        (simple-var-ref value))))
-    (var-def
-      (variable list (type
-        (union-type
-          (tuple-type
-            (record-type
-              (field a
-                (value-type int)))
-            (value-type int))
-          (tuple-type
-            (record-type
-              (field a
-                (value-type int)))
-            (value-type string)))) (expr
-        (list-constructor-expr
-          (type-conversion-expr
-            (simple-var-ref y)
-            (record-type
-              (field a
-                (value-type int)
-                (literal 1))))
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref list)
-          (tuple-type
-            (record-type
-              (field a
-                (value-type int)))
-            (value-type int))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref list))))
+    (var-def (position 19:5 19:40)
+      (variable (position 19:5 19:40) value (position 19:25 19:30) (type
+        (record-type (position 19:5 19:24)
+          (field (position 19:15 19:21) a
+            (value-type (position 19:15 19:18) int)))) (expr
+        (mapping-constructor-expr (position 19:33 19:39)
+          (key-value (position 19:34 19:38)
+            (key (position 19:34 19:35)
+              (literal (position 19:34 19:35) a))
+            (literal (position 19:37 19:38) 2))))))
+    (var-def (position 20:5 20:19)
+      (variable (position 20:5 20:19) y (position 20:9 20:10) (type
+        (value-type (position 20:5 20:8) any)) (expr
+        (simple-var-ref (position 20:13 20:18) value (position 20:13 20:18)))))
+    (var-def (position 21:5 21:101)
+      (variable (position 21:5 21:101) list (position 21:62 21:66) (type
+        (union-type (position 21:5 21:61)
+          (tuple-type (position 21:5 21:31)
+            (member (position 21:6 21:25)
+              (record-type (position 21:6 21:25)
+                (field (position 21:16 21:22) a
+                  (value-type (position 21:16 21:19) int))))
+            (member (position 21:27 21:30)
+              (value-type (position 21:27 21:30) int)))
+          (tuple-type (position 21:32 21:61)
+            (member (position 21:33 21:52)
+              (record-type (position 21:33 21:52)
+                (field (position 21:43 21:49) a
+                  (value-type (position 21:43 21:46) int))))
+            (member (position 21:54 21:60)
+              (value-type (position 21:54 21:60) string))))) (expr
+        (list-constructor-expr (position 21:69 21:100)
+          (type-conversion-expr (position 21:70 21:96)
+            (simple-var-ref (position 21:95 21:96) y (position 21:95 21:96))
+            (record-type (position 21:71 21:94)
+              (field (position 21:81 21:91) a
+                (value-type (position 21:81 21:84) int)
+                (literal (position 21:89 21:90) 1))))
+          (literal (position 21:98 21:99) 1)))))
+    (expression-stmt (position 22:5 22:52)
+      (invocation (position 22:5 22:51) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:50)
+          (simple-var-ref (position 22:16 22:20) list (position 22:16 22:20))
+          (tuple-type (position 22:24 22:50)
+            (member (position 22:25 22:44)
+              (record-type (position 22:25 22:44)
+                (field (position 22:35 22:41) a
+                  (value-type (position 22:35 22:38) int))))
+            (member (position 22:46 22:49)
+              (value-type (position 22:46 22:49) int)))))))
+    (expression-stmt (position 23:5 23:22)
+      (invocation (position 23:5 23:21) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (simple-var-ref (position 23:16 23:20) list (position 23:16 23:20)))))
   )
 )

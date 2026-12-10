@@ -1,28 +1,28 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Config)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access port
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access host
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access timeout
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access host
-          (simple-var-ref config)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access port
-          (simple-var-ref config)))))
+    (var-def (position 33:5 33:19)
+      (variable (position 33:5 33:19) c (position 33:12 33:13) (type
+        (user-defined-type (position 33:5 33:11) Config (position 33:5 33:11))) (expr
+        (mapping-constructor-expr (position 33:16 33:18)))))
+    (expression-stmt (position 34:5 34:24)
+      (invocation (position 34:5 34:23) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (field-based-access (position 34:16 34:22) port (position 34:18 34:22)
+          (simple-var-ref (position 34:16 34:17) c (position 34:16 34:17))))))
+    (expression-stmt (position 35:5 35:24)
+      (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (field-based-access (position 35:16 35:22) host (position 35:18 35:22)
+          (simple-var-ref (position 35:16 35:17) c (position 35:16 35:17))))))
+    (expression-stmt (position 36:5 36:27)
+      (invocation (position 36:5 36:26) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (field-based-access (position 36:16 36:25) timeout (position 36:18 36:25)
+          (simple-var-ref (position 36:16 36:17) c (position 36:16 36:17))))))
+    (expression-stmt (position 37:5 37:29)
+      (invocation (position 37:5 37:28) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (field-based-access (position 37:16 37:27) host (position 37:23 37:27)
+          (simple-var-ref (position 37:16 37:22) config (position 37:16 37:22))))))
+    (expression-stmt (position 38:5 38:29)
+      (invocation (position 38:5 38:28) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (field-based-access (position 38:16 38:27) port (position 38:23 38:27)
+          (simple-var-ref (position 38:16 38:22) config (position 38:16 38:22))))))
   )
 )

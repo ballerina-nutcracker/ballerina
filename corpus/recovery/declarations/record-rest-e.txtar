@@ -25,21 +25,21 @@ type MissingSemicolon record {|
 |}; // @error missing semicolon is reported at the closing delimiter
 type Valid record {| int a; string...; |};
 -- ast --
-(package
-  (type-definition MissingType
-    (bad-type record (tokens ("record" 17:18 17:24) ("{|" 17:25 17:27) ("int" 18:5 18:8) (";" 18:10 18:11) ("|}" 20:1 20:3))))
-  (type-definition MissingSemicolon
-    (record-type
-      (field a
-        (value-type int))
+(package (position unknown)
+  (type-definition (position 1:1 21:1) MissingType (position 17:6 17:18)
+    (bad-type record (position 17:18 20:3) (tokens ("record" 17:18 17:24) ("{|" 17:25 17:27) ("int" 18:5 18:8) (";" 18:10 18:11) ("|}" 20:1 20:3))))
+  (type-definition (position 21:1 25:1) MissingSemicolon (position 21:6 21:23)
+    (record-type (position 21:23 24:3)
+      (field (position 22:1 23:1) a
+        (value-type (position 22:1 22:9) int))
       (rest
-        (user-defined-type MissingRestType))))
-  (type-definition Valid
-    (record-type
-      (field a
-        (value-type int))
+        (user-defined-type (position 23:1 23:20) MissingRestType (position 23:1 23:20)))))
+  (type-definition (position 25:1 26:1) Valid (position 25:6 25:12)
+    (record-type (position 25:12 25:42)
+      (field (position 25:22 25:29) a
+        (value-type (position 25:22 25:26) int))
       (rest
-        (value-type string)))))
+        (value-type (position 25:29 25:35) string)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown type: MissingRestType
   --> record-rest-e.bal:23:1
