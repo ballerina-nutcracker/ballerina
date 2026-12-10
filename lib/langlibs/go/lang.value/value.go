@@ -33,6 +33,7 @@ func init() {
 
 func initValueModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "clone", clone)
+	runtime.RegisterExternFunction(rt, orgName, moduleName, "cloneReadOnly", cloneReadOnly)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "cloneWithType", cloneWithType)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "fromJsonWithType", fromJSONWithType)
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "toString", func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
@@ -43,6 +44,10 @@ func initValueModule(rt *runtime.Runtime) {
 
 func clone(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
 	return values.Clone(args[0]), nil
+}
+
+func cloneReadOnly(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	return values.CloneReadOnly(args[0]), nil
 }
 
 func cloneWithType(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
