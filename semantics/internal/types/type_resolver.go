@@ -3582,6 +3582,8 @@ func resolveLiteral(t typeResolver, n *ast.BLangLiteral, expectedType semtypes.S
 		ty = semtypes.StringConst(value)
 	case ast.LiteralKindNil:
 		ty = semtypes.Nil
+	case ast.LiteralKindByteArray:
+		ty = arraySemType(t.typeContext(), semtypes.Byte, len(n.GetValue().([]byte)), false)
 	default:
 		t.unimplemented("unsupported literal type", n.GetPosition())
 		return semtypes.SemType{}, false

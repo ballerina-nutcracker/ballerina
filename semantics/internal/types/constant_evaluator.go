@@ -336,7 +336,16 @@ func (e *constantExpressionEvaluator) internalFailure(message string, loc ast.Lo
 func (e *constantExpressionEvaluator) evaluate(chain *binding, expr ast.BLangExpression) (values.BalValue, bool) {
 	switch expr := expr.(type) {
 	case *ast.BLangLiteral:
-		return e.resolver.literalValue(expr), true
+		value := e.resolver.literalValue(expr)
+		if expr.GetLiteralKind() == ast.LiteralKindByteArray {
+			bytes := value.([]byte)
+			members := make([]values.BalValue, len(bytes))
+			for i, b := range bytes {
+				members[i] = int64(b)
+			}
+			return e.readonlyListValue(members, expr.GetPosition())
+		}
+		return value, true
 	case *ast.BLangNumericLiteral:
 		return e.resolver.literalValue(&expr.BLangLiteral), true
 	case *ast.BLangGroupExpr:
