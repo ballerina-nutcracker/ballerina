@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+error: invalid array index: 1
+        at C.get boom/[int](resource-path-panic1-p.bal:20)
+           main(resource-path-panic1-p.bal:27)

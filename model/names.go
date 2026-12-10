@@ -23,26 +23,13 @@ import (
 
 const remoteMethodPrefix = "$remote$"
 
-// ResourceMethodName returns the internal storage key for a resource declaration.
+// ResourceMethodName returns the internal AST and scope key of a resource method. It never reaches a
+// semtype, a diagnostic or the name or lookup key of the resource method's BIR function; object
+// members and those functions are named by semtypes.ResourceMemberName.
 //
 //shallow:allow shared naming keeps resource declaration and definition keys consistent
 func ResourceMethodName(accessor string, index int) string {
 	return fmt.Sprintf("$resource$%s$%d", accessor, index)
-}
-
-// IsResourceMethodName reports whether name is the storage key of a resource declaration.
-//
-//shallow:allow keeps the resource declaration key format private to this file
-func IsResourceMethodName(name string) bool {
-	return strings.HasPrefix(name, "$resource$")
-}
-
-// DisplayMemberName removes compiler-generated method naming from diagnostics.
-func DisplayMemberName(name string) string {
-	if IsResourceMethodName(name) {
-		return name[len("$resource$"):strings.LastIndex(name, "$")]
-	}
-	return StripRemotePrefix(name)
 }
 
 func RemoteMethodName(name string) string {

@@ -155,6 +155,8 @@ These are intentional departures from the [language specification](https://balle
 
 - A [range expression](https://ballerina.io/spec/lang/master/#section_6.26) is not a [constant expression](https://ballerina.io/spec/lang/master/#section_6.4), although the `const-expr` grammar lists `range-expr`. A range expression evaluates to an object, and object values are not created at compile time.
 
+- Resource path parameter types (`[T x]` and `[T... x]`) must be subtypes of `int|string|float|boolean|decimal` and must not be `never`, although the specification allows any `anydata` type (§5.6.3.5).
+
 ## Deviations from jBallerina
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
@@ -361,5 +363,5 @@ These are intentional departures from the [language specification](https://balle
 
 - Only `client`, `service` and `isolated` `object-type-quals` are supported
 - Supports `object-field-descriptor`, `method-decl`, `remote-method-decl`, `resource-method-decl` and `object-type-inclusion` members
-  - Resource declarations are not registered for client resource access through object type descriptors. Implementing included resource declarations in classes and structural matching of resource paths are not yet supported
 - Supports `included-record-param`, `rest-param` and `defaultable-param` in methods
+- The specification does not say how resource methods take part in object subtyping and inclusion (§5.6.3.7, §5.6.3.8). A resource is identified by its method name, its literal segments and its path parameter types up to type equality. An object type is a subtype of another only if it has a resource with exactly the same identity for each of the other's resources, so `get [int x]` does not provide `get [byte x]` and `get [string s]` does not provide `get foo`. jBallerina accepts the first, since it treats path parameter types contravariantly
