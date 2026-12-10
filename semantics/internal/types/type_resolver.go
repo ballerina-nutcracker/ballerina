@@ -233,8 +233,7 @@ type packageTypeResolver struct {
 	scope                   model.Scope
 	context                 resolverContext
 	// opaqueCtx is created on first use: most resolvers never monomorphize an opaque call.
-	opaqueCtx      *opaque.Context
-	ephemeralState ephemeralState
+	opaqueCtx *opaque.Context
 	// span is the phase span definition children attach to. Top-level
 	// resolution is sequential, so a definition resolver can swap it for its
 	// own span while it runs; the concurrent body phase never writes it.
@@ -273,12 +272,8 @@ func ensureSubtype(t typeResolver, sub, sup semtypes.SemType, onNotSubtype func(
 	return t.ensureTypeCheck(func(cx semtypes.Context) bool { return semtypes.IsSubtype(cx, sub, sup) }, onNotSubtype)
 }
 
-// deferCheck queues a check to run once the type env is ready. Checks
-// registered while resolving ephemerally are dropped.
+// deferCheck queues a check to run once the type env is ready.
 func (t *packageTypeResolver) deferCheck(predicate func(cx semtypes.Context) bool, onFail func()) {
-	if t.isEphemeral() {
-		return
-	}
 	t.deferredTypeChecks = append(t.deferredTypeChecks, deferredTypeCheck{predicate: predicate, onFail: onFail})
 }
 
@@ -305,7 +300,7 @@ func (t *packageTypeResolver) parent() typeResolver                 { return nil
 func (t *packageTypeResolver) traceSpan() context.TraceSpan         { return t.span }
 func (t *packageTypeResolver) setTraceSpan(span context.TraceSpan)  { t.span = span }
 func (t *packageTypeResolver) typeEnv() semtypes.Env                { return t.ctx.GetTypeEnv() }
-func (t *packageTypeResolver) isEphemeral() bool                    { return t.ephemeralState.depth > 0 }
+func (t *packageTypeResolver) isEphemeral() bool                    { return false }
 func (t *packageTypeResolver) opaqueContext() *opaque.Context {
 	if t.opaqueCtx == nil {
 		t.opaqueCtx = opaque.NewContext(t.tyCtx)
@@ -314,9 +309,6 @@ func (t *packageTypeResolver) opaqueContext() *opaque.Context {
 }
 
 func (t *packageTypeResolver) semanticError(msg string, loc diagnostics.Location) {
-	if t.isEphemeral() {
-		return
-	}
 	t.ctx.SemanticError(msg, loc)
 }
 
@@ -325,22 +317,14 @@ func (t *packageTypeResolver) internalError(msg string, loc diagnostics.Location
 }
 
 func (t *packageTypeResolver) unimplemented(msg string, loc diagnostics.Location) {
-	noteEphemeralUnimplemented(t)
 	t.ctx.Unimplemented(msg, loc)
 }
 
 func (t *packageTypeResolver) symbolType(ref model.SymbolRef) semtypes.SemType {
-	if ty, ok := t.ephemeralState.lookupSymbolType(ref); ok {
-		return ty
-	}
 	return t.ctx.SymbolType(ref)
 }
 
 func (t *packageTypeResolver) setSymbolType(ref model.SymbolRef, ty semtypes.SemType) {
-	if t.isEphemeral() {
-		t.ephemeralState.setSymbolType(ref, ty)
-		return
-	}
 	t.ctx.SetSymbolType(ref, ty)
 }
 
@@ -397,19 +381,10 @@ func (t *packageTypeResolver) compilerContext() *context.CompilerContext {
 }
 
 func (t *packageTypeResolver) setMappingDefaults(atom *semtypes.MappingAtomicType, defaults []model.FieldDefault) {
-	if t.isEphemeral() {
-		t.ephemeralState.mappingDefaults[atom] = defaults
-		return
-	}
 	t.ctx.SetMappingDefaults(atom, defaults)
 }
 
 func (t *packageTypeResolver) mappingDefaults(atom *semtypes.MappingAtomicType) ([]model.FieldDefault, bool) {
-	if t.isEphemeral() {
-		if defaults, found := t.ephemeralState.mappingDefaults[atom]; found {
-			return defaults, true
-		}
-	}
 	return t.ctx.MappingDefaults(atom)
 }
 
@@ -454,6 +429,8 @@ func resolverXMLStepCounters(t typeResolver) map[string]int {
 	case *functionTypeResolver:
 		return resolver.xmlStepCounters
 	case *loopTypeResolver:
+		return resolverXMLStepCounters(resolver.parentResolver)
+	case *trialTypeResolver:
 		return resolverXMLStepCounters(resolver.parentResolver)
 	default:
 		// Unreachable: these are the only resolver kinds. The fresh table keeps the caller from writing a nil map.
@@ -500,8 +477,7 @@ type functionTypeResolver struct {
 	// privateRegion is the visibility region of the enclosing class's private members, empty outside a class.
 	privateRegion string
 	// opaqueCtx is created on first use: most resolvers never monomorphize an opaque call.
-	opaqueCtx      *opaque.Context
-	ephemeralState *ephemeralState
+	opaqueCtx *opaque.Context
 	// span is the body's own span when one was started for it; the zero handle
 	// defers to the enclosing resolver.
 	span context.TraceSpan
@@ -519,10 +495,7 @@ func (f *functionTypeResolver) traceSpan() context.TraceSpan {
 	return f.span
 }
 func (f *functionTypeResolver) typeEnv() semtypes.Env { return f.parentResolver.typeEnv() }
-func (f *functionTypeResolver) isEphemeral() bool {
-	state := resolverEphemeralState(f)
-	return state != nil && state.depth > 0
-}
+func (f *functionTypeResolver) isEphemeral() bool     { return f.parentResolver.isEphemeral() }
 func (f *functionTypeResolver) opaqueContext() *opaque.Context {
 	if f.opaqueCtx == nil {
 		f.opaqueCtx = opaque.NewContext(f.tyCtx)
@@ -531,9 +504,6 @@ func (f *functionTypeResolver) opaqueContext() *opaque.Context {
 }
 
 func (f *functionTypeResolver) semanticError(msg string, loc diagnostics.Location) {
-	if f.isEphemeral() {
-		return
-	}
 	f.parentResolver.semanticError(msg, loc)
 }
 
@@ -542,26 +512,15 @@ func (f *functionTypeResolver) internalError(msg string, loc diagnostics.Locatio
 }
 
 func (f *functionTypeResolver) unimplemented(msg string, loc diagnostics.Location) {
-	noteEphemeralUnimplemented(f)
 	f.parentResolver.unimplemented(msg, loc)
 }
 
-// symbolType returns the trial overlay entry for ref when one exists, else the compiler-context type.
 func (f *functionTypeResolver) symbolType(ref model.SymbolRef) semtypes.SemType {
-	if f.ephemeralState != nil {
-		if ty, ok := f.ephemeralState.lookupSymbolType(ref); ok {
-			return ty
-		}
-	}
-	return f.compilerContext().SymbolType(ref)
+	return f.parentResolver.symbolType(ref)
 }
 
 func (f *functionTypeResolver) setSymbolType(ref model.SymbolRef, ty semtypes.SemType) {
-	if f.isEphemeral() {
-		f.ephemeralState.setSymbolType(ref, ty)
-		return
-	}
-	f.compilerContext().SetSymbolType(ref, ty)
+	f.parentResolver.setSymbolType(ref, ty)
 }
 
 func (f *functionTypeResolver) getSymbol(ref model.SymbolRef) model.Symbol {
@@ -628,9 +587,6 @@ func (f *functionTypeResolver) deferAnnotationSite(site ast.BLangNode) bool {
 // (a sequential phase), goes to the parent.
 func (f *functionTypeResolver) ensureTypeCheck(check func(cx semtypes.Context) bool, onFail func()) bool {
 	if !f.typeEnv().IsReady() {
-		if f.isEphemeral() {
-			return true
-		}
 		return f.parentResolver.ensureTypeCheck(check, onFail)
 	}
 	if !check(f.typeContext()) {
@@ -657,22 +613,10 @@ func (f *functionTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 	if ref.IsEmpty() {
 		return false
 	}
-	if f.isEphemeral() {
-		resolved := !semtypes.IsZero(f.symbolType(ref))
-		if !resolved {
-			f.internalError("unresolved symbol reached ephemeral resolution", diagnostics.Location{})
-		}
-		return resolved
-	}
 	return f.parentResolver.ensureResolved(ref)
 }
 
 func (f *functionTypeResolver) mappingDefaults(atom *semtypes.MappingAtomicType) ([]model.FieldDefault, bool) {
-	if f.isEphemeral() {
-		if defaults, found := f.ephemeralState.mappingDefaults[atom]; found {
-			return defaults, true
-		}
-	}
 	if _, ok := f.atomicTypeInterner.Lookup(atom); ok {
 		return f.atomSideTableBase.mappingDefaults(atom)
 	}
@@ -846,10 +790,6 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 	if !semtypes.IsZero(t.symbolType(ref)) {
 		return true
 	}
-	if t.isEphemeral() {
-		t.internalError("unresolved symbol reached ephemeral resolution", diagnostics.Location{})
-		return false
-	}
 	if defn, ok := t.typeDefnNodes[ref]; ok {
 		return t.resolveTypeOnce(ref, func() bool { return resolveTypeDefinition(t, defn) })
 	}
@@ -976,7 +916,6 @@ func ResolvePrivateNodes(
 			xmlStepOwner:      p.getSymbol(owner).Name(),
 			xmlStepCounters:   make(map[string]int),
 			scope:             scope,
-			ephemeralState:    &ephemeralState{},
 			span:              span,
 			resolution:        newTypeResolutionContext(),
 		}
@@ -1212,7 +1151,6 @@ func resolveFunctionBody(p *packageTypeResolver, fn common.FunctionDecl, private
 		scope:             fn.Scope(),
 		context:           resolverContextForFunction(fn.IsIsolated()),
 		privateRegion:     privateRegion,
-		ephemeralState:    &ephemeralState{},
 		span:              span,
 		resolution:        newTypeResolutionContext(),
 	}
@@ -2692,7 +2630,6 @@ func resolveNamedWorker(
 		scope:             worker.Scope(),
 		context:           resolverContextForFunction(isolatedContext(t)),
 		privateRegion:     resolverPrivateRegion(t),
-		ephemeralState:    resolverEphemeralState(t),
 		resolution:        newTypeResolutionContext(),
 	}
 
@@ -2744,7 +2681,6 @@ func resolveLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BLangLambd
 		scope:             e.Function.Scope(),
 		context:           resolverContextForFunction(fnSym.TypedSignature().Flags&model.FuncSymbolFlagIsolated != 0),
 		privateRegion:     resolverPrivateRegion(t),
-		ephemeralState:    resolverEphemeralState(t),
 		resolution:        newTypeResolutionContext(),
 	}
 
@@ -2845,7 +2781,6 @@ func resolveInferredLambdaFunctionExpr(t typeResolver, chain *binding, e *ast.BL
 		scope:             e.Function.Scope(),
 		context:           resolverContextForFunction(flags&model.FuncSymbolFlagIsolated != 0),
 		privateRegion:     resolverPrivateRegion(t),
-		ephemeralState:    resolverEphemeralState(t),
 		resolution:        newTypeResolutionContext(),
 	}
 	outerChain := addCaptureGroup(chain, e.Function.CaptureGroup())
@@ -4750,7 +4685,7 @@ func resolveObjectNewExpr(t typeResolver, chain *binding, e *ast.BLangNewExpress
 	if len(candidates) == 1 {
 		return finishObjectNew(t, chain, e, determinedTy, candidates[0])
 	}
-	selected, outcome := selectCandidate(t, candidates, func(table model.MethodTable) bool {
+	selected, outcome := selectCandidate(t, candidates, func(t typeResolver, table model.MethodTable) bool {
 		_, _, _, ok := resolveObjectInitArgs(t, chain, e, table)
 		return ok
 	})
@@ -5111,7 +5046,7 @@ func resolveMappingConstructorExpr(t typeResolver, chain *binding, e *ast.BLangM
 	if !t.isEphemeral() && !resolveTrialDependencies(t, []ast.BLangExpression{e}) {
 		return expressionResult{}, false
 	}
-	selected, outcome := selectCandidate(t, candidates, func(candidate mappingCandidate) bool {
+	selected, outcome := selectCandidate(t, candidates, func(t typeResolver, candidate mappingCandidate) bool {
 		_, ok := finishMappingConstructor(t, chain, e, candidate)
 		return ok
 	})
@@ -6547,7 +6482,7 @@ func resolveListConstructorExpr(t typeResolver, chain *binding, expr *ast.BLangL
 	if !t.isEphemeral() && !resolveTrialDependencies(t, []ast.BLangExpression{expr}) {
 		return expressionResult{}, false
 	}
-	selected, outcome := selectCandidate(t, candidates, func(candidate listCandidate) bool {
+	selected, outcome := selectCandidate(t, candidates, func(t typeResolver, candidate listCandidate) bool {
 		_, ok := finishListConstructor(t, chain, expr, spread, candidate)
 		return ok
 	})
@@ -8286,6 +8221,8 @@ func packageResolver(t typeResolver) *packageTypeResolver {
 	case *functionTypeResolver:
 		return packageResolver(resolver.parentResolver)
 	case *loopTypeResolver:
+		return packageResolver(resolver.parentResolver)
+	case *trialTypeResolver:
 		return packageResolver(resolver.parentResolver)
 	default:
 		return nil
@@ -10548,6 +10485,8 @@ func resolverPrivateRegion(t typeResolver) string {
 		return resolver.privateRegion
 	case *loopTypeResolver:
 		return resolverPrivateRegion(resolver.parentResolver)
+	case *trialTypeResolver:
+		return resolverPrivateRegion(resolver.parentResolver)
 	default:
 		return ""
 	}
@@ -10833,10 +10772,6 @@ func (t *packageTypeResolver) resolutionContext() *typeResolutionContext  { retu
 func (f *functionTypeResolver) resolutionContext() *typeResolutionContext { return &f.resolution }
 
 func (f *functionTypeResolver) setMappingDefaults(atom *semtypes.MappingAtomicType, defaults []model.FieldDefault) {
-	if f.isEphemeral() {
-		f.ephemeralState.mappingDefaults[atom] = defaults
-		return
-	}
 	f.atomSideTableBase.setMappingDefaults(atom, defaults)
 }
 
