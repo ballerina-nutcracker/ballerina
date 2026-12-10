@@ -3583,7 +3583,25 @@ func resolveLiteral(t typeResolver, n *ast.BLangLiteral, expectedType semtypes.S
 	case ast.LiteralKindNil:
 		ty = semtypes.Nil
 	case ast.LiteralKindByteArray:
-		ty = arraySemType(t.typeContext(), semtypes.Byte, len(n.GetValue().([]byte)), false)
+		// Spec §6.5: in a readonly context the literal is a readonly singleton. The applicable contextually
+		// expected type is the list part of the expected type.
+		bytes := n.GetValue().([]byte)
+		applicableTy := semtypes.Intersect(expectedType, semtypes.List)
+		if !semtypes.IsZero(expectedType) && !semtypes.IsEmpty(t.typeContext(), applicableTy) &&
+			semtypes.IsSubtype(t.typeContext(), applicableTy, semtypes.ValReadonly) {
+			members := make([]values.BalValue, len(bytes))
+			for i, b := range bytes {
+				members[i] = int64(b)
+			}
+			var err error
+			ty, _, err = readonlyListShapeType(t, members)
+			if err != nil {
+				t.internalError(err.Error(), n.GetPosition())
+				return semtypes.SemType{}, false
+			}
+		} else {
+			ty = arraySemType(t.typeContext(), semtypes.Byte, len(bytes), false)
+		}
 	default:
 		t.unimplemented("unsupported literal type", n.GetPosition())
 		return semtypes.SemType{}, false
