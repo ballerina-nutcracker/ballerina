@@ -17,6 +17,8 @@
 import ballerina/http;
 import ballerina/io;
 
+type Text string;
+
 public function main() returns error? {
     http:Client c = check new ("https://example.com");
 
@@ -102,10 +104,10 @@ public function main() returns error? {
 
     // `targetType` can also be passed explicitly, by name or by position, and
     // binding still applies alongside headers, a media type and query parameters.
-    var namedTarget = check c->/albums(targetType = string, tag = "rock");
+    var namedTarget = check c->/albums(targetType = Text, tag = "rock");
     io:println(namedTarget); // @output test body
 
-    var positionalTarget = check c->/albums({"X-Custom": "value"}, string);
+    var positionalTarget = check c->/albums({"X-Custom": "value"}, Text);
     io:println(positionalTarget); // @output test body
 
     byte[] bytesBody = check c->/albums.post("req", {"X-Custom": "value"}, "text/plain", tag = "rock");

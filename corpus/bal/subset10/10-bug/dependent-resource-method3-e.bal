@@ -14,13 +14,15 @@
 // specific language governing permissions and limitations
 // under the License.
 
+type Str string;
+
 client class Client {
     resource function get items/[int id](typedesc<anydata> targetType = <>) returns targetType|error = external;
 }
 
 function explicitTypedesc(Client c) returns error? {
     string id = "7";
-    string _ = check c->/items/[id](string); // @error
+    string _ = check c->/items/[id](Str); // @error
 }
 
 function inferredTypedesc(Client c) returns error? {

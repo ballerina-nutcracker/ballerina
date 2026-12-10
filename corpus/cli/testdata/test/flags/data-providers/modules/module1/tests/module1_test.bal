@@ -21,11 +21,11 @@ import ballerina/test;
 }
 function stringDataProviderMod1Test (string fValue, string sValue, string result) returns error? {
 
-    int|error val1 = fValue.cloneWithType(int);
+    int|error val1 = fValue.cloneWithType();
     int value1 = val1 is int ? val1 : 0;
-    int|error val2 = sValue.cloneWithType(int);
+    int|error val2 = sValue.cloneWithType();
     var value2 = val2 is int ? val2 : 0;
-    int|error res1 = result.cloneWithType(int);
+    int|error res1 = result.cloneWithType();
     var result1 = res1 is int ? res1 : 0;
     test:assertEquals(value1 + value2, result1, msg = "The sum is not correct");
     return;
