@@ -1,0 +1,43 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 27:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 27:2)
+      (var-def (position 23:5 23:20)
+        (variable (position 23:5 23:20) k (position 23:12 23:13) (type
+          (value-type (position 23:5 23:11) string)) (expr
+          (literal (position 23:16 23:19) q))))
+      (var-def (position 24:5 24:48)
+        (variable (position 24:5 24:48) t (position 24:9 24:10) (expr
+          (table-constructor-expr (position 24:13 24:47)
+            (mapping-constructor-expr (position 24:20 24:36)
+              (key-value (position 24:21 24:27)
+                (key (position 24:21 24:22)
+                  (literal (position 24:21 24:22) a))
+                (literal (position 24:24 24:27) s))
+              (computed-key-value (position 24:29 24:35)
+                (key (position 24:30 24:31)
+                  (simple-var-ref (position 24:30 24:31) k (position 24:30 24:31)))
+                (literal (position 24:34 24:35) 7)))
+            (mapping-constructor-expr (position 24:38 24:46)
+              (key-value (position 24:39 24:45)
+                (key (position 24:39 24:40)
+                  (literal (position 24:39 24:40) b))
+                (literal (position 24:42 24:45) x)))))))
+      (var-def (position 25:5 25:65)
+        (variable (position 25:5 25:65) u (position 25:59 25:60) (type
+          (table-type (position 25:5 25:58)
+            (record-type (position 25:11 25:57)
+              (field (position 25:21 25:31) a optional
+                (value-type (position 25:21 25:27) string))
+              (field (position 25:32 25:46) b optional
+                (union-type (position 25:32 25:42)
+                  (value-type (position 25:32 25:38) string)
+                  (value-type (position 25:39 25:42) int)))
+              (rest
+                (value-type (position 25:47 25:50) int))))) (expr
+          (simple-var-ref (position 25:63 25:64) t (position 25:63 25:64)))))
+      (expression-stmt (position 26:5 26:19)
+        (invocation (position 26:5 26:18) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) u (position 26:16 26:17))))))))

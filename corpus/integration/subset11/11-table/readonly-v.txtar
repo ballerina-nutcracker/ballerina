@@ -1,0 +1,5 @@
+-- stdout --
+true
+[{"id":1,"name":"a","tags":["x"]}]
+false
+-- stderr --

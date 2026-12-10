@@ -116,7 +116,12 @@ func fillerFactoryFromDesc(cx semtypes.Context, f semtypes.Filler) (FillerFactor
 		return listFillerFactory(cx, f)
 	case semtypes.XMLFiller:
 		return func() BalValue { return NewXMLText("") }, true
-	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.TableFiller:
+	case semtypes.TableFiller:
+		ty := f.Type
+		keySequence := f.KeySequence
+		readonly := f.Readonly
+		return func() BalValue { return NewGenericTable(ty, keySequence, readonly, nil) }, true
+	case semtypes.ObjectFiller, semtypes.StreamFiller:
 		return nil, false
 	default:
 		panic("unknown filler kind")
@@ -174,6 +179,8 @@ func SemTypeForValue(v BalValue) semtypes.SemType {
 		return v.Type
 	case *Map:
 		return v.Type
+	case Table:
+		return v.SemType()
 	case *Error:
 		return v.Type
 	case *Function:
@@ -221,6 +228,8 @@ func toString(v BalValue, visited map[uintptr]bool, isDirect bool) string {
 		return t.String(visited)
 	case *Map:
 		return t.String(visited)
+	case Table:
+		return tableString(t, visited)
 	case *Error:
 		return t.String(visited)
 	case *Function:
@@ -271,6 +280,8 @@ func BalString(v BalValue, visited map[uintptr]bool) string {
 		return t.BalString(visited)
 	case *Map:
 		return t.BalString(visited)
+	case Table:
+		return tableBalString(t, visited)
 	case *Error:
 		return t.BalString(visited)
 	// object/function/stream/typedesc/xml expression-style rendering is out

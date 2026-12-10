@@ -4199,6 +4199,7 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 			*ast.BLangListConstructorExpr,
 			*ast.BLangLiteral,
 			*ast.BLangMappingConstructorExpr,
+			*ast.BLangTableConstructorExpr,
 			*ast.BLangMultipleWaitAction,
 			*ast.BLangNewExpression,
 			*ast.BLangNilConditionalExpr,
@@ -4269,6 +4270,8 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 		return resolveListConstructorExpr(t, chain, e, expectedType)
 	case *ast.BLangMappingConstructorExpr:
 		return resolveMappingConstructorExpr(t, chain, e, expectedType)
+	case *ast.BLangTableConstructorExpr:
+		return resolveTableConstructorExpr(t, chain, e, expectedType)
 	case *ast.BLangErrorConstructorExpr:
 		return resolved(resolveErrorConstructorExpr(t, chain, e, expectedType))
 	case *ast.BLangGroupExpr:
@@ -4985,7 +4988,7 @@ func resolveCheckedExpr(t typeResolver, chain *binding, e *ast.BLangCheckedExpr,
 
 func resolveMappingConstructorExpr(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, expectedType semtypes.SemType) (expressionResult, bool) {
 	if semtypes.IsZero(expectedType) {
-		return resolveMappingConstructorBottomUp(t, chain, e, false)
+		return resolveMappingConstructorBottomUp(t, chain, e, false, e.IsReadonly)
 	}
 	mappingPart := semtypes.Intersect(expectedType, semtypes.Mapping)
 	candidates, ok := mappingConstructorCandidates(t, e, mappingPart)
@@ -5173,7 +5176,7 @@ func resolveMemberValue(t typeResolver, chain *binding, expr ast.BLangExpression
 func resolveReadonlyMember(t typeResolver, chain *binding, expr ast.BLangExpression) (expressionResult, bool) {
 	switch e := expr.(type) {
 	case *ast.BLangMappingConstructorExpr:
-		return resolveMappingConstructorBottomUp(t, chain, e, true)
+		return resolveMappingConstructorBottomUp(t, chain, e, true, e.IsReadonly)
 	case *ast.BLangListConstructorExpr:
 		return resolveListConstructorInner(t, chain, e, true)
 	case *ast.BLangGroupExpr:
@@ -5197,7 +5200,11 @@ func inferredMemberType(ty semtypes.SemType, readonly bool) semtypes.SemType {
 	return widenedListMemberType(ty)
 }
 
-func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, readonlyValue bool) (expressionResult, bool) {
+// resolveMappingConstructorBottomUp resolves a mapping constructor that has no contextually expected type. Each
+// field for which isReadonlyField holds is a readonly field whose value is resolved as readonly; its type is
+// widened unless the constructor itself declares the field readonly.
+func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, readonlyValue bool,
+	isReadonlyField func(name string) bool) (expressionResult, bool) {
 	members := make([]mappingConstructorMember, 0, len(e.Fields))
 	computedRestTy := semtypes.Never
 	for _, f := range e.Fields {
@@ -5232,7 +5239,7 @@ func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BL
 		if !ok {
 			return expressionResult{}, false
 		}
-		valueResult, ok := resolveMemberValue(t, chain, kv.ValueExpr, readonlyValue || e.IsReadonly(keyName))
+		valueResult, ok := resolveMemberValue(t, chain, kv.ValueExpr, readonlyValue || isReadonlyField(keyName))
 		if !ok {
 			return expressionResult{}, false
 		}
@@ -5243,7 +5250,7 @@ func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BL
 	if !checkMappingConstructorCollisions(t, members) {
 		return expressionResult{}, false
 	}
-	shape := combineMappingConstructorShape(t, e, members)
+	shape := combineMappingConstructorShape(t, members, isReadonlyField)
 	mapTy, ok := inferMappingConstructorType(t, e, shape, computedRestTy, readonlyValue)
 	if !ok {
 		return expressionResult{}, false
@@ -5402,7 +5409,9 @@ func (s mappingConstructorSources) reportFieldMismatch(t typeResolver, expr *ast
 // contextually expected type. Only a value written as a specific field that is not explicitly
 // readonly is widened; an explicitly readonly field keeps the precise type of its value, and a
 // value that came through a spread keeps the type its source mapping holds. A computed key adds
-// its value's type to the rest. A readonly value makes every field, and the rest, readonly.
+// its value's type to the rest. A readonly value makes every field, and the rest, readonly. A
+// readonly field of shape that the constructor does not declare readonly, such as a table key
+// field, is widened like any other field.
 func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorExpr,
 	shape possibleMappingConstructorShape, computedRestTy semtypes.SemType, readonlyValue bool) (semtypes.SemType, bool) {
 	sources, ok := mappingConstructorSourcesOf(t, e)
@@ -5414,7 +5423,7 @@ func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorE
 	for _, name := range shape.names() {
 		ty := shape.fieldTypes[name]
 		readonly := readonlyValue || shape.isReadonly(name)
-		if sources.isSpecific(name) && !shape.isReadonly(name) {
+		if sources.isSpecific(name) && !e.IsReadonly(name) {
 			ty = inferredMemberType(ty, readonly)
 		}
 		optional := shape.isOptional(name)
@@ -5437,9 +5446,10 @@ func inferMappingConstructorType(t typeResolver, e *ast.BLangMappingConstructorE
 // member contributes its own field type if it distinguishes the name and its rest type otherwise,
 // and the name is guaranteed when some contribution guarantees it. A contribution that can never
 // hold a value is an exclusion: it is left out of the combined type, so the name stays excluded
-// only while no member supplies it.
-func combineMappingConstructorShape(t typeResolver, expr *ast.BLangMappingConstructorExpr,
-	members []mappingConstructorMember) possibleMappingConstructorShape {
+// only while no member supplies it. Each distinguished name for which isReadonlyField holds is
+// readonly.
+func combineMappingConstructorShape(t typeResolver, members []mappingConstructorMember,
+	isReadonlyField func(name string) bool) possibleMappingConstructorShape {
 	shape := newPossibleMappingConstructorShape()
 	for _, name := range mappingMemberNames(members...) {
 		ty := semtypes.Never
@@ -5462,8 +5472,8 @@ func combineMappingConstructorShape(t typeResolver, expr *ast.BLangMappingConstr
 			shape.restType = semtypes.Union(shape.restType, member.rest)
 		}
 	}
-	for _, name := range expr.ReadonlyFields {
-		if shape.distinguishes(name) && !shape.isReadonly(name) {
+	for _, name := range shape.names() {
+		if isReadonlyField(name) {
 			shape.readonlyFields = append(shape.readonlyFields, name)
 		}
 	}
@@ -5587,7 +5597,7 @@ func checkMappingConstructorSpreads(t typeResolver, expr *ast.BLangMappingConstr
 	if !ok {
 		return false
 	}
-	shape := combineMappingConstructorShape(t, expr, members)
+	shape := combineMappingConstructorShape(t, members, expr.IsReadonly)
 	return checkMappingConstructorFields(t, sources, expr, shape, target) &&
 		checkMappingConstructorRest(t, sources, shape, target) &&
 		checkMappingConstructorRequiredFields(t, expr, shape, target, defaultableMappingFields(t, target))
@@ -5940,6 +5950,8 @@ func resolveForeachVariableType(t typeResolver, collection ast.BLangActionOrExpr
 		return semtypes.ListMemberTypeInnerVal(ctx, collectionTy, semtypes.Int), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.Mapping):
 		return semtypes.MappingMemberTypeInnerVal(ctx, collectionTy, semtypes.String), true
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.Table):
+		return semtypes.TableRowType(ctx, collectionTy), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.XML):
 		return semtypes.XMLItemType(collectionTy), true
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.String):
@@ -7532,6 +7544,9 @@ func resolveIndexBasedAccess(t typeResolver, chain *binding, expr *ast.BLangInde
 
 // resolveIndexBasedAccessOn resolves expr, used as mode, whose container has already been resolved to containerExprTy.
 func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIndexBasedAccess, containerExprTy semtypes.SemType, mode accessMode) (semtypes.SemType, expressionEffect, bool) {
+	if semtypes.IsSubtype(t.typeContext(), containerExprTy, semtypes.Table) {
+		return resolveTableMemberAccess(t, chain, expr, containerExprTy, mode)
+	}
 	tyCtx := t.typeContext()
 	isXML := semtypes.ContainsBasicType(containerExprTy, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerExprTy, semtypes.XML)
 	keyExpr := expr.IndexExpr
@@ -7608,6 +7623,30 @@ func resolveIndexBasedAccessOn(t typeResolver, chain *binding, expr *ast.BLangIn
 
 	setNodeType(t, expr, resultTy)
 	return resultTy, defaultExpressionEffect(chain), true
+}
+
+// resolveTableMemberAccess resolves a member access on a table of static type table<R> key<K>. The key is resolved
+// with expected type K and the result is R? (spec §6.11). An lvalue cannot refer to a member of a table (spec §7.14),
+// and a table with no key specifier or key constraint has no member access.
+func resolveTableMemberAccess(t typeResolver, chain *binding, expr *ast.BLangIndexBasedAccess, containerTy semtypes.SemType, mode accessMode) (semtypes.SemType, expressionEffect, bool) {
+	if mode.isLvexpr() {
+		t.semanticError("cannot assign to a member of a table", expr.GetPosition())
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	tyCtx := t.typeContext()
+	// The spec does not say whether K is anydata or never for a table with no key specifier or key constraint;
+	// like jBallerina, member access on such a table is rejected.
+	if semtypes.IsSubtype(tyCtx, semtypes.Val, semtypes.TableKeyConstraint(tyCtx, containerTy)) {
+		t.semanticError(fmt.Sprintf("member access is not supported for table type '%s' with no key", semtypes.ToString(tyCtx, containerTy)), expr.GetPosition())
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	keyExprResult, ok := resolveActionOrExpression(t, chain, expr.IndexExpr, common.TableMemberKeyType(tyCtx, containerTy))
+	if !ok {
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	resultTy := semtypes.Union(semtypes.TableRowType(tyCtx, containerTy), semtypes.Nil)
+	setNodeType(t, expr, resultTy)
+	return resultTy, defaultExpressionEffect(sequentialChain(t, keyExprResult.effect)), true
 }
 
 // reportNilableLvexprContainer reports a field or member access lvexpr whose operand may be nil: the operand of such
@@ -7942,6 +7981,8 @@ func resolveMethodCall(t typeResolver, chain *binding, expr *ast.BLangInvocation
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.float", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Mapping):
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.map", methodSymbol.MethodName(), expr)
+	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Table):
+		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.table", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.Error):
 		symbolRef, pkgAlias, ok = resolveLangLibImport(t, "lang.error", methodSymbol.MethodName(), expr)
 	case semtypes.IsSubtype(t.typeContext(), recieverTy, semtypes.String):
@@ -9345,6 +9386,8 @@ func resolveBTypeInner(t typeResolver, chain *binding, btype ast.BType) (_ semty
 			return semtypes.SemType{}, chain, false
 		}
 		return streamTy, chain, true
+	case *ast.BLangTableType:
+		return resolveTableType(t, chain, ty)
 	case *ast.BLangTupleTypeNode:
 		defn := ty.Definition
 		if defn == nil {
@@ -10669,4 +10712,353 @@ func checkCompileTimeDependencies(t typeResolver, root model.SymbolRef, typeNode
 	validator.typeDescriptor(typeNode)
 	validator.expression(expr)
 	return validator
+}
+
+// resolveTableType resolves `table<R>`, `table<R> key(ks)` or `table<R> key<K>` (spec 5.4.3).
+func resolveTableType(t typeResolver, chain *binding, ty *ast.BLangTableType) (semtypes.SemType, *binding, bool) {
+	row, chain, ok := resolveTypeDataPair(t, chain, &ty.Row)
+	if !ok {
+		return semtypes.SemType{}, chain, false
+	}
+	pos := ty.GetPosition()
+	// tableContaining needs a mapping row; a deferred check may still reject the row type, so keep its mapping part.
+	if !ensureSubtype(t, row, semtypes.Mapping, func() {
+		t.semanticError("table row type must be a subtype of map<any|error>", pos)
+	}) {
+		return semtypes.SemType{}, chain, false
+	}
+	row = semtypes.Intersect(row, semtypes.Mapping)
+	switch {
+	case ty.HasKeySpecifier():
+		if !semtypes.TableKeyTypesAvailable(t.typeContext(), row) {
+			t.unimplemented("table key specifier on a recursively defined row type not implemented", pos)
+			return semtypes.SemType{}, chain, false
+		}
+		if !checkTableKeyFields(t, row, ty.KeySpecifier, pos) {
+			return semtypes.SemType{}, chain, false
+		}
+		return semtypes.TableContainingKeySpecifier(t.typeContext(), row, ty.KeySpecifier), chain, true
+	case ty.HasKeyConstraint():
+		key, chain, ok := resolveTypeDataPair(t, chain, &ty.KeyConstraint)
+		if !ok {
+			return semtypes.SemType{}, chain, false
+		}
+		return semtypes.TableContainingKeyConstraint(t.typeContext(), row, key), chain, true
+	default:
+		return semtypes.TableContaining(t.typeEnv(), row), chain, true
+	}
+}
+
+// checkTableKeyFields reports each key field that is not a required, readonly, anydata field of row
+// (spec 5.4.3).
+func checkTableKeyFields(t typeResolver, row semtypes.SemType, fields []string, pos diagnostics.Location) bool {
+	ok := true
+	for _, field := range fields {
+		var message string
+		ok = t.ensureTypeCheck(func(cx semtypes.Context) bool {
+			message = tableKeyFieldError(cx, row, field)
+			return message == ""
+		}, func() {
+			t.semanticError(message, pos)
+		}) && ok
+	}
+	return ok
+}
+
+// tableKeyFieldError returns why field cannot be a key field of row, or "" when it can.
+func tableKeyFieldError(cx semtypes.Context, row semtypes.SemType, field string) string {
+	fieldType := semtypes.MappingMemberTypeInnerVal(cx, row, semtypes.StringConst(field))
+	if semtypes.IsNever(fieldType) {
+		return fmt.Sprintf("key field '%s' is not a field of the row type", field)
+	}
+	required, readonly := true, true
+	for _, alt := range semtypes.MappingAlternatives(cx, row) {
+		atomic := alt.Atomic()
+		if atomic == nil || atomic.IsOptional(cx, field) {
+			required = false
+			continue
+		}
+		if semtypes.CellMut(atomic.FieldCell(field)) != semtypes.CellMutabilityNone {
+			readonly = false
+		}
+	}
+	switch {
+	case !required:
+		return fmt.Sprintf("key field '%s' must be a required field", field)
+	case !readonly:
+		return fmt.Sprintf("key field '%s' must be readonly", field)
+	case !semtypes.IsSubtype(cx, fieldType, semtypes.CreateAnydata(cx)):
+		return fmt.Sprintf("key field '%s' must be a subtype of anydata", field)
+	}
+	return ""
+}
+
+// resolveTableConstructorExpr resolves a table constructor (spec 6.7.3). The applicable expected type gives the
+// row type, which is each row's expected type, and the key sequence unless the constructor has its own. Without an
+// expected type the rows are resolved on their own and the row type is inferred from them.
+func resolveTableConstructorExpr(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, expectedType semtypes.SemType) (expressionResult, bool) {
+	if semtypes.IsZero(expectedType) {
+		return resolveTableConstructorBottomUp(t, chain, e)
+	}
+	pos := e.GetPosition()
+	cx := t.typeContext()
+	tableTy := semtypes.Intersect(expectedType, semtypes.Table)
+	if !ensureNotEmpty(t, tableTy, func() {
+		t.semanticError("table type not found in expected type", pos)
+	}) {
+		return expressionResult{}, false
+	}
+	switch len(semtypes.TableAlternatives(cx, tableTy)) {
+	case 0:
+		// Only an empty table part has no alternatives, which ensureNotEmpty reports once the type env is ready.
+		return expressionResult{}, false
+	case 1:
+	default:
+		t.semanticError("expected type must be a single table type", pos)
+		return expressionResult{}, false
+	}
+	rowTy := semtypes.TableRowType(cx, tableTy)
+	expectedKeySequence, definite := semtypes.TableKeySequence(cx, tableTy)
+	keySequence := []string{}
+	switch {
+	case e.HasKeySpecifier:
+		if definite && !slices.Equal(e.KeySpecifier, expectedKeySequence) {
+			t.semanticError("key specifier of the table constructor does not match the key specifier of the expected type", pos)
+			return expressionResult{}, false
+		}
+		keySequence = e.KeySpecifier
+	case definite:
+		keySequence = expectedKeySequence
+	}
+	// The structural key check needs no types, so it runs before the rows resolve.
+	keys := tableConstructorKeyValueExprs(t, chain, e, keySequence)
+	rowsOk := true
+	for _, row := range e.Rows {
+		rowResult, rowOk := resolveMappingConstructorExpr(t, chain, row, rowTy)
+		if !rowOk {
+			rowsOk = false
+			continue
+		}
+		chain = sequentialChain(t, rowResult.effect)
+	}
+	return finishTableConstructor(t, chain, e, tableTy, rowTy, keys, rowsOk)
+}
+
+// resolveTableConstructorBottomUp resolves a table constructor that has no contextually expected type (spec
+// 6.7.3). Each row is resolved on its own, with the key fields readonly, and the row type is the smallest record
+// type covering the rows.
+func resolveTableConstructorBottomUp(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr) (expressionResult, bool) {
+	pos := e.GetPosition()
+	if len(e.Rows) == 0 {
+		t.semanticError("cannot infer table type from an empty table constructor", pos)
+		return expressionResult{}, false
+	}
+	keySequence := []string{}
+	if e.HasKeySpecifier {
+		keySequence = e.KeySpecifier
+	}
+	keys := tableConstructorKeyValueExprs(t, chain, e, keySequence)
+	rowTypes := make([]semtypes.SemType, 0, len(e.Rows))
+	for _, row := range e.Rows {
+		// A key field of a row is readonly (spec 6.7.3).
+		isReadonlyField := func(name string) bool { return row.IsReadonly(name) || slices.Contains(keySequence, name) }
+		rowResult, ok := resolveMappingConstructorBottomUp(t, chain, row, false, isReadonlyField)
+		if !ok {
+			return expressionResult{}, false
+		}
+		chain = sequentialChain(t, rowResult.effect)
+		rowTypes = append(rowTypes, rowResult.ty)
+	}
+	rowTy, ok := tableRowTypeFromRows(t, rowTypes, keySequence, pos)
+	if !ok {
+		return expressionResult{}, false
+	}
+	return finishTableConstructor(t, chain, e, semtypes.Table, rowTy, keys, true)
+}
+
+// tableRowTypeFromRows merges row types into the smallest record covering them (spec 6.7.3). A field is
+// required only when every row has it as a required field. A row that lacks a field contributes its rest type to
+// that field. A field is readonly when it is a key field or every row has it as a readonly field, and the rest type
+// is the union of the rows' rest types.
+func tableRowTypeFromRows(t typeResolver, rows []semtypes.SemType, keyFields []string, pos diagnostics.Location) (semtypes.SemType, bool) {
+	cx := t.typeContext()
+	atoms := make([]*semtypes.MappingAtomicType, len(rows))
+	fieldNames := make([][]string, len(rows))
+	var names []string
+	restTy := semtypes.Never
+	for i, row := range rows {
+		atom := semtypes.ToMappingAtomicType(cx, row)
+		if atom == nil {
+			t.internalError("inferred table row type is not a single mapping atom", pos)
+			return semtypes.SemType{}, false
+		}
+		atoms[i] = atom
+		fieldNames[i] = atom.FieldNames()
+		for _, name := range fieldNames[i] {
+			if !slices.Contains(names, name) {
+				names = append(names, name)
+			}
+		}
+		restTy = widenTableRowMemberType(cx, restTy, atom.Rest())
+	}
+	sort.Strings(names)
+	fields := make([]semtypes.Field, 0, len(names))
+	for _, name := range names {
+		ty := semtypes.Never
+		required, readonly := true, true
+		for i, atom := range atoms {
+			if !slices.Contains(fieldNames[i], name) {
+				required, readonly = false, false
+				ty = widenTableRowMemberType(cx, ty, atom.Rest())
+				continue
+			}
+			required = required && !atom.IsOptional(cx, name)
+			readonly = readonly && semtypes.CellMut(atom.FieldCell(name)) == semtypes.CellMutabilityNone
+			ty = widenTableRowMemberType(cx, ty, atom.FieldInnerVal(name))
+		}
+		readonly = readonly || slices.Contains(keyFields, name)
+		fields = append(fields, semtypes.FieldFrom(name, ty, readonly, !required))
+	}
+	md := semtypes.NewMappingDefinition()
+	return md.Define(t.typeEnv(), fields, restTy, semtypes.MappingMutability(semtypes.CellMutabilityLimited)), true
+}
+
+// widenTableRowMemberType adds a row's member type to the merged type ty unless ty already covers it, so rows whose
+// structured values have equal types do not leave a union of identical atoms.
+func widenTableRowMemberType(cx semtypes.Context, ty, rowTy semtypes.SemType) semtypes.SemType {
+	if semtypes.IsSubtype(cx, rowTy, ty) {
+		return ty
+	}
+	return semtypes.Union(ty, rowTy)
+}
+
+// finishTableConstructor checks the key fields and key values of a table constructor whose rows are resolved, and
+// sets its inherent type: table<rowTy> key(keySequence), readonly when tableTy is. It reports an incompatible table
+// type when that type is not a subtype of tableTy.
+func finishTableConstructor(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, tableTy, rowTy semtypes.SemType,
+	keys tableConstructorKeys, rowsOk bool) (expressionResult, bool) {
+	pos := e.GetPosition()
+	cx := t.typeContext()
+	keySequence := keys.sequence
+	keysOk := len(keys.failedFields) == 0
+	// A key field that failed the structural check is already reported, so checkTableKeyFields skips it.
+	fieldsOk := checkTableKeyFields(t, rowTy, slices.DeleteFunc(slices.Clone(keySequence), func(field string) bool {
+		return slices.Contains(keys.failedFields, field)
+	}), pos)
+	if !keysOk || !rowsOk || !checkDistinctTableKeyValues(t, chain, e, keys.valueExprs) || !fieldsOk {
+		return expressionResult{}, false
+	}
+	inherentTy := semtypes.TableContainingKeySpecifier(cx, rowTy, keySequence)
+	if semtypes.IsSubtype(cx, tableTy, semtypes.ValReadonly) {
+		// A readonly table type: the table's read-only bit is on, as well as its rows'.
+		inherentTy = semtypes.Intersect(inherentTy, semtypes.ValReadonly)
+	}
+	if !t.ensureTypeCheck(func(cx semtypes.Context) bool {
+		return semtypes.IsSubtype(cx, inherentTy, tableTy)
+	}, func() {
+		t.semanticError(fmt.Sprintf("incompatible table type: expected %s", semtypes.ToString(cx, tableTy)), pos)
+	}) {
+		return expressionResult{}, false
+	}
+	setTableConstructorKeySequence(t, e, keySequence)
+	setNodeType(t, e, inherentTy)
+	return expressionResult{ty: inherentTy, effect: defaultExpressionEffect(chain)}, true
+}
+
+// tableConstructorKeys is the key sequence of a table constructor, the value expressions of each row's key fields
+// in key sequence order, and the key fields whose structural check failed.
+type tableConstructorKeys struct {
+	sequence     []string
+	valueExprs   [][]ast.BLangExpression
+	failedFields []string
+}
+
+// tableConstructorKeyValueExprs returns, for each row of e, the value expressions of its key fields in key
+// sequence order. It reports each key field that is not a specific field, or whose value isConstantExpression
+// rejects (spec 6.7.3), and returns the key fields it reported.
+func tableConstructorKeyValueExprs(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keySequence []string) tableConstructorKeys {
+	if len(keySequence) == 0 {
+		return tableConstructorKeys{sequence: keySequence}
+	}
+	var failed []string
+	fail := func(field string) {
+		if !slices.Contains(failed, field) {
+			failed = append(failed, field)
+		}
+	}
+	keyValueExprs := make([][]ast.BLangExpression, len(e.Rows))
+	for i, row := range e.Rows {
+		exprs := make([]ast.BLangExpression, len(keySequence))
+		for j, field := range keySequence {
+			expr := tableRowKeyValueExpr(t, row, field)
+			if expr == nil {
+				t.semanticError(fmt.Sprintf("key field '%s' must be a specific field with a constant expression value", field), row.GetPosition())
+				fail(field)
+				continue
+			}
+			offender, isConst, eligible := isConstantExpression(t, chain, expr)
+			if !eligible {
+				// isConstantExpression has reported why.
+				fail(field)
+				continue
+			}
+			if !isConst {
+				t.semanticError(notConstantExpressionMessage, offender.GetPosition())
+				fail(field)
+				continue
+			}
+			exprs[j] = expr
+		}
+		keyValueExprs[i] = exprs
+	}
+	return tableConstructorKeys{sequence: keySequence, valueExprs: keyValueExprs, failedFields: failed}
+}
+
+// tableRowKeyValueExpr returns the value of the specific field of row named field, or nil when row has none.
+func tableRowKeyValueExpr(t typeResolver, row *ast.BLangMappingConstructorExpr, field string) ast.BLangExpression {
+	for _, f := range row.Fields {
+		kv, isKeyValue := f.(*ast.BLangMappingKeyValueField)
+		if !isKeyValue || kv.Key.Kind == ast.MappingKeyComputed {
+			continue
+		}
+		if name, ok := common.MappingKeyName(t.compilerContext(), kv.Key); ok && name == field {
+			return kv.ValueExpr
+		}
+	}
+	return nil
+}
+
+// checkDistinctTableKeyValues folds each row's key values and reports a row whose key value DeepEquals the key
+// value of an earlier row (spec 5.4.3, 6.7.3). During a candidate trial it checks nothing and returns true.
+// Precondition: the rows of e are resolved.
+func checkDistinctTableKeyValues(t typeResolver, chain *binding, e *ast.BLangTableConstructorExpr, keyValueExprs [][]ast.BLangExpression) bool {
+	if t.isEphemeral() {
+		// A candidate trial does not store typed literal values, so the keys can only be folded once the
+		// enclosing constructor commits to a candidate.
+		return true
+	}
+	ok := true
+	keyValues := make([][]values.BalValue, 0, len(keyValueExprs))
+	for i, exprs := range keyValueExprs {
+		keyValue := make([]values.BalValue, len(exprs))
+		folded := true
+		for j, expr := range exprs {
+			value, valueOk := foldConstant(t, chain, expr)
+			folded = folded && valueOk
+			keyValue[j] = value
+		}
+		if !folded {
+			ok = false
+			continue
+		}
+		if slices.ContainsFunc(keyValues, func(earlier []values.BalValue) bool {
+			return slices.EqualFunc(earlier, keyValue, values.DeepEquals)
+		}) {
+			t.semanticError("duplicate key value in table constructor", e.Rows[i].GetPosition())
+			ok = false
+			continue
+		}
+		keyValues = append(keyValues, keyValue)
+	}
+	return ok
 }

@@ -1,0 +1,76 @@
+(main
+  (bb0 () ()
+    (var-def (position 28:5 28:46)
+      (variable (position 28:5 28:46) keyless (position 28:21 28:28) (type
+        (table-type (position 28:5 28:20)
+          (constrained-type (position 28:11 28:19)
+            (builtin-ref-type (position 28:11 28:19) map)
+            (value-type (position 28:15 28:18) int)))) (expr
+        (table-constructor-expr (position 28:31 28:45)
+          (mapping-constructor-expr (position 28:38 28:44)
+            (key-value (position 28:39 28:43)
+              (key (position 28:39 28:40)
+                (literal (position 28:39 28:40) a))
+              (literal (position 28:42 28:43) 1)))))))
+    (expression-stmt (position 29:5 29:39)
+      (invocation (position 29:5 29:38) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:37) lang.value (position 29:16 29:37) toBalString (position 29:24 29:35) (
+          (simple-var-ref (position 29:16 29:23) keyless (position 29:16 29:23)))))))
+    (expression-stmt (position 30:5 30:36)
+      (invocation (position 30:5 30:35) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:34) lang.value (position 30:16 30:34) toString (position 30:24 30:32) (
+          (simple-var-ref (position 30:16 30:23) keyless (position 30:16 30:23)))))))
+    (var-def (position 32:5 32:70)
+      (variable (position 32:5 32:70) t (position 32:28 32:29) (type
+        (table-type (position 32:5 32:27)
+          (user-defined-type (position 32:11 32:12) R (position 32:11 32:12))
+          (key-specifier id code))) (expr
+        (table-constructor-expr (position 32:32 32:69)
+          (mapping-constructor-expr (position 32:39 32:68)
+            (key-value (position 32:40 32:45)
+              (key (position 32:40 32:42)
+                (literal (position 32:40 32:42) id))
+              (literal (position 32:44 32:45) 1))
+            (key-value (position 32:47 32:56)
+              (key (position 32:47 32:51)
+                (literal (position 32:47 32:51) code))
+              (literal (position 32:53 32:56) x))
+            (key-value (position 32:58 32:67)
+              (key (position 32:58 32:62)
+                (literal (position 32:58 32:62) name))
+              (literal (position 32:64 32:67) n)))))))
+    (expression-stmt (position 33:5 33:33)
+      (invocation (position 33:5 33:32) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:31) lang.value (position 33:16 33:31) toBalString (position 33:18 33:29) (
+          (simple-var-ref (position 33:16 33:17) t (position 33:16 33:17)))))))
+    (expression-stmt (position 34:5 34:30)
+      (invocation (position 34:5 34:29) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:28) lang.value (position 34:16 34:28) toString (position 34:18 34:26) (
+          (simple-var-ref (position 34:16 34:17) t (position 34:16 34:17)))))))
+    (var-def (position 36:5 36:39)
+      (variable (position 36:5 36:39) empty (position 36:22 36:27) (type
+        (table-type (position 36:5 36:21)
+          (user-defined-type (position 36:11 36:12) R (position 36:11 36:12))
+          (key-specifier id))) (expr
+        (table-constructor-expr (position 36:30 36:38)))))
+    (expression-stmt (position 37:5 37:37)
+      (invocation (position 37:5 37:36) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:35) lang.value (position 37:16 37:35) toBalString (position 37:22 37:33) (
+          (simple-var-ref (position 37:16 37:21) empty (position 37:16 37:21)))))))
+    (var-def (position 39:5 39:41)
+      (variable (position 39:5 39:41) list (position 39:30 39:34) (type
+        (array-type (position 39:5 39:29)
+          (table-type (position 39:5 39:27)
+            (user-defined-type (position 39:11 39:12) R (position 39:11 39:12))
+            (key-specifier id code)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 39:37 39:40)
+          (simple-var-ref (position 39:38 39:39) t (position 39:38 39:39))))))
+    (expression-stmt (position 40:5 40:36)
+      (invocation (position 40:5 40:35) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:34) lang.value (position 40:16 40:34) toBalString (position 40:21 40:32) (
+          (simple-var-ref (position 40:16 40:20) list (position 40:16 40:20)))))))
+    (expression-stmt (position 41:5 41:22)
+      (invocation (position 41:5 41:21) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:20) list (position 41:16 41:20)))))
+  )
+)

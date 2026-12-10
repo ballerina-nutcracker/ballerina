@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: expression is not a constant expression
+  --> key-value-var-e.bal:27:24
+   |
+27 |     return table [{id: k, name: "a"}]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: expression is not a constant expression
+  --> key-value-var-e.bal:31:24
+   |
+31 |     return table [{id: moduleId, name: "a"}]; // @error
+   |                        ^^^^^^^^

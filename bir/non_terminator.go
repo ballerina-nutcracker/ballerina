@@ -86,6 +86,16 @@ type (
 		FunctionLookupKey string
 	}
 
+	// NewTable constructs a table with the members Rows in order. Kind selects the table implementation.
+	NewTable struct {
+		birInstructionBase
+		Kind        InstructionKind
+		Type        semtypes.SemType // inherent type
+		KeySequence []string
+		Rows        []*BIROperand
+		IsReadonly  bool
+	}
+
 	NewError struct {
 		birInstructionBase
 		Type      semtypes.SemType
@@ -251,6 +261,7 @@ var (
 	_ BIRInstruction          = &TypeCast{}
 	_ BIRAssignInstruction    = &TypeTest{}
 	_ BIRInstruction          = &NewMap{}
+	_ BIRAssignInstruction    = &NewTable{}
 	_ BIRAssignInstruction    = &NewError{}
 	_ BIRAssignInstruction    = &NewObject{}
 	_ BIRAssignInstruction    = &NewStream{}
@@ -438,6 +449,26 @@ func NewMapConstructor(typ semtypes.SemType, lhsOp *BIROperand, values []Mapping
 		Values:     values,
 		Defaults:   defaults,
 		IsReadonly: isReadonly,
+	}
+}
+
+func (n *NewTable) GetKind() InstructionKind {
+	return n.Kind
+}
+
+func (n *NewTable) GetLhsOperand() *BIROperand {
+	return n.LhsOp
+}
+
+func NewNewTable(kind InstructionKind, lhsOp *BIROperand, ty semtypes.SemType, keySequence []string, rows []*BIROperand, isReadonly bool, pos Location) *NewTable {
+	return &NewTable{
+		Pos:         pos,
+		LhsOp:       lhsOp,
+		Kind:        kind,
+		Type:        ty,
+		KeySequence: keySequence,
+		Rows:        rows,
+		IsReadonly:  isReadonly,
 	}
 }
 

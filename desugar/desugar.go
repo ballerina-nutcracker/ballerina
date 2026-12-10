@@ -139,6 +139,7 @@ func inferredLambda(expr ast.BLangActionOrExpression) *ast.BLangLambdaFunction {
 		*ast.BLangListConstructorExpr,
 		*ast.BLangLiteral,
 		*ast.BLangMappingConstructorExpr,
+		*ast.BLangTableConstructorExpr,
 		*ast.BLangMultipleWaitAction,
 		*ast.BLangNamedArgsExpression,
 		*ast.BLangNewExpression,
@@ -1380,6 +1381,15 @@ func desugarTypeDesc(ctx desugarContext, typeDesc ast.BType, parentScope model.S
 		if constraint, ok := td.Constraint.TypeDescriptor.(ast.BType); ok {
 			return desugarTypeDesc(ctx, constraint, parentScope)
 		}
+	case *ast.BLangTableType:
+		var result desugaredTypeDescResult
+		if row, ok := td.Row.TypeDescriptor.(ast.BType); ok {
+			result.append(desugarTypeDesc(ctx, row, parentScope))
+		}
+		if key, ok := td.KeyConstraint.TypeDescriptor.(ast.BType); ok {
+			result.append(desugarTypeDesc(ctx, key, parentScope))
+		}
+		return result
 	case *ast.BLangErrorTypeNode:
 		if detail, ok := td.DetailType.TypeDescriptor.(ast.BType); ok {
 			return desugarTypeDesc(ctx, detail, parentScope)
