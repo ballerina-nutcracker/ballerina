@@ -17,7 +17,15 @@
   - Supports attachments on local variable declarations, on the parameters and return type of anonymous functions, and on the fields of record and object type descriptors wherever they appear
   - Currently annotations on a let variable declaration, a type-cast expression, a start action and the parameters of a function type descriptor are not supported, and annotations on an anonymous function expression itself and on tuple member type descriptors are not checked
 - [Module variable declarations](https://ballerina.io/spec/lang/master/#module-var-decl)
-  - The runtime does not support configurable variables yet: initializing a configurable variable panics
+  - Configurable variables take their values from `BAL_CONFIG_VAR_*` environment variables, then from `-Ckey=value` program arguments (after `--` in `bal run`), then from TOML: the files listed in `BAL_CONFIG_FILES`, else the content of `BAL_CONFIG_DATA`, else `./Config.toml`. An environment variable or a `-C` argument gives only a boolean, int, float, decimal, string or xml value
+  - `bal test` reads TOML only from the tested module's `tests/Config.toml` (`modules/<name>/tests/Config.toml` for a module other than the default module), and still reads `BAL_CONFIG_VAR_*` environment variables
+  - A configuration error, or a missing value for a required configurable variable, makes the declaring module's initialization fail, after the modules initialized before it have run
+  - A value from one source that is not valid for the variable's type makes initialization fail, even when a later source gives a valid value
+  - Configuration keys that name no configurable variable are ignored
+  - A configurable variable is named by `org.module.name`, where `module` is the full module name. The org may be left out only for a module of the root package, and both the org and the module only for the root module, so a variable of any other package, including one with the root package's org, is configured only under its org-qualified key
+  - A TOML float for a type that admits both `float` and `decimal`, such as `anydata` or `json`, is rejected as ambiguous
+  - A configured record value must give every field of the record, including fields that have a default value
+  - A configured list value must give exactly as many members as a fixed-length list type has, and at least as many as the required members of a list type with a rest type; a shorter TOML array is rejected rather than filled with filler values
   - Currently references to a variable declared without an initializer are not checked for definite assignment in functions that `init` calls ([#1637](https://github.com/ballerina-nutcracker/ballerina/issues/1637)) or in other module variables' initializers ([#1636](https://github.com/ballerina-nutcracker/ballerina/issues/1636))
 - [Module listener declarations](https://ballerina.io/spec/lang/master/#section_8.3.1)
 - [Service declarations](https://ballerina.io/spec/lang/master/#section_8.3.2)

@@ -39,6 +39,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/parser"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/semantics"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
@@ -349,7 +350,10 @@ func runInterpretPhase(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, stdoutBuf,
 		stdoutBuf.WriteString(pal.Stdout())
 		stderrBuf.WriteString(pal.Stderr())
 	}()
-	rt := runtime.NewRuntime(pal.Platform(), tyEnv)
+	platform := pal.Platform()
+	root := birPkgs[len(birPkgs)-1].PackageID
+	platform.Config.Get = configurable.NewGet(platform.FS, platform.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
+	rt := runtime.NewRuntime(platform, tyEnv)
 	hasLifecycle := false
 	for _, birPkg := range birPkgs {
 		if err := rt.Init(*birPkg); err != nil {
@@ -406,7 +410,9 @@ func findProjectDirs(dir string) []string {
 	return dirs
 }
 
-func runProjectInterpretPhase(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, stdoutBuf, stderrBuf *bytes.Buffer) {
+// runProjectInterpretPhase interprets birPkgs of the project in absProjectDir, which is
+// also the working directory configuration is read from.
+func runProjectInterpretPhase(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, absProjectDir string, stdoutBuf, stderrBuf *bytes.Buffer) {
 	if len(birPkgs) == 0 {
 		return
 	}
@@ -417,7 +423,11 @@ func runProjectInterpretPhase(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, std
 		stdoutBuf.WriteString(pal.Stdout())
 		stderrBuf.WriteString(pal.Stderr())
 	}()
-	rt := runtime.NewRuntime(pal.Platform(), tyEnv)
+	platform := pal.Platform()
+	platform.FS.Getwd = func() (string, error) { return absProjectDir, nil }
+	root := birPkgs[len(birPkgs)-1].PackageID
+	platform.Config.Get = configurable.NewGet(platform.FS, platform.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
+	rt := runtime.NewRuntime(platform, tyEnv)
 	hasLifecycle := false
 	for _, birPkg := range birPkgs {
 		if err := rt.Init(*birPkg); err != nil {
@@ -622,7 +632,7 @@ func runProjectSerializationRoundtrip(projectDir string) (stdout, stderr string)
 
 	deserialized = append(deserialized, mainBirPkg)
 
-	runProjectInterpretPhase(deserialized, freshEnv.GetTypeEnv(), &stdoutBuf, &stderrBuf)
+	runProjectInterpretPhase(deserialized, freshEnv.GetTypeEnv(), absProjectDir, &stdoutBuf, &stderrBuf)
 	return stdoutBuf.String(), stderrBuf.String()
 }
 
@@ -754,7 +764,7 @@ func compileModuleFromSource(env *context.CompilerEnvironment, project projects.
 		return nil, fmt.Errorf("CFG analysis failed")
 	}
 
-	pkg = desugar.DesugarPackage(cx, pkg, importedSymbols)
+	pkg = desugar.DesugarPackage(cx, pkg, importedSymbols, pkg.PackageID.PkgName.Value())
 	if cx.HasDiagnostics() {
 		return nil, fmt.Errorf("desugaring failed")
 	}

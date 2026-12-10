@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: value not provided for required configurable variable 'host'
+        at init(required-missing-p.bal:24)

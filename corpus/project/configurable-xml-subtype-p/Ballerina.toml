@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "xmlsub"
+version = "0.1.0"

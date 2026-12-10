@@ -1459,7 +1459,7 @@ func compileSingleFileModule(
 	assertNoDiagnostics(t, cx, "CreateControlFlowGraph")
 	semantics.AnalyzeCFG(cx, pkg, cfg)
 	assertNoDiagnostics(t, cx, "AnalyzeCFG")
-	pkg = desugar.DesugarPackage(cx, pkg, importedSymbols)
+	pkg = desugar.DesugarPackage(cx, pkg, importedSymbols, pkg.PackageID.PkgName.Value())
 	assertNoDiagnostics(t, cx, "DesugarPackage")
 	birPkg := birgen.GenBir(cx, pkg)
 	if birPkg == nil {

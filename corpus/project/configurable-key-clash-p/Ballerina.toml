@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "clash"
+version = "0.1.0"

@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "cfgtable"
+version = "0.1.0"

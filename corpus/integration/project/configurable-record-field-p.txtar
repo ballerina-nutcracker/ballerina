@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'server.port' is expected to be of type 'int', but found 'string'
+        at testorg/recordfield:init(main.bal:26)

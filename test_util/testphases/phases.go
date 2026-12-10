@@ -353,7 +353,7 @@ func RunPipelineWithContent(env *context.CompilerEnvironment, cx *context.Compil
 	}
 
 	// Phase 9: Desugar
-	result.Package = desugar.DesugarPackage(cx, result.Package, importedSymbols)
+	result.Package = desugar.DesugarPackage(cx, result.Package, importedSymbols, result.Package.PackageID.PkgName.Value())
 	if phase == PhaseDesugar || cx.HasErrors() {
 		return result, nil
 	}

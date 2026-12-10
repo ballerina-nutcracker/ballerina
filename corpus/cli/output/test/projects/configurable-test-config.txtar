@@ -1,0 +1,26 @@
+-- stdout --
+
+Running Tests
+
+	cfgtest
+		[pass] testPortFromTestsConfig
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+
+	cfgtest.util
+		[pass] testLevelFromModuleTestsConfig
+
+
+		1 passing
+		0 failing
+		0 skipped
+
+		Test execution time : <DURATION>s
+-- stderr --
+-- exitcode --
+0
