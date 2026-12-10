@@ -1,0 +1,53 @@
+module $anon.. v 0.0.0;
+class StrTagged {
+  tag string
+  s int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad b
+      %3 = ConstantLoad tag
+      self[%3] = %2;
+      %4 = ConstantLoad 7
+      %5 = ConstantLoad s
+      self[%5] = %4;
+      return;
+    }
+  }
+}
+fromIntersection(object { public int tag }&object { public string tag }|object { public int s; public string tag }&object { public string tag }) -> int{
+  bb0 {
+    %3 = ConstantLoad s
+    %2 = x[%3];
+    %0 = %2;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:StrTagged
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = fromIntersection(%3) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = println(%6) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}
