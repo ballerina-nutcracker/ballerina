@@ -26,27 +26,30 @@ import (
 )
 
 // trialTypeResolver resolves an expression against one candidate. It keeps symbol types and mapping defaults in
-// its own maps, reading them from the resolver it was forked from when it has no entry, and suppresses semantic
-// errors. Dropping it discards the trial.
+// its own maps, reading them from the resolver it was forked from when it has no entry, owns its resolution
+// context, and suppresses semantic errors. Dropping it discards the trial.
 type trialTypeResolver struct {
 	parentResolver        typeResolver
+	resolution            typeResolutionContext
 	symbolTypes           map[model.SymbolRef]semtypes.SemType
 	mappingDefaultsByAtom map[*semtypes.MappingAtomicType][]model.FieldDefault
-	// reported records that the trial reported an unimplemented error.
+	// reported records that the trial reported an unimplemented error or failed to resolve a dependency.
 	reported bool
 }
 
+// newTrial returns a trial forked from parent. Its resolution context is empty except for the parent's depth.
 func newTrial(parent typeResolver) *trialTypeResolver {
+	resolution := newTypeResolutionContext()
+	resolution.depth = parent.resolutionContext().depth
 	return &trialTypeResolver{
 		parentResolver:        parent,
+		resolution:            resolution,
 		symbolTypes:           make(map[model.SymbolRef]semtypes.SemType),
 		mappingDefaultsByAtom: make(map[*semtypes.MappingAtomicType][]model.FieldDefault),
 	}
 }
 
-func (r *trialTypeResolver) resolutionContext() *typeResolutionContext {
-	return r.parentResolver.resolutionContext()
-}
+func (r *trialTypeResolver) resolutionContext() *typeResolutionContext { return &r.resolution }
 
 func (r *trialTypeResolver) typeContext() semtypes.Context { return r.parentResolver.typeContext() }
 func (r *trialTypeResolver) expectedReturnType() semtypes.SemType {
@@ -142,21 +145,17 @@ func (r *trialTypeResolver) hasImplicitImport(name string) bool {
 	return r.parentResolver.hasImplicitImport(name)
 }
 
-// ensureResolved reports whether ref has a type. It resolves nothing: an unresolved symbol is an internal error.
+// ensureResolved reports false for an empty ref and true when ref has a type in the trial. Otherwise the parent
+// resolves ref, and a failure marks the trial reported.
 func (r *trialTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 	if ref.IsEmpty() {
 		return false
 	}
-	switch r.getSymbol(ref).(type) {
-	case *model.OpaqueFunctionSymbol, model.DependentlyTypedFunctionSymbol:
-		// These have no type of their own: each call is monomorphized.
+	if !semtypes.IsZero(r.symbolType(ref)) || r.parentResolver.ensureResolved(ref) {
 		return true
 	}
-	if semtypes.IsZero(r.symbolType(ref)) {
-		r.internalError("unresolved symbol reached ephemeral resolution", diagnostics.Location{})
-		return false
-	}
-	return true
+	r.reported = true
+	return false
 }
 
 func (r *trialTypeResolver) setMappingDefaults(atom *semtypes.MappingAtomicType, defaults []model.FieldDefault) {
@@ -201,9 +200,8 @@ func (r *trialTypeResolver) ensureTypeCheck(check func(cx semtypes.Context) bool
 	return true
 }
 
-func (r *trialTypeResolver) deferAnnotationSite(site ast.BLangNode) bool {
-	return r.parentResolver.deferAnnotationSite(site)
-}
+// deferAnnotationSite claims every site and drops it.
+func (r *trialTypeResolver) deferAnnotationSite(ast.BLangNode) bool { return true }
 
 func (r *trialTypeResolver) opaqueContext() *opaque.Context { return r.parentResolver.opaqueContext() }
 

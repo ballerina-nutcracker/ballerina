@@ -26,7 +26,8 @@ const (
 	candidateNone candidateOutcome = iota
 	candidateOne
 	candidateAmbiguous
-	// candidateUnsupported means no candidate survived and a trial reported an unimplemented error.
+	// candidateUnsupported means no candidate survived and a trial reported an unimplemented error or failed to
+	// resolve a dependency, which reported its own error.
 	candidateUnsupported
 )
 
@@ -40,17 +41,13 @@ func selectCandidate[C any](t typeResolver, candidates []C, trial func(typeResol
 		t.internalError("candidate selection requires at least two candidates", diagnostics.Location{})
 		return selected, candidateNone
 	}
-	context := t.resolutionContext()
 	var survivors []C
 	reported := false
 	for _, candidate := range candidates {
 		tt := newTrial(t)
-		defaultMark := len(context.defaults)
 		if trial(tt, candidate) {
 			survivors = append(survivors, candidate)
 		}
-		// Drop the default bodies the trial collected.
-		context.defaults = context.defaults[:defaultMark]
 		reported = reported || tt.reported
 	}
 	switch {

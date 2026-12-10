@@ -74,42 +74,6 @@ func symbolDeps(t typeResolver, nodeSet map[model.SymbolRef]int, expr ast.BLangN
 	return deps
 }
 
-type trialDependencyRefCollector struct {
-	refs []model.SymbolRef
-}
-
-func (c *trialDependencyRefCollector) Visit(node ast.BLangNode) ast.Visitor {
-	if node == nil {
-		return nil
-	}
-	switch ref := node.(type) {
-	case *ast.BLangVarRef, *ast.BLangConstRef, *ast.BLangUserDefinedType:
-		if symbol := ref.(ast.BNodeWithSymbol).Symbol(); !symbol.IsEmpty() {
-			c.refs = append(c.refs, symbol)
-		}
-	case *ast.BLangInvocation:
-		// A method call still carries a deferred method symbol; its receiver's type is reached through other refs.
-		if symbol, ok := ref.RawSymbol.(*model.SymbolRef); ok && symbol != nil && !symbol.IsEmpty() {
-			c.refs = append(c.refs, *symbol)
-		}
-	case *ast.BLangObjectType:
-		// Object type inclusions are held as symbols, not as walked type descriptor nodes.
-		c.refs = append(c.refs, ref.Inclusions...)
-	}
-	return c
-}
-
-func (c *trialDependencyRefCollector) VisitTypeData(_ *ast.TypeData) ast.Visitor { return c }
-
-// collectTrialDependencyRefs returns the symbols roots refer to or call, in pre-order, keeping duplicates.
-func collectTrialDependencyRefs(roots []ast.BLangExpression) []model.SymbolRef {
-	c := &trialDependencyRefCollector{}
-	for _, root := range roots {
-		ast.Walk(c, root)
-	}
-	return c.refs
-}
-
 type compileTimeDependencyValidator struct {
 	p       *packageTypeResolver
 	root    model.SymbolRef
