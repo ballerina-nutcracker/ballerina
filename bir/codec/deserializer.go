@@ -115,13 +115,7 @@ func rebindLifecycleFunctions(pkg *bir.BIRPackage) {
 }
 
 func (br *birReader) readTypePool() {
-	var tpSize int64
-	br.read(&tpSize)
-	tpBytes := make([]byte, tpSize)
-	_, err := br.r.Read(tpBytes)
-	if err != nil {
-		panic(fmt.Sprintf("reading type pool bytes: %v", err))
-	}
+	tpBytes := br.readBytes(br.readLength())
 	br.tp = semtypes.UnmarshalTypePool(tpBytes, br.ctx.GetTypeEnv())
 }
 
@@ -135,8 +129,7 @@ func (br *birReader) readType() semtypes.SemType {
 }
 
 func (br *birReader) readConstantPool() {
-	var cpSize int64
-	br.read(&cpSize)
+	cpSize := br.readLength()
 
 	br.cp = make([]any, cpSize)
 
@@ -158,10 +151,8 @@ func (br *birReader) readConstantPoolEntry(tag int8, i int) {
 		if length < 0 {
 			br.cp[i] = (*string)(nil)
 		} else {
-			strBytes := make([]byte, length)
-			br.read(strBytes)
-
-			br.cp[i] = string(strBytes)
+			br.checkLength(length)
+			br.cp[i] = string(br.readBytes(length))
 		}
 	case 2:
 		var orgIdx int32
@@ -341,7 +332,8 @@ func (br *birReader) readFunction() *bir.BIRFunction {
 
 	_ = br.readLength() // Unused?
 
-	argsCount := br.readLength()
+	var argsCount int64
+	br.read(&argsCount)
 
 	varMap := make(map[int32]*bir.BIRLocalVariableDcl)
 	bbMap := make(map[string]*bir.BIRBasicBlock)
@@ -1108,10 +1100,9 @@ func (br *birReader) readConstValueByTag(tag typeTag) any {
 		ty := br.readType()
 		var isReadonly bool
 		br.read(&isReadonly)
-		var count int64
-		br.read(&count)
-		entries := make([]values.MapEntry, 0, count)
-		for i := int64(0); i < count; i++ {
+		count := br.readLength()
+		entries := make([]values.MapEntry, 0, min(count, 64))
+		for range count {
 			key := string(br.readStringCPEntry())
 			value := br.readConstValue()
 			entries = append(entries, values.MapEntry{Key: key, Value: value})
@@ -1126,11 +1117,10 @@ func (br *birReader) readConstValueByTag(tag typeTag) any {
 		ty := br.readType()
 		var isReadonly bool
 		br.read(&isReadonly)
-		var count int64
-		br.read(&count)
-		initial := make([]values.BalValue, count)
-		for i := int64(0); i < count; i++ {
-			initial[i] = br.readConstValue()
+		count := br.readLength()
+		initial := make([]values.BalValue, 0, min(count, 64))
+		for range count {
+			initial = append(initial, br.readConstValue())
 		}
 		tyCtx := semtypes.TypeCheckContext(br.ctx.GetTypeEnv())
 		atomic := semtypes.ToListAtomicType(tyCtx.Env(), ty)
@@ -1204,10 +1194,26 @@ func (br *birReader) readStringCPEntry() model.Name {
 	return model.Name(br.getStringFromCP(int(idx)))
 }
 
+// readLength reads a count or length prefix and rejects one larger than the
+// remaining input, before the caller allocates for it. Every counted element
+// encodes to at least one byte, so a valid prefix never exceeds that.
 func (br *birReader) readLength() int64 {
 	var val int64
 	br.read(&val)
+	br.checkLength(val)
 	return val
+}
+
+func (br *birReader) checkLength(n int64) {
+	if n < 0 || n > int64(br.r.Len()) {
+		panic(fmt.Sprintf("length prefix %d exceeds remaining %d bytes", n, br.r.Len()))
+	}
+}
+
+func (br *birReader) readBytes(n int64) []byte {
+	b := make([]byte, n)
+	br.read(b)
+	return b
 }
 
 func (br *birReader) readInstructionKind() bir.InstructionKind {
