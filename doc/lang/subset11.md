@@ -99,6 +99,7 @@
 - [New expression](https://ballerina.io/spec/lang/master/#section_6.8.2)
   - When selecting among multiple candidate object types, resolving the arguments has the following restrictions:
     - An explicitly typed [anonymous function](https://ballerina.io/spec/lang/master/#anonymous-function-expr) nested inside an [anonymous function with inferred parameter types](https://ballerina.io/spec/lang/master/#infer-anonymous-function-expr) is checked from its signature only during candidate selection, so errors in its body that depend on the candidate don't rule that candidate out.
+    - The [default expressions](https://ballerina.io/spec/lang/master/#defaultable-param) of parameters, and the [default expressions of record fields](https://ballerina.io/spec/lang/master/#record-type-descriptor), in inline type descriptors are not resolved during candidate selection, so an error in them doesn't rule a candidate out. They are resolved against the selected candidate, and their errors are reported then.
 - [List constructor](https://ballerina.io/spec/lang/master/#list-constructor-expr)
   - When selecting among multiple candidate inherent types, resolving the members has the same restrictions as resolving the arguments of a new expression that selects among candidate object types (see New expression above).
 - [Mapping constructor](https://ballerina.io/spec/lang/master/#mapping-constructor-expr)

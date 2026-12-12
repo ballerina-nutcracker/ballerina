@@ -513,7 +513,7 @@ func defaultStmtEffect(chain *binding) statementEffect {
 // variable whose type can be narrowed. A named worker reference is not such a
 // reference: narrowing applies only to variables (spec §7.12, §7.21.2).
 func varRefExp(t typeResolver, chain *binding, expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
-	baseSymbol, isVarRef := varRefExpInner(expr)
+	baseSymbol, isVarRef := varRefExpInner(t, expr)
 	if !isVarRef || t.getSymbol(baseSymbol).Kind() == model.SymbolKindWorker {
 		return model.SymbolRef{}, false
 	}
@@ -524,15 +524,15 @@ func varRefExp(t typeResolver, chain *binding, expr ast.BLangActionOrExpression)
 	return baseSymbol, true
 }
 
-func varRefExpInner(expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
+func varRefExpInner(t typeResolver, expr ast.BLangActionOrExpression) (model.SymbolRef, bool) {
 	if expr == nil {
 		return model.SymbolRef{}, false
 	}
 	switch expr := expr.(type) {
 	case *ast.BLangVarRef:
-		return expr.Symbol(), true
+		return t.nodeSymbol(expr), true
 	case *ast.BLangConstRef:
-		return expr.Symbol(), true
+		return t.nodeSymbol(expr), true
 	case *ast.BLangAlternateWaitAction,
 		*ast.BLangAlternateWorkerReceive,
 		*ast.BLangAnnotAccessExpr,

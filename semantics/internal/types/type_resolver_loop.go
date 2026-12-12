@@ -201,3 +201,161 @@ func validateLoopAssignments(t typeResolver, loopT *loopTypeResolver, bodyEffect
 func (l *loopTypeResolver) resolutionContext() *typeResolutionContext {
 	return l.parentResolver.resolutionContext()
 }
+
+func (l *loopTypeResolver) nodeType(node ast.BLangActionOrExpression) semtypes.SemType {
+	return l.parentResolver.nodeType(node)
+}
+
+func (l *loopTypeResolver) setNodeType(node ast.BLangActionOrExpression, ty semtypes.SemType) {
+	l.parentResolver.setNodeType(node, ty)
+}
+
+func (l *loopTypeResolver) patternType(p ast.BindingPatternNode) semtypes.SemType {
+	return l.parentResolver.patternType(p)
+}
+
+func (l *loopTypeResolver) setPatternType(p ast.BindingPatternNode, ty semtypes.SemType) {
+	l.parentResolver.setPatternType(p, ty)
+}
+
+func (l *loopTypeResolver) typeData(node typeDataNode) ast.TypeData {
+	return l.parentResolver.typeData(node)
+}
+
+func (l *loopTypeResolver) setTypeData(node typeDataNode, data ast.TypeData) {
+	l.parentResolver.setTypeData(node, data)
+}
+
+func (l *loopTypeResolver) typeDataType(data *ast.TypeData) semtypes.SemType {
+	return l.parentResolver.typeDataType(data)
+}
+
+func (l *loopTypeResolver) setTypeDataType(data *ast.TypeData, ty semtypes.SemType) {
+	l.parentResolver.setTypeDataType(data, ty)
+}
+
+func (l *loopTypeResolver) literalValue(node *ast.BLangLiteral) any {
+	return l.parentResolver.literalValue(node)
+}
+
+func (l *loopTypeResolver) setLiteralValue(node *ast.BLangLiteral, value any) {
+	l.parentResolver.setLiteralValue(node, value)
+}
+
+func (l *loopTypeResolver) nodeSymbol(node symbolNode) model.SymbolRef {
+	return l.parentResolver.nodeSymbol(node)
+}
+
+func (l *loopTypeResolver) setNodeSymbol(node symbolNode, ref model.SymbolRef) {
+	l.parentResolver.setNodeSymbol(node, ref)
+}
+
+func (l *loopTypeResolver) setMethodSymbol(node methodSymbolNode, ref model.SymbolRef) {
+	l.parentResolver.setMethodSymbol(node, ref)
+}
+
+func (l *loopTypeResolver) invocationRawSymbol(inv invocable) model.Symbol {
+	return l.parentResolver.invocationRawSymbol(inv)
+}
+
+func (l *loopTypeResolver) setInvocationResolvedSymbol(inv invocable, ref model.SymbolRef) {
+	l.parentResolver.setInvocationResolvedSymbol(inv, ref)
+}
+
+func (l *loopTypeResolver) invocationCallArgs(inv invocable) []ast.BLangExpression {
+	return l.parentResolver.invocationCallArgs(inv)
+}
+
+func (l *loopTypeResolver) setInvocationCallArgs(inv invocable, args []ast.BLangExpression) {
+	l.parentResolver.setInvocationCallArgs(inv, args)
+}
+
+func (l *loopTypeResolver) moveLangLibReceiver(expr *ast.BLangInvocation, args []ast.BLangExpression, pkgAlias ast.BLangIdentifier) {
+	l.parentResolver.moveLangLibReceiver(expr, args, pkgAlias)
+}
+
+func (l *loopTypeResolver) clearStreamOperationSymbol(expr *ast.BLangInvocation) {
+	l.parentResolver.clearStreamOperationSymbol(expr)
+}
+
+func (l *loopTypeResolver) isLaxAccess(expr *ast.BLangFieldBaseAccess) bool {
+	return l.parentResolver.isLaxAccess(expr)
+}
+
+func (l *loopTypeResolver) setLaxAccess(expr *ast.BLangFieldBaseAccess) {
+	l.parentResolver.setLaxAccess(expr)
+}
+
+func (l *loopTypeResolver) newExpressionArgs(node *ast.BLangNewExpression) []ast.BLangExpression {
+	return l.parentResolver.newExpressionArgs(node)
+}
+
+func (l *loopTypeResolver) setNewExpressionResult(node *ast.BLangNewExpression, args []ast.BLangExpression, classRef model.SymbolRef) {
+	l.parentResolver.setNewExpressionResult(node, args, classRef)
+}
+
+func (l *loopTypeResolver) setErrorConstructorDefaults(node *ast.BLangErrorConstructorExpr, defaults []model.FieldDefault) {
+	l.parentResolver.setErrorConstructorDefaults(node, defaults)
+}
+
+func (l *loopTypeResolver) mappingConstructorInherentType(node *ast.BLangMappingConstructorExpr) semtypes.MappingAtomicType {
+	return l.parentResolver.mappingConstructorInherentType(node)
+}
+
+func (l *loopTypeResolver) mappingConstructorFieldDefaults(node *ast.BLangMappingConstructorExpr) []model.FieldDefault {
+	return l.parentResolver.mappingConstructorFieldDefaults(node)
+}
+
+func (l *loopTypeResolver) setMappingConstructorInherentType(node *ast.BLangMappingConstructorExpr, atom semtypes.MappingAtomicType, defaults []model.FieldDefault) {
+	l.parentResolver.setMappingConstructorInherentType(node, atom, defaults)
+}
+
+func (l *loopTypeResolver) setTableConstructorKeySequence(node *ast.BLangTableConstructorExpr, keySequence []string) {
+	l.parentResolver.setTableConstructorKeySequence(node, keySequence)
+}
+
+func (l *loopTypeResolver) setQueryConstructsReadonly(node *ast.BLangQueryExpr, constructsReadonly bool) {
+	l.parentResolver.setQueryConstructsReadonly(node, constructsReadonly)
+}
+
+func (l *loopTypeResolver) listConstructorInherentType(node *ast.BLangListConstructorExpr) semtypes.ListAtomicType {
+	return l.parentResolver.listConstructorInherentType(node)
+}
+
+func (l *loopTypeResolver) listConstructorSpreadMembers(node *ast.BLangListConstructorExpr) []bool {
+	return l.parentResolver.listConstructorSpreadMembers(node)
+}
+
+func (l *loopTypeResolver) setListConstructorInherentType(node *ast.BLangListConstructorExpr, atom semtypes.ListAtomicType, spreadMembers []bool) {
+	l.parentResolver.setListConstructorInherentType(node, atom, spreadMembers)
+}
+
+func (l *loopTypeResolver) functionTypedSignature(fn model.SymbolRef) model.TypedFunctionSignature {
+	return l.parentResolver.functionTypedSignature(fn)
+}
+
+func (l *loopTypeResolver) setFunctionTypedSignature(fn model.SymbolRef, sig model.TypedFunctionSignature) {
+	l.parentResolver.setFunctionTypedSignature(fn, sig)
+}
+
+func (l *loopTypeResolver) typeDefinition(field *semtypes.Definition) semtypes.Definition {
+	return l.parentResolver.typeDefinition(field)
+}
+
+func (l *loopTypeResolver) setTypeDefinition(field *semtypes.Definition, defn semtypes.Definition) {
+	l.parentResolver.setTypeDefinition(field, defn)
+}
+
+func (l *loopTypeResolver) xmlStepLowering(expr *ast.BLangXMLStepExpression) ast.BLangExpression {
+	return l.parentResolver.xmlStepLowering(expr)
+}
+
+func (l *loopTypeResolver) setXMLStepLowering(expr *ast.BLangXMLStepExpression, lowered ast.BLangExpression) {
+	l.parentResolver.setXMLStepLowering(expr, lowered)
+}
+
+func (l *loopTypeResolver) addScopeSymbol(scope model.Scope, name string, sym model.Symbol) (model.SymbolRef, bool) {
+	return l.parentResolver.addScopeSymbol(scope, name, sym)
+}
+
+func (l *loopTypeResolver) inTrial() bool { return l.parentResolver.inTrial() }
