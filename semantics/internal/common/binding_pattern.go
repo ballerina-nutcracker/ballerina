@@ -90,7 +90,7 @@ func ImpliedType(cx semtypes.Context, p ast.BindingPatternNode) (ty semtypes.Sem
 		if !ok {
 			return semtypes.SemType{}, p
 		}
-		return ErrorPatternType(p, detail), nil
+		return errorPatternType(p, detail), nil
 	default:
 		return semtypes.SemType{}, p
 	}
@@ -141,9 +141,9 @@ func MappingPatternFields(fieldNames []string, fieldTypes []semtypes.SemType) []
 	return fields
 }
 
-// ErrorPatternType returns the type of the errors of p's type reference, or of any error without one, whose detail
+// errorPatternType returns the type of the errors of p's type reference, or of any error without one, whose detail
 // has type detail.
-func ErrorPatternType(p *ast.BLangErrorBindingPattern, detail semtypes.SemType) semtypes.SemType {
+func errorPatternType(p *ast.BLangErrorBindingPattern, detail semtypes.SemType) semtypes.SemType {
 	ty := semtypes.ErrorWithDetail(detail)
 	if p.TypeRef != nil {
 		ty = semtypes.Intersect(ty, p.TypeRef.Type())

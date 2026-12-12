@@ -15,20 +15,23 @@
 // under the License.
 import ballerina/io;
 
-type C record {|
-    function (int) returns boolean f;
+// The key values of a table constructor are folded once its inherent type is
+// selected, so a type test key folds to its value and the keys stay distinct.
+type R record {|
+    readonly boolean k;
 |};
 
-type D record {|
-    function (string) returns boolean f;
+type A record {|
+    table<R> key(k) t;
+    int x;
+|};
+
+type B record {|
+    table<R> key(k) t;
+    string x;
 |};
 
 public function main() {
-    any v = 1;
-    C|D r = {f: y => v is function (int p = y.length())};
-    io:println(r is D); // @output true
-    if r is D {
-        function (string) returns boolean f = r.f;
-        io:println(f("ab")); // @output false
-    }
+    A|B v = {t: table [{k: 1 is int}, {k: "a" is int}], x: 1};
+    io:println(v); // @output {"t":[{"k":true},{"k":false}],"x":1}
 }

@@ -48,9 +48,9 @@ func (c *symbolDepCollector) depends(ref model.SymbolRef) {
 func (c *symbolDepCollector) Visit(node ast.BLangNode) ast.Visitor {
 	switch n := node.(type) {
 	case *ast.BLangVarRef:
-		c.depends(n.Symbol())
+		c.depends(c.t.nodeSymbol(n))
 	case *ast.BLangConstRef:
-		c.depends(n.Symbol())
+		c.depends(c.t.nodeSymbol(n))
 	}
 	return c
 }
@@ -75,6 +75,7 @@ func symbolDeps(t typeResolver, nodeSet map[model.SymbolRef]int, expr ast.BLangN
 }
 
 type compileTimeDependencyValidator struct {
+	t       typeResolver
 	p       *packageTypeResolver
 	root    model.SymbolRef
 	visited map[model.SymbolRef]bool
@@ -116,7 +117,7 @@ func (v *compileTimeDependencyValidator) reference(ref model.SymbolRef) {
 	}
 	v.visited[ref] = true
 	if definition, found := p.typeDefnNodes[ref]; found {
-		v.typeDescriptor(definition.GetTypeData().TypeDescriptor.(ast.BType))
+		v.typeDescriptor(v.t.typeData(definition).TypeDescriptor.(ast.BType))
 	}
 	if class, found := p.classDefnNodes[ref]; found {
 		for _, inclusion := range class.Inclusions {
@@ -238,9 +239,9 @@ func (v *compileTimeDependencyValidator) expression(expr ast.BLangExpression) {
 	}
 	switch expr := expr.(type) {
 	case *ast.BLangVarRef:
-		v.reference(expr.Symbol())
+		v.reference(v.t.nodeSymbol(expr))
 	case *ast.BLangConstRef:
-		v.reference(expr.Symbol())
+		v.reference(v.t.nodeSymbol(expr))
 	case *ast.BLangUnaryExpr:
 		v.expression(expr.Expr)
 	case *ast.BLangTypeConversionExpr:

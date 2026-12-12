@@ -1,0 +1,23 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad t
+    %2 = ConstantLoad k
+    %3 = ConstantLoad 1
+    %4 = %3 is int
+    %5 = newMap {| k: boolean, never... |}{%2=%4}
+    %6 = ConstantLoad k
+    %7 = ConstantLoad a
+    %8 = %7 is int
+    %9 = newMap {| k: boolean, never... |}{%6=%8}
+    %10 = newHashTable table<{| k: boolean, never... |}> key(k) [%5, %9]
+    %11 = ConstantLoad x
+    %12 = ConstantLoad 1
+    %13 = newMap {| t: table<{| k: boolean, never... |}> key(k), x: int, never... |}{%1=%10, %11=%12}
+    v = %13;
+    %15 = println(v) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

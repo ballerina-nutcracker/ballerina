@@ -21,7 +21,7 @@ Call symbol operations through the compiler context, not on the symbol.
 
 ## Types
 
-- In the type resolver, set types with `setNodeType` and `setTypeData`, never `ast.SetType` or the `Ty` field. The helpers write nothing during candidate trials, which must leave the AST unchanged.
+- In the type resolver, read and write every resolver-owned value (node types, type data, literal values, symbols, signatures, constructor results) through the `typeResolver` methods, never through the AST or symbol directly. A candidate trial keeps its writes and must leave the AST unchanged.
 - `semtypes.SingleShape` gives the value of a singleton type (nil, boolean, numeric or string).
 
 ## Interpreter stages
