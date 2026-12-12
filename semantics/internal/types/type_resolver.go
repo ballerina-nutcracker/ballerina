@@ -4034,6 +4034,7 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 			*ast.BLangNewExpression,
 			*ast.BLangNilConditionalExpr,
 			*ast.BLangNumericLiteral,
+			*ast.BLangQueryAction,
 			*ast.BLangQueryExpr,
 			*ast.BLangSingleWaitAction,
 			*ast.BLangStartAction,
@@ -4110,6 +4111,8 @@ func resolveExpressionInner(t typeResolver, chain *binding, expr ast.BLangAction
 		return result, ok
 	case *ast.BLangQueryExpr:
 		return resolved(resolveQueryExpr(t, chain, e, expectedType))
+	case *ast.BLangQueryAction:
+		return resolved(resolveQueryAction(t, chain, e))
 	case *ast.BLangWildCardBindingPattern:
 		ty := semtypes.Any
 		setNodeType(t, e, ty)
@@ -5561,14 +5564,18 @@ func resolveTypeConversionExpr(t typeResolver, chain *binding, e *ast.BLangTypeC
 
 // queryResolution is the state the resolver builds up while resolving one query expression.
 type queryResolution struct {
-	expr *ast.BLangQueryExpr
+	clauses []ast.BLangNode
 	// nonGroupingKeys holds, per group by clause, the names of the query variables the clause aggregated.
 	nonGroupingKeys map[*ast.BLangGroupByClause]*balCommon.OrderedSet[string]
+	// frameSource is the chain after the last from, join, group by or order by clause resolved so
+	// far. Such a clause emits several frames, or reordered frames, for one run of the clauses
+	// before it, so an earlier where clause is not evaluated again for each frame it emits.
+	frameSource *binding
 }
 
-func newQueryResolution(expr *ast.BLangQueryExpr) *queryResolution {
+func newQueryResolution(clauses []ast.BLangNode) *queryResolution {
 	return &queryResolution{
-		expr:            expr,
+		clauses:         clauses,
 		nonGroupingKeys: make(map[*ast.BLangGroupByClause]*balCommon.OrderedSet[string]),
 	}
 }
@@ -5579,16 +5586,7 @@ func resolveQueryExpr(
 	expr *ast.BLangQueryExpr,
 	expectedType semtypes.SemType,
 ) (semtypes.SemType, expressionEffect, bool) {
-	if len(expr.QueryClauseList) < 2 {
-		t.semanticError("query expression requires from and select clauses", expr.GetPosition())
-		return semtypes.SemType{}, expressionEffect{}, false
-	}
-
-	fromClause, ok := expr.QueryClauseList[0].(*ast.BLangFromClause)
-	if !ok {
-		t.semanticError("query expression must start with a from clause", expr.GetPosition())
-		return semtypes.SemType{}, expressionEffect{}, false
-	}
+	fromClause := expr.QueryClauseList[0].(*ast.BLangFromClause)
 
 	lastClauseIndex := len(expr.QueryClauseList) - 1
 	var onConflictClause *ast.BLangOnConflictClause
@@ -5596,67 +5594,26 @@ func resolveQueryExpr(
 		onConflictClause = clause
 		lastClauseIndex--
 	}
-	if lastClauseIndex < 1 {
-		t.semanticError("query expression requires a select or collect clause", expr.GetPosition())
-		return semtypes.SemType{}, expressionEffect{}, false
-	}
 
 	var (
 		selectClause  *ast.BLangSelectClause
 		collectClause *ast.BLangCollectClause
-		finalOK       bool
 	)
-	selectClause, finalOK = expr.QueryClauseList[lastClauseIndex].(*ast.BLangSelectClause)
-	if !finalOK {
-		collectClause, finalOK = expr.QueryClauseList[lastClauseIndex].(*ast.BLangCollectClause)
-	}
-	if !finalOK {
-		t.semanticError("query expression requires a select or collect clause", expr.GetPosition())
-		return semtypes.SemType{}, expressionEffect{}, false
+	if clause, isSelect := expr.QueryClauseList[lastClauseIndex].(*ast.BLangSelectClause); isSelect {
+		selectClause = clause
+	} else {
+		collectClause = expr.QueryClauseList[lastClauseIndex].(*ast.BLangCollectClause)
 	}
 
-	q := newQueryResolution(expr)
-	collectionResult, ok := resolveActionOrExpression(t, chain, fromClause.Collection, semtypes.SemType{})
+	q := newQueryResolution(expr.QueryClauseList)
+	queryChain, fromCompletionErrorTy, ok := resolveQueryFromClause(t, chain, fromClause)
 	if !ok {
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
-	collectionTy := collectionResult.ty
 	// The initial collection is evaluated once, before the query's repeated region;
 	// every subsequent clause and terminal expression sees the query's captures.
-	chain = addCaptureGroup(sequentialChain(t, collectionResult.effect), expr.CaptureGroup())
-	elementTy, ok := resolveQueryCollectionElementType(t, collectionTy, fromClause.GetPosition())
-	if !ok {
-		return semtypes.SemType{}, expressionEffect{}, false
-	}
-
-	if fromClause.VariableDefinitionNode != nil {
-		varDef := fromClause.VariableDefinitionNode
-		if varDef.Var == nil {
-			t.unimplemented("only simple variable bindings are supported in from clause", fromClause.GetPosition())
-			return semtypes.SemType{}, expressionEffect{}, false
-		}
-
-		defaultMark := len(t.resolutionContext().defaults)
-		variableTy := elementTy
-		if !fromClause.IsDeclaredWithVarFlag && varDef.Var.TypeNode() != nil {
-			variableTy, chain, ok = resolveBType(t, chain, varDef.Var.TypeNode())
-			if !ok {
-				return semtypes.SemType{}, expressionEffect{}, false
-			}
-			if !semtypes.IsSubtype(t.typeContext(), elementTy, variableTy) {
-				t.semanticError("from clause variable type is incompatible with collection member type",
-					varDef.GetPosition())
-				return semtypes.SemType{}, expressionEffect{}, false
-			}
-		}
-
-		updateSymbolType(t, varDef.Var, variableTy)
-		if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) {
-			return semtypes.SemType{}, expressionEffect{}, false
-		}
-	}
-
-	queryChain, ok := resolveQueryIntermediateClauses(t, chain, q, lastClauseIndex)
+	queryChain = addCaptureGroup(queryChain, expr.CaptureGroup())
+	queryChain, intermediateCompletionErrorTy, ok := resolveQueryIntermediateClauses(t, queryChain, q, lastClauseIndex)
 	if !ok {
 		return semtypes.SemType{}, expressionEffect{}, false
 	}
@@ -5704,7 +5661,7 @@ func resolveQueryExpr(
 		if !ok {
 			return semtypes.SemType{}, expressionEffect{}, false
 		}
-		for _, variable := range queryVariablesBeforeClause(q.expr, lastClauseIndex) {
+		for _, variable := range queryVariablesBeforeClause(q.clauses, lastClauseIndex) {
 			if groupAggregatedSymbols[variable.symbol] {
 				continue
 			}
@@ -5743,29 +5700,141 @@ func resolveQueryExpr(
 			queryTy = semtypes.Union(queryTy, errorTy)
 		}
 	}
+	completionErrorTy := semtypes.Union(fromCompletionErrorTy, intermediateCompletionErrorTy)
+	if !semtypes.IsEmpty(t.typeContext(), completionErrorTy) {
+		queryTy = semtypes.Union(queryTy, completionErrorTy)
+	}
 	setNodeType(t, expr, queryTy)
 	return queryTy, defaultExpressionEffect(chain), true
 }
 
-func resolveQueryCollectionElementType(
+func resolveQueryAction(
+	t typeResolver,
+	chain *binding,
+	action *ast.BLangQueryAction,
+) (semtypes.SemType, expressionEffect, bool) {
+	fromClause := action.QueryClauseList[0].(*ast.BLangFromClause)
+
+	queryChain, fromCompletionErrorTy, ok := resolveQueryFromClause(t, chain, fromClause)
+	if !ok {
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	queryChain = addCaptureGroup(queryChain, action.CaptureGroup())
+	q := newQueryResolution(action.QueryClauseList)
+	q.frameSource = queryChain
+	queryChain, intermediateCompletionErrorTy, ok := resolveQueryIntermediateClauses(
+		t, queryChain, q, len(action.QueryClauseList),
+	)
+	if !ok {
+		return semtypes.SemType{}, expressionEffect{}, false
+	}
+	bodyEffect := resolveBlockStatements(t, queryChain, action.DoClause.Body.Stmts)
+	resultChain := chain
+	if !bodyEffect.nonCompletion {
+		// The body runs again for the next frame without evaluating anything before
+		// the last frame source, so an assignment that survives its normal completion
+		// would invalidate a narrowing made up to that point.
+		reportOutsideLoopAssignments(t, []*binding{bodyEffect.binding}, q.frameSource, "do block")
+		resultChain = mergeChains(t, chain, bodyEffect.binding, semtypes.Union)
+	}
+	completionErrorTy := semtypes.Union(fromCompletionErrorTy, intermediateCompletionErrorTy)
+	actionTy := semtypes.Union(semtypes.Nil, completionErrorTy)
+	setNodeType(t, action, actionTy)
+	return actionTy, expressionEffect{ifTrue: resultChain, ifFalse: resultChain}, true
+}
+
+// resolveQueryCollectionTypes returns the element type of a from or join
+// collection and the error type its iteration can complete with.
+func resolveQueryCollectionTypes(
 	t typeResolver,
 	collectionTy semtypes.SemType,
 	pos diagnostics.Location,
-) (semtypes.SemType, bool) {
+) (semtypes.SemType, semtypes.SemType, bool) {
+	ctx := t.typeContext()
 	switch {
-	case semtypes.IsSubtype(t.typeContext(), collectionTy, semtypes.List):
-		memberTypes := semtypes.ListAllMemberTypesInner(t.typeContext(), collectionTy)
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.String):
+		return semtypes.Char, semtypes.Never, true
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.XML):
+		return semtypes.XMLItemType(collectionTy), semtypes.Never, true
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.List):
+		memberTypes := semtypes.ListAllMemberTypesInner(ctx, collectionTy)
 		result := semtypes.Never
 		for _, each := range memberTypes.Types {
 			result = semtypes.Union(result, each)
 		}
-		return result, true
-	case semtypes.IsSubtype(t.typeContext(), collectionTy, semtypes.Mapping):
-		return semtypes.MappingMemberTypeInnerValProj(t.typeContext(), collectionTy, semtypes.String), true
-	default:
-		t.unimplemented("query from clause currently supports only list or map collections", pos)
-		return semtypes.SemType{}, false
+		return result, semtypes.Never, true
+	case semtypes.IsSubtype(ctx, collectionTy, semtypes.Mapping):
+		return semtypes.MappingMemberTypeInnerValProj(ctx, collectionTy, semtypes.String), semtypes.Never, true
+	case semtypes.IsSubtypeSimple(collectionTy, semtypes.Stream):
+		completionTy := semtypes.StreamCompletionType(ctx, collectionTy)
+		return semtypes.StreamValueType(ctx, collectionTy), semtypes.Intersect(completionTy, semtypes.Error), true
 	}
+	if elementTy, completionErrorTy, ok := resolveIterableObjectTypes(t, collectionTy); ok {
+		return elementTy, completionErrorTy, true
+	}
+	t.semanticError(fmt.Sprintf("'%s' is not an iterable collection", semtypes.ToString(ctx, collectionTy)), pos)
+	return semtypes.SemType{}, semtypes.SemType{}, false
+}
+
+func resolveIterableObjectTypes(t typeResolver, collectionTy semtypes.SemType) (semtypes.SemType, semtypes.SemType, bool) {
+	ctx := t.typeContext()
+	iterableTy, ok := common.IterableType(t.compilerContext())
+	if !ok || !semtypes.IsSubtype(ctx, collectionTy, iterableTy) {
+		return semtypes.SemType{}, semtypes.SemType{}, false
+	}
+	ld := semtypes.NewListDefinition()
+	emptyArgsTy := ld.Define(t.typeEnv(), nil, semtypes.ListMutability(semtypes.CellMutabilityNone))
+	iteratorFnTy := semtypes.ObjectMemberType(ctx, semtypes.StringConst("iterator"), collectionTy)
+	iteratorTy := semtypes.FunctionReturnType(ctx, iteratorFnTy, emptyArgsTy)
+	nextFnTy := semtypes.ObjectMemberType(ctx, semtypes.StringConst("next"), iteratorTy)
+	nextReturnTy := semtypes.FunctionReturnType(ctx, nextFnTy, emptyArgsTy)
+	valueRecordTy := semtypes.Diff(nextReturnTy, semtypes.Union(semtypes.Nil, semtypes.Error))
+	elementTy := semtypes.MappingMemberTypeInnerVal(ctx, valueRecordTy, semtypes.StringConst("value"))
+	return elementTy, semtypes.Intersect(nextReturnTy, semtypes.Error), true
+}
+
+// resolveQueryFromClause binds the from variable and returns the chain after
+// evaluating its collection and the iterator completion error type.
+func resolveQueryFromClause(
+	t typeResolver,
+	chain *binding,
+	clause *ast.BLangFromClause,
+) (*binding, semtypes.SemType, bool) {
+	collectionResult, ok := resolveActionOrExpression(t, chain, clause.Collection, semtypes.SemType{})
+	if !ok {
+		return chain, semtypes.SemType{}, false
+	}
+	chain = sequentialChain(t, collectionResult.effect)
+	elementTy, completionErrorTy, ok := resolveQueryCollectionTypes(t, collectionResult.ty, clause.GetPosition())
+	if !ok {
+		return chain, semtypes.SemType{}, false
+	}
+
+	varDef := clause.VariableDefinitionNode
+	if varDef == nil {
+		return chain, completionErrorTy, true
+	}
+	if varDef.Var == nil {
+		t.unimplemented("only simple variable bindings are supported in from clause", clause.GetPosition())
+		return chain, semtypes.SemType{}, false
+	}
+	defaultMark := len(t.resolutionContext().defaults)
+	variableTy := elementTy
+	if !clause.IsDeclaredWithVarFlag && varDef.Var.TypeNode() != nil {
+		variableTy, chain, ok = resolveBType(t, chain, varDef.Var.TypeNode())
+		if !ok {
+			return chain, semtypes.SemType{}, false
+		}
+		if !semtypes.IsSubtype(t.typeContext(), elementTy, variableTy) {
+			t.semanticError("from clause variable type is incompatible with collection member type", varDef.GetPosition())
+			return chain, semtypes.SemType{}, false
+		}
+	}
+	updateSymbolType(t, varDef.Var, variableTy)
+	if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) {
+		return chain, semtypes.SemType{}, false
+	}
+	return chain, completionErrorTy, true
 }
 
 func resolveForeachVariableType(t typeResolver, collection ast.BLangActionOrExpression, collectionTy semtypes.SemType) (semtypes.SemType, bool) {
@@ -5783,32 +5852,12 @@ func resolveForeachVariableType(t typeResolver, collection ast.BLangActionOrExpr
 	case semtypes.IsSubtype(ctx, collectionTy, semtypes.String):
 		return semtypes.Char, true
 	default:
-		iterableTy, ok := common.IterableType(t.compilerContext())
+		elementTy, _, ok := resolveIterableObjectTypes(t, collectionTy)
 		if !ok {
 			t.semanticError("foreach collection must be subtype of object:Iterable", collection.GetPosition())
 			return semtypes.SemType{}, false
 		}
-		if !semtypes.IsSubtype(ctx, collectionTy, iterableTy) {
-			t.semanticError("foreach collection must be subtype of object:Iterable", collection.GetPosition())
-			return semtypes.SemType{}, false
-		}
-		ld := semtypes.NewListDefinition()
-		emptyListTy := ld.Define(t.typeEnv(), nil,
-			semtypes.ListMutability(semtypes.CellMutabilityNone))
-		iteratorFnTy := semtypes.ObjectMemberType(ctx, semtypes.StringConst("iterator"), collectionTy)
-		if semtypes.IsZero(iteratorFnTy) || !semtypes.IsSubtype(ctx, iteratorFnTy, semtypes.Function) {
-			t.semanticError("foreach collection is not iterable", collection.GetPosition())
-			return semtypes.SemType{}, false
-		}
-		iteratorTy := semtypes.FunctionReturnType(ctx, iteratorFnTy, emptyListTy)
-		nextFnTy := semtypes.ObjectMemberType(ctx, semtypes.StringConst("next"), iteratorTy)
-		if semtypes.IsZero(nextFnTy) || !semtypes.IsSubtype(ctx, nextFnTy, semtypes.Function) {
-			t.semanticError("foreach iterator does not have a next method", collection.GetPosition())
-			return semtypes.SemType{}, false
-		}
-		nextReturnTy := semtypes.FunctionReturnType(ctx, nextFnTy, emptyListTy)
-		valueRecordTy := semtypes.Diff(semtypes.Diff(nextReturnTy, semtypes.Nil), semtypes.Error)
-		return semtypes.MappingMemberTypeInnerVal(ctx, valueRecordTy, semtypes.StringConst("value")), true
+		return elementTy, true
 	}
 }
 
@@ -5817,11 +5866,11 @@ type queryVariableInfo struct {
 	symbol model.SymbolRef
 }
 
-func queryVariablesBeforeClause(queryExpr *ast.BLangQueryExpr, endIndex int) []queryVariableInfo {
+func queryVariablesBeforeClause(queryClauses []ast.BLangNode, endIndex int) []queryVariableInfo {
 	var variables []queryVariableInfo
 	seen := make(map[model.SymbolRef]bool)
 	for i := range endIndex {
-		switch clause := queryExpr.QueryClauseList[i].(type) {
+		switch clause := queryClauses[i].(type) {
 		case *ast.BLangFromClause:
 			variables = appendQueryVariableInfo(variables, seen, clause.VariableDefinitionNode)
 		case *ast.BLangJoinClause:
@@ -5844,7 +5893,7 @@ func queryVariablesBeforeClause(queryExpr *ast.BLangQueryExpr, endIndex int) []q
 func queryGroupAggregatedSymbolsBeforeClause(t typeResolver, q *queryResolution, endIndex int) (map[model.SymbolRef]bool, bool) {
 	aggregated := make(map[model.SymbolRef]bool)
 	for i := range endIndex {
-		groupByClause, ok := q.expr.QueryClauseList[i].(*ast.BLangGroupByClause)
+		groupByClause, ok := q.clauses[i].(*ast.BLangGroupByClause)
 		if !ok {
 			continue
 		}
@@ -5853,7 +5902,7 @@ func queryGroupAggregatedSymbolsBeforeClause(t typeResolver, q *queryResolution,
 			t.internalError("group by clause has no non-grouping keys", groupByClause.GetPosition())
 			return nil, false
 		}
-		for _, variable := range queryVariablesBeforeClause(q.expr, i) {
+		for _, variable := range queryVariablesBeforeClause(q.clauses, i) {
 			if variable.name != "" && nonGroupingKeys.Contains(variable.name) {
 				aggregated[variable.symbol] = true
 			}
@@ -5964,7 +6013,7 @@ func resolveQueryGroupByClause(
 	clause *ast.BLangGroupByClause,
 	clauseIndex int,
 ) (*binding, bool) {
-	queryVariables := queryVariablesBeforeClause(q.expr, clauseIndex)
+	queryVariables := queryVariablesBeforeClause(q.clauses, clauseIndex)
 	nonGroupingKeys := &balCommon.OrderedSet[string]{}
 	for _, variable := range queryVariables {
 		if variable.name != "" && variable.name != "_" {
@@ -6014,28 +6063,44 @@ func resolveQueryGroupByClause(
 	return resultChain, true
 }
 
-func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryResolution, selectClauseIndex int) (*binding, bool) {
+func resolveQueryIntermediateClauses(
+	t typeResolver,
+	chain *binding,
+	q *queryResolution,
+	endClauseIndex int,
+) (*binding, semtypes.SemType, bool) {
 	currentChain := chain
-	for i := 1; i < selectClauseIndex; i++ {
-		switch clause := q.expr.QueryClauseList[i].(type) {
+	completionErrorTy := semtypes.Never
+	for i := 1; i < endClauseIndex; i++ {
+		switch clause := q.clauses[i].(type) {
+		case *ast.BLangFromClause:
+			var clauseCompletionErrorTy semtypes.SemType
+			var ok bool
+			currentChain, clauseCompletionErrorTy, ok = resolveQueryFromClause(t, currentChain, clause)
+			if !ok {
+				return currentChain, semtypes.SemType{}, false
+			}
+			completionErrorTy = semtypes.Union(completionErrorTy, clauseCompletionErrorTy)
+			q.frameSource = currentChain
 		case *ast.BLangJoinClause:
 			collectionResult, ok := resolveActionOrExpression(t, currentChain, clause.Collection, semtypes.SemType{})
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
-			collectionTy := collectionResult.ty
-			elementTy, ok := resolveQueryCollectionElementType(t, collectionTy, clause.GetPosition())
+			currentChain = sequentialChain(t, collectionResult.effect)
+			elementTy, clauseCompletionErrorTy, ok := resolveQueryCollectionTypes(t, collectionResult.ty, clause.GetPosition())
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
+			completionErrorTy = semtypes.Union(completionErrorTy, clauseCompletionErrorTy)
 			varDef := clause.VariableDefinitionNode
 			if varDef == nil || varDef.Var == nil {
 				t.unimplemented("only simple variable bindings are supported in join clause", clause.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			if clause.IsOuterJoinFlag && !clause.IsDeclaredWithVarFlag {
 				t.semanticError("outer join clause variable must be declared with var", clause.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			defaultMark := len(t.resolutionContext().defaults)
 			variableTy := elementTy
@@ -6045,55 +6110,56 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 			if !clause.IsDeclaredWithVarFlag && varDef.Var.TypeNode() != nil {
 				variableTy, currentChain, ok = resolveBType(t, currentChain, varDef.Var.TypeNode())
 				if !ok {
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 				if !semtypes.IsSubtype(t.typeContext(), elementTy, variableTy) {
 					t.semanticError("join clause variable type is incompatible with collection member type",
 						varDef.GetPosition())
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 			}
 			updateSymbolType(t, varDef.Var, variableTy)
 			if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 
 			if clause.OnClause.OnExpr == nil || clause.OnClause.EqualsExpr == nil {
 				t.semanticError("join clause requires an on clause", clause.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			lhsResult, ok := resolveActionOrExpression(t, currentChain, clause.OnClause.OnExpr, semtypes.SemType{})
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			lhsTy := lhsResult.ty
 			currentChain = sequentialChain(t, lhsResult.effect)
 			rhsResult, ok := resolveActionOrExpression(t, currentChain, clause.OnClause.EqualsExpr, semtypes.SemType{})
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			rhsTy := rhsResult.ty
 			currentChain = sequentialChain(t, rhsResult.effect)
 			if !semtypes.IsSubtype(t.typeContext(), lhsTy, rhsTy) {
 				t.semanticError(common.FormatIncompatibleTypeMessage(t.typeContext(), rhsTy, lhsTy), clause.OnClause.EqualsExpr.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
+			q.frameSource = currentChain
 		case *ast.BLangLetClause:
 			for i := range clause.LetVarDeclarations {
 				varDef := &clause.LetVarDeclarations[i]
 				if varDef.Var == nil {
 					t.unimplemented("only simple variable declarations are supported in let clause",
 						clause.GetPosition())
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 				if varDef.Var.Expr == nil {
 					t.semanticError("let clause variable declaration requires an initializer",
 						varDef.GetPosition())
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
-				initResult, ok := resolveActionOrExpression(t, currentChain, varDef.Var.Expr.(ast.BLangExpression), semtypes.SemType{})
+				initResult, ok := resolveActionOrExpression(t, currentChain, varDef.Var.Expr, semtypes.SemType{})
 				if !ok {
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 				initTy := initResult.ty
 				currentChain = sequentialChain(t, initResult.effect)
@@ -6102,46 +6168,47 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 				if !varDef.Var.GetIsDeclaredWithVar() && varDef.Var.TypeNode() != nil {
 					variableTy, currentChain, ok = resolveBType(t, currentChain, varDef.Var.TypeNode())
 					if !ok {
-						return nil, false
+						return currentChain, semtypes.SemType{}, false
 					}
 					if !semtypes.IsSubtype(t.typeContext(), initTy, variableTy) {
 						t.semanticError("let clause variable type is incompatible with initializer expression",
 							varDef.GetPosition())
-						return nil, false
+						return currentChain, semtypes.SemType{}, false
 					}
 				}
 				updateSymbolType(t, varDef.Var, variableTy)
 				if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 			}
 		case *ast.BLangWhereClause:
 			whereResult, ok := resolveActionOrExpression(t, currentChain, clause.Expression, semtypes.Boolean)
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			whereTy, effect := whereResult.ty, whereResult.effect
 			if !semtypes.IsSubtype(t.typeContext(), whereTy, semtypes.Boolean) {
 				t.semanticError("where clause expression must be boolean", clause.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			currentChain = effect.ifTrue
 		case *ast.BLangGroupByClause:
 			var ok bool
 			currentChain, ok = resolveQueryGroupByClause(t, currentChain, q, clause, i)
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
+			q.frameSource = currentChain
 		case *ast.BLangLimitClause:
 			limitResult, ok := resolveActionOrExpression(t, currentChain, clause.Expression, semtypes.Int)
 			if !ok {
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 			limitTy := limitResult.ty
 			currentChain = sequentialChain(t, limitResult.effect)
 			if !semtypes.IsSubtype(t.typeContext(), limitTy, semtypes.Int) {
 				t.semanticError("limit clause expression must be int", clause.GetPosition())
-				return nil, false
+				return currentChain, semtypes.SemType{}, false
 			}
 		case *ast.BLangOrderByClause:
 			orderedTy := semtypes.CreateOrdered(t.typeContext())
@@ -6149,22 +6216,23 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 				orderKey := &clause.OrderByKeyList[j]
 				keyResult, ok := resolveActionOrExpression(t, currentChain, orderKey.Expression, semtypes.SemType{})
 				if !ok {
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 				keyTy := keyResult.ty
 				currentChain = sequentialChain(t, keyResult.effect)
 				if !semtypes.IsSubtype(t.typeContext(), keyTy, orderedTy) ||
 					!semtypes.Comparable(t.typeContext(), keyTy, keyTy) {
 					t.semanticError("order by key expression must have an ordered type", orderKey.GetPosition())
-					return nil, false
+					return currentChain, semtypes.SemType{}, false
 				}
 			}
+			q.frameSource = currentChain
 		default:
-			t.unimplemented("only join + let + where + group by + order by + limit clauses are supported as intermediate query clauses", clause.GetPosition())
-			return nil, false
+			t.unimplemented("only from + join + let + where + group by + order by + limit clauses are supported as intermediate query clauses", clause.GetPosition())
+			return currentChain, semtypes.SemType{}, false
 		}
 	}
-	return currentChain, true
+	return currentChain, completionErrorTy, true
 }
 
 func resolveSimpleVarRef(t typeResolver, chain *binding, expr *ast.BLangVarRef) (expressionResult, bool) {

@@ -87,6 +87,8 @@ func walkExpressionInner(cx *functionContext, node ast.BLangActionOrExpression) 
 		return walkArrowFunction(cx, expr)
 	case *ast.BLangQueryExpr:
 		return walkQueryExpr(cx, expr)
+	case *ast.BLangQueryAction:
+		return walkQueryAction(cx, expr)
 	case *ast.BLangTypedescExpr:
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	case *ast.BLangLiteral:

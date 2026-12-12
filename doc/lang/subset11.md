@@ -64,6 +64,10 @@
 - [Client resource access action](https://ballerina.io/spec/lang/master/#client-resource-access-action)
 - [Start action](https://ballerina.io/spec/lang/master/#start-action)
 - [Wait action](https://ballerina.io/spec/lang/master/#wait-action)
+- [Query action](https://ballerina.io/spec/lang/master/#query-action)
+  - Supports `from`, `where`, `let`, `join` (including outer join), `order by`, `group by`, `limit` and `do` clauses
+  - Supports list, map, string, XML, stream and iterable-object collections with simple variable bindings
+  - Actions are not supported in `join` collections
 - [Error constructor](https://ballerina.io/spec/lang/master/#error-constructor-expr)
   - Detail fields that are not given as named arguments take the default values of the detail record type, with the following restrictions:
     - When the contextually expected type is a union of error types, named arguments are not used to select a member, so defaults are applied only when the detail type has a single mapping alternative.
@@ -116,6 +120,8 @@
   - Supports `from`, `where`, `let`, `join` (including outer join), `order by`, `limit`, `on conflict` and `select` clauses
   - Supports `group by` and `collect` clauses
   - Supports `list` and `map` as `query-constructor-type`
+  - Supports list, map, string, XML, stream and iterable-object collections, including multiple `from` clauses
+  - In a [`query-action-or-expr`](https://ballerina.io/spec/lang/master/#query-action-or-expr), actions are not supported in `join` collections or `collect` clauses
 
 ## Operators
 
@@ -144,8 +150,6 @@ These are intentional departures from the [language specification](https://balle
   - If exactly one member does, that member is selected as the contextually expected type.
   - The following argument expressions are currently unsupported when the applicable contextually expected type is a union of class types:
     - Calls to dependently-typed functions, including nested calls
-    - Query expressions with multiple `from` clauses
-    - Query expressions over collections other than lists or mappings
     - Optional XML attribute access
     - Calls with named arguments when the callee's parameter signature is unavailable
     - Anonymous functions containing client resource access actions with non-atomic receivers or ambiguous dispatch
@@ -154,6 +158,7 @@ These are intentional departures from the [language specification](https://balle
 ## Deviations from jBallerina
 
 - Implicit `new` expressions reject an applicable contextually expected type containing both `stream` and `object` subtypes; jBallerina can select an applicable class from such a type.
+- Implicit `new` expressions select a class from a union of class types when an argument is a query expression over a string or a stream; jBallerina rejects these with `cannot infer type of the object`.
 - A [lock statement](https://ballerina.io/spec/lang/master/#lock-stmt) must have exactly one restricted variable (spec allows for none).
 
 # Subset restrictions

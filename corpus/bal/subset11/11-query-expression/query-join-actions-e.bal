@@ -13,17 +13,20 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
-type A record {|
-    int[] v;
-|};
 
-type B record {|
-    string[] v;
-|};
+client class NumberSource {
+    remote function values() returns int[] {
+        return [1, 2];
+    }
+}
 
 public function main() {
-    int[] arr = [1, 2];
-    stream<int> s = arr.toStream();
-    A|B r = {v: from int x in s select x}; // @error query from clause currently supports only list or map collections
-    var _ = r;
+    NumberSource numbers = new;
+    int[] _ = from var left in [1, 2]
+        join var right in numbers->values() on left equals right // @error
+        select left;
+
+    from var left in [1, 2]
+        join var right in (numbers->values()) on left equals right // @error
+        do {};
 }

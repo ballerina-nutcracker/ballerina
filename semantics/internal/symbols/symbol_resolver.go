@@ -2572,7 +2572,14 @@ func resolveQueryClause(r *blockSymbolResolver, clause ast.BLangNode) bool {
 	case ast.BLangBadNode:
 		return false
 	case *ast.BLangFromClause:
-		return resolveInputClause(r, &n.BLangInputClause)
+		ok := true
+		if n.Collection != nil {
+			ok = resolveExpr(r, n.Collection) && ok
+		}
+		if n.VariableDefinitionNode != nil {
+			ok = resolveVariableDef(r, n.VariableDefinitionNode) && ok
+		}
+		return ok
 	case *ast.BLangJoinClause:
 		ok := true
 		if n.Collection != nil {
@@ -2647,17 +2654,6 @@ func resolveQueryClause(r *blockSymbolResolver, clause ast.BLangNode) bool {
 	}
 }
 
-func resolveInputClause(r *blockSymbolResolver, n *ast.BLangInputClause) bool {
-	ok := true
-	if n.Collection != nil {
-		ok = resolveExpr(r, n.Collection) && ok
-	}
-	if n.VariableDefinitionNode != nil {
-		ok = resolveVariableDef(r, n.VariableDefinitionNode) && ok
-	}
-	return ok
-}
-
 func resolveOptionalExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 	if expr == nil {
 		return true
@@ -2685,7 +2681,11 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 		ok = resolveOptionalExpr(r, n.ThenExpr) && ok
 		return resolveOptionalExpr(r, n.ElseExpr) && ok
 	case *ast.BLangQueryExpr:
-		return resolveQueryExpr(r, n)
+		_, ok := resolveQuery(r, n, n.QueryClauseList)
+		return ok
+	case *ast.BLangQueryAction:
+		queryResolver, ok := resolveQuery(r, n, n.QueryClauseList)
+		return resolveBlockStmt(queryResolver, n.DoClause.Body) && ok
 	case *ast.BLangUnaryExpr:
 		return resolveOptionalExpr(r, n.Expr)
 	case *ast.BLangNilConditionalExpr:
@@ -2795,29 +2795,74 @@ func resolveExpr(r symbolResolver, expr ast.BLangActionOrExpression) bool {
 	panic("unreachable: unhandled expression in symbol resolution") //nolint:forbidigo // Every supported and rejected expression variant is handled above.
 }
 
-// resolveQueryExpr resolves a query expression so that only the initial
-// collection is outside the query's repeated region. Every subsequent clause and
-// terminal expression accumulates into the query's capture group.
-func resolveQueryExpr(r symbolResolver, n *ast.BLangQueryExpr) bool {
-	onceEvaluated := newBlockSymbolResolverWithBlockScope(r, n)
-	clauses := n.QueryClauseList
-	ok := true
-	var from *ast.BLangFromClause
-	if len(clauses) > 0 {
-		if first, isFrom := clauses[0].(*ast.BLangFromClause); isFrom && first.Collection != nil {
-			from = first
-			clauses = clauses[1:]
-			ok = resolveExpr(onceEvaluated, from.Collection) && ok
+// resolveQuery resolves a query pipeline so that the initial collection, join
+// collections and limit expressions are outside the query's repeated region.
+func resolveQuery(r symbolResolver, owner ast.CaptureGroupOwner, clauses []ast.BLangNode) (*blockSymbolResolver, bool) {
+	onceEvaluated := newBlockSymbolResolverWithBlockScope(r, owner)
+	from := clauses[0].(*ast.BLangFromClause)
+	ok := resolveExpr(onceEvaluated, from.Collection)
+	repeated := newAccumBlockResolver(onceEvaluated, owner)
+	ok = resolveVariableDef(repeated, from.VariableDefinitionNode) && ok
+	for _, clause := range clauses[1:] {
+		switch clause := clause.(type) {
+		case *ast.BLangJoinClause:
+			var clauseOK bool
+			repeated, clauseOK = resolveQueryJoinClause(onceEvaluated, repeated, owner, clause)
+			ok = clauseOK && ok
+		case *ast.BLangLimitClause:
+			ok = resolveOptionalExpr(onceEvaluated, clause.Expression) && ok
+		default:
+			ok = resolveQueryClause(repeated, clause) && ok
 		}
 	}
-	repeated := newAccumBlockResolver(onceEvaluated, n)
-	if from != nil && from.VariableDefinitionNode != nil {
-		ok = resolveVariableDef(repeated, from.VariableDefinitionNode) && ok
+	return repeated, ok
+}
+
+func resolveQueryJoinClause(
+	onceEvaluated *blockSymbolResolver,
+	left *blockSymbolResolver,
+	owner ast.CaptureGroupOwner,
+	clause *ast.BLangJoinClause,
+) (*blockSymbolResolver, bool) {
+	ok := resolveExpr(onceEvaluated, clause.Collection)
+	ok = resolveExpr(left, clause.OnClause.OnExpr) && ok
+
+	right := newAccumBlockResolver(onceEvaluated, owner)
+	variableDef := clause.VariableDefinitionNode
+	name := variableDef.Var.Name.GetValue()
+	if isShadowedWithin(left, onceEvaluated, name) {
+		left.GetCtx().SemanticError("Variable already defined: "+name, variableDef.GetPosition())
+		ok = false
 	}
-	for _, clause := range clauses {
-		ok = resolveQueryClause(repeated, clause) && ok
+	ok = resolveVariableDef(right, variableDef) && ok
+	ok = resolveExpr(right, clause.OnClause.EqualsExpr) && ok
+
+	return &blockSymbolResolver{
+		parent:          left,
+		scope:           &model.BlockScope{Parent: left.scope, Main: right.scope.MainSpace()},
+		node:            clause,
+		captureAnalyzer: right.captureAnalyzer,
+		inFunction:      right.inFunction,
+	}, ok
+}
+
+// isShadowedWithin reports whether name is declared between resolver and outer,
+// excluding outer itself.
+func isShadowedWithin(resolver *blockSymbolResolver, outer symbolResolver, name string) bool {
+	if name == string(model.IGNORE) {
+		return false
 	}
-	return ok
+	for current := resolver; current != nil && symbolResolver(current) != outer; {
+		if _, ok := current.scope.MainSpace().GetSymbol(name); ok {
+			return true
+		}
+		next, ok := current.parent.(*blockSymbolResolver)
+		if !ok {
+			return false
+		}
+		current = next
+	}
+	return false
 }
 
 func resolveMappingConstructorExpr(r symbolResolver, n *ast.BLangMappingConstructorExpr) bool {

@@ -25,7 +25,7 @@ function actions() {
     any f = client->get(; // @error
     any g = client->/path.get(; // @error
     any h = (start foo(); // @error
-    from int x in [1] do {}; // @error
+    from int x in [1] do {};
 }
 -- ast --
 (compilation-unit (position 1:1 1:1)
@@ -74,7 +74,15 @@ function actions() {
           (start-action (position 26:14 26:25)
             (invocation (position 26:20 26:25) foo ())))))
       (expression-stmt (position 27:1 28:1)
-        (bad-expr-or-action query-action (position 27:1 27:28) (tokens ("from" 27:5 27:9) ("int" 27:10 27:13) ("in" 27:16 27:18) ("[" 27:19 27:20) ("]" 27:21 27:22) ("do" 27:23 27:25) ("{" 27:26 27:27) ("}" 27:27 27:28)))))))
+        (query-action (position 27:1 27:28)
+          (from-clause (position 27:1 27:23)
+            (var-def (position 27:10 27:16)
+              (variable (position 27:10 27:16) x (type
+                (value-type (position 27:10 27:14) int))))
+            (list-constructor-expr (position 27:19 27:23)
+              (literal (position 27:20 27:21) 1)))
+          (do-clause (position 27:26 27:28)
+            (block-stmt (position 27:26 27:28))))))))
 -- stderr --
 error[SYNTAX_ERROR]: missing close paren token
   --> bad-action-kinds-e.bal:18:23
@@ -123,12 +131,6 @@ fatal[UNIMPLEMENTED_ERROR]: transformCommitAction unimplemented
    |
 22 |     any e = commit; // @error
    |             ^^^^^^
-
-fatal[UNIMPLEMENTED_ERROR]: transformQueryAction unimplemented
-  --> bad-action-kinds-e.bal:27:1
-   |
-27 |     from int x in [1] do {}; // @error
-   |     ^^^^^^^^^^^^^^^^^^^^^^^
 
 fatal[UNIMPLEMENTED_ERROR]: worker flush is not supported
   --> bad-action-kinds-e.bal:21:13

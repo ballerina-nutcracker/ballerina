@@ -31,21 +31,19 @@ func validateQueryExpr(cx scope.Context, e *ast.BLangQueryExpr, expected semtype
 		cx.InternalErr("query expression shape should have been validated during type resolution", e.GetPosition())
 		return scope.NoFacts, false
 	}
-	// The leading from clause's collection and the expressions of limit and
-	// collect clauses are evaluated once per query. Every other clause
-	// expression is evaluated once per frame; this includes a join clause's
-	// collection, which is evaluated once per input frame when lowered.
+	// The leading from and join collections, and the expressions of limit and
+	// collect clauses, are evaluated once per query. Other clause expressions
+	// are evaluated once per frame.
 	repeatedCx := scope.NewRepeatedRegion(cx)
 	for i, clause := range e.QueryClauseList {
 		clauseCx := repeatedCx
-		switch clause.(type) {
-		case *ast.BLangLimitClause, *ast.BLangCollectClause:
+		if isQueryOnceClause(clause) {
 			clauseCx = cx
 		}
 		if i == 0 {
 			clauseCx = cx
 		}
-		if !dispatchQueryClause(clauseCx, e, clause, expected) {
+		if !dispatchQueryClause(clauseCx, cx, e, clause, expected) {
 			return scope.NoFacts, false
 		}
 	}
@@ -56,12 +54,59 @@ func validateQueryExpr(cx scope.Context, e *ast.BLangQueryExpr, expected semtype
 	return f, true
 }
 
-func dispatchQueryClause(cx scope.Context, query *ast.BLangQueryExpr, clause ast.BLangNode, expected semtypes.SemType) bool {
+func validateQueryAction(cx scope.Context, action *ast.BLangQueryAction, expected semtypes.SemType) (scope.Facts, bool) {
+	repeatedCx := scope.NewRepeatedRegion(cx)
+	for i, clause := range action.QueryClauseList {
+		clauseCx := repeatedCx
+		if i == 0 || isQueryOnceClause(clause) {
+			clauseCx = cx
+		}
+		if !dispatchQueryActionClause(clauseCx, cx, clause) {
+			return scope.NoFacts, false
+		}
+	}
+	validateBlock(repeatedCx, action.DoClause.Body.Stmts)
+	facts := scope.FactsOfType(cx, action)
+	return facts, validateResolvedType(cx, action, expected)
+}
+
+func isQueryOnceClause(clause ast.BLangNode) bool {
+	switch clause.(type) {
+	case *ast.BLangLimitClause, *ast.BLangCollectClause:
+		return true
+	default:
+		return false
+	}
+}
+
+func dispatchQueryActionClause(cx, onceCx scope.Context, clause ast.BLangNode) bool {
 	switch clause := clause.(type) {
 	case *ast.BLangFromClause:
 		return validateFromClause(cx, clause)
 	case *ast.BLangJoinClause:
-		return validateJoinClause(cx, clause)
+		return validateJoinClause(cx, onceCx, clause)
+	case *ast.BLangLetClause:
+		return validateLetClause(cx, clause)
+	case *ast.BLangWhereClause:
+		return validateWhereClause(cx, clause)
+	case *ast.BLangLimitClause:
+		return validateLimitClause(cx, clause)
+	case *ast.BLangGroupByClause:
+		return validateGroupByClause(cx, clause)
+	case *ast.BLangOrderByClause:
+		return validateOrderByClause(cx, clause)
+	default:
+		cx.InternalErr("query action shape should have been validated during type resolution", clause.GetPosition())
+		return false
+	}
+}
+
+func dispatchQueryClause(cx, onceCx scope.Context, query *ast.BLangQueryExpr, clause ast.BLangNode, expected semtypes.SemType) bool {
+	switch clause := clause.(type) {
+	case *ast.BLangFromClause:
+		return validateFromClause(cx, clause)
+	case *ast.BLangJoinClause:
+		return validateJoinClause(cx, onceCx, clause)
 	case *ast.BLangLetClause:
 		return validateLetClause(cx, clause)
 	case *ast.BLangWhereClause:
@@ -91,8 +136,8 @@ func validateFromClause(cx scope.Context, clause *ast.BLangFromClause) bool {
 	return validateVariableDef(cx, scope.DefineQueryLocal(cx, clause.VariableDefinitionNode))
 }
 
-func validateJoinClause(cx scope.Context, clause *ast.BLangJoinClause) bool {
-	if _, ok := validateActionOrExpr(cx, clause.Collection, semtypes.SemType{}); !ok {
+func validateJoinClause(cx, onceCx scope.Context, clause *ast.BLangJoinClause) bool {
+	if _, ok := validateActionOrExpr(onceCx, clause.Collection, semtypes.SemType{}); !ok {
 		return false
 	}
 	if !validateVariableDef(cx, scope.DefineQueryLocal(cx, clause.VariableDefinitionNode)) {

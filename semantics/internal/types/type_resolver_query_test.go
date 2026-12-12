@@ -34,41 +34,19 @@ type unsupportedBType struct {
 var queryTestPos = diagnostics.NewBuiltinLocation()
 
 func TestResolveQueryExprErrorCases(t *testing.T) {
+	t.Parallel()
 	testCases := []struct {
 		name    string
 		query   *ast.BLangQueryExpr
 		diagSub string
 	}{
 		{
-			name: "missing select clause list",
-			query: newQueryExpr(
-				newFromClause(newIntListLiteral(1), nil, true),
-			),
-			diagSub: "query expression requires from and select clauses",
-		},
-		{
-			name: "must start with from clause",
-			query: newQueryExpr(
-				newSelectClause(newIntLiteral(1)),
-				newSelectClause(newIntLiteral(2)),
-			),
-			diagSub: "query expression must start with a from clause",
-		},
-		{
-			name: "requires select clause",
-			query: newQueryExpr(
-				newFromClause(newIntListLiteral(1), nil, true),
-				newWhereClause(newIntLiteral(1)),
-			),
-			diagSub: "query expression requires a select or collect clause",
-		},
-		{
 			name: "from collection is not a list",
 			query: newQueryExpr(
 				newFromClause(newIntLiteral(42), nil, true),
 				newSelectClause(newIntLiteral(1)),
 			),
-			diagSub: "query from clause currently supports only list or map collections",
+			diagSub: "is not an iterable collection",
 		},
 		{
 			name: "from binding variable is nil",
@@ -98,6 +76,7 @@ func TestResolveQueryExprErrorCases(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
 			resolver, cx := newTestQueryResolver()
 			_, _, ok := resolveQueryExpr(resolver, nil, testCase.query, semtypes.SemType{})
 			if ok {
@@ -202,7 +181,7 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 				false,
 				newOnClause(newIntLiteral(1), newIntLiteral(1)),
 			),
-			diagSub: "query from clause currently supports only list or map collections",
+			diagSub: "is not an iterable collection",
 		},
 		{
 			name: "outer join without var",
@@ -240,7 +219,7 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 		{
 			name:    "unsupported intermediate clause",
 			clause:  newCollectClause(),
-			diagSub: "only join + let + where + group by + order by + limit clauses are supported as intermediate query clauses",
+			diagSub: "only from + join + let + where + group by + order by + limit clauses are supported as intermediate query clauses",
 		},
 	}
 
@@ -253,7 +232,9 @@ func TestResolveQueryIntermediateClauseErrorCases(t *testing.T) {
 				newSelectClause(newIntLiteral(1)),
 			)
 			resolver, cx := newTestQueryResolver()
-			_, ok := resolveQueryIntermediateClauses(resolver, nil, newQueryResolution(query), len(query.QueryClauseList)-1)
+			_, _, ok := resolveQueryIntermediateClauses(
+				resolver, nil, newQueryResolution(query.QueryClauseList), len(query.QueryClauseList)-1,
+			)
 			if ok {
 				t.Fatalf("expected resolveQueryIntermediateClauses to fail")
 			}
@@ -685,6 +666,7 @@ func TestResolveQueryExprMapConstructTypeOnConflictNil(t *testing.T) {
 }
 
 func TestResolveQueryExprMapConstructTypeOnConflictError(t *testing.T) {
+	t.Parallel()
 	resolver, cx := newTestQueryResolver()
 	query := newQueryExpr(
 		newFromClause(newIntListLiteral(1), nil, true),

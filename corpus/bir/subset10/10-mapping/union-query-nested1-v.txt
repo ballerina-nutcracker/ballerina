@@ -7,27 +7,27 @@ main() -> nil{
     %4 = newArray [int...][%3]{%1, %2}
     arr = %4;
     %6 = ConstantLoad v
-    $desugar$0 = arr;
-    %8 = length($desugar$0) -> bb1;
+    %7 = ConstantLoad 0
+    %8 = newArray list[%7]{}
+    $desugar$0 = %8;
+    $desugar$1 = arr;
+    %12 = length($desugar$1) -> bb1;
   }
   bb1 {
-    $desugar$1 = %8;
-    %10 = ConstantLoad 0
-    %11 = newArray list[%10]{}
-    $desugar$2 = %11;
+    $desugar$2 = %12;
     %14 = ConstantLoad 0
     $desugar$3 = %14;
     GOTO bb2;
   }
   bb2 {
     %17 = $desugar$3;
-    %18 = $desugar$1;
+    %18 = $desugar$2;
     %16 = < %17 %18;
     %16 ? bb3 : bb4;
   }
   bb3 {
     PushScopeFrame 12
-    %0 = (1, $desugar$0)[(1, $desugar$3)];
+    %0 = (1, $desugar$1)[(1, $desugar$3)];
     (1, x) = %0;
     %1 = ConstantLoad id
     %3 = (1, x);
@@ -35,12 +35,12 @@ main() -> nil{
     %5 = %4;
     %2 = * %3 %5;
     %6 = newMap {| id: int, never... |}{%1=%2}
-    %7 = push((1, $desugar$2),%6) -> bb5;
+    %7 = push((1, $desugar$0),%6) -> bb5;
   }
   bb4 {
     %19 = ConstantLoad m
     %20 = ConstantLoad 1
-    %21 = newMap {| m: int, v: [{| id: int, never... |}...], never... |}{%6=$desugar$2, %19=%20}
+    %21 = newMap {| m: int, v: [{| id: int, never... |}...], never... |}{%6=$desugar$0, %19=%20}
     r = %21;
     %23 = println(r) -> bb6;
   }
@@ -61,37 +61,37 @@ main() -> nil{
   bb7 {
     %27 = ConstantLoad inner
     %28 = ConstantLoad xs
-    $desugar$4 = arr;
-    %30 = length($desugar$4) -> bb8;
+    %29 = ConstantLoad 0
+    %30 = newArray list[%29]{}
+    $desugar$4 = %30;
+    $desugar$5 = arr;
+    %34 = length($desugar$5) -> bb8;
   }
   bb8 {
-    $desugar$5 = %30;
-    %32 = ConstantLoad 0
-    %33 = newArray list[%32]{}
-    $desugar$6 = %33;
+    $desugar$6 = %34;
     %36 = ConstantLoad 0
     $desugar$7 = %36;
     GOTO bb9;
   }
   bb9 {
     %39 = $desugar$7;
-    %40 = $desugar$5;
+    %40 = $desugar$6;
     %38 = < %39 %40;
     %38 ? bb10 : bb11;
   }
   bb10 {
     PushScopeFrame 11
-    %0 = (1, $desugar$4)[(1, $desugar$7)];
+    %0 = (1, $desugar$5)[(1, $desugar$7)];
     (1, x) = %0;
     %2 = (1, x);
     %3 = ConstantLoad 1
     %4 = %3;
     %1 = + %2 %4;
     %5 = %1;
-    %6 = push((1, $desugar$6),%5) -> bb12;
+    %6 = push((1, $desugar$4),%5) -> bb12;
   }
   bb11 {
-    %41 = newMap {| xs: [int...], never... |}{%28=$desugar$6}
+    %41 = newMap {| xs: [int...], never... |}{%28=$desugar$4}
     %42 = ConstantLoad m
     %43 = ConstantLoad 1
     %44 = newMap {| inner: {| xs: [int...], never... |}|{| xs: [string...], never... |}, m: int, never... |}{%27=%41, %42=%43}
