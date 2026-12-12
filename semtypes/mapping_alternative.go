@@ -16,8 +16,6 @@
 
 package semtypes
 
-import "slices"
-
 type MappingFieldInfo struct {
 	Name string
 	Type SemType
@@ -93,68 +91,4 @@ func intersectMappingAtoms(env Env, atoms []*MappingAtomicType) (SemType, *Mappi
 	typeAtom := env.mappingAtom(atom)
 	ty := createBasicSemType(btMapping, bddAtom(typeAtom))
 	return ty, atom, true
-}
-
-// MappingAlternativeAllowsFields checks if a given mapping alternative can be used to construct a mapping value using given fields and default fields.
-// NOTE: default fields are not part of the semtype so we allow them to be injected from outside.
-func MappingAlternativeAllowsFields(cx Context, alt MappingAlternative, fields []MappingFieldInfo, defaultableFields func(*MappingAtomicType) []string) bool {
-	pos := alt.pos
-	if pos != nil {
-		if len(pos.names) == 0 {
-			// map<T>
-			expectedTy := CellInnerVal(pos.rest)
-			for _, each := range fields {
-				fieldTy := each.Type
-				if !IsSubtype(cx, fieldTy, expectedTy) {
-					return false
-				}
-			}
-		} else {
-			// For each named field check if we have a matching field in the fields
-			// 	if so check that given field is a subtype
-			// 		(NOTE: according to spec this is not required but we use this to further narrow the alternatives; jBallerina also do this)
-			// 	else check field is optional or we have a default
-			// For all fields that is not matched against a named field check that it can match the rest
-			matchedWithNamed := make([]bool, len(fields))
-			hasDefaults := defaultableFields(pos)
-			for i, name := range pos.names {
-				matched := false
-				for j, f := range fields {
-					if f.Name != name {
-						continue
-					}
-					matchedWithNamed[j] = true
-					expectedType := CellInnerVal(pos.types[i])
-					if !IsSubtype(cx, f.Type, expectedType) {
-						return false
-					}
-					matched = true
-					break
-				}
-				if matched {
-					continue
-				}
-				if !slices.Contains(hasDefaults, name) && !isOptionalCell(cx, pos.types[i]) {
-					return false
-				}
-			}
-			expectedTy := CellInnerVal(pos.rest)
-			for i, matched := range matchedWithNamed {
-				if matched {
-					continue
-				}
-				if IsNever(expectedTy) {
-					return false
-				}
-				ty := fields[i].Type
-				if !IsSubtype(cx, ty, expectedTy) {
-					return false
-				}
-			}
-		}
-	}
-	if len(alt.neg) != 0 {
-		panic("unexpected negative atom in mapping alternative")
-	}
-	return true
 }

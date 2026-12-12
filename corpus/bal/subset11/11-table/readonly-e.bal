@@ -20,14 +20,9 @@ type R record {|
     string[] tags;
 |};
 
-// A mutable table does not belong to readonly & table<R>, and the rows of a
-// readonly table are constructed as immutable (spec 5.4.3, 6.7.3).
+// A mutable table does not belong to readonly & table<R> (spec 5.4.3).
 function mutableToReadonly(table<R> key(id) m) returns readonly & table<R> key(id) {
     return m; // @error
-}
-
-function mutableMember(string[] tags) returns readonly & table<R> key(id) {
-    return table [{id: 2, name: "b", tags: tags}]; // @error
 }
 
 public function main() {

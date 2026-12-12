@@ -67,8 +67,6 @@ type typeResolver interface {
 	expectedReturnType() semtypes.SemType
 	parent() typeResolver
 	typeEnv() semtypes.Env
-	// isEphemeral reports whether the resolver runs inside a candidate trial.
-	isEphemeral() bool
 
 	// Reads and writes of resolver-owned values. Package resolvers read and write the AST, symbols and the
 	// compiler context; function and loop resolvers forward to their parent; a trial keeps writes in its own
@@ -347,7 +345,6 @@ func (t *packageTypeResolver) parent() typeResolver                 { return nil
 func (t *packageTypeResolver) traceSpan() context.TraceSpan         { return t.span }
 func (t *packageTypeResolver) setTraceSpan(span context.TraceSpan)  { t.span = span }
 func (t *packageTypeResolver) typeEnv() semtypes.Env                { return t.ctx.GetTypeEnv() }
-func (t *packageTypeResolver) isEphemeral() bool                    { return false }
 func (t *packageTypeResolver) opaqueContext() *opaque.Context {
 	if t.opaqueCtx == nil {
 		t.opaqueCtx = opaque.NewContext(t.tyCtx)
@@ -542,7 +539,6 @@ func (f *functionTypeResolver) traceSpan() context.TraceSpan {
 	return f.span
 }
 func (f *functionTypeResolver) typeEnv() semtypes.Env { return f.parentResolver.typeEnv() }
-func (f *functionTypeResolver) isEphemeral() bool     { return f.parentResolver.isEphemeral() }
 func (f *functionTypeResolver) opaqueContext() *opaque.Context {
 	if f.opaqueCtx == nil {
 		f.opaqueCtx = opaque.NewContext(f.tyCtx)
@@ -5104,16 +5100,10 @@ func finishMappingConstructor(t typeResolver, chain *binding, e *ast.BLangMappin
 		return expressionResult{}, false
 	}
 	if hasMappingSpreadMember(members) {
-		// What a spread can supply is known only here, so the constructor is checked against the candidate both
-		// inside and outside a trial.
 		if !checkMappingConstructorSpreads(t, e, members, candidate.atom) {
 			return expressionResult{}, false
 		}
-	} else if t.isEphemeral() && !semtypes.MappingAlternativeAllowsFields(t.typeContext(), candidate.alt, mappingMemberFieldInfos(members), func(atom *semtypes.MappingAtomicType) []string {
-		// Inside a trial the constructor must fit the candidate, so that an outer trial can tell candidates apart by an
-		// inner constructor. Outside a trial a misfit is reported by semantic analysis at the field.
-		return defaultableMappingFields(t, atom)
-	}) {
+	} else if !checkMappingConstructorSpecificFields(t, e, members, candidate.atom) {
 		return expressionResult{}, false
 	}
 	var fieldDefaults []model.FieldDefault
@@ -5183,9 +5173,49 @@ func resolveMappingConstructorFields(t typeResolver, chain *binding, e *ast.BLan
 			continue
 		}
 		resolveMappingKey(t, kv, result.ty)
-		members = append(members, mappingConstructorMember{pos: kv.GetPosition(), name: keyName, ty: result.ty})
+		members = append(members, mappingConstructorMember{pos: kv.ValueExpr.GetPosition(), keyPos: kv.Key.GetPosition(), name: keyName, ty: result.ty})
 	}
 	return members, chain, true
+}
+
+// checkMappingConstructorSpecificFields reports whether members, all specific fields, fit target. It reports the first member
+// that does not fit, else the first required field without a default that no member gives, at the constructor. A
+// repeated key must fit target's rest type.
+func checkMappingConstructorSpecificFields(t typeResolver, e *ast.BLangMappingConstructorExpr, members []mappingConstructorMember,
+	target *semtypes.MappingAtomicType) bool {
+	tc := t.typeContext()
+	names := target.FieldNames()
+	given := make(map[string]bool, len(members))
+	for _, member := range members {
+		repeated := given[member.name]
+		given[member.name] = true
+		expected := target.FieldInnerVal(member.name)
+		if repeated {
+			expected = target.Rest()
+		}
+		allowed := !semtypes.IsNever(expected) || !repeated && slices.Contains(names, member.name)
+		fits := semtypes.IsSubtype(tc, member.ty, expected)
+		if fits && allowed {
+			continue
+		}
+		switch {
+		case repeated:
+			t.semanticError(fmt.Sprintf("duplicate key '%s' in mapping constructor", member.name), member.keyPos)
+		case !fits:
+			t.semanticError(common.FormatIncompatibleTypeMessage(tc, expected, member.ty), member.pos)
+		default:
+			t.semanticError(fmt.Sprintf("field '%s' is not allowed by the inherent type of the mapping constructor", member.name), member.pos)
+		}
+		return false
+	}
+	defaults := defaultableMappingFields(t, target)
+	for _, name := range names {
+		if !given[name] && !target.IsOptional(tc, name) && !slices.Contains(defaults, name) {
+			t.semanticError(fmt.Sprintf("missing non-defaultable required record field '%s'", name), e.GetPosition())
+			return false
+		}
+	}
+	return true
 }
 
 // resolveMemberValue resolves a constructor member that has no contextually expected type.
@@ -5273,7 +5303,7 @@ func resolveMappingConstructorBottomUp(t typeResolver, chain *binding, e *ast.BL
 		}
 		chain = sequentialChain(t, valueResult.effect)
 		resolveMappingKey(t, kv, valueResult.ty)
-		members = append(members, mappingConstructorMember{pos: kv.GetPosition(), name: keyName, ty: valueResult.ty})
+		members = append(members, mappingConstructorMember{pos: kv.ValueExpr.GetPosition(), name: keyName, ty: valueResult.ty})
 	}
 	if !checkMappingConstructorCollisions(t, members) {
 		return expressionResult{}, false
@@ -5331,10 +5361,12 @@ func (s possibleMappingConstructorShape) distinguishes(name string) bool {
 
 // mappingConstructorMember is one resolved field of a mapping constructor with a statically known key. A specific
 // field contributes at its own key alone; a spread contributes the names its operand distinguishes and a rest type
-// covering every other key.
+// covering every other key. pos is the spread field's position, or a specific field's value position. keyPos is a
+// specific field's key position, set only when the constructor is resolved against a candidate.
 type mappingConstructorMember struct {
 	spread bool
 	pos    diagnostics.Location
+	keyPos diagnostics.Location
 	name   string
 	ty     semtypes.SemType
 	fields []semtypes.MappingField
@@ -5359,15 +5391,6 @@ func (m mappingConstructorMember) contribution(name string) (semtypes.SemType, b
 
 func hasMappingSpreadMember(members []mappingConstructorMember) bool {
 	return slices.ContainsFunc(members, func(m mappingConstructorMember) bool { return m.spread })
-}
-
-// mappingMemberFieldInfos describes members that are all specific fields.
-func mappingMemberFieldInfos(members []mappingConstructorMember) []semtypes.MappingFieldInfo {
-	fields := make([]semtypes.MappingFieldInfo, len(members))
-	for i, member := range members {
-		fields[i] = semtypes.MappingFieldInfo{Name: member.name, Type: member.ty}
-	}
-	return fields
 }
 
 // mappingConstructorSpecificField is where a diagnostic about a name written as a specific field
@@ -6503,13 +6526,8 @@ func listSpreadMembers(t typeResolver, chain *binding, expr *ast.BLangListConstr
 }
 
 func finishListConstructor(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) (expressionResult, bool) {
-	members, chain, ok := resolveListConstructorMembers(t, chain, expr, spread, candidate)
-	if !ok {
-		return expressionResult{}, false
-	}
-	// Inside a trial the constructor must fit the candidate, so that an outer trial can tell candidates apart by an
-	// inner constructor. Outside a trial a misfit is reported by semantic analysis at the member.
-	if t.isEphemeral() && !semtypes.ListAlternativeAllowsMembers(t.typeContext(), candidate.alt, members) {
+	given, chain, ok := resolveListConstructorMembers(t, chain, expr, spread, candidate)
+	if !ok || !checkListConstructorFillers(t, expr, candidate.atom, given) {
 		return expressionResult{}, false
 	}
 	t.setListConstructorInherentType(expr, *candidate.atom, spread)
@@ -6517,10 +6535,11 @@ func finishListConstructor(t typeResolver, chain *binding, expr *ast.BLangListCo
 	return expressionResult{ty: candidate.alt.Type(), effect: defaultExpressionEffect(chain)}, true
 }
 
-// resolveListConstructorMembers resolves each member against the candidate's member type at its index. From the
-// first spread member on, the index is the candidate's fixed length, for which the candidate yields its rest type.
-func resolveListConstructorMembers(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) ([]semtypes.ListMemberInfo, *binding, bool) {
-	members := make([]semtypes.ListMemberInfo, len(expr.Exprs))
+// resolveListConstructorMembers resolves each member against the candidate's member type at its index and reports a
+// member that is not a subtype of it, or a spread operand that is not a list of it. From the first spread member on,
+// the index is the candidate's fixed length, for which the candidate yields its rest type. It returns how many fixed
+// members the constructor gives.
+func resolveListConstructorMembers(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) (int, *binding, bool) {
 	index := 0
 	for i, memberExpr := range expr.Exprs {
 		if spread[i] {
@@ -6533,30 +6552,40 @@ func resolveListConstructorMembers(t typeResolver, chain *binding, expr *ast.BLa
 			} else {
 				t.semanticError("too many members in list constructor", expr.GetPosition())
 			}
-			return nil, chain, false
+			return 0, chain, false
 		}
 		if spread[i] {
 			required = queryAggregatedListType(t.typeEnv(), required, false)
 		}
 		result, ok := resolveActionOrExpression(t, chain, memberExpr, required)
 		if !ok {
-			return nil, chain, false
+			return 0, chain, false
+		}
+		if !semtypes.IsSubtype(t.typeContext(), result.ty, required) {
+			t.semanticError(common.FormatIncompatibleTypeMessage(t.typeContext(), required, result.ty), memberExpr.GetPosition())
+			return 0, chain, false
 		}
 		chain = sequentialChain(t, result.effect)
-		memberTy := result.ty
-		if spread[i] {
-			// A spread operand that is not a list fits no candidate. Outside a trial semantic analysis reports it.
-			if t.isEphemeral() && !semtypes.IsSubtypeSimple(result.ty, semtypes.List) {
-				return nil, chain, false
-			}
-			memberTy = semtypes.ListProj(t.typeContext(), semtypes.Intersect(result.ty, semtypes.List), semtypes.Int)
-		}
-		members[i] = semtypes.ListMemberInfo{Index: index, ValueType: memberTy}
 		if index < candidate.atom.FixedLength() {
 			index++
 		}
 	}
-	return members, chain, true
+	return index, chain, true
+}
+
+// checkListConstructorFillers reports the first fixed member of atom from index given on that has no filler value,
+// or whose filler `FillerAvailable` rejects.
+func checkListConstructorFillers(t typeResolver, expr *ast.BLangListConstructorExpr, atom *semtypes.ListAtomicType, given int) bool {
+	tc := t.typeContext()
+	for i := given; i < atom.FixedLength(); i++ {
+		memberTy := atom.MemberAtInnerVal(i)
+		filler, ok := semtypes.FillerValue(tc, memberTy)
+		if !ok || !common.FillerAvailable(t.compilerContext(), tc, filler) {
+			t.semanticError(common.FormatMissingFillerMessage(tc, i, memberTy), expr.GetPosition())
+			return false
+		}
+	}
+	return true
 }
 
 func resolveListConstructorInner(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, readonlyValue bool) (expressionResult, bool) {
