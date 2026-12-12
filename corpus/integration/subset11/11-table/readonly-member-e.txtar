@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected readonly&[string...], got [string...]
+  --> readonly-member-e.bal:26:44
+   |
+26 |     return table [{id: 2, name: "b", tags: tags}]; // @error
+   |                                            ^^^^

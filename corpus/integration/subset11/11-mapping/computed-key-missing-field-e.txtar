@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: missing non-defaultable required record field 'id'
+  --> computed-key-missing-field-e.bal:25:16
+   |
+25 |     Closed c = {[k]: 1}; // @error
+   |                ^^^^^^^^

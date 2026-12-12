@@ -14,15 +14,10 @@
 // specific language governing permissions and limitations
 // under the License.
 
-type Closed record {|
-    int id;
-|};
-
 public function main() {
     int i = 1;
     string k = "id";
     map<int> m = {[i]: 1}; // @error
     map<int> n = {[k]: "s"}; // @error
-    Closed c = {[k]: 1}; // @error
-    _ = [m, n, c];
+    _ = [m, n];
 }
