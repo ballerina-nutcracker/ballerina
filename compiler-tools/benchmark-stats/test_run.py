@@ -13,7 +13,7 @@ import run
 from stats import decode
 from test_stats import manifest
 
-FAKE_TOOL = """import argparse,json,math,os,sys
+FAKE_TOOL = """import argparse,json,math,os,sys,time
 from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument('--phase');p.add_argument('--samples-jsonl',type=Path)
@@ -30,7 +30,9 @@ log=dict(argv=sys.argv[1:],phase=a.phase,counts=counts,token='GITHUB_TOKEN' in o
 with open(os.environ['PERF_TOOL_LOG'],'a') as f:f.write(json.dumps(log)+'\\n')
 mode=os.environ.get('PERF_FAIL','')
 if mode=='pilot':sys.exit(3)
+if mode=='hang-before-stream' and a.phase=='final':time.sleep(60)
 effect=float(os.environ.get('PERF_PILOT_EFFECT','0')) if a.phase=='pilot' else float(os.environ.get('PERF_FINAL_EFFECT','0'))
+noise=float(os.environ.get('PERF_PILOT_NOISE','0')) if a.phase=='pilot' else 0
 unit={'time':'s','memory':'MiB','http':'req/s'}[a.mode]
 events=[dict(type='metadata',version=1,base_sha=a.base,head_sha=a.head,suite=a.mode,
              phase=a.phase,cases=sorted(ids),counts=counts,unit=unit)]
@@ -38,7 +40,8 @@ for case in sorted(ids):
  for pair in range(counts[case]):
   for position in range(2):
    role=(pair+position)%2
-   value=1. if role==0 else math.exp(-effect if a.mode=='http' else effect)
+   e=effect+(noise if pair%2 else -noise)
+   value=1. if role==0 else math.exp(-e if a.mode=='http' else e)
    event=dict(type='sample',case_id=case,pair=pair,role=('base','head')[role],position=position,value=value,unit=unit)
    if a.mode=='http':event['metrics']=dict(avg_ms=1.,stdev_ms=.1,max_ms=2.,p99_ms=2.,error_pct=0.,startup_s=.1,rss_mib=2.)
    events.append(event)
@@ -46,8 +49,14 @@ for case in sorted(ids):
 events.append(dict(type='complete'))
 if mode=='partial' and a.phase=='final':events=events[:2*counts[ids[0]]+3]
 if mode=='corrupt' and a.phase=='final':events[-1]={'type':'invalid'}
+if mode=='hang-in-metadata' and a.phase=='final':
+ with a.samples_jsonl.open('w') as f:f.write(json.dumps(events[0])[:int(os.environ['PERF_METADATA_BYTES'])]);f.flush()
+ time.sleep(60)
+hang=mode in ('hang','hang-after-complete') and a.phase=='final'
+if mode=='hang' and hang:events=events[:1+2*counts[sorted(ids)[0]]]
 with a.samples_jsonl.open('w') as f:
  for event in events:f.write(json.dumps(event)+'\\n');f.flush()
+if hang:time.sleep(60)
 if mode in ('partial','corrupt','after-complete') and a.phase=='final':sys.exit(4)
 """
 
@@ -261,6 +270,130 @@ class CoordinatorTests(unittest.TestCase):
         reconstructed = run.reconstruct("time", self.manifest, self.output)
         self.assertEqual(reconstructed.completion, "incomplete")
         self.assertEqual(reconstructed.cases[0].status, "regression")
+
+    def test_deadline_caps_final_counts_and_reconstructs(self):
+        with patch.dict(os.environ, {"PERF_PILOT_NOISE": ".1"}):
+            self.assertEqual(
+                run.run_suite("time", self.manifest, self.output, self.tool), 0
+            )
+        uncapped = decode((self.output / "plan.json").read_text())
+        self.assertIsNone(uncapped["runtime_estimate"]["cap"])
+        self.assertGreater(next(iter(uncapped["counts"].values())), 12)
+
+        self.output = self.root / "capped"
+        with patch.dict(os.environ, {"PERF_PILOT_NOISE": ".1"}):
+            self.assertEqual(
+                run.run_suite("time", self.manifest, self.output, self.tool, 60), 0
+            )
+        path = self.output / "plan.json"
+        original = path.read_text()
+        document = decode(original)
+        self.assertEqual(document["runtime_estimate"]["cap"], 12)
+        self.assertEqual(document["runtime_estimate"]["budget_seconds"], 0)
+        self.assertEqual(document["runtime_estimate"]["deadline_seconds"], 60)
+        self.assertIsNone(uncapped["runtime_estimate"]["deadline_seconds"])
+        self.assertIsNone(uncapped["runtime_estimate"]["planning_elapsed_seconds"])
+        self.assertEqual(list(document["counts"].values()), [12])
+        self.assertEqual(self.calls()[-1]["counts"], document["counts"])
+        self.assertEqual(
+            asdict(run.reconstruct("time", self.manifest, self.output)), self.result()
+        )
+        for change in (
+            lambda d: d["runtime_estimate"].update(cap=None),
+            lambda d: d["runtime_estimate"].update(budget_seconds=None),
+            lambda d: d["runtime_estimate"].update(budget_seconds=1e9),
+            lambda d: d["runtime_estimate"].update(budget_seconds=-1),
+            lambda d: d["runtime_estimate"].update(budget_seconds=1e-9),
+            lambda d: d["runtime_estimate"].update(deadline_seconds=None),
+            lambda d: d["runtime_estimate"].update(planning_elapsed_seconds=None),
+            lambda d: d["runtime_estimate"].update(deadline_seconds=1e9),
+        ):
+            changed = decode(original)
+            change(changed)
+            path.write_text(json.dumps(changed))
+            with self.assertRaises(ValueError):
+                run.reconstruct("time", self.manifest, self.output)
+
+    def test_deadline_stops_final_and_infers_on_acquired_pairs(self):
+        second = self.repo / "corpus/bench/z.bal"
+        second.write_text("second")
+        self.git("add", ".")
+        self.git("commit", "-m", "second workload")
+        head = self.git("rev-parse", "HEAD")
+        self.manifest.update(head_sha=head, control_sha=head, tip_sha=head)
+        with patch.dict(
+            os.environ,
+            {
+                "PERF_CASES": json.dumps([self.source.name, "z.bal"]),
+                "PERF_FAIL": "hang",
+                "PERF_FINAL_EFFECT": ".2",
+            },
+        ):
+            self.assertEqual(
+                run.run_suite("time", self.manifest, self.output, self.tool, 5), 1
+            )
+        result = self.result()
+        self.assertEqual(result["completion"], "incomplete")
+        self.assertEqual(result["message"], "final phase stopped at deadline")
+        self.assertEqual(
+            [c["status"] for c in result["cases"]], ["regression", "incomplete"]
+        )
+        self.assertEqual(
+            result["cases"][0]["message"], "partial: inference on 12 of 12 planned pairs"
+        )
+        self.clean()
+        reconstructed = asdict(run.reconstruct("time", self.manifest, self.output))
+        self.assertEqual(reconstructed["cases"], result["cases"])
+
+    def test_deadline_after_complete_stream_still_fails_suite(self):
+        with patch.dict(
+            os.environ,
+            {"PERF_FAIL": "hang-after-complete", "PERF_FINAL_EFFECT": ".2"},
+        ):
+            self.assertEqual(
+                run.run_suite("time", self.manifest, self.output, self.tool, 5), 1
+            )
+        result = self.result()
+        self.assertEqual(result["completion"], "incomplete")
+        self.assertEqual(result["message"], "final phase stopped at deadline")
+        self.assertEqual([c["status"] for c in result["cases"]], ["regression"])
+        self.clean()
+
+    def test_deadline_before_final_stream_is_incomplete_not_error(self):
+        with patch.dict(os.environ, {"PERF_FAIL": "hang-before-stream"}):
+            self.assertEqual(
+                run.run_suite("time", self.manifest, self.output, self.tool, 5), 1
+            )
+        self.assertFalse((self.output / "final.jsonl").exists())
+        result = self.result()
+        self.assertEqual(result["completion"], "incomplete")
+        self.assertEqual(result["message"], "final phase stopped at deadline")
+        self.assertEqual(result["cases"], [])
+        self.clean()
+
+    def test_deadline_during_final_metadata_is_incomplete_not_error(self):
+        for written in (0, 10):
+            with self.subTest(metadata_bytes=written):
+                self.output = self.root / f"out-{written}"
+                with patch.dict(
+                    os.environ,
+                    {
+                        "PERF_FAIL": "hang-in-metadata",
+                        "PERF_METADATA_BYTES": str(written),
+                    },
+                ):
+                    self.assertEqual(
+                        run.run_suite("time", self.manifest, self.output, self.tool, 5),
+                        1,
+                    )
+                self.assertEqual(
+                    len((self.output / "final.jsonl").read_bytes()), written
+                )
+                result = self.result()
+                self.assertEqual(result["completion"], "incomplete")
+                self.assertEqual(result["message"], "final phase stopped at deadline")
+                self.assertEqual(result["cases"], [])
+                self.clean()
 
     def test_operational_failures_and_corruption_never_pass(self):
         for mode in ("pilot", "corrupt", "after-complete"):
@@ -571,6 +704,33 @@ class CommandTests(unittest.TestCase):
                 "error",
             )
 
+    def test_cli_rejects_non_finite_or_non_positive_deadline_before_running(self):
+        for value in ("inf", "nan", "0", "-1"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                output = root / "output"
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        run.__file__,
+                        "--suite",
+                        "time",
+                        "--manifest",
+                        str(root / "missing-manifest.json"),
+                        "--output",
+                        str(output),
+                        "--tool",
+                        str(root / "missing-tool"),
+                        "--deadline-seconds",
+                        value,
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertIn("--deadline-seconds must be a positive finite", proc.stderr)
+                self.assertFalse(output.exists())
+
     def test_schema_invalid_manifest_cli_preserves_existing_artifacts(self):
         # The coordinator CLI cannot be exercised by a Ballerina corpus program.
         with tempfile.TemporaryDirectory() as tmp:
@@ -722,6 +882,55 @@ class CommandTests(unittest.TestCase):
                     if proc.poll() is None:
                         proc.kill()
 
+
+    @unittest.skipUnless(os.name == "posix", "nightly subprocess groups require POSIX")
+    def test_interruption_during_deadline_grace_escalates(self):
+        import signal
+        import time
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ready = Path(tmp) / "ready"
+            pending = ready.with_suffix(".tmp")
+            wrapper = (
+                "import os,signal,time\nfrom pathlib import Path\n"
+                "signal.signal(signal.SIGTERM,signal.SIG_IGN)\n"
+                f"Path({str(pending)!r}).write_text(str(os.getpgrp()))\n"
+                f"Path({str(pending)!r}).replace({str(ready)!r})\n"
+                "while True:time.sleep(.1)\n"
+            )
+            outer = (
+                "import sys,signal\n"
+                f"sys.path.insert(0,{str(Path(__file__).resolve().parent)!r})\n"
+                "import run\nsignal.signal(signal.SIGTERM,run._terminated)\n"
+                f"try:\n run._command([sys.executable,'-c',{wrapper!r}],timeout=1)\n"
+                "except InterruptedError:\n sys.exit(23)\n"
+            )
+            with subprocess.Popen(
+                [sys.executable, "-c", outer], stdout=subprocess.DEVNULL
+            ) as proc:
+                try:
+                    deadline = time.monotonic() + 60
+                    while not ready.exists() and time.monotonic() < deadline:
+                        self.assertIsNone(
+                            proc.poll(), "coordinator exited before wrapper started"
+                        )
+                        time.sleep(0.05)
+                    self.assertTrue(ready.exists(), "wrapper did not start")
+                    # Let the deadline pass so the coordinator is in the grace wait.
+                    time.sleep(2)
+                    self.assertIsNone(proc.poll(), "grace wait ended early")
+                    proc.terminate()
+                    self.assertEqual(proc.wait(timeout=12), 23)
+                    with self.assertRaises(ProcessLookupError):
+                        os.killpg(int(ready.read_text()), 0)
+                finally:
+                    if ready.exists():
+                        try:
+                            os.killpg(int(ready.read_text()), signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    if proc.poll() is None:
+                        proc.kill()
 
 if __name__ == "__main__":
     unittest.main()

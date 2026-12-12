@@ -364,6 +364,44 @@ def plan_counts(pilot: SampleSet, suite_alpha: float) -> dict[str, CasePlan]:
     return plans
 
 
+MIN_FINAL_PAIRS = 12
+
+
+def cap_plans(plans: dict[str, CasePlan], per_pair_seconds: float, budget_seconds: float):
+    """Cap every case at one shared even count so the final phase fits the budget.
+
+    Returns the cap, or None when the uncapped plan already fits. When even the
+    minimum count does not fit, the minimum is used and the deadline backstop
+    decides how much is acquired.
+    """
+    if not _positive(per_pair_seconds) or not (
+        type(budget_seconds) in (int, float)
+        and math.isfinite(budget_seconds)
+        and budget_seconds >= 0
+    ):
+        raise ValueError("invalid runtime budget")
+    counts = [p.planned_n for p in plans.values()]
+
+    def fits(cap):
+        return sum(min(n, cap) for n in counts) * per_pair_seconds <= budget_seconds
+
+    if fits(max(counts)):
+        return None
+    low, high = MIN_FINAL_PAIRS // 2, max(counts) // 2
+    while low < high:
+        mid = (low + high + 1) // 2
+        if fits(2 * mid):
+            low = mid
+        else:
+            high = mid - 1
+    cap = 2 * low
+    for plan in plans.values():
+        if plan.planned_n > cap:
+            plan.planned_n = cap
+            plan.estimated_power = planning_power(cap, plan.alpha, plan.q, plan.sigma)
+    return cap
+
+
 @dataclass
 class CaseResult:
     case_id: str
@@ -393,6 +431,49 @@ class SuiteResult:
 def _descriptive(values):
     mean, sd = _moments(values)
     return {"mean": mean, "stddev": sd, "median": float(np.median(values))}
+
+
+def _infer(result, pairs, plan, suite):
+    mean, sd = _moments(_logs(pairs, suite))
+    critical = float(t.isf(plan.alpha, len(pairs) - 1))
+    lower, upper = mean - critical * sd / math.sqrt(
+        len(pairs)
+    ), mean + critical * sd / math.sqrt(len(pairs))
+    if not all(math.isfinite(x) for x in (mean, sd, lower, upper)):
+        raise ValueError("nonfinite inference")
+    result.status = (
+        "regression"
+        if lower - plan.q > 1e-12
+        else "no_regression" if plan.q - upper > 1e-12 else "inconclusive"
+    )
+    try:
+        effect = 100 * math.expm1(-mean if suite == "http" else mean)
+        bound = (
+            -100 * math.expm1(-lower)
+            if suite == "http"
+            else 100 * math.expm1(lower)
+        )
+        values = np.asarray(pairs)
+        result.statistics = {
+            "mean_log_ratio": mean,
+            "log_stddev": sd,
+            "lower": lower,
+            "upper": upper,
+            "head_vs_base_pct": effect,
+            "regression_lower_bound_pct": bound,
+            "threshold_pct": 10 if suite == "http" else 5,
+            "inference_n": len(pairs),
+            "base": _descriptive(values[:, 0]),
+            "head": _descriptive(values[:, 1]),
+            "bounds": "separately one-sided; not a simultaneous two-sided interval",
+        }
+        json.dumps(result.statistics, allow_nan=False)
+    except (OverflowError, ValueError) as exc:
+        result.status, result.statistics, result.message = (
+            "error",
+            None,
+            str(exc),
+        )
 
 
 def analyze(final: SampleSet, plans: dict[str, CasePlan]) -> SuiteResult:
@@ -440,48 +521,23 @@ def analyze(final: SampleSet, plans: dict[str, CasePlan]) -> SuiteResult:
             plan.design_alternative,
             MODEL,
         )
+        usable = len(pairs) - len(pairs) % 2
         if case in final.completed:
             if len(pairs) != plan.planned_n:
                 raise ValueError("completed case count mismatch")
-            mean, sd = _moments(_logs(pairs, meta["suite"]))
-            critical = float(t.isf(plan.alpha, len(pairs) - 1))
-            lower, upper = mean - critical * sd / math.sqrt(
-                len(pairs)
-            ), mean + critical * sd / math.sqrt(len(pairs))
-            if not all(math.isfinite(x) for x in (mean, sd, lower, upper)):
-                raise ValueError("nonfinite inference")
-            result.status = (
-                "regression"
-                if lower - plan.q > 1e-12
-                else "no_regression" if plan.q - upper > 1e-12 else "inconclusive"
+            _infer(result, pairs, plan, meta["suite"])
+        elif usable >= MIN_FINAL_PAIRS:
+            # Acquisition stopped on time or failure, so the balanced AB/BA
+            # prefix's size can depend on measured durations and the stated
+            # alpha is not established for it. A regression still holds as
+            # evidence, but a partial case never claims no_regression.
+            _infer(result, pairs[:usable], plan, meta["suite"])
+            if result.status == "no_regression":
+                result.status = "inconclusive"
+            partial = f"partial: inference on {usable} of {plan.planned_n} planned pairs"
+            result.message = (
+                partial if result.message is None else f"{partial}; {result.message}"
             )
-            try:
-                effect = 100 * math.expm1(-mean if meta["suite"] == "http" else mean)
-                bound = (
-                    -100 * math.expm1(-lower)
-                    if meta["suite"] == "http"
-                    else 100 * math.expm1(lower)
-                )
-                values = np.asarray(pairs)
-                result.statistics = {
-                    "mean_log_ratio": mean,
-                    "log_stddev": sd,
-                    "lower": lower,
-                    "upper": upper,
-                    "head_vs_base_pct": effect,
-                    "regression_lower_bound_pct": bound,
-                    "threshold_pct": 10 if meta["suite"] == "http" else 5,
-                    "base": _descriptive(values[:, 0]),
-                    "head": _descriptive(values[:, 1]),
-                    "bounds": "separately one-sided; not a simultaneous two-sided interval",
-                }
-                json.dumps(result.statistics, allow_nan=False)
-            except (OverflowError, ValueError) as exc:
-                result.status, result.statistics, result.message = (
-                    "error",
-                    None,
-                    str(exc),
-                )
         cases.append(result)
     completion = (
         "error"
@@ -506,8 +562,13 @@ def render_report(result: SuiteResult):
         stats = case.statistics
         effect = f"{stats['head_vs_base_pct']:+.4f}%" if stats else "—"
         bound = f"{stats['regression_lower_bound_pct']:.4f}%" if stats else "—"
+        status = case.status
+        if (case.message or "").startswith("partial:"):
+            # The message carries the inference count, which differs from the
+            # acquired count in the next column.
+            status = f"{status} ({display(case.message)})"
         lines.append(
-            f"| {display(case.case_id)} | {case.status} | {case.observed_n}/{case.planned_n} | {effect} | {bound} | {case.alpha:.8g} |"
+            f"| {display(case.case_id)} | {status} | {case.observed_n}/{case.planned_n} | {effect} | {bound} | {case.alpha:.8g} |"
         )
     if result.message:
         lines.extend(["", display(result.message)])

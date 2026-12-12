@@ -438,6 +438,11 @@ def monitor_run(repository: str, run_id: int, attempt: int) -> int:
         time.sleep(30)
 
 
+def _partial(case):
+    # stats.analyze marks a case inferred on a deadline-stopped prefix this way.
+    return (case.get("message") or "").startswith("partial:")
+
+
 def _same_json(saved, rebuilt):
     return json.dumps(saved, sort_keys=True, allow_nan=False) == json.dumps(
         rebuilt, sort_keys=True, allow_nan=False
@@ -514,6 +519,23 @@ def ingest_results(manifest, artifacts: Path, jobs):
                     result.get("message") + "; " if result.get("message") else ""
                 ) + message
         except FileNotFoundError as exc:
+            message = f"missing artifact/raw data: {exc}"
+            saved_path = directory / "result.json"
+            if exc.filename == str(directory / "final.jsonl") and saved_path.exists():
+                # run.py stopped the tool at the deadline before it opened the stream.
+                try:
+                    saved = _decode(saved_path.read_text())
+                except Exception:
+                    saved = None
+                if (
+                    isinstance(saved, dict)
+                    and saved.get("manifest") == manifest
+                    and saved.get("suite") == suite
+                    and saved.get("completion") == "incomplete"
+                    and saved.get("cases") == []
+                    and isinstance(saved.get("message"), str)
+                ):
+                    message = saved["message"]
             result = asdict(
                 SuiteResult(
                     1,
@@ -521,7 +543,7 @@ def ingest_results(manifest, artifacts: Path, jobs):
                     suite,
                     "incomplete",
                     [],
-                    f"missing artifact/raw data: {exc}",
+                    message,
                 )
             )
         except Exception as exc:
@@ -568,7 +590,9 @@ def publish_report(repository: str, manifest: dict, results: list[dict]) -> int:
         failure |= result["completion"] != "complete"
         statuses = (
             ", ".join(
-                f"{_display(c['case_id'])}: {c['status']}" for c in result["cases"]
+                f"{_display(c['case_id'])}: {c['status']}"
+                + (f" ({_display(c['message'])})" if _partial(c) else "")
+                for c in result["cases"]
             )
             or "no completed data"
         )
@@ -592,8 +616,13 @@ def publish_report(repository: str, manifest: dict, results: list[dict]) -> int:
         )
         for suite, case in regressions[:20]:
             stats = case["statistics"]
+            final_n = (
+                f"{stats['inference_n']} of {case['observed_n']} acquired (partial)"
+                if _partial(case)
+                else case["observed_n"]
+            )
             lines.append(
-                f"| {suite} / {short_display(case['case_id'])} | {stats['head_vs_base_pct']:+.4f}% | {stats['regression_lower_bound_pct']:.4f}% | {stats['threshold_pct']}% | {case['observed_n']} | {case['pilot_n']} | {case['alpha']:.8g} |"
+                f"| {suite} / {short_display(case['case_id'])} | {stats['head_vs_base_pct']:+.4f}% | {stats['regression_lower_bound_pct']:.4f}% | {stats['threshold_pct']}% | {final_n} | {case['pilot_n']} | {case['alpha']:.8g} |"
             )
         lines.append(
             f"\n{len(regressions)} confirmed regression(s); full results are in the run artifacts.\n"
