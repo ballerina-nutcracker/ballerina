@@ -25,6 +25,7 @@
   - A function call, method call, `new` expression or template expression is an [isolated expression](https://ballerina.io/spec/lang/master/#isolated_expressions) only when its static type is a subtype of `readonly` or `isolated object {}`; a call to `clone` is always isolated
   - Field initializers of an `isolated` class are not required to be isolated expressions
   - Supports [`remote-method-defn`](https://ballerina.io/spec/lang/master/#remote-method-defn) for client classes and `resource-method-defn` for service classes
+  - `self` is implicitly final in methods and service declarations; assigning to it is a compile-time error
 
 ## Statements
 
