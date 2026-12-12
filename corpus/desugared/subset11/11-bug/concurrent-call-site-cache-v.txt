@@ -1,0 +1,151 @@
+(package
+  (import-package ballerina io (as io))
+  (import-package ballerina lang array (as lang.array))
+  (import-package ballerina lang string (as lang.string))
+  (type-definition Shape
+    (object-type
+      (method-decl area () (
+        (value-type int)))))
+  (class-definition Square
+    (function init () ()
+      (block-function-body))
+    (function area () (
+      (value-type int))
+      (block-function-body
+        (return
+          (literal 4)))))
+  (class-definition Circle
+    (function init () ()
+      (block-function-body))
+    (function area () (
+      (value-type int))
+      (block-function-body
+        (return
+          (literal 3)))))
+  (function inc (
+    (variable x (type
+      (value-type int)))) (
+    (value-type int))
+    (block-function-body
+      (return
+        (binary-expr +
+          (simple-var-ref x)
+          (literal 1)))))
+  (function work (
+    (variable shape (type
+      (user-defined-type Shape)))) (
+    (value-type int))
+    (block-function-body
+      (var-def
+        (variable total (type
+          (value-type int)) (expr
+          (literal 0))))
+      (var-def
+        (variable j (type
+          (value-type int)) (expr
+          (literal 0))))
+      (while
+        (binary-expr <
+          (simple-var-ref j)
+          (literal 200))
+        (block-stmt
+          (compound-assignment +
+            (simple-var-ref total)
+            (binary-expr +
+              (invocation inc (
+                (invocation area expr:
+                  (simple-var-ref shape) ())))
+              (invocation lang.string length (
+                (literal x)))))
+          (compound-assignment +
+            (simple-var-ref j)
+            (literal 1))))
+      (return
+        (simple-var-ref total))))
+  (function main () (
+    (union-type
+      (error-type)
+      (value-type null)))
+    (block-function-body
+      (var-def
+        (variable futures (type
+          (array-type
+            (constrained-type
+              (builtin-ref-type future)
+              (value-type int)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr))))
+      (var-def
+        (variable i (type
+          (value-type int)) (expr
+          (literal 0))))
+      (while
+        (binary-expr <
+          (simple-var-ref i)
+          (literal 200))
+        (block-stmt
+          (var-def
+            (variable square (type
+              (constrained-type
+                (builtin-ref-type future)
+                (value-type int))) (expr
+              (start-action isolated
+                (invocation work (
+                  (new
+                    (user-defined-type Square) ())))))))
+          (var-def
+            (variable circle (type
+              (constrained-type
+                (builtin-ref-type future)
+                (value-type int))) (expr
+              (start-action isolated
+                (invocation work (
+                  (new
+                    (user-defined-type Circle) ())))))))
+          (expression-stmt
+            (invocation lang.array push (
+              (simple-var-ref futures)
+              (simple-var-ref square)
+              (simple-var-ref circle))))
+          (compound-assignment +
+            (simple-var-ref i)
+            (literal 1))))
+      (var-def
+        (variable total (type
+          (value-type int)) (expr
+          (literal 0))))
+      (var-def
+        (variable $desugar$0 (expr
+          (simple-var-ref futures))))
+      (var-def
+        (variable $desugar$1 (expr
+          (numeric-literal 0))))
+      (var-def
+        (variable $desugar$2 (expr
+          (invocation lang.array length (
+            (simple-var-ref $desugar$0))))))
+      (while
+        (binary-expr <
+          (simple-var-ref $desugar$1)
+          (simple-var-ref $desugar$2))
+        (block-stmt
+          (var-def
+            (variable f (type
+              (constrained-type
+                (builtin-ref-type future)
+                (value-type int))) (expr
+              (index-based-access
+                (simple-var-ref $desugar$0)
+                (simple-var-ref $desugar$1)))))
+          (compound-assignment +
+            (simple-var-ref total)
+            (checked-expr
+              (single-wait-action
+                (simple-var-ref f))))
+          (assignment
+            (simple-var-ref $desugar$1)
+            (binary-expr +
+              (simple-var-ref $desugar$1)
+              (numeric-literal 1)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref total)))))))
