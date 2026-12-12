@@ -24,11 +24,14 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/ballerina-nutcracker/ballerina/bir"
+	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/executable"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/nativeexec"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/splice"
 	debugcommon "github.com/ballerina-nutcracker/ballerina/common"
 	"github.com/ballerina-nutcracker/ballerina/projects"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 
 	"github.com/spf13/cobra"
@@ -60,6 +63,7 @@ type buildOptions struct {
 	targetOS         string // cross-compile target OS; "" defaults to the host OS
 	targetArch       string // cross-compile target architecture; "" defaults to the host arch
 	targetDir        string
+	emitBIR          string
 }
 
 var buildCmd = createBuildCmd()
@@ -79,7 +83,11 @@ func createBuildCmd() *cobra.Command {
 	Use -o to specify a different output path.
 
 	Use --target-os/--target-arch to cross-compile for a different platform.
-	Either may be given alone; the other defaults to the host's own value.`,
+	Either may be given alone; the other defaults to the host's own value.
+
+	Use --emit-bir <file> to write the compiled program's BIR to <file>
+	instead of building an executable. It cannot be used with -o,
+	--target-os or --target-arch.`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return runBuild(cmd, args, opts)
@@ -99,6 +107,7 @@ func createBuildCmd() *cobra.Command {
 	cmd.Flags().StringVar(&opts.targetOS, "target-os", "", "Cross-compile target OS (default: host OS)")
 	cmd.Flags().StringVar(&opts.targetArch, "target-arch", "", "Cross-compile target architecture (default: host arch)")
 	cmd.Flags().StringVar(&opts.targetDir, "target-dir", "", "target directory path")
+	cmd.Flags().StringVar(&opts.emitBIR, "emit-bir", "", "Write the compiled program's BIR to this file instead of an executable")
 	// Profiler flags are registered onto the global buildCmd from prof_*.go's init().
 	// They are intentionally NOT registered inside createBuildCmd, so test-instantiated
 	// commands skip profiler flags (the tests don't exercise profiling).
@@ -111,6 +120,15 @@ func buildError(format string, args ...any) error {
 
 func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 	stderr := cmd.ErrOrStderr()
+
+	if opts.emitBIR != "" {
+		if opts.output != "" {
+			return buildError("--emit-bir cannot be used with -o; --emit-bir takes the output file itself")
+		}
+		if opts.targetOS != "" || opts.targetArch != "" {
+			return buildError("--emit-bir cannot be used with --target-os or --target-arch; BIR is platform independent")
+		}
+	}
 
 	// --target-dir is resolved relative to the process cwd (matching
 	// pack.go/run.go's own --target-dir), independent of the package-dir arg.
@@ -262,6 +280,9 @@ func runBuild(cmd *cobra.Command, args []string, opts *buildOptions) error {
 		if opts.targetDir != "" {
 			return buildError("--target-dir cannot be used when building a workspace; run bal build <package-path> to build a single package with a custom target directory")
 		}
+		if opts.emitBIR != "" {
+			return buildError("--emit-bir cannot be used when building a workspace; run bal build <package-path> to emit the BIR of a single package")
+		}
 
 		for _, bp := range workspace.Projects() {
 			// SourceRoot() is relative to the workspace root, not the member's
@@ -334,6 +355,12 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 	}
 
 	tyEnv := project.Environment().TypeEnv()
+	resolution := pkg.Resolution()
+	nativeBalaProjects := findNativeGoBalaProjects(resolution, project.Environment())
+
+	if opts.emitBIR != "" {
+		return emitBIR(cmd, stderr, opts.emitBIR, birPkgs, tyEnv, nativeBalaProjects)
+	}
 
 	// Unset --target-os/--target-arch default to the host, like Go's GOOS/GOARCH.
 	targetPlatform := executable.ResolveTargetPlatform(opts.targetOS, opts.targetArch)
@@ -355,9 +382,6 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 
 	// Packages with no native Go deps use the bundled stub for targetPlatform;
 	// packages with a native Go bala build a custom stub (buildNativeStub).
-	resolution := pkg.Resolution()
-	nativeBalaProjects := findNativeGoBalaProjects(resolution, project.Environment())
-
 	var stubPath string
 	if len(nativeBalaProjects) == 0 {
 		// RuntimeStubPath is a host-platform binary; reject it when cross-compiling.
@@ -385,7 +409,7 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 		stubPath = sp
 	}
 
-	payload, mErr := executable.MarshalPayload(birPkgs, tyEnv)
+	payload, mErr := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if mErr != nil {
 		return buildError("%w", mErr)
 	}
@@ -396,6 +420,29 @@ func buildOneProject(cmd *cobra.Command, opts *buildOptions, stderr io.Writer, f
 		return buildError("write executable: %w", err)
 	}
 
+	_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Created %s\n", outPath)
+	return nil
+}
+
+// emitBIR writes the program payload for birPkgs to outPath, creating its
+// parent directories, and warns about each package in nativeBalaProjects,
+// whose native Go code the payload does not contain.
+func emitBIR(cmd *cobra.Command, stderr io.Writer, outPath string, birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, nativeBalaProjects []*projects.BalaProject) error {
+	payload, err := bircodec.MarshalProgram(tyEnv, birPkgs)
+	if err != nil {
+		return buildError("%w", err)
+	}
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		return buildError("create directory for %s: %w", outPath, err)
+	}
+	if err := os.WriteFile(outPath, payload, 0o644); err != nil {
+		return buildError("write BIR: %w", err)
+	}
+	for _, bp := range nativeBalaProjects {
+		desc := bp.CurrentPackage().Descriptor()
+		_, _ = fmt.Fprintf(stderr, "warning: %s/%s has native Go code that %s does not contain; a program that runs it must link that code itself\n",
+			desc.Org().Value(), desc.Name().Value(), outPath)
+	}
 	_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Created %s\n", outPath)
 	return nil
 }
