@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: missing non-defaultable required record field 'y'
+  --> missing-field-e.bal:24:36
+   |
+24 |     record {| int x; int y; |} _ = {x: 1}; // @error
+   |                                    ^^^^^^

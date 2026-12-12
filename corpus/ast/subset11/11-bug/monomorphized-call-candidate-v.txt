@@ -84,7 +84,11 @@
               (member (position 47:12 47:15)
                 (value-type (position 47:12 47:15) int))
               (member (position 47:17 47:20)
-                (value-type (position 47:17 47:20) int))))) (expr
+                (union-type (position 47:17 47:20)
+                  (finite-type (position 47:17 47:18)
+                    (literal (position 47:17 47:18) 1))
+                  (finite-type (position 47:19 47:20)
+                    (literal (position 47:19 47:20) 2))))))) (expr
           (list-constructor-expr (position 47:27 47:43)
             (invocation (position 47:28 47:42) value (position 47:28 47:33) clone (position 47:34 47:39) (
               (literal (position 47:40 47:41) 4)))))))
@@ -101,7 +105,11 @@
               (member (position 49:12 49:15)
                 (value-type (position 49:12 49:15) int))
               (member (position 49:17 49:20)
-                (value-type (position 49:17 49:20) int))))) (expr
+                (union-type (position 49:17 49:20)
+                  (finite-type (position 49:17 49:18)
+                    (literal (position 49:17 49:18) 1))
+                  (finite-type (position 49:19 49:20)
+                    (literal (position 49:19 49:20) 2))))))) (expr
           (list-constructor-expr (position 49:27 49:57)
             (checked-expr (position 49:28 49:56)
               (invocation (position 49:34 49:56) value (position 49:34 49:39) cloneWithType (position 49:40 49:53) (
