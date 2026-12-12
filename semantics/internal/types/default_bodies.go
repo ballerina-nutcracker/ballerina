@@ -56,15 +56,19 @@ type constantOutcome struct {
 	value values.BalValue
 }
 
+// collectDefaultBody returns the default body for expr and, outside a trial, queues it on t's resolution context.
 func collectDefaultBody(t typeResolver, owner ast.CaptureGroupOwner, expr ast.BLangActionOrExpression, expectedType semtypes.SemType, xmlStep bool) defaultBody {
 	body := defaultBody{owner: owner, expr: expr, expectedType: expectedType, scope: t.currentScope(), isolated: isolatedContext(t), isolatedXMLStep: xmlStep}
-	t.resolutionContext().defaults = append(t.resolutionContext().defaults, body)
+	if !t.inTrial() {
+		ctx := t.resolutionContext()
+		ctx.defaults = append(ctx.defaults, body)
+	}
 	return body
 }
 
 func detachDefaultBodies(t typeResolver, mark int) []defaultBody {
 	ctx := t.resolutionContext()
-	if ctx.collectingModuleTypes && !t.isEphemeral() {
+	if ctx.collectingModuleTypes {
 		return nil
 	}
 	bodies := append([]defaultBody(nil), ctx.defaults[mark:]...)
@@ -129,7 +133,7 @@ func checkDefaultBodies(t typeResolver, chain *binding, bodies []defaultBody) bo
 	ok := true
 	for _, body := range bodies {
 		field, record := body.owner.(*ast.BField)
-		if record && !t.isEphemeral() {
+		if record {
 			declaration := t.resolutionContext().recordDefaults[field.Default.FnRef]
 			if _, classified := classifyFieldDefault(t, chain, "", field); !classified {
 				ok = false
@@ -144,9 +148,7 @@ func checkDefaultBodies(t typeResolver, chain *binding, bodies []defaultBody) bo
 			ok = false
 		}
 	}
-	if !t.isEphemeral() {
-		finalizeMappingDefaults(t)
-	}
+	finalizeMappingDefaults(t)
 	return ok
 }
 

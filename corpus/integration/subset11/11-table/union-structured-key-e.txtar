@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> union-structured-key-e.bal:56:37
+   |
+56 |     A|B _ = {t: table [{k: [1, 2]}, {k: [1, 2]}], x: 1}; // @error
+   |                                     ^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> union-structured-key-e.bal:60:39
+   |
+60 |     A|B _ = {t: table [{k: [...ONE]}, {k: [1]}], x: 1}; // @error
+   |                                       ^^^^^^^^
+
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> union-structured-key-e.bal:64:37
+   |
+64 |     C|D _ = {t: table [{k: {a: 1}}, {k: {a: 1, b: 0}}], x: 1}; // @error
+   |                                     ^^^^^^^^^^^^^^^^^

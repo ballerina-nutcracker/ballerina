@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> union-duplicate-key-e.bal:39:13
+   |
+39 |             {k: 1} // @error
+   |             ^^^^^^
