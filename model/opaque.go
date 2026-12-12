@@ -17,6 +17,7 @@
 package model
 
 import (
+	"github.com/ballerina-nutcracker/ballerina/common/constants"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
@@ -196,6 +197,6 @@ func langXMLOpaqueSymbols() []Symbol {
 	syms[OpaqueFnXMLMap] = newOpaqueFunctionSymbolWithVisibility("map", OpaqueFnXMLMap, true)
 	syms[OpaqueFnXMLForEach] = newOpaqueFunctionSymbolWithVisibility("forEach", OpaqueFnXMLForEach, true)
 	syms[OpaqueFnXMLFilter] = newOpaqueFunctionSymbolWithVisibility("filter", OpaqueFnXMLFilter, true)
-	syms[OpaqueFnXMLStepIndex] = newOpaqueFunctionSymbolWithVisibility("$stepIndex", OpaqueFnXMLStepIndex, false)
+	syms[OpaqueFnXMLStepIndex] = newOpaqueFunctionSymbolWithVisibility(constants.XMLStepIndexFunctionName, OpaqueFnXMLStepIndex, false)
 	return syms
 }

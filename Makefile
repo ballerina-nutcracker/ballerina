@@ -30,7 +30,7 @@ VET_MODULE_TARGETS := $(addprefix vet-module/,$(WORKSPACE_MODULES))
 LINT_MODULE_TARGETS := $(addprefix lint-module/,$(LINT_MODULES))
 TEST_RUNNER = .github/scripts/run_native_tests.py
 
-.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names force test test-coverage test-race check update-testdata release install-hooks \
+.PHONY: build vet lint lint-configs lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names lint-generated-names force test test-coverage test-race check update-testdata release install-hooks \
 	test-wasm test-wasm-corpus-light test-wasm-corpus-integration benchmark-corpus
 
 force:
@@ -63,12 +63,12 @@ vet-module/%: force
 	@echo "Vetting $*"
 	@(cd "$*" && go vet ./...)
 
-lint: $(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names
+lint: $(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow lint-corpus-names lint-generated-names
 
 lint-configs:
 	@$(PYTHON) .github/scripts/check_lint_configs.py
 
-$(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow: | lint-configs
+$(LINT_MODULE_TARGETS) lint-walks lint-node-bases lint-func-usage lint-shallow lint-generated-names: | lint-configs
 
 $(addprefix lint-module/,$(DATA_MODULES)): lint-node-bases
 
@@ -92,6 +92,10 @@ CORPUS_BASE ?= origin/main
 lint-corpus-names:
 	@$(PYTHON) .github/scripts/test_check_corpus_names.py
 	@$(PYTHON) .github/scripts/check_corpus_names.py --base "$(CORPUS_BASE)"
+
+lint-generated-names:
+	@echo "Checking generated function names"
+	@go run ./compiler-tools/generatednames/cmd/generatednames -test=false ./ast/... ./bir/... ./birgen/... ./common/... ./context/... ./desugar/... ./model/... ./nodebuilder/... ./parser/... ./projects/... ./semantics/... ./st/...
 
 lint-walks:
 	@echo "Checking AST walk purity"
