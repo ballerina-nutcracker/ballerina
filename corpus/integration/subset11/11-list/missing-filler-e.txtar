@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: missing required member at index 1: type '1|2' has no filler value
+  --> missing-filler-e.bal:24:20
+   |
+24 |     [int, 1|2] _ = [1]; // @error
+   |                    ^^^

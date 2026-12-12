@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'w' is not allowed by the inherent type of the mapping constructor
+  --> closed-never-field-string-key-e.bal:24:41
+   |
+24 |     record {| int x; |} r = {x: 1, "w": f()}; // @error
+   |                                         ^^^

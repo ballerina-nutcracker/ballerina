@@ -67,7 +67,6 @@ func (l *loopTypeResolver) typeEnv() semtypes.Env       { return l.parentResolve
 func (l *loopTypeResolver) opaqueContext() *opaque.Context {
 	return l.parentResolver.opaqueContext()
 }
-func (l *loopTypeResolver) isEphemeral() bool { return l.parentResolver.isEphemeral() }
 
 func (l *loopTypeResolver) semanticError(msg string, loc diagnostics.Location) {
 	l.parentResolver.semanticError(msg, loc)
