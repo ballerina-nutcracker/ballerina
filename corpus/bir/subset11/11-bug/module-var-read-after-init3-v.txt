@@ -1,0 +1,11 @@
+module $anon.. v 0.0.0;
+s  stream<int>;
+main() -> nil{
+  bb0 {
+    %1 = streamNext s
+    %2 = println(%1) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
