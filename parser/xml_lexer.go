@@ -434,11 +434,11 @@ func (l *xmlLexer) processXMLCharRef() {
 	reader.Advance()
 	if reader.Peek() == 'x' {
 		reader.Advance()
-		for isHexDigit(byte(reader.Peek())) {
+		for isHexDigit(reader.Peek()) {
 			reader.Advance()
 		}
 	} else {
-		for isDigit(byte(reader.Peek())) {
+		for isDigit(reader.Peek()) {
 			reader.Advance()
 		}
 	}

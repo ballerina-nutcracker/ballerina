@@ -540,7 +540,7 @@ func isValidBase16LiteralContent(content string) bool {
 			carriageReturn,
 			space:
 		default:
-			if isHexDigit(c) {
+			if isHexDigit(rune(c)) {
 				hexDigitCount++
 			} else {
 				return false
@@ -593,10 +593,10 @@ func isBase64Char(c byte) bool {
 	if (c == '+') || (c == '/') {
 		return true
 	}
-	return isDigit(c)
+	return isDigit(rune(c))
 }
 
-func isHexDigit(c byte) bool {
+func isHexDigit(c rune) bool {
 	if ('a' <= c) && (c <= 'f') {
 		return true
 	}
@@ -606,7 +606,7 @@ func isHexDigit(c byte) bool {
 	return isDigit(c)
 }
 
-func isDigit(c byte) bool {
+func isDigit(c rune) bool {
 	return (('0' <= c) && (c <= '9'))
 }
 
