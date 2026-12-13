@@ -378,7 +378,7 @@ func (l *lexer) processNumericEscapeWithoutBackslash() {
 	reader.AdvanceN(2)
 
 	// Process code-point
-	if !isHexDigit(byte(reader.Peek())) {
+	if !isHexDigit(reader.Peek()) {
 		l.reportLexerError(common.ERROR_INVALID_STRING_NUMERIC_ESCAPE_SEQUENCE)
 		return
 	}
@@ -386,8 +386,8 @@ func (l *lexer) processNumericEscapeWithoutBackslash() {
 	const maxUnicodeCodePoint = 0x10FFFF
 	codePoint := 0
 	validCodePoint := true
-	for isHexDigit(byte(reader.Peek())) {
-		digit := hexDigitValue(byte(reader.Peek()))
+	for isHexDigit(reader.Peek()) {
+		digit := hexDigitValue(reader.Peek())
 		if codePoint > (maxUnicodeCodePoint-digit)/16 {
 			validCodePoint = false
 		} else {
@@ -408,7 +408,7 @@ func (l *lexer) processNumericEscapeWithoutBackslash() {
 	reader.Advance()
 }
 
-func hexDigitValue(c byte) int {
+func hexDigitValue(c rune) int {
 	switch {
 	case '0' <= c && c <= '9':
 		return int(c - '0')
@@ -900,7 +900,7 @@ func (l *lexer) isHexIntFollowedIdentifier() bool {
 		return false
 	}
 
-	for isHexDigit(byte(lookaheadChar)) {
+	for isHexDigit(lookaheadChar) {
 		lookahead++
 		lookaheadChar = reader.PeekN(lookahead)
 	}
@@ -929,7 +929,7 @@ func (l *lexer) processHexLiteral() build.TransientNode {
 	reader.Advance() // advance for "x" or "X"
 	containsHexDigit := false
 
-	for isHexDigit(byte(reader.Peek())) {
+	for isHexDigit(reader.Peek()) {
 		reader.Advance()
 		containsHexDigit = true
 	}
@@ -943,14 +943,14 @@ func (l *lexer) processHexLiteral() build.TransientNode {
 		}
 
 		reader.Advance()
-		if !isHexDigit(byte(reader.Peek())) {
+		if !isHexDigit(reader.Peek()) {
 			// Make sure there is at least one hex-digit after the dot
 			// e.g. 0x., 0xAB.
 			l.reportLexerError(common.ERROR_MISSING_HEX_DIGIT_AFTER_DOT)
 		}
 
 		nextChar = reader.Peek()
-		for isHexDigit(byte(nextChar)) {
+		for isHexDigit(nextChar) {
 			reader.Advance()
 			nextChar = reader.Peek()
 		}
