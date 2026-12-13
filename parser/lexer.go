@@ -758,7 +758,7 @@ func (l *lexer) processNumericLiteral(startChar rune) build.TransientNode {
 			// Code would not reach here if the floating point starts with a dot
 			return l.processDecimalFloatLiteral()
 		default:
-			if unicode.IsDigit(nextChar) {
+			if isDigit(nextChar) {
 				reader.Advance()
 				len++
 				nextChar = reader.Peek()
@@ -790,14 +790,14 @@ func (l *lexer) processDecimalFloatLiteral() build.TransientNode {
 		reader.Advance()
 		nextChar = reader.Peek()
 
-		if !unicode.IsDigit(nextChar) {
+		if !isDigit(nextChar) {
 			// Make sure there is at least one digit after the dot
 			// e.g. 2., 2.e12
 			l.reportLexerError(common.ERROR_MISSING_DIGIT_AFTER_DOT)
 		}
 	}
 
-	for unicode.IsDigit(nextChar) {
+	for isDigit(nextChar) {
 		reader.Advance()
 		nextChar = reader.Peek()
 	}
@@ -830,11 +830,11 @@ func (l *lexer) processExponent(isHex bool) build.TransientNode {
 	}
 
 	// Make sure at least one digit is present after the indicator
-	if !unicode.IsDigit(nextChar) {
+	if !isDigit(nextChar) {
 		l.reportLexerError(common.ERROR_MISSING_DIGIT_AFTER_EXPONENT_INDICATOR)
 	}
 
-	for unicode.IsDigit(nextChar) {
+	for isDigit(nextChar) {
 		reader.Advance()
 		nextChar = reader.Peek()
 	}
@@ -860,7 +860,7 @@ func (l *lexer) isDecimalNumberFollowedIdentifier() bool {
 	lookahead := 1
 	lookaheadChar := reader.PeekN(lookahead)
 
-	if unicode.IsDigit(lookaheadChar) {
+	if isDigit(lookaheadChar) {
 		return false
 	}
 
@@ -873,7 +873,7 @@ func (l *lexer) isDecimalNumberFollowedIdentifier() bool {
 			return false
 		}
 
-		for unicode.IsDigit(lookaheadChar) {
+		for isDigit(lookaheadChar) {
 			lookahead++
 			lookaheadChar = reader.PeekN(lookahead)
 		}
@@ -896,7 +896,7 @@ func (l *lexer) isHexIntFollowedIdentifier() bool {
 	lookahead := 1
 	lookaheadChar := reader.PeekN(lookahead)
 
-	if unicode.IsDigit(lookaheadChar) {
+	if isDigit(lookaheadChar) {
 		return false
 	}
 
@@ -915,7 +915,7 @@ func (l *lexer) isHexIntFollowedIdentifier() bool {
 		}
 
 		lookaheadChar = reader.PeekN(lookahead)
-		for unicode.IsDigit(lookaheadChar) {
+		for isDigit(lookaheadChar) {
 			lookahead++
 			lookaheadChar = reader.PeekN(lookahead)
 		}
@@ -1065,7 +1065,7 @@ func (l *lexer) processTokenStartWithLt() build.TransientNode {
 		return l.getSyntaxToken(cst.LT_EQUAL_TOKEN)
 	case minus:
 		nextNextChar := reader.PeekN(1)
-		if unicode.IsDigit(nextNextChar) {
+		if isDigit(nextNextChar) {
 			return l.getSyntaxToken(cst.LT_TOKEN)
 		}
 		reader.Advance()
@@ -1234,7 +1234,7 @@ func (l *lexer) processDot() build.TransientNode {
 		return l.getSyntaxToken(cst.DOT_LT_TOKEN)
 	}
 
-	if l.context.mode != parserModeImportMode && unicode.IsDigit(nextChar) {
+	if l.context.mode != parserModeImportMode && isDigit(nextChar) {
 		return l.processDecimalFloatLiteral()
 	}
 	return l.getSyntaxToken(cst.DOT_TOKEN)
