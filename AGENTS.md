@@ -1,11 +1,15 @@
 ## Coding style
 
-Follow [the coding-style guide](doc/guides/CODING_STYLE.md). When writing or reviewing code, also check:
+Follow [the coding-style guide](doc/guides/CODING_STYLE.md). When writing code, also check:
 
 - Dispatch on one discriminator: either the concrete type or the semantic kind/tag. Neither may be a fallback for the other. A type assertion inside a tag case, to reach that case's data, is fine.
 - Reading the syntax tree (package `cst`) must not allocate. `Unit.SourceText` is the only exception. Cover new read APIs in `cst/read_alloc_test.go`.
 
 Prefer Python for scripts, unless a script will run only on Unix.
+
+## Reviewing
+
+When reviewing a change, follow [REVIEW.md](REVIEW.md).
 
 ## PAL
 
