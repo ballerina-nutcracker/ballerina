@@ -1,0 +1,378 @@
+module $anon.. v 0.0.0;
+class Point {
+  x int
+  y int
+  z int
+
+  init(boolean) -> nil{
+    bb0 {
+      %3 = ConstantLoad 9
+      %4 = ConstantLoad z
+      self[%4] = %3;
+      %6 = ConstantLoad z
+      %5 = self[%6];
+      %7 = %5;
+      %8 = println(%7) -> bb1;
+    }
+    bb1 {
+      %9 = ConstantLoad 3
+      %10 = ConstantLoad z
+      self[%10] = %9;
+      b ? bb2 : bb3;
+    }
+    bb2 {
+      PushScopeFrame 2
+      %0 = ConstantLoad 1
+      %1 = ConstantLoad x
+      (1, self)[%1] = %0;
+      PopScopeFrame
+      GOTO bb4;
+    }
+    bb3 {
+      PushScopeFrame 2
+      %0 = ConstantLoad 2
+      %1 = ConstantLoad x
+      (1, self)[%1] = %0;
+      PopScopeFrame
+      GOTO bb4;
+    }
+    bb4 {
+      %13 = ConstantLoad x
+      %12 = self[%13];
+      %14 = %12;
+      %16 = ConstantLoad z
+      %15 = self[%16];
+      %17 = %15;
+      %11 = + %14 %17;
+      %18 = ConstantLoad y
+      self[%18] = %11;
+      %19 = self.show() -> bb5;
+    }
+    bb5 {
+      %20 = method_value self.show
+      f = %20;
+      %22 = f() -> bb6;
+    }
+    bb6 {
+      %23 = report(self) -> bb7;
+    }
+    bb7 {
+      return;
+    }
+  }
+
+  show() -> nil{
+    bb0 {
+      %3 = ConstantLoad x
+      %2 = self[%3];
+      %4 = %2;
+      %5 = ConstantLoad  
+      %7 = ConstantLoad y
+      %6 = self[%7];
+      %8 = %6;
+      %9 = println(%4,%5,%8) -> bb1;
+    }
+    bb1 {
+      return;
+    }
+  }
+}
+class Labelled {
+  size int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad abc
+      %3 = ConstantLoad name
+      self[%3] = %2;
+      %5 = ConstantLoad name
+      %4 = self[%5];
+      %6 = length(%4) -> bb1;
+    }
+    bb1 {
+      %7 = ConstantLoad size
+      self[%7] = %6;
+      return;
+    }
+  }
+}
+class Defaulted {
+  x int
+  z int
+
+  init(boolean) -> nil{
+    bb0 {
+      %3 = ConstantLoad 9
+      %4 = ConstantLoad z
+      self[%4] = %3;
+      b ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 2
+      %0 = ConstantLoad 3
+      %1 = ConstantLoad z
+      (1, self)[%1] = %0;
+      PopScopeFrame
+      GOTO bb2;
+    }
+    bb2 {
+      PushScopeFrame 11
+      %1 = ConstantLoad z
+      %0 = (1, self)[%1];
+      %2 = ConstantLoad x
+      (1, self)[%2] = %0;
+      %3 = closure_fp $anon/.:$anonFunc$_0
+      f = %3;
+      %5 = ConstantLoad x
+      %6 = (1, self)[%5];
+      %7 = %6;
+      %8 = f() -> bb3;
+    }
+    bb3 {
+      %9 = %8;
+      %10 = + %7 %9;
+      (1, self)[%5] = %10;
+      PopScopeFrame
+      return;
+    }
+  }
+}
+class Resettable {
+  x int
+
+  init() -> nil{
+    bb0 {
+      %2 = closure_fp $anon/.:$anonFunc$_1
+      reset = %2;
+      %4 = ConstantLoad 5
+      %5 = ConstantLoad x
+      self[%5] = %4;
+      %6 = reset() -> bb1;
+    }
+    bb1 {
+      return;
+    }
+  }
+}
+class Assigning {
+  x int
+  y int
+
+  init(boolean) -> nil{
+    bb0 {
+      %3 = closure_fp $anon/.:$anonFunc$_2
+      assign = %3;
+      %5 = ConstantLoad 5
+      %6 = ConstantLoad x
+      self[%6] = %5;
+      %7 = ConstantLoad 6
+      %8 = ConstantLoad y
+      self[%8] = %7;
+      %9 = assign() -> bb1;
+    }
+    bb1 {
+      return;
+    }
+  }
+
+  show() -> nil{
+    bb0 {
+      %3 = ConstantLoad x
+      %2 = self[%3];
+      %4 = %2;
+      %5 = ConstantLoad  
+      %7 = ConstantLoad y
+      %6 = self[%7];
+      %8 = %6;
+      %9 = println(%4,%5,%8) -> bb1;
+    }
+    bb1 {
+      return;
+    }
+  }
+}
+report(object { function show() returns nil; int x; int y; int z }) -> nil{
+  bb0 {
+    %3 = ConstantLoad z
+    %2 = p[%3];
+    %4 = %2;
+    %5 = println(%4) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Point
+    %2 = ConstantLoad true
+    %3 = %1.init(%2) -> bb1;
+  }
+  bb1 {
+    %5 = %3 is nil
+    %5 ? bb2 : bb3;
+  }
+  bb2 {
+    %4 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %4 = %3;
+    GOTO bb4;
+  }
+  bb4 {
+    p = %4;
+    %7 = newObject $anon/.:Assigning
+    %8 = ConstantLoad true
+    %9 = %7.init(%8) -> bb5;
+  }
+  bb5 {
+    %11 = %9 is nil
+    %11 ? bb6 : bb7;
+  }
+  bb6 {
+    %10 = %7;
+    GOTO bb8;
+  }
+  bb7 {
+    %10 = %9;
+    GOTO bb8;
+  }
+  bb8 {
+    a = %10;
+    %13 = p.show() -> bb9;
+  }
+  bb9 {
+    %14 = newObject $anon/.:Labelled
+    %15 = %14.init() -> bb10;
+  }
+  bb10 {
+    %17 = %15 is nil
+    %17 ? bb11 : bb12;
+  }
+  bb11 {
+    %16 = %14;
+    GOTO bb13;
+  }
+  bb12 {
+    %16 = %15;
+    GOTO bb13;
+  }
+  bb13 {
+    l = %16;
+    %20 = ConstantLoad size
+    %19 = l[%20];
+    %21 = %19;
+    %22 = println(%21) -> bb14;
+  }
+  bb14 {
+    %23 = newObject $anon/.:Resettable
+    %24 = %23.init() -> bb15;
+  }
+  bb15 {
+    %26 = %24 is nil
+    %26 ? bb16 : bb17;
+  }
+  bb16 {
+    %25 = %23;
+    GOTO bb18;
+  }
+  bb17 {
+    %25 = %24;
+    GOTO bb18;
+  }
+  bb18 {
+    r = %25;
+    %29 = ConstantLoad x
+    %28 = r[%29];
+    %30 = %28;
+    %31 = println(%30) -> bb19;
+  }
+  bb19 {
+    %32 = a.show() -> bb20;
+  }
+  bb20 {
+    %33 = newObject $anon/.:Defaulted
+    %34 = ConstantLoad false
+    %35 = %33.init(%34) -> bb21;
+  }
+  bb21 {
+    %37 = %35 is nil
+    %37 ? bb22 : bb23;
+  }
+  bb22 {
+    %36 = %33;
+    GOTO bb24;
+  }
+  bb23 {
+    %36 = %35;
+    GOTO bb24;
+  }
+  bb24 {
+    d = %36;
+    %40 = ConstantLoad x
+    %39 = d[%40];
+    %41 = %39;
+    %42 = println(%41) -> bb25;
+  }
+  bb25 {
+    return;
+  }
+}
+$anonFunc$_0() -> int{
+  bb0 {
+    %2 = ConstantLoad z
+    %1 = (2, self)[%2];
+    %0 = %1;
+    return;
+  }
+}
+$anonFunc$_1() -> nil{
+  bb0 {
+    %1 = ConstantLoad 0
+    %2 = ConstantLoad x
+    (1, self)[%2] = %1;
+    return;
+  }
+}
+$anonFunc$_2() -> nil{
+  bb0 {
+    (1, b) ? bb1 : bb2;
+  }
+  bb1 {
+    PushScopeFrame 2
+    %0 = ConstantLoad 1
+    %1 = ConstantLoad x
+    (2, self)[%1] = %0;
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb2 {
+    PushScopeFrame 2
+    %0 = ConstantLoad 2
+    %1 = ConstantLoad x
+    (2, self)[%1] = %0;
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb3 {
+    %2 = ConstantLoad x
+    %1 = (1, self)[%2];
+    %3 = %1;
+    %4 = println(%3) -> bb4;
+  }
+  bb4 {
+    %7 = ConstantLoad x
+    %6 = (1, self)[%7];
+    %8 = %6;
+    %9 = ConstantLoad 1
+    %10 = %9;
+    %5 = + %8 %10;
+    %11 = ConstantLoad y
+    (1, self)[%11] = %5;
+    %12 = (1, self).show() -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

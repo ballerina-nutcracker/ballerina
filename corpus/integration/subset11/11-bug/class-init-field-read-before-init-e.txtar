@@ -1,0 +1,31 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'name' may not be initialized
+  --> class-init-field-read-before-init-e.bal:52:21
+   |
+52 |         self.size = self.name.length(); // @error
+   |                     ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: field 'x' may not be initialized
+  --> class-init-field-read-before-init-e.bal:25:24
+   |
+25 |             io:println(self.x); // @error
+   |                        ^^^^^^
+
+error[SEMANTIC_ERROR]: field 'x' may not be initialized
+  --> class-init-field-read-before-init-e.bal:27:20
+   |
+27 |         io:println(self.x); // @error
+   |                    ^^^^^^
+
+error[SEMANTIC_ERROR]: field 'x' may not be initialized
+  --> class-init-field-read-before-init-e.bal:31:18
+   |
+31 |         self.y = self.x; // @error
+   |                  ^^^^^^
+
+error[SEMANTIC_ERROR]: field 'x' may not be initialized
+  --> class-init-field-read-before-init-e.bal:36:24
+   |
+36 |             io:println(self.x); // @error
+   |                        ^^^^^^

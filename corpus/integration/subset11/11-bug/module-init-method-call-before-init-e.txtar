@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-method-call-before-init-e.bal:42:37
+   |
+42 |     auth:UserDetails|auth:Error d = provider.authenticate("x"); // @error
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-method-call-before-init-e.bal:45:17
+   |
+45 |         int a = cl->get(); // @error
+   |                 ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-method-call-before-init-e.bal:46:17
+   |
+46 |         int b = cl->/path; // @error
+   |                 ^^^^^^^^^

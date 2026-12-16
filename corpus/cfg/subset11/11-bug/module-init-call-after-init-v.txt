@@ -1,0 +1,169 @@
+(Reader
+  (read
+    (bb0 () ()
+      (return (position 61:9 61:22)
+        (simple-var-ref (position 61:16 61:21) later (position 61:16 61:21)))
+    )
+  )
+)
+(init
+  (bb0 () (bb1)
+    (expression-stmt (position 30:5 30:25)
+      (invocation (position 30:5 30:24) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (literal (position 30:16 30:23) start))))
+    (expression-stmt (position 31:5 31:43)
+      (invocation (position 31:5 31:42) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (invocation (position 31:16 31:29) lang.array (position 31:16 31:29) length (position 31:21 31:27) (
+          (simple-var-ref (position 31:16 31:20) nums (position 31:16 31:20))))
+        (index-based-access (position 31:31 31:41)
+          (simple-var-ref (position 31:31 31:36) names (position 31:31 31:36))
+          (literal (position 31:37 31:40) a)))))
+    (var-def (position 32:5 32:25)
+      (variable (position 32:5 32:25) m (position 32:14 32:15) (type
+        (constrained-type (position 32:5 32:13)
+          (builtin-ref-type (position 32:5 32:13) map)
+          (value-type (position 32:9 32:12) int))) (expr
+        (mapping-constructor-expr (position 32:18 32:24)
+          (key-value (position 32:19 32:23)
+            (key (position 32:19 32:20)
+              (literal (position 32:19 32:20) a))
+            (literal (position 32:22 32:23) 1))))))
+    (var-def (position 33:5 33:38)
+      (variable (position 33:5 33:38) p (position 33:10 33:11) (type
+        (user-defined-type (position 33:5 33:9) Pair (position 33:5 33:9))) (expr
+        (checked-expr (position 33:14 33:37)
+          (invocation (position 33:20 33:37) lang.value (position 33:20 33:37) cloneWithType (position 33:22 33:35) (
+            (simple-var-ref (position 33:20 33:21) m (position 33:20 33:21))
+            (typedesc-expr (position 33:20 33:37))))))))
+    (var-def (position 34:5 34:17)
+      (variable (position 34:5 34:17) sum (position 34:9 34:12) (type
+        (value-type (position 34:5 34:8) int)) (expr
+        (literal (position 34:15 34:16) 0))))
+  )
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (list-constructor-expr (position 35:22 35:28)
+      (literal (position 35:23 35:24) 1)
+      (literal (position 35:26 35:27) 2))
+    (var-def (position 35:13 35:18)
+      (variable (position 35:13 35:18) i (position 35:17 35:18) (type
+        (value-type (position 35:13 35:16) int))))
+  )
+  (bb2 (bb1) (bb1)
+    (compound-assignment (position 36:9 36:18) +
+      (simple-var-ref (position 36:9 36:12) sum (position 36:9 36:12))
+      (simple-var-ref (position 36:16 36:17) i (position 36:16 36:17)))
+  )
+  (bb3 (bb1) (bb4))
+  (bb4 (bb3 bb5) (bb5 bb6)
+    (binary-expr (position 38:22 38:29) ..<
+      (literal (position 38:22 38:23) 0)
+      (literal (position 38:28 38:29) 1))
+    (var-def (position 38:13 38:18)
+      (variable (position 38:13 38:18) i (position 38:17 38:18) (type
+        (value-type (position 38:13 38:16) int))))
+  )
+  (bb5 (bb4) (bb4)
+    (compound-assignment (position 39:9 39:18) +
+      (simple-var-ref (position 39:9 39:12) sum (position 39:9 39:12))
+      (simple-var-ref (position 39:16 39:17) i (position 39:16 39:17)))
+  )
+  (bb6 (bb4) (bb7))
+  (bb7 (bb6 bb8) (bb8 bb9)
+    (group-expr (position 41:22 41:33)
+      (group-expr (position 41:23 41:32)
+        (binary-expr (position 41:24 41:31) ..<
+          (literal (position 41:24 41:25) 0)
+          (literal (position 41:30 41:31) 1))))
+    (var-def (position 41:13 41:18)
+      (variable (position 41:13 41:18) i (position 41:17 41:18) (type
+        (value-type (position 41:13 41:16) int))))
+  )
+  (bb8 (bb7) (bb7)
+    (compound-assignment (position 42:9 42:18) +
+      (simple-var-ref (position 42:9 42:12) sum (position 42:9 42:12))
+      (simple-var-ref (position 42:16 42:17) i (position 42:16 42:17)))
+  )
+  (bb9 (bb7) (bb10 bb12)
+    (var-def (position 44:5 44:54)
+      (variable (position 44:5 44:54) doubled (position 44:11 44:18) (type
+        (array-type (position 44:5 44:10)
+          (value-type (position 44:5 44:8) int) dimensions: 1 ([]))) (expr
+        (query-expr (position 44:21 44:53)
+          (from-clause (position 44:21 44:40)
+            (var-def (position 44:26 44:31)
+              (variable (position 44:26 44:31) x (position 44:30 44:31) (type
+                (value-type (position 44:26 44:29) int))))
+            (list-constructor-expr (position 44:35 44:40)
+              (simple-var-ref (position 44:36 44:39) sum (position 44:36 44:39))))
+          (select-clause (position 44:41 44:53)
+            (binary-expr (position 44:48 44:53) *
+              (simple-var-ref (position 44:48 44:49) x (position 44:48 44:49))
+              (literal (position 44:52 44:53) 2)))))))
+    (var-def (position 45:5 45:51)
+      (variable (position 45:5 45:51) n (position 45:9 45:10) (type
+        (value-type (position 45:5 45:8) int)) (expr
+        (binary-expr (position 45:13 45:50) -
+          (binary-expr (position 45:13 45:46) +
+            (binary-expr (position 45:13 45:33) +
+              (invocation (position 45:13 45:27) lang.string (position 45:13 45:27) length (position 45:19 45:25) (
+                (literal (position 45:13 45:18) abc)))
+              (field-based-access (position 45:30 45:33) a (position 45:32 45:33)
+                (simple-var-ref (position 45:30 45:31) p (position 45:30 45:31))))
+            (index-based-access (position 45:36 45:46)
+              (simple-var-ref (position 45:36 45:43) doubled (position 45:36 45:43))
+              (literal (position 45:44 45:45) 0)))
+          (literal (position 45:49 45:50) 7)))))
+    (binary-expr (position 46:8 46:13) >
+      (simple-var-ref (position 46:8 46:9) n (position 46:8 46:9))
+      (literal (position 46:12 46:13) 2))
+  )
+  (bb10 (bb9) (bb11)
+    (assignment (position 47:9 47:19)
+      (simple-var-ref (position 47:9 47:14) value (position 47:9 47:14))
+      (simple-var-ref (position 47:17 47:18) n (position 47:17 47:18)))
+  )
+  (bb11 (bb10 bb12) ()
+    (assignment (position 51:5 51:27)
+      (simple-var-ref (position 51:5 51:10) later (position 51:5 51:10))
+      (binary-expr (position 51:13 51:26) +
+        (simple-var-ref (position 51:13 51:18) value (position 51:13 51:18))
+        (simple-var-ref (position 51:21 51:26) first (position 51:21 51:26))))
+    (expression-stmt (position 52:5 52:12)
+      (invocation (position 52:5 52:11) show (position 52:5 52:9) ()))
+    (var-def (position 53:5 53:26)
+      (variable (position 53:5 53:26) f (position 53:17 53:18) (type
+        (function-type (position 53:5 53:16) () (
+          (value-type (position <built-in>) null)))) (expr
+        (simple-var-ref (position 53:21 53:25) show (position 53:21 53:25)))))
+    (expression-stmt (position 54:5 54:9)
+      (invocation (position 54:5 54:8) f (position 54:5 54:6) ()))
+    (var-def (position 55:5 55:20)
+      (variable (position 55:5 55:20) r (position 55:12 55:13) (type
+        (user-defined-type (position 55:5 55:11) Reader (position 55:5 55:11))) (expr
+        (new (position 55:16 55:19) ()))))
+    (expression-stmt (position 56:5 56:26)
+      (invocation (position 56:5 56:25) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:24) read (position 56:18 56:22) expr:
+          (simple-var-ref (position 56:16 56:17) r (position 56:16 56:17)) ()))))
+  )
+  (bb12 (bb9) (bb11)
+    (assignment (position 49:9 49:19)
+      (simple-var-ref (position 49:9 49:14) value (position 49:9 49:14))
+      (literal (position 49:17 49:18) 0))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 70:5 70:12)
+      (invocation (position 70:5 70:11) show (position 70:5 70:9) ()))
+  )
+)
+(show
+  (bb0 () ()
+    (expression-stmt (position 66:5 66:35)
+      (invocation (position 66:5 66:34) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (simple-var-ref (position 66:16 66:21) value (position 66:16 66:21))
+        (literal (position 66:23 66:26)  )
+        (simple-var-ref (position 66:28 66:33) later (position 66:28 66:33)))))
+  )
+)

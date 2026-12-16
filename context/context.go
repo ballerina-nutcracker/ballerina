@@ -108,6 +108,14 @@ func (c *CompilerContext) UnnarrowedSymbol(symbol model.SymbolRef) model.SymbolR
 	return c.env.UnnarrowedSymbol(symbol)
 }
 
+// PolymorphicSymbol returns the function that symbol instantiates, or symbol itself if it instantiates none.
+func (c *CompilerContext) PolymorphicSymbol(symbol model.SymbolRef) model.SymbolRef {
+	if mono, ok := c.env.GetSymbol(symbol).(model.MonomorphicFunctionSymbol); ok {
+		return mono.PolymorphicSymbol()
+	}
+	return symbol
+}
+
 func (c *CompilerContext) SymbolName(symbol model.SymbolRef) string {
 	return c.env.GetSymbol(symbol).Name()
 }

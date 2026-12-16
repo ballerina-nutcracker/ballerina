@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-stream-before-init-e.bal:37:50
+   |
+37 |     check io:fileWriteLinesFromStream("out.txt", lines); // @error
+   |                                                  ^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-stream-before-init-e.bal:38:26
+   |
+38 |     stream<int> s = new (gen); // @error
+   |                          ^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-stream-before-init-e.bal:39:34
+   |
+39 |     record {| int value; |}? r = s.next(); // @error
+   |                                  ^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-stream-before-init-e.bal:42:20
+   |
+42 |         error? e = t.close(); // @error
+   |                    ^^^^^^^^^
