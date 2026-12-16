@@ -1,0 +1,55 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:37:21
+   |
+37 |     function () a = fns[0]; // @error
+   |                     ^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:39:21
+   |
+39 |     function () b = holder.f; // @error
+   |                     ^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:41:22
+   |
+41 |     function ()? c = named["s"]; // @error
+   |                      ^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:45:16
+   |
+45 |     io:println(anyValue is function ()); // @error
+   |                ^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:46:16
+   |
+46 |     io:println(roValue); // @error
+   |                ^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:47:16
+   |
+47 |     io:println(detailErr); // @error
+   |                ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:48:16
+   |
+48 |     io:println(openErr.message()); // @error
+   |                ^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:49:16
+   |
+49 |     io:println(causeErr.cause()); // @error
+   |                ^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:50:21
+   |
+50 |     function () d = objHolder.f; // @error
+   |                     ^^^^^^^^^

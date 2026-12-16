@@ -22,6 +22,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
 // extractAssignedNames returns the relevant names a CFG node assigns.
@@ -36,9 +37,20 @@ type uninitAnalyzer struct {
 	terminalInit    bitset.BitSet // intersection of names and init over reachable terminal exits that are not error exits
 	states          *initStateStore
 	extractAssigned extractAssignedNames
+	selfUses        *selfUseRules // set for a class's init method, whose uses of self are checked
 }
 
-func newUninitAnalyzer(fcfg *functionCFG, names []string, extract extractAssignedNames) *uninitAnalyzer {
+// selfUseRules checks the uses of self in a class's init method (§6.8.1.5): a field may be read only where it is
+// definitely assigned, and self may be used other than to access a field only where every field is. An anonymous
+// function or named worker defined in init starts with the fields assigned where it is defined.
+type selfUseRules struct {
+	ctx   *context.CompilerContext
+	tyCtx semtypes.Context
+	body  *body // the body being analyzed
+}
+
+func newUninitAnalyzer(
+	fcfg *functionCFG, names []string, extract extractAssignedNames, selfUses *selfUseRules) *uninitAnalyzer {
 	nameIdx := bitset.NewContext[string]()
 	declared := nameIdx.New()
 	for _, name := range names {
@@ -55,7 +67,18 @@ func newUninitAnalyzer(fcfg *functionCFG, names []string, extract extractAssigne
 			return &initState{tracked: nameIdx.New(), init: nameIdx.New()}
 		}),
 		extractAssigned: extract,
+		selfUses:        selfUses,
 	}
+}
+
+// analyzeChild checks the uses of self in the body of an anonymous function or named worker defined at this point,
+// starting from a copy of state. Its assignments do not initialize a field for init, which may never run it.
+func (a *uninitAnalyzer) analyzeChild(key ast.BLangNode, state *initState) {
+	rules := *a.selfUses
+	rules.body = rules.body.children[key]
+	child := newUninitAnalyzer(rules.body.cfg, a.names, a.extractAssigned, &rules)
+	child.states.entry.markAllInitialized(state)
+	child.analyze()
 }
 
 func (a *uninitAnalyzer) analyze() {
@@ -66,8 +89,14 @@ func (a *uninitAnalyzer) analyze() {
 		bb := &a.fcfg.bbs[i]
 		state := a.states.entryState(bb)
 		for _, node := range bb.nodes {
+			if a.selfUses != nil && bb.isReachable() {
+				ast.Walk(&selfUseChecker{analyzer: a, state: state}, node.(ast.BLangNode))
+			}
 			for _, name := range a.extractAssigned(node) {
-				state.markInitialized(a.nameIdx.Intern(name))
+				// An assigned field that has an initializer is not tracked
+				if p, ok := a.nameIdx.Lookup(name); ok {
+					state.markInitialized(p)
+				}
 			}
 		}
 		if bb.isTerminal() && bb.isReachable() && !bb.errorExit {
@@ -151,7 +180,7 @@ func analyzeUninitializedGlobalVars(
 		}
 		return names
 	}
-	analyzer := newUninitAnalyzer(&fnCfg, varsNeedingInit, extractor)
+	analyzer := newUninitAnalyzer(&fnCfg, varsNeedingInit, extractor, nil)
 	analyzer.analyze()
 	for _, name := range analyzer.uninitializedNames() {
 		for i := range pkg.GlobalVars {
@@ -167,20 +196,21 @@ func analyzeUninitializedFields(
 	ctx *context.CompilerContext, pkg *ast.BLangPackage, cfg *PackageCFG, parent context.TraceSpan) {
 	span := parent.StartChild("Uninitialized Field Analysis", "")
 	defer span.End()
+	graphs := newBodyGraphs(cfg)
 	for i := range pkg.ClassDefinitions {
 		classDef := pkg.ClassDefinitions[i]
 		classSpan := span.StartChild("Uninitialized Fields", classDef.Name.GetValue())
-		analyzeClassUninitializedFields(ctx, classDef, cfg)
+		analyzeClassUninitializedFields(ctx, classDef, cfg, graphs)
 		classSpan.End()
 	}
 }
 
 func analyzeClassUninitializedFields(
-	ctx *context.CompilerContext, classDef *ast.BLangClassDefinition, cfg *PackageCFG) {
+	ctx *context.CompilerContext, classDef *ast.BLangClassDefinition, cfg *PackageCFG, graphs *bodyGraphs) {
 	var fieldsNeedingInit []string
-	for _, field := range classDef.Fields {
-		if field.GetInitialExpression() == nil {
-			fieldsNeedingInit = append(fieldsNeedingInit, field.GetName().GetValue())
+	for _, member := range ctx.SymbolMembers(classDef.Symbol()) {
+		if field, ok := member.(*model.FieldDescriptor); ok && !field.HasDefault() {
+			fieldsNeedingInit = append(fieldsNeedingInit, field.MemberName())
 		}
 	}
 	if len(fieldsNeedingInit) == 0 {
@@ -195,11 +225,74 @@ func analyzeClassUninitializedFields(
 		ctx.InternalError("init function CFG not found", classDef.InitFunction.GetPosition())
 		return
 	}
-	analyzer := newUninitAnalyzer(&fnCfg, fieldsNeedingInit, extractFieldAssignment)
+	selfUses := &selfUseRules{
+		ctx: ctx, tyCtx: semtypes.ContextFrom(ctx.GetTypeEnv()), body: newBody(&fnCfg, graphs)}
+	analyzer := newUninitAnalyzer(&fnCfg, fieldsNeedingInit, extractFieldAssignment, selfUses)
 	analyzer.analyze()
 	reportUninitializedFields(ctx, classDef, analyzer.uninitializedNames())
 }
 
+// selfUseChecker checks the uses of self in one node of a class's init method, with the fields initialized there.
+type selfUseChecker struct {
+	analyzer *uninitAnalyzer
+	state    *initState
+}
+
+func (c *selfUseChecker) Visit(node ast.BLangNode) ast.Visitor {
+	rules := c.analyzer.selfUses
+	switch n := node.(type) {
+	case nil:
+		return nil
+	case *ast.BLangAssignment:
+		// Assigning self.f modifies f rather than reading it
+		if access, ok := n.VarRef.(*ast.BLangFieldBaseAccess); !ok || !common.IsSelfFieldAccess(access) {
+			ast.Walk(c, n.VarRef)
+		}
+		ast.Walk(c, n.Expr)
+		return nil
+	case *ast.BLangLambdaFunction:
+		// The signature is evaluated in this body; the function's own body is analyzed as a child
+		walkSignature(c, n.Function)
+		c.analyzer.analyzeChild(n.Function, c.state)
+		return nil
+	case *ast.BLangNamedWorkerDeclaration:
+		if n.ReturnType != nil {
+			ast.Walk(c, n.ReturnType)
+		}
+		c.analyzer.analyzeChild(n, c.state)
+		return nil
+	case *ast.BLangFieldBaseAccess:
+		if !common.IsSelfFieldAccess(n) || isMethodValueAccess(rules.tyCtx, n) {
+			// self.m is a method value, which uses self
+			return c
+		}
+		name := n.Field.GetValue()
+		if p, ok := c.analyzer.nameIdx.Lookup(name); ok && !c.state.isInitialized(p) {
+			rules.ctx.SemanticError("field '"+name+"' may not be initialized", n.GetPosition())
+		}
+		return nil
+	case *ast.BLangVarRef:
+		// Only the unqualified receiver; a qualified reference such as m:'self names a module variable
+		if (n.PkgAlias == nil || n.PkgAlias.GetValue() == "") && n.VariableName.GetValue() == "self" && !c.allInitialized() {
+			rules.ctx.SemanticError("cannot use 'self' before every field is initialized", n.GetPosition())
+		}
+	}
+	return c
+}
+
+func (c *selfUseChecker) VisitTypeData(*ast.TypeData) ast.Visitor { return c }
+
+func (c *selfUseChecker) allInitialized() bool {
+	for _, name := range c.analyzer.names {
+		if p, _ := c.analyzer.nameIdx.Lookup(name); !c.state.isInitialized(p) {
+			return false
+		}
+	}
+	return true
+}
+
+// reportUninitializedFields reports the fields in names that classDef declares itself. A field from a type inclusion is
+// not reported yet (#1729).
 func reportUninitializedFields(
 	ctx *context.CompilerContext, classDef *ast.BLangClassDefinition, names []string) {
 	for _, name := range names {

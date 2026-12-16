@@ -25,6 +25,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
 // uninitVarAnalyzer performs definite-assignment analysis on one function body. It tracks every variable the body can
@@ -35,7 +36,61 @@ type uninitVarAnalyzer struct {
 	body     *body
 	vars     *bitset.Context[model.SymbolRef] // bit position of each tracked variable in every state
 	states   *initStateStore
-	loopVars map[*ast.BLangVariableDef]bool // a foreach binds its loop variable, which has no initializer
+	loopVars loopVarCollections
+	module   *moduleInit // set only for the module's init function and the bodies it defines
+}
+
+// loopVarCollections maps the loop variable of each foreach statement, which has no initializer, to the collection it
+// iterates over.
+type loopVarCollections map[*ast.BLangVariableDef]ast.BLangActionOrExpression
+
+// moduleInit holds what the module's init function needs to reject calls into the module before every module
+// variable is initialized. Outside init and the bodies it defines, every module variable is initialized.
+type moduleInit struct {
+	pkg        model.PackageIdentifier
+	pending    []model.SymbolRef        // module variables declared without an initializer
+	moduleVars map[model.SymbolRef]bool // every module variable
+	noFunction semtypes.SemType         // the values that cannot hold a function value at any depth
+	tyCtx      semtypes.Context
+}
+
+// noFunctionType returns the type of the values that cannot hold a function value at any depth. An object's field, a
+// future's result or a detail field of an error's cause can be a function value, and a stream runs its generator when
+// any module reads it, so these are left out.
+func noFunctionType(env semtypes.Env) semtypes.SemType {
+	listDef := &semtypes.ListDefinition{}
+	mapDef := &semtypes.MappingDefinition{}
+	members := []semtypes.SemType{
+		semtypes.SimpleOrString, semtypes.XML, semtypes.Regexp, semtypes.Handle, semtypes.Typedesc,
+		semtypes.TableContaining(env, mapDef.GetSemType(env)),
+		listDef.GetSemType(env), mapDef.GetSemType(env),
+	}
+	t := semtypes.Never
+	for _, m := range members {
+		t = semtypes.Union(t, m)
+	}
+	listDef.Define(env, nil, semtypes.ListRest(t))
+	mapDef.Define(env, nil, t)
+	return t
+}
+
+// newModuleInit returns what the analysis of fn, the module's init function, needs.
+func newModuleInit(ctx *context.CompilerContext, pkg *ast.BLangPackage, fn common.FunctionDecl) *moduleInit {
+	module := &moduleInit{
+		pkg:        ctx.SymbolPackage(fn.Symbol()),
+		moduleVars: make(map[model.SymbolRef]bool),
+		tyCtx:      semtypes.ContextFrom(ctx.GetTypeEnv()),
+		noFunction: noFunctionType(ctx.GetTypeEnv()),
+	}
+	for _, def := range pkg.GlobalVars {
+		for _, v := range def.Variables() {
+			module.moduleVars[v.Symbol()] = true
+			if def.Var.Expr == nil {
+				module.pending = append(module.pending, v.Symbol())
+			}
+		}
+	}
+	return module
 }
 
 // body is a function, anonymous function or named worker body, with the anonymous function and named worker bodies
@@ -49,6 +104,14 @@ type body struct {
 type bodyGraphs struct {
 	lambdas map[*ast.BLangFunction]*functionCFG
 	workers map[model.SymbolRef]workerCFG
+}
+
+func newBodyGraphs(cfg *PackageCFG) *bodyGraphs {
+	graphs := &bodyGraphs{lambdas: make(map[*ast.BLangFunction]*functionCFG), workers: cfg.workers}
+	for i := range cfg.lambdaCfgs {
+		graphs.lambdas[cfg.lambdaCfgs[i].fn] = &cfg.lambdaCfgs[i].cfg
+	}
+	return graphs
 }
 
 func newBody(fcfg *functionCFG, graphs *bodyGraphs) *body {
@@ -169,7 +232,7 @@ func walkParam(v ast.Visitor, param *ast.BLangVariable) {
 }
 
 type loopVarCollector struct {
-	loopVars map[*ast.BLangVariableDef]bool
+	loopVars loopVarCollections
 }
 
 func (c *loopVarCollector) Visit(node ast.BLangNode) ast.Visitor {
@@ -177,7 +240,7 @@ func (c *loopVarCollector) Visit(node ast.BLangNode) ast.Visitor {
 		return nil
 	}
 	if foreach, ok := node.(*ast.BLangForeach); ok && foreach.VariableDef != nil {
-		c.loopVars[foreach.VariableDef] = true
+		c.loopVars[foreach.VariableDef] = foreach.Collection
 	}
 	return c
 }
@@ -187,7 +250,7 @@ func (c *loopVarCollector) VisitTypeData(*ast.TypeData) ast.Visitor { return c }
 // newUninitVarAnalyzer returns an analyzer for b, which starts with the variables in entry.
 func newUninitVarAnalyzer(
 	ctx *context.CompilerContext, b *body, vars *bitset.Context[model.SymbolRef], entry *initState,
-	loopVars map[*ast.BLangVariableDef]bool) *uninitVarAnalyzer {
+	loopVars loopVarCollections, module *moduleInit) *uninitVarAnalyzer {
 	return &uninitVarAnalyzer{
 		ctx:  ctx,
 		body: b,
@@ -196,6 +259,7 @@ func newUninitVarAnalyzer(
 			return &initState{tracked: vars.New(), init: vars.New()}
 		}),
 		loopVars: loopVars,
+		module:   module,
 	}
 }
 
@@ -228,7 +292,7 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 	case *ast.BLangVariableDef:
 		// A declared type can hold defaults, which are evaluated here
 		if tn := n.Var.TypeNode(); tn != nil {
-			ast.Walk(&varRefChecker{analyzer: a, state: state}, tn.(ast.BLangNode))
+			ast.Walk(newVarRefChecker(a, state), tn.(ast.BLangNode))
 		}
 		p := a.vars.Intern(n.Var.Symbol())
 		switch {
@@ -237,7 +301,10 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 			state.markTracked(p)
 			a.checkExpression(n.Var.Expr, state)
 			state.markInitialized(p)
-		case a.loopVars[n]:
+		case a.loopVars[n] != nil:
+			if a.moduleVarPending(state) {
+				a.checkIteration(a.loopVars[n])
+			}
 			state.markInitialized(p)
 		default:
 			state.markTracked(p)
@@ -252,20 +319,21 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 			a.markAssignmentTarget(ref, state)
 		}
 	case *ast.BLangCompoundAssignment:
+		// The target is read before it is assigned, so it is checked whole
 		a.checkExpression(n.VarRef, state)
 		a.checkExpression(n.Expr, state)
-		a.markAssignmentTarget(n.VarRef, state)
+		a.markVariable(n.VarRef, state)
 	case *ast.BLangNamedWorkerDeclaration:
 		// The return type is evaluated in this body; the worker's own body is analyzed as a child
 		if n.ReturnType != nil {
-			ast.Walk(&varRefChecker{analyzer: a, state: state}, n.ReturnType)
+			ast.Walk(newVarRefChecker(a, state), n.ReturnType)
 		}
 		a.analyzeChild(n, state)
 	case ast.BLangExpression:
-		// Expression nodes (like conditions in while loops) need to be checked
+		// Expression nodes (like conditions in while loops and foreach collections) need to be checked
 		a.checkExpression(n, state)
 	case ast.BLangNode:
-		ast.Walk(&varRefChecker{analyzer: a, state: state}, n)
+		ast.Walk(newVarRefChecker(a, state), n)
 	default:
 		a.ctx.InternalError("unexpected node", node.GetPosition())
 	}
@@ -276,7 +344,118 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 func (a *uninitVarAnalyzer) analyzeChild(key ast.BLangNode, state *initState) {
 	entry := &initState{tracked: a.vars.New(), init: a.vars.New()}
 	entry.copyFrom(state)
-	newUninitVarAnalyzer(a.ctx, a.body.children[key], a.vars, entry, a.loopVars).analyze()
+	newUninitVarAnalyzer(a.ctx, a.body.children[key], a.vars, entry, a.loopVars, a.module).analyze()
+}
+
+// moduleVarPending reports whether this body runs in the module's init function, or is defined in it, at a point where
+// a module variable declared without an initializer may not be initialized.
+func (a *uninitVarAnalyzer) moduleVarPending(state *initState) bool {
+	if a.module == nil {
+		return false
+	}
+	for _, ref := range a.module.pending {
+		if p, ok := a.vars.Lookup(ref); ok && state.isTracked(p) && !state.isInitialized(p) {
+			return true
+		}
+	}
+	return false
+}
+
+func (a *uninitVarAnalyzer) reportModuleCall(node ast.Node) {
+	a.ctx.SemanticError(
+		"cannot call or refer to a method, or a function of this module, before every module variable is initialized",
+		node.GetPosition())
+}
+
+// runsModuleCode reports whether node may run a function or method of this module: a call to or reference to a
+// function of this module, or to a module variable whose type can hold a function value at any depth; the
+// construction of an object of a class of this module; a call to a stream's next or close method, which calls the
+// stream generator's; or a method call or method value on any object, since a module
+// variable whose type is from another module can hold an object of a class of this module.
+func (a *uninitVarAnalyzer) runsModuleCode(node ast.BLangNode) bool {
+	switch n := node.(type) {
+	case *ast.BLangInvocation:
+		if ast.IsStreamOperation(n) || n.Expr != nil && a.isObject(n.Expr) {
+			return true
+		}
+		return a.isModuleFunction(n.Symbol())
+	case *ast.BLangRemoteMethodCallAction, *ast.BLangClientResourceAccessAction:
+		return true
+	case *ast.BLangVarRef:
+		return a.isModuleFunction(a.ctx.UnnarrowedSymbol(n.Symbol()))
+	case *ast.BLangNewExpression:
+		return !n.ClassSymbol.IsEmpty() && a.ctx.SymbolPackage(n.ClassSymbol) == a.module.pkg
+	case *ast.BLangFieldBaseAccess:
+		return isMethodValueAccess(a.module.tyCtx, n)
+	}
+	return false
+}
+
+// moduleCodeFinder finds whether an expression contains one that may run code of this module when it is evaluated.
+type moduleCodeFinder struct {
+	analyzer *uninitVarAnalyzer
+	found    bool
+}
+
+func (f *moduleCodeFinder) Visit(node ast.BLangNode) ast.Visitor {
+	if node == nil || f.found {
+		return nil
+	}
+	f.found = f.analyzer.runsModuleCode(node)
+	return f
+}
+
+func (f *moduleCodeFinder) VisitTypeData(*ast.TypeData) ast.Visitor { return f }
+
+// checkIteration reports a foreach statement over an object, since iterating calls the object's methods. A collection
+// containing an expression that runs module code is already reported, and a range expression evaluates to an object whose methods are
+// not of this module.
+func (a *uninitVarAnalyzer) checkIteration(collection ast.BLangActionOrExpression) {
+	for {
+		group, ok := collection.(*ast.BLangGroupExpr)
+		if !ok {
+			break
+		}
+		collection = group.Expression
+	}
+	if !a.isObject(collection) {
+		return
+	}
+	if binary, ok := collection.(*ast.BLangBinaryExpr); ok && common.IsRangeExpr(binary) {
+		return
+	}
+	finder := &moduleCodeFinder{analyzer: a}
+	ast.Walk(finder, collection)
+	if finder.found {
+		return
+	}
+	a.reportModuleCall(collection)
+}
+
+func (a *uninitVarAnalyzer) isObject(expr ast.BLangActionOrExpression) bool {
+	return semtypes.IsSubtype(a.module.tyCtx, expr.Type(), semtypes.Object)
+}
+
+// isModuleFunction reports whether sym is a function of this module, or a module variable whose type can hold a
+// function value at any depth, which can be one of this module. A dependently-typed function is instantiated in the
+// module that calls it, so it belongs to the module of the function it instantiates.
+func (a *uninitVarAnalyzer) isModuleFunction(sym model.SymbolRef) bool {
+	if a.ctx.SymbolKind(sym) == model.SymbolKindVariable {
+		return a.module.moduleVars[sym] && !semtypes.IsSubtype(a.module.tyCtx, a.ctx.SymbolType(sym), a.module.noFunction)
+	}
+	if a.ctx.SymbolKind(sym) != model.SymbolKindFunction {
+		return false
+	}
+	return a.ctx.SymbolPackage(a.ctx.PolymorphicSymbol(sym)) == a.module.pkg
+}
+
+// isMethodValueAccess reports whether the field access expr names a method of an object, making a method value.
+func isMethodValueAccess(tyCtx semtypes.Context, expr *ast.BLangFieldBaseAccess) bool {
+	if expr.PkgAlias != nil || !semtypes.IsSubtype(tyCtx, expr.Expr.Type(), semtypes.Object) {
+		return false
+	}
+	kind := semtypes.ObjectMemberKind(tyCtx, semtypes.StringConst(expr.Field.GetValue()), expr.Expr.Type())
+	return !semtypes.IsEmpty(tyCtx, semtypes.Intersect(kind, semtypes.StringConst("method")))
 }
 
 // markAssignmentTarget marks the target of an assignment as initialized
@@ -286,18 +465,24 @@ func (a *uninitVarAnalyzer) markAssignmentTarget(expr ast.BLangExpression, state
 		return
 	}
 
-	// For simple variable references, mark as initialized
-	if nodeWithSymbol, ok := expr.(ast.NodeWithSymbol); ok {
-		ref := a.ctx.UnnarrowedSymbol(nodeWithSymbol.Symbol())
-		if p, ok := a.vars.Lookup(ref); ok && state.isTracked(p) {
-			state.markInitialized(p)
-		}
-		return
-	}
-
 	// For complex expressions (index access, field access), check the expression
 	// but don't mark anything as initialized - these modify existing data
-	a.checkExpression(expr, state)
+	if !a.markVariable(expr, state) {
+		a.checkExpression(expr, state)
+	}
+}
+
+// markVariable marks the variable that expr refers to as initialized, and reports whether expr is a variable reference.
+func (a *uninitVarAnalyzer) markVariable(expr ast.BLangExpression, state *initState) bool {
+	nodeWithSymbol, ok := expr.(ast.NodeWithSymbol)
+	if !ok {
+		return false
+	}
+	ref := a.ctx.UnnarrowedSymbol(nodeWithSymbol.Symbol())
+	if p, ok := a.vars.Lookup(ref); ok && state.isTracked(p) {
+		state.markInitialized(p)
+	}
+	return true
 }
 
 // markPatternInitialized marks the variables of def's binding pattern, if it has one, initialized: the pattern binds
@@ -313,7 +498,7 @@ func (a *uninitVarAnalyzer) markPatternInitialized(def *ast.BLangVariableDef, st
 
 // checkExpression walks an expression and checks all variable references
 func (a *uninitVarAnalyzer) checkExpression(expr ast.BLangActionOrExpression, state *initState) {
-	ast.Walk(&varRefChecker{analyzer: a, state: state}, expr)
+	ast.Walk(newVarRefChecker(a, state), expr)
 }
 
 // checkVariableReference reports a reference to a variable that may not be initialized. A narrowed symbol is checked
@@ -352,6 +537,13 @@ func (a *uninitVarAnalyzer) checkVariableReference(symRef model.SymbolRef, node 
 type varRefChecker struct {
 	analyzer *uninitVarAnalyzer
 	state    *initState
+	// checkModuleCalls is set where code of this module must not run, because a module variable may not be
+	// initialized. It is cleared within an expression already reported, so the expression is reported once.
+	checkModuleCalls bool
+}
+
+func newVarRefChecker(a *uninitVarAnalyzer, state *initState) *varRefChecker {
+	return &varRefChecker{analyzer: a, state: state, checkModuleCalls: a.moduleVarPending(state)}
 }
 
 var _ ast.Visitor = &varRefChecker{}
@@ -360,11 +552,20 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 	if node == nil {
 		return nil
 	}
+	next := v
 	switch n := node.(type) {
 	case *ast.BLangInvocation:
+		if v.checkModuleCalls && v.analyzer.runsModuleCode(n) {
+			next = v.reportModuleCall(n)
+		}
 		// A stream operation, such as s.next(), has no function symbol, but its receiver and arguments are checked
 		if ast.IsStreamOperation(n) {
-			return v
+			return next
+		}
+	case *ast.BLangVarRef, *ast.BLangNewExpression, *ast.BLangFieldBaseAccess, *ast.BLangRemoteMethodCallAction,
+		*ast.BLangClientResourceAccessAction:
+		if v.checkModuleCalls && v.analyzer.runsModuleCode(n) {
+			next = v.reportModuleCall(n)
 		}
 	case *ast.BLangLambdaFunction:
 		// The signature is evaluated in this body; the function's own body is analyzed as a child
@@ -395,7 +596,13 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 	if nodeWithSymbol, ok := node.(ast.NodeWithSymbol); ok {
 		v.analyzer.checkVariableReference(nodeWithSymbol.Symbol(), node, v.state)
 	}
-	return v
+	return next
+}
+
+// reportModuleCall reports node as running code of this module, and returns the visitor for its children.
+func (v *varRefChecker) reportModuleCall(node ast.BLangNode) *varRefChecker {
+	v.analyzer.reportModuleCall(node)
+	return &varRefChecker{analyzer: v.analyzer, state: v.state}
 }
 
 func (v *varRefChecker) VisitTypeData(typeData *ast.TypeData) ast.Visitor {
@@ -408,11 +615,8 @@ func analyzeUninitializedVars(
 	ctx *context.CompilerContext, pkg *ast.BLangPackage, cfg *PackageCFG, parent context.TraceSpan) {
 	span := parent.StartChild("Uninitialized Variable Analysis", "")
 	defer span.End()
-	graphs := &bodyGraphs{lambdas: make(map[*ast.BLangFunction]*functionCFG), workers: cfg.workers}
-	for i := range cfg.lambdaCfgs {
-		graphs.lambdas[cfg.lambdaCfgs[i].fn] = &cfg.lambdaCfgs[i].cfg
-	}
-	loopVars := make(map[*ast.BLangVariableDef]bool)
+	graphs := newBodyGraphs(cfg)
+	loopVars := make(loopVarCollections)
 	ast.Walk(&loopVarCollector{loopVars: loopVars}, pkg)
 	var wg sync.WaitGroup
 	for _, fn := range common.PackageFunctionDecls(pkg) {
@@ -431,7 +635,7 @@ func analyzeUninitializedVars(
 				entry.markInitialized(vars.Intern(sym))
 			}
 			b := newBody(graphs.lambdas[lambda.fn], graphs)
-			newUninitVarAnalyzer(ctx, b, vars, entry, loopVars).analyze()
+			newUninitVarAnalyzer(ctx, b, vars, entry, loopVars, nil).analyze()
 		})
 	}
 	wg.Wait()
@@ -468,7 +672,7 @@ func moduleInitState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef
 // analyzeFunctionUninitializedVars analyzes a single function for uninitialized variables
 func analyzeFunctionUninitializedVars(
 	ctx *context.CompilerContext, pkg *ast.BLangPackage, fn common.FunctionDecl, cfg *PackageCFG,
-	graphs *bodyGraphs, loopVars map[*ast.BLangVariableDef]bool, parent context.TraceSpan) {
+	graphs *bodyGraphs, loopVars loopVarCollections, parent context.TraceSpan) {
 	span := parent.StartChild("Uninitialized Variables", fn.GetName().GetValue())
 	defer span.End()
 	fnCfg, ok := cfg.lookupFunctionCfg(fn.Symbol())
@@ -477,10 +681,12 @@ func analyzeFunctionUninitializedVars(
 	}
 	vars := bitset.NewContext[model.SymbolRef]()
 	var entry *initState
+	var module *moduleInit
 	if pkg.InitFunction != nil && fn.Symbol() == pkg.InitFunction.Symbol() {
 		entry = moduleInitState(pkg, vars)
+		module = newModuleInit(ctx, pkg, fn)
 	} else {
 		entry = moduleScopeState(pkg, vars)
 	}
-	newUninitVarAnalyzer(ctx, newBody(&fnCfg, graphs), vars, entry, loopVars).analyze()
+	newUninitVarAnalyzer(ctx, newBody(&fnCfg, graphs), vars, entry, loopVars, module).analyze()
 }

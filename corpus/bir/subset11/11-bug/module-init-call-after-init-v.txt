@@ -1,0 +1,38 @@
+module $anon.. v 0.0.0;
+first  int;
+later  int;
+names  {| string... |};
+nums  [int...];
+value  int;
+class Reader {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  read() -> int{
+    bb0 {
+      %0 = later;
+      return;
+    }
+  }
+}
+show() -> nil{
+  bb0 {
+    %1 = ConstantLoad  
+    %2 = println(value,%1,later) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = show() -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
