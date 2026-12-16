@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:23:13
+   |
+23 |             x = "a"; // @error x is narrowed before the query action
+   |             ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:31:17
+   |
+31 |                 z = "b"; // @error z is narrowed before the query action
+   |                 ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:40:9
+   |
+40 |         a = "d"; // @error order by does not run the where clause again for each frame
+   |         ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:46:9
+   |
+46 |         b = "e"; // @error the second from does not run the where clause again for each frame
+   |         ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:52:9
+   |
+52 |         c = "f"; // @error join does not run the where clause again for each frame
+   |         ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the do block
+  --> query-action-narrowing-e.bal:58:9
+   |
+58 |         d = "g"; // @error group by does not run the where clause again for each frame
+   |         ^
+
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the enclosing loop
+  --> query-action-narrowing-e.bal:66:17
+   |
+66 |                 v = "c"; // @error continue carries the assignment to the next foreach iteration
+   |                 ^

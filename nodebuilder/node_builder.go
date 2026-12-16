@@ -3990,7 +3990,7 @@ func (n *nodeBuilder) transformLetVariableDeclaration(letVariableDeclarationNode
 		n.unimplemented("let variable annotations are not yet supported", annotations.Get(0))
 		return nil, false
 	}
-	return n.createBLangVarDef(
+	varDef, ok := n.createBLangVarDef(
 		n.getPosition(letVariableDeclarationNode),
 		letVariableDeclarationNode.TypedBindingPattern(),
 		letVariableDeclarationNode.EqualsToken(),
@@ -3998,6 +3998,10 @@ func (n *nodeBuilder) transformLetVariableDeclaration(letVariableDeclarationNode
 		true,
 		nil,
 	)
+	if ok {
+		varDef.Var.SetFinal()
+	}
+	return varDef, ok
 }
 
 func (n *nodeBuilder) transformTemplateExpression(templateExpression *st.TemplateExpressionNode) (ast.BLangExpression, bool) {
@@ -5226,9 +5230,10 @@ func (n *nodeBuilder) transformFromClause(fromClauseNode *st.FromClauseNode) (*a
 	if !ok || !n.expectToken(fromClauseNode.InKeyword()) {
 		return nil, false
 	}
+	varDef.Var.SetFinal()
 	return ast.NewBLangFromClause(
 		n.getPosition(fromClauseNode),
-		n.transformExpr(fromClauseNode.Expression()),
+		n.transformActionOrExpr(fromClauseNode.Expression()),
 		varDef,
 		isDeclaredWithVar(bindingPatternNode.TypeDescriptor()),
 	), true
@@ -5272,6 +5277,7 @@ func (n *nodeBuilder) transformJoinClause(joinClauseNode *st.JoinClauseNode) (*a
 	if !ok || !n.expectToken(joinClauseNode.InKeyword()) {
 		return nil, false
 	}
+	varDef.Var.SetFinal()
 	expr := n.transformExpr(joinClauseNode.Expression())
 	onClauseNode := joinClauseNode.JoinOnCondition()
 	if onClauseNode == nil {
@@ -5282,14 +5288,15 @@ func (n *nodeBuilder) transformJoinClause(joinClauseNode *st.JoinClauseNode) (*a
 	if !ok {
 		return nil, false
 	}
-	return ast.NewBLangJoinClause(
+	clause := ast.NewBLangJoinClause(
 		n.getPosition(joinClauseNode),
 		expr,
 		varDef,
 		isDeclaredWithVar(bindingPatternNode.TypeDescriptor()),
 		outerKeyword != nil,
 		onClause,
-	), true
+	)
+	return clause, true
 }
 
 func (n *nodeBuilder) transformOnClause(onClauseNode *st.OnClauseNode) (*ast.BLangOnClause, bool) {
@@ -5440,8 +5447,32 @@ func (n *nodeBuilder) transformQueryAction(queryActionNode *st.QueryActionNode) 
 	if !n.expectNode(queryActionNode) {
 		return nil, false
 	}
-	n.unimplemented("transformQueryAction unimplemented", queryActionNode)
-	return nil, false
+	query := ast.NewBLangQueryAction(n.getPosition(queryActionNode), &ast.BLangDoClause{})
+	query.DoClause.SetPosition(n.getPosition(queryActionNode.BlockStatement()))
+	body, ok := n.transformBlockStatement(queryActionNode.BlockStatement())
+	if !ok {
+		return nil, false
+	}
+	query.DoClause.Body = body
+
+	queryPipeline := queryActionNode.QueryPipeline()
+	if !n.expectNode(queryPipeline) {
+		return nil, false
+	}
+	fromClause, ok := n.transformFromClause(queryPipeline.FromClause())
+	if !ok {
+		return nil, false
+	}
+	query.AddQueryClause(fromClause)
+	intermediateClauses := queryPipeline.IntermediateClauses()
+	for clause := range intermediateClauses.Iterator() {
+		transformed, ok := n.transformIntermediateClause(clause)
+		if !ok {
+			return nil, false
+		}
+		query.AddQueryClause(transformed)
+	}
+	return query, true
 }
 
 func (n *nodeBuilder) transformOrderByClause(orderByClauseNode *st.OrderByClauseNode) (*ast.BLangOrderByClause, bool) {
@@ -5532,6 +5563,7 @@ func (n *nodeBuilder) transformGroupingKeyVarDeclaration(groupingKeyVarDeclarati
 	expr := n.transformExpr(groupingKeyVarDeclarationNode.Expression())
 	simpleVar = ast.NewBLangVariable(pos, simpleVar.Name, typeNode, expr, declaredWithVar, 0)
 	simpleVar.SetPosition(pos)
+	simpleVar.SetFinal()
 	varDef := &ast.BLangVariableDef{Var: simpleVar}
 	varDef.SetPosition(pos)
 	return ast.NewBLangGroupingKeyWithVariableDef(pos, varDef), true

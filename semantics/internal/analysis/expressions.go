@@ -78,6 +78,8 @@ func validateActionOrExprInner(cx scope.Context, e ast.BLangActionOrExpression, 
 		return validateGroupExpr(cx, e, expected)
 	case *ast.BLangQueryExpr:
 		return validateQueryExpr(cx, e, expected)
+	case *ast.BLangQueryAction:
+		return validateQueryAction(cx, e, expected)
 	case *ast.BLangTypeConversionExpr:
 		return validateTypeConversion(cx, e, expected)
 	case *ast.BLangTypeTestExpr:

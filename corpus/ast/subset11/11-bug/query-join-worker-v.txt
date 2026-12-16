@@ -1,0 +1,83 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function observe (
+    (variable f (type
+      (constrained-type
+        (builtin-ref-type future)
+        (value-type int))))) (
+    (value-type int))
+    (block-function-body
+      (return
+        (ternary-expr
+          (type-test-expr is
+            (simple-var-ref f)
+            (constrained-type
+              (builtin-ref-type future)
+              (value-type int)))
+          (literal 1)
+          (literal 2)))))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (named-worker expressionWorker (
+        (value-type int))
+        (block-function-body
+          (return
+            (literal 1))))
+      (named-worker actionWorker (
+        (value-type int))
+        (block-function-body
+          (return
+            (literal 1))))
+      (var-def
+        (variable result (type
+          (array-type
+            (value-type int) dimensions: 1 ([]))) (expr
+          (query-expr
+            (from-clause
+              (var-def
+                (variable i (type
+                  (value-type int))))
+              (list-constructor-expr
+                (literal 1)
+                (literal 2)))
+            (join-clause
+              (var-def
+                (variable j (type
+                  (value-type int))))
+              (list-constructor-expr
+                (invocation observe (
+                  (simple-var-ref expressionWorker))))
+              (on-clause
+                (simple-var-ref i)
+                (simple-var-ref j)))
+            (select-clause
+              (simple-var-ref j))))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref result))))
+      (expression-stmt
+        (query-action
+          (from-clause
+            (var-def
+              (variable i (type
+                (value-type int))))
+            (list-constructor-expr
+              (literal 1)
+              (literal 2)))
+          (join-clause
+            (var-def
+              (variable j (type
+                (value-type int))))
+            (list-constructor-expr
+              (invocation observe (
+                (simple-var-ref actionWorker))))
+            (on-clause
+              (simple-var-ref i)
+              (simple-var-ref j)))
+          (do-clause
+            (block-stmt
+              (expression-stmt
+                (invocation io println (
+                  (simple-var-ref j)))))))))))

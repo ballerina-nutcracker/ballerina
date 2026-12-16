@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:22:20
+   |
+22 |         io:println(y + x); // @error y is not initialized
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:28:20
+   |
+28 |         io:println(y + z); // @error y is not initialized
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:31:20
+   |
+31 |         io:println(y + x); // @error y is not initialized
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:34:20
+   |
+34 |         io:println(y + z); // @error y is not initialized
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:38:20
+   |
+38 |         io:println(y + z); // @error y is not initialized
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> query-action-position-uninit-e.bal:43:24
+   |
+43 |             io:println(y + z); // @error y is not initialized
+   |                        ^

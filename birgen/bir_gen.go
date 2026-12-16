@@ -1198,6 +1198,7 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		*ast.BLangDefaultArg,
 		*ast.BLangInferredTypedescDefault,
 		*ast.BLangNamedArgsExpression,
+		*ast.BLangQueryAction,
 		*ast.BLangQueryExpr,
 		*ast.BLangWorkerReceive,
 		*ast.BLangXMLStepExpression,

@@ -236,7 +236,7 @@ type MatchPatternNode interface {
 
 type InputClauseNode interface {
 	Node
-	GetCollection() BLangExpression
+	GetCollection() BLangActionOrExpression
 	GetVariableDefinitionNode() *BLangVariableDef
 	IsDeclaredWithVar() bool
 }
@@ -248,7 +248,10 @@ type SelectClauseNode interface {
 	GetExpression() BLangActionOrExpression
 }
 
-type CollectClauseNode = SelectClauseNode
+type CollectClauseNode interface {
+	Node
+	GetExpression() BLangExpression
+}
 
 type DoClauseNode interface {
 	Node

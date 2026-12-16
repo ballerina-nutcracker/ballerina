@@ -114,6 +114,8 @@ func SetType(node BLangActionOrExpression, ty semtypes.SemType) {
 		n.Ty = ty
 	case *BLangQueryExpr:
 		n.Ty = ty
+	case *BLangQueryAction:
+		n.Ty = ty
 	case *BLangXMLElementLiteral:
 		n.Ty = ty
 	case *BLangXMLTextLiteral:

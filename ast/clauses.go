@@ -26,17 +26,19 @@ type TypeParamEntry struct {
 }
 
 type (
-	BLangInputClause struct {
+	bLangInputClauseBase[C BLangActionOrExpression] struct {
 		bLangNodeBase
-		Collection             BLangExpression
+		Collection             C
 		VariableDefinitionNode *BLangVariableDef
 		IsDeclaredWithVarFlag  bool
 	}
+	//shallow:allow marker struct
 	BLangFromClause struct {
-		BLangInputClause
+		// Match jBallerina, which accepts actions as from-clause collections.
+		bLangInputClauseBase[BLangActionOrExpression]
 	}
 	BLangJoinClause struct {
-		BLangInputClause
+		bLangInputClauseBase[BLangExpression]
 		OnClause        BLangOnClause
 		IsOuterJoinFlag bool
 	}
@@ -77,6 +79,7 @@ type (
 	}
 	BLangSelectClause struct {
 		bLangNodeBase
+		// Match jBallerina, which also accepts actions in select clauses.
 		Expression BLangActionOrExpression
 	}
 	BLangOnConflictClause struct {
@@ -116,7 +119,7 @@ var (
 	_ DoClauseNode      = &BLangDoClause{}
 )
 
-func NewBLangFromClause(pos Location, collection BLangExpression, variableDefinition *BLangVariableDef, declaredWithVar bool) *BLangFromClause {
+func NewBLangFromClause(pos Location, collection BLangActionOrExpression, variableDefinition *BLangVariableDef, declaredWithVar bool) *BLangFromClause {
 	return &BLangFromClause{
 		pos:                    pos,
 		Collection:             collection,
@@ -185,18 +188,18 @@ var (
 	_ BLangNode = &BLangOnFailClause{}
 )
 
-func (b *BLangJoinClause) GetCollection() BLangExpression {
+func (b *bLangInputClauseBase[C]) GetCollection() C {
 	return b.Collection
 }
 
-func (b *BLangJoinClause) GetVariableDefinitionNode() *BLangVariableDef {
+func (b *bLangInputClauseBase[C]) GetVariableDefinitionNode() *BLangVariableDef {
 	if b.VariableDefinitionNode == nil {
 		return nil
 	}
 	return b.VariableDefinitionNode
 }
 
-func (b *BLangJoinClause) IsDeclaredWithVar() bool {
+func (b *bLangInputClauseBase[C]) IsDeclaredWithVar() bool {
 	return b.IsDeclaredWithVarFlag
 }
 
@@ -217,21 +220,6 @@ func (b *BLangOnClause) GetOnExpression() BLangExpression {
 
 func (b *BLangOnClause) GetEqualsExpression() BLangExpression {
 	return b.EqualsExpr
-}
-
-func (b *BLangFromClause) GetCollection() BLangExpression {
-	return b.Collection
-}
-
-func (b *BLangFromClause) GetVariableDefinitionNode() *BLangVariableDef {
-	if b.VariableDefinitionNode == nil {
-		return nil
-	}
-	return b.VariableDefinitionNode
-}
-
-func (b *BLangFromClause) IsDeclaredWithVar() bool {
-	return b.IsDeclaredWithVarFlag
 }
 
 func (b *BLangGroupByClause) AddGroupingKey(groupingKey *BLangGroupingKey) {
@@ -264,7 +252,7 @@ func (b *BLangOnConflictClause) GetExpression() BLangExpression {
 	return b.Expression
 }
 
-func (b *BLangCollectClause) GetExpression() BLangActionOrExpression {
+func (b *BLangCollectClause) GetExpression() BLangExpression {
 	return b.Expression
 }
 

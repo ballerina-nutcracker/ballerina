@@ -1,0 +1,204 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable y (type
+          (union-type
+            (value-type int)
+            (value-type string))) (expr
+          (literal 5))))
+      (if
+        (type-test-expr is
+          (simple-var-ref y)
+          (value-type int))
+        (block-stmt
+          (expression-stmt
+            (query-action
+              (from-clause
+                (var-def
+                  (variable i (type
+                    (value-type int))))
+                (list-constructor-expr
+                  (literal 1)))
+              (do-clause
+                (block-stmt
+                  (assignment
+                    (wildcard-binding-pattern)
+                    (simple-var-ref i))))))
+          (expression-stmt
+            (invocation io println (
+              (binary-expr +
+                (simple-var-ref y)
+                (literal 1)))))) ())
+      (block-stmt
+        (expression-stmt
+          (invocation io println (
+            (invocation assignThenReturn ()))))
+        (expression-stmt
+          (invocation io println (
+            (invocation assignThenBreak ()))))
+        (var-def
+          (variable z (type
+            (union-type
+              (value-type int)
+              (value-type string))) (expr
+            (literal 1))))
+        (expression-stmt
+          (query-action
+            (from-clause
+              (var-def
+                (variable i (type
+                  (value-type int))))
+              (list-constructor-expr
+                (literal 1)
+                (literal 2)))
+            (where-clause
+              (type-test-expr is
+                (simple-var-ref z)
+                (value-type int)))
+            (do-clause
+              (block-stmt
+                (expression-stmt
+                  (invocation io println (
+                    (binary-expr +
+                      (simple-var-ref z)
+                      (simple-var-ref i)))))
+                (assignment
+                  (simple-var-ref z)
+                  (literal c))))))
+        (expression-stmt
+          (invocation io println (
+            (simple-var-ref z))))
+        (var-def
+          (variable w (type
+            (union-type
+              (value-type int)
+              (value-type string))) (expr
+            (literal 1))))
+        (expression-stmt
+          (query-action
+            (from-clause
+              (var-def
+                (variable i (type
+                  (value-type int))))
+              (list-constructor-expr
+                (literal 1)
+                (literal 2)))
+            (from-clause
+              (var-def
+                (variable j (type
+                  (value-type int))))
+              (list-constructor-expr
+                (literal 1)
+                (literal 2)))
+            (where-clause
+              (type-test-expr is
+                (simple-var-ref w)
+                (value-type int)))
+            (let-clause
+              (var-def
+                (variable k (type
+                  (value-type int)) (expr
+                  (simple-var-ref w)))))
+            (limit-clause
+              (literal 3))
+            (do-clause
+              (block-stmt
+                (expression-stmt
+                  (invocation io println (
+                    (binary-expr +
+                      (binary-expr +
+                        (simple-var-ref k)
+                        (simple-var-ref i))
+                      (simple-var-ref j)))))
+                (assignment
+                  (simple-var-ref w)
+                  (literal d))))))
+        (expression-stmt
+          (invocation io println (
+            (simple-var-ref w)))))))
+  (function assignThenReturn () (
+    (union-type
+      (value-type int)
+      (value-type string)))
+    (block-function-body
+      (var-def
+        (variable x (type
+          (union-type
+            (value-type int)
+            (value-type string))) (expr
+          (literal 1))))
+      (if
+        (type-test-expr is
+          (simple-var-ref x)
+          (value-type int))
+        (block-stmt
+          (expression-stmt
+            (query-action
+              (from-clause
+                (var-def
+                  (variable i (type
+                    (value-type int))))
+                (list-constructor-expr
+                  (literal 1)
+                  (literal 2)))
+              (do-clause
+                (block-stmt
+                  (assignment
+                    (wildcard-binding-pattern)
+                    (simple-var-ref i))
+                  (assignment
+                    (simple-var-ref x)
+                    (literal a))
+                  (return
+                    (simple-var-ref x))))))) ())
+      (block-stmt
+        (return
+          (simple-var-ref x)))))
+  (function assignThenBreak () (
+    (union-type
+      (value-type int)
+      (value-type string)))
+    (block-function-body
+      (var-def
+        (variable x (type
+          (union-type
+            (value-type int)
+            (value-type string))) (expr
+          (literal 1))))
+      (foreach
+        (var-def
+          (variable n (type
+            (value-type int))))
+        (list-constructor-expr
+          (literal 1)
+          (literal 2))
+        (block-stmt
+          (if
+            (type-test-expr is
+              (simple-var-ref x)
+              (value-type int))
+            (block-stmt
+              (expression-stmt
+                (query-action
+                  (from-clause
+                    (var-def
+                      (variable i (type
+                        (value-type int))))
+                    (list-constructor-expr
+                      (simple-var-ref n)))
+                  (do-clause
+                    (block-stmt
+                      (assignment
+                        (wildcard-binding-pattern)
+                        (simple-var-ref i))
+                      (assignment
+                        (simple-var-ref x)
+                        (literal b))
+                      (break)))))) ())
+          (block-stmt)))
+      (return
+        (simple-var-ref x)))))

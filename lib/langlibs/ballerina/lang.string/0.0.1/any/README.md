@@ -17,7 +17,7 @@ Support status of the `lang.string` lang library functions against the public fu
 | includes | Supported | |
 | includesMatch | Not Yet Supported | Not declared |
 | indexOf | Supported | |
-| iterator | Not Yet Supported | Not declared |
+| iterator | Supported | |
 | join | Not Yet Supported | Not declared |
 | lastIndexOf | Not Yet Supported | Not declared |
 | length | Supported | |

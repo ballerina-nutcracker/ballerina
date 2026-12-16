@@ -13,28 +13,19 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+import ballerina/io;
 
-type Person record {|
-    int id;
-    string name;
+type A record {|
+    int[] v;
 |};
 
-type Department record {|
-    int ownerId;
-    string name;
+type B record {|
+    string[] v;
 |};
 
 public function main() {
-    Person[] people = [
-        {id: 1, name: "Alex"}
-    ];
-    Department[] departments = [
-        {ownerId: 1, name: "HR"}
-    ];
-
-    string[][] _ = from var person in people
-        select from var dept in departments
-            join var owner in person.id
-            on dept.ownerId equals owner.id
-            select dept.name;
+    int[] arr = [1, 2];
+    stream<int> s = arr.toStream();
+    A|B r = {v: from int x in s select x};
+    io:println(r.v); // @output [1,2]
 }

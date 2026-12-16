@@ -1,0 +1,14 @@
+-- stdout --
+11
+nil
+11
+12
+2
+13
+true
+14
+item
+15
+frame
+6
+-- stderr --

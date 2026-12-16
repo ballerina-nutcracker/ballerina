@@ -366,6 +366,10 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 		v.analyzer.ctx.InternalError("unexpected variable declaration in an expression", n.GetPosition())
 		return nil
 	}
+	// A query action's clauses and do body are their own CFG nodes (see analyzeQueryAction).
+	if _, ok := node.(*ast.BLangQueryAction); ok {
+		return nil
+	}
 	if nodeWithSymbol, ok := node.(ast.NodeWithSymbol); ok {
 		v.analyzer.checkVariableReference(nodeWithSymbol.Symbol(), node, v.state)
 	}
