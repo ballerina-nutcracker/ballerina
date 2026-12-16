@@ -134,6 +134,7 @@ var builtinStdlibs = []stdlibEntry{
 	flatEntry("auth", "0.0.1", "go1.27"),
 	flatEntry("udp", "0.0.1", "go1.27"),
 	flatEntry("data.csv", "0.0.1", "go1.27"),
+	flatEntry("ftp", "0.0.1", "go1.27"),
 }
 
 // moduleBalFiles returns the sorted list of .bal file paths (embed-FS relative)
