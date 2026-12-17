@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> uninit-var-module-type-default-lambda-e.bal:20:16
+   |
+20 |         return value; // @error
+   |                ^^^^^

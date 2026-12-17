@@ -624,9 +624,29 @@ func analyzeUninitializedVars(
 			analyzeFunctionUninitializedVars(ctx, pkg, fn, cfg, graphs, loopVars, span)
 		})
 	}
-	// An anonymous function outside every function body starts with the module variables in scope
+	// Module variable initializers are evaluated before the module's init function assigns any variable
+	var initializers []ast.Node
+	for _, def := range pkg.GlobalVars {
+		if def.Var.Expr != nil {
+			initializers = append(initializers, def.Var.Expr)
+		}
+	}
+	wg.Go(func() {
+		vars := bitset.NewContext[model.SymbolRef]()
+		fcfg := &functionCFG{bbs: []basicBlock{{nodes: initializers}}, topoOrder: []int{0}}
+		newUninitVarAnalyzer(ctx, newBody(fcfg, graphs), vars, moduleInitState(pkg, vars), loopVars, nil).analyze()
+	})
+	// Any other anonymous function outside every function body starts with the module variables in scope
 	var moduleLambdas []moduleLevelLambda
-	ast.Walk(&moduleLevelLambdaCollector{lambdas: &moduleLambdas}, pkg)
+	rest := *pkg
+	rest.GlobalVars = nil
+	ast.Walk(&moduleLevelLambdaCollector{lambdas: &moduleLambdas}, &rest)
+	for _, def := range pkg.GlobalVars {
+		// A declared type can hold defaults, which the initializers above do not include
+		if tn := def.Var.TypeNode(); tn != nil {
+			ast.Walk(&moduleLevelLambdaCollector{lambdas: &moduleLambdas}, tn.(ast.BLangNode))
+		}
+	}
 	for _, lambda := range moduleLambdas {
 		wg.Go(func() {
 			vars := bitset.NewContext[model.SymbolRef]()
