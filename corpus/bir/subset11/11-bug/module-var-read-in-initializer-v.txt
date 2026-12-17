@@ -1,0 +1,44 @@
+module $anon.. v 0.0.0;
+after  int;
+before  int;
+early  int;
+late  int;
+readEarly  function() returns int;
+readLate  function() returns int;
+getLate() -> int{
+  bb0 {
+    %0 = late;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = println(before) -> bb1;
+  }
+  bb1 {
+    %2 = println(after) -> bb2;
+  }
+  bb2 {
+    %3 = readEarly() -> bb3;
+  }
+  bb3 {
+    %4 = %3;
+    %5 = println(%4) -> bb4;
+  }
+  bb4 {
+    %6 = readLate() -> bb5;
+  }
+  bb5 {
+    %7 = %6;
+    %8 = println(%7) -> bb6;
+  }
+  bb6 {
+    return;
+  }
+}
+$anonFunc$_0() -> int{
+  bb0 {
+    %0 = early;
+    return;
+  }
+}
