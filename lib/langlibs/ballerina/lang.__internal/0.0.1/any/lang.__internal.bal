@@ -38,6 +38,9 @@ public isolated function listRest((any|error)[] list, int 'from, typedesc<(any|e
 # Returns a new mapping with inherent type `td` holding the fields of `m` whose keys are not in `keys`, in `m`'s order.
 public isolated function mappingRest(map<any|error> m, string[] keys, typedesc<map<any|error>> td) returns map<any|error> = external;
 
+# Returns the detail record of `e`.
+public isolated function errorDetail(error e) returns map<any|error> = external;
+
 # Creates a fresh closed one-shot latch. Strands that wait on it are held until
 # it is opened, and it can never be closed again.
 public isolated function createLatch() returns handle = external;
