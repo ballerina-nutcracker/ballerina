@@ -1,5 +1,11 @@
 -- stdout --
 -- stderr --
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-var-read-before-init7-e.bal:22:9
+   |
+22 |     _ = s.next(); // @error
+   |         ^^^^^^^^
+
 error[SEMANTIC_ERROR]: variable may not be initialized
   --> module-var-read-before-init7-e.bal:22:9
    |
