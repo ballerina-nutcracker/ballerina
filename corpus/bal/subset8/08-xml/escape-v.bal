@@ -18,9 +18,9 @@ import ballerina/io;
 
 public function main() {
     xml e1 = xml `<e a="x&amp;y&quot;z">hello&amp;world</e>`;
-    io:println(e1); // @output <e a="x&amp;amp;y&amp;quot;z">hello&amp;amp;world</e>
+    io:println(e1); // @output <e a="x&amp;y&quot;z">hello&amp;world</e>
     xml t = xml `pure text &amp; entity`;
-    io:println(t); // @output pure text &amp;amp; entity
+    io:println(t); // @output pure text &amp; entity
     xml comment = xml `<!-- safe comment -->`;
     io:println(comment); // @output <!-- safe comment -->
     xml pi = xml `<?target some data?>`;
