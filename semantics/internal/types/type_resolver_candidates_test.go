@@ -53,7 +53,7 @@ public function main() returns error? {
 
 // A rejected trial's unresolved symbol and lowering metadata is not observable in corpus output, and neither are the
 // compiler-context types of the declarations under it (the query's from and let variables).
-func TestEphemeralTrialLeavesASTUnchanged(t *testing.T) {
+func TestTrialLeavesASTUnchanged(t *testing.T) {
 	t.Parallel()
 	env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	cx := context.NewCompilerContext(env)

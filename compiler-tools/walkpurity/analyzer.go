@@ -38,10 +38,10 @@ const (
 var pureMethods = map[string]map[string]bool{
 	"typeResolver": {
 		"typeContext": true, "typeEnv": true, "expectedReturnType": true, "parent": true,
-		"isEphemeral": true, "symbolType": true, "getSymbol": true, "unnarrowedSymbol": true,
+		"symbolType": true, "getSymbol": true, "unnarrowedSymbol": true,
 		"symbolName": true, "functionSignature": true, "functionSignatureRef": true,
 		"functionSignatureByRef": true, "mappingDefaults": true, "objectMethodTable": true,
-		"lookupImportedSymbols": true, "hasImplicitImport": true,
+		"lookupImportedSymbols": true, "hasImplicitImport": true, "nodeSymbol": true, "typeData": true,
 	},
 }
 
