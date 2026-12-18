@@ -2251,6 +2251,9 @@ func generateCallSite(ctx context, bb *bir.BIRBasicBlock, invocable ast.Invocabl
 }
 
 func literal(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangLiteral) (expressionEffect, bool) {
+	if expr.GetLiteralKind() == ast.LiteralKindByteArray {
+		return byteArrayLiteral(ctx, curBB, expr)
+	}
 	resultOperand := ctx.addTempVar(expr.Type())
 	constantLoad := bir.NewConstantLoad(resultOperand, expr.Value, ctx.function().loc(expr.GetPosition()))
 	curBB.Instructions = append(curBB.Instructions, constantLoad)
@@ -2258,6 +2261,25 @@ func literal(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangLiteral) (exp
 		result: resultOperand,
 		block:  curBB,
 	}, true
+}
+
+// byteArrayLiteral constructs a new list holding expr's decoded bytes on each evaluation.
+func byteArrayLiteral(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangLiteral) (expressionEffect, bool) {
+	pos := ctx.function().loc(expr.GetPosition())
+	bytes := expr.Value.([]byte)
+	members := make([]*bir.BIROperand, len(bytes))
+	for i, b := range bytes {
+		members[i] = ctx.addTempVar(semtypes.Byte)
+		curBB.Instructions = append(curBB.Instructions, bir.NewConstantLoad(members[i], int64(b), pos))
+	}
+	size := ctx.addTempVar(semtypes.Int)
+	curBB.Instructions = append(curBB.Instructions, bir.NewConstantLoad(size, int64(len(bytes)), pos))
+	result := ctx.addTempVar(semtypes.List)
+	isReadonly := semtypes.IsSubtype(ctx.function().pkgCtx.typeCtx, expr.Type(), semtypes.ValReadonly)
+	// The type is closed, so there is no rest filler.
+	newArray := bir.NewArrayConstructor(expr.Type(), result, size, members, nil, isReadonly, pos)
+	curBB.Instructions = append(curBB.Instructions, newArray)
+	return expressionEffect{result: result, block: curBB}, true
 }
 
 func operatorKindToBinaryInstructionKind(opKind model.OperatorKind) (bir.InstructionKind, bool) {

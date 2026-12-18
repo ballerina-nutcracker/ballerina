@@ -78,7 +78,7 @@
 ## Expressions
 
 - [Literal](https://ballerina.io/spec/lang/master/#literal)
-  - Currently support `nil-literal`, `boolean-literal`, `numeric-literal` and `string-literal` only
+  - A `byte-array-literal` in a `const-expr` takes the singleton `readonly` type only when its contextually expected type is a subtype of `readonly`; otherwise it is typed `byte[N]`, so ``const [171] C = base16 `AB`;`` is rejected ([#2046](https://github.com/ballerina-nutcracker/ballerina/issues/2046))
 - [lvexpr](https://ballerina.io/spec/lang/master/#lvexpr)
 - [`Call`](https://ballerina.io/spec/lang/master/#call-expr)
 - [Method call](https://ballerina.io/spec/lang/master/#method-call-expr)

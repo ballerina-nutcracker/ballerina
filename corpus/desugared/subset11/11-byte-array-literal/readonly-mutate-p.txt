@@ -1,0 +1,22 @@
+(package (position unknown)
+  (function (position 17:1 21:2) main (position 17:17 17:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:24 21:2)
+      (var-def (position 18:5 18:41)
+        (variable (position 18:5 18:41) r (position 18:23 18:24) (type
+          (intersection-type (position 18:5 18:22)
+            (value-type (position 18:5 18:13) readonly)
+            (array-type (position 18:16 18:22)
+              (value-type (position 18:16 18:20) byte) dimensions: 1 ([])))) (expr
+          (literal (position 18:27 18:40) [72,105]))))
+      (var-def (position 19:5 19:18)
+        (variable (position 19:5 19:18) m (position 19:12 19:13) (type
+          (array-type (position 19:5 19:11)
+            (value-type (position 19:5 19:9) byte) dimensions: 1 ([]))) (expr
+          (simple-var-ref (position 19:16 19:17) r (position 19:16 19:17)))))
+      (assignment (position 20:5 20:14)
+        (index-based-access (position 20:5 20:9)
+          (simple-var-ref (position 20:5 20:6) m (position 20:5 20:6))
+          (literal (position 20:7 20:8) 0))
+        (literal (position 20:12 20:13) 1)))))
