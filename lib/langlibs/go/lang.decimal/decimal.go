@@ -17,8 +17,6 @@
 package decimalruntime
 
 import (
-	"regexp"
-
 	"github.com/ballerina-nutcracker/ballerina/decimal"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
@@ -30,8 +28,6 @@ const (
 	orgName    = "ballerina"
 	moduleName = "lang.decimal"
 )
-
-var decimalFloatingPointStringPattern = regexp.MustCompile(`^[+-]?(?:(?:0|[1-9][0-9]*)(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$`)
 
 func initDecimalModule(rt *runtime.Runtime) {
 	runtime.RegisterExternFunction(rt, orgName, moduleName, "sum", decimalSum)
@@ -100,15 +96,9 @@ func decimalCeiling(_ *extern.Context, args []values.BalValue) (values.BalValue,
 }
 
 func decimalFromString(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
-	s := args[0].(string)
-	if !decimalFloatingPointStringPattern.MatchString(s) {
-		return values.NewError(semtypes.Error, "invalid decimal floating point string: "+s, nil, "", nil), nil
-	}
-	n, err := decimal.FromLiteral(s)
+	n, err := values.DecimalFromString(args[0].(string))
 	if err != nil {
-		message := err.Error()
-		return values.NewError(semtypes.Error, message, nil, "", nil),
-			nil
+		return values.NewError(semtypes.Error, err.Error(), nil, "", nil), nil
 	}
 	return n, nil
 }

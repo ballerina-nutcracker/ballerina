@@ -406,7 +406,7 @@ func desugarModule(moduleCtx *moduleContext) {
 	}
 	compilerCtx := moduleCtx.compilerCtx
 	// Desugar package "lowering" AST to an AST that BIR gen can handle.
-	moduleCtx.bLangPkg = desugar.DesugarPackage(moduleCtx.compilerCtx, moduleCtx.bLangPkg, moduleCtx.importedSymbols)
+	moduleCtx.bLangPkg = desugar.DesugarPackage(moduleCtx.compilerCtx, moduleCtx.bLangPkg, moduleCtx.importedSymbols, moduleCtx.moduleDescriptor.PackageName().Value())
 	if compilerCtx.HasErrors() {
 		return
 	}

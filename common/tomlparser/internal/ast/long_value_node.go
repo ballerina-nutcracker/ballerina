@@ -23,10 +23,15 @@ import "github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 // IntValueNode holds an integer value (decimal, hex, octal, or binary).
 type IntValueNode struct {
 	scalarValueNode[int64]
+	lexeme string
 }
 
-func NewIntValueNode(value int64, loc diagnostics.Location) *IntValueNode {
-	return &IntValueNode{scalarValueNode[int64]{value: value, loc: loc}}
+// NewIntValueNode creates an integer node; lexeme is the literal as written.
+func NewIntValueNode(value int64, lexeme string, loc diagnostics.Location) *IntValueNode {
+	return &IntValueNode{scalarValueNode[int64]{value: value, loc: loc}, lexeme}
 }
 
 func (n *IntValueNode) Kind() TomlType { return TypeInteger }
+
+// Lexeme returns the literal as written, including any sign and underscores.
+func (n *IntValueNode) Lexeme() string { return n.lexeme }
