@@ -37,6 +37,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"unicode/utf16"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
 	"github.com/ballerina-nutcracker/ballerina/platform/pal"
@@ -1170,6 +1171,7 @@ func printSourceSnippet(w io.Writer, loc diagnosticLocation, fsys fs.FS) {
 	}
 	for line := loc.startLine; line <= loc.endLine && line < len(lines); line++ {
 		lineContent := strings.TrimSuffix(lines[line], "\r")
+		lineUnits := utf16.Encode([]rune(lineContent))
 		lineNumStr := fmt.Sprintf("%d", line+1)
 		startCol := 0
 		var endCol int
@@ -1179,22 +1181,22 @@ func printSourceSnippet(w io.Writer, loc diagnosticLocation, fsys fs.FS) {
 			endCol = loc.endCol
 		case line == loc.startLine:
 			startCol = loc.startCol
-			endCol = len(lineContent)
+			endCol = len(lineUnits)
 		case line == loc.endLine:
 			startCol = 0
 			endCol = loc.endCol
 		default:
 			startCol = 0
-			endCol = len(lineContent)
+			endCol = len(lineUnits)
 		}
 		var highlightLen int
-		startCol, _, highlightLen = computeTrimmedCaretSpan(lineContent, startCol, endCol)
+		startCol, _, highlightLen = computeTrimmedCaretSpan(lineUnits, startCol, endCol)
 		_, _ = fmt.Fprintf(w, "%*s | %s\n", loc.numWidth, lineNumStr, lineContent)
-		_, _ = fmt.Fprintf(w, "%*s | %s\n", loc.numWidth, "", buildPointer(lineContent, startCol, highlightLen))
+		_, _ = fmt.Fprintf(w, "%*s | %s\n", loc.numWidth, "", buildPointer(lineUnits, startCol, highlightLen))
 	}
 }
 
-func computeTrimmedCaretSpan(lineContent string, startCol, endCol int) (trimStartCol, trimEndCol, highlightLen int) {
+func computeTrimmedCaretSpan(lineContent []uint16, startCol, endCol int) (trimStartCol, trimEndCol, highlightLen int) {
 	firstNonWS := -1
 	for i := 0; i < len(lineContent); i++ {
 		if lineContent[i] != ' ' && lineContent[i] != '\t' {
@@ -1219,7 +1221,7 @@ func computeTrimmedCaretSpan(lineContent string, startCol, endCol int) (trimStar
 	return startCol, endCol, highlightLen
 }
 
-func buildPointer(lineContent string, startCol, highlightLen int) string {
+func buildPointer(lineContent []uint16, startCol, highlightLen int) string {
 	var b strings.Builder
 	for i := 0; i < startCol && i < len(lineContent); i++ {
 		if lineContent[i] == '\t' {

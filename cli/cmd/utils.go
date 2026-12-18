@@ -23,6 +23,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode/utf16"
 
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
@@ -209,6 +210,7 @@ func printSourceSnippet(w io.Writer, s outputStyle, loc diagnosticLocation, fsys
 
 	for line := loc.startLine; line <= loc.endLine && line < len(lines); line++ {
 		lineContent := strings.TrimSuffix(lines[line], "\r")
+		lineUnits := utf16.Encode([]rune(lineContent))
 		lineNumStr := fmt.Sprintf("%d", line+1)
 
 		startCol := 0
@@ -220,25 +222,25 @@ func printSourceSnippet(w io.Writer, s outputStyle, loc diagnosticLocation, fsys
 			endCol = loc.endCol
 		case line == loc.startLine:
 			startCol = loc.startCol
-			endCol = len(lineContent)
+			endCol = len(lineUnits)
 		case line == loc.endLine:
 			startCol = 0
 			endCol = loc.endCol
 		default:
 			startCol = 0
-			endCol = len(lineContent)
+			endCol = len(lineUnits)
 		}
 
 		var highlightLen int
-		startCol, _, highlightLen = computeTrimmedCaretSpan(lineContent, startCol, endCol)
+		startCol, _, highlightLen = computeTrimmedCaretSpan(lineUnits, startCol, endCol)
 
 		_, _ = fmt.Fprintf(w, "%s%*s | %s%s\n", s.cyan, loc.numWidth, lineNumStr, s.reset, lineContent)
-		pointer := buildPointer(lineContent, startCol, highlightLen)
+		pointer := buildPointer(lineUnits, startCol, highlightLen)
 		_, _ = fmt.Fprintf(w, "%*s %s| %s%s%s\n", loc.numWidth, "", s.cyan, severityColor, pointer, s.reset)
 	}
 }
 
-func computeTrimmedCaretSpan(lineContent string, startCol, endCol int) (trimStartCol, trimEndCol, highlightLen int) {
+func computeTrimmedCaretSpan(lineContent []uint16, startCol, endCol int) (trimStartCol, trimEndCol, highlightLen int) {
 	firstNonWS := -1
 	for i := 0; i < len(lineContent); i++ {
 		if lineContent[i] != ' ' && lineContent[i] != '\t' {
@@ -263,7 +265,7 @@ func computeTrimmedCaretSpan(lineContent string, startCol, endCol int) (trimStar
 	return startCol, endCol, highlightLen
 }
 
-func buildPointer(lineContent string, startCol, highlightLen int) string {
+func buildPointer(lineContent []uint16, startCol, highlightLen int) string {
 	var b strings.Builder
 	for i := 0; i < startCol && i < len(lineContent); i++ {
 		if lineContent[i] == '\t' {
