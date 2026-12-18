@@ -383,7 +383,11 @@ func GenBir(ctx *compilerctx.CompilerContext, ast *ast.BLangPackage) *bir.BIRPac
 	birPkg.GlobalVars = make(map[string]bir.BIRGlobalVariableDcl)
 	globalVarSpan := span.StartChild("Global Variables", "")
 	for _, globalVar := range ast.GlobalVars {
-		addGlobalVar(birPkg, transformGlobalVariableDcl(genCtx, globalVar))
+		if globalVar.Pattern != nil {
+			ctx.InternalError("binding pattern was not desugared", globalVar.GetPosition())
+			return nil
+		}
+		addGlobalVar(birPkg, transformGlobalVariableDcl(genCtx, globalVar.Var))
 	}
 	globalVarSpan.End()
 	// Constants are never added to the BIR package: a const-expr is evaluated at
@@ -832,6 +836,10 @@ func assignToMemberStatement(ctx context, varRef *ast.BLangIndexBasedAccess, val
 }
 
 func simpleVariableDefinition(ctx context, bb *bir.BIRBasicBlock, stmt *ast.BLangVariableDef) (statementEffect, bool) {
+	if stmt.Pattern != nil {
+		ctx.internalError("binding pattern was not desugared", stmt.GetPosition())
+		return statementEffect{}, false
+	}
 	ty := ctx.symbolType(stmt.Var.Symbol())
 	varName := model.Name(stmt.Var.GetName().GetValue())
 	if stmt.Var.Expr == nil {

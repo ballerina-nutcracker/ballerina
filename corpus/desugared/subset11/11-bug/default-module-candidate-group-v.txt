@@ -2,7 +2,8 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 27:1 30:25) result (position 27:11 27:17))
+  (var-def (position 27:1 30:25)
+    (variable (position 27:1 30:25) result (position 27:11 27:17)))
   (type-definition (position 19:1 19:43) R (position 19:6 19:7)
     (record-type (position 19:8 19:42)
       (field (position 19:18 19:39) next

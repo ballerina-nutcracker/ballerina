@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:22) K (position 19:14 19:15) (
-    (value-type (position 19:7 19:13) string)) (
-    (literal (position 19:18 19:21) x)))
+  (var-def (position 19:1 19:22)
+    (const (position 19:1 19:22) K (position 19:14 19:15) (
+      (value-type (position 19:7 19:13) string)) (
+      (literal (position 19:18 19:21) x))))
   (function (position 21:1 21:43) seed (position 21:19 21:23) () (
     (return-type-desc (position 21:34 21:37)
       (value-type (position 21:34 21:37) int)))
@@ -17,13 +18,14 @@
       (field (position 27:5 27:15) y
         (value-type (position 27:5 27:8) int)
         (literal (position 27:13 27:14) 2))))
-  (const (position 30:1 30:22) A (position 30:9 30:10) (
-    (user-defined-type (position 30:7 30:8) R (position 30:7 30:8))) (
-    (mapping-constructor-expr (position 30:13 30:21)
-      (computed-key-value (position 30:14 30:20)
-        (key (position 30:15 30:16)
-          (simple-var-ref (position 30:15 30:16) K (position 30:15 30:16)))
-        (literal (position 30:19 30:20) 9)))))
+  (var-def (position 30:1 30:22)
+    (const (position 30:1 30:22) A (position 30:9 30:10) (
+      (user-defined-type (position 30:7 30:8) R (position 30:7 30:8))) (
+      (mapping-constructor-expr (position 30:13 30:21)
+        (computed-key-value (position 30:14 30:20)
+          (key (position 30:15 30:16)
+            (simple-var-ref (position 30:15 30:16) K (position 30:15 30:16)))
+          (literal (position 30:19 30:20) 9))))))
   (function (position 32:1 34:2) main (position 32:17 32:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

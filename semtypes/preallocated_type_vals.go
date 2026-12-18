@@ -59,7 +59,7 @@ func newPreallocatedTypeVals(env Env) preallocatedTypeVals {
 	p := preallocatedTypeVals{
 		none:      newBasicCellTypeVals(env, CellMutabilityNone),
 		limited:   newBasicCellTypeVals(env, CellMutabilityLimited),
-		unlimited: newBasicCellTypeVals(env, cellMutabilityUnlimited),
+		unlimited: newBasicCellTypeVals(env, CellMutabilityUnlimited),
 	}
 	env.preallocatedTypeVals = p
 	p.json = buildJSON(env)
@@ -151,7 +151,7 @@ func (p *preallocatedTypeVals) basicTypeCell(ty basicTypeBitSet, mut CellMutabil
 		return p.none.basicTypeCell(ty)
 	case CellMutabilityLimited:
 		return p.limited.basicTypeCell(ty)
-	case cellMutabilityUnlimited:
+	case CellMutabilityUnlimited:
 		return p.unlimited.basicTypeCell(ty)
 	default:
 		return SemType{}, false

@@ -14,8 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
+import ballerina/io;
+
 public function main() {
-    [int, int][] xs = [[1, 2], [3, 4]];
-    foreach [int, int] [a, b] in xs { // @error unsupported list binding must diagnose, not crash
+    int|string v = 1;
+    int w = 0;
+    if v is int {
+        [v, w] = ["s", 2];
+        int x = v; // @error
+        io:println(x, w);
     }
 }

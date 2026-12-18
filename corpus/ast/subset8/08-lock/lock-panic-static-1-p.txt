@@ -1,8 +1,9 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable (position 17:1 17:26) counter (position 17:14 17:21) (type
-    (value-type (position 17:10 17:13) int)) (expr
-    (literal (position 17:24 17:25) 0)))
+  (var-def (position 17:1 17:26)
+    (variable (position 17:1 17:26) counter (position 17:14 17:21) (type
+      (value-type (position 17:10 17:13) int)) (expr
+      (literal (position 17:24 17:25) 0))))
   (function (position 19:1 24:2) main (position 19:17 19:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

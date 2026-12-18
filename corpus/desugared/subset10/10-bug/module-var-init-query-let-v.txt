@@ -1,52 +1,67 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 27:1 29:14) doubled (position 27:13 27:20) (type
-    (array-type (position 27:7 27:12)
-      (value-type (position 27:7 27:10) int) dimensions: 1 ([]))))
-  (variable (position 31:1 31:18) inferred (position 31:5 31:13))
-  (variable (position 32:1 32:24) widened (position 32:12 32:19) (type
-    (union-type (position 32:1 32:11)
-      (value-type (position 32:1 32:4) int)
-      (value-type (position 32:5 32:11) string))))
-  (variable (position 33:1 33:14) fl (position 33:7 33:9) (type
-    (value-type (position 33:1 33:6) float)))
-  (variable (position 34:1 34:18) dc (position 34:9 34:11) (type
-    (value-type (position 34:1 34:8) decimal)))
-  (variable (position 35:1 35:15) bt (position 35:6 35:8) (type
-    (value-type (position 35:1 35:5) byte)))
-  (variable (position 36:1 36:23) s8 (position 36:13 36:15) (type
-    (user-defined-type (position 36:1 36:12) int (position 36:1 36:4) Signed8 (position 36:5 36:12))))
-  (variable (position 37:1 37:36) ro (position 37:24 37:26) (type
-    (intersection-type (position 37:7 37:23)
-      (value-type (position 37:7 37:15) readonly)
-      (array-type (position 37:18 37:23)
-        (value-type (position 37:18 37:21) int) dimensions: 1 ([])))))
-  (variable (position 38:1 38:22) mi (position 38:10 38:12) (type
-    (constrained-type (position 38:1 38:9)
-      (builtin-ref-type (position 38:1 38:9) map)
-      (value-type (position 38:5 38:8) int))))
-  (variable (position 39:1 39:14) r (position 39:3 39:4) (type
-    (user-defined-type (position 39:1 39:2) R (position 39:1 39:2))))
-  (variable (position 40:1 40:18) ie (position 40:11 40:13) (type
-    (union-type (position 40:1 40:10)
-      (value-type (position 40:1 40:4) int)
-      (error-type (position 40:5 40:10)))))
-  (variable (position 41:1 41:17) ns (position 41:9 41:11) (type
-    (union-type (position 41:1 41:8)
-      (value-type (position 41:1 41:7) string)
-      (value-type (position 41:7 41:8) null))))
-  (variable (position 42:1 42:32) checked (position 42:5 42:12) (type
-    (value-type (position 42:1 42:4) int)))
-  (variable (position 43:1 45:3) fn (position 43:31 43:33) (type
-    (function-type (position 43:7 43:30) () (
-      (value-type (position 43:27 43:30) int)))))
-  (variable (position 46:1 46:30) tup (position 46:15 46:18) (type
-    (tuple-type (position 46:1 46:14)
-      (member (position 46:2 46:5)
-        (value-type (position 46:2 46:5) int))
-      (member (position 46:7 46:13)
-        (value-type (position 46:7 46:13) string)))))
+  (var-def (position 27:1 29:14)
+    (variable (position 27:1 29:14) doubled (position 27:13 27:20) (type
+      (array-type (position 27:7 27:12)
+        (value-type (position 27:7 27:10) int) dimensions: 1 ([])))))
+  (var-def (position 31:1 31:18)
+    (variable (position 31:1 31:18) inferred (position 31:5 31:13)))
+  (var-def (position 32:1 32:24)
+    (variable (position 32:1 32:24) widened (position 32:12 32:19) (type
+      (union-type (position 32:1 32:11)
+        (value-type (position 32:1 32:4) int)
+        (value-type (position 32:5 32:11) string)))))
+  (var-def (position 33:1 33:14)
+    (variable (position 33:1 33:14) fl (position 33:7 33:9) (type
+      (value-type (position 33:1 33:6) float))))
+  (var-def (position 34:1 34:18)
+    (variable (position 34:1 34:18) dc (position 34:9 34:11) (type
+      (value-type (position 34:1 34:8) decimal))))
+  (var-def (position 35:1 35:15)
+    (variable (position 35:1 35:15) bt (position 35:6 35:8) (type
+      (value-type (position 35:1 35:5) byte))))
+  (var-def (position 36:1 36:23)
+    (variable (position 36:1 36:23) s8 (position 36:13 36:15) (type
+      (user-defined-type (position 36:1 36:12) int (position 36:1 36:4) Signed8 (position 36:5 36:12)))))
+  (var-def (position 37:1 37:36)
+    (variable (position 37:1 37:36) ro (position 37:24 37:26) (type
+      (intersection-type (position 37:7 37:23)
+        (value-type (position 37:7 37:15) readonly)
+        (array-type (position 37:18 37:23)
+          (value-type (position 37:18 37:21) int) dimensions: 1 ([]))))))
+  (var-def (position 38:1 38:22)
+    (variable (position 38:1 38:22) mi (position 38:10 38:12) (type
+      (constrained-type (position 38:1 38:9)
+        (builtin-ref-type (position 38:1 38:9) map)
+        (value-type (position 38:5 38:8) int)))))
+  (var-def (position 39:1 39:14)
+    (variable (position 39:1 39:14) r (position 39:3 39:4) (type
+      (user-defined-type (position 39:1 39:2) R (position 39:1 39:2)))))
+  (var-def (position 40:1 40:18)
+    (variable (position 40:1 40:18) ie (position 40:11 40:13) (type
+      (union-type (position 40:1 40:10)
+        (value-type (position 40:1 40:4) int)
+        (error-type (position 40:5 40:10))))))
+  (var-def (position 41:1 41:17)
+    (variable (position 41:1 41:17) ns (position 41:9 41:11) (type
+      (union-type (position 41:1 41:8)
+        (value-type (position 41:1 41:7) string)
+        (value-type (position 41:7 41:8) null)))))
+  (var-def (position 42:1 42:32)
+    (variable (position 42:1 42:32) checked (position 42:5 42:12) (type
+      (value-type (position 42:1 42:4) int))))
+  (var-def (position 43:1 45:3)
+    (variable (position 43:1 45:3) fn (position 43:31 43:33) (type
+      (function-type (position 43:7 43:30) () (
+        (value-type (position 43:27 43:30) int))))))
+  (var-def (position 46:1 46:30)
+    (variable (position 46:1 46:30) tup (position 46:15 46:18) (type
+      (tuple-type (position 46:1 46:14)
+        (member (position 46:2 46:5)
+          (value-type (position 46:2 46:5) int))
+        (member (position 46:7 46:13)
+          (value-type (position 46:7 46:13) string))))))
   (type-definition (position 18:1 21:3) R (position 18:6 18:7)
     (record-type (position 18:8 21:2)
       (field (position 19:5 19:11) a

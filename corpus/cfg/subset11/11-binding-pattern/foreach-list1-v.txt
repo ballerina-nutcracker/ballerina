@@ -1,0 +1,48 @@
+(main
+  (bb0 () (bb1)
+    (var-def (position 20:5 20:50)
+      (variable (position 20:5 20:50) pairs (position 20:21 20:26) (type
+        (array-type (position 20:5 20:20)
+          (tuple-type (position 20:5 20:18)
+            (member (position 20:6 20:12)
+              (value-type (position 20:6 20:12) string))
+            (member (position 20:14 20:17)
+              (value-type (position 20:14 20:17) int))) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:29 20:49)
+          (list-constructor-expr (position 20:30 20:38)
+            (literal (position 20:31 20:34) a)
+            (literal (position 20:36 20:37) 1))
+          (list-constructor-expr (position 20:40 20:48)
+            (literal (position 20:41 20:44) b)
+            (literal (position 20:46 20:47) 2))))))
+    (var-def (position 21:5 21:24)
+      (variable (position 21:5 21:24) seen (position 21:14 21:18) (type
+        (array-type (position 21:5 21:13)
+          (value-type (position 21:5 21:11) string) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 21:21 21:23)))))
+  )
+  (bb1 (bb0 bb2) (bb2 bb3)
+    (simple-var-ref (position 22:27 22:32) pairs (position 22:27 22:32))
+    (var-def (position 22:13 22:23)
+      (variable (position 22:13 22:23) $bp$0 (position 22:17 22:23))
+      (list-binding-pattern (position 22:17 22:23)
+        (capture-binding-pattern (position 22:18 22:19)
+          (variable (position 22:18 22:19) k (position 22:18 22:19)))
+        (capture-binding-pattern (position 22:21 22:22)
+          (variable (position 22:21 22:22) v (position 22:21 22:22)))))
+  )
+  (bb2 (bb1) (bb1)
+    (expression-stmt (position 23:9 23:37)
+      (invocation (position 23:9 23:36) lang.array (position 23:9 23:36) push (position 23:14 23:18) (
+        (simple-var-ref (position 23:9 23:13) seen (position 23:9 23:13))
+        (binary-expr (position 23:19 23:35) +
+          (simple-var-ref (position 23:19 23:20) k (position 23:19 23:20))
+          (invocation (position 23:23 23:35) lang.value (position 23:23 23:35) toString (position 23:25 23:33) (
+            (simple-var-ref (position 23:23 23:24) v (position 23:23 23:24))))))))
+  )
+  (bb3 (bb1) ()
+    (expression-stmt (position 25:5 25:22)
+      (invocation (position 25:5 25:21) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:20) seen (position 25:16 25:20)))))
+  )
+)

@@ -8,12 +8,14 @@
       (block-function-body (position 20:49 22:6)
         (return (position 21:9 21:18)
           (literal (position 21:16 21:17) 5)))))
-  (variable (position 25:1 25:15) count (position 25:5 25:10) (type
-    (value-type (position 25:1 25:4) int)) (expr
-    (literal (position 25:13 25:14) 0)))
-  (variable (position 26:1 26:28) lockGuard (position 26:14 26:23) (type
-    (value-type (position 26:10 26:13) int)) (expr
-    (literal (position 26:26 26:27) 0)))
+  (var-def (position 25:1 25:15)
+    (variable (position 25:1 25:15) count (position 25:5 25:10) (type
+      (value-type (position 25:1 25:4) int)) (expr
+      (literal (position 25:13 25:14) 0))))
+  (var-def (position 26:1 26:28)
+    (variable (position 26:1 26:28) lockGuard (position 26:14 26:23) (type
+      (value-type (position 26:10 26:13) int)) (expr
+      (literal (position 26:26 26:27) 0))))
   (function (position 28:1 33:2) increment (position 28:10 28:19) (
     (variable (position 28:20 28:30) amount (position 28:24 28:30) (type
       (value-type (position 28:20 28:23) int)))) (

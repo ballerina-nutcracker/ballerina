@@ -24,12 +24,14 @@ function independent() returns int {
 }
 -- ast --
 (package (position unknown)
-  (variable (position 1:1 18:1) abandoned (position 17:9 17:19) (type
-    (user-defined-type (position 1:1 17:9) Unknown (position 1:1 17:9))) (expr
-    (invocation (position 17:21 17:31) ordinary (position 17:21 17:29) ())))
-  (variable (position 18:1 19:1) unresolved (position 18:5 18:16) (type
-    (value-type (position 18:1 18:5) int)) (expr
-    (invocation (position 18:18 18:27) missing (position 18:18 18:25) ())))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) abandoned (position 17:9 17:19) (type
+      (user-defined-type (position 1:1 17:9) Unknown (position 1:1 17:9))) (expr
+      (invocation (position 17:21 17:31) ordinary (position 17:21 17:29) ()))))
+  (var-def (position 18:1 19:1)
+    (variable (position 18:1 19:1) unresolved (position 18:5 18:16) (type
+      (value-type (position 18:1 18:5) int)) (expr
+      (invocation (position 18:18 18:27) missing (position 18:18 18:25) ()))))
   (function (position 19:1 24:1) independent (position 20:10 20:21) () (
     (return-type-desc (position 20:32 20:36)
       (value-type (position 20:32 20:36) int)))

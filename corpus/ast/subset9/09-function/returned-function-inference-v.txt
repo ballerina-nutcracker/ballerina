@@ -88,8 +88,9 @@
               (block-function-body (position 42:61 44:10)
                 (return (position 43:13 43:38)
                   (simple-var-ref (position 43:20 43:37) implementationArg (position 43:20 43:37))))))))))
-  (variable (position 48:1 48:36) moduleFunction (position 48:5 48:19) (expr
-    (invocation (position 48:22 48:35) getFunction (position 48:22 48:33) ())))
+  (var-def (position 48:1 48:36)
+    (variable (position 48:1 48:36) moduleFunction (position 48:5 48:19) (expr
+      (invocation (position 48:22 48:35) getFunction (position 48:22 48:33) ()))))
   (function (position 50:1 96:2) main (position 50:17 50:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

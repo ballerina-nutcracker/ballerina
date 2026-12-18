@@ -64,9 +64,10 @@ function assignments() {
         (value-type (position 20:1 20:9) int))
       (field (position 21:1 22:1) y
         (value-type (position 21:1 21:9) int))))
-  (const (position 25:1 27:1) RED (position 25:1 26:1) enum-member (
-    (value-type (position <built-in>) string)) (
-    (simple-var-ref (position 26:1 27:1) GREEN (position 26:1 27:1))))
+  (var-def (position 25:1 27:1)
+    (const (position 25:1 27:1) RED (position 25:1 26:1) enum-member (
+      (value-type (position <built-in>) string)) (
+      (simple-var-ref (position 26:1 27:1) GREEN (position 26:1 27:1)))))
   (type-definition (position 23:1 28:1) Color (position 24:6 24:12) enum
     (user-defined-type (position 25:1 26:1) RED (position 25:1 26:1)))
   (class-definition (position 28:1 32:1) Box (position 29:7 29:11)

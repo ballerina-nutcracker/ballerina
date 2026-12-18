@@ -146,9 +146,10 @@
           (literal (position 67:16 67:23) text:)
           (invocation (position 67:25 67:36) data (position 67:30 67:34) expr:
             (simple-var-ref (position 67:25 67:29) item (position 67:25 67:29)) ()))))))
-  (variable (position 70:1 70:21) visitNumber (position 70:5 70:16) (type
-    (value-type (position 70:1 70:4) int)) (expr
-    (literal (position 70:19 70:20) 0)))
+  (var-def (position 70:1 70:21)
+    (variable (position 70:1 70:21) visitNumber (position 70:5 70:16) (type
+      (value-type (position 70:1 70:4) int)) (expr
+      (literal (position 70:19 70:20) 0))))
   (function (position 72:1 75:2) recordVisit (position 72:10 72:21) (
     (variable (position 72:22 72:47) item (position 72:43 72:47) (type
       (union-type (position 72:22 72:42)

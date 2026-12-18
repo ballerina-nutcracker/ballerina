@@ -49,7 +49,9 @@
           (type-test-expr is (position 27:16 27:41)
             (simple-var-ref (position 27:16 27:26) fromGlobal (position 27:16 27:26))
             (user-defined-type (position 27:30 27:41) StringValue (position 27:30 27:41))))))))
-  (const (position 30:1 30:22) laterConst (position 30:7 30:17) () (
-    (literal (position 30:20 30:21) 1)))
-  (variable (position 32:1 32:23) laterGlobal (position 32:5 32:16) (expr
-    (literal (position 32:19 32:22) s))))
+  (var-def (position 30:1 30:22)
+    (const (position 30:1 30:22) laterConst (position 30:7 30:17) () (
+      (literal (position 30:20 30:21) 1))))
+  (var-def (position 32:1 32:23)
+    (variable (position 32:1 32:23) laterGlobal (position 32:5 32:16) (expr
+      (literal (position 32:19 32:22) s)))))

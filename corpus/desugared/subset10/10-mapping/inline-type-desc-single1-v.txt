@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 23:1 23:11) v (position 23:5 23:6) (type
-    (value-type (position 23:1 23:4) any)))
-  (variable (position 25:1 25:37) g (position 25:3 25:4) (type
-    (user-defined-type (position 25:1 25:2) A (position 25:1 25:2))))
+  (var-def (position 23:1 23:11)
+    (variable (position 23:1 23:11) v (position 23:5 23:6) (type
+      (value-type (position 23:1 23:4) any))))
+  (var-def (position 25:1 25:37)
+    (variable (position 25:1 25:37) g (position 25:3 25:4) (type
+      (user-defined-type (position 25:1 25:2) A (position 25:1 25:2)))))
   (type-definition (position 19:1 21:4) A (position 19:6 19:7)
     (record-type (position 19:8 21:3)
       (field (position 20:5 20:15) x

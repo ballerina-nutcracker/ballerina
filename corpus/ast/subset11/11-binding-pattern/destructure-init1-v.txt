@@ -1,0 +1,30 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (var-def (position 18:1 18:13)
+    (variable (position 18:1 18:13) a (position 18:11 18:12) (type
+      (value-type (position 18:7 18:10) int))))
+  (var-def (position 19:1 19:7)
+    (variable (position 19:1 19:7) b (position 19:5 19:6) (type
+      (value-type (position 19:1 19:4) int))))
+  (function (position 21:1 23:2) init (position 21:10 21:14) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:17 23:2)
+      (destructuring-assignment (position 22:5 22:21)
+        (list-binding-pattern (position 22:5 22:11)
+          (capture-binding-pattern (position 22:6 22:7)
+            (simple-var-ref (position 22:6 22:7) a (position 22:6 22:7)))
+          (capture-binding-pattern (position 22:9 22:10)
+            (simple-var-ref (position 22:9 22:10) b (position 22:9 22:10))))
+        (list-constructor-expr (position 22:14 22:20)
+          (literal (position 22:15 22:16) 1)
+          (literal (position 22:18 22:19) 2)))))
+  (function (position 25:1 27:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 27:2)
+      (expression-stmt (position 26:5 26:22)
+        (invocation (position 26:5 26:21) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:17) a (position 26:16 26:17))
+          (simple-var-ref (position 26:19 26:20) b (position 26:19 26:20))))))))

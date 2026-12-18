@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: isolated variable must be declared with a variable name
+  --> module-list-isolated1-e.bal:17:21
+   |
+17 | isolated [int, int] [a, b] = [1, 2]; // @error
+   |                     ^^^^^^

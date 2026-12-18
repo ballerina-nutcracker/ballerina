@@ -59,9 +59,10 @@
         (expression-stmt (position 35:9 35:29)
           (invocation (position 35:9 35:28) io (position 35:9 35:11) println (position 35:12 35:19) (
             (literal (position 35:20 35:27) start)))))))
-  (variable (position 45:1 45:45) l (position 45:34 45:35) (type
-    (user-defined-type (position 45:17 45:33) CountingListener (position 45:17 45:33))) (expr
-    (new (position 45:38 45:44) ())))
+  (var-def (position 45:1 45:45)
+    (variable (position 45:1 45:45) l (position 45:34 45:35) (type
+      (user-defined-type (position 45:17 45:33) CountingListener (position 45:17 45:33))) (expr
+      (new (position 45:38 45:44) ()))))
   (service (position 47:1 48:2)
     (on
     (simple-var-ref (position 47:12 47:13) l (position 47:12 47:13))))

@@ -13,120 +13,126 @@
         (value-type (position 25:5 25:8) xml))
       (field (position 26:5 26:14) m
         (value-type (position 26:5 26:11) string))))
-  (variable (position 31:1 31:37) first (position 31:5 31:10) (type
-    (union-type (position 31:1 31:4)
-      (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
-      (user-defined-type (position 31:3 31:4) B (position 31:3 31:4)))) (expr
-    (mapping-constructor-expr (position 31:13 31:36)
-      (key-value (position 31:14 31:29)
-        (key (position 31:14 31:15)
-          (literal (position 31:14 31:15) v))
-        (xml-step-expression (position 31:17 31:29)
-          (field-based-access (position 31:17 31:25) v (position 31:24 31:25)
-            (simple-var-ref (position 31:17 31:23) second (position 31:17 31:23)))
-          (xml-step-element-children (position 31:25 31:29)
-            (xml-name-pattern-identifier b (position 31:27 31:28)))))
-      (key-value (position 31:31 31:35)
-        (key (position 31:31 31:32)
-          (literal (position 31:31 31:32) m))
-        (literal (position 31:34 31:35) 1)))))
-  (variable (position 32:1 32:33) second (position 32:5 32:11) (type
-    (union-type (position 32:1 32:4)
-      (user-defined-type (position 32:1 32:2) A (position 32:1 32:2))
-      (user-defined-type (position 32:3 32:4) B (position 32:3 32:4)))) (expr
-    (mapping-constructor-expr (position 32:14 32:32)
-      (key-value (position 32:15 32:23)
-        (key (position 32:15 32:16)
-          (literal (position 32:15 32:16) v))
-        (xml-step-expression (position 32:18 32:23)
-          (simple-var-ref (position 32:18 32:19) y (position 32:18 32:19))
-          (xml-step-element-children (position 32:19 32:23)
-            (xml-name-pattern-identifier a (position 32:21 32:22)))))
-      (key-value (position 32:25 32:31)
-        (key (position 32:25 32:26)
-          (literal (position 32:25 32:26) m))
-        (literal (position 32:28 32:31) s)))))
-  (variable (position 33:1 33:58) list (position 33:26 33:30) (type
-    (union-type (position 33:1 33:25)
-      (tuple-type (position 33:1 33:11)
-        (member (position 33:2 33:5)
-          (value-type (position 33:2 33:5) xml))
-        (member (position 33:7 33:10)
-          (value-type (position 33:7 33:10) int)))
-      (tuple-type (position 33:12 33:25)
-        (member (position 33:13 33:16)
-          (value-type (position 33:13 33:16) xml))
-        (member (position 33:18 33:24)
-          (value-type (position 33:18 33:24) string))))) (expr
-    (list-constructor-expr (position 33:33 33:57)
-      (xml-step-expression (position 33:34 33:53)
-        (field-based-access (position 33:34 33:42) v (position 33:41 33:42)
-          (simple-var-ref (position 33:34 33:40) second (position 33:34 33:40)))
-        (xml-step-element-children (position 33:42 33:46)
-          (xml-name-pattern-identifier b (position 33:44 33:45)))
-        (xml-step-index-extend (position 33:46 33:53)
-          (simple-var-ref (position 33:47 33:52) index (position 33:47 33:52))))
-      (literal (position 33:55 33:56) 1))))
-  (variable (position 34:1 34:33) index (position 34:5 34:10) (type
-    (value-type (position 34:1 34:4) int)) (expr
-    (ternary-expr (position 34:13 34:32)
-      (type-test-expr is (position 34:13 34:24)
-        (simple-var-ref (position 34:13 34:19) second (position 34:13 34:19))
-        (user-defined-type (position 34:23 34:24) B (position 34:23 34:24)))
-      (literal (position 34:27 34:28) 0)
-      (literal (position 34:31 34:32) 1))))
-  (variable (position 35:1 35:59) y (position 35:5 35:6) (type
-    (value-type (position 35:1 35:4) xml)) (expr
-    (xml-element-literal (position 35:14 35:57) root
-      (xml-sequence-literal (position 35:14 35:57)
-        (xml-element-literal (position 35:20 35:35) a
-          (xml-element-literal (position 35:23 35:31) b
-            (xml-text-literal (position 35:26 35:27) 1)))
-        (xml-element-literal (position 35:35 35:50) a
-          (xml-element-literal (position 35:38 35:46) b
-            (xml-text-literal (position 35:41 35:42) 2)))))))
-  (variable (position 36:1 36:133) lambda (position 36:79 36:85) (type
-    (union-type (position 36:1 36:78)
-      (tuple-type (position 36:1 36:42)
-        (member (position 36:2 36:36)
-          (function-type (position 36:2 36:36) (
-            (function-type-param (position 36:12 36:18)
-              (value-type (position 36:12 36:18) string))) (
-            (array-type (position 36:28 36:36)
-              (value-type (position 36:28 36:34) string) dimensions: 1 ([])))))
-        (member (position 36:38 36:41)
-          (value-type (position 36:38 36:41) int)))
-      (tuple-type (position 36:43 36:78)
-        (member (position 36:44 36:72)
-          (function-type (position 36:44 36:72) (
-            (function-type-param (position 36:54 36:57)
-              (value-type (position 36:54 36:57) xml))) (
-            (array-type (position 36:67 36:72)
-              (value-type (position 36:67 36:70) xml) dimensions: 1 ([])))))
-        (member (position 36:74 36:77)
-          (value-type (position 36:74 36:77) int))))) (expr
-    (list-constructor-expr (position 36:88 36:132)
-      (lambda (position 36:89 36:128)
-        (function (position 36:89 36:128) $anonFunc$_0 (position <built-in>) (
-          (variable (position 36:89 36:90) s (position 36:89 36:90))) ()
-          (expr-function-body (position 36:94 36:128)
-            (list-constructor-expr (position 36:94 36:128)
-              (xml-step-expression (position 36:95 36:100)
-                (simple-var-ref (position 36:95 36:96) s (position 36:95 36:96))
-                (xml-step-element-children (position 36:96 36:100)
-                  (xml-name-pattern-identifier a (position 36:98 36:99))))
-              (xml-step-expression (position 36:102 36:116)
-                (group-expr (position 36:102 36:109)
-                  (binary-expr (position 36:103 36:108) +
-                    (simple-var-ref (position 36:103 36:104) s (position 36:103 36:104))
-                    (simple-var-ref (position 36:107 36:108) y (position 36:107 36:108))))
-                (xml-step-element-descendants (position 36:109 36:116)
-                  (xml-name-pattern-identifier b (position 36:114 36:115))))
-              (xml-step-expression (position 36:118 36:127)
-                (field-based-access (position 36:118 36:125) v (position 36:124 36:125)
-                  (simple-var-ref (position 36:118 36:123) first (position 36:118 36:123)))
-                (xml-step-all-children (position 36:125 36:127)))))))
-      (literal (position 36:130 36:131) 1))))
+  (var-def (position 31:1 31:37)
+    (variable (position 31:1 31:37) first (position 31:5 31:10) (type
+      (union-type (position 31:1 31:4)
+        (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
+        (user-defined-type (position 31:3 31:4) B (position 31:3 31:4)))) (expr
+      (mapping-constructor-expr (position 31:13 31:36)
+        (key-value (position 31:14 31:29)
+          (key (position 31:14 31:15)
+            (literal (position 31:14 31:15) v))
+          (xml-step-expression (position 31:17 31:29)
+            (field-based-access (position 31:17 31:25) v (position 31:24 31:25)
+              (simple-var-ref (position 31:17 31:23) second (position 31:17 31:23)))
+            (xml-step-element-children (position 31:25 31:29)
+              (xml-name-pattern-identifier b (position 31:27 31:28)))))
+        (key-value (position 31:31 31:35)
+          (key (position 31:31 31:32)
+            (literal (position 31:31 31:32) m))
+          (literal (position 31:34 31:35) 1))))))
+  (var-def (position 32:1 32:33)
+    (variable (position 32:1 32:33) second (position 32:5 32:11) (type
+      (union-type (position 32:1 32:4)
+        (user-defined-type (position 32:1 32:2) A (position 32:1 32:2))
+        (user-defined-type (position 32:3 32:4) B (position 32:3 32:4)))) (expr
+      (mapping-constructor-expr (position 32:14 32:32)
+        (key-value (position 32:15 32:23)
+          (key (position 32:15 32:16)
+            (literal (position 32:15 32:16) v))
+          (xml-step-expression (position 32:18 32:23)
+            (simple-var-ref (position 32:18 32:19) y (position 32:18 32:19))
+            (xml-step-element-children (position 32:19 32:23)
+              (xml-name-pattern-identifier a (position 32:21 32:22)))))
+        (key-value (position 32:25 32:31)
+          (key (position 32:25 32:26)
+            (literal (position 32:25 32:26) m))
+          (literal (position 32:28 32:31) s))))))
+  (var-def (position 33:1 33:58)
+    (variable (position 33:1 33:58) list (position 33:26 33:30) (type
+      (union-type (position 33:1 33:25)
+        (tuple-type (position 33:1 33:11)
+          (member (position 33:2 33:5)
+            (value-type (position 33:2 33:5) xml))
+          (member (position 33:7 33:10)
+            (value-type (position 33:7 33:10) int)))
+        (tuple-type (position 33:12 33:25)
+          (member (position 33:13 33:16)
+            (value-type (position 33:13 33:16) xml))
+          (member (position 33:18 33:24)
+            (value-type (position 33:18 33:24) string))))) (expr
+      (list-constructor-expr (position 33:33 33:57)
+        (xml-step-expression (position 33:34 33:53)
+          (field-based-access (position 33:34 33:42) v (position 33:41 33:42)
+            (simple-var-ref (position 33:34 33:40) second (position 33:34 33:40)))
+          (xml-step-element-children (position 33:42 33:46)
+            (xml-name-pattern-identifier b (position 33:44 33:45)))
+          (xml-step-index-extend (position 33:46 33:53)
+            (simple-var-ref (position 33:47 33:52) index (position 33:47 33:52))))
+        (literal (position 33:55 33:56) 1)))))
+  (var-def (position 34:1 34:33)
+    (variable (position 34:1 34:33) index (position 34:5 34:10) (type
+      (value-type (position 34:1 34:4) int)) (expr
+      (ternary-expr (position 34:13 34:32)
+        (type-test-expr is (position 34:13 34:24)
+          (simple-var-ref (position 34:13 34:19) second (position 34:13 34:19))
+          (user-defined-type (position 34:23 34:24) B (position 34:23 34:24)))
+        (literal (position 34:27 34:28) 0)
+        (literal (position 34:31 34:32) 1)))))
+  (var-def (position 35:1 35:59)
+    (variable (position 35:1 35:59) y (position 35:5 35:6) (type
+      (value-type (position 35:1 35:4) xml)) (expr
+      (xml-element-literal (position 35:14 35:57) root
+        (xml-sequence-literal (position 35:14 35:57)
+          (xml-element-literal (position 35:20 35:35) a
+            (xml-element-literal (position 35:23 35:31) b
+              (xml-text-literal (position 35:26 35:27) 1)))
+          (xml-element-literal (position 35:35 35:50) a
+            (xml-element-literal (position 35:38 35:46) b
+              (xml-text-literal (position 35:41 35:42) 2))))))))
+  (var-def (position 36:1 36:133)
+    (variable (position 36:1 36:133) lambda (position 36:79 36:85) (type
+      (union-type (position 36:1 36:78)
+        (tuple-type (position 36:1 36:42)
+          (member (position 36:2 36:36)
+            (function-type (position 36:2 36:36) (
+              (function-type-param (position 36:12 36:18)
+                (value-type (position 36:12 36:18) string))) (
+              (array-type (position 36:28 36:36)
+                (value-type (position 36:28 36:34) string) dimensions: 1 ([])))))
+          (member (position 36:38 36:41)
+            (value-type (position 36:38 36:41) int)))
+        (tuple-type (position 36:43 36:78)
+          (member (position 36:44 36:72)
+            (function-type (position 36:44 36:72) (
+              (function-type-param (position 36:54 36:57)
+                (value-type (position 36:54 36:57) xml))) (
+              (array-type (position 36:67 36:72)
+                (value-type (position 36:67 36:70) xml) dimensions: 1 ([])))))
+          (member (position 36:74 36:77)
+            (value-type (position 36:74 36:77) int))))) (expr
+      (list-constructor-expr (position 36:88 36:132)
+        (lambda (position 36:89 36:128)
+          (function (position 36:89 36:128) $anonFunc$_0 (position <built-in>) (
+            (variable (position 36:89 36:90) s (position 36:89 36:90))) ()
+            (expr-function-body (position 36:94 36:128)
+              (list-constructor-expr (position 36:94 36:128)
+                (xml-step-expression (position 36:95 36:100)
+                  (simple-var-ref (position 36:95 36:96) s (position 36:95 36:96))
+                  (xml-step-element-children (position 36:96 36:100)
+                    (xml-name-pattern-identifier a (position 36:98 36:99))))
+                (xml-step-expression (position 36:102 36:116)
+                  (group-expr (position 36:102 36:109)
+                    (binary-expr (position 36:103 36:108) +
+                      (simple-var-ref (position 36:103 36:104) s (position 36:103 36:104))
+                      (simple-var-ref (position 36:107 36:108) y (position 36:107 36:108))))
+                  (xml-step-element-descendants (position 36:109 36:116)
+                    (xml-name-pattern-identifier b (position 36:114 36:115))))
+                (xml-step-expression (position 36:118 36:127)
+                  (field-based-access (position 36:118 36:125) v (position 36:124 36:125)
+                    (simple-var-ref (position 36:118 36:123) first (position 36:118 36:123)))
+                  (xml-step-all-children (position 36:125 36:127)))))))
+        (literal (position 36:130 36:131) 1)))))
   (function (position 38:1 52:2) kind (position 38:10 38:14) (
     (variable (position 38:15 38:20) v (position 38:19 38:20) (type
       (value-type (position 38:15 38:18) any)))) (

@@ -73,10 +73,11 @@
         (new (position 47:12 47:35)
           (user-defined-type (position 47:16 47:30) TaggedListener (position 47:16 47:30)) (
           (simple-var-ref (position 47:31 47:34) tag (position 47:31 47:34)))))))
-  (variable (position 50:1 50:41) l (position 50:25 50:26) (type
-    (user-defined-type (position 50:10 50:24) TaggedListener (position 50:10 50:24))) (expr
-    (new (position 50:29 50:40) (
-      (literal (position 50:34 50:39) var)))))
+  (var-def (position 50:1 50:41)
+    (variable (position 50:1 50:41) l (position 50:25 50:26) (type
+      (user-defined-type (position 50:10 50:24) TaggedListener (position 50:10 50:24))) (expr
+      (new (position 50:29 50:40) (
+        (literal (position 50:34 50:39) var))))))
   (service (position 52:1 56:2)
     (on
     (simple-var-ref (position 52:12 52:13) l (position 52:12 52:13))

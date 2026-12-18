@@ -1,0 +1,41 @@
+module $anon.. v 0.0.0;
+calls  int;
+next() -> [int, int, never...]{
+  bb0 {
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %1 = + calls %3;
+    calls = %1;
+    %5 = ConstantLoad 10
+    %6 = %5;
+    %4 = * calls %6;
+    %7 = ConstantLoad 2
+    %8 = newArray [int, int, never...][%7]{calls, %4}
+    %0 = %8;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = next() -> bb1;
+  }
+  bb1 {
+    $bp$0 = %1;
+    %4 = ConstantLoad 0
+    %3 = $bp$0[%4];
+    a = %3;
+    %7 = ConstantLoad 1
+    %6 = $bp$0[%7];
+    b = %6;
+    %9 = a;
+    %10 = ConstantLoad  
+    %11 = b;
+    %12 = println(%9,%10,%11) -> bb2;
+  }
+  bb2 {
+    %13 = println(calls) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}
