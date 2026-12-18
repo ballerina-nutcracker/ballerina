@@ -1,0 +1,61 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int...]() returns int }, got client object { public resource function get [int]() returns int }
+  --> resource-path-subtype1-e.bal:81:12
+   |
+81 |     return p; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int:Unsigned8]() returns int }, got client object { public resource function get [int]() returns int }
+  --> resource-path-subtype1-e.bal:48:12
+   |
+48 |     return p; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int]() returns int }, got client object { public resource function get [int...]() returns int }
+  --> resource-path-subtype1-e.bal:85:12
+   |
+85 |     return a; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int]() returns int }, got client object { public resource function get [int:Unsigned8]() returns int }
+  --> resource-path-subtype1-e.bal:52:12
+   |
+52 |     return b; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get [int]() returns int }, got client object { public resource function get [string]() returns int }
+  --> resource-path-subtype1-e.bal:39:12
+   |
+39 |     return q; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get a() returns int }, got client object { public resource function get b() returns int }
+  --> resource-path-subtype1-e.bal:27:12
+   |
+27 |     return u; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get a/b() returns int }, got client object { public resource function get a() returns int }
+  --> resource-path-subtype1-e.bal:73:12
+   |
+73 |     return t; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get foo() returns int }, got client object { public resource function get [string]() returns int }
+  --> resource-path-subtype1-e.bal:65:12
+   |
+65 |     return s; // @error
+   |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function get items/[int:Unsigned8]/[string...]() returns int }, got client object { public resource function get a() returns int }
+   --> resource-path-subtype1-e.bal:102:12
+    |
+102 |     return t; // @error
+    |            ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected client object { public resource function post a() returns int }, got client object { public resource function get a() returns int }
+  --> resource-path-subtype1-e.bal:93:12
+   |
+93 |     return t; // @error
+   |            ^

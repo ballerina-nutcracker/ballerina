@@ -58,8 +58,7 @@ func TestHttpServicePathParam(t *testing.T) {
 }
 
 // TestHttpServicePathParamUnion exercises a union-typed (int|float) path
-// parameter, and confirms a path parameter type outside the basic-type set
-// never matches a raw URL segment.
+// parameter.
 func TestHttpServicePathParamUnion(t *testing.T) {
 	skipIfNoLoopback(t)
 	t.Parallel()

@@ -15,6 +15,6 @@
 // under the License.
 type A record {| B b; K k; |};
 type B record {| A? a; |};
-service class C { resource function get value/[B p]() { var _ = p; } }
+service class C { resource function get value/[B p]() { var _ = p; } } // @error only basic types are supported as path params
 const boolean K = true ? true : ((<C?>()) == ()); // @error declaration dependency cycle through resource path parameter
 public function main() {}
