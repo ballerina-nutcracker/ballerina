@@ -1,4 +1,4 @@
-Conventions for the Ballerina language server (`ls/` tree). Root `AGENTS.md` rules (unexported-by-default, `*Base` embedding, `SymbolRef` map keys, platform boundaries, license headers) all apply here too.
+Conventions for the Ballerina language server (`ls/` tree). Root `AGENTS.md` rules (unexported-by-default, `*Base` embedding, platform boundaries, license headers) all apply here too, and `make lint-symbol-keys` checks this tree for maps keyed by `model.Symbol`.
 
 ## Package roles
 
