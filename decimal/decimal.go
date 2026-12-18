@@ -14,7 +14,7 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Package decimal provides Ballerina's IEEE 754 decimal128 numeric type [https://ballerina.io/spec/lang/master/#section_5.2.4.2].
+// Package decimal provides Ballerina's IEEE 754 decimal128 numeric type [https://ballerina.io/spec/lang/2024R1/#section_5.2.4.2].
 package decimal
 
 import (
