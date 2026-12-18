@@ -16,6 +16,8 @@
 
 import ballerina/io;
 
+type Json json;
+
 function depend(byte[] b, typedesc<anydata> t = <>) returns t|error = external;
 
 function inferredUnion() returns json|error {
@@ -23,7 +25,7 @@ function inferredUnion() returns json|error {
 }
 
 function namedUnion() returns json|error {
-    return depend(t = json, b = [65]);
+    return depend(t = Json, b = [65]);
 }
 
 public function main() {

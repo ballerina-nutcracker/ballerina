@@ -17,6 +17,8 @@
 import ballerina/http;
 import ballerina/io;
 
+type Text string;
+
 type Person record {|
     string name;
     int age;
@@ -55,7 +57,7 @@ public function main() returns error? {
     io:println(nothing); // @output
 
     // The target type can be passed explicitly when there is no contextual type.
-    var explicitText = check c->get("/path", targetType = string);
+    var explicitText = check c->get("/path", targetType = Text);
     io:println(explicitText); // @output test body
 
     // The stub body is not valid JSON, so binding to a record fails.

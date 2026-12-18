@@ -150,13 +150,6 @@ func NewBLangNumericLiteral(pos diagnostics.Location, kind LiteralKind, value an
 	}
 }
 
-func NewBLangTypedescExpr(pos diagnostics.Location, typeDescriptor TypeDescriptor) *BLangTypedescExpr {
-	return &BLangTypedescExpr{
-		pos:            pos,
-		typeDescriptor: typeDescriptor,
-	}
-}
-
 func NewBLangNamedArgsExpression(pos diagnostics.Location, name IdentifierNode, expr BLangExpression) *BLangNamedArgsExpression {
 	return &BLangNamedArgsExpression{
 		pos:  pos,
@@ -451,7 +444,6 @@ type (
 
 	BLangTypedescExpr struct {
 		bLangExpressionBase
-		typeDescriptor TypeDescriptor
 		// Constraint is the semtype of the type this typedesc denotes — the T in
 		// typedesc<T>. BIR lowers the expression to a TypeDesc{Type: Constraint}
 		// constant.
@@ -691,7 +683,6 @@ var (
 	_ BLangAction                 = &BLangMultipleWaitAction{}
 	_ BLangExpression             = &BLangQueryExpr{}
 	_ GroupExpressionNode         = &BLangGroupExpr{}
-	_ TypedescExpressionNode      = &BLangTypedescExpr{}
 	_ LiteralNode                 = &BLangNumericLiteral{}
 	_ BLangExpression             = &BLangTypeConversionExpr{}
 	_ BLangExpression             = &BLangErrorConstructorExpr{}
@@ -831,10 +822,6 @@ func (n *BLangClientResourceAccessAction) SetMethodSymbol(symbolRef model.Symbol
 
 func (b *BLangGroupExpr) GetExpression() BLangExpression {
 	return b.Expression
-}
-
-func (b *BLangTypedescExpr) GetTypeDescriptor() TypeDescriptor {
-	return b.typeDescriptor
 }
 
 func (b *BLangLiteral) GetLiteralKind() LiteralKind {
