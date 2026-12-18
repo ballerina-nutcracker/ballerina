@@ -570,15 +570,15 @@ func marshalBddDnf(buf *bytes.Buffer, dnf unionOfIntersections) {
 
 func unmarshalBddDnf(r *bytes.Reader) unionOfIntersections {
 	var dnf unionOfIntersections
-	read(r, &dnf.nConjunctions)
+	readCount(r, &dnf.nConjunctions)
 	dnf.conjunctions = make([]atomConjunction, dnf.nConjunctions)
 	for i := range dnf.conjunctions {
-		read(r, &dnf.conjunctions[i].nPosAtoms)
+		readCount(r, &dnf.conjunctions[i].nPosAtoms)
 		dnf.conjunctions[i].posAtoms = make([]atomEntry, dnf.conjunctions[i].nPosAtoms)
 		for j := range dnf.conjunctions[i].posAtoms {
 			dnf.conjunctions[i].posAtoms[j] = unmarshalAtomEntry(r)
 		}
-		read(r, &dnf.conjunctions[i].nNegAtoms)
+		readCount(r, &dnf.conjunctions[i].nNegAtoms)
 		dnf.conjunctions[i].negAtoms = make([]atomEntry, dnf.conjunctions[i].nNegAtoms)
 		for j := range dnf.conjunctions[i].negAtoms {
 			dnf.conjunctions[i].negAtoms[j] = unmarshalAtomEntry(r)
@@ -600,7 +600,7 @@ func marshalListAtomicType(buf *bytes.Buffer, entry listAtomicTypeEntry) {
 func unmarshalListAtomicType(r *bytes.Reader) listAtomicTypeEntry {
 	var entry listAtomicTypeEntry
 	read(r, &entry.fixedLength)
-	read(r, &entry.nInitial)
+	readCount(r, &entry.nInitial)
 	entry.initial = make([]TypePoolIndex, entry.nInitial)
 	for j := range entry.initial {
 		var idx int32
@@ -633,14 +633,11 @@ func marshalMappingAtomicType(buf *bytes.Buffer, entry mappingAtomicTypeEntry) {
 
 func unmarshalMappingAtomicType(r *bytes.Reader) mappingAtomicTypeEntry {
 	var entry mappingAtomicTypeEntry
-	read(r, &entry.nFields)
+	readCount(r, &entry.nFields)
 	entry.names = make([]enumerableStringDataEntry, entry.nFields)
 	for j := range entry.names {
-		read(r, &entry.names[j].len)
-		entry.names[j].values = make([]byte, entry.names[j].len)
-		if _, err := r.Read(entry.names[j].values); err != nil {
-			panic(err)
-		}
+		readCount(r, &entry.names[j].len)
+		entry.names[j].values = readBytes(r, int(entry.names[j].len))
 	}
 	entry.types = make([]TypePoolIndex, entry.nFields)
 	for j := range entry.types {

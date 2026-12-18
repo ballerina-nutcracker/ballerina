@@ -305,11 +305,11 @@ func UnmarshalTypePool(data []byte, env Env) *TypePool {
 	r := bytes.NewReader(data)
 	bp := binaryPool{}
 
-	read(r, &bp.nIntSubtypes)
-	read(r, &bp.nBooleanSubtypes)
-	read(r, &bp.nFloatSubtypes)
-	read(r, &bp.nDecimalSubtypes)
-	read(r, &bp.nStringSubtypes)
+	readCount(r, &bp.nIntSubtypes)
+	readCount(r, &bp.nBooleanSubtypes)
+	readCount(r, &bp.nFloatSubtypes)
+	readCount(r, &bp.nDecimalSubtypes)
+	readCount(r, &bp.nStringSubtypes)
 
 	bp.intSubtypes = make([]intSubTypeEntry, bp.nIntSubtypes)
 	for i := range bp.intSubtypes {
@@ -332,15 +332,15 @@ func UnmarshalTypePool(data []byte, env Env) *TypePool {
 		bp.stringSubtype[i] = unmarshalStringSubtype(r)
 	}
 
-	read(r, &bp.nListBdds)
-	read(r, &bp.nMappingBdds)
-	read(r, &bp.nFunctionBdds)
-	read(r, &bp.nTypedescBdds)
-	read(r, &bp.nErrorBdds)
-	read(r, &bp.nTableBdds)
-	read(r, &bp.nObjectBdds)
-	read(r, &bp.nStreamBdds)
-	read(r, &bp.nFutureBdds)
+	readCount(r, &bp.nListBdds)
+	readCount(r, &bp.nMappingBdds)
+	readCount(r, &bp.nFunctionBdds)
+	readCount(r, &bp.nTypedescBdds)
+	readCount(r, &bp.nErrorBdds)
+	readCount(r, &bp.nTableBdds)
+	readCount(r, &bp.nObjectBdds)
+	readCount(r, &bp.nStreamBdds)
+	readCount(r, &bp.nFutureBdds)
 	bp.listBdds = make([]unionOfIntersections, bp.nListBdds)
 	for i := range bp.listBdds {
 		bp.listBdds[i] = unmarshalBddDnf(r)
@@ -378,10 +378,10 @@ func UnmarshalTypePool(data []byte, env Env) *TypePool {
 		bp.futureBdds[i] = unmarshalBddDnf(r)
 	}
 
-	read(r, &bp.nListAtomicTypes)
-	read(r, &bp.nMappingAtomicTypes)
-	read(r, &bp.nFunctionAtomicTypes)
-	read(r, &bp.nXmlAtomicTypes)
+	readCount(r, &bp.nListAtomicTypes)
+	readCount(r, &bp.nMappingAtomicTypes)
+	readCount(r, &bp.nFunctionAtomicTypes)
+	readCount(r, &bp.nXmlAtomicTypes)
 	bp.listAtomicTypes = make([]listAtomicTypeEntry, bp.nListAtomicTypes)
 	for i := range bp.listAtomicTypes {
 		bp.listAtomicTypes[i] = unmarshalListAtomicType(r)
@@ -399,7 +399,7 @@ func UnmarshalTypePool(data []byte, env Env) *TypePool {
 		read(r, &bp.xmlAtomicTypes[i].index)
 	}
 
-	read(r, &bp.nXmlSubtypes)
+	readCount(r, &bp.nXmlSubtypes)
 	bp.xmlSubtypes = make([]xmlSubtypeEntry, bp.nXmlSubtypes)
 	for i := range bp.xmlSubtypes {
 		read(r, &bp.xmlSubtypes[i].primitives)
@@ -478,7 +478,7 @@ func marshalTypes(buf *bytes.Buffer, types []typeEntry) {
 
 func unmarshalTypes(r *bytes.Reader) []typeEntry {
 	var count uint32
-	read(r, &count)
+	readCount(r, &count)
 	types := make([]typeEntry, count)
 	for i := range types {
 		read(r, &types[i].all)
@@ -524,7 +524,7 @@ func marshalSubtypeData(buf *bytes.Buffer, entries []subtypeDataEntry) {
 
 func unmarshalSubtypeData(r *bytes.Reader) []subtypeDataEntry {
 	var count uint32
-	read(r, &count)
+	readCount(r, &count)
 	entries := make([]subtypeDataEntry, count)
 	for i := range entries {
 		var kind uint8
@@ -568,7 +568,7 @@ func marshalIntSubtype(buf *bytes.Buffer, entry intSubTypeEntry) {
 
 func unmarshalIntSubtype(r *bytes.Reader) intSubTypeEntry {
 	var entry intSubTypeEntry
-	read(r, &entry.nRanges)
+	readCount(r, &entry.nRanges)
 	entry.ranges = make([]intRange, entry.nRanges)
 	for j := range entry.ranges {
 		read(r, &entry.ranges[j].Min)
@@ -644,7 +644,7 @@ func marshalFloatSubtype(buf *bytes.Buffer, entry floatSubtypeEntry) {
 func unmarshalFloatSubtype(r *bytes.Reader) floatSubtypeEntry {
 	var entry floatSubtypeEntry
 	read(r, &entry.allowed)
-	read(r, &entry.nValues)
+	readCount(r, &entry.nValues)
 	entry.values = make([]float64, entry.nValues)
 	for j := range entry.values {
 		read(r, &entry.values[j])
@@ -700,16 +700,12 @@ func marshalDecimalSubtype(buf *bytes.Buffer, entry decimalSubtypeEntry) {
 func unmarshalDecimalSubtype(r *bytes.Reader) decimalSubtypeEntry {
 	var entry decimalSubtypeEntry
 	read(r, &entry.allowed)
-	read(r, &entry.nValues)
+	readCount(r, &entry.nValues)
 	entry.values = make([]decimalEntry, entry.nValues)
 	for j := range entry.values {
 		var n int32
-		read(r, &n)
-		b := make([]byte, n)
-		if _, err := r.Read(b); err != nil {
-			panic(fmt.Sprintf("reading decimal value bytes: %v", err))
-		}
-		entry.values[j].value = string(b)
+		readCount(r, &n)
+		entry.values[j].value = string(readBytes(r, int(n)))
 	}
 	return entry
 }
@@ -792,15 +788,11 @@ func marshalEnumerableStringData(buf *bytes.Buffer, data enumerableStringData) {
 func unmarshalEnumerableStringData(r *bytes.Reader) enumerableStringData {
 	var data enumerableStringData
 	read(r, &data.allowed)
-	read(r, &data.num)
+	readCount(r, &data.num)
 	data.values = make([]enumerableStringDataEntry, data.num)
 	for i := range data.values {
-		read(r, &data.values[i].len)
-		data.values[i].values = make([]byte, data.values[i].len)
-		_, err := r.Read(data.values[i].values)
-		if err != nil {
-			panic(fmt.Sprintf("reading string entry bytes: %v", err))
-		}
+		readCount(r, &data.values[i].len)
+		data.values[i].values = readBytes(r, int(data.values[i].len))
 	}
 	return data
 }
@@ -817,4 +809,20 @@ func read(r *bytes.Reader, v any) {
 	if err := binary.Read(r, binary.BigEndian, v); err != nil {
 		panic(fmt.Sprintf("reading binary data: %v", err))
 	}
+}
+
+// readCount reads a count or length prefix and rejects one larger than the
+// remaining input, before the caller allocates for it. Every counted element
+// encodes to at least one byte, so a valid prefix never exceeds that.
+func readCount[T int32 | int64 | uint32](r *bytes.Reader, n *T) {
+	read(r, n)
+	if *n < 0 || int64(*n) > int64(r.Len()) {
+		panic(fmt.Sprintf("length prefix %d exceeds remaining %d bytes", *n, r.Len()))
+	}
+}
+
+func readBytes(r *bytes.Reader, n int) []byte {
+	b := make([]byte, n)
+	read(r, b)
+	return b
 }
