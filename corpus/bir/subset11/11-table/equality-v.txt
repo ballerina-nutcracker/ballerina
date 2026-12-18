@@ -11,7 +11,7 @@ main() -> nil{
     %8 = ConstantLoad name
     %9 = ConstantLoad y
     %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
-    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    %11 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
     a = %11;
     %13 = ConstantLoad id
     %14 = ConstantLoad 1
@@ -23,7 +23,7 @@ main() -> nil{
     %20 = ConstantLoad name
     %21 = ConstantLoad y
     %22 = newMap {| id: int, name: string, never... |}{%18=%19, %20=%21}
-    %23 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%17, %22]
+    %23 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%17, %22]
     b = %23;
     %25 = ConstantLoad id
     %26 = ConstantLoad 2
@@ -35,7 +35,7 @@ main() -> nil{
     %32 = ConstantLoad name
     %33 = ConstantLoad x
     %34 = newMap {| id: int, name: string, never... |}{%30=%31, %32=%33}
-    %35 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%29, %34]
+    %35 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%29, %34]
     c = %35;
     %37 = ConstantLoad id
     %38 = ConstantLoad 1
@@ -59,7 +59,7 @@ main() -> nil{
     %56 = ConstantLoad name
     %57 = ConstantLoad y
     %58 = newMap {| id: int, name: string, never... |}{%54=%55, %56=%57}
-    %59 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%53, %58]
+    %59 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%53, %58]
     e = %59;
     %61 = ConstantLoad id
     %62 = ConstantLoad 1
@@ -132,9 +132,9 @@ main() -> nil{
     %113 = println(%112) -> bb9;
   }
   bb9 {
-    %114 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    %114 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
     empty1 = %114;
-    %116 = newGenericTable table<{| id: int, name: string, never... |}> key(id) []
+    %116 = newHashTable table<{| id: int, name: string, never... |}> key(id) []
     empty2 = %116;
     %118 = newGenericTable table<{| id: int, name: string, never... |}> key() []
     empty3 = %118;
