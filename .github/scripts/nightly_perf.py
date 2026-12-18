@@ -438,6 +438,11 @@ def monitor_run(repository: str, run_id: int, attempt: int) -> int:
         time.sleep(30)
 
 
+def _partial(case):
+    # stats.analyze marks a case inferred on a deadline-stopped prefix this way.
+    return (case.get("message") or "").startswith("partial:")
+
+
 def _same_json(saved, rebuilt):
     return json.dumps(saved, sort_keys=True, allow_nan=False) == json.dumps(
         rebuilt, sort_keys=True, allow_nan=False
@@ -456,8 +461,27 @@ def _saved_cases_match(saved, rebuilt):
     )
 
 
+def _deadline_stop_message(directory: Path, manifest, suite):
+    """Return the deadline message run.py saved when it stopped the tool before
+    the final stream had metadata, or None if no such result was saved."""
+    try:
+        saved = _decode((directory / "result.json").read_text())
+    except Exception:
+        return None
+    if (
+        isinstance(saved, dict)
+        and saved.get("manifest") == manifest
+        and saved.get("suite") == suite
+        and saved.get("completion") == "incomplete"
+        and saved.get("cases") == []
+        and isinstance(saved.get("message"), str)
+    ):
+        return saved["message"]
+    return None
+
+
 def ingest_results(manifest, artifacts: Path, jobs):
-    from run import reconstruct
+    from run import MissingFinalMetadata, reconstruct
     from stats import SuiteResult
 
     expected_names = {
@@ -514,6 +538,10 @@ def ingest_results(manifest, artifacts: Path, jobs):
                     result.get("message") + "; " if result.get("message") else ""
                 ) + message
         except FileNotFoundError as exc:
+            message = f"missing artifact/raw data: {exc}"
+            if exc.filename == str(directory / "final.jsonl"):
+                # run.py stopped the tool at the deadline before it opened the stream.
+                message = _deadline_stop_message(directory, manifest, suite) or message
             result = asdict(
                 SuiteResult(
                     1,
@@ -521,11 +549,23 @@ def ingest_results(manifest, artifacts: Path, jobs):
                     suite,
                     "incomplete",
                     [],
-                    f"missing artifact/raw data: {exc}",
+                    message,
                 )
             )
         except Exception as exc:
-            result = asdict(SuiteResult(1, manifest, suite, "error", [], str(exc)))
+            # run.py stopped the tool at the deadline before it finished the
+            # stream's metadata line.
+            message = (
+                _deadline_stop_message(directory, manifest, suite)
+                if isinstance(exc, MissingFinalMetadata)
+                else None
+            )
+            if message is None:
+                result = asdict(SuiteResult(1, manifest, suite, "error", [], str(exc)))
+            else:
+                result = asdict(
+                    SuiteResult(1, manifest, suite, "incomplete", [], message)
+                )
         results.append(result)
     return results
 
@@ -568,7 +608,9 @@ def publish_report(repository: str, manifest: dict, results: list[dict]) -> int:
         failure |= result["completion"] != "complete"
         statuses = (
             ", ".join(
-                f"{_display(c['case_id'])}: {c['status']}" for c in result["cases"]
+                f"{_display(c['case_id'])}: {c['status']}"
+                + (f" ({_display(c['message'])})" if _partial(c) else "")
+                for c in result["cases"]
             )
             or "no completed data"
         )
@@ -592,8 +634,13 @@ def publish_report(repository: str, manifest: dict, results: list[dict]) -> int:
         )
         for suite, case in regressions[:20]:
             stats = case["statistics"]
+            final_n = (
+                f"{stats['inference_n']} of {case['observed_n']} acquired (partial)"
+                if _partial(case)
+                else case["observed_n"]
+            )
             lines.append(
-                f"| {suite} / {short_display(case['case_id'])} | {stats['head_vs_base_pct']:+.4f}% | {stats['regression_lower_bound_pct']:.4f}% | {stats['threshold_pct']}% | {case['observed_n']} | {case['pilot_n']} | {case['alpha']:.8g} |"
+                f"| {suite} / {short_display(case['case_id'])} | {stats['head_vs_base_pct']:+.4f}% | {stats['regression_lower_bound_pct']:.4f}% | {stats['threshold_pct']}% | {final_n} | {case['pilot_n']} | {case['alpha']:.8g} |"
             )
         lines.append(
             f"\n{len(regressions)} confirmed regression(s); full results are in the run artifacts.\n"
