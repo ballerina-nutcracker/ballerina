@@ -15,7 +15,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal WithFn)))))
   (class-definition WithInt
     (function init (
       (variable value (type
@@ -29,7 +34,12 @@
             (simple-var-ref value))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal WithInt)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -49,6 +59,5 @@
             (literal 1))))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref w)
-            (user-defined-type WithFn))))))))
+          (invocation kind expr:
+            (simple-var-ref w) ())))))))

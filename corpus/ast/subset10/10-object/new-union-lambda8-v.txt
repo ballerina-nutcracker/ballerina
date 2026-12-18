@@ -17,7 +17,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntAdd)))))
   (class-definition StrRepeat
     (function init (
       (variable callback (type
@@ -34,7 +39,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal StrRepeat)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -71,11 +81,9 @@
             (literal 1))))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref sum)
-            (user-defined-type IntAdd)))))
+          (invocation kind expr:
+            (simple-var-ref sum) ()))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref repeated)
-            (user-defined-type StrRepeat))))))))
+          (invocation kind expr:
+            (simple-var-ref repeated) ())))))))

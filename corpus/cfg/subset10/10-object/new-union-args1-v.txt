@@ -9,6 +9,12 @@
           (simple-var-ref label))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal ByID))
+    )
+  )
 )
 (Configured
   (init
@@ -16,6 +22,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref config))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Configured))
     )
   )
 )
@@ -30,6 +42,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal DecimalFirst))
+    )
+  )
 )
 (Defaulted
   (init
@@ -37,6 +55,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref value))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Defaulted))
     )
   )
 )
@@ -51,6 +75,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal FloatSecond))
+    )
+  )
 )
 (Named
   (init
@@ -63,6 +93,12 @@
           (simple-var-ref count))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Named))
+    )
+  )
 )
 (Numeric
   (init
@@ -70,6 +106,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref id))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Numeric))
     )
   )
 )
@@ -84,6 +126,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal OuterA))
+    )
+  )
 )
 (OuterB
   (init
@@ -96,6 +144,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal OuterB))
+    )
+  )
 )
 (Required
   (init
@@ -103,6 +157,12 @@
       (var-def
         (variable _ (expr
           (simple-var-ref value))))
+    )
+  )
+  (kind
+    (bb0 () ()
+      (return
+        (literal Required))
     )
   )
 )
@@ -117,9 +177,8 @@
           (literal value) <default>)))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref named)
-          (user-defined-type Named)))))
+        (invocation kind expr:
+          (simple-var-ref named) ()))))
     (var-def
       (variable defaulted (type
         (union-type
@@ -128,9 +187,8 @@
         (new ( <default>)))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref defaulted)
-          (user-defined-type Defaulted)))))
+        (invocation kind expr:
+          (simple-var-ref defaulted) ()))))
     (var-def
       (variable configured (type
         (union-type
@@ -143,9 +201,8 @@
               (literal /tmp))))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref configured)
-          (user-defined-type Configured)))))
+        (invocation kind expr:
+          (simple-var-ref configured) ()))))
     (var-def
       (variable literal (type
         (union-type
@@ -156,9 +213,8 @@
           (literal float))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref literal)
-          (user-defined-type FloatSecond)))))
+        (invocation kind expr:
+          (simple-var-ref literal) ()))))
     (var-def
       (variable nested (type
         (union-type
@@ -169,9 +225,8 @@
           (literal outer))))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref nested)
-          (user-defined-type OuterB)))))
+        (invocation kind expr:
+          (simple-var-ref nested) ()))))
     (var-def
       (variable explicit (type
         (union-type
@@ -182,9 +237,8 @@
           (literal name) <default>)))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref explicit)
-          (user-defined-type Named)))))
+        (invocation kind expr:
+          (simple-var-ref explicit) ()))))
     (var-def
       (variable positional (type
         (union-type
@@ -194,8 +248,7 @@
           (literal 1) <default>)))))
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref positional)
-          (user-defined-type ByID)))))
+        (invocation kind expr:
+          (simple-var-ref positional) ()))))
   )
 )

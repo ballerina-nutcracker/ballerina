@@ -76,7 +76,8 @@ func (StreamFiller) isFiller()      {}
 func (XMLFiller) isFiller()         {}
 
 // FillerValue returns the filler value according to https://ballerina.io/spec/lang/master/#FillMember
-// return nil if there is no filler value
+// return nil if there is no filler value. For an object type it does not check
+// the class's init method (see objectFiller).
 func FillerValue(cx Context, t SemType) (Filler, bool) {
 	if ContainsBasicType(t, Nil) {
 		return SingleValueFiller(valueFrom(nil)), true
@@ -137,29 +138,15 @@ func xmlFiller(cx Context, t SemType) (Filler, bool) {
 	return nil, false
 }
 
+// objectFiller doesn't check the class's init method, which isn't part of the
+// shape: callers check it with CompilerContext.ClassInitFunctionType (§5.9.1
+// FillMember).
 func objectFiller(cx Context, t SemType) (Filler, bool) {
 	alts := ObjectAlternatives(cx, t)
 	if len(alts) != 1 {
 		return nil, false
 	}
-	if !initFnFillerCompatible(cx, alts[0].initFunctionType) {
-		return nil, false
-	}
-	return ObjectFiller{Type: alts[0].objectType}, true
-}
-
-func initFnFillerCompatible(cx Context, initFnTy SemType) bool {
-	ld := NewListDefinition()
-	emptyArgList := ld.Define(cx.Env(), nil)
-	paramListTy := FunctionParamListType(cx, initFnTy)
-	if IsZero(paramListTy) || !IsSubtype(cx, emptyArgList, paramListTy) {
-		return false
-	}
-	retTy := FunctionReturnType(cx, initFnTy, emptyArgList)
-	if IsZero(retTy) {
-		return false
-	}
-	return !ContainsBasicType(retTy, Error)
+	return ObjectFiller{Type: alts[0]}, true
 }
 
 func mappingFiller(cx Context, t SemType) (Filler, bool) {

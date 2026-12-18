@@ -21,6 +21,10 @@ class IntFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "IntFn";
+    }
 }
 
 class StrFn {
@@ -28,10 +32,14 @@ class StrFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StrFn";
+    }
 }
 
 IntFn|StrFn f = new (v => v + 1, 1);
 
 public function main() {
-    io:println(f is IntFn); // @output true
+    io:println(f.kind()); // @output IntFn
 }

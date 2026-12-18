@@ -9,6 +9,12 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal IntFn))
+    )
+  )
 )
 (StrFn
   (init
@@ -21,14 +27,19 @@
           (simple-var-ref marker))))
     )
   )
+  (kind
+    (bb0 () ()
+      (return
+        (literal StrFn))
+    )
+  )
 )
 (main
   (bb0 () ()
     (expression-stmt
       (invocation io println (
-        (type-test-expr is
-          (simple-var-ref f)
-          (user-defined-type IntFn)))))
+        (invocation kind expr:
+          (simple-var-ref f) ()))))
   )
 )
 ($anonFunc$_0

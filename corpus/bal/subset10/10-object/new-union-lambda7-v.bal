@@ -21,6 +21,10 @@ class BitFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "BitFn";
+    }
 }
 
 class StrFn {
@@ -28,9 +32,13 @@ class StrFn {
         var _ = callback;
         var _ = marker;
     }
+
+    function kind() returns string {
+        return "StrFn";
+    }
 }
 
 public function main() {
     BitFn|StrFn f = new (v => v == 1 ? v : 0, 1);
-    io:println(f is BitFn); // @output true
+    io:println(f.kind()); // @output BitFn
 }

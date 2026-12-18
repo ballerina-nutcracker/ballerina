@@ -16,7 +16,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal IntFn)))))
   (class-definition FloatFn
     (function init (
       (variable callback (type
@@ -32,7 +37,12 @@
             (simple-var-ref callback))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal FloatFn)))))
   (class-definition Outer
     (function init (
       (variable inner (type
@@ -48,7 +58,12 @@
             (simple-var-ref inner))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal Outer)))))
   (class-definition OtherOuter
     (function init (
       (variable inner (type
@@ -64,7 +79,12 @@
             (simple-var-ref inner))))
         (var-def
           (variable _ (expr
-            (simple-var-ref marker)))))))
+            (simple-var-ref marker))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal OtherOuter)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -100,11 +120,9 @@
             (literal 1))))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref f)
-            (user-defined-type IntFn)))))
+          (invocation kind expr:
+            (simple-var-ref f) ()))))
       (expression-stmt
         (invocation io println (
-          (type-test-expr is
-            (simple-var-ref o)
-            (user-defined-type Outer))))))))
+          (invocation kind expr:
+            (simple-var-ref o) ())))))))

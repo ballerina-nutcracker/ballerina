@@ -9,7 +9,12 @@
       (block-function-body
         (var-def
           (variable _ (expr
-            (simple-var-ref value)))))))
+            (simple-var-ref value))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal First)))))
   (class-definition Second
     (function init (
       (variable value (type
@@ -18,7 +23,12 @@
       (block-function-body
         (var-def
           (variable _ (expr
-            (simple-var-ref value)))))))
+            (simple-var-ref value))))))
+    (function kind () (
+      (value-type string))
+      (block-function-body
+        (return
+          (literal Second)))))
   (function main () (
     (value-type null))
     (block-function-body
@@ -40,9 +50,5 @@
                   (literal 1)))))))))
       (expression-stmt
         (invocation io println (
-          (ternary-expr
-            (type-test-expr is
-              (simple-var-ref a)
-              (user-defined-type First))
-            (literal First)
-            (literal Second))))))))
+          (invocation kind expr:
+            (simple-var-ref a) ())))))))
