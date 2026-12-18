@@ -1,31 +1,37 @@
-(package
-  (type-definition R
-    (record-type
-      (field a
-        (value-type int))))
-  (type-definition T
-    (tuple-type
-      (value-type int)
-      (user-defined-type R)
-      (value-type float)
-      (value-type string)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (user-defined-type T) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 1))
-        (list-constructor-expr
-          (literal 1)
-          (mapping-constructor-expr
-            (key-value
-              (literal a)
-              (literal 1)))
-          (literal 3.1)
-          (literal test))))))
+(package (position unknown)
+  (type-definition (position 17:1 19:4) R (position 17:6 17:7)
+    (record-type (position 17:8 19:3)
+      (field (position 18:5 18:11) a
+        (value-type (position 18:5 18:8) int))))
+  (type-definition (position 21:1 21:32) T (position 21:6 21:7)
+    (tuple-type (position 21:8 21:31)
+      (member (position 21:9 21:12)
+        (value-type (position 21:9 21:12) int))
+      (member (position 21:14 21:15)
+        (user-defined-type (position 21:14 21:15) R (position 21:14 21:15)))
+      (member (position 21:17 21:22)
+        (value-type (position 21:17 21:22) float))
+      (member (position 21:24 21:30)
+        (value-type (position 21:24 21:30) string))))
+  (function (position 23:1 26:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 26:2)
+      (var-def (position 24:5 24:16)
+        (variable (position 24:5 24:16) a (position 24:9 24:10) (type
+          (array-type (position 24:5 24:8)
+            (user-defined-type (position 24:5 24:6) T (position 24:5 24:6)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 24:13 24:15)))))
+      (assignment (position 25:5 25:37)
+        (index-based-access (position 25:5 25:9)
+          (simple-var-ref (position 25:5 25:6) a (position 25:5 25:6))
+          (literal (position 25:7 25:8) 1))
+        (list-constructor-expr (position 25:12 25:36)
+          (literal (position 25:13 25:14) 1)
+          (mapping-constructor-expr (position 25:16 25:22)
+            (key-value (position 25:17 25:21)
+              (key (position 25:17 25:18)
+                (literal (position 25:17 25:18) a))
+              (literal (position 25:20 25:21) 1)))
+          (literal (position 25:24 25:27) 3.1)
+          (literal (position 25:29 25:35) test))))))

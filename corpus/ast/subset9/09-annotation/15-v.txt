@@ -1,152 +1,172 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Meta
-    (intersection-type
-      (value-type readonly)
-      (record-type
-        (field name optional
-          (value-type string)))))
-  (annotation annotationMeta public const
-    (user-defined-type Meta)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Meta (position 19:6 19:10)
+    (intersection-type (position 19:11 21:3)
+      (value-type (position 19:11 19:19) readonly)
+      (record-type (position 19:22 21:3)
+        (field (position 20:5 20:18) name optional
+          (value-type (position 20:5 20:11) string)))))
+  (annotation (position 23:1 23:66) annotationMeta (position 23:30 23:44) public const
+    (user-defined-type (position 23:25 23:29) Meta (position 23:25 23:29))
     (attach-point source annotation))
-  (annotation classMeta
-    (user-defined-type Meta)
+  (annotation (position 24:1 24:36) classMeta (position 24:17 24:26)
+    (user-defined-type (position 24:12 24:16) Meta (position 24:12 24:16))
     (attach-point class))
-  (annotation serviceMeta
-    (user-defined-type Meta)
+  (annotation (position 25:1 25:40) serviceMeta (position 25:17 25:28)
+    (user-defined-type (position 25:12 25:16) Meta (position 25:12 25:16))
     (attach-point service))
-  (annotation fieldMeta
-    (user-defined-type Meta)
+  (annotation (position 26:1 26:43) fieldMeta (position 26:17 26:26)
+    (user-defined-type (position 26:12 26:16) Meta (position 26:12 26:16))
     (attach-point objectfield))
-  (annotation methodMeta
-    (user-defined-type Meta)
+  (annotation (position 27:1 27:47) methodMeta (position 27:17 27:27)
+    (user-defined-type (position 27:12 27:16) Meta (position 27:12 27:16))
     (attach-point objectfunction))
-  (annotation parameterMeta
+  (annotation (position 28:1 28:39) parameterMeta (position 28:12 28:25)
     (attach-point parameter))
-  (annotation returnMeta
+  (annotation (position 29:1 29:33) returnMeta (position 29:12 29:22)
     (attach-point return))
-  (annotation recordFieldMeta
+  (annotation (position 30:1 30:44) recordFieldMeta (position 30:12 30:27)
     (attach-point recordfield))
-  (annotation objectFieldMeta
+  (annotation (position 31:1 31:44) objectFieldMeta (position 31:12 31:27)
     (attach-point objectfield))
-  (annotation anyFieldMeta
+  (annotation (position 32:1 32:34) anyFieldMeta (position 32:12 32:24)
     (attach-point field))
-  (annotation typeMeta
-    (annotation-attachment annotationMeta
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal type annotation))))
-    (user-defined-type Meta)
+  (annotation (position 34:1 35:34) typeMeta (position 35:17 35:25)
+    (annotation-attachment (position 34:1 34:42) annotationMeta (position 34:2 34:16)
+      (mapping-constructor-expr (position 34:17 34:42)
+        (key-value (position 34:18 34:41)
+          (key (position 34:18 34:22)
+            (literal (position 34:18 34:22) name))
+          (literal (position 34:24 34:41) type annotation))))
+    (user-defined-type (position 35:12 35:16) Meta (position 35:12 35:16))
     (attach-point type))
-  (class-definition Counter
-    (annotation-attachment classMeta
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal counter))))
-    (variable value (type
-      (value-type int)) (expr
-      (literal 0)))
-    (function add (
-      (variable amount (type
-        (value-type int)))) (
-      (annotation-attachment returnMeta
-        (literal true))
-      (value-type int))
-      (block-function-body
-        (compound-assignment +
-          (field-based-access value
-            (simple-var-ref self))
-          (simple-var-ref amount))
-        (foreach
-          (var-def
-            (variable extra (type
-              (value-type int))))
-          (simple-var-ref extras)
-          (block-stmt
-            (compound-assignment +
-              (field-based-access value
-                (simple-var-ref self))
-              (simple-var-ref extra))))
-        (return
-          (field-based-access value
-            (simple-var-ref self))))
-      (annotation-attachment methodMeta
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal add))))))
-  (type-definition Result
-    (annotation-attachment typeMeta
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal result))))
-    (value-type int))
-  (type-definition RecordWithMetadata
-    (record-type
-      (field value
-        (annotation-attachment recordFieldMeta
-          (literal true))
-        (annotation-attachment anyFieldMeta
-          (literal true))
-        (value-type int))))
-  (type-definition ObjectWithMetadata
-    (object-type
-      (field value public
-        (annotation-attachment objectFieldMeta
-          (literal true))
-        (annotation-attachment anyFieldMeta
-          (literal true))
-        (value-type int))))
-  (class-definition MetadataClient
-    (resource-function get name:value
-      (annotation-attachment returnMeta
-        (literal true))
-      (value-type int)
-      (block-function-body
-        (return
-          (literal 1)))))
-  (class-definition MetadataService
-    (annotation-attachment serviceMeta
-      (mapping-constructor-expr
-        (key-value
-          (literal name)
-          (literal service)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable counter (type
-          (user-defined-type Counter)) (expr
-          (new ()))))
-      (var-def
-        (variable result (type
-          (user-defined-type Result)) (expr
-          (invocation add expr:
-            (simple-var-ref counter) (
-            (literal 1)
-            (literal 2)
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result))))
-      (var-def
-        (variable serviceInfo (type
-          (union-type
-            (user-defined-type Meta)
-            (value-type null))) (expr
-          (annot-access-expr serviceMeta
-            (simple-var-ref MetadataService)))))
-      (if
-        (type-test-expr is
-          (simple-var-ref serviceInfo)
-          (user-defined-type Meta))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (field-based-access name
-                (simple-var-ref serviceInfo)))))) ())
-      (block-stmt))))
+  (class-definition (position 37:1 50:2) Counter (position 38:7 38:14)
+    (annotation-attachment (position 37:1 37:29) classMeta (position 37:2 37:11)
+      (mapping-constructor-expr (position 37:12 37:29)
+        (key-value (position 37:13 37:28)
+          (key (position 37:13 37:17)
+            (literal (position 37:13 37:17) name))
+          (literal (position 37:19 37:28) counter))))
+    (variable (position 39:5 40:27) value (position 40:17 40:22) (type
+      (value-type (position 40:13 40:16) int)) (expr
+      (literal (position 40:25 40:26) 0))
+      (annotation-attachment (position 39:5 39:31) fieldMeta (position 39:6 39:15)
+        (mapping-constructor-expr (position 39:16 39:31)
+          (key-value (position 39:17 39:30)
+            (key (position 39:17 39:21)
+              (literal (position 39:17 39:21) name))
+            (literal (position 39:23 39:30) value)))))
+    (function (position 43:1 49:6) add (position 43:14 43:17) (
+      (variable (position 43:18 43:43) amount (position 43:37 43:43) (type
+        (value-type (position 43:33 43:36) int))
+        (annotation-attachment (position 43:18 43:32) parameterMeta (position 43:19 43:32)
+          (literal (position 43:18 43:32) true)))
+      (variable (position 43:45 43:73) extras (position 43:67 43:73) (type
+        (value-type (position 43:60 43:63) int))
+        (annotation-attachment (position 43:45 43:59) parameterMeta (position 43:46 43:59)
+          (literal (position 43:45 43:59) true)))) (
+      (return-type-desc (position 43:95 43:98)
+        (annotation-attachment (position 43:83 43:94) returnMeta (position 43:84 43:94)
+          (literal (position 43:83 43:94) true))
+        (value-type (position 43:95 43:98) int)))
+      (block-function-body (position 43:99 49:6)
+        (compound-assignment (position 44:9 44:30) +
+          (field-based-access (position 44:9 44:19) value (position 44:14 44:19)
+            (simple-var-ref (position 44:9 44:13) self (position 44:9 44:13)))
+          (simple-var-ref (position 44:23 44:29) amount (position 44:23 44:29)))
+        (foreach (position 45:9 47:10)
+          (var-def (position 45:17 45:26)
+            (variable (position 45:17 45:26) extra (position 45:21 45:26) (type
+              (value-type (position 45:17 45:20) int))))
+          (simple-var-ref (position 45:30 45:36) extras (position 45:30 45:36))
+          (block-stmt (position 45:37 47:10)
+            (compound-assignment (position 46:13 46:33) +
+              (field-based-access (position 46:13 46:23) value (position 46:18 46:23)
+                (simple-var-ref (position 46:13 46:17) self (position 46:13 46:17)))
+              (simple-var-ref (position 46:27 46:32) extra (position 46:27 46:32)))))
+        (return (position 48:9 48:27)
+          (field-based-access (position 48:16 48:26) value (position 48:21 48:26)
+            (simple-var-ref (position 48:16 48:20) self (position 48:16 48:20)))))
+      (annotation-attachment (position 42:5 42:30) methodMeta (position 42:6 42:16)
+        (mapping-constructor-expr (position 42:17 42:30)
+          (key-value (position 42:18 42:29)
+            (key (position 42:18 42:22)
+              (literal (position 42:18 42:22) name))
+            (literal (position 42:24 42:29) add))))))
+  (type-definition (position 52:1 53:17) Result (position 53:6 53:12)
+    (annotation-attachment (position 52:1 52:27) typeMeta (position 52:2 52:10)
+      (mapping-constructor-expr (position 52:11 52:27)
+        (key-value (position 52:12 52:26)
+          (key (position 52:12 52:16)
+            (literal (position 52:12 52:16) name))
+          (literal (position 52:18 52:26) result))))
+    (value-type (position 53:13 53:16) int))
+  (type-definition (position 55:1 59:4) RecordWithMetadata (position 55:6 55:24)
+    (record-type (position 55:25 59:3)
+      (field (position 56:5 58:15) value
+        (annotation-attachment (position 56:5 56:21) recordFieldMeta (position 56:6 56:21)
+          (literal (position 56:5 56:21) true))
+        (annotation-attachment (position 57:5 57:18) anyFieldMeta (position 57:6 57:18)
+          (literal (position 57:5 57:18) true))
+        (value-type (position 58:5 58:8) int))))
+  (type-definition (position 61:1 65:3) ObjectWithMetadata (position 61:6 61:24)
+    (object-type (position 61:25 65:2)
+      (field (position 62:5 64:22) value public
+        (annotation-attachment (position 62:5 62:21) objectFieldMeta (position 62:6 62:21)
+          (literal (position 62:5 62:21) true))
+        (annotation-attachment (position 63:5 63:18) anyFieldMeta (position 63:6 63:18)
+          (literal (position 63:5 63:18) true))
+        (value-type (position 64:12 64:15) int))))
+  (class-definition (position 67:1 71:2) MetadataClient (position 67:14 67:28)
+    (resource-function (position 68:5 70:6) get (position 68:23 68:26) name:value (position 68:27 68:32)
+      (return-type-desc (position 68:55 68:58)
+        (annotation-attachment (position 68:43 68:54) returnMeta (position 68:44 68:54)
+          (literal (position 68:43 68:54) true))
+        (value-type (position 68:55 68:58) int))
+      (block-function-body (position 68:59 70:6)
+        (return (position 69:9 69:18)
+          (literal (position 69:16 69:17) 1)))))
+  (class-definition (position 73:1 75:2) MetadataService (position 74:15 74:30)
+    (annotation-attachment (position 73:1 73:31) serviceMeta (position 73:2 73:13)
+      (mapping-constructor-expr (position 73:14 73:31)
+        (key-value (position 73:15 73:30)
+          (key (position 73:15 73:19)
+            (literal (position 73:15 73:19) name))
+          (literal (position 73:21 73:30) service)))))
+  (function (position 77:1 86:2) main (position 77:17 77:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 77:24 86:2)
+      (var-def (position 78:5 78:27)
+        (variable (position 78:5 78:27) counter (position 78:13 78:20) (type
+          (user-defined-type (position 78:5 78:12) Counter (position 78:5 78:12))) (expr
+          (new (position 78:23 78:26) ()))))
+      (var-def (position 79:5 79:42)
+        (variable (position 79:5 79:42) result (position 79:12 79:18) (type
+          (user-defined-type (position 79:5 79:11) Result (position 79:5 79:11))) (expr
+          (invocation (position 79:21 79:41) add (position 79:29 79:32) expr:
+            (simple-var-ref (position 79:21 79:28) counter (position 79:21 79:28)) (
+            (literal (position 79:33 79:34) 1)
+            (literal (position 79:36 79:37) 2)
+            (literal (position 79:39 79:40) 3))))))
+      (expression-stmt (position 80:5 80:24)
+        (invocation (position 80:5 80:23) io (position 80:5 80:7) println (position 80:8 80:15) (
+          (simple-var-ref (position 80:16 80:22) result (position 80:16 80:22)))))
+      (var-def (position 82:5 82:54)
+        (variable (position 82:5 82:54) serviceInfo (position 82:11 82:22) (type
+          (union-type (position 82:5 82:10)
+            (user-defined-type (position 82:5 82:9) Meta (position 82:5 82:9))
+            (value-type (position 82:9 82:10) null))) (expr
+          (annot-access-expr (position 82:25 82:53) serviceMeta (position 82:42 82:53)
+            (simple-var-ref (position 82:25 82:40) MetadataService (position 82:25 82:40))))))
+      (if (position 83:5 85:6)
+        (type-test-expr is (position 83:8 83:27)
+          (simple-var-ref (position 83:8 83:19) serviceInfo (position 83:8 83:19))
+          (user-defined-type (position 83:23 83:27) Meta (position 83:23 83:27)))
+        (block-stmt (position 83:28 85:6)
+          (expression-stmt (position 84:9 84:38)
+            (invocation (position 84:9 84:37) io (position 84:9 84:11) println (position 84:12 84:19) (
+              (field-based-access (position 84:20 84:36) name (position 84:32 84:36)
+                (simple-var-ref (position 84:20 84:31) serviceInfo (position 84:20 84:31))))))) ())
+      (block-stmt (position 83:5 86:2)))))

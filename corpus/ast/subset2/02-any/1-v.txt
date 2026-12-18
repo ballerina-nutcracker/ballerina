@@ -1,17 +1,18 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (literal 1))))
-      (var-def
-        (variable v (type
-          (value-type any)) (expr
-          (simple-var-ref n))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v)))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (var-def (position 21:5 21:15)
+        (variable (position 21:5 21:15) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (literal (position 21:13 21:14) 1))))
+      (var-def (position 22:5 22:15)
+        (variable (position 22:5 22:15) v (position 22:9 22:10) (type
+          (value-type (position 22:5 22:8) any)) (expr
+          (simple-var-ref (position 22:13 22:14) n (position 22:13 22:14)))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) v (position 23:16 23:17))))))))

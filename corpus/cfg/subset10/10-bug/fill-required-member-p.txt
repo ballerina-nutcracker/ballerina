@@ -1,23 +1,23 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (constrained-type
-          (builtin-ref-type map)
-          (user-defined-type Required))) (expr
-        (mapping-constructor-expr))))
-    (var-def
-      (variable w (type
-        (constrained-type
-          (builtin-ref-type map)
-          (user-defined-type Optional))) (expr
-        (simple-var-ref r))))
-    (assignment
-      (index-based-access
-        (index-based-access
-          (simple-var-ref w)
-          (literal k))
-        (literal y))
-      (literal 1))
+    (var-def (position 26:5 26:26)
+      (variable (position 26:5 26:26) r (position 26:19 26:20) (type
+        (constrained-type (position 26:5 26:18)
+          (builtin-ref-type (position 26:5 26:18) map)
+          (user-defined-type (position 26:9 26:17) Required (position 26:9 26:17)))) (expr
+        (mapping-constructor-expr (position 26:23 26:25)))))
+    (var-def (position 27:5 27:25)
+      (variable (position 27:5 27:25) w (position 27:19 27:20) (type
+        (constrained-type (position 27:5 27:18)
+          (builtin-ref-type (position 27:5 27:18) map)
+          (user-defined-type (position 27:9 27:17) Optional (position 27:9 27:17)))) (expr
+        (simple-var-ref (position 27:23 27:24) r (position 27:23 27:24)))))
+    (assignment (position 28:5 28:21)
+      (index-based-access (position 28:5 28:16)
+        (index-based-access (position 28:5 28:11)
+          (simple-var-ref (position 28:5 28:6) w (position 28:5 28:6))
+          (literal (position 28:7 28:10) k))
+        (literal (position 28:12 28:15) y))
+      (literal (position 28:19 28:20) 1))
   )
 )

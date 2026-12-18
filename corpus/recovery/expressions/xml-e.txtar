@@ -21,22 +21,24 @@ function xmlNames() {
 }
 function valid() {}
 -- ast --
-(package
-  (function xmlNames () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (simple-var-ref x)
-        (xml-filter-expression
-          (simple-var-ref value)
-          (xml-name-pattern-qualified-identifier mod (bad-identifier))))
-      (var-def
-        (variable later (type
-          (value-type int)) (expr
-          (literal 1))))))
-  (function valid () (
-    (value-type null))
-    (block-function-body)))
+(package (position unknown)
+  (function (position 1:1 21:1) xmlNames (position 17:10 17:18) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:21 21:1)
+      (assignment (position 18:1 19:1)
+        (simple-var-ref (position 18:1 18:7) x (position 18:1 18:7))
+        (xml-filter-expression (position 18:9 18:22)
+          (simple-var-ref (position 18:9 18:14) value (position 18:9 18:14))
+          (xml-name-pattern-qualified-identifier mod (position 18:16 18:19) (bad-identifier) (position 18:20 18:21))))
+      (var-def (position 19:1 20:1)
+        (variable (position 19:1 20:1) later (position 19:9 19:15) (type
+          (value-type (position 19:1 19:9) int)) (expr
+          (literal (position 19:17 19:18) 1))))))
+  (function (position 21:1 22:1) valid (position 21:10 21:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:18 22:1))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: value
   --> xml-e.bal:18:9

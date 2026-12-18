@@ -17,8 +17,8 @@
 
 enum Empty {} // @error
 -- ast --
-(package
-  (bad-top-level enum (tokens ("enum" 17:1 17:5) ("{" 17:12 17:13) ("}" 17:13 17:14))))
+(package (position unknown)
+  (bad-top-level enum (position 1:1 18:1) (tokens ("enum" 17:1 17:5) ("{" 17:12 17:13) ("}" 17:13 17:14))))
 -- stderr --
 error[SYNTAX_ERROR]: missing enum member
   --> enum-complete-empty-e.bal:1:1

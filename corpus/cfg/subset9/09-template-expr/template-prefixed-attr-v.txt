@@ -1,19 +1,19 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable body (type
-        (value-type string)) (expr
-        (literal hello))))
-    (var-def
-      (variable x (type
-        (value-type xml)) (expr
-        (xml-template-literal
+    (var-def (position 22:5 22:27)
+      (variable (position 22:5 22:27) body (position 22:12 22:16) (type
+        (value-type (position 22:5 22:11) string)) (expr
+        (literal (position 22:19 22:26) hello))))
+    (var-def (position 23:5 23:51)
+      (variable (position 23:5 23:51) x (position 23:9 23:10) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (xml-template-literal (position 23:13 23:50)
           (template-string "<root p:name=\"v\">")
           (xml-template-content-insertion
-            (simple-var-ref body))
+            (simple-var-ref (position 23:37 23:41) body (position 23:37 23:41)))
           (template-string "</root>")))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (expression-stmt (position 24:5 24:19)
+      (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))))
   )
 )

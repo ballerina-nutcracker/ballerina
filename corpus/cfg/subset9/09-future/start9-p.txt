@@ -1,10 +1,10 @@
 (caller
   (bb0 () ()
-    (compound-assignment +
-      (simple-var-ref lockGuard)
-      (literal 0))
-    (expression-stmt
-      (invocation startIndirectly ()))
+    (compound-assignment (position 27:9 27:24) +
+      (simple-var-ref (position 27:9 27:18) lockGuard (position 27:9 27:18))
+      (literal (position 27:22 27:23) 0))
+    (expression-stmt (position 28:9 28:27)
+      (invocation (position 28:9 28:26) startIndirectly (position 28:9 28:24) ()))
   )
 )
 (isolatedWorker
@@ -12,15 +12,15 @@
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation caller ()))
+    (expression-stmt (position 33:5 33:14)
+      (invocation (position 33:5 33:13) caller (position 33:5 33:11) ()))
   )
 )
 (startIndirectly
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (start-action isolated
-        (invocation isolatedWorker ())))
+    (assignment (position 22:5 22:32)
+      (wildcard-binding-pattern (position 22:5 22:6))
+      (start-action (position 22:9 22:31) isolated
+        (invocation (position 22:15 22:31) isolatedWorker (position 22:15 22:29) ())))
   )
 )

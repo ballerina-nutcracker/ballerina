@@ -1,37 +1,37 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation nestedForeach ()))
+    (expression-stmt (position 21:5 21:21)
+      (invocation (position 21:5 21:20) nestedForeach (position 21:5 21:18) ()))
   )
 )
 (nestedForeach
   (bb0 () (bb1))
   (bb1 (bb0 bb6) (bb2 bb3)
-    (binary-expr ..<
-      (literal 1)
-      (literal 3))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 25:22 25:29) ..<
+      (literal (position 25:22 25:23) 1)
+      (literal (position 25:28 25:29) 3))
+    (var-def (position 25:13 25:18)
+      (variable (position 25:13 25:18) i (position 25:17 25:18) (type
+        (value-type (position 25:13 25:16) int))))
   )
   (bb2 (bb1) (bb4))
   (bb3 (bb1) ())
   (bb4 (bb2 bb5) (bb5 bb6)
-    (binary-expr ..<
-      (literal 1)
-      (literal 3))
-    (var-def
-      (variable j (type
-        (value-type int))))
+    (binary-expr (position 26:26 26:33) ..<
+      (literal (position 26:26 26:27) 1)
+      (literal (position 26:32 26:33) 3))
+    (var-def (position 26:17 26:22)
+      (variable (position 26:17 26:22) j (position 26:21 26:22) (type
+        (value-type (position 26:17 26:20) int))))
   )
   (bb5 (bb4) (bb4)
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (binary-expr *
-            (simple-var-ref i)
-            (literal 10))
-          (simple-var-ref j)))))
+    (expression-stmt (position 27:13 27:36)
+      (invocation (position 27:13 27:35) io (position 27:13 27:15) println (position 27:16 27:23) (
+        (binary-expr (position 27:24 27:34) +
+          (binary-expr (position 27:24 27:30) *
+            (simple-var-ref (position 27:24 27:25) i (position 27:24 27:25))
+            (literal (position 27:28 27:30) 10))
+          (simple-var-ref (position 27:33 27:34) j (position 27:33 27:34))))))
   )
   (bb6 (bb4) (bb1))
 )

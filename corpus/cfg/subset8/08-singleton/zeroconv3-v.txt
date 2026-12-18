@@ -1,9 +1,9 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-conversion-expr
-          (literal 0)
-          (value-type float)))))
+    (expression-stmt (position 20:5 20:27)
+      (invocation (position 20:5 20:26) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (type-conversion-expr (position 20:16 20:25)
+          (literal (position 20:23 20:25) 0)
+          (value-type (position 20:17 20:22) float)))))
   )
 )

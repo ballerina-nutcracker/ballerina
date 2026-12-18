@@ -1,43 +1,47 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Person
-    (record-type
-      (field name
-        (value-type string))
-      (field age
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable p (type
-          (user-defined-type Person)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal name)
-              (literal James))
-            (key-value
-              (literal age)
-              (literal 99))))))
-      (expression-stmt
-        (invocation foo (
-          (simple-var-ref p))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref p)
-            (literal age)))))))
-  (function foo (
-    (variable m (type
-      (constrained-type
-        (builtin-ref-type map)
-        (union-type
-          (value-type string)
-          (value-type int)))))) (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal age))
-        (literal too old)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (function (position 24:1 28:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 28:2)
+      (var-def (position 25:5 25:41)
+        (variable (position 25:5 25:41) p (position 25:12 25:13) (type
+          (user-defined-type (position 25:5 25:11) Person (position 25:5 25:11))) (expr
+          (mapping-constructor-expr (position 25:16 25:40)
+            (key-value (position 25:17 25:30)
+              (key (position 25:17 25:21)
+                (literal (position 25:17 25:21) name))
+              (literal (position 25:23 25:30) James))
+            (key-value (position 25:32 25:39)
+              (key (position 25:32 25:35)
+                (literal (position 25:32 25:35) age))
+              (literal (position 25:37 25:39) 99))))))
+      (expression-stmt (position 26:5 26:12)
+        (invocation (position 26:5 26:11) foo (position 26:5 26:8) (
+          (simple-var-ref (position 26:9 26:10) p (position 26:9 26:10)))))
+      (expression-stmt (position 27:5 27:26)
+        (invocation (position 27:5 27:25) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:24)
+            (simple-var-ref (position 27:16 27:17) p (position 27:16 27:17))
+            (literal (position 27:18 27:23) age)))))))
+  (function (position 30:1 32:2) foo (position 30:10 30:13) (
+    (variable (position 30:14 30:31) m (position 30:30 30:31) (type
+      (constrained-type (position 30:14 30:29)
+        (builtin-ref-type (position 30:14 30:29) map)
+        (union-type (position 30:18 30:28)
+          (value-type (position 30:18 30:24) string)
+          (value-type (position 30:25 30:28) int)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:33 32:2)
+      (assignment (position 31:5 31:26)
+        (index-based-access (position 31:5 31:13)
+          (simple-var-ref (position 31:5 31:6) m (position 31:5 31:6))
+          (literal (position 31:7 31:12) age))
+        (literal (position 31:16 31:25) too old)))))

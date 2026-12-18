@@ -1,29 +1,31 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable a (type
-        (user-defined-type T)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal l1)
-            (literal 1))
-          (key-value
-            (literal l2)
-            (literal 1))))))
-    (var-def
-      (variable l2 (type
-        (union-type
-          (union-type
-            (finite-type
-              (literal 1))
-            (finite-type
-              (literal 2)))
-          (value-type null))) (expr
-        (index-based-access
-          (simple-var-ref a)
-          (literal l2)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref l2))))
+    (var-def (position 31:5 31:30)
+      (variable (position 31:5 31:30) a (position 31:7 31:8) (type
+        (user-defined-type (position 31:5 31:6) T (position 31:5 31:6))) (expr
+        (mapping-constructor-expr (position 31:11 31:29)
+          (key-value (position 31:13 31:18)
+            (key (position 31:13 31:15)
+              (literal (position 31:13 31:15) l1))
+            (literal (position 31:17 31:18) 1))
+          (key-value (position 31:20 31:27)
+            (key (position 31:20 31:24)
+              (literal (position 31:20 31:24) l2))
+            (literal (position 31:26 31:27) 1))))))
+    (var-def (position 32:5 32:25)
+      (variable (position 32:5 32:25) l2 (position 32:12 32:14) (type
+        (union-type (position 32:5 32:11)
+          (union-type (position 32:5 32:8)
+            (finite-type (position 32:5 32:6)
+              (literal (position 32:5 32:6) 1))
+            (finite-type (position 32:7 32:8)
+              (literal (position 32:7 32:8) 2)))
+          (value-type (position 32:9 32:11) null))) (expr
+        (index-based-access (position 32:17 32:24)
+          (simple-var-ref (position 32:17 32:18) a (position 32:17 32:18))
+          (literal (position 32:19 32:23) l2)))))
+    (expression-stmt (position 33:5 33:20)
+      (invocation (position 33:5 33:19) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (simple-var-ref (position 33:16 33:18) l2 (position 33:16 33:18)))))
   )
 )

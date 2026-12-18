@@ -1,36 +1,41 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (tuple-type
-          (tuple-type
-            (value-type int))
-          (tuple-type
-            (union-type
-              (value-type int)
-              (value-type null))))) (expr
-        (list-constructor-expr
-          (list-constructor-expr
-            (literal 17))
-          (list-constructor-expr
-            (literal 21))))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable v (type
-        (tuple-type
-          (union-type
-            (value-type int)
-            (value-type null)))) (expr
-        (index-based-access
-          (simple-var-ref t)
-          (simple-var-ref i)))))
-    (assignment
-      (index-based-access
-        (simple-var-ref v)
-        (literal 0))
-      (literal <nil>))
+    (var-def (position 18:5 18:38)
+      (variable (position 18:5 18:38) t (position 18:21 18:22) (type
+        (tuple-type (position 18:5 18:20)
+          (member (position 18:6 18:11)
+            (tuple-type (position 18:6 18:11)
+              (member (position 18:7 18:10)
+                (value-type (position 18:7 18:10) int))))
+          (member (position 18:13 18:19)
+            (tuple-type (position 18:13 18:19)
+              (member (position 18:14 18:18)
+                (union-type (position 18:14 18:18)
+                  (value-type (position 18:14 18:17) int)
+                  (value-type (position 18:17 18:18) null))))))) (expr
+        (list-constructor-expr (position 18:25 18:37)
+          (list-constructor-expr (position 18:26 18:30)
+            (literal (position 18:27 18:29) 17))
+          (list-constructor-expr (position 18:32 18:36)
+            (literal (position 18:33 18:35) 21))))))
+    (var-def (position 19:5 19:15)
+      (variable (position 19:5 19:15) i (position 19:9 19:10) (type
+        (value-type (position 19:5 19:8) int)) (expr
+        (literal (position 19:13 19:14) 0))))
+    (var-def (position 20:5 20:21)
+      (variable (position 20:5 20:21) v (position 20:12 20:13) (type
+        (tuple-type (position 20:5 20:11)
+          (member (position 20:6 20:10)
+            (union-type (position 20:6 20:10)
+              (value-type (position 20:6 20:9) int)
+              (value-type (position 20:9 20:10) null))))) (expr
+        (index-based-access (position 20:16 20:20)
+          (simple-var-ref (position 20:16 20:17) t (position 20:16 20:17))
+          (simple-var-ref (position 20:18 20:19) i (position 20:18 20:19))))))
+    (assignment (position 21:5 21:15)
+      (index-based-access (position 21:5 21:9)
+        (simple-var-ref (position 21:5 21:6) v (position 21:5 21:6))
+        (literal (position 21:7 21:8) 0))
+      (literal (position 21:12 21:14) <nil>))
   )
 )

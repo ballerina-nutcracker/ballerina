@@ -1,30 +1,30 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref C))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref D))))
-    (var-def
-      (variable runtimeValue (type
-        (user-defined-type Leafy)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access runtime
-          (simple-var-ref runtimeValue)))))
+    (expression-stmt (position 61:5 61:19)
+      (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (simple-var-ref (position 61:16 61:17) A (position 61:16 61:17)))))
+    (expression-stmt (position 62:5 62:19)
+      (invocation (position 62:5 62:18) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (simple-var-ref (position 62:16 62:17) B (position 62:16 62:17)))))
+    (expression-stmt (position 63:5 63:19)
+      (invocation (position 63:5 63:18) io (position 63:5 63:7) println (position 63:8 63:15) (
+        (simple-var-ref (position 63:16 63:17) C (position 63:16 63:17)))))
+    (expression-stmt (position 64:5 64:19)
+      (invocation (position 64:5 64:18) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (simple-var-ref (position 64:16 64:17) D (position 64:16 64:17)))))
+    (var-def (position 65:5 65:29)
+      (variable (position 65:5 65:29) runtimeValue (position 65:11 65:23) (type
+        (user-defined-type (position 65:5 65:10) Leafy (position 65:5 65:10))) (expr
+        (mapping-constructor-expr (position 65:26 65:28)))))
+    (expression-stmt (position 66:5 66:38)
+      (invocation (position 66:5 66:37) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (field-based-access (position 66:16 66:36) runtime (position 66:29 66:36)
+          (simple-var-ref (position 66:16 66:28) runtimeValue (position 66:16 66:28))))))
   )
 )
 (next
   (bb0 () ()
-    (return
-      (literal 42))
+    (return (position 19:5 19:15)
+      (literal (position 19:12 19:14) 42))
   )
 )

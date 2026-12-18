@@ -1,31 +1,31 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable arr (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 10)
-          (literal 20)
-          (literal 30)
-          (literal 40)
-          (literal 30)))))
-    (var-def
-      (variable firstDefault (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (invocation lang.array indexOf (
-          (simple-var-ref arr)
-          (literal 30) <default>)))))
-    (type-test-expr is
-      (simple-var-ref firstDefault)
-      (value-type int))
+    (var-def (position 20:5 20:38)
+      (variable (position 20:5 20:38) arr (position 20:11 20:14) (type
+        (array-type (position 20:5 20:10)
+          (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 20:17 20:37)
+          (literal (position 20:18 20:20) 10)
+          (literal (position 20:22 20:24) 20)
+          (literal (position 20:26 20:28) 30)
+          (literal (position 20:30 20:32) 40)
+          (literal (position 20:34 20:36) 30)))))
+    (var-def (position 21:5 21:41)
+      (variable (position 21:5 21:41) firstDefault (position 21:10 21:22) (type
+        (union-type (position 21:5 21:9)
+          (value-type (position 21:5 21:8) int)
+          (value-type (position 21:8 21:9) null))) (expr
+        (invocation (position 21:25 21:40) lang.array (position 21:25 21:40) indexOf (position 21:29 21:36) (
+          (simple-var-ref (position 21:25 21:28) arr (position 21:25 21:28))
+          (literal (position 21:37 21:39) 30) <default> (position 21:25 21:40))))))
+    (type-test-expr is (position 22:8 22:27)
+      (simple-var-ref (position 22:8 22:20) firstDefault (position 22:8 22:20))
+      (value-type (position 22:24 22:27) int))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref firstDefault))))
+    (expression-stmt (position 23:9 23:34)
+      (invocation (position 23:9 23:33) io (position 23:9 23:11) println (position 23:12 23:19) (
+        (simple-var-ref (position 23:20 23:32) firstDefault (position 23:20 23:32)))))
   )
   (bb2 (bb1 bb0) ())
 )

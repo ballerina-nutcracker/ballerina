@@ -1,67 +1,68 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (literal 0))))
-    (named-worker w (
-      (value-type null))
-      (block-function-body
-        (assignment
-          (simple-var-ref x)
-          (literal 1))))
-    (var-def
-      (variable _ (type
-        (value-type int)) (expr
-        (invocation spin ()))))
-    (var-def
-      (variable observed (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
-    (expression-stmt
-      (single-wait-action
-        (simple-var-ref w)))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref observed))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 34:5 34:15)
+      (variable (position 34:5 34:15) x (position 34:9 34:10) (type
+        (value-type (position 34:5 34:8) int)) (expr
+        (literal (position 34:13 34:14) 0))))
+    (named-worker (position 35:5 37:6) w (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 35:14 37:6)
+        (assignment (position 36:9 36:15)
+          (simple-var-ref (position 36:9 36:10) x (position 36:9 36:10))
+          (literal (position 36:13 36:14) 1))))
+    (var-def (position 38:5 38:20)
+      (variable (position 38:5 38:20) _ (position 38:9 38:10) (type
+        (value-type (position 38:5 38:8) int)) (expr
+        (invocation (position 38:13 38:19) spin (position 38:13 38:17) ()))))
+    (var-def (position 39:5 39:22)
+      (variable (position 39:5 39:22) observed (position 39:9 39:17) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (simple-var-ref (position 39:20 39:21) x (position 39:20 39:21)))))
+    (expression-stmt (position 40:5 40:12)
+      (single-wait-action (position 40:5 40:11)
+        (simple-var-ref (position 40:10 40:11) w (position 40:10 40:11))))
+    (expression-stmt (position 41:5 41:26)
+      (invocation (position 41:5 41:25) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:24) observed (position 41:16 41:24)))))
+    (expression-stmt (position 42:5 42:19)
+      (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:17) x (position 42:16 42:17)))))
   )
 )
 (spin
   (bb0 () (bb1)
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable acc (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 20:5 20:15)
+      (variable (position 20:5 20:15) i (position 20:9 20:10) (type
+        (value-type (position 20:5 20:8) int)) (expr
+        (literal (position 20:13 20:14) 0))))
+    (var-def (position 21:5 21:17)
+      (variable (position 21:5 21:17) acc (position 21:9 21:12) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (literal (position 21:15 21:16) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr <
-      (simple-var-ref i)
-      (literal 100000))
+    (binary-expr (position 22:11 22:21) <
+      (simple-var-ref (position 22:11 22:12) i (position 22:11 22:12))
+      (literal (position 22:15 22:21) 100000))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref acc)
-      (simple-var-ref i))
-    (compound-assignment +
-      (simple-var-ref i)
-      (literal 1))
+    (compound-assignment (position 23:9 23:18) +
+      (simple-var-ref (position 23:9 23:12) acc (position 23:9 23:12))
+      (simple-var-ref (position 23:16 23:17) i (position 23:16 23:17)))
+    (compound-assignment (position 24:9 24:16) +
+      (simple-var-ref (position 24:9 24:10) i (position 24:9 24:10))
+      (literal (position 24:14 24:15) 1))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref acc))
+    (return (position 26:5 26:16)
+      (simple-var-ref (position 26:12 26:15) acc (position 26:12 26:15)))
   )
 )
 (worker w
   (bb0 () ()
-    (assignment
-      (simple-var-ref x)
-      (literal 1))
+    (assignment (position 36:9 36:15)
+      (simple-var-ref (position 36:9 36:10) x (position 36:9 36:10))
+      (literal (position 36:13 36:14) 1))
   )
 )

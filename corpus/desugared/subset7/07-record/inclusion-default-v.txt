@@ -1,130 +1,139 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Base
-    (record-type
-      (field x
-        (value-type int)
-        (literal 10))
-      (field y
-        (value-type string)
-        (literal hello))))
-  (type-definition Inherited
-    (record-type
-      (field z
-        (value-type string))))
-  (type-definition OverriddenWithNewDefault
-    (record-type
-      (field x
-        (value-type int)
-        (literal 42))
-      (field z
-        (value-type string))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r1 (type
-          (user-defined-type Inherited)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal z)
-              (literal world))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r1)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r1)
-            (literal y)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r1)
-            (literal z)))))
-      (var-def
-        (variable r2 (type
-          (user-defined-type Inherited)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 5))
-            (key-value
-              (literal z)
-              (literal world))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r2)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r2)
-            (literal y)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r2)
-            (literal z)))))
-      (var-def
-        (variable r3 (type
-          (user-defined-type OverriddenWithNewDefault)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal z)
-              (literal test))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r3)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r3)
-            (literal y)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r3)
-            (literal z)))))
-      (var-def
-        (variable r4 (type
-          (user-defined-type OverriddenWithNewDefault)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 99))
-            (key-value
-              (literal z)
-              (literal test))))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r4)
-            (literal x)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r4)
-            (literal y)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r4)
-            (literal z)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 10))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal hello))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (literal 42)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Base (position 19:6 19:10)
+    (record-type (position 19:11 22:3)
+      (field (position 20:5 20:16) x
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:13 20:15) 10))
+      (field (position 21:5 21:24) y
+        (value-type (position 21:5 21:11) string)
+        (literal (position 21:16 21:23) hello))))
+  (type-definition (position 24:1 27:4) Inherited (position 24:6 24:15)
+    (record-type (position 24:16 27:3)
+      (user-defined-type (position 25:6 25:10) Base (position 25:6 25:10))
+      (field (position 26:5 26:14) z
+        (value-type (position 26:5 26:11) string))))
+  (type-definition (position 29:1 33:4) OverriddenWithNewDefault (position 29:6 29:30)
+    (record-type (position 29:31 33:3)
+      (user-defined-type (position 30:6 30:10) Base (position 30:6 30:10))
+      (field (position 31:5 31:16) x
+        (value-type (position 31:5 31:8) int)
+        (literal (position 31:13 31:15) 42))
+      (field (position 32:5 32:14) z
+        (value-type (position 32:5 32:11) string))))
+  (function (position 35:1 55:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 55:2)
+      (var-def (position 36:5 36:33)
+        (variable (position 36:5 36:33) r1 (position 36:15 36:17) (type
+          (user-defined-type (position 36:5 36:14) Inherited (position 36:5 36:14))) (expr
+          (mapping-constructor-expr (position 36:20 36:32)
+            (key-value (position 36:21 36:31)
+              (key (position 36:21 36:22)
+                (literal (position 36:21 36:22) z))
+              (literal (position 36:24 36:31) world))))))
+      (expression-stmt (position 37:5 37:22)
+        (invocation (position 37:5 37:21) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (index-based-access (position 37:16 37:20)
+            (simple-var-ref (position 37:16 37:18) r1 (position 37:16 37:18))
+            (literal (position 37:16 37:20) x)))))
+      (expression-stmt (position 38:5 38:22)
+        (invocation (position 38:5 38:21) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (index-based-access (position 38:16 38:20)
+            (simple-var-ref (position 38:16 38:18) r1 (position 38:16 38:18))
+            (literal (position 38:16 38:20) y)))))
+      (expression-stmt (position 39:5 39:22)
+        (invocation (position 39:5 39:21) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (index-based-access (position 39:16 39:20)
+            (simple-var-ref (position 39:16 39:18) r1 (position 39:16 39:18))
+            (literal (position 39:16 39:20) z)))))
+      (var-def (position 41:5 41:39)
+        (variable (position 41:5 41:39) r2 (position 41:15 41:17) (type
+          (user-defined-type (position 41:5 41:14) Inherited (position 41:5 41:14))) (expr
+          (mapping-constructor-expr (position 41:20 41:38)
+            (key-value (position 41:21 41:25)
+              (key (position 41:21 41:22)
+                (literal (position 41:21 41:22) x))
+              (literal (position 41:24 41:25) 5))
+            (key-value (position 41:27 41:37)
+              (key (position 41:27 41:28)
+                (literal (position 41:27 41:28) z))
+              (literal (position 41:30 41:37) world))))))
+      (expression-stmt (position 42:5 42:22)
+        (invocation (position 42:5 42:21) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (index-based-access (position 42:16 42:20)
+            (simple-var-ref (position 42:16 42:18) r2 (position 42:16 42:18))
+            (literal (position 42:16 42:20) x)))))
+      (expression-stmt (position 43:5 43:22)
+        (invocation (position 43:5 43:21) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (index-based-access (position 43:16 43:20)
+            (simple-var-ref (position 43:16 43:18) r2 (position 43:16 43:18))
+            (literal (position 43:16 43:20) y)))))
+      (expression-stmt (position 44:5 44:22)
+        (invocation (position 44:5 44:21) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (index-based-access (position 44:16 44:20)
+            (simple-var-ref (position 44:16 44:18) r2 (position 44:16 44:18))
+            (literal (position 44:16 44:20) z)))))
+      (var-def (position 46:5 46:47)
+        (variable (position 46:5 46:47) r3 (position 46:30 46:32) (type
+          (user-defined-type (position 46:5 46:29) OverriddenWithNewDefault (position 46:5 46:29))) (expr
+          (mapping-constructor-expr (position 46:35 46:46)
+            (key-value (position 46:36 46:45)
+              (key (position 46:36 46:37)
+                (literal (position 46:36 46:37) z))
+              (literal (position 46:39 46:45) test))))))
+      (expression-stmt (position 47:5 47:22)
+        (invocation (position 47:5 47:21) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (index-based-access (position 47:16 47:20)
+            (simple-var-ref (position 47:16 47:18) r3 (position 47:16 47:18))
+            (literal (position 47:16 47:20) x)))))
+      (expression-stmt (position 48:5 48:22)
+        (invocation (position 48:5 48:21) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (index-based-access (position 48:16 48:20)
+            (simple-var-ref (position 48:16 48:18) r3 (position 48:16 48:18))
+            (literal (position 48:16 48:20) y)))))
+      (expression-stmt (position 49:5 49:22)
+        (invocation (position 49:5 49:21) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (index-based-access (position 49:16 49:20)
+            (simple-var-ref (position 49:16 49:18) r3 (position 49:16 49:18))
+            (literal (position 49:16 49:20) z)))))
+      (var-def (position 51:5 51:54)
+        (variable (position 51:5 51:54) r4 (position 51:30 51:32) (type
+          (user-defined-type (position 51:5 51:29) OverriddenWithNewDefault (position 51:5 51:29))) (expr
+          (mapping-constructor-expr (position 51:35 51:53)
+            (key-value (position 51:36 51:41)
+              (key (position 51:36 51:37)
+                (literal (position 51:36 51:37) x))
+              (literal (position 51:39 51:41) 99))
+            (key-value (position 51:43 51:52)
+              (key (position 51:43 51:44)
+                (literal (position 51:43 51:44) z))
+              (literal (position 51:46 51:52) test))))))
+      (expression-stmt (position 52:5 52:22)
+        (invocation (position 52:5 52:21) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (index-based-access (position 52:16 52:20)
+            (simple-var-ref (position 52:16 52:18) r4 (position 52:16 52:18))
+            (literal (position 52:16 52:20) x)))))
+      (expression-stmt (position 53:5 53:22)
+        (invocation (position 53:5 53:21) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (index-based-access (position 53:16 53:20)
+            (simple-var-ref (position 53:16 53:18) r4 (position 53:16 53:18))
+            (literal (position 53:16 53:20) y)))))
+      (expression-stmt (position 54:5 54:22)
+        (invocation (position 54:5 54:21) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (index-based-access (position 54:16 54:20)
+            (simple-var-ref (position 54:16 54:18) r4 (position 54:16 54:18))
+            (literal (position 54:16 54:20) z)))))))
+  (function (position 20:13 20:15) $default$0 (position 20:13 20:15) () ()
+    (block-function-body (position 20:13 20:15)
+      (return (position 20:13 20:15)
+        (literal (position 20:13 20:15) 10))))
+  (function (position 21:16 21:23) $default$1 (position 21:16 21:23) () ()
+    (block-function-body (position 21:16 21:23)
+      (return (position 21:16 21:23)
+        (literal (position 21:16 21:23) hello))))
+  (function (position 31:13 31:15) $default$2 (position 31:13 31:15) () ()
+    (block-function-body (position 31:13 31:15)
+      (return (position 31:13 31:15)
+        (literal (position 31:13 31:15) 42)))))

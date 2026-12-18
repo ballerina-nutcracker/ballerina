@@ -1,133 +1,134 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang value (as lang.value))
-  (function main () (
-    (union-type
-      (error-type)
-      (value-type null)))
-    (block-function-body
-      (var-def
-        (variable maxByte (type
-          (builtin-ref-type json)) (expr
-          (literal 255))))
-      (var-def
-        (variable b (type
-          (value-type byte)) (expr
-          (checked-expr
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref maxByte)
-              (typedesc-expr
-                (value-type byte))))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref b))))
-      (var-def
-        (variable roundedOutOfRange (type
-          (builtin-ref-type json)) (expr
-          (literal 255.6))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref roundedOutOfRange)
-              (typedesc-expr
-                (value-type byte))))
-            (error-type)))))
-      (var-def
-        (variable hugeFloat (type
-          (builtin-ref-type json)) (expr
-          (literal 1e+100))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref hugeFloat)
-              (typedesc-expr
-                (value-type int))))
-            (error-type)))))
-      (var-def
-        (variable maxIntOverflow (type
-          (value-type float)) (expr
-          (literal 9.223372036854776e+18))))
-      (var-def
-        (variable maxIntOverflowJson (type
-          (builtin-ref-type json)) (expr
-          (simple-var-ref maxIntOverflow))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref maxIntOverflowJson)
-              (typedesc-expr
-                (value-type int))))
-            (error-type)))))
-      (var-def
-        (variable tooBig (type
-          (value-type decimal)) (expr
-          (literal 9223372036854775808))))
-      (var-def
-        (variable tooBigJson (type
-          (builtin-ref-type json)) (expr
-          (simple-var-ref tooBig))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref tooBigJson)
-              (typedesc-expr
-                (value-type int))))
-            (error-type)))))
-      (var-def
-        (variable nan (type
-          (value-type float)) (expr
-          (binary-expr /
-            (literal 0)
-            (literal 0)))))
-      (var-def
-        (variable nanJson (type
-          (builtin-ref-type json)) (expr
-          (simple-var-ref nan))))
-      (var-def
-        (variable inf (type
-          (value-type float)) (expr
-          (binary-expr /
-            (literal 1)
-            (literal 0)))))
-      (var-def
-        (variable infJson (type
-          (builtin-ref-type json)) (expr
-          (simple-var-ref inf))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref nanJson)
-              (typedesc-expr
-                (value-type decimal))))
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref infJson)
-              (typedesc-expr
-                (value-type decimal))))
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref nanJson)
-              (typedesc-expr
-                (value-type byte))))
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (invocation lang.value fromJsonWithType (
-              (simple-var-ref infJson)
-              (typedesc-expr
-                (value-type byte))))
-            (error-type)))))
-      (return
-        (literal <nil>)))))
+(package (position unknown)
+  (import-package (position 23:1 23:21) ballerina (position 23:8 23:18) io (position 23:18 23:20) (as io (position 23:18 23:20)))
+  (import-package (position unknown) ballerina (position 28:20 28:50) lang (position 28:20 28:50) value (position 28:20 28:50) (as lang.value (position 28:20 28:50)))
+  (function (position 25:1 60:2) main (position 25:17 25:21) () (
+    (return-type-desc (position 25:32 25:38)
+      (union-type (position 25:32 25:38)
+        (error-type (position 25:32 25:37))
+        (value-type (position 25:37 25:38) null))))
+    (block-function-body (position 25:39 60:2)
+      (var-def (position 27:5 27:24)
+        (variable (position 27:5 27:24) maxByte (position 27:10 27:17) (type
+          (builtin-ref-type (position 27:5 27:9) json)) (expr
+          (literal (position 27:20 27:23) 255))))
+      (var-def (position 28:5 28:51)
+        (variable (position 28:5 28:51) b (position 28:10 28:11) (type
+          (value-type (position 28:5 28:9) byte)) (expr
+          (checked-expr (position 28:14 28:50)
+            (invocation (position 28:20 28:50) lang.value (position 28:20 28:50) fromJsonWithType (position 28:28 28:44) (
+              (simple-var-ref (position 28:20 28:27) maxByte (position 28:20 28:27))
+              (typedesc-expr (position 28:45 28:49)
+                (value-type (position 28:45 28:49) byte))))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) b (position 29:16 29:17)))))
+      (var-def (position 32:5 32:36)
+        (variable (position 32:5 32:36) roundedOutOfRange (position 32:10 32:27) (type
+          (builtin-ref-type (position 32:5 32:9) json)) (expr
+          (literal (position 32:30 32:35) 255.6))))
+      (expression-stmt (position 33:5 33:67)
+        (invocation (position 33:5 33:66) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (type-test-expr is (position 33:16 33:65)
+            (invocation (position 33:16 33:56) lang.value (position 33:16 33:56) fromJsonWithType (position 33:34 33:50) (
+              (simple-var-ref (position 33:16 33:33) roundedOutOfRange (position 33:16 33:33))
+              (typedesc-expr (position 33:51 33:55)
+                (value-type (position 33:51 33:55) byte))))
+            (error-type (position 33:60 33:65))))))
+      (var-def (position 36:5 36:28)
+        (variable (position 36:5 36:28) hugeFloat (position 36:10 36:19) (type
+          (builtin-ref-type (position 36:5 36:9) json)) (expr
+          (literal (position 36:22 36:27) 1e+100))))
+      (expression-stmt (position 37:5 37:58)
+        (invocation (position 37:5 37:57) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (type-test-expr is (position 37:16 37:56)
+            (invocation (position 37:16 37:47) lang.value (position 37:16 37:47) fromJsonWithType (position 37:26 37:42) (
+              (simple-var-ref (position 37:16 37:25) hugeFloat (position 37:16 37:25))
+              (typedesc-expr (position 37:43 37:46)
+                (value-type (position 37:43 37:46) int))))
+            (error-type (position 37:51 37:56))))))
+      (var-def (position 40:5 40:50)
+        (variable (position 40:5 40:50) maxIntOverflow (position 40:11 40:25) (type
+          (value-type (position 40:5 40:10) float)) (expr
+          (literal (position 40:28 40:49) 9.223372036854776e+18))))
+      (var-def (position 41:5 41:46)
+        (variable (position 41:5 41:46) maxIntOverflowJson (position 41:10 41:28) (type
+          (builtin-ref-type (position 41:5 41:9) json)) (expr
+          (simple-var-ref (position 41:31 41:45) maxIntOverflow (position 41:31 41:45)))))
+      (expression-stmt (position 42:5 42:67)
+        (invocation (position 42:5 42:66) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:65)
+            (invocation (position 42:16 42:56) lang.value (position 42:16 42:56) fromJsonWithType (position 42:35 42:51) (
+              (simple-var-ref (position 42:16 42:34) maxIntOverflowJson (position 42:16 42:34))
+              (typedesc-expr (position 42:52 42:55)
+                (value-type (position 42:52 42:55) int))))
+            (error-type (position 42:60 42:65))))))
+      (var-def (position 45:5 45:42)
+        (variable (position 45:5 45:42) tooBig (position 45:13 45:19) (type
+          (value-type (position 45:5 45:12) decimal)) (expr
+          (literal (position 45:22 45:41) 9223372036854775808))))
+      (var-def (position 46:5 46:30)
+        (variable (position 46:5 46:30) tooBigJson (position 46:10 46:20) (type
+          (builtin-ref-type (position 46:5 46:9) json)) (expr
+          (simple-var-ref (position 46:23 46:29) tooBig (position 46:23 46:29)))))
+      (expression-stmt (position 47:5 47:59)
+        (invocation (position 47:5 47:58) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (type-test-expr is (position 47:16 47:57)
+            (invocation (position 47:16 47:48) lang.value (position 47:16 47:48) fromJsonWithType (position 47:27 47:43) (
+              (simple-var-ref (position 47:16 47:26) tooBigJson (position 47:16 47:26))
+              (typedesc-expr (position 47:44 47:47)
+                (value-type (position 47:44 47:47) int))))
+            (error-type (position 47:52 47:57))))))
+      (var-def (position 49:5 49:25)
+        (variable (position 49:5 49:25) nan (position 49:11 49:14) (type
+          (value-type (position 49:5 49:10) float)) (expr
+          (binary-expr (position 49:17 49:24) /
+            (literal (position 49:17 49:20) 0)
+            (literal (position 49:21 49:24) 0)))))
+      (var-def (position 50:5 50:24)
+        (variable (position 50:5 50:24) nanJson (position 50:10 50:17) (type
+          (builtin-ref-type (position 50:5 50:9) json)) (expr
+          (simple-var-ref (position 50:20 50:23) nan (position 50:20 50:23)))))
+      (var-def (position 51:5 51:25)
+        (variable (position 51:5 51:25) inf (position 51:11 51:14) (type
+          (value-type (position 51:5 51:10) float)) (expr
+          (binary-expr (position 51:17 51:24) /
+            (literal (position 51:17 51:20) 1)
+            (literal (position 51:21 51:24) 0)))))
+      (var-def (position 52:5 52:24)
+        (variable (position 52:5 52:24) infJson (position 52:10 52:17) (type
+          (builtin-ref-type (position 52:5 52:9) json)) (expr
+          (simple-var-ref (position 52:20 52:23) inf (position 52:20 52:23)))))
+      (expression-stmt (position 54:5 54:60)
+        (invocation (position 54:5 54:59) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (type-test-expr is (position 54:16 54:58)
+            (invocation (position 54:16 54:49) lang.value (position 54:16 54:49) fromJsonWithType (position 54:24 54:40) (
+              (simple-var-ref (position 54:16 54:23) nanJson (position 54:16 54:23))
+              (typedesc-expr (position 54:41 54:48)
+                (value-type (position 54:41 54:48) decimal))))
+            (error-type (position 54:53 54:58))))))
+      (expression-stmt (position 55:5 55:60)
+        (invocation (position 55:5 55:59) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (type-test-expr is (position 55:16 55:58)
+            (invocation (position 55:16 55:49) lang.value (position 55:16 55:49) fromJsonWithType (position 55:24 55:40) (
+              (simple-var-ref (position 55:16 55:23) infJson (position 55:16 55:23))
+              (typedesc-expr (position 55:41 55:48)
+                (value-type (position 55:41 55:48) decimal))))
+            (error-type (position 55:53 55:58))))))
+      (expression-stmt (position 56:5 56:57)
+        (invocation (position 56:5 56:56) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (type-test-expr is (position 56:16 56:55)
+            (invocation (position 56:16 56:46) lang.value (position 56:16 56:46) fromJsonWithType (position 56:24 56:40) (
+              (simple-var-ref (position 56:16 56:23) nanJson (position 56:16 56:23))
+              (typedesc-expr (position 56:41 56:45)
+                (value-type (position 56:41 56:45) byte))))
+            (error-type (position 56:50 56:55))))))
+      (expression-stmt (position 57:5 57:57)
+        (invocation (position 57:5 57:56) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (type-test-expr is (position 57:16 57:55)
+            (invocation (position 57:16 57:46) lang.value (position 57:16 57:46) fromJsonWithType (position 57:24 57:40) (
+              (simple-var-ref (position 57:16 57:23) infJson (position 57:16 57:23))
+              (typedesc-expr (position 57:41 57:45)
+                (value-type (position 57:41 57:45) byte))))
+            (error-type (position 57:50 57:55))))))
+      (return (position 59:5 59:12)
+        (literal (position 59:5 59:12) <nil>)))))

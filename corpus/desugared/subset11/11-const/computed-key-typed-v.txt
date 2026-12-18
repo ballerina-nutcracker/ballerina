@@ -1,50 +1,51 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field a
-        (value-type int))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 21:1 24:4) R (position 21:6 21:7)
+    (record-type (position 21:8 24:3)
+      (field (position 22:5 22:11) a
+        (value-type (position 22:5 22:8) int))
       (rest
-        (value-type string))))
-  (type-definition A
-    (record-type
-      (field a
-        (value-type int))))
-  (type-definition B
-    (record-type
-      (field b
-        (value-type int))
+        (value-type (position 23:5 23:11) string))))
+  (type-definition (position 26:1 28:4) A (position 26:6 26:7)
+    (record-type (position 26:8 28:3)
+      (field (position 27:5 27:11) a
+        (value-type (position 27:5 27:8) int))))
+  (type-definition (position 30:1 33:4) B (position 30:6 30:7)
+    (record-type (position 30:8 33:3)
+      (field (position 31:5 31:11) b
+        (value-type (position 31:5 31:8) int))
       (rest
-        (value-type int))))
-  (type-definition AB
-    (union-type
-      (user-defined-type A)
-      (user-defined-type B)))
-  (type-definition D
-    (record-type
-      (field a
-        (value-type int)
-        (literal 5))
-      (field b
-        (value-type int)
-        (literal 6))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"a":1,"s":"t"}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"a":1,"b":6}))))
-      (expression-stmt
-        (invocation io println (
-          (literal {"b":1,"a":2}))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 6)))))
+        (value-type (position 32:5 32:8) int))))
+  (type-definition (position 35:1 35:13) AB (position 35:6 35:8)
+    (union-type (position 35:9 35:12)
+      (user-defined-type (position 35:9 35:10) A (position 35:9 35:10))
+      (user-defined-type (position 35:11 35:12) B (position 35:11 35:12))))
+  (type-definition (position 37:1 40:3) D (position 37:6 37:7)
+    (record-type (position 37:8 40:2)
+      (field (position 38:5 38:15) a
+        (value-type (position 38:5 38:8) int)
+        (literal (position 38:13 38:14) 5))
+      (field (position 39:5 39:15) b
+        (value-type (position 39:5 39:8) int)
+        (literal (position 39:13 39:14) 6))))
+  (function (position 50:1 54:2) main (position 50:17 50:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 50:24 54:2)
+      (expression-stmt (position 51:5 51:19)
+        (invocation (position 51:5 51:18) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (literal (position 51:16 51:17) {"a":1,"s":"t"}))))
+      (expression-stmt (position 52:5 52:19)
+        (invocation (position 52:5 52:18) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (literal (position 52:16 52:17) {"a":1,"b":6}))))
+      (expression-stmt (position 53:5 53:19)
+        (invocation (position 53:5 53:18) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (literal (position 53:16 53:17) {"b":1,"a":2}))))))
+  (function (position 38:13 38:14) $default$0 (position 38:13 38:14) () ()
+    (block-function-body (position 38:13 38:14)
+      (return (position 38:13 38:14)
+        (literal (position 38:13 38:14) 5))))
+  (function (position 39:13 39:14) $default$1 (position 39:13 39:14) () ()
+    (block-function-body (position 39:13 39:14)
+      (return (position 39:13 39:14)
+        (literal (position 39:13 39:14) 6)))))

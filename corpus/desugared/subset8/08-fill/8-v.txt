@@ -1,27 +1,31 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition T
-    (tuple-type
-      (value-type int)
-      (value-type boolean)
-      (finite-type
-        (literal x))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (array-type
-            (user-defined-type T) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref a)
-          (literal 1))
-        (list-constructor-expr
-          (literal 1)
-          (literal true)
-          (literal x)))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref a)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:28) T (position 19:6 19:7)
+    (tuple-type (position 19:8 19:27)
+      (member (position 19:9 19:12)
+        (value-type (position 19:9 19:12) int))
+      (member (position 19:14 19:21)
+        (value-type (position 19:14 19:21) boolean))
+      (member (position 19:23 19:26)
+        (finite-type (position 19:23 19:26)
+          (literal (position 19:23 19:26) x)))))
+  (function (position 21:1 25:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 25:2)
+      (var-def (position 22:5 22:16)
+        (variable (position 22:5 22:16) a (position 22:9 22:10) (type
+          (array-type (position 22:5 22:8)
+            (user-defined-type (position 22:5 22:6) T (position 22:5 22:6)) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 22:13 22:15)))))
+      (assignment (position 23:5 23:27)
+        (index-based-access (position 23:5 23:9)
+          (simple-var-ref (position 23:5 23:6) a (position 23:5 23:6))
+          (literal (position 23:7 23:8) 1))
+        (list-constructor-expr (position 23:12 23:26)
+          (literal (position 23:13 23:14) 1)
+          (literal (position 23:16 23:20) true)
+          (literal (position 23:22 23:25) x)))
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) a (position 24:16 24:17))))))))

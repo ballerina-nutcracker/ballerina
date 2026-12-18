@@ -1,36 +1,38 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (const A (
-    (user-defined-type Derived)) (
-    (mapping-constructor-expr)))
-  (type-definition Derived
-    (record-type
-      (field y
-        (value-type int)
-        (binary-expr +
-          (simple-var-ref Z)
-          (literal 1)))))
-  (type-definition Base
-    (record-type
-      (field x
-        (value-type int)
-        (simple-var-ref Z))))
-  (const Z (
-    (value-type int)) (
-    (literal 1)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (var-def
-        (variable d (type
-          (user-defined-type Derived)) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (simple-var-ref d)
-            (simple-var-ref A))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (const (position 19:1 19:22) A (position 19:15 19:16) (
+    (user-defined-type (position 19:7 19:14) Derived (position 19:7 19:14))) (
+    (mapping-constructor-expr (position 19:19 19:21))))
+  (type-definition (position 21:1 24:4) Derived (position 21:6 21:13)
+    (record-type (position 21:14 24:3)
+      (user-defined-type (position 22:6 22:10) Base (position 22:6 22:10))
+      (field (position 23:5 23:19) y
+        (value-type (position 23:5 23:8) int)
+        (binary-expr (position 23:13 23:18) +
+          (simple-var-ref (position 23:13 23:14) Z (position 23:13 23:14))
+          (literal (position 23:17 23:18) 1)))))
+  (type-definition (position 26:1 28:4) Base (position 26:6 26:10)
+    (record-type (position 26:11 28:3)
+      (field (position 27:5 27:15) x
+        (value-type (position 27:5 27:8) int)
+        (simple-var-ref (position 27:13 27:14) Z (position 27:13 27:14)))))
+  (const (position 30:1 30:17) Z (position 30:11 30:12) (
+    (value-type (position 30:7 30:10) int)) (
+    (literal (position 30:15 30:16) 1)))
+  (function (position 32:1 36:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 36:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) A (position 33:16 33:17)))))
+      (var-def (position 34:5 34:20)
+        (variable (position 34:5 34:20) d (position 34:13 34:14) (type
+          (user-defined-type (position 34:5 34:12) Derived (position 34:5 34:12))) (expr
+          (mapping-constructor-expr (position 34:17 34:19)))))
+      (expression-stmt (position 35:5 35:24)
+        (invocation (position 35:5 35:23) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (binary-expr (position 35:16 35:22) ==
+            (simple-var-ref (position 35:16 35:17) d (position 35:16 35:17))
+            (simple-var-ref (position 35:21 35:22) A (position 35:21 35:22)))))))))

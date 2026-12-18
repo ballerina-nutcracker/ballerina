@@ -1,227 +1,245 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Point
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))))
-  (type-definition P3
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
-      (field z
-        (value-type int))))
-  (function produce (
-    (variable tag (type
-      (value-type string)))
-    (variable bad (type
-      (value-type boolean)))) (
-    (union-type
-      (user-defined-type Point)
-      (error-type)))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (binary-expr +
-            (literal eval )
-            (simple-var-ref tag)))))
-      (return
-        (ternary-expr
-          (simple-var-ref bad)
-          (error-constructor-expr (
-            (binary-expr +
-              (literal bad )
-              (simple-var-ref tag))))
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2)))))))
-  (function panicking () (
-    (user-defined-type Point))
-    (block-function-body
-      (panic
-        (error-constructor-expr (
-          (literal panicking operand))))))
-  (function checkedSpread (
-    (variable bad (type
-      (value-type boolean)))) (
-    (union-type
-      (user-defined-type P3)
-      (error-type)))
-    (expr-function-body
-      (mapping-constructor-expr
-        (mapping-spread-field
-          (checked-expr
-            (invocation produce (
-              (literal check)
-              (simple-var-ref bad)))))
-        (key-value
-          (literal z)
-          (literal 1)))))
-  (function sink (
-    (variable first (type
-      (user-defined-type P3)))
-    (variable second (type
-      (user-defined-type P3)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (index-based-access
-          (simple-var-ref first)
-          (literal z))
-        (index-based-access
-          (simple-var-ref second)
-          (literal z)))))
-  (function checkedArgs (
-    (variable bad (type
-      (value-type boolean)))) (
-    (union-type
-      (value-type int)
-      (error-type)))
-    (expr-function-body
-      (invocation sink (
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (checked-expr
-              (invocation produce (
-                (literal A)
-                (simple-var-ref bad)))))
-          (key-value
-            (literal z)
-            (literal 2)))
-        (mapping-constructor-expr
-          (mapping-spread-field
-            (checked-expr
-              (invocation produce (
-                (literal B)
-                (literal false)))))
-          (key-value
-            (literal z)
-            (literal 3)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation checkedSpread (
-            (literal false))))))
-      (var-def
-        (variable failed (type
-          (union-type
-            (user-defined-type P3)
-            (error-type))) (expr
-          (invocation checkedSpread (
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref failed)
-            (error-type)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation checkedArgs (
-            (literal false))))))
-      (var-def
-        (variable failedArgs (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (invocation checkedArgs (
-            (literal true))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref failedArgs)
-            (error-type)))))
-      (var-def
-        (variable trapped (type
-          (union-type
-            (user-defined-type P3)
-            (error-type))) (expr
-          (trap-expr
-            (mapping-constructor-expr
-              (mapping-spread-field
-                (check-panicked-expr
-                  (invocation produce (
-                    (literal trap)
-                    (literal true)))))
-              (key-value
-                (literal z)
-                (literal 4)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trapped)
-            (error-type)))))
-      (var-def
-        (variable trappedPanic (type
-          (union-type
-            (user-defined-type P3)
-            (error-type))) (expr
-          (trap-expr
-            (mapping-constructor-expr
-              (mapping-spread-field
-                (invocation panicking ()))
-              (key-value
-                (literal z)
-                (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trappedPanic)
-            (error-type)))))
-      (var-def
-        (variable trappedOk (type
-          (union-type
-            (user-defined-type P3)
-            (error-type))) (expr
-          (trap-expr
-            (mapping-constructor-expr
-              (mapping-spread-field
-                (check-panicked-expr
-                  (invocation produce (
-                    (literal ok)
-                    (literal false)))))
-              (key-value
-                (literal z)
-                (literal 6)))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref trappedOk))))
-      (var-def
-        (variable trappedArg (type
-          (union-type
-            (value-type int)
-            (error-type))) (expr
-          (trap-expr
-            (invocation sink (
-              (mapping-constructor-expr
-                (mapping-spread-field
-                  (check-panicked-expr
-                    (invocation produce (
-                      (literal arg)
-                      (literal true)))))
-                (key-value
-                  (literal z)
-                  (literal 7)))
-              (mapping-constructor-expr
-                (key-value
-                  (literal x)
-                  (literal 0))
-                (key-value
-                  (literal y)
-                  (literal 0))
-                (key-value
-                  (literal z)
-                  (literal 0)))))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref trappedArg)
-            (error-type))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Point (position 19:6 19:11)
+    (record-type (position 19:12 22:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))))
+  (type-definition (position 24:1 28:4) P3 (position 24:6 24:8)
+    (record-type (position 24:9 28:3)
+      (field (position 25:5 25:11) x
+        (value-type (position 25:5 25:8) int))
+      (field (position 26:5 26:11) y
+        (value-type (position 26:5 26:8) int))
+      (field (position 27:5 27:11) z
+        (value-type (position 27:5 27:8) int))))
+  (function (position 30:1 33:2) produce (position 30:10 30:17) (
+    (variable (position 30:18 30:28) tag (position 30:25 30:28) (type
+      (value-type (position 30:18 30:24) string)))
+    (variable (position 30:30 30:41) bad (position 30:38 30:41) (type
+      (value-type (position 30:30 30:37) boolean)))) (
+    (return-type-desc (position 30:51 30:62)
+      (union-type (position 30:51 30:62)
+        (user-defined-type (position 30:51 30:56) Point (position 30:51 30:56))
+        (error-type (position 30:57 30:62)))))
+    (block-function-body (position 30:63 33:2)
+      (expression-stmt (position 31:5 31:31)
+        (invocation (position 31:5 31:30) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (binary-expr (position 31:16 31:29) +
+            (literal (position 31:16 31:23) eval )
+            (simple-var-ref (position 31:26 31:29) tag (position 31:26 31:29))))))
+      (return (position 32:5 32:53)
+        (ternary-expr (position 32:12 32:52)
+          (simple-var-ref (position 32:12 32:15) bad (position 32:12 32:15))
+          (error-constructor-expr (position 32:18 32:37) (
+            (binary-expr (position 32:24 32:36) +
+              (literal (position 32:24 32:30) bad )
+              (simple-var-ref (position 32:33 32:36) tag (position 32:33 32:36)))))
+          (mapping-constructor-expr (position 32:40 32:52)
+            (key-value (position 32:41 32:45)
+              (key (position 32:41 32:42)
+                (literal (position 32:41 32:42) x))
+              (literal (position 32:44 32:45) 1))
+            (key-value (position 32:47 32:51)
+              (key (position 32:47 32:48)
+                (literal (position 32:47 32:48) y))
+              (literal (position 32:50 32:51) 2)))))))
+  (function (position 35:1 37:2) panicking (position 35:10 35:19) () (
+    (return-type-desc (position 35:30 35:35)
+      (user-defined-type (position 35:30 35:35) Point (position 35:30 35:35))))
+    (block-function-body (position 35:36 37:2)
+      (panic (position 36:5 36:38)
+        (error-constructor-expr (position 36:11 36:37) (
+          (literal (position 36:17 36:36) panicking operand))))))
+  (function (position 39:1 39:96) checkedSpread (position 39:10 39:23) (
+    (variable (position 39:24 39:35) bad (position 39:32 39:35) (type
+      (value-type (position 39:24 39:31) boolean)))) (
+    (return-type-desc (position 39:45 39:53)
+      (union-type (position 39:45 39:53)
+        (user-defined-type (position 39:45 39:47) P3 (position 39:45 39:47))
+        (error-type (position 39:48 39:53)))))
+    (expr-function-body (position 39:54 39:96)
+      (mapping-constructor-expr (position 39:57 39:95)
+        (mapping-spread-field (position 39:58 39:88)
+          (checked-expr (position 39:61 39:88)
+            (invocation (position 39:67 39:88) produce (position 39:67 39:74) (
+              (literal (position 39:75 39:82) check)
+              (simple-var-ref (position 39:84 39:87) bad (position 39:84 39:87))))))
+        (key-value (position 39:90 39:94)
+          (key (position 39:90 39:91)
+            (literal (position 39:90 39:91) z))
+          (literal (position 39:93 39:94) 1)))))
+  (function (position 41:1 41:70) sink (position 41:10 41:14) (
+    (variable (position 41:15 41:23) first (position 41:18 41:23) (type
+      (user-defined-type (position 41:15 41:17) P3 (position 41:15 41:17))))
+    (variable (position 41:25 41:34) second (position 41:28 41:34) (type
+      (user-defined-type (position 41:25 41:27) P3 (position 41:25 41:27))))) (
+    (return-type-desc (position 41:44 41:47)
+      (value-type (position 41:44 41:47) int)))
+    (expr-function-body (position 41:48 41:70)
+      (binary-expr (position 41:51 41:69) +
+        (index-based-access (position 41:51 41:58)
+          (simple-var-ref (position 41:51 41:56) first (position 41:51 41:56))
+          (literal (position 41:51 41:58) z))
+        (index-based-access (position 41:61 41:69)
+          (simple-var-ref (position 41:61 41:67) second (position 41:61 41:67))
+          (literal (position 41:61 41:69) z)))))
+  (function (position 43:1 44:88) checkedArgs (position 43:10 43:21) (
+    (variable (position 43:22 43:33) bad (position 43:30 43:33) (type
+      (value-type (position 43:22 43:29) boolean)))) (
+    (return-type-desc (position 43:43 43:52)
+      (union-type (position 43:43 43:52)
+        (value-type (position 43:43 43:46) int)
+        (error-type (position 43:47 43:52)))))
+    (expr-function-body (position 43:53 44:88)
+      (invocation (position 44:9 44:87) sink (position 44:9 44:13) (
+        (mapping-constructor-expr (position 44:14 44:48)
+          (mapping-spread-field (position 44:15 44:41)
+            (checked-expr (position 44:18 44:41)
+              (invocation (position 44:24 44:41) produce (position 44:24 44:31) (
+                (literal (position 44:32 44:35) A)
+                (simple-var-ref (position 44:37 44:40) bad (position 44:37 44:40))))))
+          (key-value (position 44:43 44:47)
+            (key (position 44:43 44:44)
+              (literal (position 44:43 44:44) z))
+            (literal (position 44:46 44:47) 2)))
+        (mapping-constructor-expr (position 44:50 44:86)
+          (mapping-spread-field (position 44:51 44:79)
+            (checked-expr (position 44:54 44:79)
+              (invocation (position 44:60 44:79) produce (position 44:60 44:67) (
+                (literal (position 44:68 44:71) B)
+                (literal (position 44:73 44:78) false)))))
+          (key-value (position 44:81 44:85)
+            (key (position 44:81 44:82)
+              (literal (position 44:81 44:82) z))
+            (literal (position 44:84 44:85) 3)))))))
+  (function (position 46:1 78:2) main (position 46:17 46:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 46:24 78:2)
+      (expression-stmt (position 47:5 47:38)
+        (invocation (position 47:5 47:37) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:36) checkedSpread (position 47:16 47:29) (
+            (literal (position 47:30 47:35) false))))))
+      (var-def (position 51:5 51:43)
+        (variable (position 51:5 51:43) failed (position 51:14 51:20) (type
+          (union-type (position 51:5 51:13)
+            (user-defined-type (position 51:5 51:7) P3 (position 51:5 51:7))
+            (error-type (position 51:8 51:13)))) (expr
+          (invocation (position 51:23 51:42) checkedSpread (position 51:23 51:36) (
+            (literal (position 51:37 51:41) true))))))
+      (expression-stmt (position 53:5 53:33)
+        (invocation (position 53:5 53:32) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (type-test-expr is (position 53:16 53:31)
+            (simple-var-ref (position 53:16 53:22) failed (position 53:16 53:22))
+            (error-type (position 53:26 53:31))))))
+      (expression-stmt (position 55:5 55:36)
+        (invocation (position 55:5 55:35) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (invocation (position 55:16 55:34) checkedArgs (position 55:16 55:27) (
+            (literal (position 55:28 55:33) false))))))
+      (var-def (position 60:5 60:46)
+        (variable (position 60:5 60:46) failedArgs (position 60:15 60:25) (type
+          (union-type (position 60:5 60:14)
+            (value-type (position 60:5 60:8) int)
+            (error-type (position 60:9 60:14)))) (expr
+          (invocation (position 60:28 60:45) checkedArgs (position 60:28 60:39) (
+            (literal (position 60:40 60:44) true))))))
+      (expression-stmt (position 62:5 62:37)
+        (invocation (position 62:5 62:36) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (type-test-expr is (position 62:16 62:35)
+            (simple-var-ref (position 62:16 62:26) failedArgs (position 62:16 62:26))
+            (error-type (position 62:30 62:35))))))
+      (var-def (position 64:5 64:73)
+        (variable (position 64:5 64:73) trapped (position 64:14 64:21) (type
+          (union-type (position 64:5 64:13)
+            (user-defined-type (position 64:5 64:7) P3 (position 64:5 64:7))
+            (error-type (position 64:8 64:13)))) (expr
+          (trap-expr (position 64:24 64:72)
+            (mapping-constructor-expr (position 64:29 64:72)
+              (mapping-spread-field (position 64:30 64:65)
+                (check-panicked-expr (position 64:33 64:65)
+                  (invocation (position 64:44 64:65) produce (position 64:44 64:51) (
+                    (literal (position 64:52 64:58) trap)
+                    (literal (position 64:60 64:64) true)))))
+              (key-value (position 64:67 64:71)
+                (key (position 64:67 64:68)
+                  (literal (position 64:67 64:68) z))
+                (literal (position 64:70 64:71) 4)))))))
+      (expression-stmt (position 66:5 66:34)
+        (invocation (position 66:5 66:33) io (position 66:5 66:7) println (position 66:8 66:15) (
+          (type-test-expr is (position 66:16 66:32)
+            (simple-var-ref (position 66:16 66:23) trapped (position 66:16 66:23))
+            (error-type (position 66:27 66:32))))))
+      (var-def (position 68:5 68:57)
+        (variable (position 68:5 68:57) trappedPanic (position 68:14 68:26) (type
+          (union-type (position 68:5 68:13)
+            (user-defined-type (position 68:5 68:7) P3 (position 68:5 68:7))
+            (error-type (position 68:8 68:13)))) (expr
+          (trap-expr (position 68:29 68:56)
+            (mapping-constructor-expr (position 68:34 68:56)
+              (mapping-spread-field (position 68:35 68:49)
+                (invocation (position 68:38 68:49) panicking (position 68:38 68:47) ()))
+              (key-value (position 68:51 68:55)
+                (key (position 68:51 68:52)
+                  (literal (position 68:51 68:52) z))
+                (literal (position 68:54 68:55) 5)))))))
+      (expression-stmt (position 69:5 69:39)
+        (invocation (position 69:5 69:38) io (position 69:5 69:7) println (position 69:8 69:15) (
+          (type-test-expr is (position 69:16 69:37)
+            (simple-var-ref (position 69:16 69:28) trappedPanic (position 69:16 69:28))
+            (error-type (position 69:32 69:37))))))
+      (var-def (position 71:5 71:74)
+        (variable (position 71:5 71:74) trappedOk (position 71:14 71:23) (type
+          (union-type (position 71:5 71:13)
+            (user-defined-type (position 71:5 71:7) P3 (position 71:5 71:7))
+            (error-type (position 71:8 71:13)))) (expr
+          (trap-expr (position 71:26 71:73)
+            (mapping-constructor-expr (position 71:31 71:73)
+              (mapping-spread-field (position 71:32 71:66)
+                (check-panicked-expr (position 71:35 71:66)
+                  (invocation (position 71:46 71:66) produce (position 71:46 71:53) (
+                    (literal (position 71:54 71:58) ok)
+                    (literal (position 71:60 71:65) false)))))
+              (key-value (position 71:68 71:72)
+                (key (position 71:68 71:69)
+                  (literal (position 71:68 71:69) z))
+                (literal (position 71:71 71:72) 6)))))))
+      (expression-stmt (position 73:5 73:27)
+        (invocation (position 73:5 73:26) io (position 73:5 73:7) println (position 73:8 73:15) (
+          (simple-var-ref (position 73:16 73:25) trappedOk (position 73:16 73:25)))))
+      (var-def (position 75:5 75:102)
+        (variable (position 75:5 75:102) trappedArg (position 75:15 75:25) (type
+          (union-type (position 75:5 75:14)
+            (value-type (position 75:5 75:8) int)
+            (error-type (position 75:9 75:14)))) (expr
+          (trap-expr (position 75:28 75:101)
+            (invocation (position 75:33 75:101) sink (position 75:33 75:37) (
+              (mapping-constructor-expr (position 75:38 75:80)
+                (mapping-spread-field (position 75:39 75:73)
+                  (check-panicked-expr (position 75:42 75:73)
+                    (invocation (position 75:53 75:73) produce (position 75:53 75:60) (
+                      (literal (position 75:61 75:66) arg)
+                      (literal (position 75:68 75:72) true)))))
+                (key-value (position 75:75 75:79)
+                  (key (position 75:75 75:76)
+                    (literal (position 75:75 75:76) z))
+                  (literal (position 75:78 75:79) 7)))
+              (mapping-constructor-expr (position 75:82 75:100)
+                (key-value (position 75:83 75:87)
+                  (key (position 75:83 75:84)
+                    (literal (position 75:83 75:84) x))
+                  (literal (position 75:86 75:87) 0))
+                (key-value (position 75:89 75:93)
+                  (key (position 75:89 75:90)
+                    (literal (position 75:89 75:90) y))
+                  (literal (position 75:92 75:93) 0))
+                (key-value (position 75:95 75:99)
+                  (key (position 75:95 75:96)
+                    (literal (position 75:95 75:96) z))
+                  (literal (position 75:98 75:99) 0)))))))))
+      (expression-stmt (position 77:5 77:37)
+        (invocation (position 77:5 77:36) io (position 77:5 77:7) println (position 77:8 77:15) (
+          (type-test-expr is (position 77:16 77:35)
+            (simple-var-ref (position 77:16 77:26) trappedArg (position 77:16 77:26))
+            (error-type (position 77:30 77:35)))))))))

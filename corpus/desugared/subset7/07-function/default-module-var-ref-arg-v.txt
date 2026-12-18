@@ -1,45 +1,48 @@
-(package
-  (import-package ballerina io (as io))
-  (variable base (type
-    (value-type int)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref base)
-        (literal 5))))
-  (function twice (
-    (variable x (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr *
-        (simple-var-ref x)
-        (literal 2))))
-  (function viaCall (
-    (variable n (type
-      (value-type int)) (expr
-      (invocation twice (
-        (simple-var-ref base)))))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref n)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (expression-thunk
-          (var-def
-            (variable $desugar$0 (expr
-              (invocation $default$0 ()))))
-          (invocation viaCall (
-            (simple-var-ref $desugar$0)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation viaCall (
-            (literal 3))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation twice (
-          (simple-var-ref base)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 25:1 25:20) base (position 25:11 25:15) (type
+    (value-type (position 25:7 25:10) int)))
+  (function (position 25:18 25:19) init (position <built-in>) () ()
+    (block-function-body (position 25:18 25:19)
+      (assignment (position 25:18 25:19)
+        (simple-var-ref (position 25:18 25:19) base (position 25:11 25:15))
+        (literal (position 25:18 25:19) 5))))
+  (function (position 27:1 27:53) twice (position 27:19 27:24) (
+    (variable (position 27:25 27:30) x (position 27:29 27:30) (type
+      (value-type (position 27:25 27:28) int)))) (
+    (return-type-desc (position 27:40 27:43)
+      (value-type (position 27:40 27:43) int)))
+    (expr-function-body (position 27:44 27:53)
+      (binary-expr (position 27:47 27:52) *
+        (simple-var-ref (position 27:47 27:48) x (position 27:47 27:48))
+        (literal (position 27:51 27:52) 2))))
+  (function (position 29:1 29:56) viaCall (position 29:10 29:17) (
+    (variable (position 29:18 29:37) n (position 29:22 29:23) (type
+      (value-type (position 29:18 29:21) int)) (expr
+      (invocation (position 29:26 29:37) twice (position 29:26 29:31) (
+        (simple-var-ref (position 29:32 29:36) base (position 29:32 29:36))))))) (
+    (return-type-desc (position 29:47 29:50)
+      (value-type (position 29:47 29:50) int)))
+    (expr-function-body (position 29:51 29:56)
+      (simple-var-ref (position 29:54 29:55) n (position 29:54 29:55))))
+  (function (position 31:1 34:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 34:2)
+      (expression-stmt (position 32:5 32:27)
+        (invocation (position 32:5 32:26) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (expression-thunk (position 32:16 32:25)
+          (var-def (position 32:16 32:25)
+            (variable (position 32:16 32:25) $desugar$0 (position <built-in>) (expr
+              (invocation (position 32:16 32:25) $default$0 (position <built-in>) ()))))
+          (invocation (position 32:16 32:25) viaCall (position 32:16 32:23) (
+            (simple-var-ref (position 32:16 32:25) $desugar$0 (position <built-in>))))))))
+      (expression-stmt (position 33:5 33:28)
+        (invocation (position 33:5 33:27) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (invocation (position 33:16 33:26) viaCall (position 33:16 33:23) (
+            (literal (position 33:24 33:25) 3))))))))
+  (function (position 29:26 29:37) $default$0 (position 29:26 29:37) () ()
+    (block-function-body (position 29:26 29:37)
+      (return (position 29:26 29:37)
+        (invocation (position 29:26 29:37) twice (position 29:26 29:31) (
+          (simple-var-ref (position 29:32 29:36) base (position 29:32 29:36))))))))

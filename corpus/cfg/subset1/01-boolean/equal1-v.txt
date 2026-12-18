@@ -1,72 +1,72 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation printEq (
-        (literal true)
-        (literal true))))
-    (expression-stmt
-      (invocation printEq (
-        (literal true)
-        (literal false))))
-    (expression-stmt
-      (invocation printEq (
-        (literal false)
-        (literal true))))
-    (expression-stmt
-      (invocation printEq (
-        (literal false)
-        (literal false))))
-    (expression-stmt
-      (invocation printNotEq (
-        (literal true)
-        (literal true))))
-    (expression-stmt
-      (invocation printNotEq (
-        (literal true)
-        (literal false))))
-    (expression-stmt
-      (invocation printNotEq (
-        (literal false)
-        (literal true))))
-    (expression-stmt
-      (invocation printNotEq (
-        (literal false)
-        (literal false))))
+    (expression-stmt (position 22:5 22:25)
+      (invocation (position 22:5 22:24) printEq (position 22:5 22:12) (
+        (literal (position 22:13 22:17) true)
+        (literal (position 22:19 22:23) true))))
+    (expression-stmt (position 23:5 23:26)
+      (invocation (position 23:5 23:25) printEq (position 23:5 23:12) (
+        (literal (position 23:13 23:17) true)
+        (literal (position 23:19 23:24) false))))
+    (expression-stmt (position 24:5 24:26)
+      (invocation (position 24:5 24:25) printEq (position 24:5 24:12) (
+        (literal (position 24:13 24:18) false)
+        (literal (position 24:20 24:24) true))))
+    (expression-stmt (position 25:5 25:27)
+      (invocation (position 25:5 25:26) printEq (position 25:5 25:12) (
+        (literal (position 25:13 25:18) false)
+        (literal (position 25:20 25:25) false))))
+    (expression-stmt (position 26:5 26:28)
+      (invocation (position 26:5 26:27) printNotEq (position 26:5 26:15) (
+        (literal (position 26:16 26:20) true)
+        (literal (position 26:22 26:26) true))))
+    (expression-stmt (position 27:5 27:29)
+      (invocation (position 27:5 27:28) printNotEq (position 27:5 27:15) (
+        (literal (position 27:16 27:20) true)
+        (literal (position 27:22 27:27) false))))
+    (expression-stmt (position 28:5 28:29)
+      (invocation (position 28:5 28:28) printNotEq (position 28:5 28:15) (
+        (literal (position 28:16 28:21) false)
+        (literal (position 28:23 28:27) true))))
+    (expression-stmt (position 29:5 29:30)
+      (invocation (position 29:5 29:29) printNotEq (position 29:5 29:15) (
+        (literal (position 29:16 29:21) false)
+        (literal (position 29:23 29:28) false))))
   )
 )
 (printEq
   (bb0 () (bb1 bb3)
-    (binary-expr ==
-      (simple-var-ref b1)
-      (simple-var-ref b2))
+    (binary-expr (position 33:8 33:16) ==
+      (simple-var-ref (position 33:8 33:10) b1 (position 33:8 33:10))
+      (simple-var-ref (position 33:14 33:16) b2 (position 33:14 33:16)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 34:9 34:23)
+      (invocation (position 34:9 34:22) io (position 34:9 34:11) println (position 34:12 34:19) (
+        (literal (position 34:20 34:21) 1))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
+    (expression-stmt (position 37:9 37:23)
+      (invocation (position 37:9 37:22) io (position 37:9 37:11) println (position 37:12 37:19) (
+        (literal (position 37:20 37:21) 0))))
   )
 )
 (printNotEq
   (bb0 () (bb1 bb3)
-    (binary-expr !=
-      (simple-var-ref b1)
-      (simple-var-ref b2))
+    (binary-expr (position 42:8 42:16) !=
+      (simple-var-ref (position 42:8 42:10) b1 (position 42:8 42:10))
+      (simple-var-ref (position 42:14 42:16) b2 (position 42:14 42:16)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 43:9 43:23)
+      (invocation (position 43:9 43:22) io (position 43:9 43:11) println (position 43:12 43:19) (
+        (literal (position 43:20 43:21) 1))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal 0))))
+    (expression-stmt (position 46:9 46:23)
+      (invocation (position 46:9 46:22) io (position 46:9 46:11) println (position 46:12 46:19) (
+        (literal (position 46:20 46:21) 0))))
   )
 )

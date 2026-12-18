@@ -1,20 +1,22 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Int
-    (value-type int))
-  (type-definition Nil
-    (value-type null))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (literal 21))))))
-  (function foo (
-    (variable n (type
-      (user-defined-type Int)))) (
-    (user-defined-type Nil))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n)))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 20:1 20:14) Int (position 20:6 20:9)
+    (value-type (position 20:10 20:13) int))
+  (type-definition (position 22:1 22:13) Nil (position 22:6 22:9)
+    (value-type (position 22:10 22:12) null))
+  (function (position 24:1 26:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 26:2)
+      (expression-stmt (position 25:5 25:13)
+        (invocation (position 25:5 25:12) foo (position 25:5 25:8) (
+          (literal (position 25:9 25:11) 21))))))
+  (function (position 28:1 30:2) foo (position 28:10 28:13) (
+    (variable (position 28:14 28:19) n (position 28:18 28:19) (type
+      (user-defined-type (position 28:14 28:17) Int (position 28:14 28:17))))) (
+    (return-type-desc (position 28:29 28:32)
+      (user-defined-type (position 28:29 28:32) Nil (position 28:29 28:32))))
+    (block-function-body (position 28:33 30:2)
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) n (position 29:16 29:17))))))))

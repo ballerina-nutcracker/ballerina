@@ -1,23 +1,23 @@
 (main
   (bb0 () (bb1 bb3)
-    (var-def
-      (variable x (type
-        (value-type decimal)) (expr
-        (literal 2.3))))
-    (type-test-expr !is
-      (simple-var-ref x)
-      (finite-type
-        (literal 2.3)))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) x (position 20:13 20:14) (type
+        (value-type (position 20:5 20:12) decimal)) (expr
+        (literal (position 20:17 20:21) 2.3))))
+    (type-test-expr !is (position 21:8 21:18)
+      (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+      (finite-type (position 21:14 21:18)
+        (literal (position 21:14 21:18) 2.3)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal not 2.3))))
+    (expression-stmt (position 22:9 22:31)
+      (invocation (position 22:9 22:30) io (position 22:9 22:11) println (position 22:12 22:19) (
+        (literal (position 22:20 22:29) not 2.3))))
   )
   (bb2 (bb1 bb3) ())
   (bb3 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (literal is 2.3))))
+    (expression-stmt (position 25:9 25:30)
+      (invocation (position 25:9 25:29) io (position 25:9 25:11) println (position 25:12 25:19) (
+        (literal (position 25:20 25:28) is 2.3))))
   )
 )

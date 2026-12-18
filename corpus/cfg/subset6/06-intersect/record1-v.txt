@@ -1,42 +1,44 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 3))
-          (key-value
-            (literal y)
-            (literal 2.5))))))
-    (var-def
-      (variable rr (type
-        (intersection-type
-          (user-defined-type R1)
-          (user-defined-type R2))) (expr
-        (simple-var-ref r))))
-    (assignment
-      (simple-var-ref r)
-      (simple-var-ref rr))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref r))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (field-based-access x
-          (simple-var-ref rr)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
-    (var-def
-      (variable y (type
-        (value-type float)) (expr
-        (field-based-access y
-          (simple-var-ref rr)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref y))))
+    (var-def (position 35:5 35:23)
+      (variable (position 35:5 35:23) r (position 35:7 35:8) (type
+        (user-defined-type (position 35:5 35:6) R (position 35:5 35:6))) (expr
+        (mapping-constructor-expr (position 35:11 35:22)
+          (key-value (position 35:12 35:15)
+            (key (position 35:12 35:13)
+              (literal (position 35:12 35:13) x))
+            (literal (position 35:14 35:15) 3))
+          (key-value (position 35:16 35:21)
+            (key (position 35:16 35:17)
+              (literal (position 35:16 35:17) y))
+            (literal (position 35:18 35:21) 2.5))))))
+    (var-def (position 36:5 36:18)
+      (variable (position 36:5 36:18) rr (position 36:11 36:13) (type
+        (intersection-type (position 36:5 36:10)
+          (user-defined-type (position 36:5 36:7) R1 (position 36:5 36:7))
+          (user-defined-type (position 36:8 36:10) R2 (position 36:8 36:10)))) (expr
+        (simple-var-ref (position 36:16 36:17) r (position 36:16 36:17)))))
+    (assignment (position 37:5 37:12)
+      (simple-var-ref (position 37:5 37:6) r (position 37:5 37:6))
+      (simple-var-ref (position 37:9 37:11) rr (position 37:9 37:11)))
+    (assignment (position 38:5 38:11)
+      (wildcard-binding-pattern (position 38:5 38:6))
+      (simple-var-ref (position 38:9 38:10) r (position 38:9 38:10)))
+    (var-def (position 39:5 39:18)
+      (variable (position 39:5 39:18) x (position 39:9 39:10) (type
+        (value-type (position 39:5 39:8) int)) (expr
+        (field-based-access (position 39:13 39:17) x (position 39:16 39:17)
+          (simple-var-ref (position 39:13 39:15) rr (position 39:13 39:15))))))
+    (expression-stmt (position 40:5 40:19)
+      (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (simple-var-ref (position 40:16 40:17) x (position 40:16 40:17)))))
+    (var-def (position 41:5 41:20)
+      (variable (position 41:5 41:20) y (position 41:11 41:12) (type
+        (value-type (position 41:5 41:10) float)) (expr
+        (field-based-access (position 41:15 41:19) y (position 41:18 41:19)
+          (simple-var-ref (position 41:15 41:17) rr (position 41:15 41:17))))))
+    (expression-stmt (position 42:5 42:19)
+      (invocation (position 42:5 42:18) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (simple-var-ref (position 42:16 42:17) y (position 42:16 42:17)))))
   )
 )

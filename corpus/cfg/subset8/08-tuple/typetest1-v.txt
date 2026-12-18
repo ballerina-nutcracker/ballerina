@@ -1,55 +1,59 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable si (type
-        (tuple-type
-          (value-type string)
-          (value-type int))) (expr
-        (list-constructor-expr
-          (literal x)
-          (literal 17)))))
-    (var-def
-      (variable v (type
-        (array-type
-          (value-type any) dimensions: 1 ([]))) (expr
-        (simple-var-ref si))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (tuple-type
-            (value-type string)
-            (value-type int))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (array-type
-            (union-type
-              (value-type int)
-              (value-type string)) dimensions: 1 ([]))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (array-type
-            (value-type anydata) dimensions: 1 ([]))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (value-type anydata)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (array-type
-            (value-type int) dimensions: 1 ([]))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref v)
-          (array-type
-            (value-type string) dimensions: 1 ([]))))))
+    (var-def (position 20:5 20:34)
+      (variable (position 20:5 20:34) si (position 20:19 20:21) (type
+        (tuple-type (position 20:5 20:18)
+          (member (position 20:6 20:12)
+            (value-type (position 20:6 20:12) string))
+          (member (position 20:14 20:17)
+            (value-type (position 20:14 20:17) int)))) (expr
+        (list-constructor-expr (position 20:24 20:33)
+          (literal (position 20:25 20:28) x)
+          (literal (position 20:30 20:32) 17)))))
+    (var-def (position 21:5 21:18)
+      (variable (position 21:5 21:18) v (position 21:11 21:12) (type
+        (array-type (position 21:5 21:10)
+          (value-type (position 21:5 21:8) any) dimensions: 1 ([]))) (expr
+        (simple-var-ref (position 21:15 21:17) si (position 21:15 21:17)))))
+    (expression-stmt (position 22:5 22:36)
+      (invocation (position 22:5 22:35) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (type-test-expr is (position 22:16 22:34)
+          (simple-var-ref (position 22:16 22:17) v (position 22:16 22:17))
+          (tuple-type (position 22:21 22:34)
+            (member (position 22:22 22:28)
+              (value-type (position 22:22 22:28) string))
+            (member (position 22:30 22:33)
+              (value-type (position 22:30 22:33) int)))))))
+    (expression-stmt (position 23:5 23:37)
+      (invocation (position 23:5 23:36) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (type-test-expr is (position 23:16 23:35)
+          (simple-var-ref (position 23:16 23:17) v (position 23:16 23:17))
+          (array-type (position 23:21 23:35)
+            (union-type (position 23:22 23:32)
+              (value-type (position 23:22 23:25) int)
+              (value-type (position 23:26 23:32) string)) dimensions: 1 ([]))))))
+    (expression-stmt (position 24:5 24:32)
+      (invocation (position 24:5 24:31) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (type-test-expr is (position 24:16 24:30)
+          (simple-var-ref (position 24:16 24:17) v (position 24:16 24:17))
+          (array-type (position 24:21 24:30)
+            (value-type (position 24:21 24:28) anydata) dimensions: 1 ([]))))))
+    (expression-stmt (position 25:5 25:30)
+      (invocation (position 25:5 25:29) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (type-test-expr is (position 25:16 25:28)
+          (simple-var-ref (position 25:16 25:17) v (position 25:16 25:17))
+          (value-type (position 25:21 25:28) anydata)))))
+    (expression-stmt (position 26:5 26:28)
+      (invocation (position 26:5 26:27) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (type-test-expr is (position 26:16 26:26)
+          (simple-var-ref (position 26:16 26:17) v (position 26:16 26:17))
+          (array-type (position 26:21 26:26)
+            (value-type (position 26:21 26:24) int) dimensions: 1 ([]))))))
+    (expression-stmt (position 27:5 27:31)
+      (invocation (position 27:5 27:30) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (type-test-expr is (position 27:16 27:29)
+          (simple-var-ref (position 27:16 27:17) v (position 27:16 27:17))
+          (array-type (position 27:21 27:29)
+            (value-type (position 27:21 27:27) string) dimensions: 1 ([]))))))
   )
 )

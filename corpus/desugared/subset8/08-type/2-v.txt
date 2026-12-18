@@ -1,34 +1,35 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Int
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable x (type
-          (value-type any)) (expr
-          (literal 17))))
-      (if
-        (type-test-expr is
-          (simple-var-ref x)
-          (user-defined-type Int))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (binary-expr +
-                (simple-var-ref x)
-                (literal 1)))))) ())
-      (block-stmt
-        (assignment
-          (simple-var-ref x)
-          (literal 21))
-        (var-def
-          (variable n (type
-            (value-type int)) (expr
-            (type-conversion-expr
-              (simple-var-ref x)
-              (user-defined-type Int)))))
-        (expression-stmt
-          (invocation io println (
-            (simple-var-ref n))))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (type-definition (position 20:1 20:14) Int (position 20:6 20:9)
+    (value-type (position 20:10 20:13) int))
+  (function (position 22:1 30:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 30:2)
+      (var-def (position 23:5 23:16)
+        (variable (position 23:5 23:16) x (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) any)) (expr
+          (literal (position 23:13 23:15) 17))))
+      (if (position 24:5 26:6)
+        (type-test-expr is (position 24:8 24:16)
+          (simple-var-ref (position 24:8 24:9) x (position 24:8 24:9))
+          (user-defined-type (position 24:13 24:16) Int (position 24:13 24:16)))
+        (block-stmt (position 24:17 26:6)
+          (expression-stmt (position 25:9 25:27)
+            (invocation (position 25:9 25:26) io (position 25:9 25:11) println (position 25:12 25:19) (
+              (binary-expr (position 25:20 25:25) +
+                (simple-var-ref (position 25:20 25:21) x (position 25:20 25:21))
+                (literal (position 25:24 25:25) 1)))))) ())
+      (block-stmt (position 27:5 30:2)
+        (assignment (position 27:5 27:12)
+          (simple-var-ref (position 27:5 27:6) x (position 27:5 27:6))
+          (literal (position 27:9 27:11) 21))
+        (var-def (position 28:5 28:20)
+          (variable (position 28:5 28:20) n (position 28:9 28:10) (type
+            (value-type (position 28:5 28:8) int)) (expr
+            (type-conversion-expr (position 28:13 28:19)
+              (simple-var-ref (position 28:18 28:19) x (position 28:18 28:19))
+              (user-defined-type (position 28:14 28:17) Int (position 28:14 28:17))))))
+        (expression-stmt (position 29:5 29:19)
+          (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+            (simple-var-ref (position 29:16 29:17) n (position 29:16 29:17)))))))))

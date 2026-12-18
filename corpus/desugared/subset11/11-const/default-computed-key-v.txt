@@ -1,28 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field x
-        (value-type int)
-        (invocation seed ()))
-      (field y
-        (value-type int)
-        (literal 2))))
-  (function seed () (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal {"x":9,"y":2}))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (invocation seed ()))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal 2)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 25:1 28:4) R (position 25:6 25:7)
+    (record-type (position 25:8 28:3)
+      (field (position 26:5 26:20) x
+        (value-type (position 26:5 26:8) int)
+        (invocation (position 26:13 26:19) seed (position 26:13 26:17) ()))
+      (field (position 27:5 27:15) y
+        (value-type (position 27:5 27:8) int)
+        (literal (position 27:13 27:14) 2))))
+  (function (position 21:1 21:43) seed (position 21:19 21:23) () (
+    (return-type-desc (position 21:34 21:37)
+      (value-type (position 21:34 21:37) int)))
+    (expr-function-body (position 21:38 21:43)
+      (literal (position 21:41 21:42) 1)))
+  (function (position 32:1 34:2) main (position 32:17 32:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:24 34:2)
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (literal (position 33:16 33:17) {"x":9,"y":2}))))))
+  (function (position 26:13 26:19) $default$0 (position 26:13 26:19) () ()
+    (block-function-body (position 26:13 26:19)
+      (return (position 26:13 26:19)
+        (invocation (position 26:13 26:19) seed (position 26:13 26:17) ()))))
+  (function (position 27:13 27:14) $default$1 (position 27:13 27:14) () ()
+    (block-function-body (position 27:13 27:14)
+      (return (position 27:13 27:14)
+        (literal (position 27:13 27:14) 2)))))

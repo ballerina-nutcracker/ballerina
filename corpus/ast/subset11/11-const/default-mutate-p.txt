@@ -1,34 +1,35 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Holder
-    (record-type
-      (field m
-        (constrained-type
-          (builtin-ref-type map)
-          (value-type int))
-        (mapping-constructor-expr))))
-  (const A (
-    (user-defined-type Holder)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable inner (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (field-based-access m
-            (simple-var-ref A)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inner))))
-      (assignment
-        (index-based-access
-          (simple-var-ref inner)
-          (literal a))
-        (literal 1))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref inner)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 20:4) Holder (position 18:6 18:12)
+    (record-type (position 18:13 20:3)
+      (field (position 19:5 19:21) m
+        (constrained-type (position 19:5 19:13)
+          (builtin-ref-type (position 19:5 19:13) map)
+          (value-type (position 19:9 19:12) int))
+        (mapping-constructor-expr (position 19:18 19:20)))))
+  (const (position 22:1 22:21) A (position 22:14 22:15) (
+    (user-defined-type (position 22:7 22:13) Holder (position 22:7 22:13))) (
+    (mapping-constructor-expr (position 22:18 22:20))))
+  (function (position 24:1 29:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 29:2)
+      (var-def (position 25:5 25:26)
+        (variable (position 25:5 25:26) inner (position 25:14 25:19) (type
+          (constrained-type (position 25:5 25:13)
+            (builtin-ref-type (position 25:5 25:13) map)
+            (value-type (position 25:9 25:12) int))) (expr
+          (field-based-access (position 25:22 25:25) m (position 25:24 25:25)
+            (simple-var-ref (position 25:22 25:23) A (position 25:22 25:23))))))
+      (expression-stmt (position 26:5 26:23)
+        (invocation (position 26:5 26:22) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (simple-var-ref (position 26:16 26:21) inner (position 26:16 26:21)))))
+      (assignment (position 27:5 27:20)
+        (index-based-access (position 27:5 27:15)
+          (simple-var-ref (position 27:5 27:10) inner (position 27:5 27:10))
+          (literal (position 27:11 27:14) a))
+        (literal (position 27:18 27:19) 1))
+      (expression-stmt (position 28:5 28:23)
+        (invocation (position 28:5 28:22) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:21) inner (position 28:16 28:21))))))))

@@ -1,27 +1,29 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (foreach
-        (var-def
-          (variable i (type
-            (value-type int))))
-        (invocation foo ())
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref i))))))))
-  (function foo () (
-    (array-type
-      (value-type int) dimensions: 1 ([])))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal called foo))))
-      (return
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (function (position 18:1 24:2) main (position 18:17 18:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 18:24 24:2)
+      (foreach (position 19:5 23:6)
+        (var-def (position 19:13 19:18)
+          (variable (position 19:13 19:18) i (position 19:17 19:18) (type
+            (value-type (position 19:13 19:16) int))))
+        (invocation (position 19:22 19:27) foo (position 19:22 19:25) ())
+        (block-stmt (position 19:28 23:6)
+          (expression-stmt (position 20:9 20:23)
+            (invocation (position 20:9 20:22) io (position 20:9 20:11) println (position 20:12 20:19) (
+              (simple-var-ref (position 20:20 20:21) i (position 20:20 20:21)))))))))
+  (function (position 26:1 29:2) foo (position 26:10 26:13) () (
+    (return-type-desc (position 26:24 26:29)
+      (array-type (position 26:24 26:29)
+        (value-type (position 26:24 26:27) int) dimensions: 1 ([]))))
+    (block-function-body (position 26:30 29:2)
+      (expression-stmt (position 27:5 27:30)
+        (invocation (position 27:5 27:29) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (literal (position 27:16 27:28) called foo))))
+      (return (position 28:5 28:22)
+        (list-constructor-expr (position 28:12 28:21)
+          (literal (position 28:13 28:14) 1)
+          (literal (position 28:16 28:17) 2)
+          (literal (position 28:19 28:20) 3))))))

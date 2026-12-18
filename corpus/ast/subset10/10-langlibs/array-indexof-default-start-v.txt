@@ -1,33 +1,34 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable arr (type
-          (array-type
-            (value-type int) dimensions: 1 ([]))) (expr
-          (list-constructor-expr
-            (literal 10)
-            (literal 20)
-            (literal 30)
-            (literal 40)
-            (literal 30)))))
-      (var-def
-        (variable firstDefault (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (invocation indexOf expr:
-            (simple-var-ref arr) (
-            (literal 30))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref firstDefault)
-          (value-type int))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref firstDefault))))) ())
-      (block-stmt))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 25:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 25:2)
+      (var-def (position 20:5 20:38)
+        (variable (position 20:5 20:38) arr (position 20:11 20:14) (type
+          (array-type (position 20:5 20:10)
+            (value-type (position 20:5 20:8) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 20:17 20:37)
+            (literal (position 20:18 20:20) 10)
+            (literal (position 20:22 20:24) 20)
+            (literal (position 20:26 20:28) 30)
+            (literal (position 20:30 20:32) 40)
+            (literal (position 20:34 20:36) 30)))))
+      (var-def (position 21:5 21:41)
+        (variable (position 21:5 21:41) firstDefault (position 21:10 21:22) (type
+          (union-type (position 21:5 21:9)
+            (value-type (position 21:5 21:8) int)
+            (value-type (position 21:8 21:9) null))) (expr
+          (invocation (position 21:25 21:40) indexOf (position 21:29 21:36) expr:
+            (simple-var-ref (position 21:25 21:28) arr (position 21:25 21:28)) (
+            (literal (position 21:37 21:39) 30))))))
+      (if (position 22:5 24:6)
+        (type-test-expr is (position 22:8 22:27)
+          (simple-var-ref (position 22:8 22:20) firstDefault (position 22:8 22:20))
+          (value-type (position 22:24 22:27) int))
+        (block-stmt (position 22:28 24:6)
+          (expression-stmt (position 23:9 23:34)
+            (invocation (position 23:9 23:33) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (simple-var-ref (position 23:20 23:32) firstDefault (position 23:20 23:32)))))) ())
+      (block-stmt (position 22:5 25:2)))))

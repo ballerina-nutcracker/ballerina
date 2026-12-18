@@ -1,8 +1,8 @@
 (init
   (bb0 () ()
-    (panic
-      (error-constructor-expr (
-        (literal init panic))))
+    (panic (position 18:5 18:31)
+      (error-constructor-expr (position 18:11 18:30) (
+        (literal (position 18:17 18:29) init panic))))
   )
 )
 (main

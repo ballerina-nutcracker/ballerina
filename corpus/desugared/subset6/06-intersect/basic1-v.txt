@@ -1,50 +1,51 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition T1
-    (union-type
-      (value-type int)
-      (value-type string)))
-  (type-definition T2
-    (union-type
-      (value-type float)
-      (value-type string)))
-  (type-definition S
-    (intersection-type
-      (user-defined-type T1)
-      (user-defined-type T2)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable s1 (type
-          (user-defined-type S)) (expr
-          (literal Intersect!))))
-      (var-def
-        (variable s2 (type
-          (intersection-type
-            (union-type
-              (value-type int)
-              (value-type string))
-            (union-type
-              (value-type string)
-              (value-type float)))) (expr
-          (simple-var-ref s1))))
-      (var-def
-        (variable s3 (type
-          (intersection-type
-            (union-type
-              (value-type string)
-              (value-type null))
-            (value-type string))) (expr
-          (simple-var-ref s2))))
-      (var-def
-        (variable s4 (type
-          (intersection-type
-            (user-defined-type T1)
-            (union-type
-              (value-type string)
-              (value-type null)))) (expr
-          (simple-var-ref s3))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref s4)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:20) T1 (position 19:6 19:8)
+    (union-type (position 19:9 19:19)
+      (value-type (position 19:9 19:12) int)
+      (value-type (position 19:13 19:19) string)))
+  (type-definition (position 20:1 20:22) T2 (position 20:6 20:8)
+    (union-type (position 20:9 20:21)
+      (value-type (position 20:9 20:14) float)
+      (value-type (position 20:15 20:21) string)))
+  (type-definition (position 21:1 21:14) S (position 21:6 21:7)
+    (intersection-type (position 21:8 21:13)
+      (user-defined-type (position 21:8 21:10) T1 (position 21:8 21:10))
+      (user-defined-type (position 21:11 21:13) T2 (position 21:11 21:13))))
+  (function (position 23:1 29:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 29:2)
+      (var-def (position 24:5 24:25)
+        (variable (position 24:5 24:25) s1 (position 24:7 24:9) (type
+          (user-defined-type (position 24:5 24:6) S (position 24:5 24:6))) (expr
+          (literal (position 24:12 24:24) Intersect!))))
+      (var-def (position 25:5 25:41)
+        (variable (position 25:5 25:41) s2 (position 25:33 25:35) (type
+          (intersection-type (position 25:5 25:32)
+            (union-type (position 25:6 25:16)
+              (value-type (position 25:6 25:9) int)
+              (value-type (position 25:10 25:16) string))
+            (union-type (position 25:19 25:31)
+              (value-type (position 25:19 25:25) string)
+              (value-type (position 25:26 25:31) float)))) (expr
+          (simple-var-ref (position 25:38 25:40) s1 (position 25:38 25:40)))))
+      (var-def (position 26:5 26:28)
+        (variable (position 26:5 26:28) s3 (position 26:20 26:22) (type
+          (intersection-type (position 26:5 26:19)
+            (union-type (position 26:5 26:12)
+              (value-type (position 26:5 26:11) string)
+              (value-type (position 26:11 26:12) null))
+            (value-type (position 26:13 26:19) string))) (expr
+          (simple-var-ref (position 26:25 26:27) s2 (position 26:25 26:27)))))
+      (var-def (position 27:5 27:24)
+        (variable (position 27:5 27:24) s4 (position 27:16 27:18) (type
+          (intersection-type (position 27:5 27:15)
+            (user-defined-type (position 27:5 27:7) T1 (position 27:5 27:7))
+            (union-type (position 27:8 27:15)
+              (value-type (position 27:8 27:14) string)
+              (value-type (position 27:14 27:15) null)))) (expr
+          (simple-var-ref (position 27:21 27:23) s3 (position 27:21 27:23)))))
+      (expression-stmt (position 28:5 28:20)
+        (invocation (position 28:5 28:19) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:18) s4 (position 28:16 28:18))))))))

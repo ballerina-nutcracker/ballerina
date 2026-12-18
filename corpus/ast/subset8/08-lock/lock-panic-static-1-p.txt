@@ -1,18 +1,19 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable counter (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (lock
-        (block-stmt
-          (assignment
-            (simple-var-ref counter)
-            (binary-expr +
-              (simple-var-ref counter)
-              (literal 1)))
-          (panic
-            (error-constructor-expr (
-              (literal boom)))))))))
+  (variable (position 17:1 17:26) counter (position 17:14 17:21) (type
+    (value-type (position 17:10 17:13) int)) (expr
+    (literal (position 17:24 17:25) 0)))
+  (function (position 19:1 24:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 24:2)
+      (lock (position 20:5 23:6)
+        (block-stmt (position 20:10 23:6)
+          (assignment (position 21:9 21:31)
+            (simple-var-ref (position 21:9 21:16) counter (position 21:9 21:16))
+            (binary-expr (position 21:19 21:30) +
+              (simple-var-ref (position 21:19 21:26) counter (position 21:19 21:26))
+              (literal (position 21:29 21:30) 1)))
+          (panic (position 22:9 22:29)
+            (error-constructor-expr (position 22:15 22:28) (
+              (literal (position 22:21 22:27) boom)))))))))

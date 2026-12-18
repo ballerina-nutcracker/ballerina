@@ -21,25 +21,25 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/model"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 // GetCompilationUnit builds the AST of a syntax tree, reporting its syntax errors and substituting bad nodes for
 // the constructs that contain them.
-func GetCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
-	span := cx.StartNamedSpan("AST Build", syntaxTree.FilePath())
+func GetCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, unit *cst.Unit) *ast.BLangCompilationUnit {
+	span := cx.StartNamedSpan("AST Build", unit.FileName())
 	defer span.End()
-	builder := newNodeBuilder(cx, pkgID, st.Node.TextRange)
-	return builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
+	builder := newNodeBuilder(cx, pkgID, unit, false)
+	return builder.transformModulePart(unit.Root())
 }
 
 // GetRecoveredCompilationUnit is GetCompilationUnit with node positions that include surrounding minutiae.
-func GetRecoveredCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, syntaxTree *st.SyntaxTree) *ast.BLangCompilationUnit {
-	span := cx.StartNamedSpan("AST Build (recovered)", syntaxTree.FilePath())
+func GetRecoveredCompilationUnit(cx *context.CompilerContext, pkgID *model.PackageID, unit *cst.Unit) *ast.BLangCompilationUnit {
+	span := cx.StartNamedSpan("AST Build (recovered)", unit.FileName())
 	defer span.End()
-	builder := newNodeBuilder(cx, pkgID, st.Node.TextRangeWithMinutiae)
-	return builder.transformModulePart(syntaxTree.RootNode.(*st.ModulePart))
+	builder := newNodeBuilder(cx, pkgID, unit, true)
+	return builder.transformModulePart(unit.Root())
 }
 
 func ToPackageFromCompilationUnits(cx *context.CompilerContext, compilationUnits []*ast.BLangCompilationUnit) *ast.BLangPackage {

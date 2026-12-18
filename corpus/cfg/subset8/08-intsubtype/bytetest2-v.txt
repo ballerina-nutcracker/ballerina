@@ -1,60 +1,60 @@
 (b
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref n)
-          (value-type byte)))))
+    (expression-stmt (position 38:5 38:27)
+      (invocation (position 38:5 38:26) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (type-test-expr is (position 38:16 38:25)
+          (simple-var-ref (position 38:16 38:17) n (position 38:16 38:17))
+          (value-type (position 38:21 38:25) byte)))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation b (
-        (literal 0))))
-    (expression-stmt
-      (invocation b (
-        (literal 1))))
-    (expression-stmt
-      (invocation b (
-        (literal 254))))
-    (expression-stmt
-      (invocation b (
-        (literal 255))))
-    (expression-stmt
-      (invocation b (
-        (literal 128))))
-    (expression-stmt
-      (invocation b (
-        (literal 127))))
-    (expression-stmt
-      (invocation b (
-        (unary-expr -
-          (literal 1)))))
-    (expression-stmt
-      (invocation b (
-        (literal 256))))
-    (expression-stmt
-      (invocation b (
-        (literal 257))))
-    (expression-stmt
-      (invocation b (
-        (unary-expr -
-          (literal 2)))))
-    (expression-stmt
-      (invocation b (
-        (literal 65536))))
-    (expression-stmt
-      (invocation b (
-        (literal 4294967296))))
-    (expression-stmt
-      (invocation b (
-        (literal <nil>))))
-    (expression-stmt
-      (invocation b (
-        (literal 0))))
-    (expression-stmt
-      (invocation b (
-        (literal 0))))
+    (expression-stmt (position 20:5 20:10)
+      (invocation (position 20:5 20:9) b (position 20:5 20:6) (
+        (literal (position 20:7 20:8) 0))))
+    (expression-stmt (position 21:5 21:10)
+      (invocation (position 21:5 21:9) b (position 21:5 21:6) (
+        (literal (position 21:7 21:8) 1))))
+    (expression-stmt (position 22:5 22:12)
+      (invocation (position 22:5 22:11) b (position 22:5 22:6) (
+        (literal (position 22:7 22:10) 254))))
+    (expression-stmt (position 23:5 23:12)
+      (invocation (position 23:5 23:11) b (position 23:5 23:6) (
+        (literal (position 23:7 23:10) 255))))
+    (expression-stmt (position 24:5 24:12)
+      (invocation (position 24:5 24:11) b (position 24:5 24:6) (
+        (literal (position 24:7 24:10) 128))))
+    (expression-stmt (position 25:5 25:12)
+      (invocation (position 25:5 25:11) b (position 25:5 25:6) (
+        (literal (position 25:7 25:10) 127))))
+    (expression-stmt (position 26:5 26:11)
+      (invocation (position 26:5 26:10) b (position 26:5 26:6) (
+        (unary-expr (position 26:7 26:9) -
+          (literal (position 26:8 26:9) 1)))))
+    (expression-stmt (position 27:5 27:12)
+      (invocation (position 27:5 27:11) b (position 27:5 27:6) (
+        (literal (position 27:7 27:10) 256))))
+    (expression-stmt (position 28:5 28:12)
+      (invocation (position 28:5 28:11) b (position 28:5 28:6) (
+        (literal (position 28:7 28:10) 257))))
+    (expression-stmt (position 29:5 29:11)
+      (invocation (position 29:5 29:10) b (position 29:5 29:6) (
+        (unary-expr (position 29:7 29:9) -
+          (literal (position 29:8 29:9) 2)))))
+    (expression-stmt (position 30:5 30:16)
+      (invocation (position 30:5 30:15) b (position 30:5 30:6) (
+        (literal (position 30:7 30:14) 65536))))
+    (expression-stmt (position 31:5 31:20)
+      (invocation (position 31:5 31:19) b (position 31:5 31:6) (
+        (literal (position 31:7 31:18) 4294967296))))
+    (expression-stmt (position 32:5 32:13)
+      (invocation (position 32:5 32:12) b (position 32:5 32:6) (
+        (literal (position 32:7 32:11) <nil>))))
+    (expression-stmt (position 33:5 33:11)
+      (invocation (position 33:5 33:10) b (position 33:5 33:6) (
+        (literal (position 33:7 33:9) 0))))
+    (expression-stmt (position 34:5 34:11)
+      (invocation (position 34:5 34:10) b (position 34:5 34:6) (
+        (literal (position 34:7 34:9) 0))))
   )
 )

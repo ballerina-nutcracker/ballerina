@@ -1,45 +1,47 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition Config
-    (record-type
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Config (position 19:6 19:12)
+    (record-type (position 19:13 21:3)
       (rest
-        (value-type string))))
-  (function foo (
-    (variable config (type
-      (user-defined-type Config)))) (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref config)
-            (literal name)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref config)
-            (literal age)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref config)
-            (literal city)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref config)
-            (literal country)))))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation foo (
-          (named-arg name
-            (literal Alice))
-          (named-arg age
-            (literal 30))
-          (named-arg city
-            (literal New York))
-          (named-arg country
-            (literal USA))))))))
+        (value-type (position 20:5 20:11) string))))
+  (function (position 23:1 28:2) foo (position 23:10 23:13) (
+    (variable (position 23:14 23:28) config (position 23:22 23:28) (type
+      (user-defined-type (position 23:15 23:21) Config (position 23:15 23:21))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:30 28:2)
+      (expression-stmt (position 24:5 24:32)
+        (invocation (position 24:5 24:31) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (index-based-access (position 24:16 24:30)
+            (simple-var-ref (position 24:16 24:22) config (position 24:16 24:22))
+            (literal (position 24:23 24:29) name)))))
+      (expression-stmt (position 25:5 25:31)
+        (invocation (position 25:5 25:30) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (index-based-access (position 25:16 25:29)
+            (simple-var-ref (position 25:16 25:22) config (position 25:16 25:22))
+            (literal (position 25:23 25:28) age)))))
+      (expression-stmt (position 26:5 26:32)
+        (invocation (position 26:5 26:31) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (index-based-access (position 26:16 26:30)
+            (simple-var-ref (position 26:16 26:22) config (position 26:16 26:22))
+            (literal (position 26:23 26:29) city)))))
+      (expression-stmt (position 27:5 27:35)
+        (invocation (position 27:5 27:34) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (index-based-access (position 27:16 27:33)
+            (simple-var-ref (position 27:16 27:22) config (position 27:16 27:22))
+            (literal (position 27:23 27:32) country)))))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (expression-stmt (position 31:5 31:73)
+        (invocation (position 31:5 31:72) foo (position 31:5 31:8) (
+          (named-arg (position 31:9 31:23) name (position 31:9 31:13)
+            (literal (position 31:16 31:23) Alice))
+          (named-arg (position 31:25 31:35) age (position 31:25 31:28)
+            (literal (position 31:31 31:35) 30))
+          (named-arg (position 31:37 31:54) city (position 31:37 31:41)
+            (literal (position 31:44 31:54) New York))
+          (named-arg (position 31:56 31:71) country (position 31:56 31:63)
+            (literal (position 31:66 31:71) USA))))))))

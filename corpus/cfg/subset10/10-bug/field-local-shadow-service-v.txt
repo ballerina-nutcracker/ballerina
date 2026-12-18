@@ -1,20 +1,20 @@
 (SimpleListener
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation io println (
-          (invocation read expr:
-            (simple-var-ref svc) ()))))
+      (var-def (position 24:9 24:29)
+        (variable (position 24:9 24:29) _ (position 24:13 24:14) (expr
+          (simple-var-ref (position 24:17 24:28) attachPoint (position 24:17 24:28)))))
+      (expression-stmt (position 25:9 25:32)
+        (invocation (position 25:9 25:31) io (position 25:9 25:11) println (position 25:12 25:19) (
+          (invocation (position 25:20 25:30) read (position 25:24 25:28) expr:
+            (simple-var-ref (position 25:20 25:23) svc (position 25:20 25:23)) ()))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 27:57 27:69)
+        (variable (position 27:57 27:69) _ (position 27:61 27:62) (expr
+          (simple-var-ref (position 27:65 27:68) svc (position 27:65 27:68)))))
     )
   )
   (gracefulStop
@@ -32,14 +32,14 @@
 )
 (read
   (bb0 () ()
-    (var-def
-      (variable value (type
-        (value-type int)) (expr
-        (literal 2))))
-    (return
-      (binary-expr +
-        (simple-var-ref value)
-        (field-based-access value
-          (simple-var-ref self))))
+    (var-def (position 39:9 39:23)
+      (variable (position 39:9 39:23) value (position 39:13 39:18) (type
+        (value-type (position 39:9 39:12) int)) (expr
+        (literal (position 39:21 39:22) 2))))
+    (return (position 40:9 40:35)
+      (binary-expr (position 40:16 40:34) +
+        (simple-var-ref (position 40:16 40:21) value (position 40:16 40:21))
+        (field-based-access (position 40:24 40:34) value (position 40:29 40:34)
+          (simple-var-ref (position 40:24 40:28) self (position 40:24 40:28)))))
   )
 )

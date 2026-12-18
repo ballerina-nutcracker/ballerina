@@ -1,21 +1,21 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable v (type
-        (union-type
-          (user-defined-type Info)
-          (value-type null))) (expr
-        (annot-access-expr info
-          (simple-var-ref T)))))
-    (type-test-expr is
-      (simple-var-ref v)
-      (user-defined-type Info))
+    (var-def (position 34:5 34:23)
+      (variable (position 34:5 34:23) v (position 34:11 34:12) (type
+        (union-type (position 34:5 34:10)
+          (user-defined-type (position 34:5 34:9) Info (position 34:5 34:9))
+          (value-type (position 34:9 34:10) null))) (expr
+        (annot-access-expr (position 34:15 34:22) info (position 34:18 34:22)
+          (simple-var-ref (position 34:15 34:16) T (position 34:15 34:16))))))
+    (type-test-expr is (position 35:8 35:17)
+      (simple-var-ref (position 35:8 35:9) v (position 35:8 35:9))
+      (user-defined-type (position 35:13 35:17) Info (position 35:13 35:17)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access value
-          (simple-var-ref v)))))
+    (expression-stmt (position 36:9 36:29)
+      (invocation (position 36:9 36:28) io (position 36:9 36:11) println (position 36:12 36:19) (
+        (field-based-access (position 36:20 36:27) value (position 36:22 36:27)
+          (simple-var-ref (position 36:20 36:21) v (position 36:20 36:21))))))
   )
   (bb2 (bb1 bb0) ())
 )

@@ -1,24 +1,25 @@
 (isNil
   (bb0 () ()
-    (return
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type null)))
+    (return (position 24:5 24:20)
+      (type-test-expr is (position 24:12 24:19)
+        (simple-var-ref (position 24:12 24:13) v (position 24:12 24:13))
+        (value-type (position 24:17 24:19) null)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type Rec)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal s)
-            (literal <nil>))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation isNil (
-          (field-based-access s
-            (simple-var-ref r)))))))
+    (var-def (position 28:5 28:21)
+      (variable (position 28:5 28:21) r (position 28:9 28:10) (type
+        (user-defined-type (position 28:5 28:8) Rec (position 28:5 28:8))) (expr
+        (mapping-constructor-expr (position 28:13 28:20)
+          (key-value (position 28:14 28:19)
+            (key (position 28:14 28:15)
+              (literal (position 28:14 28:15) s))
+            (literal (position 28:17 28:19) <nil>))))))
+    (expression-stmt (position 29:5 29:28)
+      (invocation (position 29:5 29:27) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:26) isNil (position 29:16 29:21) (
+          (field-based-access (position 29:22 29:25) s (position 29:24 29:25)
+            (simple-var-ref (position 29:22 29:23) r (position 29:22 29:23))))))))
   )
 )

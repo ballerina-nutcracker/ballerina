@@ -27,25 +27,18 @@ package main
 import (
 	"fmt"
 	"io/fs"
-	"iter"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/context"
+	"github.com/ballerina-nutcracker/ballerina/cst"
 	"github.com/ballerina-nutcracker/ballerina/parser"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/st"
 )
 
 var skipDirs = map[string]bool{"tests": true, "build": true, "target": true}
-
-// items works around NodeList's pointer-receiver Iterator, which cannot be
-// called on the non-addressable values accessor methods return.
-func items[T st.Node](list st.NodeList[T]) iter.Seq[T] {
-	return list.Iterator()
-}
 
 type symbol struct {
 	kind string
@@ -53,10 +46,10 @@ type symbol struct {
 	body []string
 }
 
-// extractor holds the current file's source so node source text can be
-// recovered by TextRange slicing (ToSourceCode is not implemented on all
-// facade node types).
+// extractor holds the current file's syntax tree and source, so node source text can be recovered
+// by TextRange slicing.
 type extractor struct {
+	u   *cst.Unit
 	src string
 }
 
@@ -116,22 +109,17 @@ func extractFile(env *context.CompilerEnvironment, path string) ([]symbol, bool)
 		return nil, false
 	}
 	cx := context.NewCompilerContext(env)
-	syntaxTree, err := parser.GetSyntaxTree(cx, path, string(content))
-	if err != nil || syntaxTree == nil {
+	unit, err := parser.GetSyntaxTree(cx, path, string(content))
+	if err != nil || unit == nil {
 		fmt.Fprintf(os.Stderr, "warning: %s: parse failed: %v\n", path, err)
-		return nil, false
-	}
-	mp, ok := syntaxTree.RootNode.(*st.ModulePart)
-	if !ok {
-		fmt.Fprintf(os.Stderr, "warning: %s: no module part\n", path)
 		return nil, false
 	}
 	if cx.HasErrors() {
 		fmt.Fprintf(os.Stderr, "warning: %s: has syntax diagnostics; extraction may be incomplete\n", path)
 	}
-	ex := &extractor{src: string(content)}
+	ex := &extractor{u: unit, src: string(content)}
 	var syms []symbol
-	for m := range items(mp.Members()) {
+	for m := range unit.Elements(cst.GetModulePartMembers(unit, unit.Root())) {
 		if s, found := ex.member(m); found {
 			syms = append(syms, s)
 		}
@@ -139,60 +127,60 @@ func extractFile(env *context.CompilerEnvironment, path string) ([]symbol, bool)
 	return syms, !cx.HasErrors()
 }
 
-func (ex *extractor) text(n st.Node) string {
-	if n == nil {
+func (ex *extractor) text(n cst.Node) string {
+	if !n.IsPresent() {
 		return ""
 	}
-	r := n.TextRange()
+	r := ex.u.TextRange(n)
 	if r.StartOffset < 0 || r.EndOffset > len(ex.src) || r.StartOffset > r.EndOffset {
 		return ""
 	}
 	return norm(ex.src[r.StartOffset:r.EndOffset])
 }
 
-func (ex *extractor) member(m st.Node) (symbol, bool) {
-	switch d := m.(type) {
-	case *st.FunctionDefinition:
-		quals := qualTexts(d.QualifierList())
+func (ex *extractor) member(m cst.Node) (symbol, bool) {
+	switch d := m; cst.TypeOf(d.Kind()) {
+	case cst.TypeFunctionDefinition:
+		quals := ex.qualTexts(cst.GetFunctionDefinitionQualifierList(ex.u, d))
 		if !contains(quals, "public") {
 			return symbol{}, false
 		}
-		name := d.FunctionName().Text()
-		return symbol{"function", name, []string{ex.fnLine(quals, name, ex.resourcePath(d.RelativeResourcePath()), d.FunctionSignature())}}, true
-	case *st.TypeDefinitionNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+		name := ex.u.Text(cst.GetFunctionDefinitionFunctionName(ex.u, d))
+		return symbol{"function", name, []string{ex.fnLine(quals, name, ex.resourcePath(cst.GetFunctionDefinitionRelativeResourcePath(ex.u, d)), cst.GetFunctionDefinitionFunctionSignature(ex.u, d))}}, true
+	case cst.TypeTypeDefinitionNode:
+		if !isPublicToken(cst.GetTypeDefinitionVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.TypeName().Text()
-		return symbol{"type", name, ex.typeBody(name, d.TypeDescriptor())}, true
-	case *st.ClassDefinitionNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+		name := ex.u.Text(cst.GetTypeDefinitionTypeName(ex.u, d))
+		return symbol{"type", name, ex.typeBody(name, cst.GetTypeDefinitionTypeDescriptor(ex.u, d))}, true
+	case cst.TypeClassDefinitionNode:
+		if !isPublicToken(cst.GetClassDefinitionVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.ClassName().Text()
-		header := strings.Join(append(qualTexts(d.ClassTypeQualifiers()), "class", name), " ")
-		return symbol{"class", name, append([]string{header}, ex.objectMemberLines(d.Members())...)}, true
-	case *st.ConstantDeclarationNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+		name := ex.u.Text(cst.GetClassDefinitionClassName(ex.u, d))
+		header := strings.Join(append(ex.qualTexts(cst.GetClassDefinitionClassTypeQualifiers(ex.u, d)), "class", name), " ")
+		return symbol{"class", name, append([]string{header}, ex.objectMemberLines(cst.GetClassDefinitionMembers(ex.u, d))...)}, true
+	case cst.TypeConstantDeclarationNode:
+		if !isPublicToken(cst.GetConstantDeclarationVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.VariableName().Text()
+		name := ex.u.Text(cst.GetConstantDeclarationVariableName(ex.u, d))
 		line := "const"
-		if td := d.TypeDescriptor(); td != nil {
+		if td := cst.GetConstantDeclarationTypeDescriptor(ex.u, d); td.IsPresent() {
 			line += " " + ex.text(td)
 		}
-		line += " " + name + " = " + ex.text(d.Initializer())
+		line += " " + name + " = " + ex.text(cst.GetConstantDeclarationInitializer(ex.u, d))
 		return symbol{"const", name, []string{line}}, true
-	case *st.EnumDeclarationNode:
-		if !isPublicToken(d.Qualifier()) {
+	case cst.TypeEnumDeclarationNode:
+		if !isPublicToken(cst.GetEnumDeclarationQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.Identifier().Text()
+		name := ex.u.Text(cst.GetEnumDeclarationIdentifier(ex.u, d))
 		var members []string
-		for em := range items(d.EnumMemberList()) {
-			if e, ok := em.(*st.EnumMemberNode); ok {
-				line := "member " + e.Identifier().Text()
-				if expr := e.ConstExprNode(); expr != nil {
+		for em := range ex.u.Elements(cst.GetEnumDeclarationEnumMemberList(ex.u, d)) {
+			if e, ok := em, cst.TypeOf(em.Kind()) == cst.TypeEnumMemberNode; ok {
+				line := "member " + ex.u.Text(cst.GetEnumMemberIdentifier(ex.u, e))
+				if expr := cst.GetEnumMemberConstExprNode(ex.u, e); expr.IsPresent() {
 					line += " = " + ex.text(expr)
 				}
 				members = append(members, line)
@@ -200,21 +188,21 @@ func (ex *extractor) member(m st.Node) (symbol, bool) {
 		}
 		sort.Strings(members)
 		return symbol{"enum", name, append([]string{"enum " + name}, members...)}, true
-	case *st.AnnotationDeclarationNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+	case cst.TypeAnnotationDeclarationNode:
+		if !isPublicToken(cst.GetAnnotationDeclarationVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.AnnotationTag().Text()
+		name := ex.u.Text(cst.GetAnnotationDeclarationAnnotationTag(ex.u, d))
 		line := "annotation"
-		if d.ConstKeyword() != nil {
+		if cst.GetAnnotationDeclarationConstKeyword(ex.u, d).IsPresent() {
 			line += " const"
 		}
-		if td := d.TypeDescriptor(); td != nil {
+		if td := cst.GetAnnotationDeclarationTypeDescriptor(ex.u, d); td.IsPresent() {
 			line += " " + ex.text(td)
 		}
 		line += " " + name
 		var points []string
-		for ap := range items(d.AttachPoints()) {
+		for ap := range ex.u.Elements(cst.GetAnnotationDeclarationAttachPoints(ex.u, d)) {
 			points = append(points, ex.text(ap))
 		}
 		if len(points) > 0 {
@@ -222,103 +210,103 @@ func (ex *extractor) member(m st.Node) (symbol, bool) {
 			line += " on " + strings.Join(points, ", ")
 		}
 		return symbol{"annotation", name, []string{line}}, true
-	case *st.ListenerDeclarationNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+	case cst.TypeListenerDeclarationNode:
+		if !isPublicToken(cst.GetListenerDeclarationVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		name := d.VariableName().Text()
-		return symbol{"listener", name, []string{"listener " + ex.text(d.TypeDescriptor()) + " " + name}}, true
-	case *st.ModuleVariableDeclarationNode:
-		if !isPublicToken(d.VisibilityQualifier()) {
+		name := ex.u.Text(cst.GetListenerDeclarationVariableName(ex.u, d))
+		return symbol{"listener", name, []string{"listener " + ex.text(cst.GetListenerDeclarationTypeDescriptor(ex.u, d)) + " " + name}}, true
+	case cst.TypeModuleVariableDeclarationNode:
+		if !isPublicToken(cst.GetModuleVariableDeclarationVisibilityQualifier(ex.u, d)) {
 			return symbol{}, false
 		}
-		binding := ex.text(d.TypedBindingPattern())
-		quals := qualTexts(d.Qualifiers())
+		binding := ex.text(cst.GetModuleVariableDeclarationTypedBindingPattern(ex.u, d))
+		quals := ex.qualTexts(cst.GetModuleVariableDeclarationQualifiers(ex.u, d))
 		line := strings.Join(append(quals, "var", binding), " ")
 		return symbol{"var", binding, []string{line}}, true
 	}
 	return symbol{}, false
 }
 
-func (ex *extractor) typeBody(name string, descriptor st.Node) []string {
-	switch td := descriptor.(type) {
-	case *st.RecordTypeDescriptorNode:
+func (ex *extractor) typeBody(name string, descriptor cst.Node) []string {
+	switch td := descriptor; cst.TypeOf(td.Kind()) {
+	case cst.TypeRecordTypeDescriptorNode:
 		openness := "open"
-		if td.BodyStartDelimiter().Text() == "{|" {
+		if ex.u.Text(cst.GetRecordTypeDescriptorBodyStartDelimiter(ex.u, td)) == "{|" {
 			openness = "closed"
 		}
 		lines := []string{"type " + name + " record (" + openness + ")"}
 		var fields []string
-		for f := range items(td.Fields()) {
+		for f := range ex.u.Elements(cst.GetRecordTypeDescriptorFields(ex.u, td)) {
 			fields = append(fields, ex.recordFieldLine(f))
 		}
-		if rest := td.RecordRestDescriptor(); rest != nil {
-			fields = append(fields, "rest "+ex.text(rest.TypeName()))
+		if rest := cst.GetRecordTypeDescriptorRecordRestDescriptor(ex.u, td); rest.IsPresent() {
+			fields = append(fields, "rest "+ex.text(cst.GetRecordRestDescriptorTypeName(ex.u, rest)))
 		}
 		sort.Strings(fields)
 		return append(lines, fields...)
-	case *st.ObjectTypeDescriptorNode:
-		header := strings.Join(append(qualTexts(td.ObjectTypeQualifiers()), "object"), " ")
-		return append([]string{"type " + name + " " + header}, ex.objectMemberLines(td.Members())...)
+	case cst.TypeObjectTypeDescriptorNode:
+		header := strings.Join(append(ex.qualTexts(cst.GetObjectTypeDescriptorObjectTypeQualifiers(ex.u, td)), "object"), " ")
+		return append([]string{"type " + name + " " + header}, ex.objectMemberLines(cst.GetObjectTypeDescriptorMembers(ex.u, td))...)
 	default:
 		return []string{"type " + name + " = " + ex.text(descriptor)}
 	}
 }
 
-func (ex *extractor) recordFieldLine(f st.Node) string {
-	switch fd := f.(type) {
-	case *st.RecordFieldNode:
-		line := "field " + fd.FieldName().Text() + " " + ex.text(fd.TypeName())
-		if fd.ReadonlyKeyword() != nil {
+func (ex *extractor) recordFieldLine(f cst.Node) string {
+	switch fd := f; cst.TypeOf(fd.Kind()) {
+	case cst.TypeRecordFieldNode:
+		line := "field " + ex.u.Text(cst.GetRecordFieldFieldName(ex.u, fd)) + " " + ex.text(cst.GetRecordFieldTypeName(ex.u, fd))
+		if cst.GetRecordFieldReadonlyKeyword(ex.u, fd).IsPresent() {
 			line += " readonly"
 		}
-		if fd.QuestionMarkToken() != nil {
+		if cst.GetRecordFieldQuestionMarkToken(ex.u, fd).IsPresent() {
 			line += " optional"
 		}
 		return line
-	case *st.RecordFieldWithDefaultValueNode:
-		line := "field " + fd.FieldName().Text() + " " + ex.text(fd.TypeName())
-		if fd.ReadonlyKeyword() != nil {
+	case cst.TypeRecordFieldWithDefaultValueNode:
+		line := "field " + ex.u.Text(cst.GetRecordFieldWithDefaultValueFieldName(ex.u, fd)) + " " + ex.text(cst.GetRecordFieldWithDefaultValueTypeName(ex.u, fd))
+		if cst.GetRecordFieldWithDefaultValueReadonlyKeyword(ex.u, fd).IsPresent() {
 			line += " readonly"
 		}
-		return line + " = " + ex.text(fd.Expression())
-	case *st.TypeReferenceNode:
-		return "include *" + ex.text(fd.TypeName())
+		return line + " = " + ex.text(cst.GetRecordFieldWithDefaultValueExpression(ex.u, fd))
+	case cst.TypeTypeReferenceNode:
+		return "include *" + ex.text(cst.GetTypeReferenceTypeName(ex.u, fd))
 	default:
 		return "field? " + ex.text(f)
 	}
 }
 
-func (ex *extractor) objectMemberLines(members st.NodeList[st.Node]) []string {
+func (ex *extractor) objectMemberLines(members cst.Node) []string {
 	var lines []string
-	for m := range members.Iterator() {
-		switch md := m.(type) {
-		case *st.ObjectFieldNode:
-			if !isPublicToken(md.VisibilityQualifier()) {
+	for m := range ex.u.Elements(members) {
+		switch md := m; cst.TypeOf(md.Kind()) {
+		case cst.TypeObjectFieldNode:
+			if !isPublicToken(cst.GetObjectFieldVisibilityQualifier(ex.u, md)) {
 				continue
 			}
-			line := "field " + md.FieldName().Text() + " " + ex.text(md.TypeName())
-			if extra := qualTexts(md.QualifierList()); len(extra) > 0 {
+			line := "field " + ex.u.Text(cst.GetObjectFieldFieldName(ex.u, md)) + " " + ex.text(cst.GetObjectFieldTypeName(ex.u, md))
+			if extra := ex.qualTexts(cst.GetObjectFieldQualifierList(ex.u, md)); len(extra) > 0 {
 				line += " " + strings.Join(extra, " ")
 			}
-			if expr := md.Expression(); expr != nil {
+			if expr := cst.GetObjectFieldExpression(ex.u, md); expr.IsPresent() {
 				line += " = " + ex.text(expr)
 			}
 			lines = append(lines, line)
-		case *st.FunctionDefinition:
-			quals := qualTexts(md.QualifierList())
-			if !callerVisibleMethod(quals, md.FunctionName().Text()) {
+		case cst.TypeFunctionDefinition:
+			quals := ex.qualTexts(cst.GetFunctionDefinitionQualifierList(ex.u, md))
+			if !callerVisibleMethod(quals, ex.u.Text(cst.GetFunctionDefinitionFunctionName(ex.u, md))) {
 				continue
 			}
-			lines = append(lines, "method "+ex.fnLine(quals, md.FunctionName().Text(), ex.resourcePath(md.RelativeResourcePath()), md.FunctionSignature()))
-		case *st.MethodDeclarationNode:
-			quals := qualTexts(md.QualifierList())
-			if !callerVisibleMethod(quals, md.MethodName().Text()) {
+			lines = append(lines, "method "+ex.fnLine(quals, ex.u.Text(cst.GetFunctionDefinitionFunctionName(ex.u, md)), ex.resourcePath(cst.GetFunctionDefinitionRelativeResourcePath(ex.u, md)), cst.GetFunctionDefinitionFunctionSignature(ex.u, md)))
+		case cst.TypeMethodDeclarationNode:
+			quals := ex.qualTexts(cst.GetMethodDeclarationQualifierList(ex.u, md))
+			if !callerVisibleMethod(quals, ex.u.Text(cst.GetMethodDeclarationMethodName(ex.u, md))) {
 				continue
 			}
-			lines = append(lines, "method "+ex.fnLine(quals, md.MethodName().Text(), ex.resourcePath(md.RelativeResourcePath()), md.MethodSignature()))
-		case *st.TypeReferenceNode:
-			lines = append(lines, "include *"+ex.text(md.TypeName()))
+			lines = append(lines, "method "+ex.fnLine(quals, ex.u.Text(cst.GetMethodDeclarationMethodName(ex.u, md)), ex.resourcePath(cst.GetMethodDeclarationRelativeResourcePath(ex.u, md)), cst.GetMethodDeclarationMethodSignature(ex.u, md)))
+		case cst.TypeTypeReferenceNode:
+			lines = append(lines, "include *"+ex.text(cst.GetTypeReferenceTypeName(ex.u, md)))
 		}
 	}
 	sort.Strings(lines)
@@ -332,9 +320,9 @@ func callerVisibleMethod(quals []string, name string) bool {
 	return contains(quals, "public") || contains(quals, "remote") || contains(quals, "resource") || name == "init"
 }
 
-func (ex *extractor) fnLine(quals []string, name string, resPath string, sig *st.FunctionSignatureNode) string {
+func (ex *extractor) fnLine(quals []string, name string, resPath string, sig cst.Node) string {
 	var params []string
-	for p := range items(sig.Parameters()) {
+	for p := range ex.u.Separated(cst.GetFunctionSignatureParameters(ex.u, sig)) {
 		params = append(params, ex.paramString(p))
 	}
 	line := strings.Join(append(quals, "function", name), " ")
@@ -342,51 +330,51 @@ func (ex *extractor) fnLine(quals []string, name string, resPath string, sig *st
 		line += " " + resPath
 	}
 	line += "(" + strings.Join(params, ", ") + ")"
-	if ret := sig.ReturnTypeDesc(); ret != nil {
-		line += " returns " + ex.text(ret.Type())
+	if ret := cst.GetFunctionSignatureReturnTypeDesc(ex.u, sig); ret.IsPresent() {
+		line += " returns " + ex.text(cst.GetReturnTypeDescriptorType(ex.u, ret))
 	}
 	return line
 }
 
-func (ex *extractor) paramString(p st.ParameterNode) string {
-	switch pd := p.(type) {
-	case *st.RequiredParameterNode:
-		return ex.text(pd.TypeName()) + " " + tokenText(pd.ParamName())
-	case *st.DefaultableParameterNode:
-		return ex.text(pd.TypeName()) + " " + tokenText(pd.ParamName()) + " = " + ex.text(pd.Expression())
-	case *st.RestParameterNode:
-		return ex.text(pd.TypeName()) + "... " + tokenText(pd.ParamName())
+func (ex *extractor) paramString(p cst.Node) string {
+	switch pd := p; cst.TypeOf(pd.Kind()) {
+	case cst.TypeRequiredParameterNode:
+		return ex.text(cst.GetRequiredParameterTypeName(ex.u, pd)) + " " + ex.tokenText(cst.GetRequiredParameterParamName(ex.u, pd))
+	case cst.TypeDefaultableParameterNode:
+		return ex.text(cst.GetDefaultableParameterTypeName(ex.u, pd)) + " " + ex.tokenText(cst.GetDefaultableParameterParamName(ex.u, pd)) + " = " + ex.text(cst.GetDefaultableParameterExpression(ex.u, pd))
+	case cst.TypeRestParameterNode:
+		return ex.text(cst.GetRestParameterTypeName(ex.u, pd)) + "... " + ex.tokenText(cst.GetRestParameterParamName(ex.u, pd))
 	default:
 		return ex.text(p)
 	}
 }
 
-func (ex *extractor) resourcePath(path st.NodeList[st.Node]) string {
+func (ex *extractor) resourcePath(path cst.Node) string {
 	var parts []string
-	for p := range path.Iterator() {
+	for p := range ex.u.Elements(path) {
 		parts = append(parts, ex.text(p))
 	}
 	return strings.Join(parts, "")
 }
 
-func qualTexts(quals st.NodeList[st.Token]) []string {
+func (ex *extractor) qualTexts(quals cst.Node) []string {
 	var out []string
-	for q := range quals.Iterator() {
-		out = append(out, q.Text())
+	for q := range ex.u.Elements(quals) {
+		out = append(out, ex.u.Text(q))
 	}
 	sort.Strings(out)
 	return out
 }
 
-func isPublicToken(t st.Token) bool {
-	return t != nil && t.Kind() == st.PUBLIC_KEYWORD
+func isPublicToken(t cst.Node) bool {
+	return t.IsPresent() && t.Kind() == cst.PUBLIC_KEYWORD
 }
 
-func tokenText(t st.Token) string {
-	if t == nil {
+func (ex *extractor) tokenText(t cst.Node) string {
+	if !t.IsPresent() {
 		return ""
 	}
-	return t.Text()
+	return ex.u.Text(t)
 }
 
 func contains(list []string, s string) bool {

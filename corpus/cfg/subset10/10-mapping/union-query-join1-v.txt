@@ -1,83 +1,93 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable people (type
-        (array-type
-          (user-defined-type Person) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 2))
-            (key-value
-              (literal name)
-              (literal Ranjan)))
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 1))
-            (key-value
-              (literal name)
-              (literal Alex)))))))
-    (var-def
-      (variable departments (type
-        (array-type
-          (user-defined-type Department) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 1))
-            (key-value
-              (literal name)
-              (literal HR)))
-          (mapping-constructor-expr
-            (key-value
-              (literal id)
-              (literal 2))
-            (key-value
-              (literal name)
-              (literal Ops)))))))
-    (var-def
-      (variable r (type
-        (union-type
-          (user-defined-type A)
-          (user-defined-type B))) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal v)
-            (query-expr
-              (from-clause
-                (var-def
-                  (variable person))
-                (simple-var-ref people))
-              (join-clause
-                (var-def
-                  (variable dept))
-                (simple-var-ref departments)
-                (on-clause
-                  (field-based-access id
-                    (simple-var-ref person))
-                  (field-based-access id
-                    (simple-var-ref dept))))
-              (select-clause
-                (binary-expr +
-                  (binary-expr +
-                    (field-based-access name
-                      (simple-var-ref person))
-                    (literal :))
-                  (field-based-access name
-                    (simple-var-ref dept))))))
-          (key-value
-            (literal m)
-            (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref r)
-          (user-defined-type A)))))
+    (var-def (position 39:5 39:72)
+      (variable (position 39:5 39:72) people (position 39:14 39:20) (type
+        (array-type (position 39:5 39:13)
+          (user-defined-type (position 39:5 39:11) Person (position 39:5 39:11)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 39:23 39:71)
+          (mapping-constructor-expr (position 39:24 39:47)
+            (key-value (position 39:25 39:30)
+              (key (position 39:25 39:27)
+                (literal (position 39:25 39:27) id))
+              (literal (position 39:29 39:30) 2))
+            (key-value (position 39:32 39:46)
+              (key (position 39:32 39:36)
+                (literal (position 39:32 39:36) name))
+              (literal (position 39:38 39:46) Ranjan)))
+          (mapping-constructor-expr (position 39:49 39:70)
+            (key-value (position 39:50 39:55)
+              (key (position 39:50 39:52)
+                (literal (position 39:50 39:52) id))
+              (literal (position 39:54 39:55) 1))
+            (key-value (position 39:57 39:69)
+              (key (position 39:57 39:61)
+                (literal (position 39:57 39:61) name))
+              (literal (position 39:63 39:69) Alex)))))))
+    (var-def (position 40:5 40:76)
+      (variable (position 40:5 40:76) departments (position 40:18 40:29) (type
+        (array-type (position 40:5 40:17)
+          (user-defined-type (position 40:5 40:15) Department (position 40:5 40:15)) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 40:32 40:75)
+          (mapping-constructor-expr (position 40:33 40:52)
+            (key-value (position 40:34 40:39)
+              (key (position 40:34 40:36)
+                (literal (position 40:34 40:36) id))
+              (literal (position 40:38 40:39) 1))
+            (key-value (position 40:41 40:51)
+              (key (position 40:41 40:45)
+                (literal (position 40:41 40:45) name))
+              (literal (position 40:47 40:51) HR)))
+          (mapping-constructor-expr (position 40:54 40:74)
+            (key-value (position 40:55 40:60)
+              (key (position 40:55 40:57)
+                (literal (position 40:55 40:57) id))
+              (literal (position 40:59 40:60) 2))
+            (key-value (position 40:62 40:73)
+              (key (position 40:62 40:66)
+                (literal (position 40:62 40:66) name))
+              (literal (position 40:68 40:73) Ops)))))))
+    (var-def (position 41:5 47:7)
+      (variable (position 41:5 47:7) r (position 41:9 41:10) (type
+        (union-type (position 41:5 41:8)
+          (user-defined-type (position 41:5 41:6) A (position 41:5 41:6))
+          (user-defined-type (position 41:7 41:8) B (position 41:7 41:8)))) (expr
+        (mapping-constructor-expr (position 41:13 47:6)
+          (key-value (position 42:9 45:49)
+            (key (position 42:9 42:10)
+              (literal (position 42:9 42:10) v))
+            (query-expr (position 42:12 45:49)
+              (from-clause (position 42:12 42:37)
+                (var-def (position 42:17 42:27)
+                  (variable (position 42:17 42:27) person (position 42:21 42:27)))
+                (simple-var-ref (position 42:31 42:37) people (position 42:31 42:37)))
+              (join-clause (position 43:13 44:40)
+                (var-def (position 43:18 43:26)
+                  (variable (position 43:18 43:26) dept (position 43:22 43:26)))
+                (simple-var-ref (position 43:30 43:41) departments (position 43:30 43:41))
+                (on-clause (position 44:13 44:40)
+                  (field-based-access (position 44:16 44:25) id (position 44:23 44:25)
+                    (simple-var-ref (position 44:16 44:22) person (position 44:16 44:22)))
+                  (field-based-access (position 44:33 44:40) id (position 44:38 44:40)
+                    (simple-var-ref (position 44:33 44:37) dept (position 44:33 44:37)))))
+              (select-clause (position 45:13 45:49)
+                (binary-expr (position 45:20 45:49) +
+                  (binary-expr (position 45:20 45:37) +
+                    (field-based-access (position 45:20 45:31) name (position 45:27 45:31)
+                      (simple-var-ref (position 45:20 45:26) person (position 45:20 45:26)))
+                    (literal (position 45:34 45:37) :))
+                  (field-based-access (position 45:40 45:49) name (position 45:45 45:49)
+                    (simple-var-ref (position 45:40 45:44) dept (position 45:40 45:44)))))))
+          (key-value (position 46:9 46:13)
+            (key (position 46:9 46:10)
+              (literal (position 46:9 46:10) m))
+            (literal (position 46:12 46:13) 1))))))
+    (expression-stmt (position 48:5 48:19)
+      (invocation (position 48:5 48:18) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (simple-var-ref (position 48:16 48:17) r (position 48:16 48:17)))))
+    (expression-stmt (position 49:5 49:24)
+      (invocation (position 49:5 49:23) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (type-test-expr is (position 49:16 49:22)
+          (simple-var-ref (position 49:16 49:17) r (position 49:16 49:17))
+          (user-defined-type (position 49:21 49:22) A (position 49:21 49:22))))))
   )
 )

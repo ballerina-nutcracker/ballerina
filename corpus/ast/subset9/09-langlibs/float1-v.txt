@@ -1,454 +1,455 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (import-package ballerina lang float (as floats))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation floats isFinite (
-            (literal 1.0))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation float isFinite (
-            (literal 1.0))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats isInfinite (
-            (simple-var-ref floats Infinity))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats isNaN (
-            (simple-var-ref floats NaN))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats sum ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats sum (
-            (literal 1.5)
-            (literal 2.25)
-            (unary-expr -
-              (literal 0.75)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats max ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats max (
-            (literal 1.5)
-            (literal 2.25)
-            (unary-expr -
-              (literal 0.75)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats min ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats min (
-            (literal 1.5)
-            (literal 2.25)
-            (unary-expr -
-              (literal 0.75)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation abs expr:
-            (group-expr
-              (unary-expr -
-                (literal 1.25))) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation isNaN expr:
-            (invocation round expr:
-              (simple-var-ref floats NaN) ()) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (simple-var-ref floats Infinity) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 2.5)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 3.5)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 4.55555)) (
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 1.2345)) (
-            (literal 400))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 1.2345)) (
-            (unary-expr -
-              (literal 400)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (unary-expr -
-                (literal 1.2345))) (
-            (unary-expr -
-              (literal 309)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 1.79e308)) (
-            (unary-expr -
-              (literal 1)))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation round expr:
-            (group-expr
-              (literal 1.79e308)) (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floor expr:
-            (group-expr
-              (unary-expr -
-                (literal 1.2))) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation ceiling expr:
-            (group-expr
-              (unary-expr -
-                (literal 1.2))) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sqrt expr:
-            (group-expr
-              (literal 4.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation cbrt expr:
-            (group-expr
-              (literal 0.125)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation pow expr:
-            (group-expr
-              (literal 2.0)) (
-            (literal 3.0))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation log expr:
-            (group-expr
-              (literal 1.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation log10 expr:
-            (group-expr
-              (literal 10.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation exp expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sin expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation cos expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation tan expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation acos expr:
-            (group-expr
-              (literal 1.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation atan expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation asin expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation floats atan2 (
-            (literal 0.0)
-            (literal 1.0))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation sinh expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation cosh expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation tanh expr:
-            (group-expr
-              (literal 0.0)) ()))))
-      (var-def
-        (variable parsed (type
-          (union-type
-            (value-type float)
-            (error-type))) (expr
-          (invocation floats fromString (
-            (literal +12.5))))))
-      (if
-        (type-test-expr is
-          (simple-var-ref parsed)
-          (value-type float))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (simple-var-ref parsed))))) ())
-      (block-stmt
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal 0x1p0)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal 1_000.0)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal Inf)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal inf)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal Infinity)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal 1.)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal 1f)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromString (
-                (literal bad)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toHexString expr:
-              (group-expr
-                (unary-expr -
-                  (literal 10.2453))) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toHexString expr:
-              (simple-var-ref floats Infinity) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toHexString expr:
-              (group-expr
-                (literal 1.0)) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toHexString expr:
-              (group-expr
-                (literal 0.5)) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation floats fromHexString (
-              (literal 0x1.0a3d70a3d70a4p4))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation floats fromHexString (
-              (literal 0x1.0))))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromHexString (
-                (literal 0x1.)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromHexString (
-                (literal 0x1)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromHexString (
-                (literal 12.5)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (type-test-expr is
-              (invocation floats fromHexString (
-                (literal 0x1J)))
-              (error-type)))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toBitsInt expr:
-              (group-expr
-                (literal 4.16)) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation floats fromBitsInt (
-              (literal 4))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation isNaN expr:
-              (invocation floats fromBitsInt (
-                (literal 9221120237041090561))) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toBitsInt expr:
-              (invocation floats fromBitsInt (
-                (literal 9221120237041090561))) ()))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (group-expr
-                (literal 12.456)) (
-              (literal 2))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (group-expr
-                (literal 12.456)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (group-expr
-                (literal 1.0)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (group-expr
-                (literal 1e7)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (group-expr
-                (literal 1e20)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toFixedString expr:
-              (simple-var-ref floats Infinity) (
-              (literal 2))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 12.456)) (
-              (literal 2))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 12.456)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 1.0)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 10.0)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 100.0)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 1000000.0)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 1e7)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (simple-var-ref floats NaN) (
-              (literal 2))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 1.0)) (
-              (literal 0))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation toExpString expr:
-              (group-expr
-                (literal 0.001)) (
-              (literal <nil>))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation floats avg (
-              (literal 2.0)
-              (literal 4.0))))))
-        (expression-stmt
-          (invocation io println (
-            (invocation isNaN expr:
-              (invocation floats avg ()) ()))))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position 18:1 18:40) ballerina (position 18:8 18:18) lang (position 18:18 18:22) float (position 18:23 18:29) (as floats (position 18:33 18:39)))
+  (function (position 20:1 115:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 115:2)
+      (expression-stmt (position 21:5 21:38)
+        (invocation (position 21:5 21:37) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:36) floats (position 21:16 21:22) isFinite (position 21:23 21:31) (
+            (literal (position 21:32 21:35) 1.0))))))
+      (expression-stmt (position 22:5 22:38)
+        (invocation (position 22:5 22:37) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:36) float (position 22:16 22:22) isFinite (position 22:23 22:31) (
+            (literal (position 22:32 22:35) 1.0))))))
+      (expression-stmt (position 23:5 23:52)
+        (invocation (position 23:5 23:51) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (invocation (position 23:16 23:50) floats (position 23:16 23:22) isInfinite (position 23:23 23:33) (
+            (simple-var-ref (position 23:34 23:49) floats (position 23:34 23:40) Infinity (position 23:41 23:49)))))))
+      (expression-stmt (position 24:5 24:42)
+        (invocation (position 24:5 24:41) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (invocation (position 24:16 24:40) floats (position 24:16 24:22) isNaN (position 24:23 24:28) (
+            (simple-var-ref (position 24:29 24:39) floats (position 24:29 24:35) NaN (position 24:36 24:39)))))))
+      (expression-stmt (position 26:5 26:30)
+        (invocation (position 26:5 26:29) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (invocation (position 26:16 26:28) floats (position 26:16 26:22) sum (position 26:23 26:26) ()))))
+      (expression-stmt (position 27:5 27:46)
+        (invocation (position 27:5 27:45) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (invocation (position 27:16 27:44) floats (position 27:16 27:22) sum (position 27:23 27:26) (
+            (literal (position 27:27 27:30) 1.5)
+            (literal (position 27:32 27:36) 2.25)
+            (unary-expr (position 27:38 27:43) -
+              (literal (position 27:39 27:43) 0.75)))))))
+      (expression-stmt (position 28:5 28:30)
+        (invocation (position 28:5 28:29) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (invocation (position 28:16 28:28) floats (position 28:16 28:22) max (position 28:23 28:26) ()))))
+      (expression-stmt (position 29:5 29:46)
+        (invocation (position 29:5 29:45) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:44) floats (position 29:16 29:22) max (position 29:23 29:26) (
+            (literal (position 29:27 29:30) 1.5)
+            (literal (position 29:32 29:36) 2.25)
+            (unary-expr (position 29:38 29:43) -
+              (literal (position 29:39 29:43) 0.75)))))))
+      (expression-stmt (position 30:5 30:30)
+        (invocation (position 30:5 30:29) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (invocation (position 30:16 30:28) floats (position 30:16 30:22) min (position 30:23 30:26) ()))))
+      (expression-stmt (position 31:5 31:46)
+        (invocation (position 31:5 31:45) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:44) floats (position 31:16 31:22) min (position 31:23 31:26) (
+            (literal (position 31:27 31:30) 1.5)
+            (literal (position 31:32 31:36) 2.25)
+            (unary-expr (position 31:38 31:43) -
+              (literal (position 31:39 31:43) 0.75)))))))
+      (expression-stmt (position 32:5 32:31)
+        (invocation (position 32:5 32:30) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (invocation (position 32:16 32:29) abs (position 32:24 32:27) expr:
+            (group-expr (position 32:16 32:23)
+              (unary-expr (position 32:17 32:22) -
+                (literal (position 32:18 32:22) 1.25))) ()))))
+      (expression-stmt (position 34:5 34:31)
+        (invocation (position 34:5 34:30) io (position 34:5 34:7) println (position 34:8 34:15) (
+          (invocation (position 34:16 34:29) round (position 34:22 34:27) expr:
+            (group-expr (position 34:16 34:21)
+              (literal (position 34:17 34:20) 0.0)) ()))))
+      (expression-stmt (position 35:5 35:44)
+        (invocation (position 35:5 35:43) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:42) isNaN (position 35:35 35:40) expr:
+            (invocation (position 35:16 35:34) round (position 35:27 35:32) expr:
+              (simple-var-ref (position 35:16 35:26) floats (position 35:16 35:22) NaN (position 35:23 35:26)) ()) ()))))
+      (expression-stmt (position 36:5 36:41)
+        (invocation (position 36:5 36:40) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (invocation (position 36:16 36:39) round (position 36:32 36:37) expr:
+            (simple-var-ref (position 36:16 36:31) floats (position 36:16 36:22) Infinity (position 36:23 36:31)) ()))))
+      (expression-stmt (position 37:5 37:31)
+        (invocation (position 37:5 37:30) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (invocation (position 37:16 37:29) round (position 37:22 37:27) expr:
+            (group-expr (position 37:16 37:21)
+              (literal (position 37:17 37:20) 2.5)) ()))))
+      (expression-stmt (position 38:5 38:31)
+        (invocation (position 38:5 38:30) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:29) round (position 38:22 38:27) expr:
+            (group-expr (position 38:16 38:21)
+              (literal (position 38:17 38:20) 3.5)) ()))))
+      (expression-stmt (position 39:5 39:36)
+        (invocation (position 39:5 39:35) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:34) round (position 39:26 39:31) expr:
+            (group-expr (position 39:16 39:25)
+              (literal (position 39:17 39:24) 4.55555)) (
+            (literal (position 39:32 39:33) 3))))))
+      (expression-stmt (position 40:5 40:37)
+        (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:35) round (position 40:25 40:30) expr:
+            (group-expr (position 40:16 40:24)
+              (literal (position 40:17 40:23) 1.2345)) (
+            (literal (position 40:31 40:34) 400))))))
+      (expression-stmt (position 41:5 41:38)
+        (invocation (position 41:5 41:37) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:36) round (position 41:25 41:30) expr:
+            (group-expr (position 41:16 41:24)
+              (literal (position 41:17 41:23) 1.2345)) (
+            (unary-expr (position 41:31 41:35) -
+              (literal (position 41:32 41:35) 400)))))))
+      (expression-stmt (position 42:5 42:39)
+        (invocation (position 42:5 42:38) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:37) round (position 42:26 42:31) expr:
+            (group-expr (position 42:16 42:25)
+              (unary-expr (position 42:17 42:24) -
+                (literal (position 42:18 42:24) 1.2345))) (
+            (unary-expr (position 42:32 42:36) -
+              (literal (position 42:33 42:36) 309)))))))
+      (expression-stmt (position 43:5 43:38)
+        (invocation (position 43:5 43:37) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (invocation (position 43:16 43:36) round (position 43:27 43:32) expr:
+            (group-expr (position 43:16 43:26)
+              (literal (position 43:17 43:25) 1.79e308)) (
+            (unary-expr (position 43:33 43:35) -
+              (literal (position 43:34 43:35) 1)))))))
+      (expression-stmt (position 44:5 44:37)
+        (invocation (position 44:5 44:36) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (invocation (position 44:16 44:35) round (position 44:27 44:32) expr:
+            (group-expr (position 44:16 44:26)
+              (literal (position 44:17 44:25) 1.79e308)) (
+            (literal (position 44:33 44:34) 1))))))
+      (expression-stmt (position 46:5 46:32)
+        (invocation (position 46:5 46:31) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (invocation (position 46:16 46:30) floor (position 46:23 46:28) expr:
+            (group-expr (position 46:16 46:22)
+              (unary-expr (position 46:17 46:21) -
+                (literal (position 46:18 46:21) 1.2))) ()))))
+      (expression-stmt (position 47:5 47:34)
+        (invocation (position 47:5 47:33) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (invocation (position 47:16 47:32) ceiling (position 47:23 47:30) expr:
+            (group-expr (position 47:16 47:22)
+              (unary-expr (position 47:17 47:21) -
+                (literal (position 47:18 47:21) 1.2))) ()))))
+      (expression-stmt (position 48:5 48:30)
+        (invocation (position 48:5 48:29) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (invocation (position 48:16 48:28) sqrt (position 48:22 48:26) expr:
+            (group-expr (position 48:16 48:21)
+              (literal (position 48:17 48:20) 4.0)) ()))))
+      (expression-stmt (position 49:5 49:32)
+        (invocation (position 49:5 49:31) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (invocation (position 49:16 49:30) cbrt (position 49:24 49:28) expr:
+            (group-expr (position 49:16 49:23)
+              (literal (position 49:17 49:22) 0.125)) ()))))
+      (expression-stmt (position 50:5 50:32)
+        (invocation (position 50:5 50:31) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (invocation (position 50:16 50:30) pow (position 50:22 50:25) expr:
+            (group-expr (position 50:16 50:21)
+              (literal (position 50:17 50:20) 2.0)) (
+            (literal (position 50:26 50:29) 3.0))))))
+      (expression-stmt (position 51:5 51:29)
+        (invocation (position 51:5 51:28) io (position 51:5 51:7) println (position 51:8 51:15) (
+          (invocation (position 51:16 51:27) log (position 51:22 51:25) expr:
+            (group-expr (position 51:16 51:21)
+              (literal (position 51:17 51:20) 1.0)) ()))))
+      (expression-stmt (position 52:5 52:32)
+        (invocation (position 52:5 52:31) io (position 52:5 52:7) println (position 52:8 52:15) (
+          (invocation (position 52:16 52:30) log10 (position 52:23 52:28) expr:
+            (group-expr (position 52:16 52:22)
+              (literal (position 52:17 52:21) 10.0)) ()))))
+      (expression-stmt (position 53:5 53:29)
+        (invocation (position 53:5 53:28) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (invocation (position 53:16 53:27) exp (position 53:22 53:25) expr:
+            (group-expr (position 53:16 53:21)
+              (literal (position 53:17 53:20) 0.0)) ()))))
+      (expression-stmt (position 54:5 54:29)
+        (invocation (position 54:5 54:28) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (invocation (position 54:16 54:27) sin (position 54:22 54:25) expr:
+            (group-expr (position 54:16 54:21)
+              (literal (position 54:17 54:20) 0.0)) ()))))
+      (expression-stmt (position 55:5 55:29)
+        (invocation (position 55:5 55:28) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (invocation (position 55:16 55:27) cos (position 55:22 55:25) expr:
+            (group-expr (position 55:16 55:21)
+              (literal (position 55:17 55:20) 0.0)) ()))))
+      (expression-stmt (position 56:5 56:29)
+        (invocation (position 56:5 56:28) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:27) tan (position 56:22 56:25) expr:
+            (group-expr (position 56:16 56:21)
+              (literal (position 56:17 56:20) 0.0)) ()))))
+      (expression-stmt (position 57:5 57:30)
+        (invocation (position 57:5 57:29) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (invocation (position 57:16 57:28) acos (position 57:22 57:26) expr:
+            (group-expr (position 57:16 57:21)
+              (literal (position 57:17 57:20) 1.0)) ()))))
+      (expression-stmt (position 58:5 58:30)
+        (invocation (position 58:5 58:29) io (position 58:5 58:7) println (position 58:8 58:15) (
+          (invocation (position 58:16 58:28) atan (position 58:22 58:26) expr:
+            (group-expr (position 58:16 58:21)
+              (literal (position 58:17 58:20) 0.0)) ()))))
+      (expression-stmt (position 59:5 59:30)
+        (invocation (position 59:5 59:29) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (invocation (position 59:16 59:28) asin (position 59:22 59:26) expr:
+            (group-expr (position 59:16 59:21)
+              (literal (position 59:17 59:20) 0.0)) ()))))
+      (expression-stmt (position 60:5 60:40)
+        (invocation (position 60:5 60:39) io (position 60:5 60:7) println (position 60:8 60:15) (
+          (invocation (position 60:16 60:38) floats (position 60:16 60:22) atan2 (position 60:23 60:28) (
+            (literal (position 60:29 60:32) 0.0)
+            (literal (position 60:34 60:37) 1.0))))))
+      (expression-stmt (position 61:5 61:30)
+        (invocation (position 61:5 61:29) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (invocation (position 61:16 61:28) sinh (position 61:22 61:26) expr:
+            (group-expr (position 61:16 61:21)
+              (literal (position 61:17 61:20) 0.0)) ()))))
+      (expression-stmt (position 62:5 62:30)
+        (invocation (position 62:5 62:29) io (position 62:5 62:7) println (position 62:8 62:15) (
+          (invocation (position 62:16 62:28) cosh (position 62:22 62:26) expr:
+            (group-expr (position 62:16 62:21)
+              (literal (position 62:17 62:20) 0.0)) ()))))
+      (expression-stmt (position 63:5 63:30)
+        (invocation (position 63:5 63:29) io (position 63:5 63:7) println (position 63:8 63:15) (
+          (invocation (position 63:16 63:28) tanh (position 63:22 63:26) expr:
+            (group-expr (position 63:16 63:21)
+              (literal (position 63:17 63:20) 0.0)) ()))))
+      (var-def (position 65:5 65:53)
+        (variable (position 65:5 65:53) parsed (position 65:17 65:23) (type
+          (union-type (position 65:5 65:16)
+            (value-type (position 65:5 65:10) float)
+            (error-type (position 65:11 65:16)))) (expr
+          (invocation (position 65:26 65:52) floats (position 65:26 65:32) fromString (position 65:33 65:43) (
+            (literal (position 65:44 65:51) +12.5))))))
+      (if (position 66:5 68:6)
+        (type-test-expr is (position 66:8 66:23)
+          (simple-var-ref (position 66:8 66:14) parsed (position 66:8 66:14))
+          (value-type (position 66:18 66:23) float))
+        (block-stmt (position 66:24 68:6)
+          (expression-stmt (position 67:9 67:28)
+            (invocation (position 67:9 67:27) io (position 67:9 67:11) println (position 67:12 67:19) (
+              (simple-var-ref (position 67:20 67:26) parsed (position 67:20 67:26)))))) ())
+      (block-stmt (position 69:5 115:2)
+        (expression-stmt (position 69:5 69:53)
+          (invocation (position 69:5 69:52) io (position 69:5 69:7) println (position 69:8 69:15) (
+            (type-test-expr is (position 69:16 69:51)
+              (invocation (position 69:16 69:42) floats (position 69:16 69:22) fromString (position 69:23 69:33) (
+                (literal (position 69:34 69:41) 0x1p0)))
+              (error-type (position 69:46 69:51))))))
+        (expression-stmt (position 70:5 70:55)
+          (invocation (position 70:5 70:54) io (position 70:5 70:7) println (position 70:8 70:15) (
+            (type-test-expr is (position 70:16 70:53)
+              (invocation (position 70:16 70:44) floats (position 70:16 70:22) fromString (position 70:23 70:33) (
+                (literal (position 70:34 70:43) 1_000.0)))
+              (error-type (position 70:48 70:53))))))
+        (expression-stmt (position 71:5 71:51)
+          (invocation (position 71:5 71:50) io (position 71:5 71:7) println (position 71:8 71:15) (
+            (type-test-expr is (position 71:16 71:49)
+              (invocation (position 71:16 71:40) floats (position 71:16 71:22) fromString (position 71:23 71:33) (
+                (literal (position 71:34 71:39) Inf)))
+              (error-type (position 71:44 71:49))))))
+        (expression-stmt (position 72:5 72:51)
+          (invocation (position 72:5 72:50) io (position 72:5 72:7) println (position 72:8 72:15) (
+            (type-test-expr is (position 72:16 72:49)
+              (invocation (position 72:16 72:40) floats (position 72:16 72:22) fromString (position 72:23 72:33) (
+                (literal (position 72:34 72:39) inf)))
+              (error-type (position 72:44 72:49))))))
+        (expression-stmt (position 73:5 73:56)
+          (invocation (position 73:5 73:55) io (position 73:5 73:7) println (position 73:8 73:15) (
+            (type-test-expr is (position 73:16 73:54)
+              (invocation (position 73:16 73:45) floats (position 73:16 73:22) fromString (position 73:23 73:33) (
+                (literal (position 73:34 73:44) Infinity)))
+              (error-type (position 73:49 73:54))))))
+        (expression-stmt (position 74:5 74:50)
+          (invocation (position 74:5 74:49) io (position 74:5 74:7) println (position 74:8 74:15) (
+            (type-test-expr is (position 74:16 74:48)
+              (invocation (position 74:16 74:39) floats (position 74:16 74:22) fromString (position 74:23 74:33) (
+                (literal (position 74:34 74:38) 1.)))
+              (error-type (position 74:43 74:48))))))
+        (expression-stmt (position 75:5 75:50)
+          (invocation (position 75:5 75:49) io (position 75:5 75:7) println (position 75:8 75:15) (
+            (type-test-expr is (position 75:16 75:48)
+              (invocation (position 75:16 75:39) floats (position 75:16 75:22) fromString (position 75:23 75:33) (
+                (literal (position 75:34 75:38) 1f)))
+              (error-type (position 75:43 75:48))))))
+        (expression-stmt (position 76:5 76:51)
+          (invocation (position 76:5 76:50) io (position 76:5 76:7) println (position 76:8 76:15) (
+            (type-test-expr is (position 76:16 76:49)
+              (invocation (position 76:16 76:40) floats (position 76:16 76:22) fromString (position 76:23 76:33) (
+                (literal (position 76:34 76:39) bad)))
+              (error-type (position 76:44 76:49))))))
+        (expression-stmt (position 78:5 78:42)
+          (invocation (position 78:5 78:41) io (position 78:5 78:7) println (position 78:8 78:15) (
+            (invocation (position 78:16 78:40) toHexString (position 78:27 78:38) expr:
+              (group-expr (position 78:16 78:26)
+                (unary-expr (position 78:17 78:25) -
+                  (literal (position 78:18 78:25) 10.2453))) ()))))
+        (expression-stmt (position 79:5 79:47)
+          (invocation (position 79:5 79:46) io (position 79:5 79:7) println (position 79:8 79:15) (
+            (invocation (position 79:16 79:45) toHexString (position 79:32 79:43) expr:
+              (simple-var-ref (position 79:16 79:31) floats (position 79:16 79:22) Infinity (position 79:23 79:31)) ()))))
+        (expression-stmt (position 80:5 80:37)
+          (invocation (position 80:5 80:36) io (position 80:5 80:7) println (position 80:8 80:15) (
+            (invocation (position 80:16 80:35) toHexString (position 80:22 80:33) expr:
+              (group-expr (position 80:16 80:21)
+                (literal (position 80:17 80:20) 1.0)) ()))))
+        (expression-stmt (position 81:5 81:37)
+          (invocation (position 81:5 81:36) io (position 81:5 81:7) println (position 81:8 81:15) (
+            (invocation (position 81:16 81:35) toHexString (position 81:22 81:33) expr:
+              (group-expr (position 81:16 81:21)
+                (literal (position 81:17 81:20) 0.5)) ()))))
+        (expression-stmt (position 83:5 83:61)
+          (invocation (position 83:5 83:60) io (position 83:5 83:7) println (position 83:8 83:15) (
+            (invocation (position 83:16 83:59) floats (position 83:16 83:22) fromHexString (position 83:23 83:36) (
+              (literal (position 83:37 83:58) 0x1.0a3d70a3d70a4p4))))))
+        (expression-stmt (position 84:5 84:47)
+          (invocation (position 84:5 84:46) io (position 84:5 84:7) println (position 84:8 84:15) (
+            (invocation (position 84:16 84:45) floats (position 84:16 84:22) fromHexString (position 84:23 84:36) (
+              (literal (position 84:37 84:44) 0x1.0))))))
+        (expression-stmt (position 85:5 85:55)
+          (invocation (position 85:5 85:54) io (position 85:5 85:7) println (position 85:8 85:15) (
+            (type-test-expr is (position 85:16 85:53)
+              (invocation (position 85:16 85:44) floats (position 85:16 85:22) fromHexString (position 85:23 85:36) (
+                (literal (position 85:37 85:43) 0x1.)))
+              (error-type (position 85:48 85:53))))))
+        (expression-stmt (position 86:5 86:54)
+          (invocation (position 86:5 86:53) io (position 86:5 86:7) println (position 86:8 86:15) (
+            (type-test-expr is (position 86:16 86:52)
+              (invocation (position 86:16 86:43) floats (position 86:16 86:22) fromHexString (position 86:23 86:36) (
+                (literal (position 86:37 86:42) 0x1)))
+              (error-type (position 86:47 86:52))))))
+        (expression-stmt (position 87:5 87:55)
+          (invocation (position 87:5 87:54) io (position 87:5 87:7) println (position 87:8 87:15) (
+            (type-test-expr is (position 87:16 87:53)
+              (invocation (position 87:16 87:44) floats (position 87:16 87:22) fromHexString (position 87:23 87:36) (
+                (literal (position 87:37 87:43) 12.5)))
+              (error-type (position 87:48 87:53))))))
+        (expression-stmt (position 88:5 88:55)
+          (invocation (position 88:5 88:54) io (position 88:5 88:7) println (position 88:8 88:15) (
+            (type-test-expr is (position 88:16 88:53)
+              (invocation (position 88:16 88:44) floats (position 88:16 88:22) fromHexString (position 88:23 88:36) (
+                (literal (position 88:37 88:43) 0x1J)))
+              (error-type (position 88:48 88:53))))))
+        (expression-stmt (position 90:5 90:36)
+          (invocation (position 90:5 90:35) io (position 90:5 90:7) println (position 90:8 90:15) (
+            (invocation (position 90:16 90:34) toBitsInt (position 90:23 90:32) expr:
+              (group-expr (position 90:16 90:22)
+                (literal (position 90:17 90:21) 4.16)) ()))))
+        (expression-stmt (position 91:5 91:39)
+          (invocation (position 91:5 91:38) io (position 91:5 91:7) println (position 91:8 91:15) (
+            (invocation (position 91:16 91:37) floats (position 91:16 91:22) fromBitsInt (position 91:23 91:34) (
+              (literal (position 91:35 91:36) 4))))))
+        (expression-stmt (position 92:5 92:65)
+          (invocation (position 92:5 92:64) io (position 92:5 92:7) println (position 92:8 92:15) (
+            (invocation (position 92:16 92:63) isNaN (position 92:56 92:61) expr:
+              (invocation (position 92:16 92:55) floats (position 92:16 92:22) fromBitsInt (position 92:23 92:34) (
+                (literal (position 92:35 92:54) 9221120237041090561))) ()))))
+        (expression-stmt (position 93:5 93:69)
+          (invocation (position 93:5 93:68) io (position 93:5 93:7) println (position 93:8 93:15) (
+            (invocation (position 93:16 93:67) toBitsInt (position 93:56 93:65) expr:
+              (invocation (position 93:16 93:55) floats (position 93:16 93:22) fromBitsInt (position 93:23 93:34) (
+                (literal (position 93:35 93:54) 9221120237041090561))) ()))))
+        (expression-stmt (position 95:5 95:43)
+          (invocation (position 95:5 95:42) io (position 95:5 95:7) println (position 95:8 95:15) (
+            (invocation (position 95:16 95:41) toFixedString (position 95:25 95:38) expr:
+              (group-expr (position 95:16 95:24)
+                (literal (position 95:17 95:23) 12.456)) (
+              (literal (position 95:39 95:40) 2))))))
+        (expression-stmt (position 96:5 96:44)
+          (invocation (position 96:5 96:43) io (position 96:5 96:7) println (position 96:8 96:15) (
+            (invocation (position 96:16 96:42) toFixedString (position 96:25 96:38) expr:
+              (group-expr (position 96:16 96:24)
+                (literal (position 96:17 96:23) 12.456)) (
+              (literal (position 96:39 96:41) <nil>))))))
+        (expression-stmt (position 97:5 97:41)
+          (invocation (position 97:5 97:40) io (position 97:5 97:7) println (position 97:8 97:15) (
+            (invocation (position 97:16 97:39) toFixedString (position 97:22 97:35) expr:
+              (group-expr (position 97:16 97:21)
+                (literal (position 97:17 97:20) 1.0)) (
+              (literal (position 97:36 97:38) <nil>))))))
+        (expression-stmt (position 98:5 98:41)
+          (invocation (position 98:5 98:40) io (position 98:5 98:7) println (position 98:8 98:15) (
+            (invocation (position 98:16 98:39) toFixedString (position 98:22 98:35) expr:
+              (group-expr (position 98:16 98:21)
+                (literal (position 98:17 98:20) 1e7)) (
+              (literal (position 98:36 98:38) <nil>))))))
+        (expression-stmt (position 99:5 99:42)
+          (invocation (position 99:5 99:41) io (position 99:5 99:7) println (position 99:8 99:15) (
+            (invocation (position 99:16 99:40) toFixedString (position 99:23 99:36) expr:
+              (group-expr (position 99:16 99:22)
+                (literal (position 99:17 99:21) 1e20)) (
+              (literal (position 99:37 99:39) <nil>))))))
+        (expression-stmt (position 100:5 100:50)
+          (invocation (position 100:5 100:49) io (position 100:5 100:7) println (position 100:8 100:15) (
+            (invocation (position 100:16 100:48) toFixedString (position 100:32 100:45) expr:
+              (simple-var-ref (position 100:16 100:31) floats (position 100:16 100:22) Infinity (position 100:23 100:31)) (
+              (literal (position 100:46 100:47) 2))))))
+        (expression-stmt (position 102:5 102:41)
+          (invocation (position 102:5 102:40) io (position 102:5 102:7) println (position 102:8 102:15) (
+            (invocation (position 102:16 102:39) toExpString (position 102:25 102:36) expr:
+              (group-expr (position 102:16 102:24)
+                (literal (position 102:17 102:23) 12.456)) (
+              (literal (position 102:37 102:38) 2))))))
+        (expression-stmt (position 103:5 103:42)
+          (invocation (position 103:5 103:41) io (position 103:5 103:7) println (position 103:8 103:15) (
+            (invocation (position 103:16 103:40) toExpString (position 103:25 103:36) expr:
+              (group-expr (position 103:16 103:24)
+                (literal (position 103:17 103:23) 12.456)) (
+              (literal (position 103:37 103:39) <nil>))))))
+        (expression-stmt (position 104:5 104:39)
+          (invocation (position 104:5 104:38) io (position 104:5 104:7) println (position 104:8 104:15) (
+            (invocation (position 104:16 104:37) toExpString (position 104:22 104:33) expr:
+              (group-expr (position 104:16 104:21)
+                (literal (position 104:17 104:20) 1.0)) (
+              (literal (position 104:34 104:36) <nil>))))))
+        (expression-stmt (position 105:5 105:40)
+          (invocation (position 105:5 105:39) io (position 105:5 105:7) println (position 105:8 105:15) (
+            (invocation (position 105:16 105:38) toExpString (position 105:23 105:34) expr:
+              (group-expr (position 105:16 105:22)
+                (literal (position 105:17 105:21) 10.0)) (
+              (literal (position 105:35 105:37) <nil>))))))
+        (expression-stmt (position 106:5 106:41)
+          (invocation (position 106:5 106:40) io (position 106:5 106:7) println (position 106:8 106:15) (
+            (invocation (position 106:16 106:39) toExpString (position 106:24 106:35) expr:
+              (group-expr (position 106:16 106:23)
+                (literal (position 106:17 106:22) 100.0)) (
+              (literal (position 106:36 106:38) <nil>))))))
+        (expression-stmt (position 107:5 107:45)
+          (invocation (position 107:5 107:44) io (position 107:5 107:7) println (position 107:8 107:15) (
+            (invocation (position 107:16 107:43) toExpString (position 107:28 107:39) expr:
+              (group-expr (position 107:16 107:27)
+                (literal (position 107:17 107:26) 1000000.0)) (
+              (literal (position 107:40 107:42) <nil>))))))
+        (expression-stmt (position 108:5 108:39)
+          (invocation (position 108:5 108:38) io (position 108:5 108:7) println (position 108:8 108:15) (
+            (invocation (position 108:16 108:37) toExpString (position 108:22 108:33) expr:
+              (group-expr (position 108:16 108:21)
+                (literal (position 108:17 108:20) 1e7)) (
+              (literal (position 108:34 108:36) <nil>))))))
+        (expression-stmt (position 109:5 109:43)
+          (invocation (position 109:5 109:42) io (position 109:5 109:7) println (position 109:8 109:15) (
+            (invocation (position 109:16 109:41) toExpString (position 109:27 109:38) expr:
+              (simple-var-ref (position 109:16 109:26) floats (position 109:16 109:22) NaN (position 109:23 109:26)) (
+              (literal (position 109:39 109:40) 2))))))
+        (expression-stmt (position 110:5 110:38)
+          (invocation (position 110:5 110:37) io (position 110:5 110:7) println (position 110:8 110:15) (
+            (invocation (position 110:16 110:36) toExpString (position 110:22 110:33) expr:
+              (group-expr (position 110:16 110:21)
+                (literal (position 110:17 110:20) 1.0)) (
+              (literal (position 110:34 110:35) 0))))))
+        (expression-stmt (position 111:5 111:41)
+          (invocation (position 111:5 111:40) io (position 111:5 111:7) println (position 111:8 111:15) (
+            (invocation (position 111:16 111:39) toExpString (position 111:24 111:35) expr:
+              (group-expr (position 111:16 111:23)
+                (literal (position 111:17 111:22) 0.001)) (
+              (literal (position 111:36 111:38) <nil>))))))
+        (expression-stmt (position 113:5 113:38)
+          (invocation (position 113:5 113:37) io (position 113:5 113:7) println (position 113:8 113:15) (
+            (invocation (position 113:16 113:36) floats (position 113:16 113:22) avg (position 113:23 113:26) (
+              (literal (position 113:27 113:30) 2.0)
+              (literal (position 113:32 113:35) 4.0))))))
+        (expression-stmt (position 114:5 114:38)
+          (invocation (position 114:5 114:37) io (position 114:5 114:7) println (position 114:8 114:15) (
+            (invocation (position 114:16 114:36) isNaN (position 114:29 114:34) expr:
+              (invocation (position 114:16 114:28) floats (position 114:16 114:22) avg (position 114:23 114:26) ()) ()))))))))

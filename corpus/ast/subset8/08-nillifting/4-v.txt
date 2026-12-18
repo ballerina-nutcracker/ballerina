@@ -1,74 +1,77 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal 5))))
-      (var-def
-        (variable b (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (var-def
-        (variable d (type
-          (union-type
-            (value-type int)
-            (value-type null))) (expr
-          (binary-expr +
-            (binary-expr +
-              (simple-var-ref a)
-              (simple-var-ref b))
-            (invocation c ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref d))))
-      (var-def
-        (variable e (type
-          (value-type float)) (expr
-          (literal 5.5))))
-      (var-def
-        (variable f (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (literal <nil>))))
-      (var-def
-        (variable h (type
-          (union-type
-            (value-type float)
-            (value-type null))) (expr
-          (binary-expr +
-            (binary-expr +
-              (simple-var-ref e)
-              (simple-var-ref f))
-            (invocation g ())))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref h))))))
-  (function c () (
-    (union-type
-      (value-type int)
-      (value-type null)))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal c))))
-      (return
-        (literal 5))))
-  (function g () (
-    (union-type
-      (value-type float)
-      (value-type null)))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (literal g))))
-      (return
-        (literal 6.5)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 29:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 29:2)
+      (var-def (position 20:5 20:16)
+        (variable (position 20:5 20:16) a (position 20:10 20:11) (type
+          (union-type (position 20:5 20:9)
+            (value-type (position 20:5 20:8) int)
+            (value-type (position 20:8 20:9) null))) (expr
+          (literal (position 20:14 20:15) 5))))
+      (var-def (position 21:5 21:17)
+        (variable (position 21:5 21:17) b (position 21:10 21:11) (type
+          (union-type (position 21:5 21:9)
+            (value-type (position 21:5 21:8) int)
+            (value-type (position 21:8 21:9) null))) (expr
+          (literal (position 21:14 21:16) <nil>))))
+      (var-def (position 22:5 22:26)
+        (variable (position 22:5 22:26) d (position 22:10 22:11) (type
+          (union-type (position 22:5 22:9)
+            (value-type (position 22:5 22:8) int)
+            (value-type (position 22:8 22:9) null))) (expr
+          (binary-expr (position 22:14 22:25) +
+            (binary-expr (position 22:14 22:19) +
+              (simple-var-ref (position 22:14 22:15) a (position 22:14 22:15))
+              (simple-var-ref (position 22:18 22:19) b (position 22:18 22:19)))
+            (invocation (position 22:22 22:25) c (position 22:22 22:23) ())))))
+      (expression-stmt (position 23:5 23:19)
+        (invocation (position 23:5 23:18) io (position 23:5 23:7) println (position 23:8 23:15) (
+          (simple-var-ref (position 23:16 23:17) d (position 23:16 23:17)))))
+      (var-def (position 25:5 25:19)
+        (variable (position 25:5 25:19) e (position 25:11 25:12) (type
+          (value-type (position 25:5 25:10) float)) (expr
+          (literal (position 25:15 25:18) 5.5))))
+      (var-def (position 26:5 26:19)
+        (variable (position 26:5 26:19) f (position 26:12 26:13) (type
+          (union-type (position 26:5 26:11)
+            (value-type (position 26:5 26:10) float)
+            (value-type (position 26:10 26:11) null))) (expr
+          (literal (position 26:16 26:18) <nil>))))
+      (var-def (position 27:5 27:28)
+        (variable (position 27:5 27:28) h (position 27:12 27:13) (type
+          (union-type (position 27:5 27:11)
+            (value-type (position 27:5 27:10) float)
+            (value-type (position 27:10 27:11) null))) (expr
+          (binary-expr (position 27:16 27:27) +
+            (binary-expr (position 27:16 27:21) +
+              (simple-var-ref (position 27:16 27:17) e (position 27:16 27:17))
+              (simple-var-ref (position 27:20 27:21) f (position 27:20 27:21)))
+            (invocation (position 27:24 27:27) g (position 27:24 27:25) ())))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) h (position 28:16 28:17)))))))
+  (function (position 31:1 34:2) c (position 31:10 31:11) () (
+    (return-type-desc (position 31:22 31:26)
+      (union-type (position 31:22 31:26)
+        (value-type (position 31:22 31:25) int)
+        (value-type (position 31:25 31:26) null))))
+    (block-function-body (position 31:27 34:2)
+      (expression-stmt (position 32:5 32:21)
+        (invocation (position 32:5 32:20) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (literal (position 32:16 32:19) c))))
+      (return (position 33:5 33:14)
+        (literal (position 33:12 33:13) 5))))
+  (function (position 36:1 39:2) g (position 36:10 36:11) () (
+    (return-type-desc (position 36:22 36:28)
+      (union-type (position 36:22 36:28)
+        (value-type (position 36:22 36:27) float)
+        (value-type (position 36:27 36:28) null))))
+    (block-function-body (position 36:29 39:2)
+      (expression-stmt (position 37:5 37:21)
+        (invocation (position 37:5 37:20) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (literal (position 37:16 37:19) g))))
+      (return (position 38:5 38:16)
+        (literal (position 38:12 38:15) 6.5)))))

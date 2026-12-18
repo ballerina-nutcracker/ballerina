@@ -1,27 +1,30 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable p (type
-        (user-defined-type Point)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 44))
-          (key-value
-            (literal y)
-            (literal 88))
-          (key-value
-            (literal z)
-            (literal 48))))))
-    (var-def
-      (variable z (type
-        (union-type
-          (value-type int)
-          (value-type null))) (expr
-        (field-based-access z
-          (simple-var-ref p)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref z))))
+    (var-def (position 26:5 26:37)
+      (variable (position 26:5 26:37) p (position 26:11 26:12) (type
+        (user-defined-type (position 26:5 26:10) Point (position 26:5 26:10))) (expr
+        (mapping-constructor-expr (position 26:15 26:36)
+          (key-value (position 26:16 26:21)
+            (key (position 26:16 26:17)
+              (literal (position 26:16 26:17) x))
+            (literal (position 26:19 26:21) 44))
+          (key-value (position 26:23 26:28)
+            (key (position 26:23 26:24)
+              (literal (position 26:23 26:24) y))
+            (literal (position 26:26 26:28) 88))
+          (key-value (position 26:30 26:35)
+            (key (position 26:30 26:31)
+              (literal (position 26:30 26:31) z))
+            (literal (position 26:33 26:35) 48))))))
+    (var-def (position 27:5 27:18)
+      (variable (position 27:5 27:18) z (position 27:10 27:11) (type
+        (union-type (position 27:5 27:9)
+          (value-type (position 27:5 27:8) int)
+          (value-type (position 27:8 27:9) null))) (expr
+        (field-based-access (position 27:14 27:17) z (position 27:16 27:17)
+          (simple-var-ref (position 27:14 27:15) p (position 27:14 27:15))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) z (position 28:16 28:17)))))
   )
 )

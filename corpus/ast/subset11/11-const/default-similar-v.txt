@@ -1,46 +1,49 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (type-definition First
-    (record-type
-      (field z
-        (value-type int)
-        (literal 1))))
-  (type-definition Second
-    (record-type
-      (field z
-        (value-type int)
-        (literal 2))))
-  (type-definition Left
-    (record-type
-      (field a
-        (value-type int)
-        (literal 1))))
-  (type-definition Right
-    (record-type
-      (field b
-        (value-type string)
-        (literal x))))
-  (type-definition Both
-    (record-type))
-  (const A (
-    (user-defined-type First)) (
-    (mapping-constructor-expr)))
-  (const B (
-    (user-defined-type Second)) (
-    (mapping-constructor-expr)))
-  (const C (
-    (user-defined-type Both)) (
-    (mapping-constructor-expr)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref A))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref B))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref C)))))))
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 20:1 22:4) First (position 20:6 20:11)
+    (record-type (position 20:12 22:3)
+      (field (position 21:5 21:15) z
+        (value-type (position 21:5 21:8) int)
+        (literal (position 21:13 21:14) 1))))
+  (type-definition (position 24:1 26:4) Second (position 24:6 24:12)
+    (record-type (position 24:13 26:3)
+      (field (position 25:5 25:15) z
+        (value-type (position 25:5 25:8) int)
+        (literal (position 25:13 25:14) 2))))
+  (type-definition (position 28:1 30:4) Left (position 28:6 28:10)
+    (record-type (position 28:11 30:3)
+      (field (position 29:5 29:15) a
+        (value-type (position 29:5 29:8) int)
+        (literal (position 29:13 29:14) 1))))
+  (type-definition (position 32:1 34:4) Right (position 32:6 32:11)
+    (record-type (position 32:12 34:3)
+      (field (position 33:5 33:20) b
+        (value-type (position 33:5 33:11) string)
+        (literal (position 33:16 33:19) x))))
+  (type-definition (position 36:1 39:4) Both (position 36:6 36:10)
+    (record-type (position 36:11 39:3)
+      (user-defined-type (position 37:6 37:10) Left (position 37:6 37:10))
+      (user-defined-type (position 38:6 38:11) Right (position 38:6 38:11))))
+  (const (position 41:1 41:20) A (position 41:13 41:14) (
+    (user-defined-type (position 41:7 41:12) First (position 41:7 41:12))) (
+    (mapping-constructor-expr (position 41:17 41:19))))
+  (const (position 42:1 42:21) B (position 42:14 42:15) (
+    (user-defined-type (position 42:7 42:13) Second (position 42:7 42:13))) (
+    (mapping-constructor-expr (position 42:18 42:20))))
+  (const (position 43:1 43:19) C (position 43:12 43:13) (
+    (user-defined-type (position 43:7 43:11) Both (position 43:7 43:11))) (
+    (mapping-constructor-expr (position 43:16 43:18))))
+  (function (position 45:1 49:2) main (position 45:17 45:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 45:24 49:2)
+      (expression-stmt (position 46:5 46:19)
+        (invocation (position 46:5 46:18) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (simple-var-ref (position 46:16 46:17) A (position 46:16 46:17)))))
+      (expression-stmt (position 47:5 47:19)
+        (invocation (position 47:5 47:18) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:17) B (position 47:16 47:17)))))
+      (expression-stmt (position 48:5 48:19)
+        (invocation (position 48:5 48:18) io (position 48:5 48:7) println (position 48:8 48:15) (
+          (simple-var-ref (position 48:16 48:17) C (position 48:16 48:17))))))))

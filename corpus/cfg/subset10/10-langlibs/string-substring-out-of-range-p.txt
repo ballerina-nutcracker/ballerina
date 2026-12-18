@@ -1,14 +1,14 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal hello))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.string substring (
-        (simple-var-ref s)
-        (literal 2)
-        (literal 10))))
+    (var-def (position 18:5 18:24)
+      (variable (position 18:5 18:24) s (position 18:12 18:13) (type
+        (value-type (position 18:5 18:11) string)) (expr
+        (literal (position 18:16 18:23) hello))))
+    (assignment (position 19:5 19:28)
+      (wildcard-binding-pattern (position 19:5 19:6))
+      (invocation (position 19:9 19:27) lang.string (position 19:9 19:27) substring (position 19:11 19:20) (
+        (simple-var-ref (position 19:9 19:10) s (position 19:9 19:10))
+        (literal (position 19:21 19:22) 2)
+        (literal (position 19:24 19:26) 10))))
   )
 )

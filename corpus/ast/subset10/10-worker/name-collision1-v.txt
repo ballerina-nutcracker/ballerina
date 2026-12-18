@@ -1,68 +1,75 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (class-definition A
-    (variable value (type
-      (value-type int)))
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (named-worker w (
-          (value-type int))
-          (block-function-body
-            (return
-              (literal 1))))
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (single-wait-action
-            (simple-var-ref w))))))
-  (class-definition B
-    (variable value (type
-      (value-type int)))
-    (function init () (
-      (value-type null))
-      (block-function-body
-        (named-worker w (
-          (value-type int))
-          (block-function-body
-            (return
-              (literal 2))))
-        (assignment
-          (field-based-access value
-            (simple-var-ref self))
-          (single-wait-action
-            (simple-var-ref w))))))
-  (function shadowed () (
-    (value-type int))
-    (block-function-body
-      (named-worker w (
-        (value-type int))
-        (block-function-body
-          (return
-            (literal 3))))
-      (return
-        (single-wait-action
-          (simple-var-ref w)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (new ()))))
-      (var-def
-        (variable b (type
-          (user-defined-type B)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref a)))))
-      (expression-stmt
-        (invocation io println (
-          (field-based-access value
-            (simple-var-ref b)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation shadowed ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 23:1 32:2) A (position 23:7 23:8)
+    (variable (position 24:5 24:15) value (position 24:9 24:14) (type
+      (value-type (position 24:5 24:8) int)))
+    (function (position 26:5 31:6) init (position 26:14 26:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 26:21 31:6)
+        (named-worker (position 27:9 29:10) w (
+          (return-type-desc (position 27:26 27:29)
+            (value-type (position 27:26 27:29) int)))
+          (block-function-body (position 27:30 29:10)
+            (return (position 28:13 28:22)
+              (literal (position 28:20 28:21) 1))))
+        (assignment (position 30:9 30:29)
+          (field-based-access (position 30:9 30:19) value (position 30:14 30:19)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+          (single-wait-action (position 30:22 30:28)
+            (simple-var-ref (position 30:27 30:28) w (position 30:27 30:28)))))))
+  (class-definition (position 34:1 43:2) B (position 34:7 34:8)
+    (variable (position 35:5 35:15) value (position 35:9 35:14) (type
+      (value-type (position 35:5 35:8) int)))
+    (function (position 37:5 42:6) init (position 37:14 37:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 37:21 42:6)
+        (named-worker (position 38:9 40:10) w (
+          (return-type-desc (position 38:26 38:29)
+            (value-type (position 38:26 38:29) int)))
+          (block-function-body (position 38:30 40:10)
+            (return (position 39:13 39:22)
+              (literal (position 39:20 39:21) 2))))
+        (assignment (position 41:9 41:29)
+          (field-based-access (position 41:9 41:19) value (position 41:14 41:19)
+            (simple-var-ref (position 41:9 41:13) self (position 41:9 41:13)))
+          (single-wait-action (position 41:22 41:28)
+            (simple-var-ref (position 41:27 41:28) w (position 41:27 41:28)))))))
+  (function (position 45:1 50:2) shadowed (position 45:10 45:18) () (
+    (return-type-desc (position 45:29 45:32)
+      (value-type (position 45:29 45:32) int)))
+    (block-function-body (position 45:33 50:2)
+      (named-worker (position 46:5 48:6) w (
+        (return-type-desc (position 46:22 46:25)
+          (value-type (position 46:22 46:25) int)))
+        (block-function-body (position 46:26 48:6)
+          (return (position 47:9 47:18)
+            (literal (position 47:16 47:17) 3))))
+      (return (position 49:5 49:19)
+        (single-wait-action (position 49:12 49:18)
+          (simple-var-ref (position 49:17 49:18) w (position 49:17 49:18))))))
+  (function (position 52:1 58:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 58:2)
+      (var-def (position 53:5 53:15)
+        (variable (position 53:5 53:15) a (position 53:7 53:8) (type
+          (user-defined-type (position 53:5 53:6) A (position 53:5 53:6))) (expr
+          (new (position 53:11 53:14) ()))))
+      (var-def (position 54:5 54:15)
+        (variable (position 54:5 54:15) b (position 54:7 54:8) (type
+          (user-defined-type (position 54:5 54:6) B (position 54:5 54:6))) (expr
+          (new (position 54:11 54:14) ()))))
+      (expression-stmt (position 55:5 55:25)
+        (invocation (position 55:5 55:24) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (field-based-access (position 55:16 55:23) value (position 55:18 55:23)
+            (simple-var-ref (position 55:16 55:17) a (position 55:16 55:17))))))
+      (expression-stmt (position 56:5 56:25)
+        (invocation (position 56:5 56:24) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (field-based-access (position 56:16 56:23) value (position 56:18 56:23)
+            (simple-var-ref (position 56:16 56:17) b (position 56:16 56:17))))))
+      (expression-stmt (position 57:5 57:28)
+        (invocation (position 57:5 57:27) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (invocation (position 57:16 57:26) shadowed (position 57:16 57:24) ())))))))

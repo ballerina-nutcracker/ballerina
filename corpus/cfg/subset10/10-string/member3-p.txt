@@ -1,18 +1,18 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable s (type
-        (value-type string)) (expr
-        (literal abc))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (unary-expr -
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref s)
-          (simple-var-ref i)))))
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) s (position 20:12 20:13) (type
+        (value-type (position 20:5 20:11) string)) (expr
+        (literal (position 20:16 20:21) abc))))
+    (var-def (position 21:5 21:16)
+      (variable (position 21:5 21:16) i (position 21:9 21:10) (type
+        (value-type (position 21:5 21:8) int)) (expr
+        (unary-expr (position 21:13 21:15) -
+          (literal (position 21:14 21:15) 1)))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (index-based-access (position 22:16 22:20)
+          (simple-var-ref (position 22:16 22:17) s (position 22:16 22:17))
+          (simple-var-ref (position 22:18 22:19) i (position 22:18 22:19))))))
   )
 )

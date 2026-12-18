@@ -30,35 +30,37 @@ function recovered() returns int {
 
 function probe(int value) returns int => value;
 -- ast --
-(package
-  (xmlns
-    (literal https://example.com/module) as moduleNS)
-  (xmlns
-    (literal ) as emptyNS)
-  (xmlns
-    (simple-var-ref missingURI) as missingNS)
-  (xmlns
-    (literal https://example.com/later) as laterNS)
-  (function recovered () (
-    (value-type int))
-    (block-function-body
-      (xmlns
-        (literal https://example.com/local) as localNS)
-      (xmlns
-        (literal ) as emptyLocal)
-      (xmlns
-        (simple-var-ref missingLocalURI) as missingLocal)
-      (xmlns
-        (literal https://example.com/laterLocal) as laterLocal)
-      (return
-        (invocation probe (
-          (literal later))))))
-  (function probe (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (simple-var-ref value))))
+(package (position unknown)
+  (xmlns (position 1:1 18:1)
+    (literal (position 17:7 17:36) https://example.com/module) as moduleNS (position 17:39 17:47))
+  (xmlns (position 18:1 19:1)
+    (literal (position 18:7 18:10) ) as emptyNS (position 18:13 18:20))
+  (xmlns (position 19:1 20:1)
+    (simple-var-ref (position 19:7 19:18) missingURI (position 19:7 19:18)) as missingNS (position 19:21 19:30))
+  (xmlns (position 20:1 21:1)
+    (literal (position 20:7 20:35) https://example.com/later) as laterNS (position 20:38 20:45))
+  (function (position 21:1 29:1) recovered (position 22:10 22:19) () (
+    (return-type-desc (position 22:30 22:34)
+      (value-type (position 22:30 22:34) int)))
+    (block-function-body (position 22:34 29:1)
+      (xmlns (position 23:1 24:1)
+        (literal (position 23:11 23:39) https://example.com/local) as localNS (position 23:42 23:49))
+      (xmlns (position 24:1 25:1)
+        (literal (position 24:11 24:14) ) as emptyLocal (position 24:17 24:27))
+      (xmlns (position 25:1 26:1)
+        (simple-var-ref (position 25:11 25:27) missingLocalURI (position 25:11 25:27)) as missingLocal (position 25:30 25:42))
+      (xmlns (position 26:1 27:1)
+        (literal (position 26:11 26:44) https://example.com/laterLocal) as laterLocal (position 26:47 26:57))
+      (return (position 27:1 28:1)
+        (invocation (position 27:12 27:26) probe (position 27:12 27:17) (
+          (literal (position 27:18 27:25) later))))))
+  (function (position 29:1 31:1) probe (position 30:10 30:15) (
+    (variable (position 30:16 30:25) value (position 30:20 30:25) (type
+      (value-type (position 30:16 30:20) int)))) (
+    (return-type-desc (position 30:35 30:39)
+      (value-type (position 30:35 30:39) int)))
+    (expr-function-body (position 30:39 31:1)
+      (simple-var-ref (position 30:42 30:47) value (position 30:42 30:47)))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: missingLocalURI
   --> xmlns-e.bal:25:11

@@ -1,19 +1,20 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation constInfo const
-    (user-defined-type Meta)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 24:1 24:49) constInfo (position 24:23 24:32) const
+    (user-defined-type (position 24:18 24:22) Meta (position 24:18 24:22))
     (attach-point source const))
-  (type-definition Meta
-    (intersection-type
-      (value-type readonly)
-      (record-type
-        (field name
-          (value-type string))
-        (field code
-          (value-type int)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (numeric-literal 10)))))))
+  (type-definition (position 19:1 22:4) Meta (position 19:6 19:10)
+    (intersection-type (position 19:11 22:3)
+      (value-type (position 19:11 19:19) readonly)
+      (record-type (position 19:22 22:3)
+        (field (position 20:5 20:17) name
+          (value-type (position 20:5 20:11) string))
+        (field (position 21:5 21:14) code
+          (value-type (position 21:5 21:8) int)))))
+  (function (position 31:1 33:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 33:2)
+      (expression-stmt (position 32:5 32:23)
+        (invocation (position 32:5 32:22) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (numeric-literal (position 32:16 32:21) 10)))))))

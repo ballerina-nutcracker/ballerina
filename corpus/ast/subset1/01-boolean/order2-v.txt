@@ -1,20 +1,22 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation printComp ()))))
-  (function printComp () (
-    (value-type null))
-    (block-function-body
-      (if
-        (binary-expr >
-          (literal true)
-          (literal false))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (literal 1))))) ())
-      (block-stmt))))
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 21:1 23:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 23:2)
+      (expression-stmt (position 22:5 22:17)
+        (invocation (position 22:5 22:16) printComp (position 22:5 22:14) ()))))
+  (function (position 25:1 29:2) printComp (position 25:10 25:19) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:22 29:2)
+      (if (position 26:5 28:6)
+        (binary-expr (position 26:8 26:20) >
+          (literal (position 26:8 26:12) true)
+          (literal (position 26:15 26:20) false))
+        (block-stmt (position 26:21 28:6)
+          (expression-stmt (position 27:9 27:23)
+            (invocation (position 27:9 27:22) io (position 27:9 27:11) println (position 27:12 27:19) (
+              (literal (position 27:20 27:21) 1))))) ())
+      (block-stmt (position 26:5 29:2)))))

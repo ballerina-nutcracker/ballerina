@@ -1,12 +1,12 @@
 ('_
   (bb0 () ()
-    (literal 9)
+    (literal (position 19:30 19:31) 9)
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation '_ ()))))
+    (expression-stmt (position 22:5 22:22)
+      (invocation (position 22:5 22:21) io (position 22:5 22:7) println (position 22:8 22:15) (
+        (invocation (position 22:16 22:20) '_ (position 22:16 22:18) ()))))
   )
 )

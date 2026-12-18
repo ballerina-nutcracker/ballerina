@@ -1,43 +1,46 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (list-constructor-expr
-              (literal 1)))
-          (key-value
-            (literal y)
-            (list-constructor-expr
-              (literal 2)))
-          (key-value
-            (literal z)
-            (list-constructor-expr))))))
-    (var-def
-      (variable k (type
-        (user-defined-type K)) (expr
-        (literal x))))
-    (var-def
-      (variable x (type
-        (union-type
-          (array-type
-            (value-type int) dimensions: 1 ([]))
-          (value-type null))) (expr
-        (index-based-access
-          (simple-var-ref r)
-          (simple-var-ref k)))))
-    (binary-expr !=
-      (simple-var-ref x)
-      (literal <nil>))
+    (var-def (position 28:5 28:35)
+      (variable (position 28:5 28:35) r (position 28:7 28:8) (type
+        (user-defined-type (position 28:5 28:6) R (position 28:5 28:6))) (expr
+        (mapping-constructor-expr (position 28:11 28:34)
+          (key-value (position 28:12 28:18)
+            (key (position 28:12 28:13)
+              (literal (position 28:12 28:13) x))
+            (list-constructor-expr (position 28:15 28:18)
+              (literal (position 28:16 28:17) 1)))
+          (key-value (position 28:20 28:26)
+            (key (position 28:20 28:21)
+              (literal (position 28:20 28:21) y))
+            (list-constructor-expr (position 28:23 28:26)
+              (literal (position 28:24 28:25) 2)))
+          (key-value (position 28:28 28:33)
+            (key (position 28:28 28:29)
+              (literal (position 28:28 28:29) z))
+            (list-constructor-expr (position 28:31 28:33)))))))
+    (var-def (position 29:5 29:15)
+      (variable (position 29:5 29:15) k (position 29:7 29:8) (type
+        (user-defined-type (position 29:5 29:6) K (position 29:5 29:6))) (expr
+        (literal (position 29:11 29:14) x))))
+    (var-def (position 30:5 30:21)
+      (variable (position 30:5 30:21) x (position 30:12 30:13) (type
+        (union-type (position 30:5 30:11)
+          (array-type (position 30:5 30:10)
+            (value-type (position 30:5 30:8) int) dimensions: 1 ([]))
+          (value-type (position 30:10 30:11) null))) (expr
+        (index-based-access (position 30:16 30:20)
+          (simple-var-ref (position 30:16 30:17) r (position 30:16 30:17))
+          (simple-var-ref (position 30:18 30:19) k (position 30:18 30:19))))))
+    (binary-expr (position 31:8 31:15) !=
+      (simple-var-ref (position 31:8 31:9) x (position 31:8 31:9))
+      (literal (position 31:13 31:15) <nil>))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref x)
-          (literal 0)))))
+    (expression-stmt (position 32:9 32:26)
+      (invocation (position 32:9 32:25) io (position 32:9 32:11) println (position 32:12 32:19) (
+        (index-based-access (position 32:20 32:24)
+          (simple-var-ref (position 32:20 32:21) x (position 32:20 32:21))
+          (literal (position 32:22 32:23) 0)))))
   )
   (bb2 (bb1 bb0) ())
 )

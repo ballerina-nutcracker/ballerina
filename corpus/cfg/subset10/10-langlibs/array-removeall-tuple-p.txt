@@ -1,17 +1,19 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable t (type
-        (tuple-type
-          (value-type int)
-          (value-type int) (rest
-            (value-type int)))) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-    (expression-stmt
-      (invocation lang.array removeAll (
-        (simple-var-ref t))))
+    (var-def (position 18:5 18:38)
+      (variable (position 18:5 18:38) t (position 18:24 18:25) (type
+        (tuple-type (position 18:5 18:23)
+          (member (position 18:6 18:9)
+            (value-type (position 18:6 18:9) int))
+          (member (position 18:11 18:14)
+            (value-type (position 18:11 18:14) int)) (rest
+            (value-type (position 18:16 18:19) int)))) (expr
+        (list-constructor-expr (position 18:28 18:37)
+          (literal (position 18:29 18:30) 1)
+          (literal (position 18:32 18:33) 2)
+          (literal (position 18:35 18:36) 3)))))
+    (expression-stmt (position 19:5 19:19)
+      (invocation (position 19:5 19:18) lang.array (position 19:5 19:18) removeAll (position 19:7 19:16) (
+        (simple-var-ref (position 19:5 19:6) t (position 19:5 19:6)))))
   )
 )

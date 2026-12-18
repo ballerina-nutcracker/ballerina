@@ -1,37 +1,39 @@
 (foo
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref input)
-      (array-type
-        (value-type string) dimensions: 1 ([])))
+    (type-test-expr is (position 24:8 24:25)
+      (simple-var-ref (position 24:8 24:13) input (position 24:8 24:13))
+      (array-type (position 24:17 24:25)
+        (value-type (position 24:17 24:23) string) dimensions: 1 ([])))
   )
   (bb1 (bb0) ()
-    (return
-      (literal <nil>))
+    (return (position 25:9 25:16)
+      (literal (position 25:9 25:16) <nil>))
   )
   (bb2 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal A is: )
-        (field-based-access a
-          (simple-var-ref input)))))
-    (expression-stmt
-      (invocation io println (
-        (literal B is: )
-        (field-based-access b
-          (simple-var-ref input)))))
+    (expression-stmt (position 27:5 27:35)
+      (invocation (position 27:5 27:34) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (literal (position 27:16 27:24) A is: )
+        (field-based-access (position 27:26 27:33) a (position 27:32 27:33)
+          (simple-var-ref (position 27:26 27:31) input (position 27:26 27:31))))))
+    (expression-stmt (position 28:5 28:35)
+      (invocation (position 28:5 28:34) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (literal (position 28:16 28:24) B is: )
+        (field-based-access (position 28:26 28:33) b (position 28:32 28:33)
+          (simple-var-ref (position 28:26 28:31) input (position 28:26 28:31))))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation foo (
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (literal Value A))
-          (key-value
-            (literal b)
-            (literal Value B))))))
+    (expression-stmt (position 32:5 32:39)
+      (invocation (position 32:5 32:38) foo (position 32:5 32:8) (
+        (mapping-constructor-expr (position 32:9 32:37)
+          (key-value (position 32:10 32:22)
+            (key (position 32:10 32:11)
+              (literal (position 32:10 32:11) a))
+            (literal (position 32:13 32:22) Value A))
+          (key-value (position 32:24 32:36)
+            (key (position 32:24 32:25)
+              (literal (position 32:24 32:25) b))
+            (literal (position 32:27 32:36) Value B))))))
   )
 )

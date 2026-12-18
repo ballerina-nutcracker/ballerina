@@ -1,33 +1,36 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition R
-    (record-type
-      (field x
-        (value-type int))
-      (field y
-        (value-type int))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 23:4) R (position 19:6 19:7)
+    (record-type (position 19:8 23:3)
+      (field (position 20:5 20:11) x
+        (value-type (position 20:5 20:8) int))
+      (field (position 21:5 21:11) y
+        (value-type (position 21:5 21:8) int))
       (rest
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable r (type
-          (user-defined-type R)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal x)
-              (literal 1))
-            (key-value
-              (literal y)
-              (literal 2))))))
-      (assignment
-        (index-based-access
-          (simple-var-ref r)
-          (literal z))
-        (literal 17))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref r)
-            (literal z))))))))
+        (value-type (position 22:5 22:8) int))))
+  (function (position 25:1 29:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 29:2)
+      (var-def (position 26:5 26:24)
+        (variable (position 26:5 26:24) r (position 26:7 26:8) (type
+          (user-defined-type (position 26:5 26:6) R (position 26:5 26:6))) (expr
+          (mapping-constructor-expr (position 26:11 26:23)
+            (key-value (position 26:12 26:16)
+              (key (position 26:12 26:13)
+                (literal (position 26:12 26:13) x))
+              (literal (position 26:15 26:16) 1))
+            (key-value (position 26:18 26:22)
+              (key (position 26:18 26:19)
+                (literal (position 26:18 26:19) y))
+              (literal (position 26:21 26:22) 2))))))
+      (assignment (position 27:5 27:17)
+        (index-based-access (position 27:5 27:11)
+          (simple-var-ref (position 27:5 27:6) r (position 27:5 27:6))
+          (literal (position 27:7 27:10) z))
+        (literal (position 27:14 27:16) 17))
+      (expression-stmt (position 28:5 28:24)
+        (invocation (position 28:5 28:23) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (index-based-access (position 28:16 28:22)
+            (simple-var-ref (position 28:16 28:17) r (position 28:16 28:17))
+            (literal (position 28:18 28:21) z))))))))

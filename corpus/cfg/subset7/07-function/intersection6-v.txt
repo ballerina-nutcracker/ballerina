@@ -1,37 +1,37 @@
 (foo
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref a)
-      (value-type string))
+    (type-test-expr is (position 30:8 30:19)
+      (simple-var-ref (position 30:8 30:9) a (position 30:8 30:9))
+      (value-type (position 30:13 30:19) string))
   )
   (bb1 (bb0) ()
-    (return
-      (literal 0))
+    (return (position 31:9 31:18)
+      (literal (position 31:16 31:17) 0))
   )
   (bb2 (bb0) ()
-    (return
-      (binary-expr +
-        (simple-var-ref a)
-        (literal 1)))
+    (return (position 33:5 33:18)
+      (binary-expr (position 33:12 33:17) +
+        (simple-var-ref (position 33:12 33:13) a (position 33:12 33:13))
+        (literal (position 33:16 33:17) 1)))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable fx (type
-        (user-defined-type Fx)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable r1 (type
-        (value-type int)) (expr
-        (invocation fx (
-          (literal 1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r1))))
-    (expression-stmt
-      (invocation io println (
-        (invocation fx (
-          (literal a))))))
+    (var-def (position 23:5 23:17)
+      (variable (position 23:5 23:17) fx (position 23:8 23:10) (type
+        (user-defined-type (position 23:5 23:7) Fx (position 23:5 23:7))) (expr
+        (simple-var-ref (position 23:13 23:16) foo (position 23:13 23:16)))))
+    (var-def (position 24:5 24:20)
+      (variable (position 24:5 24:20) r1 (position 24:9 24:11) (type
+        (value-type (position 24:5 24:8) int)) (expr
+        (invocation (position 24:14 24:19) fx (position 24:14 24:16) (
+          (literal (position 24:17 24:18) 1))))))
+    (expression-stmt (position 25:5 25:20)
+      (invocation (position 25:5 25:19) io (position 25:5 25:7) println (position 25:8 25:15) (
+        (simple-var-ref (position 25:16 25:18) r1 (position 25:16 25:18)))))
+    (expression-stmt (position 26:5 26:25)
+      (invocation (position 26:5 26:24) io (position 26:5 26:7) println (position 26:8 26:15) (
+        (invocation (position 26:16 26:23) fx (position 26:16 26:18) (
+          (literal (position 26:19 26:22) a))))))
   )
 )

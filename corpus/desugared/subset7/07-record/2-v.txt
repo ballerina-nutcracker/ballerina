@@ -1,29 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Foo
-    (record-type
-      (field value
-        (value-type int)
-        (literal 5))))
-  (type-definition Bar
-    (record-type
-      (field value
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (union-type
-            (user-defined-type Foo)
-            (user-defined-type Bar))) (expr
-          (mapping-constructor-expr))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref f)
-            (user-defined-type Foo)))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 5)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Foo (position 19:6 19:9)
+    (record-type (position 19:10 21:3)
+      (field (position 20:5 20:19) value
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:17 20:18) 5))))
+  (type-definition (position 23:1 25:4) Bar (position 23:6 23:9)
+    (record-type (position 23:10 25:3)
+      (field (position 24:5 24:15) value
+        (value-type (position 24:5 24:8) int))))
+  (function (position 27:1 30:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 30:2)
+      (var-def (position 28:5 28:20)
+        (variable (position 28:5 28:20) f (position 28:13 28:14) (type
+          (union-type (position 28:5 28:12)
+            (user-defined-type (position 28:5 28:8) Foo (position 28:5 28:8))
+            (user-defined-type (position 28:9 28:12) Bar (position 28:9 28:12)))) (expr
+          (mapping-constructor-expr (position 28:17 28:19)))))
+      (expression-stmt (position 29:5 29:26)
+        (invocation (position 29:5 29:25) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (type-test-expr is (position 29:16 29:24)
+            (simple-var-ref (position 29:16 29:17) f (position 29:16 29:17))
+            (user-defined-type (position 29:21 29:24) Foo (position 29:21 29:24))))))))
+  (function (position 20:17 20:18) $default$0 (position 20:17 20:18) () ()
+    (block-function-body (position 20:17 20:18)
+      (return (position 20:17 20:18)
+        (literal (position 20:17 20:18) 5)))))

@@ -1,61 +1,64 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable $desugar$0 (expr
-          (invocation lang.__internal createLatch ()))))
-      (var-def
-        (variable $desugar$1))
-      (var-def
-        (variable $desugar$2))
-      (var-def
-        (variable $desugar$3 (expr
-          (lambda
-            (function $worker:main:first () (
-              (value-type int))
-              (block-function-body
-                (expression-stmt
-                  (invocation lang.__internal waitOnLatch (
-                    (simple-var-ref $desugar$0))))
-                (return
-                  (literal 1))))))))
-      (var-def
-        (variable $desugar$4 (expr
-          (lambda
-            (function $worker:main:second () (
-              (value-type int))
-              (block-function-body
-                (expression-stmt
-                  (invocation lang.__internal waitOnLatch (
-                    (simple-var-ref $desugar$0))))
-                (var-def
-                  (variable peer (type
-                    (value-type int)) (expr
-                    (single-wait-action
-                      (simple-var-ref $desugar$1)))))
-                (return
-                  (binary-expr +
-                    (simple-var-ref peer)
-                    (literal 1)))))))))
-      (assignment
-        (simple-var-ref $desugar$1)
-        (start-action
-          (invocation $desugar$3 ())))
-      (assignment
-        (simple-var-ref $desugar$2)
-        (start-action
-          (invocation $desugar$4 ())))
-      (expression-stmt
-        (invocation lang.__internal openLatch (
-          (simple-var-ref $desugar$0))))
-      (var-def
-        (variable result (type
-          (value-type int)) (expr
-          (single-wait-action
-            (simple-var-ref $desugar$2)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref result)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (function (position 20:1 30:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 30:2)
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$0 (position <built-in>) (expr
+          (invocation (position 21:5 23:6) lang.__internal (position <built-in>) createLatch (position <built-in>) ()))))
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$1 (position <built-in>)))
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$2 (position <built-in>)))
+      (var-def (position 21:5 23:6)
+        (variable (position 21:5 23:6) $desugar$3 (position <built-in>) (expr
+          (lambda (position 21:5 23:6)
+            (function (position 21:5 23:6) $worker:main:first (position <built-in>) () (
+              (return-type-desc (position 21:26 21:29)
+                (value-type (position 21:26 21:29) int)))
+              (block-function-body (position 21:30 23:6)
+                (expression-stmt (position 21:5 23:6)
+                  (invocation (position 21:5 23:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 23:6) $desugar$0 (position <built-in>)))))
+                (return (position 22:9 22:18)
+                  (literal (position 22:16 22:17) 1))))))))
+      (var-def (position 24:5 27:6)
+        (variable (position 24:5 27:6) $desugar$4 (position <built-in>) (expr
+          (lambda (position 24:5 27:6)
+            (function (position 24:5 27:6) $worker:main:second (position <built-in>) () (
+              (return-type-desc (position 24:27 24:30)
+                (value-type (position 24:27 24:30) int)))
+              (block-function-body (position 24:31 27:6)
+                (expression-stmt (position 24:5 27:6)
+                  (invocation (position 24:5 27:6) lang.__internal (position <built-in>) waitOnLatch (position <built-in>) (
+                    (simple-var-ref (position 21:5 23:6) $desugar$0 (position <built-in>)))))
+                (var-def (position 25:9 25:31)
+                  (variable (position 25:9 25:31) peer (position 25:13 25:17) (type
+                    (value-type (position 25:9 25:12) int)) (expr
+                    (single-wait-action (position 25:20 25:30)
+                      (simple-var-ref (position 25:25 25:30) $desugar$1 (position <built-in>))))))
+                (return (position 26:9 26:25)
+                  (binary-expr (position 26:16 26:24) +
+                    (simple-var-ref (position 26:16 26:20) peer (position 26:16 26:20))
+                    (literal (position 26:23 26:24) 1)))))))))
+      (assignment (position 21:5 23:6)
+        (simple-var-ref (position 21:5 23:6) $desugar$1 (position <built-in>))
+        (start-action (position 21:5 23:6)
+          (invocation (position 21:5 23:6) $desugar$3 (position <built-in>) ())))
+      (assignment (position 24:5 27:6)
+        (simple-var-ref (position 21:5 23:6) $desugar$2 (position <built-in>))
+        (start-action (position 24:5 27:6)
+          (invocation (position 24:5 27:6) $desugar$4 (position <built-in>) ())))
+      (expression-stmt (position 21:5 23:6)
+        (invocation (position 21:5 23:6) lang.__internal (position <built-in>) openLatch (position <built-in>) (
+          (simple-var-ref (position 21:5 23:6) $desugar$0 (position <built-in>)))))
+      (var-def (position 28:5 28:30)
+        (variable (position 28:5 28:30) result (position 28:9 28:15) (type
+          (value-type (position 28:5 28:8) int)) (expr
+          (single-wait-action (position 28:18 28:29)
+            (simple-var-ref (position 28:23 28:29) $desugar$2 (position <built-in>))))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:22) result (position 29:16 29:22))))))))

@@ -1,44 +1,46 @@
 (main
   (bb0 () ()
-    (named-worker w1 (
-      (value-type int))
-      (block-function-body
-        (return
-          (literal 1))))
-    (named-worker w2 (
-      (value-type string))
-      (block-function-body
-        (return
-          (literal two))))
-    (var-def
-      (variable r (type
-        (record-type
-          (field a
-            (value-type int))
-          (field b
-            (value-type string)))) (expr
-        (multiple-wait-action a
-          (simple-var-ref w1) b
-          (simple-var-ref w2)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access b
-          (simple-var-ref r)))))
+    (named-worker (position 20:5 22:6) w1 (
+      (return-type-desc (position 20:23 20:26)
+        (value-type (position 20:23 20:26) int)))
+      (block-function-body (position 20:27 22:6)
+        (return (position 21:9 21:18)
+          (literal (position 21:16 21:17) 1))))
+    (named-worker (position 23:5 25:6) w2 (
+      (return-type-desc (position 23:23 23:29)
+        (value-type (position 23:23 23:29) string)))
+      (block-function-body (position 23:30 25:6)
+        (return (position 24:9 24:22)
+          (literal (position 24:16 24:21) two))))
+    (var-def (position 28:5 28:57)
+      (variable (position 28:5 28:57) r (position 28:33 28:34) (type
+        (record-type (position 28:5 28:32)
+          (field (position 28:14 28:20) a
+            (value-type (position 28:14 28:17) int))
+          (field (position 28:21 28:30) b
+            (value-type (position 28:21 28:27) string)))) (expr
+        (multiple-wait-action (position 28:37 28:56) a
+          (simple-var-ref (position 28:46 28:48) w1 (position 28:46 28:48)) b
+          (simple-var-ref (position 28:53 28:55) w2 (position 28:53 28:55))))))
+    (expression-stmt (position 29:5 29:21)
+      (invocation (position 29:5 29:20) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (field-based-access (position 29:16 29:19) a (position 29:18 29:19)
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))))))
+    (expression-stmt (position 30:5 30:21)
+      (invocation (position 30:5 30:20) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (field-based-access (position 30:16 30:19) b (position 30:18 30:19)
+          (simple-var-ref (position 30:16 30:17) r (position 30:16 30:17))))))
   )
 )
 (worker w1
   (bb0 () ()
-    (return
-      (literal 1))
+    (return (position 21:9 21:18)
+      (literal (position 21:16 21:17) 1))
   )
 )
 (worker w2
   (bb0 () ()
-    (return
-      (literal two))
+    (return (position 24:9 24:22)
+      (literal (position 24:16 24:21) two))
   )
 )

@@ -1,11 +1,12 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (assignment
-        (wildcard-binding-pattern)
-        (invocation xml createElement (
-          (literal {urn:{bad}name)
-          (mapping-constructor-expr)
-          (xml-sequence-literal)))))))
+  (function (position 16:1 19:2) main (position 16:17 16:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 16:24 19:2)
+      (assignment (position 18:5 18:56)
+        (wildcard-binding-pattern (position 18:5 18:6))
+        (invocation (position 18:9 18:55) xml (position 18:9 18:12) createElement (position 18:13 18:26) (
+          (literal (position 18:27 18:43) {urn:{bad}name)
+          (mapping-constructor-expr (position 18:45 18:47))
+          (xml-sequence-literal (position 18:49 18:54))))))))

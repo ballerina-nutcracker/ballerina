@@ -1,47 +1,47 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable value (type
-        (union-type
-          (user-defined-type Details)
-          (value-type null))) (expr
-        (annot-access-expr details
-          (simple-var-ref Target)))))
-    (type-test-expr is
-      (simple-var-ref value)
-      (user-defined-type Details))
+    (var-def (position 47:5 47:38)
+      (variable (position 47:5 47:38) value (position 47:14 47:19) (type
+        (union-type (position 47:5 47:13)
+          (user-defined-type (position 47:5 47:12) Details (position 47:5 47:12))
+          (value-type (position 47:12 47:13) null))) (expr
+        (annot-access-expr (position 47:22 47:37) details (position 47:30 47:37)
+          (simple-var-ref (position 47:22 47:28) Target (position 47:22 47:28))))))
+    (type-test-expr is (position 48:8 48:24)
+      (simple-var-ref (position 48:8 48:13) value (position 48:8 48:13))
+      (user-defined-type (position 48:17 48:24) Details (position 48:17 48:24)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (field-based-access arithmetic
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access bitwise
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access logic
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access label
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (field-based-access numbers
-            (simple-var-ref value))
-          (literal 1)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access converted
-          (simple-var-ref value)))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access fraction
-          (simple-var-ref value)))))
+    (expression-stmt (position 49:9 49:38)
+      (invocation (position 49:9 49:37) io (position 49:9 49:11) println (position 49:12 49:19) (
+        (field-based-access (position 49:20 49:36) arithmetic (position 49:26 49:36)
+          (simple-var-ref (position 49:20 49:25) value (position 49:20 49:25))))))
+    (expression-stmt (position 50:9 50:35)
+      (invocation (position 50:9 50:34) io (position 50:9 50:11) println (position 50:12 50:19) (
+        (field-based-access (position 50:20 50:33) bitwise (position 50:26 50:33)
+          (simple-var-ref (position 50:20 50:25) value (position 50:20 50:25))))))
+    (expression-stmt (position 51:9 51:33)
+      (invocation (position 51:9 51:32) io (position 51:9 51:11) println (position 51:12 51:19) (
+        (field-based-access (position 51:20 51:31) logic (position 51:26 51:31)
+          (simple-var-ref (position 51:20 51:25) value (position 51:20 51:25))))))
+    (expression-stmt (position 52:9 52:33)
+      (invocation (position 52:9 52:32) io (position 52:9 52:11) println (position 52:12 52:19) (
+        (field-based-access (position 52:20 52:31) label (position 52:26 52:31)
+          (simple-var-ref (position 52:20 52:25) value (position 52:20 52:25))))))
+    (expression-stmt (position 53:9 53:38)
+      (invocation (position 53:9 53:37) io (position 53:9 53:11) println (position 53:12 53:19) (
+        (index-based-access (position 53:20 53:36)
+          (field-based-access (position 53:20 53:33) numbers (position 53:26 53:33)
+            (simple-var-ref (position 53:20 53:25) value (position 53:20 53:25)))
+          (literal (position 53:34 53:35) 1)))))
+    (expression-stmt (position 54:9 54:37)
+      (invocation (position 54:9 54:36) io (position 54:9 54:11) println (position 54:12 54:19) (
+        (field-based-access (position 54:20 54:35) converted (position 54:26 54:35)
+          (simple-var-ref (position 54:20 54:25) value (position 54:20 54:25))))))
+    (expression-stmt (position 55:9 55:36)
+      (invocation (position 55:9 55:35) io (position 55:9 55:11) println (position 55:12 55:19) (
+        (field-based-access (position 55:20 55:34) fraction (position 55:26 55:34)
+          (simple-var-ref (position 55:20 55:25) value (position 55:20 55:25))))))
   )
   (bb2 (bb1 bb0) ())
 )

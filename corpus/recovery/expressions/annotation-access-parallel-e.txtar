@@ -259,732 +259,772 @@ function f39() {
 }
 
 -- ast --
-(package
-  (annotation A
-    (value-type int)
+(package (position unknown)
+  (annotation (position 1:1 18:1) A (position 17:16 17:18)
+    (value-type (position 17:12 17:16) int)
     (attach-point type))
-  (type-definition T
-    (value-type int))
-  (function f0 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f1 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f2 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f3 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f4 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f5 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f6 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f7 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f8 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f9 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f10 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f11 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f12 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f13 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f14 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f15 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f16 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f17 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f18 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f19 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f20 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f21 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f22 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f23 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f24 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f25 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f26 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f27 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f28 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f29 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f30 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f31 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f32 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f33 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f34 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f35 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f36 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f37 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f38 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad)))))))
-  (function f39 () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable t (type
-          (value-type typedesc)) (expr
-          (simple-var-ref T))))
-      (var-def
-        (variable value (type
-          (value-type any)) (expr
-          (annot-access-expr A
-            (simple-var-ref t)))))
-      (var-def
-        (variable bad (type
-          (value-type int)) (expr
-          (binary-expr +
-            (literal 1)
-            (literal bad))))))))
+  (type-definition (position 18:1 19:1) T (position 18:6 18:8)
+    (value-type (position 18:8 18:11) int))
+  (function (position 19:1 25:1) f0 (position 20:10 20:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:15 25:1)
+      (var-def (position 21:1 22:1)
+        (variable (position 21:1 22:1) t (position 21:14 21:16) (type
+          (value-type (position 21:1 21:14) typedesc)) (expr
+          (simple-var-ref (position 21:18 21:19) T (position 21:18 21:19)))))
+      (var-def (position 22:1 23:1)
+        (variable (position 22:1 23:1) value (position 22:9 22:15) (type
+          (value-type (position 22:1 22:9) any)) (expr
+          (annot-access-expr (position 22:17 22:21) A (position 22:20 22:21)
+            (simple-var-ref (position 22:17 22:18) t (position 22:17 22:18))))))
+      (var-def (position 23:1 24:1)
+        (variable (position 23:1 24:1) bad (position 23:9 23:13) (type
+          (value-type (position 23:1 23:9) int)) (expr
+          (binary-expr (position 23:15 23:24) +
+            (literal (position 23:15 23:17) 1)
+            (literal (position 23:19 23:24) bad)))))))
+  (function (position 25:1 31:1) f1 (position 26:10 26:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:15 31:1)
+      (var-def (position 27:1 28:1)
+        (variable (position 27:1 28:1) t (position 27:14 27:16) (type
+          (value-type (position 27:1 27:14) typedesc)) (expr
+          (simple-var-ref (position 27:18 27:19) T (position 27:18 27:19)))))
+      (var-def (position 28:1 29:1)
+        (variable (position 28:1 29:1) value (position 28:9 28:15) (type
+          (value-type (position 28:1 28:9) any)) (expr
+          (annot-access-expr (position 28:17 28:21) A (position 28:20 28:21)
+            (simple-var-ref (position 28:17 28:18) t (position 28:17 28:18))))))
+      (var-def (position 29:1 30:1)
+        (variable (position 29:1 30:1) bad (position 29:9 29:13) (type
+          (value-type (position 29:1 29:9) int)) (expr
+          (binary-expr (position 29:15 29:24) +
+            (literal (position 29:15 29:17) 1)
+            (literal (position 29:19 29:24) bad)))))))
+  (function (position 31:1 37:1) f2 (position 32:10 32:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 32:15 37:1)
+      (var-def (position 33:1 34:1)
+        (variable (position 33:1 34:1) t (position 33:14 33:16) (type
+          (value-type (position 33:1 33:14) typedesc)) (expr
+          (simple-var-ref (position 33:18 33:19) T (position 33:18 33:19)))))
+      (var-def (position 34:1 35:1)
+        (variable (position 34:1 35:1) value (position 34:9 34:15) (type
+          (value-type (position 34:1 34:9) any)) (expr
+          (annot-access-expr (position 34:17 34:21) A (position 34:20 34:21)
+            (simple-var-ref (position 34:17 34:18) t (position 34:17 34:18))))))
+      (var-def (position 35:1 36:1)
+        (variable (position 35:1 36:1) bad (position 35:9 35:13) (type
+          (value-type (position 35:1 35:9) int)) (expr
+          (binary-expr (position 35:15 35:24) +
+            (literal (position 35:15 35:17) 1)
+            (literal (position 35:19 35:24) bad)))))))
+  (function (position 37:1 43:1) f3 (position 38:10 38:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:15 43:1)
+      (var-def (position 39:1 40:1)
+        (variable (position 39:1 40:1) t (position 39:14 39:16) (type
+          (value-type (position 39:1 39:14) typedesc)) (expr
+          (simple-var-ref (position 39:18 39:19) T (position 39:18 39:19)))))
+      (var-def (position 40:1 41:1)
+        (variable (position 40:1 41:1) value (position 40:9 40:15) (type
+          (value-type (position 40:1 40:9) any)) (expr
+          (annot-access-expr (position 40:17 40:21) A (position 40:20 40:21)
+            (simple-var-ref (position 40:17 40:18) t (position 40:17 40:18))))))
+      (var-def (position 41:1 42:1)
+        (variable (position 41:1 42:1) bad (position 41:9 41:13) (type
+          (value-type (position 41:1 41:9) int)) (expr
+          (binary-expr (position 41:15 41:24) +
+            (literal (position 41:15 41:17) 1)
+            (literal (position 41:19 41:24) bad)))))))
+  (function (position 43:1 49:1) f4 (position 44:10 44:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:15 49:1)
+      (var-def (position 45:1 46:1)
+        (variable (position 45:1 46:1) t (position 45:14 45:16) (type
+          (value-type (position 45:1 45:14) typedesc)) (expr
+          (simple-var-ref (position 45:18 45:19) T (position 45:18 45:19)))))
+      (var-def (position 46:1 47:1)
+        (variable (position 46:1 47:1) value (position 46:9 46:15) (type
+          (value-type (position 46:1 46:9) any)) (expr
+          (annot-access-expr (position 46:17 46:21) A (position 46:20 46:21)
+            (simple-var-ref (position 46:17 46:18) t (position 46:17 46:18))))))
+      (var-def (position 47:1 48:1)
+        (variable (position 47:1 48:1) bad (position 47:9 47:13) (type
+          (value-type (position 47:1 47:9) int)) (expr
+          (binary-expr (position 47:15 47:24) +
+            (literal (position 47:15 47:17) 1)
+            (literal (position 47:19 47:24) bad)))))))
+  (function (position 49:1 55:1) f5 (position 50:10 50:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 50:15 55:1)
+      (var-def (position 51:1 52:1)
+        (variable (position 51:1 52:1) t (position 51:14 51:16) (type
+          (value-type (position 51:1 51:14) typedesc)) (expr
+          (simple-var-ref (position 51:18 51:19) T (position 51:18 51:19)))))
+      (var-def (position 52:1 53:1)
+        (variable (position 52:1 53:1) value (position 52:9 52:15) (type
+          (value-type (position 52:1 52:9) any)) (expr
+          (annot-access-expr (position 52:17 52:21) A (position 52:20 52:21)
+            (simple-var-ref (position 52:17 52:18) t (position 52:17 52:18))))))
+      (var-def (position 53:1 54:1)
+        (variable (position 53:1 54:1) bad (position 53:9 53:13) (type
+          (value-type (position 53:1 53:9) int)) (expr
+          (binary-expr (position 53:15 53:24) +
+            (literal (position 53:15 53:17) 1)
+            (literal (position 53:19 53:24) bad)))))))
+  (function (position 55:1 61:1) f6 (position 56:10 56:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 56:15 61:1)
+      (var-def (position 57:1 58:1)
+        (variable (position 57:1 58:1) t (position 57:14 57:16) (type
+          (value-type (position 57:1 57:14) typedesc)) (expr
+          (simple-var-ref (position 57:18 57:19) T (position 57:18 57:19)))))
+      (var-def (position 58:1 59:1)
+        (variable (position 58:1 59:1) value (position 58:9 58:15) (type
+          (value-type (position 58:1 58:9) any)) (expr
+          (annot-access-expr (position 58:17 58:21) A (position 58:20 58:21)
+            (simple-var-ref (position 58:17 58:18) t (position 58:17 58:18))))))
+      (var-def (position 59:1 60:1)
+        (variable (position 59:1 60:1) bad (position 59:9 59:13) (type
+          (value-type (position 59:1 59:9) int)) (expr
+          (binary-expr (position 59:15 59:24) +
+            (literal (position 59:15 59:17) 1)
+            (literal (position 59:19 59:24) bad)))))))
+  (function (position 61:1 67:1) f7 (position 62:10 62:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 62:15 67:1)
+      (var-def (position 63:1 64:1)
+        (variable (position 63:1 64:1) t (position 63:14 63:16) (type
+          (value-type (position 63:1 63:14) typedesc)) (expr
+          (simple-var-ref (position 63:18 63:19) T (position 63:18 63:19)))))
+      (var-def (position 64:1 65:1)
+        (variable (position 64:1 65:1) value (position 64:9 64:15) (type
+          (value-type (position 64:1 64:9) any)) (expr
+          (annot-access-expr (position 64:17 64:21) A (position 64:20 64:21)
+            (simple-var-ref (position 64:17 64:18) t (position 64:17 64:18))))))
+      (var-def (position 65:1 66:1)
+        (variable (position 65:1 66:1) bad (position 65:9 65:13) (type
+          (value-type (position 65:1 65:9) int)) (expr
+          (binary-expr (position 65:15 65:24) +
+            (literal (position 65:15 65:17) 1)
+            (literal (position 65:19 65:24) bad)))))))
+  (function (position 67:1 73:1) f8 (position 68:10 68:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 68:15 73:1)
+      (var-def (position 69:1 70:1)
+        (variable (position 69:1 70:1) t (position 69:14 69:16) (type
+          (value-type (position 69:1 69:14) typedesc)) (expr
+          (simple-var-ref (position 69:18 69:19) T (position 69:18 69:19)))))
+      (var-def (position 70:1 71:1)
+        (variable (position 70:1 71:1) value (position 70:9 70:15) (type
+          (value-type (position 70:1 70:9) any)) (expr
+          (annot-access-expr (position 70:17 70:21) A (position 70:20 70:21)
+            (simple-var-ref (position 70:17 70:18) t (position 70:17 70:18))))))
+      (var-def (position 71:1 72:1)
+        (variable (position 71:1 72:1) bad (position 71:9 71:13) (type
+          (value-type (position 71:1 71:9) int)) (expr
+          (binary-expr (position 71:15 71:24) +
+            (literal (position 71:15 71:17) 1)
+            (literal (position 71:19 71:24) bad)))))))
+  (function (position 73:1 79:1) f9 (position 74:10 74:12) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 74:15 79:1)
+      (var-def (position 75:1 76:1)
+        (variable (position 75:1 76:1) t (position 75:14 75:16) (type
+          (value-type (position 75:1 75:14) typedesc)) (expr
+          (simple-var-ref (position 75:18 75:19) T (position 75:18 75:19)))))
+      (var-def (position 76:1 77:1)
+        (variable (position 76:1 77:1) value (position 76:9 76:15) (type
+          (value-type (position 76:1 76:9) any)) (expr
+          (annot-access-expr (position 76:17 76:21) A (position 76:20 76:21)
+            (simple-var-ref (position 76:17 76:18) t (position 76:17 76:18))))))
+      (var-def (position 77:1 78:1)
+        (variable (position 77:1 78:1) bad (position 77:9 77:13) (type
+          (value-type (position 77:1 77:9) int)) (expr
+          (binary-expr (position 77:15 77:24) +
+            (literal (position 77:15 77:17) 1)
+            (literal (position 77:19 77:24) bad)))))))
+  (function (position 79:1 85:1) f10 (position 80:10 80:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 80:16 85:1)
+      (var-def (position 81:1 82:1)
+        (variable (position 81:1 82:1) t (position 81:14 81:16) (type
+          (value-type (position 81:1 81:14) typedesc)) (expr
+          (simple-var-ref (position 81:18 81:19) T (position 81:18 81:19)))))
+      (var-def (position 82:1 83:1)
+        (variable (position 82:1 83:1) value (position 82:9 82:15) (type
+          (value-type (position 82:1 82:9) any)) (expr
+          (annot-access-expr (position 82:17 82:21) A (position 82:20 82:21)
+            (simple-var-ref (position 82:17 82:18) t (position 82:17 82:18))))))
+      (var-def (position 83:1 84:1)
+        (variable (position 83:1 84:1) bad (position 83:9 83:13) (type
+          (value-type (position 83:1 83:9) int)) (expr
+          (binary-expr (position 83:15 83:24) +
+            (literal (position 83:15 83:17) 1)
+            (literal (position 83:19 83:24) bad)))))))
+  (function (position 85:1 91:1) f11 (position 86:10 86:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 86:16 91:1)
+      (var-def (position 87:1 88:1)
+        (variable (position 87:1 88:1) t (position 87:14 87:16) (type
+          (value-type (position 87:1 87:14) typedesc)) (expr
+          (simple-var-ref (position 87:18 87:19) T (position 87:18 87:19)))))
+      (var-def (position 88:1 89:1)
+        (variable (position 88:1 89:1) value (position 88:9 88:15) (type
+          (value-type (position 88:1 88:9) any)) (expr
+          (annot-access-expr (position 88:17 88:21) A (position 88:20 88:21)
+            (simple-var-ref (position 88:17 88:18) t (position 88:17 88:18))))))
+      (var-def (position 89:1 90:1)
+        (variable (position 89:1 90:1) bad (position 89:9 89:13) (type
+          (value-type (position 89:1 89:9) int)) (expr
+          (binary-expr (position 89:15 89:24) +
+            (literal (position 89:15 89:17) 1)
+            (literal (position 89:19 89:24) bad)))))))
+  (function (position 91:1 97:1) f12 (position 92:10 92:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 92:16 97:1)
+      (var-def (position 93:1 94:1)
+        (variable (position 93:1 94:1) t (position 93:14 93:16) (type
+          (value-type (position 93:1 93:14) typedesc)) (expr
+          (simple-var-ref (position 93:18 93:19) T (position 93:18 93:19)))))
+      (var-def (position 94:1 95:1)
+        (variable (position 94:1 95:1) value (position 94:9 94:15) (type
+          (value-type (position 94:1 94:9) any)) (expr
+          (annot-access-expr (position 94:17 94:21) A (position 94:20 94:21)
+            (simple-var-ref (position 94:17 94:18) t (position 94:17 94:18))))))
+      (var-def (position 95:1 96:1)
+        (variable (position 95:1 96:1) bad (position 95:9 95:13) (type
+          (value-type (position 95:1 95:9) int)) (expr
+          (binary-expr (position 95:15 95:24) +
+            (literal (position 95:15 95:17) 1)
+            (literal (position 95:19 95:24) bad)))))))
+  (function (position 97:1 103:1) f13 (position 98:10 98:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 98:16 103:1)
+      (var-def (position 99:1 100:1)
+        (variable (position 99:1 100:1) t (position 99:14 99:16) (type
+          (value-type (position 99:1 99:14) typedesc)) (expr
+          (simple-var-ref (position 99:18 99:19) T (position 99:18 99:19)))))
+      (var-def (position 100:1 101:1)
+        (variable (position 100:1 101:1) value (position 100:9 100:15) (type
+          (value-type (position 100:1 100:9) any)) (expr
+          (annot-access-expr (position 100:17 100:21) A (position 100:20 100:21)
+            (simple-var-ref (position 100:17 100:18) t (position 100:17 100:18))))))
+      (var-def (position 101:1 102:1)
+        (variable (position 101:1 102:1) bad (position 101:9 101:13) (type
+          (value-type (position 101:1 101:9) int)) (expr
+          (binary-expr (position 101:15 101:24) +
+            (literal (position 101:15 101:17) 1)
+            (literal (position 101:19 101:24) bad)))))))
+  (function (position 103:1 109:1) f14 (position 104:10 104:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 104:16 109:1)
+      (var-def (position 105:1 106:1)
+        (variable (position 105:1 106:1) t (position 105:14 105:16) (type
+          (value-type (position 105:1 105:14) typedesc)) (expr
+          (simple-var-ref (position 105:18 105:19) T (position 105:18 105:19)))))
+      (var-def (position 106:1 107:1)
+        (variable (position 106:1 107:1) value (position 106:9 106:15) (type
+          (value-type (position 106:1 106:9) any)) (expr
+          (annot-access-expr (position 106:17 106:21) A (position 106:20 106:21)
+            (simple-var-ref (position 106:17 106:18) t (position 106:17 106:18))))))
+      (var-def (position 107:1 108:1)
+        (variable (position 107:1 108:1) bad (position 107:9 107:13) (type
+          (value-type (position 107:1 107:9) int)) (expr
+          (binary-expr (position 107:15 107:24) +
+            (literal (position 107:15 107:17) 1)
+            (literal (position 107:19 107:24) bad)))))))
+  (function (position 109:1 115:1) f15 (position 110:10 110:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 110:16 115:1)
+      (var-def (position 111:1 112:1)
+        (variable (position 111:1 112:1) t (position 111:14 111:16) (type
+          (value-type (position 111:1 111:14) typedesc)) (expr
+          (simple-var-ref (position 111:18 111:19) T (position 111:18 111:19)))))
+      (var-def (position 112:1 113:1)
+        (variable (position 112:1 113:1) value (position 112:9 112:15) (type
+          (value-type (position 112:1 112:9) any)) (expr
+          (annot-access-expr (position 112:17 112:21) A (position 112:20 112:21)
+            (simple-var-ref (position 112:17 112:18) t (position 112:17 112:18))))))
+      (var-def (position 113:1 114:1)
+        (variable (position 113:1 114:1) bad (position 113:9 113:13) (type
+          (value-type (position 113:1 113:9) int)) (expr
+          (binary-expr (position 113:15 113:24) +
+            (literal (position 113:15 113:17) 1)
+            (literal (position 113:19 113:24) bad)))))))
+  (function (position 115:1 121:1) f16 (position 116:10 116:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 116:16 121:1)
+      (var-def (position 117:1 118:1)
+        (variable (position 117:1 118:1) t (position 117:14 117:16) (type
+          (value-type (position 117:1 117:14) typedesc)) (expr
+          (simple-var-ref (position 117:18 117:19) T (position 117:18 117:19)))))
+      (var-def (position 118:1 119:1)
+        (variable (position 118:1 119:1) value (position 118:9 118:15) (type
+          (value-type (position 118:1 118:9) any)) (expr
+          (annot-access-expr (position 118:17 118:21) A (position 118:20 118:21)
+            (simple-var-ref (position 118:17 118:18) t (position 118:17 118:18))))))
+      (var-def (position 119:1 120:1)
+        (variable (position 119:1 120:1) bad (position 119:9 119:13) (type
+          (value-type (position 119:1 119:9) int)) (expr
+          (binary-expr (position 119:15 119:24) +
+            (literal (position 119:15 119:17) 1)
+            (literal (position 119:19 119:24) bad)))))))
+  (function (position 121:1 127:1) f17 (position 122:10 122:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 122:16 127:1)
+      (var-def (position 123:1 124:1)
+        (variable (position 123:1 124:1) t (position 123:14 123:16) (type
+          (value-type (position 123:1 123:14) typedesc)) (expr
+          (simple-var-ref (position 123:18 123:19) T (position 123:18 123:19)))))
+      (var-def (position 124:1 125:1)
+        (variable (position 124:1 125:1) value (position 124:9 124:15) (type
+          (value-type (position 124:1 124:9) any)) (expr
+          (annot-access-expr (position 124:17 124:21) A (position 124:20 124:21)
+            (simple-var-ref (position 124:17 124:18) t (position 124:17 124:18))))))
+      (var-def (position 125:1 126:1)
+        (variable (position 125:1 126:1) bad (position 125:9 125:13) (type
+          (value-type (position 125:1 125:9) int)) (expr
+          (binary-expr (position 125:15 125:24) +
+            (literal (position 125:15 125:17) 1)
+            (literal (position 125:19 125:24) bad)))))))
+  (function (position 127:1 133:1) f18 (position 128:10 128:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 128:16 133:1)
+      (var-def (position 129:1 130:1)
+        (variable (position 129:1 130:1) t (position 129:14 129:16) (type
+          (value-type (position 129:1 129:14) typedesc)) (expr
+          (simple-var-ref (position 129:18 129:19) T (position 129:18 129:19)))))
+      (var-def (position 130:1 131:1)
+        (variable (position 130:1 131:1) value (position 130:9 130:15) (type
+          (value-type (position 130:1 130:9) any)) (expr
+          (annot-access-expr (position 130:17 130:21) A (position 130:20 130:21)
+            (simple-var-ref (position 130:17 130:18) t (position 130:17 130:18))))))
+      (var-def (position 131:1 132:1)
+        (variable (position 131:1 132:1) bad (position 131:9 131:13) (type
+          (value-type (position 131:1 131:9) int)) (expr
+          (binary-expr (position 131:15 131:24) +
+            (literal (position 131:15 131:17) 1)
+            (literal (position 131:19 131:24) bad)))))))
+  (function (position 133:1 139:1) f19 (position 134:10 134:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 134:16 139:1)
+      (var-def (position 135:1 136:1)
+        (variable (position 135:1 136:1) t (position 135:14 135:16) (type
+          (value-type (position 135:1 135:14) typedesc)) (expr
+          (simple-var-ref (position 135:18 135:19) T (position 135:18 135:19)))))
+      (var-def (position 136:1 137:1)
+        (variable (position 136:1 137:1) value (position 136:9 136:15) (type
+          (value-type (position 136:1 136:9) any)) (expr
+          (annot-access-expr (position 136:17 136:21) A (position 136:20 136:21)
+            (simple-var-ref (position 136:17 136:18) t (position 136:17 136:18))))))
+      (var-def (position 137:1 138:1)
+        (variable (position 137:1 138:1) bad (position 137:9 137:13) (type
+          (value-type (position 137:1 137:9) int)) (expr
+          (binary-expr (position 137:15 137:24) +
+            (literal (position 137:15 137:17) 1)
+            (literal (position 137:19 137:24) bad)))))))
+  (function (position 139:1 145:1) f20 (position 140:10 140:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 140:16 145:1)
+      (var-def (position 141:1 142:1)
+        (variable (position 141:1 142:1) t (position 141:14 141:16) (type
+          (value-type (position 141:1 141:14) typedesc)) (expr
+          (simple-var-ref (position 141:18 141:19) T (position 141:18 141:19)))))
+      (var-def (position 142:1 143:1)
+        (variable (position 142:1 143:1) value (position 142:9 142:15) (type
+          (value-type (position 142:1 142:9) any)) (expr
+          (annot-access-expr (position 142:17 142:21) A (position 142:20 142:21)
+            (simple-var-ref (position 142:17 142:18) t (position 142:17 142:18))))))
+      (var-def (position 143:1 144:1)
+        (variable (position 143:1 144:1) bad (position 143:9 143:13) (type
+          (value-type (position 143:1 143:9) int)) (expr
+          (binary-expr (position 143:15 143:24) +
+            (literal (position 143:15 143:17) 1)
+            (literal (position 143:19 143:24) bad)))))))
+  (function (position 145:1 151:1) f21 (position 146:10 146:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 146:16 151:1)
+      (var-def (position 147:1 148:1)
+        (variable (position 147:1 148:1) t (position 147:14 147:16) (type
+          (value-type (position 147:1 147:14) typedesc)) (expr
+          (simple-var-ref (position 147:18 147:19) T (position 147:18 147:19)))))
+      (var-def (position 148:1 149:1)
+        (variable (position 148:1 149:1) value (position 148:9 148:15) (type
+          (value-type (position 148:1 148:9) any)) (expr
+          (annot-access-expr (position 148:17 148:21) A (position 148:20 148:21)
+            (simple-var-ref (position 148:17 148:18) t (position 148:17 148:18))))))
+      (var-def (position 149:1 150:1)
+        (variable (position 149:1 150:1) bad (position 149:9 149:13) (type
+          (value-type (position 149:1 149:9) int)) (expr
+          (binary-expr (position 149:15 149:24) +
+            (literal (position 149:15 149:17) 1)
+            (literal (position 149:19 149:24) bad)))))))
+  (function (position 151:1 157:1) f22 (position 152:10 152:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 152:16 157:1)
+      (var-def (position 153:1 154:1)
+        (variable (position 153:1 154:1) t (position 153:14 153:16) (type
+          (value-type (position 153:1 153:14) typedesc)) (expr
+          (simple-var-ref (position 153:18 153:19) T (position 153:18 153:19)))))
+      (var-def (position 154:1 155:1)
+        (variable (position 154:1 155:1) value (position 154:9 154:15) (type
+          (value-type (position 154:1 154:9) any)) (expr
+          (annot-access-expr (position 154:17 154:21) A (position 154:20 154:21)
+            (simple-var-ref (position 154:17 154:18) t (position 154:17 154:18))))))
+      (var-def (position 155:1 156:1)
+        (variable (position 155:1 156:1) bad (position 155:9 155:13) (type
+          (value-type (position 155:1 155:9) int)) (expr
+          (binary-expr (position 155:15 155:24) +
+            (literal (position 155:15 155:17) 1)
+            (literal (position 155:19 155:24) bad)))))))
+  (function (position 157:1 163:1) f23 (position 158:10 158:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 158:16 163:1)
+      (var-def (position 159:1 160:1)
+        (variable (position 159:1 160:1) t (position 159:14 159:16) (type
+          (value-type (position 159:1 159:14) typedesc)) (expr
+          (simple-var-ref (position 159:18 159:19) T (position 159:18 159:19)))))
+      (var-def (position 160:1 161:1)
+        (variable (position 160:1 161:1) value (position 160:9 160:15) (type
+          (value-type (position 160:1 160:9) any)) (expr
+          (annot-access-expr (position 160:17 160:21) A (position 160:20 160:21)
+            (simple-var-ref (position 160:17 160:18) t (position 160:17 160:18))))))
+      (var-def (position 161:1 162:1)
+        (variable (position 161:1 162:1) bad (position 161:9 161:13) (type
+          (value-type (position 161:1 161:9) int)) (expr
+          (binary-expr (position 161:15 161:24) +
+            (literal (position 161:15 161:17) 1)
+            (literal (position 161:19 161:24) bad)))))))
+  (function (position 163:1 169:1) f24 (position 164:10 164:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 164:16 169:1)
+      (var-def (position 165:1 166:1)
+        (variable (position 165:1 166:1) t (position 165:14 165:16) (type
+          (value-type (position 165:1 165:14) typedesc)) (expr
+          (simple-var-ref (position 165:18 165:19) T (position 165:18 165:19)))))
+      (var-def (position 166:1 167:1)
+        (variable (position 166:1 167:1) value (position 166:9 166:15) (type
+          (value-type (position 166:1 166:9) any)) (expr
+          (annot-access-expr (position 166:17 166:21) A (position 166:20 166:21)
+            (simple-var-ref (position 166:17 166:18) t (position 166:17 166:18))))))
+      (var-def (position 167:1 168:1)
+        (variable (position 167:1 168:1) bad (position 167:9 167:13) (type
+          (value-type (position 167:1 167:9) int)) (expr
+          (binary-expr (position 167:15 167:24) +
+            (literal (position 167:15 167:17) 1)
+            (literal (position 167:19 167:24) bad)))))))
+  (function (position 169:1 175:1) f25 (position 170:10 170:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 170:16 175:1)
+      (var-def (position 171:1 172:1)
+        (variable (position 171:1 172:1) t (position 171:14 171:16) (type
+          (value-type (position 171:1 171:14) typedesc)) (expr
+          (simple-var-ref (position 171:18 171:19) T (position 171:18 171:19)))))
+      (var-def (position 172:1 173:1)
+        (variable (position 172:1 173:1) value (position 172:9 172:15) (type
+          (value-type (position 172:1 172:9) any)) (expr
+          (annot-access-expr (position 172:17 172:21) A (position 172:20 172:21)
+            (simple-var-ref (position 172:17 172:18) t (position 172:17 172:18))))))
+      (var-def (position 173:1 174:1)
+        (variable (position 173:1 174:1) bad (position 173:9 173:13) (type
+          (value-type (position 173:1 173:9) int)) (expr
+          (binary-expr (position 173:15 173:24) +
+            (literal (position 173:15 173:17) 1)
+            (literal (position 173:19 173:24) bad)))))))
+  (function (position 175:1 181:1) f26 (position 176:10 176:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 176:16 181:1)
+      (var-def (position 177:1 178:1)
+        (variable (position 177:1 178:1) t (position 177:14 177:16) (type
+          (value-type (position 177:1 177:14) typedesc)) (expr
+          (simple-var-ref (position 177:18 177:19) T (position 177:18 177:19)))))
+      (var-def (position 178:1 179:1)
+        (variable (position 178:1 179:1) value (position 178:9 178:15) (type
+          (value-type (position 178:1 178:9) any)) (expr
+          (annot-access-expr (position 178:17 178:21) A (position 178:20 178:21)
+            (simple-var-ref (position 178:17 178:18) t (position 178:17 178:18))))))
+      (var-def (position 179:1 180:1)
+        (variable (position 179:1 180:1) bad (position 179:9 179:13) (type
+          (value-type (position 179:1 179:9) int)) (expr
+          (binary-expr (position 179:15 179:24) +
+            (literal (position 179:15 179:17) 1)
+            (literal (position 179:19 179:24) bad)))))))
+  (function (position 181:1 187:1) f27 (position 182:10 182:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 182:16 187:1)
+      (var-def (position 183:1 184:1)
+        (variable (position 183:1 184:1) t (position 183:14 183:16) (type
+          (value-type (position 183:1 183:14) typedesc)) (expr
+          (simple-var-ref (position 183:18 183:19) T (position 183:18 183:19)))))
+      (var-def (position 184:1 185:1)
+        (variable (position 184:1 185:1) value (position 184:9 184:15) (type
+          (value-type (position 184:1 184:9) any)) (expr
+          (annot-access-expr (position 184:17 184:21) A (position 184:20 184:21)
+            (simple-var-ref (position 184:17 184:18) t (position 184:17 184:18))))))
+      (var-def (position 185:1 186:1)
+        (variable (position 185:1 186:1) bad (position 185:9 185:13) (type
+          (value-type (position 185:1 185:9) int)) (expr
+          (binary-expr (position 185:15 185:24) +
+            (literal (position 185:15 185:17) 1)
+            (literal (position 185:19 185:24) bad)))))))
+  (function (position 187:1 193:1) f28 (position 188:10 188:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 188:16 193:1)
+      (var-def (position 189:1 190:1)
+        (variable (position 189:1 190:1) t (position 189:14 189:16) (type
+          (value-type (position 189:1 189:14) typedesc)) (expr
+          (simple-var-ref (position 189:18 189:19) T (position 189:18 189:19)))))
+      (var-def (position 190:1 191:1)
+        (variable (position 190:1 191:1) value (position 190:9 190:15) (type
+          (value-type (position 190:1 190:9) any)) (expr
+          (annot-access-expr (position 190:17 190:21) A (position 190:20 190:21)
+            (simple-var-ref (position 190:17 190:18) t (position 190:17 190:18))))))
+      (var-def (position 191:1 192:1)
+        (variable (position 191:1 192:1) bad (position 191:9 191:13) (type
+          (value-type (position 191:1 191:9) int)) (expr
+          (binary-expr (position 191:15 191:24) +
+            (literal (position 191:15 191:17) 1)
+            (literal (position 191:19 191:24) bad)))))))
+  (function (position 193:1 199:1) f29 (position 194:10 194:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 194:16 199:1)
+      (var-def (position 195:1 196:1)
+        (variable (position 195:1 196:1) t (position 195:14 195:16) (type
+          (value-type (position 195:1 195:14) typedesc)) (expr
+          (simple-var-ref (position 195:18 195:19) T (position 195:18 195:19)))))
+      (var-def (position 196:1 197:1)
+        (variable (position 196:1 197:1) value (position 196:9 196:15) (type
+          (value-type (position 196:1 196:9) any)) (expr
+          (annot-access-expr (position 196:17 196:21) A (position 196:20 196:21)
+            (simple-var-ref (position 196:17 196:18) t (position 196:17 196:18))))))
+      (var-def (position 197:1 198:1)
+        (variable (position 197:1 198:1) bad (position 197:9 197:13) (type
+          (value-type (position 197:1 197:9) int)) (expr
+          (binary-expr (position 197:15 197:24) +
+            (literal (position 197:15 197:17) 1)
+            (literal (position 197:19 197:24) bad)))))))
+  (function (position 199:1 205:1) f30 (position 200:10 200:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 200:16 205:1)
+      (var-def (position 201:1 202:1)
+        (variable (position 201:1 202:1) t (position 201:14 201:16) (type
+          (value-type (position 201:1 201:14) typedesc)) (expr
+          (simple-var-ref (position 201:18 201:19) T (position 201:18 201:19)))))
+      (var-def (position 202:1 203:1)
+        (variable (position 202:1 203:1) value (position 202:9 202:15) (type
+          (value-type (position 202:1 202:9) any)) (expr
+          (annot-access-expr (position 202:17 202:21) A (position 202:20 202:21)
+            (simple-var-ref (position 202:17 202:18) t (position 202:17 202:18))))))
+      (var-def (position 203:1 204:1)
+        (variable (position 203:1 204:1) bad (position 203:9 203:13) (type
+          (value-type (position 203:1 203:9) int)) (expr
+          (binary-expr (position 203:15 203:24) +
+            (literal (position 203:15 203:17) 1)
+            (literal (position 203:19 203:24) bad)))))))
+  (function (position 205:1 211:1) f31 (position 206:10 206:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 206:16 211:1)
+      (var-def (position 207:1 208:1)
+        (variable (position 207:1 208:1) t (position 207:14 207:16) (type
+          (value-type (position 207:1 207:14) typedesc)) (expr
+          (simple-var-ref (position 207:18 207:19) T (position 207:18 207:19)))))
+      (var-def (position 208:1 209:1)
+        (variable (position 208:1 209:1) value (position 208:9 208:15) (type
+          (value-type (position 208:1 208:9) any)) (expr
+          (annot-access-expr (position 208:17 208:21) A (position 208:20 208:21)
+            (simple-var-ref (position 208:17 208:18) t (position 208:17 208:18))))))
+      (var-def (position 209:1 210:1)
+        (variable (position 209:1 210:1) bad (position 209:9 209:13) (type
+          (value-type (position 209:1 209:9) int)) (expr
+          (binary-expr (position 209:15 209:24) +
+            (literal (position 209:15 209:17) 1)
+            (literal (position 209:19 209:24) bad)))))))
+  (function (position 211:1 217:1) f32 (position 212:10 212:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 212:16 217:1)
+      (var-def (position 213:1 214:1)
+        (variable (position 213:1 214:1) t (position 213:14 213:16) (type
+          (value-type (position 213:1 213:14) typedesc)) (expr
+          (simple-var-ref (position 213:18 213:19) T (position 213:18 213:19)))))
+      (var-def (position 214:1 215:1)
+        (variable (position 214:1 215:1) value (position 214:9 214:15) (type
+          (value-type (position 214:1 214:9) any)) (expr
+          (annot-access-expr (position 214:17 214:21) A (position 214:20 214:21)
+            (simple-var-ref (position 214:17 214:18) t (position 214:17 214:18))))))
+      (var-def (position 215:1 216:1)
+        (variable (position 215:1 216:1) bad (position 215:9 215:13) (type
+          (value-type (position 215:1 215:9) int)) (expr
+          (binary-expr (position 215:15 215:24) +
+            (literal (position 215:15 215:17) 1)
+            (literal (position 215:19 215:24) bad)))))))
+  (function (position 217:1 223:1) f33 (position 218:10 218:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 218:16 223:1)
+      (var-def (position 219:1 220:1)
+        (variable (position 219:1 220:1) t (position 219:14 219:16) (type
+          (value-type (position 219:1 219:14) typedesc)) (expr
+          (simple-var-ref (position 219:18 219:19) T (position 219:18 219:19)))))
+      (var-def (position 220:1 221:1)
+        (variable (position 220:1 221:1) value (position 220:9 220:15) (type
+          (value-type (position 220:1 220:9) any)) (expr
+          (annot-access-expr (position 220:17 220:21) A (position 220:20 220:21)
+            (simple-var-ref (position 220:17 220:18) t (position 220:17 220:18))))))
+      (var-def (position 221:1 222:1)
+        (variable (position 221:1 222:1) bad (position 221:9 221:13) (type
+          (value-type (position 221:1 221:9) int)) (expr
+          (binary-expr (position 221:15 221:24) +
+            (literal (position 221:15 221:17) 1)
+            (literal (position 221:19 221:24) bad)))))))
+  (function (position 223:1 229:1) f34 (position 224:10 224:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 224:16 229:1)
+      (var-def (position 225:1 226:1)
+        (variable (position 225:1 226:1) t (position 225:14 225:16) (type
+          (value-type (position 225:1 225:14) typedesc)) (expr
+          (simple-var-ref (position 225:18 225:19) T (position 225:18 225:19)))))
+      (var-def (position 226:1 227:1)
+        (variable (position 226:1 227:1) value (position 226:9 226:15) (type
+          (value-type (position 226:1 226:9) any)) (expr
+          (annot-access-expr (position 226:17 226:21) A (position 226:20 226:21)
+            (simple-var-ref (position 226:17 226:18) t (position 226:17 226:18))))))
+      (var-def (position 227:1 228:1)
+        (variable (position 227:1 228:1) bad (position 227:9 227:13) (type
+          (value-type (position 227:1 227:9) int)) (expr
+          (binary-expr (position 227:15 227:24) +
+            (literal (position 227:15 227:17) 1)
+            (literal (position 227:19 227:24) bad)))))))
+  (function (position 229:1 235:1) f35 (position 230:10 230:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 230:16 235:1)
+      (var-def (position 231:1 232:1)
+        (variable (position 231:1 232:1) t (position 231:14 231:16) (type
+          (value-type (position 231:1 231:14) typedesc)) (expr
+          (simple-var-ref (position 231:18 231:19) T (position 231:18 231:19)))))
+      (var-def (position 232:1 233:1)
+        (variable (position 232:1 233:1) value (position 232:9 232:15) (type
+          (value-type (position 232:1 232:9) any)) (expr
+          (annot-access-expr (position 232:17 232:21) A (position 232:20 232:21)
+            (simple-var-ref (position 232:17 232:18) t (position 232:17 232:18))))))
+      (var-def (position 233:1 234:1)
+        (variable (position 233:1 234:1) bad (position 233:9 233:13) (type
+          (value-type (position 233:1 233:9) int)) (expr
+          (binary-expr (position 233:15 233:24) +
+            (literal (position 233:15 233:17) 1)
+            (literal (position 233:19 233:24) bad)))))))
+  (function (position 235:1 241:1) f36 (position 236:10 236:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 236:16 241:1)
+      (var-def (position 237:1 238:1)
+        (variable (position 237:1 238:1) t (position 237:14 237:16) (type
+          (value-type (position 237:1 237:14) typedesc)) (expr
+          (simple-var-ref (position 237:18 237:19) T (position 237:18 237:19)))))
+      (var-def (position 238:1 239:1)
+        (variable (position 238:1 239:1) value (position 238:9 238:15) (type
+          (value-type (position 238:1 238:9) any)) (expr
+          (annot-access-expr (position 238:17 238:21) A (position 238:20 238:21)
+            (simple-var-ref (position 238:17 238:18) t (position 238:17 238:18))))))
+      (var-def (position 239:1 240:1)
+        (variable (position 239:1 240:1) bad (position 239:9 239:13) (type
+          (value-type (position 239:1 239:9) int)) (expr
+          (binary-expr (position 239:15 239:24) +
+            (literal (position 239:15 239:17) 1)
+            (literal (position 239:19 239:24) bad)))))))
+  (function (position 241:1 247:1) f37 (position 242:10 242:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 242:16 247:1)
+      (var-def (position 243:1 244:1)
+        (variable (position 243:1 244:1) t (position 243:14 243:16) (type
+          (value-type (position 243:1 243:14) typedesc)) (expr
+          (simple-var-ref (position 243:18 243:19) T (position 243:18 243:19)))))
+      (var-def (position 244:1 245:1)
+        (variable (position 244:1 245:1) value (position 244:9 244:15) (type
+          (value-type (position 244:1 244:9) any)) (expr
+          (annot-access-expr (position 244:17 244:21) A (position 244:20 244:21)
+            (simple-var-ref (position 244:17 244:18) t (position 244:17 244:18))))))
+      (var-def (position 245:1 246:1)
+        (variable (position 245:1 246:1) bad (position 245:9 245:13) (type
+          (value-type (position 245:1 245:9) int)) (expr
+          (binary-expr (position 245:15 245:24) +
+            (literal (position 245:15 245:17) 1)
+            (literal (position 245:19 245:24) bad)))))))
+  (function (position 247:1 253:1) f38 (position 248:10 248:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 248:16 253:1)
+      (var-def (position 249:1 250:1)
+        (variable (position 249:1 250:1) t (position 249:14 249:16) (type
+          (value-type (position 249:1 249:14) typedesc)) (expr
+          (simple-var-ref (position 249:18 249:19) T (position 249:18 249:19)))))
+      (var-def (position 250:1 251:1)
+        (variable (position 250:1 251:1) value (position 250:9 250:15) (type
+          (value-type (position 250:1 250:9) any)) (expr
+          (annot-access-expr (position 250:17 250:21) A (position 250:20 250:21)
+            (simple-var-ref (position 250:17 250:18) t (position 250:17 250:18))))))
+      (var-def (position 251:1 252:1)
+        (variable (position 251:1 252:1) bad (position 251:9 251:13) (type
+          (value-type (position 251:1 251:9) int)) (expr
+          (binary-expr (position 251:15 251:24) +
+            (literal (position 251:15 251:17) 1)
+            (literal (position 251:19 251:24) bad)))))))
+  (function (position 253:1 259:1) f39 (position 254:10 254:13) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 254:16 259:1)
+      (var-def (position 255:1 256:1)
+        (variable (position 255:1 256:1) t (position 255:14 255:16) (type
+          (value-type (position 255:1 255:14) typedesc)) (expr
+          (simple-var-ref (position 255:18 255:19) T (position 255:18 255:19)))))
+      (var-def (position 256:1 257:1)
+        (variable (position 256:1 257:1) value (position 256:9 256:15) (type
+          (value-type (position 256:1 256:9) any)) (expr
+          (annot-access-expr (position 256:17 256:21) A (position 256:20 256:21)
+            (simple-var-ref (position 256:17 256:18) t (position 256:17 256:18))))))
+      (var-def (position 257:1 258:1)
+        (variable (position 257:1 258:1) bad (position 257:9 257:13) (type
+          (value-type (position 257:1 257:9) int)) (expr
+          (binary-expr (position 257:15 257:24) +
+            (literal (position 257:15 257:17) 1)
+            (literal (position 257:19 257:24) bad))))))))
 -- stderr --
 error[SEMANTIC_ERROR]: unused variable 'bad'
    --> annotation-access-parallel-e.bal:101:1

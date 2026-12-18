@@ -27,66 +27,79 @@ class Signatures {
 function bodyOnly(int value) returns int => value + ; // @error
 function callBodyOnly(int value) returns int => bodyOnly(value);
 -- ast --
-(package
-  (class-definition Signatures
-    (function anotherUnknown (
-      (variable value (type
-        (user-defined-type MissingOther)))) (
-      (value-type int))
-      (expr-function-body
-        (literal 2)))
-    (function surviving (
-      (variable value (type
-        (value-type int)))) (
-      (value-type int))
-      (expr-function-body
-        (simple-var-ref value)))
-    (function unknown (
-      (variable value (type
-        (user-defined-type MissingMethod)))) (
-      (value-type int))
-      (expr-function-body
-        (literal 1))))
-  (function unknownOrdinary (
-    (variable value (type
-      (user-defined-type Missing)))) (
-    (value-type int))
-    (expr-function-body
-      (literal 1)))
-  (function unknownRest () (
-    (value-type int))
-    (expr-function-body
-      (literal 2)))
-  (function unknownReturn (
-    (variable value (type
-      (value-type int)))) (
-    (user-defined-type MissingReturn))
-    (expr-function-body
-      (simple-var-ref value)))
-  (function independent (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref value)
-        (invocation length expr:
-          (simple-var-ref labels) ()))))
-  (function bodyOnly (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (binary-expr +
-        (simple-var-ref value)
-        (simple-var-ref (bad-identifier)))))
-  (function callBodyOnly (
-    (variable value (type
-      (value-type int)))) (
-    (value-type int))
-    (expr-function-body
-      (invocation bodyOnly (
-        (simple-var-ref value))))))
+(package (position unknown)
+  (class-definition (position 21:1 26:1) Signatures (position 21:7 21:18)
+    (function (position 24:1 25:1) anotherUnknown (position 24:14 24:28) (
+      (variable (position 24:29 24:47) value (position 24:42 24:47) (type
+        (user-defined-type (position 24:29 24:42) MissingOther (position 24:29 24:42))))) (
+      (return-type-desc (position 24:57 24:61)
+        (value-type (position 24:57 24:61) int)))
+      (expr-function-body (position 24:61 25:1)
+        (literal (position 24:64 24:65) 2)))
+    (function (position 23:1 24:1) surviving (position 23:14 23:23) (
+      (variable (position 23:24 23:33) value (position 23:28 23:33) (type
+        (value-type (position 23:24 23:28) int)))) (
+      (return-type-desc (position 23:43 23:47)
+        (value-type (position 23:43 23:47) int)))
+      (expr-function-body (position 23:47 24:1)
+        (simple-var-ref (position 23:50 23:55) value (position 23:50 23:55))))
+    (function (position 22:1 23:1) unknown (position 22:14 22:21) (
+      (variable (position 22:22 22:41) value (position 22:36 22:41) (type
+        (user-defined-type (position 22:22 22:36) MissingMethod (position 22:22 22:36))))) (
+      (return-type-desc (position 22:51 22:55)
+        (value-type (position 22:51 22:55) int)))
+      (expr-function-body (position 22:55 23:1)
+        (literal (position 22:58 22:59) 1))))
+  (function (position 1:1 18:1) unknownOrdinary (position 17:10 17:25) (
+    (variable (position 17:26 17:39) value (position 17:34 17:39) (type
+      (user-defined-type (position 17:26 17:34) Missing (position 17:26 17:34))))) (
+    (return-type-desc (position 17:49 17:53)
+      (value-type (position 17:49 17:53) int)))
+    (expr-function-body (position 17:53 18:1)
+      (literal (position 17:56 17:57) 1)))
+  (function (position 18:1 19:1) unknownRest (position 18:10 18:21) (
+    (variable (position 18:22 18:43) values (position 18:37 18:43) (type
+      (user-defined-type (position 18:22 18:33) MissingRest (position 18:22 18:33))))) (
+    (return-type-desc (position 18:53 18:57)
+      (value-type (position 18:53 18:57) int)))
+    (expr-function-body (position 18:57 19:1)
+      (literal (position 18:60 18:61) 2)))
+  (function (position 19:1 20:1) unknownReturn (position 19:10 19:23) (
+    (variable (position 19:24 19:33) value (position 19:28 19:33) (type
+      (value-type (position 19:24 19:28) int)))) (
+    (return-type-desc (position 19:43 19:57)
+      (user-defined-type (position 19:43 19:57) MissingReturn (position 19:43 19:57))))
+    (expr-function-body (position 19:57 20:1)
+      (simple-var-ref (position 19:60 19:65) value (position 19:60 19:65))))
+  (function (position 20:1 21:1) independent (position 20:10 20:21) (
+    (variable (position 20:22 20:31) value (position 20:26 20:31) (type
+      (value-type (position 20:22 20:26) int)))
+    (variable (position 20:33 20:49) labels (position 20:43 20:49) (type
+      (value-type (position 20:33 20:39) string)))) (
+    (return-type-desc (position 20:59 20:63)
+      (value-type (position 20:59 20:63) int)))
+    (expr-function-body (position 20:63 21:1)
+      (binary-expr (position 20:66 20:89) +
+        (simple-var-ref (position 20:66 20:72) value (position 20:66 20:72))
+        (invocation (position 20:74 20:89) length (position 20:81 20:87) expr:
+          (simple-var-ref (position 20:74 20:80) labels (position 20:74 20:80)) ()))))
+  (function (position 26:1 27:1) bodyOnly (position 26:10 26:18) (
+    (variable (position 26:19 26:28) value (position 26:23 26:28) (type
+      (value-type (position 26:19 26:23) int)))) (
+    (return-type-desc (position 26:38 26:42)
+      (value-type (position 26:38 26:42) int)))
+    (expr-function-body (position 26:42 27:1)
+      (binary-expr (position 26:45 26:53) +
+        (simple-var-ref (position 26:45 26:51) value (position 26:45 26:51))
+        (simple-var-ref (position 26:53 26:53) (bad-identifier) (position 26:53 26:53)))))
+  (function (position 27:1 28:1) callBodyOnly (position 27:10 27:22) (
+    (variable (position 27:23 27:32) value (position 27:27 27:32) (type
+      (value-type (position 27:23 27:27) int)))) (
+    (return-type-desc (position 27:42 27:46)
+      (value-type (position 27:42 27:46) int)))
+    (expr-function-body (position 27:46 28:1)
+      (invocation (position 27:49 27:64) bodyOnly (position 27:49 27:57) (
+        (simple-var-ref (position 27:58 27:63) value (position 27:58 27:63)))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> unknown-types-e.bal:26:53

@@ -483,7 +483,6 @@ func createLengthInvocation(cx *functionContext, langLibModule string, collectio
 		PkgNameComps: []ast.BLangIdentifier{pkgLangIdent, pkgModuleIdent},
 		Alias:        aliasIdent,
 	}
-	setPositionIfMissing(&imp, basePos)
 
 	cx.addImplicitImport(pkgName, imp)
 

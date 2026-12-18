@@ -1,10 +1,10 @@
 (main
   (bb0 () (bb1)
-    (literal false)
+    (literal (position 20:8 20:13) false)
   )
   (bb1 (bb0) ()
-    (expression-stmt
-      (invocation io println (
-        (literal hello))))
+    (expression-stmt (position 23:5 23:25)
+      (invocation (position 23:5 23:24) io (position 23:5 23:7) println (position 23:8 23:15) (
+        (literal (position 23:16 23:23) hello))))
   )
 )

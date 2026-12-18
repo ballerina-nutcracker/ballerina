@@ -1,65 +1,71 @@
 (foo
   (bb0 () ()
-    (return
-      (binary-expr *
-        (simple-var-ref base)
-        (group-expr
-          (binary-expr +
-            (field-based-access foo
-              (simple-var-ref v1))
-            (field-based-access bar
-              (simple-var-ref v2))))))
+    (return (position 28:5 28:37)
+      (binary-expr (position 28:12 28:36) *
+        (simple-var-ref (position 28:12 28:16) base (position 28:12 28:16))
+        (group-expr (position 28:19 28:36)
+          (binary-expr (position 28:20 28:35) +
+            (field-based-access (position 28:20 28:26) foo (position 28:23 28:26)
+              (simple-var-ref (position 28:20 28:22) v1 (position 28:20 28:22)))
+            (field-based-access (position 28:29 28:35) bar (position 28:32 28:35)
+              (simple-var-ref (position 28:29 28:31) v2 (position 28:29 28:31)))))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 1)
-          (mapping-constructor-expr)
-          (mapping-constructor-expr))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 1)
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 10)))
-          (mapping-constructor-expr))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 1)
-          (mapping-constructor-expr)
-          (mapping-constructor-expr
-            (key-value
-              (literal bar)
-              (literal 5))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 1)
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 1)))
-          (mapping-constructor-expr
-            (key-value
-              (literal bar)
-              (literal 5))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation foo (
-          (literal 1)
-          (mapping-constructor-expr
-            (key-value
-              (literal foo)
-              (literal 1)))
-          (mapping-constructor-expr
-            (key-value
-              (literal bar)
-              (literal 5))))))))
+    (expression-stmt (position 32:5 32:24)
+      (invocation (position 32:5 32:23) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (invocation (position 32:16 32:22) foo (position 32:16 32:19) (
+          (literal (position 32:20 32:21) 1)
+          (mapping-constructor-expr (position 32:16 32:22))
+          (mapping-constructor-expr (position 32:16 32:22)))))))
+    (expression-stmt (position 33:5 33:34)
+      (invocation (position 33:5 33:33) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (invocation (position 33:16 33:32) foo (position 33:16 33:19) (
+          (literal (position 33:20 33:21) 1)
+          (mapping-constructor-expr (position 33:16 33:32)
+            (key-value (position 33:23 33:31)
+              (key (position 33:23 33:31)
+                (literal (position 33:23 33:31) foo))
+              (literal (position 33:29 33:31) 10)))
+          (mapping-constructor-expr (position 33:16 33:32)))))))
+    (expression-stmt (position 34:5 34:33)
+      (invocation (position 34:5 34:32) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:31) foo (position 34:16 34:19) (
+          (literal (position 34:20 34:21) 1)
+          (mapping-constructor-expr (position 34:16 34:31))
+          (mapping-constructor-expr (position 34:16 34:31)
+            (key-value (position 34:23 34:30)
+              (key (position 34:23 34:30)
+                (literal (position 34:23 34:30) bar))
+              (literal (position 34:29 34:30) 5))))))))
+    (expression-stmt (position 35:5 35:42)
+      (invocation (position 35:5 35:41) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (invocation (position 35:16 35:40) foo (position 35:16 35:19) (
+          (literal (position 35:20 35:21) 1)
+          (mapping-constructor-expr (position 35:16 35:40)
+            (key-value (position 35:23 35:30)
+              (key (position 35:23 35:30)
+                (literal (position 35:23 35:30) foo))
+              (literal (position 35:29 35:30) 1)))
+          (mapping-constructor-expr (position 35:16 35:40)
+            (key-value (position 35:32 35:39)
+              (key (position 35:32 35:39)
+                (literal (position 35:32 35:39) bar))
+              (literal (position 35:38 35:39) 5))))))))
+    (expression-stmt (position 36:5 36:44)
+      (invocation (position 36:5 36:43) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:42) foo (position 36:16 36:19) (
+          (literal (position 36:20 36:21) 1)
+          (mapping-constructor-expr (position 36:23 36:31)
+            (key-value (position 36:24 36:30)
+              (key (position 36:24 36:27)
+                (literal (position 36:24 36:27) foo))
+              (literal (position 36:29 36:30) 1)))
+          (mapping-constructor-expr (position 36:33 36:41)
+            (key-value (position 36:34 36:40)
+              (key (position 36:34 36:37)
+                (literal (position 36:34 36:37) bar))
+              (literal (position 36:39 36:40) 5))))))))
   )
 )

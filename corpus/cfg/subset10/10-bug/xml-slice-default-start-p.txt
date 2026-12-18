@@ -1,13 +1,13 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable x (type
-        (value-type xml)) (expr
-        (xml-element-literal a))))
-    (assignment
-      (wildcard-binding-pattern)
-      (invocation lang.xml slice (
-        (simple-var-ref x)
-        (literal 2) <default>)))
+    (var-def (position 18:5 18:24)
+      (variable (position 18:5 18:24) x (position 18:9 18:10) (type
+        (value-type (position 18:5 18:8) xml)) (expr
+        (xml-element-literal (position 18:18 18:22) a))))
+    (assignment (position 19:5 19:20)
+      (wildcard-binding-pattern (position 19:5 19:6))
+      (invocation (position 19:9 19:19) lang.xml (position 19:9 19:19) slice (position 19:11 19:16) (
+        (simple-var-ref (position 19:9 19:10) x (position 19:9 19:10))
+        (literal (position 19:17 19:18) 2) <default> (position 19:9 19:19))))
   )
 )

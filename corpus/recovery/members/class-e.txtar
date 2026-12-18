@@ -40,61 +40,69 @@ type RecordWithUnknownInclusion record {
     int good = 1;
 };
 -- ast --
-(package
-  (type-definition RecordWithBadInclusion
-    (record-type
-      (field good
-        (value-type int))))
-  (type-definition RecordWithUnknownInclusion
-    (record-type
-      (field good
-        (value-type int)
-        (literal 1))))
-  (class-definition C
-    (variable (bad-identifier) (type
-      (value-type int)))
-    (variable goodField (type
-      (value-type int)))
-    (function init (
-      (variable (bad-identifier) (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function (bad-identifier) (
-      (variable x (type
-        (value-type int)))) (
-      (value-type null))
-      (block-function-body))
-    (function valid () (
-      (value-type null))
-      (block-function-body
-        (var-def
-          (variable x (type
-            (value-type int)) (expr
-            (simple-var-ref (bad-identifier)))))
-        (var-def
-          (variable later (type
-            (value-type int)) (expr
-            (literal 2))))))
-    (bad-top-level type-inclusion (tokens ("*" 22:5 22:6) (":" 22:9 22:10) (";" 22:11 22:12)))
-    (bad-top-level type-inclusion (tokens ("*" 23:5 23:6) (";" 23:6 23:7))))
-  (class-definition InclusionFailure
-    (variable good (type
-      (value-type int)))
-    (function method () (
-      (value-type int))
-      (expr-function-body
-        (field-based-access good
-          (simple-var-ref self)))))
-  (function (bad-identifier) () (
-    (value-type null))
-    (block-function-body))
-  (function valid () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable surviving (type
-          (user-defined-type C)))))))
+(package (position unknown)
+  (type-definition (position 33:1 37:1) RecordWithBadInclusion (position 33:6 33:29)
+    (record-type (position 33:29 36:2)
+      (bad-type qualified-reference (position 34:6 34:11) (tokens (":" 34:9 34:10)))
+      (field (position 35:1 36:1) good
+        (value-type (position 35:1 35:9) int))))
+  (type-definition (position 37:1 41:1) RecordWithUnknownInclusion (position 37:6 37:33)
+    (record-type (position 37:33 40:2)
+      (user-defined-type (position 38:6 38:13) Missing (position 38:6 38:13))
+      (field (position 39:1 40:1) good
+        (value-type (position 39:1 39:9) int)
+        (literal (position 39:16 39:17) 1))))
+  (class-definition (position 1:1 26:1) C (position 17:7 17:9)
+    (variable (position 18:1 19:1) (bad-identifier) (position 18:9 18:10) (type
+      (value-type (position 18:1 18:9) int)))
+    (variable (position 19:1 20:1) goodField (position 19:9 19:18) (type
+      (value-type (position 19:1 19:9) int)))
+    (function (position 21:1 22:1) init (position 21:14 21:18) (
+      (variable (position 21:19 21:24) (bad-identifier) (position 21:23 21:24) (type
+        (value-type (position 21:19 21:23) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:26 22:1)))
+    (function (position 20:1 21:1) (bad-identifier) (position 20:14 20:15) (
+      (variable (position 20:16 20:21) x (position 20:20 20:21) (type
+        (value-type (position 20:16 20:20) int)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 20:23 21:1)))
+    (function (position 24:1 25:1) valid (position 24:14 24:19) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:22 25:1)
+        (var-def (position 24:24 24:34)
+          (variable (position 24:24 24:34) x (position 24:28 24:30) (type
+            (value-type (position 24:24 24:28) int)) (expr
+            (simple-var-ref (position 24:32 24:32) (bad-identifier) (position 24:32 24:32)))))
+        (var-def (position 24:34 24:49)
+          (variable (position 24:34 24:49) later (position 24:38 24:44) (type
+            (value-type (position 24:34 24:38) int)) (expr
+            (literal (position 24:46 24:47) 2))))))
+    (bad-top-level type-inclusion (position 22:1 23:1) (tokens ("*" 22:5 22:6) (":" 22:9 22:10) (";" 22:11 22:12)))
+    (bad-top-level type-inclusion (position 23:1 24:1) (tokens ("*" 23:5 23:6) (";" 23:6 23:7))))
+  (class-definition (position 28:1 33:1) InclusionFailure (position 28:7 28:24)
+    (variable (position 30:1 31:1) good (position 30:9 30:13) (type
+      (value-type (position 30:1 30:9) int)))
+    (function (position 31:1 32:1) method (position 31:14 31:20) () (
+      (return-type-desc (position 31:31 31:35)
+        (value-type (position 31:31 31:35) int)))
+      (expr-function-body (position 31:35 32:1)
+        (field-based-access (position 31:38 31:47) good (position 31:43 31:47)
+          (simple-var-ref (position 31:38 31:42) self (position 31:38 31:42))))))
+  (function (position 26:1 27:1) (bad-identifier) (position 26:10 26:11) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:14 27:1)))
+  (function (position 27:1 28:1) valid (position 27:10 27:15) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:18 28:1)
+      (var-def (position 27:20 27:33)
+        (variable (position 27:20 27:33) surviving (position 27:22 27:31) (type
+          (user-defined-type (position 27:20 27:22) C (position 27:20 27:22))))))))
 -- stderr --
 error[SEMANTIC_ERROR]: Unknown symbol: 
   --> class-e.bal:24:32

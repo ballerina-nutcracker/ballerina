@@ -1,235 +1,240 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition S1
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (union-type
-                (union-type
-                  (union-type
-                    (union-type
-                      (union-type
-                        (finite-type
-                          (literal 1))
-                        (finite-type
-                          (literal 2)))
-                      (finite-type
-                        (literal 3)))
-                    (finite-type
-                      (literal 4)))
-                  (finite-type
-                    (literal 5)))
-                (finite-type
-                  (literal 7)))
-              (finite-type
-                (literal 8)))
-            (finite-type
-              (literal 13)))
-          (finite-type
-            (literal 11)))
-        (finite-type
-          (literal 12)))
-      (finite-type
-        (literal 14))))
-  (type-definition S2
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (union-type
-                (union-type
-                  (union-type
-                    (union-type
-                      (finite-type
-                        (literal 4))
-                      (finite-type
-                        (literal 7)))
-                    (finite-type
-                      (literal 13)))
-                  (finite-type
-                    (literal 8)))
-                (finite-type
-                  (literal 12)))
-              (finite-type
-                (literal 14)))
-            (finite-type
-              (literal 10)))
-          (finite-type
-            (literal 9)))
-        (finite-type
-          (literal 15)))
-      (finite-type
-        (literal 16))))
-  (type-definition S3
-    (union-type
-      (union-type
-        (union-type
-          (union-type
-            (union-type
-              (union-type
-                (union-type
-                  (union-type
-                    (finite-type
-                      (literal 6))
-                    (finite-type
-                      (literal 5)))
-                  (finite-type
-                    (literal 3)))
-                (finite-type
-                  (literal 4)))
-              (finite-type
-                (literal 7)))
-            (finite-type
-              (literal 13)))
-          (finite-type
-            (literal 8)))
-        (finite-type
-          (literal 9)))
-      (finite-type
-        (literal 10))))
-  (type-definition F1
-    (function-type (
-      (user-defined-type S1)) (
-      (user-defined-type S1))))
-  (type-definition F2
-    (function-type (
-      (user-defined-type S2)) (
-      (user-defined-type S2))))
-  (type-definition F3
-    (function-type (
-      (user-defined-type S3)) (
-      (user-defined-type S3))))
-  (type-definition F
-    (intersection-type
-      (intersection-type
-        (user-defined-type F1)
-        (user-defined-type F2))
-      (user-defined-type F3)))
-  (type-definition A
-    (union-type
-      (union-type
-        (union-type
-          (finite-type
-            (literal 11))
-          (finite-type
-            (literal 12)))
-        (finite-type
-          (literal 15)))
-      (finite-type
-        (literal 13))))
-  (type-definition B
-    (union-type
-      (finite-type
-        (literal 8))
-      (finite-type
-        (literal 9))))
-  (type-definition C
-    (union-type
-      (union-type
-        (finite-type
-          (literal 2))
-        (finite-type
-          (literal 3)))
-      (finite-type
-        (literal 4))))
-  (type-definition S23
-    (intersection-type
-      (user-defined-type S2)
-      (user-defined-type S3)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (user-defined-type F)) (expr
-          (simple-var-ref foo))))
-      (var-def
-        (variable v0 (type
-          (user-defined-type S1)) (expr
-          (invocation f (
-            (literal 2))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v0))))
-      (var-def
-        (variable a (type
-          (user-defined-type A)) (expr
-          (literal 11))))
-      (var-def
-        (variable v1 (type
-          (union-type
-            (user-defined-type S1)
-            (user-defined-type S2))) (expr
-          (invocation f (
-            (simple-var-ref a))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v1))))
-      (var-def
-        (variable b (type
-          (user-defined-type B)) (expr
-          (literal 9))))
-      (var-def
-        (variable v2 (type
-          (intersection-type
-            (user-defined-type S2)
-            (user-defined-type S3))) (expr
-          (invocation f (
-            (simple-var-ref b))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v2))))
-      (var-def
-        (variable c (type
-          (user-defined-type C)) (expr
-          (literal 2))))
-      (var-def
-        (variable v3 (type
-          (user-defined-type S1)) (expr
-          (invocation f (
-            (simple-var-ref c))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v3))))
-      (var-def
-        (variable d (type
-          (union-type
-            (user-defined-type B)
-            (user-defined-type C))) (expr
-          (literal 2))))
-      (var-def
-        (variable v4 (type
-          (union-type
-            (user-defined-type S1)
-            (user-defined-type S23))) (expr
-          (invocation f (
-            (simple-var-ref d))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref v4))))))
-  (function foo (
-    (variable s (type
-      (union-type
-        (union-type
-          (user-defined-type S1)
-          (user-defined-type S2))
-        (user-defined-type S3))))) (
-    (intersection-type
-      (intersection-type
-        (user-defined-type S1)
-        (user-defined-type S2))
-      (user-defined-type S3)))
-    (block-function-body
-      (var-def
-        (variable _ (type
-          (union-type
-            (union-type
-              (user-defined-type S1)
-              (user-defined-type S2))
-            (user-defined-type S3))) (expr
-          (simple-var-ref s))))
-      (return
-        (literal 13)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:35) S1 (position 19:6 19:8)
+    (union-type (position 19:9 19:34)
+      (union-type (position 19:9 19:31)
+        (union-type (position 19:9 19:28)
+          (union-type (position 19:9 19:25)
+            (union-type (position 19:9 19:22)
+              (union-type (position 19:9 19:20)
+                (union-type (position 19:9 19:18)
+                  (union-type (position 19:9 19:16)
+                    (union-type (position 19:9 19:14)
+                      (union-type (position 19:9 19:12)
+                        (finite-type (position 19:9 19:10)
+                          (literal (position 19:9 19:10) 1))
+                        (finite-type (position 19:11 19:12)
+                          (literal (position 19:11 19:12) 2)))
+                      (finite-type (position 19:13 19:14)
+                        (literal (position 19:13 19:14) 3)))
+                    (finite-type (position 19:15 19:16)
+                      (literal (position 19:15 19:16) 4)))
+                  (finite-type (position 19:17 19:18)
+                    (literal (position 19:17 19:18) 5)))
+                (finite-type (position 19:19 19:20)
+                  (literal (position 19:19 19:20) 7)))
+              (finite-type (position 19:21 19:22)
+                (literal (position 19:21 19:22) 8)))
+            (finite-type (position 19:23 19:25)
+              (literal (position 19:23 19:25) 13)))
+          (finite-type (position 19:26 19:28)
+            (literal (position 19:26 19:28) 11)))
+        (finite-type (position 19:29 19:31)
+          (literal (position 19:29 19:31) 12)))
+      (finite-type (position 19:32 19:34)
+        (literal (position 19:32 19:34) 14))))
+  (type-definition (position 21:1 21:35) S2 (position 21:6 21:8)
+    (union-type (position 21:9 21:34)
+      (union-type (position 21:9 21:31)
+        (union-type (position 21:9 21:28)
+          (union-type (position 21:9 21:26)
+            (union-type (position 21:9 21:23)
+              (union-type (position 21:9 21:20)
+                (union-type (position 21:9 21:17)
+                  (union-type (position 21:9 21:15)
+                    (union-type (position 21:9 21:12)
+                      (finite-type (position 21:9 21:10)
+                        (literal (position 21:9 21:10) 4))
+                      (finite-type (position 21:11 21:12)
+                        (literal (position 21:11 21:12) 7)))
+                    (finite-type (position 21:13 21:15)
+                      (literal (position 21:13 21:15) 13)))
+                  (finite-type (position 21:16 21:17)
+                    (literal (position 21:16 21:17) 8)))
+                (finite-type (position 21:18 21:20)
+                  (literal (position 21:18 21:20) 12)))
+              (finite-type (position 21:21 21:23)
+                (literal (position 21:21 21:23) 14)))
+            (finite-type (position 21:24 21:26)
+              (literal (position 21:24 21:26) 10)))
+          (finite-type (position 21:27 21:28)
+            (literal (position 21:27 21:28) 9)))
+        (finite-type (position 21:29 21:31)
+          (literal (position 21:29 21:31) 15)))
+      (finite-type (position 21:32 21:34)
+        (literal (position 21:32 21:34) 16))))
+  (type-definition (position 23:1 23:29) S3 (position 23:6 23:8)
+    (union-type (position 23:9 23:28)
+      (union-type (position 23:9 23:25)
+        (union-type (position 23:9 23:23)
+          (union-type (position 23:9 23:21)
+            (union-type (position 23:9 23:18)
+              (union-type (position 23:9 23:16)
+                (union-type (position 23:9 23:14)
+                  (union-type (position 23:9 23:12)
+                    (finite-type (position 23:9 23:10)
+                      (literal (position 23:9 23:10) 6))
+                    (finite-type (position 23:11 23:12)
+                      (literal (position 23:11 23:12) 5)))
+                  (finite-type (position 23:13 23:14)
+                    (literal (position 23:13 23:14) 3)))
+                (finite-type (position 23:15 23:16)
+                  (literal (position 23:15 23:16) 4)))
+              (finite-type (position 23:17 23:18)
+                (literal (position 23:17 23:18) 7)))
+            (finite-type (position 23:19 23:21)
+              (literal (position 23:19 23:21) 13)))
+          (finite-type (position 23:22 23:23)
+            (literal (position 23:22 23:23) 8)))
+        (finite-type (position 23:24 23:25)
+          (literal (position 23:24 23:25) 9)))
+      (finite-type (position 23:26 23:28)
+        (literal (position 23:26 23:28) 10))))
+  (type-definition (position 25:1 25:34) F1 (position 25:6 25:8)
+    (function-type (position 25:9 25:33) (
+      (function-type-param (position 25:19 25:21)
+        (user-defined-type (position 25:19 25:21) S1 (position 25:19 25:21)))) (
+      (user-defined-type (position 25:31 25:33) S1 (position 25:31 25:33)))))
+  (type-definition (position 27:1 27:34) F2 (position 27:6 27:8)
+    (function-type (position 27:9 27:33) (
+      (function-type-param (position 27:19 27:21)
+        (user-defined-type (position 27:19 27:21) S2 (position 27:19 27:21)))) (
+      (user-defined-type (position 27:31 27:33) S2 (position 27:31 27:33)))))
+  (type-definition (position 29:1 29:34) F3 (position 29:6 29:8)
+    (function-type (position 29:9 29:33) (
+      (function-type-param (position 29:19 29:21)
+        (user-defined-type (position 29:19 29:21) S3 (position 29:19 29:21)))) (
+      (user-defined-type (position 29:31 29:33) S3 (position 29:31 29:33)))))
+  (type-definition (position 31:1 31:21) F (position 31:6 31:7)
+    (intersection-type (position 31:8 31:20)
+      (intersection-type (position 31:8 31:15)
+        (user-defined-type (position 31:8 31:10) F1 (position 31:8 31:10))
+        (user-defined-type (position 31:13 31:15) F2 (position 31:13 31:15)))
+      (user-defined-type (position 31:18 31:20) F3 (position 31:18 31:20))))
+  (type-definition (position 33:1 33:20) A (position 33:6 33:7)
+    (union-type (position 33:8 33:19)
+      (union-type (position 33:8 33:16)
+        (union-type (position 33:8 33:13)
+          (finite-type (position 33:8 33:10)
+            (literal (position 33:8 33:10) 11))
+          (finite-type (position 33:11 33:13)
+            (literal (position 33:11 33:13) 12)))
+        (finite-type (position 33:14 33:16)
+          (literal (position 33:14 33:16) 15)))
+      (finite-type (position 33:17 33:19)
+        (literal (position 33:17 33:19) 13))))
+  (type-definition (position 35:1 35:12) B (position 35:6 35:7)
+    (union-type (position 35:8 35:11)
+      (finite-type (position 35:8 35:9)
+        (literal (position 35:8 35:9) 8))
+      (finite-type (position 35:10 35:11)
+        (literal (position 35:10 35:11) 9))))
+  (type-definition (position 37:1 37:14) C (position 37:6 37:7)
+    (union-type (position 37:8 37:13)
+      (union-type (position 37:8 37:11)
+        (finite-type (position 37:8 37:9)
+          (literal (position 37:8 37:9) 2))
+        (finite-type (position 37:10 37:11)
+          (literal (position 37:10 37:11) 3)))
+      (finite-type (position 37:12 37:13)
+        (literal (position 37:12 37:13) 4))))
+  (type-definition (position 39:1 39:18) S23 (position 39:6 39:9)
+    (intersection-type (position 39:10 39:17)
+      (user-defined-type (position 39:10 39:12) S2 (position 39:10 39:12))
+      (user-defined-type (position 39:15 39:17) S3 (position 39:15 39:17))))
+  (function (position 41:1 57:2) main (position 41:17 41:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 41:24 57:2)
+      (var-def (position 42:5 42:15)
+        (variable (position 42:5 42:15) f (position 42:7 42:8) (type
+          (user-defined-type (position 42:5 42:6) F (position 42:5 42:6))) (expr
+          (simple-var-ref (position 42:11 42:14) foo (position 42:11 42:14)))))
+      (var-def (position 43:5 43:18)
+        (variable (position 43:5 43:18) v0 (position 43:8 43:10) (type
+          (user-defined-type (position 43:5 43:7) S1 (position 43:5 43:7))) (expr
+          (invocation (position 43:13 43:17) f (position 43:13 43:14) (
+            (literal (position 43:15 43:16) 2))))))
+      (expression-stmt (position 44:5 44:20)
+        (invocation (position 44:5 44:19) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (simple-var-ref (position 44:16 44:18) v0 (position 44:16 44:18)))))
+      (var-def (position 45:5 45:14)
+        (variable (position 45:5 45:14) a (position 45:7 45:8) (type
+          (user-defined-type (position 45:5 45:6) A (position 45:5 45:6))) (expr
+          (literal (position 45:11 45:13) 11))))
+      (var-def (position 46:5 46:21)
+        (variable (position 46:5 46:21) v1 (position 46:11 46:13) (type
+          (union-type (position 46:5 46:10)
+            (user-defined-type (position 46:5 46:7) S1 (position 46:5 46:7))
+            (user-defined-type (position 46:8 46:10) S2 (position 46:8 46:10)))) (expr
+          (invocation (position 46:16 46:20) f (position 46:16 46:17) (
+            (simple-var-ref (position 46:18 46:19) a (position 46:18 46:19)))))))
+      (expression-stmt (position 47:5 47:20)
+        (invocation (position 47:5 47:19) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (simple-var-ref (position 47:16 47:18) v1 (position 47:16 47:18)))))
+      (var-def (position 48:5 48:13)
+        (variable (position 48:5 48:13) b (position 48:7 48:8) (type
+          (user-defined-type (position 48:5 48:6) B (position 48:5 48:6))) (expr
+          (literal (position 48:11 48:12) 9))))
+      (var-def (position 49:5 49:23)
+        (variable (position 49:5 49:23) v2 (position 49:13 49:15) (type
+          (intersection-type (position 49:5 49:12)
+            (user-defined-type (position 49:5 49:7) S2 (position 49:5 49:7))
+            (user-defined-type (position 49:10 49:12) S3 (position 49:10 49:12)))) (expr
+          (invocation (position 49:18 49:22) f (position 49:18 49:19) (
+            (simple-var-ref (position 49:20 49:21) b (position 49:20 49:21)))))))
+      (expression-stmt (position 50:5 50:20)
+        (invocation (position 50:5 50:19) io (position 50:5 50:7) println (position 50:8 50:15) (
+          (simple-var-ref (position 50:16 50:18) v2 (position 50:16 50:18)))))
+      (var-def (position 51:5 51:13)
+        (variable (position 51:5 51:13) c (position 51:7 51:8) (type
+          (user-defined-type (position 51:5 51:6) C (position 51:5 51:6))) (expr
+          (literal (position 51:11 51:12) 2))))
+      (var-def (position 52:5 52:18)
+        (variable (position 52:5 52:18) v3 (position 52:8 52:10) (type
+          (user-defined-type (position 52:5 52:7) S1 (position 52:5 52:7))) (expr
+          (invocation (position 52:13 52:17) f (position 52:13 52:14) (
+            (simple-var-ref (position 52:15 52:16) c (position 52:15 52:16)))))))
+      (expression-stmt (position 53:5 53:20)
+        (invocation (position 53:5 53:19) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (simple-var-ref (position 53:16 53:18) v3 (position 53:16 53:18)))))
+      (var-def (position 54:5 54:15)
+        (variable (position 54:5 54:15) d (position 54:9 54:10) (type
+          (union-type (position 54:5 54:8)
+            (user-defined-type (position 54:5 54:6) B (position 54:5 54:6))
+            (user-defined-type (position 54:7 54:8) C (position 54:7 54:8)))) (expr
+          (literal (position 54:13 54:14) 2))))
+      (var-def (position 55:5 55:22)
+        (variable (position 55:5 55:22) v4 (position 55:12 55:14) (type
+          (union-type (position 55:5 55:11)
+            (user-defined-type (position 55:5 55:7) S1 (position 55:5 55:7))
+            (user-defined-type (position 55:8 55:11) S23 (position 55:8 55:11)))) (expr
+          (invocation (position 55:17 55:21) f (position 55:17 55:18) (
+            (simple-var-ref (position 55:19 55:20) d (position 55:19 55:20)))))))
+      (expression-stmt (position 56:5 56:20)
+        (invocation (position 56:5 56:19) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (simple-var-ref (position 56:16 56:18) v4 (position 56:16 56:18)))))))
+  (function (position 59:1 62:2) foo (position 59:10 59:13) (
+    (variable (position 59:14 59:24) s (position 59:23 59:24) (type
+      (union-type (position 59:14 59:22)
+        (union-type (position 59:14 59:19)
+          (user-defined-type (position 59:14 59:16) S1 (position 59:14 59:16))
+          (user-defined-type (position 59:17 59:19) S2 (position 59:17 59:19)))
+        (user-defined-type (position 59:20 59:22) S3 (position 59:20 59:22)))))) (
+    (return-type-desc (position 59:34 59:46)
+      (intersection-type (position 59:34 59:46)
+        (intersection-type (position 59:34 59:41)
+          (user-defined-type (position 59:34 59:36) S1 (position 59:34 59:36))
+          (user-defined-type (position 59:39 59:41) S2 (position 59:39 59:41)))
+        (user-defined-type (position 59:44 59:46) S3 (position 59:44 59:46)))))
+    (block-function-body (position 59:47 62:2)
+      (var-def (position 60:5 60:20)
+        (variable (position 60:5 60:20) _ (position 60:14 60:15) (type
+          (union-type (position 60:5 60:13)
+            (union-type (position 60:5 60:10)
+              (user-defined-type (position 60:5 60:7) S1 (position 60:5 60:7))
+              (user-defined-type (position 60:8 60:10) S2 (position 60:8 60:10)))
+            (user-defined-type (position 60:11 60:13) S3 (position 60:11 60:13)))) (expr
+          (simple-var-ref (position 60:18 60:19) s (position 60:18 60:19)))))
+      (return (position 61:5 61:15)
+        (literal (position 61:12 61:14) 13)))))

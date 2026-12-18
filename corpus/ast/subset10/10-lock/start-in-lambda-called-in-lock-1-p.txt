@@ -1,40 +1,43 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable counter (type
-    (value-type int)) (expr
-    (literal 0)))
-  (function isolatedFn (
-    (variable n (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (simple-var-ref n))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable f (type
-          (function-type () (
-            (value-type int)))) (expr
-          (lambda
-            (function $anonFunc$_0 () (
-              (value-type int))
-              (block-function-body
-                (var-def
-                  (variable r (type
-                    (constrained-type
-                      (builtin-ref-type future)
-                      (value-type int))) (expr
-                    (start-action
-                      (invocation isolatedFn (
-                        (literal 42)))))))
-                (return
-                  (check-panicked-expr
-                    (single-wait-action
-                      (simple-var-ref r))))))))))
-      (lock
-        (block-stmt
-          (compound-assignment +
-            (simple-var-ref counter)
-            (invocation f ())))))))
+  (variable (position 17:1 17:26) counter (position 17:14 17:21) (type
+    (value-type (position 17:10 17:13) int)) (expr
+    (literal (position 17:24 17:25) 0)))
+  (function (position 19:1 21:2) isolatedFn (position 19:19 19:29) (
+    (variable (position 19:30 19:35) n (position 19:34 19:35) (type
+      (value-type (position 19:30 19:33) int)))) (
+    (return-type-desc (position 19:45 19:48)
+      (value-type (position 19:45 19:48) int)))
+    (block-function-body (position 19:49 21:2)
+      (return (position 20:5 20:14)
+        (simple-var-ref (position 20:12 20:13) n (position 20:12 20:13)))))
+  (function (position 23:1 31:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 31:2)
+      (var-def (position 24:5 27:7)
+        (variable (position 24:5 27:7) f (position 24:44 24:45) (type
+          (function-type (position 24:11 24:43) () (
+            (value-type (position 24:40 24:43) int)))) (expr
+          (lambda (position 24:48 27:6)
+            (function (position 24:48 27:6) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 24:77 24:80)
+                (value-type (position 24:77 24:80) int)))
+              (block-function-body (position 24:81 27:6)
+                (var-def (position 25:9 25:46)
+                  (variable (position 25:9 25:46) r (position 25:21 25:22) (type
+                    (constrained-type (position 25:9 25:20)
+                      (builtin-ref-type (position 25:9 25:20) future)
+                      (value-type (position 25:16 25:19) int))) (expr
+                    (start-action (position 25:25 25:45)
+                      (invocation (position 25:31 25:45) isolatedFn (position 25:31 25:41) (
+                        (literal (position 25:42 25:44) 42)))))))
+                (return (position 26:9 26:34)
+                  (check-panicked-expr (position 26:16 26:33)
+                    (single-wait-action (position 26:27 26:33)
+                      (simple-var-ref (position 26:32 26:33) r (position 26:32 26:33)))))))))))
+      (lock (position 28:5 30:6)
+        (block-stmt (position 28:10 30:6)
+          (compound-assignment (position 29:9 29:24) +
+            (simple-var-ref (position 29:9 29:16) counter (position 29:9 29:16))
+            (invocation (position 29:20 29:23) f (position 29:20 29:21) ())))))))

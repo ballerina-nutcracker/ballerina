@@ -1,111 +1,111 @@
 (Holder
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access r
-          (simple-var-ref self))
-        (binary-expr ...
-          (literal 1)
-          (literal 2)))
+      (assignment (position 29:9 29:26)
+        (field-based-access (position 29:9 29:15) r (position 29:14 29:15)
+          (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
+        (binary-expr (position 29:18 29:25) ...
+          (literal (position 29:18 29:19) 1)
+          (literal (position 29:24 29:25) 2)))
     )
   )
   (reset
     (bb0 () ()
-      (assignment
-        (field-based-access r
-          (simple-var-ref self))
-        (binary-expr ...
-          (literal 4)
-          (literal 5)))
+      (assignment (position 34:13 34:30)
+        (field-based-access (position 34:13 34:19) r (position 34:18 34:19)
+          (simple-var-ref (position 34:13 34:17) self (position 34:13 34:17)))
+        (binary-expr (position 34:22 34:29) ...
+          (literal (position 34:22 34:23) 4)
+          (literal (position 34:28 34:29) 5)))
     )
   )
 )
 (count
   (bb0 () (bb1)
-    (var-def
-      (variable c (type
-        (value-type int)) (expr
-        (literal 0))))
+    (var-def (position 52:5 52:15)
+      (variable (position 52:5 52:15) c (position 52:9 52:10) (type
+        (value-type (position 52:5 52:8) int)) (expr
+        (literal (position 52:13 52:14) 0))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (simple-var-ref n))
-    (var-def
-      (variable _ (type
-        (value-type int))))
+    (binary-expr (position 53:22 53:29) ..<
+      (literal (position 53:22 53:23) 0)
+      (simple-var-ref (position 53:28 53:29) n (position 53:28 53:29)))
+    (var-def (position 53:13 53:18)
+      (variable (position 53:13 53:18) _ (position 53:17 53:18) (type
+        (value-type (position 53:13 53:16) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref c)
-      (literal 1))
+    (compound-assignment (position 54:9 54:16) +
+      (simple-var-ref (position 54:9 54:10) c (position 54:9 54:10))
+      (literal (position 54:14 54:15) 1))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref c))
+    (return (position 56:5 56:14)
+      (simple-var-ref (position 56:12 56:13) c (position 56:12 56:13)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation sum (
-          (literal 4))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation count (
-          (literal 3))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref range)
-          (user-defined-type object Iterable)))))
-    (var-def
-      (variable h (type
-        (user-defined-type Holder)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation reset expr:
-        (simple-var-ref h) ()))
+    (expression-stmt (position 60:5 60:24)
+      (invocation (position 60:5 60:23) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (invocation (position 60:16 60:22) sum (position 60:16 60:19) (
+          (literal (position 60:20 60:21) 4))))))
+    (expression-stmt (position 61:5 61:26)
+      (invocation (position 61:5 61:25) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (invocation (position 61:16 61:24) count (position 61:16 61:21) (
+          (literal (position 61:22 61:23) 3))))))
+    (expression-stmt (position 63:9 63:46)
+      (invocation (position 63:9 63:45) io (position 63:9 63:11) println (position 63:12 63:19) (
+        (type-test-expr is (position 63:20 63:44)
+          (simple-var-ref (position 63:20 63:25) range (position 63:20 63:25))
+          (user-defined-type (position 63:29 63:44) object (position 63:29 63:35) Iterable (position 63:36 63:44))))))
+    (var-def (position 65:5 65:20)
+      (variable (position 65:5 65:20) h (position 65:12 65:13) (type
+        (user-defined-type (position 65:5 65:11) Holder (position 65:5 65:11))) (expr
+        (new (position 65:16 65:19) ()))))
+    (expression-stmt (position 66:5 66:15)
+      (invocation (position 66:5 66:14) reset (position 66:7 66:12) expr:
+        (simple-var-ref (position 66:5 66:6) h (position 66:5 66:6)) ()))
   )
 )
 (sum
   (bb0 () (bb1)
-    (var-def
-      (variable r (expr
-        (binary-expr ...
-          (literal 1)
-          (simple-var-ref n)))))
-    (var-def
-      (variable it (expr
-        (invocation iterator expr:
-          (simple-var-ref r) ()))))
-    (var-def
-      (variable total (type
-        (value-type int)) (expr
-        (literal 0))))
-    (var-def
-      (variable next (expr
-        (invocation next expr:
-          (simple-var-ref it) ()))))
+    (var-def (position 40:5 40:21)
+      (variable (position 40:5 40:21) r (position 40:9 40:10) (expr
+        (binary-expr (position 40:13 40:20) ...
+          (literal (position 40:13 40:14) 1)
+          (simple-var-ref (position 40:19 40:20) n (position 40:19 40:20))))))
+    (var-def (position 41:5 41:27)
+      (variable (position 41:5 41:27) it (position 41:9 41:11) (expr
+        (invocation (position 41:14 41:26) iterator (position 41:16 41:24) expr:
+          (simple-var-ref (position 41:14 41:15) r (position 41:14 41:15)) ()))))
+    (var-def (position 42:5 42:19)
+      (variable (position 42:5 42:19) total (position 42:9 42:14) (type
+        (value-type (position 42:5 42:8) int)) (expr
+        (literal (position 42:17 42:18) 0))))
+    (var-def (position 43:5 43:26)
+      (variable (position 43:5 43:26) next (position 43:9 43:13) (expr
+        (invocation (position 43:16 43:25) next (position 43:19 43:23) expr:
+          (simple-var-ref (position 43:16 43:18) it (position 43:16 43:18)) ()))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (type-test-expr !is
-      (simple-var-ref next)
-      (value-type null))
+    (type-test-expr !is (position 44:11 44:22)
+      (simple-var-ref (position 44:11 44:15) next (position 44:11 44:15))
+      (value-type (position 44:20 44:22) null))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref total)
-      (field-based-access value
-        (simple-var-ref next)))
-    (assignment
-      (simple-var-ref next)
-      (invocation next expr:
-        (simple-var-ref it) ()))
+    (compound-assignment (position 45:9 45:29) +
+      (simple-var-ref (position 45:9 45:14) total (position 45:9 45:14))
+      (field-based-access (position 45:18 45:28) value (position 45:23 45:28)
+        (simple-var-ref (position 45:18 45:22) next (position 45:18 45:22))))
+    (assignment (position 46:9 46:26)
+      (simple-var-ref (position 46:9 46:13) next (position 46:9 46:13))
+      (invocation (position 46:16 46:25) next (position 46:19 46:23) expr:
+        (simple-var-ref (position 46:16 46:18) it (position 46:16 46:18)) ()))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref total))
+    (return (position 48:5 48:18)
+      (simple-var-ref (position 48:12 48:17) total (position 48:12 48:17)))
   )
 )

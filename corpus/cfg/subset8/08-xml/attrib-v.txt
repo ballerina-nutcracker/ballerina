@@ -1,32 +1,32 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable e1 (type
-        (user-defined-type xml Element)) (expr
-        (xml-element-literal e
-          (xml-attribute attr1
-            (literal foo))
-          (xml-text-literal tt)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e1))))
-    (var-def
-      (variable e2 (type
-        (value-type xml)) (expr
-        (xml-element-literal e2
-          (xml-attribute attr2
-            (literal bar))
-          (xml-attribute attr3
-            (literal 1))
-          (xml-text-literal xx)))))
-    (var-def
-      (variable e3 (type
-        (value-type xml)) (expr
-        (binary-expr +
-          (simple-var-ref e1)
-          (simple-var-ref e2)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref e3))))
+    (var-def (position 20:5 20:50)
+      (variable (position 20:5 20:50) e1 (position 20:17 20:19) (type
+        (user-defined-type (position 20:5 20:16) xml (position 20:5 20:8) Element (position 20:9 20:16))) (expr
+        (xml-element-literal (position 20:27 20:48) e
+          (xml-attribute (position 20:30 20:41) attr1
+            (literal (position 20:36 20:41) foo))
+          (xml-text-literal (position 20:42 20:44) tt)))))
+    (expression-stmt (position 21:5 21:20)
+      (invocation (position 21:5 21:19) io (position 21:5 21:7) println (position 21:8 21:15) (
+        (simple-var-ref (position 21:16 21:18) e1 (position 21:16 21:18)))))
+    (var-def (position 22:5 22:54)
+      (variable (position 22:5 22:54) e2 (position 22:9 22:11) (type
+        (value-type (position 22:5 22:8) xml)) (expr
+        (xml-element-literal (position 22:19 22:52) e2
+          (xml-attribute (position 22:23 22:34) attr2
+            (literal (position 22:29 22:34) bar))
+          (xml-attribute (position 22:35 22:44) attr3
+            (literal (position 22:41 22:44) 1))
+          (xml-text-literal (position 22:45 22:47) xx)))))
+    (var-def (position 23:5 23:22)
+      (variable (position 23:5 23:22) e3 (position 23:9 23:11) (type
+        (value-type (position 23:5 23:8) xml)) (expr
+        (binary-expr (position 23:14 23:21) +
+          (simple-var-ref (position 23:14 23:16) e1 (position 23:14 23:16))
+          (simple-var-ref (position 23:19 23:21) e2 (position 23:19 23:21))))))
+    (expression-stmt (position 24:5 24:20)
+      (invocation (position 24:5 24:19) io (position 24:5 24:7) println (position 24:8 24:15) (
+        (simple-var-ref (position 24:16 24:18) e3 (position 24:16 24:18)))))
   )
 )

@@ -1,71 +1,72 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition InputErrorDetail
-    (record-type
-      (field value
-        (union-type
-          (value-type int)
-          (value-type string)))))
-  (type-definition NumericErrorDetail
-    (record-type
-      (field value
-        (union-type
-          (value-type int)
-          (value-type float)))))
-  (type-definition InputError
-    (error-type
-      (user-defined-type InputErrorDetail)))
-  (type-definition NumericError
-    (error-type
-      (user-defined-type NumericErrorDetail)))
-  (type-definition NumericInputError
-    (intersection-type
-      (user-defined-type InputError)
-      (user-defined-type NumericError)))
-  (type-definition DistinctInputError
-    (error-type
-      (user-defined-type InputErrorDetail)))
-  (type-definition DistinctNumericError
-    (error-type
-      (user-defined-type NumericErrorDetail)))
-  (type-definition DistinctNumericInputError
-    (intersection-type
-      (user-defined-type DistinctInputError)
-      (user-defined-type DistinctNumericError)))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable e1 (type
-          (user-defined-type NumericInputError)) (expr
-          (error-constructor-expr (
-            (literal Numeric input error)) (
-            (named-arg value
-              (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e1)
-            (user-defined-type InputError)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e1)
-            (user-defined-type DistinctInputError)))))
-      (var-def
-        (variable e2 (type
-          (user-defined-type DistinctNumericInputError)) (expr
-          (error-constructor-expr (
-            (literal Distinct numeric input error)) (
-            (named-arg value
-              (literal 5)))))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e2)
-            (user-defined-type InputError)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (simple-var-ref e2)
-            (user-defined-type DistinctInputError))))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) InputErrorDetail (position 19:6 19:22)
+    (record-type (position 19:23 21:3)
+      (field (position 20:5 20:22) value
+        (union-type (position 20:5 20:15)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:9 20:15) string)))))
+  (type-definition (position 23:1 25:4) NumericErrorDetail (position 23:6 23:24)
+    (record-type (position 23:25 25:3)
+      (field (position 24:5 24:21) value
+        (union-type (position 24:5 24:14)
+          (value-type (position 24:5 24:8) int)
+          (value-type (position 24:9 24:14) float)))))
+  (type-definition (position 27:1 27:41) InputError (position 27:6 27:16)
+    (error-type (position 27:17 27:40)
+      (user-defined-type (position 27:23 27:39) InputErrorDetail (position 27:23 27:39))))
+  (type-definition (position 29:1 29:45) NumericError (position 29:6 29:18)
+    (error-type (position 29:19 29:44)
+      (user-defined-type (position 29:25 29:43) NumericErrorDetail (position 29:25 29:43))))
+  (type-definition (position 31:1 31:50) NumericInputError (position 31:6 31:23)
+    (intersection-type (position 31:24 31:49)
+      (user-defined-type (position 31:24 31:34) InputError (position 31:24 31:34))
+      (user-defined-type (position 31:37 31:49) NumericError (position 31:37 31:49))))
+  (type-definition (position 33:1 33:58) DistinctInputError (position 33:6 33:24)
+    (error-type (position 33:34 33:57)
+      (user-defined-type (position 33:40 33:56) InputErrorDetail (position 33:40 33:56))))
+  (type-definition (position 35:1 35:62) DistinctNumericError (position 35:6 35:26)
+    (error-type (position 35:36 35:61)
+      (user-defined-type (position 35:42 35:60) NumericErrorDetail (position 35:42 35:60))))
+  (type-definition (position 37:1 37:74) DistinctNumericInputError (position 37:6 37:31)
+    (intersection-type (position 37:32 37:73)
+      (user-defined-type (position 37:32 37:50) DistinctInputError (position 37:32 37:50))
+      (user-defined-type (position 37:53 37:73) DistinctNumericError (position 37:53 37:73))))
+  (function (position 39:1 47:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 47:2)
+      (var-def (position 40:5 40:68)
+        (variable (position 40:5 40:68) e1 (position 40:23 40:25) (type
+          (user-defined-type (position 40:5 40:22) NumericInputError (position 40:5 40:22))) (expr
+          (error-constructor-expr (position 40:28 40:67) (
+            (literal (position 40:34 40:55) Numeric input error)) (
+            (named-arg (position 40:57 40:66) value (position 40:57 40:62)
+              (literal (position 40:65 40:66) 5)))))))
+      (expression-stmt (position 41:5 41:34)
+        (invocation (position 41:5 41:33) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:32)
+            (simple-var-ref (position 41:16 41:18) e1 (position 41:16 41:18))
+            (user-defined-type (position 41:22 41:32) InputError (position 41:22 41:32))))))
+      (expression-stmt (position 42:5 42:42)
+        (invocation (position 42:5 42:41) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:40)
+            (simple-var-ref (position 42:16 42:18) e1 (position 42:16 42:18))
+            (user-defined-type (position 42:22 42:40) DistinctInputError (position 42:22 42:40))))))
+      (var-def (position 44:5 44:85)
+        (variable (position 44:5 44:85) e2 (position 44:31 44:33) (type
+          (user-defined-type (position 44:5 44:30) DistinctNumericInputError (position 44:5 44:30))) (expr
+          (error-constructor-expr (position 44:36 44:84) (
+            (literal (position 44:42 44:72) Distinct numeric input error)) (
+            (named-arg (position 44:74 44:83) value (position 44:74 44:79)
+              (literal (position 44:82 44:83) 5)))))))
+      (expression-stmt (position 45:5 45:34)
+        (invocation (position 45:5 45:33) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (type-test-expr is (position 45:16 45:32)
+            (simple-var-ref (position 45:16 45:18) e2 (position 45:16 45:18))
+            (user-defined-type (position 45:22 45:32) InputError (position 45:22 45:32))))))
+      (expression-stmt (position 46:5 46:42)
+        (invocation (position 46:5 46:41) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (type-test-expr is (position 46:16 46:40)
+            (simple-var-ref (position 46:16 46:18) e2 (position 46:16 46:18))
+            (user-defined-type (position 46:22 46:40) DistinctInputError (position 46:22 46:40)))))))))

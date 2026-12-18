@@ -1,48 +1,49 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type Alias)) (expr
-        (lambda
-          (function $anonFunc$_0 (
-            (variable next (type
-              (union-type
-                (user-defined-type Alias)
-                (value-type null))) (expr
-              (literal <nil>)))) (
-            (value-type int))
-            (block-function-body
-              (if
-                (type-test-expr is
-                  (simple-var-ref next)
-                  (value-type null))
-                (block-stmt
-                  (return
-                    (literal 1))) ())
-              (block-stmt
-                (return
-                  (literal 2)))))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f ( <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (invocation f (
-          (simple-var-ref f))))))
+    (var-def (position 22:5 27:7)
+      (variable (position 22:5 27:7) f (position 22:11 22:12) (type
+        (user-defined-type (position 22:5 22:10) Alias (position 22:5 22:10))) (expr
+        (lambda (position 22:15 27:6)
+          (function (position 22:15 27:6) $anonFunc$_0 (position <built-in>) (
+            (variable (position 22:24 22:40) next (position 22:31 22:35) (type
+              (union-type (position 22:24 22:30)
+                (user-defined-type (position 22:24 22:29) Alias (position 22:24 22:29))
+                (value-type (position 22:29 22:30) null))) (expr
+              (literal (position 22:38 22:40) <nil>)))) (
+            (return-type-desc (position 22:50 22:53)
+              (value-type (position 22:50 22:53) int)))
+            (block-function-body (position 22:54 27:6)
+              (if (position 23:9 25:10)
+                (type-test-expr is (position 23:12 23:22)
+                  (simple-var-ref (position 23:12 23:16) next (position 23:12 23:16))
+                  (value-type (position 23:20 23:22) null))
+                (block-stmt (position 23:23 25:10)
+                  (return (position 24:13 24:22)
+                    (literal (position 24:20 24:21) 1))) ())
+              (block-stmt (position 26:9 27:6)
+                (return (position 26:9 26:18)
+                  (literal (position 26:16 26:17) 2)))))))))
+    (expression-stmt (position 28:5 28:21)
+      (invocation (position 28:5 28:20) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (invocation (position 28:16 28:19) f (position 28:16 28:17) ( <default> (position 28:16 28:19))))))
+    (expression-stmt (position 29:5 29:29)
+      (invocation (position 29:5 29:28) io (position 29:5 29:7) println (position 29:8 29:15) (
+        (invocation (position 29:16 29:27) f (position 29:16 29:17) (
+          (simple-var-ref (position 29:25 29:26) f (position 29:25 29:26)))))))
   )
 )
 ($anonFunc$_0
   (bb0 () (bb1 bb2)
-    (type-test-expr is
-      (simple-var-ref next)
-      (value-type null))
+    (type-test-expr is (position 23:12 23:22)
+      (simple-var-ref (position 23:12 23:16) next (position 23:12 23:16))
+      (value-type (position 23:20 23:22) null))
   )
   (bb1 (bb0) ()
-    (return
-      (literal 1))
+    (return (position 24:13 24:22)
+      (literal (position 24:20 24:21) 1))
   )
   (bb2 (bb0) ()
-    (return
-      (literal 2))
+    (return (position 26:9 26:18)
+      (literal (position 26:16 26:17) 2))
   )
 )

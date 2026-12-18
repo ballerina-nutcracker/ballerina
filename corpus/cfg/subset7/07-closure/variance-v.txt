@@ -1,75 +1,78 @@
 (foo
   (bb0 () ()
-    (return
-      (lambda
-        (function $anonFunc$_0 () (
-          (value-type int))
-          (block-function-body
-            (var-def
-              (variable sum (type
-                (value-type int)) (expr
-                (simple-var-ref x))))
-            (foreach
-              (var-def
-                (variable i (type
-                  (value-type int))))
-              (binary-expr ..<
-                (literal 0)
-                (invocation lang.array length (
-                  (simple-var-ref a))))
-              (block-stmt
-                (compound-assignment +
-                  (simple-var-ref sum)
-                  (index-based-access
-                    (simple-var-ref a)
-                    (simple-var-ref i)))))
-            (return
-              (simple-var-ref sum))))))
+    (return (position 22:5 28:7)
+      (lambda (position 22:12 28:6)
+        (function (position 22:12 28:6) $anonFunc$_0 (position <built-in>) (
+          (variable (position 22:21 22:29) a (position 22:28 22:29) (type
+            (value-type (position 22:21 22:24) int)))) (
+          (return-type-desc (position 22:39 22:42)
+            (value-type (position 22:39 22:42) int)))
+          (block-function-body (position 22:43 28:6)
+            (var-def (position 23:17 23:29)
+              (variable (position 23:17 23:29) sum (position 23:21 23:24) (type
+                (value-type (position 23:17 23:20) int)) (expr
+                (simple-var-ref (position 23:27 23:28) x (position 23:27 23:28)))))
+            (foreach (position 24:17 26:18)
+              (var-def (position 24:25 24:30)
+                (variable (position 24:25 24:30) i (position 24:29 24:30) (type
+                  (value-type (position 24:25 24:28) int))))
+              (binary-expr (position 24:34 24:50) ..<
+                (literal (position 24:34 24:35) 0)
+                (invocation (position 24:40 24:50) lang.array (position 24:40 24:50) length (position 24:42 24:48) (
+                  (simple-var-ref (position 24:40 24:41) a (position 24:40 24:41)))))
+              (block-stmt (position 24:51 26:18)
+                (compound-assignment (position 25:21 25:33) +
+                  (simple-var-ref (position 25:21 25:24) sum (position 25:21 25:24))
+                  (index-based-access (position 25:28 25:32)
+                    (simple-var-ref (position 25:28 25:29) a (position 25:28 25:29))
+                    (simple-var-ref (position 25:30 25:31) i (position 25:30 25:31))))))
+            (return (position 27:17 27:28)
+              (simple-var-ref (position 27:24 27:27) sum (position 27:24 27:27)))))))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type F)) (expr
-        (invocation foo (
-          (literal 10))))))
-    (var-def
-      (variable x (type
-        (value-type int)) (expr
-        (invocation f (
-          (literal 1)
-          (literal 2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref x))))
+    (var-def (position 32:5 32:19)
+      (variable (position 32:5 32:19) f (position 32:7 32:8) (type
+        (user-defined-type (position 32:5 32:6) F (position 32:5 32:6))) (expr
+        (invocation (position 32:11 32:18) foo (position 32:11 32:14) (
+          (literal (position 32:15 32:17) 10))))))
+    (var-def (position 33:5 33:21)
+      (variable (position 33:5 33:21) x (position 33:9 33:10) (type
+        (value-type (position 33:5 33:8) int)) (expr
+        (invocation (position 33:13 33:20) f (position 33:13 33:14) (
+          (literal (position 33:15 33:16) 1)
+          (literal (position 33:18 33:19) 2))))))
+    (expression-stmt (position 34:5 34:19)
+      (invocation (position 34:5 34:18) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (simple-var-ref (position 34:16 34:17) x (position 34:16 34:17)))))
   )
 )
 ($anonFunc$_0
   (bb0 () (bb1)
-    (var-def
-      (variable sum (type
-        (value-type int)) (expr
-        (simple-var-ref x))))
+    (var-def (position 23:17 23:29)
+      (variable (position 23:17 23:29) sum (position 23:21 23:24) (type
+        (value-type (position 23:17 23:20) int)) (expr
+        (simple-var-ref (position 23:27 23:28) x (position 23:27 23:28)))))
   )
   (bb1 (bb0 bb2) (bb2 bb3)
-    (binary-expr ..<
-      (literal 0)
-      (invocation lang.array length (
-        (simple-var-ref a))))
-    (var-def
-      (variable i (type
-        (value-type int))))
+    (binary-expr (position 24:34 24:50) ..<
+      (literal (position 24:34 24:35) 0)
+      (invocation (position 24:40 24:50) lang.array (position 24:40 24:50) length (position 24:42 24:48) (
+        (simple-var-ref (position 24:40 24:41) a (position 24:40 24:41)))))
+    (var-def (position 24:25 24:30)
+      (variable (position 24:25 24:30) i (position 24:29 24:30) (type
+        (value-type (position 24:25 24:28) int))))
   )
   (bb2 (bb1) (bb1)
-    (compound-assignment +
-      (simple-var-ref sum)
-      (index-based-access
-        (simple-var-ref a)
-        (simple-var-ref i)))
+    (compound-assignment (position 25:21 25:33) +
+      (simple-var-ref (position 25:21 25:24) sum (position 25:21 25:24))
+      (index-based-access (position 25:28 25:32)
+        (simple-var-ref (position 25:28 25:29) a (position 25:28 25:29))
+        (simple-var-ref (position 25:30 25:31) i (position 25:30 25:31))))
   )
   (bb3 (bb1) ()
-    (return
-      (simple-var-ref sum))
+    (return (position 27:17 27:28)
+      (simple-var-ref (position 27:24 27:27) sum (position 27:24 27:27)))
   )
 )

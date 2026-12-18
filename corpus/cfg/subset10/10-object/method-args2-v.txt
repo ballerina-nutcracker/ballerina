@@ -1,76 +1,77 @@
 (CallerImpl
   ($remote$add
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (simple-var-ref increment)))
+      (return (position 35:9 35:34)
+        (binary-expr (position 35:16 35:33) +
+          (simple-var-ref (position 35:16 35:21) value (position 35:16 35:21))
+          (simple-var-ref (position 35:24 35:33) increment (position 35:24 35:33))))
     )
   )
 )
 (ReadonlyValue
   (get
     (bb0 () ()
-      (return
-        (binary-expr +
-          (simple-var-ref value)
-          (simple-var-ref increment)))
+      (return (position 25:9 25:34)
+        (binary-expr (position 25:16 25:33) +
+          (simple-var-ref (position 25:16 25:21) value (position 25:16 25:21))
+          (simple-var-ref (position 25:24 25:33) increment (position 25:24 25:33))))
     )
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable value (type
-        (user-defined-type Value)) (expr
-        (new
-          (user-defined-type ReadonlyValue) ()))))
-    (var-def
-      (variable narrowed (type
-        (union-type
-          (object-type)
-          (value-type int))) (expr
-        (simple-var-ref value))))
-    (type-test-expr is
-      (simple-var-ref narrowed)
-      (object-type
-        (method-decl get public (
-          (param value
-            (value-type int))
-          (param increment
-            (value-type int))) (
-          (value-type int)))))
+    (var-def (position 44:2 44:36)
+      (variable (position 44:2 44:36) value (position 44:8 44:13) (type
+        (user-defined-type (position 44:2 44:7) Value (position 44:2 44:7))) (expr
+        (new (position 44:16 44:35)
+          (user-defined-type (position 44:20 44:33) ReadonlyValue (position 44:20 44:33)) ()))))
+    (var-def (position 46:2 46:33)
+      (variable (position 46:2 46:33) narrowed (position 46:16 46:24) (type
+        (union-type (position 46:2 46:15)
+          (object-type (position 46:2 46:11))
+          (value-type (position 46:12 46:15) int))) (expr
+        (simple-var-ref (position 46:27 46:32) value (position 46:27 46:32)))))
+    (type-test-expr is (position 47:8 49:6)
+      (simple-var-ref (position 47:8 47:16) narrowed (position 47:8 47:16))
+      (object-type (position 47:20 49:6)
+        (method-decl (position 48:9 48:71) get public (
+          (param (position 48:29 48:38) value (position 48:33 48:38)
+            (value-type (position 48:29 48:32) int))
+          (param (position 48:40 48:57) increment (position 48:44 48:53)
+            (value-type (position 48:40 48:43) int)
+            (literal (position 48:56 48:57) 2))) (
+          (value-type (position 48:67 48:70) int)))))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt
-      (invocation io println (
-        (invocation get expr:
-          (simple-var-ref narrowed) (
-          (literal 5)
-          (literal 4))))))
+    (expression-stmt (position 50:9 50:40)
+      (invocation (position 50:9 50:39) io (position 50:9 50:11) println (position 50:12 50:19) (
+        (invocation (position 50:20 50:38) get (position 50:29 50:32) expr:
+          (simple-var-ref (position 50:20 50:28) narrowed (position 50:20 50:28)) (
+          (literal (position 50:33 50:34) 5)
+          (literal (position 50:36 50:37) 4))))))
   )
   (bb2 (bb1 bb0) ()
-    (var-def
-      (variable caller (type
-        (user-defined-type Caller)) (expr
-        (new
-          (user-defined-type CallerImpl) ()))))
-    (var-def
-      (variable result (type
-        (value-type int)) (expr
-        (remote-method-call add expr:
-          (simple-var-ref caller) (
-          (literal 6) <default>)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref result))))
+    (var-def (position 53:5 53:38)
+      (variable (position 53:5 53:38) caller (position 53:12 53:18) (type
+        (user-defined-type (position 53:5 53:11) Caller (position 53:5 53:11))) (expr
+        (new (position 53:21 53:37)
+          (user-defined-type (position 53:25 53:35) CallerImpl (position 53:25 53:35)) ()))))
+    (var-def (position 54:2 54:38)
+      (variable (position 54:2 54:38) result (position 54:6 54:12) (type
+        (value-type (position 54:2 54:5) int)) (expr
+        (remote-method-call (position 54:15 54:37) add (position 54:23 54:26) expr:
+          (simple-var-ref (position 54:15 54:21) caller (position 54:15 54:21)) (
+          (literal (position 54:35 54:36) 6) <default> (position 54:15 54:37))))))
+    (expression-stmt (position 55:2 55:21)
+      (invocation (position 55:2 55:20) io (position 55:2 55:4) println (position 55:5 55:12) (
+        (simple-var-ref (position 55:13 55:19) result (position 55:13 55:19)))))
   )
 )
 (useReadonly
   (bb0 () ()
-    (return
-      (invocation get expr:
-        (simple-var-ref value) (
-        (literal 3) <default>)))
+    (return (position 40:3 40:31)
+      (invocation (position 40:10 40:30) get (position 40:16 40:19) expr:
+        (simple-var-ref (position 40:10 40:15) value (position 40:10 40:15)) (
+        (literal (position 40:28 40:29) 3) <default> (position 40:10 40:30))))
   )
 )

@@ -1,32 +1,32 @@
 (Listener
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 23:9 23:26)
+        (field-based-access (position 23:9 23:18) name (position 23:14 23:18)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:21 23:25) name (position 23:21 23:25)))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
-      (expression-stmt
-        (invocation io println (
-          (literal attach )
-          (field-based-access name
-            (simple-var-ref self)))))
+      (var-def (position 27:9 27:21)
+        (variable (position 27:9 27:21) _ (position 27:13 27:14) (expr
+          (simple-var-ref (position 27:17 27:20) svc (position 27:17 27:20)))))
+      (var-def (position 28:9 28:29)
+        (variable (position 28:9 28:29) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:28) attachPoint (position 28:17 28:28)))))
+      (expression-stmt (position 29:9 29:42)
+        (invocation (position 29:9 29:41) io (position 29:9 29:11) println (position 29:12 29:19) (
+          (literal (position 29:20 29:29) attach )
+          (field-based-access (position 29:31 29:40) name (position 29:36 29:40)
+            (simple-var-ref (position 29:31 29:35) self (position 29:31 29:35))))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 33:9 33:21)
+        (variable (position 33:9 33:21) _ (position 33:13 33:14) (expr
+          (simple-var-ref (position 33:17 33:20) svc (position 33:17 33:20)))))
     )
   )
   (gracefulStop
@@ -41,9 +41,9 @@
 )
 (init
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (literal service init))))
+    (expression-stmt (position 51:9 51:36)
+      (invocation (position 51:9 51:35) io (position 51:9 51:11) println (position 51:12 51:19) (
+        (literal (position 51:20 51:34) service init))))
   )
 )
 (main

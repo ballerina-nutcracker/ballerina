@@ -1,34 +1,35 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable r (type
-        (user-defined-type R)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (list-constructor-expr))))))
-    (var-def
-      (variable v (type
-        (array-type
-          (value-type int) dimensions: 1 ([]))) (expr
-        (list-constructor-expr
-          (literal 255)))))
-    (assignment
-      (field-based-access x
-        (simple-var-ref r))
-      (simple-var-ref v))
-    (var-def
-      (variable x (type
-        (array-type
-          (union-type
-            (value-type int)
-            (value-type null)) dimensions: 1 ([]))) (expr
-        (field-based-access x
-          (simple-var-ref r)))))
-    (expression-stmt
-      (invocation io println (
-        (index-based-access
-          (simple-var-ref x)
-          (literal 0)))))
+    (var-def (position 24:5 24:19)
+      (variable (position 24:5 24:19) r (position 24:7 24:8) (type
+        (user-defined-type (position 24:5 24:6) R (position 24:5 24:6))) (expr
+        (mapping-constructor-expr (position 24:11 24:18)
+          (key-value (position 24:12 24:17)
+            (key (position 24:12 24:13)
+              (literal (position 24:12 24:13) x))
+            (list-constructor-expr (position 24:15 24:17)))))))
+    (var-def (position 25:5 25:21)
+      (variable (position 25:5 25:21) v (position 25:11 25:12) (type
+        (array-type (position 25:5 25:10)
+          (value-type (position 25:5 25:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 25:15 25:20)
+          (literal (position 25:16 25:19) 255)))))
+    (assignment (position 26:5 26:13)
+      (field-based-access (position 26:5 26:8) x (position 26:7 26:8)
+        (simple-var-ref (position 26:5 26:6) r (position 26:5 26:6)))
+      (simple-var-ref (position 26:11 26:12) v (position 26:11 26:12)))
+    (var-def (position 27:5 27:20)
+      (variable (position 27:5 27:20) x (position 27:12 27:13) (type
+        (array-type (position 27:5 27:11)
+          (union-type (position 27:5 27:9)
+            (value-type (position 27:5 27:8) int)
+            (value-type (position 27:8 27:9) null)) dimensions: 1 ([]))) (expr
+        (field-based-access (position 27:16 27:19) x (position 27:18 27:19)
+          (simple-var-ref (position 27:16 27:17) r (position 27:16 27:17))))))
+    (expression-stmt (position 28:5 28:22)
+      (invocation (position 28:5 28:21) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (index-based-access (position 28:16 28:20)
+          (simple-var-ref (position 28:16 28:17) x (position 28:16 28:17))
+          (literal (position 28:18 28:19) 0)))))
   )
 )

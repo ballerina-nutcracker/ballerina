@@ -1,26 +1,26 @@
 (SimpleListener
   (init
     (bb0 () ()
-      (return
-        (error-constructor-expr (
-          (literal listener init failed))))
+      (return (position 19:9 19:46)
+        (error-constructor-expr (position 19:16 19:45) (
+          (literal (position 19:22 19:44) listener init failed))))
     )
   )
   (attach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
-      (var-def
-        (variable _ (expr
-          (simple-var-ref attachPoint))))
+      (var-def (position 23:9 23:21)
+        (variable (position 23:9 23:21) _ (position 23:13 23:14) (expr
+          (simple-var-ref (position 23:17 23:20) svc (position 23:17 23:20)))))
+      (var-def (position 24:9 24:29)
+        (variable (position 24:9 24:29) _ (position 24:13 24:14) (expr
+          (simple-var-ref (position 24:17 24:28) attachPoint (position 24:17 24:28)))))
     )
   )
   (detach
     (bb0 () ()
-      (var-def
-        (variable _ (expr
-          (simple-var-ref svc))))
+      (var-def (position 28:9 28:21)
+        (variable (position 28:9 28:21) _ (position 28:13 28:14) (expr
+          (simple-var-ref (position 28:17 28:20) svc (position 28:17 28:20)))))
     )
   )
   (gracefulStop

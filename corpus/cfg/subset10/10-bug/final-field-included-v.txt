@@ -1,32 +1,32 @@
 (C
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 2))
+      (assignment (position 30:9 30:20)
+        (field-based-access (position 30:9 30:15) a (position 30:14 30:15)
+          (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+        (literal (position 30:18 30:19) 2))
     )
   )
 )
 (P
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access a
-          (simple-var-ref self))
-        (literal 1))
+      (assignment (position 22:9 22:20)
+        (field-based-access (position 22:9 22:15) a (position 22:14 22:15)
+          (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+        (literal (position 22:18 22:19) 1))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type C)) (expr
-        (new ()))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access a
-          (simple-var-ref c)))))
+    (var-def (position 35:5 35:15)
+      (variable (position 35:5 35:15) c (position 35:7 35:8) (type
+        (user-defined-type (position 35:5 35:6) C (position 35:5 35:6))) (expr
+        (new (position 35:11 35:14) ()))))
+    (expression-stmt (position 36:5 36:21)
+      (invocation (position 36:5 36:20) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (field-based-access (position 36:16 36:19) a (position 36:18 36:19)
+          (simple-var-ref (position 36:16 36:17) c (position 36:16 36:17))))))
   )
 )

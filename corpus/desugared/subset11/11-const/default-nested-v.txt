@@ -1,160 +1,165 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition Leaf
-    (record-type
-      (field n
-        (value-type int)
-        (literal 1))
-      (field s
-        (value-type string)
-        (literal leaf))))
-  (type-definition Branch
-    (record-type
-      (field leaf
-        (user-defined-type Leaf)
-        (mapping-constructor-expr))
-      (field leaves
-        (array-type
-          (user-defined-type Leaf) dimensions: 1 ([]))
-        (list-constructor-expr
-          (mapping-constructor-expr)
-          (mapping-constructor-expr
-            (key-value
-              (literal n)
-              (literal 2)))))
-      (field byName
-        (constrained-type
-          (builtin-ref-type map)
-          (user-defined-type Leaf))
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (mapping-constructor-expr))))))
-  (type-definition Root
-    (record-type
-      (field branch
-        (user-defined-type Branch)
-        (mapping-constructor-expr))
-      (field pairs
-        (array-type
-          (constrained-type
-            (builtin-ref-type map)
-            (user-defined-type Leaf)) dimensions: 1 ([
-          (literal 2)]))
-        (list-constructor-expr))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal leaf))
-            (literal n)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (index-based-access
-                (index-based-access
-                  (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                  (literal branch))
-                (literal leaves))
-              (literal 1))
-            (literal n)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal byName))
-            (literal a)))))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (index-based-access
-              (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-              (literal pairs))
-            (literal 0)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal leaf))
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal leaf))
-            (user-defined-type Leaf)))))
-      (expression-stmt
-        (invocation io println (
-          (type-test-expr is
-            (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-            (value-type readonly)))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-            (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ==
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal leaf))
-            (index-based-access
-              (index-based-access
-                (literal {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
-                (literal branch))
-              (literal leaf))))))))
-  (function $default$0 () ()
-    (block-function-body
-      (return
-        (literal 1))))
-  (function $default$1 () ()
-    (block-function-body
-      (return
-        (literal leaf))))
-  (function $default$2 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$3 () ()
-    (block-function-body
-      (return
-        (list-constructor-expr
-          (mapping-constructor-expr)
-          (mapping-constructor-expr
-            (key-value
-              (literal n)
-              (literal 2)))))))
-  (function $default$4 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal a)
-            (mapping-constructor-expr))))))
-  (function $default$5 () ()
-    (block-function-body
-      (return
-        (mapping-constructor-expr))))
-  (function $default$6 () ()
-    (block-function-body
-      (return
-        (list-constructor-expr)))))
+(package (position unknown)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (type-definition (position 18:1 21:4) Leaf (position 18:6 18:10)
+    (record-type (position 18:11 21:3)
+      (field (position 19:5 19:15) n
+        (value-type (position 19:5 19:8) int)
+        (literal (position 19:13 19:14) 1))
+      (field (position 20:5 20:23) s
+        (value-type (position 20:5 20:11) string)
+        (literal (position 20:16 20:22) leaf))))
+  (type-definition (position 23:1 27:4) Branch (position 23:6 23:12)
+    (record-type (position 23:13 27:3)
+      (field (position 24:5 24:20) leaf
+        (user-defined-type (position 24:5 24:9) Leaf (position 24:5 24:9))
+        (mapping-constructor-expr (position 24:17 24:19)))
+      (field (position 25:5 25:34) leaves
+        (array-type (position 25:5 25:11)
+          (user-defined-type (position 25:5 25:9) Leaf (position 25:5 25:9)) dimensions: 1 ([]))
+        (list-constructor-expr (position 25:21 25:33)
+          (mapping-constructor-expr (position 25:22 25:24))
+          (mapping-constructor-expr (position 25:26 25:32)
+            (key-value (position 25:27 25:31)
+              (key (position 25:27 25:28)
+                (literal (position 25:27 25:28) n))
+              (literal (position 25:30 25:31) 2)))))
+      (field (position 26:5 26:32) byName
+        (constrained-type (position 26:5 26:14)
+          (builtin-ref-type (position 26:5 26:14) map)
+          (user-defined-type (position 26:9 26:13) Leaf (position 26:9 26:13)))
+        (mapping-constructor-expr (position 26:24 26:31)
+          (key-value (position 26:25 26:30)
+            (key (position 26:25 26:26)
+              (literal (position 26:25 26:26) a))
+            (mapping-constructor-expr (position 26:28 26:30)))))))
+  (type-definition (position 29:1 32:4) Root (position 29:6 29:10)
+    (record-type (position 29:11 32:3)
+      (field (position 30:5 30:24) branch
+        (user-defined-type (position 30:5 30:11) Branch (position 30:5 30:11))
+        (mapping-constructor-expr (position 30:21 30:23)))
+      (field (position 31:5 31:29) pairs
+        (array-type (position 31:5 31:17)
+          (constrained-type (position 31:5 31:14)
+            (builtin-ref-type (position 31:5 31:14) map)
+            (user-defined-type (position 31:9 31:13) Leaf (position 31:9 31:13))) dimensions: 1 ([
+          (literal (position 31:15 31:16) 2)]))
+        (list-constructor-expr (position 31:26 31:28)))))
+  (function (position 37:1 47:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 47:2)
+      (expression-stmt (position 38:5 38:33)
+        (invocation (position 38:5 38:32) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (index-based-access (position 38:16 38:31)
+            (index-based-access (position 38:16 38:29)
+              (index-based-access (position 38:16 38:24)
+                (literal (position 38:16 38:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 38:16 38:24) branch))
+              (literal (position 38:16 38:29) leaf))
+            (literal (position 38:16 38:31) n)))))
+      (expression-stmt (position 39:5 39:38)
+        (invocation (position 39:5 39:37) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (index-based-access (position 39:16 39:36)
+            (index-based-access (position 39:16 39:34)
+              (index-based-access (position 39:16 39:31)
+                (index-based-access (position 39:16 39:24)
+                  (literal (position 39:16 39:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                  (literal (position 39:16 39:24) branch))
+                (literal (position 39:16 39:31) leaves))
+              (literal (position 39:32 39:33) 1))
+            (literal (position 39:16 39:36) n)))))
+      (expression-stmt (position 40:5 40:38)
+        (invocation (position 40:5 40:37) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (index-based-access (position 40:16 40:36)
+            (index-based-access (position 40:16 40:31)
+              (index-based-access (position 40:16 40:24)
+                (literal (position 40:16 40:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 40:16 40:24) branch))
+              (literal (position 40:16 40:31) byName))
+            (literal (position 40:32 40:35) a)))))
+      (expression-stmt (position 41:5 41:28)
+        (invocation (position 41:5 41:27) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (index-based-access (position 41:16 41:26)
+            (index-based-access (position 41:16 41:23)
+              (literal (position 41:16 41:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+              (literal (position 41:16 41:23) pairs))
+            (literal (position 41:24 41:25) 0)))))
+      (expression-stmt (position 42:5 42:43)
+        (invocation (position 42:5 42:42) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (type-test-expr is (position 42:16 42:41)
+            (index-based-access (position 42:16 42:29)
+              (index-based-access (position 42:16 42:24)
+                (literal (position 42:16 42:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 42:16 42:24) branch))
+              (literal (position 42:16 42:29) leaf))
+            (value-type (position 42:33 42:41) readonly)))))
+      (expression-stmt (position 43:5 43:39)
+        (invocation (position 43:5 43:38) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (type-test-expr is (position 43:16 43:37)
+            (index-based-access (position 43:16 43:29)
+              (index-based-access (position 43:16 43:24)
+                (literal (position 43:16 43:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 43:16 43:24) branch))
+              (literal (position 43:16 43:29) leaf))
+            (user-defined-type (position 43:33 43:37) Leaf (position 43:33 43:37))))))
+      (expression-stmt (position 44:5 44:31)
+        (invocation (position 44:5 44:30) io (position 44:5 44:7) println (position 44:8 44:15) (
+          (type-test-expr is (position 44:16 44:29)
+            (literal (position 44:16 44:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+            (value-type (position 44:21 44:29) readonly)))))
+      (expression-stmt (position 45:5 45:24)
+        (invocation (position 45:5 45:23) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (binary-expr (position 45:16 45:22) ==
+            (literal (position 45:16 45:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+            (literal (position 45:21 45:22) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})))))
+      (expression-stmt (position 46:5 46:48)
+        (invocation (position 46:5 46:47) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (binary-expr (position 46:16 46:46) ==
+            (index-based-access (position 46:16 46:29)
+              (index-based-access (position 46:16 46:24)
+                (literal (position 46:16 46:17) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 46:16 46:24) branch))
+              (literal (position 46:16 46:29) leaf))
+            (index-based-access (position 46:33 46:46)
+              (index-based-access (position 46:33 46:41)
+                (literal (position 46:33 46:34) {"branch":{"leaf":{"n":1,"s":"leaf"},"leaves":[{"n":1,"s":"leaf"},{"n":2,"s":"leaf"}],"byName":{"a":{"n":1,"s":"leaf"}}},"pairs":[{},{}]})
+                (literal (position 46:33 46:41) branch))
+              (literal (position 46:33 46:46) leaf))))))))
+  (function (position 19:13 19:14) $default$0 (position 19:13 19:14) () ()
+    (block-function-body (position 19:13 19:14)
+      (return (position 19:13 19:14)
+        (literal (position 19:13 19:14) 1))))
+  (function (position 20:16 20:22) $default$1 (position 20:16 20:22) () ()
+    (block-function-body (position 20:16 20:22)
+      (return (position 20:16 20:22)
+        (literal (position 20:16 20:22) leaf))))
+  (function (position 24:17 24:19) $default$2 (position 24:17 24:19) () ()
+    (block-function-body (position 24:17 24:19)
+      (return (position 24:17 24:19)
+        (mapping-constructor-expr (position 24:17 24:19)))))
+  (function (position 25:21 25:33) $default$3 (position 25:21 25:33) () ()
+    (block-function-body (position 25:21 25:33)
+      (return (position 25:21 25:33)
+        (list-constructor-expr (position 25:21 25:33)
+          (mapping-constructor-expr (position 25:22 25:24))
+          (mapping-constructor-expr (position 25:26 25:32)
+            (key-value (position 25:27 25:31)
+              (key (position 25:27 25:28)
+                (literal (position 25:27 25:28) n))
+              (literal (position 25:30 25:31) 2)))))))
+  (function (position 26:24 26:31) $default$4 (position 26:24 26:31) () ()
+    (block-function-body (position 26:24 26:31)
+      (return (position 26:24 26:31)
+        (mapping-constructor-expr (position 26:24 26:31)
+          (key-value (position 26:25 26:30)
+            (key (position 26:25 26:26)
+              (literal (position 26:25 26:26) a))
+            (mapping-constructor-expr (position 26:28 26:30)))))))
+  (function (position 30:21 30:23) $default$5 (position 30:21 30:23) () ()
+    (block-function-body (position 30:21 30:23)
+      (return (position 30:21 30:23)
+        (mapping-constructor-expr (position 30:21 30:23)))))
+  (function (position 31:26 31:28) $default$6 (position 31:26 31:28) () ()
+    (block-function-body (position 31:26 31:28)
+      (return (position 31:26 31:28)
+        (list-constructor-expr (position 31:26 31:28))))))

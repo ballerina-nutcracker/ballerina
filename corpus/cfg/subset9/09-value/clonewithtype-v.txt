@@ -1,208 +1,221 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable n (type
-        (value-type anydata)) (expr
-        (literal 42))))
-    (var-def
-      (variable i (type
-        (value-type int)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref n)
-            (typedesc-expr
-              (value-type int))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref i))))
-    (var-def
-      (variable s (type
-        (value-type anydata)) (expr
-        (literal hello))))
-    (var-def
-      (variable str (type
-        (value-type string)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref s)
-            (typedesc-expr
-              (value-type string))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref str))))
-    (var-def
-      (variable intVal (type
-        (value-type anydata)) (expr
-        (literal 7))))
-    (var-def
-      (variable f (type
-        (value-type float)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref intVal)
-            (typedesc-expr
-              (value-type float))))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref f))))
-    (var-def
-      (variable raw (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Alice))
-          (key-value
-            (literal age)
-            (literal 30))))))
-    (var-def
-      (variable p (type
-        (user-defined-type Person)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref raw)
-            (simple-var-ref Person)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref p))))
-    (var-def
-      (variable nums (type
-        (value-type anydata)) (expr
-        (list-constructor-expr
-          (literal 1)
-          (literal 2)
-          (literal 3)))))
-    (var-def
-      (variable ia (type
-        (user-defined-type IntArray)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref nums)
-            (simple-var-ref IntArray)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref ia))))
-    (var-def
-      (variable ints (type
-        (value-type anydata)) (expr
-        (list-constructor-expr
-          (literal 10)
-          (literal 20)
-          (literal 30)))))
-    (var-def
-      (variable fa (type
-        (user-defined-type FloatArray)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref ints)
-            (simple-var-ref FloatArray)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref fa))))
-    (var-def
-      (variable coords (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal x)
-            (literal 3))
-          (key-value
-            (literal y)
-            (literal 4))))))
-    (var-def
-      (variable pt (type
-        (user-defined-type Point)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref coords)
-            (simple-var-ref Point)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref pt))))
-    (var-def
-      (variable shapeRaw (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal label)
-            (literal origin))
-          (key-value
-            (literal origin)
-            (mapping-constructor-expr
-              (key-value
-                (literal x)
-                (literal 0))
-              (key-value
-                (literal y)
-                (literal 0))))))))
-    (var-def
-      (variable sh (type
-        (user-defined-type Shape)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref shapeRaw)
-            (simple-var-ref Shape)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref sh))))
-    (var-def
-      (variable personMap (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Bob))
-          (key-value
-            (literal age)
-            (literal 25))))))
-    (var-def
-      (variable poi (type
-        (user-defined-type PersonOrInt)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref personMap)
-            (simple-var-ref PersonOrInt)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref poi))))
-    (var-def
-      (variable withNull (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Carol))
-          (key-value
-            (literal age)
-            (literal <nil>))))))
-    (var-def
-      (variable nilAge (type
-        (user-defined-type PersonNilAge)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref withNull)
-            (simple-var-ref PersonNilAge)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref nilAge))))
-    (var-def
-      (variable partial (type
-        (value-type anydata)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal name)
-            (literal Dave))))))
-    (var-def
-      (variable optAge (type
-        (user-defined-type PersonOptAge)) (expr
-        (checked-expr
-          (invocation lang.value cloneWithType (
-            (simple-var-ref partial)
-            (simple-var-ref PersonOptAge)))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref optAge))))
-    (return
-      (literal <nil>))
+    (var-def (position 51:5 51:20)
+      (variable (position 51:5 51:20) n (position 51:13 51:14) (type
+        (value-type (position 51:5 51:12) anydata)) (expr
+        (literal (position 51:17 51:19) 42))))
+    (var-def (position 52:5 52:40)
+      (variable (position 52:5 52:40) i (position 52:9 52:10) (type
+        (value-type (position 52:5 52:8) int)) (expr
+        (checked-expr (position 52:13 52:39)
+          (invocation (position 52:19 52:39) lang.value (position 52:19 52:39) cloneWithType (position 52:21 52:34) (
+            (simple-var-ref (position 52:19 52:20) n (position 52:19 52:20))
+            (typedesc-expr (position 52:35 52:38)
+              (value-type (position 52:35 52:38) int))))))))
+    (expression-stmt (position 53:5 53:19)
+      (invocation (position 53:5 53:18) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:17) i (position 53:16 53:17)))))
+    (var-def (position 55:5 55:25)
+      (variable (position 55:5 55:25) s (position 55:13 55:14) (type
+        (value-type (position 55:5 55:12) anydata)) (expr
+        (literal (position 55:17 55:24) hello))))
+    (var-def (position 56:5 56:48)
+      (variable (position 56:5 56:48) str (position 56:12 56:15) (type
+        (value-type (position 56:5 56:11) string)) (expr
+        (checked-expr (position 56:18 56:47)
+          (invocation (position 56:24 56:47) lang.value (position 56:24 56:47) cloneWithType (position 56:26 56:39) (
+            (simple-var-ref (position 56:24 56:25) s (position 56:24 56:25))
+            (typedesc-expr (position 56:40 56:46)
+              (value-type (position 56:40 56:46) string))))))))
+    (expression-stmt (position 57:5 57:21)
+      (invocation (position 57:5 57:20) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (simple-var-ref (position 57:16 57:19) str (position 57:16 57:19)))))
+    (var-def (position 60:5 60:24)
+      (variable (position 60:5 60:24) intVal (position 60:13 60:19) (type
+        (value-type (position 60:5 60:12) anydata)) (expr
+        (literal (position 60:22 60:23) 7))))
+    (var-def (position 61:5 61:49)
+      (variable (position 61:5 61:49) f (position 61:11 61:12) (type
+        (value-type (position 61:5 61:10) float)) (expr
+        (checked-expr (position 61:15 61:48)
+          (invocation (position 61:21 61:48) lang.value (position 61:21 61:48) cloneWithType (position 61:28 61:41) (
+            (simple-var-ref (position 61:21 61:27) intVal (position 61:21 61:27))
+            (typedesc-expr (position 61:42 61:47)
+              (value-type (position 61:42 61:47) float))))))))
+    (expression-stmt (position 62:5 62:19)
+      (invocation (position 62:5 62:18) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (simple-var-ref (position 62:16 62:17) f (position 62:16 62:17)))))
+    (var-def (position 65:5 65:44)
+      (variable (position 65:5 65:44) raw (position 65:13 65:16) (type
+        (value-type (position 65:5 65:12) anydata)) (expr
+        (mapping-constructor-expr (position 65:19 65:43)
+          (key-value (position 65:20 65:33)
+            (key (position 65:20 65:24)
+              (literal (position 65:20 65:24) name))
+            (literal (position 65:26 65:33) Alice))
+          (key-value (position 65:35 65:42)
+            (key (position 65:35 65:38)
+              (literal (position 65:35 65:38) age))
+            (literal (position 65:40 65:42) 30))))))
+    (var-def (position 66:5 66:48)
+      (variable (position 66:5 66:48) p (position 66:12 66:13) (type
+        (user-defined-type (position 66:5 66:11) Person (position 66:5 66:11))) (expr
+        (checked-expr (position 66:16 66:47)
+          (invocation (position 66:22 66:47) lang.value (position 66:22 66:47) cloneWithType (position 66:26 66:39) (
+            (simple-var-ref (position 66:22 66:25) raw (position 66:22 66:25))
+            (simple-var-ref (position 66:40 66:46) Person (position 66:40 66:46))))))))
+    (expression-stmt (position 67:5 67:19)
+      (invocation (position 67:5 67:18) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (simple-var-ref (position 67:16 67:17) p (position 67:16 67:17)))))
+    (var-def (position 70:5 70:30)
+      (variable (position 70:5 70:30) nums (position 70:13 70:17) (type
+        (value-type (position 70:5 70:12) anydata)) (expr
+        (list-constructor-expr (position 70:20 70:29)
+          (literal (position 70:21 70:22) 1)
+          (literal (position 70:24 70:25) 2)
+          (literal (position 70:27 70:28) 3)))))
+    (var-def (position 71:5 71:54)
+      (variable (position 71:5 71:54) ia (position 71:14 71:16) (type
+        (user-defined-type (position 71:5 71:13) IntArray (position 71:5 71:13))) (expr
+        (checked-expr (position 71:19 71:53)
+          (invocation (position 71:25 71:53) lang.value (position 71:25 71:53) cloneWithType (position 71:30 71:43) (
+            (simple-var-ref (position 71:25 71:29) nums (position 71:25 71:29))
+            (simple-var-ref (position 71:44 71:52) IntArray (position 71:44 71:52))))))))
+    (expression-stmt (position 72:5 72:20)
+      (invocation (position 72:5 72:19) io (position 72:5 72:7) println (position 72:8 72:15) (
+        (simple-var-ref (position 72:16 72:18) ia (position 72:16 72:18)))))
+    (var-def (position 75:5 75:33)
+      (variable (position 75:5 75:33) ints (position 75:13 75:17) (type
+        (value-type (position 75:5 75:12) anydata)) (expr
+        (list-constructor-expr (position 75:20 75:32)
+          (literal (position 75:21 75:23) 10)
+          (literal (position 75:25 75:27) 20)
+          (literal (position 75:29 75:31) 30)))))
+    (var-def (position 76:5 76:58)
+      (variable (position 76:5 76:58) fa (position 76:16 76:18) (type
+        (user-defined-type (position 76:5 76:15) FloatArray (position 76:5 76:15))) (expr
+        (checked-expr (position 76:21 76:57)
+          (invocation (position 76:27 76:57) lang.value (position 76:27 76:57) cloneWithType (position 76:32 76:45) (
+            (simple-var-ref (position 76:27 76:31) ints (position 76:27 76:31))
+            (simple-var-ref (position 76:46 76:56) FloatArray (position 76:46 76:56))))))))
+    (expression-stmt (position 77:5 77:20)
+      (invocation (position 77:5 77:19) io (position 77:5 77:7) println (position 77:8 77:15) (
+        (simple-var-ref (position 77:16 77:18) fa (position 77:16 77:18)))))
+    (var-def (position 80:5 80:35)
+      (variable (position 80:5 80:35) coords (position 80:13 80:19) (type
+        (value-type (position 80:5 80:12) anydata)) (expr
+        (mapping-constructor-expr (position 80:22 80:34)
+          (key-value (position 80:23 80:27)
+            (key (position 80:23 80:24)
+              (literal (position 80:23 80:24) x))
+            (literal (position 80:26 80:27) 3))
+          (key-value (position 80:29 80:33)
+            (key (position 80:29 80:30)
+              (literal (position 80:29 80:30) y))
+            (literal (position 80:32 80:33) 4))))))
+    (var-def (position 81:5 81:50)
+      (variable (position 81:5 81:50) pt (position 81:11 81:13) (type
+        (user-defined-type (position 81:5 81:10) Point (position 81:5 81:10))) (expr
+        (checked-expr (position 81:16 81:49)
+          (invocation (position 81:22 81:49) lang.value (position 81:22 81:49) cloneWithType (position 81:29 81:42) (
+            (simple-var-ref (position 81:22 81:28) coords (position 81:22 81:28))
+            (simple-var-ref (position 81:43 81:48) Point (position 81:43 81:48))))))))
+    (expression-stmt (position 82:5 82:20)
+      (invocation (position 82:5 82:19) io (position 82:5 82:7) println (position 82:8 82:15) (
+        (simple-var-ref (position 82:16 82:18) pt (position 82:16 82:18)))))
+    (var-def (position 85:5 85:64)
+      (variable (position 85:5 85:64) shapeRaw (position 85:13 85:21) (type
+        (value-type (position 85:5 85:12) anydata)) (expr
+        (mapping-constructor-expr (position 85:24 85:63)
+          (key-value (position 85:25 85:40)
+            (key (position 85:25 85:30)
+              (literal (position 85:25 85:30) label))
+            (literal (position 85:32 85:40) origin))
+          (key-value (position 85:42 85:62)
+            (key (position 85:42 85:48)
+              (literal (position 85:42 85:48) origin))
+            (mapping-constructor-expr (position 85:50 85:62)
+              (key-value (position 85:51 85:55)
+                (key (position 85:51 85:52)
+                  (literal (position 85:51 85:52) x))
+                (literal (position 85:54 85:55) 0))
+              (key-value (position 85:57 85:61)
+                (key (position 85:57 85:58)
+                  (literal (position 85:57 85:58) y))
+                (literal (position 85:60 85:61) 0))))))))
+    (var-def (position 86:5 86:52)
+      (variable (position 86:5 86:52) sh (position 86:11 86:13) (type
+        (user-defined-type (position 86:5 86:10) Shape (position 86:5 86:10))) (expr
+        (checked-expr (position 86:16 86:51)
+          (invocation (position 86:22 86:51) lang.value (position 86:22 86:51) cloneWithType (position 86:31 86:44) (
+            (simple-var-ref (position 86:22 86:30) shapeRaw (position 86:22 86:30))
+            (simple-var-ref (position 86:45 86:50) Shape (position 86:45 86:50))))))))
+    (expression-stmt (position 87:5 87:20)
+      (invocation (position 87:5 87:19) io (position 87:5 87:7) println (position 87:8 87:15) (
+        (simple-var-ref (position 87:16 87:18) sh (position 87:16 87:18)))))
+    (var-def (position 90:5 90:48)
+      (variable (position 90:5 90:48) personMap (position 90:13 90:22) (type
+        (value-type (position 90:5 90:12) anydata)) (expr
+        (mapping-constructor-expr (position 90:25 90:47)
+          (key-value (position 90:26 90:37)
+            (key (position 90:26 90:30)
+              (literal (position 90:26 90:30) name))
+            (literal (position 90:32 90:37) Bob))
+          (key-value (position 90:39 90:46)
+            (key (position 90:39 90:42)
+              (literal (position 90:39 90:42) age))
+            (literal (position 90:44 90:46) 25))))))
+    (var-def (position 91:5 91:66)
+      (variable (position 91:5 91:66) poi (position 91:17 91:20) (type
+        (user-defined-type (position 91:5 91:16) PersonOrInt (position 91:5 91:16))) (expr
+        (checked-expr (position 91:23 91:65)
+          (invocation (position 91:29 91:65) lang.value (position 91:29 91:65) cloneWithType (position 91:39 91:52) (
+            (simple-var-ref (position 91:29 91:38) personMap (position 91:29 91:38))
+            (simple-var-ref (position 91:53 91:64) PersonOrInt (position 91:53 91:64))))))))
+    (expression-stmt (position 92:5 92:21)
+      (invocation (position 92:5 92:20) io (position 92:5 92:7) println (position 92:8 92:15) (
+        (simple-var-ref (position 92:16 92:19) poi (position 92:16 92:19)))))
+    (var-def (position 95:5 95:49)
+      (variable (position 95:5 95:49) withNull (position 95:13 95:21) (type
+        (value-type (position 95:5 95:12) anydata)) (expr
+        (mapping-constructor-expr (position 95:24 95:48)
+          (key-value (position 95:25 95:38)
+            (key (position 95:25 95:29)
+              (literal (position 95:25 95:29) name))
+            (literal (position 95:31 95:38) Carol))
+          (key-value (position 95:40 95:47)
+            (key (position 95:40 95:43)
+              (literal (position 95:40 95:43) age))
+            (literal (position 95:45 95:47) <nil>))))))
+    (var-def (position 96:5 96:70)
+      (variable (position 96:5 96:70) nilAge (position 96:18 96:24) (type
+        (user-defined-type (position 96:5 96:17) PersonNilAge (position 96:5 96:17))) (expr
+        (checked-expr (position 96:27 96:69)
+          (invocation (position 96:33 96:69) lang.value (position 96:33 96:69) cloneWithType (position 96:42 96:55) (
+            (simple-var-ref (position 96:33 96:41) withNull (position 96:33 96:41))
+            (simple-var-ref (position 96:56 96:68) PersonNilAge (position 96:56 96:68))))))))
+    (expression-stmt (position 97:5 97:24)
+      (invocation (position 97:5 97:23) io (position 97:5 97:7) println (position 97:8 97:15) (
+        (simple-var-ref (position 97:16 97:22) nilAge (position 97:16 97:22)))))
+    (var-def (position 100:5 100:38)
+      (variable (position 100:5 100:38) partial (position 100:13 100:20) (type
+        (value-type (position 100:5 100:12) anydata)) (expr
+        (mapping-constructor-expr (position 100:23 100:37)
+          (key-value (position 100:24 100:36)
+            (key (position 100:24 100:28)
+              (literal (position 100:24 100:28) name))
+            (literal (position 100:30 100:36) Dave))))))
+    (var-def (position 101:5 101:69)
+      (variable (position 101:5 101:69) optAge (position 101:18 101:24) (type
+        (user-defined-type (position 101:5 101:17) PersonOptAge (position 101:5 101:17))) (expr
+        (checked-expr (position 101:27 101:68)
+          (invocation (position 101:33 101:68) lang.value (position 101:33 101:68) cloneWithType (position 101:41 101:54) (
+            (simple-var-ref (position 101:33 101:40) partial (position 101:33 101:40))
+            (simple-var-ref (position 101:55 101:67) PersonOptAge (position 101:55 101:67))))))))
+    (expression-stmt (position 102:5 102:24)
+      (invocation (position 102:5 102:23) io (position 102:5 102:7) println (position 102:8 102:15) (
+        (simple-var-ref (position 102:16 102:22) optAge (position 102:16 102:22)))))
+    (return (position 104:5 104:12)
+      (literal (position 104:5 104:12) <nil>))
   )
 )

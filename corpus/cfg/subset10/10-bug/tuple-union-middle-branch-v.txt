@@ -1,79 +1,81 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation pick (
-          (list-constructor-expr
-            (literal 1))
-          (list-constructor-expr
-            (literal true))
-          (literal true)))
-        (literal  )
-        (invocation pick2 (
-          (list-constructor-expr
-            (literal s))
-          (list-constructor-expr
-            (literal true))
-          (literal false))))))
+    (expression-stmt (position 36:5 36:75)
+      (invocation (position 36:5 36:74) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (invocation (position 36:16 36:39) pick (position 36:16 36:20) (
+          (list-constructor-expr (position 36:21 36:24)
+            (literal (position 36:22 36:23) 1))
+          (list-constructor-expr (position 36:26 36:32)
+            (literal (position 36:27 36:31) true))
+          (literal (position 36:34 36:38) true)))
+        (literal (position 36:41 36:44)  )
+        (invocation (position 36:46 36:73) pick2 (position 36:46 36:51) (
+          (list-constructor-expr (position 36:52 36:57)
+            (literal (position 36:53 36:56) s))
+          (list-constructor-expr (position 36:59 36:65)
+            (literal (position 36:60 36:64) true))
+          (literal (position 36:67 36:72) false))))))
   )
 )
 (pick
   (bb0 () ()
-    (var-def
-      (variable v (expr
-        (ternary-expr
-          (type-test-expr is
-            (simple-var-ref x)
-            (user-defined-type A))
-          (simple-var-ref x)
-          (group-expr
-            (ternary-expr
-              (simple-var-ref flag)
-              (simple-var-ref b)
-              (simple-var-ref x)))))))
-    (assignment
-      (simple-var-ref v)
-      (simple-var-ref b))
-    (return
-      (ternary-expr
-        (type-test-expr is
-          (simple-var-ref v)
-          (tuple-type
-            (value-type boolean)))
-        (literal boolean)
-        (literal other)))
+    (var-def (position 24:5 24:41)
+      (variable (position 24:5 24:41) v (position 24:9 24:10) (expr
+        (ternary-expr (position 24:13 24:40)
+          (type-test-expr is (position 24:13 24:19)
+            (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+            (user-defined-type (position 24:18 24:19) A (position 24:18 24:19)))
+          (simple-var-ref (position 24:22 24:23) x (position 24:22 24:23))
+          (group-expr (position 24:26 24:40)
+            (ternary-expr (position 24:27 24:39)
+              (simple-var-ref (position 24:27 24:31) flag (position 24:27 24:31))
+              (simple-var-ref (position 24:34 24:35) b (position 24:34 24:35))
+              (simple-var-ref (position 24:38 24:39) x (position 24:38 24:39))))))))
+    (assignment (position 25:5 25:11)
+      (simple-var-ref (position 25:5 25:6) v (position 25:5 25:6))
+      (simple-var-ref (position 25:9 25:10) b (position 25:9 25:10)))
+    (return (position 26:5 26:49)
+      (ternary-expr (position 26:12 26:48)
+        (type-test-expr is (position 26:12 26:26)
+          (simple-var-ref (position 26:12 26:13) v (position 26:12 26:13))
+          (tuple-type (position 26:17 26:26)
+            (member (position 26:18 26:25)
+              (value-type (position 26:18 26:25) boolean))))
+        (literal (position 26:29 26:38) boolean)
+        (literal (position 26:41 26:48) other)))
   )
 )
 (pick2
   (bb0 () ()
-    (var-def
-      (variable v (expr
-        (ternary-expr
-          (simple-var-ref flag)
-          (group-expr
-            (ternary-expr
-              (type-test-expr is
-                (simple-var-ref x)
-                (user-defined-type A))
-              (simple-var-ref x)
-              (simple-var-ref b)))
-          (group-expr
-            (ternary-expr
-              (type-test-expr is
-                (simple-var-ref x)
-                (user-defined-type A))
-              (simple-var-ref b)
-              (simple-var-ref x)))))))
-    (assignment
-      (simple-var-ref v)
-      (simple-var-ref b))
-    (return
-      (ternary-expr
-        (type-test-expr is
-          (simple-var-ref v)
-          (tuple-type
-            (value-type boolean)))
-        (literal boolean)
-        (literal other)))
+    (var-def (position 30:5 30:56)
+      (variable (position 30:5 30:56) v (position 30:9 30:10) (expr
+        (ternary-expr (position 30:13 30:55)
+          (simple-var-ref (position 30:13 30:17) flag (position 30:13 30:17))
+          (group-expr (position 30:20 30:36)
+            (ternary-expr (position 30:21 30:35)
+              (type-test-expr is (position 30:21 30:27)
+                (simple-var-ref (position 30:21 30:22) x (position 30:21 30:22))
+                (user-defined-type (position 30:26 30:27) A (position 30:26 30:27)))
+              (simple-var-ref (position 30:30 30:31) x (position 30:30 30:31))
+              (simple-var-ref (position 30:34 30:35) b (position 30:34 30:35))))
+          (group-expr (position 30:39 30:55)
+            (ternary-expr (position 30:40 30:54)
+              (type-test-expr is (position 30:40 30:46)
+                (simple-var-ref (position 30:40 30:41) x (position 30:40 30:41))
+                (user-defined-type (position 30:45 30:46) A (position 30:45 30:46)))
+              (simple-var-ref (position 30:49 30:50) b (position 30:49 30:50))
+              (simple-var-ref (position 30:53 30:54) x (position 30:53 30:54))))))))
+    (assignment (position 31:5 31:11)
+      (simple-var-ref (position 31:5 31:6) v (position 31:5 31:6))
+      (simple-var-ref (position 31:9 31:10) b (position 31:9 31:10)))
+    (return (position 32:5 32:49)
+      (ternary-expr (position 32:12 32:48)
+        (type-test-expr is (position 32:12 32:26)
+          (simple-var-ref (position 32:12 32:13) v (position 32:12 32:13))
+          (tuple-type (position 32:17 32:26)
+            (member (position 32:18 32:25)
+              (value-type (position 32:18 32:25) boolean))))
+        (literal (position 32:29 32:38) boolean)
+        (literal (position 32:41 32:48) other)))
   )
 )

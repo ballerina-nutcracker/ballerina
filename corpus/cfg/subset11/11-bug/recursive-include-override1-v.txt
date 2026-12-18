@@ -1,22 +1,23 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type ClientCredentialsGrantConfig)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal tokenUrl)
-            (literal u))))))
-    (expression-stmt
-      (invocation io println (
-        (field-based-access tokenUrl
-          (simple-var-ref c)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access auth
-            (field-based-access clientConfig
-              (simple-var-ref c)))
-          (value-type null)))))
+    (var-def (position 36:5 36:54)
+      (variable (position 36:5 36:54) c (position 36:34 36:35) (type
+        (user-defined-type (position 36:5 36:33) ClientCredentialsGrantConfig (position 36:5 36:33))) (expr
+        (mapping-constructor-expr (position 36:38 36:53)
+          (key-value (position 36:39 36:52)
+            (key (position 36:39 36:47)
+              (literal (position 36:39 36:47) tokenUrl))
+            (literal (position 36:49 36:52) u))))))
+    (expression-stmt (position 37:5 37:28)
+      (invocation (position 37:5 37:27) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (field-based-access (position 37:16 37:26) tokenUrl (position 37:18 37:26)
+          (simple-var-ref (position 37:16 37:17) c (position 37:16 37:17))))))
+    (expression-stmt (position 38:5 38:43)
+      (invocation (position 38:5 38:42) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (type-test-expr is (position 38:16 38:41)
+          (field-based-access (position 38:16 38:35) auth (position 38:31 38:35)
+            (field-based-access (position 38:16 38:30) clientConfig (position 38:18 38:30)
+              (simple-var-ref (position 38:16 38:17) c (position 38:16 38:17))))
+          (value-type (position 38:39 38:41) null)))))
   )
 )

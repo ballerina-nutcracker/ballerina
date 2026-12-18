@@ -76,13 +76,17 @@ func (p *CFGPrettyPrinter) Print(cfg *PackageCFG) string {
 		return classes[i].name < classes[j].name
 	})
 
-	// Collect top-level functions
+	// Collect top-level functions. Methods of different service declarations may
+	// share a name, so the rendered graph breaks the tie.
 	var topLevel []fnEntry
 	for ref, fnCfg := range cfg.funcCfgs {
 		topLevel = append(topLevel, fnEntry{name: p.ctx.SymbolName(ref), cfg: fnCfg})
 	}
 	slices.SortFunc(topLevel, func(a, b fnEntry) int {
-		return compareFunctionPrintOrder(a.name, b.name)
+		if order := compareFunctionPrintOrder(a.name, b.name); order != 0 {
+			return order
+		}
+		return compareSameNamedCFGs(p.ctx, a.name, a.cfg, b.cfg)
 	})
 
 	// Build fills lambdaCfgs concurrently, so sort for a stable rendering.
@@ -101,9 +105,7 @@ func (p *CFGPrettyPrinter) Print(cfg *PackageCFG) string {
 	// workers with the same name, so the rendered graph breaks the tie.
 	var workers []string
 	for ref, worker := range cfg.workers {
-		rendering := NewCFGPrettyPrinter(p.ctx)
-		rendering.printFunctionCFG("worker "+p.ctx.SymbolName(ref), worker.cfg, 0)
-		workers = append(workers, rendering.buffer.String())
+		workers = append(workers, p.renderFunctionCFG("worker "+p.ctx.SymbolName(ref), worker.cfg))
 	}
 	sort.Strings(workers)
 
@@ -147,6 +149,21 @@ func (p *CFGPrettyPrinter) Print(cfg *PackageCFG) string {
 	}
 
 	return p.buffer.String()
+}
+
+// renderFunctionCFG returns the unindented rendering of one function's graph.
+func (p *CFGPrettyPrinter) renderFunctionCFG(funcName string, cfg functionCFG) string {
+	rendering := NewCFGPrettyPrinter(p.ctx)
+	rendering.printFunctionCFG(funcName, cfg, 0)
+	return rendering.buffer.String()
+}
+
+// compareSameNamedCFGs orders two graphs of functions that share a name, such as methods
+// of different service declarations, by their rendering, so that output does not depend
+// on map iteration order.
+func compareSameNamedCFGs(ctx *context.CompilerContext, name string, a, b functionCFG) int {
+	printer := NewCFGPrettyPrinter(ctx)
+	return cmp.Compare(printer.renderFunctionCFG(name, a), printer.renderFunctionCFG(name, b))
 }
 
 func compareFunctionPrintOrder(a, b string) int {
@@ -211,7 +228,7 @@ func (p *CFGPrettyPrinter) printBasicBlock(bb *basicBlock, indent int) {
 func (p *CFGPrettyPrinter) printNodes(nodes []ast.Node, prefix string) {
 	for _, node := range nodes {
 		if blangNode, ok := node.(ast.BLangNode); ok {
-			printer := &ast.PrettyPrinter{}
+			printer := &ast.PrettyPrinter{DiagnosticEnv: p.ctx.DiagnosticEnv()}
 			nodeStr := printer.Print(blangNode)
 
 			lines := strings.SplitSeq(nodeStr, "\n")

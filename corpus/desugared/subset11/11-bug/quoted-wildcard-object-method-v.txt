@@ -1,25 +1,27 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition O
-    (object-type
-      (method-decl '_ () (
-        (value-type int)))))
-  (class-definition C
-    (function init () ()
-      (block-function-body))
-    (function '_ () (
-      (value-type int))
-      (expr-function-body
-        (literal 5))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable o (type
-          (user-defined-type O)) (expr
-          (new
-            (user-defined-type C) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation '_ expr:
-            (simple-var-ref o) ())))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) O (position 19:6 19:7)
+    (object-type (position 19:8 21:2)
+      (method-decl (position 20:5 20:31) '_ () (
+        (value-type (position 20:27 20:30) int)))))
+  (class-definition (position 23:1 25:2) C (position 23:7 23:8)
+    (function (position 23:1 25:2) init (position <built-in>) () ()
+      (block-function-body (position 23:1 25:2)))
+    (function (position 24:5 24:36) '_ (position 24:14 24:16) () (
+      (return-type-desc (position 24:27 24:30)
+        (value-type (position 24:27 24:30) int)))
+      (expr-function-body (position 24:31 24:36)
+        (literal (position 24:34 24:35) 5))))
+  (function (position 27:1 30:2) main (position 27:17 27:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:24 30:2)
+      (var-def (position 28:5 28:19)
+        (variable (position 28:5 28:19) o (position 28:7 28:8) (type
+          (user-defined-type (position 28:5 28:6) O (position 28:5 28:6))) (expr
+          (new (position 28:11 28:18)
+            (user-defined-type (position 28:15 28:16) C (position 28:15 28:16)) ()))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (invocation (position 29:16 29:22) '_ (position 29:18 29:20) expr:
+            (simple-var-ref (position 29:16 29:17) o (position 29:16 29:17)) ())))))))

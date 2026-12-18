@@ -1,179 +1,198 @@
-(package
-  (import-package ballerina io (as io))
-  (annotation heavy
-    (user-defined-type HeavyInfo)
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 28:1 28:36) heavy (position 28:22 28:27)
+    (user-defined-type (position 28:12 28:21) HeavyInfo (position 28:12 28:21))
     (attach-point type))
-  (type-definition HeavyInfo
-    (record-type
-      (field id
-        (value-type int))
-      (field values
-        (array-type
-          (value-type int) dimensions: 1 ([
-          (literal 1024)])))
-      (field label optional
-        (value-type string))
-      (field prefix optional
-        (array-type
-          (value-type int) dimensions: 1 ([])))))
-  (type-definition T1
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (type-conversion-expr
-            (group-expr
-              (unary-expr +
-                (group-expr
-                  (binary-expr +
-                    (simple-var-ref BASE)
-                    (literal 1)))))
-            (value-type int)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))
-        (key-value
-          (literal label)
-          (string-template-literal
+  (type-definition (position 21:1 26:4) HeavyInfo (position 21:6 21:15)
+    (record-type (position 21:16 26:3)
+      (field (position 22:5 22:12) id
+        (value-type (position 22:5 22:8) int))
+      (field (position 23:5 23:22) values
+        (array-type (position 23:5 23:14)
+          (value-type (position 23:5 23:8) int) dimensions: 1 ([
+          (literal (position 23:9 23:13) 1024)])))
+      (field (position 24:5 24:19) label optional
+        (value-type (position 24:5 24:11) string))
+      (field (position 25:5 25:19) prefix optional
+        (array-type (position 25:5 25:10)
+          (value-type (position 25:5 25:8) int) dimensions: 1 ([])))))
+  (type-definition (position 30:1 36:13) T1 (position 36:6 36:8)
+    (annotation-attachment (position 30:1 35:2) heavy (position 30:2 30:7)
+      (mapping-constructor-expr (position 30:8 35:2)
+        (key-value (position 31:5 31:27)
+          (key (position 31:5 31:7)
+            (literal (position 31:5 31:7) id))
+          (type-conversion-expr (position 31:9 31:27)
+            (group-expr (position 31:14 31:27)
+              (unary-expr (position 31:15 31:26) +
+                (group-expr (position 31:16 31:26)
+                  (binary-expr (position 31:17 31:25) +
+                    (simple-var-ref (position 31:17 31:21) BASE (position 31:17 31:21))
+                    (literal (position 31:24 31:25) 1)))))
+            (value-type (position 31:10 31:13) int)))
+        (key-value (position 32:5 32:15)
+          (key (position 32:5 32:11)
+            (literal (position 32:5 32:11) values))
+          (list-constructor-expr (position 32:13 32:15)))
+        (key-value (position 33:5 33:38)
+          (key (position 33:5 33:10)
+            (literal (position 33:5 33:10) label))
+          (string-template-literal (position 33:12 33:38)
             (template-string "heavy-")
-            (binary-expr +
-              (simple-var-ref BASE)
-              (literal 1))
+            (binary-expr (position 33:28 33:36) +
+              (simple-var-ref (position 33:28 33:32) BASE (position 33:28 33:32))
+              (literal (position 33:35 33:36) 1))
             (template-string "")))
-        (key-value
-          (literal prefix)
-          (list-constructor-expr
-            (simple-var-ref BASE)
-            (list-constructor-expr
-              (binary-expr +
-                (simple-var-ref BASE)
-                (literal 1)))))))
-    (value-type int))
-  (type-definition T2
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 2)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T3
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 3)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T4
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 4)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T5
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 5)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T6
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 6)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T7
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 7)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (type-definition T8
-    (annotation-attachment heavy
-      (mapping-constructor-expr
-        (key-value
-          (literal id)
-          (binary-expr +
-            (simple-var-ref BASE)
-            (literal 8)))
-        (key-value
-          (literal values)
-          (list-constructor-expr))))
-    (value-type int))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable first (type
-          (union-type
-            (user-defined-type HeavyInfo)
-            (value-type null))) (expr
-          (annot-access-expr heavy
-            (simple-var-ref T1)))))
-      (var-def
-        (variable last (type
-          (union-type
-            (user-defined-type HeavyInfo)
-            (value-type null))) (expr
-          (annot-access-expr heavy
-            (simple-var-ref T8)))))
-      (if
-        (binary-expr &&
-          (type-test-expr is
-            (simple-var-ref first)
-            (user-defined-type HeavyInfo))
-          (type-test-expr is
-            (simple-var-ref last)
-            (user-defined-type HeavyInfo)))
-        (block-stmt
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref first)
-                (literal id)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (simple-var-ref last)
-                (literal id)))))
-          (expression-stmt
-            (invocation io println (
-              (index-based-access
-                (index-based-access
-                  (simple-var-ref last)
-                  (literal values))
-                (literal 1023)))))) ())
-      (block-stmt))))
+        (key-value (position 34:5 34:34)
+          (key (position 34:5 34:11)
+            (literal (position 34:5 34:11) prefix))
+          (list-constructor-expr (position 34:13 34:34)
+            (simple-var-ref (position 34:14 34:18) BASE (position 34:14 34:18))
+            (list-constructor-expr (position 34:23 34:33)
+              (binary-expr (position 34:24 34:32) +
+                (simple-var-ref (position 34:24 34:28) BASE (position 34:24 34:28))
+                (literal (position 34:31 34:32) 1)))))))
+    (value-type (position 36:9 36:12) int))
+  (type-definition (position 37:1 38:13) T2 (position 38:6 38:8)
+    (annotation-attachment (position 37:1 37:34) heavy (position 37:2 37:7)
+      (mapping-constructor-expr (position 37:8 37:34)
+        (key-value (position 37:9 37:21)
+          (key (position 37:9 37:11)
+            (literal (position 37:9 37:11) id))
+          (binary-expr (position 37:13 37:21) +
+            (simple-var-ref (position 37:13 37:17) BASE (position 37:13 37:17))
+            (literal (position 37:20 37:21) 2)))
+        (key-value (position 37:23 37:33)
+          (key (position 37:23 37:29)
+            (literal (position 37:23 37:29) values))
+          (list-constructor-expr (position 37:31 37:33)))))
+    (value-type (position 38:9 38:12) int))
+  (type-definition (position 39:1 40:13) T3 (position 40:6 40:8)
+    (annotation-attachment (position 39:1 39:34) heavy (position 39:2 39:7)
+      (mapping-constructor-expr (position 39:8 39:34)
+        (key-value (position 39:9 39:21)
+          (key (position 39:9 39:11)
+            (literal (position 39:9 39:11) id))
+          (binary-expr (position 39:13 39:21) +
+            (simple-var-ref (position 39:13 39:17) BASE (position 39:13 39:17))
+            (literal (position 39:20 39:21) 3)))
+        (key-value (position 39:23 39:33)
+          (key (position 39:23 39:29)
+            (literal (position 39:23 39:29) values))
+          (list-constructor-expr (position 39:31 39:33)))))
+    (value-type (position 40:9 40:12) int))
+  (type-definition (position 41:1 42:13) T4 (position 42:6 42:8)
+    (annotation-attachment (position 41:1 41:34) heavy (position 41:2 41:7)
+      (mapping-constructor-expr (position 41:8 41:34)
+        (key-value (position 41:9 41:21)
+          (key (position 41:9 41:11)
+            (literal (position 41:9 41:11) id))
+          (binary-expr (position 41:13 41:21) +
+            (simple-var-ref (position 41:13 41:17) BASE (position 41:13 41:17))
+            (literal (position 41:20 41:21) 4)))
+        (key-value (position 41:23 41:33)
+          (key (position 41:23 41:29)
+            (literal (position 41:23 41:29) values))
+          (list-constructor-expr (position 41:31 41:33)))))
+    (value-type (position 42:9 42:12) int))
+  (type-definition (position 43:1 44:13) T5 (position 44:6 44:8)
+    (annotation-attachment (position 43:1 43:34) heavy (position 43:2 43:7)
+      (mapping-constructor-expr (position 43:8 43:34)
+        (key-value (position 43:9 43:21)
+          (key (position 43:9 43:11)
+            (literal (position 43:9 43:11) id))
+          (binary-expr (position 43:13 43:21) +
+            (simple-var-ref (position 43:13 43:17) BASE (position 43:13 43:17))
+            (literal (position 43:20 43:21) 5)))
+        (key-value (position 43:23 43:33)
+          (key (position 43:23 43:29)
+            (literal (position 43:23 43:29) values))
+          (list-constructor-expr (position 43:31 43:33)))))
+    (value-type (position 44:9 44:12) int))
+  (type-definition (position 45:1 46:13) T6 (position 46:6 46:8)
+    (annotation-attachment (position 45:1 45:34) heavy (position 45:2 45:7)
+      (mapping-constructor-expr (position 45:8 45:34)
+        (key-value (position 45:9 45:21)
+          (key (position 45:9 45:11)
+            (literal (position 45:9 45:11) id))
+          (binary-expr (position 45:13 45:21) +
+            (simple-var-ref (position 45:13 45:17) BASE (position 45:13 45:17))
+            (literal (position 45:20 45:21) 6)))
+        (key-value (position 45:23 45:33)
+          (key (position 45:23 45:29)
+            (literal (position 45:23 45:29) values))
+          (list-constructor-expr (position 45:31 45:33)))))
+    (value-type (position 46:9 46:12) int))
+  (type-definition (position 47:1 48:13) T7 (position 48:6 48:8)
+    (annotation-attachment (position 47:1 47:34) heavy (position 47:2 47:7)
+      (mapping-constructor-expr (position 47:8 47:34)
+        (key-value (position 47:9 47:21)
+          (key (position 47:9 47:11)
+            (literal (position 47:9 47:11) id))
+          (binary-expr (position 47:13 47:21) +
+            (simple-var-ref (position 47:13 47:17) BASE (position 47:13 47:17))
+            (literal (position 47:20 47:21) 7)))
+        (key-value (position 47:23 47:33)
+          (key (position 47:23 47:29)
+            (literal (position 47:23 47:29) values))
+          (list-constructor-expr (position 47:31 47:33)))))
+    (value-type (position 48:9 48:12) int))
+  (type-definition (position 49:1 50:13) T8 (position 50:6 50:8)
+    (annotation-attachment (position 49:1 49:34) heavy (position 49:2 49:7)
+      (mapping-constructor-expr (position 49:8 49:34)
+        (key-value (position 49:9 49:21)
+          (key (position 49:9 49:11)
+            (literal (position 49:9 49:11) id))
+          (binary-expr (position 49:13 49:21) +
+            (simple-var-ref (position 49:13 49:17) BASE (position 49:13 49:17))
+            (literal (position 49:20 49:21) 8)))
+        (key-value (position 49:23 49:33)
+          (key (position 49:23 49:29)
+            (literal (position 49:23 49:29) values))
+          (list-constructor-expr (position 49:31 49:33)))))
+    (value-type (position 50:9 50:12) int))
+  (function (position 52:1 60:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 60:2)
+      (var-def (position 53:5 53:34)
+        (variable (position 53:5 53:34) first (position 53:16 53:21) (type
+          (union-type (position 53:5 53:15)
+            (user-defined-type (position 53:5 53:14) HeavyInfo (position 53:5 53:14))
+            (value-type (position 53:14 53:15) null))) (expr
+          (annot-access-expr (position 53:24 53:33) heavy (position 53:28 53:33)
+            (simple-var-ref (position 53:24 53:26) T1 (position 53:24 53:26))))))
+      (var-def (position 54:5 54:33)
+        (variable (position 54:5 54:33) last (position 54:16 54:20) (type
+          (union-type (position 54:5 54:15)
+            (user-defined-type (position 54:5 54:14) HeavyInfo (position 54:5 54:14))
+            (value-type (position 54:14 54:15) null))) (expr
+          (annot-access-expr (position 54:23 54:32) heavy (position 54:27 54:32)
+            (simple-var-ref (position 54:23 54:25) T8 (position 54:23 54:25))))))
+      (if (position 55:5 59:6)
+        (binary-expr (position 55:8 55:47) &&
+          (type-test-expr is (position 55:8 55:26)
+            (simple-var-ref (position 55:8 55:13) first (position 55:8 55:13))
+            (user-defined-type (position 55:17 55:26) HeavyInfo (position 55:17 55:26)))
+          (type-test-expr is (position 55:30 55:47)
+            (simple-var-ref (position 55:30 55:34) last (position 55:30 55:34))
+            (user-defined-type (position 55:38 55:47) HeavyInfo (position 55:38 55:47))))
+        (block-stmt (position 55:48 59:6)
+          (expression-stmt (position 56:9 56:30)
+            (invocation (position 56:9 56:29) io (position 56:9 56:11) println (position 56:12 56:19) (
+              (index-based-access (position 56:20 56:28)
+                (simple-var-ref (position 56:20 56:25) first (position 56:20 56:25))
+                (literal (position 56:20 56:28) id)))))
+          (expression-stmt (position 57:9 57:29)
+            (invocation (position 57:9 57:28) io (position 57:9 57:11) println (position 57:12 57:19) (
+              (index-based-access (position 57:20 57:27)
+                (simple-var-ref (position 57:20 57:24) last (position 57:20 57:24))
+                (literal (position 57:20 57:27) id)))))
+          (expression-stmt (position 58:9 58:39)
+            (invocation (position 58:9 58:38) io (position 58:9 58:11) println (position 58:12 58:19) (
+              (index-based-access (position 58:20 58:37)
+                (index-based-access (position 58:20 58:31)
+                  (simple-var-ref (position 58:20 58:24) last (position 58:20 58:24))
+                  (literal (position 58:20 58:31) values))
+                (literal (position 58:32 58:36) 1023)))))) ())
+      (block-stmt (position 55:5 60:2)))))

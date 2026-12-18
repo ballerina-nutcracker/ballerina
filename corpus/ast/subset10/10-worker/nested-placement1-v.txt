@@ -1,80 +1,89 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (variable moduleLevel (type
-    (function-type () (
-      (value-type int)))) (expr
-    (lambda
-      (function $anonFunc$_0 () (
-        (value-type int))
-        (block-function-body
-          (named-worker w (
-            (value-type int))
-            (block-function-body
-              (return
-                (literal 6))))
-          (return
-            (single-wait-action
-              (simple-var-ref w))))))))
-  (function withDefault (
-    (variable f (type
-      (function-type () (
-        (value-type int)))) (expr
-      (lambda
-        (function $anonFunc$_1 () (
-          (value-type int))
-          (block-function-body
-            (named-worker w (
-              (value-type int))
-              (block-function-body
-                (return
-                  (literal 4))))
-            (return
-              (single-wait-action
-                (simple-var-ref w))))))))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (invocation f ()))))
-  (class-definition Holder
-    (variable make (type
-      (function-type () (
-        (value-type int)))) (expr
-      (lambda
-        (function $anonFunc$_2 () (
-          (value-type int))
-          (block-function-body
-            (named-worker w (
-              (value-type int))
-              (block-function-body
-                (return
-                  (literal 9))))
-            (return
-              (single-wait-action
-                (simple-var-ref w))))))))
-    (function call () (
-      (value-type int))
-      (block-function-body
-        (var-def
-          (variable f (expr
-            (field-based-access make
-              (simple-var-ref self)))))
-        (return
-          (invocation f ())))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation moduleLevel ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation withDefault ()))))
-      (var-def
-        (variable holder (type
-          (user-defined-type Holder)) (expr
-          (new ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation call expr:
-            (simple-var-ref holder) ())))))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 22:1 27:3) moduleLevel (position 22:25 22:36) (type
+    (function-type (position 22:1 22:24) () (
+      (value-type (position 22:21 22:24) int)))) (expr
+    (lambda (position 22:39 27:2)
+      (function (position 22:39 27:2) $anonFunc$_0 (position <built-in>) () (
+        (return-type-desc (position 22:58 22:61)
+          (value-type (position 22:58 22:61) int)))
+        (block-function-body (position 22:62 27:2)
+          (named-worker (position 23:5 25:6) w (
+            (return-type-desc (position 23:22 23:25)
+              (value-type (position 23:22 23:25) int)))
+            (block-function-body (position 23:26 25:6)
+              (return (position 24:9 24:18)
+                (literal (position 24:16 24:17) 6))))
+          (return (position 26:5 26:19)
+            (single-wait-action (position 26:12 26:18)
+              (simple-var-ref (position 26:17 26:18) w (position 26:17 26:18)))))))))
+  (function (position 29:1 36:2) withDefault (position 29:10 29:21) (
+    (variable (position 29:22 34:6) f (position 29:46 29:47) (type
+      (function-type (position 29:22 29:45) () (
+        (value-type (position 29:42 29:45) int)))) (expr
+      (lambda (position 29:50 34:6)
+        (function (position 29:50 34:6) $anonFunc$_1 (position <built-in>) () (
+          (return-type-desc (position 29:69 29:72)
+            (value-type (position 29:69 29:72) int)))
+          (block-function-body (position 29:73 34:6)
+            (named-worker (position 30:9 32:10) w (
+              (return-type-desc (position 30:26 30:29)
+                (value-type (position 30:26 30:29) int)))
+              (block-function-body (position 30:30 32:10)
+                (return (position 31:13 31:22)
+                  (literal (position 31:20 31:21) 4))))
+            (return (position 33:9 33:23)
+              (single-wait-action (position 33:16 33:22)
+                (simple-var-ref (position 33:21 33:22) w (position 33:21 33:22)))))))))) (
+    (return-type-desc (position 34:16 34:19)
+      (value-type (position 34:16 34:19) int)))
+    (block-function-body (position 34:20 36:2)
+      (return (position 35:5 35:16)
+        (invocation (position 35:12 35:15) f (position 35:12 35:13) ()))))
+  (class-definition (position 38:1 50:2) Holder (position 38:7 38:13)
+    (variable (position 39:5 44:7) make (position 39:29 39:33) (type
+      (function-type (position 39:5 39:28) () (
+        (value-type (position 39:25 39:28) int)))) (expr
+      (lambda (position 39:36 44:6)
+        (function (position 39:36 44:6) $anonFunc$_2 (position <built-in>) () (
+          (return-type-desc (position 39:55 39:58)
+            (value-type (position 39:55 39:58) int)))
+          (block-function-body (position 39:59 44:6)
+            (named-worker (position 40:9 42:10) w (
+              (return-type-desc (position 40:26 40:29)
+                (value-type (position 40:26 40:29) int)))
+              (block-function-body (position 40:30 42:10)
+                (return (position 41:13 41:22)
+                  (literal (position 41:20 41:21) 9))))
+            (return (position 43:9 43:23)
+              (single-wait-action (position 43:16 43:22)
+                (simple-var-ref (position 43:21 43:22) w (position 43:21 43:22)))))))))
+    (function (position 46:5 49:6) call (position 46:14 46:18) () (
+      (return-type-desc (position 46:29 46:32)
+        (value-type (position 46:29 46:32) int)))
+      (block-function-body (position 46:33 49:6)
+        (var-def (position 47:9 47:27)
+          (variable (position 47:9 47:27) f (position 47:13 47:14) (expr
+            (field-based-access (position 47:17 47:26) make (position 47:22 47:26)
+              (simple-var-ref (position 47:17 47:21) self (position 47:17 47:21))))))
+        (return (position 48:9 48:20)
+          (invocation (position 48:16 48:19) f (position 48:16 48:17) ())))))
+  (function (position 52:1 57:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 57:2)
+      (expression-stmt (position 53:5 53:31)
+        (invocation (position 53:5 53:30) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (invocation (position 53:16 53:29) moduleLevel (position 53:16 53:27) ()))))
+      (expression-stmt (position 54:5 54:31)
+        (invocation (position 54:5 54:30) io (position 54:5 54:7) println (position 54:8 54:15) (
+          (invocation (position 54:16 54:29) withDefault (position 54:16 54:27) ()))))
+      (var-def (position 55:5 55:25)
+        (variable (position 55:5 55:25) holder (position 55:12 55:18) (type
+          (user-defined-type (position 55:5 55:11) Holder (position 55:5 55:11))) (expr
+          (new (position 55:21 55:24) ()))))
+      (expression-stmt (position 56:5 56:31)
+        (invocation (position 56:5 56:30) io (position 56:5 56:7) println (position 56:8 56:15) (
+          (invocation (position 56:16 56:29) call (position 56:23 56:27) expr:
+            (simple-var-ref (position 56:16 56:22) holder (position 56:16 56:22)) ())))))))

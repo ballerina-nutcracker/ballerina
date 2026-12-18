@@ -1,57 +1,58 @@
-(package
-  (import-package ballerina io (as io))
-  (import-package ballerina lang __internal (as lang.__internal))
-  (variable XML_VALUE (type
-    (value-type xml)))
-  (function init () ()
-    (block-function-body
-      (assignment
-        (simple-var-ref XML_VALUE)
-        (xml-template-literal
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (variable (position 19:1 19:43) XML_VALUE (position 19:5 19:14) (type
+    (value-type (position 19:1 19:4) xml)))
+  (function (position 19:17 19:42) init (position <built-in>) () ()
+    (block-function-body (position 19:17 19:42)
+      (assignment (position 19:17 19:42)
+        (simple-var-ref (position 19:17 19:42) XML_VALUE (position 19:5 19:14))
+        (xml-template-literal (position 19:17 19:42)
           (template-string "<root>")
-          (invocation lang.__internal escapeXMLContent (
-            (literal x)))
+          (invocation (position 19:30 19:33) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+            (literal (position 19:30 19:33) x)))
           (template-string "</root>")))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable name (type
-          (value-type string)) (expr
-          (literal world))))
-      (var-def
-        (variable x (type
-          (value-type xml)) (expr
-          (xml-template-literal
+  (function (position 21:1 31:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 31:2)
+      (var-def (position 22:5 22:27)
+        (variable (position 22:5 22:27) name (position 22:12 22:16) (type
+          (value-type (position 22:5 22:11) string)) (expr
+          (literal (position 22:19 22:26) world))))
+      (var-def (position 23:5 23:56)
+        (variable (position 23:5 23:56) x (position 23:9 23:10) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (xml-template-literal (position 23:13 23:55)
             (template-string "<greeting>Hello, ")
-            (invocation lang.__internal escapeXMLContent (
-              (simple-var-ref name)))
+            (invocation (position 23:37 23:41) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 23:37 23:41) name (position 23:37 23:41))))
             (template-string "!</greeting>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref x))))
-      (var-def
-        (variable markup (type
-          (value-type string)) (expr
-          (literal <child/>))))
-      (var-def
-        (variable amp (type
-          (value-type string)) (expr
-          (literal a&b))))
-      (var-def
-        (variable escaped (type
-          (value-type xml)) (expr
-          (xml-template-literal
+      (expression-stmt (position 24:5 24:19)
+        (invocation (position 24:5 24:18) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:17) x (position 24:16 24:17)))))
+      (var-def (position 26:5 26:32)
+        (variable (position 26:5 26:32) markup (position 26:12 26:18) (type
+          (value-type (position 26:5 26:11) string)) (expr
+          (literal (position 26:21 26:31) <child/>))))
+      (var-def (position 27:5 27:24)
+        (variable (position 27:5 27:24) amp (position 27:12 27:15) (type
+          (value-type (position 27:5 27:11) string)) (expr
+          (literal (position 27:18 27:23) a&b))))
+      (var-def (position 28:5 28:55)
+        (variable (position 28:5 28:55) escaped (position 28:9 28:16) (type
+          (value-type (position 28:5 28:8) xml)) (expr
+          (xml-template-literal (position 28:19 28:54)
             (template-string "<root>")
-            (invocation lang.__internal escapeXMLContent (
-              (simple-var-ref markup)))
+            (invocation (position 28:32 28:38) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 28:32 28:38) markup (position 28:32 28:38))))
             (template-string "|")
-            (invocation lang.__internal escapeXMLContent (
-              (simple-var-ref amp)))
+            (invocation (position 28:42 28:45) lang.__internal (position <built-in>) escapeXMLContent (position <built-in>) (
+              (simple-var-ref (position 28:42 28:45) amp (position 28:42 28:45))))
             (template-string "</root>")))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref escaped))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref XML_VALUE)))))))
+      (expression-stmt (position 29:5 29:25)
+        (invocation (position 29:5 29:24) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:23) escaped (position 29:16 29:23)))))
+      (expression-stmt (position 30:5 30:27)
+        (invocation (position 30:5 30:26) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:25) XML_VALUE (position 30:16 30:25))))))))

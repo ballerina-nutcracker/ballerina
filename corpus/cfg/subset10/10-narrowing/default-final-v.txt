@@ -1,38 +1,38 @@
 (main
   (bb0 () (bb1 bb2)
-    (var-def
-      (variable base (type
-        (union-type
-          (value-type int)
-          (value-type string))) (expr
-        (literal 5))))
-    (type-test-expr is
-      (simple-var-ref base)
-      (value-type int))
+    (var-def (position 25:5 25:31)
+      (variable (position 25:5 25:31) base (position 25:22 25:26) (type
+        (union-type (position 25:11 25:21)
+          (value-type (position 25:11 25:14) int)
+          (value-type (position 25:15 25:21) string))) (expr
+        (literal (position 25:29 25:30) 5))))
+    (type-test-expr is (position 26:8 26:19)
+      (simple-var-ref (position 26:8 26:12) base (position 26:8 26:12))
+      (value-type (position 26:16 26:19) int))
   )
   (bb1 (bb0) (bb2)
-    (var-def
-      (variable holder (type
-        (record-type
-          (field v
-            (value-type int)
-            (simple-var-ref base))
-          (field w
-            (value-type int)
-            (simple-var-ref base)))) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (field-based-access v
-            (simple-var-ref holder))
-          (field-based-access w
-            (simple-var-ref holder))))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref base)
-          (literal 1)))))
+    (var-def (position 27:9 27:62)
+      (variable (position 27:9 27:62) holder (position 27:50 27:56) (type
+        (record-type (position 27:9 27:49)
+          (field (position 27:19 27:32) v
+            (value-type (position 27:19 27:22) int)
+            (simple-var-ref (position 27:27 27:31) base (position 27:27 27:31)))
+          (field (position 27:33 27:46) w
+            (value-type (position 27:33 27:36) int)
+            (simple-var-ref (position 27:41 27:45) base (position 27:41 27:45))))) (expr
+        (mapping-constructor-expr (position 27:59 27:61)))))
+    (expression-stmt (position 28:9 28:41)
+      (invocation (position 28:9 28:40) io (position 28:9 28:11) println (position 28:12 28:19) (
+        (binary-expr (position 28:20 28:39) +
+          (field-based-access (position 28:20 28:28) v (position 28:27 28:28)
+            (simple-var-ref (position 28:20 28:26) holder (position 28:20 28:26)))
+          (field-based-access (position 28:31 28:39) w (position 28:38 28:39)
+            (simple-var-ref (position 28:31 28:37) holder (position 28:31 28:37)))))))
+    (expression-stmt (position 29:9 29:30)
+      (invocation (position 29:9 29:29) io (position 29:9 29:11) println (position 29:12 29:19) (
+        (binary-expr (position 29:20 29:28) +
+          (simple-var-ref (position 29:20 29:24) base (position 29:20 29:24))
+          (literal (position 29:27 29:28) 1)))))
   )
   (bb2 (bb1 bb0) ())
 )

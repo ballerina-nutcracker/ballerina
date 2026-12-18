@@ -1,39 +1,39 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable recursiveFuture (type
-        (user-defined-type F)) (expr
-        (literal <nil>))))
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref recursiveFuture))
-    (var-def
-      (variable intFuture (type
-        (union-type
-          (user-defined-type IntFuture)
-          (value-type null))) (expr
-        (literal <nil>))))
-    (var-def
-      (variable unionFuture (type
-        (union-type
-          (user-defined-type FutureUnion)
-          (value-type null))) (expr
-        (simple-var-ref intFuture))))
-    (var-def
-      (variable broadFuture (type
-        (union-type
-          (builtin-ref-type future)
-          (value-type null))) (expr
-        (simple-var-ref unionFuture))))
-    (expression-stmt
-      (invocation useFuture (
-        (simple-var-ref broadFuture))))
+    (var-def (position 22:5 22:28)
+      (variable (position 22:5 22:28) recursiveFuture (position 22:7 22:22) (type
+        (user-defined-type (position 22:5 22:6) F (position 22:5 22:6))) (expr
+        (literal (position 22:25 22:27) <nil>))))
+    (assignment (position 23:5 23:25)
+      (wildcard-binding-pattern (position 23:5 23:6))
+      (simple-var-ref (position 23:9 23:24) recursiveFuture (position 23:9 23:24)))
+    (var-def (position 24:5 24:31)
+      (variable (position 24:5 24:31) intFuture (position 24:16 24:25) (type
+        (union-type (position 24:5 24:15)
+          (user-defined-type (position 24:5 24:14) IntFuture (position 24:5 24:14))
+          (value-type (position 24:14 24:15) null))) (expr
+        (literal (position 24:28 24:30) <nil>))))
+    (var-def (position 25:5 25:42)
+      (variable (position 25:5 25:42) unionFuture (position 25:18 25:29) (type
+        (union-type (position 25:5 25:17)
+          (user-defined-type (position 25:5 25:16) FutureUnion (position 25:5 25:16))
+          (value-type (position 25:16 25:17) null))) (expr
+        (simple-var-ref (position 25:32 25:41) intFuture (position 25:32 25:41)))))
+    (var-def (position 26:5 26:39)
+      (variable (position 26:5 26:39) broadFuture (position 26:13 26:24) (type
+        (union-type (position 26:5 26:12)
+          (builtin-ref-type (position 26:5 26:11) future)
+          (value-type (position 26:11 26:12) null))) (expr
+        (simple-var-ref (position 26:27 26:38) unionFuture (position 26:27 26:38)))))
+    (expression-stmt (position 27:5 27:28)
+      (invocation (position 27:5 27:27) useFuture (position 27:5 27:14) (
+        (simple-var-ref (position 27:15 27:26) broadFuture (position 27:15 27:26)))))
   )
 )
 (useFuture
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref value))
+    (assignment (position 31:5 31:15)
+      (wildcard-binding-pattern (position 31:5 31:6))
+      (simple-var-ref (position 31:9 31:14) value (position 31:9 31:14)))
   )
 )

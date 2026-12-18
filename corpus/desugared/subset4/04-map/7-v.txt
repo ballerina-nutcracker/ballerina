@@ -1,26 +1,29 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (expression-stmt
-        (invocation io println (
-          (invocation wrap (
-            (literal 1))))))
-      (expression-stmt
-        (invocation io println (
-          (invocation wrap (
-            (invocation wrap (
-              (literal <nil>))))))))))
-  (function wrap (
-    (variable x (type
-      (value-type any)))) (
-    (constrained-type
-      (builtin-ref-type map)
-      (value-type any)))
-    (block-function-body
-      (return
-        (mapping-constructor-expr
-          (key-value
-            (literal value)
-            (simple-var-ref x)))))))
+(package (position unknown)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (expression-stmt (position 21:5 21:25)
+        (invocation (position 21:5 21:24) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (invocation (position 21:16 21:23) wrap (position 21:16 21:20) (
+            (literal (position 21:21 21:22) 1))))))
+      (expression-stmt (position 22:5 22:32)
+        (invocation (position 22:5 22:31) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:30) wrap (position 22:16 22:20) (
+            (invocation (position 22:21 22:29) wrap (position 22:21 22:25) (
+              (literal (position 22:26 22:28) <nil>))))))))))
+  (function (position 25:1 27:2) wrap (position 25:10 25:14) (
+    (variable (position 25:15 25:20) x (position 25:19 25:20) (type
+      (value-type (position 25:15 25:18) any)))) (
+    (return-type-desc (position 25:30 25:38)
+      (constrained-type (position 25:30 25:38)
+        (builtin-ref-type (position 25:30 25:38) map)
+        (value-type (position 25:34 25:37) any))))
+    (block-function-body (position 25:39 27:2)
+      (return (position 26:5 26:23)
+        (mapping-constructor-expr (position 26:12 26:22)
+          (key-value (position 26:13 26:21)
+            (key (position 26:13 26:18)
+              (literal (position 26:13 26:18) value))
+            (simple-var-ref (position 26:20 26:21) x (position 26:20 26:21))))))))

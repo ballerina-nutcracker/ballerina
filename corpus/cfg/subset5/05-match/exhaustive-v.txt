@@ -1,32 +1,32 @@
 (main
   (bb0 () (bb2 bb3 bb4)
-    (var-def
-      (variable a (type
-        (union-type
-          (union-type
-            (finite-type
-              (literal 1))
-            (finite-type
-              (literal 2)))
-          (finite-type
-            (literal 3)))) (expr
-        (literal 2))))
-    (simple-var-ref a)
+    (var-def (position 19:5 19:17)
+      (variable (position 19:5 19:17) a (position 19:11 19:12) (type
+        (union-type (position 19:5 19:10)
+          (union-type (position 19:5 19:8)
+            (finite-type (position 19:5 19:6)
+              (literal (position 19:5 19:6) 1))
+            (finite-type (position 19:7 19:8)
+              (literal (position 19:7 19:8) 2)))
+          (finite-type (position 19:9 19:10)
+            (literal (position 19:9 19:10) 3)))) (expr
+        (literal (position 19:15 19:16) 2))))
+    (simple-var-ref (position 20:11 20:12) a (position 20:11 20:12))
   )
   (bb1 (bb2 bb3 bb4) ())
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal 1))))
+    (expression-stmt (position 22:13 22:29)
+      (invocation (position 22:13 22:28) io (position 22:13 22:15) println (position 22:16 22:23) (
+        (literal (position 22:24 22:27) 1))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal 2))))
+    (expression-stmt (position 25:13 25:29)
+      (invocation (position 25:13 25:28) io (position 25:13 25:15) println (position 25:16 25:23) (
+        (literal (position 25:24 25:27) 2))))
   )
   (bb4 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal 3))))
+    (expression-stmt (position 28:13 28:29)
+      (invocation (position 28:13 28:28) io (position 28:13 28:15) println (position 28:16 28:23) (
+        (literal (position 28:24 28:27) 3))))
   )
 )

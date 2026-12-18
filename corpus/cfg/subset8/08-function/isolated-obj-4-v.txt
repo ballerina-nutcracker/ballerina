@@ -1,30 +1,30 @@
 (Config
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access x
-          (simple-var-ref self))
-        (simple-var-ref x))
+      (assignment (position 24:9 24:20)
+        (field-based-access (position 24:9 24:15) x (position 24:14 24:15)
+          (simple-var-ref (position 24:9 24:13) self (position 24:9 24:13)))
+        (simple-var-ref (position 24:18 24:19) x (position 24:18 24:19)))
     )
   )
   (getX
     (bb0 () ()
-      (return
-        (field-based-access x
-          (simple-var-ref self)))
+      (return (position 28:9 28:23)
+        (field-based-access (position 28:16 28:22) x (position 28:21 28:22)
+          (simple-var-ref (position 28:16 28:20) self (position 28:16 28:20))))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable c (type
-        (user-defined-type Config)) (expr
-        (new (
-          (literal 10))))))
-    (expression-stmt
-      (invocation io println (
-        (invocation getX expr:
-          (simple-var-ref c) ()))))
+    (var-def (position 33:5 33:24)
+      (variable (position 33:5 33:24) c (position 33:12 33:13) (type
+        (user-defined-type (position 33:5 33:11) Config (position 33:5 33:11))) (expr
+        (new (position 33:16 33:23) (
+          (literal (position 33:20 33:22) 10))))))
+    (expression-stmt (position 34:5 34:26)
+      (invocation (position 34:5 34:25) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:24) getX (position 34:18 34:22) expr:
+          (simple-var-ref (position 34:16 34:17) c (position 34:16 34:17)) ()))))
   )
 )

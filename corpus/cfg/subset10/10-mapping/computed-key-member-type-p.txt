@@ -1,21 +1,23 @@
 (main
   (bb0 () ()
-    (var-def
-      (variable k (type
-        (value-type string)) (expr
-        (literal count))))
-    (var-def
-      (variable s (type
-        (user-defined-type Strings)) (expr
-        (mapping-constructor-expr
-          (key-value
-            (literal id)
-            (literal 1))
-          (computed-key-value
-            (simple-var-ref k)
-            (literal s))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref s))))
+    (var-def (position 26:5 26:24)
+      (variable (position 26:5 26:24) k (position 26:12 26:13) (type
+        (value-type (position 26:5 26:11) string)) (expr
+        (literal (position 26:16 26:23) count))))
+    (var-def (position 27:5 27:35)
+      (variable (position 27:5 27:35) s (position 27:13 27:14) (type
+        (user-defined-type (position 27:5 27:12) Strings (position 27:5 27:12))) (expr
+        (mapping-constructor-expr (position 27:17 27:34)
+          (key-value (position 27:18 27:23)
+            (key (position 27:18 27:20)
+              (literal (position 27:18 27:20) id))
+            (literal (position 27:22 27:23) 1))
+          (computed-key-value (position 27:25 27:33)
+            (key (position 27:26 27:27)
+              (simple-var-ref (position 27:26 27:27) k (position 27:26 27:27)))
+            (literal (position 27:30 27:33) s))))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (simple-var-ref (position 28:16 28:17) s (position 28:16 28:17)))))
   )
 )

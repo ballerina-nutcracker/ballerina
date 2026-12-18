@@ -58,13 +58,13 @@ func TestParseDocumentsParallelPreservesDocumentOrder(t *testing.T) {
 			srcDocContextMap[docID] = newDocumentContext(docConfig, false, "")
 		}
 
-		syntaxTrees := parseDocumentsParallel(cx, srcDocIDs, srcDocContextMap, nil, nil, false, false)
-		if len(syntaxTrees) != numDocs {
-			t.Fatalf("iteration %d: got %d syntax trees, want %d", iter, len(syntaxTrees), numDocs)
+		documents := parseDocumentsParallel(cx, srcDocIDs, srcDocContextMap, nil, nil, false, false)
+		if len(documents) != numDocs {
+			t.Fatalf("iteration %d: got %d syntax trees, want %d", iter, len(documents), numDocs)
 		}
-		for i, tree := range syntaxTrees {
-			if got := tree.FilePath(); got != names[i] {
-				t.Fatalf("iteration %d: syntaxTrees[%d].FilePath() = %q, want %q (order not preserved)", iter, i, got, names[i])
+		for i, document := range documents {
+			if got := document.unit.FileName(); got != names[i] {
+				t.Fatalf("iteration %d: documents[%d].unit.FileName() = %q, want %q (order not preserved)", iter, i, got, names[i])
 			}
 		}
 	}

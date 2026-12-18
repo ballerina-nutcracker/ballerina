@@ -1,117 +1,121 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable comment (type
-          (value-type xml)) (expr
-          (xml-comment-literal note))))
-      (var-def
-        (variable commentSequence (type
-          (value-type xml)) (expr
-          (binary-expr +
-            (simple-var-ref comment)
-            (simple-var-ref comment)))))
-      (expression-stmt
-        (invocation io println (
-          (invocation itemsIdentical (
-            (simple-var-ref commentSequence))))))
-      (var-def
-        (variable commentClone (type
-          (value-type xml)) (expr
-          (invocation clone expr:
-            (simple-var-ref commentSequence) ()))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref commentClone))))
-      (expression-stmt
-        (invocation io println (
-          (invocation itemsIdentical (
-            (simple-var-ref commentClone))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ===
-            (invocation firstItem (
-              (simple-var-ref commentClone)))
-            (invocation firstItem (
-              (simple-var-ref commentSequence)))))))
-      (var-def
-        (variable instruction (type
-          (value-type xml)) (expr
-          (xml-pi-literal target data))))
-      (var-def
-        (variable instructionSequence (type
-          (value-type xml)) (expr
-          (binary-expr +
-            (simple-var-ref instruction)
-            (simple-var-ref instruction)))))
-      (var-def
-        (variable instructionClone (type
-          (value-type xml)) (expr
-          (invocation clone expr:
-            (simple-var-ref instructionSequence) ()))))
-      (expression-stmt
-        (invocation io println (
-          (invocation itemsIdentical (
-            (simple-var-ref instructionClone))))))
-      (expression-stmt
-        (invocation io println (
-          (binary-expr ===
-            (invocation firstItem (
-              (simple-var-ref instructionClone)))
-            (invocation firstItem (
-              (simple-var-ref instructionSequence)))))))))
-  (function itemsIdentical (
-    (variable sequence (type
-      (value-type xml)))) (
-    (value-type boolean))
-    (block-function-body
-      (var-def
-        (variable items (type
-          (array-type
-            (value-type xml) dimensions: 1 ([]))) (expr
-          (invocation collectItems (
-            (simple-var-ref sequence))))))
-      (return
-        (binary-expr ===
-          (index-based-access
-            (simple-var-ref items)
-            (literal 0))
-          (index-based-access
-            (simple-var-ref items)
-            (literal 1))))))
-  (function firstItem (
-    (variable sequence (type
-      (value-type xml)))) (
-    (value-type xml))
-    (block-function-body
-      (return
-        (index-based-access
-          (invocation collectItems (
-            (simple-var-ref sequence)))
-          (literal 0)))))
-  (function collectItems (
-    (variable sequence (type
-      (value-type xml)))) (
-    (array-type
-      (value-type xml) dimensions: 1 ([])))
-    (block-function-body
-      (var-def
-        (variable items (type
-          (array-type
-            (value-type xml) dimensions: 1 ([]))) (expr
-          (list-constructor-expr))))
-      (foreach
-        (var-def
-          (variable item (type
-            (value-type xml))))
-        (simple-var-ref sequence)
-        (block-stmt
-          (expression-stmt
-            (invocation push expr:
-              (simple-var-ref items) (
-              (simple-var-ref item))))))
-      (return
-        (simple-var-ref items)))))
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 33:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 33:2)
+      (var-def (position 20:5 20:37)
+        (variable (position 20:5 20:37) comment (position 20:9 20:16) (type
+          (value-type (position 20:5 20:8) xml)) (expr
+          (xml-comment-literal (position 20:24 20:35) note))))
+      (var-def (position 21:5 21:45)
+        (variable (position 21:5 21:45) commentSequence (position 21:9 21:24) (type
+          (value-type (position 21:5 21:8) xml)) (expr
+          (binary-expr (position 21:27 21:44) +
+            (simple-var-ref (position 21:27 21:34) comment (position 21:27 21:34))
+            (simple-var-ref (position 21:37 21:44) comment (position 21:37 21:44))))))
+      (expression-stmt (position 22:5 22:49)
+        (invocation (position 22:5 22:48) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (invocation (position 22:16 22:47) itemsIdentical (position 22:16 22:30) (
+            (simple-var-ref (position 22:31 22:46) commentSequence (position 22:31 22:46)))))))
+      (var-def (position 23:5 23:48)
+        (variable (position 23:5 23:48) commentClone (position 23:9 23:21) (type
+          (value-type (position 23:5 23:8) xml)) (expr
+          (invocation (position 23:24 23:47) clone (position 23:40 23:45) expr:
+            (simple-var-ref (position 23:24 23:39) commentSequence (position 23:24 23:39)) ()))))
+      (expression-stmt (position 24:5 24:30)
+        (invocation (position 24:5 24:29) io (position 24:5 24:7) println (position 24:8 24:15) (
+          (simple-var-ref (position 24:16 24:28) commentClone (position 24:16 24:28)))))
+      (expression-stmt (position 25:5 25:46)
+        (invocation (position 25:5 25:45) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (invocation (position 25:16 25:44) itemsIdentical (position 25:16 25:30) (
+            (simple-var-ref (position 25:31 25:43) commentClone (position 25:31 25:43)))))))
+      (expression-stmt (position 26:5 26:72)
+        (invocation (position 26:5 26:71) io (position 26:5 26:7) println (position 26:8 26:15) (
+          (binary-expr (position 26:16 26:70) ===
+            (invocation (position 26:16 26:39) firstItem (position 26:16 26:25) (
+              (simple-var-ref (position 26:26 26:38) commentClone (position 26:26 26:38))))
+            (invocation (position 26:44 26:70) firstItem (position 26:44 26:53) (
+              (simple-var-ref (position 26:54 26:69) commentSequence (position 26:54 26:69))))))))
+      (var-def (position 28:5 28:45)
+        (variable (position 28:5 28:45) instruction (position 28:9 28:20) (type
+          (value-type (position 28:5 28:8) xml)) (expr
+          (xml-pi-literal (position 28:28 28:43) target data))))
+      (var-def (position 29:5 29:57)
+        (variable (position 29:5 29:57) instructionSequence (position 29:9 29:28) (type
+          (value-type (position 29:5 29:8) xml)) (expr
+          (binary-expr (position 29:31 29:56) +
+            (simple-var-ref (position 29:31 29:42) instruction (position 29:31 29:42))
+            (simple-var-ref (position 29:45 29:56) instruction (position 29:45 29:56))))))
+      (var-def (position 30:5 30:56)
+        (variable (position 30:5 30:56) instructionClone (position 30:9 30:25) (type
+          (value-type (position 30:5 30:8) xml)) (expr
+          (invocation (position 30:28 30:55) clone (position 30:48 30:53) expr:
+            (simple-var-ref (position 30:28 30:47) instructionSequence (position 30:28 30:47)) ()))))
+      (expression-stmt (position 31:5 31:50)
+        (invocation (position 31:5 31:49) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (invocation (position 31:16 31:48) itemsIdentical (position 31:16 31:30) (
+            (simple-var-ref (position 31:31 31:47) instructionClone (position 31:31 31:47)))))))
+      (expression-stmt (position 32:5 32:80)
+        (invocation (position 32:5 32:79) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (binary-expr (position 32:16 32:78) ===
+            (invocation (position 32:16 32:43) firstItem (position 32:16 32:25) (
+              (simple-var-ref (position 32:26 32:42) instructionClone (position 32:26 32:42))))
+            (invocation (position 32:48 32:78) firstItem (position 32:48 32:57) (
+              (simple-var-ref (position 32:58 32:77) instructionSequence (position 32:58 32:77))))))))))
+  (function (position 35:1 38:2) itemsIdentical (position 35:10 35:24) (
+    (variable (position 35:25 35:37) sequence (position 35:29 35:37) (type
+      (value-type (position 35:25 35:28) xml)))) (
+    (return-type-desc (position 35:47 35:54)
+      (value-type (position 35:47 35:54) boolean)))
+    (block-function-body (position 35:55 38:2)
+      (var-def (position 36:5 36:42)
+        (variable (position 36:5 36:42) items (position 36:11 36:16) (type
+          (array-type (position 36:5 36:10)
+            (value-type (position 36:5 36:8) xml) dimensions: 1 ([]))) (expr
+          (invocation (position 36:19 36:41) collectItems (position 36:19 36:31) (
+            (simple-var-ref (position 36:32 36:40) sequence (position 36:32 36:40)))))))
+      (return (position 37:5 37:34)
+        (binary-expr (position 37:12 37:33) ===
+          (index-based-access (position 37:12 37:20)
+            (simple-var-ref (position 37:12 37:17) items (position 37:12 37:17))
+            (literal (position 37:18 37:19) 0))
+          (index-based-access (position 37:25 37:33)
+            (simple-var-ref (position 37:25 37:30) items (position 37:25 37:30))
+            (literal (position 37:31 37:32) 1))))))
+  (function (position 40:1 42:2) firstItem (position 40:10 40:19) (
+    (variable (position 40:20 40:32) sequence (position 40:24 40:32) (type
+      (value-type (position 40:20 40:23) xml)))) (
+    (return-type-desc (position 40:42 40:45)
+      (value-type (position 40:42 40:45) xml)))
+    (block-function-body (position 40:46 42:2)
+      (return (position 41:5 41:38)
+        (index-based-access (position 41:12 41:37)
+          (invocation (position 41:12 41:34) collectItems (position 41:12 41:24) (
+            (simple-var-ref (position 41:25 41:33) sequence (position 41:25 41:33))))
+          (literal (position 41:35 41:36) 0)))))
+  (function (position 44:1 50:2) collectItems (position 44:10 44:22) (
+    (variable (position 44:23 44:35) sequence (position 44:27 44:35) (type
+      (value-type (position 44:23 44:26) xml)))) (
+    (return-type-desc (position 44:45 44:50)
+      (array-type (position 44:45 44:50)
+        (value-type (position 44:45 44:48) xml) dimensions: 1 ([]))))
+    (block-function-body (position 44:51 50:2)
+      (var-def (position 45:5 45:22)
+        (variable (position 45:5 45:22) items (position 45:11 45:16) (type
+          (array-type (position 45:5 45:10)
+            (value-type (position 45:5 45:8) xml) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 45:19 45:21)))))
+      (foreach (position 46:5 48:6)
+        (var-def (position 46:13 46:21)
+          (variable (position 46:13 46:21) item (position 46:17 46:21) (type
+            (value-type (position 46:13 46:16) xml))))
+        (simple-var-ref (position 46:25 46:33) sequence (position 46:25 46:33))
+        (block-stmt (position 46:34 48:6)
+          (expression-stmt (position 47:9 47:26)
+            (invocation (position 47:9 47:25) push (position 47:15 47:19) expr:
+              (simple-var-ref (position 47:9 47:14) items (position 47:9 47:14)) (
+              (simple-var-ref (position 47:20 47:24) item (position 47:20 47:24)))))))
+      (return (position 49:5 49:18)
+        (simple-var-ref (position 49:12 49:17) items (position 49:12 49:17))))))

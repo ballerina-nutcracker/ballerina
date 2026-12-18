@@ -174,7 +174,7 @@ func (d *moduleDriver) ensureParsed(module *projects.Module) {
 		if syntaxTree == nil {
 			continue
 		}
-		if syntaxTree.RootNode.HasDiagnostics() {
+		if syntaxTree.Root().HasDiagnostics() {
 			units = append(units, nodebuilder.GetRecoveredCompilationUnit(d.ctx, pkgID, syntaxTree))
 			d.hasBadNodes = true
 			continue

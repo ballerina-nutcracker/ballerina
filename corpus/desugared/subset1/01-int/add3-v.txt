@@ -1,30 +1,32 @@
-(package
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable add1 (type
-          (value-type int)) (expr
-          (invocation add (
-            (literal 2)
-            (literal 3))))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref add1))))
-      (expression-stmt
-        (invocation io println (
-          (invocation add (
-            (literal 20)
-            (literal 30))))))))
-  (function add (
-    (variable x (type
-      (value-type int)))
-    (variable y (type
-      (value-type int)))) (
-    (value-type int))
-    (block-function-body
-      (return
-        (binary-expr +
-          (simple-var-ref x)
-          (simple-var-ref y))))))
+(package (position unknown)
+  (import-package (position 19:1 19:21) ballerina (position 19:8 19:18) io (position 19:18 19:20) (as io (position 19:18 19:20)))
+  (function (position 20:1 24:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 24:2)
+      (var-def (position 21:3 21:24)
+        (variable (position 21:3 21:24) add1 (position 21:7 21:11) (type
+          (value-type (position 21:3 21:6) int)) (expr
+          (invocation (position 21:14 21:23) add (position 21:14 21:17) (
+            (literal (position 21:18 21:19) 2)
+            (literal (position 21:21 21:22) 3))))))
+      (expression-stmt (position 22:3 22:20)
+        (invocation (position 22:3 22:19) io (position 22:3 22:5) println (position 22:6 22:13) (
+          (simple-var-ref (position 22:14 22:18) add1 (position 22:14 22:18)))))
+      (expression-stmt (position 23:3 23:27)
+        (invocation (position 23:3 23:26) io (position 23:3 23:5) println (position 23:6 23:13) (
+          (invocation (position 23:14 23:25) add (position 23:14 23:17) (
+            (literal (position 23:18 23:20) 20)
+            (literal (position 23:22 23:24) 30))))))))
+  (function (position 26:1 28:2) add (position 26:10 26:13) (
+    (variable (position 26:14 26:19) x (position 26:18 26:19) (type
+      (value-type (position 26:14 26:17) int)))
+    (variable (position 26:21 26:26) y (position 26:25 26:26) (type
+      (value-type (position 26:21 26:24) int)))) (
+    (return-type-desc (position 26:36 26:39)
+      (value-type (position 26:36 26:39) int)))
+    (block-function-body (position 26:40 28:2)
+      (return (position 27:3 27:16)
+        (binary-expr (position 27:10 27:15) +
+          (simple-var-ref (position 27:10 27:11) x (position 27:10 27:11))
+          (simple-var-ref (position 27:14 27:15) y (position 27:14 27:15)))))))

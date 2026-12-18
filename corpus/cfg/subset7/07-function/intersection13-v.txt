@@ -1,76 +1,76 @@
 (foo
   (bb0 () ()
-    (var-def
-      (variable _ (type
-        (union-type
-          (union-type
-            (user-defined-type S1)
-            (user-defined-type S2))
-          (user-defined-type S3))) (expr
-        (simple-var-ref s))))
-    (return
-      (literal 3))
+    (var-def (position 56:5 56:20)
+      (variable (position 56:5 56:20) _ (position 56:14 56:15) (type
+        (union-type (position 56:5 56:13)
+          (union-type (position 56:5 56:10)
+            (user-defined-type (position 56:5 56:7) S1 (position 56:5 56:7))
+            (user-defined-type (position 56:8 56:10) S2 (position 56:8 56:10)))
+          (user-defined-type (position 56:11 56:13) S3 (position 56:11 56:13)))) (expr
+        (simple-var-ref (position 56:18 56:19) s (position 56:18 56:19)))))
+    (return (position 57:5 57:14)
+      (literal (position 57:12 57:13) 3))
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable f (type
-        (user-defined-type F)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable v1 (type
-        (user-defined-type F1)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable r1 (type
-        (user-defined-type S1)) (expr
-        (invocation f (
-          (simple-var-ref v1))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r1))))
-    (var-def
-      (variable v2 (type
-        (union-type
-          (user-defined-type B)
-          (user-defined-type C))) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable r2 (type
-        (union-type
-          (user-defined-type S1)
-          (user-defined-type S23))) (expr
-        (invocation f (
-          (simple-var-ref v2))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r2))))
-    (var-def
-      (variable v3 (type
-        (user-defined-type C)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable r3 (type
-        (user-defined-type S1)) (expr
-        (invocation f (
-          (simple-var-ref v3))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r3))))
-    (var-def
-      (variable v4 (type
-        (user-defined-type B)) (expr
-        (simple-var-ref foo))))
-    (var-def
-      (variable r4 (type
-        (intersection-type
-          (user-defined-type S2)
-          (user-defined-type S3))) (expr
-        (invocation f (
-          (simple-var-ref v4))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref r4))))
+    (var-def (position 40:5 40:15)
+      (variable (position 40:5 40:15) f (position 40:7 40:8) (type
+        (user-defined-type (position 40:5 40:6) F (position 40:5 40:6))) (expr
+        (simple-var-ref (position 40:11 40:14) foo (position 40:11 40:14)))))
+    (var-def (position 41:5 41:17)
+      (variable (position 41:5 41:17) v1 (position 41:8 41:10) (type
+        (user-defined-type (position 41:5 41:7) F1 (position 41:5 41:7))) (expr
+        (simple-var-ref (position 41:13 41:16) foo (position 41:13 41:16)))))
+    (var-def (position 42:5 42:19)
+      (variable (position 42:5 42:19) r1 (position 42:8 42:10) (type
+        (user-defined-type (position 42:5 42:7) S1 (position 42:5 42:7))) (expr
+        (invocation (position 42:13 42:18) f (position 42:13 42:14) (
+          (simple-var-ref (position 42:15 42:17) v1 (position 42:15 42:17)))))))
+    (expression-stmt (position 43:5 43:20)
+      (invocation (position 43:5 43:19) io (position 43:5 43:7) println (position 43:8 43:15) (
+        (simple-var-ref (position 43:16 43:18) r1 (position 43:16 43:18)))))
+    (var-def (position 44:5 44:18)
+      (variable (position 44:5 44:18) v2 (position 44:9 44:11) (type
+        (union-type (position 44:5 44:8)
+          (user-defined-type (position 44:5 44:6) B (position 44:5 44:6))
+          (user-defined-type (position 44:7 44:8) C (position 44:7 44:8)))) (expr
+        (simple-var-ref (position 44:14 44:17) foo (position 44:14 44:17)))))
+    (var-def (position 45:5 45:23)
+      (variable (position 45:5 45:23) r2 (position 45:12 45:14) (type
+        (union-type (position 45:5 45:11)
+          (user-defined-type (position 45:5 45:7) S1 (position 45:5 45:7))
+          (user-defined-type (position 45:8 45:11) S23 (position 45:8 45:11)))) (expr
+        (invocation (position 45:17 45:22) f (position 45:17 45:18) (
+          (simple-var-ref (position 45:19 45:21) v2 (position 45:19 45:21)))))))
+    (expression-stmt (position 46:5 46:20)
+      (invocation (position 46:5 46:19) io (position 46:5 46:7) println (position 46:8 46:15) (
+        (simple-var-ref (position 46:16 46:18) r2 (position 46:16 46:18)))))
+    (var-def (position 47:5 47:16)
+      (variable (position 47:5 47:16) v3 (position 47:7 47:9) (type
+        (user-defined-type (position 47:5 47:6) C (position 47:5 47:6))) (expr
+        (simple-var-ref (position 47:12 47:15) foo (position 47:12 47:15)))))
+    (var-def (position 48:5 48:19)
+      (variable (position 48:5 48:19) r3 (position 48:8 48:10) (type
+        (user-defined-type (position 48:5 48:7) S1 (position 48:5 48:7))) (expr
+        (invocation (position 48:13 48:18) f (position 48:13 48:14) (
+          (simple-var-ref (position 48:15 48:17) v3 (position 48:15 48:17)))))))
+    (expression-stmt (position 49:5 49:20)
+      (invocation (position 49:5 49:19) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:18) r3 (position 49:16 49:18)))))
+    (var-def (position 50:5 50:16)
+      (variable (position 50:5 50:16) v4 (position 50:7 50:9) (type
+        (user-defined-type (position 50:5 50:6) B (position 50:5 50:6))) (expr
+        (simple-var-ref (position 50:12 50:15) foo (position 50:12 50:15)))))
+    (var-def (position 51:5 51:24)
+      (variable (position 51:5 51:24) r4 (position 51:13 51:15) (type
+        (intersection-type (position 51:5 51:12)
+          (user-defined-type (position 51:5 51:7) S2 (position 51:5 51:7))
+          (user-defined-type (position 51:10 51:12) S3 (position 51:10 51:12)))) (expr
+        (invocation (position 51:18 51:23) f (position 51:18 51:19) (
+          (simple-var-ref (position 51:20 51:22) v4 (position 51:20 51:22)))))))
+    (expression-stmt (position 52:5 52:20)
+      (invocation (position 52:5 52:19) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (simple-var-ref (position 52:16 52:18) r4 (position 52:16 52:18)))))
   )
 )

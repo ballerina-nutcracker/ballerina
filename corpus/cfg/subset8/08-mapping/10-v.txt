@@ -1,32 +1,36 @@
 (main
   (bb0 () (bb2)
-    (mapping-constructor-expr
-      (key-value
-        (literal a)
-        (literal 1))
-      (key-value
-        (literal b)
-        (literal 2)))
+    (mapping-constructor-expr (position 20:11 20:23)
+      (key-value (position 20:12 20:16)
+        (key (position 20:12 20:13)
+          (literal (position 20:12 20:13) a))
+        (literal (position 20:15 20:16) 1))
+      (key-value (position 20:18 20:22)
+        (key (position 20:18 20:19)
+          (literal (position 20:18 20:19) b))
+        (literal (position 20:21 20:22) 2)))
   )
   (bb1 (bb2) (bb4 bb3)
-    (field-based-access b
-      (mapping-constructor-expr
-        (key-value
-          (literal a)
-          (literal 1))
-        (key-value
-          (literal b)
-          (literal 2))))
+    (field-based-access (position 25:11 25:25) b (position 25:24 25:25)
+      (mapping-constructor-expr (position 25:11 25:23)
+        (key-value (position 25:12 25:16)
+          (key (position 25:12 25:13)
+            (literal (position 25:12 25:13) a))
+          (literal (position 25:15 25:16) 1))
+        (key-value (position 25:18 25:22)
+          (key (position 25:18 25:19)
+            (literal (position 25:18 25:19) b))
+          (literal (position 25:21 25:22) 2))))
   )
   (bb2 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal working))))
+    (expression-stmt (position 22:13 22:35)
+      (invocation (position 22:13 22:34) io (position 22:13 22:15) println (position 22:16 22:23) (
+        (literal (position 22:24 22:33) working))))
   )
   (bb3 (bb4 bb1) ())
   (bb4 (bb1) (bb3)
-    (expression-stmt
-      (invocation io println (
-        (literal working))))
+    (expression-stmt (position 27:13 27:35)
+      (invocation (position 27:13 27:34) io (position 27:13 27:15) println (position 27:16 27:23) (
+        (literal (position 27:24 27:33) working))))
   )
 )

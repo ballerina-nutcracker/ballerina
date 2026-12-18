@@ -1,50 +1,50 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access d
-            (simple-var-ref A))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access f
-            (simple-var-ref A))
-          (value-type float)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (field-based-access b
-            (simple-var-ref A))
-          (value-type byte)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (field-based-access fs
-              (simple-var-ref A))
-            (literal 0))
-          (value-type float)))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (index-based-access
-            (field-based-access md
-              (simple-var-ref A))
-            (literal k))
-          (value-type decimal)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (var-def
-      (variable r (type
-        (user-defined-type Numeric)) (expr
-        (mapping-constructor-expr))))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr ==
-          (simple-var-ref r)
-          (simple-var-ref A)))))
+    (expression-stmt (position 32:5 32:32)
+      (invocation (position 32:5 32:31) io (position 32:5 32:7) println (position 32:8 32:15) (
+        (type-test-expr is (position 32:16 32:30)
+          (field-based-access (position 32:16 32:19) d (position 32:18 32:19)
+            (simple-var-ref (position 32:16 32:17) A (position 32:16 32:17)))
+          (value-type (position 32:23 32:30) decimal)))))
+    (expression-stmt (position 33:5 33:30)
+      (invocation (position 33:5 33:29) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (type-test-expr is (position 33:16 33:28)
+          (field-based-access (position 33:16 33:19) f (position 33:18 33:19)
+            (simple-var-ref (position 33:16 33:17) A (position 33:16 33:17)))
+          (value-type (position 33:23 33:28) float)))))
+    (expression-stmt (position 34:5 34:29)
+      (invocation (position 34:5 34:28) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (type-test-expr is (position 34:16 34:27)
+          (field-based-access (position 34:16 34:19) b (position 34:18 34:19)
+            (simple-var-ref (position 34:16 34:17) A (position 34:16 34:17)))
+          (value-type (position 34:23 34:27) byte)))))
+    (expression-stmt (position 35:5 35:34)
+      (invocation (position 35:5 35:33) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (type-test-expr is (position 35:16 35:32)
+          (index-based-access (position 35:16 35:23)
+            (field-based-access (position 35:16 35:20) fs (position 35:18 35:20)
+              (simple-var-ref (position 35:16 35:17) A (position 35:16 35:17)))
+            (literal (position 35:21 35:22) 0))
+          (value-type (position 35:27 35:32) float)))))
+    (expression-stmt (position 36:5 36:38)
+      (invocation (position 36:5 36:37) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (type-test-expr is (position 36:16 36:36)
+          (index-based-access (position 36:16 36:25)
+            (field-based-access (position 36:16 36:20) md (position 36:18 36:20)
+              (simple-var-ref (position 36:16 36:17) A (position 36:16 36:17)))
+            (literal (position 36:21 36:24) k))
+          (value-type (position 36:29 36:36) decimal)))))
+    (expression-stmt (position 37:5 37:19)
+      (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:17) A (position 37:16 37:17)))))
+    (var-def (position 38:5 38:20)
+      (variable (position 38:5 38:20) r (position 38:13 38:14) (type
+        (user-defined-type (position 38:5 38:12) Numeric (position 38:5 38:12))) (expr
+        (mapping-constructor-expr (position 38:17 38:19)))))
+    (expression-stmt (position 39:5 39:24)
+      (invocation (position 39:5 39:23) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (binary-expr (position 39:16 39:22) ==
+          (simple-var-ref (position 39:16 39:17) r (position 39:16 39:17))
+          (simple-var-ref (position 39:21 39:22) A (position 39:21 39:22))))))
   )
 )

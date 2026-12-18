@@ -1,219 +1,219 @@
 (guardFalse
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 86:11 86:12) v (position 86:11 86:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (binary-expr >
-      (simple-var-ref v)
-      (literal 5))
-    (expression-stmt
-      (invocation io println (
-        (literal big))))
+    (binary-expr (position 87:14 87:19) >
+      (simple-var-ref (position 87:14 87:15) v (position 87:14 87:15))
+      (literal (position 87:18 87:19) 5))
+    (expression-stmt (position 88:13 88:31)
+      (invocation (position 88:13 88:30) io (position 88:13 88:15) println (position 88:16 88:23) (
+        (literal (position 88:24 88:29) big))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 91:13 91:33)
+      (invocation (position 91:13 91:32) io (position 91:13 91:15) println (position 91:16 91:23) (
+        (literal (position 91:24 91:31) other))))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation multiBlock (
-        (literal 5))))
-    (expression-stmt
-      (invocation multiPattern (
-        (literal 2))))
-    (expression-stmt
-      (invocation multiPattern (
-        (literal 3))))
-    (expression-stmt
-      (invocation multiPattern (
-        (literal 9))))
-    (expression-stmt
-      (invocation nonVarRef ()))
-    (expression-stmt
-      (invocation otherVar (
-        (literal 1)
-        (literal 3))))
-    (expression-stmt
-      (invocation otherVar (
-        (literal 1)
-        (literal x))))
-    (expression-stmt
-      (invocation guardFalse (
-        (literal 1))))
-    (expression-stmt
-      (invocation orGuard (
-        (literal a))))
-    (expression-stmt
-      (invocation seq (
-        (literal 1))))
-    (expression-stmt
-      (invocation seq (
-        (literal 2))))
+    (expression-stmt (position 21:5 21:19)
+      (invocation (position 21:5 21:18) multiBlock (position 21:5 21:15) (
+        (literal (position 21:16 21:17) 5))))
+    (expression-stmt (position 22:5 22:21)
+      (invocation (position 22:5 22:20) multiPattern (position 22:5 22:17) (
+        (literal (position 22:18 22:19) 2))))
+    (expression-stmt (position 23:5 23:21)
+      (invocation (position 23:5 23:20) multiPattern (position 23:5 23:17) (
+        (literal (position 23:18 23:19) 3))))
+    (expression-stmt (position 24:5 24:21)
+      (invocation (position 24:5 24:20) multiPattern (position 24:5 24:17) (
+        (literal (position 24:18 24:19) 9))))
+    (expression-stmt (position 25:5 25:17)
+      (invocation (position 25:5 25:16) nonVarRef (position 25:5 25:14) ()))
+    (expression-stmt (position 26:5 26:20)
+      (invocation (position 26:5 26:19) otherVar (position 26:5 26:13) (
+        (literal (position 26:14 26:15) 1)
+        (literal (position 26:17 26:18) 3))))
+    (expression-stmt (position 27:5 27:22)
+      (invocation (position 27:5 27:21) otherVar (position 27:5 27:13) (
+        (literal (position 27:14 27:15) 1)
+        (literal (position 27:17 27:20) x))))
+    (expression-stmt (position 28:5 28:19)
+      (invocation (position 28:5 28:18) guardFalse (position 28:5 28:15) (
+        (literal (position 28:16 28:17) 1))))
+    (expression-stmt (position 29:5 29:18)
+      (invocation (position 29:5 29:17) orGuard (position 29:5 29:12) (
+        (literal (position 29:13 29:16) a))))
+    (expression-stmt (position 30:5 30:12)
+      (invocation (position 30:5 30:11) seq (position 30:5 30:8) (
+        (literal (position 30:9 30:10) 1))))
+    (expression-stmt (position 33:5 33:12)
+      (invocation (position 33:5 33:11) seq (position 33:5 33:8) (
+        (literal (position 33:9 33:10) 2))))
   )
 )
 (multiBlock
   (bb0 () (bb2 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 38:11 38:12) v (position 38:11 38:12))
   )
   (bb1 (bb2 bb0) ())
   (bb2 (bb0) (bb1)
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type int))
-      (binary-expr >
-        (simple-var-ref v)
-        (literal 0)))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref v)
-          (literal 1)))))
+    (binary-expr (position 39:14 39:31) &&
+      (type-test-expr is (position 39:14 39:22)
+        (simple-var-ref (position 39:14 39:15) v (position 39:14 39:15))
+        (value-type (position 39:19 39:22) int))
+      (binary-expr (position 39:26 39:31) >
+        (simple-var-ref (position 39:26 39:27) v (position 39:26 39:27))
+        (literal (position 39:30 39:31) 0)))
+    (expression-stmt (position 40:13 40:31)
+      (invocation (position 40:13 40:30) io (position 40:13 40:15) println (position 40:16 40:23) (
+        (binary-expr (position 40:24 40:29) +
+          (simple-var-ref (position 40:24 40:25) v (position 40:24 40:25))
+          (literal (position 40:28 40:29) 1)))))
   )
 )
 (multiPattern
   (bb0 () (bb2 bb3 bb4)
-    (simple-var-ref v)
+    (simple-var-ref (position 46:11 46:12) v (position 46:11 46:12))
   )
   (bb1 (bb2 bb3 bb4) ())
   (bb2 (bb0) (bb1)
-    (binary-expr &&
-      (type-test-expr is
-        (simple-var-ref v)
-        (value-type int))
-      (binary-expr ==
-        (binary-expr *
-          (simple-var-ref v)
-          (literal 2))
-        (literal 4)))
-    (expression-stmt
-      (invocation io println (
-        (literal two))))
+    (binary-expr (position 47:20 47:42) &&
+      (type-test-expr is (position 47:20 47:28)
+        (simple-var-ref (position 47:20 47:21) v (position 47:20 47:21))
+        (value-type (position 47:25 47:28) int))
+      (binary-expr (position 47:32 47:42) ==
+        (binary-expr (position 47:32 47:37) *
+          (simple-var-ref (position 47:32 47:33) v (position 47:32 47:33))
+          (literal (position 47:36 47:37) 2))
+        (literal (position 47:41 47:42) 4)))
+    (expression-stmt (position 48:13 48:31)
+      (invocation (position 48:13 48:30) io (position 48:13 48:15) println (position 48:16 48:23) (
+        (literal (position 48:24 48:29) two))))
   )
   (bb3 (bb0) (bb1)
-    (binary-expr ==
-      (binary-expr +
-        (simple-var-ref v)
-        (literal 1))
-      (literal 4))
-    (expression-stmt
-      (invocation io println (
-        (literal three))))
+    (binary-expr (position 50:14 50:24) ==
+      (binary-expr (position 50:14 50:19) +
+        (simple-var-ref (position 50:14 50:15) v (position 50:14 50:15))
+        (literal (position 50:18 50:19) 1))
+      (literal (position 50:23 50:24) 4))
+    (expression-stmt (position 51:13 51:33)
+      (invocation (position 51:13 51:32) io (position 51:13 51:15) println (position 51:16 51:23) (
+        (literal (position 51:24 51:31) three))))
   )
   (bb4 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 54:13 54:33)
+      (invocation (position 54:13 54:32) io (position 54:13 54:15) println (position 54:16 54:23) (
+        (literal (position 54:24 54:31) other))))
   )
 )
 (nonVarRef
   (bb0 () (bb2 bb3)
-    (invocation val ())
+    (invocation (position 64:11 64:16) val (position 64:11 64:14) ())
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (literal true)
-    (expression-stmt
-      (invocation io println (
-        (literal four))))
+    (literal (position 65:14 65:18) true)
+    (expression-stmt (position 66:13 66:32)
+      (invocation (position 66:13 66:31) io (position 66:13 66:15) println (position 66:16 66:23) (
+        (literal (position 66:24 66:30) four))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 69:13 69:33)
+      (invocation (position 69:13 69:32) io (position 69:13 69:15) println (position 69:16 69:23) (
+        (literal (position 69:24 69:31) other))))
   )
 )
 (orGuard
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 97:11 97:12) v (position 97:11 97:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (binary-expr ||
-      (binary-expr ==
-        (invocation lang.string length (
-          (simple-var-ref v)))
-        (literal 0))
-      (binary-expr ==
-        (simple-var-ref v)
-        (literal a)))
-    (expression-stmt
-      (invocation io println (
-        (literal a))))
+    (binary-expr (position 98:16 98:43) ||
+      (binary-expr (position 98:16 98:31) ==
+        (invocation (position 98:16 98:26) lang.string (position 98:16 98:26) length (position 98:18 98:24) (
+          (simple-var-ref (position 98:16 98:17) v (position 98:16 98:17))))
+        (literal (position 98:30 98:31) 0))
+      (binary-expr (position 98:35 98:43) ==
+        (simple-var-ref (position 98:35 98:36) v (position 98:35 98:36))
+        (literal (position 98:40 98:43) a)))
+    (expression-stmt (position 99:13 99:29)
+      (invocation (position 99:13 99:28) io (position 99:13 99:15) println (position 99:16 99:23) (
+        (literal (position 99:24 99:27) a))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 102:13 102:33)
+      (invocation (position 102:13 102:32) io (position 102:13 102:15) println (position 102:16 102:23) (
+        (literal (position 102:24 102:31) other))))
   )
 )
 (otherVar
   (bb0 () (bb2 bb3)
-    (simple-var-ref v)
+    (simple-var-ref (position 75:11 75:12) v (position 75:11 75:12))
   )
   (bb1 (bb2 bb3) ())
   (bb2 (bb0) (bb1)
-    (type-test-expr is
-      (simple-var-ref w)
-      (value-type int))
-    (expression-stmt
-      (invocation io println (
-        (binary-expr +
-          (simple-var-ref w)
-          (simple-var-ref v)))))
+    (type-test-expr is (position 76:14 76:22)
+      (simple-var-ref (position 76:14 76:15) w (position 76:14 76:15))
+      (value-type (position 76:19 76:22) int))
+    (expression-stmt (position 77:13 77:31)
+      (invocation (position 77:13 77:30) io (position 77:13 77:15) println (position 77:16 77:23) (
+        (binary-expr (position 77:24 77:29) +
+          (simple-var-ref (position 77:24 77:25) w (position 77:24 77:25))
+          (simple-var-ref (position 77:28 77:29) v (position 77:28 77:29))))))
   )
   (bb3 (bb0) (bb1)
-    (expression-stmt
-      (invocation io println (
-        (literal other))))
+    (expression-stmt (position 80:13 80:33)
+      (invocation (position 80:13 80:32) io (position 80:13 80:15) println (position 80:16 80:23) (
+        (literal (position 80:24 80:31) other))))
   )
 )
 (seq
   (bb0 () (bb2 bb3 bb4 bb1)
-    (simple-var-ref v)
+    (simple-var-ref (position 108:11 108:12) v (position 108:11 108:12))
   )
   (bb1 (bb2 bb3 bb4 bb0) ())
   (bb2 (bb0) (bb1)
-    (invocation trace (
-      (literal g1)
-      (literal false)))
-    (expression-stmt
-      (invocation io println (
-        (literal c1))))
+    (invocation (position 109:14 109:32) trace (position 109:14 109:19) (
+      (literal (position 109:20 109:24) g1)
+      (literal (position 109:26 109:31) false)))
+    (expression-stmt (position 110:13 110:30)
+      (invocation (position 110:13 110:29) io (position 110:13 110:15) println (position 110:16 110:23) (
+        (literal (position 110:24 110:28) c1))))
   )
   (bb3 (bb0) (bb1)
-    (invocation trace (
-      (literal g2)
-      (literal true)))
-    (expression-stmt
-      (invocation io println (
-        (literal c2))))
+    (invocation (position 112:14 112:31) trace (position 112:14 112:19) (
+      (literal (position 112:20 112:24) g2)
+      (literal (position 112:26 112:30) true)))
+    (expression-stmt (position 113:13 113:30)
+      (invocation (position 113:13 113:29) io (position 113:13 113:15) println (position 113:16 113:23) (
+        (literal (position 113:24 113:28) c2))))
   )
   (bb4 (bb0) (bb1)
-    (invocation trace (
-      (literal g3)
-      (literal true)))
-    (expression-stmt
-      (invocation io println (
-        (literal c3))))
+    (invocation (position 115:14 115:31) trace (position 115:14 115:19) (
+      (literal (position 115:20 115:24) g3)
+      (literal (position 115:26 115:30) true)))
+    (expression-stmt (position 116:13 116:30)
+      (invocation (position 116:13 116:29) io (position 116:13 116:15) println (position 116:16 116:23) (
+        (literal (position 116:24 116:28) c3))))
   )
 )
 (trace
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref s))))
-    (return
-      (simple-var-ref b))
+    (expression-stmt (position 122:5 122:19)
+      (invocation (position 122:5 122:18) io (position 122:5 122:7) println (position 122:8 122:15) (
+        (simple-var-ref (position 122:16 122:17) s (position 122:16 122:17)))))
+    (return (position 123:5 123:14)
+      (simple-var-ref (position 123:12 123:13) b (position 123:12 123:13)))
   )
 )
 (val
   (bb0 () ()
-    (return
-      (literal 4))
+    (return (position 60:5 60:14)
+      (literal (position 60:12 60:13) 4))
   )
 )

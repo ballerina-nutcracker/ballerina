@@ -1,29 +1,29 @@
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref A))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref B))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref C))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref C)
-          (value-type readonly)))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref D))))
-    (expression-stmt
-      (invocation io println (
-        (invocation lang.map hasKey (
-          (simple-var-ref D)
-          (literal s))))))
-    (expression-stmt
-      (invocation io println (
-        (simple-var-ref E))))
+    (expression-stmt (position 48:5 48:19)
+      (invocation (position 48:5 48:18) io (position 48:5 48:7) println (position 48:8 48:15) (
+        (simple-var-ref (position 48:16 48:17) A (position 48:16 48:17)))))
+    (expression-stmt (position 49:5 49:19)
+      (invocation (position 49:5 49:18) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (simple-var-ref (position 49:16 49:17) B (position 49:16 49:17)))))
+    (expression-stmt (position 50:5 50:19)
+      (invocation (position 50:5 50:18) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (simple-var-ref (position 50:16 50:17) C (position 50:16 50:17)))))
+    (expression-stmt (position 51:5 51:31)
+      (invocation (position 51:5 51:30) io (position 51:5 51:7) println (position 51:8 51:15) (
+        (type-test-expr is (position 51:16 51:29)
+          (simple-var-ref (position 51:16 51:17) C (position 51:16 51:17))
+          (value-type (position 51:21 51:29) readonly)))))
+    (expression-stmt (position 52:5 52:19)
+      (invocation (position 52:5 52:18) io (position 52:5 52:7) println (position 52:8 52:15) (
+        (simple-var-ref (position 52:16 52:17) D (position 52:16 52:17)))))
+    (expression-stmt (position 53:5 53:31)
+      (invocation (position 53:5 53:30) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (invocation (position 53:16 53:29) lang.map (position 53:16 53:29) hasKey (position 53:18 53:24) (
+          (simple-var-ref (position 53:16 53:17) D (position 53:16 53:17))
+          (literal (position 53:25 53:28) s))))))
+    (expression-stmt (position 54:5 54:19)
+      (invocation (position 54:5 54:18) io (position 54:5 54:7) println (position 54:8 54:15) (
+        (simple-var-ref (position 54:16 54:17) E (position 54:16 54:17)))))
   )
 )

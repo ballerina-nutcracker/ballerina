@@ -1,28 +1,30 @@
-(package
-  (import-package ballerina io (as io))
-  (class-definition public Box
-    (function init () ()
-      (block-function-body))
-    (function dup () (
-      (user-defined-type Box))
-      (block-function-body
-        (return
-          (simple-var-ref self)))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable b (type
-          (user-defined-type Box)) (expr
-          (new ()))))
-      (var-def
-        (variable b2 (type
-          (user-defined-type Box)) (expr
-          (invocation dup expr:
-            (simple-var-ref b) ()))))
-      (assignment
-        (wildcard-binding-pattern)
-        (simple-var-ref b2))
-      (expression-stmt
-        (invocation io println (
-          (literal ok)))))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 23:2) public Box (position 19:14 19:17)
+    (function (position 19:1 23:2) init (position <built-in>) () ()
+      (block-function-body (position 19:1 23:2)))
+    (function (position 20:5 22:6) dup (position 20:30 20:33) () (
+      (return-type-desc (position 20:44 20:47)
+        (user-defined-type (position 20:44 20:47) Box (position 20:44 20:47))))
+      (block-function-body (position 20:48 22:6)
+        (return (position 21:9 21:21)
+          (simple-var-ref (position 21:16 21:20) self (position 21:16 21:20))))))
+  (function (position 25:1 30:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 30:2)
+      (var-def (position 26:5 26:17)
+        (variable (position 26:5 26:17) b (position 26:9 26:10) (type
+          (user-defined-type (position 26:5 26:8) Box (position 26:5 26:8))) (expr
+          (new (position 26:13 26:16) ()))))
+      (var-def (position 27:5 27:22)
+        (variable (position 27:5 27:22) b2 (position 27:9 27:11) (type
+          (user-defined-type (position 27:5 27:8) Box (position 27:5 27:8))) (expr
+          (invocation (position 27:14 27:21) dup (position 27:16 27:19) expr:
+            (simple-var-ref (position 27:14 27:15) b (position 27:14 27:15)) ()))))
+      (assignment (position 28:5 28:12)
+        (wildcard-binding-pattern (position 28:5 28:6))
+        (simple-var-ref (position 28:9 28:11) b2 (position 28:9 28:11)))
+      (expression-stmt (position 29:5 29:22)
+        (invocation (position 29:5 29:21) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (literal (position 29:16 29:20) ok)))))))

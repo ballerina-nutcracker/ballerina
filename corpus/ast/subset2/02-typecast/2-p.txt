@@ -1,35 +1,37 @@
-(compilation-unit
+(compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (import-package ballerina io (as io))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable n (type
-          (value-type int)) (expr
-          (type-conversion-expr
-            (invocation ifElse (
-              (literal true)
-              (literal true)
-              (literal 17)))
-            (value-type int)))))
-      (expression-stmt
-        (invocation io println (
-          (simple-var-ref n))))))
-  (function ifElse (
-    (variable t (type
-      (value-type boolean)))
-    (variable b (type
-      (value-type boolean)))
-    (variable n (type
-      (value-type int)))) (
-    (value-type any))
-    (block-function-body
-      (if
-        (simple-var-ref t)
-        (block-stmt
-          (return
-            (simple-var-ref b))) (
-        (block-stmt
-          (return
-            (simple-var-ref n))))))))
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:41)
+        (variable (position 21:5 21:41) n (position 21:9 21:10) (type
+          (value-type (position 21:5 21:8) int)) (expr
+          (type-conversion-expr (position 21:13 21:40)
+            (invocation (position 21:18 21:40) ifElse (position 21:18 21:24) (
+              (literal (position 21:25 21:29) true)
+              (literal (position 21:31 21:35) true)
+              (literal (position 21:37 21:39) 17)))
+            (value-type (position 21:14 21:17) int)))))
+      (expression-stmt (position 22:5 22:19)
+        (invocation (position 22:5 22:18) io (position 22:5 22:7) println (position 22:8 22:15) (
+          (simple-var-ref (position 22:16 22:17) n (position 22:16 22:17)))))))
+  (function (position 25:1 32:2) ifElse (position 25:10 25:16) (
+    (variable (position 25:17 25:26) t (position 25:25 25:26) (type
+      (value-type (position 25:17 25:24) boolean)))
+    (variable (position 25:28 25:37) b (position 25:36 25:37) (type
+      (value-type (position 25:28 25:35) boolean)))
+    (variable (position 25:39 25:44) n (position 25:43 25:44) (type
+      (value-type (position 25:39 25:42) int)))) (
+    (return-type-desc (position 25:54 25:57)
+      (value-type (position 25:54 25:57) any)))
+    (block-function-body (position 25:58 32:2)
+      (if (position 26:5 31:6)
+        (simple-var-ref (position 26:8 26:9) t (position 26:8 26:9))
+        (block-stmt (position 26:10 28:6)
+          (return (position 27:9 27:18)
+            (simple-var-ref (position 27:16 27:17) b (position 27:16 27:17)))) (
+        (block-stmt (position 29:10 31:6)
+          (return (position 30:9 30:19)
+            (simple-var-ref (position 30:17 30:18) n (position 30:17 30:18)))))))))

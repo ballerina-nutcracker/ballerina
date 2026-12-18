@@ -130,7 +130,7 @@ func testDesugar(t *testing.T, testCase test_util.TestCase) {
 	}
 
 	// Serialize AST after desugaring
-	prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback}
+	prettyPrinter := ast.PrettyPrinter{Fallback: desugar.PrettyPrintFallback, DiagnosticEnv: cx.DiagnosticEnv()}
 	actualAST := prettyPrinter.Print(result.Package)
 
 	// If update flag is set, update expected file

@@ -1,19 +1,19 @@
 (first
   (bb0 () ()
-    (assignment
-      (wildcard-binding-pattern)
-      (simple-var-ref rest))
-    (return
-      (simple-var-ref self))
+    (assignment (position 24:5 24:14)
+      (wildcard-binding-pattern (position 24:5 24:6))
+      (simple-var-ref (position 24:9 24:13) rest (position 24:9 24:13)))
+    (return (position 25:5 25:17)
+      (simple-var-ref (position 25:12 25:16) self (position 25:12 25:16)))
   )
 )
 (main
   (bb0 () ()
-    (expression-stmt
-      (invocation io println (
-        (invocation first (
-          (literal 1)
-          (literal 2)
-          (literal 3))))))
+    (expression-stmt (position 20:5 20:32)
+      (invocation (position 20:5 20:31) io (position 20:5 20:7) println (position 20:8 20:15) (
+        (invocation (position 20:16 20:30) first (position 20:16 20:21) (
+          (literal (position 20:22 20:23) 1)
+          (literal (position 20:25 20:26) 2)
+          (literal (position 20:28 20:29) 3))))))
   )
 )

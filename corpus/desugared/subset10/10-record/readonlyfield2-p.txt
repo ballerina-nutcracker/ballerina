@@ -1,42 +1,45 @@
-(package
-  (import-package ballerina io (as io))
-  (type-definition MR
-    (record-type
-      (field value readonly
-        (value-type int))
-      (field otherValue
-        (value-type int))))
-  (function main () (
-    (value-type null))
-    (block-function-body
-      (var-def
-        (variable mr (type
-          (user-defined-type MR)) (expr
-          (mapping-constructor-expr
-            (key-value
-              (literal value)
-              (literal 5))
-            (key-value
-              (literal otherValue)
-              (literal 5))))))
-      (var-def
-        (variable m (type
-          (constrained-type
-            (builtin-ref-type map)
-            (value-type int))) (expr
-          (simple-var-ref mr))))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal otherValue))
-        (literal 10))
-      (expression-stmt
-        (invocation io println (
-          (index-based-access
-            (simple-var-ref m)
-            (literal otherValue)))))
-      (assignment
-        (index-based-access
-          (simple-var-ref m)
-          (literal value))
-        (literal 10)))))
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) MR (position 19:6 19:8)
+    (record-type (position 19:9 22:3)
+      (field (position 20:5 20:24) value readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:20) otherValue
+        (value-type (position 21:5 21:8) int))))
+  (function (position 24:1 30:2) main (position 24:17 24:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 24:24 30:2)
+      (var-def (position 25:5 25:39)
+        (variable (position 25:5 25:39) mr (position 25:8 25:10) (type
+          (user-defined-type (position 25:5 25:7) MR (position 25:5 25:7))) (expr
+          (mapping-constructor-expr (position 25:13 25:38)
+            (key-value (position 25:14 25:22)
+              (key (position 25:14 25:19)
+                (literal (position 25:14 25:19) value))
+              (literal (position 25:21 25:22) 5))
+            (key-value (position 25:24 25:37)
+              (key (position 25:24 25:34)
+                (literal (position 25:24 25:34) otherValue))
+              (literal (position 25:36 25:37) 5))))))
+      (var-def (position 26:5 26:21)
+        (variable (position 26:5 26:21) m (position 26:14 26:15) (type
+          (constrained-type (position 26:5 26:13)
+            (builtin-ref-type (position 26:5 26:13) map)
+            (value-type (position 26:9 26:12) int))) (expr
+          (simple-var-ref (position 26:18 26:20) mr (position 26:18 26:20)))))
+      (assignment (position 27:5 27:26)
+        (index-based-access (position 27:5 27:20)
+          (simple-var-ref (position 27:5 27:6) m (position 27:5 27:6))
+          (literal (position 27:7 27:19) otherValue))
+        (literal (position 27:23 27:25) 10))
+      (expression-stmt (position 28:5 28:33)
+        (invocation (position 28:5 28:32) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (index-based-access (position 28:16 28:31)
+            (simple-var-ref (position 28:16 28:17) m (position 28:16 28:17))
+            (literal (position 28:18 28:30) otherValue)))))
+      (assignment (position 29:5 29:21)
+        (index-based-access (position 29:5 29:15)
+          (simple-var-ref (position 29:5 29:6) m (position 29:5 29:6))
+          (literal (position 29:7 29:14) value))
+        (literal (position 29:18 29:20) 10)))))

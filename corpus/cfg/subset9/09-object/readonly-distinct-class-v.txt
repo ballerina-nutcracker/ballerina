@@ -1,53 +1,53 @@
 (Employee
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 33:9 33:26)
+        (field-based-access (position 33:9 33:18) name (position 33:14 33:18)
+          (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
+        (simple-var-ref (position 33:21 33:25) name (position 33:21 33:25)))
     )
   )
 )
 (Person
   (init
     (bb0 () ()
-      (assignment
-        (field-based-access name
-          (simple-var-ref self))
-        (simple-var-ref name))
+      (assignment (position 23:9 23:26)
+        (field-based-access (position 23:9 23:18) name (position 23:14 23:18)
+          (simple-var-ref (position 23:9 23:13) self (position 23:9 23:13)))
+        (simple-var-ref (position 23:21 23:25) name (position 23:21 23:25)))
     )
   )
 )
 (main
   (bb0 () ()
-    (var-def
-      (variable person (type
-        (user-defined-type Person)) (expr
-        (new (
-          (literal John Smith))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref person)
-          (user-defined-type Employee)))))
-    (var-def
-      (variable employee (type
-        (user-defined-type Employee)) (expr
-        (new (
-          (literal Alice Johnson))))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref employee)
-          (user-defined-type Person)))))
-    (var-def
-      (variable employeeAsPerson (type
-        (user-defined-type Person)) (expr
-        (simple-var-ref employee))))
-    (expression-stmt
-      (invocation io println (
-        (type-test-expr is
-          (simple-var-ref employeeAsPerson)
-          (user-defined-type Employee)))))
+    (var-def (position 38:5 38:40)
+      (variable (position 38:5 38:40) person (position 38:12 38:18) (type
+        (user-defined-type (position 38:5 38:11) Person (position 38:5 38:11))) (expr
+        (new (position 38:21 38:39) (
+          (literal (position 38:26 38:38) John Smith))))))
+    (expression-stmt (position 39:5 39:36)
+      (invocation (position 39:5 39:35) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (type-test-expr is (position 39:16 39:34)
+          (simple-var-ref (position 39:16 39:22) person (position 39:16 39:22))
+          (user-defined-type (position 39:26 39:34) Employee (position 39:26 39:34))))))
+    (var-def (position 41:5 41:47)
+      (variable (position 41:5 41:47) employee (position 41:14 41:22) (type
+        (user-defined-type (position 41:5 41:13) Employee (position 41:5 41:13))) (expr
+        (new (position 41:25 41:46) (
+          (literal (position 41:30 41:45) Alice Johnson))))))
+    (expression-stmt (position 42:5 42:36)
+      (invocation (position 42:5 42:35) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (type-test-expr is (position 42:16 42:34)
+          (simple-var-ref (position 42:16 42:24) employee (position 42:16 42:24))
+          (user-defined-type (position 42:28 42:34) Person (position 42:28 42:34))))))
+    (var-def (position 44:5 44:40)
+      (variable (position 44:5 44:40) employeeAsPerson (position 44:12 44:28) (type
+        (user-defined-type (position 44:5 44:11) Person (position 44:5 44:11))) (expr
+        (simple-var-ref (position 44:31 44:39) employee (position 44:31 44:39)))))
+    (expression-stmt (position 45:5 45:46)
+      (invocation (position 45:5 45:45) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (type-test-expr is (position 45:16 45:44)
+          (simple-var-ref (position 45:16 45:32) employeeAsPerson (position 45:16 45:32))
+          (user-defined-type (position 45:36 45:44) Employee (position 45:36 45:44))))))
   )
 )
