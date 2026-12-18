@@ -3,11 +3,11 @@
 error[SEMANTIC_ERROR]: Unknown symbol: '_
   --> quoted-wildcard-identifier-e.bal:18:13
    |
-18 |     int z = '_; // @error
+18 |     int z = '_; // @error // @warn
    |             ^^
 
-error[SEMANTIC_ERROR]: unused variable 'z'
+warning[WARNING]: unused variable 'z'
   --> quoted-wildcard-identifier-e.bal:18:5
    |
-18 |     int z = '_; // @error
+18 |     int z = '_; // @error // @warn
    |     ^^^^^^^^^^^
