@@ -121,7 +121,7 @@ func execNewObject(ctx *extern.Context, newObject *bir.NewObject, frame *Frame) 
 	tmpl := ctx.Env.Registry.(*modules.Registry).GetClassTemplate(newObject.ClassDefRef)
 	fieldValues := make(map[string]values.BalValue, tmpl.FieldCount)
 	objType := newObject.GetLhsOperand().VariableDcl.GetType()
-	obj := values.NewObject(objType, fieldValues, tmpl.MethodKeys, tmpl.RTable, tmpl.Annotations, tmpl.IsReadonly)
+	obj := values.NewObject(objType, fieldValues, tmpl.MethodKeys, tmpl.FinalFields, tmpl.RTable, tmpl.Annotations, tmpl.IsReadonly)
 	setOperandValue(ctx, newObject.GetLhsOperand(), frame, obj)
 }
 
@@ -193,6 +193,20 @@ func execMapLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
 }
 
 func execObjectStore(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
+	obj := getOperandValue(ctx, access.LhsOp, frame).(*values.Object)
+	field := getOperandValue(ctx, access.KeyOp, frame).(string)
+	value := getOperandValue(ctx, access.RhsOp, frame)
+	if obj.IsReadonly() && !isInitializingStore(obj, access.LhsOp.Address, frame) {
+		panic(values.NewError(semtypes.Error, "inherent type violation: cannot mutate readonly value", nil, "", nil))
+	}
+	if obj.IsFinal(field) {
+		message := fmt.Sprintf("cannot update 'final' object field '%s'", field)
+		panic(values.NewError(semtypes.Error, message, nil, "", nil))
+	}
+	obj.Put(field, value)
+}
+
+func execObjectUnsafeStore(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
 	obj := getOperandValue(ctx, access.LhsOp, frame).(*values.Object)
 	field := getOperandValue(ctx, access.KeyOp, frame).(string)
 	value := getOperandValue(ctx, access.RhsOp, frame)
