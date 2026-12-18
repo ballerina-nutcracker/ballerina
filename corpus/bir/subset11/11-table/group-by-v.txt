@@ -1,0 +1,260 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad a
+    %2 = ConstantLoad 1
+    %3 = newMap {| a: int, never... |}{%1=%2}
+    %4 = newGenericTable table<{| a: int, never... |}> key(a) [%3]
+    keyed = %4;
+    %6 = ConstantLoad t
+    %7 = ConstantLoad a
+    %8 = ConstantLoad 1
+    %9 = newMap {| a: int, never... |}{%7=%8}
+    %10 = newGenericTable table<{| a: int, never... |}> key() [%9]
+    %11 = ConstantLoad n
+    %12 = ConstantLoad 1
+    %13 = newMap {| n: int, t: table<{| a: int, never... |}>, never... |}{%6=%10, %11=%12}
+    %14 = ConstantLoad t
+    %15 = ConstantLoad a
+    %16 = ConstantLoad 2
+    %17 = newMap {| a: int, never... |}{%15=%16}
+    %18 = newGenericTable table<{| a: int, never... |}> key() [%17]
+    %19 = ConstantLoad n
+    %20 = ConstantLoad 2
+    %21 = newMap {| n: int, t: table<{| a: int, never... |}>, never... |}{%14=%18, %19=%20}
+    %22 = ConstantLoad t
+    %23 = ConstantLoad a
+    %24 = ConstantLoad 1
+    %25 = newMap {| a: int, never... |}{%23=%24}
+    %26 = newGenericTable table<{| a: int, never... |}> key() [%25]
+    %27 = ConstantLoad n
+    %28 = ConstantLoad 3
+    %29 = newMap {| n: int, t: table<{| a: int, never... |}>, never... |}{%22=%26, %27=%28}
+    %30 = ConstantLoad t
+    %31 = ConstantLoad n
+    %32 = ConstantLoad 4
+    %33 = newMap {| n: int, t: table<{| a: int, never... |}>, never... |}{%30=keyed, %31=%32}
+    %34 = ConstantLoad 4
+    %35 = newArray [{| n: int, t: table<{| a: int, never... |}>, never... |}...][%34]{%13, %21, %29, %33}
+    es = %35;
+    %37 = ConstantLoad 0
+    %38 = newArray list[%37]{}
+    $desugar$0 = %38;
+    %40 = ConstantLoad 0
+    %41 = newArray list[%40]{}
+    $desugar$1 = %41;
+    $desugar$2 = es;
+    %45 = length($desugar$2) -> bb1;
+  }
+  bb1 {
+    $desugar$3 = %45;
+    %47 = ConstantLoad 0
+    $desugar$4 = %47;
+    GOTO bb2;
+  }
+  bb2 {
+    %50 = $desugar$4;
+    %51 = $desugar$3;
+    %49 = < %50 %51;
+    %49 ? bb3 : bb4;
+  }
+  bb3 {
+    PushScopeFrame 8
+    %0 = (1, $desugar$2)[(1, $desugar$4)];
+    (1, e) = %0;
+    %1 = ConstantLoad 1
+    %2 = newArray list[%1]{(1, e)}
+    %3 = push((1, $desugar$1),%2) -> bb5;
+  }
+  bb4 {
+    %52 = length($desugar$1) -> bb6;
+  }
+  bb5 {
+    %5 = (1, $desugar$4);
+    %6 = ConstantLoad 1
+    %7 = %6;
+    %4 = + %5 %7;
+    (1, $desugar$4) = %4;
+    PopScopeFrame
+    GOTO bb2;
+  }
+  bb6 {
+    $desugar$5 = %52;
+    %54 = ConstantLoad 0
+    $desugar$6 = %54;
+    GOTO bb7;
+  }
+  bb7 {
+    %59 = $desugar$6;
+    %60 = $desugar$5;
+    %58 = < %59 %60;
+    %58 ? bb8 : bb9;
+  }
+  bb8 {
+    PushScopeFrame 15
+    %0 = (1, $desugar$1)[(1, $desugar$6)];
+    $desugar$7 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$7[%3];
+    (1, e) = %2;
+    %5 = ConstantLoad t
+    %4 = (1, e)[%5];
+    (1, t) = %4;
+    %6 = push($desugar$7,(1, t)) -> bb10;
+  }
+  bb9 {
+    %61 = ConstantLoad 0
+    %62 = newArray list[%61]{}
+    $desugar$8 = %62;
+    %64 = ConstantLoad 0
+    %65 = newArray list[%64]{}
+    $desugar$9 = %65;
+    %67 = length($desugar$1) -> bb12;
+  }
+  bb10 {
+    %8 = ConstantLoad n
+    %7 = (1, e)[%8];
+    (1, n) = %7;
+    %9 = (1, n);
+    %10 = push($desugar$7,%9) -> bb11;
+  }
+  bb11 {
+    %12 = (1, $desugar$6);
+    %13 = ConstantLoad 1
+    %14 = %13;
+    %11 = + %12 %14;
+    (1, $desugar$6) = %11;
+    PopScopeFrame
+    GOTO bb7;
+  }
+  bb12 {
+    $desugar$10 = %67;
+    %69 = ConstantLoad 0
+    $desugar$11 = %69;
+    GOTO bb13;
+  }
+  bb13 {
+    %72 = $desugar$11;
+    %73 = $desugar$10;
+    %71 = < %72 %73;
+    %71 ? bb14 : bb15;
+  }
+  bb14 {
+    PushScopeFrame 16
+    %0 = (1, $desugar$1)[(1, $desugar$11)];
+    $desugar$12 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$12[%3];
+    (1, e) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$12[%5];
+    (1, t) = %4;
+    %7 = ConstantLoad 2
+    %6 = $desugar$12[%7];
+    (1, n) = %6;
+    %8 = ConstantLoad 1
+    %9 = newArray list[%8]{(1, t)}
+    %10 = push((1, $desugar$9),%9) -> bb16;
+  }
+  bb15 {
+    %74 = ConstantLoad false
+    %75 = ConstantLoad true
+    %76 = ConstantLoad false
+    %77 = ConstantLoad 3
+    %78 = newArray list[%77]{%74, %75, %76}
+    %79 = queryGroup($desugar$8,$desugar$9,%78) -> bb18;
+  }
+  bb16 {
+    %11 = push((1, $desugar$8),$desugar$12) -> bb17;
+  }
+  bb17 {
+    %13 = (1, $desugar$11);
+    %14 = ConstantLoad 1
+    %15 = %14;
+    %12 = + %13 %15;
+    (1, $desugar$11) = %12;
+    PopScopeFrame
+    GOTO bb13;
+  }
+  bb18 {
+    $desugar$13 = %79;
+    %81 = length($desugar$13) -> bb19;
+  }
+  bb19 {
+    $desugar$14 = %81;
+    %83 = ConstantLoad 0
+    $desugar$15 = %83;
+    GOTO bb20;
+  }
+  bb20 {
+    %86 = $desugar$15;
+    %87 = $desugar$14;
+    %85 = < %86 %87;
+    %85 ? bb21 : bb22;
+  }
+  bb21 {
+    PushScopeFrame 24
+    %0 = (1, $desugar$13)[(1, $desugar$15)];
+    $desugar$16 = %0;
+    %3 = ConstantLoad 0
+    %2 = $desugar$16[%3];
+    (1, e) = %2;
+    %5 = ConstantLoad 1
+    %4 = $desugar$16[%5];
+    (1, t) = %4;
+    %7 = ConstantLoad 2
+    %6 = $desugar$16[%7];
+    (1, n) = %6;
+    %8 = ConstantLoad 0
+    %9 = newArray [int...][%8]{}
+    $desugar$17 = %9;
+    $desugar$18 = (1, n);
+    %12 = length($desugar$18) -> bb23;
+  }
+  bb22 {
+    groups = $desugar$0;
+    %89 = println(groups) -> bb29;
+  }
+  bb23 {
+    $desugar$19 = %12;
+    %14 = ConstantLoad 0
+    $desugar$20 = %14;
+    GOTO bb24;
+  }
+  bb24 {
+    %17 = $desugar$20;
+    %18 = $desugar$19;
+    %16 = < %17 %18;
+    %16 ? bb25 : bb26;
+  }
+  bb25 {
+    PushScopeFrame 7
+    %0 = (1, $desugar$18)[(1, $desugar$20)];
+    %1 = %0;
+    %2 = push((1, $desugar$17),%1) -> bb27;
+  }
+  bb26 {
+    %19 = push((1, $desugar$0),$desugar$17) -> bb28;
+  }
+  bb27 {
+    %4 = (1, $desugar$20);
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %3 = + %4 %6;
+    (1, $desugar$20) = %3;
+    PopScopeFrame
+    GOTO bb24;
+  }
+  bb28 {
+    %21 = (1, $desugar$15);
+    %22 = ConstantLoad 1
+    %23 = %22;
+    %20 = + %21 %23;
+    (1, $desugar$15) = %20;
+    PopScopeFrame
+    GOTO bb20;
+  }
+  bb29 {
+    return;
+  }
+}

@@ -32,7 +32,7 @@ import (
 var migratedLangLibs = []string{
 	"lang.__internal", "lang.int", "lang.boolean", "lang.decimal", "lang.error",
 	"lang.string", "lang.value", "lang.xml", "lang.float", "lang.array",
-	"lang.map", "lang.object",
+	"lang.map", "lang.object", "lang.table",
 }
 
 func seedMigratedLangLibs(implicitImports map[string]model.ExportedSymbolSpace, publicSymbols map[semantics.PackageIdentifier]model.ExportedSymbolSpace) {

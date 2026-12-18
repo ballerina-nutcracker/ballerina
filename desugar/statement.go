@@ -346,6 +346,9 @@ func visitForEach(cx *functionContext, stmt *ast.BLangForeach) desugaredNode[ast
 	if semtypes.IsSubtype(tyCtx, collectionTy, semtypes.Mapping) {
 		return desugarForEachOnMap(cx, stmt.Collection, stmt.VariableDef, &stmt.Body, stmt.Scope())
 	}
+	if semtypes.IsSubtype(tyCtx, collectionTy, semtypes.Table) {
+		return desugarForEachOnTable(cx, stmt.Collection, stmt.VariableDef, &stmt.Body, stmt.Scope())
+	}
 	return desugarForEachOnIterable(cx, stmt.Collection, stmt.VariableDef, &stmt.Body, stmt.Scope())
 }
 
@@ -655,6 +658,61 @@ func createKeysInvocation(cx *functionContext, collection ast.BLangExpression) *
 	inv.ArgExprs = []ast.BLangExpression{collection}
 	inv.SetSymbol(symbolRef)
 	inv.Ty = returnType
+	return inv
+}
+
+// desugarForEachOnTable iterates over the members of a table in order (spec 5.4.3), by index over
+// lang.table:toArray(collection). The members are the table's own rows, so updating a row in the body updates the
+// table.
+func desugarForEachOnTable(cx *functionContext, collection ast.BLangActionOrExpression, loopVarDef *ast.BLangVariableDef, body *ast.BLangBlockStmt, foreachScope model.Scope) desugaredNode[ast.StatementNode] {
+	basePos := collection.GetPosition()
+	tableTy := collection.Type()
+
+	// The collection may be an action, which cannot be an argument, so evaluate it into a temp variable first.
+	tableName, tableSymbol := cx.addDesugardSymbol(tableTy, model.SymbolKindVariable, basePos)
+	tableVar := &ast.BLangVariable{Name: newIdentifier(tableName)}
+	tableVar.SetInitialExpression(walkExpression(cx, collection))
+	tableVar.SetSymbol(tableSymbol)
+	tableVarDef := &ast.BLangVariableDef{Var: tableVar}
+	setPositionIfMissing(tableVarDef, basePos)
+
+	tableVarRef := &ast.BLangVarRef{VariableName: newIdentifier(tableName)}
+	tableVarRef.SetSymbol(tableSymbol)
+	tableVarRef.Ty = tableTy
+
+	ld := semtypes.NewListDefinition()
+	membersTy := ld.Define(cx.typeEnv(), nil, semtypes.ListRest(semtypes.TableRowType(cx.typeCtx(), tableTy)))
+	members := createTableToArrayInvocation(cx, tableVarRef, membersTy, basePos)
+
+	result := desugarForEachByIndex(cx, "array", members, loopVarDef, body, foreachScope)
+	result.initStmts = append([]ast.StatementNode{tableVarDef}, result.initStmts...)
+	return result
+}
+
+// createTableToArrayInvocation builds `lang.table:toArray(<tableExpr>)`, typed membersTy.
+func createTableToArrayInvocation(cx *functionContext, tableExpr ast.BLangExpression, membersTy semtypes.SemType, pos diagnostics.Location) *ast.BLangInvocation {
+	const pkgName = "lang.table"
+	space, ok := cx.getImportedSymbolSpace(pkgName)
+	if !ok {
+		cx.internalError(pkgName+" symbol space not found", pos)
+		return nil
+	}
+	symbolRef, ok := space.GetSymbol("toArray")
+	if !ok {
+		cx.internalError(pkgName+":toArray symbol not found", pos)
+		return nil
+	}
+	cx.addImplicitImport(pkgName, ast.BLangImportPackage{
+		OrgName:      newIdentifier("ballerina"),
+		PkgNameComps: []ast.BLangIdentifier{{Value: "lang"}, {Value: "table"}},
+		Alias:        newIdentifier(pkgName),
+	})
+	inv := &ast.BLangInvocation{PkgAlias: newIdentifier(pkgName)}
+	inv.Name = newIdentifier("toArray")
+	inv.ArgExprs = []ast.BLangExpression{tableExpr}
+	inv.SetSymbol(symbolRef)
+	inv.Ty = membersTy
+	setPositionIfMissing(inv, pos)
 	return inv
 }
 

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: both operands must belong to same basic type
+  --> var-row-e.bal:20:62
+   |
+20 |     var t = table key(id) [{id: 1, name: "a"}, {id: 2, name: 1 + "s"}]; // @error
+   |                                                              ^^^^^^^

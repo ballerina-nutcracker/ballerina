@@ -1,0 +1,32 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 24:5 24:14) lang (position 24:5 24:14) array (position 24:5 24:14) (as lang.array (position 24:5 24:14)))
+  (function (position 21:1 26:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 26:2)
+      (var-def (position 22:5 22:18)
+        (variable (position 22:5 22:18) l (position 22:11 22:12) (type
+          (array-type (position 22:5 22:10)
+            (value-type (position 22:5 22:8) any) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 22:15 22:17)))))
+      (var-def (position 23:5 23:53)
+        (variable (position 23:5 23:53) t (position 23:34 23:35) (type
+          (table-type (position 23:5 23:33)
+            (record-type (position 23:11 23:32)
+              (field (position 23:21 23:29) l
+                (array-type (position 23:21 23:26)
+                  (value-type (position 23:21 23:24) any) dimensions: 1 ([])))))) (expr
+          (table-constructor-expr (position 23:38 23:52)
+            (mapping-constructor-expr (position 23:45 23:51)
+              (key-value (position 23:46 23:50)
+                (key (position 23:46 23:47)
+                  (literal (position 23:46 23:47) l))
+                (simple-var-ref (position 23:49 23:50) l (position 23:49 23:50))))))))
+      (expression-stmt (position 24:5 24:15)
+        (invocation (position 24:5 24:14) lang.array (position 24:5 24:14) push (position 24:7 24:11) (
+          (simple-var-ref (position 24:5 24:6) l (position 24:5 24:6))
+          (simple-var-ref (position 24:12 24:13) t (position 24:12 24:13)))))
+      (expression-stmt (position 25:5 25:19)
+        (invocation (position 25:5 25:18) io (position 25:5 25:7) println (position 25:8 25:15) (
+          (simple-var-ref (position 25:16 25:17) t (position 25:16 25:17))))))))

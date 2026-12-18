@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key(), got table<{| id: int, name: string, never... |}> key(id)
+  --> subtype-e.bal:31:24
+   |
+31 |     table<R> key() u = t; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key(id), got table<{| id: int, name: string, never... |}> key()
+  --> subtype-e.bal:26:26
+   |
+26 |     table<R> key(id) u = t; // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key(id), got table<{| id: int, name: string, never... |}> key<int>
+  --> subtype-e.bal:46:26
+   |
+46 |     table<R> key(id) u = t; // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key<int>, got table<{| id: int, name: string, never... |}>
+  --> subtype-e.bal:51:27
+   |
+51 |     table<R> key<int> u = t; // @error
+   |                           ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key<never>, got table<{| id: int, name: string, never... |}> key(id)
+  --> subtype-e.bal:41:29
+   |
+41 |     table<R> key<never> u = t; // @error
+   |                             ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected table<{| id: int, name: string, never... |}> key<string>, got table<{| id: int, name: string, never... |}> key(id)
+  --> subtype-e.bal:36:30
+   |
+36 |     table<R> key<string> u = t; // @error
+   |                              ^

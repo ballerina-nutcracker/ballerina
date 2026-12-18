@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: '[json...]' value cannot be converted to 'table<{| id: int, name: string, never... |}> key(id)': duplicate key value '1'
+        at main(from-json-with-type-p.bal:26)
