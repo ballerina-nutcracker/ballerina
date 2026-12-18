@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected xml:Element, got xml<xml:Element>
+  --> member-empty-type-e.bal:18:12
+   |
+18 |     return receiver[0]; // @error
+   |            ^^^^^^^^^^^
