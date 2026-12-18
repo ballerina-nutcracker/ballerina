@@ -1,0 +1,4 @@
+-- stdout --
+1 {"b":2}
+1 {"next":{"a":2,"next":null}}
+-- stderr --

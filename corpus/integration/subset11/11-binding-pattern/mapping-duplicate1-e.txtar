@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: Variable already defined: x
+  --> mapping-duplicate1-e.bal:21:19
+   |
+21 |     var {a: x, b: x} = r; // @error
+   |                   ^
+
+error[SEMANTIC_ERROR]: unused variable 'x'
+  --> mapping-duplicate1-e.bal:21:13
+   |
+21 |     var {a: x, b: x} = r; // @error
+   |             ^

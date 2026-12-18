@@ -1,0 +1,38 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:68)
+        (variable (position 20:5 20:68) $bp$0 (position 20:35 20:48) (type
+          (record-type (position 20:5 20:34)
+            (field (position 20:15 20:21) x
+              (value-type (position 20:15 20:18) int))
+            (field (position 20:22 20:31) y
+              (value-type (position 20:22 20:28) string)))) (expr
+          (mapping-constructor-expr (position 20:51 20:67)
+            (key-value (position 20:52 20:56)
+              (key (position 20:52 20:53)
+                (literal (position 20:52 20:53) x))
+              (literal (position 20:55 20:56) 1))
+            (key-value (position 20:58 20:66)
+              (key (position 20:58 20:59)
+                (literal (position 20:58 20:59) y))
+              (literal (position 20:61 20:66) one))))))
+      (var-def (position 20:36 20:37)
+        (variable (position 20:36 20:37) x (position 20:36 20:37) (expr
+          (index-based-access (position 20:36 20:37)
+            (simple-var-ref (position 20:36 20:37) $bp$0 (position 20:35 20:48))
+            (literal (position 20:36 20:37) x)))))
+      (var-def (position 20:42 20:47)
+        (variable (position 20:42 20:47) label (position 20:42 20:47) (expr
+          (index-based-access (position 20:39 20:47)
+            (simple-var-ref (position 20:39 20:47) $bp$0 (position 20:35 20:48))
+            (literal (position 20:39 20:47) y)))))
+      (expression-stmt (position 21:5 21:30)
+        (invocation (position 21:5 21:29) io (position 21:5 21:7) println (position 21:8 21:15) (
+          (binary-expr (position 21:16 21:21) +
+            (simple-var-ref (position 21:16 21:17) x (position 21:16 21:17))
+            (literal (position 21:20 21:21) 1))
+          (simple-var-ref (position 21:23 21:28) label (position 21:23 21:28))))))))

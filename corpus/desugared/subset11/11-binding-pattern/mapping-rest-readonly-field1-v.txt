@@ -1,0 +1,61 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (type-definition (position 19:1 19:63) R (position 19:6 19:7)
+    (record-type (position 19:8 19:62)
+      (field (position 19:18 19:33) a readonly
+        (value-type (position 19:27 19:30) int))
+      (field (position 19:34 19:52) b readonly
+        (value-type (position 19:43 19:49) string))
+      (field (position 19:53 19:59) c
+        (value-type (position 19:53 19:56) int))))
+  (type-definition (position 21:1 21:48) RB (position 21:6 21:8)
+    (record-type (position 21:9 21:47)
+      (field (position 21:19 21:37) b readonly
+        (value-type (position 21:28 21:34) string))
+      (field (position 21:38 21:44) c
+        (value-type (position 21:38 21:41) int))))
+  (function (position 23:1 28:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 28:2)
+      (var-def (position 24:5 24:32)
+        (variable (position 24:5 24:32) r (position 24:7 24:8) (type
+          (user-defined-type (position 24:5 24:6) R (position 24:5 24:6))) (expr
+          (mapping-constructor-expr (position 24:11 24:31)
+            (key-value (position 24:12 24:16)
+              (key (position 24:12 24:13)
+                (literal (position 24:12 24:13) a))
+              (literal (position 24:15 24:16) 1))
+            (key-value (position 24:18 24:24)
+              (key (position 24:18 24:19)
+                (literal (position 24:18 24:19) b))
+              (literal (position 24:21 24:24) x))
+            (key-value (position 24:26 24:30)
+              (key (position 24:26 24:27)
+                (literal (position 24:26 24:27) c))
+              (literal (position 24:29 24:30) 3))))))
+      (var-def (position 25:5 25:26)
+        (variable (position 25:5 25:26) $bp$0 (position 25:9 25:21) (expr
+          (simple-var-ref (position 25:24 25:25) r (position 25:24 25:25)))))
+      (var-def (position 25:10 25:11)
+        (variable (position 25:10 25:11) a (position 25:10 25:11) (expr
+          (index-based-access (position 25:10 25:11)
+            (simple-var-ref (position 25:10 25:11) $bp$0 (position 25:9 25:21))
+            (literal (position 25:10 25:11) a)))))
+      (var-def (position 25:13 25:20)
+        (variable (position 25:16 25:20) rest (position 25:16 25:20) (expr
+          (invocation (position 25:13 25:20) lang.__internal (position <built-in>) mappingRest (position <built-in>) (
+            (simple-var-ref (position 25:13 25:20) $bp$0 (position 25:9 25:21))
+            (list-constructor-expr (position 25:13 25:20)
+              (literal (position 25:13 25:20) a))
+            (typedesc-expr (position 25:13 25:20)))))))
+      (var-def (position 26:5 26:18)
+        (variable (position 26:5 26:18) rb (position 26:8 26:10) (type
+          (user-defined-type (position 26:5 26:7) RB (position 26:5 26:7))) (expr
+          (simple-var-ref (position 26:13 26:17) rest (position 26:13 26:17)))))
+      (expression-stmt (position 27:5 27:28)
+        (invocation (position 27:5 27:27) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:17) a (position 27:16 27:17))
+          (literal (position 27:19 27:22)  )
+          (simple-var-ref (position 27:24 27:26) rb (position 27:24 27:26))))))))
