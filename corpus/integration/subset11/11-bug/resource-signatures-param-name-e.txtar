@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: redeclared symbol 'x'
+  --> resource-signatures-param-name-e.bal:18:37
+   |
+18 |     resource function get a/[int x](int x) returns string; // @error
+   |                                     ^^^^^
+
+error[SEMANTIC_ERROR]: redeclared symbol 'y'
+  --> resource-signatures-param-name-e.bal:19:37
+   |
+19 |     resource function get b/[int y]/[int y]() returns string; // @error
+   |                                     ^^^^^^^
+
+error[SEMANTIC_ERROR]: redeclared symbol 'z'
+  --> resource-signatures-param-name-e.bal:20:37
+   |
+20 |     resource function get c/[int z](string... z) returns string; // @error
+   |                                     ^^^^^^^^^^^
