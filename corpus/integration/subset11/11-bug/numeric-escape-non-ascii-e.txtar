@@ -1,0 +1,79 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:21:9
+   |
+21 |     _ = "\u{Ł}"; // @error
+   |         ^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:22:9
+   |
+22 |     _ = "\u{4Ł}"; // @error
+   |         ^^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:23:9
+   |
+23 |     _ = "\u{Ł1}"; // @error
+   |         ^^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:24:9
+   |
+24 |     _ = "\u{š}"; // @error
+   |         ^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:25:9
+   |
+25 |     _ = "\u{İ}"; // @error
+   |         ^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:26:9
+   |
+26 |     _ = "\u{🙁}"; // @error
+   |         ^^^^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:32:10
+   |
+32 | function 'f\u{Ł}() { // @error
+   |          ^^^^^^^
+
+error[SYNTAX_ERROR]: invalid string numeric escape sequence
+  --> numeric-escape-non-ascii-e.bal:35:10
+   |
+35 | function g\u{6Ł}() { // @error
+   |          ^^^^^^^
+
+error[SYNTAX_ERROR]: invalid token
+  --> numeric-escape-non-ascii-e.bal:32:18
+   |
+32 | function 'f\u{Ł}() { // @error
+   |                  ^
+
+error[SYNTAX_ERROR]: invalid token
+  --> numeric-escape-non-ascii-e.bal:35:18
+   |
+35 | function g\u{6Ł}() { // @error
+   |                  ^
+
+error[SYNTAX_ERROR]: missing semicolon in xml reference
+  --> numeric-escape-non-ascii-e.bal:27:17
+   |
+27 |     _ = xml `<a>&#xŁ;</a>`; // @error
+   |                 ^^^^^^
+
+error[SYNTAX_ERROR]: missing semicolon in xml reference
+  --> numeric-escape-non-ascii-e.bal:28:20
+   |
+28 |     _ = xml `<a b="&#x4Ł;"/>`; // @error
+   |                    ^^^^^^^
+
+error[SYNTAX_ERROR]: missing semicolon in xml reference
+  --> numeric-escape-non-ascii-e.bal:29:17
+   |
+29 |     _ = xml `<a>&#6İ;</a>`; // @error
+   |                 ^^^^^^

@@ -1,0 +1,55 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: invalid token
+  --> hex-literal-non-ascii-e.bal:25:20
+   |
+25 |     int _ = 0x1🙁; // @error
+   |                    ^
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:21:16
+   |
+21 |     int _ = 0x1Ł; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:22:15
+   |
+22 |     int _ = 0xŁ; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:23:16
+   |
+23 |     int _ = 0x1š; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:24:16
+   |
+24 |     int _ = 0x1İ; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:26:18
+   |
+26 |     float _ = 0x1Łp1; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:27:20
+   |
+27 |     float _ = 0x1.8Ł; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> hex-literal-non-ascii-e.bal:28:20
+   |
+28 |     float _ = 0x1.8Łp1; // @error
+   |
+
+error[SYNTAX_ERROR]: missing hex number after hex indicator
+  --> hex-literal-non-ascii-e.bal:22:13
+   |
+22 |     int _ = 0xŁ; // @error
+   |             ^^

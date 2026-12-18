@@ -138,12 +138,12 @@ func (dl *documentationLexer) processNumericEscape() {
 	dl.reader.AdvanceN(3)
 
 	// Process code-point
-	if !isHexDigit(byte(dl.peek())) {
+	if !isHexDigit(dl.peek()) {
 		return
 	}
 
 	dl.reader.Advance()
-	for isHexDigit(byte(dl.peek())) {
+	for isHexDigit(dl.peek()) {
 		dl.reader.Advance()
 	}
 
