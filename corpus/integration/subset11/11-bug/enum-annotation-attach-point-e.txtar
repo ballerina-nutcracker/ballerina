@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: annotation 'marker' is not allowed on type
+  --> enum-annotation-attach-point-e.bal:19:1
+   |
+19 | @marker // @error
+   | ^^^^^^^
