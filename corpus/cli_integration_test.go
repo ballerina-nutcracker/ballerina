@@ -37,8 +37,13 @@ import (
 	"testing"
 	"time"
 
+	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
 	"github.com/ballerina-nutcracker/ballerina/projects"
+	balruntime "github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
+	"github.com/ballerina-nutcracker/ballerina/test_util/testharness"
+	"github.com/ballerina-nutcracker/ballerina/values"
 )
 
 const (
@@ -131,6 +136,7 @@ func TestBalCLI(t *testing.T) {
 		{"BalBuildWorkspacePartialFailure", testBalBuildWorkspacePartialFailure},
 		{"BalBuildWorkspaceMemberManifestError", testBalBuildWorkspaceMemberManifestError},
 		{"BalBuildCustomOutputPath", testBalBuildCustomOutputPath},
+		{"BalBuildEmitBIR", testBalBuildEmitBIR},
 		{"BalBuildOutputPathBlocked", testBalBuildOutputPathBlocked},
 		{"BalBuildOutputDirNotWritable", testBalBuildOutputDirNotWritable},
 		{"BalBuildNoHomeNoBalEnv", testBalBuildNoHomeNoBalEnv},
@@ -176,6 +182,7 @@ func TestBalCLI(t *testing.T) {
 		{"NativeRunner_ColdBuildAndCacheHit", testNativeRunner_ColdBuildAndCacheHit},
 		{"NativeRunner_GoToolchainUnavailable", testNativeRunner_GoToolchainUnavailable},
 		{"BalBuildNativeDependencyGoToolchainUnavailable", testBalBuildNativeDependencyGoToolchainUnavailable},
+		{"BalBuildEmitBIRNativeDependencyWarns", testBalBuildEmitBIRNativeDependencyWarns},
 		{"NativeRunner_DriverSourceUnresolvable", testNativeRunner_DriverSourceUnresolvable},
 		{"NativeRunner_OutputPathBlocked", testNativeRunner_OutputPathBlocked},
 		{"NativeRunner_FingerprintInvalidatesOnSourceChange", testNativeRunner_FingerprintInvalidatesOnSourceChange},
@@ -2627,6 +2634,26 @@ func testBalBuildScenarios(t *testing.T, cli *balCLI) {
 			txtar: "workspace-with-custom-output.txtar",
 		},
 		{
+			name:  "workspace-with-emit-bir",
+			args:  []string{"build", filepath.Join(testdataRoot, "workspace", "project"), "--emit-bir", "{{TMPDIR}}/program.bir"},
+			txtar: "workspace-with-emit-bir.txtar",
+		},
+		{
+			name:  "emit-bir-with-custom-output",
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--emit-bir", "{{TMPDIR}}/program.bir", "-o", "{{TMPDIR}}/out"},
+			txtar: "emit-bir-with-custom-output.txtar",
+		},
+		{
+			name:  "emit-bir-with-target-os",
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--emit-bir", "{{TMPDIR}}/program.bir", "--target-os", "linux"},
+			txtar: "emit-bir-with-target-platform.txtar",
+		},
+		{
+			name:  "emit-bir-with-target-arch",
+			args:  []string{"build", filepath.Join(testdataRoot, "pure-ballerina", "project"), "--emit-bir", "{{TMPDIR}}/program.bir", "--target-arch", "amd64"},
+			txtar: "emit-bir-with-target-platform.txtar",
+		},
+		{
 			// Invalid version in Ballerina.toml is a load-phase (manifest)
 			// error, not a compile-phase one: it's reported via
 			// result.Diagnostics(), distinct from compile-error's semantic
@@ -3841,6 +3868,63 @@ func testBalBuildCustomOutputPath(t *testing.T, cli *balCLI) {
 	}
 	if _, err := os.Stat(outPath); err != nil {
 		t.Fatalf("expected built binary at custom output path %s: %v", outPath, err)
+	}
+}
+
+// testBalBuildEmitBIR covers --emit-bir the way a Go program embedding
+// Ballerina uses it: the emitted file decodes with codec.UnmarshalProgram,
+// runs on the runtime API with a Go implementation of an external function,
+// and no executable is built.
+func testBalBuildEmitBIR(t *testing.T, cli *balCLI) {
+	balBin, repoRoot, coverDir := cli.relBin, cli.repoRoot, cli.coverDir
+	projectDir := t.TempDir()
+	copyDir(t, filepath.Join(repoRoot, "corpus", "cli", "testdata", "build", "emit-bir", "project"), projectDir)
+
+	outPath := filepath.Join(t.TempDir(), "nested", "program.bir")
+	stdout, stderr, exitCode := runCLICommandWithEnv(t, balBin, repoRoot, coverDir,
+		[]string{"BAL_ENV=" + cli.balEnv}, "build", projectDir, "--emit-bir", outPath)
+	if exitCode != 0 {
+		t.Fatalf("bal build --emit-bir failed: exit=%d\nstdout:\n%s\nstderr:\n%s", exitCode, stdout, stderr)
+	}
+	if !strings.Contains(stdout, "Created "+outPath) {
+		t.Fatalf("expected bal build stdout to report %q, got:\n%s", outPath, stdout)
+	}
+	if _, err := os.Stat(filepath.Join(projectDir, "target", "bin")); !os.IsNotExist(err) {
+		t.Fatalf("expected no target/bin directory with --emit-bir, got stat error %v", err)
+	}
+
+	data, err := os.ReadFile(outPath)
+	if err != nil {
+		t.Fatalf("reading emitted BIR: %v", err)
+	}
+	pkgs, tyEnv, err := bircodec.UnmarshalProgram(data)
+	if err != nil {
+		t.Fatalf("UnmarshalProgram: %v", err)
+	}
+
+	pal := testharness.NewTestPal()
+	defer pal.Close()
+	rt := balruntime.NewRuntime(pal.Platform(), tyEnv)
+	balruntime.RegisterExternFunction(rt, "testorg", "emitbir", "scale",
+		func(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
+			return args[0].(int64) * 10, nil
+		})
+	for _, pkg := range pkgs {
+		if err := rt.Init(*pkg); err != nil {
+			t.Fatalf("Init %s: %v", pkg.PackageID.PkgName.Value(), err)
+		}
+	}
+	rt.Listen()
+	fn, ok := balruntime.LookupFunction(rt, "testorg", "emitbir", "calculate")
+	if !ok {
+		t.Fatal("calculate not found in the emitted program")
+	}
+	got, err := balruntime.InvokeFunction(rt, fn, []values.BalValue{int64(3), int64(4)})
+	if err != nil {
+		t.Fatalf("InvokeFunction: %v", err)
+	}
+	if got != int64(70) {
+		t.Fatalf("calculate(3, 4) = %v, want 70", got)
 	}
 }
 

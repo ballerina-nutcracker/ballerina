@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+--emit-bir cannot be used with -o
+-- exitcode --
+1

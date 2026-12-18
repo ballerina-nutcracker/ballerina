@@ -1,0 +1,5 @@
+-- stdout --
+-- stderr --
+--emit-bir cannot be used with --target-os or --target-arch
+-- exitcode --
+1

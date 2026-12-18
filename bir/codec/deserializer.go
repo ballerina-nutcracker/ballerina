@@ -36,6 +36,7 @@ type birReader struct {
 	ctx *context.CompilerContext
 }
 
+//funcusage:test-hook roundtrip tests decode single packages into a shared environment; production code uses UnmarshalProgram
 func Unmarshal(ctx *context.CompilerContext, data []byte) (*bir.BIRPackage, error) {
 	reader := &birReader{
 		r:   bytes.NewReader(data),
