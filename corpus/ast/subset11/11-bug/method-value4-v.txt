@@ -1,0 +1,48 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 23:2) A (position 19:7 19:8)
+    (function (position 20:5 22:6) get (position 20:14 20:17) () (
+      (return-type-desc (position 20:28 20:31)
+        (value-type (position 20:28 20:31) int)))
+      (block-function-body (position 20:32 22:6)
+        (return (position 21:9 21:18)
+          (literal (position 21:16 21:17) 1)))))
+  (class-definition (position 25:1 27:2) B (position 25:7 25:8)
+    (variable (position 26:5 26:43) get (position 26:29 26:32) (type
+      (function-type (position 26:5 26:28) () (
+        (value-type (position 26:25 26:28) int)))) (expr
+      (lambda (position 26:35 26:42)
+        (function (position 26:35 26:42) $anonFunc$_0 (position <built-in>) () ()
+          (expr-function-body (position 26:41 26:42)
+            (literal (position 26:41 26:42) 2)))))))
+  (function (position 29:1 32:2) call (position 29:10 29:14) (
+    (variable (position 29:15 29:21) ab (position 29:19 29:21) (type
+      (union-type (position 29:15 29:18)
+        (user-defined-type (position 29:15 29:16) A (position 29:15 29:16))
+        (user-defined-type (position 29:17 29:18) B (position 29:17 29:18)))))) (
+    (return-type-desc (position 29:31 29:34)
+      (value-type (position 29:31 29:34) int)))
+    (block-function-body (position 29:35 32:2)
+      (var-def (position 30:5 30:40)
+        (variable (position 30:5 30:40) f (position 30:29 30:30) (type
+          (function-type (position 30:5 30:28) () (
+            (value-type (position 30:25 30:28) int)))) (expr
+          (field-based-access (position 30:33 30:39) get (position 30:36 30:39)
+            (simple-var-ref (position 30:33 30:35) ab (position 30:33 30:35))))))
+      (return (position 31:5 31:16)
+        (invocation (position 31:12 31:15) f (position 31:12 31:13) ()))))
+  (function (position 34:1 37:2) main (position 34:17 34:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:24 37:2)
+      (expression-stmt (position 35:5 35:31)
+        (invocation (position 35:5 35:30) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (invocation (position 35:16 35:29) call (position 35:16 35:20) (
+            (new (position 35:21 35:28)
+              (user-defined-type (position 35:25 35:26) A (position 35:25 35:26)) ()))))))
+      (expression-stmt (position 36:5 36:31)
+        (invocation (position 36:5 36:30) io (position 36:5 36:7) println (position 36:8 36:15) (
+          (invocation (position 36:16 36:29) call (position 36:16 36:20) (
+            (new (position 36:21 36:28)
+              (user-defined-type (position 36:25 36:26) B (position 36:25 36:26)) ())))))))))
