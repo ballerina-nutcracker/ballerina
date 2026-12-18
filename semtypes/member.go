@@ -77,6 +77,7 @@ func visibilityField(region string) Field {
 
 // ObjectMemberKind returns the kind of the member as a subtype of "field"|"method"|"remote-method"|"resource-method"
 func ObjectMemberKind(ctx Context, name, ty SemType) SemType {
+	ty = objectWithoutEmptyPaths(ctx, ty)
 	objectTy := convertObjectToMappingTy(ctx, ty)
 	if IsZero(objectTy) {
 		return SemType{}
@@ -87,6 +88,7 @@ func ObjectMemberKind(ctx Context, name, ty SemType) SemType {
 
 // ObjectMemberVisibility returns the type of the member's visibility region string
 func ObjectMemberVisibility(ctx Context, name, ty SemType) SemType {
+	ty = objectWithoutEmptyPaths(ctx, ty)
 	// Reading the member off the sole object atom is much cheaper than projecting the object type.
 	if shape := SingleShape(name); shape.IsPresent() {
 		if memberName, ok := shape.Get().Value.(string); ok {
@@ -103,8 +105,30 @@ func ObjectMemberVisibility(ctx Context, name, ty SemType) SemType {
 	return mappingMemberTypeInner(ctx, memberMap, StringConst("visibility"))
 }
 
+// ObjectHasMember reports whether every object in ty has a member (field or method) named name. It is false when
+// ty contains no object or is the top object type.
+func ObjectHasMember(ctx Context, name string, ty SemType) bool {
+	ty = objectWithoutEmptyPaths(ctx, ty)
+	mappingTy := convertObjectToMappingTy(ctx, ty)
+	if mappingTy.some() == 0 {
+		return false
+	}
+	return bddEveryPositive(ctx, getComplexSubtypeData(mappingTy, btMapping).(bdd), conjunctionNil, conjunctionNil,
+		func(cx Context, pos conjunctionHandle, _ conjunctionHandle) bool {
+			// A path is an intersection, so one declaring positive atom suffices. Empty paths were dropped above, and
+			// distinct atoms declare no members.
+			for h := pos; h != conjunctionNil; h = cx.conjunctionNext(h) {
+				if mappingAtomHasFieldByName(cx.MappingAtomType(cx.conjunctionAtom(h)), name) {
+					return true
+				}
+			}
+			return false
+		})
+}
+
 // ObjectMemberType returns the type of the member
 func ObjectMemberType(ctx Context, name, ty SemType) SemType {
+	ty = objectWithoutEmptyPaths(ctx, ty)
 	objectTy := convertObjectToMappingTy(ctx, ty)
 	if IsZero(objectTy) {
 		return SemType{}
@@ -134,6 +158,38 @@ func ObjectMemberIsImmutable(ctx Context, name string, ty SemType) bool {
 		}
 	}
 	return true
+}
+
+// objectWithoutEmptyPaths returns the object part of ty without the BDD paths whose atoms make them empty, such as
+// the A&C path of (A|B)&C when A and C disagree on a field type. Member projections read each path's positive atoms
+// only, so an empty path would otherwise contribute an undeclared member.
+func objectWithoutEmptyPaths(cx Context, ty SemType) SemType {
+	objectTy := Intersect(ty, Object)
+	if objectTy.some() == 0 {
+		return objectTy
+	}
+	var paths []bddPath
+	bddPaths(getComplexSubtypeData(objectTy, btObject).(bdd), &paths, bddPathFrom())
+	if len(paths) < 2 {
+		return objectTy
+	}
+	var kept bdd
+	pruned := false
+	for _, path := range paths {
+		if IsEmpty(cx, createBasicSemType(btObject, path.bdd)) {
+			pruned = true
+			continue
+		}
+		if kept == nil {
+			kept = path.bdd
+		} else {
+			kept = bddUnion(kept, path.bdd)
+		}
+	}
+	if !pruned || kept == nil {
+		return objectTy
+	}
+	return createBasicSemType(btObject, kept)
 }
 
 // convertObjectToMappingTy structurally reinterprets the object component as a mapping type.

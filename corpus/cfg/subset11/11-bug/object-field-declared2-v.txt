@@ -1,0 +1,16 @@
+(fromIntersection
+  (bb0 () ()
+    (return (position 38:5 38:16)
+      (field-based-access (position 38:12 38:15) s (position 38:14 38:15)
+        (simple-var-ref (position 38:12 38:13) x (position 38:12 38:13))))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 42:5 42:51)
+      (invocation (position 42:5 42:50) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:49) fromIntersection (position 42:16 42:32) (
+          (new (position 42:33 42:48)
+            (user-defined-type (position 42:37 42:46) StrTagged (position 42:37 42:46)) ()))))))
+  )
+)
