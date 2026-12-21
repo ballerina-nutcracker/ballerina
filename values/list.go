@@ -19,6 +19,7 @@ package values
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"unsafe"
 
@@ -132,6 +133,22 @@ func (l *List) Append(tc semtypes.Context, vs ...BalValue) {
 	l.elems = append(l.elems, vs...)
 }
 
+// Prepend adds values at the head, checking them and the members they shift
+// against the inherent member types of the slots they land in.
+func (l *List) Prepend(tc semtypes.Context, vs ...BalValue) {
+	if len(vs) > 0 {
+		l.CheckResizable()
+	}
+	l.checkMutable()
+	for i, v := range vs {
+		l.checkMemberType(tc, i, v)
+	}
+	for idx := range min(l.atomic.FixedLength(), len(l.elems)) {
+		l.checkMemberType(tc, idx+len(vs), l.elems[idx])
+	}
+	l.elems = slices.Concat(vs, l.elems)
+}
+
 // RemoveAt removes and returns the element at idx, shifting subsequent elements down.
 // Panics if the removal would leave a value outside its own inherent type, either
 // by dropping a mandatory member or by sliding a member into a slot it does not
@@ -168,7 +185,7 @@ func (l *List) checkCanShrinkTo(newLen int) {
 		return
 	}
 	if semtypes.IsNever(l.atomic.Rest()) {
-		panic(NewError(semtypes.Error, "inherent type violation: cannot change the length of a fixed-length list", nil, "", nil))
+		panic(fixedLengthListError())
 	}
 	message := fmt.Sprintf(
 		"inherent type violation: cannot reduce the length of a tuple below its %d mandatory member(s)", mandatory)
@@ -182,6 +199,19 @@ func (l *List) checkShiftedMemberTypes(tc semtypes.Context, idx int) {
 	for pos := idx; pos < l.atomic.FixedLength(); pos++ {
 		l.checkMemberType(tc, pos, l.elems[pos+1])
 	}
+}
+
+// CheckResizable panics if the list's inherent type forbids changing its
+// length: the list is readonly, or its type is fixed-length.
+func (l *List) CheckResizable() {
+	l.checkMutable()
+	if semtypes.IsNever(l.atomic.Rest()) {
+		panic(fixedLengthListError())
+	}
+}
+
+func fixedLengthListError() *Error {
+	return NewError(semtypes.Error, "inherent type violation: cannot change the length of a fixed-length list", nil, "", nil)
 }
 
 func (l *List) checkMutable() {

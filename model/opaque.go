@@ -52,6 +52,11 @@ const (
 	OpaqueFnArrayRemove    = 3
 	OpaqueFnArrayRemoveAll = 4
 	OpaqueFnArrayToStream  = 5
+	OpaqueFnArrayPop       = 6
+	OpaqueFnArrayShift     = 7
+	OpaqueFnArrayUnshift   = 8
+	OpaqueFnArrayReduce    = 9
+	OpaqueFnArraySort      = 10
 	// lang.map
 	OpaqueFnMapRemove = 0
 	OpaqueFnMapGet    = 1
@@ -140,6 +145,11 @@ func OpaqueSymbols(pkg PackageIdentifier) []Symbol {
 			newOpaqueFunctionSymbolWithVisibility("remove", OpaqueFnArrayRemove, true),
 			newOpaqueFunctionSymbolWithVisibility("removeAll", OpaqueFnArrayRemoveAll, true),
 			newOpaqueFunctionSymbolWithVisibility("toStream", OpaqueFnArrayToStream, true),
+			newOpaqueFunctionSymbolWithVisibility("pop", OpaqueFnArrayPop, true),
+			newOpaqueFunctionSymbolWithVisibility("shift", OpaqueFnArrayShift, true),
+			newOpaqueFunctionSymbolWithVisibility("unshift", OpaqueFnArrayUnshift, true),
+			newOpaqueFunctionSymbolWithVisibility("reduce", OpaqueFnArrayReduce, true),
+			newOpaqueFunctionSymbolWithVisibility("sort", OpaqueFnArraySort, true),
 		}
 	case "lang.map":
 		return []Symbol{

@@ -1,0 +1,5 @@
+-- stdout --
+error("inherent type violation: cannot mutate readonly value")
+error("inherent type violation: cannot mutate readonly value")
+error("inherent type violation: cannot change the length of a fixed-length list")
+-- stderr --
