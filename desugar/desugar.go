@@ -118,7 +118,6 @@ func inferredLambda(expr ast.BLangActionOrExpression) *ast.BLangLambdaFunction {
 		*BLangServiceInit,
 		*BLangExpressionThunk,
 		*ast.BLangAlternateWaitAction,
-		*ast.BLangAlternateWorkerReceive,
 		*ast.BLangAnnotAccessExpr,
 		*ast.BLangArrowFunction,
 		*ast.BLangBadExprOrAction,
@@ -155,7 +154,11 @@ func inferredLambda(expr ast.BLangActionOrExpression) *ast.BLangLambdaFunction {
 		*ast.BLangUnaryExpr,
 		*ast.BLangVarRef,
 		*ast.BLangWildCardBindingPattern,
-		*ast.BLangWorkerReceive,
+		*ast.BLangWorkerAsyncSendAction,
+		*ast.BLangWorkerFlushAction,
+		*ast.BLangWorkerMultipleReceiveAction,
+		*ast.BLangWorkerReceiveAction,
+		*ast.BLangWorkerSyncSendAction,
 		*ast.BLangXMLCommentLiteral,
 		*ast.BLangXMLElementLiteral,
 		*ast.BLangXMLFilterExpression,
@@ -254,6 +257,8 @@ type functionContext struct {
 	defaultClosureVars   map[model.SymbolRef]model.SymbolRef
 	generatedFunctions   []*ast.BLangFunction
 	workerFutureSlots    map[model.SymbolRef]*ast.BLangVarRef
+	workerMessages       map[model.WorkerMessageRef]*ast.BLangVarRef
+	returnTypeDescriptor *ast.BLangReturnTypeDescriptor
 	// uniqueNamePrefix is unique within the module. Append to it to build
 	// unique names for generated functions, prefixing the result with a
 	// `$<kind>` tag (see constants.WorkerClosurePrefix) so generated names group by
@@ -1884,11 +1889,12 @@ func desugarResourceMethod(
 	span := parent.StartChild("Resource Method", rm.Name.GetValue())
 	defer span.End()
 	cx := &functionContext{
-		pkgCtx:           pkgCtx,
-		owner:            rm.Symbol(),
-		uniqueNamePrefix: uniqueName(pkgCtx, typeName, rm.Symbol()),
-		isIsolated:       rm.IsIsolated(),
-		span:             span,
+		pkgCtx:               pkgCtx,
+		owner:                rm.Symbol(),
+		returnTypeDescriptor: rm.GetReturnTypeDescriptor(),
+		uniqueNamePrefix:     uniqueName(pkgCtx, typeName, rm.Symbol()),
+		isIsolated:           rm.IsIsolated(),
+		span:                 span,
 	}
 	cx.pushScope(rm.Scope())
 	defer cx.popScope()
@@ -1910,11 +1916,12 @@ func desugarFunction(
 	span := parent.StartChild("Function", fn.Name.GetValue())
 	defer span.End()
 	cx := &functionContext{
-		pkgCtx:           pkgCtx,
-		owner:            fn.Symbol(),
-		uniqueNamePrefix: uniqueName(pkgCtx, parentPrefix, fn.Symbol()),
-		isIsolated:       fn.IsIsolated(),
-		span:             span,
+		pkgCtx:               pkgCtx,
+		owner:                fn.Symbol(),
+		returnTypeDescriptor: fn.GetReturnTypeDescriptor(),
+		uniqueNamePrefix:     uniqueName(pkgCtx, parentPrefix, fn.Symbol()),
+		isIsolated:           fn.IsIsolated(),
+		span:                 span,
 	}
 	return desugarFunctionWithContext(cx, fn), cx.generatedFunctions
 }
@@ -1931,10 +1938,12 @@ func desugarNestedFunction(cx *functionContext, fn *ast.BLangFunction) *ast.BLan
 	span := cx.span.StartChild("Function", fn.Name.GetValue())
 	defer span.End()
 	nested := &functionContext{
-		pkgCtx:            cx.pkgCtx,
-		owner:             fn.Symbol(),
-		uniqueNamePrefix:  uniqueName(cx.pkgCtx, cx.uniqueNamePrefix, fn.Symbol()),
-		workerFutureSlots: cx.workerFutureSlots,
+		pkgCtx:               cx.pkgCtx,
+		owner:                fn.Symbol(),
+		returnTypeDescriptor: fn.GetReturnTypeDescriptor(),
+		uniqueNamePrefix:     uniqueName(cx.pkgCtx, cx.uniqueNamePrefix, fn.Symbol()),
+		workerFutureSlots:    cx.workerFutureSlots,
+		workerMessages:       cx.workerMessages,
 		// A call in the nested function reaches a local default closure of the enclosing function by capturing it.
 		defaultClosureVars: maps.Clone(cx.defaultClosureVars),
 		isIsolated:         fn.IsIsolated(),
