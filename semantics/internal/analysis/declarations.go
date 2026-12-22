@@ -62,7 +62,9 @@ func validatePackage(cx scope.Context, pkg *ast.BLangPackage, parent context.Tra
 	}
 	for _, v := range common.DeclaredVariables(pkg.GlobalVars) {
 		span := parent.StartChild("Global Variable", v.Name.GetValue())
-		validateVariable(cx, v, moduleVarExpectedType(v.IsListener(), cx.CompilerCtx().SymbolType(v.Symbol())))
+		if validateVariable(cx, v, moduleVarExpectedType(v.IsListener(), cx.CompilerCtx().SymbolType(v.Symbol()))) {
+			validateInitializedNotNever(cx, v)
+		}
 		span.End()
 	}
 	for _, svc := range pkg.Services {
@@ -146,6 +148,19 @@ func validateVariable(cx scope.Context, v *ast.BLangVariable, expected semtypes.
 		return false
 	}
 	return true
+}
+
+// validateInitializedNotNever reports a module or local variable declaration with an initializer whose type descriptor
+// is never or, when it uses var, whose initializer has static type never.
+func validateInitializedNotNever(cx scope.Context, v *ast.BLangVariable) {
+	if v.Expr == nil || !semtypes.IsNever(cx.CompilerCtx().SymbolType(v.Symbol())) {
+		return
+	}
+	if typeNode := v.TypeNode(); typeNode != nil {
+		cx.SemanticErr("type of a variable declaration cannot be 'never'", typeNode.GetPosition())
+	} else {
+		cx.SemanticErr("type of the initializer of a 'var' declaration cannot be 'never'", v.Expr.GetPosition())
+	}
 }
 
 func validateTypeDefinition(cx scope.Context, td *ast.BLangTypeDefinition) {

@@ -39,8 +39,8 @@ func validateStmt(cx scope.Context, stmt ast.StatementNode) {
 		// The AST builder already reported the failed statement.
 		return
 	case *ast.BLangVariableDef:
-		if ast.SymbolIsSet(stmt.Var) {
-			validateVariableDef(cx, scope.DefineLocal(cx, stmt))
+		if ast.SymbolIsSet(stmt.Var) && validateVariableDef(cx, scope.DefineLocal(cx, stmt)) {
+			validateInitializedNotNever(cx, stmt.Var)
 		}
 	case *ast.BLangAssignment:
 		validateAssignment(cx, stmt)

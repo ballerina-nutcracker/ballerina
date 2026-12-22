@@ -47,7 +47,19 @@ neverResult() -> nil{
     GOTO bb4;
   }
   bb4 {
-    _ = %1;
+    %5 = %1;
+    %6 = takeNever(%5) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}
+takeNever(never) -> nil{
+  bb0 {
+    %2 = value;
+    %3 = takeNever(%2) -> bb1;
+  }
+  bb1 {
     return;
   }
 }
