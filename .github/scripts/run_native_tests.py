@@ -16,7 +16,6 @@ from typing import NamedTuple
 
 MAX_PARALLEL = 3
 DEBUG_TAG = "debug"
-SKIP_PATTERN = "TestJBalUnitBIRTests"
 TIMEOUT = "2h"
 PROFILE_LINE_PATTERN = re.compile(
     r"^(.+):([0-9]+\.[0-9]+,[0-9]+\.[0-9]+\s+[0-9]+\s+[0-9]+)$"
@@ -146,8 +145,6 @@ def run_tests_for_module(
         TIMEOUT,
         "-p",
         go_parallel,
-        "-skip",
-        SKIP_PATTERN,
     ]
     if race:
         cmd.insert(2, "-race")

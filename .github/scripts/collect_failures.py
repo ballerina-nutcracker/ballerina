@@ -23,7 +23,7 @@ import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from run_native_tests import SKIP_PATTERN, TIMEOUT
+from run_native_tests import TIMEOUT
 
 SEED_LINE = re.compile(r"^-test\.shuffle (\d+)$")
 FAIL_TEST_LINE = re.compile(r"^\s*--- FAIL: (\S+) \(")
@@ -134,8 +134,6 @@ def _go_test(package: str, seed: str | None, run: str | None, debug: bool = Fals
         command += f" -run {shlex.quote(run)}"
     else:
         command += f" -timeout {TIMEOUT}"
-        if not debug:
-            command += f" -skip {shlex.quote(SKIP_PATTERN)}"
     return f"{command} {package}"
 
 
