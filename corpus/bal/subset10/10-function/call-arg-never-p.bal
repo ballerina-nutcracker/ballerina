@@ -24,6 +24,5 @@ function neverReturn() returns never {
 }
 
 function intReturn(never a) returns int {
-    never _ = a;
-    return 1;
+    return intReturn(a);
 }

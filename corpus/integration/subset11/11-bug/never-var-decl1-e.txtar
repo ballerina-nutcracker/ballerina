@@ -1,0 +1,79 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:17:8
+   |
+17 | public never moduleTyped = stop(); // @error
+   |        ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:21:1
+   |
+21 | never _ = stop(); // @error
+   | ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:32:5
+   |
+32 |     never _ = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:33:5
+   |
+33 |     never x = stop(); // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:35:11
+   |
+35 |     final never y = stop(); // @error
+   |           ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:51:9
+   |
+51 |         never x = stop(); // @error
+   |         ^^^^^
+
+error[SEMANTIC_ERROR]: type of a variable declaration cannot be 'never'
+  --> never-var-decl1-e.bal:57:5
+   |
+57 |     never _ = p; // @error
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:19:22
+   |
+19 | var moduleInferred = stop(); // @error
+   |                      ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:40:13
+   |
+40 |     var _ = stop(); // @error
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:41:13
+   |
+41 |     var x = stop(); // @error
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:43:19
+   |
+43 |     final var y = stop(); // @error
+   |                   ^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:45:13
+   |
+45 |     var z = check error("z"); // @error
+   |             ^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: type of the initializer of a 'var' declaration cannot be 'never'
+  --> never-var-decl1-e.bal:58:13
+   |
+58 |     var x = p; // @error
+   |             ^

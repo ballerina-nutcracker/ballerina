@@ -22,8 +22,10 @@ neverReturn() -> never{
 }
 intReturn(never) -> int{
   bb0 {
-    _ = a;
-    %3 = ConstantLoad 1
+    %2 = a;
+    %3 = intReturn(%2) -> bb1;
+  }
+  bb1 {
     %0 = %3;
     return;
   }

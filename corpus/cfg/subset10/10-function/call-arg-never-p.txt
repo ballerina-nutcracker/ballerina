@@ -1,11 +1,8 @@
 (intReturn
   (bb0 () ()
-    (var-def (position 27:5 27:17)
-      (variable (position 27:5 27:17) _ (position 27:11 27:12) (type
-        (value-type (position 27:5 27:10) never)) (expr
-        (simple-var-ref (position 27:15 27:16) a (position 27:15 27:16)))))
-    (return (position 28:5 28:14)
-      (literal (position 28:12 28:13) 1))
+    (return (position 27:5 27:25)
+      (invocation (position 27:12 27:24) intReturn (position 27:12 27:21) (
+        (simple-var-ref (position 27:22 27:23) a (position 27:22 27:23)))))
   )
 )
 (main
