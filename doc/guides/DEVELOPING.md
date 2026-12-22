@@ -127,7 +127,7 @@ GOOS=js GOARCH=wasm go test -p=1 -timeout 30m \
   -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./parser/...
 ```
 
-WASM runs are slow. CI excludes `./corpus` from the main pass, skips `TestJBalUnitBIRTests`, and shards the corpus integration tests per `corpus/bal` subset — see [`.github/workflows/wasm-ci.yml`](../../.github/workflows/wasm-ci.yml).
+WASM runs are slow. CI excludes `./corpus` from the main pass and shards the corpus integration tests per `corpus/bal` subset — see [`.github/workflows/wasm-ci.yml`](../../.github/workflows/wasm-ci.yml).
 
 ### Coverage
 
