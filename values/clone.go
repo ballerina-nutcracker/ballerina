@@ -17,7 +17,7 @@
 package values
 
 // Clone implements the clone abstract operation defined in the Ballerina spec
-// (https://ballerina.io/spec/lang/master/#Clone).
+// (https://ballerina.io/spec/lang/2024R1/#Clone).
 //
 // Unlike CloneWithType there is no target type, so every cloned container keeps
 // the source's own inherent type, atomic type and filler, no numeric conversion

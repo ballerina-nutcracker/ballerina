@@ -3721,7 +3721,7 @@ func (n *nodeBuilder) transformCheckExpression(checkExpression *st.CheckExpressi
 		return nil, false
 	}
 	pos := n.getPosition(checkExpression)
-	// we are deviating from the spec here (https://ballerina.io/spec/lang/master/#section_6.33) check is only suppose
+	// we are deviating from the spec here (https://ballerina.io/spec/lang/2024R1/#section_6.33) check is only suppose
 	// to work with expression but jBallerina also allow remote method calls (which is an action)
 	expr := n.transformValueActionOrExpr(checkExpression.Expression())
 	if checkKeyword.Kind() == st.CHECK_KEYWORD {
