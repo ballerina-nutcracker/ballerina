@@ -1,0 +1,50 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable x (type
+        (array-type
+          (value-type anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr))))
+    (expression-stmt
+      (invocation lang.array push (
+        (simple-var-ref x)
+        (simple-var-ref x))))
+    (expression-stmt
+      (invocation lang.array push (
+        (simple-var-ref x)
+        (literal 5))))
+    (expression-stmt
+      (invocation lang.array push (
+        (simple-var-ref x)
+        (literal tail))))
+    (expression-stmt
+      (invocation io println (
+        (invocation lang.array length (
+          (simple-var-ref x))))))
+    (expression-stmt
+      (invocation io println (
+        (invocation lang.value toBalString (
+          (simple-var-ref x))))))
+    (expression-stmt
+      (invocation io println (
+        (invocation lang.value toString (
+          (simple-var-ref x))))))
+    (var-def
+      (variable child (type
+        (array-type
+          (value-type anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr
+          (literal 1)))))
+    (var-def
+      (variable shared (type
+        (array-type
+          (value-type anydata) dimensions: 1 ([]))) (expr
+        (list-constructor-expr
+          (simple-var-ref child)
+          (simple-var-ref child)))))
+    (expression-stmt
+      (invocation io println (
+        (invocation lang.value toBalString (
+          (simple-var-ref shared))))))
+  )
+)
