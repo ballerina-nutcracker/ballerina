@@ -137,11 +137,11 @@ public function main() {
     selfRef[2] = selfRef;
     io:println(selfRef.toBalString()); // @output [1,2,[...]]
 
-    // a list that is its own first element is a distinct special case from
-    // the general cycle above.
+    // a list that is its own first element renders like the general cycle
+    // above: only the back-reference is replaced.
     anydata[] selfFirst = [];
     selfFirst.push(selfFirst);
-    io:println(selfFirst.toBalString()); // @output [...]
+    io:println(selfFirst.toBalString()); // @output [[...]]
 
     map<anydata> selfMap = {};
     selfMap["self"] = selfMap;
