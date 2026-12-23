@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, int...], got [int, int...]
+  --> list-spread-filler-query-e.bal:24:20
+   |
+24 |         select [k, v]; // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int...], got [int...]
+  --> list-spread-filler-query-e.bal:28:18
+   |
+28 |         collect [v]; // @error
+   |                  ^

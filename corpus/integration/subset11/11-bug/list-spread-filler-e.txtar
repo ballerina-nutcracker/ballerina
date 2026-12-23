@@ -1,0 +1,61 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, int, int, never...], got [int...]
+  --> list-spread-filler-e.bal:25:20
+   |
+25 |     int[4] _ = [...open]; // @error
+   |                    ^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, int...], got [int, int...]
+  --> list-spread-filler-e.bal:28:32
+   |
+28 |     [int, int, int...] _ = [...atLeastOne]; // @error
+   |                                ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, int...], got [int...]
+  --> list-spread-filler-e.bal:26:32
+   |
+26 |     [int, int, int...] _ = [...open]; // @error
+   |                                ^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, int...], got [int...]
+  --> list-spread-filler-e.bal:31:32
+   |
+31 |     [int, int, int...] _ = [...[1], 2]; // @error
+   |                                ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int, never...], got [int, int...]
+  --> list-spread-filler-e.bal:29:24
+   |
+29 |     [int, int] _ = [...atLeastOne]; // @error
+   |                        ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int...], got [int...]
+  --> list-spread-filler-e.bal:27:35
+   |
+27 |     [int, int, int...] _ = [5, ...open]; // @error
+   |                                   ^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, int...], got [int...]
+  --> list-spread-filler-e.bal:30:27
+   |
+30 |     [int, int...] _ = [...[], 2]; // @error
+   |                           ^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, never...], got [int, int, never...]
+  --> list-spread-filler-e.bal:23:19
+   |
+23 |     [int] _ = [...t]; // @error
+   |                   ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [int, string, never...], got [int, int, never...]
+  --> list-spread-filler-e.bal:24:32
+   |
+24 |     [int, string, int] _ = [...t]; // @error
+   |                                ^
+
+error[SEMANTIC_ERROR]: missing required member at index 2: type '1|2' has no filler value
+  --> list-spread-filler-e.bal:22:25
+   |
+22 |     [int, int, 1|2] _ = [...t]; // @error
+   |                         ^^^^^^

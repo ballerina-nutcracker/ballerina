@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: spread member without a fixed length in a read-only list constructor is not supported
+  --> list-spread-readonly-fv.bal:21:35
+   |
+21 |     int[] & readonly copied = [...items, 3]; // @error future: spread without a fixed length in a read-only list
+   |                                   ^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: spread member without a fixed length in a read-only list constructor is not supported
+  --> list-spread-readonly-fv.bal:25:48
+   |
+25 |     readonly & [int, string...] prefixed = [...pair]; // @error future: spread without a fixed length in a read-only list
+   |                                                ^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: spread member without a fixed length in a read-only list constructor is not supported
+  --> list-spread-readonly-fv.bal:29:18
+   |
+29 |         collect [item]; // @error future: spread without a fixed length in a read-only list
+   |                  ^^^^

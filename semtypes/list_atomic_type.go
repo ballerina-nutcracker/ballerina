@@ -57,6 +57,37 @@ func (atomic *ListAtomicType) Rest() SemType {
 	return CellInnerVal(atomic.rest)
 }
 
+// Slice returns the type of the lists holding members start up to end of atomic. A slice that reaches the fixed
+// length also has the rest type. end must be between start and the fixed length.
+func (atomic *ListAtomicType) Slice(env Env, start, end int) SemType {
+	members := make([]SemType, min(end-start, len(atomic.members.initial)))
+	for i := range members {
+		members[i] = atomic.MemberAtInnerVal(start + i)
+	}
+	rest := Never
+	if end == atomic.FixedLength() {
+		rest = atomic.Rest()
+	}
+	ld := NewListDefinition()
+	return ld.Define(env, members, ListFixedLength(end-start), ListRest(rest))
+}
+
+// FixedMembersHaveFillersFrom reports whether every fixed member from index start on has a filler value.
+func (atomic *ListAtomicType) FixedMembersHaveFillersFrom(cx Context, start int) bool {
+	initialEnd := min(atomic.FixedLength(), len(atomic.members.initial))
+	for i := start; i < initialEnd; i++ {
+		if _, ok := FillerValue(cx, atomic.MemberAtInnerVal(i)); !ok {
+			return false
+		}
+	}
+	if initialEnd == atomic.FixedLength() || start == atomic.FixedLength() {
+		return true
+	}
+	// The remaining fixed members all repeat the last initial member.
+	_, ok := FillerValue(cx, atomic.MemberAtInnerVal(max(start, initialEnd)))
+	return ok
+}
+
 // InitialMembers returns a copy of the member cells the list was defined with. It reads the atom's data, not
 // the type: R[0] and T[0] denote the same empty set, yet each keeps the member it was written with.
 func (atomic *ListAtomicType) InitialMembers() []SemType {

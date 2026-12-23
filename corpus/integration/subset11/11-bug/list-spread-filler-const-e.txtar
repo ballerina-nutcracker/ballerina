@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int, never...], got readonly&[1, 2, never...]
+  --> list-spread-filler-const-e.bal:18:27
+   |
+18 | const int[1] EXCESS = [...BASE]; // @error
+   |                           ^^^^
