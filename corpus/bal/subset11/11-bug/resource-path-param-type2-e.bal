@@ -14,9 +14,11 @@
 // specific language governing permissions and limitations
 // under the License.
 
-function name(client object { resource function get name() returns string; } c) returns string {
-    return c->/name; // @error client resource access through an object type descriptor is not implemented
-}
+// A never path parameter type denotes no path, so it is rejected.
+type T client object {
+    resource function get a/[never x]() returns int; // @error
+    resource function get b/[never... xs]() returns int; // @error
+};
 
 public function main() {
 }

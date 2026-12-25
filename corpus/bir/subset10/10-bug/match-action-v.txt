@@ -43,7 +43,7 @@ class Client {
     }
   }
 
-  resource get num Client.$resource$get$0() -> int{
+  resource get num Client.$resource$get$num() -> int{
     bb0 {
       %2 = ConstantLoad 9
       %0 = %2;
@@ -51,7 +51,7 @@ class Client {
     }
   }
 
-  resource get items Client.$resource$get$1() -> [int...]{
+  resource get items Client.$resource$get$items() -> [int...]{
     bb0 {
       %2 = ConstantLoad 5
       %3 = ConstantLoad 6
@@ -235,7 +235,7 @@ main() -> nil|error{
   }
   bb36 {
     %25 = ConstantLoad num
-    %26 = c->[%25].get() -> bb40;
+    %26 = c->[%25].$resource$get$num() -> bb40;
   }
   bb37 {
     PushScopeFrame 2
@@ -336,7 +336,7 @@ main() -> nil|error{
   }
   bb60 {
     %44 = ConstantLoad items
-    %45 = c->[%44].get() -> bb62;
+    %45 = c->[%44].$resource$get$items() -> bb62;
   }
   bb61 {
     %5 = (1, $desugar$1);

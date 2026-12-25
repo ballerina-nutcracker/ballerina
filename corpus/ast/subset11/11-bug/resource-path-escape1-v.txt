@@ -1,0 +1,94 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:3) Quoted (position 19:6 19:12)
+    (object-type (position 19:13 21:2) client
+      (method-decl (position 20:5 20:58) resource get name:foo (position 20:27 20:31) name:a-b (position 20:32 20:36) name:a (position 20:37 20:43) () (
+        (value-type (position 20:54 20:57) int)))))
+  (type-definition (position 24:1 26:3) Plain (position 24:6 24:11)
+    (object-type (position 24:12 26:2) client
+      (method-decl (position 25:5 25:53) resource get name:foo (position 25:27 25:30) name:a-b (position 25:31 25:36) name:a (position 25:37 25:38) () (
+        (value-type (position 25:49 25:52) int)))))
+  (function (position 28:1 30:2) quotedToPlain (position 28:10 28:23) (
+    (variable (position 28:24 28:32) q (position 28:31 28:32) (type
+      (user-defined-type (position 28:24 28:30) Quoted (position 28:24 28:30))))) (
+    (return-type-desc (position 28:42 28:47)
+      (user-defined-type (position 28:42 28:47) Plain (position 28:42 28:47))))
+    (block-function-body (position 28:48 30:2)
+      (return (position 29:5 29:14)
+        (simple-var-ref (position 29:12 29:13) q (position 29:12 29:13)))))
+  (function (position 32:1 34:2) plainToQuoted (position 32:10 32:23) (
+    (variable (position 32:24 32:31) p (position 32:30 32:31) (type
+      (user-defined-type (position 32:24 32:29) Plain (position 32:24 32:29))))) (
+    (return-type-desc (position 32:41 32:47)
+      (user-defined-type (position 32:41 32:47) Quoted (position 32:41 32:47))))
+    (block-function-body (position 32:48 34:2)
+      (return (position 33:5 33:14)
+        (simple-var-ref (position 33:12 33:13) p (position 33:12 33:13)))))
+  (type-definition (position 37:1 40:3) Override (position 37:6 37:14)
+    (object-type (position 37:15 40:2) client
+      (method-decl (position 39:5 39:56) resource get name:foo (position 39:28 39:32) name:a-b (position 39:33 39:38) name:a (position 39:39 39:40) () (
+        (value-type (position 39:51 39:55) byte)))))
+  (function (position 42:1 44:2) overrideToPlain (position 42:10 42:25) (
+    (variable (position 42:26 42:36) o (position 42:35 42:36) (type
+      (user-defined-type (position 42:26 42:34) Override (position 42:26 42:34))))) (
+    (return-type-desc (position 42:46 42:51)
+      (user-defined-type (position 42:46 42:51) Plain (position 42:46 42:51))))
+    (block-function-body (position 42:52 44:2)
+      (return (position 43:5 43:14)
+        (simple-var-ref (position 43:12 43:13) o (position 43:12 43:13)))))
+  (class-definition (position 46:1 50:2) Client (position 46:14 46:20)
+    (resource-function (position 47:5 47:51) get (position 47:23 47:26) name:foo (position 47:27 47:31)
+      (return-type-desc (position 47:42 47:45)
+        (value-type (position 47:42 47:45) int))
+      (expr-function-body (position 47:46 47:51)
+        (literal (position 47:49 47:50) 1)))
+    (resource-function (position 49:5 49:59) get (position 49:23 49:26) name:a-b (position 49:27 49:31)
+      (param (position 49:32 49:39) x
+        (value-type (position 49:33 49:36) int))
+      (return-type-desc (position 49:50 49:53)
+        (value-type (position 49:50 49:53) int))
+      (expr-function-body (position 49:54 49:59)
+        (simple-var-ref (position 49:57 49:58) x (position 49:57 49:58)))))
+  (function (position 52:1 62:2) main (position 52:17 52:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 52:24 62:2)
+      (var-def (position 53:5 53:20)
+        (variable (position 53:5 53:20) c (position 53:12 53:13) (type
+          (user-defined-type (position 53:5 53:11) Client (position 53:5 53:11))) (expr
+          (new (position 53:16 53:19) ()))))
+      (var-def (position 54:5 54:21)
+        (variable (position 54:5 54:21) a (position 54:9 54:10) (type
+          (value-type (position 54:5 54:8) int)) (expr
+          (client-resource-access (position 54:13 54:20) get expr:
+            (simple-var-ref (position 54:13 54:14) c (position 54:13 54:14)) name:foo (position 54:17 54:20)))))
+      (expression-stmt (position 55:5 55:19)
+        (invocation (position 55:5 55:18) io (position 55:5 55:7) println (position 55:8 55:15) (
+          (simple-var-ref (position 55:16 55:17) a (position 55:16 55:17)))))
+      (var-def (position 56:5 56:22)
+        (variable (position 56:5 56:22) b (position 56:9 56:10) (type
+          (value-type (position 56:5 56:8) int)) (expr
+          (client-resource-access (position 56:13 56:21) get expr:
+            (simple-var-ref (position 56:13 56:14) c (position 56:13 56:14)) name:foo (position 56:17 56:21)))))
+      (expression-stmt (position 57:5 57:19)
+        (invocation (position 57:5 57:18) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (simple-var-ref (position 57:16 57:17) b (position 57:16 57:17)))))
+      (var-def (position 58:5 58:27)
+        (variable (position 58:5 58:27) d (position 58:9 58:10) (type
+          (value-type (position 58:5 58:8) int)) (expr
+          (client-resource-access (position 58:13 58:26) get expr:
+            (simple-var-ref (position 58:13 58:14) c (position 58:13 58:14)) name:a-b (position 58:17 58:22) computed: (position 58:23 58:26)
+            (literal (position 58:24 58:25) 2)))))
+      (expression-stmt (position 59:5 59:19)
+        (invocation (position 59:5 59:18) io (position 59:5 59:7) println (position 59:8 59:15) (
+          (simple-var-ref (position 59:16 59:17) d (position 59:16 59:17)))))
+      (var-def (position 60:5 60:26)
+        (variable (position 60:5 60:26) e (position 60:9 60:10) (type
+          (value-type (position 60:5 60:8) int)) (expr
+          (client-resource-access (position 60:13 60:25) get expr:
+            (simple-var-ref (position 60:13 60:14) c (position 60:13 60:14)) name:a-b (position 60:17 60:21) computed: (position 60:22 60:25)
+            (literal (position 60:23 60:24) 3)))))
+      (expression-stmt (position 61:5 61:19)
+        (invocation (position 61:5 61:18) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (simple-var-ref (position 61:16 61:17) e (position 61:16 61:17))))))))

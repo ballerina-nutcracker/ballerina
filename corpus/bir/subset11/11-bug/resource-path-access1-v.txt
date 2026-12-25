@@ -1,0 +1,116 @@
+module $anon.. v 0.0.0;
+class ItemsImpl {
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+
+  resource get foo ItemsImpl.$resource$get$foo() -> string{
+    bb0 {
+      %2 = ConstantLoad foo
+      %0 = %2;
+      return;
+    }
+  }
+
+  resource get items/[int:Unsigned8] ItemsImpl.$resource$get$items$[int:Unsigned8](int:Unsigned8) -> int{
+    bb0 {
+      %0 = id;
+      return;
+    }
+  }
+
+  resource get files/[string...] ItemsImpl.$resource$get$files$[string...]([string...]) -> int{
+    bb0 {
+      %3 = length(path) -> bb1;
+    }
+    bb1 {
+      %0 = %3;
+      return;
+    }
+  }
+
+  resource post items ItemsImpl.$resource$post$items(int) -> int{
+    bb0 {
+      %4 = value;
+      %5 = ConstantLoad 1
+      %6 = %5;
+      %3 = + %4 %6;
+      %0 = %3;
+      return;
+    }
+  }
+}
+use(client object { public resource function get files/[string...]() returns int; public resource function get foo() returns string; public resource function get items/[int:Unsigned8]() returns int; public resource function post items(int) returns int }) -> nil{
+  bb0 {
+    %2 = ConstantLoad foo
+    %3 = c->[%2].$resource$get$foo() -> bb1;
+  }
+  bb1 {
+    foo = %3;
+    %5 = println(foo) -> bb2;
+  }
+  bb2 {
+    %6 = ConstantLoad 3
+    b = %6;
+    %8 = ConstantLoad items
+    %9 = b;
+    %10 = c->[%8,%9].$resource$get$items$[int:Unsigned8]() -> bb3;
+  }
+  bb3 {
+    item = %10;
+    %12 = item;
+    %13 = println(%12) -> bb4;
+  }
+  bb4 {
+    %14 = ConstantLoad files
+    %15 = ConstantLoad a
+    %16 = ConstantLoad b
+    %17 = c->[%14,%15,%16].$resource$get$files$[string...]() -> bb5;
+  }
+  bb5 {
+    files = %17;
+    %19 = files;
+    %20 = println(%19) -> bb6;
+  }
+  bb6 {
+    %21 = ConstantLoad items
+    %22 = ConstantLoad 41
+    %23 = %22;
+    %24 = c->[%21].$resource$post$items(%23) -> bb7;
+  }
+  bb7 {
+    posted = %24;
+    %26 = posted;
+    %27 = println(%26) -> bb8;
+  }
+  bb8 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:ItemsImpl
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = use(%3) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}
