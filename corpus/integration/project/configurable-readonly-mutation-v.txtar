@@ -1,0 +1,7 @@
+-- stdout --
+true [1]
+true {"a":1}
+true <e/>
+true
+true [{"id":1,"name":"a"}]
+-- stderr --

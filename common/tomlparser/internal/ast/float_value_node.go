@@ -23,10 +23,15 @@ import "github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 // FloatValueNode holds a floating-point value.
 type FloatValueNode struct {
 	scalarValueNode[float64]
+	lexeme string
 }
 
-func NewFloatValueNode(value float64, loc diagnostics.Location) *FloatValueNode {
-	return &FloatValueNode{scalarValueNode[float64]{value: value, loc: loc}}
+// NewFloatValueNode creates a float node; lexeme is the literal as written.
+func NewFloatValueNode(value float64, lexeme string, loc diagnostics.Location) *FloatValueNode {
+	return &FloatValueNode{scalarValueNode[float64]{value: value, loc: loc}, lexeme}
 }
 
 func (n *FloatValueNode) Kind() TomlType { return TypeFloat }
+
+// Lexeme returns the literal as written, including any sign and underscores.
+func (n *FloatValueNode) Lexeme() string { return n.lexeme }

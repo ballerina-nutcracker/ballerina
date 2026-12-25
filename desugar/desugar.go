@@ -52,15 +52,19 @@ type packageContext struct {
 	desugarSymbolCounter   int
 	typeContext            semtypes.Context
 	xmlIteratorTypes       *semtypes.SemTypeCache
+	// packageName is the name of the package the module belongs to; pkg.PackageID.PkgName is
+	// the module name.
+	packageName string
 }
 
 var _ desugarContext = &packageContext{}
 
-func newPackageContext(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, importedSymbols map[string]model.ExportedSymbolSpace) *packageContext {
+func newPackageContext(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, importedSymbols map[string]model.ExportedSymbolSpace, packageName string) *packageContext {
 	return &packageContext{
 		compilerCtx:          compilerCtx,
 		pkg:                  pkg,
 		importedSymbols:      importedSymbols,
+		packageName:          packageName,
 		addedImplicitImports: make(map[string]bool),
 		defaultClosureOwners: make(map[model.SymbolRef]struct{}),
 		typeContext:          semtypes.ContextFrom(compilerCtx.GetTypeEnv()),
@@ -634,7 +638,7 @@ func buildInitAssignment(compilerCtx *context.CompilerContext, node moduleInitNo
 
 // createConfigurableValueInvocation builds the call that initializes a configurable variable:
 //
-//	lang.__internal:configurableValue("<org>", "<module>", "<name>", <default>, <typedesc of R>)
+//	lang.__internal:configurableValue("<org>", "<package>", "<module>", "<name>", <default>, <typedesc of R>)
 //
 // where R is the variable's type and <default> is `()` for a required variable (`?`), or a
 // closure returning the default value otherwise.
@@ -659,6 +663,7 @@ func createConfigurableValueInvocation(pkgCtx *packageContext, pkgID *model.Pack
 	typedesc.SetPosition(pos)
 	args := []ast.BLangExpression{
 		createStringLiteral(pkgID.OrgName.Value(), pos),
+		createStringLiteral(pkgCtx.packageName, pos),
 		createStringLiteral(pkgID.PkgName.Value(), pos),
 		createStringLiteral(node.name.GetValue(), pos),
 		defaultValue,
@@ -1728,14 +1733,15 @@ func runPreludeStep(parent context.TraceSpan, operation string, step func()) {
 	step()
 }
 
-// DesugarPackage returns a desugared package (may be new or same instance)
-func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, importedSymbols map[string]model.ExportedSymbolSpace) *ast.BLangPackage {
+// DesugarPackage returns a desugared package (may be new or same instance). packageName is the
+// name of the package the module belongs to.
+func DesugarPackage(compilerCtx *context.CompilerContext, pkg *ast.BLangPackage, importedSymbols map[string]model.ExportedSymbolSpace, packageName string) *ast.BLangPackage {
 	span := compilerCtx.StartPackageSpan("Desugaring", pkg.PackageID)
 	defer span.End()
 	if importedSymbols == nil {
 		importedSymbols = make(map[string]model.ExportedSymbolSpace)
 	}
-	pkgCtx := newPackageContext(compilerCtx, pkg, importedSymbols)
+	pkgCtx := newPackageContext(compilerCtx, pkg, importedSymbols, packageName)
 
 	var wg sync.WaitGroup
 

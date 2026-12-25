@@ -37,6 +37,7 @@ import (
 	balctx "github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
@@ -162,10 +163,13 @@ func TryLoad() ([]*bir.BIRPackage, semtypes.Env, error) {
 }
 
 // Run initializes and executes birPkgs, blocking until listening ends, and
-// returns the exit code — shared by bal's and balrt's main().
-func Run(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env) int {
+// returns the exit code — shared by bal's and balrt's main(). args are the program
+// arguments; -Ckey=value arguments configure configurable variables.
+func Run(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, args []string) int {
 	pal, cleanupSignals := palnative.NewPlatform()
 	defer cleanupSignals()
+	root := birPkgs[len(birPkgs)-1].PackageID
+	pal.Config.Get = configurable.NewGet(pal.FS, pal.OS, args, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
 
 	rt := runtime.NewRuntime(pal, tyEnv)
 	var initErr error

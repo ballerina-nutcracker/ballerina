@@ -33,6 +33,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/platform/palnative"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
+	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/testplan"
 	"github.com/ballerina-nutcracker/ballerina/testrunner"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
@@ -570,6 +571,8 @@ func runTestsForModule(cmd *cobra.Command, opts *testCmdOptions, stderr io.Write
 	tyEnv := project.Environment().TypeEnv()
 	pal, cleanupSignals := palnative.NewPlatform()
 	defer cleanupSignals()
+	root := configurable.RootModule{Org: rootOrg, Package: pkgName, Module: moduleName}
+	pal.Config.Get = configurable.NewTestGet(pal.FS, pal.OS, root, projectDir)
 	rt := runtime.NewRuntime(pal, tyEnv)
 	for _, birPkg := range birPkgs {
 		if err := rt.Init(*birPkg); err != nil {

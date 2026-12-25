@@ -161,9 +161,9 @@ func (t *genericTable) Get(key BalValue) (*Map, bool) {
 	return nil, false
 }
 
-// tableRowKeysEqual reports whether rows a and b have equal values for every field of keySequence. Rows of a keyless
+// TableRowKeysEqual reports whether rows a and b have equal values for every field of keySequence. Rows of a keyless
 // table never have equal keys.
-func tableRowKeysEqual(keySequence []string, a, b *Map) bool {
+func TableRowKeysEqual(keySequence []string, a, b *Map) bool {
 	if len(keySequence) == 0 {
 		return false
 	}
