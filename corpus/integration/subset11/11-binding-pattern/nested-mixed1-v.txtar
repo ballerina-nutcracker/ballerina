@@ -1,0 +1,4 @@
+-- stdout --
+na["b","c"]
+bad1
+-- stderr --

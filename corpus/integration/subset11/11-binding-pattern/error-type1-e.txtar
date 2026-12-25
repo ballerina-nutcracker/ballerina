@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got string
+  --> error-type1-e.bal:27:13
+   |
+27 |     int n = message; // @error
+   |             ^^^^^^^
