@@ -1,0 +1,139 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 2
+    %4 = newArray [int...][%3]{%1, %2}
+    %5 = ConstantLoad 3
+    %6 = ConstantLoad 1
+    %7 = newArray [int...][%6]{%5}
+    %8 = ConstantLoad 2
+    %9 = newArray [[int...]...][%8]{%4, %7}
+    nested = %9;
+    %11 = cloneReadOnly(nested) -> bb1;
+  }
+  bb1 {
+    nestedRo = %11;
+    %13 = println(nestedRo) -> bb2;
+  }
+  bb2 {
+    %14 = == nestedRo nested;
+    %15 = %14;
+    %16 = println(%15) -> bb3;
+  }
+  bb3 {
+    %17 = === nestedRo nested;
+    %18 = %17;
+    %19 = println(%18) -> bb4;
+  }
+  bb4 {
+    %22 = ConstantLoad 0
+    %21 = nestedRo[%22];
+    %24 = ConstantLoad 0
+    %23 = nested[%24];
+    %20 = === %21 %23;
+    %25 = %20;
+    %26 = println(%25) -> bb5;
+  }
+  bb5 {
+    a = nestedRo;
+    %28 = a is readonly&[[int...]...]
+    %29 = %28;
+    %30 = println(%29) -> bb6;
+  }
+  bb6 {
+    %32 = ConstantLoad 1
+    %31 = nestedRo[%32];
+    inner = %31;
+    %34 = inner is readonly&[int...]
+    %35 = %34;
+    %36 = println(%35) -> bb7;
+  }
+  bb7 {
+    %38 = ConstantLoad 0
+    %37 = nested[%38];
+    %39 = ConstantLoad 9
+    %40 = %39;
+    %41 = push(%37,%40) -> bb8;
+  }
+  bb8 {
+    %42 = println(nestedRo) -> bb9;
+  }
+  bb9 {
+    %43 = nested is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %44 = %43;
+    %45 = println(%44) -> bb10;
+  }
+  bb10 {
+    %46 = ConstantLoad k
+    %47 = ConstantLoad v
+    %48 = ConstantLoad 1
+    %49 = newArray [string...][%48]{%47}
+    %50 = newMap {| [string...]... |}{%46=%49}
+    m = %50;
+    %52 = cloneReadOnly(m) -> bb11;
+  }
+  bb11 {
+    mRo = %52;
+    am = mRo;
+    %55 = am is readonly&{| [string...]... |}
+    %56 = %55;
+    %57 = println(%56) -> bb12;
+  }
+  bb12 {
+    %59 = ConstantLoad k
+    %58 = mRo[%59];
+    %60 = %58 is readonly&[string...]
+    %61 = %60;
+    %62 = println(%61) -> bb13;
+  }
+  bb13 {
+    %63 = ConstantLoad x
+    %64 = ConstantLoad 1
+    %65 = ConstantLoad tags
+    %66 = ConstantLoad 7
+    %67 = ConstantLoad 1
+    %68 = newArray [int...][%67]{%66}
+    %69 = newMap {| tags: [int...], x: int, never... |}{%63=%64, %65=%68}
+    p = %69;
+    %71 = cloneReadOnly(p) -> bb14;
+  }
+  bb14 {
+    pRo = %71;
+    ap = pRo;
+    %74 = ap is readonly&{| tags: [int...], x: int, never... |}
+    %75 = %74;
+    %76 = println(%75) -> bb15;
+  }
+  bb15 {
+    %78 = ConstantLoad tags
+    %77 = pRo[%78];
+    %79 = %77 is readonly&[int...]
+    %80 = %79;
+    %81 = println(%80) -> bb16;
+  }
+  bb16 {
+    %82 = ConstantLoad 1
+    %83 = ConstantLoad s
+    %84 = ConstantLoad 1
+    %85 = newArray [string...][%84]{%83}
+    %86 = ConstantLoad 2
+    %87 = newArray [int, [string...], never...][%86]{%82, %85}
+    tup = %87;
+    %89 = cloneReadOnly(tup) -> bb17;
+  }
+  bb17 {
+    tupRo = %89;
+    at = tupRo;
+    %92 = at is readonly&[int, [string...], never...]
+    %93 = %92;
+    %94 = println(%93) -> bb18;
+  }
+  bb18 {
+    %95 = println(tupRo) -> bb19;
+  }
+  bb19 {
+    return;
+  }
+}
