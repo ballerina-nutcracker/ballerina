@@ -660,7 +660,7 @@ python3 mutation_test.py
 - The construct used for a reference or a call, and the declaration table, are taken to agree with the program.
 - A variable is identified by its declaration, so a local variable is never the same variable as a module
   variable. It is not proved that a reference to a variable in the starting set always passes the check.
-- It is not proved that the compiler's analysis in `semantics/internal/cfg` computes `F`.
+- It is not proved that the compiler's analysis in `semantics/internal/assignment` computes `F`.
 
 ## Checking the proof
 

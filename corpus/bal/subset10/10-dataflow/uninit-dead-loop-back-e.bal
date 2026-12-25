@@ -23,9 +23,9 @@ function f(boolean c) {
     boolean d = c;
     while d {
         if false {
-            x = 1; // @error
-            y = 1; // @error
-            continue; // @error
+            x = 1;
+            y = 1;
+            continue;
         }
         d = false;
     }

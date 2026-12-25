@@ -1455,6 +1455,8 @@ func compileSingleFileModule(
 	assertNoDiagnostics(t, cx, "ResolvePrivateNodesTypes")
 	semantics.AnalyzeSemantics(cx, pkg, importedSymbols)
 	assertNoDiagnostics(t, cx, "AnalyzeSemantics")
+	semantics.AnalyzeDefiniteAssignment(cx, pkg)
+	assertNoDiagnostics(t, cx, "AnalyzeDefiniteAssignment")
 	cfg := semantics.CreateControlFlowGraph(cx, pkg)
 	assertNoDiagnostics(t, cx, "CreateControlFlowGraph")
 	semantics.AnalyzeCFG(cx, pkg, cfg)

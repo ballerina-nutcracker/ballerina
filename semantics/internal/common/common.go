@@ -27,6 +27,9 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
 
+// AnnotationVarPrefix starts the name of each module variable that holds an annotation value that is not constant.
+const AnnotationVarPrefix = "$annotation$"
+
 // ClassFieldDescriptor returns the descriptor of a field declared in a class
 // or service body, whose type is ty.
 func ClassFieldDescriptor(field *ast.BLangVariable, ty semtypes.SemType) model.FieldDescriptor {

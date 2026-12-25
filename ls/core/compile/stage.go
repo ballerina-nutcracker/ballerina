@@ -40,6 +40,7 @@ const (
 	stageTopLevelTypeResolved
 	stageLocalTypeResolved
 	stageSemanticAnalyzed
+	stageDefiniteAssignmentAnalyzed
 	stageCFGBuilt
 	stageCFGAnalyzed
 )
@@ -141,6 +142,8 @@ func (d *moduleDriver) advanceTo(target moduleStage, module *projects.Module, in
 		d.ensureLocalTypeResolved(module, input)
 	case stageSemanticAnalyzed:
 		d.ensureSemanticAnalyzed(module, input)
+	case stageDefiniteAssignmentAnalyzed:
+		d.ensureDefiniteAssignmentAnalyzed(module, input)
 	case stageCFGBuilt:
 		d.ensureCFGBuilt(module, input)
 	case stageCFGAnalyzed:
@@ -286,12 +289,28 @@ func (d *moduleDriver) ensureSemanticAnalyzed(module *projects.Module, input mod
 	d.stage = stageSemanticAnalyzed
 }
 
-func (d *moduleDriver) ensureCFGBuilt(module *projects.Module, input moduleResolutionInput) {
-	if d.stage >= stageCFGBuilt {
+func (d *moduleDriver) ensureDefiniteAssignmentAnalyzed(module *projects.Module, input moduleResolutionInput) {
+	if d.stage >= stageDefiniteAssignmentAnalyzed {
 		return
 	}
 	d.ensureSemanticAnalyzed(module, input)
 	if d.stage < stageSemanticAnalyzed {
+		return
+	}
+	if d.ctx.HasDiagnostics() {
+		return
+	}
+
+	semantics.AnalyzeDefiniteAssignment(d.ctx, d.pkgNode)
+	d.stage = stageDefiniteAssignmentAnalyzed
+}
+
+func (d *moduleDriver) ensureCFGBuilt(module *projects.Module, input moduleResolutionInput) {
+	if d.stage >= stageCFGBuilt {
+		return
+	}
+	d.ensureDefiniteAssignmentAnalyzed(module, input)
+	if d.stage < stageDefiniteAssignmentAnalyzed {
 		return
 	}
 	if d.ctx.HasDiagnostics() {

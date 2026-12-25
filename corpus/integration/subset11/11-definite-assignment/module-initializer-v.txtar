@@ -1,0 +1,7 @@
+-- stdout --
+2
+3
+2 [2,4]
+{"size":3,"bound":10} {"size":4,"bound":10}
+6
+-- stderr --

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> record-default-nonconstant-e.bal:31:12
+   |
+31 | @codeAnnot {} // @error
+   |            ^^

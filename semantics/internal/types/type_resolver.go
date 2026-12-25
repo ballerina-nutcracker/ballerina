@@ -1863,7 +1863,7 @@ func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *va
 	}
 	var name string
 	for {
-		name = fmt.Sprintf("$annotation$%d", resolver.annotationGlobalCount)
+		name = fmt.Sprintf("%s%d", common.AnnotationVarPrefix, resolver.annotationGlobalCount)
 		resolver.annotationGlobalCount++
 		if _, exists := resolver.scope.GetSymbol(name); !exists {
 			break

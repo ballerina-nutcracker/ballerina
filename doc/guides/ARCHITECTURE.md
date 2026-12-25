@@ -6,7 +6,7 @@ Ballerina Nutcracker compiles a `.bal` program to **Ballerina Intermediate Repre
 
 ## Compilation pipeline
 
-Stages 1–11 compile source to BIR; stage 12 interprets it.
+Stages 1–12 compile source to BIR; stage 13 interprets it.
 
 | Stage | Directory |
 | --- | --- |
@@ -16,12 +16,13 @@ Stages 1–11 compile source to BIR; stage 12 interprets it.
 | 4. Resolve types of top-level nodes | `semantics/` |
 | 5. Resolve types of inner nodes (function bodies, type narrowing) | `semantics/` |
 | 6. Semantic analysis | `semantics/` |
-| 7. Generate the control flow graph (CFG) | `semantics/` |
-| 8. Analyze the CFG (reachability, explicit return, initialization, assignment to `final` variables) | `semantics/` |
-| 9. Run compiler plugins | [`compilerplugin/`](../../compilerplugin/), [`compilerpluginregistry/`](../../compilerpluginregistry/) |
-| 10. Desugar the AST to core constructs | [`desugar/`](../../desugar/) |
-| 11. Generate BIR | [`birgen/`](../../birgen/), [`bir/`](../../bir/) (model and codec) |
-| 12. Interpret BIR | [`runtime/`](../../runtime/) |
+| 7. Check definite assignment (see [Definite assignment](../lang/definite-assignment.md)) | `semantics/` |
+| 8. Generate the control flow graph (CFG) | `semantics/` |
+| 9. Analyze the CFG (reachability, explicit return, repeated assignment to `final` variables) | `semantics/` |
+| 10. Run compiler plugins | [`compilerplugin/`](../../compilerplugin/), [`compilerpluginregistry/`](../../compilerpluginregistry/) |
+| 11. Desugar the AST to core constructs | [`desugar/`](../../desugar/) |
+| 12. Generate BIR | [`birgen/`](../../birgen/), [`bir/`](../../bir/) (model and codec) |
+| 13. Interpret BIR | [`runtime/`](../../runtime/) |
 
 ### Ordering and error barriers
 
@@ -29,14 +30,14 @@ A compilation covers every module of the package and of its dependencies, includ
 
 - **Stages 1–2** have no cross-module dependency, so modules run concurrently. Within a module, files parse in parallel, then their compilation units are built in sequence.
 - **Stages 3–4** run one module at a time in dependency order, because a module needs the published symbols and types of its dependencies. Dependents of a failed module are skipped; unrelated modules still run, so their errors are reported together. If any module has an error from stages 1–4, no module may proceed to stage 5: later stages assume that top-level types are resolved everywhere.
-- **Stages 5–8** run concurrently across modules. A module checks for errors after each stage and must not continue past a failed one.
-- **Stage 9** starts only when every module has finished stage 8 without errors, and stage 10 starts only when stage 9 has finished everywhere without errors. A module runs the plugins declared in the `CompilerPlugin.toml` of each package it explicitly imports; plugins are linked statically into `bal`.
-- **Stages 10–11** run concurrently across modules, with no barrier between them: each module that desugars without errors goes straight on to BIR generation. If any module fails stage 10, the BIR generation diagnostics of the others are dropped.
-- **Stage 12** must not run if compilation has errors.
+- **Stages 5–9** run concurrently across modules. A module checks for errors after each stage and must not continue past a failed one.
+- **Stage 10** starts only when every module has finished stage 9 without errors, and stage 11 starts only when stage 10 has finished everywhere without errors. A module runs the plugins declared in the `CompilerPlugin.toml` of each package it explicitly imports; plugins are linked statically into `bal`.
+- **Stages 11–12** run concurrently across modules, with no barrier between them: each module that desugars without errors goes straight on to BIR generation. If any module fails stage 11, the BIR generation diagnostics of the others are dropped.
+- **Stage 13** must not run if compilation has errors.
 
-A caller that needs only diagnostics or symbols can turn off stage 11 during compilation (`WithGenerateCode(false)`); `projects/ballerina_backend.go` then generates the BIR on demand.
+A caller that needs only diagnostics or symbols can turn off stage 12 during compilation (`WithGenerateCode(false)`); `projects/ballerina_backend.go` then generates the BIR on demand.
 
-`projects/package_compilation.go` drives this pipeline, and `projects/module_context.go` holds the per-module steps. Two other drivers run parts of it, without plugins: `test_util/testphases/phases.go` runs up to stage 11 on a single file for corpus tests, and `ls/core/compile` runs up to stage 8 for the language server, with its own rules for continuing after errors.
+`projects/package_compilation.go` drives this pipeline, and `projects/module_context.go` holds the per-module steps. Two other drivers run parts of it, without plugins: `test_util/testphases/phases.go` runs up to stage 12 on a single file for corpus tests, and `ls/core/compile` runs up to stage 9 for the language server, with its own rules for continuing after errors.
 
 ## Runtime
 

@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'id' is not initialized
+  --> included-field-e.bal:22:7
+   |
+22 | class Unassigned { // @error
+   |       ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: field 'id' is not initialized
+  --> included-field-e.bal:30:7
+   |
+30 | class NoInit { // @error
+   |       ^^^^^^
+
+error[SEMANTIC_ERROR]: field 'name' is not initialized
+  --> included-field-e.bal:30:7
+   |
+30 | class NoInit { // @error
+   |       ^^^^^^

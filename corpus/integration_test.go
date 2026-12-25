@@ -754,6 +754,11 @@ func compileModuleFromSource(env *context.CompilerEnvironment, project projects.
 		return nil, fmt.Errorf("semantic analysis failed")
 	}
 
+	semantics.AnalyzeDefiniteAssignment(cx, pkg)
+	if cx.HasDiagnostics() {
+		return nil, fmt.Errorf("definite assignment analysis failed")
+	}
+
 	cfg := semantics.CreateControlFlowGraph(cx, pkg)
 	if cx.HasDiagnostics() {
 		return nil, fmt.Errorf("CFG creation failed")

@@ -16,7 +16,7 @@
 
 import ballerina/io;
 
-int value;
+int value; // @error
 
 function init() {
     if value is int { // @error
