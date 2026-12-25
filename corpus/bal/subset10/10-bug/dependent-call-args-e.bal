@@ -14,6 +14,8 @@
 // specific language governing permissions and limitations
 // under the License.
 
+type Json json;
+
 function depend(byte[] b, typedesc<anydata> t = <>) returns t|error = external;
 
 function inferredMismatch() returns json|error {
@@ -21,11 +23,11 @@ function inferredMismatch() returns json|error {
 }
 
 function explicitMismatch() returns json|error {
-    return depend("text", json); // @error
+    return depend("text", Json); // @error
 }
 
 function namedMismatch() returns json|error {
-    return depend(t = json, b = "text"); // @error
+    return depend(t = Json, b = "text"); // @error
 }
 
 function nonTypedesc() returns any|error {

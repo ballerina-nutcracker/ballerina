@@ -23,6 +23,6 @@ function f() {
 
 public function main() {
     C = 1; // @error cannot assign to constant
-    T = int; // @error cannot assign to type
+    T = T; // @error cannot assign to type
     f = f; // @error cannot assign to function
 }
