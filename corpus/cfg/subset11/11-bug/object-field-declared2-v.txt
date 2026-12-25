@@ -1,0 +1,39 @@
+(MethodTagged
+  (m
+    (bb0 () ()
+      (return (position 50:9 50:18)
+        (literal (position 50:16 50:17) 5))
+    )
+  )
+)
+(fromIntersection
+  (bb0 () ()
+    (return (position 43:5 43:16)
+      (field-based-access (position 43:12 43:15) s (position 43:14 43:15)
+        (simple-var-ref (position 43:12 43:13) x (position 43:12 43:13))))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 61:5 61:51)
+      (invocation (position 61:5 61:50) io (position 61:5 61:7) println (position 61:8 61:15) (
+        (invocation (position 61:16 61:49) fromIntersection (position 61:16 61:32) (
+          (new (position 61:33 61:48)
+            (user-defined-type (position 61:37 61:46) StrTagged (position 61:37 61:46)) ()))))))
+    (expression-stmt (position 62:5 62:60)
+      (invocation (position 62:5 62:59) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (invocation (position 62:16 62:58) methodFromIntersection (position 62:16 62:38) (
+          (new (position 62:39 62:57)
+            (user-defined-type (position 62:43 62:55) MethodTagged (position 62:43 62:55)) ()))))))
+  )
+)
+(methodFromIntersection
+  (bb0 () ()
+    (var-def (position 56:5 56:17)
+      (variable (position 56:5 56:17) g (position 56:9 56:10) (expr
+        (field-based-access (position 56:13 56:16) m (position 56:15 56:16)
+          (simple-var-ref (position 56:13 56:14) x (position 56:13 56:14))))))
+    (return (position 57:5 57:16)
+      (invocation (position 57:12 57:15) g (position 57:12 57:13) ()))
+  )
+)
