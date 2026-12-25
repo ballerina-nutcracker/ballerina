@@ -13,22 +13,18 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+
 import ballerina/io;
 
-type C record {|
-    function (int) returns boolean f;
+type Meta record {|
+    string name;
 |};
 
-type D record {|
-    function (string) returns boolean f;
-|};
+annotation Meta FieldInfo on record field;
 
+// An annotation value on a field of a local inline record type must belong to
+// the annotation's type.
 public function main() {
-    any v = 1;
-    C|D r = {f: y => v is function (int p = y.length())};
-    io:println(r is D); // @output true
-    if r is D {
-        function (string) returns boolean f = r.f;
-        io:println(f("ab")); // @output false
-    }
+    record {| @FieldInfo {name: 2} int x; |} localWrongValueType = {x: 2}; // @error
+    io:println(localWrongValueType.x);
 }

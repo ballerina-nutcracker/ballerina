@@ -1,0 +1,3 @@
+-- stdout --
+{"t":[{"k":true},{"k":false}],"x":1}
+-- stderr --
